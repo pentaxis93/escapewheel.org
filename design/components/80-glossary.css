@@ -1,0 +1,33 @@
+/* The glossary, and a term's link: the ink stays the text's, with a dotted
+   rule beneath, so a passage full of terms still reads as text. */
+a.term { color: inherit; text-decoration: underline dotted var(--color-ink-quiet); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a.term:hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+a.term:focus-visible { text-decoration-color: var(--color-accent); }
+/* The glossary: a lexicon. Each term stands as it is written, case and
+   all, in the text's face; on a wide screen the terms run down a column of
+   their own, beside their definitions at the measure. */
+.glossary { max-width: calc(var(--measure-text) * 1ch + 15em); margin-top: var(--space-12); }
+.glossary h1 { margin: 0 0 var(--space-6); }
+.letters { display: flex; flex-wrap: wrap; gap: 0 var(--space-1); margin: 0 0 var(--space-8) calc(var(--space-2) * -1); font: var(--font-weight-medium) var(--type-data)/1 var(--font-data); }
+.letters a { padding: var(--space-2); color: var(--color-ink-quiet); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
+.letters a:hover { color: var(--color-accent); }
+.terms { margin: 0; border-top: 1px solid var(--color-ink-quiet); }
+.terms dt { font-weight: var(--font-weight-bold); line-height: 1.4; padding-top: var(--space-4); scroll-margin-top: var(--space-4); }
+.terms dt a { color: inherit; text-decoration: none; }
+.terms dt a:hover { color: var(--color-accent); }
+.terms dd { margin: var(--space-1) 0 0; padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-hairline); }
+.terms dd p { margin: 0; }
+/* A term's locators: the pages it occurs on, by name, set small as an
+   index sets its page numbers. */
+.terms .locators { margin-top: var(--space-2); font: var(--type-note)/1.6 var(--font-data); color: var(--color-ink-quiet); }
+.terms .locators a { text-decoration: none; }
+.terms .locators a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* The term one came for is marked, in the accent, as an active state. */
+.terms dt:target { box-shadow: inset 3px 0 0 var(--color-accent); padding-left: var(--space-3); }
+.terms dt:target + dd { border-bottom-color: var(--color-accent); }
+@media (min-width: 861px) {
+  .terms { display: grid; grid-template-columns: 13em minmax(0, 1fr); column-gap: var(--space-8); }
+  .terms dt { grid-column: 1; padding-block: var(--space-4); border-bottom: 1px solid var(--color-hairline); }
+  .terms dd { grid-column: 2; margin: 0; padding-block: var(--space-4); }
+  .terms dt:target { border-bottom-color: var(--color-accent); }
+}

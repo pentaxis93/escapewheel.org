@@ -1,0 +1,43 @@
+/* The page frame: the mark, the site's name and the navigation. */
+.frame { max-width: 1120px; margin: 0 auto; padding-block: var(--space-6) var(--space-24); }
+.frame-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-block: var(--space-4); }
+/* The mark's small drawing: a solid wheel, since the full mark's fine lines
+   fall under a third of a pixel at this size. Its rim, not its teeth' tips,
+   stands on the rule's first tick. */
+.frame-head > span { display: flex; }
+.frame-head > span svg { width: 32px; height: 32px; flex-shrink: 0; margin-left: -2px; color: var(--color-ink); }
+.frame-head .site { font: var(--font-weight-medium) var(--type-data)/1 var(--font-data); letter-spacing: .08em; color: var(--color-ink); text-decoration: none; }
+.frame-head .site .what { color: var(--color-ink-quiet); }
+.frame-head nav { margin-left: auto; display: flex; gap: var(--space-6); }
+.frame-head nav a {
+  font: var(--font-weight-medium) var(--type-label)/1 var(--font-data);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); text-decoration: none;
+  transition: color var(--tempo-beat) steps(1, end);
+}
+.frame-head nav a { padding-block: var(--space-3); margin-block: calc(var(--space-3) * -1); }
+.frame-head nav a:hover { color: var(--color-accent); }
+.frame-head nav a[aria-current] { color: var(--color-ink); }
+.frame-foot { margin-top: var(--space-16); }
+/* The footer carries the Wheel's parts, so any page leads to any part. */
+.foot-path { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-6); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; }
+.foot-path a { color: var(--color-ink-quiet); text-decoration: none; padding-block: var(--space-1); transition: color var(--tempo-beat) steps(1, end); }
+.foot-path a:hover { color: var(--color-accent); }
+.foot-path a[aria-current] { color: var(--color-ink); }
+/* The footer's last line: the site's own line and, at its far end, the feed
+   under its sign, drawn in the line's ink. */
+.foot-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-6); margin-top: var(--space-4); font: var(--type-note)/1.5 var(--font-data); color: var(--color-ink-quiet); }
+.foot-line p { margin: 0; }
+.foot-line .feed { display: inline-flex; align-items: center; gap: var(--space-2); padding-block: var(--space-1); color: var(--color-ink-quiet); text-decoration: none; font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; transition: color var(--tempo-beat) steps(1, end); }
+.foot-line .feed:hover { color: var(--color-accent); }
+/* The link past the head, for a keyboard: shown only when it has the focus,
+   at the page's top edge, above the mark and clear of it. */
+.skip { position: absolute; left: var(--space-4); top: var(--space-1); z-index: 1; padding: var(--space-2) var(--space-3); background: var(--color-ground); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; }
+.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; }
+/* On a narrow screen the name stands beside the mark with what the site is
+   on a line of its own under it, and the navigation takes the next row. */
+@media (max-width: 720px) {
+  .frame-head .site { flex: 1; min-width: 0; line-height: 1.5; }
+  .frame-head .site .what { display: block; }
+  .frame-head .site .sep { display: none; }
+  .frame-head nav { margin-left: 0; width: 100%; padding-top: var(--space-3); }
+}

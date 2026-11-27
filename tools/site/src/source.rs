@@ -1,0 +1,756 @@
+//! The site's sources, read from the repository: its settings, the entries,
+//! each entry's face, and the Escape Wheel's manifest.
+
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use serde::Deserialize;
+use sha2::{Digest, Sha256};
+
+/// The kinds of section an entry may hold, in their fixed order, each
+/// with its file name and its label on the page.
+pub const SECTIONS: [(&str, &str); 6] = [
+    ("function.md", "Function and role"),
+    ("synthesis.md", "Operational synthesis"),
+    ("formulation.md", "Formulation"),
+    ("crafting.md", "Morphology"),
+    ("reflections.md", "Reflections"),
+    ("field-notes.md", "Field notes"),
+];
+
+/// `site/site.toml`.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Settings {
+    /// The canonical origin, as `https://escapewheel.org`.
+    pub origin: String,
+    /// The repository's page on WeForge's Explorer.
+    pub repository: String,
+    /// What the site is, in a line: the home page's description, the feed's
+    /// subtitle and the line that opens `/llms.txt`.
+    pub description: String,
+    /// The feed's date while no entry is published.
+    pub founded: toml::value::Datetime,
+}
+
+/// An entry's `entry.toml`.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Facts {
+    pub number: u32,
+    pub name: String,
+    pub face: String,
+    pub published: toml::value::Datetime,
+    /// Its tags, as it lists them: each a facet and a value, as
+    /// `condition:rumination`. An entry need have none.
+    #[serde(default)]
+    pub tags: Vec<String>,
+    /// The face's page in Pujie's public library, once it is published
+    /// there: an `https` address.
+    pub library: Option<String>,
+}
+
+/// One of the six facets a tag is under.
+#[derive(Debug, PartialEq, Eq)]
+pub struct Facet {
+    /// Its name in a tag and in an address, as `condition`.
+    pub key: &'static str,
+    /// Its label beside one value, as `Condition`.
+    pub label: &'static str,
+    /// Its heading over its values, as `Conditions`.
+    pub heading: &'static str,
+    /// What it is, in a line.
+    pub note: &'static str,
+    /// Its values in their own order, when they are a closed set.
+    pub closed: Option<&'static [&'static str]>,
+}
+
+/// The facets, in the order a page shows them.
+pub const FACETS: [Facet; 6] = [
+    Facet {
+        key: "direction",
+        label: "Direction",
+        heading: "Directions",
+        note: "The way a face works: clearing empties, grounds, dissolves or eliminates; charging ignites, receives, energises or circulates.",
+        closed: Some(&["clearing", "charging"]),
+    },
+    Facet {
+        key: "condition",
+        label: "Condition",
+        heading: "Conditions",
+        note: "What a face meets: the condition it is set against.",
+        closed: None,
+    },
+    Facet {
+        key: "state",
+        label: "State",
+        heading: "States",
+        note: "What a face cultivates: the quality arrived at.",
+        closed: None,
+    },
+    Facet {
+        key: "lineage",
+        label: "Lineage",
+        heading: "Lineages",
+        note: "The tradition or taxonomy a face is anchored in.",
+        closed: None,
+    },
+    Facet {
+        key: "element",
+        label: "Element",
+        heading: "Elements",
+        note: "A face's element: void, earth, water, fire or air.",
+        closed: Some(&["void", "earth", "water", "fire", "air"]),
+    },
+    Facet {
+        key: "body",
+        label: "Body",
+        heading: "Body",
+        note: "The body system or somatic locus a face works on.",
+        closed: None,
+    },
+];
+
+/// A tag as written, in its two halves: `condition:rumination` is
+/// `condition` and `rumination`. A tag with no colon has none.
+#[must_use]
+pub fn halves(tag: &str) -> Option<(&str, &str)> {
+    tag.split_once(':')
+}
+
+/// The facet a tag is under and its value, when the facet is one of the six.
+#[must_use]
+pub fn faceted(tag: &str) -> Option<(&'static Facet, &str)> {
+    let (key, value) = halves(tag)?;
+    let facet = FACETS.iter().find(|f| f.key == key)?;
+    Some((facet, value))
+}
+
+/// `site/tags.toml`.
+#[derive(Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct TagsFile {
+    #[serde(default)]
+    shown: BTreeMap<String, String>,
+}
+
+/// The words of the tags' values that a page shows otherwise than a tag
+/// writes them: each word as written, as `vayus`, with the form shown, as
+/// `vāyus`. A tag's value and its address keep the word as written.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Words(pub BTreeMap<String, String>);
+
+impl Words {
+    /// A tag's value as a page shows it: its hyphens as spaces and each word
+    /// in the form the table gives it, as `five vāyus` for `five-vayus`. A
+    /// word the table does not hold is shown as written.
+    #[must_use]
+    pub fn shown(&self, value: &str) -> String {
+        value
+            .split('-')
+            .map(|word| self.0.get(word).map_or(word, String::as_str))
+            .collect::<Vec<_>>()
+            .join(" ")
+    }
+}
+
+/// Reads `site/tags.toml`, the table of the words shown otherwise than
+/// written. A site with no such file shows every word as written.
+///
+/// # Errors
+///
+/// Why it cannot be read.
+pub fn words(root: &Path) -> Result<Words, String> {
+    let path = root.join("site/tags.toml");
+    if !path.exists() {
+        return Ok(Words::default());
+    }
+    let text = fs::read_to_string(&path).map_err(|e| format!("site/tags.toml: {e}"))?;
+    let file: TagsFile = toml::from_str(&text)
+        .map_err(|e| format!("site/tags.toml: {}", one_line(&e.to_string())))?;
+    Ok(Words(file.shown))
+}
+
+impl Facts {
+    /// Its tags by facet, in the facets' order, each facet with its values
+    /// in the order the entry lists them. A facet it does not use is left
+    /// out.
+    #[must_use]
+    pub fn facets(&self) -> Vec<(&'static Facet, Vec<&str>)> {
+        FACETS
+            .iter()
+            .filter_map(|facet| {
+                let values: Vec<&str> = self
+                    .tags
+                    .iter()
+                    .filter_map(|t| faceted(t))
+                    .filter(|(f, _)| *f == facet)
+                    .map(|(_, v)| v)
+                    .collect();
+                (!values.is_empty()).then_some((facet, values))
+            })
+            .collect()
+    }
+}
+
+/// One entry, as read.
+#[derive(Debug, Clone)]
+pub struct Entry {
+    /// Its directory's name, as `0-salt-and-void`.
+    pub slug: String,
+    pub facts: Facts,
+    /// The sections it holds, in their fixed order: label and Markdown.
+    pub sections: Vec<(&'static str, String)>,
+}
+
+/// What a page needs of a kept face.
+#[derive(Debug, Clone)]
+pub struct Face {
+    /// The face's directory under `faces/`.
+    pub name: String,
+    /// The watch face XML's path inside `face/`.
+    pub watchface: String,
+    /// Its width and height in the watch's pixels.
+    pub size: (u32, u32),
+    /// The neutral sample data its manifest names, as JSON.
+    pub sample: String,
+    /// The SHA-256 of its watch face XML: its prayer's name.
+    pub hash: String,
+    /// The XML's bytes.
+    pub xml: Vec<u8>,
+}
+
+/// The lowercase hex SHA-256 of `bytes`.
+#[must_use]
+pub fn sha256(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
+
+/// Reads `site/site.toml`.
+///
+/// # Errors
+///
+/// Why it cannot be read.
+pub fn settings(root: &Path) -> Result<Settings, String> {
+    let path = root.join("site/site.toml");
+    let text = fs::read_to_string(&path).map_err(|e| format!("site/site.toml: {e}"))?;
+    toml::from_str(&text).map_err(|e| format!("site/site.toml: {}", one_line(&e.to_string())))
+}
+
+/// The first line of a message, trimmed.
+#[must_use]
+pub fn one_line(text: &str) -> String {
+    text.lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// The directories under `dir`, sorted, or none when it does not exist.
+///
+/// # Errors
+///
+/// Why it cannot be listed.
+pub fn listing(dir: &Path) -> Result<Vec<(String, PathBuf)>, String> {
+    if !dir.exists() {
+        return Ok(Vec::new());
+    }
+    let mut out = Vec::new();
+    for item in fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))? {
+        let item = item.map_err(|e| format!("{}: {e}", dir.display()))?;
+        out.push((item.file_name().to_string_lossy().into_owned(), item.path()));
+    }
+    out.sort();
+    Ok(out)
+}
+
+/// Reads every entry under `entries/`, each with the problems it has. An
+/// entry that cannot be read at all is left out, with its problems.
+#[must_use]
+pub fn entries(root: &Path) -> (Vec<Entry>, Vec<String>) {
+    let mut found = Vec::new();
+    let mut problems = Vec::new();
+    let dirs = match listing(&root.join("entries")) {
+        Ok(dirs) => dirs,
+        Err(e) => return (found, vec![e]),
+    };
+    for (slug, path) in dirs {
+        let at = format!("entries/{slug}");
+        if !path.is_dir() {
+            problems.push(format!("{at}: only entry directories belong in entries/"));
+            continue;
+        }
+        let facts: Facts = match fs::read_to_string(path.join("entry.toml"))
+            .map_err(|e| e.to_string())
+            .and_then(|t| toml::from_str(&t).map_err(|e| one_line(&e.to_string())))
+        {
+            Ok(facts) => facts,
+            Err(e) => {
+                problems.push(format!("{at}/entry.toml: {e}"));
+                continue;
+            }
+        };
+        let mut sections = Vec::new();
+        for (file, label) in SECTIONS {
+            let p = path.join(file);
+            if p.exists() {
+                match fs::read_to_string(&p) {
+                    Ok(text) => sections.push((label, text)),
+                    Err(e) => problems.push(format!("{at}/{file}: {e}")),
+                }
+            }
+        }
+        match listing(&path) {
+            Ok(files) => {
+                for (name, _) in files {
+                    if name != "entry.toml" && !SECTIONS.iter().any(|(f, _)| *f == name) {
+                        problems.push(format!("{at}/{name}: not a section an entry can hold"));
+                    }
+                }
+            }
+            Err(e) => problems.push(e),
+        }
+        found.push(Entry {
+            slug,
+            facts,
+            sections,
+        });
+    }
+    found.sort_by_key(|e| e.facts.number);
+    (found, problems)
+}
+
+#[derive(Deserialize)]
+struct Manifest {
+    face: ManifestFace,
+    person: Person,
+}
+
+#[derive(Deserialize)]
+struct ManifestFace {
+    watchface: String,
+}
+
+#[derive(Deserialize)]
+struct Person {
+    name: String,
+    #[serde(default)]
+    sample_data: toml::Table,
+}
+
+/// Reads the kept face `faces/<name>/`, and the name its manifest gives it.
+///
+/// # Errors
+///
+/// Why it cannot be read.
+pub fn face(root: &Path, name: &str) -> Result<(Face, String), String> {
+    let dir = root.join("faces").join(name);
+    let at = format!("faces/{name}");
+    let text = fs::read_to_string(dir.join("manifest.toml"))
+        .map_err(|e| format!("{at}/manifest.toml: {e}"))?;
+    let manifest: Manifest = toml::from_str(&text)
+        .map_err(|e| format!("{at}/manifest.toml: {}", one_line(&e.to_string())))?;
+    let xml_path = dir.join("face").join(&manifest.face.watchface);
+    let xml =
+        fs::read(&xml_path).map_err(|e| format!("{at}/face/{}: {e}", manifest.face.watchface))?;
+    let text = String::from_utf8_lossy(&xml);
+    let doc = roxmltree::Document::parse(&text)
+        .map_err(|e| format!("{at}/face/{}: {e}", manifest.face.watchface))?;
+    let root_el = doc.root_element();
+    let dim = |k: &str| root_el.attribute(k).and_then(|v| v.parse::<f64>().ok());
+    let size = match (dim("width"), dim("height")) {
+        (Some(w), Some(h)) if w > 0.0 && h > 0.0 =>
+        {
+            #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+            (w.round() as u32, h.round() as u32)
+        }
+        _ => return Err(format!("{at}: its WatchFace has no width and height")),
+    };
+    let sample: BTreeMap<String, toml::Value> = manifest.person.sample_data.into_iter().collect();
+    let sample = json_of(&sample);
+    Ok((
+        Face {
+            name: name.to_owned(),
+            watchface: manifest.face.watchface,
+            size,
+            sample,
+            hash: sha256(&xml),
+            xml,
+        },
+        manifest.person.name,
+    ))
+}
+
+/// Sample data as a JSON object of numbers, booleans and strings.
+fn json_of(table: &BTreeMap<String, toml::Value>) -> String {
+    let fields: Vec<String> = table
+        .iter()
+        .filter_map(|(k, v)| {
+            let value = match v {
+                toml::Value::Integer(i) => i.to_string(),
+                toml::Value::Float(f) if f.is_finite() => f.to_string(),
+                toml::Value::Boolean(b) => b.to_string(),
+                toml::Value::String(s) => format!("\"{}\"", json_escape(s)),
+                _ => return None,
+            };
+            Some(format!("\"{}\":{value}", json_escape(k)))
+        })
+        .collect();
+    format!("{{{}}}", fields.join(","))
+}
+
+/// `text` escaped for a JSON string.
+#[must_use]
+pub fn json_escape(text: &str) -> String {
+    let mut out = String::new();
+    for c in text.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out
+}
+
+/// One line of the Escape Wheel's manifest.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Prayer {
+    pub hash: String,
+    pub name: String,
+}
+
+/// Reads `wheel/manifest` by Prayer Wheel's rules.
+///
+/// # Errors
+///
+/// Every line at fault, by its number.
+pub fn wheel(root: &Path) -> Result<Vec<Prayer>, Vec<String>> {
+    let path = root.join("wheel/manifest");
+    let bytes = fs::read(&path).map_err(|e| vec![format!("wheel/manifest: {e}")])?;
+    let Ok(text) = String::from_utf8(bytes) else {
+        return Err(vec!["wheel/manifest: not UTF-8".to_owned()]);
+    };
+    if text.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut problems = Vec::new();
+    let mut prayers: Vec<Prayer> = Vec::new();
+    if !text.ends_with('\n') {
+        problems.push("wheel/manifest: the last line has no line feed".to_owned());
+    }
+    for (i, line) in text
+        .strip_suffix('\n')
+        .unwrap_or(&text)
+        .split('\n')
+        .enumerate()
+    {
+        let at = format!("wheel/manifest line {}", i + 1);
+        if line.ends_with('\r') {
+            problems.push(format!("{at}: ends with a carriage return"));
+            continue;
+        }
+        let Some((hash, name)) = line.split_once("  ") else {
+            problems.push(format!("{at}: not a hash, two spaces and a name"));
+            continue;
+        };
+        if hash.len() != 64
+            || !hash
+                .bytes()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        {
+            problems.push(format!(
+                "{at}: the hash is not 64 lowercase hexadecimal characters"
+            ));
+        }
+        if name.is_empty() || name != name.trim() || name.chars().any(char::is_control) {
+            problems.push(format!(
+                "{at}: a name is not empty, does not begin or end with a space, and holds no control character"
+            ));
+        }
+        if prayers.iter().any(|p| p.hash == hash) {
+            problems.push(format!("{at}: the hash appears twice"));
+        }
+        if prayers.iter().any(|p| p.name == name) {
+            problems.push(format!("{at}: the name appears twice"));
+        }
+        prayers.push(Prayer {
+            hash: hash.to_owned(),
+            name: name.to_owned(),
+        });
+    }
+    if problems.is_empty() {
+        Ok(prayers)
+    } else {
+        Err(problems)
+    }
+}
+
+/// A part's `site/wheel/<n>-<part>.toml`: a part of the Wheel's architecture.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PartFacts {
+    /// Where it stands in the Wheel, as `The Hub` or `Pantheon I`.
+    pub label: String,
+    pub name: String,
+    pub theme: String,
+    /// Its workings, in sets, in order.
+    #[serde(default, rename = "set")]
+    pub sets: Vec<Set>,
+}
+
+/// One set of a part's workings.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Set {
+    /// A heading over this set and the sets after it, until the next group.
+    pub group: Option<String>,
+    /// This set's own heading.
+    pub heading: Option<String>,
+    /// Markdown set after the group's heading and before this set's own,
+    /// as a group's opening line.
+    pub text: Option<String>,
+    #[serde(default, rename = "working")]
+    pub workings: Vec<Working>,
+}
+
+/// One working of the Wheel.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Working {
+    pub name: String,
+    /// Its anchor on its part's page, where its name alone would not serve:
+    /// two workings of one page may bear one name, and the later takes an
+    /// anchor of its own.
+    pub anchor: Option<String>,
+    /// Its number in the Wheel's canonical sequence, from 0: its entry's
+    /// number, once it has one. The sequence is settled in the operator's
+    /// own record and written here; nothing derives it.
+    pub seq: Option<u32>,
+    /// One line on what it holds, as plain text.
+    pub line: Option<String>,
+    /// Its kept face's directory under `faces/`, once one is kept.
+    pub face: Option<String>,
+}
+
+impl Working {
+    /// Its anchor on its part's page: its own, or else its name's.
+    #[must_use]
+    pub fn anchor(&self) -> String {
+        self.anchor.clone().unwrap_or_else(|| anchor(&self.name))
+    }
+}
+
+/// Whether a group's sets are a braid: exactly two, each under its own
+/// heading, as a pass's clearing strand and its charging strand.
+#[must_use]
+pub fn braids(sets: &[&Set]) -> bool {
+    sets.len() == 2 && sets.iter().all(|s| s.heading.is_some())
+}
+
+/// One part, as read.
+#[derive(Debug, Clone)]
+pub struct Part {
+    /// Its files' stem, as `0-hub`.
+    pub stem: String,
+    pub number: u32,
+    /// Its name in the site's paths, as `hub`.
+    pub slug: String,
+    pub facts: PartFacts,
+    /// Its telling, in Markdown.
+    pub telling: String,
+}
+
+impl Part {
+    /// Its sets gathered under their groups, in order: each group's name,
+    /// if it has one, and its sets. A set with no group of its own stays in
+    /// the group before it.
+    #[must_use]
+    pub fn groups(&self) -> Vec<(Option<&str>, Vec<&Set>)> {
+        let mut out: Vec<(Option<&str>, Vec<&Set>)> = Vec::new();
+        for set in &self.facts.sets {
+            match (set.group.as_deref(), out.last_mut()) {
+                (Some(g), Some((Some(last), sets))) if *last == g => sets.push(set),
+                (None, Some((_, sets))) => sets.push(set),
+                (g, _) => out.push((g, vec![set])),
+            }
+        }
+        out
+    }
+}
+
+/// Reads every part under `site/wheel/`, in order, each with the problems it
+/// has. A part that cannot be read at all is left out, with its problems.
+#[must_use]
+pub fn parts(root: &Path) -> (Vec<Part>, Vec<String>) {
+    let mut found = Vec::new();
+    let mut problems = Vec::new();
+    let files = match listing(&root.join("site/wheel")) {
+        Ok(files) => files,
+        Err(e) => return (found, vec![e]),
+    };
+    let mut stems: Vec<String> = Vec::new();
+    for (name, _) in &files {
+        let stem = name
+            .strip_suffix(".toml")
+            .or_else(|| name.strip_suffix(".md"));
+        match stem {
+            Some(stem) if !stems.iter().any(|s| s == stem) => stems.push(stem.to_owned()),
+            Some(_) => {}
+            None => problems.push(format!("site/wheel/{name}: not a part's .toml or .md")),
+        }
+    }
+    for stem in stems {
+        let at = format!("site/wheel/{stem}");
+        let (toml_path, md_path) = (
+            root.join(format!("{at}.toml")),
+            root.join(format!("{at}.md")),
+        );
+        if !toml_path.is_file() || !md_path.is_file() {
+            problems.push(format!("{at}: a part is a .toml and a .md"));
+            continue;
+        }
+        let parsed = stem.split_once('-').and_then(|(n, slug)| {
+            let plain = !slug.is_empty()
+                && slug
+                    .bytes()
+                    .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
+            let canonical = n == "0" || !n.starts_with('0');
+            match n.parse::<u32>() {
+                Ok(n) if plain && canonical => Some((n, slug.to_owned())),
+                _ => None,
+            }
+        });
+        let Some((number, slug)) = parsed else {
+            problems.push(format!(
+                "{at}: a part is named <number>-<name>, in lowercase letters, digits and hyphens"
+            ));
+            continue;
+        };
+        let facts: PartFacts = match fs::read_to_string(&toml_path)
+            .map_err(|e| e.to_string())
+            .and_then(|t| toml::from_str(&t).map_err(|e| one_line(&e.to_string())))
+        {
+            Ok(facts) => facts,
+            Err(e) => {
+                problems.push(format!("{at}.toml: {e}"));
+                continue;
+            }
+        };
+        let telling = match fs::read_to_string(&md_path) {
+            Ok(text) => text,
+            Err(e) => {
+                problems.push(format!("{at}.md: {e}"));
+                continue;
+            }
+        };
+        found.push(Part {
+            stem,
+            number,
+            slug,
+            facts,
+            telling,
+        });
+    }
+    found.sort_by_key(|p| p.number);
+    for (i, part) in found.iter().enumerate() {
+        if usize::try_from(part.number).ok() != Some(i) {
+            problems.push(format!(
+                "site/wheel/{}: parts are numbered from 0 with no gap",
+                part.stem
+            ));
+        }
+    }
+    (found, problems)
+}
+
+/// `site/glossary.toml`.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct GlossaryFile {
+    #[serde(default, rename = "term")]
+    terms: Vec<Term>,
+}
+
+/// One term of the technical glossary.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Term {
+    pub name: String,
+    /// The exact forms of the term that link to it.
+    pub forms: Vec<String>,
+    /// Its definition, in Markdown.
+    pub definition: String,
+}
+
+impl Term {
+    /// Its anchor on `/glossary/`.
+    #[must_use]
+    pub fn anchor(&self) -> String {
+        anchor(&self.name)
+    }
+}
+
+/// A name as an anchor on a page: in lowercase, with each run of characters
+/// that are neither letters nor digits a hyphen, as `the-gap-between-breaths`.
+/// A transliteration's marks are dropped, so `Suññatā` is `sunnata`.
+#[must_use]
+pub fn anchor(name: &str) -> String {
+    let mut out = String::new();
+    for c in unmarked(name).chars() {
+        if c.is_alphanumeric() {
+            out.extend(c.to_lowercase());
+        } else if !out.is_empty() && !out.ends_with('-') {
+            out.push('-');
+        }
+    }
+    out.trim_end_matches('-').to_owned()
+}
+
+/// `text` in lowercase without the marks of scholarly transliteration: a
+/// letter under a macron, a dot below, a tilde or an acute becomes its plain
+/// letter, and the signs for hamza and ayn go. An anchor and the glossary's
+/// order are made from it, so that `Vāyus` stands at `vayus`, among the Vs.
+#[must_use]
+pub fn unmarked(text: &str) -> String {
+    text.to_lowercase()
+        .chars()
+        .filter_map(|c| match c {
+            'ā' | 'á' => Some('a'),
+            'ē' | 'é' => Some('e'),
+            'ī' | 'í' => Some('i'),
+            'ō' | 'ó' => Some('o'),
+            'ū' | 'ú' => Some('u'),
+            'ḍ' => Some('d'),
+            'ḥ' => Some('h'),
+            'ḷ' => Some('l'),
+            'ṃ' => Some('m'),
+            'ṇ' | 'ñ' | 'ń' => Some('n'),
+            'ṛ' => Some('r'),
+            'ṣ' | 'ś' => Some('s'),
+            'ṭ' => Some('t'),
+            'ẓ' | 'ź' => Some('z'),
+            'ʻ' | 'ʼ' => None,
+            c => Some(c),
+        })
+        .collect()
+}
+
+/// Reads `site/glossary.toml`.
+///
+/// # Errors
+///
+/// Why it cannot be read.
+pub fn glossary(root: &Path) -> Result<Vec<Term>, String> {
+    let text = fs::read_to_string(root.join("site/glossary.toml"))
+        .map_err(|e| format!("site/glossary.toml: cannot be read: {e}"))?;
+    let file: GlossaryFile = toml::from_str(&text)
+        .map_err(|e| format!("site/glossary.toml: {}", one_line(&e.to_string())))?;
+    Ok(file.terms)
+}

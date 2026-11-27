@@ -1,0 +1,9 @@
+# escapewheel.org's settings, read by tools/site.
+origin = "https://escapewheel.org"
+repository = "https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6"
+# What the site is, in the operator's words: the home page's description, for
+# a search result or a shared link, the feed's subtitle, and the line that
+# opens llms.txt.
+description = "A horological grimoire"
+# The feed's date while no entry is published.
+founded = 2026-11-25

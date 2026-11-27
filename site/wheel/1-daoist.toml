@@ -1,0 +1,20 @@
+label = "Pantheon I"
+name = "Daoist and natural currents"
+theme = "Physics and frictionless flow"
+
+[[set]]
+
+[[set.working]]
+name = "Water"
+seq = 58
+line = "Yielding yet irresistible: the lowest path round every obstacle, without force."
+
+[[set.working]]
+name = "The Uncarved Block"
+seq = 59
+line = "Pu, original simplicity: the superfluous stripped away before action begins."
+
+[[set.working]]
+name = "Wu Wei"
+seq = 60
+line = "Action without friction, where effort and outcome move as one wave."

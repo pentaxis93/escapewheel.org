@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<link rel="alternate" type="application/atom+xml" title="escapewheel.org" href="/feed.xml">
+{{twin}}<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/mark-small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+{{og}}<meta property="og:site_name" content="escapewheel.org">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{card}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<div class="frame">
+<header class="frame-head">
+<span aria-hidden="true">{{mark}}</span>
+<a class="site" href="/">escapewheel.org <span class="what"><span class="sep">· </span>a horological grimoire</span></a>
+{{nav}}
+</header>
+<hr class="rule">
+<main id="main">
+{{content}}
+</main>
+<footer class="frame-foot">
+<hr class="rule">
+{{foot}}<div class="foot-line">
+<p>Notes from the escapement</p>
+<a class="feed" href="/feed.xml" type="application/atom+xml"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="3.2" cy="12.8" r="1.5" fill="currentColor" stroke="none"/><path d="M2.4 7.2a6.4 6.4 0 0 1 6.4 6.4M2.4 2.2a11.4 11.4 0 0 1 11.4 11.4"/></svg>Feed</a>
+</div>
+</footer>
+</div>
+<script type="module" src="/assets/face.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+#!/bin/sh
+# Checks the repository, from its root: formatting, lints and tests; the
+# sitting script's tests; the tokens' contrast; the site's sources; the icons
+# kept, which are what the small mark draws; two renders alike, byte for byte,
+# cards included; and the browser tests.
+set -eu
+cd "$(dirname "$0")/.."
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+sh tools/test/test-sitting.sh
+(cd tools/frames && corepack pnpm install --frozen-lockfile > /dev/null)
+sh tools/build-tool.sh tokens > /dev/null
+sh tools/build-tool.sh site > /dev/null
+target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json
+target/bin/site check
+node tools/frames/icons.mjs --check
+rm -rf target/check-a target/check-b
+target/bin/site render --out target/check-a
+target/bin/site render --out target/check-b
+diff -r target/check-a target/check-b
+node tools/frames/test-site.mjs
+node tools/frames/test-proof.mjs
+echo "bin/check: everything passes"

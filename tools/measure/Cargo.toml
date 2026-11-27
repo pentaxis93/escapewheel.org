@@ -1,0 +1,17 @@
+[package]
+name = "face-measure"
+description = "face-code's fixed measures of a kept face's browser drawing against the watch"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+png.workspace = true
+roxmltree.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

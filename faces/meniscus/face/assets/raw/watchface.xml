@@ -1,0 +1,263 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="426" width="426">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.8f"/>
+   <Metadata key="VERSION_CODE" value="3893"/>
+   <Scene>
+      <Group alpha="0" height="285" name="Ambient Meniscus" pivotX="0.5" pivotY="0.31929824" width="240" x="93" y="122">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="227" name="Ambient Meniscus - 0" width="217" x="12" y="12">
+            <Image resource="b88d3468c24147a49c5b4ac185a998e5_d"/>
+         </PartImage>
+         <PartImage height="30" name="Ambient Meniscus - 1" width="23" x="109" y="253">
+            <Image resource="b8d6b60ffde64181912db06c939bca27_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="426" name="Ambient Hours" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="17" name="Ambient Hours - 0" width="12" x="119" y="52">
+            <Image resource="874f34590fed4cb4b92d8a3918b2b999_d"/>
+         </PartImage>
+         <PartImage height="17" name="Ambient Hours - 1" width="12" x="295" y="52">
+            <Image resource="897a7a105c4d443f83e72f07c72496cc_d"/>
+         </PartImage>
+         <PartImage height="12" name="Ambient Hours - 2" width="17" x="52" y="119">
+            <Image resource="5ec02b66998b47ddaa7cc155b8b2942e_d"/>
+         </PartImage>
+         <PartImage height="12" name="Ambient Hours - 3" width="18" x="356" y="119">
+            <Image resource="117bd3758d4346498dc84f5df1c4a635_d"/>
+         </PartImage>
+         <PartImage height="6" name="Ambient Hours - 4" width="20" x="27" y="210">
+            <Image resource="97e2790b9bf14a7f88b5981ef6c4bf4d_d"/>
+         </PartImage>
+         <PartImage height="6" name="Ambient Hours - 5" width="20" x="379" y="210">
+            <Image resource="7df65c574fad4912b18dfd63b0758f3e_d"/>
+         </PartImage>
+         <PartImage height="12" name="Ambient Hours - 6" width="17" x="52" y="295">
+            <Image resource="3648ff8e4a1d4282a3d99d9dd98280c5_d"/>
+         </PartImage>
+         <PartImage height="12" name="Ambient Hours - 7" width="18" x="356" y="295">
+            <Image resource="1cd6375c5a024ef992d89c86b252969c_d"/>
+         </PartImage>
+         <PartImage height="17" name="Ambient Hours - 8" width="12" x="119" y="357">
+            <Image resource="c44b14362cf245baa53d2830280de9d3_d"/>
+         </PartImage>
+         <PartImage height="17" name="Ambient Hours - 9" width="12" x="295" y="357">
+            <Image resource="5f35ef4692db41c7b2fd4da532d595e9_d"/>
+         </PartImage>
+         <PartImage height="20" name="Ambient Hours - 10" width="6" x="210" y="379">
+            <Image resource="3e584ec9eedb4106ac620235a303f29c_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="10" name="Ambient Date" pivotX="0.5" pivotY="12.1" width="34" x="196" y="92">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="16" name="Ambient Date Text" pivotX="0.5" pivotY="0.5" width="60" x="-13" y="-3">
+            <Group height="16" name="Ambient Date Text - fill" width="60" x="0" y="0">
+               <PartDraw alpha="255" height="16" width="60" x="0" y="0">
+                  <Rectangle height="16.0" width="60.0" x="0.0" y="0.0">
+                     <Fill color="#FF7A99A8"/>
+                  </Rectangle>
+               </PartDraw>
+               <PartText height="16" width="60" x="0" y="0" renderMode="MASK">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF000000" family="montserrat_500_v31" size="17">
+                        <Template>%s %s
+                           <Parameter expression="[DAY_OF_WEEK_S]"/>
+                           <Parameter expression="[DAY]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group alpha="0" height="139" name="Ambient Hour" pivotX="0.5" pivotY="0.79136693" width="18" x="204" y="103">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="136" name="Ambient Hour - 0" width="14" x="2" y="2">
+            <Image resource="eec5d8cc2a4142788ccb47006819d740_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="206" name="Ambient Minute" pivotX="0.5" pivotY="0.8252427" width="14" x="206" y="43">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="202" name="Ambient Minute - 0" width="11" x="2" y="2">
+            <Image resource="0365ba492de442b187fbc74cfb02fb97_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="20" name="Ambient Center" width="20" x="203" y="203">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="20" name="Ambient Pivot Ring" pivotX="0.5" pivotY="0.5" width="20" x="0" y="0">
+            <PartDraw alpha="255" height="20" width="20" x="0" y="0">
+               <Ellipse height="20.0" width="20.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+            <PartDraw alpha="255" height="20" width="20" x="0" y="0">
+               <Ellipse height="20.0" width="20.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FFA5C0CC" thickness="1.9968749"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="426" name="Liquid Substrate" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="426" name="Liquid Substrate - 0" width="426" x="0" y="0">
+            <Image resource="99050d9d81be429d974b800dd0be7e84_d"/>
+         </PartImage>
+      </Group>
+      <Group height="440" name="Meniscus Plate" pivotX="0.4988662" pivotY="0.49318182" width="441" x="-7" y="-4">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="441" name="Meniscus Plate - 0" width="441" x="0" y="0">
+            <Image resource="47ef81fc1cf548d18b2ff496b2d26499_d"/>
+         </PartImage>
+      </Group>
+      <Group height="426" name="Hour Markers" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="19" name="Hour Markers - 0" width="13" x="119" y="52">
+            <Image resource="528a28ada4d84a1388338f3f42bb7e80_d"/>
+         </PartImage>
+         <PartImage height="19" name="Hour Markers - 1" width="13" x="294" y="52">
+            <Image resource="dac3856c0bc5466fbf84ac37db8f6d32_d"/>
+         </PartImage>
+         <PartImage height="13" name="Hour Markers - 2" width="19" x="52" y="119">
+            <Image resource="08fd6dbd5ca74da7b8d6189f98c317b8_d"/>
+         </PartImage>
+         <PartImage height="13" name="Hour Markers - 3" width="19" x="355" y="119">
+            <Image resource="e5907a4b96cc47fca0387f58ba06f897_d"/>
+         </PartImage>
+         <PartImage height="6" name="Hour Markers - 4" width="22" x="27" y="210">
+            <Image resource="b6cb01ef73f849468877a859616475dc_d"/>
+         </PartImage>
+         <PartImage height="6" name="Hour Markers - 5" width="22" x="377" y="210">
+            <Image resource="38aa49400d5d47e78fd01572edb3c8cc_d"/>
+         </PartImage>
+         <PartImage height="13" name="Hour Markers - 6" width="19" x="52" y="294">
+            <Image resource="acbdbfc868094d65b02729f5717ccbc4_d"/>
+         </PartImage>
+         <PartImage height="13" name="Hour Markers - 7" width="19" x="355" y="294">
+            <Image resource="0aa7ebf43a1444a1a7cc3f5cf413e973_d"/>
+         </PartImage>
+         <PartImage height="19" name="Hour Markers - 8" width="13" x="119" y="355">
+            <Image resource="39be8e1650914b2f91f3af8506a8ede4_d"/>
+         </PartImage>
+         <PartImage height="19" name="Hour Markers - 9" width="13" x="294" y="355">
+            <Image resource="d68f58999a3d40eaa4bc6a5fbdffba84_d"/>
+         </PartImage>
+         <PartImage height="22" name="Hour Markers - 10" width="6" x="210" y="377">
+            <Image resource="a8eff6e4ebf04834a7ddc6df8ecfd172_d"/>
+         </PartImage>
+      </Group>
+      <Group height="316" name="Tidal Harmonics" pivotX="0.5" pivotY="0.5" width="316" x="55" y="55">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="10" name="Tidal Harmonics - 0" width="34" x="111" y="-1">
+            <Image resource="6ed341c694984c75be2c6742bf104183_d"/>
+         </PartImage>
+         <PartImage height="10" name="Tidal Harmonics - 1" width="34" x="171" y="-1">
+            <Image resource="f9ec85134f054eb0a3939485bb7a1fd8_d"/>
+         </PartImage>
+         <PartImage height="21" name="Tidal Harmonics - 2" width="31" x="57" y="16">
+            <Image resource="d369769720fe4d8daa9b82cbad04b08a_d"/>
+         </PartImage>
+         <PartImage height="21" name="Tidal Harmonics - 3" width="31" x="228" y="16">
+            <Image resource="fdc36229fc7f4d0896abf4a01fc87fbe_d"/>
+         </PartImage>
+         <PartImage height="30" name="Tidal Harmonics - 4" width="22" x="19" y="53">
+            <Image resource="24e7433a3637450fbfb37179693b80ce_d"/>
+         </PartImage>
+         <PartImage height="22" name="Tidal Harmonics - 5" width="15" x="252" y="235">
+            <Image resource="8238cbe808e046239e912a3b13c6ba91_d"/>
+         </PartImage>
+         <PartImage height="17" name="Tidal Harmonics - 6" width="20" x="73" y="269">
+            <Image resource="761693a0f0694a02a242e8ade1b62eec_d"/>
+         </PartImage>
+         <PartImage height="17" name="Tidal Harmonics - 7" width="20" x="223" y="269">
+            <Image resource="c01ebcea2b3043f693f07aaaa7806dda_d"/>
+         </PartImage>
+         <PartImage height="11" name="Tidal Harmonics - 8" width="24" x="106" y="292">
+            <Image resource="2b61bdcac77d44539b525f2f79016301_d"/>
+         </PartImage>
+         <PartImage height="11" name="Tidal Harmonics - 9" width="24" x="186" y="292">
+            <Image resource="7909275b71bb4ad99f40d32b10142ae7_d"/>
+         </PartImage>
+         <PartImage height="4" name="Tidal Harmonics - 10" width="24" x="146" y="303">
+            <Image resource="31696d9916a0421a9a31e5cea18cce29_d"/>
+         </PartImage>
+         <Group height="214" name="Meniscus Breath Ring - automation" pivotX="0.5" pivotY="0.49915883" width="214" x="51" y="81">
+            <Group height="214" name="Meniscus Breath Ring" pivotX="0.5" pivotY="0.5" width="214" x="0" y="0">
+               <PartDraw alpha="166" height="214" width="214" x="0" y="0">
+                  <Transform target="alpha" value="((0.45 + (0.25 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0))))) * 255"/>
+                  <Ellipse height="214.0" width="214.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-107.0) * ((0.98 + (0.025 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0))))) + 107.0"/>
+                     <Transform target="width" value="((107.0) * ((0.98 + (0.025 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0))))) + 107.0) - ((-107.0) * ((0.98 + (0.025 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0))))) + 107.0)"/>
+                     <Transform target="y" value="(-77.0) * ((0.98 + (0.025 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0))))) + 77.0"/>
+                     <Transform target="height" value="((137.0) * ((0.98 + (0.025 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0))))) + 77.0) - ((-77.0) * ((0.98 + (0.025 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0))))) + 77.0)"/>
+                     <Stroke cap="BUTT" color="#FF7CE2E8" thickness="2.263125"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="10" name="Buoyancy Drop - automation" pivotX="0.5" pivotY="0.5119995" width="10" x="153" y="204">
+            <Transform mode="TO" target="y" value="259 + (((0.032 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 6.0)))) / 2.0) * 426 + -55.0"/>
+            <Group height="10" name="Buoyancy Drop" pivotX="0.5" pivotY="0.5" width="10" x="0" y="0">
+               <PartDraw alpha="132" height="10" width="10" x="0" y="0">
+                  <Transform target="alpha" value="((0.6 + (0.3 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 6.0))))) * 255"/>
+                  <Ellipse height="10.0" width="10.0" x="0.0" y="0.0">
+                     <Fill color="#FFB9F1F5"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="24" name="Date Pill Frame" pivotX="0.5" pivotY="0.5" width="74" x="121" y="31">
+            <PartImage height="25" name="Date Pill Frame - 0" width="75" x="-1" y="-1">
+               <Image resource="e98644b7e13a42ad84504a17d32b970d_d"/>
+            </PartImage>
+         </Group>
+         <Group height="16" name="Date Readout" pivotX="0.5" pivotY="0.5" width="61" x="127" y="34">
+            <Group height="16" name="Date Readout - fill" width="61" x="0" y="0">
+               <PartDraw alpha="255" height="16" width="61" x="0" y="0">
+                  <Rectangle height="16.0" width="61.0" x="0.0" y="0.0">
+                     <Fill color="#FFCFE3EC"/>
+                  </Rectangle>
+               </PartDraw>
+               <PartText height="16" width="61" x="0" y="0" renderMode="MASK">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF000000" family="montserrat_500_v31" size="17">
+                        <Template>%s %s
+                           <Parameter expression="[DAY_OF_WEEK_S]"/>
+                           <Parameter expression="[DAY]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="148" name="Hour Hand" pivotX="0.5" pivotY="0.7567568" width="26" x="200" y="101">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="140" name="Hour Hand - 0" width="26" x="0" y="5">
+            <Image resource="244089acf24a4ddc81661933ce8da4df_d"/>
+         </PartImage>
+      </Group>
+      <Group height="213" name="Minute Hand" pivotX="0.5" pivotY="0.8028169" width="22" x="202" y="42">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="206" name="Minute Hand - 0" width="23" x="0" y="5">
+            <Image resource="a054b074cc7c4ccdb9eb98a998cfdee6_d"/>
+         </PartImage>
+      </Group>
+      <Group height="234" name="Second Hand" pivotX="0.5" pivotY="0.78205127" width="16" x="205" y="30">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="230" name="Second Hand - 0" width="13" x="2" y="2">
+            <Image resource="cb6dd3359c784ff6908fc43d9a3e5a0a_d"/>
+         </PartImage>
+      </Group>
+      <Group height="20" name="Center Cap" width="20" x="203" y="203">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="20" name="Center Cap - 0" width="20" x="0" y="0">
+            <Image resource="1cd9a405ffb44fb0bc2f1f12530d25ae_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>

@@ -1,0 +1,188 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="426" width="426">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.8f"/>
+   <Metadata key="VERSION_CODE" value="3893"/>
+   <Scene>
+      <Group alpha="0" height="324" name="Ambient Meridian" pivotX="0.5" pivotY="0.5" width="324" x="51" y="51">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="282" name="Ambient Meridian - 0" width="189" x="78" y="41">
+            <Image resource="a0b9835ae20b4ab5b46dfe87e27637b6_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="426" name="Ambient Index" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="16" name="Ambient Index - 0" width="4" x="211" y="32">
+            <Image resource="9cc73e425e01429e8fb104c71d71aedf_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Index - 1" width="11" x="121" y="55">
+            <Image resource="53fee09f057d496abda29145d9ec5aba_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Index - 2" width="11" x="294" y="55">
+            <Image resource="4d13482b6bd1402abb153a78dd2bd364_d"/>
+         </PartImage>
+         <PartImage height="11" name="Ambient Index - 3" width="16" x="55" y="121">
+            <Image resource="5a1981e0a5f94de991d223ec82b42c95_d"/>
+         </PartImage>
+         <PartImage height="11" name="Ambient Index - 4" width="16" x="355" y="121">
+            <Image resource="fafab1f53eef43eca3f5abd3283b3027_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Index - 5" width="17" x="31" y="211">
+            <Image resource="0c0a425b695145b5af4af613ff2bea12_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Index - 6" width="17" x="378" y="211">
+            <Image resource="a3f4ef03cf534e1daa9b8ca3a32cd6c8_d"/>
+         </PartImage>
+         <PartImage height="11" name="Ambient Index - 7" width="16" x="55" y="294">
+            <Image resource="e5acfe93e7144031961ebfa259bf4b81_d"/>
+         </PartImage>
+         <PartImage height="11" name="Ambient Index - 8" width="16" x="355" y="294">
+            <Image resource="5fcb5093983e4e1bbd4be244e341c119_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Index - 9" width="11" x="121" y="355">
+            <Image resource="eaba617f0d424197a3334cf74f93f4f1_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Index - 10" width="11" x="294" y="355">
+            <Image resource="50916119456d43bdb4961ac261b99862_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Index - 11" width="4" x="211" y="378">
+            <Image resource="f7b61908ab9647b8a97803206d07764f_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="143" name="Ambient Hour Hand" pivotX="0.5" pivotY="0.8041958" width="24" x="201" y="98">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="137" name="Ambient Hour Hand - 0" width="20" x="2" y="4">
+            <Image resource="d034327f31554fc5b52afbc09ab4473e_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="202" name="Ambient Minute Hand" pivotX="0.5" pivotY="0.84158415" width="24" x="201" y="43">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="197" name="Ambient Minute Hand - 0" width="20" x="2" y="3">
+            <Image resource="53247ee7f3ef44c4b639b0d31921e713_d"/>
+         </PartImage>
+      </Group>
+      <Group height="430" name="Basalt Substrate" pivotX="0.5" pivotY="0.5" width="430" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="426" name="Basalt Substrate - 0" width="426" x="2" y="2">
+            <Image resource="5ab7c35fc14147919901a1487e38e1f4_d"/>
+         </PartImage>
+      </Group>
+      <Group height="426" name="Chapter Index" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="19" name="Chapter Index - 0" width="6" x="210" y="32">
+            <Image resource="a1ff66b481f24f94b5225862522efa78_d"/>
+         </PartImage>
+         <PartImage height="19" name="Chapter Index - 1" width="14" x="120" y="55">
+            <Image resource="6e67455dff2940a580b36baea0704525_d"/>
+         </PartImage>
+         <PartImage height="19" name="Chapter Index - 2" width="14" x="292" y="55">
+            <Image resource="bfd693ec5191425a89c61dbe82e20698_d"/>
+         </PartImage>
+         <PartImage height="14" name="Chapter Index - 3" width="19" x="55" y="120">
+            <Image resource="8f1bb91f15674dd482909acf664d600c_d"/>
+         </PartImage>
+         <PartImage height="14" name="Chapter Index - 4" width="19" x="352" y="120">
+            <Image resource="9173ff9decb947e5a1067c4eb64e0ca2_d"/>
+         </PartImage>
+         <PartImage height="6" name="Chapter Index - 5" width="21" x="31" y="210">
+            <Image resource="9594e4a06f374302a1518a0c29ab2888_d"/>
+         </PartImage>
+         <PartImage height="6" name="Chapter Index - 6" width="21" x="374" y="210">
+            <Image resource="5b84fb3d931b42ecadc53921214cc642_d"/>
+         </PartImage>
+         <PartImage height="14" name="Chapter Index - 7" width="19" x="55" y="292">
+            <Image resource="21dcf4588ac24a22836d3b2692fe9528_d"/>
+         </PartImage>
+         <PartImage height="14" name="Chapter Index - 8" width="19" x="352" y="292">
+            <Image resource="553f884f2e3444abb2d614e9a6175873_d"/>
+         </PartImage>
+         <PartImage height="19" name="Chapter Index - 9" width="14" x="120" y="352">
+            <Image resource="706c0dd248a445e8ba91ea39ab4d8876_d"/>
+         </PartImage>
+         <PartImage height="19" name="Chapter Index - 10" width="14" x="292" y="352">
+            <Image resource="d684d770e4f84fb3b96a8de8eb2c5da3_d"/>
+         </PartImage>
+         <PartImage height="19" name="Chapter Index - 11" width="6" x="210" y="375">
+            <Image resource="a1ff66b481f24f94b5225862522efa78_d"/>
+         </PartImage>
+      </Group>
+      <Group height="165" name="Gravity Stream &amp; Datum" pivotX="0.5" pivotY="0.96363634" width="48" x="189" y="54">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="25" name="Zenith Date Pill" pivotX="0.5" pivotY="0.5" width="48" x="0" y="0">
+            <PartImage height="27" name="Zenith Date Pill - 0" width="50" x="-1" y="-1">
+               <Image resource="fce37ea11774434ca431ec2ef652b9ef_d"/>
+            </PartImage>
+         </Group>
+         <Group height="21" name="Zenith Date Numeral" pivotX="0.5" pivotY="0.5" width="42" x="3" y="1">
+            <Group height="21" name="Zenith Date Numeral - fill" width="42" x="0" y="0">
+               <PartDraw alpha="255" height="21" width="42" x="0" y="0">
+                  <Rectangle height="21.0" width="42.0" x="0.0" y="0.0">
+                     <Fill color="#FFEAE0D2"/>
+                  </Rectangle>
+               </PartDraw>
+               <PartText height="21" width="42" x="0" y="0" renderMode="MASK">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF000000" family="dm_mono_500_v16" size="23">
+                        <Template>%s
+                           <Parameter expression="[DAY_Z]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+         <Group height="12" name="Primary Plumb Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="18" y="153">
+            <Transform mode="TO" target="y" value="207 + (((-0.48 + ((1.06 * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)) * ((0.35 + (0.65 * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0))))))) / 2.0) * 426 + -54.0"/>
+            <Group height="12" name="Primary Plumb Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="234" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0) &lt; 0.14) ? ((((((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0) / 0.14)) * 0.92) : ((((((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0) &gt; 0.72) ? ((0.0 &gt; (((1.0 - (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0))) / 0.28) ? (0.0) : ((((1.0 - (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0))) / 0.28))) * 0.92) : 0.92)))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((1.0 - ((0.55 * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)) * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((1.0 - ((0.55 * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)) * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)))) + 6.0) - ((-6.0) * ((1.0 - ((0.55 * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)) * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((1.0 - ((0.55 * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)) * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((1.0 - ((0.55 * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)) * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)))) + 6.0) - ((-6.0) * ((1.0 - ((0.55 * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)) * (((([SECOND] + ([MILLISECOND] / 1000.0)) % 6.0)) / 6.0)))) + 6.0)"/>
+                     <Fill color="#FFF0C6A0"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="10" name="Echo Plumb Droplet - automation" pivotX="0.5" pivotY="0.5" width="10" x="19" y="154">
+            <Transform mode="TO" target="y" value="208 + (((-0.48 + ((1.06 * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)) * ((0.35 + (0.65 * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0))))))) / 2.0) * 426 + -54.0"/>
+            <Group height="10" name="Echo Plumb Droplet" pivotX="0.5" pivotY="0.5" width="10" x="0" y="0">
+               <PartDraw alpha="73" height="10" width="10" x="0" y="0">
+                  <Transform target="alpha" value="((((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0) &lt; 0.14) ? ((((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0) / 0.14)) * 0.72) : ((((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0) &gt; 0.72) ? ((0.0 &gt; (((1.0 - (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0))) / 0.28) ? (0.0) : ((((1.0 - (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0))) / 0.28))) * 0.72) : 0.72)))) * 255"/>
+                  <Ellipse height="10.0" width="10.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-5.0) * ((1.0 - ((0.55 * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)) * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)))) + 5.0"/>
+                     <Transform target="width" value="((5.0) * ((1.0 - ((0.55 * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)) * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)))) + 5.0) - ((-5.0) * ((1.0 - ((0.55 * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)) * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)))) + 5.0)"/>
+                     <Transform target="y" value="(-5.0) * ((1.0 - ((0.55 * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)) * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)))) + 5.0"/>
+                     <Transform target="height" value="((5.0) * ((1.0 - ((0.55 * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)) * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)))) + 5.0) - ((-5.0) * ((1.0 - ((0.55 * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)) * (((((([SECOND] + ([MILLISECOND] / 1000.0)) + 3.0)) % 6.0)) / 6.0)))) + 5.0)"/>
+                     <Fill color="#FFC88352"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="153" name="Hour Hand" pivotX="0.5" pivotY="0.75816995" width="34" x="196" y="97">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="150" name="Hour Hand - 0" width="34" x="0" y="3">
+            <Image resource="99f11aeecf534eb4b895437447c6b39d_d"/>
+         </PartImage>
+      </Group>
+      <Group height="212" name="Minute Hand" pivotX="0.5" pivotY="0.8066038" width="28" x="199" y="42">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="207" name="Minute Hand - 0" width="29" x="0" y="5">
+            <Image resource="80b781b8a73444e3aadf53109599ea03_d"/>
+         </PartImage>
+      </Group>
+      <Group height="247" name="Nadir Second Needle" pivotX="0.5" pivotY="0.757085" width="26" x="200" y="26">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="244" name="Nadir Second Needle - 0" width="22" x="2" y="2">
+            <Image resource="72ab9d1437ef4896a19ba36bf262b45f_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>

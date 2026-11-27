@@ -1,0 +1,20 @@
+number = 0
+name = "Salt & Void"
+face = "salt-and-void"
+published = 2026-11-26
+tags = [
+  "direction:clearing",
+  "condition:mental-noise",
+  "condition:obsession",
+  "condition:rumination",
+  "condition:stale-residue",
+  "condition:attentional-static",
+  "state:vacuity",
+  "state:baseline-clarity",
+  "state:clean-perimeter",
+  "lineage:chaos-magic",
+  "lineage:spare",
+  "element:void",
+  "element:earth",
+  "body:nervous-system",
+]

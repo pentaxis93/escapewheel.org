@@ -1,0 +1,9 @@
+/target/
+node_modules/
+# A session's own folders, never committed.
+/.claude/
+/.gc/
+# Kept in the repository even where a global ignore leaves vendor/ or dist/ out.
+!/vendor/
+!/vendor/wff_web/dist/
+/vendor/wff_web/src/

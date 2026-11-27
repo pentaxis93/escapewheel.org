@@ -1,0 +1,95 @@
+//! `site`: escapewheel.org's own program.
+//!
+//! ```text
+//! site check                       the sources, before anything renders
+//! site render --out <dir>          the site for publishing, with its cards
+//! site preview [--port <n>]        the working tree with the specimen, served
+//!                                  on the tailnet and loopback
+//! site publish                     canonical main's rendering, to pages
+//! ```
+//!
+//! Run from the repository's root. Exit 0 when done, 1 when the sources or
+//! the publish are at fault, 2 when it cannot run.
+
+use std::net::{IpAddr, Ipv4Addr, SocketAddr};
+use std::path::Path;
+use std::process::ExitCode;
+
+use site::publish::{Options, publish};
+use site::radicle::Rad;
+use site::render::{Chromium, Mode, render};
+use site::{check, preview};
+
+const USAGE: &str =
+    "usage: site check | site render --out <dir> | site preview [--port <n>] | site publish";
+
+fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
+    let root = Path::new(".");
+    let usage = || (2, vec![USAGE.to_owned()]);
+    match args
+        .iter()
+        .map(String::as_str)
+        .collect::<Vec<_>>()
+        .as_slice()
+    {
+        ["check"] => {
+            let checked = check::check(root).map_err(|p| (1, p))?;
+            Ok(vec![format!(
+                "site check: {} entries, every rule holds",
+                checked.entries.len()
+            )])
+        }
+        ["render", "--out", out] => {
+            let cards = Chromium {
+                root: root.to_owned(),
+            };
+            render(
+                root,
+                Path::new(out),
+                &Mode {
+                    preview: false,
+                    cards: &cards,
+                },
+            )
+            .map_err(|p| (1, p))?;
+            Ok(vec![format!("site render: rendered into {out}")])
+        }
+        ["preview", rest @ ..] => {
+            let port: u16 = match rest {
+                [] => 8460,
+                ["--port", n] => n.parse().map_err(|_| usage())?,
+                _ => return Err(usage()),
+            };
+            let tailnet = preview::tailnet().map_err(|e| (2, vec![e]))?;
+            let listen = [
+                SocketAddr::new(tailnet, port),
+                SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), port),
+            ];
+            preview::serve(root, Path::new("target/preview"), &listen).map_err(|e| (2, vec![e]))?;
+            Ok(Vec::new())
+        }
+        ["publish"] => {
+            let lines = publish(root, &Rad::new(), &Options::live(root)).map_err(|p| (1, p.0))?;
+            Ok(lines)
+        }
+        _ => Err(usage()),
+    }
+}
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match run(&args) {
+        Ok(lines) => {
+            for line in lines {
+                println!("{line}");
+            }
+            ExitCode::SUCCESS
+        }
+        Err((code, lines)) => {
+            for line in lines {
+                eprintln!("{line}");
+            }
+            ExitCode::from(code)
+        }
+    }
+}

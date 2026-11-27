@@ -1,0 +1,21 @@
+/* A tag's page, a facet's page, and the tags' index. A tag's entries stand
+   as an arc's workings do, each with its face, under its facet's name; a
+   facet's values are one flowing list, as long as the facet needs; and the
+   index sets one such list under each facet's name. */
+.tag-page { margin-top: var(--space-12); }
+.tag-page .up { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; }
+.tag-page .up:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tag-page > h1 { margin: 0 0 var(--space-8); }
+.tag-page > .workings { margin-top: var(--space-8); max-width: calc(var(--measure-text) * 1ch + var(--well-size) + var(--space-6)); border-top-color: var(--color-ink-quiet); }
+/* The list is as wide as the text's measure, so it takes the text's face and its values the mono.
+   The values flow along the line and wrap, each whole, under one rule. */
+.tag-index { list-style: none; margin: 0; padding: var(--space-2) 0 0; max-width: calc(var(--measure-text) * 1ch); border-top: 1px solid var(--color-ink-quiet); display: flex; flex-wrap: wrap; gap: 0 var(--space-6); font: var(--type-data)/1.4 var(--font-data); }
+.tag-index a { display: block; padding-block: var(--space-2); text-decoration: none; white-space: nowrap; }
+.tag-index a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.facet { margin-top: var(--space-12); max-width: calc(var(--measure-text) * 1ch); }
+.tag-page > h1 + .facet { margin-top: 0; }
+.facet .label { display: block; margin: 0 0 var(--space-2); scroll-margin-top: var(--space-8); }
+.facet .label a { text-decoration: none; }
+.facet .label a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.facet-note { margin: 0 0 var(--space-4); max-width: calc(var(--measure-text) * 1ch); color: var(--color-ink-quiet); text-wrap: pretty; }
+.tag-page > .facet-note { margin-top: var(--space-3); }

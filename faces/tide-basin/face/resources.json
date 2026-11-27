@@ -1,0 +1,136 @@
+{
+  "assets": [
+    {
+      "key": "013bd9320d5b49acb6f2687bb60d5dd6_d",
+      "path": "assets/drawable/013bd9320d5b49acb6f2687bb60d5dd6_d.png"
+    },
+    {
+      "key": "01577c71ffbd42a3a4d42793dc440612_d",
+      "path": "assets/drawable/01577c71ffbd42a3a4d42793dc440612_d.png"
+    },
+    {
+      "key": "03440d0193324921b79cd472375aac75_d",
+      "path": "assets/drawable/03440d0193324921b79cd472375aac75_d.png"
+    },
+    {
+      "key": "07a4e496fa184336a440e937bbf040f8_d",
+      "path": "assets/drawable/07a4e496fa184336a440e937bbf040f8_d.png"
+    },
+    {
+      "key": "0d918296192d468fa602681119b1dd6f_d",
+      "path": "assets/drawable/0d918296192d468fa602681119b1dd6f_d.png"
+    },
+    {
+      "key": "180db6b4dbd149d388630613234f5dec_d",
+      "path": "assets/drawable/180db6b4dbd149d388630613234f5dec_d.png"
+    },
+    {
+      "key": "27c2f4784c4f4b149697da3208fdb0f8_d",
+      "path": "assets/drawable/27c2f4784c4f4b149697da3208fdb0f8_d.png"
+    },
+    {
+      "key": "2ad3fa27f99a426aa07dfb975632420f_d",
+      "path": "assets/drawable/2ad3fa27f99a426aa07dfb975632420f_d.png"
+    },
+    {
+      "key": "49985ed1f3114ab9b3d727a5dd2b277c_d",
+      "path": "assets/drawable/49985ed1f3114ab9b3d727a5dd2b277c_d.png"
+    },
+    {
+      "key": "4e5af51547174715b481b3652860d6a5_d",
+      "path": "assets/drawable/4e5af51547174715b481b3652860d6a5_d.png"
+    },
+    {
+      "key": "52b1cdf0f63a474ebf7b0d2edd5fb6ea_d",
+      "path": "assets/drawable/52b1cdf0f63a474ebf7b0d2edd5fb6ea_d.png"
+    },
+    {
+      "key": "553d7606c6204f0bb4b1d2e2c02f8b32_d",
+      "path": "assets/drawable/553d7606c6204f0bb4b1d2e2c02f8b32_d.png"
+    },
+    {
+      "key": "561657cb026949b6bb866a075f00d080_d",
+      "path": "assets/drawable/561657cb026949b6bb866a075f00d080_d.png"
+    },
+    {
+      "key": "593fd2f158724ab3bfc8082bf8d85a24_d",
+      "path": "assets/drawable/593fd2f158724ab3bfc8082bf8d85a24_d.png"
+    },
+    {
+      "key": "5bef74069adc4ab28726bd33af094737_d",
+      "path": "assets/drawable/5bef74069adc4ab28726bd33af094737_d.png"
+    },
+    {
+      "key": "5e98d08a732b480e90dcb06dae009c72_d",
+      "path": "assets/drawable/5e98d08a732b480e90dcb06dae009c72_d.png"
+    },
+    {
+      "key": "7a4d4719f95541e2812d15792ae50d4a_d",
+      "path": "assets/drawable/7a4d4719f95541e2812d15792ae50d4a_d.png"
+    },
+    {
+      "key": "7b2d76d9a032476f8c2ab8cf6da08202_d",
+      "path": "assets/drawable/7b2d76d9a032476f8c2ab8cf6da08202_d.png"
+    },
+    {
+      "key": "81550f18262d42549becfa4bb39e7f7a_d",
+      "path": "assets/drawable/81550f18262d42549becfa4bb39e7f7a_d.png"
+    },
+    {
+      "key": "8582209b494044eca6d5610d785dc162_d",
+      "path": "assets/drawable/8582209b494044eca6d5610d785dc162_d.png"
+    },
+    {
+      "key": "a9db29d9f8454ebcadcf1ebb720a2cef_d",
+      "path": "assets/drawable/a9db29d9f8454ebcadcf1ebb720a2cef_d.png"
+    },
+    {
+      "key": "ad1f8884a3c94c8f8929407bc6f65b96_d",
+      "path": "assets/drawable/ad1f8884a3c94c8f8929407bc6f65b96_d.png"
+    },
+    {
+      "key": "afc1d83411274cbf8ab2e2727b641c6e_d",
+      "path": "assets/drawable/afc1d83411274cbf8ab2e2727b641c6e_d.png"
+    },
+    {
+      "key": "b239333094ec450ea4b1f06e6f6eaa89_d",
+      "path": "assets/drawable/b239333094ec450ea4b1f06e6f6eaa89_d.png"
+    },
+    {
+      "key": "ccedfcecc0e04ca4874c68da51cb22d5_d",
+      "path": "assets/drawable/ccedfcecc0e04ca4874c68da51cb22d5_d.png"
+    },
+    {
+      "key": "e053bd132f9443c28895a07de4117fcd_d",
+      "path": "assets/drawable/e053bd132f9443c28895a07de4117fcd_d.png"
+    },
+    {
+      "key": "e809da50470e4c1899438f737ba51bf2_d",
+      "path": "assets/drawable/e809da50470e4c1899438f737ba51bf2_d.png"
+    },
+    {
+      "key": "eb20afc003474524b8de595597d902f2_d",
+      "path": "assets/drawable/eb20afc003474524b8de595597d902f2_d.png"
+    },
+    {
+      "key": "eee172e9458c4168bfb7fc5a6de3097d_d",
+      "path": "assets/drawable/eee172e9458c4168bfb7fc5a6de3097d_d.png"
+    },
+    {
+      "key": "f3b1fc5e5ab444a08a6769a46eb7fdf6_d",
+      "path": "assets/drawable/f3b1fc5e5ab444a08a6769a46eb7fdf6_d.png"
+    },
+    {
+      "key": "f455df5c092b4bafbebad17d95f98c88_d",
+      "path": "assets/drawable/f455df5c092b4bafbebad17d95f98c88_d.png"
+    },
+    {
+      "key": "preview",
+      "path": "assets/drawable/preview.png"
+    }
+  ],
+  "strings": [
+    "res/values/strings.xml"
+  ],
+  "xml": "watchface.xml"
+}

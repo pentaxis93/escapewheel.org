@@ -1,0 +1,25 @@
+label = "Pantheon II"
+name = "Hermetic and archangelic currents"
+theme = "Architecture, boundary and precision"
+
+[[set]]
+
+[[set.working]]
+name = "Uriel"
+seq = 61
+line = "Earth: grounding."
+
+[[set.working]]
+name = "Raphael"
+seq = 62
+line = "Air: precision."
+
+[[set.working]]
+name = "Gabriel"
+seq = 63
+line = "Water: intuition and dream."
+
+[[set.working]]
+name = "Michael"
+seq = 64
+line = "Fire: sovereignty."

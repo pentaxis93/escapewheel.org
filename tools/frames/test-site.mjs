@@ -1,0 +1,318 @@
+// The site's face module, site/face.js, tested in the pinned Chromium on
+// three of wff_web's own fixtures (proof/test/): it draws; its canvas follows
+// the dial's size; a face scrolled off-screen stops drawing; under reduced
+// motion a face holds its instant; the control of a face's two forms names
+// Active and Ambient, shows which is chosen, changes the form and redraws at
+// once, under reduced motion too, answers the keyboard, and is hidden until
+// the face is drawn; and a face that cannot be drawn leaves its well empty,
+// with no caption. Then, in the site bin/check rendered to target/check-a,
+// the search page (site/search.js) finds pages by their words from the
+// site's own index, asking nothing of another host, without moving its
+// field; an entry's share action (site/share.js) opens the device's share
+// sheet where there is one and otherwise copies the page's address, and
+// says so; the frame holds its places (the name and what the site is at a
+// phone's width, the foot row's centre, the forms' keys under a finger, and
+// the focused link past the head clear of the mark); and no page scrolls
+// sideways at a phone's width.
+//
+// Usage: node tools/frames/test-site.mjs
+
+import { existsSync } from "node:fs";
+import { readdir } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { serve } from "./serve.mjs";
+
+const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
+const well = (id, face, sw) => `<div class="well" id="${id}"><div class="dial" style="width:300px;aspect-ratio:1">
+<canvas data-face="/faces/${face}/" data-width="450" data-height="450" data-sample="{}"></canvas></div>
+${sw ? '<div class="forms" role="group" aria-label="Form" hidden><button type="button" data-form="active" aria-pressed="true">Active</button><button type="button" data-form="ambient" aria-pressed="false">Ambient</button></div>' : ""}</div>`;
+const page = `<!doctype html><meta charset="utf-8"><body style="margin:0">
+${well("clock", "12-analog-clock", false)}${well("ambient", "15-ambient-mode", true)}${well("missing", "no-such-face", false)}
+<div style="height:3000px"></div><script type="module" src="/assets/face.js"></script>`;
+
+const server = await serve(root, {
+  mounts: {
+    "/faces/": join(root, "proof/test"),
+    "/assets/face.js": join(root, "site/face.js"),
+    "/assets/wff_web.js": join(root, "vendor/wff_web/dist/index.js"),
+  },
+  routes: { "/test.html": async () => ["text/html; charset=utf-8", page] },
+});
+
+const browser = await chromium.launch();
+// The rendered site is opened in Chromium's full build, as its cards are
+// drawn: on Babbie, which has no system fonts, the headless shell cannot
+// lay out a text field, and the search page has one.
+const full = await chromium.launch({ channel: "chromium" });
+let failed = 0;
+const check = (ok, what) => { console.log(`${ok ? "ok" : "FAIL"} ${what}`); if (!ok) failed++; };
+const pixels = (p, id) => p.evaluate(i => document.querySelector(`#${i} canvas`).toDataURL(), id);
+// Shown: present and not hidden. Babbie has no system fonts, so text with no
+// web font has no width, and Playwright's isVisible would read it as hidden.
+const shown = (p, sel) => p.evaluate(s => {
+  const el = document.querySelector(s);
+  return !!el && !el.hidden && getComputedStyle(el).display !== "none";
+}, sel);
+
+async function open(reducedMotion) {
+  const p = await browser.newPage({ viewport: { width: 800, height: 900 }, reducedMotion });
+  await p.goto(`${server.origin}/test.html`);
+  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: 30000 });
+  return p;
+}
+
+{
+  const p = await open("no-preference");
+  const state = id => p.evaluate(i => document.getElementById(i).dataset.state, id);
+  check(await state("clock") === "drawn" && await state("ambient") === "drawn", "faces draw");
+  check(await state("missing") === "failed", "a face that cannot be drawn is marked failed");
+  check(await p.evaluate(() => document.getElementById("missing").textContent.trim() === ""), "and its well stands empty, with no caption");
+  const a = await pixels(p, "clock");
+  await p.waitForTimeout(1500);
+  check(a !== await pixels(p, "clock"), "a visible face moves on the clock");
+  await p.evaluate(() => window.scrollTo(0, 2500));
+  await p.waitForFunction(() => document.getElementById("clock").dataset.visible === "false");
+  const b = await pixels(p, "clock");
+  await p.waitForTimeout(1500);
+  check(b === await pixels(p, "clock"), "a face off-screen stops drawing");
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.waitForFunction(() => document.getElementById("clock").dataset.visible === "true");
+  await p.evaluate(() => { document.querySelector("#clock .dial").style.width = "200px"; });
+  await p.waitForFunction(() => document.querySelector("#clock canvas").width === 200);
+  check(true, "the canvas follows the dial's size");
+  check(await shown(p, "#ambient .forms"), "the forms' control shows once the face is drawn");
+  const pressed = () => p.evaluate(() => [...document.querySelectorAll("#ambient .forms button")].map(b => `${b.textContent}:${b.getAttribute("aria-pressed")}`).join(" "));
+  check(await pressed() === "Active:true Ambient:false", "it names both forms, and a face starts active");
+  const before = await pixels(p, "ambient");
+  await p.click("#ambient .forms [data-form=ambient]");
+  await p.waitForFunction(() => document.getElementById("ambient").dataset.ambient === "true");
+  check(await pressed() === "Active:false Ambient:true", "choosing Ambient shows Ambient as chosen");
+  await p.waitForTimeout(1500); // the face's own transition into ambient, 1 s
+  const dimmed = await pixels(p, "ambient");
+  check(before !== dimmed, "and redraws the face in its ambient form");
+  // By the keyboard: the chosen form's neighbour takes the focus, and Enter chooses it.
+  await p.focus("#ambient .forms [data-form=active]");
+  await p.keyboard.press("Enter");
+  await p.waitForFunction(() => document.getElementById("ambient").dataset.ambient === "false");
+  check(await pressed() === "Active:true Ambient:false", "the keyboard chooses Active again");
+  await p.waitForTimeout(1500);
+  check(dimmed !== await pixels(p, "ambient"), "and the face returns to its active form");
+  await p.close();
+}
+{
+  const p = await open("reduce");
+  const a = await pixels(p, "clock");
+  await p.waitForTimeout(1500);
+  check(a === await pixels(p, "clock"), "under reduced motion a face holds its instant");
+  const before = await pixels(p, "ambient");
+  await p.click("#ambient .forms [data-form=ambient]");
+  await p.waitForFunction(() => document.getElementById("ambient").dataset.ambient === "true");
+  check(before !== await pixels(p, "ambient"), "under reduced motion choosing a form still redraws at once");
+  await p.close();
+}
+{
+  const p = await browser.newPage({ javaScriptEnabled: false });
+  await p.goto(`${server.origin}/test.html`);
+  check(!(await shown(p, "#ambient .forms")), "without script the forms' control is hidden");
+  check(await p.evaluate(() => document.getElementById("clock").textContent.trim() === ""), "without script the well stands empty, with no caption");
+  await p.close();
+}
+{
+  // The search page, in the rendered site.
+  const site = await serve(join(root, "target/check-a"));
+  const p = await full.newPage({ viewport: { width: 390, height: 844 } });
+  const asked = [];
+  p.on("request", r => asked.push(r.url()));
+  await p.goto(`${site.origin}/search/`);
+  await p.waitForFunction(() => document.documentElement.dataset.search === "ready", null, { timeout: 30000 });
+  const top = () => p.evaluate(() => document.getElementById("q").getBoundingClientRect().top);
+  const found = () => p.evaluate(() => [...document.querySelectorAll(".search-results li a")].map(a => a.getAttribute("href")));
+  const status = () => p.evaluate(() => document.querySelector(".search-status").textContent);
+  const settle = q => p.waitForFunction(v => document.documentElement.dataset.searched === v, q);
+  const before = await top();
+  check((await found()).length === 0 && await status() === "", "with nothing asked, nothing is listed");
+  await p.fill("#q", "Banishing");
+  await settle("Banishing");
+  check((await found()).includes("/entries/0-salt-and-void/"), "a word finds the entry that holds it, whatever its case");
+  check(await top() === before, "the field stays where it is when the results arrive");
+  check(/^\d+ found$/.test(await status()), `the status counts what was found (${await status()})`);
+  check(await p.evaluate(() => [...document.querySelectorAll(".search-results mark")].some(m => m.textContent.toLowerCase() === "banishing")), "the word is marked where it was found");
+  // An entry's tags: a search for a condition lands first on the face that
+  // meets it, and says which tag was found, under its facet's label.
+  await p.fill("#q", "rumination");
+  await settle("rumination");
+  check((await found())[0] === "/entries/0-salt-and-void/", `a search for a condition lists first the entry that meets it (${await found()})`);
+  check((await found()).every(href => !href.startsWith("/tags/")), "and no page of the tags, which the index leaves out");
+  check(await p.evaluate(() => document.querySelector(".search-results li .found-tags")?.textContent) === "Condition: rumination", "the result names the tag found, under its facet's label");
+  check(await p.evaluate(() => document.querySelector(".search-results li .found-tags mark")?.textContent) === "rumination", "and marks the word in it");
+  check(await top() === before, "the field stays where it is when a tag is found");
+  for (const asked of ["mental noise", "mental-noise", "Mental Noise"]) {
+    await p.fill("#q", asked);
+    await settle(asked);
+    check((await found())[0] === "/entries/0-salt-and-void/", `a tag of two words is found as "${asked}"`);
+    check(await p.evaluate(() => document.querySelector(".search-results li .found-tags")?.textContent) === "Condition: mental noise", `and "${asked}" names the tag as it is shown`);
+  }
+  await p.fill("#q", "sunnata");
+  await settle("sunnata");
+  check((await found()).includes("/wheel/hub/"), "a word typed plainly finds its transliteration");
+  await p.fill("#q", "banishing qqzzxx");
+  await settle("banishing qqzzxx");
+  check((await found()).length === 0 && (await status()) !== "", "every word asked must be there, and the status says when none is");
+  check(new URL(p.url()).searchParams.get("q") === "banishing qqzzxx", "the address carries what was asked");
+  await p.goto(`${site.origin}/search/?q=vessel`);
+  await settle("vessel");
+  check((await found()).length > 0 && await p.inputValue("#q") === "vessel", "an address that asks is answered");
+  await p.focus("#q");
+  await p.keyboard.press("Tab");
+  check(await p.evaluate(() => document.activeElement.closest(".search-results") !== null), "the keyboard goes from the field to the first result");
+  check(asked.length > 0 && asked.every(u => u.startsWith(site.origin)), "search asks nothing of another host");
+  await p.close();
+  site.close();
+}
+{
+  // An entry's share action, in the rendered site.
+  const site = await serve(join(root, "target/check-a"));
+  const entry = `/entries/${(await readdir(join(root, "target/check-a/entries")))[0]}/`;
+  const address = `https://escapewheel.org${entry}`;
+  const ready = p => p.waitForFunction(() => document.documentElement.dataset.share === "ready", null, { timeout: 30000 });
+  const height = p => p.evaluate(() => document.querySelector(".share").getBoundingClientRect().height);
+  {
+    // A device with no share sheet, which can copy.
+    const context = await full.newContext({ permissions: ["clipboard-read", "clipboard-write"] });
+    await context.addInitScript(() => Object.defineProperty(Navigator.prototype, "share", { value: undefined, configurable: true }));
+    const p = await context.newPage();
+    const asked = [];
+    p.on("request", r => asked.push(r.url()));
+    await p.goto(`${site.origin}${entry}`);
+    await ready(p);
+    check(await shown(p, ".share button") && await p.textContent(".share button") === "Copy link", "with no share sheet the action is named Copy link");
+    const tall = await height(p);
+    await p.evaluate(() => { document.querySelector(".share button").hidden = true; });
+    check(await height(p) === tall, "its line is as tall with the button hidden, so nothing moves when it shows");
+    await p.evaluate(() => { document.querySelector(".share button").hidden = false; });
+    await p.focus(".share button");
+    await p.keyboard.press("Enter");
+    await p.waitForFunction(() => document.querySelector(".share [role=status]").textContent !== "");
+    check(await p.textContent(".share [role=status]") === "Link copied", "it says the link was copied");
+    check(await p.evaluate(() => navigator.clipboard.readText()) === address, "and what was copied is the page's canonical address");
+    check(asked.every(u => u.startsWith(site.origin)), "sharing asks nothing of another host");
+    await context.close();
+  }
+  {
+    // A device with a share sheet.
+    const context = await full.newContext();
+    await context.addInitScript(() => Object.defineProperty(Navigator.prototype, "share", { value: async data => { window.shared = data; }, configurable: true }));
+    const p = await context.newPage();
+    await p.goto(`${site.origin}${entry}`);
+    await ready(p);
+    check(await p.textContent(".share button") === "Share", "with a share sheet the action is named Share");
+    await p.click(".share button");
+    await p.waitForFunction(() => window.shared);
+    const shared = await p.evaluate(() => window.shared);
+    check(shared.url === address && shared.title === await p.title(), "and it hands the sheet the page's address and title");
+    await context.close();
+  }
+  {
+    const p = await full.newPage({ javaScriptEnabled: false });
+    await p.goto(`${site.origin}${entry}`);
+    check(!(await shown(p, ".share button")), "without script the share action is hidden");
+    await p.close();
+  }
+  site.close();
+}
+{
+  // The frame, in the rendered site.
+  const site = await serve(join(root, "target/check-a"));
+  const entry = `/entries/${(await readdir(join(root, "target/check-a/entries")))[0]}/`;
+  const box = (p, sel) => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height }; }, sel);
+  const settled = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 30000 });
+  {
+    // A phone, under a finger.
+    const context = await full.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const p = await context.newPage();
+    await p.goto(`${site.origin}/`);
+    await p.evaluate(() => document.fonts.ready);
+    const [mark, name, what, nav] = [await box(p, ".frame-head svg"), await box(p, ".frame-head .site"), await box(p, ".frame-head .what"), await box(p, ".frame-head nav")];
+    check(name.left >= mark.right && name.top < mark.bottom && name.bottom > mark.top, "at a phone's width the site's name stands beside the mark");
+    const lines = await p.evaluate(() => { const what = document.querySelector(".frame-head .what"); const r = document.createRange(); r.selectNodeContents(what); return { rects: [...r.getClientRects()].filter(x => x.width > 0).length, leading: parseFloat(getComputedStyle(what).lineHeight) / parseFloat(getComputedStyle(what).fontSize), sep: getComputedStyle(document.querySelector(".frame-head .sep")).display }; });
+    check(what.left === name.left && what.bottom <= nav.top && lines.rects === 1 && lines.sep === "none", `what the site is stands whole on a line of its own under the name (${lines.rects} line)`);
+    check(lines.leading >= 1.4, `with its leading (${lines.leading})`);
+    await p.goto(`${site.origin}${entry}`);
+    await settled(p);
+    check(await p.evaluate(() => matchMedia("(pointer: coarse)").matches), "the phone's pointer is coarse");
+    const keys = await p.evaluate(() => [...document.querySelectorAll(".forms button")].map(b => b.getBoundingClientRect().height));
+    check(keys.length === 2 && keys.every(h => h >= 40), `under a finger the forms' keys are 40 px tall (${keys})`);
+    await context.close();
+  }
+  {
+    // A desk, by the keyboard.
+    const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
+    await p.goto(`${site.origin}${entry}`);
+    await settled(p);
+    await p.evaluate(() => document.fonts.ready);
+    const keys = await p.evaluate(() => [...document.querySelectorAll(".forms button")].map(b => b.getBoundingClientRect().height));
+    check(keys.every(h => h === 28), `under a fine pointer the forms' keys keep their height (${keys})`);
+    for (const path of ["/", entry]) {
+      await p.goto(`${site.origin}${path}`);
+      await settled(p);
+      await p.keyboard.press("Tab");
+      check(await p.evaluate(() => document.activeElement.classList.contains("skip")), `${path}: the keyboard's first stop is the link past the head`);
+      const [skip, mark] = [await box(p, ".skip"), await box(p, ".frame-head svg")];
+      check(skip.bottom <= mark.top || skip.right <= mark.left, `${path}: focused, it stands clear of the mark (${skip.bottom} above ${mark.top})`);
+    }
+    // The foot row: the place at the row's centre, whatever stands beside it.
+    const rows = [entry, "/method/"];
+    for (const name of await readdir(join(root, "target/check-a/wheel"))) rows.push(`/wheel/${name}/`);
+    for (const path of rows) {
+      await p.goto(`${site.origin}${path}`);
+      await settled(p);
+      await p.evaluate(() => document.fonts.ready);
+      const off = await p.evaluate(() => {
+        const row = document.querySelector(".path-nav").getBoundingClientRect();
+        const up = document.querySelector(".path-nav [rel=up]").getBoundingClientRect();
+        return Math.abs((up.left + up.right) / 2 - (row.left + row.right) / 2);
+      });
+      check(off <= 1, `${path}: the foot row's place stands at its centre (${off} px off)`);
+    }
+    await p.close();
+  }
+  site.close();
+}
+{
+  // Every page of the rendered site, at a phone's width: none is wider than
+  // the screen, the face on an entry included.
+  const site = await serve(join(root, "target/check-a"));
+  const p = await full.newPage({ viewport: { width: 390, height: 844 } });
+  const pages = ["/", "/glossary/", "/method/", "/colophon/", "/search/", "/search/?q=the", "/404.html"];
+  for (const dir of ["wheel", "entries"]) {
+    if (!existsSync(join(root, "target/check-a", dir))) continue;
+    for (const name of await readdir(join(root, "target/check-a", dir))) pages.push(`/${dir}/${name}/`);
+  }
+  // The tags' index, each facet's page and each tag's.
+  if (existsSync(join(root, "target/check-a/tags"))) {
+    pages.push("/tags/", "/search/?q=rumination");
+    for (const facet of await readdir(join(root, "target/check-a/tags"), { withFileTypes: true })) {
+      if (!facet.isDirectory()) continue;
+      pages.push(`/tags/${facet.name}/`);
+      for (const value of await readdir(join(root, "target/check-a/tags", facet.name), { withFileTypes: true })) {
+        if (value.isDirectory()) pages.push(`/tags/${facet.name}/${value.name}/`);
+      }
+    }
+  }
+  for (const path of pages) {
+    await p.goto(`${site.origin}${path}`);
+    await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 30000 });
+    if (path.startsWith("/search/")) await p.waitForFunction(() => document.documentElement.dataset.search === "ready");
+    const [wide, screen] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    check(wide <= screen, `${path} fits a phone's width (${wide} of ${screen} px)`);
+  }
+  await p.close();
+  site.close();
+}
+await browser.close();
+await full.close();
+server.close();
+if (failed) process.exit(1);
+console.log("The face module's test passes.");

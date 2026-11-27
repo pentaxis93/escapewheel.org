@@ -1,0 +1,2372 @@
+//! `site render`: the site, from the checked sources, into a directory.
+
+use std::cell::RefCell;
+use std::collections::BTreeSet;
+use std::fmt::Write as _;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::Command;
+
+use crate::check::{self, date};
+use crate::html::{escape, fill};
+use crate::markdown::{self, Links};
+use crate::output;
+use crate::source::{
+    self, Entry, Face, Facet, Part, Set, Settings, Term, Words, Working, json_escape,
+};
+
+/// The file that marks a directory as one `site render` made.
+pub const MARK: &str = ".site-render";
+
+/// One social preview card to draw.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Card {
+    /// The mark's card, at `/card.png`.
+    Mark,
+    /// An entry's card: its face drawn at 10:09:15 UTC on the day its entry
+    /// was published.
+    Entry {
+        /// The card's path in the output, as `entries/0-salt-and-void/card.png`.
+        path: String,
+        /// The face's tree in the output, as `faces/salt-and-void`.
+        tree: String,
+        width: u32,
+        height: u32,
+        /// `№ 0`.
+        number: String,
+        name: String,
+        /// `2026-11-26T10:09:15Z`.
+        instant: String,
+        /// The sample data, as JSON.
+        sample: String,
+    },
+}
+
+/// What draws the cards into the output.
+pub trait Cards {
+    /// Draws every card into `out`.
+    ///
+    /// # Errors
+    ///
+    /// Why the cards could not be drawn.
+    fn draw(&self, out: &Path, cards: &[Card]) -> Result<(), String>;
+}
+
+/// The cards drawn by `node tools/frames/cards.mjs` in the pinned Chromium.
+pub struct Chromium {
+    /// The repository's root, where `tools/frames/` is.
+    pub root: PathBuf,
+}
+
+impl Cards for Chromium {
+    fn draw(&self, out: &Path, cards: &[Card]) -> Result<(), String> {
+        let mut jobs = String::from("[");
+        for (i, card) in cards.iter().enumerate() {
+            if i > 0 {
+                jobs.push(',');
+            }
+            match card {
+                Card::Mark => jobs.push_str(r#"{"kind":"mark","path":"card.png"}"#),
+                Card::Entry {
+                    path,
+                    tree,
+                    width,
+                    height,
+                    number,
+                    name,
+                    instant,
+                    sample,
+                } => {
+                    let _ = write!(
+                        jobs,
+                        r#"{{"kind":"entry","path":"{}","tree":"{}","width":{width},"height":{height},"number":"{}","name":"{}","instant":"{}","sample":{sample}}}"#,
+                        json_escape(path),
+                        json_escape(tree),
+                        json_escape(number),
+                        json_escape(name),
+                        json_escape(instant)
+                    );
+                }
+            }
+        }
+        jobs.push(']');
+        let file = out.join(".cards.json");
+        fs::write(&file, jobs).map_err(|e| format!("{}: {e}", file.display()))?;
+        let status = Command::new("node")
+            .arg(self.root.join("tools/frames/cards.mjs"))
+            .arg(out)
+            .arg(&file)
+            .status();
+        let _ = fs::remove_file(&file);
+        let status = status.map_err(|e| format!("cannot run node: {e}"))?;
+        if status.success() {
+            Ok(())
+        } else {
+            Err(format!("tools/frames/cards.mjs failed: {status}"))
+        }
+    }
+}
+
+/// What to render.
+pub struct Mode<'a> {
+    /// The preview: with the specimen, and with no cards.
+    pub preview: bool,
+    /// What draws the cards, when not a preview.
+    pub cards: &'a dyn Cards,
+}
+
+fn read(root: &Path, rel: &str) -> Result<String, String> {
+    fs::read_to_string(root.join(rel)).map_err(|e| format!("{rel}: {e}"))
+}
+
+fn write(out: &Path, rel: &str, bytes: &[u8]) -> Result<(), String> {
+    let path = out.join(rel);
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent).map_err(|e| format!("{}: {e}", parent.display()))?;
+    }
+    fs::write(&path, bytes).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// Copies of a kept face what drawing it needs: its XML, its images and
+/// fonts, and its strings, with a `resources.json` that lists just those. The
+/// preview still bundled in every package, the resource `preview`, is
+/// left out unless the XML itself names it. Every other resource is kept,
+/// since the XML may name one by an expression.
+fn copy_face(root: &Path, name: &str, out: &Path) -> Result<(), String> {
+    let tree = root.join("faces").join(name).join("face");
+    let target = out.join("faces").join(name);
+    let map_text = read(root, &format!("faces/{name}/face/resources.json"))?;
+    let map: serde_json::Value = serde_json::from_str(&map_text)
+        .map_err(|e| format!("faces/{name}/face/resources.json: {e}"))?;
+    let xml_rel = map["xml"]
+        .as_str()
+        .ok_or_else(|| format!("faces/{name}/face/resources.json names no xml"))?;
+    let xml = read(root, &format!("faces/{name}/face/{xml_rel}"))?;
+    let named = |key: &str| {
+        key != "preview"
+            || xml.contains(&format!("\"{key}\""))
+            || xml.contains(&format!("/{key}\""))
+    };
+    let assets: Vec<&serde_json::Value> = map["assets"]
+        .as_array()
+        .map(|a| {
+            a.iter()
+                .filter(|x| x["key"].as_str().is_some_and(named))
+                .collect()
+        })
+        .unwrap_or_default();
+    let strings: Vec<&serde_json::Value> = map["strings"]
+        .as_array()
+        .map(|a| a.iter().collect())
+        .unwrap_or_default();
+    let mut files: Vec<&str> = vec![xml_rel];
+    files.extend(assets.iter().filter_map(|a| a["path"].as_str()));
+    files.extend(strings.iter().filter_map(|s| s.as_str()));
+    for rel in files {
+        if rel.contains("..") || Path::new(rel).has_root() {
+            return Err(format!("faces/{name}: {rel} leaves the tree"));
+        }
+        let bytes =
+            fs::read(tree.join(rel)).map_err(|e| format!("faces/{name}/face/{rel}: {e}"))?;
+        write(&target, rel, &bytes)?;
+    }
+    let kept = serde_json::json!({ "xml": xml_rel, "assets": assets, "strings": strings });
+    let text = serde_json::to_string_pretty(&kept).map_err(|e| e.to_string())?;
+    write(&target, "resources.json", format!("{text}\n").as_bytes())
+}
+
+/// Makes `out` ready: refuses one holding files `site render` did not make.
+fn prepare(out: &Path) -> Result<(), String> {
+    if out.exists() {
+        let holds = fs::read_dir(out)
+            .map_err(|e| format!("{}: {e}", out.display()))?
+            .next()
+            .is_some();
+        if holds && !out.join(MARK).exists() {
+            return Err(format!(
+                "{} holds files site render did not make; render into an empty or new directory",
+                out.display()
+            ));
+        }
+        fs::remove_dir_all(out).map_err(|e| format!("{}: {e}", out.display()))?;
+    }
+    fs::create_dir_all(out).map_err(|e| format!("{}: {e}", out.display()))?;
+    fs::write(out.join(MARK), "").map_err(|e| format!("{}: {e}", out.display()))
+}
+
+/// The site's stylesheet: the tokens, then every component in name order.
+fn stylesheet(root: &Path) -> Result<String, String> {
+    let load = |rel: &str| -> Result<tokens::Tokens, String> {
+        tokens::parse(&read(root, rel)?).map_err(|p| format!("{rel}: {}", p.join("; ")))
+    };
+    let base = load("design/tokens.json")?;
+    let dark = load("design/tokens.dark.json")?;
+    let mut css = tokens::css(
+        &base,
+        &[tokens::Theme {
+            name: "dark",
+            media: "(prefers-color-scheme: dark)",
+            tokens: &dark,
+        }],
+    )
+    .map_err(|p| p.join("; "))?;
+    for (name, path) in source::listing(&root.join("design/components"))? {
+        if name.ends_with(".css") {
+            css.push_str(&fs::read_to_string(&path).map_err(|e| format!("{name}: {e}"))?);
+        }
+    }
+    Ok(css)
+}
+
+/// A page's metadata.
+#[derive(Default)]
+struct Page<'a> {
+    /// Its path, as `/` or `/entries/0-salt-and-void/`.
+    path: &'a str,
+    title: &'a str,
+    description: &'a str,
+    /// Its card's path, as `/card.png`.
+    card: &'a str,
+    /// Whether it has a Markdown twin, `index.md`, beside it.
+    twin: bool,
+    /// The path of the part it is, or is in: a part's page, or an entry's.
+    part: Option<&'a str>,
+    /// The day it was published, when it is an entry.
+    published: Option<&'a str>,
+    /// Whether it is kept out of search results, as the page for a missing
+    /// address is.
+    hidden: bool,
+}
+
+/// What every page is set in: the template, the settings, the mark, the
+/// Wheel's parts, each by its path and label, and the paths of the pages
+/// that have a Markdown twin.
+struct Frame {
+    template: String,
+    settings: Settings,
+    mark: String,
+    parts: Vec<(String, String)>,
+    twins: BTreeSet<String>,
+}
+
+/// The small mark's images, kept in `design/` and served at the site's root.
+const ICONS: [&str; 2] = ["favicon.ico", "apple-touch-icon.png"];
+
+/// The method's page.
+const METHOD: (&str, &str) = ("/method/", "The method");
+
+/// The main navigation's pages.
+const NAV: [(&str, &str); 4] = [
+    ("/", "The Wheel"),
+    ("/glossary/", "Glossary"),
+    ("/colophon/", "Colophon"),
+    (SEARCH, "Search"),
+];
+
+/// The search page.
+const SEARCH: &str = "/search/";
+
+/// One record of the search index: a page, or a place on one, with its
+/// title and its text, and an entry's tags, each as its facet's label, its
+/// value as shown and its value as written.
+struct Record {
+    path: String,
+    title: String,
+    text: String,
+    tags: Vec<(&'static str, String, String)>,
+}
+
+/// `html` without each span that opens with `open` and ends at the next
+/// `close`.
+fn without(html: &str, open: &str, close: &str) -> String {
+    let mut out = String::with_capacity(html.len());
+    let mut rest = html;
+    while let Some(at) = rest.find(open) {
+        out.push_str(&rest[..at]);
+        out.push(' ');
+        let tail = &rest[at..];
+        rest = tail
+            .find(close)
+            .map_or("", |end| &tail[end + close.len()..]);
+    }
+    out.push_str(rest);
+    out
+}
+
+/// The text of a page's HTML, for the search index: the words of its body
+/// alone, with one space between them. The page's title is left out, since
+/// its record carries it apart, as it carries an entry's tags; so are an
+/// entry's number and the day it was published, and the labels over a
+/// page's sections, which every entry shares. The page's navigation, the
+/// control of a face's forms, the data list and each heading's link to
+/// itself are left out too, since none is what a reader searches for.
+fn text_of(html: &str) -> String {
+    let mut html = html.to_owned();
+    for (open, close) in [
+        ("<h1", "</h1>"),
+        ("<h2 class=\"label\"", "</h2>"),
+        ("<div class=\"number\"", "</div>"),
+        ("<div class=\"published\"", "</div>"),
+        ("<div class=\"part-label\"", "</div>"),
+        ("<nav", "</nav>"),
+        ("<script", "</script>"),
+        ("<noscript", "</noscript>"),
+        ("<div class=\"forms\"", "</div>"),
+        ("<dl class=\"data\"", "</dl>"),
+        ("<dl class=\"tags\"", "</dl>"),
+        ("<p class=\"share\"", "</p>"),
+        ("<a class=\"anchor\"", "</a>"),
+        ("<a class=\"up\"", "</a>"),
+        ("<span class=\"strand-of\"", "</span>"),
+    ] {
+        html = without(&html, open, close);
+    }
+    // A tag within a line of text leaves its words joined; any other parts
+    // them.
+    let mut bare = String::with_capacity(html.len());
+    let mut rest = html.as_str();
+    while let Some(at) = rest.find('<') {
+        bare.push_str(&rest[..at]);
+        let tail = &rest[at + 1..];
+        let name: String = tail
+            .trim_start_matches('/')
+            .chars()
+            .take_while(char::is_ascii_alphanumeric)
+            .collect();
+        if !matches!(name.as_str(), "a" | "em" | "strong" | "code" | "time") {
+            bare.push(' ');
+        }
+        rest = tail.find('>').map_or("", |end| &tail[end + 1..]);
+    }
+    bare.push_str(rest);
+    let text = bare
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&amp;", "&");
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// `/assets/search.json`: the records, one to a line, in the order the pages
+/// are written, so that the same sources give the same bytes. A record with
+/// tags lists them last, each as its facet's label, its value as shown and
+/// its value as written: `["Lineage","five vāyus","five-vayus"]`.
+fn search_index(records: &[Record]) -> String {
+    let lines: Vec<String> = records
+        .iter()
+        .map(|r| {
+            let tags = if r.tags.is_empty() {
+                String::new()
+            } else {
+                let pairs: Vec<String> = r
+                    .tags
+                    .iter()
+                    .map(|(label, shown, written)| {
+                        format!(
+                            "[\"{}\",\"{}\",\"{}\"]",
+                            json_escape(label),
+                            json_escape(shown),
+                            json_escape(written)
+                        )
+                    })
+                    .collect();
+                format!(",\"tags\":[{}]", pairs.join(","))
+            };
+            format!(
+                "{{\"path\":\"{}\",\"title\":\"{}\",\"text\":\"{}\"{tags}}}",
+                json_escape(&r.path),
+                json_escape(&r.title),
+                json_escape(&r.text)
+            )
+        })
+        .collect();
+    format!("[\n{}\n]\n", lines.join(",\n"))
+}
+
+/// The search page: a field its title labels, a line that says what was
+/// found, and the results' place. The script searches the site's own index
+/// in the reader's browser. Where the entries carry tags, the page names
+/// their index.
+fn search_page(tags: bool) -> String {
+    let tags = if tags {
+        format!("<p class=\"search-tags\"><a href=\"{TAGS}\">Tags</a></p>\n")
+    } else {
+        String::new()
+    };
+    format!(
+        "<article class=\"search\">\n<form class=\"search-form\" role=\"search\" action=\"{SEARCH}\" method=\"get\">\n<h1><label for=\"q\">Search</label></h1>\n<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"search\">\n</form>\n<p class=\"search-status\" role=\"status\"></p>\n<ol class=\"search-results\"></ol>\n<noscript><p class=\"search-note\">Search runs by script. Without it, <a href=\"/\">the Wheel</a> and <a href=\"/glossary/\">the glossary</a> lead to every page.</p></noscript>\n{tags}</article>\n<script type=\"module\" src=\"/assets/search.js\"></script>\n"
+    )
+}
+
+fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
+    let settings = &frame.settings;
+    let canonical = format!("{}{}", settings.origin, meta.path);
+    let card = format!("{}{}", settings.origin, meta.card);
+    let twin = if meta.twin {
+        format!(
+            "<link rel=\"alternate\" type=\"text/markdown\" href=\"{}index.md\">\n",
+            escape(meta.path)
+        )
+    } else {
+        String::new()
+    };
+    let og = match meta.published {
+        Some(day) => format!(
+            "<meta property=\"og:type\" content=\"article\">\n<meta property=\"article:published_time\" content=\"{day}\">\n"
+        ),
+        None => "<meta property=\"og:type\" content=\"website\">\n".to_owned(),
+    };
+    let og = if meta.hidden {
+        format!("<meta name=\"robots\" content=\"noindex\">\n{og}")
+    } else {
+        og
+    };
+    // The navigation marks the page one is on; a part's page and an entry
+    // are within the Wheel.
+    let mut nav = String::from("<nav aria-label=\"Site\">");
+    for (href, name) in NAV {
+        let current = if meta.path == href {
+            " aria-current=\"page\""
+        } else if href == "/" && meta.part.is_some() {
+            " aria-current=\"true\""
+        } else {
+            ""
+        };
+        let _ = write!(nav, "<a href=\"{href}\"{current}>{name}</a>");
+    }
+    nav.push_str("</nav>");
+    // The footer carries the Wheel's parts and, beside them, the method, so
+    // that any page leads to each. The method is not in the navigation above,
+    // and neither is the feed: the template's head names it for a feed
+    // reader, and its footer links it under the feed's sign.
+    let mut foot = String::from("<nav class=\"foot-path\" aria-label=\"The Wheel\">");
+    for (path, label) in &frame.parts {
+        let current = match meta.part {
+            Some(p) if p == path && meta.path == path => " aria-current=\"page\"",
+            Some(p) if p == path => " aria-current=\"true\"",
+            _ => "",
+        };
+        let _ = write!(foot, "<a href=\"{path}\"{current}>{}</a>", escape(label));
+    }
+    let current = if meta.path == METHOD.0 {
+        " aria-current=\"page\""
+    } else {
+        ""
+    };
+    let _ = writeln!(
+        foot,
+        "<a href=\"{}\"{current}>{}</a></nav>",
+        METHOD.0, METHOD.1
+    );
+    fill(
+        &frame.template,
+        &[
+            ("title", &escape(meta.title)),
+            ("description", &escape(meta.description)),
+            ("canonical", &escape(&canonical)),
+            ("card", &escape(&card)),
+            ("twin", &twin),
+            ("og", &og),
+            ("mark", &frame.mark),
+            ("nav", &nav),
+            ("content", content),
+            ("foot", &foot),
+        ],
+    )
+}
+
+/// A face's well: its dial, with the canvas the face is drawn on. A large
+/// well also holds the control of the face's two forms, the active and the
+/// ambient, which names both and shows which is chosen; it is hidden until
+/// the face is drawn. The well holds no caption: a face that is not drawn
+/// leaves it an empty instrument.
+fn dial(face: &Face, large: bool) -> String {
+    let (w, h) = face.size;
+    let mut out = format!(
+        "<div class=\"well{}\">\n<div class=\"dial\"><canvas data-face=\"/faces/{}/\" data-width=\"{w}\" data-height=\"{h}\" data-sample=\"{}\"></canvas></div>\n",
+        if large { " well-large" } else { "" },
+        escape(&face.name),
+        escape(&face.sample),
+    );
+    if large {
+        out.push_str(FORMS);
+    }
+    out.push_str("</div>\n");
+    out
+}
+
+/// The control of a face's two forms. A face starts in its active form.
+const FORMS: &str = "<div class=\"forms\" role=\"group\" aria-label=\"Form\" hidden><button type=\"button\" data-form=\"active\" aria-pressed=\"true\">Active</button><button type=\"button\" data-form=\"ambient\" aria-pressed=\"false\">Ambient</button></div>\n";
+
+fn day(value: &toml::value::Datetime) -> String {
+    date(value).unwrap_or_default()
+}
+
+fn number(entry: &Entry) -> String {
+    format!("№ {}", entry.facts.number)
+}
+
+/// The published entry, if any, of the face a working names.
+fn entry_of<'a>(
+    working: &Working,
+    entries: &'a [(Entry, Option<Face>)],
+) -> Option<&'a (Entry, Option<Face>)> {
+    let face = working.face.as_deref()?;
+    entries.iter().find(|(e, _)| e.facts.face == face)
+}
+
+/// Where a working stands in the Wheel.
+struct Place<'a> {
+    part: &'a Part,
+    /// Its group in the part, if the part has groups.
+    group: Option<&'a str>,
+    working: &'a Working,
+}
+
+impl Place<'_> {
+    /// The place by name, as a page's foot gives it: the part and, in a part
+    /// of groups, the group by its own short name, as `The Hub · Pass 1` for
+    /// a working of the group `Pass 1 · The body`.
+    fn name(&self) -> String {
+        let label = &self.part.facts.label;
+        match self.group.and_then(|g| g.split(" · ").next()) {
+            Some(group) => format!("{label} · {group}"),
+            None => label.clone(),
+        }
+    }
+
+    /// The working's own place on its part's page.
+    fn href(&self) -> String {
+        format!("{}#{}", part_path(self.part), self.working.anchor())
+    }
+}
+
+/// The place of the working whose face is `face`.
+fn place<'a>(parts: &'a [Part], face: &str) -> Option<Place<'a>> {
+    parts.iter().find_map(|part| {
+        part.groups().into_iter().find_map(|(group, sets)| {
+            sets.into_iter()
+                .flat_map(|s| &s.workings)
+                .find(|w| w.face.as_deref() == Some(face))
+                .map(|working| Place {
+                    part,
+                    group,
+                    working,
+                })
+        })
+    })
+}
+
+/// One step along the path: where it leads, and its name, as HTML.
+struct Step {
+    href: String,
+    name: String,
+}
+
+/// The path's navigation at a page's foot: its neighbours by name, each
+/// with an arrow, and between them the page's place. A side with no
+/// neighbour keeps its place, empty, so the middle stays centred.
+fn path_nav(before: Option<Step>, place: Option<Step>, after: Option<Step>) -> String {
+    let mut out = String::from("<nav class=\"path-nav\" aria-label=\"The path\">");
+    for (rel, step) in [("prev", before), ("up", place), ("next", after)] {
+        match (rel, step) {
+            ("prev", Some(s)) => {
+                let _ = write!(
+                    out,
+                    "<a rel=\"prev\" href=\"{}\"><span class=\"dir\">←</span> {}</a>",
+                    s.href, s.name
+                );
+            }
+            ("next", Some(s)) => {
+                let _ = write!(
+                    out,
+                    "<a rel=\"next\" href=\"{}\">{} <span class=\"dir\">→</span></a>",
+                    s.href, s.name
+                );
+            }
+            (_, Some(s)) => {
+                let _ = write!(out, "<a rel=\"up\" href=\"{}\">{}</a>", s.href, s.name);
+            }
+            ("up", None) => {}
+            (_, None) => out.push_str("<span></span>"),
+        }
+    }
+    out.push_str("</nav>\n");
+    out
+}
+
+/// The method as a step on the path.
+fn method_step() -> Step {
+    Step {
+        href: METHOD.0.to_owned(),
+        name: METHOD.1.to_owned(),
+    }
+}
+
+/// A part as a step on the path, by its label, as `Pantheon II`.
+fn part_step(part: &Part) -> Step {
+    Step {
+        href: part_path(part),
+        name: escape(&part.facts.label),
+    }
+}
+
+/// The home page as a step on the path.
+fn home_step() -> Step {
+    Step {
+        href: "/".to_owned(),
+        name: "The Wheel".to_owned(),
+    }
+}
+
+fn part_path(part: &Part) -> String {
+    format!("/wheel/{}/", part.slug)
+}
+
+fn entry_path(entry: &Entry) -> String {
+    format!("/entries/{}/", entry.slug)
+}
+
+/// The tags' index.
+const TAGS: &str = "/tags/";
+
+/// A facet's page, as `/tags/condition/`.
+fn facet_path(facet: &Facet) -> String {
+    format!("{TAGS}{}/", facet.key)
+}
+
+/// A tag's page, under its facet's, as `/tags/condition/rumination/`.
+fn tag_path(facet: &Facet, value: &str) -> String {
+    format!("{TAGS}{}/{}/", facet.key, source::anchor(value))
+}
+
+/// Whether `path` is a page of the tags: their index, a facet's page or a
+/// tag's own. The search index leaves them out, since each entry's record
+/// carries its tags.
+fn of_tags(path: &str) -> bool {
+    path.starts_with(TAGS)
+}
+
+/// An entry with its face, once the face's code is kept.
+type Kept = (Entry, Option<Face>);
+
+/// A tag's value with its entries, in the Wheel's order.
+type Tagged<'a> = (&'a str, Vec<&'a Kept>);
+
+/// A facet in use, with its values.
+type Faceted<'a> = (&'static Facet, Vec<Tagged<'a>>);
+
+/// The tags in use, by facet in the facets' order. A closed facet's values
+/// stand in the facet's own order and any other's in alphabetical order,
+/// each with its entries in the Wheel's order.
+fn tags(entries: &[Kept]) -> Vec<Faceted<'_>> {
+    let mut found: Vec<Faceted> = Vec::new();
+    for facet in &source::FACETS {
+        let mut values: Vec<Tagged> = Vec::new();
+        for pair in entries {
+            for (f, of) in pair.0.facts.facets() {
+                if f != facet {
+                    continue;
+                }
+                for value in of {
+                    match values.iter_mut().find(|(v, _)| *v == value) {
+                        Some((_, of)) => of.push(pair),
+                        None => values.push((value, vec![pair])),
+                    }
+                }
+            }
+        }
+        values.sort_by_key(|(v, _)| {
+            let place = facet.closed.and_then(|set| set.iter().position(|c| c == v));
+            (place, alphabetical(v), (*v).to_owned())
+        });
+        if !values.is_empty() {
+            found.push((facet, values));
+        }
+    }
+    found
+}
+
+/// An entry's tags, set apart by facet in the facets' order: each facet's
+/// label, then its values, each a link to the tag's page.
+fn tag_list(entry: &Entry, words: &Words) -> String {
+    let facets = entry.facts.facets();
+    if facets.is_empty() {
+        return String::new();
+    }
+    let mut out = String::from("<dl class=\"tags\" aria-label=\"Tags\">\n");
+    for (facet, values) in facets {
+        let links: Vec<String> = values
+            .iter()
+            .map(|v| {
+                format!(
+                    "<a rel=\"tag\" href=\"{}\">{}</a>",
+                    tag_path(facet, v),
+                    escape(&words.shown(v))
+                )
+            })
+            .collect();
+        let _ = writeln!(
+            out,
+            "<div><dt>{}</dt><dd>{}</dd></div>",
+            facet.label,
+            links.join(", ")
+        );
+    }
+    out.push_str("</dl>\n");
+    out
+}
+
+/// A tag's page: its facet over its value, and its entries, each as a
+/// working stands on its arc's page, with its face, its working's name and
+/// line, and its own name.
+fn tag_page(facet: &Facet, value: &str, of: &[&Kept], parts: &[Part], words: &Words) -> String {
+    let mut out = format!(
+        "<article class=\"tag-page\">\n<header class=\"part-head\"><a class=\"up\" href=\"{}\">{}</a><h1>{}</h1></header>\n<ol class=\"workings\">\n",
+        facet_path(facet),
+        facet.label,
+        escape(&words.shown(value))
+    );
+    for (entry, face) in of {
+        let place = place(parts, &entry.facts.face);
+        let name = place
+            .as_ref()
+            .map_or(entry.facts.name.as_str(), |p| p.working.name.as_str());
+        let line = place
+            .as_ref()
+            .and_then(|p| p.working.line.as_deref())
+            .map(|l| format!("<span class=\"line\">{}</span>", escape(l)))
+            .unwrap_or_default();
+        let _ = writeln!(
+            out,
+            "<li class=\"working made\">\n{}<div class=\"what\"><span class=\"name\">{}</span>{line}<a class=\"entry-link\" href=\"{}\">{}</a></div>\n</li>",
+            small_linked(face.as_ref(), entry),
+            escape(name),
+            entry_path(entry),
+            numbered(entry),
+        );
+    }
+    out.push_str("</ol>\n</article>\n");
+    out
+}
+
+/// What a facet is, and its values in use, as one flowing list.
+fn facet_values(facet: &Facet, values: &[Tagged], words: &Words) -> String {
+    let mut out = format!(
+        "<p class=\"facet-note\">{}</p>\n<ul class=\"tag-index\">",
+        escape(facet.note)
+    );
+    for (value, _) in values {
+        let _ = write!(
+            out,
+            "<li><a href=\"{}\">{}</a></li>",
+            tag_path(facet, value),
+            escape(&words.shown(value)),
+        );
+    }
+    out.push_str("</ul>\n");
+    out
+}
+
+/// A facet's page: what it is, and its values.
+fn facet_page(facet: &Facet, values: &[Tagged], words: &Words) -> String {
+    format!(
+        "<article class=\"tag-page\">\n<header class=\"part-head\"><a class=\"up\" href=\"{TAGS}\">Tags</a><h1>{}</h1></header>\n{}</article>\n",
+        facet.heading,
+        facet_values(facet, values, words)
+    )
+}
+
+/// The tags' index: each facet in use under its name, which leads to its
+/// page, with what it is and its values.
+fn tags_page(tags: &[Faceted], words: &Words) -> String {
+    let mut out = String::from("<article class=\"tag-page\">\n<h1>Tags</h1>\n");
+    for (facet, values) in tags {
+        let _ = writeln!(
+            out,
+            "<section class=\"facet\" aria-labelledby=\"{key}\"><h2 class=\"label\" id=\"{key}\"><a href=\"{}\">{}</a></h2>\n{}</section>",
+            facet_path(facet),
+            facet.heading,
+            facet_values(facet, values, words),
+            key = facet.key,
+        );
+    }
+    out.push_str("</article>\n");
+    out
+}
+
+/// A face's package in the repository, which a watch can be given.
+fn package(settings: &Settings, face: &Face) -> String {
+    format!(
+        "{}/tree/faces/{}/package.apk",
+        settings.repository, face.name
+    )
+}
+
+/// The share action, under an entry's data: one button, which
+/// `site/share.js` shows where the device can share or copy a link, and a
+/// place for its quiet word that the link was copied. The paragraph keeps
+/// its height while the button is hidden, so nothing moves when it shows.
+const SHARE: &str = "<p class=\"share\"><button type=\"button\" hidden>Share</button><span role=\"status\"></span></p>\n<script type=\"module\" src=\"/assets/share.js\"></script>\n";
+
+/// The face's code, as served beside the pages.
+fn code(face: &Face) -> String {
+    format!("/faces/{}/{}", face.name, face.watchface)
+}
+
+/// An entry's number and name, as a link's text.
+fn numbered(entry: &Entry) -> String {
+    format!(
+        "<span class=\"number\">{}</span> {}",
+        escape(&number(entry)),
+        escape(&entry.facts.name)
+    )
+}
+
+/// The home page's map: each part, with what it holds named and the faces
+/// of its published entries, in the entries' order.
+fn map(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
+    let mut out = String::from("<ol class=\"map\">\n");
+    for part in parts {
+        let f = &part.facts;
+        let path = part_path(part);
+        let _ = write!(
+            out,
+            "<li>\n<a class=\"part\" href=\"{path}\"><span class=\"part-label\">{}</span><span class=\"part-name\">{}</span></a>\n<p class=\"theme\">{}</p>\n",
+            escape(&f.label),
+            escape(&f.name),
+            escape(&f.theme),
+        );
+        // A part in groups names its groups; a part in one list names its
+        // workings, but for those whose faces stand below.
+        let groups = part.groups();
+        let names: Vec<&str> = if groups.len() > 1 {
+            groups.iter().filter_map(|(g, _)| *g).collect()
+        } else {
+            f.sets
+                .iter()
+                .flat_map(|s| &s.workings)
+                .filter(|w| entry_of(w, entries).is_none())
+                .map(|w| w.name.as_str())
+                .collect()
+        };
+        if !names.is_empty() {
+            out.push_str("<ul class=\"names\">");
+            for name in names {
+                let _ = write!(
+                    out,
+                    "<li><a href=\"{path}#{}\">{}</a></li>",
+                    source::anchor(name),
+                    escape(name)
+                );
+            }
+            out.push_str("</ul>\n");
+        }
+        let published = published(part, entries);
+        if !published.is_empty() {
+            out.push_str("<div class=\"map-faces\">\n");
+            for (entry, face) in published {
+                let _ = writeln!(
+                    out,
+                    "<figure class=\"map-face\">\n{}<figcaption><a href=\"{}\">{}</a></figcaption>\n</figure>",
+                    small_linked(face.as_ref(), entry),
+                    entry_path(entry),
+                    numbered(entry),
+                );
+            }
+            out.push_str("</div>\n");
+        }
+        out.push_str("</li>\n");
+    }
+    out.push_str("</ol>\n");
+    out
+}
+
+/// A part's published entries, in the entries' order.
+fn published<'a>(
+    part: &Part,
+    entries: &'a [(Entry, Option<Face>)],
+) -> Vec<&'a (Entry, Option<Face>)> {
+    let mut found: Vec<&(Entry, Option<Face>)> = part
+        .facts
+        .sets
+        .iter()
+        .flat_map(|s| &s.workings)
+        .filter_map(|w| entry_of(w, entries))
+        .collect();
+    found.sort_by_key(|(e, _)| e.facts.number);
+    found
+}
+
+/// One working of a list, under its anchor. In a braid it carries its
+/// strand: its side, `a` or `b`, and its strand's heading, which only a
+/// reader who cannot see the side is told.
+fn working_item(
+    working: &Working,
+    strand: Option<(&str, &str)>,
+    entries: &[(Entry, Option<Face>)],
+    links: &Links,
+) -> String {
+    let line = working
+        .line
+        .as_deref()
+        .map(|l| {
+            format!(
+                "<span class=\"line\">{}</span>",
+                markdown::link_plain(l, links)
+            )
+        })
+        .unwrap_or_default();
+    let anchor = working.anchor();
+    let name = escape(&working.name);
+    let (side, of) = strand.map_or_else(Default::default, |(side, heading)| {
+        (
+            format!(" {side}"),
+            format!("<span class=\"strand-of\">{}: </span>", escape(heading)),
+        )
+    });
+    match entry_of(working, entries) {
+        Some((entry, face)) => format!(
+            "<li class=\"working made{side}\" id=\"{anchor}\">\n{}<div class=\"what\">{of}<span class=\"name\">{name}</span>{line}<a class=\"entry-link\" href=\"{}\">{}</a></div>\n</li>\n",
+            small_linked(face.as_ref(), entry),
+            entry_path(entry),
+            numbered(entry),
+        ),
+        None => format!(
+            "<li class=\"working{side}\" id=\"{anchor}\"><div class=\"what\">{of}<span class=\"name\">{name}</span>{line}</div></li>\n",
+        ),
+    }
+}
+
+/// A list of workings, each under its anchor.
+fn workings(set: &Set, entries: &[(Entry, Option<Face>)], links: &Links) -> String {
+    let mut out = String::from("<ol class=\"workings\">\n");
+    for working in &set.workings {
+        out.push_str(&working_item(working, None, entries, links));
+    }
+    out.push_str("</ol>\n");
+    out
+}
+
+/// The sides of a braid: its first strand's and its second's.
+const SIDES: [&str; 2] = ["a", "b"];
+
+/// A braid's workings in their sequence, each with its strand, 0 or 1: by
+/// their numbers in the Wheel's canonical sequence, which the sources carry
+/// and the check holds whole. Nothing here derives an order.
+fn woven<'a>(sets: &[&'a Set]) -> Vec<(usize, &'a Working)> {
+    let mut out: Vec<(usize, &Working)> = sets
+        .iter()
+        .take(2)
+        .enumerate()
+        .flat_map(|(strand, set)| set.workings.iter().map(move |w| (strand, w)))
+        .collect();
+    out.sort_by_key(|(_, working)| working.seq);
+    out
+}
+
+/// A part's page, with the parts before and after it.
+fn part_page(
+    part: &Part,
+    entries: &[(Entry, Option<Face>)],
+    before: Option<&Part>,
+    after: Option<&Part>,
+    links: &Links,
+) -> Result<String, String> {
+    let f = &part.facts;
+    let telling = markdown::render_linked(&part.telling, links)
+        .map_err(|e| format!("site/wheel/{}.md: {e}", part.stem))?;
+    let mut out = format!(
+        "<article class=\"part-page\">\n<header class=\"part-head\"><div class=\"part-label\">{}</div><h1>{}</h1>\n<p class=\"theme\">{}</p></header>\n<div class=\"telling\">\n{telling}</div>\n",
+        escape(&f.label),
+        escape(&f.name),
+        escape(&f.theme),
+    );
+    let groups = part.groups();
+    // A part in several groups, as the Hub in its passes, opens with their
+    // index.
+    if groups.len() > 1 {
+        out.push_str("<nav class=\"passes\" aria-label=\"On this page\"><ol>");
+        for name in groups.iter().filter_map(|(g, _)| *g) {
+            let _ = write!(
+                out,
+                "<li><a href=\"#{}\">{}</a></li>",
+                source::anchor(name),
+                escape(name)
+            );
+        }
+        out.push_str("</ol></nav>\n");
+    }
+    // The strands' headings name their terms, each linked to the glossary
+    // where it first stands on the page.
+    let mut named = BTreeSet::new();
+    for (group, sets) in groups {
+        // A group of two strands is set as a braid: its workings stand in
+        // one list, in their sequence, each on its strand's side, and the
+        // stylesheet draws two threads down the page that cross between one
+        // working and the next. Nothing says so in words.
+        let braid = source::braids(&sets);
+        let class = if braid { "pass braid" } else { "pass" };
+        match group {
+            Some(g) => {
+                let _ = writeln!(
+                    out,
+                    "<section class=\"{class}\" id=\"{}\">\n<h2 class=\"group\">{}</h2>",
+                    source::anchor(g),
+                    escape(g)
+                );
+            }
+            None => {
+                let _ = writeln!(out, "<section class=\"{class}\">");
+            }
+        }
+        // A list with no heading over it at all is named as the workings.
+        if group.is_none() && sets.iter().all(|s| s.heading.is_none()) {
+            out.push_str("<h2 class=\"label\">Workings</h2>\n");
+        }
+        for set in &sets {
+            if let Some(text) = &set.text {
+                let _ = writeln!(
+                    out,
+                    "<div class=\"pass-theme\">{}</div>",
+                    markdown::render_linked(text, links)
+                        .map_err(|e| format!("site/wheel/{}.toml: {e}", part.stem))?
+                );
+            }
+            // A set under its own heading is a strand of its group. In a
+            // braid the two headings stand first, each at the head of its
+            // side, and the one list after them.
+            match &set.heading {
+                Some(_) if braid => {}
+                Some(h) => {
+                    let _ = writeln!(
+                        out,
+                        "<div class=\"strand\"><h3 class=\"label\">{}</h3>",
+                        markdown::link_among(h, links, &mut named)
+                    );
+                    if !set.workings.is_empty() {
+                        out.push_str(&workings(set, entries, links));
+                    }
+                    out.push_str("</div>\n");
+                }
+                None if !set.workings.is_empty() => {
+                    out.push_str(&workings(set, entries, links));
+                }
+                None => {}
+            }
+        }
+        if braid {
+            let headings: Vec<&str> = sets.iter().filter_map(|s| s.heading.as_deref()).collect();
+            for (heading, side) in headings.iter().zip(SIDES) {
+                let _ = writeln!(
+                    out,
+                    "<h3 class=\"label strand {side}\">{}</h3>",
+                    markdown::link_among(heading, links, &mut named)
+                );
+            }
+            let sequence = woven(&sets);
+            if !sequence.is_empty() {
+                out.push_str("<ol class=\"workings woven\">\n");
+                for (strand, working) in sequence {
+                    out.push_str(&working_item(
+                        working,
+                        Some((SIDES[strand], headings[strand])),
+                        entries,
+                        links,
+                    ));
+                }
+                out.push_str("</ol>\n");
+            }
+        }
+        out.push_str("</section>\n");
+    }
+    // A part's neighbours are the parts beside it, and its place is the
+    // Wheel. The path ends at the method.
+    out.push_str(&path_nav(
+        before.map(part_step),
+        Some(home_step()),
+        Some(after.map_or_else(method_step, part_step)),
+    ));
+    out.push_str("</article>\n");
+    Ok(out)
+}
+
+/// An empty dial: a face whose code is not kept yet, with no picture in its
+/// place.
+const EMPTY: &str =
+    "<div class=\"dial dial-empty\" role=\"img\" aria-label=\"Face not kept yet\"></div>";
+
+/// A small dial: the face drawn live, or, while its code is not kept, an
+/// empty well.
+fn small(face: Option<&Face>) -> String {
+    match face {
+        Some(face) => dial(face, false),
+        None => format!("<div class=\"well\">{EMPTY}</div>\n"),
+    }
+}
+
+/// A small dial that leads to its entry, as the entry's name beside it
+/// does. The name is the link a keyboard and a screen reader meet; the dial
+/// is the same link for a pointer, so it is kept out of both.
+fn small_linked(face: Option<&Face>, entry: &Entry) -> String {
+    format!(
+        "<a class=\"face-link\" href=\"{}\" tabindex=\"-1\" aria-hidden=\"true\">{}</a>\n",
+        entry_path(entry),
+        small(face).trim_end()
+    )
+}
+
+/// A day, as the page marks it.
+fn time(value: &toml::value::Datetime) -> String {
+    let day = day(value);
+    format!("<time datetime=\"{day}\">{day}</time>")
+}
+
+/// A section's anchor on its entry's page: its file's stem, as `crafting`.
+fn section_anchor(label: &str) -> &'static str {
+    source::SECTIONS
+        .iter()
+        .find(|(_, l)| *l == label)
+        .map_or("", |(file, _)| file.trim_end_matches(".md"))
+}
+
+/// An entry as a step on the path, by its name.
+fn entry_step(entry: &Entry) -> Step {
+    Step {
+        href: entry_path(entry),
+        name: escape(&entry.facts.name),
+    }
+}
+
+fn entry_page(
+    entry: &Entry,
+    face: Option<&Face>,
+    settings: &Settings,
+    parts: &[Part],
+    (before, after): (Option<&Entry>, Option<&Entry>),
+    links: &Links,
+    words: &Words,
+) -> Result<String, String> {
+    let place = place(parts, &entry.facts.face);
+    // The head says where the working stands, and links to that exact place.
+    let mut head = String::new();
+    if let Some(p) = &place {
+        let path = part_path(p.part);
+        let _ = write!(
+            head,
+            "<nav class=\"place\" aria-label=\"Place\"><a href=\"{path}\">{}</a>",
+            escape(&p.part.facts.label)
+        );
+        if let Some(g) = p.group {
+            let _ = write!(
+                head,
+                " / <a href=\"{path}#{}\">{}</a>",
+                source::anchor(g),
+                escape(g)
+            );
+        }
+        let _ = write!(
+            head,
+            " / <a href=\"{}\">{}</a></nav>",
+            p.href(),
+            escape(&p.working.name)
+        );
+    }
+    let _ = writeln!(
+        head,
+        "<div class=\"number\">{}</div><h1>{}</h1>",
+        escape(&number(entry)),
+        escape(&entry.facts.name),
+    );
+    // What the working is: its line, from the site's own telling of its part.
+    if let Some(line) = place.as_ref().and_then(|p| p.working.line.as_deref()) {
+        let _ = writeln!(
+            head,
+            "<p class=\"standfirst\">{}</p>",
+            markdown::link_plain(line, links)
+        );
+    }
+    let _ = write!(
+        head,
+        "<div class=\"published\">Published {}</div>",
+        time(&entry.facts.published),
+    );
+    let mut sections = String::new();
+    for (label, text) in &entry.sections {
+        let body = markdown::render_linked(text, links)
+            .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
+        // A section's heading is its anchor, and carries a quiet link to
+        // itself, so the section can be linked. A label the glossary
+        // defines, as Morphology, links to its term.
+        let anchor = section_anchor(label);
+        let _ = write!(
+            sections,
+            "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {}\">#</a></h2>\n{body}</section>\n",
+            links.named(&source::anchor(label), label),
+            escape(label),
+        );
+    }
+    // The page's order is the spec's: the head, the face with its data, then
+    // its tags and the sections. The stylesheet sets the face beside the text on a wide
+    // screen.
+    let face = match face {
+        Some(face) => {
+            let code = code(face);
+            let repo_face = format!("{}/tree/faces/{}", settings.repository, face.name);
+            let repo_prayer = format!("{}/tree/wheel/{}.xml", settings.repository, face.hash);
+            // A way to put the face on one's own watch: its page in its public
+            // library, where the entry names one, and its package. The
+            // library is not named: the address shows where it leads.
+            let library = entry
+                .facts
+                .library
+                .as_deref()
+                .map(|url| format!("<a href=\"{}\">In the public library</a> · ", escape(url)))
+                .unwrap_or_default();
+            format!(
+                "{}<dl class=\"data\">\n<dt>Code</dt><dd><a href=\"{}\">{}</a> · <a href=\"{}\">faces/{}/</a> in the repository</dd>\n<dt>{}</dt><dd><a href=\"{}\">{}</a> in the {}</dd>\n<dt>Installation</dt><dd>{library}<a href=\"{}\">package.apk</a> in the repository</dd>\n</dl>\n{SHARE}",
+                dial(face, true),
+                escape(&code),
+                escape(&face.watchface),
+                escape(&repo_face),
+                escape(&face.name),
+                links.named("prayer", "Prayer"),
+                escape(&repo_prayer),
+                escape(&face.hash),
+                links.named("escape-wheel", "Escape Wheel"),
+                escape(&package(settings, face)),
+            )
+        }
+        // The note says it once; a data list would only say it again.
+        None => format!(
+            "<div class=\"well well-unkept\">\n{EMPTY}\n<p class=\"dial-note\">This face's code is not kept yet, so it is not drawn.</p>\n</div>\n"
+        ),
+    };
+    let up = place.as_ref().map(|p| Step {
+        href: p.href(),
+        name: escape(&p.name()),
+    });
+    Ok(format!(
+        "<article class=\"entry\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{face}</div>\n<div class=\"entry-body\">\n{}{sections}{}</div>\n</article>\n",
+        tag_list(entry, words),
+        path_nav(before.map(entry_step), up, after.map(entry_step)),
+    ))
+}
+
+/// The Markdown twins: each page's text as Markdown, linking to the other
+/// twins.
+mod twin {
+    use std::fmt::Write as _;
+
+    use super::{
+        Entry, Face, Facet, Faceted, Kept, METHOD, Part, Settings, TAGS, Tagged, Term, Use, Words,
+        Working, code, day, describe, entry_of, entry_path, facet_path, number, package, part_path,
+        place, published, tag_path, woven,
+    };
+    use crate::source::braids;
+
+    fn ensure_newline(text: &str) -> String {
+        let mut out = text.trim_end().to_owned();
+        out.push('\n');
+        out
+    }
+
+    /// The path at a twin's foot, as the page's own: the neighbours by name,
+    /// each a link with an arrow, and between them the page's place.
+    fn path_line(before: Option<String>, place: Option<String>, after: Option<String>) -> String {
+        let steps: Vec<String> = [
+            before.map(|s| format!("← {s}")),
+            place,
+            after.map(|s| format!("{s} →")),
+        ]
+        .into_iter()
+        .flatten()
+        .collect();
+        if steps.is_empty() {
+            String::new()
+        } else {
+            format!("\n{}\n", steps.join(" · "))
+        }
+    }
+
+    /// The Wheel as the place of a part or the method.
+    fn wheel() -> String {
+        "[The Wheel](/index.md)".to_owned()
+    }
+
+    /// The method's twin: its copy, then the path.
+    pub fn method(copy: &str, last: Option<&Part>) -> String {
+        format!(
+            "{}{}",
+            page(METHOD.1, copy),
+            path_line(last.map(part_link), Some(wheel()), None)
+        )
+    }
+
+    /// A part as a step on the path, by its label, as the page's own row.
+    fn part_link(p: &Part) -> String {
+        format!("[{}]({}index.md)", p.facts.label, part_path(p))
+    }
+
+    pub fn home(copy: &str, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
+        let mut out = format!("# The Wheel\n\n{}\n## The Arcs\n\n", ensure_newline(copy));
+        for part in parts {
+            let f = &part.facts;
+            let _ = writeln!(
+                out,
+                "- [{} · {}]({}index.md): {}",
+                f.label,
+                f.name,
+                part_path(part),
+                f.theme
+            );
+            let groups = part.groups();
+            let names: Vec<&str> = if groups.len() > 1 {
+                groups.iter().filter_map(|(g, _)| *g).collect()
+            } else {
+                f.sets
+                    .iter()
+                    .flat_map(|s| &s.workings)
+                    .map(|w| w.name.as_str())
+                    .collect()
+            };
+            if !names.is_empty() {
+                let _ = writeln!(out, "  - In it: {}", names.join("; "));
+            }
+            for (entry, _) in published(part, entries) {
+                let _ = writeln!(
+                    out,
+                    "  - [{} {}]({}index.md)",
+                    number(entry),
+                    entry.facts.name,
+                    entry_path(entry)
+                );
+            }
+        }
+        out
+    }
+
+    pub fn part(
+        part: &Part,
+        entries: &[(Entry, Option<Face>)],
+        before: Option<&Part>,
+        after: Option<&Part>,
+    ) -> String {
+        let f = &part.facts;
+        let mut out = format!(
+            "# {} · {}\n\n{}\n\n{}",
+            f.label,
+            f.name,
+            f.theme,
+            ensure_newline(&part.telling)
+        );
+        // A working's line: its name, its strand in a braid, its line and
+        // its entry.
+        let working_line = |working: &Working, strand: Option<&str>| {
+            let mut out = format!("**{}**", working.name);
+            if let Some(strand) = strand {
+                let _ = write!(out, " ({strand})");
+            }
+            if let Some(line) = &working.line {
+                let _ = write!(out, ": {line}");
+            }
+            if let Some((entry, _)) = entry_of(working, entries) {
+                let _ = write!(
+                    out,
+                    " [{} {}]({}index.md)",
+                    number(entry),
+                    entry.facts.name,
+                    entry_path(entry)
+                );
+            }
+            out
+        };
+        for (group, sets) in part.groups() {
+            if let Some(g) = group {
+                let _ = write!(out, "\n## {g}\n");
+            }
+            // A braid's workings are one list in their sequence, each with
+            // its strand's heading in place of a heading over it. A working
+            // shows a number only as its entry's.
+            let braid = braids(&sets);
+            for set in &sets {
+                if let Some(text) = &set.text {
+                    let _ = write!(out, "\n{}", ensure_newline(text));
+                }
+                if braid {
+                    continue;
+                }
+                if let Some(h) = &set.heading {
+                    let _ = write!(out, "\n### {h}\n");
+                }
+                if !set.workings.is_empty() {
+                    out.push('\n');
+                }
+                for working in &set.workings {
+                    let _ = writeln!(out, "- {}", working_line(working, None));
+                }
+            }
+            if braid {
+                let sequence = woven(&sets);
+                if !sequence.is_empty() {
+                    out.push('\n');
+                }
+                for (strand, working) in sequence {
+                    let _ = writeln!(
+                        out,
+                        "- {}",
+                        working_line(working, sets[strand].heading.as_deref())
+                    );
+                }
+            }
+        }
+        let on = after.map_or_else(
+            || format!("[{}]({}index.md)", METHOD.1, METHOD.0),
+            part_link,
+        );
+        out.push_str(&path_line(before.map(part_link), Some(wheel()), Some(on)));
+        out
+    }
+
+    pub fn entry(
+        entry: &Entry,
+        face: Option<&Face>,
+        settings: &Settings,
+        parts: &[Part],
+        (before, after): (Option<&Entry>, Option<&Entry>),
+        words: &Words,
+    ) -> String {
+        let place = place(parts, &entry.facts.face);
+        let mut out = format!("# {} {}\n", number(entry), entry.facts.name);
+        if let Some(line) = place.as_ref().and_then(|p| p.working.line.as_deref()) {
+            let _ = write!(out, "\n{line}\n");
+        }
+        out.push('\n');
+        if let Some(p) = &place {
+            let _ = write!(
+                out,
+                "- Place: [{}]({}index.md)",
+                p.part.facts.label,
+                part_path(p.part),
+            );
+            if let Some(g) = p.group {
+                let _ = write!(out, " / {g}");
+            }
+            let _ = writeln!(out, " / {}", p.working.name);
+        }
+        let _ = writeln!(out, "- Published: {}", day(&entry.facts.published));
+        for (facet, values) in entry.facts.facets() {
+            let tags: Vec<String> = values
+                .iter()
+                .map(|v| format!("[{}]({}index.md)", words.shown(v), tag_path(facet, v)))
+                .collect();
+            let _ = writeln!(out, "- {}: {}", facet.label, tags.join(", "));
+        }
+        match face {
+            Some(face) => {
+                let _ = write!(
+                    out,
+                    "- Code: [{}]({}) · [faces/{}/]({}/tree/faces/{}) in the repository\n- Prayer: [{}]({}/tree/wheel/{}.xml) in the Escape Wheel\n- Installation: {}[package.apk]({}) in the repository\n",
+                    face.watchface,
+                    code(face),
+                    face.name,
+                    settings.repository,
+                    face.name,
+                    face.hash,
+                    settings.repository,
+                    face.hash,
+                    entry
+                        .facts
+                        .library
+                        .as_deref()
+                        .map(|url| format!("[In the public library]({url}) · "))
+                        .unwrap_or_default(),
+                    package(settings, face),
+                );
+            }
+            None => out.push_str("- Code: not kept yet\n"),
+        }
+        for (label, text) in &entry.sections {
+            let _ = write!(out, "\n## {label}\n\n{}", ensure_newline(text));
+        }
+        let link = |e: &Entry| format!("[{}]({}index.md)", e.facts.name, entry_path(e));
+        out.push_str(&path_line(
+            before.map(link),
+            place
+                .as_ref()
+                .map(|p| format!("[{}]({}index.md)", p.name(), part_path(p.part))),
+            after.map(link),
+        ));
+        out
+    }
+
+    pub fn glossary(terms: &[&Term], uses: &[Use]) -> String {
+        let mut out = String::from("# Glossary\n");
+        for term in terms {
+            let _ = write!(
+                out,
+                "\n## {}\n\n{}",
+                term.name,
+                ensure_newline(&term.definition)
+            );
+            let anchor = term.anchor();
+            let used: Vec<String> = uses
+                .iter()
+                .filter(|u| u.terms.contains(&anchor))
+                .map(|u| format!("[{}]({}index.md)", u.name, u.path))
+                .collect();
+            if !used.is_empty() {
+                let _ = write!(out, "\n{}\n", used.join(", "));
+            }
+        }
+        out
+    }
+
+    /// A tag's twin: its facet, and its entries, each with what it is in a
+    /// line.
+    pub fn tag(facet: &Facet, value: &str, of: &[&Kept], parts: &[Part], words: &Words) -> String {
+        let mut out = format!(
+            "# {}\n\n[{}]({}index.md)\n\n",
+            words.shown(value),
+            facet.label,
+            facet_path(facet)
+        );
+        for (entry, _) in of {
+            let _ = writeln!(
+                out,
+                "- [{} {}]({}index.md): {}",
+                number(entry),
+                entry.facts.name,
+                entry_path(entry),
+                describe(entry, parts)
+            );
+        }
+        out
+    }
+
+    /// What a facet is, and its values.
+    fn values(facet: &Facet, values: &[Tagged], words: &Words) -> String {
+        let mut out = format!("{}\n\n", facet.note);
+        for (value, _) in values {
+            let _ = writeln!(
+                out,
+                "- [{}]({}index.md)",
+                words.shown(value),
+                tag_path(facet, value),
+            );
+        }
+        out
+    }
+
+    /// A facet's twin.
+    pub fn facet(facet: &Facet, of: &[Tagged], words: &Words) -> String {
+        format!(
+            "# {}\n\n[Tags]({TAGS}index.md)\n\n{}",
+            facet.heading,
+            values(facet, of, words)
+        )
+    }
+
+    /// The tags' index's twin: each facet in use, with its values.
+    pub fn tags(tags: &[Faceted], words: &Words) -> String {
+        let sections: Vec<String> = tags
+            .iter()
+            .map(|(facet, of)| format!("## {}\n\n{}", facet.heading, values(facet, of, words)))
+            .collect();
+        format!("# Tags\n\n{}", sections.join("\n"))
+    }
+
+    pub fn page(title: &str, copy: &str) -> String {
+        format!("# {title}\n\n{}", ensure_newline(copy))
+    }
+
+    /// `/llms.txt`: the site's own line, then the twins, in the path's order.
+    pub fn llms(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
+        let origin = &settings.origin;
+        let mut out = format!(
+            "# escapewheel.org\n\n> {}. Each link below is a page's Markdown twin.\n\n## The Wheel\n\n- [The Wheel]({origin}/index.md): Chora, Zoe and the Braid, and the Wheel's five Arcs\n",
+            settings.description
+        );
+        for part in parts {
+            let _ = writeln!(
+                out,
+                "- [{} · {}]({origin}{}index.md): {}",
+                part.facts.label,
+                part.facts.name,
+                part_path(part),
+                part.facts.theme
+            );
+        }
+        let _ = writeln!(
+            out,
+            "- [The method]({origin}/method/index.md): the rule, and the two operations of a working"
+        );
+        if !entries.is_empty() {
+            out.push_str("\n## Entries\n\n");
+            for (entry, _) in entries {
+                let _ = writeln!(
+                    out,
+                    "- [{} {}]({origin}{}index.md): {}",
+                    number(entry),
+                    entry.facts.name,
+                    entry_path(entry),
+                    describe(entry, parts)
+                );
+            }
+        }
+        let _ = write!(
+            out,
+            "\n## Optional\n\n- [Glossary]({origin}/glossary/index.md): the technical vocabulary, with its sources in the traditions\n- [Colophon]({origin}/colophon/index.md): how the faces are kept and drawn\n"
+        );
+        if entries.iter().any(|(e, _)| !e.facts.tags.is_empty()) {
+            let _ = writeln!(
+                out,
+                "- [Tags]({origin}{TAGS}index.md): the entries by tag, in six facets: direction, condition, state, lineage, element and body"
+            );
+        }
+        let _ = writeln!(
+            out,
+            "- [Feed]({origin}/feed.xml): the entries, as an Atom feed\n- [Search index]({origin}/assets/search.json): the path, title and text of the pages and the glossary's terms, and each entry's tags, as JSON"
+        );
+        out
+    }
+}
+
+/// The instant an entry went up, for the feed: the day it was published,
+/// and its number as seconds past midnight, so that one day's entries keep
+/// their order and nothing depends on the time of the build.
+fn instant(entry: &Entry) -> String {
+    let n = entry.facts.number;
+    format!(
+        "{}T{:02}:{:02}:{:02}Z",
+        day(&entry.facts.published),
+        (n / 3600) % 24,
+        (n / 60) % 60,
+        n % 60
+    )
+}
+
+/// An entry's sections as the feed carries them: each under its
+/// label, as HTML, the terms linked as on its page. A feed is read away from
+/// the site, so every link within the site is given its whole address, and a
+/// link within the page its entry's.
+fn feed_content(entry: &Entry, origin: &str, links: &Links) -> Result<String, String> {
+    let page = format!("{origin}{}", entry_path(entry));
+    let mut out = String::new();
+    for (label, text) in &entry.sections {
+        let body = markdown::render_linked(text, links)
+            .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
+        let _ = write!(out, "<h2>{}</h2>\n{body}", escape(label));
+    }
+    Ok(out
+        .replace("<a class=\"term\" href=\"/", "<a href=\"/")
+        .replace(" href=\"/", &format!(" href=\"{}/", escape(origin)))
+        .replace(" href=\"#", &format!(" href=\"{}#", escape(&page))))
+}
+
+/// `/feed.xml`: the entries, the newest first, each with what it is in a
+/// line and its sections in full.
+fn feed(
+    settings: &Settings,
+    parts: &[Part],
+    entries: &[(Entry, Option<Face>)],
+    links: &Links,
+    words: &Words,
+) -> Result<String, String> {
+    let updated = entries
+        .iter()
+        .map(|(e, _)| instant(e))
+        .max()
+        .unwrap_or_else(|| format!("{}T00:00:00Z", day(&settings.founded)));
+    let mut out = format!(
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">\n<title>escapewheel.org</title>\n<subtitle>{}</subtitle>\n<id>{origin}/</id>\n<link rel=\"alternate\" href=\"{origin}/\"/>\n<link rel=\"self\" href=\"{origin}/feed.xml\"/>\n<updated>{updated}</updated>\n<author><name>escapewheel.org</name></author>\n",
+        escape(&settings.description),
+        origin = escape(&settings.origin)
+    );
+    for (entry, _) in entries.iter().rev() {
+        let url = escape(&format!("{}/entries/{}/", settings.origin, entry.slug));
+        let at = instant(entry);
+        let _ = write!(
+            out,
+            "<entry>\n<title>{} {}</title>\n<id>{url}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n<published>{at}</published>\n<updated>{at}</updated>\n",
+            escape(&number(entry)),
+            escape(&entry.facts.name),
+        );
+        if let Some(p) = place(parts, &entry.facts.face) {
+            let _ = writeln!(out, "<category term=\"{}\"/>", escape(&p.part.facts.label));
+        }
+        // A tag's category is the tag as written, under a label to read,
+        // which gives the value as the site shows it.
+        for (facet, values) in entry.facts.facets() {
+            for value in values {
+                let _ = writeln!(
+                    out,
+                    "<category term=\"{}:{}\" label=\"{}: {}\"/>",
+                    facet.key,
+                    escape(value),
+                    facet.label,
+                    escape(&words.shown(value))
+                );
+            }
+        }
+        let _ = writeln!(
+            out,
+            "<summary>{}</summary>",
+            escape(&describe(entry, parts))
+        );
+        let content = feed_content(entry, &settings.origin, links)?;
+        if !content.is_empty() {
+            let _ = writeln!(out, "<content type=\"html\">{}</content>", escape(&content));
+        }
+        out.push_str("</entry>\n");
+    }
+    out.push_str("</feed>\n");
+    Ok(out)
+}
+
+/// `/sitemap.xml`: every page's address, in the path's order, with an
+/// entry's day published as its last change. Nothing in it comes from the
+/// time of the build.
+fn sitemap(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
+    let origin = escape(&settings.origin);
+    let mut out = String::from(
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
+    );
+    let mut url = |path: &str, changed: Option<String>| {
+        let _ = write!(out, "<url><loc>{origin}{}</loc>", escape(path));
+        if let Some(day) = changed {
+            let _ = write!(out, "<lastmod>{day}</lastmod>");
+        }
+        out.push_str("</url>\n");
+    };
+    url("/", None);
+    for part in parts {
+        url(&part_path(part), None);
+    }
+    url(METHOD.0, None);
+    for (entry, _) in entries {
+        url(&entry_path(entry), Some(day(&entry.facts.published)));
+    }
+    let tags = tags(entries);
+    if !tags.is_empty() {
+        url(TAGS, None);
+    }
+    for (facet, values) in tags {
+        url(&facet_path(facet), None);
+        for (value, _) in values {
+            url(&tag_path(facet, value), None);
+        }
+    }
+    url("/glossary/", None);
+    url("/colophon/", None);
+    out.push_str("</urlset>\n");
+    out
+}
+
+/// A page that uses terms of the glossary: its path, its name as a locator
+/// in the glossary, and its terms' anchors.
+struct Use {
+    path: String,
+    name: String,
+    terms: std::collections::BTreeSet<String>,
+}
+
+/// A term's name as the alphabet orders it: in lowercase, without a
+/// transliteration's marks and without a leading "The", so that "The Braid"
+/// stands under B.
+fn alphabetical(name: &str) -> String {
+    let lower = source::unmarked(name);
+    lower.strip_prefix("the ").unwrap_or(&lower).to_owned()
+}
+
+/// A twin's text, with each link to a page that has a twin led to that twin:
+/// `](/method/)` becomes `](/method/index.md)`, and a fragment stays. Copy
+/// and entries link to pages; their twins link to twins.
+fn to_twins(text: &str, twins: &BTreeSet<String>) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(at) = rest.find("](") {
+        let (head, tail) = rest.split_at(at + 2);
+        out.push_str(head);
+        let end = tail.find([')', '#', '?', ' ', '\n']).unwrap_or(tail.len());
+        out.push_str(&tail[..end]);
+        if twins.contains(&tail[..end]) {
+            out.push_str("index.md");
+        }
+        rest = &tail[end..];
+    }
+    out.push_str(rest);
+    out
+}
+
+/// Writes a page and, when it has one, its twin.
+fn emit(
+    out: &Path,
+    frame: &Frame,
+    meta: &Page,
+    content: &str,
+    twin: Option<&str>,
+) -> Result<(), String> {
+    let rel = meta.path.trim_start_matches('/');
+    write(
+        out,
+        &format!("{rel}index.html"),
+        page(frame, meta, content)?.as_bytes(),
+    )?;
+    if let Some(twin) = twin {
+        write(
+            out,
+            &format!("{rel}index.md"),
+            to_twins(twin, &frame.twins).as_bytes(),
+        )?;
+    }
+    Ok(())
+}
+
+/// What an entry is, in a line: its place in the Wheel, its working, and
+/// the working's line, when it has one. The check gives every entry a place.
+fn describe(entry: &Entry, parts: &[Part]) -> String {
+    let Some(p) = place(parts, &entry.facts.face) else {
+        return format!("{} {}.", number(entry), entry.facts.name);
+    };
+    let mut out = p.part.facts.label.clone();
+    if let Some(g) = p.group {
+        let _ = write!(out, ", {g}");
+    }
+    let _ = write!(out, ": {}.", p.working.name);
+    if let Some(line) = &p.working.line {
+        let _ = write!(out, " {line}");
+    }
+    out
+}
+
+/// Renders the site from `root` into `out`, then checks the output.
+///
+/// # Errors
+///
+/// Every problem with the sources or the output, or why it could not be
+/// written.
+pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
+    let checked = check::check(root)?;
+    if !mode.preview {
+        let unkept: Vec<String> = checked
+            .entries
+            .iter()
+            .filter(|(_, face)| face.is_none())
+            .map(|(e, _)| {
+                format!(
+                    "entries/{}: its face's code is not kept yet, so it cannot be published",
+                    e.slug
+                )
+            })
+            .collect();
+        if !unkept.is_empty() {
+            return Err(unkept);
+        }
+    }
+    let one = |e: String| vec![e];
+    let settings = source::settings(root).map_err(one)?;
+    let renderer: String = read(root, "vendor/wff_web/COMMIT")
+        .map_err(one)?
+        .trim()
+        .chars()
+        .take(7)
+        .collect();
+    let template = read(root, "site/templates/page.html").map_err(one)?;
+    let mark = read(root, "design/mark.svg").map_err(one)?;
+    // The page's head and the browser's tab take the mark's small drawing.
+    let small_mark = read(root, "design/mark-small.svg").map_err(one)?;
+    prepare(out).map_err(one)?;
+
+    write(
+        out,
+        "assets/site.css",
+        stylesheet(root).map_err(one)?.as_bytes(),
+    )
+    .map_err(one)?;
+    for script in ["face.js", "search.js", "share.js"] {
+        write(
+            out,
+            &format!("assets/{script}"),
+            read(root, &format!("site/{script}"))
+                .map_err(one)?
+                .as_bytes(),
+        )
+        .map_err(one)?;
+    }
+    let bundle = fs::read(root.join("vendor/wff_web/dist/index.js"))
+        .map_err(|e| vec![format!("vendor/wff_web/dist/index.js: {e}")])?;
+    write(out, "assets/wff_web.js", &bundle).map_err(one)?;
+    write(out, "assets/mark.svg", mark.as_bytes()).map_err(one)?;
+    write(out, "assets/mark-small.svg", small_mark.as_bytes()).map_err(one)?;
+    // The small mark as the two images a browser asks for by name: the tab's
+    // icon for one that reads no SVG, and the icon of a home screen. Both
+    // are kept in the design system, drawn from the small mark.
+    for icon in ICONS {
+        let bytes = fs::read(root.join("design").join(icon))
+            .map_err(|e| vec![format!("design/{icon}: {e}")])?;
+        write(out, icon, &bytes).map_err(one)?;
+    }
+    for (name, path) in source::listing(&root.join("design/fonts")).map_err(one)? {
+        if name.ends_with(".woff2") {
+            fs::create_dir_all(out.join("assets/fonts")).map_err(|e| vec![e.to_string()])?;
+            fs::copy(&path, out.join("assets/fonts").join(&name))
+                .map_err(|e| vec![format!("{name}: {e}")])?;
+        }
+    }
+
+    let entries = &checked.entries;
+    let parts = &checked.parts;
+    let words = &checked.words;
+    let forms: Vec<(String, String)> = checked
+        .terms
+        .iter()
+        .flat_map(|t| t.forms.iter().map(|f| (f.clone(), t.anchor())))
+        .collect();
+    let links = Links::new(&forms);
+    let frame = Frame {
+        template,
+        settings,
+        mark: small_mark,
+        parts: parts
+            .iter()
+            .map(|p| (part_path(p), p.facts.label.clone()))
+            .collect(),
+        twins: ["/", METHOD.0, "/colophon/", "/glossary/"]
+            .into_iter()
+            .map(str::to_owned)
+            .chain(parts.iter().map(part_path))
+            .chain(entries.iter().map(|(e, _)| entry_path(e)))
+            .chain(tags(entries).iter().flat_map(|(facet, values)| {
+                std::iter::once(facet_path(facet))
+                    .chain(values.iter().map(|(v, _)| tag_path(facet, v)))
+                    .collect::<Vec<_>>()
+            }))
+            .chain((!tags(entries).is_empty()).then(|| TAGS.to_owned()))
+            .collect(),
+    };
+    let settings = &frame.settings;
+    // The search index gathers each page as it is written: its path, its
+    // title without the site's name, and its body's text, and an entry's
+    // tags. The tags' pages, the specimen and a page kept out of search
+    // results are not searched.
+    let records: RefCell<Vec<Record>> = RefCell::new(Vec::new());
+    let emit = |meta: &Page, content: &str, twin: Option<&str>| {
+        if !meta.hidden && !of_tags(meta.path) && meta.path != "/design/" {
+            let title = meta.title.trim_end_matches(" · escapewheel.org");
+            let tags = entries
+                .iter()
+                .find(|(e, _)| entry_path(e) == meta.path)
+                .map(|(e, _)| {
+                    e.facts
+                        .facets()
+                        .into_iter()
+                        .flat_map(|(facet, values)| {
+                            values
+                                .into_iter()
+                                .map(move |v| (facet.label, words.shown(v), v.to_owned()))
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+            records.borrow_mut().push(Record {
+                path: meta.path.to_owned(),
+                title: if meta.path == "/" { "The Wheel" } else { title }.to_owned(),
+                text: text_of(content),
+                tags,
+            });
+        }
+        emit(out, &frame, meta, content, twin).map_err(one)
+    };
+
+    // Which terms each page uses, in the path's order: the glossary's
+    // locators, each page by its name.
+    let mut uses: Vec<Use> = Vec::new();
+
+    let home_copy = read(root, "site/copy/home.md").map_err(one)?;
+    let home = format!(
+        "<h1 class=\"label\">The Wheel</h1>\n<section class=\"lead\">\n{}</section>\n<h2 class=\"label\">The Arcs</h2>\n{}",
+        markdown::render_linked(&home_copy, &links).map_err(one)?,
+        map(parts, entries),
+    );
+    emit(
+        &Page {
+            path: "/",
+            title: "escapewheel.org · a horological grimoire",
+            description: &settings.description,
+            card: "/card.png",
+            twin: true,
+            ..Page::default()
+        },
+        &home,
+        Some(&twin::home(&home_copy, parts, entries)),
+    )?;
+    uses.push(Use {
+        path: "/".to_owned(),
+        name: "The Wheel".to_owned(),
+        terms: links.taken(),
+    });
+
+    for (i, part) in parts.iter().enumerate() {
+        let before = i.checked_sub(1).map(|j| &parts[j]);
+        let after = parts.get(i + 1);
+        let content = part_page(part, entries, before, after, &links).map_err(one)?;
+        let path = part_path(part);
+        let title = format!(
+            "{} · {} · escapewheel.org",
+            part.facts.label, part.facts.name
+        );
+        let description = format!(
+            "{} · {}. {}.",
+            part.facts.label, part.facts.name, part.facts.theme
+        );
+        emit(
+            &Page {
+                path: &path,
+                title: &title,
+                description: &description,
+                card: "/card.png",
+                twin: true,
+                part: Some(&path),
+                ..Page::default()
+            },
+            &content,
+            Some(&twin::part(part, entries, before, after)),
+        )?;
+        uses.push(Use {
+            path,
+            name: part.facts.label.clone(),
+            terms: links.taken(),
+        });
+    }
+
+    let method_copy = read(root, "site/copy/method.md").map_err(one)?;
+    let method = format!(
+        "<article class=\"method\">\n<h1>The method</h1>\n{}{}</article>\n",
+        markdown::render_linked(&method_copy, &links).map_err(one)?,
+        // The method stands after the last part, and its place is the Wheel.
+        path_nav(parts.last().map(part_step), Some(home_step()), None),
+    );
+    let method_twin = twin::method(&method_copy, parts.last());
+    emit(
+        &Page {
+            path: "/method/",
+            title: "The method · escapewheel.org",
+            description: "The method of the Wheel's workings: one rule, and the two operations by which a statement of intent becomes a dial.",
+            card: "/card.png",
+            twin: true,
+            ..Page::default()
+        },
+        &method,
+        Some(&method_twin),
+    )?;
+    uses.push(Use {
+        path: METHOD.0.to_owned(),
+        name: METHOD.1.to_owned(),
+        terms: links.taken(),
+    });
+
+    let colophon_copy = read(root, "site/copy/colophon.md").map_err(one)?;
+    let colophon = format!(
+        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n</dl>\n</article>\n",
+        markdown::render_linked(&colophon_copy, &links).map_err(one)?,
+        escape(&renderer),
+        repo = escape(&settings.repository),
+    );
+    let colophon_twin = format!(
+        "{}\n- Repository: [escapewheel.org on WeForge]({repo})\n- The Wheel: [site/wheel/ in the repository]({repo}/tree/site/wheel)\n- Drawn by: wff_web at {renderer}\n",
+        twin::page("Colophon", &colophon_copy),
+        repo = settings.repository,
+    );
+    emit(
+        &Page {
+            path: "/colophon/",
+            title: "Colophon · escapewheel.org",
+            description: "How each face is kept as Watch Face Format code, and drawn live from it.",
+            card: "/card.png",
+            twin: true,
+            ..Page::default()
+        },
+        &colophon,
+        Some(&colophon_twin),
+    )?;
+    let colophon_use = Use {
+        path: "/colophon/".to_owned(),
+        name: "Colophon".to_owned(),
+        terms: links.taken(),
+    };
+
+    let mut cards = vec![Card::Mark];
+    for (i, (entry, face)) in entries.iter().enumerate() {
+        let before = i.checked_sub(1).map(|j| &entries[j].0);
+        let after = entries.get(i + 1).map(|(e, _)| e);
+        let face = face.as_ref();
+        let content = entry_page(entry, face, settings, parts, (before, after), &links, words)
+            .map_err(one)?;
+        let path = entry_path(entry);
+        let card = if face.is_some() {
+            format!("/entries/{}/card.png", entry.slug)
+        } else {
+            "/card.png".to_owned()
+        };
+        let place = place(parts, &entry.facts.face);
+        let title = match &place {
+            Some(p) => format!(
+                "{} {} · {} · escapewheel.org",
+                number(entry),
+                entry.facts.name,
+                p.working.name
+            ),
+            None => format!("{} {} · escapewheel.org", number(entry), entry.facts.name),
+        };
+        let description = describe(entry, parts);
+        let part = place.as_ref().map(|p| part_path(p.part));
+        let published = day(&entry.facts.published);
+        emit(
+            &Page {
+                path: &path,
+                title: &title,
+                description: &description,
+                card: &card,
+                twin: true,
+                part: part.as_deref(),
+                published: Some(&published),
+                hidden: false,
+            },
+            &content,
+            Some(&twin::entry(
+                entry,
+                face,
+                settings,
+                parts,
+                (before, after),
+                words,
+            )),
+        )?;
+        uses.push(Use {
+            path,
+            name: entry.facts.name.clone(),
+            terms: links.taken(),
+        });
+        let Some(face) = face else { continue };
+        copy_face(root, &face.name, out).map_err(one)?;
+        cards.push(Card::Entry {
+            path: format!("entries/{}/card.png", entry.slug),
+            tree: format!("faces/{}", face.name),
+            width: face.size.0,
+            height: face.size.1,
+            number: number(entry),
+            name: entry.facts.name.clone(),
+            instant: format!("{}T10:09:15Z", day(&entry.facts.published)),
+            sample: face.sample.clone(),
+        });
+    }
+    uses.push(colophon_use);
+
+    // A page for each facet in use and each of its tags, and their index;
+    // with no tag, none of them.
+    let tagged = tags(entries);
+    for (facet, values) in &tagged {
+        let path = facet_path(facet);
+        let title = format!("{} · Tags · escapewheel.org", facet.heading);
+        emit(
+            &Page {
+                path: &path,
+                title: &title,
+                description: facet.note,
+                card: "/card.png",
+                twin: true,
+                ..Page::default()
+            },
+            &facet_page(facet, values, words),
+            Some(&twin::facet(facet, values, words)),
+        )?;
+        for (value, of) in values {
+            let path = tag_path(facet, value);
+            let shown = words.shown(value);
+            let title = format!("{shown} · {} · escapewheel.org", facet.label);
+            let description = format!("The Wheel's entries tagged {}: {shown}.", facet.key);
+            emit(
+                &Page {
+                    path: &path,
+                    title: &title,
+                    description: &description,
+                    card: "/card.png",
+                    twin: true,
+                    ..Page::default()
+                },
+                &tag_page(facet, value, of, parts, words),
+                Some(&twin::tag(facet, value, of, parts, words)),
+            )?;
+        }
+    }
+    if !tagged.is_empty() {
+        emit(
+            &Page {
+                path: TAGS,
+                title: "Tags · escapewheel.org",
+                description: "The tags of the Wheel's entries, by facet.",
+                card: "/card.png",
+                twin: true,
+                ..Page::default()
+            },
+            &tags_page(&tagged, words),
+            Some(&twin::tags(&tagged, words)),
+        )?;
+    }
+    // The glossary comes last, once every page has said which terms it uses.
+    let mut terms: Vec<&Term> = checked.terms.iter().collect();
+    terms.sort_by_key(|t| (alphabetical(&t.name), t.name.clone()));
+    let mut glossary = String::from(
+        "<article class=\"glossary\">\n<h1>Glossary</h1>\n<nav class=\"letters\" aria-label=\"Letters\">",
+    );
+    // The search index holds each term under its own anchor, in place of
+    // the glossary's page as a whole.
+    let mut defined: Vec<Record> = Vec::new();
+    let mut letter = None;
+    for term in &terms {
+        let initial = alphabetical(&term.name).chars().next();
+        if initial != letter {
+            letter = initial;
+            let _ = write!(
+                glossary,
+                "<a href=\"#{}\">{}</a>",
+                term.anchor(),
+                initial
+                    .map(|c| c.to_uppercase().to_string())
+                    .unwrap_or_default()
+            );
+        }
+    }
+    glossary.push_str("</nav>\n<dl class=\"terms\">\n");
+    for term in &terms {
+        let anchor = term.anchor();
+        let used: Vec<String> = uses
+            .iter()
+            .filter(|u| u.terms.contains(&anchor))
+            .map(|u| format!("<a href=\"{}\">{}</a>", u.path, escape(&u.name)))
+            .collect();
+        let used = if used.is_empty() {
+            String::new()
+        } else {
+            format!("<p class=\"locators\">{}</p>", used.join(", "))
+        };
+        let definition =
+            markdown::render_linked(&term.definition, &links.except(&anchor)).map_err(one)?;
+        let _ = writeln!(
+            glossary,
+            "<dt id=\"{anchor}\"><a href=\"#{anchor}\">{}</a></dt><dd>{definition}{used}</dd>",
+            escape(&term.name),
+        );
+        defined.push(Record {
+            path: format!("/glossary/#{anchor}"),
+            title: term.name.clone(),
+            text: text_of(&definition),
+            tags: Vec::new(),
+        });
+    }
+    glossary.push_str("</dl>\n</article>\n");
+    emit(
+        &Page {
+            path: "/glossary/",
+            title: "Glossary · escapewheel.org",
+            description: "The Wheel's technical vocabulary, with its sources in the traditions.",
+            card: "/card.png",
+            twin: true,
+            ..Page::default()
+        },
+        &glossary,
+        Some(&twin::glossary(&terms, &uses)),
+    )?;
+    let mut records = {
+        let mut gathered = records.borrow_mut();
+        gathered.retain(|r| r.path != "/glossary/");
+        std::mem::take(&mut *gathered)
+    };
+    records.append(&mut defined);
+    write(out, "assets/search.json", search_index(&records).as_bytes()).map_err(one)?;
+    let search = page(
+        &frame,
+        &Page {
+            path: SEARCH,
+            title: "Search · escapewheel.org",
+            description: "Search the grimoire.",
+            card: "/card.png",
+            hidden: true,
+            ..Page::default()
+        },
+        &search_page(!tagged.is_empty()),
+    )
+    .map_err(one)?;
+    write(out, "search/index.html", search.as_bytes()).map_err(one)?;
+
+    // A missing page leads back to the map.
+    let missing = format!(
+        "<article class=\"colophon\">\n<h1>Not here</h1>\n<p>Nothing is kept at this address.</p>\n</article>\n<h2 class=\"label\">The Wheel</h2>\n{}",
+        map(parts, entries)
+    );
+    let missing = page(
+        &frame,
+        &Page {
+            path: "/404.html",
+            title: "Not here · escapewheel.org",
+            description: "Nothing is kept at this address.",
+            card: "/card.png",
+            hidden: true,
+            ..Page::default()
+        },
+        &missing,
+    )
+    .map_err(one)?;
+    write(out, "404.html", missing.as_bytes()).map_err(one)?;
+    write(
+        out,
+        "sitemap.xml",
+        sitemap(settings, parts, entries).as_bytes(),
+    )
+    .map_err(one)?;
+    // The feed comes after the glossary, whose locators are the pages' own:
+    // the terms the feed links are not counted again.
+    write(
+        out,
+        "feed.xml",
+        feed(settings, parts, entries, &links, words)
+            .map_err(one)?
+            .as_bytes(),
+    )
+    .map_err(one)?;
+    write(
+        out,
+        "llms.txt",
+        twin::llms(settings, parts, entries).as_bytes(),
+    )
+    .map_err(one)?;
+
+    if mode.preview {
+        let specimen = read(root, "design/specimen/specimen.html").map_err(one)?;
+        emit(
+            &Page {
+                path: "/design/",
+                title: "Specimen · escapewheel.org",
+                description: "The design system's specimen, for review.",
+                card: "/card.png",
+                ..Page::default()
+            },
+            &specimen,
+            None,
+        )?;
+        for line in read(root, "design/specimen/faces.txt")
+            .map_err(one)?
+            .lines()
+        {
+            let name = line.trim();
+            if !name.is_empty() && !out.join("faces").join(name).exists() {
+                copy_face(root, name, out).map_err(one)?;
+            }
+        }
+    } else {
+        mode.cards.draw(out, &cards).map_err(one)?;
+    }
+    output::check(out, &settings.origin, !mode.preview)
+}

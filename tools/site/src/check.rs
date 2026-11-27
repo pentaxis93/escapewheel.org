@@ -1,0 +1,663 @@
+//! `site check`: the source tree, before anything renders.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::path::Path;
+
+use crate::markdown;
+use crate::source::{self, Entry, Face, Part, Prayer, Term, Words};
+
+/// What a check found: the entries and their faces, ready to render, or every
+/// problem.
+pub struct Checked {
+    /// Each entry, with its face once the face's code is kept.
+    pub entries: Vec<(Entry, Option<Face>)>,
+    /// The parts of the Wheel's architecture, in order.
+    pub parts: Vec<Part>,
+    /// The technical glossary's terms, as written.
+    pub terms: Vec<Term>,
+    /// The words of the tags' values shown otherwise than written.
+    pub words: Words,
+}
+
+/// Every rule on the sources.
+///
+/// # Errors
+///
+/// Every problem found, one line each.
+pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
+    let mut problems = Vec::new();
+    if let Err(e) = source::settings(root) {
+        problems.push(e);
+    }
+    // Each page sets its own title, so its copy holds neither a level-1
+    // heading nor its title again.
+    for (page, title) in [
+        ("home", "The Wheel"),
+        ("method", "The method"),
+        ("colophon", "Colophon"),
+    ] {
+        let rel = format!("site/copy/{page}.md");
+        match fs::read_to_string(root.join(&rel)) {
+            Ok(text) => {
+                if let Err(e) = markdown::render(&text) {
+                    problems.push(format!("{rel}: {e}"));
+                }
+                for (level, heading) in markdown::headings(&text) {
+                    if heading.trim() == title {
+                        problems.push(format!(
+                            "{rel}: its heading {title} is the page's own title, which the page sets"
+                        ));
+                    } else if level == 1 {
+                        problems.push(format!(
+                            "{rel}: a level-1 heading, {}; the page sets its own title, and its copy's headings begin at level 2",
+                            heading.trim()
+                        ));
+                    }
+                }
+            }
+            Err(e) => problems.push(format!("{rel}: cannot be read: {e}")),
+        }
+    }
+    let (entries, mut found) = source::entries(root);
+    problems.append(&mut found);
+    let mut numbers = BTreeSet::new();
+    // Each tag's page, with the tag that first took it.
+    let mut pages: BTreeMap<String, String> = BTreeMap::new();
+    let mut ready = Vec::new();
+    for entry in entries {
+        let at = format!("entries/{}", entry.slug);
+        let f = &entry.facts;
+        if entry.slug != format!("{}-{}", f.number, f.face) {
+            problems.push(format!(
+                "{at}: the directory must be named {}-{}, by its number and face",
+                f.number, f.face
+            ));
+        }
+        if !numbers.insert(f.number) {
+            problems.push(format!("{at}: another entry is number {}", f.number));
+        }
+        if f.name.is_empty() || f.name != f.name.trim() || f.name.chars().any(char::is_control) {
+            problems.push(format!(
+                "{at}: a name is not empty, does not begin or end with a space, and holds no control character"
+            ));
+        }
+        if date(&f.published).is_none() {
+            problems.push(format!("{at}: published must be a date alone"));
+        }
+        for (label, text) in &entry.sections {
+            if let Err(e) = markdown::render(text) {
+                problems.push(format!("{at}: {label}: {e}"));
+            }
+        }
+        problems.extend(tags(&at, &f.tags, &mut pages));
+        if let Some(url) = &f.library
+            && !https(url)
+        {
+            problems.push(format!(
+                "{at}: library must be an https URL, the face's page in its public library"
+            ));
+        }
+        let face_dir = root.join("faces").join(&f.face);
+        if !face_name(&f.face) {
+            problems.push(format!("{at}: {} is not a face's plain name", f.face));
+            continue;
+        }
+        // A face whose code is not kept yet has no face to draw and no
+        // prayer; its entry can be previewed but not published.
+        if !face_dir.is_dir() {
+            ready.push((entry, None));
+            continue;
+        }
+        match face_unpack::check(&face_dir) {
+            Ok(diffs) if diffs.is_empty() => {}
+            Ok(diffs) => problems.push(format!(
+                "faces/{}: its tree is not faithful to its package ({})",
+                f.face,
+                diffs.join(", ")
+            )),
+            Err(e) => problems.push(format!("faces/{}: {e}", f.face)),
+        }
+        match source::face(root, &f.face) {
+            Ok((face, name)) => {
+                if name != f.name {
+                    problems.push(format!(
+                        "{at}: its name {:?} is not its face's, {name:?}",
+                        f.name
+                    ));
+                }
+                ready.push((entry, Some(face)));
+            }
+            Err(e) => problems.push(e),
+        }
+    }
+    problems.extend(wheel(root, &ready));
+    let (parts, mut found) = source::parts(root);
+    problems.append(&mut found);
+    problems.extend(places(&parts, &ready));
+    problems.extend(sequence(&parts, &ready));
+    let terms = match source::glossary(root) {
+        Ok(terms) => {
+            problems.extend(glossary(&terms));
+            terms
+        }
+        Err(e) => {
+            problems.push(e);
+            Vec::new()
+        }
+    };
+    let words = match source::words(root) {
+        Ok(words) => {
+            problems.extend(shown(&words, &ready));
+            words
+        }
+        Err(e) => {
+            problems.push(e);
+            Words::default()
+        }
+    };
+    if problems.is_empty() {
+        Ok(Checked {
+            entries: ready,
+            parts,
+            terms,
+            words,
+        })
+    } else {
+        Err(problems)
+    }
+}
+
+/// A face's name is its directory's and the entry's URL's, so it is
+/// lowercase letters, digits and hyphens alone.
+fn face_name(name: &str) -> bool {
+    !name.is_empty()
+        && name
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+}
+
+/// Whether `url` is an `https` address a page can link to: the scheme, a
+/// host, and no space, control character, quote or angle bracket.
+fn https(url: &str) -> bool {
+    url.strip_prefix("https://").is_some_and(|rest| {
+        let host = rest.split(['/', '?', '#']).next().unwrap_or("");
+        !host.is_empty()
+            && host
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | ':'))
+            && !rest.chars().any(|c| {
+                c.is_whitespace() || c.is_control() || matches!(c, '"' | '\'' | '<' | '>' | '\\')
+            })
+    })
+}
+
+/// The longest a tag's value may be, in characters: a few words.
+const VALUE_LENGTH: usize = 40;
+
+/// Whether `value` is lowercase words joined by hyphens: lowercase letters
+/// and digits, with single hyphens between the words alone.
+fn value_plain(value: &str) -> bool {
+    !value.is_empty()
+        && !value.starts_with('-')
+        && !value.ends_with('-')
+        && !value.contains("--")
+        && value
+            .chars()
+            .all(|c| c == '-' || c.is_numeric() || c.is_lowercase())
+        && !source::anchor(value).is_empty()
+}
+
+/// `words` as a phrase: `a, b or c`, under `last` as its final joining word.
+fn listed(words: &[&str], last: &str) -> String {
+    match words {
+        [] => String::new(),
+        [one] => (*one).to_owned(),
+        [rest @ .., end] => format!("{} {last} {end}", rest.join(", ")),
+    }
+}
+
+/// An entry's tags are each a facet and a value, as `condition:rumination`:
+/// the facet one of the six, the value lowercase words joined by hyphens,
+/// a direction's and an element's from their closed sets, and none listed
+/// twice. An entry with tags has exactly one direction. Each tag has a page of
+/// its own, `/tags/<facet>/<value>/`: two tags that share one are one tag
+/// written two ways.
+fn tags(at: &str, tags: &[String], pages: &mut BTreeMap<String, String>) -> Vec<String> {
+    let mut problems = Vec::new();
+    let mut seen = BTreeSet::new();
+    let mut directions = 0;
+    for tag in tags {
+        let Some((key, value)) = source::halves(tag) else {
+            problems.push(format!(
+                "{at}: the tag {tag:?} is not a facet and a value, as condition:rumination"
+            ));
+            continue;
+        };
+        let Some((facet, _)) = source::faceted(tag) else {
+            let keys: Vec<&str> = source::FACETS.iter().map(|f| f.key).collect();
+            problems.push(format!(
+                "{at}: the tag {tag:?}: {key} is not a facet; the facets are {}",
+                listed(&keys, "and")
+            ));
+            continue;
+        };
+        if facet.key == "direction" {
+            directions += 1;
+        }
+        if !value_plain(value) {
+            problems.push(format!(
+                "{at}: the tag {tag:?}: its value is not lowercase words joined by hyphens"
+            ));
+            continue;
+        }
+        if value.chars().count() > VALUE_LENGTH {
+            problems.push(format!(
+                "{at}: the tag {tag:?}: its value is longer than {VALUE_LENGTH} characters"
+            ));
+        }
+        if let Some(values) = facet.closed
+            && !values.contains(&value)
+        {
+            let article = if facet.key.starts_with(['a', 'e', 'i', 'o', 'u']) {
+                "an"
+            } else {
+                "a"
+            };
+            problems.push(format!(
+                "{at}: the tag {tag:?}: {article} {} is {}",
+                facet.key,
+                listed(values, "or")
+            ));
+            continue;
+        }
+        if !seen.insert(tag.as_str()) {
+            problems.push(format!("{at}: the tag {tag:?} is listed twice"));
+            continue;
+        }
+        let page = format!("/tags/{}/{}/", facet.key, source::anchor(value));
+        match pages.get(&page) {
+            Some(first) if first != tag => problems.push(format!(
+                "{at}: the tag {tag:?} has the page {page}, which is the tag {first:?}'s"
+            )),
+            Some(_) => {}
+            None => {
+                pages.insert(page, tag.clone());
+            }
+        }
+    }
+    if !tags.is_empty() && directions != 1 {
+        let named = if directions == 0 {
+            "no direction".to_owned()
+        } else {
+            format!("{directions} directions")
+        };
+        problems.push(format!(
+            "{at}: its tags name {named}; a tagged entry has exactly one"
+        ));
+    }
+    problems
+}
+
+/// The table of the words shown otherwise than written holds only what the
+/// tags use: each key one word of a tag's value in use, as written, and
+/// each form shown a line of text that is not the word itself.
+fn shown(words: &Words, entries: &[(Entry, Option<Face>)]) -> Vec<String> {
+    let used: BTreeSet<&str> = entries
+        .iter()
+        .flat_map(|(e, _)| &e.facts.tags)
+        .filter_map(|t| source::faceted(t))
+        .flat_map(|(_, value)| value.split('-'))
+        .collect();
+    let mut problems = Vec::new();
+    for (word, form) in &words.0 {
+        let at = format!("site/tags.toml: shown.{word}");
+        if !value_plain(word) || word.contains('-') {
+            problems.push(format!(
+                "{at}: a key is one word of a tag's value, in lowercase letters and digits"
+            ));
+        } else if !used.contains(word.as_str()) {
+            problems.push(format!("{at}: no tag in use holds the word {word}"));
+        }
+        if form.is_empty() || form != form.trim() || form.chars().any(char::is_control) {
+            problems.push(format!(
+                "{at}: the form shown is not empty, does not begin or end with a space, and holds no control character"
+            ));
+        } else if form == word {
+            problems.push(format!(
+                "{at}: the form shown is the word as written, which needs no line"
+            ));
+        }
+    }
+    problems
+}
+
+/// `YYYY-MM-DD` of a TOML date with no time.
+#[must_use]
+pub fn date(value: &toml::value::Datetime) -> Option<String> {
+    match (value.date, value.time, value.offset) {
+        (Some(d), None, None) => Some(format!("{:04}-{:02}-{:02}", d.year, d.month, d.day)),
+        _ => None,
+    }
+}
+
+/// The Escape Wheel holds the prayer of each entry whose face's code is kept,
+/// in entry order, and nothing else.
+fn wheel(root: &Path, entries: &[(Entry, Option<Face>)]) -> Vec<String> {
+    let entries: Vec<(&Entry, &Face)> = entries
+        .iter()
+        .filter_map(|(e, f)| f.as_ref().map(|f| (e, f)))
+        .collect();
+    let mut problems = Vec::new();
+    let prayers = match source::wheel(root) {
+        Ok(p) => p,
+        Err(mut p) => {
+            problems.append(&mut p);
+            return problems;
+        }
+    };
+    let expected: Vec<Prayer> = entries
+        .iter()
+        .map(|(e, f)| Prayer {
+            hash: f.hash.clone(),
+            name: e.facts.name.clone(),
+        })
+        .collect();
+    if prayers != expected {
+        let want: Vec<String> = expected
+            .iter()
+            .map(|p| format!("{}  {}", p.hash, p.name))
+            .collect();
+        problems.push(format!(
+            "wheel/manifest: it must list each entry's prayer in entry order, under the entry's name: {}",
+            if want.is_empty() { "none".to_owned() } else { want.join(" | ") }
+        ));
+    }
+    let listed: BTreeSet<String> = prayers.iter().map(|p| format!("{}.xml", p.hash)).collect();
+    let dir = root.join("wheel");
+    match source::listing(&dir) {
+        Ok(files) => {
+            for (name, path) in files {
+                if name.starts_with('.') || path.is_dir() || name == "manifest" {
+                    continue;
+                }
+                if !listed.contains(&name) {
+                    problems.push(format!("wheel/{name}: the manifest does not list it"));
+                }
+            }
+        }
+        Err(e) => problems.push(e),
+    }
+    for (_, face) in &entries {
+        let name = format!("{}.xml", face.hash);
+        match fs::read(dir.join(&name)) {
+            Ok(bytes) if bytes == face.xml => {}
+            Ok(_) => problems.push(format!(
+                "wheel/{name}: not byte for byte faces/{}/face/{}",
+                face.name, face.watchface
+            )),
+            Err(_) => problems.push(format!(
+                "wheel/{name}: missing; it is the prayer of faces/{}",
+                face.name
+            )),
+        }
+    }
+    problems
+}
+
+/// Whether `text` is a name or a line a page can hold: not empty, not
+/// beginning or ending with a space, and with no control character.
+fn plain(text: &str) -> bool {
+    !text.is_empty() && text == text.trim() && !text.chars().any(char::is_control)
+}
+
+/// The parts' fields and text, and the Wheel's places: no face is named by
+/// two workings, a working names a face by its plain name, and every entry's
+/// face is named by exactly one working.
+fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
+    let mut problems = Vec::new();
+    let mut slugs = BTreeSet::new();
+    let mut faces = BTreeSet::new();
+    for part in parts {
+        let at = format!("site/wheel/{}.toml", part.stem);
+        if !slugs.insert(part.slug.as_str()) {
+            problems.push(format!("{at}: another part is named {}", part.slug));
+        }
+        let f = &part.facts;
+        for (field, value) in [("label", &f.label), ("name", &f.name), ("theme", &f.theme)] {
+            if !plain(value) {
+                problems.push(format!(
+                    "{at}: its {field} is empty, begins or ends with a space, or holds a control character"
+                ));
+            }
+        }
+        if let Err(e) = markdown::render(&part.telling) {
+            problems.push(format!("site/wheel/{}.md: {e}", part.stem));
+        }
+        // A part's page anchors each group by its name and each working by
+        // its own anchor or else its name, so that an entry and the map can
+        // link to the exact place.
+        let mut anchors = BTreeSet::from(["main".to_owned()]);
+        let mut group: Option<&str> = None;
+        let mut anchored = |name: &str, anchor: String, problems: &mut Vec<String>| {
+            if anchor.is_empty() || !anchors.insert(anchor.clone()) {
+                problems.push(format!(
+                    "{at}: {name}'s anchor, {anchor}, is another's on its page"
+                ));
+            }
+        };
+        for set in &f.sets {
+            if let Some(g) = set.group.as_deref()
+                && group != Some(g)
+            {
+                group = Some(g);
+                anchored(g, source::anchor(g), &mut problems);
+            }
+            for working in &set.workings {
+                match &working.anchor {
+                    Some(own) if source::anchor(own) != *own => problems.push(format!(
+                        "{at}: {}'s anchor, {own}, is not an anchor's plain form, as {}",
+                        working.name,
+                        source::anchor(own)
+                    )),
+                    _ => anchored(&working.name, working.anchor(), &mut problems),
+                }
+            }
+        }
+        for set in &f.sets {
+            for value in [&set.group, &set.heading].into_iter().flatten() {
+                if !plain(value) {
+                    problems.push(format!("{at}: a heading {value:?} is not plain"));
+                }
+            }
+            if let Some(text) = &set.text
+                && let Err(e) = markdown::render(text)
+            {
+                problems.push(format!("{at}: a set's text: {e}"));
+            }
+            for working in &set.workings {
+                if !plain(&working.name) {
+                    problems.push(format!(
+                        "{at}: a working's name {:?} is not plain",
+                        working.name
+                    ));
+                }
+                if let Some(line) = &working.line
+                    && !plain(line)
+                {
+                    problems.push(format!("{at}: {}'s line is not plain", working.name));
+                }
+                let Some(face) = &working.face else { continue };
+                if !faces.insert(face.as_str()) {
+                    problems.push(format!(
+                        "{at}: {} names {face}, which another working names",
+                        working.name
+                    ));
+                }
+                if !face_name(face) {
+                    problems.push(format!(
+                        "{at}: {} names {face}, which is not a face's plain name",
+                        working.name
+                    ));
+                }
+            }
+        }
+    }
+    for (entry, _) in entries {
+        if !faces.contains(entry.facts.face.as_str()) {
+            problems.push(format!(
+                "entries/{}: no working in site/wheel/ names its face, {}",
+                entry.slug, entry.facts.face
+            ));
+        }
+    }
+    problems
+}
+
+/// The Wheel's canonical sequence, which each working carries as its `seq`:
+/// every working has a number; no two share one; the numbers run from 0 to
+/// the last with no gap, the parts in their order and each part's groups in
+/// theirs; a group's workings are numbered in the order listed, save in a
+/// braided pass, whose two strands share its numbers between them; and an
+/// entry's number is its working's. The sequence is settled in the
+/// operator's own record: the sources carry it, and nothing derives it.
+fn sequence(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
+    let mut problems = Vec::new();
+    // Each number, with the working that first took it.
+    let mut taken: BTreeMap<u32, &str> = BTreeMap::new();
+    for part in parts {
+        let at = format!("site/wheel/{}.toml", part.stem);
+        for working in part.facts.sets.iter().flat_map(|s| &s.workings) {
+            let Some(seq) = working.seq else {
+                problems.push(format!(
+                    "{at}: {} has no seq; every working carries its number in the Wheel's sequence",
+                    working.name
+                ));
+                continue;
+            };
+            if let Some(first) = taken.get(&seq) {
+                problems.push(format!(
+                    "{at}: {}'s seq, {seq}, is {first}'s; no two workings share a number",
+                    working.name
+                ));
+            } else {
+                taken.insert(seq, &working.name);
+            }
+        }
+    }
+    // The order is judged only once every working has a number of its own.
+    if problems.is_empty() {
+        problems.extend(order(parts, &taken));
+    }
+    for (entry, _) in entries {
+        let face = entry.facts.face.as_str();
+        let found = parts.iter().find_map(|part| {
+            part.facts
+                .sets
+                .iter()
+                .flat_map(|s| &s.workings)
+                .find(|w| w.face.as_deref() == Some(face))
+                .map(|w| (part, w))
+        });
+        if let Some((part, working)) = found
+            && let Some(seq) = working.seq
+            && seq != entry.facts.number
+        {
+            problems.push(format!(
+                "entries/{}: its number is {}, and its working, {}, is seq {seq} in site/wheel/{}.toml; an entry takes its working's number",
+                entry.slug, entry.facts.number, working.name, part.stem
+            ));
+        }
+    }
+    problems
+}
+
+/// The numbers' order, given that every working has one of its own: from 0
+/// with no gap, the parts in their order and each part's groups in theirs,
+/// a list in the order it lists, and a braided pass holding the numbers of
+/// its place between its strands.
+fn order(parts: &[Part], taken: &BTreeMap<u32, &str>) -> Vec<String> {
+    let mut problems = Vec::new();
+    if let Some(missing) = (0u32..).zip(taken.keys()).find(|(n, seq)| n != *seq) {
+        problems.push(format!(
+            "site/wheel: no working has seq {}; the numbers run from 0 to the last with no gap",
+            missing.0
+        ));
+        return problems;
+    }
+    let mut next = 0u32;
+    for part in parts {
+        let at = format!("site/wheel/{}.toml", part.stem);
+        for (group, sets) in part.groups() {
+            let workings: Vec<&source::Working> = sets.iter().flat_map(|s| &s.workings).collect();
+            let Ok(count) = u32::try_from(workings.len()) else {
+                continue;
+            };
+            if count == 0 {
+                continue;
+            }
+            let (first, last) = (next, next + count - 1);
+            if source::braids(&sets) {
+                // A braid's order is the numbers' own, whatever its strands
+                // list: the pass holds its numbers, and no other's.
+                if workings
+                    .iter()
+                    .any(|w| !w.seq.is_some_and(|s| (first..=last).contains(&s)))
+                {
+                    problems.push(format!(
+                        "{at}: {}'s workings must hold seq {first} to {last} between its strands, as the Wheel's order has them",
+                        group.unwrap_or("a pass")
+                    ));
+                }
+            } else {
+                for (want, working) in (first..).zip(&workings) {
+                    if working.seq != Some(want) {
+                        problems.push(format!(
+                            "{at}: {}'s seq is {}, and its place in the Wheel's order is {want}; outside a braided pass the workings are numbered in the order listed",
+                            working.name,
+                            working.seq.unwrap_or_default()
+                        ));
+                    }
+                }
+            }
+            next += count;
+        }
+    }
+    problems
+}
+
+/// The glossary's terms, anchors and forms are each unique, every term has a
+/// form, and every definition is text alone.
+fn glossary(terms: &[Term]) -> Vec<String> {
+    let at = "site/glossary.toml";
+    let mut problems = Vec::new();
+    let (mut names, mut anchors, mut forms) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
+    for term in terms {
+        if !plain(&term.name) {
+            problems.push(format!("{at}: a term's name {:?} is not plain", term.name));
+        }
+        if !names.insert(term.name.as_str()) {
+            problems.push(format!("{at}: the term {} appears twice", term.name));
+        } else if !anchors.insert(term.anchor()) {
+            problems.push(format!(
+                "{at}: {}'s anchor {} is another term's",
+                term.name,
+                term.anchor()
+            ));
+        }
+        if term.forms.is_empty() {
+            problems.push(format!("{at}: {} has no form", term.name));
+        }
+        for form in &term.forms {
+            if !plain(form) {
+                problems.push(format!("{at}: {}'s form {form:?} is not plain", term.name));
+            } else if !forms.insert(form.as_str()) {
+                problems.push(format!("{at}: the form {form} belongs to two terms"));
+            }
+        }
+        if let Err(e) = markdown::render(&term.definition) {
+            problems.push(format!("{at}: {}: {e}", term.name));
+        }
+    }
+    problems
+}

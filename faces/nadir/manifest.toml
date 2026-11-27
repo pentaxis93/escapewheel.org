@@ -1,0 +1,483 @@
+# face-code's kept face. face-unpack writes this file from package.apk and
+# the log of the face's copy off the watch; [person] is written by hand, and
+# face-unpack keeps it.
+
+[face]
+package = "com.pujie.watchfaces.watchfacepush.pujieva"
+version_code = "1"
+wff_version = "4"
+watchface = "watchface.xml"
+sha256 = "d566658849359aba9295da747757503ae530c48b1ba6cecbcd3b94f6b31e4e0d"
+
+[watch]
+model = "Pixel Watch 5"
+build = "CP3A.260905.002, Android 17"
+screen = "Physical size: 426x426; Physical density: 320"
+hour_format = "12"
+locale = "en-US"
+config = "en-rUS-ldltr-sw213dp-w213dp-h213dp-small-notlong-round-nowidecg-highdr-port-watch-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-426x426-v37"
+
+[person]
+ambient_transition_ms = -1
+copy = "original"
+licence_clear = true
+licence_fonts = ["face/assets/font/dm_mono_500_v16.ttf: DM Mono Medium, version 1.000, copyright 2020 The DM Mono Project Authors, licensed under the SIL Open Font License, Version 1.1 (its name table). Clear."]
+licence_pujie = "Pujie's Terms and Conditions, v6, effective 11 November 2025, at https://pujie.io/legal/terms, read on 25 November 2026 from the Internet Archive's copy of 27 February 2026 (the live page asks for a browser check). They say users retain all rights to the content they submit; that the Service and its original content, excluding users' content, remain Pujie's exclusive property; and that Pujie's trademarks may not be used with any product or service without Pujie's written consent. They say nothing of publishing a Watch Face Push package Pujie built and signed, which carries XML Pujie's app generated and Pujie's name. A face the operator made in Pujie's app is their own and clear to publish: Pujie's terms say users keep all rights to what they make, and a face made with Pujie's app is the operator's as an app made with Claude is its maker's. Clear."
+name = "Nadir"
+number = 5
+
+[person.configuration]
+
+[person.sample_data]
+
+[[file]]
+path = "face/assets/drawable/0c0a425b695145b5af4af613ff2bea12_d.png"
+sha256 = "fb80bcaf8a79f6f6797e2db7ea2330dc90998c793daaa362b05f810a1ddb6431"
+
+[[file]]
+path = "face/assets/drawable/21dcf4588ac24a22836d3b2692fe9528_d.png"
+sha256 = "46fd240468c71985ff4b9ea89e36ffd82a5cdd29ef34c073fbdf19f6d90afba2"
+
+[[file]]
+path = "face/assets/drawable/4d13482b6bd1402abb153a78dd2bd364_d.png"
+sha256 = "fb0df893ae8c64fe39c1f5dd97b839eb603085d211a2ffb92fb9ab9f0609dfa2"
+
+[[file]]
+path = "face/assets/drawable/50916119456d43bdb4961ac261b99862_d.png"
+sha256 = "e4efc62d9e5bd3bd3707ecc89825a28ddf45f57e903bcd47d5c83cfa685666ab"
+
+[[file]]
+path = "face/assets/drawable/53247ee7f3ef44c4b639b0d31921e713_d.png"
+sha256 = "aaa83c0cea248aadd00fe0719d30eca691110e1f991c7b830e8ee034f7878173"
+
+[[file]]
+path = "face/assets/drawable/53fee09f057d496abda29145d9ec5aba_d.png"
+sha256 = "b9aa9866bf94cf1d7a803a08cc21699db0875a60001f078f7091bdd39b6c3afc"
+
+[[file]]
+path = "face/assets/drawable/553f884f2e3444abb2d614e9a6175873_d.png"
+sha256 = "ba2ecad66665e3f1e2cd562dead3c9491eb3fe86d82468b16ef73af3a172c258"
+
+[[file]]
+path = "face/assets/drawable/5a1981e0a5f94de991d223ec82b42c95_d.png"
+sha256 = "d0dd52162f37b0069ee094ed3b852e9375dbf1cbf9cfd295edcb3cef8f5a68e0"
+
+[[file]]
+path = "face/assets/drawable/5ab7c35fc14147919901a1487e38e1f4_d.png"
+sha256 = "49166d1731423a60c215aae1e5b7f0c8e74e581a8a9e28059360de6cbaf69a63"
+
+[[file]]
+path = "face/assets/drawable/5b84fb3d931b42ecadc53921214cc642_d.png"
+sha256 = "d3406b039f17b0e69e1facb42fd9dcef5056edc7c706c44c63be193d8e039575"
+
+[[file]]
+path = "face/assets/drawable/5fcb5093983e4e1bbd4be244e341c119_d.png"
+sha256 = "85760c4319ac9eaa2ae418a024157ffbb6a79a79f44679e2b813bca818285275"
+
+[[file]]
+path = "face/assets/drawable/6e67455dff2940a580b36baea0704525_d.png"
+sha256 = "6b0e96d43a19074f3cef3cb963c3d718c132e9335f235895c3a0e92011cb76c6"
+
+[[file]]
+path = "face/assets/drawable/706c0dd248a445e8ba91ea39ab4d8876_d.png"
+sha256 = "295e263e5dec05303b104c374954a72130748704afb87cc177959beb4d16fede"
+
+[[file]]
+path = "face/assets/drawable/72ab9d1437ef4896a19ba36bf262b45f_d.png"
+sha256 = "debb8de34853866f29f29774f1f7ea7f4b866cbb110ff297cb6a2f08dbbd8463"
+
+[[file]]
+path = "face/assets/drawable/80b781b8a73444e3aadf53109599ea03_d.png"
+sha256 = "330212f655266b4ccdfbec19b0017811c20e12c30277bba5b6652f83621e95c8"
+
+[[file]]
+path = "face/assets/drawable/8f1bb91f15674dd482909acf664d600c_d.png"
+sha256 = "81fc6a807eefb6b8a6b24b246bbaeeec8f0f4b3a84cbd4f756f29134f0dc6d7b"
+
+[[file]]
+path = "face/assets/drawable/9173ff9decb947e5a1067c4eb64e0ca2_d.png"
+sha256 = "404383f5b41621e347f741f35fcd04613260dda7d9e38e64e049944797a3fe79"
+
+[[file]]
+path = "face/assets/drawable/9594e4a06f374302a1518a0c29ab2888_d.png"
+sha256 = "755dcd13c84458d8cde4a1a7a5033c85a690e68dd34e9f2e1110fd9e9b00e593"
+
+[[file]]
+path = "face/assets/drawable/99f11aeecf534eb4b895437447c6b39d_d.png"
+sha256 = "e3fe57f3eb647fdb16dc436bfb8426135dad9dccf057db491e44014f4da0a9fe"
+
+[[file]]
+path = "face/assets/drawable/9cc73e425e01429e8fb104c71d71aedf_d.png"
+sha256 = "a0bce6994da890695b2bc0d71772ed0a60546d390c1d44abdc53e73517bc9a2b"
+
+[[file]]
+path = "face/assets/drawable/a0b9835ae20b4ab5b46dfe87e27637b6_d.png"
+sha256 = "196f851356ff80058ec5c26e81c6470c61c90e27accb71aaa5a6da069b35009b"
+
+[[file]]
+path = "face/assets/drawable/a1ff66b481f24f94b5225862522efa78_d.png"
+sha256 = "1ba57edf930bee29a31d8ef38de804eb5e125a1da40a6177d0991b2637766a2e"
+
+[[file]]
+path = "face/assets/drawable/a3f4ef03cf534e1daa9b8ca3a32cd6c8_d.png"
+sha256 = "7ed0edd22d6ec4baec8f268f38d783e6cbc8d85031bde1757628efe280b88b64"
+
+[[file]]
+path = "face/assets/drawable/bfd693ec5191425a89c61dbe82e20698_d.png"
+sha256 = "28493ce58e14b6254ea3f9ea2ff450694e96c61615db3d4cd58736f841bb8e5a"
+
+[[file]]
+path = "face/assets/drawable/d034327f31554fc5b52afbc09ab4473e_d.png"
+sha256 = "003dd11c91c423c55e699e8955daefea20caef00866a882655b7becef2bdb34c"
+
+[[file]]
+path = "face/assets/drawable/d684d770e4f84fb3b96a8de8eb2c5da3_d.png"
+sha256 = "70478c109b9b5988c2f17c5694e5a475891edab0687f5e9c073928619fda13d6"
+
+[[file]]
+path = "face/assets/drawable/e5acfe93e7144031961ebfa259bf4b81_d.png"
+sha256 = "6f7dc0bf7d950b4df8669176eadfd4437224313c58ef0b1f09c6ab5555279b01"
+
+[[file]]
+path = "face/assets/drawable/eaba617f0d424197a3334cf74f93f4f1_d.png"
+sha256 = "1988159a1dac5ddc4b447d3a7823819bb7fcbcf491e7118e813a68cb0351f87a"
+
+[[file]]
+path = "face/assets/drawable/f7b61908ab9647b8a97803206d07764f_d.png"
+sha256 = "9d7c36af7343dd755b70915b0e70f4dc59be2a553c13c9a947e1a0758618f5b7"
+
+[[file]]
+path = "face/assets/drawable/fafab1f53eef43eca3f5abd3283b3027_d.png"
+sha256 = "c17c6f2735e9f36ebc37abcc158a359fb564079ba75b1d251b7328ed05c68e47"
+
+[[file]]
+path = "face/assets/drawable/fce37ea11774434ca431ec2ef652b9ef_d.png"
+sha256 = "091e771e75f99736f2992583abb0db41e73aca31e2be83e67587cce479b7bb61"
+
+[[file]]
+path = "face/assets/drawable/preview.png"
+sha256 = "d19ea75a70b1ad1361f468b9f8a67c5ce0034c31eb4c8a3bcc14392f50ae03b7"
+
+[[file]]
+path = "face/assets/font/dm_mono_500_v16.ttf"
+sha256 = "8055df2253a84993c7f16586fac775f2f7fcf1bfd191fa23bc1058a58969782a"
+
+[[file]]
+path = "face/assets/raw/watchface.xml"
+sha256 = "a7386f0c1d8c50e8652041b708f6bb2394a159e4a75d2c97ce9dfcde72893d9d"
+
+[[file]]
+path = "face/assets/xml/watch_face_info.xml"
+sha256 = "60001a3d76477162a7d74aba32359e8da0919a4d31e1711cac4ac7d1f68c7c0e"
+
+[[file]]
+path = "face/res/values/strings.xml"
+sha256 = "0b59a3c6419e5e533cd5715131ccc9f8667ea63f93ef1e7498ccc93df56dbb13"
+
+[[file]]
+path = "face/resources.json"
+sha256 = "80356ca8b140eb3ba3c19f3012c9ba1af225f1decc9cdf5a980289c29b541a6a"
+
+[[file]]
+path = "face/watchface.xml"
+sha256 = "a7386f0c1d8c50e8652041b708f6bb2394a159e4a75d2c97ce9dfcde72893d9d"
+
+[[file]]
+path = "face/xml/xml/watch_face_info.xml"
+sha256 = "c6e8c0f5a590b4f8a614a46f804694fe26d94cd22f400ef32eeec1bb028a4599"
+
+[[resource]]
+type = "drawable"
+name = "0c0a425b695145b5af4af613ff2bea12_d"
+config = ""
+id = "0x7f010018"
+file = "face/assets/drawable/0c0a425b695145b5af4af613ff2bea12_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "21dcf4588ac24a22836d3b2692fe9528_d"
+config = ""
+id = "0x7f01000c"
+file = "face/assets/drawable/21dcf4588ac24a22836d3b2692fe9528_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "4d13482b6bd1402abb153a78dd2bd364_d"
+config = ""
+id = "0x7f010015"
+file = "face/assets/drawable/4d13482b6bd1402abb153a78dd2bd364_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "50916119456d43bdb4961ac261b99862_d"
+config = ""
+id = "0x7f01001d"
+file = "face/assets/drawable/50916119456d43bdb4961ac261b99862_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "53247ee7f3ef44c4b639b0d31921e713_d"
+config = ""
+id = "0x7f010011"
+file = "face/assets/drawable/53247ee7f3ef44c4b639b0d31921e713_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "53fee09f057d496abda29145d9ec5aba_d"
+config = ""
+id = "0x7f010014"
+file = "face/assets/drawable/53fee09f057d496abda29145d9ec5aba_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "553f884f2e3444abb2d614e9a6175873_d"
+config = ""
+id = "0x7f01000d"
+file = "face/assets/drawable/553f884f2e3444abb2d614e9a6175873_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "5a1981e0a5f94de991d223ec82b42c95_d"
+config = ""
+id = "0x7f010016"
+file = "face/assets/drawable/5a1981e0a5f94de991d223ec82b42c95_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "5ab7c35fc14147919901a1487e38e1f4_d"
+config = ""
+id = "0x7f010010"
+file = "face/assets/drawable/5ab7c35fc14147919901a1487e38e1f4_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "5b84fb3d931b42ecadc53921214cc642_d"
+config = ""
+id = "0x7f01000b"
+file = "face/assets/drawable/5b84fb3d931b42ecadc53921214cc642_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "5fcb5093983e4e1bbd4be244e341c119_d"
+config = ""
+id = "0x7f01001b"
+file = "face/assets/drawable/5fcb5093983e4e1bbd4be244e341c119_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "6e67455dff2940a580b36baea0704525_d"
+config = ""
+id = "0x7f010006"
+file = "face/assets/drawable/6e67455dff2940a580b36baea0704525_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "706c0dd248a445e8ba91ea39ab4d8876_d"
+config = ""
+id = "0x7f01000e"
+file = "face/assets/drawable/706c0dd248a445e8ba91ea39ab4d8876_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "72ab9d1437ef4896a19ba36bf262b45f_d"
+config = ""
+id = "0x7f010001"
+file = "face/assets/drawable/72ab9d1437ef4896a19ba36bf262b45f_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "80b781b8a73444e3aadf53109599ea03_d"
+config = ""
+id = "0x7f010002"
+file = "face/assets/drawable/80b781b8a73444e3aadf53109599ea03_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "8f1bb91f15674dd482909acf664d600c_d"
+config = ""
+id = "0x7f010008"
+file = "face/assets/drawable/8f1bb91f15674dd482909acf664d600c_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "9173ff9decb947e5a1067c4eb64e0ca2_d"
+config = ""
+id = "0x7f010009"
+file = "face/assets/drawable/9173ff9decb947e5a1067c4eb64e0ca2_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "9594e4a06f374302a1518a0c29ab2888_d"
+config = ""
+id = "0x7f01000a"
+file = "face/assets/drawable/9594e4a06f374302a1518a0c29ab2888_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "99f11aeecf534eb4b895437447c6b39d_d"
+config = ""
+id = "0x7f010003"
+file = "face/assets/drawable/99f11aeecf534eb4b895437447c6b39d_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "9cc73e425e01429e8fb104c71d71aedf_d"
+config = ""
+id = "0x7f010013"
+file = "face/assets/drawable/9cc73e425e01429e8fb104c71d71aedf_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "a0b9835ae20b4ab5b46dfe87e27637b6_d"
+config = ""
+id = "0x7f01001f"
+file = "face/assets/drawable/a0b9835ae20b4ab5b46dfe87e27637b6_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "a1ff66b481f24f94b5225862522efa78_d"
+config = ""
+id = "0x7f010005"
+file = "face/assets/drawable/a1ff66b481f24f94b5225862522efa78_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "a3f4ef03cf534e1daa9b8ca3a32cd6c8_d"
+config = ""
+id = "0x7f010019"
+file = "face/assets/drawable/a3f4ef03cf534e1daa9b8ca3a32cd6c8_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "bfd693ec5191425a89c61dbe82e20698_d"
+config = ""
+id = "0x7f010007"
+file = "face/assets/drawable/bfd693ec5191425a89c61dbe82e20698_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "d034327f31554fc5b52afbc09ab4473e_d"
+config = ""
+id = "0x7f010012"
+file = "face/assets/drawable/d034327f31554fc5b52afbc09ab4473e_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "d684d770e4f84fb3b96a8de8eb2c5da3_d"
+config = ""
+id = "0x7f01000f"
+file = "face/assets/drawable/d684d770e4f84fb3b96a8de8eb2c5da3_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "e5acfe93e7144031961ebfa259bf4b81_d"
+config = ""
+id = "0x7f01001a"
+file = "face/assets/drawable/e5acfe93e7144031961ebfa259bf4b81_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "eaba617f0d424197a3334cf74f93f4f1_d"
+config = ""
+id = "0x7f01001c"
+file = "face/assets/drawable/eaba617f0d424197a3334cf74f93f4f1_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "f7b61908ab9647b8a97803206d07764f_d"
+config = ""
+id = "0x7f01001e"
+file = "face/assets/drawable/f7b61908ab9647b8a97803206d07764f_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "fafab1f53eef43eca3f5abd3283b3027_d"
+config = ""
+id = "0x7f010017"
+file = "face/assets/drawable/fafab1f53eef43eca3f5abd3283b3027_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "fce37ea11774434ca431ec2ef652b9ef_d"
+config = ""
+id = "0x7f010004"
+file = "face/assets/drawable/fce37ea11774434ca431ec2ef652b9ef_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "preview"
+config = ""
+id = "0x7f010000"
+file = "face/assets/drawable/preview.png"
+selected = true
+
+[[resource]]
+type = "font"
+name = "dm_mono_500_v16"
+config = ""
+id = "0x7f020000"
+file = "face/assets/font/dm_mono_500_v16.ttf"
+selected = true
+
+[[resource]]
+type = "raw"
+name = "watchface"
+config = ""
+id = "0x7f030000"
+file = "face/assets/raw/watchface.xml"
+selected = true
+
+[[resource]]
+type = "string"
+name = "app_name"
+config = ""
+id = "0x7f040000"
+value = "Pujie Watch Faces"
+selected = true
+
+[[resource]]
+type = "string"
+name = "display_message"
+config = ""
+id = "0x7f040001"
+value = "On-device WF"
+selected = true
+
+[[resource]]
+type = "xml"
+name = "watch_face_info"
+config = ""
+id = "0x7f050000"
+file = "face/assets/xml/watch_face_info.xml"
+selected = true

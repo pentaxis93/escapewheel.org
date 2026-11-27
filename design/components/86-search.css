@@ -1,0 +1,29 @@
+/* The search page: a field under its title, a line that says what was
+   found, and the results, each a title and the passage round the words
+   found. The status line keeps its height, so nothing moves when it speaks. */
+.search { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
+.search h1 { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); margin: 0 0 var(--space-3); }
+.search-form input {
+  display: block; width: 100%; margin: 0; padding: var(--space-2) 0; border: 0; border-bottom: 1px solid var(--color-ink-quiet); border-radius: 0;
+  background: none; color: var(--color-ink); font: var(--type-opening)/1.35 var(--font-text); appearance: none; -webkit-appearance: none;
+}
+.search-form input::-webkit-search-cancel-button, .search-form input::-webkit-search-decoration { -webkit-appearance: none; }
+/* The field's focus is an active state: its rule takes the accent, and doubles. */
+.search-form input:focus { outline: none; border-bottom-color: var(--color-accent); box-shadow: 0 1px 0 var(--color-accent); }
+.search-status, .search-note, .search-tags { font: var(--type-note)/1.5 var(--font-data); color: var(--color-ink-quiet); margin: var(--space-3) 0 0; }
+.search-status { min-height: 1.5em; }
+.search-tags { margin-top: var(--space-8); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; }
+.search-tags a { text-decoration: none; }
+.search-tags a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.search-results { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
+.search-results:not(:empty) { border-top: 1px solid var(--color-hairline); }
+.search-results li { padding-block: var(--space-4); border-bottom: 1px solid var(--color-hairline); }
+.search-results a { font-weight: var(--font-weight-bold); text-decoration: none; }
+.search-results a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.search-results p { margin: var(--space-1) 0 0; color: var(--color-ink-quiet); overflow-wrap: break-word; }
+/* The tags found in an entry: each under its facet's label, in the data's mono. */
+.search-results .found-tags { font: var(--type-note)/1.5 var(--font-data); }
+.search-results .facet-label { font: var(--font-weight-medium) var(--type-label)/1.5 var(--font-data); letter-spacing: .16em; text-transform: uppercase; }
+/* A word found is set in ink on the raised ground, over a fine rule. */
+.search-results mark { background: var(--color-raised); color: var(--color-ink); box-shadow: inset 0 -1px 0 var(--color-ink-quiet); }
+.search-results a mark { color: inherit; }

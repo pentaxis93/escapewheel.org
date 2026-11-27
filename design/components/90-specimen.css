@@ -1,0 +1,17 @@
+/* The specimen page, which only the preview serves. */
+.spec-section { margin-top: var(--space-16); }
+.spec-section > h2 { margin: 0 0 var(--space-6); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: var(--space-4); }
+.swatch div { aspect-ratio: 1.4; border: 1px solid var(--color-hairline); }
+.swatch p { margin: var(--space-2) 0 0; font: var(--type-label)/1.4 var(--font-data); color: var(--color-ink-quiet); }
+.types p { margin: 0 0 var(--space-4); }
+.types .t { font: var(--type-label)/1 var(--font-data); color: var(--color-ink-quiet); display: block; margin-bottom: 4px; }
+.spaces { display: flex; align-items: flex-end; gap: var(--space-6); flex-wrap: wrap; }
+.spaces > div > div { background: var(--color-accent); }
+.spaces p { font: var(--type-label)/1 var(--font-data); color: var(--color-ink-quiet); margin: var(--space-2) 0 0; }
+.beats { display: flex; align-items: flex-end; height: 40px; border-bottom: 1px solid var(--color-hairline); }
+.beats span { flex: 1; border-left: 1px solid var(--color-ink-quiet); height: 14px; }
+.beats span.s { height: 40px; border-left-color: var(--color-ink); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); align-items: start; }
+.marks { display: flex; gap: var(--space-12); align-items: center; flex-wrap: wrap; color: var(--color-ink); }
+@media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }

@@ -1,0 +1,1029 @@
+# sigil-library: escapewheel.org, a horological grimoire
+
+Slug: sigil-library
+Home: escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`), a Radicle
+repository.
+
+## Purpose
+
+escapewheel.org is a horological grimoire: the Wheel's sigil library, and
+the notes of its workings. "A horological grimoire" is the operator's phrase
+and the site's short description wherever one is declared: `site.toml`'s
+`description` gives it to the home page's description, the feed's subtitle
+and the line that opens `llms.txt`; the frame sets it beside the site's
+name, and the cards print it. It is
+a static site on WeForge Pages, built from this repository, with a look of
+its own made as a small design system that lives in the repository. Each
+working of the Wheel has an entry, and each entry draws the working's face
+live in the browser from the Watch Face Format (WFF) code the repository
+keeps. The same repository keeps the Escape Wheel, the operator's own prayer
+wheel, whose prayers are those faces' code.
+
+The site is the sigil library: each working and its face are kept here once
+published, and there is no second archive.
+
+## What these documents hold
+
+The repository's documents and the site record the Wheel's topology: its
+arcs (the Hub and the four Pantheons), their passes, the workings and their
+order, and what each face holds, which is its form, its code and its prayer.
+They record nothing of the practice's ceremony, which is the operator's own
+and is written down nowhere here. The site shows the sigils, their symbology
+and the power of their forms.
+
+Two further rules bind every public text. No working's statement of intent
+appears outside its own entry. And only the Wheel's workings are here: a
+personal face outside the Wheel never enters the repository or the site.
+
+## Terms
+
+- **The operator** owns the Wheel, its faces and the site.
+- **The liaison** is the session that speaks for the operator in WeForge's
+  city, and drafts for them.
+- **The Wheel** is the operator's sequence of workings. Each working holds
+  one archetype and takes the form of a watch face.
+- **An arc** is one of the Wheel's five divisions: the Hub, then Pantheons I
+  to IV. The word is the operator's. In the source and the program an arc is
+  a **part**, as `site/wheel/<n>-<part>`.
+- **An entry** is one working's page on the site, numbered in the Wheel's
+  order from #0.
+- **A kept face** is a face in the form face-code sets
+  ([docs/face-code.md](../../face-code.md)): `faces/<face>/package.apk`,
+  `face/`, `manifest.toml` and `evidence/`.
+- **The Escape Wheel** is the operator's wheel in Prayer Wheel's format
+  (`rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw`, its README's section "What a wheel
+  is"), kept in this repository.
+- **Babbie** is the city's build host, on the operator's tailnet.
+- **Pages** is WeForge Pages, which serves a repository's canonical `pages`
+  branch as a static site (weforge-commons ADRs 0009 and 0010, and the Pages
+  guide on weforge.build).
+
+## The principles the design rests on
+
+- **A working's identity is its code.** The face's WFF XML is what is kept,
+  what the site draws, and what is turned in the Escape Wheel. The code is
+  the native face, so no still image stands in for one anywhere on the
+  site. A face must be drawn well on every surface and need not be drawn
+  identically across them: where the code is the same, small differences in
+  drawing do not matter.
+- **Entries are numbered in the Wheel's order from zero.** Salt & Void is
+  #0, the zero point of the Wheel's own architecture, and Panthera is #1.
+- **An entry is published on the operator's word.** Nothing goes up by
+  default or by program. A kept face's code may be public in the repository
+  before its entry is published; the site serves a face's tree only once it
+  has an entry.
+- **The site does not explain itself.** It begins with the concepts the
+  Wheel rests on, builds up to the Wheel's architecture, and then breaks it
+  down: each arc opens to its workings, and each working to its entry. A
+  reader is led through the concepts to the architecture, not told how the
+  site works.
+- **The site teaches the method, and does not advertise it,** so that others
+  can forge workings of their own. The method is a first-class page: it is
+  in the sitemap, in every page's footer beside the arcs, among the
+  glossary's locators, and linked wherever the copy names it. It is not in
+  the top navigation, and no page calls the reader to it.
+- **The register is erudite and exact.** The site is written for
+  practitioners and scholars. It uses the exact term, glossed and linked,
+  and never breaks a precise idea into careful plain words, which would talk
+  down to the reader the site is for.
+- **Names are the traditions' own terms, glossed and linked.** Pantheon IV
+  is "The Brahmaviharas", and the Hub's fourteen strands are headed by their
+  traditions' terms. One thing has one name: what a working is set into is
+  the vessel, the Hub's own term and alchemy's, in the copy, the lines, the
+  glossary and the entries alike.
+- **Transliteration is the scholarly one,** with its marks (iddhipāda,
+  suññatā, taḥliya), wherever the site's fonts can set them, and never in an
+  original script. The Latin subsets compose a macron, a dot below, a tilde
+  and an acute from their combining marks; a word that needs any other mark
+  keeps its plain form (`design/fonts/README.md`). Chinese stays in pinyin
+  without tone marks, as its scholarship writes it.
+- **Each arc is shown as far as it is elaborated.** Nothing developed is
+  trimmed, an arc's page grows as the arc does, and the site states no count
+  of workings or of entries, anywhere: not a total, and not a tag's.
+- **The look comes from the Wheel's own design language:** horological
+  geometry, the escape wheel turning steady tension into separate pulses,
+  the Glance Test (a face reads at a glance as ordinary horological design),
+  and the lab-notes framing.
+- **The look is a small design system in the repository, which is its source
+  of truth.** It depends on no outside design tool. A good design system
+  makes every interface built on it better, so the tokens and their compiler
+  stay separable from the site.
+- **The Escape Wheel is public, in this repository.** Its prayers are
+  published workings. Prayer Wheel's README advises keeping a wheel private;
+  that advice is for a private practitioner's wheel and does not bind this
+  one.
+- **A face the operator made in Pujie's app is the operator's own** and
+  clear to publish. Pujie is named nowhere on the site, and never with a
+  logo or mark, since Pujie's terms reserve its trademarks.
+- **Two acts are the operator's own.** One is registering the repository
+  with WeForge, which commits them publicly. The other is setting the
+  domain's DNS records at its registrar.
+
+## Repository layout
+
+```text
+README.md                    what escapewheel.org is, the layout, the commands
+.gitattributes               * -text: no tool rewrites the bytes of a face or a prayer
+.weforge/                    config.toml and pages.toml, once the repository is public
+faces/<face>/                a kept face: package.apk, face/, manifest.toml, evidence/
+wheel/                       the Escape Wheel, a wheel in Prayer Wheel's format
+  manifest                   one line per prayer: hash, two spaces, the face's name
+  <sha256>.xml               each prayer: the bytes of its face's watchface.xml
+  .gitattributes             * -text, as Prayer Wheel's README asks, at the wheel's top
+  docs/README.md             what this wheel is (Prayer Wheel ignores directories)
+entries/<n>-<face>/          one directory per published entry, as entries/0-salt-and-void/
+  entry.toml                 the fixed facts
+  <section>.md               one file per section the entry holds
+design/                      the design system, apart from the site
+  tokens.json                design tokens in the W3C Design Tokens format
+  tokens.dark.json           the colours of the dark theme
+  contrast.json              the ink-on-ground pairs the contrast check reads
+  components/*.css           the components, built on the tokens alone
+  fonts/                     the self-hosted fonts and their licences
+  mark.svg, mark-small.svg   the site's mark, and its small drawing
+  favicon.ico, apple-touch-icon.png   the small drawing as images, 32 and 180 px
+  specimen/                  the specimen page's template
+site/                        the site's settings, template, copy and face module
+  site.toml                  the origin, the repository's address, the description
+  templates/page.html        the one page template
+  copy/                      the home page's, the method's and the colophon's copy
+  tags.toml                  the words of the tags shown otherwise than written
+  wheel/<n>-<part>.toml      a part of the architecture: its name, theme and workings
+  wheel/<n>-<part>.md        that part's telling
+  glossary.toml              the technical glossary
+  face.js                    the module that draws a face
+tools/tokens/                Rust: tokens.json to CSS; knows nothing of the site
+tools/site/                  Rust: check, render, preview, publish
+tools/frames/                the pinned Chromium's drivers: cards, the review pack, the tests
+proof/, vendor/wff_web/      face-code's proof page, and the pinned renderer the site uses
+docs/site.md                 the routes: an entry, the preview, publishing, going public
+```
+
+The layout carries these rules:
+
+- **On `main`, an entry's directory exists only once the entry is
+  published.** An entry is drafted on a branch and a patch, and merges at
+  the operator's word (see [Drafting an entry](#drafting-an-entry)).
+- **The site serves a face's tree only when that face has an entry.**
+  `package.apk` and `evidence/` are never copied to the site; an entry links
+  to its face's package where it is kept, in the repository.
+- **A prayer's file is its face's `watchface.xml`, byte for byte,** named by
+  its SHA-256 with the extension `.xml`, as Prayer Wheel's `add` names a
+  copy. The manifest lists the prayers in the Wheel's order, and each
+  prayer's name is the face's name, as `Salt & Void`.
+- **`design/` and `tools/tokens/` depend on nothing in `site/`.**
+- **`site/wheel/` is the one home of the Wheel's topology.** The site
+  renders its arcs from it, and the colophon links to it in the repository.
+- **A part's `.toml`** holds `label` (as `The Hub`), `name` and `theme`,
+  each one plain line, and its workings in `[[set]]` tables, in order. A set
+  may hold `group` (a heading over it and the sets after it, until the next
+  group), `text` (Markdown, set after the group's heading), `heading` (its
+  own) and its `[[set.working]]` tables. A working holds `name` and `seq`,
+  and may hold `line` (one plain line), `face` and `anchor` (its anchor on
+  the arc's page, in place of its name's, where two workings of one page
+  bear one name: the Hub's fifth pass has a Viriya, at `#viriya-bala`, as
+  its second has, at `#viriya`). How much a part tells is
+  the copy's choice, not the schema's: a working may simply have no line.
+- **A working's `seq` is its number in the Wheel's canonical sequence,**
+  from 0. The sequence is settled in the operator's own record, and these
+  sources carry it: the site follows the numbers and derives no order of
+  its own, and where the two disagree the record is right and the sources
+  are corrected. The numbers run through the arcs in their order, and
+  through each arc's groups in theirs. A group's workings are numbered in
+  the order listed, except in a braided pass, whose two strands share the
+  pass's numbers between them. An entry's `number` is its working's `seq`.
+- **A working names its face, by the face's directory name,** whether or not
+  the face's code is kept. The working shows that face and links to its
+  entry only once the entry is published; until then it shows its name and
+  line alone.
+- **The glossary** holds `[[term]]` tables, each with `name`, `forms` (the
+  exact forms that link to it) and `definition` (Markdown). A term's anchor
+  is its name in lowercase, with each run of other characters a hyphen. An
+  anchor drops a transliteration's marks, so `Suññatā` stands at `#sunnata`,
+  and the glossary orders a marked letter as its plain one.
+- **The repository root's `.gitattributes` holds `* -text`.** Git then never
+  rewrites line endings in a face's XML or a prayer, since such a change
+  would change its hash and so its identity.
+
+## The look: a small design system
+
+The idea is a watchmaker's lab notebook. The page is still and exact, as a
+dial is. Only the faces move, and the site's own small motions advance in
+beats, as an escape wheel releases a spring's tension one tooth at a time.
+`design/README.md` says how a token or a component is changed.
+
+### Tokens
+
+`design/tokens.json` uses the W3C Design Tokens Community Group format, a
+standard format, not a tool's. Its groups:
+
+- **Colour.** There are two complete themes, chosen by the viewer's setting.
+  The dark theme's colours are in `design/tokens.dark.json`, which overrides
+  only tokens of `tokens.json`.
+  - Light: a warm paper ground (`#F4F1EA`), graphite ink (`#1C1D1F`) and a
+    fine hairline grey.
+  - Dark: a near-black ground (`#0E0F11`) with paper-tinted ink.
+  - One accent, in both: heat-blued steel, the colour of a watch's blued
+    hands and screws (`#2C4F86` light, `#7FA3D9` dark). It marks links and
+    active states only.
+  - The dial well is true black (`#000000`) in both themes, as the watch's
+    screen is. A face's own colours never enter the site's palette, so the
+    system fits every face.
+- **Type.** Two open-licence (SIL OFL) families, self-hosted as subset WOFF2
+  files, each from its pinned upstream release with its hash and licence
+  recorded beside it, so the site never loads a font from elsewhere:
+  - Source Serif 4 for the journal's text;
+  - IBM Plex Mono for data, numbers, dates and labels.
+
+  Labels are set in small tracked capitals, as dial printing is, and figures
+  are tabular.
+- **Space.** A 4 px base on a modular scale, and one text measure of 66
+  characters.
+- **Geometry.** The dial's own numbers: 60 minute divisions with every fifth
+  heavier, and 12 hour stations. The rule, the dial well and the mark are
+  drawn from them.
+- **Tempo.** The beat. A movement at 21,600 vibrations an hour makes 6 beats
+  a second, so one beat is 167 ms. The site's few transitions step at the
+  beat (CSS `steps()`) instead of easing, and reduced motion removes them.
+
+`tools/tokens` compiles the files to CSS custom properties: the base tokens
+under `:root`, and the dark theme under `@media (prefers-color-scheme: dark)`.
+The ink-on-ground pairs the contrast check reads are declared in
+`design/contrast.json`, so `tools/tokens` stays generic.
+
+### Components
+
+`design/components/` holds these, each built on the tokens alone:
+
+- **the page frame:** the mark and "escapewheel.org · a horological grimoire",
+  the navigation, and the footer, whose last line reads "Notes from the
+  escapement" beside the feed's sign, an inline drawing in the footer's ink.
+  Below 720 px the name stands beside the mark with "a horological grimoire"
+  on a line of its own under it, and the navigation takes the next row. The
+  link past the head, which a keyboard meets first, shows at the page's top
+  edge when it has the focus, above the mark and clear of it;
+- **the minute-track rule:** a fine-tick divider;
+- **the dial well:** a black round dial with a thin bezel ring, the face's
+  canvas inside, a minute track round a large well, and beneath it the
+  control of the face's two forms, Active and Ambient, whose keys are 28 px
+  tall, and 40 px under a coarse pointer;
+- **the entry head:** the working's place in the Wheel, the number in mono
+  (`№ 0`), the name in serif, the working's line, and the day published
+  small;
+- **the section:** a mono label over serif text, the label a heading with a
+  quiet link to itself, and a block quote set as a statement;
+- **the data list:** the hash and the code's links, in mono;
+- **the map row:** an arc's label, name and theme, with what it holds named
+  and the small live faces of its published entries;
+- **the working list:** an arc's workings in order, each a name and its
+  line, with a small live face where its entry is published;
+- **the braid:** two threads, their crossings and their beads, which carry
+  a pass's workings in sequence, each on its strand's side;
+- **the glossary's terms and the term link:** a term in running text is
+  marked lightly, so a passage full of terms still reads as text.
+
+### The mark
+
+The mark is a fifteen-tooth club-tooth escape wheel, drawn in SVG. It is the
+site's sign, and the social preview of the pages that are not an entry's. A
+small solid drawing of it serves at 32 px and under: the page's head and the
+browser's tab.
+
+The small drawing is also kept as two images, in the light theme's ink on its
+ground: `design/favicon.ico`, 32 px, for a browser that reads no SVG icon,
+and `design/apple-touch-icon.png`, 180 px, for a home screen. They are design
+assets, committed: `tools/frames/icons.mjs` draws them from
+`design/mark-small.svg` and the tokens' two colours in the pinned Chromium,
+and `bin/check` draws them again and compares them byte for byte, so the
+images kept are always the small mark's. `site render` copies them to
+`/favicon.ico` and `/apple-touch-icon.png`, and every page's head names the
+`.ico`, the SVG and the home screen's icon.
+
+### The specimen
+
+`design/specimen/` renders every token and every component, in both themes,
+at phone and desktop widths. Its dial wells show Salt & Void and Panthera
+side by side, each drawn live from its kept code, so the system is judged
+against its outlier and against a plainer face at once: Salt & Void keeps a
+visible central seal and six radial glyphs, while the workings after it read
+as ordinary horological design. Panthera is drawn with the neutral sample
+data its manifest names, and labelled "drawn for the design check, not yet
+compared", since its drawing has not been compared with the watch.
+`site preview` serves the specimen, and `site render` leaves it out of what
+is published.
+
+## The site's pages
+
+The site is one path, read in order: the concepts, the Wheel's architecture,
+each arc, each working's entry, and at the end, the method.
+
+- **`/`:** the home page. Its first line is the operator's: "Three ancient
+  ideas. One escape wheel." It opens with the three concepts the Wheel rests
+  on (Chora, Zoe and the Braid) and the Wheel's order. Its last paragraph
+  says that the map shows the whole architecture while only part of it is
+  elaborated and few faces exist, that the unfolding continues, and that
+  the feed, linked there, is the way to follow it; it names no cadence and
+  asks for no address. Then the map, headed "The Arcs": the Hub and the four
+  Pantheons in order, each row linked to its arc's page by its label and
+  name, with its theme, what it holds by name (an arc in groups names its
+  groups; an arc in one list names the workings whose faces are not shown),
+  and a small live face for each of its workings' published entries, linked
+  to the entry. An arc with no published entry still has its row and its
+  link.
+- **`/wheel/<part>/`:** one page for each arc. Its telling, then its
+  workings, grouped as the arc groups them, as the Hub's eight
+  passes: a group's workings in their listed order, and a pass of two
+  strands as a braid, in its own sequence (see [The braid](#the-braid)). A working shows its name, and its line where it
+  has one. A working with a published entry also shows its face, drawn live,
+  its number and its entry's name; the face and the name both lead to the
+  entry. Each group and each
+  working has an anchor of its own. The foot row names the arc before and
+  after by its label; the last arc's leads on to the method.
+- **`/method/`:** the method on one page: the rule every working keeps, and
+  the two operations that make the sigil, symbolic reduction and horological
+  transmutation.
+- **`/glossary/`:** the technical glossary, which is the entries'
+  vocabulary: each term, in alphabetical order, with its definition and its
+  locators, each under an anchor of its own. The locators are the pages the
+  term occurs on, set small with no label. Wherever possible a definition
+  links to an authoritative page of a real, living lineage. Such a link
+  leads to a page that names the term, or to a page on the person's own
+  work, and that page is a lineage's own or a recognised scholarly
+  reference; where no such page is found the term has no link.
+- **`/entries/<n>-<face>/`:** an entry (see [An entry](#an-entry)). Its head
+  links up to its arc, its group and its working's place there.
+- **`/tags/<facet>/<value>/`**, **`/tags/<facet>/`** and **`/tags/`:** a
+  page for each tag in use, as `/tags/condition/rumination/`, with its
+  facet's name over its value and its entries in the Wheel's order, each as
+  a working stands on its arc's page, with its face, its working's name and
+  line and its own name; a page for each facet in use, as
+  `/tags/condition/`, which says in a line what the facet is and sets its
+  values in one flowing list, which wraps as a long facet needs; and the
+  tags' index, which sets each facet in use under its name, in the facets'
+  order, with the same line and list. No page counts a tag's entries. A
+  closed facet's values stand in the facet's own order, and any other's in
+  alphabetical order. A tag's page leads up to its facet's,
+  and a facet's to the index. With no tag on any entry there is none of
+  these pages, and nothing links to them.
+- **`/search/`:** search across the site, in the reader's browser (see
+  [Search](#search)).
+- **`/colophon/`:** how a face is kept as its code and drawn by wff_web at
+  its pinned commit; the Escape Wheel and how its prayers are named by hash;
+  the type and its licences; the repository's address, and a link to
+  `site/wheel/` there, the Wheel's topology in the source.
+- **`/feed.xml`:** an Atom feed of the entries, titled with the site's name
+  and subtitled with its description, the newest first, each with
+  its sections in full, since even a fragment may be of use and the feed
+  links back to the site. An entry's categories are its arc and its tags, each tag as written
+  (`condition:rumination`) under a label to read (`Condition: rumination`), which gives the value as the site shows it. Each entry's `<updated>`, and the feed's own, come
+  from `published`, never from the time of the build.
+- **`/sitemap.xml`** and **`/404.html`:** every page's address in the path's
+  order, the tags' index, each facet's page and its tags' pages after the entries, and a page for an address that is not kept, leading back to the
+  map. Pages serves `/404.html`, with status 404, for any address the site
+  does not hold, and needs no configuration to do so (see
+  [A missing address](#a-missing-address)); every address in the page is
+  given from the site's root, so it serves at any depth.
+- **The Markdown twins:** beside the `index.html` of the home page, each
+  arc, the method, the glossary, the colophon, each entry, each tag's page,
+  each facet's page and the tags' index, an `index.md`,
+  named in the page's head as its `text/markdown` alternate, so that an
+  agent reads the site as text. A twin holds the page's text from the same
+  sources: the copy and sections as written, and the facts the page shows
+  (an entry's number, name, day published, place in the Wheel, tags by facet, code,
+  prayer and package; an arc's workings with their lines). It holds no control and no
+  site navigation beyond the path's next and previous links.
+  A link to a page that has a twin goes to that twin; a link to a face's
+  code, the repository or another site stays as it is. An entry's twin is
+  that entry in another form, so its statement of intent is in it, as on the
+  page. Terms are not linked to the glossary in a twin. An arc's twin lists
+  a braided pass as one list in the page's sequence, each working with its
+  strand's heading after its name, as
+  `- **Calcination** (Clearing, by solve): …`.
+- **`/llms.txt`:** the site for agents, in the llms.txt form: a title, one
+  line, then the twins in the path's order: the home page, the arcs, the
+  method, then the entries in number order, then the glossary, the
+  colophon, the tags' index where there are tags, the feed, and the search
+  index.
+
+The main navigation names the Wheel (the home page), the glossary, the
+colophon and search. The footer names the arcs and the method and, on its last line,
+the feed under a small feed sign. Every page's head also names the feed as
+its Atom alternate, so a feed reader finds it from any address.
+
+**The braid.** From its first pass on, the Hub's page shows the braid and
+adds no word about it. A pass of two strands is one list of its workings in
+their sequence, one working to a row, so that vertical position is the
+order. Each working stands on its strand's side, and each strand's heading
+stands at the head of its side.
+
+The sequence is the Wheel's canonical one: the workings stand in the order
+of their `seq`, whatever order their strands list them in, and whether or
+not they are made. A new entry therefore changes nothing of the order. A
+working shows a number only once it has an entry, and the number is the
+entry's, which is its `seq`. The site states no count of the workings.
+
+Two threads run down the page through every such pass, one in graphite and
+one pale. The graphite thread runs on the side of the working at hand and
+carries a bead for it, closed where the working is made and open where it is
+not yet. The threads cross between two consecutive workings on different
+sides and run straight between two on the same side; between two passes they
+cross where the one ends on the side the next does not begin on. On a wide
+screen the threads run down the middle of the page, the first strand to
+their left and the second to their right, with the faces in a lane on either
+side of the threads. On a narrow screen the threads run down the left edge,
+the workings keep their one sequence beside them, and the second strand, its
+heading as its workings, stands indented. The threads, crossings and beads
+are drawn by the stylesheet alone, in the design system's own inks. A
+working arrived at by its anchor is marked by its bead and its name, in the
+accent.
+
+The markup's order is the sequence. Each strand's heading remains a heading,
+and each working carries its strand's heading as text that is not shown, so
+that a screen reader hears the workings in order, each with its strand. That
+text is left out of the search index. Any arc with a group of exactly two
+headed sets is set the same way.
+
+A small face on the map or an arc's page is a link to its entry for a
+pointer. Its entry's name beside it is the same link, and is the one a
+keyboard and a screen reader meet.
+
+**The foot row.** An arc's page, the method and an entry end with a row that
+names the neighbours with arrows, and between them the page's place, as
+`← Panthera   The Hub · Pass 1   Meniscus →`. An arc goes by its label
+alone, as `← The Hub   The Wheel   Pantheon II →`. The row's two sides are
+equal columns and the place takes its own width, so the place stands at the
+row's centre whatever stands beside it; below 720 px the three stand one
+under another. It carries no words of time: every working is in the Wheel
+at all times.
+
+**The glossary's links.** In every section of an entry, in the copy, in each
+arc's telling and lines, and in the glossary's own definitions, the first
+use of a term in each section, telling, line or definition links to the
+term's anchor on `/glossary/`. A term is matched by the exact forms the
+glossary lists for it, case and all, as whole words, the longest form first.
+A term is never linked inside a link, a heading, code or a block quote, so a
+statement of intent stays bare; nor within its own definition. Linking adds
+markup and changes no word. A section's own label links to its term where
+the glossary defines one, as Morphology, and the headings of a pass's
+strands link their terms once on the page.
+
+The site sets no cookies, runs no analytics, and loads nothing from another
+host. Every page names its address under the apex, `https://escapewheel.org/`,
+as canonical.
+
+**The social preview.** When a link is shared, the receiving app shows a
+stored image, since it runs no scripts. Each page names the one that serves
+it best:
+
+- **an entry:** a card of 1200 × 630 px with the face drawn from its code at
+  10:09:15 UTC on the entry's `published` date, with the sample data its
+  manifest names, on true black, with its number and name. It is rendered at
+  build time and used only as the preview, never on a page;
+- **every other page** (the home page, the arcs, the method, the glossary
+  and the colophon): a card of the mark, with the site's name and "A
+  horological grimoire" under it.
+
+**Links to the repository.** The site links into the repository through
+WeForge's Explorer, the browsable view of a Radicle repository:
+
+- the repository: `https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`
+  (weforge's `docs/registry.md` gives the form `<explorer>/nodes/<public host>/<rid>`);
+- a file or directory on the default branch: that address followed by
+  `/tree/<path>`, for `faces/<face>/`, `wheel/<sha256>.xml` and `site/wheel/`.
+
+The Explorer is a single-page app that answers 200 for any path, so no check
+fetches these links; their form is confirmed in a browser.
+
+### Search
+
+The site is searched in the reader's browser, from an index the site
+program writes itself. Nothing is asked of another host, and nothing typed
+leaves the browser. A site of this size needs no search engine: the index is
+one small file.
+
+- **The index** is `/assets/search.json`: one record for each page (the home
+  page, each arc, the method, the colophon and each entry) and one for each
+  term of the glossary, under the term's own anchor. A record holds its
+  path, its title and its text: the words of the page's body as rendered,
+  without markup, navigation, the control of a face's forms or the data
+  list. The text leaves out what the record holds apart or what every page
+  of its kind shares: the page's title, an entry's number, the day it was
+  published, the labels over its sections, and its tags. An entry's record
+  holds its tags apart, each as its facet's label, its value as shown and
+  its value as written, in the facets' order. The tags' pages (the index, a
+  facet's page and a tag's own) have no record: a tag is found through the
+  entries that carry it. The records stand in the order the pages are
+  written, so the same commit gives the same bytes.
+- **The page** is `/search/`: a field that the page's title labels, a status
+  line, and the results. `site/search.js`, served as `/assets/search.js`,
+  reads the index and answers as the reader types. Every word asked must be
+  in a record's title, text or tags; letters match whatever their case and
+  without a transliteration's marks, so `sunnata` finds Suññatā. A record
+  with a tag that holds a word stands above one whose title holds it, and
+  that above one whose text alone does: a reader who searches for a
+  condition, as `rumination`, finds first the entries that meet it. A tag is
+  matched by its value as shown (`mental noise`, `five vāyus`) or as written
+  (`mental-noise`, `five-vayus`). A result is the record's title, linked; the
+  tags found, each under its facet's label, as `Condition: rumination`; and
+  the passage round the first word found, with the words marked. The address carries what was asked, as
+  `/search/?q=clearing`, so a search can be linked. The field and the status
+  line keep their places, and the results only grow below them. Without
+  script the page says that search runs by script, and points to the Wheel
+  and the glossary. Where the entries carry tags, the page names the tags'
+  index.
+- The page is in the main navigation. It has no twin, is not in the
+  sitemap, and asks search engines not to list it. `/llms.txt` names the
+  index, which an agent can read whole.
+
+## The copy: the operator's to change
+
+All the site's words are the operator's to change, in the source, without
+code:
+
+- `site/copy/home.md`: the concepts and the Wheel's order;
+- `site/wheel/`: each arc's telling and its workings' lines;
+- `site/copy/method.md`: the method;
+- `site/copy/colophon.md`: the colophon;
+- `site/glossary.toml`: the glossary's terms, their forms and definitions.
+
+The copy is drafted for the operator in the site's register and is theirs to
+read before it goes up. The rules on the copy ([What these documents
+hold](#what-these-documents-hold) and the principles above) are kept by
+review, the liaison's and then the operator's. `site check` proves only what
+a program can: that the copy is Markdown text alone, with no raw HTML and no
+images, and that a page's copy does not set the page's own title.
+
+## An entry
+
+### Its source
+
+`entries/<n>-<face>/` holds the following.
+
+`entry.toml` holds the fixed facts, and nothing else:
+
+```toml
+number = 0
+name = "Salt & Void"
+face = "salt-and-void"      # its directory under faces/
+published = 2026-11-26      # the day the entry is published
+tags = ["direction:clearing"]  # optional: each a facet and a value
+library = "https://…"       # optional: the face's page in its public library
+```
+
+These fields are the whole schema: four that every entry has, and `tags`
+and `library`, which an entry may leave out. `library` is set once the face is
+published in its public library, and is an `https` address. The link reads
+"In the public library": the library is not named, and the address shows
+where it leads. `published` is a date alone, and an entry
+carries one date.
+
+**Tags.** A tag names something a reader may come looking for, such as a
+failure mode in her own life, so that she is led straight to the entries
+that bear on it. The tags are the operator's: none is made up for an entry.
+A tag is a facet and a value, written `facet:value`, as
+`condition:rumination`. The facets are a closed set of six, shown in this
+order:
+
+- `direction`: the way the face works, `clearing` (emptying, grounding,
+  dissolving, eliminating) or `charging` (igniting, receiving, energising,
+  circulating). A tagged entry has exactly one. A direction is the face's
+  own, and a strand is the braid's placement of a working: a working in a
+  pass's charging strand may have an entry whose direction is clearing.
+- `condition`: what the face meets, the condition it is set against, as
+  `mental-noise`.
+- `state`: what the face cultivates, the quality arrived at, as `vacuity`.
+- `lineage`: the tradition or taxonomy the face is anchored in, as `spare`.
+- `element`: `void`, `earth`, `water`, `fire` or `air`.
+- `body`: the body system or somatic locus the face works on, as
+  `nervous-system`.
+
+A value is lowercase words joined by hyphens: lowercase letters and digits,
+at most 40 characters. A page shows it with its hyphens as spaces, as
+`mental noise`, under its facet's label (Direction, Condition, State, Lineage,
+Element, Body), so that a reader can tell a condition from a state. The same
+value under two facets is two tags. A tag's page is
+`/tags/<facet>/<value>/`. An entry lists no tag twice, and two tags that
+would share a page are refused as one tag written two ways. How many tags of
+a facet an entry carries is the operator's judgment, and no rule.
+
+**A tag's words as shown.** A value is written plainly, since it is also an
+address, but the site's own words keep a transliteration's marks, a name's
+capital and British spelling. `site/tags.toml` is the table that joins the
+two: each line gives one word of a value as written and the form the site
+shows, as
+
+```toml
+[shown]
+spare = "Spare"
+vayus = "vāyus"
+judgmental = "judgemental"
+armor = "armour"
+```
+
+so that `lineage:five-vayus` is shown as `five vāyus` and
+`condition:tissue-armor` as `tissue armour`. The form is shown wherever a
+tag is: on its entry, on its own page and in that page's title, on its
+facet's page and the tags' index, in the twins, in the feed's labels, and in
+search results. The tag as written is unchanged in `entry.toml`, in its
+address and in the feed's `term`. A word the table does not hold is shown as
+written. The table holds only what the tags use: `site check` refuses a word
+that no tag in use holds, a key that is not one plain word, and a form that
+is empty or is the word itself.
+
+Beside it goes **one Markdown file for each section the entry holds**, from
+a closed list. Each kind has a fixed place, order and label:
+
+1. `function.md`: function and role;
+2. `synthesis.md`: the operational synthesis;
+3. `formulation.md`: the formulation, in which a block quote is set as the
+   statement of intent;
+4. `crafting.md`: the morphology, the face's form;
+5. `reflections.md`: reflections;
+6. `field-notes.md`: field notes.
+
+An entry holds only the sections the operator chooses to publish. A file
+that is present is a section on the page. A missing file is a section the
+entry does not hold, and the page shows no gap and no placeholder for it.
+Nothing is published by default. `site check` refuses any other file name.
+
+Each section is written for the site as an anthropologist's field notes, in
+the first person where the observer speaks: what the working is, its effects
+and the power of its form, with the face's technical facts kept as facts.
+The statement of intent alone is verbatim, since it is the sigil's source
+and the dial encodes its letters. The labels name what the sections hold:
+Morphology holds the face's form, and the glossary defines it.
+
+The Markdown is CommonMark with no raw HTML and no images. A section can
+only be text, so nothing in an entry can stand in for its face.
+
+### Its page
+
+1. **The entry head:** its place in the Wheel (arc, group, working), each
+   linked; the number; the name; the working's line; and the day published,
+   small. It does not list the sections: their headings name them.
+2. **The dial well, large,** with the face drawn live and the control of
+   its two forms beneath. The well carries no caption: the rendering stands
+   without explanation.
+3. **The data list:**
+   - the face's code: its `watchface.xml`, served beside the page, and its
+     directory in the repository;
+   - its prayer: the hash, linked to its file in the Escape Wheel;
+   - the way to put the face on one's own watch: its page in Pujie's public
+     library, where the entry names one, and its package,
+     `faces/<face>/package.apk`, in the repository.
+
+   The code's link carries the face's lineage. How the faces are drawn, and
+   by which commit of wff_web, is the colophon's to say.
+4. **The share action,** under the data list: one button and no row of
+   services. Where the device has a share sheet (the Web Share API) it is
+   named Share and hands the sheet the page's canonical address and title.
+   Where the device has none but can copy, it is named Copy link, and after
+   copying a quiet word says so for a few seconds. Where the device can do
+   neither, or without script, it is hidden; its line keeps its height, so
+   nothing moves when it shows. `site/share.js`, served as
+   `/assets/share.js`, does this, and nothing is sent to any share service.
+5. **Its tags,** where it has any, at the head of its body: a quiet list
+   with one row to a facet, in the facets' order, each row its facet's label
+   and then its values in the order the entry lists them, each linked to
+   the tag's page. On a wide screen the list stands under the entry head,
+   beside the face; on a narrow one it follows the face and its data.
+6. **The sections,** in their fixed order, each under a heading that is its
+   own anchor, named by the section's file as `#crafting`, with a quiet link
+   to itself, so a section can be linked.
+7. **The foot row:** the previous and the next entry by name, and the
+   entry's place between them.
+
+On a wide screen the face stands beside the text.
+
+### Drafting an entry
+
+An entry is drafted as any content site's is:
+
+1. The liaison writes the entry's files on a branch, from what the operator
+   has said is to be published, and opens a patch. Nothing the operator
+   would withhold is drafted. The entry's prayer joins the Escape Wheel in
+   the same change.
+2. The operator sees it in the preview, and it is revised there until they
+   are content.
+3. At their word, the patch merges and `site publish` runs.
+
+[docs/site.md](../../site.md) gives the route step by step.
+
+## Drawing a face on the site
+
+One module, `site/face.js`, draws a face wherever one appears. Its rules are
+the same on an entry, on the home page's map, on an arc's page and on the
+specimen:
+
+- The face is drawn by the pinned wff_web from its tree, which the site
+  serves beside the pages. It runs on the viewer's own clock and time zone.
+- The canvas is the dial's shown size in device pixels, so the face is sharp
+  on every screen, and it follows the dial when the window changes.
+- A data source a browser lacks (heart rate, steps, battery) reads the
+  neutral sample data the face's manifest names. The colophon says so.
+- A face that is off-screen stops drawing.
+- Under reduced motion, a face draws the current instant once a minute and
+  does not animate.
+- Without script, or when drawing fails, the dial well stands as an empty
+  instrument, with no caption. There is no still fallback.
+
+Pausing a face that is off-screen, and drawing one instant under reduced
+motion, are choices about drawing; neither is a stored image.
+
+**The two forms.** A face has an active form, which answers the wearer, and
+an ambient form, the reduced one a watch shows at rest. A control under the
+wells of an entry and the specimen, not under the small wells of the map or
+an arc's page, names both, Active and Ambient, as two buttons in one group,
+and shows which is chosen. A face starts active. Choosing a form sets
+wff_web's ambient mode and redraws at once, under reduced motion too. The
+control answers the keyboard, and without script it is hidden.
+
+**What the site serves of a face.** Only what drawing it needs: its XML, its
+images and fonts, and its strings. A face's tree is about 300 KB and
+wff_web's bundle 129 KB, so the site stays far below Pages' limit of
+128 MiB.
+
+## The site program
+
+### tools/tokens
+
+A library and a command. It reads `design/tokens.json`, the subset of the
+Design Tokens format the system uses, and writes the tokens' CSS. It knows
+nothing of the site.
+
+### tools/site
+
+A small Rust program of the repository's own, as WeForge writes its programs
+(weforge-commons ADR 0014). An entry is plain data, so anything that can
+write files can draft one. It has four commands.
+
+**`site check`** validates the source tree before anything renders. It
+proves that:
+
+- an entry's fields, and its section files, come from the closed lists: a
+  field the schema does not have, or a file that is not a section, is
+  refused;
+- an entry's directory name is its `number` and `face`, as
+  `0-salt-and-void`, and no two entries share a number;
+- `published` is a date alone;
+- an entry's tags are each a facet and a value: the facet one of the six,
+  the value lowercase words joined by hyphens, a direction's and an
+  element's from their closed sets, none listed twice, exactly one
+  direction on a tagged entry, and no two tags across the entries sharing a page;
+- each word of `site/tags.toml` is one word of a tag's value in use, with a
+  form to show that is not the word itself;
+- an entry's `library`, where it has one, is an `https` URL;
+- the entry's face directory exists, the entry's name is the one its face's
+  manifest gives, and the face's tree is faithful to its package, as
+  `face-unpack check` proves;
+- each published face's prayer is in the wheel, byte for byte that face's
+  `watchface.xml`, and the wheel holds no prayer without an entry and no
+  `.xml` file the manifest does not list;
+- the manifest lists the prayers in entry order, each under its entry's
+  name;
+- the manifest keeps Prayer Wheel's rules:
+  - one prayer to a line, in the form hash, two spaces, name;
+  - no blank lines, and no hash or name twice;
+  - no name that is empty, begins or ends with a space, or holds a control
+    character;
+  - line feeds alone;
+- the parts of `site/wheel/` are pairs of a `.toml` and a `.md` named
+  `<n>-<part>`, numbered from 0 with no gap, with their fields from closed
+  lists and their Markdown text alone;
+- no face is named by two workings, a working names a face by its plain
+  name, and every entry's face is named by exactly one working, so every
+  entry has its place in the Wheel; no two parts share a name in the site's
+  paths, no two anchors on a part's page are the same, and a working's
+  own `anchor` is in an anchor's plain form, as `viriya-bala`;
+- every working has a `seq`, and no two share one; the numbers run from 0
+  to the last with no gap, through the arcs in their order and each arc's
+  groups in theirs; a group's workings are numbered in the order listed,
+  and a braided pass holds the numbers of its place between its strands;
+  and an entry's `number` is the `seq` of the working that names its face;
+- the glossary's terms, anchors and forms are each unique, every term has a
+  form, and every definition is Markdown text alone;
+- the copy is Markdown text alone, and holds neither a level-1 heading nor
+  its page's own title, which the page sets.
+
+An entry whose face's code is not kept passes the check, with no face and no
+prayer. Its page shows an empty dial well and says the code is not kept,
+with no picture in the face's place. `site render` for publishing refuses
+it, since a face's code is its identity; only the preview renders it.
+
+Zero entries and an empty wheel are valid, for the tests and for an empty
+build.
+
+**The check of the rendered output** runs at the end of `site render`. It
+proves that every internal link resolves, in the pages, the twins and
+`llms.txt`; that every link with a fragment to a page of the site finds its
+anchor there; that nothing is fetched from another host (links out are
+allowed); that every page has one title and its card; and that a twin links
+to a page's twin where the page has one.
+
+**The search index** is written by `site render` as it writes the pages (see
+[Search](#search)).
+
+**`site render --out DIR`** is deterministic: the same commit gives the same
+bytes. It refuses to write into a directory holding files it did not make.
+It copies only the trees of faces that have entries, and leaves out the
+specimen. It makes the social preview cards with `tools/frames/cards.mjs` in
+the pinned Chromium, so render needs that browser, as face-code's measures
+do: `/card.png` for the mark, and `/entries/<n>-<face>/card.png` for every
+entry, since an entry is rendered for publishing only once its face is kept.
+The check of the output refuses a page whose card does not exist.
+
+**`site preview`** renders the working tree, with the specimen and any
+drafted entry, and serves it (see [The preview](#the-preview)). It never
+draws cards; only `site render` runs `cards.mjs`. For an address the render
+does not hold it serves the rendered `/404.html` with status 404, as Pages
+does.
+
+**`site publish`** needs a clean checkout at the seed's canonical `main`. It
+renders that commit from the commit's own files, commits the rendering to
+`pages` as `Publish main at <commit>`, pushes it, and confirms that the seed
+serves it. It refuses anything else. `pages` holds only the served files,
+the cards among them, and is never merged into `main`.
+
+### The review stills
+
+`tools/frames/pack.mjs` runs in the pinned Chromium. It shoots every page of
+a rendered site, and the specimen when the preview rendered it, at 390 px
+and 1280 px wide, in both themes, into a folder outside the repository, for
+a reader who cannot open the preview. The faces in those stills are for
+review and are never site content.
+
+## The preview
+
+The operator judges a live, moving face, which no still can stand in for, so
+a draft is shown through a preview that Babbie serves. `site preview`
+listens on two addresses, on port 8460 unless `--port` says otherwise:
+
+- **Babbie's tailnet address**, found with `tailscale ip`. The operator
+  opens it in a browser on a device of theirs on the tailnet.
+- **127.0.0.1**, so that `ssh -L` from one of the operator's own computers
+  reaches it when the tailnet route does not.
+
+It never listens on `0.0.0.0` or on a public interface, and it refuses an
+address that is neither loopback nor the tailnet's, so nothing about it is
+reachable from the internet. It keeps one address across renders, and
+renders again when a page is asked for and a source has changed. It runs in
+the foreground for one review and stops with it. It is not a standing
+service, since the tailnet also holds the city's servers.
+
+## Testing
+
+- **tools/tokens:** the compiler runs on made-up token files. A contrast
+  check proves that every ink-on-ground pair declared in `design/` meets its
+  WCAG minimum in both themes, so a token change that breaks contrast fails
+  `bin/check`.
+- **site check:** each rule has a made-up entry, wheel, part or glossary
+  that breaks it. Zero entries with an empty wheel passes.
+- **site render:** two renders of one commit on one machine are
+  byte-identical, cards and feed included. The check of the rendered output
+  runs on it.
+- **The face module:** run in the pinned Chromium against wff_web's own
+  fixtures, as face-code's proof tests are. It draws; its canvas follows the
+  dial's size; it stops when scrolled off-screen; it holds one instant under
+  reduced motion; the control of its two forms shows which is chosen,
+  changes the form by pointer and by keyboard and redraws at once; and a
+  face that cannot be drawn leaves its well empty. No rendered page scrolls
+  sideways at a phone's width.
+- **The frame:** in the browser, on the rendered site, at a phone's width
+  the name stands beside the mark and what the site is stands whole on a
+  line of its own, with its leading; under a coarse pointer the keys of the
+  forms' control are 40 px tall; the focused link past the head stands clear
+  of the mark; and the foot row's place stands at the row's centre on an
+  entry, the method and every arc. The render tests prove the icons the head
+  names, byte for byte the design system's, and `bin/check` proves those are
+  what `icons.mjs` draws.
+- **Installation and share:** the render tests prove the package's link and,
+  with a made-up address, the library's; a `library` that is not an `https`
+  URL is refused. In the browser, on the rendered site, the share action
+  copies the page's canonical address and says so where there is no share
+  sheet, hands a share sheet the address and title where there is one, and
+  is hidden without script.
+- **Search:** the render tests prove the index's records, their order and
+  their text, with no title, date or section label in it and no record for a
+  page of the tags. In the browser, on the rendered site, a word finds the page
+  that holds it, a plainly typed word finds its transliteration, every word
+  asked must be present, the address carries the query, the field does not
+  move when results arrive, and no request leaves the site.
+- **The path:** the render tests prove the home page's map, an arc's page
+  with a published working's face and link, the entry's link up to its arc,
+  the method in every footer and the sitemap and absent from the top
+  navigation, a twin beside every page, and `llms.txt` listing them.
+- **The glossary:** a term's first use in a section links to its anchor, a
+  second use in the same section does not, a use in a block quote or a link
+  does not, and the words are unchanged.
+- **Tags:** made-up tags prove the mechanism: each rule on a tag has a tag
+  that breaks it; an entry shows its tags by facet; a tag's page lists its
+  entries, a facet's page its values, and the index the facets, none with a
+  count; a word of the table is shown in its form on every page, twin, feed
+  label and search record that shows the tag, while its address keeps the
+  word as written, and each rule on the table has a table that breaks it; a
+  search for a tag lists its entries first; and with no tag anywhere, no tag page is
+  written and nothing links to one.
+- **A face named but not published:** a working that names a face with no
+  entry has no face drawn, no tree served, no twin and no line in `llms.txt`
+  or the feed.
+- **`bin/check`:** runs fmt, clippy, every test, the contrast check,
+  `site check`, the icons drawn again and compared, two renders compared
+  byte for byte, and the browser tests.
+
+The last proof is the operator's eye on the preview, live.
+
+## Going public
+
+The public escapewheel.org is a fresh root: a new Radicle repository whose
+history begins with one commit, the clean tree of `main`, under a new RID.
+The present repository keeps its whole history private on Babbie as the
+archive, and is never made public; its branches, patches and proposals stay
+in it. Every place in the tree that names the repository for its public
+role names the new RID, and the archive's RID is named nowhere in it. The
+names of the operator's computers are fine to publish. The watch's time
+zone is not published: no manifest records it.
+
+### The check before going public
+
+The check covers everything the new repository publishes: its one commit's
+tree and message, its identity document, and its refs, which are `main`
+alone. It holds face-code's rule, that nothing of a personal face outside
+the Wheel's workings is anywhere in it, and the documents' rule, that they
+record the Wheel's topology and nothing of the practice's ceremony.
+
+### Visibility
+
+The new repository is made with `rad init --private`, checked, and then
+made public with `rad id update --visibility public`, at the operator's
+word.
+
+### Registration and the declaration
+
+1. **Registration with WeForge** follows going public, at the operator's
+   word: a session runs `weforge init` on Babbie, the new repository's
+   delegate. Pages serves only a repository that is public and registered
+   with the WeForge seed, and `weforge init` refuses a private one.
+2. **The canonical rule for `refs/heads/pages`** is set in the repository's
+   identity, so the seed serves the branch.
+3. **On `main`:** `.weforge/config.toml` names the seed, and
+   `.weforge/pages.toml` holds `enabled = true` and `label = "escapewheel"`.
+   The repository is named escapewheel.org after its domain, with no
+   prefix, and its Pages label is `escapewheel`; the rule is weforge-commons
+   ADR 0035's.
+4. **`site publish`.** The site is served at its derived address and at
+   `https://escapewheel.weforge.page/`, and Pages' status document for the
+   repository confirms each name.
+
+### A missing address
+
+Pages is git-pages, and for an address a site does not hold git-pages
+serves the file `404.html` at the site's root, with status 404; where a site
+has no such file it answers a bare `not found`. Nothing declares this: no
+line in `.weforge/pages.toml`, and no `_redirects` or `_headers` file.
+`site render` writes `/404.html`, so `site publish` puts it at the root of
+`pages`, and deploy has nothing more to do. The page links back to the map,
+is kept out of search results, and gives each of its addresses from the
+site's root, since it is served at any depth.
+
+## The domain
+
+The domain's records, which name the public repository: in the fresh root every
+RID here is the new repository's (see [Going public](#going-public)):
+
+| Name | Type | Value |
+|---|---|---|
+| `_git-pages-repository.escapewheel.org` | TXT | `https://seed.weforge.build/z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6.git` |
+| `escapewheel.org` | A | `65.109.66.251` |
+| `escapewheel.org` | AAAA | `2a01:4f9:5a:434a::10` |
+| `www.escapewheel.org` | CNAME | `pages.weforge.build.` |
+| `_git-pages-repository.www.escapewheel.org` | TXT | `https://seed.weforge.build/z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6.git` |
+
+The TXT value is the RID without `rad:`, its letters in their case.
+
+The operator sets the records at the registrar. A name is declared in
+`pages.toml` only once its records resolve, as `domains = ["escapewheel.org"]`,
+since a domain declared before its record exists waits about an hour on
+resolvers' cached absence. www is added to `domains` once its own records
+resolve. Pages has no redirects, so www serves the same site, and every page
+names the apex as canonical.
+
+## Outside this design
+
+- Prayer Wheel's installer, and turning the Escape Wheel on a machine.
+- A general design-system method for WeForge, for which the tokens and their
+  compiler are kept separable.
+- face-code's route, unpacker and comparison, which
+  [docs/face-code.md](../../face-code.md) covers.
+- A GitHub mirror. weforge-commons ADR 0036 lists WeForge's live
+  repositories, and adding one is the operator's decision.
+
+## Limits
+
+- **wff_web's drawing is compared with the watch face by face.** A face may
+  need a kept patch, as face-code provides, before its entry is published.
+- **Faces with live data** draw sample readings. That is a known kind of
+  difference, and the colophon states it.
+- **Chromium's headless shell refuses `@font-face` sources,** so the cards
+  and the review stills are drawn in Chromium's full build.
+- **Pages serves www without a redirect.** The apex is the site's one
+  canonical address.

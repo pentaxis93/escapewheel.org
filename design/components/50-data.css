@@ -1,0 +1,15 @@
+/* The data list: code and prayer, in mono. */
+.data { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: 0; font: var(--type-data)/1.4 var(--font-data); }
+.data dt { font: var(--font-weight-medium) var(--type-label)/1.6 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
+.data dd { margin: 0; overflow-wrap: anywhere; }
+/* The share action under the data: a quiet key in the list's own mono,
+   and beside it the word that the link was copied. The line keeps its
+   height while the key is hidden, so nothing moves when it shows. */
+.share { display: flex; align-items: center; gap: var(--space-3); min-height: 30px; margin: 0; font: var(--type-data)/1.4 var(--font-data); color: var(--color-ink-quiet); }
+.share button {
+  font: var(--font-weight-medium) var(--type-label)/1 var(--font-data); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--color-ink); background: none; border: 1px solid var(--color-ink-quiet); border-radius: 999px; min-height: 30px; padding: 0 14px; cursor: pointer;
+  transition: border-color var(--tempo-beat) steps(1, end), color var(--tempo-beat) steps(1, end);
+}
+.share button[hidden] { display: none; }
+.share button:hover { border-color: var(--color-accent); color: var(--color-accent); }

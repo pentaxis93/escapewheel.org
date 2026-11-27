@@ -1,0 +1,376 @@
+# The technical glossary: each term, the exact forms of it that link here
+# (case and all, as whole words), and its definition in Markdown. The first
+# use of a form in each section, telling, line, strand heading or definition
+# links to the term. It is the entries' vocabulary, so it defines the terms
+# the entries lean on. Transliterations are the scholarly ones, with the
+# marks the site's own fonts can set (the macron, the dot below, the tilde
+# and the acute), written precomposed. A term keeps its plain form among its
+# forms where an entry may write it so. Every definition is the operator's to
+# change.
+
+[[term]]
+name = "Ambient mode"
+forms = ["ambient mode", "ambient modes", "Ambient Mode"]
+definition = "The low-power, always-on state of a watch's display. Each face has a reduced form for it, which an entry shows when Ambient is chosen under its dial."
+
+[[term]]
+name = "Apex"
+forms = ["apex"]
+definition = "The Hub's first two workings, Banishing and Strength, which its eight passes elaborate."
+
+[[term]]
+name = "Arc"
+forms = ["Arcs", "first Arc", "last Arc"]
+definition = "A division of the Wheel. There are five: the Hub and the four Pantheons."
+
+[[term]]
+name = "Archetype"
+forms = ["archetype", "archetypes", "Archetype", "archetypal"]
+definition = "An innate, timeless state or figure, such as the strength of a tiger or the stillness of equanimity. Each working holds one."
+
+[[term]]
+name = "Austin Osman Spare"
+forms = ["Austin Osman Spare", "Spare"]
+definition = "English draughtsman and occultist (1886–1956). *The Book of Pleasure (Self-Love): The Psychology of Ecstasy* (1913) sets out the procedure from which these workings descend: a desire stated in one sentence, reduced to its letters, combined into a sigil and consigned to the subconscious. Kia and Zos are his terms. The Internet Archive holds [*The Writings of Austin Osman Spare*](https://archive.org/details/writingsofaustin0000aust), which gathers *The Book of Pleasure* with *Automatic Drawings*, *Anathema of Zos* and *The Focus of Life*."
+
+[[term]]
+name = "Bala"
+forms = ["pañca bala", "bala", "balas", "five powers"]
+definition = "The five *bala* (Pāli, 'powers'): *saddhā*, confidence; *viriya*, vigour; *sati*, mindfulness; *samādhi*, collectedness; *paññā*, wisdom ([*Numbered Discourses* 5.13, 'In Brief', tr. Bhikkhu Sujato](https://suttacentral.net/an5.13/en/sujato)). They are the five faculties, *indriya*, in their aspect of firmness, each unshakable by its opposite: confidence by faithlessness, vigour by laziness, mindfulness by forgetfulness, collectedness by distraction, wisdom by ignorance (Nyanatiloka, [*Buddhist Dictionary*, s.v. *bala*](https://www.palikanon.com/english/wtb/b_f/bala.htm)). Their *viriya* is that of the iddhipāda, which there founds a concentration and here stands as a power. They are one of the seven sets of the wings to awakening."
+
+[[term]]
+name = "Banishing"
+forms = ["banishing"]
+definition = "The classical preliminary operation: the clearing from a space of whatever presides in it, before anything is invoked. What it establishes is baseline vacuity."
+
+[[term]]
+name = "Bare life"
+forms = ["bare life", "Bare life"]
+definition = "Giorgio Agamben's *nuda vita* (*Homo Sacer*, 1995): in his account, life as sovereign power strips it and exposes it to death, which is neither *zōē*, the mere fact of living, nor *bios*, a qualified form of life ([Internet Encyclopedia of Philosophy, 'Giorgio Agamben'](https://iep.utm.edu/agamben/)). These notes take the phrase affirmatively, for the life itself, prior to any qualification."
+
+[[term]]
+name = "Baseline vacuity"
+forms = ["baseline vacuity", "Baseline Vacuity"]
+definition = "The state a banishing establishes: cleared and receptive, with nothing presiding."
+
+[[term]]
+name = "The Brahmavihāras"
+forms = ["Brahmavihāras", "brahmavihāras", "Brahmavihāra", "brahmavihāra", "Brahmaviharas", "brahmaviharas", "Brahmavihara", "brahmavihara"]
+definition = "The four *brahmavihāras* (Pāli, 'divine abidings'), also the *appamaññā*, the immeasurables, of Buddhist practice: *mettā*, goodwill; *karuṇā*, compassion; *muditā*, empathetic joy; *upekkhā*, equanimity. Ṭhānissaro Bhikkhu's study guide, [*The Sublime Attitudes*](https://www.dhammatalks.org/books/SublimeAttitudes/), gathers their canonical sources from within the Thai Forest tradition. They are the Wheel's fourth Pantheon."
+
+[[term]]
+name = "The Braid"
+forms = ["the Braid", "The Braid", "braids", "braided"]
+definition = "Chora and Zoe in strict alternation: a clearing, then a charge, as exhalation and inhalation. Each of the Hub's passes is braided so."
+
+[[term]]
+name = "Carrier seal"
+forms = ["carrier seal", "Carrier Seal"]
+definition = "The seal at the centre of a dial that carries the working's compressed statement."
+
+[[term]]
+name = "Charging"
+forms = ["charging", "Charging", "charged"]
+definition = "The Braid's second movement, which is Zoe's: the investing of a cleared vessel with force. Each of the Hub's passes charges under one tradition's set of terms."
+
+[[term]]
+name = "Chora"
+forms = ["Chora"]
+definition = "The receptacle (*chōra*) of Plato's *Timaeus*, 48e–52d: the third kind beside being and becoming, in which whatever comes to be comes to be, itself without character and retaining nothing ([Stanford Encyclopedia of Philosophy, 'Plato's *Timaeus*'](https://plato.stanford.edu/entries/plato-timaeus/)). Austin Osman Spare's Kia is its likeness."
+
+[[term]]
+name = "Clearing"
+forms = ["clearing", "Clearing", "cleared"]
+definition = "The Braid's first movement, which is Chora's: the evacuation of the vessel before each charge. Banishing is the first clearing, and each of the Hub's passes opens with one."
+
+[[term]]
+name = "Core payload"
+forms = ["core payload"]
+definition = "A statement of intent without its opening formula, THIS MY WISH: the words that name the state itself."
+
+[[term]]
+name = "Engine"
+forms = ["Engine"]
+definition = "The pairing on which a face is built: a method of reduction, such as Spare Direct, and a mode of launch, such as the Kinetic Watch-Mounted Sweep."
+
+[[term]]
+name = "Escape Wheel"
+forms = ["Escape Wheel"]
+definition = "The Wheel's own prayer wheel, kept in this site's repository. Its prayers are the faces' code, one for each face."
+
+[[term]]
+name = "Free belief"
+forms = ["free belief"]
+definition = "Spare's term for belief released from every object and conviction that had bound it, and so available again as energy."
+
+[[term]]
+name = "Glance Test"
+forms = ["Glance Test"]
+definition = "The criterion of stealth: at a glance, a face reads as ordinary horological design, and as nothing else."
+
+[[term]]
+name = "Horological transmutation"
+forms = ["Horological Transmutation", "Horological transmutation", "horological transmutation", "transmutation", "Transmute"]
+definition = "The second operation of [the method](/method/): the encoding of a working's symbolic primitive in a dial's geometry, its rings, hands, counts and motion, until the face passes the Glance Test."
+
+[[term]]
+name = "The Hub"
+forms = ["Hub"]
+definition = "The Wheel's first Arc and its foundation: Banishing and Strength, its apex, elaborated in eight braided passes."
+
+[[term]]
+name = "Iddhipāda"
+forms = ["iddhipāda", "iddhipādas", "iddhipada", "iddhipadas"]
+definition = "The four *iddhipāda* (Pāli, 'bases of power'): concentration founded on *chanda*, will; on *viriya*, energy; on *citta*, mind; and on *vīmaṃsā*, investigation. They are one of the seven sets of the wings to awakening (Ṭhānissaro Bhikkhu, [*The Wings to Awakening*, II.D](https://www.dhammatalks.org/books/Wings/Section0013.html))."
+
+[[term]]
+name = "Jhāna"
+forms = ["jhāna", "jhānas", "jhana", "jhanas"]
+definition = "Pāli, 'meditative absorption' (Sanskrit *dhyāna*): each of the four successive states of full collectedness, *samādhi*, of which the first is entered upon the abandoning of the five hindrances. Henepola Gunaratana's [*The Jhanas in Theravada Buddhist Meditation*](https://accesstoinsight.org/lib/authors/gunaratana/wheel351.html) sets them out from the Pāli Canon and its commentaries."
+
+[[term]]
+name = "Kia"
+forms = ["Kia"]
+definition = "Austin Osman Spare's name for the empty, free ground behind all belief. In these notes it is another name for Chora."
+
+[[term]]
+name = "Kinetic choreography"
+forms = ["Kinetic choreography", "kinetic choreography"]
+definition = "A dial's programme of motion: the periods, phases and directions of its moving elements."
+
+[[term]]
+name = "Kinetic Watch-Mounted Launch"
+forms = ["Kinetic Watch-Mounted Launch", "Launch"]
+definition = "The mode in which a sigil is set off not by a single act but by a dial's continuous motion, and released in ordinary glances. The Sweep and the Passive Kinetic Somatic Loop are two of its choreographies."
+
+[[term]]
+name = "Kinetic Watch-Mounted Sweep"
+forms = ["Kinetic Watch-Mounted Sweep", "The Sweep"]
+definition = "A Launch in which a sweeping hand passes the sigil nodes in turn."
+
+[[term]]
+name = "Lust of result"
+forms = ["lust of result"]
+definition = "Attachment to a working's outcome, which binds the working to conscious desire. The phrase is from *Liber AL vel Legis*, I:44: pure will is 'delivered from the lust of result'."
+
+[[term]]
+name = "Madhya"
+forms = ["madhya"]
+definition = "Sanskrit, 'the centre': in the nondual Śaivism of Kashmir, the interval between two breaths, two thoughts or two movements, in which awareness rests unmodified. Swami Lakshmanjoo's lineage teaches meditation on this junction, *sandhi*, and on the central breath, *madhyama-prāṇan*, which is neither the ingoing nor the outgoing ([Lakshmanjoo Academy, 'Practice'](https://www.lakshmanjooacademy.org/practice))."
+
+[[term]]
+name = "Morphology"
+forms = ["Morphology", "morphology"]
+definition = "The study of form, and a form so studied. Here it heads the section of an entry that sets out a face's form: its statement of intent reduced to a symbolic primitive, and the palette, geometry, counts and motion of the dial that encodes it."
+
+[[term]]
+name = "Nīvaraṇa"
+forms = ["pañca nīvaraṇa", "nīvaraṇa", "nīvaraṇas", "nivarana", "nivaranas", "five hindrances"]
+definition = "The five *nīvaraṇa* (Pāli, 'hindrances'): *kāmacchanda*, sensual desire; *byāpāda*, ill will; *thīna-middha*, sloth and torpor; *uddhacca-kukkucca*, restlessness and worry; *vicikicchā*, doubt. They obstruct concentration and dim discernment, and their abandoning opens the first jhāna. Nyanaponika Thera's anthology, [*The Five Mental Hindrances and Their Conquest*](https://accesstoinsight.org/lib/authors/nyanaponika/wheel026.html), gathers the texts of the Pāli Canon and its commentaries on each."
+
+[[term]]
+name = "OLED"
+forms = ["OLED"]
+definition = "A display whose pixels emit their own light, so that black is unlit. The ambient forms are drawn on black for that reason."
+
+[[term]]
+name = "Pantheon"
+forms = ["Pantheon", "Pantheons"]
+definition = "One of the Wheel's four outer Arcs, each a sequence of one tradition's forms: Daoist, Hermetic, Tantric, and the Brahmavihāras."
+
+
+[[term]]
+name = "Paramparā"
+forms = ["paramparā", "Paramparā", "parampara"]
+definition = "Sanskrit, 'succession': the unbroken chain of teacher and disciple, *guru–śiṣya paramparā*, by which a teaching is transmitted."
+
+[[term]]
+name = "Parametric encoding"
+forms = ["Parametric encoding", "parametric encoding"]
+definition = "The mapping of a symbolic primitive's letter counts onto the countable features of a dial: its segments, notches, rungs and pins."
+
+[[term]]
+name = "Pass"
+forms = ["Pass", "Eight passes", "eight passes"]
+definition = "One of the eight elaborations of the Hub's apex. Each restates the clearing and the charge in one register, from the somatic to the most subtle."
+
+[[term]]
+name = "Passive Kinetic Somatic Loop"
+forms = ["Passive Kinetic Somatic Loop"]
+definition = "A Launch whose dial carries a continuous animation at the body's own tempo, such as a breath, a weightless swell or a falling drop, so that each glance entrains the nervous system without deliberate effort. A hand's crossing, where there is one, only punctuates it."
+
+[[term]]
+name = "Prayer"
+forms = ["prayer", "prayers"]
+definition = "In the Escape Wheel, the code of one face, byte for byte, named by its SHA-256."
+
+[[term]]
+name = "Prayer wheel"
+forms = ["prayer wheel", "Prayer Wheel"]
+definition = "The Tibetan Buddhist *maṇi 'khor lo*: a cylinder filled with written mantras, most often Avalokiteśvara's six syllables, whose turning is held to be equivalent to their recitation. Lama Zopa Rinpoche's teaching, [*The Benefits of Prayer Wheels*](https://www.lamayeshe.com/article/benefits-prayer-wheels), speaks from within the living Gelug lineage. Here the term names a program, Prayer Wheel, which turns each prayer's bytes through memory without end."
+
+[[term]]
+name = "Psychic censor"
+forms = ["psychic censor", "conscious censor"]
+definition = "The faculty of the conscious mind that screens what reaches the subconscious. A sigil is built to pass it unrecognised."
+
+[[term]]
+name = "Pu"
+forms = ["pu", "Pu"]
+definition = "Chinese, 'the uncarved block': in the *Daodejing*, original simplicity, the state of a thing before it is cut to a use (ch. 15, 19, 28, 32, 37) ([Stanford Encyclopedia of Philosophy, 'Laozi'](https://plato.stanford.edu/entries/laozi/))."
+
+[[term]]
+name = "Sanbao"
+forms = ["sanbao", "three treasures"]
+definition = "The three treasures of Daoist inner alchemy, *neidan*: *jing*, essence; *qi*, breath; *shen*, spirit, each refined into the next ([Stanford Encyclopedia of Philosophy, 'Religious Daoism'](https://plato.stanford.edu/entries/daoism-religion/))."
+
+[[term]]
+name = "Shoal"
+forms = ["shoal"]
+definition = "A set of sigil nodes laid out together on a dial; Salt & Void's six sit around its seal."
+
+[[term]]
+name = "Sigil"
+forms = ["sigil", "sigils"]
+definition = "A mark compressed from a statement of intent, which the subconscious reads and the conscious mind passes over."
+
+
+[[term]]
+name = "Silsila"
+forms = ["silsila", "Silsila"]
+definition = "Arabic, 'chain': in Sufism, the chain of transmission that links each shaykh to his master, and so back to the order's source."
+
+[[term]]
+name = "Solve"
+forms = ["solve et coagula", "solve"]
+definition = "The first half of the alchemical maxim *solve et coagula*, 'dissolve and coagulate': the reduction of a fixed body to its first matter, before it is recombined. Calcination, dissolution and separation are among its operations."
+
+[[term]]
+name = "Somatic voltage"
+forms = ["somatic voltage"]
+definition = "Zoe as felt intensity: the body's own charge."
+
+[[term]]
+name = "Spanda"
+forms = ["spanda"]
+definition = "Sanskrit, 'vibration': in the nondual Śaivism of Kashmir, the subtle pulsation of consciousness, from which will (*icchā*), knowledge (*jñāna*) and action (*kriyā*) proceed. The *Spandakārikā* is its root text, and the [Lakshmanjoo Academy](https://www.lakshmanjooacademy.org/teachings) presents the Spanda school within a living lineage."
+
+[[term]]
+name = "Spare Direct"
+forms = ["Spare Direct"]
+definition = "Austin Osman Spare's method of reduction, applied to a verbless statement: its letters, each kept once, are built into a single sigil."
+
+[[term]]
+name = "Statement of intent"
+forms = ["statement of intent", "Statement of intent", "SOI"]
+definition = "A working's one line: THIS MY WISH, then the state, verbless. The dial encodes its letters."
+
+[[term]]
+name = "Stealth"
+forms = ["stealth", "Stealth"]
+definition = "The discipline by which a face shows nothing of its sigil, and reads wholly as an ordinary watch."
+
+[[term]]
+name = "Symbolic reduction"
+forms = ["Symbolic Reduction", "Symbolic reduction", "symbolic reduction", "symbolic primitive"]
+definition = "The first operation of [the method](/method/): a statement of intent is divided into its clauses and each letter kept once. The letters that remain, counted by clause and as consonants and vowels, are its symbolic primitive."
+
+[[term]]
+name = "Taḥliya"
+forms = ["taḥliya", "tahliya"]
+definition = "Arabic, 'adorning': in Sufi discipline, the investing of the emptied heart with the praiseworthy qualities, remembrance, steadfastness and certainty among them. It follows takhliya: the virtues are an adornment, for which the wayfarer is made ready by the removal of the lower self's traits ([St Andrews Encyclopaedia of Theology, 'Sufism'](https://www.saet.ac.uk/Islam/Sufism), 2.5)."
+
+[[term]]
+name = "Takhliya"
+forms = ["takhliya"]
+definition = "Arabic, 'emptying': in Sufi discipline, the voiding from the heart of the blameworthy qualities and of everything other than God. It precedes taḥliya, by the maxim that emptying comes before adorning ([St Andrews Encyclopaedia of Theology, 'Sufism'](https://www.saet.ac.uk/Islam/Sufism), 2.5)."
+
+[[term]]
+name = "Three veils of negative existence"
+forms = ["three veils of negative existence", "negative existence"]
+definition = "*Ain*, *Ain Soph* and *Ain Soph Aur*: nothing, the limitless and the limitless light, which Hermetic Qabalah sets behind Kether as the unmanifest. The phrase is S. L. MacGregor Mathers's (*The Kabbalah Unveiled*, 1887). The Kabbalists' own term for the limitless is [*Ein Sof*](https://www.jewishvirtuallibrary.org/ein-sof)."
+
+[[term]]
+name = "Tonos"
+forms = ["tonos"]
+definition = "Greek, 'tension': in Stoic physics, the tensile movement of *pneuma* that gives a body its cohesion and a soul its strength ([Internet Encyclopedia of Philosophy, 'Stoic Philosophy of Mind'](https://iep.utm.edu/stoicmind/)). A slack tonos is *atonia*, weakness of soul: the term is Chrysippus's, as Galen reports him (*On the Doctrines of Hippocrates and Plato*, IV.6)."
+
+[[term]]
+name = "Tzimtzum"
+forms = ["tzimtzum and inflow", "tzimtzum"]
+definition = "Hebrew, 'contraction': in Lurianic Kabbalah, the withdrawal of the infinite light, which leaves a vacated space in which worlds can stand ([Sefaria, 'Tzimtzum'](https://www.sefaria.org/topics/tzimtzum)). Into that space comes *shefa*, the divine influx, which *Yesod*, the ninth sefirah, conveys into the manifest world."
+
+[[term]]
+name = "Vāyus"
+forms = ["five vāyus", "vāyus", "vāyu", "five vayus", "vayus", "vayu"]
+definition = "The five *vāyus* (Sanskrit, 'winds') of yogic physiology, also the five *prāṇas*: *prāṇa*, *apāna*, *samāna*, *udāna* and *vyāna*, the functional currents of the one vital force. Swami Sivananda's [*The Science of Pranayama*](https://www.dlshq.org/download/the-science-of-pranayama/) is the Divine Life Society's account of them."
+
+[[term]]
+name = "Verbless"
+forms = ["verbless", "Verbless"]
+definition = "Without a verb, and so without process or duration: the state is named as already so."
+
+[[term]]
+name = "Vessel"
+forms = ["the vessel", "The vessel", "ritual vessel"]
+definition = "The field of attention into which a working is set: that which the Braid clears, and then charges. The term is the Hub's own, whose name is the vessel and the engine, and alchemy's, in which the *vas Hermetis*, sealed, holds the whole of the work."
+
+[[term]]
+name = "Vimokkhamukha"
+forms = ["vimokkhamukha"]
+definition = "The three *vimokkhamukha* (Pāli, 'doors of liberation'): *suññatā*, emptiness; *animitta*, signlessness; *appaṇihita*, wishlessness (Nyanatiloka, [*Buddhist Dictionary*, s.v. *vimokkha*](https://www.palikanon.com/english/wtb/u_v/vimokkha.htm)). Each is at once a concentration and an aspect of release. The teaching lives in recitation in the Plum Village tradition, as the [Discourse on the Dharma Seal and the Three Doors of Liberation](https://plumvillage.org/library/sutras/discourse-on-the-dharma-seal-the-three-doors-of-liberation)."
+
+[[term]]
+name = "Ward geometry"
+forms = ["ward geometry", "Ward Geometry"]
+definition = "The rings, axes and frames that contain a dial's seal."
+
+[[term]]
+name = "Watch Face Format"
+forms = ["Watch Face Format"]
+definition = "The declarative XML format of a Wear OS watch face ([Android Developers, 'Watch Face Format'](https://developer.android.com/training/wearables/wff)). Each face is kept here as its Watch Face Format code, and drawn from it."
+
+[[term]]
+name = "Wear OS"
+forms = ["Wear OS"]
+definition = "Google's operating system for watches, in whose Watch Face Format the faces are written."
+
+[[term]]
+name = "wff_web"
+forms = ["wff_web"]
+definition = "The program that draws a face from its Watch Face Format code in a browser, at a pinned commit."
+
+[[term]]
+name = "Widdershins"
+forms = ["Widdershins", "widdershins"]
+definition = "Counter-clockwise: contrary to the sun's apparent course."
+
+[[term]]
+name = "Working"
+forms = ["working", "workings", "Working"]
+definition = "One station of the Wheel: a single archetype, formulated as a verbless statement of intent and transmuted into the geometry of a watch dial by [the method](/method/)."
+
+[[term]]
+name = "Wu"
+forms = ["wu"]
+definition = "Chinese, 'non-being': in the *Daodejing*, the emptiness by which a hub, a vessel or a room is of use (ch. 11), and from which being arises (ch. 40) ([Stanford Encyclopedia of Philosophy, 'Laozi'](https://plato.stanford.edu/entries/laozi/))."
+
+[[term]]
+name = "Wu wei"
+forms = ["wu wei", "Wu Wei"]
+definition = "Chinese, 'non-action': action that does not contend with the course of things, and so meets no friction ([Stanford Encyclopedia of Philosophy, 'Laozi'](https://plato.stanford.edu/entries/laozi/))."
+
+[[term]]
+name = "Zero point"
+forms = ["zero point", "zero-point"]
+definition = "The centre from which the Wheel proceeds and to which it returns: empty at the outset, full at the close. Salt & Void holds it."
+
+[[term]]
+name = "Zoe"
+forms = ["Zoe"]
+definition = "Bare life: the innate vitality of a living body, prior to any self or narrative. The Greek *zōē* is the fact of living common to all that lives, as against *bios*, a life of some particular form. Spare's Zos is its likeness."
+
+[[term]]
+name = "Zos"
+forms = ["Zos"]
+definition = "Spare's name for the body taken as a whole, with all its life. In these notes it is another name for Zoe."

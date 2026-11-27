@@ -1,0 +1,124 @@
+#!/bin/sh
+# A stand-in for adb, for the sitting script's tests. It records every call in
+# $STANDIN/calls.log and answers from the scenario files in $STANDIN:
+#
+#   packages        the packages on the watch, one per line
+#   after-pull      if present, replaces packages after the first pull
+#   apk/<package>   the package file a pull of <package> gives
+#   pm-path-fails   pm path gives nothing
+#   drop-at         the pull at which the connection drops, after writing
+#                   part of the package
+#   drop-at-path    the pm path call at which the connection drops
+#   new-address     the address the watch answers at once it has dropped
+#   mdns            what adb mdns services prints
+#   already-connected  connect answers as adb does when its mDNS has already
+#                   connected the watch
+#   hook            a script run with each call's arguments
+
+set -u
+: "${STANDIN:?}"
+printf 'adb %s\n' "$*" >> "$STANDIN/calls.log"
+[ -x "$STANDIN/hook" ] && "$STANDIN/hook" "$@"
+
+count() { # count NAME: increments and prints a counter
+	c=$(cat "$STANDIN/count.$1" 2> /dev/null || echo 0)
+	c=$((c + 1))
+	echo "$c" > "$STANDIN/count.$1"
+	echo "$c"
+}
+
+# drops_at NAME: 0, and the connection drops, when this is the call of kind
+# NAME at which the scenario drops it.
+drops_at() {
+	[ -e "$STANDIN/$1" ] || return 1
+	c=$(count "$1")
+	[ "$c" -eq "$(cat "$STANDIN/$1")" ] || return 1
+	touch "$STANDIN/dropped"
+	rm -f "$STANDIN/$1"
+}
+
+case ${1:-} in
+connect)
+	[ -e "$STANDIN/connect-fails" ] && { echo "failed to connect to $2"; exit 1; }
+	if [ -e "$STANDIN/dropped" ]; then
+		[ "$2" = "$(cat "$STANDIN/new-address")" ] || { echo "failed to connect to $2"; exit 1; }
+		rm -f "$STANDIN/dropped"
+	fi
+	echo "$2" > "$STANDIN/address"
+	if [ -e "$STANDIN/already-connected" ]; then echo "already connected to $2"; else echo "connected to $2"; fi
+	exit 0
+	;;
+disconnect)
+	echo "disconnected $2"
+	exit 0
+	;;
+mdns)
+	cat "$STANDIN/mdns" 2> /dev/null
+	exit 0
+	;;
+-s) ;;
+*)
+	echo "stand-in adb: unexpected call: $*" >&2
+	exit 64
+	;;
+esac
+
+serial=$2
+shift 2
+if [ -e "$STANDIN/dropped" ] || [ "$serial" != "$(cat "$STANDIN/address" 2> /dev/null)" ]; then
+	echo "error: device '$serial' not found" >&2
+	exit 1
+fi
+
+case $1 in
+get-state)
+	echo device
+	;;
+pull)
+	pkg=$(echo "$2" | sed 's|^/data/app/\([^/]*\)/base.apk$|\1|')
+	if drops_at drop-at; then
+		head -c 100 "$STANDIN/apk/$pkg" > "$3"
+		exit 1
+	fi
+	cp "$STANDIN/apk/$pkg" "$3" || exit 1
+	if [ -e "$STANDIN/after-pull" ] && [ ! -e "$STANDIN/pulled" ]; then
+		cp "$STANDIN/after-pull" "$STANDIN/packages"
+		touch "$STANDIN/pulled"
+	fi
+	echo "$2: 1 file pulled"
+	;;
+shell)
+	shift
+	cmd=$*
+	case $cmd in
+	'getprop ro.product.model') echo 'Pixel Watch 5' ;;
+	'getprop ro.build.id') echo 'CP3A.260905.002' ;;
+	'getprop ro.build.version.release') echo '17' ;;
+	'getprop persist.sys.timezone') echo 'Etc/UTC' ;;
+	'getprop persist.sys.locale') echo 'en-US' ;;
+	getprop*) echo ;;
+	'wm size') echo 'Physical size: 456x456' ;;
+	'wm density') echo 'Physical density: 320' ;;
+	'settings get system time_12_24') echo '24' ;;
+	'am get-config') echo 'config: mcc310-mnc260-en-rUS-ldltr-sw227dp-w227dp-h227dp-small-notlong-round-nowidecg-lowdr-port-watch-notnight-xhdpi-finger-keysexposed-nokeys-navhidden-nonav-v37' ;;
+	'pm list packages')
+		sed 's/^/package:/' "$STANDIN/packages"
+		echo 'package:com.android.settings'
+		;;
+	'pm path '*)
+		drops_at drop-at-path && exit 1
+		[ -e "$STANDIN/pm-path-fails" ] && exit 1
+		echo "package:/data/app/${cmd#pm path }/base.apk"
+		;;
+	'dumpsys wallpaper') echo 'mWallpaperComponent=ComponentInfo{com.google.wear.watchface.runtime/x}' ;;
+	*)
+		echo "stand-in adb: unexpected shell command: $cmd" >&2
+		exit 64
+		;;
+	esac
+	;;
+*)
+	echo "stand-in adb: unexpected call: $*" >&2
+	exit 64
+	;;
+esac

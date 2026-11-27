@@ -1,0 +1,40 @@
+{
+  "$description": "The ink-on-ground pairs the components use, each with its WCAG 2.x minimum: 4.5 for text, 3 for large text and marks.",
+  "pairs": [
+    {
+      "ink": "color.ink",
+      "ground": "color.ground",
+      "minimum": 4.5
+    },
+    {
+      "ink": "color.ink-quiet",
+      "ground": "color.ground",
+      "minimum": 4.5
+    },
+    {
+      "ink": "color.accent",
+      "ground": "color.ground",
+      "minimum": 4.5
+    },
+    {
+      "ink": "color.ink",
+      "ground": "color.raised",
+      "minimum": 4.5
+    },
+    {
+      "ink": "color.accent",
+      "ground": "color.raised",
+      "minimum": 4.5
+    },
+    {
+      "ink": "color.ink-quiet",
+      "ground": "color.raised",
+      "minimum": 4.5
+    },
+    {
+      "ink": "color.ground",
+      "ground": "color.ink",
+      "minimum": 4.5
+    }
+  ]
+}

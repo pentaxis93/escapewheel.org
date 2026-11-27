@@ -1,0 +1,99 @@
+/* An entry: its head, its face beside its text, its sections, and the
+   path's navigation at its foot. */
+.entry {
+  display: grid; grid-template-columns: 460px 1fr; grid-template-rows: auto 1fr; grid-template-areas: "face head" "face body";
+  column-gap: var(--space-16); row-gap: 0; margin-top: var(--space-12); align-items: start;
+}
+.entry-head { grid-area: head; max-width: calc(var(--measure-text) * 1ch); }
+.entry-face { grid-area: face; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.entry-body { grid-area: body; min-width: 0; }
+/* Where the working stands in the Wheel, each step a link to that place. */
+.place { font: var(--font-weight-medium) var(--type-label)/1.6 var(--font-data); letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-quiet); margin-bottom: var(--space-4); }
+.place a { text-decoration: none; }
+.place a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.entry-head .number { font: var(--font-weight-medium) var(--type-number)/1 var(--font-data); letter-spacing: .1em; color: var(--color-ink-quiet); }
+.entry-head h1 { margin: var(--space-2) 0 var(--space-3); }
+/* What the working is: its line from its part's telling. */
+.standfirst { font: var(--type-lead)/1.4 var(--font-text); margin: 0 0 var(--space-6); text-wrap: pretty; }
+.entry-head .published { font: var(--type-note)/1.4 var(--font-data); color: var(--color-ink-quiet); }
+
+/* An entry's tags, at the head of its body: a quiet list in the data's own
+   mono, one row to a facet, its label hanging beside its values, each value
+   a link to its tag's page. */
+.tags { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); margin: var(--space-6) 0 0; max-width: calc(var(--measure-text) * 1ch); font: var(--type-note)/1.6 var(--font-data); }
+.tags > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+.tags dt { font: var(--font-weight-medium) var(--type-label)/1.6 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
+.tags dd { margin: 0; color: var(--color-ink-quiet); }
+.tags a { display: inline-block; padding-block: var(--space-1); text-decoration: none; }
+.tags a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* A section opens on a rule with its label hanging from it, as a ruled
+   notebook's page does. Its words are the entry's own; only their setting
+   is the site's. */
+.section { margin-top: var(--space-12); padding-top: var(--space-4); border-top: 1px solid var(--color-hairline); max-width: calc(var(--measure-text) * 1ch); overflow-wrap: break-word; }
+.section .label { display: block; margin-bottom: var(--space-4); scroll-margin-top: var(--space-8); }
+/* A heading's link to itself: a quiet sign after the label, shown when the
+   heading is pointed at or holds the focus, and always where nothing can
+   point. The heading one came for is marked in the accent. */
+.section .anchor { display: inline-block; padding: var(--space-2); margin: calc(var(--space-2) * -1) 0; color: var(--color-ink-quiet); text-decoration: none; letter-spacing: 0; opacity: 0; transition: opacity var(--tempo-beat) steps(1, end); }
+.section .label:hover .anchor, .section .anchor:focus-visible { opacity: 1; }
+.section .anchor:hover { color: var(--color-accent); }
+.section .label:target .anchor { opacity: 1; color: var(--color-accent); }
+@media (hover: none) { .section .anchor { opacity: 1; } }
+.section p { margin: 0 0 var(--space-4); }
+.section > :last-child { margin-bottom: 0; }
+/* Lists, set one way in a section, the method and the colophon: a short
+   indent, a beat between items, quiet markers, and a dash for a sub-entry. */
+.section ul, .section ol, .method ul, .method ol, .colophon ul, .colophon ol { margin: 0 0 var(--space-4); padding-left: 1.15em; }
+.section li, .method li, .colophon li { margin: 0 0 var(--space-2); padding-left: .15em; }
+.section li::marker, .method li::marker, .colophon li::marker { color: var(--color-ink-quiet); }
+.section ul > li::marker { font-size: .85em; }
+.section li > ul, .section li > ol { margin: var(--space-2) 0 var(--space-3); }
+.section li > ul { list-style: "\2013\00a0"; }
+.section li > p { margin: 0; }
+/* The statement: set between two fine rules, as printing on a dial's plate,
+   in ink, since the accent marks links and active states alone. */
+.section blockquote {
+  margin: var(--space-6) 0; padding: var(--space-6) 0; border: 0; border-block: 1px solid var(--color-ink-quiet);
+  font: var(--font-weight-medium) var(--type-number)/1.7 var(--font-data); letter-spacing: .18em; text-transform: uppercase; text-wrap: balance;
+}
+.section blockquote p { margin: 0; }
+
+/* The path at a page's foot: its neighbours by name, each with an arrow,
+   and between them the page's place. The sides are equal columns and the
+   place takes its own width, so the place stays at the row's centre
+   whatever stands beside it. The row keeps the text's own face, so that
+   its width is the text's measure; its links set the mono. */
+.path-nav {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-6);
+  max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-16); padding-top: var(--space-4); border-top: 1px solid var(--color-hairline);
+}
+.path-nav a { display: block; padding-block: var(--space-2); text-decoration: none; font: var(--font-weight-medium) var(--type-note)/1.5 var(--font-data); letter-spacing: .04em; }
+.path-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.path-nav .dir { color: var(--color-ink-quiet); }
+.path-nav > :first-child { grid-column: 1; }
+.path-nav > [rel="up"] { grid-column: 2; text-align: center; }
+.path-nav > :last-child { grid-column: 3; text-align: right; }
+
+/* An entry whose face's code is not kept yet: on a narrow screen its empty
+   well is small, so the entry leads with its text. */
+.well-unkept { --dial-size: 192px; }
+/* Beside a long entry the face stays in view, with its forms' control and its data,
+   while the notes on its making scroll past. A short window lets it go. */
+@media (min-width: 961px) {
+  .well-unkept { --dial-size: var(--geometry-dial); }
+}
+@media (min-width: 961px) and (min-height: 760px) {
+  .entry-face { position: sticky; top: var(--space-8); }
+}
+/* Below 960px the text column beside a 460px face would fall under 400px, so the entry stacks. */
+@media (max-width: 960px) {
+  .entry { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "head" "face" "body"; row-gap: var(--space-8); }
+  .tags { margin-top: 0; }
+}
+@media (max-width: 720px) {
+  .section blockquote { letter-spacing: .14em; }
+  .path-nav { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .path-nav > [rel="up"], .path-nav > :last-child { grid-column: 1; text-align: left; }
+  .path-nav > span { display: none; }
+}

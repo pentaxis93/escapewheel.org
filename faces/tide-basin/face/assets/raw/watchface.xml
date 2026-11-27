@@ -1,0 +1,157 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="426" width="426">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.8f"/>
+   <Metadata key="VERSION_CODE" value="3893"/>
+   <Scene>
+      <Group alpha="0" height="259" name="Ambient Basin Dial" pivotX="0.5" pivotY="0.49420848" width="256" x="85" y="85">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="255" name="Ambient Basin Dial - 0" width="252" x="2" y="2">
+            <Image resource="01577c71ffbd42a3a4d42793dc440612_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="426" name="Ambient Hour Index" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="24" name="Ambient Hour Index - 0" width="6" x="210" y="27">
+            <Image resource="7b2d76d9a032476f8c2ab8cf6da08202_d"/>
+         </PartImage>
+         <PartImage height="21" name="Ambient Hour Index - 1" width="15" x="119" y="52">
+            <Image resource="27c2f4784c4f4b149697da3208fdb0f8_d"/>
+         </PartImage>
+         <PartImage height="21" name="Ambient Hour Index - 2" width="15" x="292" y="52">
+            <Image resource="2ad3fa27f99a426aa07dfb975632420f_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Hour Index - 3" width="22" x="52" y="119">
+            <Image resource="a9db29d9f8454ebcadcf1ebb720a2cef_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Hour Index - 4" width="22" x="352" y="119">
+            <Image resource="4e5af51547174715b481b3652860d6a5_d"/>
+         </PartImage>
+         <PartImage height="6" name="Ambient Hour Index - 5" width="25" x="27" y="210">
+            <Image resource="0d918296192d468fa602681119b1dd6f_d"/>
+         </PartImage>
+         <PartImage height="6" name="Ambient Hour Index - 6" width="25" x="374" y="210">
+            <Image resource="03440d0193324921b79cd472375aac75_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Hour Index - 7" width="22" x="52" y="292">
+            <Image resource="e809da50470e4c1899438f737ba51bf2_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Hour Index - 8" width="22" x="352" y="292">
+            <Image resource="eb20afc003474524b8de595597d902f2_d"/>
+         </PartImage>
+         <PartImage height="21" name="Ambient Hour Index - 9" width="15" x="119" y="353">
+            <Image resource="593fd2f158724ab3bfc8082bf8d85a24_d"/>
+         </PartImage>
+         <PartImage height="21" name="Ambient Hour Index - 10" width="15" x="292" y="353">
+            <Image resource="013bd9320d5b49acb6f2687bb60d5dd6_d"/>
+         </PartImage>
+         <PartImage height="24" name="Ambient Hour Index - 11" width="6" x="210" y="375">
+            <Image resource="49985ed1f3114ab9b3d727a5dd2b277c_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="148" name="Ambient Hour Hand" pivotX="0.5" pivotY="0.8040541" width="22" x="202" y="94">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="144" name="Ambient Hour Hand - 0" width="20" x="1" y="2">
+            <Image resource="b239333094ec450ea4b1f06e6f6eaa89_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="208" name="Ambient Minute Hand" pivotX="0.5" pivotY="0.8173077" width="20" x="203" y="43">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="204" name="Ambient Minute Hand - 0" width="17" x="1" y="2">
+            <Image resource="ad1f8884a3c94c8f8929407bc6f65b96_d"/>
+         </PartImage>
+      </Group>
+      <Group height="430" name="Basin Dial" pivotX="0.5" pivotY="0.5" width="430" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="426" name="Basin Dial - 0" width="426" x="2" y="2">
+            <Image resource="07a4e496fa184336a440e937bbf040f8_d"/>
+         </PartImage>
+      </Group>
+      <Group height="282" name="Tidal Breath" pivotX="0.5" pivotY="0.5" width="282" x="72" y="72">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="282" name="Flowing Current Arc" pivotX="0.5" pivotY="0.5" width="282" x="0" y="0">
+            <PartDraw alpha="72" height="282" width="282" x="0" y="0">
+               <Transform target="alpha" value="((0.25 + (0.55 * ((0.5 + (0.5 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0)))))))) * 255"/>
+               <Arc height="282.0" width="282.0" centerX="141.0" centerY="141.0" endAngle="245.0" startAngle="115.0">
+                  <Stroke cap="ROUND" color="#FF7CE6D4" thickness="3.9937499"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="188" name="Basin Ripple Ring - automation" pivotX="0.5" pivotY="0.50042564" width="188" x="47" y="81">
+            <Group height="188" name="Basin Ripple Ring" pivotX="0.5" pivotY="0.5" width="188" x="0" y="0">
+               <PartDraw alpha="58" height="188" width="188" x="0" y="0">
+                  <Transform target="alpha" value="((0.2 + (0.5 * ((0.5 + (0.5 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0)))))))) * 255"/>
+                  <Ellipse height="188.0" width="188.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-94.0) * ((0.95 + (0.06 * ((0.5 + (0.5 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0)))))))) + 94.0"/>
+                     <Transform target="width" value="((94.0) * ((0.95 + (0.06 * ((0.5 + (0.5 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0)))))))) + 94.0) - ((-94.0) * ((0.95 + (0.06 * ((0.5 + (0.5 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0)))))))) + 94.0)"/>
+                     <Transform target="y" value="(-60.0) * ((0.95 + (0.06 * ((0.5 + (0.5 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0)))))))) + 60.0"/>
+                     <Transform target="height" value="((128.0) * ((0.95 + (0.06 * ((0.5 + (0.5 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0)))))))) + 60.0) - ((-60.0) * ((0.95 + (0.06 * ((0.5 + (0.5 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 5.0)))))))) + 60.0)"/>
+                     <Stroke cap="BUTT" color="#FF8AECE0" thickness="2.1299999"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="426" name="Hour Index" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="29" name="Hour Index - 0" width="6" x="210" y="27">
+            <Image resource="561657cb026949b6bb866a075f00d080_d"/>
+         </PartImage>
+         <PartImage height="25" name="Hour Index - 1" width="18" x="118" y="52">
+            <Image resource="afc1d83411274cbf8ab2e2727b641c6e_d"/>
+         </PartImage>
+         <PartImage height="25" name="Hour Index - 2" width="18" x="290" y="52">
+            <Image resource="7a4d4719f95541e2812d15792ae50d4a_d"/>
+         </PartImage>
+         <PartImage height="18" name="Hour Index - 3" width="25" x="52" y="118">
+            <Image resource="e053bd132f9443c28895a07de4117fcd_d"/>
+         </PartImage>
+         <PartImage height="18" name="Hour Index - 4" width="25" x="349" y="118">
+            <Image resource="52b1cdf0f63a474ebf7b0d2edd5fb6ea_d"/>
+         </PartImage>
+         <PartImage height="6" name="Hour Index - 5" width="29" x="27" y="210">
+            <Image resource="8582209b494044eca6d5610d785dc162_d"/>
+         </PartImage>
+         <PartImage height="6" name="Hour Index - 6" width="29" x="370" y="210">
+            <Image resource="eee172e9458c4168bfb7fc5a6de3097d_d"/>
+         </PartImage>
+         <PartImage height="18" name="Hour Index - 7" width="25" x="52" y="290">
+            <Image resource="ccedfcecc0e04ca4874c68da51cb22d5_d"/>
+         </PartImage>
+         <PartImage height="18" name="Hour Index - 8" width="25" x="349" y="290">
+            <Image resource="180db6b4dbd149d388630613234f5dec_d"/>
+         </PartImage>
+         <PartImage height="25" name="Hour Index - 9" width="18" x="118" y="349">
+            <Image resource="553d7606c6204f0bb4b1d2e2c02f8b32_d"/>
+         </PartImage>
+         <PartImage height="25" name="Hour Index - 10" width="18" x="290" y="349">
+            <Image resource="81550f18262d42549becfa4bb39e7f7a_d"/>
+         </PartImage>
+         <PartImage height="29" name="Hour Index - 11" width="6" x="210" y="370">
+            <Image resource="5bef74069adc4ab28726bd33af094737_d"/>
+         </PartImage>
+      </Group>
+      <Group height="159" name="Hour Hand" pivotX="0.5" pivotY="0.754717" width="34" x="196" y="93">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="157" name="Hour Hand - 0" width="34" x="0" y="2">
+            <Image resource="5e98d08a732b480e90dcb06dae009c72_d"/>
+         </PartImage>
+      </Group>
+      <Group height="220" name="Minute Hand" pivotX="0.5" pivotY="0.7772727" width="32" x="197" y="42">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="217" name="Minute Hand - 0" width="31" x="0" y="3">
+            <Image resource="f3b1fc5e5ab444a08a6769a46eb7fdf6_d"/>
+         </PartImage>
+      </Group>
+      <Group height="238" name="Second Hand" pivotX="0.5" pivotY="0.7773109" width="26" x="200" y="28">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="234" name="Second Hand - 0" width="23" x="2" y="2">
+            <Image resource="f455df5c092b4bafbebad17d95f98c88_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>

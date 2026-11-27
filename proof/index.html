@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>face-code proof</title>
+<style>
+  body { margin: 0; background: #000; color: #ccc; font: 14px system-ui, sans-serif; }
+  main { display: grid; place-items: center; min-height: 100vh; gap: 12px; }
+  canvas { border-radius: 50%; display: block; }
+  body.driver canvas { border-radius: 0; }
+  body.driver #controls, body.fixed #controls { display: none; }
+  #error { color: #f88; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="face" width="456" height="456"></canvas>
+  <div id="controls"><button id="ambient" type="button">Always-on</button></div>
+  <div id="error"></div>
+</main>
+<script type="module" src="proof.js"></script>
+</body>
+</html>

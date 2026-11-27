@@ -1,0 +1,83 @@
+{
+  "$description": "The dark theme: the colours that change when the viewer prefers dark.",
+  "color": {
+    "$type": "color",
+    "ground": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0549,
+          0.0588,
+          0.0667
+        ],
+        "hex": "#0e0f11"
+      }
+    },
+    "raised": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0863,
+          0.0941,
+          0.1059
+        ],
+        "hex": "#16181b"
+      }
+    },
+    "ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9098,
+          0.8902,
+          0.8471
+        ],
+        "hex": "#e8e3d8"
+      }
+    },
+    "ink-quiet": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6039,
+          0.5843,
+          0.5451
+        ],
+        "hex": "#9a958b"
+      }
+    },
+    "hairline": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2039,
+          0.2118,
+          0.2275
+        ],
+        "hex": "#34363a"
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.498,
+          0.6392,
+          0.851
+        ],
+        "hex": "#7fa3d9"
+      }
+    },
+    "bezel": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1647,
+          0.1686,
+          0.1804
+        ],
+        "hex": "#2a2b2e"
+      }
+    }
+  }
+}

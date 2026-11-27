@@ -1,0 +1,334 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="426" width="426">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.8f"/>
+   <Metadata key="VERSION_CODE" value="3893"/>
+   <Scene>
+      <Group alpha="0" height="430" name="Stealth Core" pivotX="0.5" pivotY="0.5" width="430" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="426" name="Stealth Core - 0" width="426" x="2" y="2">
+            <Image resource="a496f9211a3343559bb6712aac71d504_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="426" name="Ambient Fangs" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="32" name="Ambient Fangs - 0" width="14" x="206" y="29">
+            <Image resource="9e9431d843ec494c95bdf7f649b86416_d"/>
+         </PartImage>
+         <PartImage height="31" name="Ambient Fangs - 1" width="21" x="117" y="51">
+            <Image resource="5071d296aed44a8093275205da56a99a_d"/>
+         </PartImage>
+         <PartImage height="31" name="Ambient Fangs - 2" width="21" x="288" y="51">
+            <Image resource="a9a4bec5b224471e84e358a25642841e_d"/>
+         </PartImage>
+         <PartImage height="20" name="Ambient Fangs - 3" width="31" x="51" y="117">
+            <Image resource="b6a1f362dfda4aa7b8e7d5acf47795a7_d"/>
+         </PartImage>
+         <PartImage height="20" name="Ambient Fangs - 4" width="31" x="344" y="117">
+            <Image resource="19859d68934b40b2a443db15234b018f_d"/>
+         </PartImage>
+         <PartImage height="14" name="Ambient Fangs - 5" width="32" x="29" y="206">
+            <Image resource="3a8255ca2d764892b072fadfd7022415_d"/>
+         </PartImage>
+         <PartImage height="14" name="Ambient Fangs - 6" width="32" x="365" y="206">
+            <Image resource="5364ded01f944315ade2634c8262eed8_d"/>
+         </PartImage>
+         <PartImage height="20" name="Ambient Fangs - 7" width="31" x="51" y="289">
+            <Image resource="2a277a69ecc84dd8b8f6f0eac6fe4008_d"/>
+         </PartImage>
+         <PartImage height="20" name="Ambient Fangs - 8" width="31" x="344" y="289">
+            <Image resource="73611393182840bf86cf1d27ac67089f_d"/>
+         </PartImage>
+         <PartImage height="31" name="Ambient Fangs - 9" width="21" x="117" y="344">
+            <Image resource="3c132546227344a682d4963ca9dfccd7_d"/>
+         </PartImage>
+         <PartImage height="31" name="Ambient Fangs - 10" width="21" x="288" y="344">
+            <Image resource="9c9dfcc6486649c9aced0f8d8a5f4d95_d"/>
+         </PartImage>
+         <PartImage height="32" name="Ambient Fangs - 11" width="14" x="206" y="365">
+            <Image resource="ec56af8b29314e388b6f36abb28f9171_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="161" name="Ambient Hour Hand" pivotX="0.5" pivotY="0.76397514" width="36" x="195" y="90">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="158" name="Ambient Hour Hand - 0" width="32" x="2" y="2">
+            <Image resource="aa31ecda40a04a2b94d75becbee9c5a8_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="220" name="Ambient Minute Hand" pivotX="0.5" pivotY="0.8090909" width="26" x="200" y="35">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="216" name="Ambient Minute Hand - 0" width="23" x="2" y="2">
+            <Image resource="c659e788b26b4a8385583d9f9945f085_d"/>
+         </PartImage>
+      </Group>
+      <Group height="430" name="Obsidian Dial" pivotX="0.5" pivotY="0.5" width="430" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="426" name="Obsidian Dial - 0" width="426" x="2" y="2">
+            <Image resource="0bcef677a3fd41319d611cd4277d6bab_d"/>
+         </PartImage>
+      </Group>
+      <Group height="168" name="Tiger Pulse Core" pivotX="0.5" pivotY="0.5" width="168" x="129" y="129">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="162" name="Ember Core Disc" pivotX="0.5" pivotY="0.5" width="162" x="3" y="3">
+            <PartDraw alpha="63" height="162" width="162" x="0" y="0">
+               <Transform target="alpha" value="((0.22 + (0.56 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 55.0)) / 95.0) ? (0.0) : (((((round([HEART_RATE])) - 55.0)) / 95.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 55.0)) / 95.0) ? (0.0) : (((((round([HEART_RATE])) - 55.0)) / 95.0)))))))) * 255"/>
+               <Ellipse height="162.0" width="162.0" x="0.0" y="0.0">
+                  <Fill color="#FFD94E00"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="168" name="Ten Consonant Ring - automation" pivotX="0.5" pivotY="0.5" width="168" x="0" y="0">
+            <Transform mode="TO" target="angle" value="(((-[SECOND])) * 6.0)"/>
+            <Group height="168" name="Ten Consonant Ring" pivotX="0.5" pivotY="0.5" width="168" x="0" y="0">
+               <PartDraw alpha="216" height="168" width="168" x="0" y="0">
+                  <Arc height="168.0" width="168.0" centerX="84.0" centerY="84.0" endAngle="458.0" startAngle="442.0">
+                     <Stroke cap="BUTT" color="#FFE89A2C" thickness="5.990625"/>
+                  </Arc>
+                  <Arc height="168.0" width="168.0" centerX="84.0" centerY="84.0" endAngle="494.0" startAngle="478.0">
+                     <Stroke cap="BUTT" color="#FFE89A2C" thickness="5.990625"/>
+                  </Arc>
+                  <Arc height="168.0" width="168.0" centerX="84.0" centerY="84.0" endAngle="530.0" startAngle="514.0">
+                     <Stroke cap="BUTT" color="#FFE89A2C" thickness="5.990625"/>
+                  </Arc>
+                  <Arc height="168.0" width="168.0" centerX="84.0" centerY="84.0" endAngle="566.0" startAngle="550.0">
+                     <Stroke cap="BUTT" color="#FFE89A2C" thickness="5.990625"/>
+                  </Arc>
+                  <Arc height="168.0" width="168.0" centerX="84.0" centerY="84.0" endAngle="602.0" startAngle="586.0">
+                     <Stroke cap="BUTT" color="#FFE89A2C" thickness="5.990625"/>
+                  </Arc>
+                  <Arc height="168.0" width="168.0" centerX="84.0" centerY="84.0" endAngle="638.0" startAngle="622.0">
+                     <Stroke cap="BUTT" color="#FFE89A2C" thickness="5.990625"/>
+                  </Arc>
+                  <Arc height="168.0" width="168.0" centerX="84.0" centerY="84.0" endAngle="674.0" startAngle="658.0">
+                     <Stroke cap="BUTT" color="#FFE89A2C" thickness="5.990625"/>
+                  </Arc>
+                  <Arc height="168.0" width="168.0" centerX="84.0" centerY="84.0" endAngle="710.0" startAngle="694.0">
+                     <Stroke cap="BUTT" color="#FFE89A2C" thickness="5.990625"/>
+                  </Arc>
+                  <Arc height="168.0" width="168.0" centerX="84.0" centerY="84.0" endAngle="746.0" startAngle="730.0">
+                     <Stroke cap="BUTT" color="#FFE89A2C" thickness="5.990625"/>
+                  </Arc>
+                  <Arc height="168.0" width="168.0" centerX="84.0" centerY="84.0" endAngle="782.0" startAngle="766.0">
+                     <Stroke cap="BUTT" color="#FFE89A2C" thickness="5.990625"/>
+                  </Arc>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="94" name="Tiger Eye Pupil - automation" pivotX="0.5" pivotY="0.5" width="94" x="37" y="37">
+            <Group height="94" name="Tiger Eye Pupil" pivotX="0.5" pivotY="0.5" width="94" x="0" y="0">
+               <PartDraw alpha="71" height="94" width="94" x="0" y="0">
+                  <Ellipse height="94.0" width="94.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0"/>
+                     <Transform target="width" value="((47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0) - ((-47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0)"/>
+                     <Transform target="y" value="(-47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0"/>
+                     <Transform target="height" value="((47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0) - ((-47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0)"/>
+                     <Fill color="#FFFF9F1C"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="229" height="94" width="94" x="0" y="0">
+                  <Ellipse height="94.0" width="94.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0"/>
+                     <Transform target="width" value="((47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0) - ((-47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0)"/>
+                     <Transform target="y" value="(-47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0"/>
+                     <Transform target="height" value="((47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0) - ((-47.0) * ((0.9 + (0.12 * sin((([SECOND] * 3.141592653589793) / 3.0))))) + 47.0)"/>
+                     <Stroke cap="BUTT" color="#FFFFD166" thickness="3.328125"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="312" name="Clause Power Arcs" pivotX="0.5" pivotY="0.5" width="312" x="57" y="57">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="312" name="Clause 1 Track" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="229" height="312" width="312" x="0" y="0">
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="257.25" startAngle="246.75">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="270.9643" startAngle="260.4643">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="284.67856" startAngle="274.17856">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="298.39282" startAngle="287.89282">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="312.10712" startAngle="301.60712">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="325.8214" startAngle="315.3214">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="339.53568" startAngle="329.03568">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="342.75" startAngle="342.74994">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="298" name="Clause 1 Reserve Sweep" pivotX="0.5" pivotY="0.5" width="298" x="7" y="7">
+            <PartDraw alpha="234" height="298" width="298" x="0" y="0">
+               <Arc height="298.0" width="298.0" centerX="149.0" centerY="149.0" endAngle="552.0" startAngle="252.0">
+                  <Transform target="endAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0)))))))) + (162.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 162.0), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 162.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0)))) : (((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 162.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? (((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 162.0) : (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0)))))))) + (162.0)), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 162.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 162.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFE59A38" thickness="4.6593747"/>
+               </Arc>
+               <Arc height="298.0" width="298.0" centerX="149.0" centerY="149.0" endAngle="612.0" startAngle="554.0">
+                  <Transform target="endAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0)))))))) + (162.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 162.0), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 162.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0)))) : (((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 162.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? (((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 162.0) : (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0)))))))) + (162.0)), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 162.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))) ? (1.0) : ((0.0 &gt; ([BATTERY_PERCENT] / 100.0) ? (0.0) : (([BATTERY_PERCENT] / 100.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 162.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFE59A38" thickness="4.6593747"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="312" name="Clause 2 Track" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="229" height="312" width="312" x="0" y="0">
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="377.25" startAngle="366.75">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="390.9643" startAngle="380.4643">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="404.6786" startAngle="394.1786">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="418.39288" startAngle="407.89288">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="432.10718" startAngle="421.60718">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="445.82147" startAngle="435.32147">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="459.53577" startAngle="449.03577">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="298" name="Clause 2 Exertion Sweep" pivotX="0.5" pivotY="0.5" width="298" x="7" y="7">
+            <PartDraw alpha="242" height="298" width="298" x="0" y="0">
+               <Arc height="298.0" width="298.0" centerX="149.0" centerY="149.0" endAngle="672.0" startAngle="372.0">
+                  <Transform target="endAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL]))))))))))) + (282.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 282.0), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 282.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0)))) : (((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 282.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? (((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 282.0) : (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL]))))))))))) + (282.0)), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 282.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 282.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFFF6D1A" thickness="4.6593747"/>
+               </Arc>
+               <Arc height="298.0" width="298.0" centerX="149.0" centerY="149.0" endAngle="732.0" startAngle="674.0">
+                  <Transform target="endAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL]))))))))))) + (282.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 282.0), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 282.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0)))) : (((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 282.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? (((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 282.0) : (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL]))))))))))) + (282.0)), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 282.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))) ? (1.0) : ((0.0 &gt; ([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))) ? (0.0) : (([STEP_COUNT] / ((1.0 &gt; [STEP_GOAL] ? (1.0) : ([STEP_GOAL])))))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 282.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFFF6D1A" thickness="4.6593747"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="312" name="Clause 3 Track" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="229" height="312" width="312" x="0" y="0">
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="136.40001" startAngle="127.600006">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="148.40001" startAngle="139.6">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="160.40001" startAngle="151.6">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="172.40001" startAngle="163.6">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="184.40001" startAngle="175.6">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="196.40001" startAngle="187.6">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="208.40001" startAngle="199.6">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+               <Arc height="312.0" width="312.0" centerX="156.0" centerY="156.0" endAngle="220.40001" startAngle="211.6">
+                  <Stroke cap="BUTT" color="#FF2E2014" thickness="6.65625"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="298" name="Clause 3 Pulse Sweep" pivotX="0.5" pivotY="0.5" width="298" x="7" y="7">
+            <PartDraw alpha="229" height="298" width="298" x="0" y="0">
+               <Arc height="298.0" width="298.0" centerX="149.0" centerY="149.0" endAngle="432.0" startAngle="132.0">
+                  <Transform target="endAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0)))))))) + (42.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 42.0), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 42.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0)))) : (((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 42.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? (((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 42.0) : (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0)))))))) + (42.0)), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 42.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 42.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFC88228" thickness="4.6593747"/>
+               </Arc>
+               <Arc height="298.0" width="298.0" centerX="149.0" centerY="149.0" endAngle="492.0" startAngle="434.0">
+                  <Transform target="endAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0)))))))) + (42.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 42.0), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 42.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0)))) : (((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 42.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? (((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 42.0) : (clamp(((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0)))))))) + (42.0)), ((((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 42.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0)), (((((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 300.0 : -300.0) + ((((96.0 * (1.0 &lt; (0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))) ? (1.0) : ((0.0 &gt; ((((round([HEART_RATE])) - 45.0)) / 115.0) ? (0.0) : (((((round([HEART_RATE])) - 45.0)) / 115.0))))))) &gt; 0) ? 2.0 : -2.0)) * 1) + 42.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFC88228" thickness="4.6593747"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="208" name="Solar Cage Bridge" pivotX="0.5" pivotY="0.5" width="208" x="109" y="109">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="205" name="Solar Cage Bridge - 0" width="205" x="2" y="2">
+            <Image resource="ee93caeb60484e168b12c38b8a711d61_d"/>
+         </PartImage>
+      </Group>
+      <Group height="426" name="Fang Indices" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="33" name="Fang Indices - 0" width="16" x="205" y="29">
+            <Image resource="e1a18979c3764f368733ee9d17a24012_d"/>
+         </PartImage>
+         <PartImage height="31" name="Fang Indices - 1" width="22" x="116" y="51">
+            <Image resource="beda1ec90f08452ea4ed8e009b1741f2_d"/>
+         </PartImage>
+         <PartImage height="31" name="Fang Indices - 2" width="22" x="288" y="51">
+            <Image resource="7597826a92884a4fbf42caf34a7f12d2_d"/>
+         </PartImage>
+         <PartImage height="22" name="Fang Indices - 3" width="31" x="51" y="116">
+            <Image resource="c2543be2b13d49fba84240068a483984_d"/>
+         </PartImage>
+         <PartImage height="22" name="Fang Indices - 4" width="31" x="344" y="116">
+            <Image resource="c8a8312d1ac4465cb30f3babaf2226e9_d"/>
+         </PartImage>
+         <PartImage height="16" name="Fang Indices - 5" width="33" x="29" y="205">
+            <Image resource="7e1292c20abf4cac8174d52ba00db6dc_d"/>
+         </PartImage>
+         <PartImage height="16" name="Fang Indices - 6" width="33" x="364" y="205">
+            <Image resource="d929c490394a450f8d14601bbf16e8c2_d"/>
+         </PartImage>
+         <PartImage height="22" name="Fang Indices - 7" width="31" x="51" y="288">
+            <Image resource="aa7aebffd24c4a899c8a0fbbfd23bd4b_d"/>
+         </PartImage>
+         <PartImage height="22" name="Fang Indices - 8" width="31" x="344" y="288">
+            <Image resource="72ef77fb98174075b00aec96509be82e_d"/>
+         </PartImage>
+         <PartImage height="31" name="Fang Indices - 9" width="22" x="116" y="344">
+            <Image resource="70a66d0bff264a1fa7c510d7e3bc282a_d"/>
+         </PartImage>
+         <PartImage height="31" name="Fang Indices - 10" width="22" x="288" y="344">
+            <Image resource="b7ef9e9711584fcfbe20949014ee11dd_d"/>
+         </PartImage>
+         <PartImage height="33" name="Fang Indices - 11" width="16" x="205" y="364">
+            <Image resource="9cf593dd527c43a9a74f01427da25955_d"/>
+         </PartImage>
+      </Group>
+      <Group height="159" name="Hour Hand" pivotX="0.5" pivotY="0.7672956" width="32" x="197" y="91">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="154" name="Hour Hand - 0" width="30" x="1" y="2">
+            <Image resource="c4cb3da9c51841b49255d9a4d2ba04ed_d"/>
+         </PartImage>
+      </Group>
+      <Group height="218" name="Minute Hand" pivotX="0.5" pivotY="0.8119266" width="24" x="201" y="36">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="214" name="Minute Hand - 0" width="21" x="2" y="2">
+            <Image resource="25b93d4aacfa498dba40795fe8322871_d"/>
+         </PartImage>
+      </Group>
+      <Group height="263" name="Second Hand" pivotX="0.5" pivotY="0.73003805" width="32" x="197" y="21">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="257" name="Second Hand - 0" width="29" x="2" y="4">
+            <Image resource="0441905250f44fa58ac6ee8b645e68c7_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>

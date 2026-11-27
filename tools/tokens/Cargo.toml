@@ -1,0 +1,10 @@
+[package]
+name = "tokens"
+description = "Compiles a design-tokens file in the W3C Design Tokens format to CSS custom properties, and checks contrast"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true

@@ -1,0 +1,37 @@
+/* The dial well: every face on true black, its own colours only inside it.
+   A dial's size is definite, --dial-size, so a well with nothing drawn in it
+   keeps the footprint of one that is drawn; --dial-ring is the bezel ring's
+   reach beyond the dial. */
+.well { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-3); min-width: 0; }
+.dial {
+  position: relative; width: var(--dial-size, var(--geometry-dial)); max-width: 100%; aspect-ratio: 1; flex: none; border-radius: 50%;
+  background: var(--color-dial);
+  box-shadow: 0 0 0 1px var(--color-bezel), 0 0 0 calc(var(--dial-ring, 8px) - 1px) var(--color-raised), 0 0 0 var(--dial-ring, 8px) var(--color-hairline);
+}
+.dial canvas { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.dial .ticks { position: absolute; inset: -14px; pointer-events: none; color: var(--color-ink-quiet); }
+/* The one caption a well may hold: that a face's code is not kept yet. A
+   face that is drawn, or cannot be, stands with none. */
+.dial-note { font: var(--type-note)/1.5 var(--font-data); color: var(--color-ink-quiet); text-align: center; max-width: 34ch; margin: 0; }
+/* A face's two forms, named side by side in one frame; the chosen one is
+   set in ink on the ground reversed, as a pressed key. */
+.forms { display: inline-flex; margin-top: var(--space-3); border: 1px solid var(--color-ink-quiet); border-radius: 999px; padding: 2px; gap: 2px; }
+.forms[hidden] { display: none; }
+.forms button {
+  font: var(--font-weight-medium) var(--type-label)/1 var(--font-data); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--color-ink-quiet); background: none; border: 0; border-radius: 999px; min-height: 28px; padding: 0 14px; cursor: pointer;
+  transition: color var(--tempo-beat) steps(1, end), background-color var(--tempo-beat) steps(1, end);
+}
+.forms button:hover { color: var(--color-ink); }
+.forms button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-ground); cursor: default; }
+/* Under a finger the keys are taller, for a surer touch. */
+@media (pointer: coarse) {
+  .forms button { min-height: 40px; padding: 0 18px; }
+}
+.caption { font: var(--type-note)/1.4 var(--font-data); color: var(--color-ink-quiet); text-align: center; max-width: 30ch; margin: 0; }
+/* A face whose code is not kept yet: the well stands empty, with no picture
+   in its place: the same bezel ring, at the same size, round nothing. */
+.dial-empty {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--color-hairline), 0 0 0 calc(var(--dial-ring, 8px) - 1px) var(--color-raised), 0 0 0 var(--dial-ring, 8px) var(--color-hairline);
+}

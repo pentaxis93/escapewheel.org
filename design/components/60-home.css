@@ -1,0 +1,13 @@
+/* The home page's opening, and the colophon. */
+h1.label { margin-top: var(--space-12); }
+.lead { font: var(--type-lead)/1.5 var(--font-text); max-width: calc(var(--measure-text) * 1ch); margin: var(--space-6) 0 var(--space-16); text-wrap: pretty; }
+.lead p { margin: 0 0 var(--space-4); }
+.lead p:first-child { font-size: var(--type-opening); line-height: 1.35; }
+.colophon { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
+.colophon h1 { margin: 0 0 var(--space-8); }
+.colophon p { margin: 0 0 var(--space-4); }
+.colophon .data { margin-top: var(--space-8); }
+@media (max-width: 720px) {
+  h1.label { margin-top: var(--space-8); }
+  .lead { margin-bottom: var(--space-12); }
+}

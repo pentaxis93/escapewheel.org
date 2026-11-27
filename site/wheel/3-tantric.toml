@@ -1,0 +1,21 @@
+label = "Pantheon III"
+name = "Tantric and Hindu currents"
+theme = "Mythic figures and thresholds"
+
+[[set]]
+
+[[set.working]]
+name = "Gaṇeśa"
+seq = 65
+
+[[set.working]]
+name = "Sarasvatī"
+seq = 66
+
+[[set.working]]
+name = "Hanumān"
+seq = 67
+
+[[set.working]]
+name = "Mahākāla"
+seq = 68

@@ -1,0 +1,21 @@
+label = "Pantheon IV"
+name = "The Brahmavihāras"
+theme = "Radiant equanimity"
+
+[[set]]
+
+[[set.working]]
+name = "Mettā"
+seq = 69
+
+[[set.working]]
+name = "Karuṇā"
+seq = 70
+
+[[set.working]]
+name = "Muditā"
+seq = 71
+
+[[set.working]]
+name = "Upekkhā"
+seq = 72

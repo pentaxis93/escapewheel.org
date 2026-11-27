@@ -1,0 +1,241 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="426" width="426">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.8f"/>
+   <Metadata key="VERSION_CODE" value="3893"/>
+   <Scene>
+      <Group alpha="0" height="431" name="Void Seal" pivotX="0.4988399" pivotY="0.4988399" width="431" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="428" name="Void Seal - 0" width="428" x="1" y="1">
+            <Image resource="977276c81670460488b86aa32ca4ce36_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="147" name="Ambient Hour Hand" pivotX="0.5" pivotY="0.7755102" width="26" x="200" y="99">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="144" name="Ambient Hour Hand - 0" width="23" x="2" y="2">
+            <Image resource="163a6785facd468d9169dce7be19259c_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="208" name="Ambient Minute Hand" pivotX="0.5" pivotY="0.8173077" width="20" x="203" y="43">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="204" name="Ambient Minute Hand - 0" width="17" x="2" y="2">
+            <Image resource="3078c21eb27d43518d58d27488a05369_d"/>
+         </PartImage>
+      </Group>
+      <Group height="430" name="Obsidian Plate" pivotX="0.5" pivotY="0.5" width="430" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="426" name="Obsidian Plate - 0" width="426" x="2" y="2">
+            <Image resource="e80028c72c01416ba76fc05b9bf58cc0_d"/>
+         </PartImage>
+      </Group>
+      <Group height="426" name="Ward Index" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="20" name="Ward Index - 0" width="8" x="209" y="23">
+            <Image resource="9bdafff277d14cffa4292e57b40512b3_d"/>
+         </PartImage>
+         <PartImage height="18" name="Ward Index - 1" width="11" x="117" y="48">
+            <Image resource="3a63e1a398074d188b29a161be7ec621_d"/>
+         </PartImage>
+         <PartImage height="18" name="Ward Index - 2" width="11" x="298" y="48">
+            <Image resource="deee146e66de48378afe26b133778d61_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ward Index - 3" width="18" x="48" y="118">
+            <Image resource="0a8f3fee898343559b2f7914f6b4dbfe_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ward Index - 4" width="18" x="360" y="118">
+            <Image resource="fa851ad93923428f9b2efab68ea637d4_d"/>
+         </PartImage>
+         <PartImage height="8" name="Ward Index - 5" width="20" x="23" y="209">
+            <Image resource="815d5635ab30465b8071210643cf2444_d"/>
+         </PartImage>
+         <PartImage height="8" name="Ward Index - 6" width="20" x="383" y="209">
+            <Image resource="a507c43d21c84a2f9f81ffff15d56eaa_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ward Index - 7" width="18" x="48" y="298">
+            <Image resource="407f21d350c14b30a67ed4c16fda90ce_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ward Index - 8" width="18" x="360" y="298">
+            <Image resource="93aa608f4c26451c97d7756a85c01043_d"/>
+         </PartImage>
+         <PartImage height="18" name="Ward Index - 9" width="11" x="117" y="360">
+            <Image resource="14aba9b27dba405da407e2424bfee374_d"/>
+         </PartImage>
+         <PartImage height="18" name="Ward Index - 10" width="11" x="298" y="360">
+            <Image resource="494da6f6ebfc4c608829a5b9406892c7_d"/>
+         </PartImage>
+         <PartImage height="20" name="Ward Index - 11" width="8" x="209" y="383">
+            <Image resource="9cea76a7c69a47f6a482d453557a3e9c_d"/>
+         </PartImage>
+      </Group>
+      <Group height="334" name="Banishing Engine" pivotX="0.5" pivotY="0.5" width="334" x="46" y="46">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="334" name="Outer Containment Arc - automation" pivotX="0.5" pivotY="0.5" width="334" x="0" y="0">
+            <Transform mode="TO" target="angle" value="((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)"/>
+            <Group height="334" name="Outer Containment Arc" pivotX="0.5" pivotY="0.5" width="334" x="0" y="0">
+               <PartDraw alpha="191" height="334" width="334" x="0" y="0">
+                  <Arc height="334.0" width="334.0" centerX="167.0" centerY="167.0" endAngle="467.0" startAngle="433.0">
+                     <Stroke cap="BUTT" color="#FF3E5070" thickness="2.1299999"/>
+                  </Arc>
+                  <Arc height="334.0" width="334.0" centerX="167.0" centerY="167.0" endAngle="527.0" startAngle="493.0">
+                     <Stroke cap="BUTT" color="#FF3E5070" thickness="2.1299999"/>
+                  </Arc>
+                  <Arc height="334.0" width="334.0" centerX="167.0" centerY="167.0" endAngle="587.0" startAngle="553.0">
+                     <Stroke cap="BUTT" color="#FF3E5070" thickness="2.1299999"/>
+                  </Arc>
+                  <Arc height="334.0" width="334.0" centerX="167.0" centerY="167.0" endAngle="647.0" startAngle="613.0">
+                     <Stroke cap="BUTT" color="#FF3E5070" thickness="2.1299999"/>
+                  </Arc>
+                  <Arc height="334.0" width="334.0" centerX="167.0" centerY="167.0" endAngle="707.0" startAngle="673.0">
+                     <Stroke cap="BUTT" color="#FF3E5070" thickness="2.1299999"/>
+                  </Arc>
+                  <Arc height="334.0" width="334.0" centerX="167.0" centerY="167.0" endAngle="767.0" startAngle="733.0">
+                     <Stroke cap="BUTT" color="#FF3E5070" thickness="2.1299999"/>
+                  </Arc>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="166" name="Widdershins Vortex Arc - automation" pivotX="0.5" pivotY="0.5" width="166" x="84" y="84">
+            <Transform mode="TO" target="angle" value="(-(((([SECOND] + ([MILLISECOND] / 1000.0))) * 12.0)))"/>
+            <Group height="166" name="Widdershins Vortex Arc" pivotX="0.5" pivotY="0.5" width="166" x="0" y="0">
+               <PartDraw alpha="178" height="166" width="166" x="0" y="0">
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="457.0" startAngle="443.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="487.0" startAngle="473.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="517.0" startAngle="503.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="547.0" startAngle="533.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="577.0" startAngle="563.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="607.0" startAngle="593.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="637.0" startAngle="623.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="667.0" startAngle="653.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="697.0" startAngle="683.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="727.0" startAngle="713.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="757.0" startAngle="743.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+                  <Arc height="166.0" width="166.0" centerX="83.0" centerY="83.0" endAngle="787.0" startAngle="773.0">
+                     <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.263125"/>
+                  </Arc>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="104" name="Carrier Seal - automation" pivotX="0.5" pivotY="0.5" width="104" x="115" y="115">
+            <Transform mode="TO" target="scaleX" value="(0.95 + (0.05 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 2.0))))"/>
+            <Transform mode="TO" target="scaleY" value="(0.95 + (0.05 * sin((((([SECOND] + ([MILLISECOND] / 1000.0))) * 3.141592653589793) / 2.0))))"/>
+            <Group height="104" name="Carrier Seal" pivotX="0.5" pivotY="0.5" width="104" x="0" y="0">
+               <PartImage height="124" name="Carrier Seal - 0" width="127" x="-11" y="-10">
+                  <Image resource="5800f7e7f4ef46b7aca09a57a56b5008_d"/>
+               </PartImage>
+            </Group>
+         </Group>
+         <Group height="261" name="Shoal Glyphs" pivotX="0.5" pivotY="0.5" width="282" x="24" y="36">
+            <PartImage height="38" name="Shoal Glyphs - 0" width="36" x="185" y="-2">
+               <Image resource="26bdc5e93c0f4573936d277a325df6b1_d"/>
+            </PartImage>
+            <PartImage height="33" name="Shoal Glyphs - 1" width="31" x="61" y="0">
+               <Image resource="46e1d8399af34d72b656d0aec503c65f_d"/>
+            </PartImage>
+            <PartImage height="40" name="Shoal Glyphs - 2" width="27" x="257" y="110">
+               <Image resource="62545f66860042969a4d300db10410f1_d"/>
+            </PartImage>
+            <PartImage height="38" name="Shoal Glyphs - 3" width="29" x="-1" y="111">
+               <Image resource="37f5a78fad764ca2a7ffda2755df3f06_d"/>
+            </PartImage>
+            <PartImage height="38" name="Shoal Glyphs - 4" width="32" x="190" y="225">
+               <Image resource="ca3159818404480386577302fdcc42cd_d"/>
+            </PartImage>
+            <PartImage height="37" name="Shoal Glyphs - 5" width="35" x="59" y="226">
+               <Image resource="0ead9fbc78c644b893c11a768b18a693_d"/>
+            </PartImage>
+         </Group>
+         <Group height="63" name="Halo 1" pivotX="0.5" pivotY="0.5" width="62" x="202" y="21">
+            <PartDraw alpha="30" height="63" width="62" x="0" y="0">
+               <Transform target="alpha" value="((0.12 + (0.88 * pow((0.0 &gt; cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 5.0)) * 3.141592653589793) / 30.0)) ? (0.0) : (cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 5.0)) * 3.141592653589793) / 30.0)))), 10.0)))) * 255"/>
+               <Ellipse height="63.0" width="62.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.3962498"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="62" name="Halo 2" pivotX="0.5" pivotY="0.5" width="62" x="268" y="136">
+            <PartDraw alpha="171" height="62" width="62" x="0" y="0">
+               <Transform target="alpha" value="((0.12 + (0.88 * pow((0.0 &gt; cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 15.0)) * 3.141592653589793) / 30.0)) ? (0.0) : (cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 15.0)) * 3.141592653589793) / 30.0)))), 10.0)))) * 255"/>
+               <Ellipse height="62.0" width="62.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.3962498"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="63" name="Halo 3" pivotX="0.5" pivotY="0.5" width="62" x="202" y="250">
+            <PartDraw alpha="40" height="63" width="62" x="0" y="0">
+               <Transform target="alpha" value="((0.12 + (0.88 * pow((0.0 &gt; cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 25.0)) * 3.141592653589793) / 30.0)) ? (0.0) : (cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 25.0)) * 3.141592653589793) / 30.0)))), 10.0)))) * 255"/>
+               <Ellipse height="63.0" width="62.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.3962498"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="63" name="Halo 4" pivotX="0.5" pivotY="0.5" width="62" x="70" y="250">
+            <PartDraw alpha="30" height="63" width="62" x="0" y="0">
+               <Transform target="alpha" value="((0.12 + (0.88 * pow((0.0 &gt; cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 35.0)) * 3.141592653589793) / 30.0)) ? (0.0) : (cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 35.0)) * 3.141592653589793) / 30.0)))), 10.0)))) * 255"/>
+               <Ellipse height="63.0" width="62.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.3962498"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="62" name="Halo 5" pivotX="0.5" pivotY="0.5" width="62" x="4" y="136">
+            <PartDraw alpha="30" height="62" width="62" x="0" y="0">
+               <Transform target="alpha" value="((0.12 + (0.88 * pow((0.0 &gt; cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 45.0)) * 3.141592653589793) / 30.0)) ? (0.0) : (cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 45.0)) * 3.141592653589793) / 30.0)))), 10.0)))) * 255"/>
+               <Ellipse height="62.0" width="62.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.3962498"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="63" name="Halo 6" pivotX="0.5" pivotY="0.5" width="62" x="70" y="21">
+            <PartDraw alpha="30" height="63" width="62" x="0" y="0">
+               <Transform target="alpha" value="((0.12 + (0.88 * pow((0.0 &gt; cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 55.0)) * 3.141592653589793) / 30.0)) ? (0.0) : (cos((((((([SECOND] + ([MILLISECOND] / 1000.0))) - 55.0)) * 3.141592653589793) / 30.0)))), 10.0)))) * 255"/>
+               <Ellipse height="63.0" width="62.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF7DF9FF" thickness="2.3962498"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="157" name="Hour Hand" pivotX="0.5" pivotY="0.7388535" width="36" x="195" y="97">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="151" name="Hour Hand - 0" width="36" x="0" y="4">
+            <Image resource="bed3b70cc7f5446a856fdf46aa31a095_d"/>
+         </PartImage>
+      </Group>
+      <Group height="217" name="Minute Hand" pivotX="0.5" pivotY="0.79262674" width="30" x="198" y="41">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="209" name="Minute Hand - 0" width="30" x="0" y="4">
+            <Image resource="7eef80cde3f24d6790f3362c766e0e93_d"/>
+         </PartImage>
+      </Group>
+      <Group height="233" name="Banishing Sweep" pivotX="0.5" pivotY="0.8025751" width="24" x="201" y="26">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="230" name="Banishing Sweep - 0" width="21" x="2" y="2">
+            <Image resource="2fc12ae2236345b8b1e8d86ed7530f19_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>

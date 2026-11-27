@@ -1,0 +1,172 @@
+# The site: drafting, preview and publishing
+
+escapewheel.org is rendered from this repository by `tools/site`, and served
+by WeForge Pages from the repository's `pages` branch. This page gives the
+routes a person or a session follows. The design is
+[docs/superpowers/specs/2026-11-25-sigil-library-design.md](superpowers/specs/2026-11-25-sigil-library-design.md).
+
+## An entry
+
+An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
+
+- `entry.toml` holds the fixed facts:
+
+  ```toml
+  number = 1                 # its working's seq in site/wheel/
+  name = "Panthera"          # the face's name, as its manifest gives it
+  face = "panthera"
+  published = 2026-11-30     # the day the entry goes up
+  tags = ["direction:charging", "condition:bracing"]  # optional: the operator's tags
+  library = "https://…"      # optional: the face's page in its public library
+  ```
+
+  A tag is a facet and a value, `facet:value`. The facets are six:
+  `direction` (how the face works, `clearing` or `charging`, exactly one on
+  a tagged entry),
+  `condition` (what the face meets), `state` (what it cultivates), `lineage`
+  (the tradition or taxonomy it is anchored in), `element` (`void`, `earth`,
+  `water`, `fire` or `air`) and `body` (the body system or somatic locus). A
+  value is lowercase words joined by hyphens, as `mental-noise`, and a page
+  shows it as `mental noise` under its facet's label. Each tag in use has a
+  page, `/tags/<facet>/<value>/`, listing its entries, and search lists a
+  tag's entries first. The tags are the operator's to give; an entry with
+  none has none.
+
+  A word of a value that the site shows otherwise than it is written has a
+  line in `site/tags.toml`, under `[shown]`: the word as written and the
+  form shown, as `vayus = "vāyus"`, `spare = "Spare"` or
+  `armor = "armour"`. The tag keeps the word as written in `entry.toml` and
+  in its address; every page, twin, feed label and search result shows the
+  form. The line is added with the first tag that holds the word and removed
+  with the last: `site check` refuses a word no tag in use holds.
+  `library` is added once the face is published in its public library; the
+  entry then links to it beside the face's package.
+
+- one Markdown file for each section the entry holds, from this list, which
+  is also the order on the page: `function.md`, `synthesis.md`,
+  `formulation.md` (a block quote there is set as the statement of intent),
+  `crafting.md`, `reflections.md`, `field-notes.md`. An entry holds only the
+  sections the operator chooses to publish: a section it does not hold has
+  no file, and the page leaves no gap. The Markdown is text alone: no raw
+  HTML and no images.
+
+`entry.toml` has those fields and no other, and `site check` refuses a
+field or a file outside these lists.
+
+An entry's `number` is its working's number in the Wheel's canonical
+sequence: the `seq` of the working in `site/wheel/` that names its face.
+Every working carries its `seq`, as the operator's own record settles it,
+and an arc's page orders a braided pass by those numbers alone. `site check`
+refuses a working with no `seq`, a number used twice or left out, and an
+entry whose number is not its working's.
+
+A working stands on its arc's page under its name's anchor, as `#sunnata`.
+Where two workings of one page bear one name, the later carries an `anchor`
+of its own in the source: the Hub's fifth pass has a Viriya, at
+`#viriya-bala`, as its second has, at `#viriya`. `site check` refuses two
+anchors alike on a page.
+
+Its prayer joins the Escape Wheel in the same change:
+
+```sh
+h=$(sha256sum faces/panthera/face/watchface.xml | cut -d' ' -f1)
+cp faces/panthera/face/watchface.xml "wheel/$h.xml"
+printf '%s  %s\n' "$h" "Panthera" >> wheel/manifest
+```
+
+The manifest lists the prayers in the Wheel's order, one per entry, under
+the entry's name. `target/bin/site check` proves all of this.
+
+## Drafting an entry
+
+An entry is drafted as any content site's is:
+
+1. The liaison writes the entry's files on a branch, from what the operator
+   has said is to be published, and opens a patch. Nothing the operator would
+   withhold is drafted.
+2. The operator sees it in the preview, and it is revised there until they
+   are content.
+3. At their word, the patch merges, and `target/bin/site publish` runs.
+
+An entry goes up only at the operator's word.
+
+## The preview
+
+```sh
+(cd tools/frames && corepack pnpm install --frozen-lockfile)
+sh tools/build-tool.sh site
+target/bin/site preview                # or --port <n>; the default is 8460
+```
+
+It renders the working tree with the specimen (`/design/`) and any drafted
+entry into `target/preview/`, and serves it on Babbie's tailnet address and
+on 127.0.0.1, never on a public interface. It renders again when a page is
+asked for and a source has changed. It draws no cards, so no `card.png` is
+served there; for an address it does not hold it serves the rendered
+`/404.html` with status 404, as the published host does. It runs only while a review is under way:
+stop it with Ctrl-C when the review ends.
+
+- **From a device on the tailnet:** open `http://<Babbie's tailnet address>:8460/`.
+- **Over ssh, when the tailnet route does not answer:**
+  `ssh -L 8460:127.0.0.1:8460 <Babbie>`, then open `http://127.0.0.1:8460/`.
+
+The review pack, for a reader who cannot open the preview, is shot from the
+preview's render into a folder outside the repository:
+
+```sh
+node tools/frames/pack.mjs target/preview <folder outside the repository>
+```
+
+## Publishing
+
+From a clean checkout of the seed's canonical `main`:
+
+```sh
+(cd tools/frames && corepack pnpm install --frozen-lockfile)
+sh tools/build-tool.sh site
+target/bin/site publish
+```
+
+It renders that commit, draws the cards, commits the rendering to
+`pages` as `Publish main at <commit>`, pushes it, and confirms that the seed
+serves it. It refuses anything else. Pages polls every five minutes.
+
+The cards are `/card.png`, the mark's, and `/entries/<n>-<face>/card.png`
+for every entry. `site render --out <dir>` draws the same ones, and both
+refuse a page whose card does not exist.
+
+**A missing address.** WeForge Pages serves the file `404.html` at the
+root of `pages`, with status 404, for any address the site does not hold.
+The render writes that file, so publishing needs no step for it and
+`.weforge/pages.toml` no line: nothing is configured.
+
+**The icons.** `design/favicon.ico` and `design/apple-touch-icon.png` are
+the small mark as images, committed, and the render copies them to the
+site's root. When `design/mark-small.svg` or the ink or ground of
+`design/tokens.json` changes, draw them again and commit them:
+
+```sh
+node tools/frames/icons.mjs
+```
+
+`bin/check` fails while the images kept are not what that draws.
+
+## Going public, once
+
+The repository goes public as it is, at the operator's word:
+
+1. The check before going public: every branch, tag, patch revision, comment
+   and design document holds nothing of a personal face outside the Wheel's
+   workings.
+2. `rad id update --visibility public`, which keeps the RID and the history.
+3. The operator registers the repository with WeForge (`weforge init`), at
+   their word.
+4. The identity gains the canonical rule for `refs/heads/pages`, and `main`
+   gains `.weforge/config.toml` and `.weforge/pages.toml`.
+5. The first `target/bin/site publish`.
+6. The operator sets the domain's records at its registrar, and once they
+   resolve, `pages.toml` declares the domain.
+
+The deploy part of the plan,
+[docs/superpowers/plans/2026-11-25-sigil-library.md](superpowers/plans/2026-11-25-sigil-library.md),
+gives each step's commands.

@@ -1,0 +1,375 @@
+label = "The Hub"
+name = "The vessel and the engine"
+theme = "Clearing and ignition"
+
+[[set]]
+group = "The apex"
+
+[[set.working]]
+name = "Banishing"
+seq = 0
+line = "The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns."
+face = "salt-and-void"
+
+[[set.working]]
+name = "Strength"
+seq = 1
+line = "Embodied vitality and immediate presence. The fuel the four Pantheons steer, shape, focus and refine."
+face = "panthera"
+
+[[set]]
+group = "Pass 1 · The body"
+text = "Vitality, and the body's autonomic repair."
+heading = "Clearing, by solve"
+
+[[set.working]]
+name = "Calcination"
+seq = 2
+line = "Burning off excess heat, friction and presiding obsession."
+face = "datum-zero"
+
+[[set.working]]
+name = "Dissolution"
+seq = 4
+line = "Melting chronic bracing, armour and fixed structure."
+face = "meniscus"
+
+[[set.working]]
+name = "Separation"
+seq = 6
+line = "Discriminating clean signal from residual noise and stagnation."
+
+[[set]]
+group = "Pass 1 · The body"
+heading = "Charging, by the five vāyus"
+
+[[set.working]]
+name = "Prāṇa"
+seq = 3
+line = "Clean intake: breath, and vitality restored."
+face = "tide-basin"
+
+[[set.working]]
+name = "Apāna"
+seq = 5
+line = "Grounding downward, and full release."
+face = "nadir"
+
+[[set.working]]
+name = "Samāna"
+seq = 7
+line = "Assimilation, equilibrium and quiet internal repair."
+
+[[set.working]]
+name = "Udāna"
+seq = 8
+line = "Effortless upward carriage, and clear expression."
+
+[[set.working]]
+name = "Vyāna"
+seq = 9
+line = "Free circulation through the whole body, and its coherence."
+
+[[set]]
+group = "Pass 2 · The mind"
+text = "Attention, without lust of result."
+heading = "Clearing, by the vimokkhamukha"
+
+[[set.working]]
+name = "Suññatā"
+seq = 10
+line = "Emptiness: dissolving fixed identity and the ownership of the vessel."
+
+[[set.working]]
+name = "Animitta"
+seq = 12
+line = "Signlessness: dropping labels, narratives and projections."
+
+[[set.working]]
+name = "Appaṇihita"
+seq = 14
+line = "Wishlessness: no grasping after a result."
+
+[[set]]
+group = "Pass 2 · The mind"
+heading = "Charging, by the iddhipāda"
+
+[[set.working]]
+name = "Chanda"
+seq = 11
+line = "Will: the impulse before action."
+
+[[set.working]]
+name = "Viriya"
+seq = 13
+line = "Energy: raw drive."
+
+[[set.working]]
+name = "Citta"
+seq = 15
+line = "Mind: unbroken attention that holds the charge."
+
+[[set.working]]
+name = "Vīmaṃsā"
+seq = 16
+line = "Investigation: live discernment steering the force."
+
+[[set]]
+group = "Pass 3 · Agency"
+text = "Sovereignty, and nerve that holds under load."
+heading = "Clearing, by the Stoics' calm"
+
+[[set.working]]
+name = "Epochē"
+seq = 17
+line = "Withholding of assent: the reflex to interpret, arrested."
+
+[[set.working]]
+name = "Apatheia"
+seq = 19
+line = "Freedom from compulsive passion."
+
+[[set.working]]
+name = "Ataraxia"
+seq = 21
+line = "Imperturbability: a surface that pressure does not disturb."
+
+[[set]]
+group = "Pass 3 · Agency"
+heading = "Charging, by tonos"
+
+[[set.working]]
+name = "Prohairesis"
+seq = 18
+line = "Sovereign choice: the seat of agency no one else can take."
+
+[[set.working]]
+name = "Tonos"
+seq = 20
+line = "Tensile vitality: living cohesion and strength."
+
+[[set.working]]
+name = "Prosochē"
+seq = 22
+line = "Vigilant presence in the immediate instant."
+
+[[set.working]]
+name = "Andreia"
+seq = 23
+line = "Courage: stepping into friction without flinching."
+
+[[set]]
+group = "Pass 4 · The heart-will"
+text = "Warm, certain will, and endurance."
+heading = "Clearing, by takhliya"
+
+[[set.working]]
+name = "Tawba"
+seq = 24
+line = "Turning: dropping stale momentum and reorienting."
+
+[[set.working]]
+name = "Zuhd"
+seq = 26
+line = "Renunciation: loosening the grip on outcomes."
+
+[[set.working]]
+name = "Ṣamt"
+seq = 28
+line = "Inner silence."
+
+[[set.working]]
+name = "Fanāʼ"
+seq = 30
+line = "Annihilation: the extinction of the false self."
+
+[[set]]
+group = "Pass 4 · The heart-will"
+heading = "Charging, by taḥliya"
+
+[[set.working]]
+name = "Himma"
+seq = 25
+line = "The heart's creative will."
+
+[[set.working]]
+name = "Dhikr"
+seq = 27
+line = "Unbroken, rhythmic remembrance."
+
+[[set.working]]
+name = "Ṣabr"
+seq = 29
+line = "Steadfastness: holding high voltage under load."
+
+[[set.working]]
+name = "Yaqīn"
+seq = 31
+line = "Certainty."
+
+[[set]]
+group = "Pass 5 · Unshakable power"
+text = "The faculties made unshakable, at the threshold of jhāna."
+heading = "Clearing, by abandoning the nīvaraṇa"
+
+[[set.working]]
+name = "Kāmacchanda"
+seq = 32
+line = "Sensual desire: the appetite that draws attention out through the senses, relinquished."
+
+[[set.working]]
+name = "Byāpāda"
+seq = 34
+line = "Ill will: aversion, resentment and the bracing against what is present, let go."
+
+[[set.working]]
+name = "Thīna-middha"
+seq = 36
+line = "Sloth and torpor: the mind's dullness and the body's heaviness, dispelled."
+
+[[set.working]]
+name = "Uddhacca-kukkucca"
+seq = 38
+line = "Restlessness and worry: agitation and circling remorse, stilled."
+
+[[set.working]]
+name = "Vicikicchā"
+seq = 40
+line = "Doubt: the wavering that will not commit, cut through."
+
+[[set]]
+group = "Pass 5 · Unshakable power"
+heading = "Charging, by the bala"
+
+[[set.working]]
+name = "Saddhā"
+seq = 33
+line = "Confidence: verified trust, which neither believes blindly nor wavers."
+
+[[set.working]]
+name = "Viriya"
+anchor = "viriya-bala"
+seq = 35
+line = "Vigour: sustained effort that renews itself, and that no torpor brings down."
+
+[[set.working]]
+name = "Sati"
+seq = 37
+line = "Mindfulness: unbroken presence at the sense doors, meeting attraction and aversion before they bind."
+
+[[set.working]]
+name = "Samādhi"
+seq = 39
+line = "Collectedness: the mind unified and tranquil, which nothing scatters."
+
+[[set.working]]
+name = "Paññā"
+seq = 41
+line = "Wisdom: direct discernment, which cuts distortion at its root."
+
+[[set]]
+group = "Pass 6 · The pulse"
+text = "The interval, and the instant at which stillness pulses into movement."
+heading = "Clearing, by madhya"
+
+[[set.working]]
+name = "The gap between breaths"
+seq = 42
+line = "The pause at the turn between inhaling and exhaling."
+
+[[set.working]]
+name = "The gap between thoughts"
+seq = 44
+line = "The silent interval before the next thought forms."
+
+[[set.working]]
+name = "The gap between actions"
+seq = 46
+line = "The hinge of no momentum before movement begins."
+
+[[set]]
+group = "Pass 6 · The pulse"
+heading = "Charging, by spanda"
+
+[[set.working]]
+name = "Icchā"
+seq = 43
+line = "Pure impulse: the first unforced stirring of will."
+
+[[set.working]]
+name = "Jñāna"
+seq = 45
+line = "Direct knowing, prior to language."
+
+[[set.working]]
+name = "Kriyā"
+seq = 47
+line = "Action that flows from that knowing."
+
+[[set]]
+group = "Pass 7 · Emergence"
+text = "The emergence of form from the limitless."
+heading = "Clearing, by the three veils of negative existence"
+
+[[set.working]]
+name = "Ain"
+seq = 48
+line = "Nothingness: the zero point before anything is distinguished."
+
+[[set.working]]
+name = "Ain Soph"
+seq = 50
+line = "Limitlessness: a field without edge."
+
+[[set.working]]
+name = "Ain Soph Aur"
+seq = 52
+line = "Limitless light: potential before form."
+
+[[set]]
+group = "Pass 7 · Emergence"
+heading = "Charging, by tzimtzum and inflow"
+
+[[set.working]]
+name = "Tzimtzum"
+seq = 49
+line = "Deliberate contraction, making room for a new form."
+
+[[set.working]]
+name = "Shefa"
+seq = 51
+line = "Inflow: current into the prepared space."
+
+[[set.working]]
+name = "Yesod"
+seq = 53
+line = "Foundation: carrying subtle current into concrete reality."
+
+[[set]]
+group = "Pass 8 · The bridge"
+text = "Both poles joined in one continuous current, which passes into the first Pantheon."
+heading = "Clearing, by wu"
+
+[[set.working]]
+name = "Wu"
+seq = 54
+line = "Generative emptiness: the cauldron's space that holds the current."
+
+[[set]]
+group = "Pass 8 · The bridge"
+heading = "Charging, by sanbao"
+
+[[set.working]]
+name = "Jing"
+seq = 55
+line = "Essence: the body's dense reserve."
+
+[[set.working]]
+name = "Qi"
+seq = 56
+line = "Vitality: flow and breath."
+
+[[set.working]]
+name = "Shen"
+seq = 57
+line = "Spirit: clear, luminous awareness."

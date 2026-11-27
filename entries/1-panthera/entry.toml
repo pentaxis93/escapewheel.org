@@ -1,0 +1,5 @@
+number = 1
+name = "Panthera"
+face = "panthera"
+published = 2026-11-26
+tags = ["direction:charging", "condition:clumsiness", "condition:lethargy", "condition:hesitation", "condition:low-vitality", "condition:disconnected-body", "state:embodied-strength", "state:physical-grace", "state:somatic-lightness", "state:predatory-poise", "lineage:chaos-magic", "lineage:spare", "element:fire", "body:musculoskeletal", "body:cardiovascular", "body:nervous-system"]

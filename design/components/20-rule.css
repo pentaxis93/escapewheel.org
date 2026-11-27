@@ -1,0 +1,10 @@
+/* The minute-track rule: sixty divisions, every fifth heavier, closed at its
+   end by the sixtieth's heavy tick. */
+.rule {
+  height: 9px; border: 0; margin: 0;
+  background:
+    linear-gradient(var(--color-ink-quiet), var(--color-ink-quiet)) right bottom / 1px 9px no-repeat,
+    repeating-linear-gradient(to right, var(--color-ink-quiet) 0 1px, transparent 1px calc(100% / var(--geometry-minutes) * 5)) bottom / 100% 9px no-repeat,
+    repeating-linear-gradient(to right, var(--color-hairline) 0 1px, transparent 1px calc(100% / var(--geometry-minutes))) bottom / 100% 5px no-repeat,
+    linear-gradient(var(--color-hairline), var(--color-hairline)) bottom / 100% 1px no-repeat;
+}
