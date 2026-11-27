@@ -23,7 +23,8 @@ order of work. No 6 Cupel was the first entry carried this way.
 ## What holds for every entry
 
 - **The wear first.** An entry goes up only after its working's 24-hour
-  wear has closed. The record notes the close in the working's field notes.
+  wear has closed. The record notes the close in the Field Notes of the
+  working's Crafting Notes.
 - **The sitting is the word.** An entry goes up once its face is kept
   from the operator's sitting and its Site entry is finished: its Field
   notes written, and no placeholder anywhere in it. An unfinished Site
@@ -47,8 +48,8 @@ order of work. No 6 Cupel was the first entry carried this way.
   or retrospective; where the time of an observation matters, the prose
   carries it, as Cupel's "going in" does. This is the operator's decision
   of 27 November 2026: the marking was meant for the first few notes,
-  which were made retrospectively, and repeated on every paragraph it
-  ruins the notes.
+  which were made retrospectively; repeated on every paragraph, it ruins
+  the notes.
 - **A Formulation holds its own working.** What every formulation
   shares is stated once, on the method page
   ([site/copy/method.md](../site/copy/method.md), "The rule"): the
@@ -56,8 +57,8 @@ order of work. No 6 Cupel was the first entry carried this way.
   and the state named without negative or avoidant framing. An entry's
   Formulation holds only what is unique to its working, such as Datum
   Zero's physics of ground, Tide Basin's three registers, or Cupel's
-  polarity of essence and dross. This is the operator's decision of the
-  same day: the shared method belongs where the method is taught.
+  polarity of essence and dross. This is the operator's decision of
+  27 November 2026: the shared method belongs where the method is taught.
 - **The site's English.** American spelling and the serial comma, as the
   rest of the site; the tags by the vocabulary's ranges
   ([site.md](site.md#an-entry)).
@@ -245,12 +246,12 @@ On a branch named for the change, from the Site entry:
 
 Each child of a part is a paragraph, or in Morphology a list item, and its
 words are the record's, with two exceptions, both from
-[what holds for every entry](#what-holds-for-every-entry). A sentence of
-the Field notes that marks an observation contemporaneous or retrospective
-is left out. A sentence of the Formulation that restates the method page's
-rule is left out, and any of the working's own content it carries is kept
-in the paragraph's other words. A part the Site entry does not hold has no
-file.
+[what holds for every entry](#what-holds-for-every-entry). In the Field
+notes, a sentence or a word that marks an observation contemporaneous or
+retrospective is left out ("I recalled" becomes "I felt"). In the
+Formulation, a sentence that restates the method page's rule is left out,
+or rewritten without the restatement where it also carries the working's
+own content. A part the Site entry does not hold has no file.
 
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and the
 Tags in the record's order. In the same change:
@@ -287,7 +288,10 @@ target/bin/site check
 bin/check
 ```
 
-Look at the rendered entry yourself, as a reader meets it: shoot the review
+Read the entry's Field notes and Formulation once more against the two
+rules of [what holds for every entry](#what-holds-for-every-entry): no line
+about the notes themselves, and nothing of the method page's rule
+restated. Look at the rendered entry yourself, as a reader meets it: shoot the review
 pack ([site.md](site.md#the-preview)) and read the entry's stills, wide and
 narrow, light and dark, with its place on its arc's page and its tags'
 pages. Commit, push the branch, and open the patch (the radicle skill).
