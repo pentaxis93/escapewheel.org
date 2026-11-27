@@ -718,15 +718,16 @@ On a wide screen the face stands beside the text.
 
 An entry is drafted as any content site's is:
 
-1. The liaison writes the entry's files on a branch, from what the operator
-   has said is to be published, and opens a patch. Nothing the operator
-   would withhold is drafted. The entry's prayer joins the Escape Wheel in
-   the same change.
+1. A session writes the entry's files on a branch, from the working's Site
+   entry and Tags in the operator's own record, and opens a patch. Nothing
+   the operator would withhold is drafted. The entry's prayer joins the
+   Escape Wheel in the same change.
 2. The operator sees it in the preview, and it is revised there until they
    are content.
 3. At their word, the patch merges and `site publish` runs.
 
-[docs/site.md](../../site.md) gives the route step by step.
+[docs/site.md](../../site.md) gives the route, and
+[docs/new-entry.md](../../new-entry.md) the routine step by step.
 
 ## Drawing a face on the site
 

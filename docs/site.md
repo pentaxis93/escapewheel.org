@@ -84,14 +84,16 @@ the entry's name. `target/bin/site check` proves all of this.
 
 An entry is drafted as any content site's is:
 
-1. The liaison writes the entry's files on a branch, from what the operator
-   has said is to be published, and opens a patch. Nothing the operator would
-   withhold is drafted.
+1. A session writes the entry's files on a branch, from the working's Site
+   entry and Tags in the operator's own record, and opens a patch. Nothing
+   the operator would withhold is drafted.
 2. The operator sees it in the preview, and it is revised there until they
    are content.
 3. At their word, the patch merges, and `target/bin/site publish` runs.
 
-An entry goes up only at the operator's word.
+An entry goes up only at the operator's word. [new-entry.md](new-entry.md)
+gives the routine step by step, from the liaison's mail to the published
+page.
 
 ## The preview
 

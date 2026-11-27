@@ -34,4 +34,6 @@ bin/check                              # every check and test
 ```
 
 [docs/site.md](docs/site.md) gives the routes: drafting an entry, the
-preview, publishing, and going public.
+preview, publishing, and going public. [docs/new-entry.md](docs/new-entry.md)
+is the routine that carries each new entry from the liaison's mail to the
+site.
