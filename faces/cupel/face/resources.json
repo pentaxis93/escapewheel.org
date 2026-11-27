@@ -1,0 +1,84 @@
+{
+  "assets": [
+    {
+      "key": "0b9000797b4843078bfef1c3a6067395_d",
+      "path": "assets/drawable/0b9000797b4843078bfef1c3a6067395_d.png"
+    },
+    {
+      "key": "184cb61952d845ee9e101ae1232cd509_d",
+      "path": "assets/drawable/184cb61952d845ee9e101ae1232cd509_d.png"
+    },
+    {
+      "key": "1e61095e99aa46578ad200b945f1c5f3_d",
+      "path": "assets/drawable/1e61095e99aa46578ad200b945f1c5f3_d.png"
+    },
+    {
+      "key": "2659a09fceee4e9b967248ebbacdf8ea_d",
+      "path": "assets/drawable/2659a09fceee4e9b967248ebbacdf8ea_d.png"
+    },
+    {
+      "key": "39565d4469c0449b9334bafe31200acb_d",
+      "path": "assets/drawable/39565d4469c0449b9334bafe31200acb_d.png"
+    },
+    {
+      "key": "43b76777022f4fa981d7dffabf5fe66b_d",
+      "path": "assets/drawable/43b76777022f4fa981d7dffabf5fe66b_d.png"
+    },
+    {
+      "key": "5b412aa248b249188dae9d5d3e108a89_d",
+      "path": "assets/drawable/5b412aa248b249188dae9d5d3e108a89_d.png"
+    },
+    {
+      "key": "5c3f43061fc8464892435125626eda31_d",
+      "path": "assets/drawable/5c3f43061fc8464892435125626eda31_d.png"
+    },
+    {
+      "key": "77585eb7d9754eb394af1a891c4a5aa0_d",
+      "path": "assets/drawable/77585eb7d9754eb394af1a891c4a5aa0_d.png"
+    },
+    {
+      "key": "8301581525074113887a32e5fee57897_d",
+      "path": "assets/drawable/8301581525074113887a32e5fee57897_d.png"
+    },
+    {
+      "key": "91d11baaf5eb41da990d059edb6d10b9_d",
+      "path": "assets/drawable/91d11baaf5eb41da990d059edb6d10b9_d.png"
+    },
+    {
+      "key": "b385dad1399747da8428d5724cd5cadf_d",
+      "path": "assets/drawable/b385dad1399747da8428d5724cd5cadf_d.png"
+    },
+    {
+      "key": "ba58a20965d54838a3590b61619854e9_d",
+      "path": "assets/drawable/ba58a20965d54838a3590b61619854e9_d.png"
+    },
+    {
+      "key": "c3915f845d34462d9339502c1318e22f_d",
+      "path": "assets/drawable/c3915f845d34462d9339502c1318e22f_d.png"
+    },
+    {
+      "key": "cormorant_garamond_600_v21",
+      "path": "assets/font/cormorant_garamond_600_v21.ttf"
+    },
+    {
+      "key": "dbd2928b55cd4f52a511bfd2ed3baa72_d",
+      "path": "assets/drawable/dbd2928b55cd4f52a511bfd2ed3baa72_d.png"
+    },
+    {
+      "key": "f668d964af4e435ebbb87a4dc031f18f_d",
+      "path": "assets/drawable/f668d964af4e435ebbb87a4dc031f18f_d.png"
+    },
+    {
+      "key": "fb60283b390d4a25b5b8a8c067ee8505_d",
+      "path": "assets/drawable/fb60283b390d4a25b5b8a8c067ee8505_d.png"
+    },
+    {
+      "key": "preview",
+      "path": "assets/drawable/preview.png"
+    }
+  ],
+  "strings": [
+    "res/values/strings.xml"
+  ],
+  "xml": "watchface.xml"
+}

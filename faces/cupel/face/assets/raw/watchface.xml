@@ -1,0 +1,185 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="426" width="426">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.8f"/>
+   <Metadata key="VERSION_CODE" value="3893"/>
+   <Scene>
+      <Group alpha="0" height="265" name="Ambient Dial" width="266" x="80" y="46">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="265" name="Ambient Parting Rim" pivotX="0.5" pivotY="0.5" width="266" x="0" y="0">
+            <PartDraw alpha="255" height="265" width="266" x="0" y="0">
+               <Arc height="265.0" width="266.0" centerX="133.0" centerY="132.5" endAngle="390.0" startAngle="90.0">
+                  <Stroke cap="BUTT" color="#FF7A632F" thickness="1.5975"/>
+               </Arc>
+               <Arc height="265.0" width="266.0" centerX="133.0" centerY="132.5" endAngle="450.0" startAngle="392.0">
+                  <Stroke cap="BUTT" color="#FF7A632F" thickness="1.5975"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group alpha="0" height="426" name="Essence Cardinal Index" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="34" name="Essence Cardinal Index - 0" width="18" x="204" y="27">
+            <Image resource="ba58a20965d54838a3590b61619854e9_d"/>
+         </PartImage>
+         <PartImage height="18" name="Essence Cardinal Index - 1" width="34" x="27" y="204">
+            <Image resource="184cb61952d845ee9e101ae1232cd509_d"/>
+         </PartImage>
+         <PartImage height="18" name="Essence Cardinal Index - 2" width="34" x="365" y="204">
+            <Image resource="5c3f43061fc8464892435125626eda31_d"/>
+         </PartImage>
+         <PartImage height="34" name="Essence Cardinal Index - 3" width="18" x="204" y="365">
+            <Image resource="5b412aa248b249188dae9d5d3e108a89_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="149" name="Hour Hand" pivotX="0.5" pivotY="0.7516779" width="32" x="197" y="101">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="142" name="Hour Hand - 0" width="32" x="0" y="4">
+            <Image resource="8301581525074113887a32e5fee57897_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="217" name="Minute Hand" pivotX="0.5" pivotY="0.79262674" width="28" x="199" y="41">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="210" name="Minute Hand - 0" width="29" x="0" y="4">
+            <Image resource="91d11baaf5eb41da990d059edb6d10b9_d"/>
+         </PartImage>
+      </Group>
+      <Group height="430" name="Dial Architecture" pivotX="0.5" pivotY="0.5" width="430" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="428" name="Dial Architecture - 0" width="426" x="2" y="2">
+            <Image resource="c3915f845d34462d9339502c1318e22f_d"/>
+         </PartImage>
+      </Group>
+      <Group height="313" name="Distillation Core" pivotX="0.5" pivotY="0.5335463" width="266" x="80" y="46">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="265" name="Rising Filament Left" pivotX="0.5" pivotY="0.5" width="266" x="0" y="0">
+            <PartDraw alpha="166" height="265" width="266" x="0" y="0">
+               <Transform target="alpha" value="(((sin((((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0) * 3.141592653589793)) * 0.85) + 0.1)) * 255"/>
+               <Arc height="265.0" width="266.0" centerX="133.0" centerY="132.5" endAngle="480.0" startAngle="180.0">
+                  <Transform target="endAngle" value="(((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? (clamp(((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2))))) + (90.0)), (((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0), ((((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0)))) : (((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? (((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0) : (clamp(((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2))))) + (90.0)), ((((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0)), (((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFF6DC8A" thickness="3.4612498"/>
+               </Arc>
+               <Arc height="265.0" width="266.0" centerX="133.0" centerY="132.5" endAngle="540.0" startAngle="482.0">
+                  <Transform target="endAngle" value="(((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? (clamp(((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2))))) + (90.0)), (((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0), ((((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0)))) : (((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? (((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0) : (clamp(((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2))))) + (90.0)), ((((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0)), (((((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFF6DC8A" thickness="3.4612498"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="265" name="Rising Filament Left (copy 1)" pivotX="0.5" pivotY="0.5" width="266" x="0" y="0">
+            <PartDraw alpha="166" height="265" width="266" x="0" y="0">
+               <Transform target="alpha" value="(((sin((((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0) * 3.141592653589793)) * 0.85) + 0.1)) * 255"/>
+               <Arc height="265.0" width="266.0" centerX="133.0" centerY="132.5" endAngle="480.0" startAngle="180.0">
+                  <Transform target="endAngle" value="(((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? (clamp(((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2))))) + (90.0)), (((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0), ((((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0)))) : (((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? (((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0) : (clamp(((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2))))) + (90.0)), ((((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0)), (((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 0) + 90.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFF6DC8A" thickness="3.4612498"/>
+               </Arc>
+               <Arc height="265.0" width="266.0" centerX="133.0" centerY="132.5" endAngle="540.0" startAngle="482.0">
+                  <Transform target="endAngle" value="(((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? (clamp(((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2))))) + (90.0)), (((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0), ((((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0)))) : (((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? (((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0) : (clamp(((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2))))) + (90.0)), ((((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0)), (((((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 300.0 : -300.0) + ((((-180.0 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) &gt; 0) ? 2.0 : -2.0)) * 1) + 90.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFF6DC8A" thickness="3.4612498"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="10" name="Rising Essence Bead - automation" pivotX="0.5" pivotY="0.49799806" width="10" x="128" y="260">
+            <Transform mode="TO" target="y" value="306 + (((-0.46 * (1.0 - pow((1.0 - ((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0)), 2.2)))) / 2.0) * 426 + -46.0"/>
+            <Group height="10" name="Rising Essence Bead" pivotX="0.5" pivotY="0.5" width="10" x="0" y="0">
+               <PartDraw alpha="157" height="10" width="10" x="0" y="0">
+                  <Transform target="alpha" value="((sin((((((([SECOND] % 15.0)) + ([MILLISECOND] / 1000.0))) / 15.0) * 3.141592653589793)) * 0.95)) * 255"/>
+                  <Ellipse height="10.0" width="10.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFF2BD"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="28" name="Date Aperture Frame" pivotX="0.5" pivotY="0.5" width="46" x="110" y="285">
+            <PartImage height="31" name="Date Aperture Frame - 0" width="48" x="-1" y="-1">
+               <Image resource="b385dad1399747da8428d5724cd5cadf_d"/>
+            </PartImage>
+         </Group>
+         <Group height="23" name="Date Numeral" pivotX="0.5" pivotY="0.5" width="37" x="115" y="286">
+            <Group height="23" name="Date Numeral - fill" width="37" x="0" y="0">
+               <PartDraw alpha="255" height="23" width="37" x="0" y="0">
+                  <Rectangle height="23.0" width="37.0" x="0.0" y="0.0">
+                     <Fill color="#FFF2D98D"/>
+                  </Rectangle>
+               </PartDraw>
+               <PartText height="23" width="37" x="0" y="0" renderMode="MASK">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF000000" family="cormorant_garamond_600_v21" size="29">
+                        <Template>%s
+                           <Parameter expression="[DAY_Z]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="426" name="Essence Cardinal Index" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="34" name="Essence Cardinal Index - 0" width="18" x="204" y="27">
+            <Image resource="ba58a20965d54838a3590b61619854e9_d"/>
+         </PartImage>
+         <PartImage height="18" name="Essence Cardinal Index - 1" width="34" x="27" y="204">
+            <Image resource="184cb61952d845ee9e101ae1232cd509_d"/>
+         </PartImage>
+         <PartImage height="18" name="Essence Cardinal Index - 2" width="34" x="365" y="204">
+            <Image resource="5c3f43061fc8464892435125626eda31_d"/>
+         </PartImage>
+         <PartImage height="34" name="Essence Cardinal Index - 3" width="18" x="204" y="365">
+            <Image resource="5b412aa248b249188dae9d5d3e108a89_d"/>
+         </PartImage>
+      </Group>
+      <Group height="426" name="Hour Baton Index" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="26" name="Hour Baton Index - 0" width="18" x="118" y="51">
+            <Image resource="0b9000797b4843078bfef1c3a6067395_d"/>
+         </PartImage>
+         <PartImage height="26" name="Hour Baton Index - 1" width="18" x="290" y="51">
+            <Image resource="77585eb7d9754eb394af1a891c4a5aa0_d"/>
+         </PartImage>
+         <PartImage height="18" name="Hour Baton Index - 2" width="26" x="51" y="118">
+            <Image resource="fb60283b390d4a25b5b8a8c067ee8505_d"/>
+         </PartImage>
+         <PartImage height="18" name="Hour Baton Index - 3" width="26" x="349" y="118">
+            <Image resource="f668d964af4e435ebbb87a4dc031f18f_d"/>
+         </PartImage>
+         <PartImage height="18" name="Hour Baton Index - 4" width="26" x="51" y="290">
+            <Image resource="1e61095e99aa46578ad200b945f1c5f3_d"/>
+         </PartImage>
+         <PartImage height="18" name="Hour Baton Index - 5" width="26" x="349" y="290">
+            <Image resource="dbd2928b55cd4f52a511bfd2ed3baa72_d"/>
+         </PartImage>
+         <PartImage height="26" name="Hour Baton Index - 6" width="18" x="118" y="349">
+            <Image resource="43b76777022f4fa981d7dffabf5fe66b_d"/>
+         </PartImage>
+         <PartImage height="26" name="Hour Baton Index - 7" width="18" x="290" y="349">
+            <Image resource="2659a09fceee4e9b967248ebbacdf8ea_d"/>
+         </PartImage>
+      </Group>
+      <Group height="149" name="Hour Hand" pivotX="0.5" pivotY="0.7516779" width="32" x="197" y="101">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="142" name="Hour Hand - 0" width="32" x="0" y="4">
+            <Image resource="8301581525074113887a32e5fee57897_d"/>
+         </PartImage>
+      </Group>
+      <Group height="217" name="Minute Hand" pivotX="0.5" pivotY="0.79262674" width="28" x="199" y="41">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="210" name="Minute Hand - 0" width="29" x="0" y="4">
+            <Image resource="91d11baaf5eb41da990d059edb6d10b9_d"/>
+         </PartImage>
+      </Group>
+      <Group height="224" name="Second Hand" pivotX="0.5" pivotY="0.8125" width="26" x="200" y="31">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="219" name="Second Hand - 0" width="22" x="2" y="3">
+            <Image resource="39565d4469c0449b9334bafe31200acb_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>
