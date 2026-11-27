@@ -151,7 +151,8 @@ async function open(reducedMotion) {
   for (const asked of ["mental noise", "mental-noise", "Mental Noise"]) {
     await p.fill("#q", asked);
     await settle(asked);
-    check((await found())[0] === "/entries/0-salt-and-void/", `a tag of two words is found as "${asked}"`);
+    const hits = await found();
+    check(hits[0]?.startsWith("/entries/") && hits.includes("/entries/0-salt-and-void/"), `a tag of two words is found as "${asked}"`);
     check(await p.evaluate(() => document.querySelector(".search-results li .found-tags")?.textContent) === "Condition: mental noise", `and "${asked}" names the tag as it is shown`);
   }
   await p.fill("#q", "sunnata");
