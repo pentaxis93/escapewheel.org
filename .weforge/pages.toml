@@ -1,2 +1,3 @@
 enabled = true
 label = "escapewheel"
+domains = ["escapewheel.org"]
