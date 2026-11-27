@@ -386,14 +386,34 @@ fn commit(repo: &Path, id: &str) -> (Vec<String>, String, String) {
     let parents = parents.split(' ').skip(1).map(str::to_owned).collect();
     let message = git(repo, &["log", "-1", "--format=%B", id]);
     let names = git(repo, &["ls-tree", "--name-only", id]);
-    (parents, message, names)
+    (parents, message, masked(&names))
+}
+
+/// The names, with the home card's hash as `<hash>`: the card is named by
+/// its bytes.
+fn masked(names: &str) -> String {
+    names
+        .lines()
+        .map(|name| {
+            match name
+                .strip_prefix("card-")
+                .and_then(|n| n.strip_suffix(".png"))
+            {
+                Some(hash) if hash.len() == 12 && hash.bytes().all(|b| b.is_ascii_hexdigit()) => {
+                    "card-<hash>.png"
+                }
+                _ => name,
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
 }
 
 fn published(head: &str, pages: &str) -> String {
     format!("published main at {head} as pages {pages}")
 }
 
-const NAMES: &str = "404.html\napple-touch-icon.png\nassets\ncard.png\ncolophon\nfavicon.ico\nfeed.xml\nglossary\nindex.html\nindex.md\nllms.txt\nmethod\nsearch\nsitemap.xml\nwheel";
+const NAMES: &str = "404.html\napple-touch-icon.png\nassets\ncard-<hash>.png\ncolophon\nfavicon.ico\nfeed.xml\nglossary\nindex.html\nindex.md\nllms.txt\nmethod\nsearch\nsitemap.xml\nwheel";
 
 #[test]
 fn first_publish_is_an_orphan() {

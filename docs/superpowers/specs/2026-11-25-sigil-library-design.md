@@ -920,8 +920,11 @@ bytes. It refuses to write into a directory holding files it did not make.
 It copies only the trees of faces that have entries, and leaves out the
 specimen. It makes the social preview cards with `tools/frames/cards.mjs` in
 the pinned Chromium, so render needs that browser, as face-code's measures
-do: `/card.png`, the home card, and `/entries/<n>-<face>/card.png` for every
-entry, since an entry is rendered for publishing only once its face is kept.
+do: `/card-<hash>.png`, the home card, and
+`/entries/<n>-<face>/card-<hash>.png` for every entry, since an entry is
+rendered for publishing only once its face is kept. A card's `<hash>` is the
+first 12 hex digits of the SHA-256 of its bytes, so a changed card has a new
+address.
 The check of the output refuses a page whose card does not exist.
 
 **`site preview`** renders the working tree, with the specimen and any

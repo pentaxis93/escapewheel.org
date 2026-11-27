@@ -110,7 +110,7 @@ target/bin/site preview                # or --port <n>; the default is 8460
 It renders the working tree with the specimen (`/design/`) and any drafted
 entry into `target/preview/`, and serves it on Babbie's tailnet address and
 on 127.0.0.1, never on a public interface. It renders again when a page is
-asked for and a source has changed. It draws no cards, so no `card.png` is
+asked for and a source has changed. It draws no cards, so no card is
 served there; for an address it does not hold it serves the rendered
 `/404.html` with status 404, as the published host does. It runs only while a review is under way:
 stop it with Ctrl-C when the review ends.
@@ -140,15 +140,21 @@ It renders that commit, draws the cards, commits the rendering to
 `pages` as `Publish main at <commit>`, pushes it, and confirms that the seed
 serves it. It refuses anything else. Pages polls every five minutes.
 
-The cards are `/card.png`, the home card, the mark over the home copy's
-first paragraph and the site's name, and `/entries/<n>-<face>/card.png` for
-every entry, its face over its name and its sign, the working's lineage and
-operation, which a set of `site/wheel/` may write as `sign`; each new
-entry's card follows from the entry with no step of its own. The spec gives
-their design under
+The cards are `/card-<hash>.png`, the home card, the mark over the home
+copy's first paragraph and the site's name, and
+`/entries/<n>-<face>/card-<hash>.png` for every entry, its face over its name
+and its sign, the working's lineage and operation, which a set of
+`site/wheel/` may write as `sign`; each new entry's card follows from the
+entry with no step of its own. The spec gives their design under
 [The site's pages](superpowers/specs/2026-11-25-sigil-library-design.md#the-sites-pages).
 `site render --out <dir>` draws the same ones, and both refuse a page whose
 card does not exist.
+
+A card's `<hash>` is the first 12 hex digits of the SHA-256 of its own
+bytes, so a card that changes takes a new address while its page keeps its
+own. An app that keeps a shared page's image by the image's address, as
+WhatsApp does, then fetches the changed card instead of showing the old one.
+The card's former address is no longer served.
 
 **A missing address.** WeForge Pages serves the file `404.html` at the
 root of `pages`, with status 404, for any address the site does not hold.

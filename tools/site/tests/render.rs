@@ -8,6 +8,7 @@ use std::path::Path;
 
 use common::{FakeCards, entry, hash, site};
 use site::render::{Mode, render};
+use site::source::sha256;
 
 fn rendered(root: &Path, out: &Path, preview: bool) {
     render(
@@ -19,6 +20,28 @@ fn rendered(root: &Path, out: &Path, preview: bool) {
         },
     )
     .unwrap();
+}
+
+/// The card a page names, as its address and the made-up file drawn there.
+/// The card is named by its bytes, as `card-<hash>.png`.
+fn card_of(out: &Path, page: &str) -> (String, String) {
+    let html = fs::read_to_string(out.join(page)).unwrap();
+    let tag = "<meta property=\"og:image\" content=\"https://escapewheel.org";
+    let at = html.find(tag).unwrap() + tag.len();
+    let address = html[at..].split('"').next().unwrap().to_owned();
+    let name = address.rsplit('/').next().unwrap();
+    let hash = name
+        .strip_prefix("card-")
+        .unwrap()
+        .strip_suffix(".png")
+        .unwrap();
+    assert!(
+        hash.len() == 12 && hash.bytes().all(|b| b.is_ascii_hexdigit()),
+        "{address}"
+    );
+    let drawn = fs::read_to_string(out.join(address.trim_start_matches('/'))).unwrap();
+    assert_eq!(hash, &sha256(drawn.as_bytes())[..12], "{address}");
+    (address, drawn)
 }
 
 fn files(dir: &Path, base: &Path, found: &mut Vec<(String, Vec<u8>)>) {
@@ -48,13 +71,14 @@ fn an_empty_site_renders() {
         "index.html",
         "colophon/index.html",
         "feed.xml",
-        "card.png",
         "assets/site.css",
         "assets/face.js",
         "assets/wff_web.js",
     ] {
         assert!(out.join(rel).is_file(), "{rel}");
     }
+    assert!(card_of(&out, "index.html").1.starts_with("Home"));
+    assert!(!out.join("card.png").exists(), "a card keeps only its name");
     let home = fs::read_to_string(out.join("index.html")).unwrap();
     assert!(home.contains("<a class=\"part\" href=\"/wheel/hub/\">"));
     for part in [
@@ -177,7 +201,6 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
         "</svg>Feed</a>",
         "<nav class=\"foot-path\" aria-label=\"The Wheel\"><a href=\"/wheel/hub/\" aria-current=\"true\">The Hub</a><a href=\"/wheel/daoist/\">Pantheon I</a>",
         "<link rel=\"icon\" href=\"/assets/mark-small.svg\" type=\"image/svg+xml\">",
-        "<meta property=\"og:image\" content=\"https://escapewheel.org/entries/0-salt-and-void/card.png\">",
         "<link rel=\"canonical\" href=\"https://escapewheel.org/entries/0-salt-and-void/\">",
         "data-face=\"/faces/salt-and-void/\"",
         // The control of the face's two forms names both, and starts active.
@@ -237,10 +260,70 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
         "the page carries one date, the day published"
     );
     // The card draws the face on the day its entry was published.
-    let card = fs::read_to_string(out.join("entries/0-salt-and-void/card.png")).unwrap();
+    let (address, card) = card_of(&out, "entries/0-salt-and-void/index.html");
+    assert!(
+        address.starts_with("/entries/0-salt-and-void/card-"),
+        "{address}"
+    );
     assert!(card.contains("instant: \"2026-11-26T10:09:15Z\""), "{card}");
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     assert!(feed.contains("<updated>2026-11-26T00:00:00Z</updated>"));
+}
+
+#[test]
+fn a_card_that_changes_takes_a_new_address_and_its_page_keeps_its_own() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    let a = s.path().join("a");
+    rendered(s.path(), &a, false);
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/entry.toml",
+        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\npublished = 2026-11-25\n",
+    );
+    let b = s.path().join("b");
+    rendered(s.path(), &b, false);
+
+    let entry = "entries/0-salt-and-void/index.html";
+    let (before, _) = card_of(&a, entry);
+    let (after, drawn) = card_of(&b, entry);
+    assert!(
+        drawn.contains("instant: \"2026-11-25T10:09:15Z\""),
+        "{drawn}"
+    );
+    assert_ne!(before, after, "the changed card has a new address");
+    assert!(!b.join(before.trim_start_matches('/')).exists());
+    let other = "entries/1-panthera/index.html";
+    assert_eq!(
+        card_of(&a, other).0,
+        card_of(&b, other).0,
+        "an entry's card, unchanged, keeps its address"
+    );
+    assert_eq!(
+        card_of(&a, "index.html").0,
+        card_of(&b, "index.html").0,
+        "the home card, unchanged, keeps its address"
+    );
+    assert_ne!(card_of(&b, "index.html").0, after);
+    let page = fs::read_to_string(b.join(entry)).unwrap();
+    for part in [
+        "<meta property=\"og:url\" content=\"https://escapewheel.org/entries/0-salt-and-void/\">",
+        "<link rel=\"canonical\" href=\"https://escapewheel.org/entries/0-salt-and-void/\">",
+        &format!("<meta property=\"og:image\" content=\"https://escapewheel.org{after}\">"),
+    ] {
+        assert!(page.contains(part), "{part}\n{page}");
+    }
+    // Every page that shows the home card names it at its one address.
+    let home = card_of(&b, "index.html").0;
+    for other in [
+        "colophon/index.html",
+        "glossary/index.html",
+        "search/index.html",
+        "404.html",
+    ] {
+        assert_eq!(card_of(&b, other).0, home, "{other}");
+    }
 }
 
 #[test]
@@ -248,7 +331,7 @@ fn the_home_card_carries_the_home_copys_hook_and_says_what_it_shows() {
     let s = site();
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let card = fs::read_to_string(out.join("card.png")).unwrap();
+    let (_, card) = card_of(&out, "index.html");
     assert!(
         card.contains("Home { hook: \"Three ancient ideas. One escape wheel.\" }"),
         "{card}"
@@ -295,7 +378,7 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
     assert!(!page.contains("THIS MY WISH A BANISHING DEEP AND TRUE”"));
     // The card names the working's lineage and operation, as its set's sign
     // gives them.
-    let card = fs::read_to_string(out.join("entries/0-salt-and-void/card.png")).unwrap();
+    let (_, card) = card_of(&out, "entries/0-salt-and-void/index.html");
     assert!(card.contains("sign: Some(\"Spare · Banishing\")"), "{card}");
     assert!(!card.contains("THIS MY WISH"), "{card}");
 
@@ -310,7 +393,7 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
     common::write(s.path(), "site/wheel/0-hub.toml", &unsigned);
     let out = s.path().join("out2");
     rendered(s.path(), &out, false);
-    let card = fs::read_to_string(out.join("entries/0-salt-and-void/card.png")).unwrap();
+    let (_, card) = card_of(&out, "entries/0-salt-and-void/index.html");
     assert!(
         card.contains("sign: Some(\"Chaos magic · Banishing\")"),
         "{card}"
@@ -342,6 +425,12 @@ fn the_preview_adds_the_specimen_and_draws_no_cards() {
     assert!(out.join("design/index.html").is_file());
     assert!(out.join("faces/panthera/resources.json").is_file());
     assert!(!out.join("card.png").exists());
+    // Its pages name each card at the path it would be drawn at.
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(
+        home.contains("<meta property=\"og:image\" content=\"https://escapewheel.org/card.png\">"),
+        "{home}"
+    );
     assert!(out.join("favicon.ico").is_file() && out.join("apple-touch-icon.png").is_file());
 }
 
@@ -1990,7 +2079,7 @@ fn with_no_sign_a_cards_sign_takes_the_tradition_its_sets_heading_names() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let card = fs::read_to_string(out.join("entries/0-salt-and-void/card.png")).unwrap();
+    let (_, card) = card_of(&out, "entries/0-salt-and-void/index.html");
     assert!(
         card.contains("sign: Some(\"Solve · Calcination\")"),
         "{card}"

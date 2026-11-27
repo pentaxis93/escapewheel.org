@@ -1,7 +1,7 @@
 //! `site render`: the site, from the checked sources, into a directory.
 
 use std::cell::RefCell;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -36,7 +36,7 @@ pub struct Drawn {
 /// One social preview card to draw.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Card {
-    /// The home card, at `/card.png`: the mark in a dial, over the hook.
+    /// The home card, drawn at `card.png`: the mark in a dial, over the hook.
     Home {
         /// The home copy's first paragraph, as `Three ancient ideas. One
         /// escape wheel.`
@@ -44,7 +44,8 @@ pub enum Card {
     },
     /// An entry's card: its face in a dial, over its name and its sign.
     Entry {
-        /// The card's path in the output, as `entries/0-salt-and-void/card.png`.
+        /// The path it is drawn at in the output, as
+        /// `entries/0-salt-and-void/card.png`.
         path: String,
         face: Drawn,
         /// What it names under the name: the working's lineage and
@@ -53,9 +54,21 @@ pub enum Card {
     },
 }
 
+impl Card {
+    /// The path it is drawn at in the output. The render then names it by
+    /// its bytes, as `card-<hash>.png` in the same directory.
+    #[must_use]
+    pub fn path(&self) -> &str {
+        match self {
+            Self::Home { .. } => "card.png",
+            Self::Entry { path, .. } => path,
+        }
+    }
+}
+
 /// What draws the cards into the output.
 pub trait Cards {
-    /// Draws every card into `out`.
+    /// Draws every card into `out`, each at its path.
     ///
     /// # Errors
     ///
@@ -80,7 +93,8 @@ impl Cards for Chromium {
                 Card::Home { hook } => {
                     let _ = write!(
                         jobs,
-                        r#"{{"kind":"home","path":"card.png","hook":"{}"}}"#,
+                        r#"{{"kind":"home","path":"{}","hook":"{}"}}"#,
+                        json_escape(card.path()),
                         json_escape(hook)
                     );
                 }
@@ -128,6 +142,27 @@ fn drawn_json(face: &Drawn) -> String {
         json_escape(&face.instant),
         face.sample
     )
+}
+
+/// How many hex digits of a card's SHA-256 its name carries.
+const CARD_HASH: usize = 12;
+
+/// Names a drawn card by its bytes, moving it from its path to
+/// `card-<hash>.png` in the same directory, and gives its address, as
+/// `/entries/0-salt-and-void/card-<hash>.png`. A card that changes takes a
+/// new address of its own, while its page's address stays as it is. An app
+/// that keeps a shared page's preview image by the image's address, as
+/// WhatsApp does, so fetches the changed card again.
+fn named(out: &Path, path: &str) -> Result<String, String> {
+    let from = out.join(path);
+    let bytes = fs::read(&from).map_err(|e| format!("{path}: {e}"))?;
+    let hash = &source::sha256(&bytes)[..CARD_HASH];
+    let named = match path.rsplit_once('/') {
+        Some((dir, _)) => format!("{dir}/card-{hash}.png"),
+        None => format!("card-{hash}.png"),
+    };
+    fs::rename(&from, out.join(&named)).map_err(|e| format!("{path}: {e}"))?;
+    Ok(format!("/{named}"))
 }
 
 /// What to render.
@@ -248,7 +283,7 @@ struct Page<'a> {
     path: &'a str,
     title: &'a str,
     description: &'a str,
-    /// Its card's path, as `/card.png`.
+    /// Its card's address under the origin, as `/card-<hash>.png`.
     card: &'a str,
     /// Its title where it is shared, when that is not its title: an
     /// entry's, which a feed shows with none of the site around it.
@@ -2100,6 +2135,49 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // locators, each page by its name.
     let mut uses: Vec<Use> = Vec::new();
 
+    // The cards are drawn before the pages are written, since each page names
+    // its card by the card's bytes. The preview draws none, and names each
+    // card at the path it would be drawn at.
+    let mut cards = vec![Card::Home { hook }];
+    let mut drawn: Vec<&str> = Vec::new();
+    for (entry, face) in entries {
+        let Some(face) = face else { continue };
+        copy_face(root, &face.name, out).map_err(one)?;
+        cards.push(Card::Entry {
+            path: format!("entries/{}/card.png", entry.slug),
+            face: Drawn {
+                tree: format!("faces/{}", face.name),
+                width: face.size.0,
+                height: face.size.1,
+                name: entry.facts.name.clone(),
+                instant: format!("{}T10:09:15Z", day(&entry.facts.published)),
+                sample: face.sample.clone(),
+            },
+            sign: place(parts, &entry.facts.face).map(|p| sign(entry, &p, words)),
+        });
+        drawn.push(&entry.slug);
+    }
+    let addresses: Vec<String> = if mode.preview {
+        cards.iter().map(|c| format!("/{}", c.path())).collect()
+    } else {
+        for card in &cards {
+            let dir = out.join(card.path());
+            let dir = dir.parent().unwrap_or(out);
+            fs::create_dir_all(dir).map_err(|e| vec![format!("{}: {e}", dir.display())])?;
+        }
+        mode.cards.draw(out, &cards).map_err(one)?;
+        cards
+            .iter()
+            .map(|c| named(out, c.path()))
+            .collect::<Result<_, _>>()
+            .map_err(one)?
+    };
+    let home_card = addresses[0].as_str();
+    let entry_cards: BTreeMap<&str, &str> = drawn
+        .into_iter()
+        .zip(addresses[1..].iter().map(String::as_str))
+        .collect();
+
     let home = format!(
         "<h1 class=\"label\">The Wheel</h1>\n<section class=\"lead\">\n{}</section>\n<h2 class=\"label\">The Arcs</h2>\n{}",
         markdown::render_linked(&home_copy, &links).map_err(one)?,
@@ -2110,7 +2188,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             path: "/",
             title: "escapewheel.org · a horological grimoire",
             description: &settings.summary,
-            card: "/card.png",
+            card: home_card,
             twin: true,
             ..Page::default()
         },
@@ -2141,7 +2219,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 path: &path,
                 title: &title,
                 description: &description,
-                card: "/card.png",
+                card: home_card,
                 twin: true,
                 part: Some(&path),
                 ..Page::default()
@@ -2169,7 +2247,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             path: "/method/",
             title: "The method · escapewheel.org",
             description: "The method of the Wheel's workings: one rule, and the two operations by which a statement of intent becomes a dial.",
-            card: "/card.png",
+            card: home_card,
             twin: true,
             ..Page::default()
         },
@@ -2199,7 +2277,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             path: "/colophon/",
             title: "Colophon · escapewheel.org",
             description: "How each face is kept as Watch Face Format code, and drawn live from it.",
-            card: "/card.png",
+            card: home_card,
             twin: true,
             ..Page::default()
         },
@@ -2212,7 +2290,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         terms: links.taken(),
     };
 
-    let mut cards = vec![Card::Home { hook }];
     for (i, (entry, face)) in entries.iter().enumerate() {
         let before = i.checked_sub(1).map(|j| &entries[j].0);
         let after = entries.get(i + 1).map(|(e, _)| e);
@@ -2220,11 +2297,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         let content = entry_page(entry, face, settings, parts, (before, after), &links, words)
             .map_err(one)?;
         let path = entry_path(entry);
-        let card = if face.is_some() {
-            format!("/entries/{}/card.png", entry.slug)
-        } else {
-            "/card.png".to_owned()
-        };
+        let card = entry_cards
+            .get(entry.slug.as_str())
+            .copied()
+            .unwrap_or(home_card);
         let place = place(parts, &entry.facts.face);
         let title = match &place {
             Some(p) => format!(
@@ -2248,7 +2324,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 path: &path,
                 title: &title,
                 description: &description,
-                card: &card,
+                card,
                 shared: Some(&shared),
                 // An entry whose face is not kept has the home card.
                 card_alt: face.is_some().then_some(alt.as_str()),
@@ -2272,20 +2348,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             name: entry.facts.name.clone(),
             terms: links.taken(),
         });
-        let Some(face) = face else { continue };
-        copy_face(root, &face.name, out).map_err(one)?;
-        cards.push(Card::Entry {
-            path: format!("entries/{}/card.png", entry.slug),
-            face: Drawn {
-                tree: format!("faces/{}", face.name),
-                width: face.size.0,
-                height: face.size.1,
-                name: entry.facts.name.clone(),
-                instant: format!("{}T10:09:15Z", day(&entry.facts.published)),
-                sample: face.sample.clone(),
-            },
-            sign: place.as_ref().map(|p| sign(entry, p, words)),
-        });
     }
     uses.push(colophon_use);
 
@@ -2300,7 +2362,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 path: &path,
                 title: &title,
                 description: facet.note,
-                card: "/card.png",
+                card: home_card,
                 twin: true,
                 ..Page::default()
             },
@@ -2317,7 +2379,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                     path: &path,
                     title: &title,
                     description: &description,
-                    card: "/card.png",
+                    card: home_card,
                     twin: true,
                     ..Page::default()
                 },
@@ -2332,7 +2394,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 path: TAGS,
                 title: "Tags · escapewheel.org",
                 description: "The tags of the Wheel's entries, by facet.",
-                card: "/card.png",
+                card: home_card,
                 twin: true,
                 ..Page::default()
             },
@@ -2397,7 +2459,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             path: "/glossary/",
             title: "Glossary · escapewheel.org",
             description: "The Wheel's technical vocabulary, with its sources in the traditions.",
-            card: "/card.png",
+            card: home_card,
             twin: true,
             ..Page::default()
         },
@@ -2417,7 +2479,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             path: SEARCH,
             title: "Search · escapewheel.org",
             description: "Search the grimoire.",
-            card: "/card.png",
+            card: home_card,
             hidden: true,
             ..Page::default()
         },
@@ -2437,7 +2499,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             path: "/404.html",
             title: "Not here · escapewheel.org",
             description: "Nothing is kept at this address.",
-            card: "/card.png",
+            card: home_card,
             hidden: true,
             ..Page::default()
         },
@@ -2475,7 +2537,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 path: "/design/",
                 title: "Specimen · escapewheel.org",
                 description: "The design system's specimen, for review.",
-                card: "/card.png",
+                card: home_card,
                 ..Page::default()
             },
             &specimen,
@@ -2490,8 +2552,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 copy_face(root, name, out).map_err(one)?;
             }
         }
-    } else {
-        mode.cards.draw(out, &cards).map_err(one)?;
     }
     output::check(out, &settings.origin, !mode.preview)
 }

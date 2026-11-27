@@ -101,11 +101,7 @@ pub struct FakeCards;
 impl Cards for FakeCards {
     fn draw(&self, out: &Path, cards: &[Card]) -> Result<(), String> {
         for card in cards {
-            let path = match card {
-                Card::Home { .. } => "card.png".to_owned(),
-                Card::Entry { path, .. } => path.clone(),
-            };
-            fs::write(out.join(path), format!("{card:?}")).map_err(|e| e.to_string())?;
+            fs::write(out.join(card.path()), format!("{card:?}")).map_err(|e| e.to_string())?;
         }
         Ok(())
     }
