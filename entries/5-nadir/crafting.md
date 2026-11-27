@@ -2,7 +2,7 @@ The name honors the nadir, the astronomical and horological point directly downw
 
 - Engine: Spare Direct, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.
 - Symbolic Reduction
-  - Statement of intent: THIS MY WISH CLEAN AND COMPLETE ELIMINATION. A verbless noun phrase: zero copula, zero infinitive, pure present-state downward discharge.
+  - Statement of intent: THIS MY WISH CLEAN AND COMPLETE ELIMINATION, the downward discharge.
   - Clauses: THIS MY WISH (T H I S M Y W, 7) · CLEAN AND COMPLETE (C L E A N D O M P T, 10) · ELIMINATION (E L I M N A T O, 8).
   - The core payload, CLEAN AND COMPLETE ELIMINATION, has 11 unique letters: 7 consonants (C, L, N, D, M, P, T) and 4 vowels (E, A, O, I).
   - Full unique set (15): T, H, I, S, M, Y, W, C, L, E, A, N, D, O, P. That is 11 consonants and 4 vowels.

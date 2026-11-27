@@ -2,7 +2,7 @@ The name honors the Greek mēniskos, the crescent boundary where liquid meets an
 
 - Engine: Spare Direct, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.
 - Symbolic Reduction
-  - Statement of intent: THIS MY WISH LIQUID SURRENDER. A verbless noun phrase: zero copula, zero infinitive, pure present-state softening of boundary.
+  - Statement of intent: THIS MY WISH LIQUID SURRENDER, the softening of boundary.
   - Clauses: THIS MY WISH (T H I S M Y W, 7) · LIQUID (L I Q U D, 5) · SURRENDER (S U R E N D, 6).
   - Full unique set (14): T, H, I, S, M, Y, W, L, Q, U, D, R, E, N. The core archetypal pair, LIQUID SURRENDER, has 9 unique letters.
 - Horological Transmutation

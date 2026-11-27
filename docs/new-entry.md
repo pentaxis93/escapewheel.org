@@ -50,12 +50,13 @@ order of work. No 6 Cupel was the first entry carried this way.
   of 27 November 2026: the marking was meant for the first few notes,
   which were made retrospectively; repeated on every paragraph, it ruins
   the notes.
-- **A Formulation holds its own working.** What every formulation
-  shares is stated once, on the method page
+- **An entry holds its own working.** What every working shares is
+  stated once, on the method page
   ([site/copy/method.md](../site/copy/method.md), "The rule"): the
   verbless statement, Spare's opening formula, the Wheel's verblessness,
-  and the state named without negative or avoidant framing. An entry's
-  Formulation holds only what is unique to its working, such as Datum
+  and the state named without negative or avoidant framing. No section
+  of an entry restates it, whether Formulation, Morphology, or any
+  other; each holds only what is unique to its working, such as Datum
   Zero's physics of ground, Tide Basin's three registers, or Cupel's
   polarity of essence and dross. This is the operator's decision of
   27 November 2026: the shared method belongs where the method is taught.
@@ -248,10 +249,12 @@ Each child of a part is a paragraph, or in Morphology a list item, and its
 words are the record's, with two exceptions, both from
 [what holds for every entry](#what-holds-for-every-entry). In the Field
 notes, a sentence or a word that marks an observation contemporaneous or
-retrospective is left out ("I recalled" becomes "I felt"). In the
-Formulation, a sentence that restates the method page's rule is left out,
-or rewritten without the restatement where it also carries the working's
-own content. A part the Site entry does not hold has no file.
+retrospective is left out ("I recalled" becomes "I felt"). In any part, a
+sentence that restates the method page's rule is left out, or rewritten
+without the restatement where it also carries the working's own content
+(Cupel's Statement of intent keeps "Separatio" and loses "a verbless noun
+phrase: zero copula, zero infinitive, pure present-state"). A part the
+Site entry does not hold has no file.
 
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and the
 Tags in the record's order. In the same change:
@@ -288,14 +291,14 @@ target/bin/site check
 bin/check
 ```
 
-Read the entry's Field notes and Formulation once more against the two
-rules of [what holds for every entry](#what-holds-for-every-entry): no line
-about the notes themselves, and nothing of the method page's rule
-restated. Look at the rendered entry yourself, as a reader meets it:
-shoot the review pack ([site.md](site.md#the-preview)) and read the
-entry's stills, wide and narrow, light and dark, with its place on its
-arc's page and its tags' pages. Commit, push the branch, and open the
-patch (the radicle skill).
+Read the entry once more against the two rules of
+[what holds for every entry](#what-holds-for-every-entry): no line in the
+Field notes about the notes themselves, and nothing of the method page's
+rule restated in any section. Look at the rendered entry yourself, as a
+reader meets it: shoot the review pack ([site.md](site.md#the-preview))
+and read the entry's stills, wide and narrow, light and dark, with its
+place on its arc's page and its tags' pages. Commit, push the branch, and
+open the patch (the radicle skill).
 
 ## 8. Merge and publish
 
@@ -312,7 +315,7 @@ Where the change touched the sitting's files, pack the new kit from `main`
 
 Where the record did not give what the site needs (a section missing or
 unfinished, a fact of form the code contradicts, a tag outside the ranges,
-a timing line in the Field notes, the method's rule restated in the
-Formulation), mail the liaison once, listing each gap with what the site
+a timing line in the Field notes, the method's rule restated in any
+section), mail the liaison once, listing each gap with what the site
 took instead, so that it is carried back into the skills that write the
 record.

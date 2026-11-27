@@ -2,7 +2,7 @@ The name honors the cupel, the porous bone-ash assay vessel in which pure gold i
 
 - Engine: Spare Direct, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.
 - Symbolic Reduction
-  - Statement of intent: THIS MY WISH ESSENCE DRAWN FROM DROSS. A verbless noun phrase: zero copula, zero infinitive, pure present-state Separatio.
+  - Statement of intent: THIS MY WISH ESSENCE DRAWN FROM DROSS, Separatio.
   - Clauses: THIS MY WISH (T H I S M Y W, 7) · ESSENCE (E S N C, 4) · DRAWN FROM DROSS (D R A W N F O M S, 9).
   - The core payload, ESSENCE DRAWN FROM DROSS, has 11 unique letters: 8 consonants (S, N, C, D, R, W, F, M) and 3 vowels (E, A, O).
   - Full unique set (15): T, H, I, S, M, Y, W, E, N, C, D, R, A, F, O. That is 11 consonants (T, H, S, M, Y, W, N, C, D, R, F) and 4 vowels (I, E, A, O).
