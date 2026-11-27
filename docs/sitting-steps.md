@@ -115,15 +115,16 @@ the watch's address itself changes.
 
 ### 2 to 6. The sealing
 
-1. On the watch, turn on Wireless debugging (step 1b). Oreb keeps `adb`,
-   its key, and the watch's address between sealings, so steps 1a and 1c
-   are not repeated.
-2. Put the face on the watch.
-3. On Oreb, run:
+With Wireless debugging on at the watch (step 1b) and the face on the
+watch, run on Oreb:
 
-   ```sh
-   seal
-   ```
+```sh
+seal
+```
+
+Oreb keeps `adb`, its key, and the watch's address between sealings, so
+steps 1a and 1c are not repeated. The script's own steps 2 to 5 and the
+sending, step 6, are all `seal`'s.
 
 `seal` asks nothing more when a face is due, and does this in order:
 
@@ -170,6 +171,9 @@ once the sealing has arrived whole they may go:
 - *the sitting kit stopped*, after **The route failed**: the face could not
   be copied, and nothing on the watch has changed. Tell the liaison what
   it said.
+- *the sitting kit's answer is not its two lines*, *the archive could not
+  be opened*, or *ssh could not be run*: something on Oreb is amiss, and
+  nothing was sent. Tell the liaison what it said.
 
 ### 7. Undo, each at your choice
 

@@ -5,7 +5,7 @@ Format (WFF) code, and draws the live face from that code in the browser. A
 face is designed in Pujie's app and sent to the watch, where it runs as a
 Watch Face Push package. This page explains three things:
 
-- how a face's package is copied off the watch at a sitting;
+- how a face's package is copied off the watch at a sealing;
 - what the repository keeps of it;
 - how the browser draws it.
 
@@ -16,41 +16,35 @@ This page also gives the proof of that drawing against the watch, on face
 
 ## The route
 
-A sitting copies a face's code off the watch, and copies code only. The
-sitting script runs on the operator's side computer, Oreb, and only reads
-from the watch: it sends it no input and leaves nothing on it. It copies the
-face that is on the watch, so a face is copied while it is there. The
-operator runs the script on Oreb; a session on Babbie holds no key to it.
-The commands and the undo for each step are in
-[sitting-steps.md](sitting-steps.md).
+A sealing copies a face's code off the watch, and copies code only. The
+operator runs it on their side computer, Oreb, with `seal`, their own
+command, which runs the sitting script's unattended form; the script and
+its files keep the act's older word, sitting. The script only reads from
+the watch: it sends it no input and leaves nothing on it. It copies the
+face that is on the watch, so a face is sealed while it is there. `seal`
+calls Babbie, and a session on Babbie holds no key to Oreb. The commands
+and the undo for each step are in [sitting-steps.md](sitting-steps.md).
 
 | Step | What happens | Who |
 |---|---|---|
 | 1 | adb is installed, Wireless debugging is turned on at the watch, and the side computer is paired with the watch once | the operator's hand |
-| 2 | the script connects at the remembered address, identifies the watch, lists its Watch Face Push packages and asks which holds the face on the watch | the script, with the operator's answer |
-| 3 | the script copies the face on the watch, checks it, and asks for its name as the Wheel names it | the script, with the operator's answer |
-| 4 | the script copies each further face named to it, taking the face that is on the watch, until `done` | the script, with the operator's answers |
+| 2 | `seal` asks Babbie which face is due; the script connects at the remembered address, identifies the watch, and lists its Watch Face Push packages | `seal` and the script |
+| 3 | the script copies the face on the watch, only when exactly one package is listed, checks it, and names it with the due name | the script |
 | 5 | the script disconnects from the watch | the script |
-| 6 | the sitting's archive is sent to Babbie, and its SHA-256 checked on both sides | `seal` |
+| 6 | `seal` sends the archive to Babbie and checks that it arrived whole | `seal` |
 | 7 | debugging and the tools are undone, at the operator's choice | the operator's hand |
 
-On Oreb the operator runs `seal`, their own command, which runs the
-script's unattended form. `seal` asks Babbie which face is due and passes
-its name to the script, which then asks nothing: it copies the face only
-when the watch lists exactly one Watch Face Push package. `seal` sends the
-archive to Babbie and checks that it arrived whole, so steps 2 to 6 need no
-answer. That act is called the sealing, and the script and its files keep
-the older word.
+Step 4, which copies further faces at one sitting, belongs to the script's
+interactive form, which asks for each answer; a sealing copies one face,
+and several faces are sealed by one run of `seal` each.
 
 Wireless debugging cannot be turned on from afar, so step 1 needs a hand at
 the watch. That is what any fully automatic copy would have to overcome.
-The script keeps the watch's address between sittings and asks for it only
-when the address and an mDNS lookup both fail. When the watch drops its
-connection mid-sitting, as wireless debugging does when its port moves, the
-script finds the new port the same way and goes on. The script takes every
-face it copies to be a Wheel working, so it asks only for each face's name.
-Pujie keeps every face it sends in one package, so the script tells one
-face from another by its package's hash.
+The script keeps the watch's address between sealings. When the address
+fails, as it does when Wireless debugging's port moves, the script finds
+the new port by mDNS and goes on, and it does the same when the watch
+drops its connection mid-sealing. The script takes every face it copies to
+be a Wheel working, under the name it is given.
 
 On Babbie, nothing of a sitting is kept until it is clear of personal
 data. A check reads the log, the package's signing certificates, and every

@@ -452,6 +452,13 @@ log "config: $cfg"
 if [ "$UNATTENDED" = yes ]; then
 	list_faces "$HOLD/packages"
 	SLOTS=$(wc -l < "$HOLD/packages" | tr -d ' ')
+	# An empty listing from a watch that no longer answers is a watch not
+	# found, not a watch with no face.
+	if [ "$SLOTS" -eq 0 ] && ! w get-state > /dev/null 2>&1; then
+		log "unattended: the watch did not answer at the listing"
+		say "The watch was not found. Turn Wireless debugging on. If its address changed, write the new one as step 1c says."
+		finish 4
+	fi
 	if [ "$SLOTS" -ne 1 ]; then
 		log "unattended: $SLOTS Watch Face Push face(s) listed; nothing is copied"
 		say "The watch lists $SLOTS faces, not one: nothing is copied."

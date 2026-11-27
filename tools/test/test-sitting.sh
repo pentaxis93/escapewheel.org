@@ -567,6 +567,28 @@ test_unattended_drop_with_no_answer() {
 	teardown
 }
 
+test_unattended_drop_before_the_listing() {
+	TEST=unattended_drop_before_the_listing
+	setup "$FIRST_PKG" first.apk
+	remember_address "$ADDRESS"
+	# The watch drops at the first read of step 2 and mDNS finds nothing:
+	# the listing finds no watch, which is not a watch with no face.
+	cat > "$STANDIN/hook" << EOF
+#!/bin/sh
+case "\$*" in *" getprop ro.product.model") touch "$STANDIN/dropped" ;; esac
+exit 0
+EOF
+	chmod +x "$STANDIN/hook"
+	run_unattended "Tide Basin"
+	assert_status 4
+	assert_no_stdout
+	assert_output "The watch was not found"
+	assert_no_calls ' pm path '
+	assert_asked_nothing
+	assert_no_file "$T/hold"
+	teardown
+}
+
 test_unattended_name_makes_no_slug() {
 	TEST=unattended_name_makes_no_slug
 	setup "$FIRST_PKG" first.apk
@@ -603,7 +625,8 @@ TESTS=${*:-"whole_sitting interrupted_before_the_name \
 	unattended_one_face unattended_name_with_ampersand unattended_no_face \
 	unattended_two_faces unattended_no_address unattended_watch_not_found \
 	unattended_port_changed unattended_drop_finds_the_new_port \
-	unattended_drop_with_no_answer unattended_name_makes_no_slug unattended_usage"}
+	unattended_drop_with_no_answer unattended_drop_before_the_listing \
+	unattended_name_makes_no_slug unattended_usage"}
 for t in $TESTS; do
 	echo "test_$t"
 	"test_$t"
