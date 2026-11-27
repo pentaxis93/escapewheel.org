@@ -408,3 +408,85 @@ fn a_string_resource_name_is_escaped() {
     let s = text(&unpack(&p), "face/res/values/strings.xml");
     assert!(s.contains("<string name=\"a&quot;b\">t</string>"), "{s}");
 }
+
+/// A face of one image, `name`, holding `image`.
+fn one_image_face(name: &'static str, image: &[u8]) -> Vec<u8> {
+    let xml = format!(
+        "<WatchFace width=\"456\" height=\"456\"><Scene><PartImage resource=\"{name}\"/></Scene></WatchFace>\n"
+    );
+    let path: &'static str = Box::leak(format!("res/drawable/{name}.png").into_boxed_str());
+    package(
+        &xml,
+        &[(path, image.to_vec())],
+        &[res("drawable", name, Cfg::default(), file(path))],
+    )
+}
+
+/// Unpacks `bytes` into `faces/<face>` under `root`, with a log beside it.
+fn keep(root: &std::path::Path, face: &str, bytes: &[u8]) -> face_unpack::bytes::Result<Files> {
+    let pkg = root.join(format!("{face}.apk"));
+    let log = root.join("log.txt");
+    fs::write(&pkg, bytes).unwrap();
+    fs::write(&log, "2026-11-27T14:56:04Z model: Pixel Watch 5\n").unwrap();
+    face_unpack::unpack_into(&pkg, &log, &root.join("faces").join(face))
+}
+
+#[test]
+fn a_face_already_kept_is_refused_under_another_name() {
+    let dir = tempfile::tempdir().unwrap();
+    keep(
+        dir.path(),
+        "nadir",
+        &one_image_face("seal", b"nadir's dial"),
+    )
+    .unwrap();
+    let e = keep(
+        dir.path(),
+        "cupel",
+        &one_image_face("seal", b"nadir's dial"),
+    )
+    .expect_err("yesterday's face, kept again under today's name");
+    assert!(e.to_string().contains("faces/nadir"), "{e}");
+    assert!(!dir.path().join("faces/cupel").exists());
+}
+
+#[test]
+fn a_re_send_with_new_image_names_is_the_face_already_kept() {
+    let dir = tempfile::tempdir().unwrap();
+    keep(
+        dir.path(),
+        "nadir",
+        &one_image_face("seal", b"nadir's dial"),
+    )
+    .unwrap();
+    let e = keep(
+        dir.path(),
+        "cupel",
+        &one_image_face("mark", b"nadir's dial"),
+    )
+    .expect_err("a re-send of Nadir, its image renamed");
+    assert!(e.to_string().contains("faces/nadir"), "{e}");
+}
+
+#[test]
+fn a_new_face_is_kept_beside_the_others_and_again_in_its_own_folder() {
+    let dir = tempfile::tempdir().unwrap();
+    keep(
+        dir.path(),
+        "nadir",
+        &one_image_face("seal", b"nadir's dial"),
+    )
+    .unwrap();
+    keep(
+        dir.path(),
+        "cupel",
+        &one_image_face("seal", b"cupel's dial"),
+    )
+    .unwrap();
+    keep(
+        dir.path(),
+        "cupel",
+        &one_image_face("seal", b"cupel's dial"),
+    )
+    .unwrap();
+}

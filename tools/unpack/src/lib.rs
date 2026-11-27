@@ -87,8 +87,66 @@ pub fn unpack_into(package: &Path, log: &Path, dir: &Path) -> Result<Files> {
         tree::default_person()
     };
     let files = tree::unpack(&bytes, &watch, &person)?;
+    if let Some(kept) = kept_as(&files, dir)? {
+        return err(format!(
+            "the face in {} is the one kept as faces/{kept}: its code is the same, whatever \
+             its images are named, so the face on the watch is still that one. Nothing is \
+             kept; put the day's face on the watch and sit again",
+            package.display()
+        ));
+    }
     write_folder(dir, &files)?;
     Ok(files)
+}
+
+/// A face's identity, which is its code: its WFF XML with each resource's
+/// name replaced by the hash of the file it names. Pujie gives a face's
+/// images new names each time it builds the face's package, so a re-send of
+/// a face has the identity of the face it re-sends.
+pub fn identity(files: &Files) -> Result<Option<String>> {
+    let Some(map) = files.get("face/resources.json") else {
+        return Ok(None);
+    };
+    let map: serde_json::Value = serde_json::from_slice(map).or_else(|e| err(e.to_string()))?;
+    let xml_path = format!("face/{}", map["xml"].as_str().unwrap_or("watchface.xml"));
+    let Some(xml) = files.get(&xml_path) else {
+        return Ok(None);
+    };
+    let mut xml = String::from_utf8_lossy(xml).into_owned();
+    for asset in map["assets"].as_array().into_iter().flatten() {
+        let (Some(key), Some(path)) = (asset["key"].as_str(), asset["path"].as_str()) else {
+            continue;
+        };
+        if let Some(bytes) = files.get(&format!("face/{path}")) {
+            let hash = tree::sha256_hex(bytes);
+            xml = xml.replace(&format!("\"{key}\""), &format!("\"sha256:{hash}\""));
+        }
+    }
+    Ok(Some(tree::sha256_hex(xml.as_bytes())))
+}
+
+/// The name of another kept face beside `dir` whose identity is that of
+/// `files`, if there is one.
+fn kept_as(files: &Files, dir: &Path) -> Result<Option<String>> {
+    let Some(mine) = identity(files)? else {
+        return Ok(None);
+    };
+    let Some(faces) = dir.parent().filter(|p| p.is_dir()) else {
+        return Ok(None);
+    };
+    let me = dir.file_name();
+    let mut others: Vec<_> = io(fs::read_dir(faces), faces)?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.join("face/resources.json").is_file() && p.file_name() != me)
+        .collect();
+    others.sort();
+    for other in others {
+        if identity(&read_folder(&other)?)?.as_deref() == Some(mine.as_str()) {
+            let name = other.file_name().unwrap_or_default().to_string_lossy();
+            return Ok(Some(name.into_owned()));
+        }
+    }
+    Ok(None)
 }
 
 /// Makes the tree again from the folder's package and manifest, and lists

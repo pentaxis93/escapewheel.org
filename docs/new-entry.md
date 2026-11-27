@@ -168,8 +168,15 @@ target/bin/face-unpack unpack "$s/packages/<face>.apk" "$s/log.masked.txt" faces
 node tools/frames/font-names.mjs faces/<face>/face/assets/font/*
 ```
 
-and write the manifest's `[person]` table by hand, as the other faces'
-are:
+`unpack` refuses a face whose code is a kept face's, as it is when the
+watch still wears yesterday's face: it compares the faces' XML with each
+image's name replaced by its content, since Pujie renames a face's images
+each time it builds the package. It then keeps nothing and names the face
+already kept. Tell the liaison, so that the operator can put the day's face
+on the watch and sit again.
+
+Once the face is kept, write the manifest's `[person]` table by hand, as
+the other faces' are:
 
 - `name` and `number`, as the Wheel gives them;
 - `copy = "original"`, for the package the watch held, or `"re-send"`;

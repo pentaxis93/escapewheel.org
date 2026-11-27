@@ -75,8 +75,11 @@ XML file and string of the face.
   stays with the sitting, outside the repository.
 
 `face-unpack check faces/<face>` makes the tree again from `package.apk` and
-compares it byte for byte. Faces are numbered from zero in the Wheel's own
-order:
+compares it byte for byte. `face-unpack unpack` refuses a package whose face
+is one already kept under another name: two faces are one when their XML is
+the same once each image's name is replaced by its content, so a re-send is
+known as the face it re-sends. Faces are numbered from zero in the Wheel's
+own order:
 
 | # | Face | Copy |
 |---|---|---|
