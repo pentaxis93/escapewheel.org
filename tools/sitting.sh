@@ -55,6 +55,12 @@ RESULT=0
 # a pull that has to reconnect, still shows the operator what it asks.
 exec 3>&2
 
+# The operator's answers come from descriptor 4, the script's own input, and
+# every command it runs reads from /dev/null: adb shell hands its remote
+# command whatever input it is given, so answers piped to the script all at
+# once would otherwise be lost to the first adb shell call.
+exec 4<&0 0< /dev/null
+
 say() { printf '%s\n' "$*" >&3; }
 
 log() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >> "$LOG"; }
@@ -66,7 +72,7 @@ log() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >> "$LOG"; }
 ask() {
 	printf '%s ' "$1" >&3
 	REPLY=
-	if ! read -r REPLY; then
+	if ! read -r REPLY <&4; then
 		REPLY=${2:-}
 		INPUT_ENDED=yes
 		log "the input ended"

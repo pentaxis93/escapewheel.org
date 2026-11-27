@@ -351,11 +351,57 @@ test_named_at_step_3_and_again() {
 	teardown
 }
 
+# run_one_line FACE: runs the one line of sitting-steps.md's "Copying one
+# face", with the day's face, under a home of its own, with seal running the
+# script and scp copying into $T/babbie; sets STATUS.
+run_one_line() {
+	line=$(grep "^printf '1" "$ROOT/docs/sitting-steps.md" | sed "s/'Cupel'/'$1'/")
+	[ -n "$line" ] || fail "sitting-steps.md gives no one line"
+	export HOME="$T/home"
+	mkdir -p "$HOME/.local/state/face-code/sittings" "$T/babbie"
+	printf '#!/bin/sh\nexec %s %s "$HOME/.local/state/face-code/sittings"\n' "$SHELL_UNDER_TEST" "$ROOT/tools/sitting.sh" > "$T/bin/seal"
+	printf '#!/bin/sh\ncp "$1" "%s/"\n' "$T/babbie" > "$T/bin/scp"
+	chmod +x "$T/bin/seal" "$T/bin/scp"
+	PATH="$T/bin:$PATH" "$SHELL_UNDER_TEST" -c "$line" > "$T/output.txt" 2>&1
+	STATUS=$?
+}
+
+test_one_line() {
+	TEST=one_line
+	# The documented line answers all at once; the answers reach the script
+	# though adb shell reads its input, and the archive is sent.
+	setup "$PUJIE_PKG" first.apk
+	rm -f "$STANDIN/after-pull"
+	remember_address "$ADDRESS"
+	run_one_line Cupel
+	assert_status 0
+	[ "$(ls "$T/babbie")" = "$(ls "$HOME/.local/state/face-code/sittings" | grep '[.]tar$')" ] || fail "sent: $(ls "$T/babbie")"
+	tar -xf "$T/babbie"/*.tar -C "$T/babbie"
+	[ "$(ls "$T"/babbie/sitting-*/packages)" = cupel.apk ] || fail "packages: $(ls "$T"/babbie/sitting-*/packages)"
+	grep -q "$(sha256sum "$T"/babbie/*.tar | cut -d ' ' -f 1)" "$T/output.txt" || fail "the line printed no SHA-256 of the archive"
+	teardown
+}
+
+test_one_line_two_packages() {
+	TEST=one_line_two_packages
+	# With two packages listed, the line sends nothing, and says so.
+	setup "$PUJIE_PKG" first.apk
+	rm -f "$STANDIN/after-pull"
+	printf '%s\n%s\n' "$PUJIE_PKG" "$SV_PKG" > "$STANDIN/packages"
+	remember_address "$ADDRESS"
+	run_one_line Cupel
+	[ "$STATUS" -ne 0 ] || fail "the line succeeded"
+	[ -z "$(ls "$T/babbie")" ] || fail "sent: $(ls "$T/babbie")"
+	assert_output "nothing is sent"
+	teardown
+}
+
 TESTS=${*:-"whole_sitting interrupted_before_the_name \
 	pull_refused not_a_face connect_fails drop_and_new_port drop_asks_for_port \
 	drop_in_a_command_substitution hold_not_deleted one_package_for_every_face one_face \
 	input_ends_at_step_4 remembered_address already_connected remembered_port_changed \
-	remembered_and_lookup_fail input_ends_at_the_name named_at_step_3_and_again"}
+	remembered_and_lookup_fail input_ends_at_the_name named_at_step_3_and_again \
+	one_line one_line_two_packages"}
 for t in $TESTS; do
 	echo "test_$t"
 	"test_$t"

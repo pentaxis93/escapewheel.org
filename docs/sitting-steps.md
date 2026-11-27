@@ -207,6 +207,24 @@ once:
 Step 7's undoing is at your choice. Wireless debugging cannot be turned on
 from afar, so a sitting needs a hand at the watch.
 
+**In one line.** The script reads its answers from its input, so steps 2
+to 6 of a one-face sitting can be one line, pasted on Oreb once Wireless
+debugging is on. It answers `1`, the face's name, and `done`; then, only
+if the watch listed exactly one Watch Face Push package, it sends the
+newest archive and prints its SHA-256, for the liaison:
+
+```sh
+printf '1\n%s\ndone\n' 'Cupel' | seal && a=$(ls -t ~/.local/state/face-code/sittings/sitting-*.tar | head -n 1) && { grep -q ' slots: 1 Watch Face Push' "${a%.tar}/log.txt" || { echo 'The watch listed more than one package: nothing is sent. Tell the liaison.'; false; }; } && scp "$a" babbie:face-code/incoming/ && { sha256sum "$a" 2>/dev/null || shasum -a 256 "$a"; }
+```
+
+with the day's face in place of `Cupel`. Pujie keeps its faces in one
+package, so the answer `1` is the face on the watch. Where the watch lists
+more than one, `1` may name another face, which would be kept under the
+day's name; so the line then sends nothing and says so, and the sitting is
+run again by hand. Where the script cannot find the watch, it asks for the
+address and takes `1` as one: it fails to connect, changes nothing on the
+watch, and the line stops before anything is sent.
+
 ## What a session does
 
 Your hand runs the sitting's computer side on Oreb, and a session on Babbie

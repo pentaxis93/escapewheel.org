@@ -100,10 +100,11 @@ sh "$t/tools/test/test-sitting.sh"
 
 **The mail for the operator.** Mail the liaison, with `--notify`, the
 commands the operator runs: step B's "A new kit" with the kit's SHA-256
-where the kit is new, then "Copying one face" with the face's name as the
-answer at step 3 and `done` at step 4. The liaison mails back the SHA-256
-the sitting script printed once the archive reaches
-`~/face-code/incoming/`.
+where the kit is new, then the one line of "Copying one face", with the
+day's face name in it. The operator's daily act is then to turn on
+Wireless debugging at the watch, paste that line on Oreb, and give the
+liaison the SHA-256 it prints. The liaison mails it back once the archive
+reaches `~/face-code/incoming/`.
 
 ## 4. Keep the face
 

@@ -88,6 +88,10 @@ pull)
 	echo "$2: 1 file pulled"
 	;;
 shell)
+	# adb shell hands the remote command its own input, as adb does
+	# without -n, so a sitting's answers piped to the script would be lost
+	# to it unless the script keeps them from adb.
+	cat > /dev/null
 	shift
 	cmd=$*
 	case $cmd in
