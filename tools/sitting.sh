@@ -353,6 +353,7 @@ log "first face: the Wheel working $FIRST_NAME, package $FIRST, sha256 $hash"
 COPIED="$hash $slug"
 delete_hold || finish 1
 log "holding folder deleted at the end of step 3"
+say "$FIRST_NAME is copied."
 
 # Step 4: further faces, one at a time, each copied while it is the face on
 # the watch. Pujie may put every face it sends in one Watch Face Push
@@ -362,7 +363,7 @@ log "holding folder deleted at the end of step 3"
 MORE=0
 while :; do
 	make_hold
-	ask "Step 4: the script copies the face that is on the watch. When the next face to copy is on it, enter its name as the Wheel names it; or enter done when none is left:" done
+	ask "Step 4: is there another face to copy? If there is, put it on the watch and enter its name as the Wheel names it; if not, enter done:" done
 	if [ "$REPLY" = done ]; then
 		delete_hold || finish 1
 		break

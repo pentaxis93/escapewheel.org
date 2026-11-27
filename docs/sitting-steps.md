@@ -138,11 +138,14 @@ sitting, the script reconnects the same way and goes on. Then:
 - step 2: it lists the Watch Face Push packages on the watch and asks which
   one holds the face on the watch;
 - step 3: it copies that face's package, checks it, and asks for its name as
-  the Wheel names it. The script takes every face it copies to be a Wheel
-  working, so it does not ask whether this one is;
-- step 4: it copies further faces, one at a time. It copies the face that is
-  on the watch, so enter a face's name, as the Wheel names it, while that
-  face is on the watch. Pujie keeps every face in one package, so the script
+  the Wheel names it, then says that the face is copied. The script takes
+  every face it copies to be a Wheel working, so it does not ask whether
+  this one is;
+- step 4: it asks whether there is another face to copy, and copies further
+  faces, one at a time. The face of step 3 is already copied, so step 4
+  never asks for its name again. It copies the face that is on the watch,
+  so enter a face's name, as the Wheel names it, while that face is on the
+  watch. Pujie keeps every face in one package, so the script
   knows a new face by its package's content: if the copy matches a face
   already copied, it says that the face on the watch is still that one, and
   asks again. Enter **done** when no face is left;
@@ -196,7 +199,8 @@ once:
    the address only if it cannot find the watch.
 3. At step 3, choose the listed face and give its name as the Wheel names
    it.
-4. At step 4's first question, answer **done**. The script disconnects and
+4. At step 4's first question, whether there is another face to copy,
+   answer **done**. The script disconnects and
    packs the sitting.
 5. Send the archive to Babbie, and tell the liaison its SHA-256 (step 6).
 

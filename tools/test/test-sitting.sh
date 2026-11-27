@@ -28,7 +28,8 @@ test_whole_sitting() {
 	assert_log "first face: the Wheel working Panthera, package $FIRST_PKG"
 	assert_log "face copied: the Wheel working salt-and-void, package $SV_PKG"
 	assert_log "faces copied after the first: 1"
-	assert_output "Step 4: the script copies the face that is on the watch. When the next face to copy is on it, enter its name as the Wheel names it; or enter done when none is left:"
+	assert_output "Panthera is copied."
+	assert_output "Step 4: is there another face to copy? If there is, put it on the watch and enter its name as the Wheel names it; if not, enter done:"
 	assert_output "Step 5 is done"
 	[ "$(cat "$XDG_STATE_HOME/face-code/watch-address")" = "$ADDRESS" ] || fail "the address was not remembered"
 	assert_allowed_calls
