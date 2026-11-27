@@ -4,7 +4,9 @@ Coherence over cleverness. A working names one pure state, never a task or a
 situation, and names it in a single verbless line: *THIS MY WISH*, then the
 state. The opening formula is Austin Osman Spare's; the verblessness is the
 Wheel's. Without a verb there is neither process nor duration: the state is
-named as already so.
+named as already so. Nor is it named by what it is not: the line carries
+no negative or avoidant framing ("no noise," "not weak"), so that its
+letters hold the state alone.
 
 Three consequences follow.
 

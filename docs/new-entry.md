@@ -41,6 +41,23 @@ order of work. No 6 Cupel was the first entry carried this way.
   people and places that do not go public, and nothing of them is copied
   into an entry, the field notes least of all. This is the operator's
   constraint.
+- **Field notes are the observations.** They read as an anthropologist's
+  notes: what was seen, felt, and done, with no line about the notes
+  themselves. No sentence says whether an observation is contemporaneous
+  or retrospective; where the time of an observation matters, the prose
+  carries it, as Cupel's "going in" does. This is the operator's decision
+  of 27 November 2026: the marking was meant for the first few notes,
+  which were made retrospectively, and repeated on every paragraph it
+  ruins the notes.
+- **A Formulation holds its own working.** What every formulation
+  shares is stated once, on the method page
+  ([site/copy/method.md](../site/copy/method.md), "The rule"): the
+  verbless statement, Spare's opening formula, the Wheel's verblessness,
+  and the state named without negative or avoidant framing. An entry's
+  Formulation holds only what is unique to its working, such as Datum
+  Zero's physics of ground, Tide Basin's three registers, or Cupel's
+  polarity of essence and dross. This is the operator's decision of the
+  same day: the shared method belongs where the method is taught.
 - **The site's English.** American spelling and the serial comma, as the
   rest of the site; the tags by the vocabulary's ranges
   ([site.md](site.md#an-entry)).
@@ -227,7 +244,13 @@ On a branch named for the change, from the Site entry:
 | Field notes | `field-notes.md` |
 
 Each child of a part is a paragraph, or in Morphology a list item, and its
-words are the record's. A part the Site entry does not hold has no file.
+words are the record's, with two exceptions, both from
+[what holds for every entry](#what-holds-for-every-entry). A sentence of
+the Field notes that marks an observation contemporaneous or retrospective
+is left out. A sentence of the Formulation that restates the method page's
+rule is left out, and any of the working's own content it carries is kept
+in the paragraph's other words. A part the Site entry does not hold has no
+file.
 
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and the
 Tags in the record's order. In the same change:
@@ -283,6 +306,8 @@ Where the change touched the sitting's files, pack the new kit from `main`
 ## 9. The gaps
 
 Where the record did not give what the site needs (a section missing or
-unfinished, a fact of form the code contradicts, a tag outside the ranges),
-mail the liaison once, listing each gap with what the site took instead,
-so that it is carried back into the skills that write the record.
+unfinished, a fact of form the code contradicts, a tag outside the ranges,
+a timing line in the Field notes, the method's rule restated in the
+Formulation), mail the liaison once, listing each gap with what the site
+took instead, so that it is carried back into the skills that write the
+record.

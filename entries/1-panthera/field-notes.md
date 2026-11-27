@@ -1,1 +1,1 @@
-I recalled a distinct sensation of physical lightness: I moved smoothly, with a genuine grace in the body that was notably unusual against a habitual baseline sense of physical clumsiness. The observation is retrospective, reconstructed from memory; no contemporaneous record was kept.
+I felt a distinct sensation of physical lightness: I moved smoothly, with a genuine grace in the body that was notably unusual against a habitual baseline sense of physical clumsiness.

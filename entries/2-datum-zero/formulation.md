@@ -4,4 +4,4 @@ The statement of intent is exact as physics. Absolute potential does not exist: 
 
 Its topology is cybernetic and relational. The practitioner is framed as a node within a greater network of beings, tied directly into the common ground. Egoic isolation is eliminated without traditional mysticism: a grounded node neither hoards excess charge nor shocks what it touches.
 
-Its somatic register is cool. Volatile imagery of fire and furnace gives way to passive, zero-resistance discharge into the Earth. The line is verbless and carries no adjective, and it encodes a completed state: AT GROUND, not the dynamic INTO GROUND.
+Its somatic register is cool. Volatile imagery of fire and furnace gives way to passive, zero-resistance discharge into the Earth. The line carries no adjective, and its preposition encodes a completed state: AT GROUND, not the dynamic INTO GROUND.

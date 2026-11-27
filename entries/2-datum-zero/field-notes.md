@@ -1,4 +1,4 @@
-The working produced no single dramatic peak. The observation is retrospective, reconstructed from memory; no contemporaneous record was kept.
+The working produced no single dramatic peak.
 
 The old electrical-engineering ground symbol and the palette of electrolytic copper drew my attention at once into the felt sense of electrical earthing. A sustained contemplation followed, on what calcination actually produces. It burns off volatiles and reactivity and does not dissolve everything: what it leaves is inert ash, which still holds structure for Dissolution to work on next.
 
