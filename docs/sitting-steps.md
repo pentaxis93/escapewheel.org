@@ -7,10 +7,10 @@ nothing is photographed off the watch. The script copies the face that is on
 the watch, so a face is copied while it is there.
 
 Everything here runs on your own computer beside the watch (the side
-computer, Oreb) and at the watch. A session on Babbie runs the computer's
-part over `ssh` while your hand stays at the watch (see
-[When a session runs the sitting](#when-a-session-runs-the-sitting)). You
-can also run it yourself, as the steps below describe.
+computer, Oreb) and at the watch, by your hand, as the steps below
+describe. A session on Babbie holds no key to the side computer and does
+not log into it; it builds the kit and receives the archive (see
+[What a session does](#what-a-session-does)).
 
 The kit lives on Oreb in the XDG layout:
 
@@ -203,24 +203,19 @@ once:
 Step 7's undoing is at your choice. Wireless debugging cannot be turned on
 from afar, so a sitting needs a hand at the watch.
 
-## When a session runs the sitting
+## What a session does
 
-A session on Babbie runs the sitting's computer side on Oreb. Your hand does
-only what needs it, at the watch, and you give the session the answers the
-script asks for:
+Your hand runs the sitting's computer side on Oreb, and a session on Babbie
+does the rest:
 
 | Who | What |
 |---|---|
 | you, at the watch | turn on Wireless debugging (step 1b) |
-| the session, on Oreb over `ssh -t` | run `seal`, and answer its questions with what you tell it |
-| you | say which listed package holds the face on the watch, and give each face's name while that face is on the watch |
-| the session | fetch the archive to Babbie and match its SHA-256 (step 6) |
+| you, on Oreb | run `seal` and answer its questions |
+| you | send the archive to Babbie and tell the liaison its SHA-256 (step 6) |
+| the session, on Babbie | match the archive's SHA-256 and run the checks on it |
+| the session, on Babbie | pack a new kit, which you install as step B does |
 
-The session fetches the archive from Babbie:
-
-```sh
-scp oreb:.local/state/face-code/sittings/sitting-<stamp>.tar ~/face-code/incoming/
-```
-
-and installs a new kit on Oreb as step B does. Step 7's undoing on the watch
-stays at your choice.
+Step 7's undoing on the watch stays at your choice. A session could run the
+computer side only with a narrow key: one that runs a single program and
+gives no shell. None exists; a later change designs it.

@@ -19,9 +19,9 @@ This page also gives the proof of that drawing against the watch, on face
 A sitting copies a face's code off the watch, and copies code only. The
 sitting script runs on the operator's side computer, Oreb, and only reads
 from the watch: it sends it no input and leaves nothing on it. It copies the
-face that is on the watch, so a face is copied while it is there. A session
-on Babbie runs the script over `ssh`, and the operator can also start it on
-Oreb. The commands and the undo for each step are in
+face that is on the watch, so a face is copied while it is there. The
+operator runs the script on Oreb; a session on Babbie holds no key to it.
+The commands and the undo for each step are in
 [sitting-steps.md](sitting-steps.md).
 
 | Step | What happens | Who |
@@ -31,7 +31,7 @@ Oreb. The commands and the undo for each step are in
 | 3 | the script copies the face on the watch, checks it, and asks for its name as the Wheel names it | the script, with the operator's answer |
 | 4 | the script copies each further face named to it, taking the face that is on the watch, until `done` | the script, with the operator's answers |
 | 5 | the script disconnects from the watch | the script |
-| 6 | the sitting's archive is copied to Babbie | the session running the sitting, or the operator |
+| 6 | the sitting's archive is copied to Babbie | the operator |
 | 7 | debugging and the tools are undone, at the operator's choice | the operator's hand |
 
 On Oreb the script runs as `seal`. A sitting that copies one face answers

@@ -79,11 +79,13 @@ precondition, and nothing more is said of it.
   file, so the face's package is copied off the watch.
 - **Nothing is left changed on the watch or the phone without the
   operator's agreement.**
-- **A session on Babbie runs a sitting's computer side on the side
-  computer, over `ssh`.** The operator's hand does only what needs it, at
-  the watch. A session does the work where it runs, so this is the route
-  with the least friction; the operator can also run the script
-  themselves.
+- **The operator's hand runs a sitting's computer side, at the side
+  computer.** This design first decided that a session on Babbie runs it
+  over `ssh`, as the route with the least friction. On 27 November 2026 the
+  operator restored their decision of 18 November that Babbie's general key
+  comes off their own devices, so no session holds a key to the side
+  computer. A narrow key, one that runs a single program and gives no
+  shell, could let a session run it again; a later change designs it.
 - **The renderer is wff_web, pinned to one commit and kept in the
   repository.** A small kept patch is allowed where a shortfall changes the
   face, each listed as a departure and prepared as an upstream report. A
@@ -136,9 +138,8 @@ precondition, and nothing more is said of it.
   the computer and the watch on one network. The script uses only `sh`,
   `tar`, `date`, `unzip`, common POSIX utilities and whichever of
   `sha256sum` or `shasum -a 256` is present, so it runs on Linux or macOS.
-  The side computer is on the operator's tailnet. A session on Babbie starts
-  the script over `ssh` and answers its questions with what the operator
-  tells it; the operator can also run it at the side computer.
+  The side computer is on the operator's tailnet. The operator runs the
+  script there; no session on Babbie holds a key to it.
 - **Babbie** does everything else, in this order (see
   [The checks on Babbie](#the-checks-on-babbie)):
   - the personal-data check;
@@ -149,9 +150,8 @@ precondition, and nothing more is said of it.
 - **The sitting folder** is what the sitting script writes: the copied
   packages and a log. The script packs it into one archive, which reaches
   Babbie over the tailnet with `scp`: the operator copies it from the side
-  computer, or a session running the sitting fetches it from Babbie. Either
-  way its SHA-256, which the script prints, is matched on arrival. Taildrop
-  is not used, because receiving files on Babbie needs root there.
+  computer. Its SHA-256, which the script prints, is matched on arrival.
+  Taildrop is not used, because receiving files on Babbie needs root there.
 
 ### What the sitting script touches on the watch
 

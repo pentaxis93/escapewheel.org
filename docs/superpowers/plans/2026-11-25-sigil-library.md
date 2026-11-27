@@ -667,9 +667,9 @@ Its branches, its patches, `refs/weforge/proposals/*` and the local preview
 branch stay behind in it. Going public waits on the operator's word.
 
 Throughout, `<RID>` is the new repository's ID, which `rad init` gives in
-Task 5.1. A session does over ssh, on Babbie, Mani or Oreb, everything that
-needs no act only the operator can do; the operator's hand is kept for that
-act alone.
+Task 5.1. A session does on Babbie everything that needs no act only the
+operator can do; the operator's hand is kept for that act, and for anything
+on their own computers.
 
 #### Task 5.1: the fresh root, and the check before going public [deploy]
 
@@ -737,8 +737,8 @@ Expected: `public`, under `<RID>`. The archive stays private.
 
 #### Task 5.3: registration [deploy] [operator's word]
 
-- [ ] **Register the new repository with WeForge.** A session runs
-  `weforge init` over ssh on Babbie, whose node is the new repository's
+- [ ] **Register the new repository with WeForge.** A session on
+  Babbie runs `weforge init` there, whose node is the new repository's
   delegate, at the operator's word; it writes `.weforge/config.toml`
   (commons ADR 0009) with `[forge]` and `seed = "seed.weforge.build"`, which
   lands on `main` with `.weforge/pages.toml` (Task 5.4). The operator's hand
@@ -830,6 +830,6 @@ status document lists the domain as serving.
   history, branches, patches and proposals never reach the new repository,
   so Task 5.1 reads one tree, one message and one identity.
 - **The sitting kit on Oreb is a copy.** Its new prompts reach it when a
-  session packs a new kit and installs it over ssh.
+  session packs a new kit on Babbie and the operator installs it.
 - **Parts 3 and 5 wait on the operator** through the liaison: the merge,
   going public, registration's word and the records.
