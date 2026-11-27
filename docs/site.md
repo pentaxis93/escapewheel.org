@@ -142,8 +142,8 @@ serves it. It refuses anything else. Pages polls every five minutes.
 
 The cards are `/card.png`, the home card, the mark over the home copy's
 first paragraph, and `/entries/<n>-<face>/card.png` for every entry, its
-face over its name and its statement of intent; each new entry's card
-follows from the entry with no step of its own. The spec gives
+face over its name and what its statement of intent wishes for; each new
+entry's card follows from the entry with no step of its own. The spec gives
 their design under
 [The site's pages](superpowers/specs/2026-11-25-sigil-library-design.md#the-sites-pages).
 `site render --out <dir>` draws the same ones, and both refuse a page whose

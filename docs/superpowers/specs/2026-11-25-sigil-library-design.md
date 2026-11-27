@@ -484,24 +484,28 @@ cards (27 November 2026, kept beside the operator's review of the cards,
 outside the repository): a single high-contrast focal point that stops the
 scroll; 6 to 10 words that add to the title and description rather than
 repeat them; a headline of 56 to 72 px and nothing under 28 px; two weights
-at most; text and sign at least 60 px from every edge; a frame of 1 to 2 px;
-a brand sign in a fixed corner; under 300 KB, which the check of the output
-holds; and alt text. Their test is the guidelines' own: shrunk to about two
-inches wide, the main words read and the site is known.
+at most; everything at least 60 px from every edge; a frame of 1 to 2 px;
+a brand sign in a fixed corner, known by its mark; under 300 KB, which the
+check of the output holds; and alt text. Their test is the guidelines' own:
+shrunk to about two inches wide, the main words read and the mark is known.
 
 Every card is one template, 1200 × 630 px, on the dark theme's ground and in
 its colors, read from the site's own stylesheet, with a 2 px frame of
 `color.hairline` at its edge. A dial well with the site's minute track
 stands centered at the top, the focal point, with the words centered under
-it, in Source Serif 4 at 600 and IBM Plex Mono at 500. The small mark over
-"escapewheel.org" stands bottom left on every card. Many apps, WhatsApp
-among them, show a card as a square cut from its middle: the dial and the
-words stand within that middle 630 px, and the sign wholly outside it.
+it, in Source Serif 4 at 600 and IBM Plex Mono at 500. The site's sign, the
+small mark over "escapewheel" and ".org" on two lines, stands top left on
+every card. Many apps, WhatsApp among them, show a card as a square cut from
+its middle: the dial and the words stand within that middle 630 px, and the
+sign wholly outside it, which sets the name at 36 px, the most that keeps it
+there.
 
 - **an entry:** its face, drawn from its code at 10:09:15 UTC on the entry's
   `published` date with the sample data its manifest names, in the dial;
-  under it the entry's name, and under that its statement of intent, the
-  first line of its Formulation, in tracked capitals;
+  under it the entry's name, and under that what its statement of intent
+  wishes for, in tracked capitals: the first line of its Formulation
+  without the opening every statement shares, "THIS MY WISH", as "ESSENCE
+  DRAWN FROM DROSS";
 - **every other page** (the home page, the arcs, the method, the glossary,
   and the colophon): the home card, the mark in the dial, over the first
   paragraph of the home page's copy ("Three ancient ideas. One escape
@@ -511,28 +515,26 @@ A card is rendered at build time and used only as the preview, never on a
 page, so each new entry's card follows from the entry with no step of its
 own.
 
-**What a share shows keeps its meaning in a feed,** with none of the site
-around it: so no shared word leans on the site's own numbering or names (a
-number, an Arc, a pass). The operator set this test on 27 November 2026.
+**The shared title and description.** No shared title leans on the site's
+own numbering or names (a number, an Arc, a pass).
 
 - The home page's shared title is its title, "escapewheel.org · a
   horological grimoire", which keeps the operator's phrase. Its
   description is `summary` in `site/site.toml`, which tells a stranger what
   is inside without repeating the title; `description` there stays the
   site's line for the feed and `llms.txt`.
-- An entry's shared title is its name and what its face is for, its
-  first three states: "Cupel: a watch face for discernment, clarity, and
-  boundary". Its
-  page keeps its own title, with its number and working, for the site's
-  own reader.
-- An entry's description is the first sentence of its working's line, then
-  what it is against, its first three conditions: "Discriminating clean signal from
-  residual noise and stagnation. A watch face against mental noise,
-  stagnation, and rumination, drawn live from its own code." Three of each
-  at most, since a feed cuts a longer title or description short.
-- Each card's alt text says what it shows: "The watch face Cupel on a dark
-  ground, over its name and the words “THIS MY WISH ESSENCE DRAWN FROM
-  DROSS”".
+- An entry's shared title is its name, what it is, in the operator's words
+  "a horological sigil", and what it is for, the first state among its
+  tags: "Cupel, a horological sigil for discernment". Its page keeps its
+  own title, with its number and working, for the site's own reader.
+- An entry's description is its working's own line, as the page gives it
+  under its title: "Discriminating clean signal from residual noise and
+  stagnation." The operator chose it on 27 November 2026 as a little
+  teasing and mystical, the site's spirit, over a description built to
+  stand wholly apart from the site.
+- Each card's alt text says what it shows, with the statement whole: "The
+  watch face Cupel on a dark ground, over its name and the words “THIS MY
+  WISH ESSENCE DRAWN FROM DROSS”".
 
 **Links to the repository.** The site links into the repository through
 WeForge's Explorer, the browsable view of a Radicle repository:

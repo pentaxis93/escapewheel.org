@@ -1882,70 +1882,28 @@ fn describe(entry: &Entry, parts: &[Part]) -> String {
     out
 }
 
-/// An entry's page's description, for a search result or a shared link,
-/// which a feed shows with none of the site around it: the first sentence
-/// of its working's line, since a later one may lean on the Wheel's own
-/// names, then what it is and what it is against, its conditions.
+/// An entry's page's description, for a search result or a shared link:
+/// its working's own line, as the page gives it under its title, or, for a
+/// working with no line, its shared title.
 fn introduce(entry: &Entry, parts: &[Part], words: &Words) -> String {
-    let mut out = String::new();
-    if let Some(line) = place(parts, &entry.facts.face).and_then(|p| p.working.line.clone()) {
-        let first = line.find(". ").map_or(line.as_str(), |i| &line[..=i]);
-        let stop = if first.ends_with(['.', '!', '?']) {
-            ""
-        } else {
-            "."
-        };
-        let _ = write!(out, "{first}{stop} ");
-    }
-    let conditions = tagged_under(entry, "condition", words);
-    if conditions.is_empty() {
-        out.push_str("A watch face drawn live from its own code.");
-    } else {
-        let _ = write!(
-            out,
-            "A watch face against {}, drawn live from its own code.",
-            series(&conditions)
-        );
-    }
-    out
+    place(parts, &entry.facts.face)
+        .and_then(|p| p.working.line.clone())
+        .unwrap_or_else(|| format!("{}.", share_title(entry, words)))
 }
 
-/// An entry's title where it is shared, which a feed shows with none of
-/// the site around it: its name and what it is for, its states.
+/// An entry's title where it is shared: its name, what it is, and what it
+/// is for, the first state among its tags, as a page shows it.
 fn share_title(entry: &Entry, words: &Words) -> String {
-    let states = tagged_under(entry, "state", words);
-    if states.is_empty() {
-        format!("{}: a watch face", entry.facts.name)
-    } else {
-        format!("{}: a watch face for {}", entry.facts.name, series(&states))
-    }
-}
-
-/// How many of a facet's values a share names: a longer list is cut
-/// short by the feed that shows it.
-const SHARED_VALUES: usize = 3;
-
-/// The first values of an entry's tags under one facet, in its order, as a
-/// page shows them, as many as a share names.
-fn tagged_under(entry: &Entry, key: &str, words: &Words) -> Vec<String> {
-    entry
+    let state = entry
         .facts
         .tags
         .iter()
         .filter_map(|t| source::faceted(t))
-        .filter(|(facet, _)| facet.key == key)
-        .map(|(_, value)| words.shown(value))
-        .take(SHARED_VALUES)
-        .collect()
-}
-
-/// Items joined as a series in English, with the serial comma.
-fn series(items: &[String]) -> String {
-    match items {
-        [] => String::new(),
-        [one] => one.clone(),
-        [a, b] => format!("{a} and {b}"),
-        [rest @ .., last] => format!("{}, and {last}", rest.join(", ")),
+        .find(|(facet, _)| facet.key == "state")
+        .map(|(_, value)| words.shown(value));
+    match state {
+        Some(state) => format!("{}, a horological sigil for {state}", entry.facts.name),
+        None => format!("{}, a horological sigil", entry.facts.name),
     }
 }
 
@@ -1959,6 +1917,18 @@ fn statement(entry: &Entry) -> Option<String> {
     let line = markdown::first_paragraph(text.lines().next()?.strip_prefix('>')?);
     let line = line.trim();
     (!line.is_empty()).then(|| line.to_owned())
+}
+
+/// The opening every statement of intent shares.
+const OPENING: &str = "THIS MY WISH ";
+
+/// What a statement of intent wishes for, without the opening every
+/// statement shares: what a card shows, since the rest is on every card.
+fn object(statement: &str) -> String {
+    statement
+        .strip_prefix(OPENING)
+        .unwrap_or(statement)
+        .to_owned()
 }
 
 /// The home card's hook: the text of the home copy's first paragraph.
@@ -2312,7 +2282,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 instant: format!("{}T10:09:15Z", day(&entry.facts.published)),
                 sample: face.sample.clone(),
             },
-            statement,
+            statement: statement.as_deref().map(object),
         });
     }
     uses.push(colophon_use);

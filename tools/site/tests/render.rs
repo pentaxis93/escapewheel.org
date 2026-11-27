@@ -166,7 +166,7 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
     let h = hash(s.path(), "salt-and-void");
     for part in [
         "<title>№ 0 Salt &amp; Void · Banishing · escapewheel.org</title>",
-        "<meta name=\"description\" content=\"The clearing of the vessel and the dissolving of its residue. A watch face drawn live from its own code.\">",
+        "<meta name=\"description\" content=\"The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns.\">",
         "<meta property=\"og:type\" content=\"article\">\n<meta property=\"article:published_time\" content=\"2026-11-26\">",
         "<a class=\"skip\" href=\"#main\">Skip to the text</a>",
         "<main id=\"main\">",
@@ -281,18 +281,21 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
         // The page's own title keeps the site's numbering; the share does
         // without it.
         "<title>№ 0 Salt &amp; Void · Banishing · escapewheel.org</title>",
-        "<meta property=\"og:title\" content=\"Salt &amp; Void: a watch face for vacuity and clarity\">",
-        "<meta property=\"og:description\" content=\"The clearing of the vessel and the dissolving of its residue. A watch face against mental noise, rumination, and stagnation, drawn live from its own code.\">",
-        "<meta name=\"description\" content=\"The clearing of the vessel and the dissolving of its residue. A watch face against mental noise, rumination, and stagnation, drawn live from its own code.\">",
-        // A share names three conditions at most, and three states, so that
-        // a feed need not cut it: obsession, the fourth, is left out.
+        // The shared title names what the face is for, its first state.
+        "<meta property=\"og:title\" content=\"Salt &amp; Void, a horological sigil for vacuity\">",
+        // The description is the working's own line, as the page gives it.
+        "<meta property=\"og:description\" content=\"The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns.\">",
+        "<meta name=\"description\" content=\"The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns.\">",
+        // The alt text gives the statement whole.
         "<meta property=\"og:image:alt\" content=\"The watch face Salt &amp; Void on a dark ground, over its name and the words “THIS MY WISH A BANISHING DEEP AND TRUE”\">",
     ] {
         assert!(page.contains(part), "{part}\n{page}");
     }
     let card = fs::read_to_string(out.join("entries/0-salt-and-void/card.png")).unwrap();
     assert!(
-        card.contains("statement: Some(\"THIS MY WISH A BANISHING DEEP AND TRUE\")"),
+        // The card shows the statement's object, without the opening every
+        // statement shares.
+        card.contains("statement: Some(\"A BANISHING DEEP AND TRUE\")"),
         "{card}"
     );
 }
@@ -817,9 +820,7 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
     );
     assert!(!page.contains("data-face="), "no face is drawn");
     assert!(
-        page.contains(
-            "<meta name=\"description\" content=\"A watch face drawn live from its own code.\">"
-        ),
+        page.contains("<meta name=\"description\" content=\"Meniscus, a horological sigil.\">"),
         "{page}"
     );
     assert!(

@@ -3,12 +3,12 @@
 // the site's dark theme, held to the operator's guidelines for share cards:
 // one focal point, a dial well with its minute track; under it a headline of
 // 56 to 72 px and a statement of 28 px; two weights of type; a 2 px
-// frame at the edge; and the site's sign in the bottom left corner, the small
-// mark over the site's name, in three lines at 56 px so that it reads
-// when the card is shown 190 px wide. The frame apart, everything drawn
-// stands 60 px or more from every edge. The dial and the words stand whole
-// inside the middle 630 px square, which is all that some apps show; the
-// sign stands outside it.
+// frame at the edge; and the site's sign in the top left corner, the small
+// mark at 96 px, large enough to be known when the card is shown 190 px
+// wide, over the site's name on two lines at 36 px. The frame apart,
+// everything drawn stands 60 px or more from every edge. The dial and the
+// words stand whole inside the middle 630 px square, which is all that some
+// apps show; the sign stands outside it.
 //
 // - The home card's dial holds the mark, and its headline is the job's hook,
 //   the home page's opening words, a sentence to a line.
@@ -82,15 +82,15 @@ function card(job) {
   .c-head span { display: block; }
   .c-words .c-under { margin-top: 12px; font: 500 28px/1.3 "IBM Plex Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-quiet); }
   /* The site's sign, in the corner, outside the middle square. */
-  .c-sign { position: absolute; left: 60px; bottom: 68px; }
-  .c-sign svg { display: block; width: 44px; height: 44px; margin-left: -1px; color: var(--color-ink); }
-  .c-sign p { margin: 14px 0 0; font: 600 56px/.96 "Source Serif 4"; color: var(--color-ink); }
+  .c-sign { position: absolute; left: 60px; top: 60px; }
+  .c-sign svg { display: block; width: 96px; height: 96px; margin: -1px 0 0 -3px; color: var(--color-ink); }
+  .c-sign p { margin: 16px 0 0; font: 600 36px/1 "Source Serif 4"; color: var(--color-ink); }
   .c-sign span { display: block; }
 </style>
 <body><div class="c-card${home ? " c-home" : ""}">
   <div class="c-dial">${ticks()}${home ? `<div class="c-mark">${mark}</div>` : `<canvas></canvas>`}</div>
   <div class="c-words"><p class="c-head" data-fit="56">${head}</p>${under}</div>
-  <div class="c-sign">${markSmall}<p><span>escape</span><span>wheel</span><span>.org</span></p></div>
+  <div class="c-sign">${markSmall}<p><span>escapewheel</span><span>.org</span></p></div>
 </div>
 <script type="module">
   import { renderWatchFace } from "/assets/wff_web.js";
