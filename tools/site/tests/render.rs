@@ -1975,3 +1975,24 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
     let home = read("index.html");
     assert!(!home.contains("share.js"), "only an entry shares");
 }
+
+#[test]
+fn with_no_sign_a_cards_sign_takes_the_tradition_its_sets_heading_names() {
+    let s = site();
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\nheading = \"Clearing, by solve\"\n[[set.working]]\nname = \"Calcination\"\nseq = 0\nface = \"salt-and-void\"\n",
+            "Told.\n",
+        )],
+    );
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let card = fs::read_to_string(out.join("entries/0-salt-and-void/card.png")).unwrap();
+    assert!(
+        card.contains("sign: Some(\"Solve · Calcination\")"),
+        "{card}"
+    );
+}
