@@ -291,10 +291,11 @@ bin/check
 Read the entry's Field notes and Formulation once more against the two
 rules of [what holds for every entry](#what-holds-for-every-entry): no line
 about the notes themselves, and nothing of the method page's rule
-restated. Look at the rendered entry yourself, as a reader meets it: shoot the review
-pack ([site.md](site.md#the-preview)) and read the entry's stills, wide and
-narrow, light and dark, with its place on its arc's page and its tags'
-pages. Commit, push the branch, and open the patch (the radicle skill).
+restated. Look at the rendered entry yourself, as a reader meets it:
+shoot the review pack ([site.md](site.md#the-preview)) and read the
+entry's stills, wide and narrow, light and dark, with its place on its
+arc's page and its tags' pages. Commit, push the branch, and open the
+patch (the radicle skill).
 
 ## 8. Merge and publish
 
