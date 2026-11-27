@@ -2,7 +2,7 @@ The name honors the feline genus and predatory vitality.
 
 - Engine: Spare Direct, single-sigil and archetypal, with a Kinetic/Passive Biometric Watch-Mounted Launch.
 - Symbolic Reduction
-  - Statement of intent: THIS MY WISH THE STRENGTH OF A TIGER. A verbless noun phrase: zero process, zero duration, pure embodied vitality.
+  - Statement of intent: THIS MY WISH THE STRENGTH OF A TIGER, the embodied vitality.
   - Clauses: THIS MY WISH (T H I S M Y W, 7) · THE STRENGTH (T H E S R N G, 7) · OF A TIGER (O F A T I G E R, 8).
   - Shared spine: T H S R G, the 5 recurring core radicals.
   - Consonant matrix (10): T, H, S, M, Y, W, R, N, G, F.

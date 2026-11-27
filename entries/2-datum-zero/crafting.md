@@ -2,7 +2,7 @@ The name honors the zero-potential reference plane and the horological datum at 
 
 - Engine: Spare Direct, single-sigil and archetypal, with a Kinetic Watch-Mounted Launch.
 - Symbolic Reduction
-  - Statement of intent: THIS MY WISH NODE AT GROUND. A verbless noun phrase: zero process, zero duration, pure baseline earthing.
+  - Statement of intent: THIS MY WISH NODE AT GROUND, the baseline earthing.
   - Full unique consonants (10): T, H, S, M, Y, W, N, D, G, R.
   - The core payload, NODE AT GROUND, has 5 consonants (N, D, T, G, R) and 4 vowels (O, E, A, U).
 - Horological Transmutation

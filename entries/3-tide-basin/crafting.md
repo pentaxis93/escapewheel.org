@@ -2,7 +2,7 @@ The name honors an open coastal reservoir, which receives the incoming tide with
 
 - Engine: Spare Direct, single-sigil and archetypal, with a Passive Kinetic Somatic Loop of breathing.
 - Symbolic Reduction
-  - Statement of intent: THIS MY WISH EFFORTLESS FLOWING RECEPTION. A verbless noun phrase: zero process, zero duration, pure present-state intake.
+  - Statement of intent: THIS MY WISH EFFORTLESS FLOWING RECEPTION, the intake.
   - Clauses of the core payload: EFFORTLESS (E F O R T L S, 7) · FLOWING (F L O W I N G, 7) · RECEPTION (R E C P T I O N, 8).
   - Full unique set (16): T, H, I, S, M, Y, W, E, F, O, R, L, N, G, C, P. That is 13 consonants (T, H, S, M, Y, W, F, R, L, N, G, C, P) and 3 vowels (I, E, O).
 - Horological Transmutation

@@ -2,7 +2,7 @@ The name pairs crystalline boundary with zero-point vacuity.
 
 - Engine: Spare Direct on a verbless archetype, with a Kinetic Watch-Mounted Sweep. The architecture is a central carrier seal within a radial shoal of six nodes.
 - Symbolic Reduction
-  - Statement of intent: THIS MY WISH A BANISHING DEEP AND TRUE. A verbless noun phrase: zero process, zero duration, pure baseline clearance.
+  - Statement of intent: THIS MY WISH A BANISHING DEEP AND TRUE, the baseline clearance.
   - Clauses: THIS MY WISH (T H I S M Y W, 7) · A BANISHING (A B N I S H G, 7) · DEEP AND TRUE (D E P A N T R U, 8).
   - Full unique set (16): 12 consonants (T, H, S, M, Y, W, B, N, G, D, P, R) and 4 vowels (I, A, E, U). The core payload, A BANISHING DEEP AND TRUE, has 13 unique letters: 9 consonants and 4 vowels.
 - Horological Transmutation
