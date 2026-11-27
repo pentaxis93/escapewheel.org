@@ -549,8 +549,6 @@ pub struct Working {
     pub line: Option<String>,
     /// Its kept face's directory under `faces/`, once one is kept.
     pub face: Option<String>,
-    /// Its own sign, in place of its set's, in the set's form.
-    pub sign: Option<String>,
 }
 
 impl Working {

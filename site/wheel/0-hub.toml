@@ -41,7 +41,6 @@ name = "Separation"
 seq = 6
 line = "Discriminating clean signal from residual noise and stagnation."
 face = "cupel"
-sign = "Alchemical separatio"
 
 [[set]]
 group = "Pass 1 · The body"

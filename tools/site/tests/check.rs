@@ -935,7 +935,7 @@ fn a_sign_is_plain_and_names_the_working_once_at_most() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\nsign = \"Solve · {} {}\"\n[[set.working]]\nname = \"A\"\nseq = 0\nsign = \" Alchemical\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\nsign = \"Solve · {} {}\"\n[[set.working]]\nname = \"A\"\nseq = 0\n[[set]]\nsign = \" Alchemical\"\n",
             "Told.\n",
         )],
     );

@@ -1907,12 +1907,12 @@ fn share_title(entry: &Entry, words: &Words) -> String {
 }
 
 /// What an entry's card names under its name: its working's lineage and
-/// operation. Its working's own sign, or else its set's, with the working's
-/// name for `{}`; with neither, the tradition its set's heading names after
-/// "by", or else the entry's first lineage, then the working's name.
+/// operation: its set's sign, with the working's name for `{}`; or, where
+/// the set has none, the tradition its heading names after "by", or else
+/// the entry's first lineage, then the working's name.
 fn sign(entry: &Entry, place: &Place, words: &Words) -> String {
     let name = &place.working.name;
-    if let Some(form) = place.working.sign.as_ref().or(place.set.sign.as_ref()) {
+    if let Some(form) = &place.set.sign {
         return form.replace("{}", name);
     }
     let tradition = place

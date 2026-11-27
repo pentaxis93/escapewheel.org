@@ -187,7 +187,7 @@ The layout carries these rules:
   operation, with `{}` for the working's name, as `Solve · {}`; see [The
   social preview](#the-sites-pages)), and its `[[set.working]]` tables. A
   working holds `name` and `seq`, and may hold `line` (one plain line),
-  `face`, `sign` (its own, in place of its set's), and `anchor` (its anchor
+  `face`, and `anchor` (its anchor
   on the arc's page, in place of its name's, where two workings of one page
   bear one name: the Hub's fifth pass has a Viriya, at `#viriya-bala`, as
   its second has, at `#viriya`). How much a part tells is
@@ -505,10 +505,11 @@ words stand within that middle 630 px.
   under it the entry's name, and under that its sign, a shibboleth of the
   working's tradition or operation, its public lineage and never its
   cipher, in tracked capitals that keep a transliteration's marks: SOLVE ·
-  CALCINATION, APĀNA VĀYU. The sign is the working's own `sign` in
-  `site/wheel/`, or else its set's, with the working's name for `{}`; with
-  neither, the tradition its set's heading names after "by", or else the
-  entry's first lineage, then the working's name. It is written once with
+  CALCINATION, APĀNA VĀYU. The sign is its set's `sign` in `site/wheel/`,
+  with the working's name for `{}`, so that every working of a set takes
+  one form and none is a special case; where the set has none, the
+  tradition its heading names after "by", or else the entry's first
+  lineage, then the working's name. It is written once with
   the Wheel's topology, so a new entry needs nothing added. In its corner,
   top left and wholly outside the middle square, the site's sign: the
   small mark at 96 px over "escapewheel" and ".org" on two lines at 36 px,

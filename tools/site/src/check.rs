@@ -479,13 +479,12 @@ fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
             {
                 problems.push(format!("{at}: a set's text: {e}"));
             }
-            let signs = std::iter::once(&set.sign).chain(set.workings.iter().map(|w| &w.sign));
-            for sign in signs.flatten() {
-                if !plain(sign) || sign.matches("{}").count() > 1 {
-                    problems.push(format!(
-                        "{at}: a sign {sign:?} is not plain, or names the working more than once"
-                    ));
-                }
+            if let Some(sign) = &set.sign
+                && (!plain(sign) || sign.matches("{}").count() > 1)
+            {
+                problems.push(format!(
+                    "{at}: a sign {sign:?} is not plain, or names the working more than once"
+                ));
             }
             for working in &set.workings {
                 if !plain(&working.name) {
