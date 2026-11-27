@@ -26,8 +26,6 @@ pub struct Drawn {
     pub tree: String,
     pub width: u32,
     pub height: u32,
-    /// `№ 0`.
-    pub number: String,
     pub name: String,
     /// `2026-11-26T10:09:15Z`.
     pub instant: String,
@@ -38,18 +36,21 @@ pub struct Drawn {
 /// One social preview card to draw.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Card {
-    /// The home card, at `/card.png`: the faces of the entries, in entry
-    /// order.
-    Home { faces: Vec<Drawn> },
-    /// An entry's card, its face alone.
+    /// The home card, at `/card.png`: the mark in a dial, over the hook.
+    Home {
+        /// The home copy's first paragraph, as `Three ancient ideas. One
+        /// escape wheel.`
+        hook: String,
+    },
+    /// An entry's card: its face in a dial, over its name and its statement
+    /// of intent.
     Entry {
         /// The card's path in the output, as `entries/0-salt-and-void/card.png`.
         path: String,
         face: Drawn,
-        /// Its place in the Wheel, as the entry's head gives it: the Arc, the
-        /// group where it has one, and the working, as `The Hub`,
-        /// `Pass 1 · The body`, `Separation`.
-        place: Vec<String>,
+        /// The statement of intent, the first line of its Formulation, when
+        /// that line is one.
+        statement: Option<String>,
     },
 }
 
@@ -77,27 +78,27 @@ impl Cards for Chromium {
                 jobs.push(',');
             }
             match card {
-                Card::Home { faces } => {
-                    jobs.push_str(r#"{"kind":"home","path":"card.png","faces":["#);
-                    for (j, face) in faces.iter().enumerate() {
-                        if j > 0 {
-                            jobs.push(',');
-                        }
-                        jobs.push_str(&drawn_json(face));
-                    }
-                    jobs.push_str("]}");
+                Card::Home { hook } => {
+                    let _ = write!(
+                        jobs,
+                        r#"{{"kind":"home","path":"card.png","hook":"{}"}}"#,
+                        json_escape(hook)
+                    );
                 }
-                Card::Entry { path, face, place } => {
-                    let place: Vec<String> = place
-                        .iter()
-                        .map(|p| format!("\"{}\"", json_escape(p)))
-                        .collect();
+                Card::Entry {
+                    path,
+                    face,
+                    statement,
+                } => {
+                    let statement = statement
+                        .as_ref()
+                        .map(|s| format!(r#""statement":"{}","#, json_escape(s)))
+                        .unwrap_or_default();
                     // The face's fields, flat beside the card's own.
                     let _ = write!(
                         jobs,
-                        r#"{{"kind":"entry","path":"{}","place":[{}],{}"#,
+                        r#"{{"kind":"entry","path":"{}",{statement}{}"#,
                         json_escape(path),
-                        place.join(","),
                         &drawn_json(face)[1..]
                     );
                 }
@@ -124,11 +125,10 @@ impl Cards for Chromium {
 /// A drawn face as the card driver reads it.
 fn drawn_json(face: &Drawn) -> String {
     format!(
-        r#"{{"tree":"{}","width":{},"height":{},"number":"{}","name":"{}","instant":"{}","sample":{}}}"#,
+        r#"{{"tree":"{}","width":{},"height":{},"name":"{}","instant":"{}","sample":{}}}"#,
         json_escape(&face.tree),
         face.width,
         face.height,
-        json_escape(&face.number),
         json_escape(&face.name),
         json_escape(&face.instant),
         face.sample
@@ -255,6 +255,12 @@ struct Page<'a> {
     description: &'a str,
     /// Its card's path, as `/card.png`.
     card: &'a str,
+    /// Its title where it is shared, when that is not its title: an
+    /// entry's, which a feed shows with none of the site around it.
+    shared: Option<&'a str>,
+    /// What its card shows, for a reader who cannot see it, when it is not
+    /// the home card.
+    card_alt: Option<&'a str>,
     /// Whether it has a Markdown twin, `index.md`, beside it.
     twin: bool,
     /// The path of the part it is, or is in: a part's page, or an entry's.
@@ -273,6 +279,8 @@ struct Frame {
     template: String,
     settings: Settings,
     mark: String,
+    /// What the home card shows, for a reader who cannot see it.
+    card_alt: String,
     parts: Vec<(String, String)>,
     twins: BTreeSet<String>,
 }
@@ -491,7 +499,12 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
         &frame.template,
         &[
             ("title", &escape(meta.title)),
+            ("shared", &escape(meta.shared.unwrap_or(meta.title))),
             ("description", &escape(meta.description)),
+            (
+                "card_alt",
+                &escape(meta.card_alt.unwrap_or(&frame.card_alt)),
+            ),
             ("canonical", &escape(&canonical)),
             ("card", &escape(&card)),
             ("twin", &twin),
@@ -1870,24 +1883,83 @@ fn describe(entry: &Entry, parts: &[Part]) -> String {
 }
 
 /// An entry's page's description, for a search result or a shared link,
-/// shown beside its title, which names the working: the working's line,
-/// when it has one, first, since apps cut a description short, then what
-/// an entry is and where in the Wheel it stands.
-fn introduce(entry: &Entry, parts: &[Part]) -> String {
-    const WHAT: &str = "A working of the Wheel, masked as a watch dial";
-    let Some(p) = place(parts, &entry.facts.face) else {
-        return format!("{WHAT}.");
-    };
+/// which a feed shows with none of the site around it: the first sentence
+/// of its working's line, since a later one may lean on the Wheel's own
+/// names, then what it is and what it is against, its conditions.
+fn introduce(entry: &Entry, parts: &[Part], words: &Words) -> String {
     let mut out = String::new();
-    if let Some(line) = &p.working.line {
-        let _ = write!(out, "{line} ");
+    if let Some(line) = place(parts, &entry.facts.face).and_then(|p| p.working.line.clone()) {
+        let first = line.find(". ").map_or(line.as_str(), |i| &line[..=i]);
+        let _ = write!(out, "{first} ");
     }
-    let _ = write!(out, "{WHAT}: {}", p.part.facts.label);
-    if let Some(g) = p.group {
-        let _ = write!(out, ", {g}");
+    let conditions = tagged_under(entry, "condition", words);
+    if conditions.is_empty() {
+        out.push_str("A watch face drawn live from its own code.");
+    } else {
+        let _ = write!(
+            out,
+            "A watch face against {}, drawn live from its own code.",
+            series(&conditions)
+        );
     }
-    out.push('.');
     out
+}
+
+/// An entry's title where it is shared, which a feed shows with none of
+/// the site around it: its name and what it is for, its states.
+fn share_title(entry: &Entry, words: &Words) -> String {
+    let states = tagged_under(entry, "state", words);
+    if states.is_empty() {
+        format!("{}: a watch face", entry.facts.name)
+    } else {
+        format!("{}: a watch face for {}", entry.facts.name, series(&states))
+    }
+}
+
+/// The values of an entry's tags under one facet, in its order, as a page
+/// shows them.
+fn tagged_under(entry: &Entry, key: &str, words: &Words) -> Vec<String> {
+    entry
+        .facts
+        .tags
+        .iter()
+        .filter_map(|t| source::faceted(t))
+        .filter(|(facet, _)| facet.key == key)
+        .map(|(_, value)| words.shown(value))
+        .collect()
+}
+
+/// Items joined as a series in English, with the serial comma.
+fn series(items: &[String]) -> String {
+    match items {
+        [] => String::new(),
+        [one] => one.clone(),
+        [a, b] => format!("{a} and {b}"),
+        [rest @ .., last] => format!("{}, and {last}", rest.join(", ")),
+    }
+}
+
+/// An entry's statement of intent: the first line of its Formulation, when
+/// that line is a block quote, as the routine writes it.
+fn statement(entry: &Entry) -> Option<String> {
+    let (_, text) = entry
+        .sections
+        .iter()
+        .find(|(label, _)| *label == "Formulation")?;
+    let line = text.lines().next()?.strip_prefix('>')?.trim();
+    (!line.is_empty()).then(|| line.to_owned())
+}
+
+/// The home card's hook: the text of the home copy's first paragraph.
+fn hook(copy: &str) -> Result<String, String> {
+    let hook = markdown::first_paragraph(copy);
+    if hook.trim().is_empty() {
+        return Err(
+            "site/copy/home.md: its first paragraph is the home card's words, and it has none"
+                .to_owned(),
+        );
+    }
+    Ok(hook)
 }
 
 /// Renders the site from `root` into `out`, then checks the output.
@@ -1974,10 +2046,15 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .flat_map(|t| t.forms.iter().map(|f| (f.clone(), t.anchor())))
         .collect();
     let links = Links::new(&forms);
+    let home_copy = read(root, "site/copy/home.md").map_err(one)?;
+    let hook = hook(&home_copy).map_err(one)?;
     let frame = Frame {
         template,
         settings,
         mark: small_mark,
+        card_alt: format!(
+            "The mark of escapewheel.org, an escape wheel, in a watch dial on a dark ground, over the words “{hook}”"
+        ),
         parts: parts
             .iter()
             .map(|p| (part_path(p), p.facts.label.clone()))
@@ -2033,7 +2110,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // locators, each page by its name.
     let mut uses: Vec<Use> = Vec::new();
 
-    let home_copy = read(root, "site/copy/home.md").map_err(one)?;
     let home = format!(
         "<h1 class=\"label\">The Wheel</h1>\n<section class=\"lead\">\n{}</section>\n<h2 class=\"label\">The Arcs</h2>\n{}",
         markdown::render_linked(&home_copy, &links).map_err(one)?,
@@ -2146,8 +2222,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         terms: links.taken(),
     };
 
-    let mut cards = Vec::new();
-    let mut faces = Vec::new();
+    let mut cards = vec![Card::Home { hook }];
     for (i, (entry, face)) in entries.iter().enumerate() {
         let before = i.checked_sub(1).map(|j| &entries[j].0);
         let after = entries.get(i + 1).map(|(e, _)| e);
@@ -2170,7 +2245,19 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             ),
             None => format!("{} {} · escapewheel.org", number(entry), entry.facts.name),
         };
-        let description = introduce(entry, parts);
+        let description = introduce(entry, parts, words);
+        let shared = share_title(entry, words);
+        let statement = statement(entry);
+        let alt = match &statement {
+            Some(st) => format!(
+                "The watch face {} on a dark ground, over its name and the words “{st}”",
+                entry.facts.name
+            ),
+            None => format!(
+                "The watch face {} on a dark ground, over its name",
+                entry.facts.name
+            ),
+        };
         let part = place.as_ref().map(|p| part_path(p.part));
         let published = day(&entry.facts.published);
         emit(
@@ -2179,6 +2266,9 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 title: &title,
                 description: &description,
                 card: &card,
+                shared: Some(&shared),
+                // An entry whose face is not kept has the home card.
+                card_alt: face.is_some().then_some(alt.as_str()),
                 twin: true,
                 part: part.as_deref(),
                 published: Some(&published),
@@ -2201,31 +2291,19 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         });
         let Some(face) = face else { continue };
         copy_face(root, &face.name, out).map_err(one)?;
-        let drawn = Drawn {
-            tree: format!("faces/{}", face.name),
-            width: face.size.0,
-            height: face.size.1,
-            number: number(entry),
-            name: entry.facts.name.clone(),
-            instant: format!("{}T10:09:15Z", day(&entry.facts.published)),
-            sample: face.sample.clone(),
-        };
-        faces.push(drawn.clone());
-        let place = place
-            .map(|p| {
-                let mut steps = vec![p.part.facts.label.clone()];
-                steps.extend(p.group.map(str::to_owned));
-                steps.push(p.working.name.clone());
-                steps
-            })
-            .unwrap_or_default();
         cards.push(Card::Entry {
             path: format!("entries/{}/card.png", entry.slug),
-            face: drawn,
-            place,
+            face: Drawn {
+                tree: format!("faces/{}", face.name),
+                width: face.size.0,
+                height: face.size.1,
+                name: entry.facts.name.clone(),
+                instant: format!("{}T10:09:15Z", day(&entry.facts.published)),
+                sample: face.sample.clone(),
+            },
+            statement,
         });
     }
-    cards.insert(0, Card::Home { faces });
     uses.push(colophon_use);
 
     // A page for each facet in use and each of its tags, and their index;

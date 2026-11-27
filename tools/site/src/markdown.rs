@@ -210,6 +210,24 @@ pub fn render(text: &str) -> Result<String, String> {
     Ok(out)
 }
 
+/// The text of `text`'s first paragraph, with its markup and links' targets
+/// left out and its lines joined.
+#[must_use]
+pub fn first_paragraph(text: &str) -> String {
+    let mut out = String::new();
+    let mut inside = false;
+    for event in Parser::new_ext(text, Options::empty()) {
+        match event {
+            Event::Start(Tag::Paragraph) => inside = true,
+            Event::End(TagEnd::Paragraph) => break,
+            Event::Text(t) | Event::Code(t) if inside => out.push_str(&t),
+            Event::SoftBreak | Event::HardBreak if inside => out.push(' '),
+            _ => {}
+        }
+    }
+    out
+}
+
 /// `text`'s headings: each one's level and its text.
 #[must_use]
 pub fn headings(text: &str) -> Vec<(u8, String)> {

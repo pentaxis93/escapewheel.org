@@ -6,6 +6,6 @@ repository = "https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1
 description = "A horological grimoire"
 # What is inside, for a stranger: the home page's description, for a search
 # result or a shared link. The home page's title already says what the site is.
-summary = "A sequence of workings, each a watch dial that holds one innate and timeless state: the strength of a tiger, wu wei, the stillness of equanimity. Every face is drawn live from its own code."
+summary = "A sequence of watch faces, each holding one innate and timeless state: the strength of a tiger, wu wei, the stillness of equanimity. Every face is drawn live from its own code."
 # The feed's date while no entry is published.
 founded = 2026-11-25

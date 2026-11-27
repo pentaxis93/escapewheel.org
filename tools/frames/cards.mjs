@@ -1,30 +1,30 @@
 // Draws the site's social preview cards, 1200 × 630 px, into a rendered site.
 // `site render` runs it; the preview never does. Every card is one design, in
-// the site's dark theme: what matters stands whole inside the middle 630 px
-// square, which is all that some apps show, and the wings beside it carry
-// words that the square can lose, the site's name and "A horological grimoire"
-// on the left.
+// the site's dark theme, held to the operator's guidelines for share cards:
+// one focal point, a dial well with its minute track; under it a headline of
+// 56 to 72 px and at most one line of 28 px; two weights of type; a 2 px
+// frame at the edge; and the site's sign, the mark over its name, in the
+// bottom left corner, 60 px from the edges. The dial and the words stand
+// whole inside the middle 630 px square, which is all that some apps show;
+// the sign stands outside it.
 //
-// - The home card shows the Wheel: the latest faces, twelve at most, stand
-//   evenly round the mark in entry order, clockwise from twelve o'clock, and
-//   the right wing lists their numbers and names. A lone face stands alone,
-//   with its minute track and no mark; with no face yet, the mark does.
-// - An entry's card shows its face in a dial well with its minute track, its
-//   number and name under it, and in the right wing its place in the Wheel.
+// - The home card's dial holds the mark, and its headline is the job's hook,
+//   the home page's opening words, a sentence to a line.
+// - An entry's card's dial holds its face, drawn from its code by the pinned
+//   wff_web at the job's instant, in UTC, with its sample data. Its headline
+//   is the face's name, and under it stands its statement of intent, when it
+//   has one.
 //
-// Each face is drawn from its code by the pinned wff_web at the job's
-// instant, in UTC, with its sample data. The colors are the dark theme's
-// tokens, read from the site's own stylesheet, and the type is the site's.
-// Chromium's full build is used, since its headless shell refuses @font-face
-// sources.
+// The colors are the dark theme's tokens, read from the site's own
+// stylesheet, and the type is the site's. Chromium's full build is used,
+// since its headless shell refuses @font-face sources.
 //
 // Usage: node tools/frames/cards.mjs <rendered site> <jobs.json>
-//   jobs: [{"kind": "home", "path": "card.png", "faces": [<face>, …]},
-//          {"kind": "entry", "path": "entries/0-x/card.png", <face>…,
-//           "place": ["The Hub", "The apex", "Banishing"]}]
-//   face: "tree": "faces/x", "width": 426, "height": 426, "number": "№ 0",
-//         "name": "…", "instant": "2026-11-26T10:09:15Z", "sample": {…}
-//   The home job's faces are every entry's with a kept face, oldest first.
+//   jobs: [{"kind": "home", "path": "card.png", "hook": "…"},
+//          {"kind": "entry", "path": "entries/0-x/card.png", "tree": "faces/x",
+//           "name": "…", "statement": "…", "instant": "2026-11-26T10:09:15Z",
+//           "sample": {…}}]
+//   An entry's statement may be absent. Other fields are ignored.
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -37,23 +37,14 @@ if (!site || !jobsFile) {
   process.exit(2);
 }
 const jobs = JSON.parse(await readFile(jobsFile, "utf8"));
-const markSvg = await readFile(join(site, "assets/mark.svg"), "utf8");
+const mark = await readFile(join(site, "assets/mark.svg"), "utf8");
+const markSmall = await readFile(join(site, "assets/mark-small.svg"), "utf8");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-// The home card shows at most this many faces: the dial's twelve hour stations
-// (geometry.hours in design/tokens.json).
-const STATIONS = 12;
+// The dial's diameter, in px; words too tall for their place make it smaller.
+const DIAL = 320;
 
-// The home card's ring: where k faces stand, evenly, clockwise from twelve
-// o'clock, and how large each is. The ring and its bezels stay inside the
-// middle 630 px square, with a gap between neighbors.
-function ring(k) {
-  if (k === 1) return { d: 340, R: 0 };
-  const s = Math.sin(Math.PI / k);
-  const r = Math.min(88, Math.floor((289 * s - 15) / (1 + s)));
-  return { d: 2 * r, R: 289 - r };
-}
-
+// The minute track round the dial, as the site's large dial well draws it.
 function ticks() {
   let lines = "";
   for (let i = 0; i < 60; i++) {
@@ -63,67 +54,46 @@ function ticks() {
   return `<svg class="c-ticks" viewBox="-100 -100 200 200">${lines}</svg>`;
 }
 
-const sign = `<div class="c-sign"><p class="c-site">escapewheel.org</p><p class="c-what">A horological grimoire</p></div>`;
-
-function home(job) {
-  const faces = job.faces.slice(-STATIONS);
-  const k = faces.length, { d, R } = ring(k);
-  const dials = faces.map((f, i) => {
-    const a = (i / k) * 2 * Math.PI;
-    const x = 600 + R * Math.sin(a) - d / 2, y = 315 - R * Math.cos(a) - d / 2;
-    return `<div class="c-dial" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${d}px;height:${d}px">${k === 1 ? ticks() : ""}<canvas data-face="${i}" data-size="${d}"></canvas></div>`;
-  }).join("");
-  const hub = k === 0 ? 340 : Math.min(260, 2 * (R - d / 2) - 56);
-  const mark = k !== 1 ? `<div class="c-hub" style="width:${hub}px;height:${hub}px;left:${600 - hub / 2}px;top:${315 - hub / 2}px">${markSvg}</div>` : "";
-  const list = faces.map(f => `<li><span>${esc(f.number)}</span> ${esc(f.name)}</li>`).join("");
-  return { faces, body: `<div class="c-home">${sign}${dials}${mark}<ol class="c-list">${list}</ol></div>` };
-}
-
-function entry(job) {
-  const place = (job.place ?? []).map((p, i, all) => `<p${i === all.length - 1 ? ' class="c-working" data-fit="22"' : ""}>${esc(p)}</p>`).join("");
-  return { faces: [job], body: `<div class="c-entry">${sign}
-    <div class="c-dial">${ticks()}<canvas data-face="0" data-size="380"></canvas></div>
-    <div class="c-title"><p class="c-number">${esc(job.number)}</p><p class="c-name" data-fit="36">${esc(job.name)}</p></div>
-    <div class="c-place">${place}</div></div>` };
-}
-
 function card(job) {
-  const { faces, body } = job.kind === "home" ? home(job) : entry(job);
+  const home = job.kind === "home";
+  // The hook's sentences, each on a line of its own.
+  const head = home
+    ? (String(job.hook).match(/[^.!?]+[.!?]*\s*/g) ?? []).map(s => `<span>${esc(s.trim())}</span>`).join(" ")
+    : esc(job.name);
+  const under = !home && job.statement ? `<p class="c-under" data-fit="28">${esc(job.statement)}</p>` : "";
   return `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/assets/site.css">
 <style>
   /* Every color is a token of the dark theme, which the page is opened in. */
   html, body { margin: 0; padding: 0; width: 1200px; height: 630px; overflow: hidden; }
   body { background: var(--color-ground); color: var(--color-ink); }
-  .c-home, .c-entry { position: relative; width: 1200px; height: 630px; }
-  .c-dial { position: absolute; border-radius: 50%; background: var(--color-dial);
+  .c-card { position: relative; width: 1200px; height: 630px; box-shadow: inset 0 0 0 2px var(--color-hairline); }
+  .c-dial { position: absolute; left: ${600 - DIAL / 2}px; top: 54px; width: ${DIAL}px; height: ${DIAL}px; border-radius: 50%; background: var(--color-dial);
     box-shadow: 0 0 0 1px var(--color-bezel), 0 0 0 7px var(--color-raised), 0 0 0 8px var(--color-hairline); }
   .c-dial canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
-  .c-dial .c-ticks { position: absolute; inset: -22px; color: var(--color-ink-quiet); }
-  .c-hub { position: absolute; color: var(--color-ink); }
-  /* The wings, outside the middle square: the site's sign on the left. */
-  .c-sign { position: absolute; left: 56px; width: 224px; top: 50%; transform: translateY(-50%); }
-  .c-sign p { margin: 0; }
-  .c-site { font: 500 22px/1 "IBM Plex Mono"; letter-spacing: .06em; }
-  .c-sign .c-what { font: 400 34px/1.15 "Source Serif 4"; margin-top: 18px; color: var(--color-ink-quiet); }
-  .c-list { position: absolute; right: 56px; top: 50%; transform: translateY(-50%); width: 224px; margin: 0; padding: 0; list-style: none;
-    font: 400 18px/1.9 "IBM Plex Mono"; color: var(--color-ink); text-align: right; white-space: nowrap; }
-  .c-list li { overflow: hidden; text-overflow: ellipsis; }
-  .c-list span { color: var(--color-ink-quiet); }
-  .c-entry .c-sign, .c-entry .c-place { top: 236px; }
-  .c-entry .c-dial { left: 410px; top: 46px; width: 380px; height: 380px; }
-  .c-title { position: absolute; left: 310px; width: 580px; bottom: 40px; text-align: center; }
-  .c-number { font: 500 24px/1 "IBM Plex Mono"; letter-spacing: .1em; margin: 0; color: var(--color-ink-quiet); }
-  .c-name { font: 600 62px/1.1 "Source Serif 4"; margin: 10px 0 0; white-space: nowrap; text-wrap-style: balance; }
-  .c-place { position: absolute; right: 56px; top: 50%; transform: translateY(-50%); width: 224px; text-align: right; }
-  .c-place p { margin: 0; font: 500 16px/1.7 "IBM Plex Mono"; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-quiet); }
-  .c-place .c-working { font: 400 34px/1.15 "Source Serif 4"; letter-spacing: 0; text-transform: none; color: var(--color-ink); margin-top: 10px; white-space: nowrap; }
+  .c-dial .c-mark { position: absolute; inset: 9%; color: var(--color-ink); }
+  .c-ticks { position: absolute; inset: -20px; color: var(--color-ink-quiet); }
+  /* The words, inside the middle square. */
+  .c-words { position: absolute; left: 320px; width: 560px; top: 404px; text-align: center; }
+  .c-words p { margin: 0; white-space: nowrap; text-wrap-style: balance; }
+  .c-head { font: 600 72px/1.1 "Source Serif 4"; }
+  .c-home .c-head { font-size: 60px; line-height: 1.15; }
+  .c-head span { display: block; }
+  .c-words .c-under { margin-top: 12px; font: 500 28px/1.3 "IBM Plex Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-quiet); }
+  /* The site's sign, in the corner, outside the middle square. */
+  .c-sign { position: absolute; left: 60px; bottom: 60px; }
+  .c-sign svg { display: block; width: 44px; height: 44px; margin-left: -3px; color: var(--color-ink); }
+  .c-sign p { margin: 12px 0 0; font: 500 24px/1 "IBM Plex Mono"; color: var(--color-ink); }
 </style>
-<body>${body}
+<body><div class="c-card${home ? " c-home" : ""}">
+  <div class="c-dial">${ticks()}${home ? `<div class="c-mark">${mark}</div>` : `<canvas></canvas>`}</div>
+  <div class="c-words"><p class="c-head" data-fit="56">${head}</p>${under}</div>
+  <div class="c-sign">${markSmall}<p>escapewheel.org</p></div>
+</div>
 <script type="module">
   import { renderWatchFace } from "/assets/wff_web.js";
-  const faces = ${JSON.stringify(faces).replaceAll("<", "\\u003c")};
+  const job = ${JSON.stringify(job).replaceAll("<", "\\u003c")};
   async function face(canvas) {
-    const job = faces[canvas.dataset.face], size = +canvas.dataset.size;
+    const size = canvas.parentElement.clientWidth;
     canvas.width = canvas.height = size;
     const get = async p => { const r = await fetch("/" + job.tree + "/" + p); if (!r.ok) throw new Error(job.tree + "/" + p); return r; };
     const map = await (await get("resources.json")).json();
@@ -139,14 +109,24 @@ function card(job) {
   }
   async function draw() {
     await Promise.all([...document.fonts].map(f => f.load()));
-    // A name too long for its place is set smaller, and at its smallest broken
-    // over lines, so no word crosses the middle square's edge.
+    // Words too long for the middle square are set smaller, down to the
+    // smallest size their kind may take, and then broken over lines.
     for (const el of document.querySelectorAll("[data-fit]")) {
       let size = parseFloat(getComputedStyle(el).fontSize);
       while (el.scrollWidth > el.clientWidth && size > el.dataset.fit) el.style.fontSize = --size + "px";
       if (el.scrollWidth > el.clientWidth) el.style.whiteSpace = "normal";
     }
-    for (const canvas of document.querySelectorAll("canvas")) await face(canvas);
+    // Words taller than their place take the height from the dial, so they
+    // keep the margin under them.
+    const words = document.querySelector(".c-words"), dial = document.querySelector(".c-dial");
+    const over = Math.min(${DIAL} - 160, Math.max(0, Math.ceil(words.offsetTop + words.offsetHeight - 570)));
+    if (over) {
+      const d = ${DIAL} - over;
+      Object.assign(dial.style, { width: d + "px", height: d + "px", left: 600 - d / 2 + "px" });
+      words.style.top = words.offsetTop - over + "px";
+    }
+    const canvas = document.querySelector("canvas");
+    if (canvas) await face(canvas);
   }
   draw().then(() => { window.cardReady = true; }, e => { window.cardError = String(e); });
 </script>`;

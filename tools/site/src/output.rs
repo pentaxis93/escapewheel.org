@@ -86,6 +86,11 @@ fn external(url: &str) -> bool {
 }
 
 /// Whether the site path `url` (from `/`) names a file in `out`.
+/// The most a card may weigh: a feed on a phone loads a heavier one
+/// slowly, and shows an empty box meanwhile. The operator's guidelines for
+/// share cards set it.
+pub const CARD_BYTES: usize = 300 * 1000;
+
 fn resolves(out: &Path, url: &str) -> bool {
     let path = url.split(['#', '?']).next().unwrap_or("");
     let rel = path.trim_start_matches('/');
@@ -193,7 +198,16 @@ pub fn check(out: &Path, origin: &str, cards: bool) -> Result<(), Vec<String>> {
                     let content = tag.get("content").unwrap_or("");
                     card = true;
                     match content.strip_prefix(origin) {
-                        Some(path) if !cards || resolves(out, path) => {}
+                        Some(path) if cards && resolves(out, path) => {
+                            let file = out.join(path.trim_start_matches('/'));
+                            let bytes = fs::metadata(file).map_or(0, |m| m.len());
+                            if bytes > CARD_BYTES as u64 {
+                                problems.push(format!(
+                                    "{rel}: its card {content} is {bytes} bytes, over the {CARD_BYTES} a feed loads quickly"
+                                ));
+                            }
+                        }
+                        Some(_) if !cards => {}
                         Some(_) => {
                             problems.push(format!("{rel}: its card {content} does not exist"))
                         }
@@ -333,6 +347,19 @@ mod tests {
                 "index.html: its card https://e.org/missing.png does not exist",
                 "s.css: fetches from another host",
             ]
+        );
+    }
+
+    #[test]
+    fn a_card_over_300_kb_is_too_heavy_for_a_feed() {
+        let heavy = "x".repeat(CARD_BYTES + 1);
+        let dir = site(&[("index.html", CARD), ("card.png", &heavy)]);
+        assert_eq!(
+            check(dir.path(), "https://e.org", true),
+            Err(vec![format!(
+                "index.html: its card https://e.org/card.png is {} bytes, over the {CARD_BYTES} a feed loads quickly",
+                CARD_BYTES + 1
+            )])
         );
     }
 

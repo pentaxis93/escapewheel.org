@@ -138,9 +138,10 @@ It renders that commit, draws the cards, commits the rendering to
 `pages` as `Publish main at <commit>`, pushes it, and confirms that the seed
 serves it. It refuses anything else. Pages polls every five minutes.
 
-The cards are `/card.png`, the home card, whose ring shows the latest
-twelve faces around the mark, and `/entries/<n>-<face>/card.png` for every
-entry; each new entry changes both with no step of its own. The spec gives
+The cards are `/card.png`, the home card, the mark over the home copy's
+first paragraph, and `/entries/<n>-<face>/card.png` for every entry, its
+face over its name and its statement of intent; each new entry's card
+follows from the entry with no step of its own. The spec gives
 their design under
 [The site's pages](superpowers/specs/2026-11-25-sigil-library-design.md#the-sites-pages).
 `site render --out <dir>` draws the same ones, and both refuse a page whose

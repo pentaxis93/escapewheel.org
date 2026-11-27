@@ -290,8 +290,8 @@ The ink-on-ground pairs the contrast check reads are declared in
 ### The mark
 
 The mark is a fifteen-tooth club-tooth escape wheel, drawn in SVG. It is the
-site's sign, and the hub of the home card, the social preview of the pages
-that are not an entry's ([The social preview](#the-sites-pages)). A
+site's sign, and the focal point of the home card, the social preview of
+the pages that are not an entry's ([The social preview](#the-sites-pages)). A
 small solid drawing of it serves at 32 px and under: the page's head and the
 browser's tab.
 
@@ -478,46 +478,59 @@ host. Every page names its address under the apex, `https://escapewheel.org/`,
 as canonical.
 
 **The social preview.** When a link is shared, the receiving app shows a
-stored image, since it runs no scripts. Each page names the one that serves
-it best. Every card is 1200 × 630 px, on the dark theme's ground, in the dark
-theme's colors read from the site's own stylesheet, so that the cards read
-as one site in its dark mode. Many apps, WhatsApp among them, show a card as
-a square cut from its middle, so all that matters on a card stands in its
-middle 630 px; the two wings beside it hold words that such a cut removes
-whole, and no word crosses into the middle. The left wing is the same on
-every card: "escapewheel.org" over "A horological grimoire".
+stored image, since it runs no scripts, with the page's shared title and
+description under it. The cards follow the operator's guidelines for share
+cards (27 November 2026, kept beside the operator's review of the cards,
+outside the repository): a single high-contrast focal point that stops the
+scroll; 6 to 10 words that add to the title and description rather than
+repeat them; a headline of 56 to 72 px and nothing under 28 px; two weights
+at most; text and sign at least 60 px from every edge; a frame of 1 to 2 px;
+a brand sign in a fixed corner; under 300 KB, which the check of the output
+holds; and alt text. Their test is the guidelines' own: shrunk to about two
+inches wide, the main words read and the site is known.
 
-- **an entry:** its face drawn from its code at 10:09:15 UTC on the entry's
-  `published` date, with the sample data its manifest names, centered in the
-  site's dial well with its minute track; the entry's number and name under
-  it; and in the right wing its place in the Wheel, the Arc, the pass, and
-  the working, as the entry's head gives them;
+Every card is one template, 1200 × 630 px, on the dark theme's ground and in
+its colors, read from the site's own stylesheet, with a 2 px frame of
+`color.hairline` at its edge. A dial well with the site's minute track
+stands centered at the top, the focal point, with the words centered under
+it, in Source Serif 4 at 600 and IBM Plex Mono at 500. The small mark over
+"escapewheel.org" stands bottom left on every card. Many apps, WhatsApp
+among them, show a card as a square cut from its middle: the dial and the
+words stand within that middle 630 px, and the sign wholly outside it.
+
+- **an entry:** its face, drawn from its code at 10:09:15 UTC on the entry's
+  `published` date with the sample data its manifest names, in the dial;
+  under it the entry's name, and under that its statement of intent, the
+  first line of its Formulation, in tracked capitals;
 - **every other page** (the home page, the arcs, the method, the glossary,
-  and the colophon): the home card, the Wheel. The latest twelve faces, the
-  dial's hour stations, stand in their dial wells on a ring, in entry order,
-  clockwise from twelve o'clock, around the mark at the hub; their size
-  follows their number, so that the ring fills the middle square from one
-  face to twelve. One face stands alone, larger, with its minute track, and
-  with none the mark stands alone. The right wing lists their numbers and
-  names.
+  and the colophon): the home card, the mark in the dial, over the first
+  paragraph of the home page's copy ("Three ancient ideas. One escape
+  wheel.").
 
-A card is rendered at build time from the faces' code and used only as the
-preview, never on a page, so each new entry's card, and the home card's ring,
-follow from the entry with no step of their own.
+A card is rendered at build time and used only as the preview, never on a
+page, so each new entry's card follows from the entry with no step of its
+own.
 
-A shared link also shows the page's title and description. The home page's
-description is `summary` in `site/site.toml`, which tells a stranger what is
-inside, since the title already says what the site is: "A horological
-grimoire" is the operator's phrase, and it is said once, in the title and on
-the cards, not again as the description. An entry's description leads with
-its working's line, since apps cut a description short and the title already
-names the working, then says what an entry is and where it stands: "A working
-of the Wheel, masked as a watch dial: The Hub, Pass 1 · The body." The
-operator judged the first cards on 27 November 2026, from a share in
-WhatsApp: the mark on cream did not read as one site with the black entry
-cards, the home card said "a horological grimoire" three times, the middle
-cut sliced the mark and the entry's face, and the home card showed nothing
-of what is inside. These cards answer that judgment.
+**What a share shows keeps its meaning in a feed,** with none of the site
+around it: so no shared word leans on the site's own numbering or names (a
+number, an Arc, a pass). The operator set this test on 27 November 2026.
+
+- The home page's shared title is its title, "escapewheel.org · a
+  horological grimoire", which keeps the operator's phrase. Its
+  description is `summary` in `site/site.toml`, which tells a stranger what
+  is inside without repeating the title; `description` there stays the
+  site's line for the feed and `llms.txt`.
+- An entry's shared title is its name and what its face is for, its
+  states: "Cupel: a watch face for discernment, clarity, and boundary". Its
+  page keeps its own title, with its number and working, for the site's
+  own reader.
+- An entry's description is the first sentence of its working's line, then
+  what it is against, its conditions: "Discriminating clean signal from
+  residual noise and stagnation. A watch face against mental noise,
+  stagnation, rumination, and reactivity, drawn live from its own code."
+- Each card's alt text says what it shows: "The watch face Cupel on a dark
+  ground, over its name and the words “THIS MY WISH ESSENCE DRAWN FROM
+  DROSS”".
 
 **Links to the repository.** The site links into the repository through
 WeForge's Explorer, the browsable view of a Radicle repository:

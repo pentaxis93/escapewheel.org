@@ -65,8 +65,8 @@ fn an_empty_site_renders() {
         "<title>escapewheel.org · a horological grimoire</title>",
         // The description tells a stranger what is inside, and does not
         // repeat the title.
-        "<meta name=\"description\" content=\"A sequence of workings, each a watch dial that holds one innate and timeless state: the strength of a tiger, wu wei, the stillness of equanimity. Every face is drawn live from its own code.\">",
-        "<meta property=\"og:description\" content=\"A sequence of workings, each a watch dial that holds one innate and timeless state: the strength of a tiger, wu wei, the stillness of equanimity. Every face is drawn live from its own code.\">",
+        "<meta name=\"description\" content=\"A sequence of watch faces, each holding one innate and timeless state: the strength of a tiger, wu wei, the stillness of equanimity. Every face is drawn live from its own code.\">",
+        "<meta property=\"og:description\" content=\"A sequence of watch faces, each holding one innate and timeless state: the strength of a tiger, wu wei, the stillness of equanimity. Every face is drawn live from its own code.\">",
         // What the site is stands apart from its name, so that a narrow
         // screen can set it on a line of its own, without the point between.
         "<a class=\"site\" href=\"/\">escapewheel.org <span class=\"what\"><span class=\"sep\">· </span>a horological grimoire</span></a>",
@@ -166,7 +166,7 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
     let h = hash(s.path(), "salt-and-void");
     for part in [
         "<title>№ 0 Salt &amp; Void · Banishing · escapewheel.org</title>",
-        "<meta name=\"description\" content=\"The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns. A working of the Wheel, masked as a watch dial: The Hub, The apex.\">",
+        "<meta name=\"description\" content=\"The clearing of the vessel and the dissolving of its residue. A watch face drawn live from its own code.\">",
         "<meta property=\"og:type\" content=\"article\">\n<meta property=\"article:published_time\" content=\"2026-11-26\">",
         "<a class=\"skip\" href=\"#main\">Skip to the text</a>",
         "<main id=\"main\">",
@@ -197,9 +197,11 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
         assert!(page.contains(part), "{part:?}");
     }
     // The face stands without a caption, and the code's link carries its
-    // lineage: the page says neither that it is drawn live nor by what.
+    // lineage: the page says neither that it is drawn live nor by what. Its
+    // description, which a share shows away from the page, may.
+    let body = &page[page.find("<body").unwrap()..];
     for gone in ["dial-note", "drawn live", "Drawn by", "Always-on"] {
-        assert!(!page.contains(gone), "{gone:?} in {page}");
+        assert!(!body.contains(gone), "{gone:?} in {body}");
     }
     let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
     assert!(!twin.contains("Drawn by"), "{twin}");
@@ -237,27 +239,60 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
     // The card draws the face on the day its entry was published.
     let card = fs::read_to_string(out.join("entries/0-salt-and-void/card.png")).unwrap();
     assert!(card.contains("instant: \"2026-11-26T10:09:15Z\""), "{card}");
-    // Its place in the Wheel, as the entry's head gives it.
-    assert!(
-        card.contains("place: [\"The Hub\", \"The apex\", \"Banishing\"]"),
-        "{card}"
-    );
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     assert!(feed.contains("<updated>2026-11-26T00:00:00Z</updated>"));
 }
 
 #[test]
-fn the_home_card_draws_every_kept_face_in_entry_order() {
+fn the_home_card_carries_the_home_copys_hook_and_says_what_it_shows() {
     let s = site();
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    entry(s.path(), 1, "panthera", "Panthera");
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let card = fs::read_to_string(out.join("card.png")).unwrap();
-    let first = card.find("faces/salt-and-void").expect(&card);
-    let second = card.find("faces/panthera").expect(&card);
-    assert!(first < second, "{card}");
-    assert!(card.contains("instant: \"2026-11-26T10:09:15Z\""), "{card}");
+    assert!(
+        card.contains("Home { hook: \"Three ancient ideas. One escape wheel.\" }"),
+        "{card}"
+    );
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(
+        home.contains("<meta property=\"og:image:alt\" content=\"The mark of escapewheel.org, an escape wheel, in a watch dial on a dark ground, over the words “Three ancient ideas. One escape wheel.”\">"),
+        "{home}"
+    );
+}
+
+#[test]
+fn an_entrys_share_keeps_its_meaning_outside_the_site() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/entry.toml",
+        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\npublished = 2026-11-26\ntags = [\"direction:clearing\", \"condition:mental-noise\", \"state:vacuity\", \"condition:rumination\", \"state:clarity\", \"condition:stagnation\"]\n",
+    );
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/formulation.md",
+        "> THIS MY WISH A BANISHING DEEP AND TRUE\n\nThe statement of intent is verbless.\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    for part in [
+        // The page's own title keeps the site's numbering; the share does
+        // without it.
+        "<title>№ 0 Salt &amp; Void · Banishing · escapewheel.org</title>",
+        "<meta property=\"og:title\" content=\"Salt &amp; Void: a watch face for vacuity and clarity\">",
+        "<meta property=\"og:description\" content=\"The clearing of the vessel and the dissolving of its residue. A watch face against mental noise, rumination, and stagnation, drawn live from its own code.\">",
+        "<meta name=\"description\" content=\"The clearing of the vessel and the dissolving of its residue. A watch face against mental noise, rumination, and stagnation, drawn live from its own code.\">",
+        "<meta property=\"og:image:alt\" content=\"The watch face Salt &amp; Void on a dark ground, over its name and the words “THIS MY WISH A BANISHING DEEP AND TRUE”\">",
+    ] {
+        assert!(page.contains(part), "{part}\n{page}");
+    }
+    let card = fs::read_to_string(out.join("entries/0-salt-and-void/card.png")).unwrap();
+    assert!(
+        card.contains("statement: Some(\"THIS MY WISH A BANISHING DEEP AND TRUE\")"),
+        "{card}"
+    );
 }
 
 #[test]
@@ -780,7 +815,9 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
     );
     assert!(!page.contains("data-face="), "no face is drawn");
     assert!(
-        page.contains("<meta name=\"description\" content=\"A working of the Wheel, masked as a watch dial: The Hub.\">"),
+        page.contains(
+            "<meta name=\"description\" content=\"A watch face drawn live from its own code.\">"
+        ),
         "{page}"
     );
     assert!(
