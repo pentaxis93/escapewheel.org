@@ -2,9 +2,9 @@
 // `site render` runs it; the preview never does. Every card is one design, in
 // the site's dark theme, held to the operator's guidelines for share cards:
 // one focal point, a dial well with its minute track; under it a headline of
-// 56 to 72 px and at most one line of 28 px; two weights of type; a 2 px
+// 56 to 72 px and a statement of 28 px; two weights of type; a 2 px
 // frame at the edge; and the site's sign in the bottom left corner, the small
-// mark over the site's name, set a part to a line at 56 px so that it reads
+// mark over the site's name, in three lines at 56 px so that it reads
 // when the card is shown 190 px wide. The frame apart, everything drawn
 // stands 60 px or more from every edge. The dial and the words stand whole
 // inside the middle 630 px square, which is all that some apps show; the
