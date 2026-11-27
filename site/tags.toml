@@ -1,7 +1,9 @@
 # The words of the tags' values that a page shows otherwise than a tag writes
 # them, read by tools/site. A tag keeps its word as written, in entry.toml
 # and in its address; wherever the site shows the tag, the word takes the
-# form given here. Each key is one word of a value in use: `site check`
-# refuses a word no tag holds.
+# form given here. Each key is one word of a value in use, or a whole value
+# in use, whose form is shown for all of it: `site check` refuses a key no
+# tag holds.
 [shown]
 spare = "Spare"
+non-attachment = "non-attachment"

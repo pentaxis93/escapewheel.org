@@ -145,11 +145,16 @@ struct TagsFile {
 pub struct Words(pub BTreeMap<String, String>);
 
 impl Words {
-    /// A tag's value as a page shows it: its hyphens as spaces and each word
-    /// in the form the table gives it, as `five vāyus` for `five-vayus`. A
-    /// word the table does not hold is shown as written.
+    /// A tag's value as a page shows it: the form the table gives the whole
+    /// value, as `non-attachment`, where it gives one; otherwise its hyphens
+    /// as spaces and each word in the form the table gives it, as
+    /// `five vāyus` for `five-vayus`. A word the table does not hold is
+    /// shown as written.
     #[must_use]
     pub fn shown(&self, value: &str) -> String {
+        if let Some(form) = self.0.get(value) {
+            return form.clone();
+        }
         value
             .split('-')
             .map(|word| self.0.get(word).map_or(word, String::as_str))

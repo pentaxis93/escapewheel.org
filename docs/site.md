@@ -41,7 +41,9 @@ An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
   word as written in `entry.toml` and in its address; every page, twin, feed
   label and search result shows the form. The line is added with the first
   tag that holds the word and removed with the last: `site check` refuses a
-  word no tag in use holds.
+  word no tag in use holds. A whole value whose hyphen is its own takes a
+  line of its own, as `non-attachment = "non-attachment"`, so that it is not
+  shown as two words.
   `library` is added once the face is published in its public library; the
   entry then links to it beside the face's package.
 

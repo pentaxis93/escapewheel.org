@@ -832,6 +832,11 @@ fn the_table_of_shown_words_holds_only_what_the_tags_use() {
         check(s.path()).unwrap().words.shown("five-fixtures"),
         "five fixtūres"
     );
+    // A whole value in use may have its own form, as one whose hyphen is
+    // its own: `non-attachment`, not `non attachment`.
+    common::words(s.path(), "[shown]\nmade-up = \"made-up\"\n");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    assert_eq!(check(s.path()).unwrap().words.shown("made-up"), "made-up");
     // With no table, every word is shown as written.
     fs::remove_file(s.path().join("site/tags.toml")).unwrap();
     assert_eq!(problems(s.path()), Vec::<String>::new());
@@ -848,8 +853,8 @@ fn the_table_of_shown_words_holds_only_what_the_tags_use() {
             "site/tags.toml: shown.lineage: no tag in use holds the word lineage",
         ),
         (
-            "[shown]\nmade-up = \"Made up\"\n",
-            "site/tags.toml: shown.made-up: a key is one word of a tag's value, in lowercase letters and digits",
+            "[shown]\nfive-made = \"Five made\"\n",
+            "site/tags.toml: shown.five-made: no tag in use holds the value five-made",
         ),
         (
             "[shown]\nMade = \"made\"\n",
@@ -877,7 +882,8 @@ fn the_table_of_shown_words_holds_only_what_the_tags_use() {
 
 #[test]
 fn the_repositorys_own_table_of_shown_words_passes() {
-    // Every word it names is a word of a tag the Wheel's own entries carry.
+    // Every key it names is a word of a tag the Wheel's own entries carry,
+    // or a whole value of one.
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let words = site::source::words(&root).unwrap();
     let (entries, _) = site::source::entries(&root);
@@ -885,11 +891,12 @@ fn the_repositorys_own_table_of_shown_words_passes() {
         assert!(
             entries.iter().flat_map(|e| &e.facts.tags).any(|t| t
                 .split_once(':')
-                .is_some_and(|(_, v)| v.split('-').any(|w| w == word))),
+                .is_some_and(|(_, v)| v == word || v.split('-').any(|w| w == word))),
             "{word}"
         );
     }
     assert_eq!(words.shown("spare"), "Spare");
+    assert_eq!(words.shown("non-attachment"), "non-attachment");
 }
 
 #[test]

@@ -521,13 +521,15 @@ number, an Arc, a pass). The operator set this test on 27 November 2026.
   is inside without repeating the title; `description` there stays the
   site's line for the feed and `llms.txt`.
 - An entry's shared title is its name and what its face is for, its
-  states: "Cupel: a watch face for discernment, clarity, and boundary". Its
+  first three states: "Cupel: a watch face for discernment, clarity, and
+  boundary". Its
   page keeps its own title, with its number and working, for the site's
   own reader.
 - An entry's description is the first sentence of its working's line, then
-  what it is against, its conditions: "Discriminating clean signal from
+  what it is against, its first three conditions: "Discriminating clean signal from
   residual noise and stagnation. A watch face against mental noise,
-  stagnation, rumination, and reactivity, drawn live from its own code."
+  stagnation, and rumination, drawn live from its own code." Three of each
+  at most, since a feed cuts a longer title or description short.
 - Each card's alt text says what it shows: "The watch face Cupel on a dark
   ground, over its name and the words “THIS MY WISH ESSENCE DRAWN FROM
   DROSS”".
@@ -686,7 +688,9 @@ vayus = "vāyus"
 ```
 
 so that `lineage:spare` is shown as `Spare`, and a value such as
-`five-vayus` as `five vāyus`. The form is shown wherever a
+`five-vayus` as `five vāyus`. A line may also give a whole value its form,
+as `non-attachment = "non-attachment"`, where the hyphen is the value's own
+and not a space between words. The form is shown wherever a
 tag is: on its entry, on its own page and in that page's title, on its
 facet's page and the tags' index, in the twins, in the feed's labels, and in
 search results. The tag as written is unchanged in `entry.toml`, in its
@@ -840,8 +844,8 @@ proves that:
   the value lowercase words joined by hyphens, a direction's and an
   element's from their closed sets, none listed twice, exactly one
   direction on a tagged entry, and no two tags across the entries sharing a page;
-- each word of `site/tags.toml` is one word of a tag's value in use, with a
-  form to show that is not the word itself;
+- each key of `site/tags.toml` is one word of a tag's value in use, with a
+  form to show that is not the word itself, or a whole value in use;
 - an entry's `library`, where it has one, is an `https` URL;
 - the entry's face directory exists, the entry's name is the one its face's
   manifest gives, and the face's tree is faithful to its package, as

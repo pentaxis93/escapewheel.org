@@ -3,10 +3,12 @@
 // the site's dark theme, held to the operator's guidelines for share cards:
 // one focal point, a dial well with its minute track; under it a headline of
 // 56 to 72 px and at most one line of 28 px; two weights of type; a 2 px
-// frame at the edge; and the site's sign, the mark over its name, in the
-// bottom left corner, 60 px from the edges. The dial and the words stand
-// whole inside the middle 630 px square, which is all that some apps show;
-// the sign stands outside it.
+// frame at the edge; and the site's sign in the bottom left corner, the small
+// mark over the site's name, set a part to a line at 56 px so that it reads
+// when the card is shown 190 px wide. The frame apart, everything drawn
+// stands 60 px or more from every edge. The dial and the words stand whole
+// inside the middle 630 px square, which is all that some apps show; the
+// sign stands outside it.
 //
 // - The home card's dial holds the mark, and its headline is the job's hook,
 //   the home page's opening words, a sentence to a line.
@@ -42,7 +44,7 @@ const markSmall = await readFile(join(site, "assets/mark-small.svg"), "utf8");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 // The dial's diameter, in px; words too tall for their place make it smaller.
-const DIAL = 320;
+const DIAL = 300;
 
 // The minute track round the dial, as the site's large dial well draws it.
 function ticks() {
@@ -67,27 +69,28 @@ function card(job) {
   html, body { margin: 0; padding: 0; width: 1200px; height: 630px; overflow: hidden; }
   body { background: var(--color-ground); color: var(--color-ink); }
   .c-card { position: relative; width: 1200px; height: 630px; box-shadow: inset 0 0 0 2px var(--color-hairline); }
-  .c-dial { position: absolute; left: ${600 - DIAL / 2}px; top: 54px; width: ${DIAL}px; height: ${DIAL}px; border-radius: 50%; background: var(--color-dial);
+  .c-dial { position: absolute; left: ${600 - DIAL / 2}px; top: 76px; width: ${DIAL}px; height: ${DIAL}px; border-radius: 50%; background: var(--color-dial);
     box-shadow: 0 0 0 1px var(--color-bezel), 0 0 0 7px var(--color-raised), 0 0 0 8px var(--color-hairline); }
   .c-dial canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
   .c-dial .c-mark { position: absolute; inset: 9%; color: var(--color-ink); }
-  .c-ticks { position: absolute; inset: -20px; color: var(--color-ink-quiet); }
+  .c-ticks { position: absolute; inset: -16px; color: var(--color-ink-quiet); }
   /* The words, inside the middle square. */
-  .c-words { position: absolute; left: 320px; width: 560px; top: 404px; text-align: center; }
+  .c-words { position: absolute; left: 320px; width: 560px; top: 400px; text-align: center; }
   .c-words p { margin: 0; white-space: nowrap; text-wrap-style: balance; }
   .c-head { font: 600 72px/1.1 "Source Serif 4"; }
   .c-home .c-head { font-size: 60px; line-height: 1.15; }
   .c-head span { display: block; }
   .c-words .c-under { margin-top: 12px; font: 500 28px/1.3 "IBM Plex Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-quiet); }
   /* The site's sign, in the corner, outside the middle square. */
-  .c-sign { position: absolute; left: 60px; bottom: 60px; }
-  .c-sign svg { display: block; width: 44px; height: 44px; margin-left: -3px; color: var(--color-ink); }
-  .c-sign p { margin: 12px 0 0; font: 500 24px/1 "IBM Plex Mono"; color: var(--color-ink); }
+  .c-sign { position: absolute; left: 60px; bottom: 68px; }
+  .c-sign svg { display: block; width: 44px; height: 44px; margin-left: -1px; color: var(--color-ink); }
+  .c-sign p { margin: 14px 0 0; font: 600 56px/.96 "Source Serif 4"; color: var(--color-ink); }
+  .c-sign span { display: block; }
 </style>
 <body><div class="c-card${home ? " c-home" : ""}">
   <div class="c-dial">${ticks()}${home ? `<div class="c-mark">${mark}</div>` : `<canvas></canvas>`}</div>
   <div class="c-words"><p class="c-head" data-fit="56">${head}</p>${under}</div>
-  <div class="c-sign">${markSmall}<p>escapewheel.org</p></div>
+  <div class="c-sign">${markSmall}<p><span>escape</span><span>wheel</span><span>.org</span></p></div>
 </div>
 <script type="module">
   import { renderWatchFace } from "/assets/wff_web.js";

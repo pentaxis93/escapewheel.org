@@ -85,12 +85,12 @@ fn external(url: &str) -> bool {
     url.starts_with("http:") || url.starts_with("https:") || url.starts_with("//")
 }
 
-/// Whether the site path `url` (from `/`) names a file in `out`.
 /// The most a card may weigh: a feed on a phone loads a heavier one
 /// slowly, and shows an empty box meanwhile. The operator's guidelines for
 /// share cards set it.
 pub const CARD_BYTES: usize = 300 * 1000;
 
+/// Whether the site path `url` (from `/`) names a file in `out`.
 fn resolves(out: &Path, url: &str) -> bool {
     let path = url.split(['#', '?']).next().unwrap_or("");
     let rel = path.trim_start_matches('/');

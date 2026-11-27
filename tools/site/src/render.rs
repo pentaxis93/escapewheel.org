@@ -1890,7 +1890,12 @@ fn introduce(entry: &Entry, parts: &[Part], words: &Words) -> String {
     let mut out = String::new();
     if let Some(line) = place(parts, &entry.facts.face).and_then(|p| p.working.line.clone()) {
         let first = line.find(". ").map_or(line.as_str(), |i| &line[..=i]);
-        let _ = write!(out, "{first} ");
+        let stop = if first.ends_with(['.', '!', '?']) {
+            ""
+        } else {
+            "."
+        };
+        let _ = write!(out, "{first}{stop} ");
     }
     let conditions = tagged_under(entry, "condition", words);
     if conditions.is_empty() {
@@ -1916,8 +1921,12 @@ fn share_title(entry: &Entry, words: &Words) -> String {
     }
 }
 
-/// The values of an entry's tags under one facet, in its order, as a page
-/// shows them.
+/// How many of a facet's values a share names: a longer list is cut
+/// short by the feed that shows it.
+const SHARED_VALUES: usize = 3;
+
+/// The first values of an entry's tags under one facet, in its order, as a
+/// page shows them, as many as a share names.
 fn tagged_under(entry: &Entry, key: &str, words: &Words) -> Vec<String> {
     entry
         .facts
@@ -1926,6 +1935,7 @@ fn tagged_under(entry: &Entry, key: &str, words: &Words) -> Vec<String> {
         .filter_map(|t| source::faceted(t))
         .filter(|(facet, _)| facet.key == key)
         .map(|(_, value)| words.shown(value))
+        .take(SHARED_VALUES)
         .collect()
 }
 
@@ -1939,14 +1949,15 @@ fn series(items: &[String]) -> String {
     }
 }
 
-/// An entry's statement of intent: the first line of its Formulation, when
-/// that line is a block quote, as the routine writes it.
+/// An entry's statement of intent: the text of the first line of its
+/// Formulation, when that line is a block quote, as the routine writes it.
 fn statement(entry: &Entry) -> Option<String> {
     let (_, text) = entry
         .sections
         .iter()
         .find(|(label, _)| *label == "Formulation")?;
-    let line = text.lines().next()?.strip_prefix('>')?.trim();
+    let line = markdown::first_paragraph(text.lines().next()?.strip_prefix('>')?);
+    let line = line.trim();
     (!line.is_empty()).then(|| line.to_owned())
 }
 

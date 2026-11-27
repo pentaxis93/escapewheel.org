@@ -267,12 +267,12 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
     common::write(
         s.path(),
         "entries/0-salt-and-void/entry.toml",
-        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\npublished = 2026-11-26\ntags = [\"direction:clearing\", \"condition:mental-noise\", \"state:vacuity\", \"condition:rumination\", \"state:clarity\", \"condition:stagnation\"]\n",
+        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\npublished = 2026-11-26\ntags = [\"direction:clearing\", \"condition:mental-noise\", \"state:vacuity\", \"condition:rumination\", \"state:clarity\", \"condition:stagnation\", \"condition:obsession\"]\n",
     );
     common::write(
         s.path(),
         "entries/0-salt-and-void/formulation.md",
-        "> THIS MY WISH A BANISHING DEEP AND TRUE\n\nThe statement of intent is verbless.\n",
+        "> THIS MY WISH A BANISHING *DEEP* AND TRUE\n\nThe statement of intent is verbless.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
@@ -284,6 +284,8 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
         "<meta property=\"og:title\" content=\"Salt &amp; Void: a watch face for vacuity and clarity\">",
         "<meta property=\"og:description\" content=\"The clearing of the vessel and the dissolving of its residue. A watch face against mental noise, rumination, and stagnation, drawn live from its own code.\">",
         "<meta name=\"description\" content=\"The clearing of the vessel and the dissolving of its residue. A watch face against mental noise, rumination, and stagnation, drawn live from its own code.\">",
+        // A share names three conditions at most, and three states, so that
+        // a feed need not cut it: obsession, the fourth, is left out.
         "<meta property=\"og:image:alt\" content=\"The watch face Salt &amp; Void on a dark ground, over its name and the words “THIS MY WISH A BANISHING DEEP AND TRUE”\">",
     ] {
         assert!(page.contains(part), "{part}\n{page}");

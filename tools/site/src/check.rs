@@ -300,30 +300,34 @@ fn tags(at: &str, tags: &[String], pages: &mut BTreeMap<String, String>) -> Vec<
 }
 
 /// The table of the words shown otherwise than written holds only what the
-/// tags use: each key one word of a tag's value in use, as written, and
-/// each form shown a line of text that is not the word itself.
+/// tags use: each key one word of a tag's value in use, as written, or a
+/// whole value in use, and each form shown a line of text that is not the
+/// key as a page would show it without the line.
 fn shown(words: &Words, entries: &[(Entry, Option<Face>)]) -> Vec<String> {
-    let used: BTreeSet<&str> = entries
+    let values: BTreeSet<&str> = entries
         .iter()
         .flat_map(|(e, _)| &e.facts.tags)
         .filter_map(|t| source::faceted(t))
-        .flat_map(|(_, value)| value.split('-'))
+        .map(|(_, value)| value)
         .collect();
+    let used: BTreeSet<&str> = values.iter().flat_map(|v| v.split('-')).collect();
     let mut problems = Vec::new();
     for (word, form) in &words.0 {
         let at = format!("site/tags.toml: shown.{word}");
-        if !value_plain(word) || word.contains('-') {
+        if !value_plain(word) {
             problems.push(format!(
                 "{at}: a key is one word of a tag's value, in lowercase letters and digits"
             ));
-        } else if !used.contains(word.as_str()) {
+        } else if word.contains('-') && !values.contains(word.as_str()) {
+            problems.push(format!("{at}: no tag in use holds the value {word}"));
+        } else if !word.contains('-') && !used.contains(word.as_str()) {
             problems.push(format!("{at}: no tag in use holds the word {word}"));
         }
         if form.is_empty() || form != form.trim() || form.chars().any(char::is_control) {
             problems.push(format!(
                 "{at}: the form shown is not empty, does not begin or end with a space, and holds no control character"
             ));
-        } else if form == word {
+        } else if form == word && !word.contains('-') {
             problems.push(format!(
                 "{at}: the form shown is the word as written, which needs no line"
             ));
