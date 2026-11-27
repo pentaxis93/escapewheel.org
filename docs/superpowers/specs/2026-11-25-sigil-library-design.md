@@ -525,8 +525,8 @@ one small file.
   with a tag that holds a word stands above one whose title holds it, and
   that above one whose text alone does: a reader who searches for a
   condition, as `rumination`, finds first the entries that meet it. A tag is
-  matched by its value as shown (`mental noise`, `five vāyus`) or as written
-  (`mental-noise`, `five-vayus`). A result is the record's title, linked; the
+  matched by its value as shown (`mental noise`, `Spare`) or as written
+  (`mental-noise`, `spare`). A result is the record's title, linked; the
   tags found, each under its facet's label, as `Condition: rumination`; and
   the passage round the first word found, with the words marked. The address carries what was asked, as
   `/search/?q=clearing`, so a search can be linked. The field and the status
@@ -582,7 +582,8 @@ carries one date.
 
 **Tags.** A tag names something a reader may come looking for, such as a
 failure mode in her own life, so that she is led straight to the entries
-that bear on it. The tags are the operator's: none is made up for an entry.
+that bear on it. The tags come from the operator's canonical vocabulary,
+kept in the operator's own record, by the rule below.
 A tag is a facet and a value, written `facet:value`, as
 `condition:rumination`. The facets are a closed set of six, shown in this
 order:
@@ -606,8 +607,25 @@ at most 40 characters. A page shows it with its hyphens as spaces, as
 Element, Body), so that a reader can tell a condition from a state. The same
 value under two facets is two tags. A tag's page is
 `/tags/<facet>/<value>/`. An entry lists no tag twice, and two tags that
-would share a page are refused as one tag written two ways. How many tags of
-a facet an entry carries is the operator's judgment, and no rule.
+would share a page are refused as one tag written two ways.
+
+**Tagging is routine.** A face's tags follow the vocabulary and its ranges
+by rule, and the operator is asked only about a real conflict or a special
+case. This is the operator's decision of 27 November 2026, and replaces the
+earlier rule that a facet's count was their judgment; they gave no reason.
+An entry carries, of each facet:
+
+- `direction`: exactly one, `clearing` or `charging`;
+- `condition`: three to five;
+- `state`: two to four;
+- `lineage`: one to three, at the level of the tradition, as `alchemy` or
+  `yoga`;
+- `element`: one or two, of `void`, `earth`, `water`, `fire`, and `air`;
+- `body`: one to three.
+
+A tag of the vocabulary is reused before a new one is coined, and no tag names
+a private health condition. `site check` holds the direction to exactly one;
+the other ranges are kept by review.
 
 **A tag's words as shown.** A value is written plainly, since it is also an
 address, but the site's own words keep a transliteration's marks and a
@@ -621,7 +639,8 @@ spare = "Spare"
 vayus = "vāyus"
 ```
 
-so that `lineage:five-vayus` is shown as `five vāyus`. The form is shown wherever a
+so that `lineage:spare` is shown as `Spare`, and a value such as
+`five-vayus` as `five vāyus`. The form is shown wherever a
 tag is: on its entry, on its own page and in that page's title, on its
 facet's page and the tags' index, in the twins, in the feed's labels, and in
 search results. The tag as written is unchanged in `entry.toml`, in its

@@ -29,8 +29,11 @@ An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
   value is lowercase words joined by hyphens, as `mental-noise`, and a page
   shows it as `mental noise` under its facet's label. Each tag in use has a
   page, `/tags/<facet>/<value>/`, listing its entries, and search lists a
-  tag's entries first. The tags are the operator's to give; an entry with
-  none has none.
+  tag's entries first. The tags come from the operator's canonical
+  vocabulary, by the routine rule and ranges of the design's
+  [tags](superpowers/specs/2026-11-25-sigil-library-design.md): the operator
+  is asked only about a real conflict or a special case. An entry with none
+  has none.
 
   A word of a value that the site shows otherwise than it is written has a
   line in `site/tags.toml`, under `[shown]`: the word as written and the

@@ -2,4 +2,4 @@ number = 3
 name = "Tide Basin"
 face = "tide-basin"
 published = 2026-11-27
-tags = ["direction:charging", "condition:tunnel-vision", "condition:shallow-breathing", "condition:burnout", "condition:depletion", "condition:sensory-constriction", "state:receptive-intake", "state:presence", "state:diffused-awareness", "state:restorative-vitality", "lineage:yoga", "lineage:five-vayus", "lineage:spare", "element:air", "element:water", "body:respiratory", "body:visual-field", "body:nervous-system"]
+tags = ["direction:charging", "condition:constriction", "condition:depletion", "state:receptivity", "state:presence", "state:diffused-awareness", "state:vitality", "lineage:yoga", "lineage:spare", "element:air", "element:water", "body:respiratory", "body:visual-field", "body:nervous-system"]
