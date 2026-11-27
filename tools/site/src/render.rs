@@ -18,27 +18,38 @@ use crate::source::{
 /// The file that marks a directory as one `site render` made.
 pub const MARK: &str = ".site-render";
 
+/// A face as a card draws it: from its code, at 10:09:15 UTC on the day its
+/// entry was published.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Drawn {
+    /// The face's tree in the output, as `faces/salt-and-void`.
+    pub tree: String,
+    pub width: u32,
+    pub height: u32,
+    /// `№ 0`.
+    pub number: String,
+    pub name: String,
+    /// `2026-11-26T10:09:15Z`.
+    pub instant: String,
+    /// The sample data, as JSON.
+    pub sample: String,
+}
+
 /// One social preview card to draw.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Card {
-    /// The mark's card, at `/card.png`.
-    Mark,
-    /// An entry's card: its face drawn at 10:09:15 UTC on the day its entry
-    /// was published.
+    /// The home card, at `/card.png`: the faces of the entries, in entry
+    /// order.
+    Home { faces: Vec<Drawn> },
+    /// An entry's card, its face alone.
     Entry {
         /// The card's path in the output, as `entries/0-salt-and-void/card.png`.
         path: String,
-        /// The face's tree in the output, as `faces/salt-and-void`.
-        tree: String,
-        width: u32,
-        height: u32,
-        /// `№ 0`.
-        number: String,
-        name: String,
-        /// `2026-11-26T10:09:15Z`.
-        instant: String,
-        /// The sample data, as JSON.
-        sample: String,
+        face: Drawn,
+        /// Its place in the Wheel, as the entry's head gives it: the Arc, the
+        /// group where it has one, and the working, as `The Hub`,
+        /// `Pass 1 · The body`, `Separation`.
+        place: Vec<String>,
     },
 }
 
@@ -66,25 +77,28 @@ impl Cards for Chromium {
                 jobs.push(',');
             }
             match card {
-                Card::Mark => jobs.push_str(r#"{"kind":"mark","path":"card.png"}"#),
-                Card::Entry {
-                    path,
-                    tree,
-                    width,
-                    height,
-                    number,
-                    name,
-                    instant,
-                    sample,
-                } => {
+                Card::Home { faces } => {
+                    jobs.push_str(r#"{"kind":"home","path":"card.png","faces":["#);
+                    for (j, face) in faces.iter().enumerate() {
+                        if j > 0 {
+                            jobs.push(',');
+                        }
+                        jobs.push_str(&drawn_json(face));
+                    }
+                    jobs.push_str("]}");
+                }
+                Card::Entry { path, face, place } => {
+                    let place: Vec<String> = place
+                        .iter()
+                        .map(|p| format!("\"{}\"", json_escape(p)))
+                        .collect();
+                    // The face's fields, flat beside the card's own.
                     let _ = write!(
                         jobs,
-                        r#"{{"kind":"entry","path":"{}","tree":"{}","width":{width},"height":{height},"number":"{}","name":"{}","instant":"{}","sample":{sample}}}"#,
+                        r#"{{"kind":"entry","path":"{}","place":[{}],{}"#,
                         json_escape(path),
-                        json_escape(tree),
-                        json_escape(number),
-                        json_escape(name),
-                        json_escape(instant)
+                        place.join(","),
+                        &drawn_json(face)[1..]
                     );
                 }
             }
@@ -105,6 +119,20 @@ impl Cards for Chromium {
             Err(format!("tools/frames/cards.mjs failed: {status}"))
         }
     }
+}
+
+/// A drawn face as the card driver reads it.
+fn drawn_json(face: &Drawn) -> String {
+    format!(
+        r#"{{"tree":"{}","width":{},"height":{},"number":"{}","name":"{}","instant":"{}","sample":{}}}"#,
+        json_escape(&face.tree),
+        face.width,
+        face.height,
+        json_escape(&face.number),
+        json_escape(&face.name),
+        json_escape(&face.instant),
+        face.sample
+    )
 }
 
 /// What to render.
@@ -1841,6 +1869,27 @@ fn describe(entry: &Entry, parts: &[Part]) -> String {
     out
 }
 
+/// An entry's page's description, for a search result or a shared link,
+/// shown beside its title, which names the working: the working's line,
+/// when it has one, first, since apps cut a description short, then what
+/// an entry is and where in the Wheel it stands.
+fn introduce(entry: &Entry, parts: &[Part]) -> String {
+    const WHAT: &str = "A working of the Wheel, masked as a watch dial";
+    let Some(p) = place(parts, &entry.facts.face) else {
+        return format!("{WHAT}.");
+    };
+    let mut out = String::new();
+    if let Some(line) = &p.working.line {
+        let _ = write!(out, "{line} ");
+    }
+    let _ = write!(out, "{WHAT}: {}", p.part.facts.label);
+    if let Some(g) = p.group {
+        let _ = write!(out, ", {g}");
+    }
+    out.push('.');
+    out
+}
+
 /// Renders the site from `root` into `out`, then checks the output.
 ///
 /// # Errors
@@ -1994,7 +2043,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         &Page {
             path: "/",
             title: "escapewheel.org · a horological grimoire",
-            description: &settings.description,
+            description: &settings.summary,
             card: "/card.png",
             twin: true,
             ..Page::default()
@@ -2097,7 +2146,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         terms: links.taken(),
     };
 
-    let mut cards = vec![Card::Mark];
+    let mut cards = Vec::new();
+    let mut faces = Vec::new();
     for (i, (entry, face)) in entries.iter().enumerate() {
         let before = i.checked_sub(1).map(|j| &entries[j].0);
         let after = entries.get(i + 1).map(|(e, _)| e);
@@ -2120,7 +2170,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             ),
             None => format!("{} {} · escapewheel.org", number(entry), entry.facts.name),
         };
-        let description = describe(entry, parts);
+        let description = introduce(entry, parts);
         let part = place.as_ref().map(|p| part_path(p.part));
         let published = day(&entry.facts.published);
         emit(
@@ -2151,8 +2201,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         });
         let Some(face) = face else { continue };
         copy_face(root, &face.name, out).map_err(one)?;
-        cards.push(Card::Entry {
-            path: format!("entries/{}/card.png", entry.slug),
+        let drawn = Drawn {
             tree: format!("faces/{}", face.name),
             width: face.size.0,
             height: face.size.1,
@@ -2160,8 +2209,23 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             name: entry.facts.name.clone(),
             instant: format!("{}T10:09:15Z", day(&entry.facts.published)),
             sample: face.sample.clone(),
+        };
+        faces.push(drawn.clone());
+        let place = place
+            .map(|p| {
+                let mut steps = vec![p.part.facts.label.clone()];
+                steps.extend(p.group.map(str::to_owned));
+                steps.push(p.working.name.clone());
+                steps
+            })
+            .unwrap_or_default();
+        cards.push(Card::Entry {
+            path: format!("entries/{}/card.png", entry.slug),
+            face: drawn,
+            place,
         });
     }
+    cards.insert(0, Card::Home { faces });
     uses.push(colophon_use);
 
     // A page for each facet in use and each of its tags, and their index;

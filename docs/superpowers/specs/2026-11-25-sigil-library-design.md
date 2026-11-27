@@ -290,7 +290,8 @@ The ink-on-ground pairs the contrast check reads are declared in
 ### The mark
 
 The mark is a fifteen-tooth club-tooth escape wheel, drawn in SVG. It is the
-site's sign, and the social preview of the pages that are not an entry's. A
+site's sign, and the hub of the home card, the social preview of the pages
+that are not an entry's ([The social preview](#the-sites-pages)). A
 small solid drawing of it serves at 32 px and under: the page's head and the
 browser's tab.
 
@@ -478,15 +479,45 @@ as canonical.
 
 **The social preview.** When a link is shared, the receiving app shows a
 stored image, since it runs no scripts. Each page names the one that serves
-it best:
+it best. Every card is 1200 × 630 px, on the dark theme's ground, in the dark
+theme's colors read from the site's own stylesheet, so that the cards read
+as one site in its dark mode. Many apps, WhatsApp among them, show a card as
+a square cut from its middle, so all that matters on a card stands in its
+middle 630 px; the two wings beside it hold words that such a cut removes
+whole, and no word crosses into the middle. The left wing is the same on
+every card: "escapewheel.org" over "A horological grimoire".
 
-- **an entry:** a card of 1200 × 630 px with the face drawn from its code at
-  10:09:15 UTC on the entry's `published` date, with the sample data its
-  manifest names, on true black, with its number and name. It is rendered at
-  build time and used only as the preview, never on a page;
+- **an entry:** its face drawn from its code at 10:09:15 UTC on the entry's
+  `published` date, with the sample data its manifest names, centered in the
+  site's dial well with its minute track; the entry's number and name under
+  it; and in the right wing its place in the Wheel, the Arc, the pass, and
+  the working, as the entry's head gives them;
 - **every other page** (the home page, the arcs, the method, the glossary,
-  and the colophon): a card of the mark, with the site's name and "A
-  horological grimoire" under it.
+  and the colophon): the home card, the Wheel. The latest twelve faces, the
+  dial's hour stations, stand in their dial wells on a ring, in entry order,
+  clockwise from twelve o'clock, around the mark at the hub; their size
+  follows their number, so that the ring fills the middle square from one
+  face to twelve. One face stands alone, larger, with its minute track, and
+  with none the mark stands alone. The right wing lists their numbers and
+  names.
+
+A card is rendered at build time from the faces' code and used only as the
+preview, never on a page, so each new entry's card, and the home card's ring,
+follow from the entry with no step of their own.
+
+A shared link also shows the page's title and description. The home page's
+description is `summary` in `site/site.toml`, which tells a stranger what is
+inside, since the title already says what the site is: "A horological
+grimoire" is the operator's phrase, and it is said once, in the title and on
+the cards, not again as the description. An entry's description leads with
+its working's line, since apps cut a description short and the title already
+names the working, then says what an entry is and where it stands: "A working
+of the Wheel, masked as a watch dial: The Hub, Pass 1 · The body." The
+operator judged the first cards on 27 November 2026, from a share in
+WhatsApp: the mark on cream did not read as one site with the black entry
+cards, the home card said "a horological grimoire" three times, the middle
+cut sliced the mark and the entry's face, and the home card showed nothing
+of what is inside. These cards answer that judgment.
 
 **Links to the repository.** The site links into the repository through
 WeForge's Explorer, the browsable view of a Radicle repository:
@@ -854,7 +885,7 @@ bytes. It refuses to write into a directory holding files it did not make.
 It copies only the trees of faces that have entries, and leaves out the
 specimen. It makes the social preview cards with `tools/frames/cards.mjs` in
 the pinned Chromium, so render needs that browser, as face-code's measures
-do: `/card.png` for the mark, and `/entries/<n>-<face>/card.png` for every
+do: `/card.png`, the home card, and `/entries/<n>-<face>/card.png` for every
 entry, since an entry is rendered for publishing only once its face is kept.
 The check of the output refuses a page whose card does not exist.
 

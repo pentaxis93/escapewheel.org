@@ -63,8 +63,10 @@ fn an_empty_site_renders() {
         "<meta property=\"og:type\" content=\"website\">",
         "<a href=\"/\" aria-current=\"page\">The Wheel</a>",
         "<title>escapewheel.org · a horological grimoire</title>",
-        "<meta name=\"description\" content=\"A horological grimoire\">",
-        "<meta property=\"og:description\" content=\"A horological grimoire\">",
+        // The description tells a stranger what is inside, and does not
+        // repeat the title.
+        "<meta name=\"description\" content=\"A sequence of workings, each a watch dial that holds one innate and timeless state: the strength of a tiger, wu wei, the stillness of equanimity. Every face is drawn live from its own code.\">",
+        "<meta property=\"og:description\" content=\"A sequence of workings, each a watch dial that holds one innate and timeless state: the strength of a tiger, wu wei, the stillness of equanimity. Every face is drawn live from its own code.\">",
         // What the site is stands apart from its name, so that a narrow
         // screen can set it on a line of its own, without the point between.
         "<a class=\"site\" href=\"/\">escapewheel.org <span class=\"what\"><span class=\"sep\">· </span>a horological grimoire</span></a>",
@@ -164,7 +166,7 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
     let h = hash(s.path(), "salt-and-void");
     for part in [
         "<title>№ 0 Salt &amp; Void · Banishing · escapewheel.org</title>",
-        "<meta name=\"description\" content=\"The Hub, The apex: Banishing. The clearing of the vessel",
+        "<meta name=\"description\" content=\"The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns. A working of the Wheel, masked as a watch dial: The Hub, The apex.\">",
         "<meta property=\"og:type\" content=\"article\">\n<meta property=\"article:published_time\" content=\"2026-11-26\">",
         "<a class=\"skip\" href=\"#main\">Skip to the text</a>",
         "<main id=\"main\">",
@@ -235,8 +237,27 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
     // The card draws the face on the day its entry was published.
     let card = fs::read_to_string(out.join("entries/0-salt-and-void/card.png")).unwrap();
     assert!(card.contains("instant: \"2026-11-26T10:09:15Z\""), "{card}");
+    // Its place in the Wheel, as the entry's head gives it.
+    assert!(
+        card.contains("place: [\"The Hub\", \"The apex\", \"Banishing\"]"),
+        "{card}"
+    );
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     assert!(feed.contains("<updated>2026-11-26T00:00:00Z</updated>"));
+}
+
+#[test]
+fn the_home_card_draws_every_kept_face_in_entry_order() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let card = fs::read_to_string(out.join("card.png")).unwrap();
+    let first = card.find("faces/salt-and-void").expect(&card);
+    let second = card.find("faces/panthera").expect(&card);
+    assert!(first < second, "{card}");
+    assert!(card.contains("instant: \"2026-11-26T10:09:15Z\""), "{card}");
 }
 
 #[test]
@@ -759,7 +780,7 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
     );
     assert!(!page.contains("data-face="), "no face is drawn");
     assert!(
-        page.contains("<meta name=\"description\" content=\"The Hub: Melting.\">"),
+        page.contains("<meta name=\"description\" content=\"A working of the Wheel, masked as a watch dial: The Hub.\">"),
         "{page}"
     );
     assert!(

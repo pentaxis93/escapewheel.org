@@ -27,9 +27,12 @@ pub struct Settings {
     pub origin: String,
     /// The repository's page on WeForge's Explorer.
     pub repository: String,
-    /// What the site is, in a line: the home page's description, the feed's
-    /// subtitle and the line that opens `/llms.txt`.
+    /// What the site is, in a line: the feed's subtitle and the line that
+    /// opens `/llms.txt`.
     pub description: String,
+    /// What is inside, for a stranger: the home page's description, for a
+    /// search result or a shared link.
+    pub summary: String,
     /// The feed's date while no entry is published.
     pub founded: toml::value::Datetime,
 }
