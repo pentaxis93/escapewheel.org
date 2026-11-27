@@ -83,6 +83,8 @@ function card(job) {
   .c-words .c-under { margin-top: 12px; font: 500 28px/1.3 "IBM Plex Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-quiet); }
   /* The site's sign, in the corner, outside the middle square. */
   .c-sign { position: absolute; left: 60px; top: 60px; }
+  /* The mark's drawing stands inset in its box: the negative margin brings
+     the drawn wheel, not the empty box, to the 60 px margin. */
   .c-sign svg { display: block; width: 96px; height: 96px; margin: -1px 0 0 -3px; color: var(--color-ink); }
   .c-sign p { margin: 16px 0 0; font: 600 36px/1 "Source Serif 4"; color: var(--color-ink); }
   .c-sign span { display: block; }

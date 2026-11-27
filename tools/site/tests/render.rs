@@ -820,7 +820,7 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
     );
     assert!(!page.contains("data-face="), "no face is drawn");
     assert!(
-        page.contains("<meta name=\"description\" content=\"Meniscus, a horological sigil.\">"),
+        page.contains("<meta name=\"description\" content=\"A sequence of watch faces, each holding one innate and timeless state: the strength of a tiger, wu wei, the stillness of equanimity. Every face is drawn live from its own code.\">"),
         "{page}"
     );
     assert!(

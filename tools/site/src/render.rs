@@ -1884,11 +1884,11 @@ fn describe(entry: &Entry, parts: &[Part]) -> String {
 
 /// An entry's page's description, for a search result or a shared link:
 /// its working's own line, as the page gives it under its title, or, for a
-/// working with no line, its shared title.
-fn introduce(entry: &Entry, parts: &[Part], words: &Words) -> String {
+/// working with no line, what the site holds, so as not to repeat its title.
+fn introduce(entry: &Entry, parts: &[Part], settings: &Settings) -> String {
     place(parts, &entry.facts.face)
         .and_then(|p| p.working.line.clone())
-        .unwrap_or_else(|| format!("{}.", share_title(entry, words)))
+        .unwrap_or_else(|| settings.summary.clone())
 }
 
 /// An entry's title where it is shared: its name, what it is, and what it
@@ -2226,7 +2226,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             ),
             None => format!("{} {} · escapewheel.org", number(entry), entry.facts.name),
         };
-        let description = introduce(entry, parts, words);
+        let description = introduce(entry, parts, settings);
         let shared = share_title(entry, words);
         let statement = statement(entry);
         let alt = match &statement {

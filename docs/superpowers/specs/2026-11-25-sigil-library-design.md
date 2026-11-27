@@ -498,7 +498,9 @@ small mark over "escapewheel" and ".org" on two lines, stands top left on
 every card. Many apps, WhatsApp among them, show a card as a square cut from
 its middle: the dial and the words stand within that middle 630 px, and the
 sign wholly outside it, which sets the name at 36 px, the most that keeps it
-there.
+there. The mark is 96 px, over the guidelines' anchor of 32 to 44 px, since
+the sign is known by its mark and a smaller one is a speck at two inches
+wide. A working with no line has the site's `summary` as its description.
 
 - **an entry:** its face, drawn from its code at 10:09:15 UTC on the entry's
   `published` date with the sample data its manifest names, in the dial;
