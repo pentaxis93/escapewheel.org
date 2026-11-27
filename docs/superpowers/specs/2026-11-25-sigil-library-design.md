@@ -69,7 +69,8 @@ personal face outside the Wheel never enters the repository or the site.
 - **Entries are numbered in the Wheel's order from zero.** Salt & Void is
   #0, the zero point of the Wheel's own architecture, and Panthera is #1.
 - **An entry is published on the operator's word.** Nothing goes up by
-  default or by program. A kept face's code may be public in the repository
+  default or by program: the operator's sitting for an entry's face is
+  their word to publish it (see [Drafting an entry](#drafting-an-entry)). A kept face's code may be public in the repository
   before its entry is published; the site serves a face's tree only once it
   has an entry.
 - **The site does not explain itself.** It begins with the concepts the
@@ -165,8 +166,9 @@ docs/site.md                 the routes: an entry, the preview, publishing, goin
 The layout carries these rules:
 
 - **On `main`, an entry's directory exists only once the entry is
-  published.** An entry is drafted on a branch and a patch, and merges at
-  the operator's word (see [Drafting an entry](#drafting-an-entry)).
+  published.** An entry is drafted on a branch and a patch, and merges once
+  the operator's sitting has given their word (see
+  [Drafting an entry](#drafting-an-entry)).
 - **The site serves a face's tree only when that face has an entry.**
   `package.apk` and `evidence/` are never copied to the site; an entry links
   to its face's package where it is kept, in the repository.
@@ -722,9 +724,13 @@ An entry is drafted as any content site's is:
    entry and Tags in the operator's own record, and opens a patch. Nothing
    the operator would withhold is drafted. The entry's prayer joins the
    Escape Wheel in the same change.
-2. The operator sees it in the preview, and it is revised there until they
-   are content.
-3. At their word, the patch merges and `site publish` runs.
+2. The patch merges and `site publish` runs. The operator's sitting is
+   their word to publish, and there is no preview: a fix found afterward is
+   a quick revision. This is the operator's decision of 27 November 2026,
+   and replaces, for entries, the earlier rule that they saw the rendered
+   entry first; the preview was needed while the site's form, content, and
+   style were unsettled, and these are now established. Nothing goes up
+   before its working's 24-hour wear has closed.
 
 [docs/site.md](../../site.md) gives the route, and
 [docs/new-entry.md](../../new-entry.md) the routine step by step.

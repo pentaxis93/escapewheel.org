@@ -87,11 +87,13 @@ An entry is drafted as any content site's is:
 1. A session writes the entry's files on a branch, from the working's Site
    entry and Tags in the operator's own record, and opens a patch. Nothing
    the operator would withhold is drafted.
-2. The operator sees it in the preview, and it is revised there until they
-   are content.
-3. At their word, the patch merges, and `target/bin/site publish` runs.
+2. The patch merges, and `target/bin/site publish` runs. The operator's
+   sitting, which copies the entry's face off the watch, is their word to
+   publish; there is no preview, and a fix found afterward is a quick
+   revision.
 
-An entry goes up only at the operator's word. [new-entry.md](new-entry.md)
+An entry goes up only after its working's 24-hour wear has closed, once its
+face is kept and its Site entry is finished. [new-entry.md](new-entry.md)
 gives the routine step by step, from the liaison's mail to the published
 page.
 

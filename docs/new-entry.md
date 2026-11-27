@@ -6,11 +6,16 @@ the working. This page is the routine a session follows to carry one entry
 from the liaison's mail to the published site. Nothing in it is designed
 anew for each entry: the operator's own record gives the entry's text and
 tags in the site's form, the watch gives the face's code, and the session
-joins the two, checks them against each other, and shows the result.
+joins the two, checks them against each other, and publishes the result.
 
-The operator's hands come in twice: at the sitting, which copies the face's
-code off the watch, and at the word to publish, after a preview. Everything
-else is the session's.
+The operator's hands come in once: at the sitting, which copies the face's
+code off the watch. The sitting is also their word to publish. Once its
+archive is taken and the face kept, and the working's Site entry is
+finished, the session publishes the entry, with no preview, and a fix found
+afterward is made as a quick revision. This is the operator's decision of
+27 November 2026: the preview was needed while the site was unpublished
+and its form, content, and style were unsettled, and these are now
+established. Everything else is the session's.
 
 [site.md](site.md) is the reference for what an entry is; this page is the
 order of work. No 6 Cupel was the first entry carried this way.
@@ -19,11 +24,17 @@ order of work. No 6 Cupel was the first entry carried this way.
 
 - **The wear first.** An entry goes up only after its working's 24-hour
   wear has closed. The record notes the close in the working's field notes.
-- **The operator's word.** An entry goes up only at the operator's word,
-  given through the liaison after a preview.
+- **The sitting is the word.** An entry goes up once its face is kept
+  from the operator's sitting and its Site entry is finished: its Field
+  notes written, and no placeholder anywhere in it. An unfinished Site
+  entry waits, and the liaison hears what it lacks.
+- **The history is public.** What is committed stays in the repository's
+  history, so a private detail cannot be revised away after publishing.
+  The Field notes come only from the Site entry, and the personal-data
+  check runs on every face.
 - **The code settles form.** Every fact of form in the entry (a color, a
   count, a cadence, a font, a position, what the always-on look keeps) is
-  checked against the face's kept code before the preview.
+  checked against the face's kept code before the entry is published.
 - **Only the Site entry is published.** An entry's text comes from the
   working's Site entry in the record, and its tags from the working's Tags.
   The working's Crafting Notes are private: their dated Field Notes hold
@@ -68,7 +79,9 @@ Keep a copy of the subtree in the session's scratch space, outside the
 repository, so that the facts can be checked line by line.
 
 The record and its readers move: the Site entry may still be changing while
-the face is copied. Read it again before the preview, and take any change.
+the face is copied. Read it again before publishing, and take any change.
+Read the wear's close there too: the Crafting Notes' Field Notes record the
+24-hour close, and without it the entry waits.
 
 ## 3. The face's code: the sitting
 
@@ -244,25 +257,28 @@ Where the record and the code differ, the code is the face: write the
 entry to the code, and keep the difference for the gaps' mail (step 9).
 For Cupel every fact held.
 
-## 7. Check, patch, and preview
+## 7. Check, look, and patch
 
 ```sh
 target/bin/site check
 bin/check
 ```
 
-Commit, push the branch, and open the patch (the radicle skill). Start the
-preview ([site.md](site.md#the-preview)) and mail the liaison its address on
-Babbie's tailnet, `http://<address>:8460/entries/<n>-<face>/`, with what the
-operator is to look at: the entry, its place on its arc's page, and its
-tags' pages. Revise in the patch until the operator is content.
+Look at the rendered entry yourself, as a reader meets it: shoot the review
+pack ([site.md](site.md#the-preview)) and read the entry's stills, wide and
+narrow, light and dark, with its place on its arc's page and its tags'
+pages. Commit, push the branch, and open the patch (the radicle skill).
 
-## 8. Publish, at the word
+## 8. Merge and publish
 
-At the operator's word, through the liaison, merge the patch into `main`,
-then publish from a clean checkout of the seed's canonical `main`
-([site.md](site.md#publishing)). Stop the preview. The page is live when
-`https://escapewheel.org/entries/<n>-<face>/` serves the entry.
+Merge the patch into `main`, then publish from a clean checkout of the
+seed's canonical `main` ([site.md](site.md#publishing)). The entry is live
+when `https://escapewheel.org/entries/<n>-<face>/` serves it; mail the
+liaison that it is live, with its address. A fix found afterward is a new
+patch, merged and published the same way.
+
+Where the change touched the sitting's files, pack the new kit from `main`
+(step 3) and mail its SHA-256 with the next sitting's line.
 
 ## 9. The gaps
 
