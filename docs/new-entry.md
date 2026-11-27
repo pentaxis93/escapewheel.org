@@ -63,9 +63,10 @@ order of work. No 6 Cupel was the first entry carried this way.
 - **The site's English.** American spelling and the serial comma, as the
   rest of the site; the tags by the vocabulary's ranges
   ([site.md](site.md#an-entry)).
-- **The record stays private.** Public text (a commit, a patch, a bead, a
-  mail) names it only as the operator's own record, and never its tool,
-  its ids or its address. The record's key is never printed.
+- **The record stays private.** Public text (this repository's pages, a
+  commit, a patch, a bead, a mail) names it only as the operator's own
+  record, and never its tool, its ids or its address. The record's key is
+  never printed.
 
 ## 1. The mail
 
@@ -76,16 +77,12 @@ case: Cupel is `faces/cupel/` and `entries/6-cupel/`.
 
 ## 2. Read the record
 
-On Babbie the record is reached with `~/.local/bin/dfy`, which passes the
-operator's key to each call. Find the working's node by its face's name,
-then read its subtree:
+The session reaches the record by the route its own instructions give;
+this page does not name it, since the route is private. Find the working
+in the record by its face's name, then read its subtree whole: the
+working and everything beneath it.
 
-```sh
-~/.local/bin/dfy search --args '{"query":"Cupel","limit":50}'
-~/.local/bin/dfy outline --args '{"nodeId":"<the working node id>"}'
-```
-
-The working's node holds three children:
+The working holds three children:
 
 - **Crafting Notes** (private): the face's design, its charging and release,
   and the dated Field Notes of the wear. Read them for the wear's close and
