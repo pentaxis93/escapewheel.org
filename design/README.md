@@ -10,19 +10,19 @@ gives the reasons behind each value.
 
 | Path | What it holds |
 |---|---|
-| `tokens.json` | Every token in the W3C Design Tokens format: colour, type, space, the dial's geometry and the beat |
-| `tokens.dark.json` | The colours that change when the viewer prefers dark; it overrides only tokens of `tokens.json` |
+| `tokens.json` | Every token in the W3C Design Tokens format: color, type, space, the dial's geometry, and the beat |
+| `tokens.dark.json` | The colors that change when the viewer prefers dark; it overrides only tokens of `tokens.json` |
 | `contrast.json` | The ink-on-ground pairs the components use, each with its WCAG 2.x minimum |
-| `fonts/` | The self-hosted fonts, with their licences and hashes ([fonts/README.md](fonts/README.md)) |
+| `fonts/` | The self-hosted fonts, with their licenses and hashes ([fonts/README.md](fonts/README.md)) |
 | `components/` | The components' CSS, built on the tokens' custom properties alone |
 | `mark.svg` | The mark, a fifteen-tooth escape wheel drawn in `currentColor` |
 | `mark-small.svg` | The mark's small drawing, a solid wheel for 32px and under: the page's head and the browser's tab. It carries the ink of both themes itself, since a tab's icon reads no stylesheet: `color.ink` from `tokens.json` and `tokens.dark.json`, copied as hex, so a change to either token is made here too |
-| `favicon.ico`, `apple-touch-icon.png` | The small drawing as images, 32px and 180px, in the light theme's ink on its ground: the tab's icon for a browser that reads no SVG, and a home screen's. `node tools/frames/icons.mjs` draws them from `mark-small.svg` and `color.ink` and `color.ground` of `tokens.json`, in the pinned Chromium; they are committed, and drawn again when the small drawing or either colour changes |
+| `favicon.ico`, `apple-touch-icon.png` | The small drawing as images, 32px and 180px, in the light theme's ink on its ground: the tab's icon for a browser that reads no SVG, and a home screen's. `node tools/frames/icons.mjs` draws them from `mark-small.svg` and `color.ink` and `color.ground` of `tokens.json`, in the pinned Chromium; they are committed, and drawn again when the small drawing or either color changes |
 
 ## Changing a token
 
-Edit `tokens.json`, or `tokens.dark.json` for a dark colour, then build the
-compiler, compile and check, from the repository's root:
+Edit `tokens.json`, or `tokens.dark.json` for a dark color, then build the
+compiler, compile, and check, from the repository's root:
 
 ```sh
 sh tools/build-tool.sh tokens
@@ -42,7 +42,7 @@ when one does not.
 A component is one file in `components/`. The files are read in name order
 after the tokens' CSS, so the number that opens each name sets its place:
 `00-base.css` comes first, with the fonts and the page's ground. A component
-takes every colour from the tokens' custom properties, and its type and space
+takes every color from the tokens' custom properties, and its type and space
 from them wherever the scale has the size. A few one-off sizes, such as the
 28px height of a key in the forms' control, and its 40px under a coarse
 pointer, are written in the component itself, and `00-base.css` sets the small-screen type sizes below 720px. When a component sets a new

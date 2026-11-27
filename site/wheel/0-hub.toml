@@ -14,7 +14,7 @@ face = "salt-and-void"
 [[set.working]]
 name = "Strength"
 seq = 1
-line = "Embodied vitality and immediate presence. The fuel the four Pantheons steer, shape, focus and refine."
+line = "Embodied vitality and immediate presence. The fuel the four Pantheons steer, shape, focus, and refine."
 face = "panthera"
 
 [[set]]
@@ -25,13 +25,13 @@ heading = "Clearing, by solve"
 [[set.working]]
 name = "Calcination"
 seq = 2
-line = "Burning off excess heat, friction and presiding obsession."
+line = "Burning off excess heat, friction, and presiding obsession."
 face = "datum-zero"
 
 [[set.working]]
 name = "Dissolution"
 seq = 4
-line = "Melting chronic bracing, armour and fixed structure."
+line = "Melting chronic bracing, armor, and fixed structure."
 face = "meniscus"
 
 [[set.working]]
@@ -58,7 +58,7 @@ face = "nadir"
 [[set.working]]
 name = "Samāna"
 seq = 7
-line = "Assimilation, equilibrium and quiet internal repair."
+line = "Assimilation, equilibrium, and quiet internal repair."
 
 [[set.working]]
 name = "Udāna"
@@ -83,7 +83,7 @@ line = "Emptiness: dissolving fixed identity and the ownership of the vessel."
 [[set.working]]
 name = "Animitta"
 seq = 12
-line = "Signlessness: dropping labels, narratives and projections."
+line = "Signlessness: dropping labels, narratives, and projections."
 
 [[set.working]]
 name = "Appaṇihita"
@@ -220,7 +220,7 @@ line = "Sensual desire: the appetite that draws attention out through the senses
 [[set.working]]
 name = "Byāpāda"
 seq = 34
-line = "Ill will: aversion, resentment and the bracing against what is present, let go."
+line = "Ill will: aversion, resentment, and the bracing against what is present, let go."
 
 [[set.working]]
 name = "Thīna-middha"
@@ -250,7 +250,7 @@ line = "Confidence: verified trust, which neither believes blindly nor wavers."
 name = "Viriya"
 anchor = "viriya-bala"
 seq = 35
-line = "Vigour: sustained effort that renews itself, and that no torpor brings down."
+line = "Vigor: sustained effort that renews itself, and that no torpor brings down."
 
 [[set.working]]
 name = "Sati"

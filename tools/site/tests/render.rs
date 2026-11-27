@@ -127,7 +127,7 @@ fn an_empty_site_renders() {
     );
     let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
     for line in [
-        "/index.md): Chora, Zoe and the Braid, and the Wheel's five Arcs\n",
+        "/index.md): Chora, Zoe, and the Braid, and the Wheel's five Arcs\n",
         "/method/index.md): the rule, and the two operations of a working\n",
         "/glossary/index.md): the technical vocabulary, with its sources in the traditions\n",
         "/colophon/index.md): how the faces are kept and drawn\n",
@@ -495,7 +495,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     );
     assert!(llms.contains("- [Feed](https://escapewheel.org/feed.xml): "));
     assert!(
-        llms.ends_with("- [Search index](https://escapewheel.org/assets/search.json): the path, title and text of the pages and the glossary's terms, and each entry's tags, as JSON\n"),
+        llms.ends_with("- [Search index](https://escapewheel.org/assets/search.json): the path, title, and text of the pages and the glossary's terms, and each entry's tags, as JSON\n"),
         "{llms}"
     );
     let home = fs::read_to_string(out.join("index.md")).unwrap();
@@ -1504,7 +1504,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         "<title>Tags · escapewheel.org</title>",
         "<h1>Tags</h1>",
         "<meta name=\"description\" content=\"The tags of the Wheel&#39;s entries, by facet.\">",
-        "<section class=\"facet\" aria-labelledby=\"direction\"><h2 class=\"label\" id=\"direction\"><a href=\"/tags/direction/\">Directions</a></h2>\n<p class=\"facet-note\">The way a face works: clearing empties, grounds, dissolves or eliminates; charging ignites, receives, energises or circulates.</p>\n<ul class=\"tag-index\"><li><a href=\"/tags/direction/clearing/\">clearing</a></li>",
+        "<section class=\"facet\" aria-labelledby=\"direction\"><h2 class=\"label\" id=\"direction\"><a href=\"/tags/direction/\">Directions</a></h2>\n<p class=\"facet-note\">The way a face works: clearing empties, grounds, dissolves, or eliminates; charging ignites, receives, energizes, or circulates.</p>\n<ul class=\"tag-index\"><li><a href=\"/tags/direction/clearing/\">clearing</a></li>",
         "<section class=\"facet\" aria-labelledby=\"condition\"><h2 class=\"label\" id=\"condition\"><a href=\"/tags/condition/\">Conditions</a></h2>",
         "<li><a href=\"/tags/state/made-up/\">made up</a></li>",
     ] {
@@ -1524,10 +1524,10 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         read("tags/index.md"),
         concat!(
             "# Tags\n\n",
-            "## Directions\n\nThe way a face works: clearing empties, grounds, dissolves or eliminates; charging ignites, receives, energises or circulates.\n\n- [clearing](/tags/direction/clearing/index.md)\n- [charging](/tags/direction/charging/index.md)\n\n",
+            "## Directions\n\nThe way a face works: clearing empties, grounds, dissolves, or eliminates; charging ignites, receives, energizes, or circulates.\n\n- [clearing](/tags/direction/clearing/index.md)\n- [charging](/tags/direction/charging/index.md)\n\n",
             "## Conditions\n\nWhat a face meets: the condition it is set against.\n\n- [fixture](/tags/condition/fixture/index.md)\n- [made up](/tags/condition/made-up/index.md)\n\n",
             "## States\n\nWhat a face cultivates: the quality arrived at.\n\n- [made up](/tags/state/made-up/index.md)\n\n",
-            "## Elements\n\nA face's element: void, earth, water, fire or air.\n\n- [void](/tags/element/void/index.md)\n",
+            "## Elements\n\nA face's element: void, earth, water, fire, or air.\n\n- [void](/tags/element/void/index.md)\n",
         )
     );
 
@@ -1557,7 +1557,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
     }
     let llms = read("llms.txt");
     assert!(
-        llms.contains("- [Tags](https://escapewheel.org/tags/index.md): the entries by tag, in six facets: direction, condition, state, lineage, element and body\n"),
+        llms.contains("- [Tags](https://escapewheel.org/tags/index.md): the entries by tag, in six facets: direction, condition, state, lineage, element, and body\n"),
         "{llms}"
     );
     // A feed's category carries the tag as written, and a label to read.
@@ -1806,7 +1806,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
     assert!(index.ends_with("]\n"), "{index}");
     // Agents are told of it.
     assert!(
-        read("llms.txt").contains("- [Search index](https://escapewheel.org/assets/search.json): the path, title and text of the pages and the glossary's terms, and each entry's tags, as JSON\n"),
+        read("llms.txt").contains("- [Search index](https://escapewheel.org/assets/search.json): the path, title, and text of the pages and the glossary's terms, and each entry's tags, as JSON\n"),
         "{}",
         read("llms.txt")
     );

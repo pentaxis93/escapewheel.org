@@ -24,7 +24,7 @@ Three consequences follow.
    that remain, counted by clause and as consonants and vowels, are the
    symbolic primitive.
 2. **Horological transmutation.** Encode the primitive in the dial's
-   geometry, in its rings, its hands, its counts and its motion, until the
+   geometry, in its rings, its hands, its counts, and its motion, until the
    face passes the Glance Test: at a glance, it reads as ordinary
    horological design. Its form for ambient mode is a further reduction.
 

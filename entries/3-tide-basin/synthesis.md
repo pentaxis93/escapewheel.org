@@ -1,6 +1,6 @@
-Tide Basin is unforced sensory intake and restorative presence. Once Calcination has discharged surface reactivity, the organism must learn again how to receive nourishment, breath and sensory impressions without clutching them, narrowing them or filtering them through effort.
+Tide Basin is unforced sensory intake and restorative presence. Once Calcination has discharged surface reactivity, the organism must learn again how to receive nourishment, breath, and sensory impressions without clutching them, narrowing them, or filtering them through effort.
 
-Its reception is effortless. Intake shifts from active grasping to an open-aperture permeability: air, impressions and vitality enter of themselves, as a tide fills a carved basin.
+Its reception is effortless. Intake shifts from active grasping to an open-aperture permeability: air, impressions, and vitality enter of themselves, as a tide fills a carved basin.
 
 Its attention is diffused. Narrow, objective tunnel vision loosens, so that the full visual and sensory field is received simultaneously and without focal strain.
 

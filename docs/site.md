@@ -34,11 +34,11 @@ An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
 
   A word of a value that the site shows otherwise than it is written has a
   line in `site/tags.toml`, under `[shown]`: the word as written and the
-  form shown, as `vayus = "vāyus"`, `spare = "Spare"` or
-  `armor = "armour"`. The tag keeps the word as written in `entry.toml` and
-  in its address; every page, twin, feed label and search result shows the
-  form. The line is added with the first tag that holds the word and removed
-  with the last: `site check` refuses a word no tag in use holds.
+  form shown, as `spare = "Spare"` or `vayus = "vāyus"`. The tag keeps the
+  word as written in `entry.toml` and in its address; every page, twin, feed
+  label and search result shows the form. The line is added with the first
+  tag that holds the word and removed with the last: `site check` refuses a
+  word no tag in use holds.
   `library` is added once the face is published in its public library; the
   entry then links to it beside the face's package.
 

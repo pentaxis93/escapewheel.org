@@ -1585,7 +1585,7 @@ mod twin {
     pub fn llms(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
         let origin = &settings.origin;
         let mut out = format!(
-            "# escapewheel.org\n\n> {}. Each link below is a page's Markdown twin.\n\n## The Wheel\n\n- [The Wheel]({origin}/index.md): Chora, Zoe and the Braid, and the Wheel's five Arcs\n",
+            "# escapewheel.org\n\n> {}. Each link below is a page's Markdown twin.\n\n## The Wheel\n\n- [The Wheel]({origin}/index.md): Chora, Zoe, and the Braid, and the Wheel's five Arcs\n",
             settings.description
         );
         for part in parts {
@@ -1622,12 +1622,12 @@ mod twin {
         if entries.iter().any(|(e, _)| !e.facts.tags.is_empty()) {
             let _ = writeln!(
                 out,
-                "- [Tags]({origin}{TAGS}index.md): the entries by tag, in six facets: direction, condition, state, lineage, element and body"
+                "- [Tags]({origin}{TAGS}index.md): the entries by tag, in six facets: direction, condition, state, lineage, element, and body"
             );
         }
         let _ = writeln!(
             out,
-            "- [Feed]({origin}/feed.xml): the entries, as an Atom feed\n- [Search index]({origin}/assets/search.json): the path, title and text of the pages and the glossary's terms, and each entry's tags, as JSON"
+            "- [Feed]({origin}/feed.xml): the entries, as an Atom feed\n- [Search index]({origin}/assets/search.json): the path, title, and text of the pages and the glossary's terms, and each entry's tags, as JSON"
         );
         out
     }

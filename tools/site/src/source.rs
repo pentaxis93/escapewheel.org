@@ -72,7 +72,7 @@ pub const FACETS: [Facet; 6] = [
         key: "direction",
         label: "Direction",
         heading: "Directions",
-        note: "The way a face works: clearing empties, grounds, dissolves or eliminates; charging ignites, receives, energises or circulates.",
+        note: "The way a face works: clearing empties, grounds, dissolves, or eliminates; charging ignites, receives, energizes, or circulates.",
         closed: Some(&["clearing", "charging"]),
     },
     Facet {
@@ -100,7 +100,7 @@ pub const FACETS: [Facet; 6] = [
         key: "element",
         label: "Element",
         heading: "Elements",
-        note: "A face's element: void, earth, water, fire or air.",
+        note: "A face's element: void, earth, water, fire, or air.",
         closed: Some(&["void", "earth", "water", "fire", "air"]),
     },
     Facet {

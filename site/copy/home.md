@@ -15,7 +15,7 @@ timeless state: the strength of a tiger, wu wei, the stillness of
 equanimity. Each masks itself as a watch dial.
 
 Its order is inherited. The paramparā and the silsila, each a chain of
-transmission from master to successor, laboured for centuries to perfect a
+transmission from master to successor, labored for centuries to perfect a
 technology for doing this work without harm. The Wheel weaves their forms
 anew: it keeps faith with them, and renews them in play and for use. Of its
 five Arcs, the Hub comes first: the vessel is cleared, and the body is
