@@ -8,9 +8,10 @@ anew for each entry: the operator's own record gives the entry's text and
 tags in the site's form, the watch gives the face's code, and the session
 joins the two, checks them against each other, and publishes the result.
 
-The operator's hands come in once: at the sitting, which copies the face's
-code off the watch. The sitting is also their word to publish. Once its
-archive is taken and the face kept, and the working's Site entry is
+The operator's hands come in once: at the sealing, when they run `seal` on
+Oreb, which copies the face's code off the watch and sends it to Babbie.
+The sealing is also their word to publish. Once its archive is taken and
+the face kept, and the working's Site entry is
 finished, the session publishes the entry, with no preview, and a fix found
 afterward is made as a quick revision. This is the operator's decision of
 27 November 2026: the preview was needed while the site was unpublished
@@ -25,8 +26,8 @@ order of work. No 6 Cupel was the first entry carried this way.
 - **The wear first.** An entry goes up only after its working's 24-hour
   wear has closed. The record notes the close in the Field Notes of the
   working's Crafting Notes.
-- **The sitting is the word.** An entry goes up once its face is kept
-  from the operator's sitting and its Site entry is finished: its Field
+- **The sealing is the word.** An entry goes up once its face is kept
+  from the operator's sealing and its Site entry is finished: its Field
   notes written, and no placeholder anywhere in it. An unfinished Site
   entry waits, and the liaison hears what it lacks.
 - **The history is public.** What is committed stays in the repository's
@@ -99,10 +100,25 @@ the face is copied. Read it again before publishing, and take any change.
 Read the wear's close there too: the Crafting Notes' Field Notes record the
 24-hour close, and without it the entry waits.
 
-## 3. The face's code: the sitting
+## 3. The face's code: the sealing
 
-A face that is not yet under `faces/` is copied off the watch at a sitting,
-which the operator runs on Oreb by [sitting-steps.md](sitting-steps.md).
+A face that is not yet under `faces/` is copied off the watch at a
+sealing, which the operator runs on Oreb with `seal`, by
+[sitting-steps.md](sitting-steps.md). `seal` asks Babbie which face is
+due, copies it off the watch with the sitting script, and sends the
+archive to Babbie. The session's part is to name the due face before, and
+to take the archive after. Both pass through the sealing's exchange on
+Babbie:
+
+```sh
+d=/var/lib/device-tasks/sealing
+```
+
+Babbie writes in `$d/out`, which the sealing's account reads, and that
+account writes in `$d/in`, which Babbie reads and clears. The script, its
+steps, and the kit keep the older word, sitting: `tools/sitting.sh`,
+`docs/sitting-steps.md`, `face-code-sitting-kit.tar`, and the folder
+`sitting-<stamp>` inside an archive.
 
 **The kit.** The kit Oreb runs must be the one packed from `main`. The kit
 left in `~/face-code/outgoing/` is current when its files are `main`'s:
@@ -127,29 +143,63 @@ t=$(mktemp -d); tar -xf ~/face-code/outgoing/face-code-sitting-kit.tar -C "$t"
 sh "$t/tools/test/test-sitting.sh"
 ```
 
-**The mail for the operator.** Mail the liaison, with `--notify`, what the
-operator runs: step B's "A new kit" with the kit's SHA-256 where the kit is
-new, then `seal` alone, with the name of the day's face. The operator's
-daily act is then to turn on Wireless debugging at the watch, run `seal` on
-Oreb, answering its questions at the keyboard, and give the liaison the
-SHA-256 it prints: `seal` sends the archive to `~/face-code/incoming/`
-itself. The liaison mails the SHA-256 back once the archive is there.
+**The due face.** Name it in the exchange, as the face's name of
+section 1:
+
+```sh
+cat > "$d/out/due.next" <<'NAME'
+<the face's name, as the Wheel names it>
+NAME
+chmod 640 "$d/out/due.next" && mv "$d/out/due.next" "$d/out/due"
+```
+
+The name goes in by a quoted here-document, since a name may hold an
+apostrophe. The mode is set because the sealing's account reads the file
+through its group, and the rename means `seal` never reads half a name.
+`seal` asks Babbie for this name and the face is kept under it, so the
+spelling written here is the face's name in the repository. A name is
+valid when all of these hold, and Babbie refuses one that is not:
+
+- it has 1 to 64 characters;
+- each is a Unicode letter or digit, a space, or one of
+  `& ' - . , ! ? ( ) : +`;
+- at least one is an ASCII letter or digit, since the kit makes the face's
+  file name from those;
+- it does not start with `-` or a space, does not end with a space, and
+  does not contain `..`.
+
+So "Salt & Void" is valid, and a name with a slash, a line break, or a
+tab is not.
+
+**The mail for the operator.** Mail the liaison, with `--notify`, that the
+face is due: step B's "A new kit" with the kit's SHA-256 where the kit is
+new, then the day's act. The operator puts the face on the watch, turns
+Wireless debugging on, and runs `seal` on Oreb. Nothing is pasted and no
+sum comes back: `seal` prints the name Babbie gave it, and says whether
+the archive arrived whole.
 
 ## 4. Keep the face
 
-Match the archive against the liaison's SHA-256, then unpack it beside
-itself. In `~/face-code/incoming/`:
+The archive arrives as `$d/in/sealing-<stamp>-<12 hex>.tar`, where the
+twelve hex digits begin its SHA-256. `seal` has already compared the sum
+it took on Oreb with the one Babbie took, so no sum is mailed. Copy the
+archive out of the exchange and unpack the copy:
 
 ```sh
-sha256sum sitting-<stamp>.tar
-tar -xf sitting-<stamp>.tar
+c=$(mktemp -d)
+a=$(ls -t "$d"/in/sealing-*.tar | head -n 1)
+cp "$a" "$c/" && (cd "$c" && tar -xf "${a##*/}")
+s=$(ls -d "$c"/sitting-*)
 ```
 
+With more than one archive waiting this takes the newest; say so to the
+liaison. The folder inside is still `sitting-<stamp>`, and `s` names it.
+
 The checks follow [face-code.md](face-code.md) and its design: the
-personal-data check first, then the fast gate, and only then is the face
-kept. From the repository's root, with the tools built
-(`sh tools/build-tool.sh face-check`, then `face-unpack`), and
-`s=~/face-code/incoming/sitting-<stamp>`:
+personal-data check first, then the fast gate, then the check that the
+face is the working named, and only then is the face kept. From the
+repository's root, with the tools built
+(`sh tools/build-tool.sh face-check`, then `face-unpack`):
 
 ```sh
 target/bin/face-check log "$s" <the face's package>
@@ -190,7 +240,33 @@ JSON
 
 The gate clears when both frames draw the face and the probe finds every
 Animation driven (an empty list where the face moves by Transforms alone,
-as Cupel does). Then keep the face:
+as Cupel does).
+
+**The face is the working named.** Before anything is kept, check that the
+face on the watch was the one the due name names. Read its code where the
+gate unzipped it, `target/gate/<face>`, outside the tree git tracks,
+against the working's Site entry in the copy of the subtree kept in
+scratch space (section 2). Compare each color the Site entry names with
+the colors `watchface.xml` declares and with the images' pixels, each
+count it names (segments, marks, hands) with the code, and its motion (a
+cadence, a sweep) with the XML's expressions. It is read the way section 6
+reads, with the two frames of the first look beside it.
+
+If the code is plainly another face's, keep nothing and commit nothing.
+Delete the gate's folder, the copy of the archive, and the archive itself
+(`rm -rf "$u" "$c" && rm "$a"`), and leave `$d/out/due` as it is. Tell
+the liaison that the face on the watch is not the one named, citing file
+and line and never the face's text. The operator then puts the day's face
+on the watch and runs `seal` again, and its archive is taken as above.
+
+This check comes before `unpack` because the history is public and cannot
+be revised: a face that was never meant to be kept, such as a personal
+face that is no Wheel working, must not reach it. `unpack`'s own refusal
+of a face already kept stays beside it, for yesterday's face still on the
+watch. Section 6 still checks every fact of form, more finely, when the
+entry is written.
+
+Then keep the face:
 
 ```sh
 target/bin/face-unpack unpack "$s/packages/<face>.apk" "$s/log.masked.txt" faces/<face>
@@ -202,7 +278,7 @@ watch still wears yesterday's face: it compares the faces' XML with each
 image's name replaced by its content, since Pujie renames a face's images
 each time it builds the package. It then keeps nothing and names the face
 already kept. Tell the liaison, so that the operator can put the day's face
-on the watch and sit again.
+on the watch and run `seal` again.
 
 Once the face is kept, write the manifest's `[person]` table by hand, as
 the other faces' are:
@@ -225,6 +301,14 @@ target/bin/face-check gap faces/<face>/face vendor/wff_web/coverage.json
 
 The first names nothing personal, the second finds the tree faithful to its
 package, and the third finds no font the face names without carrying it.
+When all three pass, clear the exchange, so that no face is due and the
+archive taken no longer waits, and delete the copy:
+
+```sh
+rm "$d/out/due" "$a"
+rm -rf "$c"
+```
+
 Add the face to the table of kept faces in [face-code.md](face-code.md),
 and its font to that page's open edges.
 
@@ -318,7 +402,7 @@ liaison that it is live, with its address. A fix found afterward is a new
 patch, merged and published the same way.
 
 Where the change touched the sitting's files, pack the new kit from `main`
-(step 3) and mail its SHA-256 with the next sitting's `seal`.
+(step 3) and mail its SHA-256 with the next sealing's mail.
 
 ## 9. The gaps
 
