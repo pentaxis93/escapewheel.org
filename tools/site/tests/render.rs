@@ -255,7 +255,7 @@ fn the_home_card_carries_the_home_copys_hook_and_says_what_it_shows() {
     );
     let home = fs::read_to_string(out.join("index.html")).unwrap();
     assert!(
-        home.contains("<meta property=\"og:image:alt\" content=\"The mark of escapewheel.org, an escape wheel, in a watch dial on a dark ground, over the words “Three ancient ideas. One escape wheel.”\">"),
+        home.contains("<meta property=\"og:image:alt\" content=\"The mark of escapewheel.org, an escape wheel, in a watch dial on a dark ground, over the words “Three ancient ideas. One escape wheel.” and the site&#39;s name\">"),
         "{home}"
     );
 }
@@ -267,7 +267,7 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
     common::write(
         s.path(),
         "entries/0-salt-and-void/entry.toml",
-        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\npublished = 2026-11-26\ntags = [\"direction:clearing\", \"condition:mental-noise\", \"state:vacuity\", \"condition:rumination\", \"state:clarity\", \"condition:stagnation\", \"condition:obsession\"]\n",
+        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\npublished = 2026-11-26\ntags = [\"direction:clearing\", \"lineage:chaos-magic\", \"lineage:spare\", \"condition:mental-noise\", \"state:vacuity\", \"condition:rumination\", \"state:clarity\", \"condition:stagnation\", \"condition:obsession\"]\n",
     );
     common::write(
         s.path(),
@@ -286,16 +286,33 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
         // The description is the working's own line, as the page gives it.
         "<meta property=\"og:description\" content=\"The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns.\">",
         "<meta name=\"description\" content=\"The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns.\">",
-        // The alt text gives the statement whole.
-        "<meta property=\"og:image:alt\" content=\"The watch face Salt &amp; Void on a dark ground, over its name and the words “THIS MY WISH A BANISHING DEEP AND TRUE”\">",
+        // The alt text names only the face and its name: no statement of
+        // intent stands beside a sigil in a feed.
+        "<meta property=\"og:image:alt\" content=\"The watch face Salt &amp; Void on a dark ground, over its name\">",
     ] {
         assert!(page.contains(part), "{part}\n{page}");
     }
+    assert!(!page.contains("THIS MY WISH A BANISHING DEEP AND TRUE”"));
+    // The card names the working's lineage and operation, as its set's sign
+    // gives them.
+    let card = fs::read_to_string(out.join("entries/0-salt-and-void/card.png")).unwrap();
+    assert!(card.contains("sign: Some(\"Spare · Banishing\")"), "{card}");
+    assert!(!card.contains("THIS MY WISH"), "{card}");
+
+    // With no sign in its set, the set's heading names the tradition, or
+    // else the entry's first lineage.
+    let hub = fs::read_to_string(s.path().join("site/wheel/0-hub.toml")).unwrap();
+    let unsigned: String = hub
+        .lines()
+        .filter(|l| !l.starts_with("sign = "))
+        .map(|l| format!("{l}\n"))
+        .collect();
+    common::write(s.path(), "site/wheel/0-hub.toml", &unsigned);
+    let out = s.path().join("out2");
+    rendered(s.path(), &out, false);
     let card = fs::read_to_string(out.join("entries/0-salt-and-void/card.png")).unwrap();
     assert!(
-        // The card shows the statement's object, without the opening every
-        // statement shares.
-        card.contains("statement: Some(\"A BANISHING DEEP AND TRUE\")"),
+        card.contains("sign: Some(\"Chaos magic · Banishing\")"),
         "{card}"
     );
 }

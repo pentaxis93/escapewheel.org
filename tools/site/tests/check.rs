@@ -927,3 +927,23 @@ fn the_faces_library_page_is_an_https_url() {
         );
     }
 }
+
+#[test]
+fn a_sign_is_plain_and_names_the_working_once_at_most() {
+    let s = site();
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\nsign = \"Solve · {} {}\"\n[[set.working]]\nname = \"A\"\nseq = 0\nsign = \" Alchemical\"\n",
+            "Told.\n",
+        )],
+    );
+    let found = problems(s.path());
+    for problem in [
+        "site/wheel/0-hub.toml: a sign \"Solve · {} {}\" is not plain, or names the working more than once",
+        "site/wheel/0-hub.toml: a sign \" Alchemical\" is not plain, or names the working more than once",
+    ] {
+        assert!(found.iter().any(|p| p == problem), "{problem}\n{found:?}");
+    }
+}

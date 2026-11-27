@@ -4,6 +4,7 @@ theme = "Clearing and ignition"
 
 [[set]]
 group = "The apex"
+sign = "Spare · {}"
 
 [[set.working]]
 name = "Banishing"
@@ -21,6 +22,7 @@ face = "panthera"
 group = "Pass 1 · The body"
 text = "Vitality, and the body's autonomic repair."
 heading = "Clearing, by solve"
+sign = "Solve · {}"
 
 [[set.working]]
 name = "Calcination"
@@ -39,10 +41,12 @@ name = "Separation"
 seq = 6
 line = "Discriminating clean signal from residual noise and stagnation."
 face = "cupel"
+sign = "Alchemical separatio"
 
 [[set]]
 group = "Pass 1 · The body"
 heading = "Charging, by the five vāyus"
+sign = "{} vāyu"
 
 [[set.working]]
 name = "Prāṇa"

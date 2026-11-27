@@ -42,15 +42,14 @@ pub enum Card {
         /// escape wheel.`
         hook: String,
     },
-    /// An entry's card: its face in a dial, over its name and its statement
-    /// of intent.
+    /// An entry's card: its face in a dial, over its name and its sign.
     Entry {
         /// The card's path in the output, as `entries/0-salt-and-void/card.png`.
         path: String,
         face: Drawn,
-        /// The statement of intent, the first line of its Formulation, when
-        /// that line is one.
-        statement: Option<String>,
+        /// What it names under the name: the working's lineage and
+        /// operation, as `Solve · Calcination`.
+        sign: Option<String>,
     },
 }
 
@@ -85,19 +84,15 @@ impl Cards for Chromium {
                         json_escape(hook)
                     );
                 }
-                Card::Entry {
-                    path,
-                    face,
-                    statement,
-                } => {
-                    let statement = statement
+                Card::Entry { path, face, sign } => {
+                    let sign = sign
                         .as_ref()
-                        .map(|s| format!(r#""statement":"{}","#, json_escape(s)))
+                        .map(|s| format!(r#""sign":"{}","#, json_escape(s)))
                         .unwrap_or_default();
                     // The face's fields, flat beside the card's own.
                     let _ = write!(
                         jobs,
-                        r#"{{"kind":"entry","path":"{}",{statement}{}"#,
+                        r#"{{"kind":"entry","path":"{}",{sign}{}"#,
                         json_escape(path),
                         &drawn_json(face)[1..]
                     );
@@ -562,6 +557,7 @@ struct Place<'a> {
     part: &'a Part,
     /// Its group in the part, if the part has groups.
     group: Option<&'a str>,
+    set: &'a Set,
     working: &'a Working,
 }
 
@@ -587,14 +583,17 @@ impl Place<'_> {
 fn place<'a>(parts: &'a [Part], face: &str) -> Option<Place<'a>> {
     parts.iter().find_map(|part| {
         part.groups().into_iter().find_map(|(group, sets)| {
-            sets.into_iter()
-                .flat_map(|s| &s.workings)
-                .find(|w| w.face.as_deref() == Some(face))
-                .map(|working| Place {
-                    part,
-                    group,
-                    working,
-                })
+            sets.into_iter().find_map(|set| {
+                set.workings
+                    .iter()
+                    .find(|w| w.face.as_deref() == Some(face))
+                    .map(|working| Place {
+                        part,
+                        group,
+                        set,
+                        working,
+                    })
+            })
         })
     })
 }
@@ -1907,28 +1906,38 @@ fn share_title(entry: &Entry, words: &Words) -> String {
     }
 }
 
-/// An entry's statement of intent: the text of the first line of its
-/// Formulation, when that line is a block quote, as the routine writes it.
-fn statement(entry: &Entry) -> Option<String> {
-    let (_, text) = entry
-        .sections
-        .iter()
-        .find(|(label, _)| *label == "Formulation")?;
-    let line = markdown::first_paragraph(text.lines().next()?.strip_prefix('>')?);
-    let line = line.trim();
-    (!line.is_empty()).then(|| line.to_owned())
-}
-
-/// The opening every statement of intent shares.
-const OPENING: &str = "THIS MY WISH ";
-
-/// What a statement of intent wishes for, without the opening every
-/// statement shares: what a card shows, since the rest is on every card.
-fn object(statement: &str) -> String {
-    statement
-        .strip_prefix(OPENING)
-        .unwrap_or(statement)
-        .to_owned()
+/// What an entry's card names under its name: its working's lineage and
+/// operation. Its working's own sign, or else its set's, with the working's
+/// name for `{}`; with neither, the tradition its set's heading names after
+/// "by", or else the entry's first lineage, then the working's name.
+fn sign(entry: &Entry, place: &Place, words: &Words) -> String {
+    let name = &place.working.name;
+    if let Some(form) = place.working.sign.as_ref().or(place.set.sign.as_ref()) {
+        return form.replace("{}", name);
+    }
+    let tradition = place
+        .set
+        .heading
+        .as_deref()
+        .and_then(|h| h.split_once(", by ").map(|(_, t)| t))
+        .map(|t| t.strip_prefix("the ").unwrap_or(t).to_owned())
+        .or_else(|| {
+            entry
+                .facts
+                .tags
+                .iter()
+                .filter_map(|t| source::faceted(t))
+                .find(|(facet, _)| facet.key == "lineage")
+                .map(|(_, value)| words.shown(value))
+        });
+    match tradition {
+        Some(t) if !t.eq_ignore_ascii_case(name) => {
+            let mut chars = t.chars();
+            let first = chars.next().map(char::to_uppercase).into_iter().flatten();
+            format!("{}{} · {name}", first.collect::<String>(), chars.as_str())
+        }
+        _ => name.clone(),
+    }
 }
 
 /// The home card's hook: the text of the home copy's first paragraph.
@@ -2034,7 +2043,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         settings,
         mark: small_mark,
         card_alt: format!(
-            "The mark of escapewheel.org, an escape wheel, in a watch dial on a dark ground, over the words “{hook}”"
+            "The mark of escapewheel.org, an escape wheel, in a watch dial on a dark ground, over the words “{hook}” and the site's name"
         ),
         parts: parts
             .iter()
@@ -2228,17 +2237,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         };
         let description = introduce(entry, parts, settings);
         let shared = share_title(entry, words);
-        let statement = statement(entry);
-        let alt = match &statement {
-            Some(st) => format!(
-                "The watch face {} on a dark ground, over its name and the words “{st}”",
-                entry.facts.name
-            ),
-            None => format!(
-                "The watch face {} on a dark ground, over its name",
-                entry.facts.name
-            ),
-        };
+        let alt = format!(
+            "The watch face {} on a dark ground, over its name",
+            entry.facts.name
+        );
         let part = place.as_ref().map(|p| part_path(p.part));
         let published = day(&entry.facts.published);
         emit(
@@ -2282,7 +2284,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 instant: format!("{}T10:09:15Z", day(&entry.facts.published)),
                 sample: face.sample.clone(),
             },
-            statement: statement.as_deref().map(object),
+            sign: place.as_ref().map(|p| sign(entry, p, words)),
         });
     }
     uses.push(colophon_use);

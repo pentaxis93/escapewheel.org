@@ -2,20 +2,22 @@
 // `site render` runs it; the preview never does. Every card is one design, in
 // the site's dark theme, held to the operator's guidelines for share cards:
 // one focal point, a dial well with its minute track; under it a headline of
-// 56 to 72 px and a statement of 28 px; two weights of type; a 2 px
-// frame at the edge; and the site's sign in the top left corner, the small
-// mark at 96 px, large enough to be known when the card is shown 190 px
-// wide, over the site's name on two lines at 36 px. The frame apart,
-// everything drawn stands 60 px or more from every edge. The dial and the
-// words stand whole inside the middle 630 px square, which is all that some
-// apps show; the sign stands outside it.
+// 56 to 72 px and one line of 28 px; two weights of type; and a 2 px frame
+// at the edge. The frame apart, everything drawn stands 60 px or more from
+// every edge. The dial and the words under it stand whole inside the middle
+// 630 px square, which is all that some apps show.
 //
-// - The home card's dial holds the mark, and its headline is the job's hook,
-//   the home page's opening words, a sentence to a line.
+// - The home card's dial holds the mark, and no other sign is drawn. Its
+//   headline is the job's hook, the home page's opening words, a sentence to
+//   a line, and under it stands the site's name on one line.
 // - An entry's card's dial holds its face, drawn from its code by the pinned
 //   wff_web at the job's instant, in UTC, with its sample data. Its headline
-//   is the face's name, and under it stands its statement of intent, when it
-//   has one.
+//   is the face's name, and under it stands the job's sign, when it has one:
+//   the name of the working's tradition or operation, set in capitals with
+//   its transliteration's marks. No statement of intent is drawn. The site's
+//   sign stands in the top left corner, outside the middle square: the small
+//   mark at 96 px, large enough to be known when the card is shown 190 px
+//   wide, over the site's name on two lines at 36 px.
 //
 // The colors are the dark theme's tokens, read from the site's own
 // stylesheet, and the type is the site's. Chromium's full build is used,
@@ -24,9 +26,9 @@
 // Usage: node tools/frames/cards.mjs <rendered site> <jobs.json>
 //   jobs: [{"kind": "home", "path": "card.png", "hook": "…"},
 //          {"kind": "entry", "path": "entries/0-x/card.png", "tree": "faces/x",
-//           "name": "…", "statement": "…", "instant": "2026-11-26T10:09:15Z",
-//           "sample": {…}}]
-//   An entry's statement may be absent. Other fields are ignored.
+//           "name": "…", "sign": "Prāṇa vāyu",
+//           "instant": "2026-11-26T10:09:15Z", "sample": {…}}]
+//   An entry's sign may be absent. Other fields are ignored.
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -43,8 +45,9 @@ const mark = await readFile(join(site, "assets/mark.svg"), "utf8");
 const markSmall = await readFile(join(site, "assets/mark-small.svg"), "utf8");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-// The dial's diameter, in px; words too tall for their place make it smaller.
-const DIAL = 300;
+// The dial's diameter, in px, on the home card and on an entry's; words too
+// tall for their place make it smaller.
+const DIALS = { home: 280, entry: 336 };
 
 // The minute track round the dial, as the site's large dial well draws it.
 function ticks() {
@@ -57,12 +60,13 @@ function ticks() {
 }
 
 function card(job) {
-  const home = job.kind === "home";
+  const home = job.kind === "home", DIAL = home ? DIALS.home : DIALS.entry;
   // The hook's sentences, each on a line of its own.
   const head = home
     ? (String(job.hook).match(/[^.!?]+[.!?]*\s*/g) ?? []).map(s => `<span>${esc(s.trim())}</span>`).join(" ")
     : esc(job.name);
-  const under = !home && job.statement ? `<p class="c-under" data-fit="28">${esc(job.statement)}</p>` : "";
+  const under = home ? `<p class="c-site">escapewheel.org</p>`
+    : job.sign ? `<p class="c-under" data-fit="28">${esc(job.sign)}</p>` : "";
   return `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/assets/site.css">
 <style>
   /* Every color is a token of the dark theme, which the page is opened in. */
@@ -75,13 +79,14 @@ function card(job) {
   .c-dial .c-mark { position: absolute; inset: 9%; color: var(--color-ink); }
   .c-ticks { position: absolute; inset: -16px; color: var(--color-ink-quiet); }
   /* The words, inside the middle square. */
-  .c-words { position: absolute; left: 320px; width: 560px; top: 400px; text-align: center; }
+  .c-words { position: absolute; left: 320px; width: 560px; top: ${76 + DIAL + 24}px; text-align: center; }
   .c-words p { margin: 0; white-space: nowrap; text-wrap-style: balance; }
   .c-head { font: 600 72px/1.1 "Source Serif 4"; }
-  .c-home .c-head { font-size: 60px; line-height: 1.15; }
+  .c-home .c-head { font-size: 58px; line-height: 1.15; }
+  .c-words .c-site { margin-top: 22px; font: 500 28px/1.3 "IBM Plex Mono"; letter-spacing: .04em; color: var(--color-ink); }
   .c-head span { display: block; }
   .c-words .c-under { margin-top: 12px; font: 500 28px/1.3 "IBM Plex Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-quiet); }
-  /* The site's sign, in the corner, outside the middle square. */
+  /* The site's sign, in an entry's corner, outside the middle square. */
   .c-sign { position: absolute; left: 60px; top: 60px; }
   /* The mark's drawing stands inset in its box: the negative margin brings
      the drawn wheel, not the empty box, to the 60 px margin. */
@@ -92,7 +97,7 @@ function card(job) {
 <body><div class="c-card${home ? " c-home" : ""}">
   <div class="c-dial">${ticks()}${home ? `<div class="c-mark">${mark}</div>` : `<canvas></canvas>`}</div>
   <div class="c-words"><p class="c-head" data-fit="56">${head}</p>${under}</div>
-  <div class="c-sign">${markSmall}<p><span>escapewheel</span><span>.org</span></p></div>
+  ${home ? "" : `<div class="c-sign">${markSmall}<p><span>escapewheel</span><span>.org</span></p></div>`}
 </div>
 <script type="module">
   import { renderWatchFace } from "/assets/wff_web.js";

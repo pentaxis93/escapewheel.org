@@ -141,8 +141,9 @@ It renders that commit, draws the cards, commits the rendering to
 serves it. It refuses anything else. Pages polls every five minutes.
 
 The cards are `/card.png`, the home card, the mark over the home copy's
-first paragraph, and `/entries/<n>-<face>/card.png` for every entry, its
-face over its name and what its statement of intent wishes for; each new
+first paragraph and the site's name, and `/entries/<n>-<face>/card.png` for
+every entry, its face over its name and its sign, the working's lineage and
+operation, which a set of `site/wheel/` may write as `sign`; each new
 entry's card follows from the entry with no step of its own. The spec gives
 their design under
 [The site's pages](superpowers/specs/2026-11-25-sigil-library-design.md#the-sites-pages).

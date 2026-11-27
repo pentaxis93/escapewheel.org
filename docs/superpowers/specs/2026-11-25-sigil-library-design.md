@@ -183,9 +183,12 @@ The layout carries these rules:
   each one plain line, and its workings in `[[set]]` tables, in order. A set
   may hold `group` (a heading over it and the sets after it, until the next
   group), `text` (Markdown, set after the group's heading), `heading` (its
-  own), and its `[[set.working]]` tables. A working holds `name` and `seq`,
-  and may hold `line` (one plain line), `face`, and `anchor` (its anchor on
-  the arc's page, in place of its name's, where two workings of one page
+  own), `sign` (what a card names under a working's name, its lineage and
+  operation, with `{}` for the working's name, as `Solve · {}`; see [The
+  social preview](#the-sites-pages)), and its `[[set.working]]` tables. A
+  working holds `name` and `seq`, and may hold `line` (one plain line),
+  `face`, `sign` (its own, in place of its set's), and `anchor` (its anchor
+  on the arc's page, in place of its name's, where two workings of one page
   bear one name: the Hub's fifth pass has a Viriya, at `#viriya-bala`, as
   its second has, at `#viriya`). How much a part tells is
   the copy's choice, not the schema's: a working may simply have no line.
@@ -493,25 +496,35 @@ Every card is one template, 1200 × 630 px, on the dark theme's ground and in
 its colors, read from the site's own stylesheet, with a 2 px frame of
 `color.hairline` at its edge. A dial well with the site's minute track
 stands centered at the top, the focal point, with the words centered under
-it, in Source Serif 4 at 600 and IBM Plex Mono at 500. The site's sign, the
-small mark over "escapewheel" and ".org" on two lines, stands top left on
-every card. Many apps, WhatsApp among them, show a card as a square cut from
-its middle: the dial and the words stand within that middle 630 px, and the
-sign wholly outside it, which sets the name at 36 px, the most that keeps it
-there. The mark is 96 px, over the guidelines' anchor of 32 to 44 px, since
-the sign is known by its mark and a smaller one is a speck at two inches
-wide. A working with no line has the site's `summary` as its description.
+it, in Source Serif 4 at 600 and IBM Plex Mono at 500. Many apps, WhatsApp
+among them, show a card as a square cut from its middle: the dial and the
+words stand within that middle 630 px.
 
 - **an entry:** its face, drawn from its code at 10:09:15 UTC on the entry's
   `published` date with the sample data its manifest names, in the dial;
-  under it the entry's name, and under that what its statement of intent
-  wishes for, in tracked capitals: the first line of its Formulation
-  without the opening every statement shares, "THIS MY WISH", as "ESSENCE
-  DRAWN FROM DROSS";
+  under it the entry's name, and under that its sign, a shibboleth of the
+  working's tradition or operation, its public lineage and never its
+  cipher, in tracked capitals that keep a transliteration's marks: SOLVE ·
+  CALCINATION, APĀNA VĀYU. The sign is the working's own `sign` in
+  `site/wheel/`, or else its set's, with the working's name for `{}`; with
+  neither, the tradition its set's heading names after "by", or else the
+  entry's first lineage, then the working's name. It is written once with
+  the Wheel's topology, so a new entry needs nothing added. In its corner,
+  top left and wholly outside the middle square, the site's sign: the
+  small mark at 96 px over "escapewheel" and ".org" on two lines at 36 px,
+  the most that keeps it outside. It is known by its mark, which at the
+  guidelines' 32 to 44 px would be a speck at two inches wide.
 - **every other page** (the home page, the arcs, the method, the glossary,
-  and the colophon): the home card, the mark in the dial, over the first
-  paragraph of the home page's copy ("Three ancient ideas. One escape
-  wheel.").
+  and the colophon): the home card, the mark in the dial, which holds the
+  frame alone, over the first paragraph of the home page's copy ("Three
+  ancient ideas. One escape wheel."), and under that "escapewheel.org" on
+  one line, centered.
+
+No card carries an entry's statement of intent, whole or in part, and no
+alt text does. A feed is a glance medium, the state in which a sigil fires,
+and the statement in plain text beside the glyph would let the conscious
+mind intercept it; the formulation belongs behind the click, on the entry.
+This is the operator's decision of 27 November 2026.
 
 A card is rendered at build time and used only as the preview, never on a
 page, so each new entry's card follows from the entry with no step of its
@@ -533,10 +546,10 @@ own numbering or names (a number, an Arc, a pass).
   under its title: "Discriminating clean signal from residual noise and
   stagnation." The operator chose it on 27 November 2026 as a little
   teasing and mystical, the site's spirit, over a description built to
-  stand wholly apart from the site.
-- Each card's alt text says what it shows, with the statement whole: "The
-  watch face Cupel on a dark ground, over its name and the words “THIS MY
-  WISH ESSENCE DRAWN FROM DROSS”".
+  stand wholly apart from the site. A working with no line has the site's
+  `summary` as its description.
+- Each card's alt text says what it shows, the face and its name only:
+  "The watch face Cupel on a dark ground, over its name".
 
 **Links to the repository.** The site links into the repository through
 WeForge's Explorer, the browsable view of a Radicle repository:

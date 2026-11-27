@@ -524,6 +524,10 @@ pub struct Set {
     /// Markdown set after the group's heading and before this set's own,
     /// as a group's opening line.
     pub text: Option<String>,
+    /// What a card names under a working's name: its lineage and its
+    /// operation, written once with the set, `{}` standing for the
+    /// working's name, as `Solve · {}` or `{} vāyu`.
+    pub sign: Option<String>,
     #[serde(default, rename = "working")]
     pub workings: Vec<Working>,
 }
@@ -545,6 +549,8 @@ pub struct Working {
     pub line: Option<String>,
     /// Its kept face's directory under `faces/`, once one is kept.
     pub face: Option<String>,
+    /// Its own sign, in place of its set's, in the set's form.
+    pub sign: Option<String>,
 }
 
 impl Working {
