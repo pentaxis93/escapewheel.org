@@ -8,3 +8,9 @@
     repeating-linear-gradient(to right, var(--color-hairline) 0 1px, transparent 1px calc(100% / var(--geometry-minutes))) bottom / 100% 5px no-repeat,
     linear-gradient(var(--color-hairline), var(--color-hairline)) bottom / 100% 1px no-repeat;
 }
+/* Where the browser forces its own colors it drops the gradients, and the
+   rule would vanish; it keeps them, drawn in the colors the browser gives
+   text, and grey text for the minor divisions. */
+@media (forced-colors: active) {
+  .rule { forced-color-adjust: none; --color-ink-quiet: CanvasText; --color-hairline: GrayText; }
+}
