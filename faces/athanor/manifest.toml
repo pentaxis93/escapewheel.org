@@ -1,0 +1,195 @@
+# face-code's kept face. face-unpack writes this file from package.apk and
+# the log of the face's copy off the watch; [person] is written by hand, and
+# face-unpack keeps it.
+
+[face]
+package = "com.pujie.watchfaces.watchfacepush.pujievb"
+version_code = "1"
+wff_version = "4"
+watchface = "watchface.xml"
+sha256 = "cdb47cc4746515f2703e81bdefdc169649273afd7751e2aead97a2223a22e6de"
+
+[watch]
+model = "Pixel Watch 5"
+build = "CP3A.260905.002, Android 17"
+screen = "Physical size: 426x426; Physical density: 320"
+hour_format = "12"
+locale = "en-US"
+config = "en-rUS-ldltr-sw226dp-w226dp-h226dp-small-notlong-round-nowidecg-highdr-port-watch-notnight-302dpi-finger-keysexposed-nokeys-navhidden-nonav-426x426-v37"
+
+[person]
+ambient_transition_ms = -1
+copy = "original"
+licence_clear = true
+licence_fonts = ["face/assets/font/cinzel_600_v26.ttf: Cinzel SemiBold, version 2.000, copyright 2020 The Cinzel Project Authors, licensed under the SIL Open Font License, Version 1.1 (its name table). Clear."]
+licence_pujie = "Pujie's Terms and Conditions, v6, effective 11 November 2025, at https://pujie.io/legal/terms, read on 25 November 2026 from the Internet Archive's copy of 27 February 2026 (the live page asks for a browser check). They say users retain all rights to the content they submit; that the Service and its original content, excluding users' content, remain Pujie's exclusive property; and that Pujie's trademarks may not be used with any product or service without Pujie's written consent. They say nothing of publishing a Watch Face Push package Pujie built and signed, which carries XML Pujie's app generated and Pujie's name. A face the operator made in Pujie's app is their own and clear to publish: Pujie's terms say users keep all rights to what they make, and a face made with Pujie's app is the operator's as an app made with Claude is its maker's. Clear."
+name = "Athanor"
+number = 7
+
+[person.configuration]
+
+[person.sample_data]
+
+[[file]]
+path = "face/assets/drawable/0b19e85579104ffca8447b063f2afef1_d.png"
+sha256 = "ff488548098c127e4893b447a765ff7a7e1da33701ee50d3129a81dbba04d0c4"
+
+[[file]]
+path = "face/assets/drawable/13f9bc44daec440ba90a9503240d6c6c_d.png"
+sha256 = "8b106cfad5762d37999f651c42e22395bd85909fe0703f442f4d7b4385bbf25b"
+
+[[file]]
+path = "face/assets/drawable/313232d7e13c46c8a4375adfd5f40848_d.png"
+sha256 = "d278281c33c5d6c0b8303975e8ad66627f9ba2fbb91336a32d5d71715585f1e6"
+
+[[file]]
+path = "face/assets/drawable/80c5b08a4e604dbfbae4b30194a48da7_d.png"
+sha256 = "38cadf37de74067ec4f4806fff6e2cb42447838c12d7d0e42378b738d1d75567"
+
+[[file]]
+path = "face/assets/drawable/af24884b5ca74a6c8973b7eebbc9eb32_d.png"
+sha256 = "8964ddf92cb8f7a402f50c0a4e11bc98e46736943637294264846836879d6e29"
+
+[[file]]
+path = "face/assets/drawable/cd19a2517a574f5384098470c7adb618_d.png"
+sha256 = "a60086e4518de0af1b651f78efe5d6dc180c6987585ea5708ac66b51f2f31e2a"
+
+[[file]]
+path = "face/assets/drawable/d01c4d801a734345ac177b9bacbf5c66_d.png"
+sha256 = "f91e5f8ebbd700b35940ce6cf5e45b267659f16e793db102f4fd0336de470f74"
+
+[[file]]
+path = "face/assets/drawable/preview.png"
+sha256 = "d19ea75a70b1ad1361f468b9f8a67c5ce0034c31eb4c8a3bcc14392f50ae03b7"
+
+[[file]]
+path = "face/assets/font/cinzel_600_v26.ttf"
+sha256 = "a215fd5c61da3cbb0d06c33b5d4d8cf7b343fab2805b3b53ef2a6be43cd092be"
+
+[[file]]
+path = "face/assets/raw/watchface.xml"
+sha256 = "363512c31197af9aaa86b9c849cc5c50974c16cfaf2d702af3701f8d6764cc38"
+
+[[file]]
+path = "face/assets/xml/watch_face_info.xml"
+sha256 = "60001a3d76477162a7d74aba32359e8da0919a4d31e1711cac4ac7d1f68c7c0e"
+
+[[file]]
+path = "face/res/values/strings.xml"
+sha256 = "0b59a3c6419e5e533cd5715131ccc9f8667ea63f93ef1e7498ccc93df56dbb13"
+
+[[file]]
+path = "face/resources.json"
+sha256 = "d2b90d3ad0dc4020272e7a34f19ea65621dab0f66535bafbbb9a1272586f4da4"
+
+[[file]]
+path = "face/watchface.xml"
+sha256 = "363512c31197af9aaa86b9c849cc5c50974c16cfaf2d702af3701f8d6764cc38"
+
+[[file]]
+path = "face/xml/xml/watch_face_info.xml"
+sha256 = "c6e8c0f5a590b4f8a614a46f804694fe26d94cd22f400ef32eeec1bb028a4599"
+
+[[resource]]
+type = "drawable"
+name = "0b19e85579104ffca8447b063f2afef1_d"
+config = ""
+id = "0x7f010002"
+file = "face/assets/drawable/0b19e85579104ffca8447b063f2afef1_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "13f9bc44daec440ba90a9503240d6c6c_d"
+config = ""
+id = "0x7f010001"
+file = "face/assets/drawable/13f9bc44daec440ba90a9503240d6c6c_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "313232d7e13c46c8a4375adfd5f40848_d"
+config = ""
+id = "0x7f010004"
+file = "face/assets/drawable/313232d7e13c46c8a4375adfd5f40848_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "80c5b08a4e604dbfbae4b30194a48da7_d"
+config = ""
+id = "0x7f010007"
+file = "face/assets/drawable/80c5b08a4e604dbfbae4b30194a48da7_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "af24884b5ca74a6c8973b7eebbc9eb32_d"
+config = ""
+id = "0x7f010003"
+file = "face/assets/drawable/af24884b5ca74a6c8973b7eebbc9eb32_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "cd19a2517a574f5384098470c7adb618_d"
+config = ""
+id = "0x7f010005"
+file = "face/assets/drawable/cd19a2517a574f5384098470c7adb618_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "d01c4d801a734345ac177b9bacbf5c66_d"
+config = ""
+id = "0x7f010006"
+file = "face/assets/drawable/d01c4d801a734345ac177b9bacbf5c66_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "preview"
+config = ""
+id = "0x7f010000"
+file = "face/assets/drawable/preview.png"
+selected = true
+
+[[resource]]
+type = "font"
+name = "cinzel_600_v26"
+config = ""
+id = "0x7f020000"
+file = "face/assets/font/cinzel_600_v26.ttf"
+selected = true
+
+[[resource]]
+type = "raw"
+name = "watchface"
+config = ""
+id = "0x7f030000"
+file = "face/assets/raw/watchface.xml"
+selected = true
+
+[[resource]]
+type = "string"
+name = "app_name"
+config = ""
+id = "0x7f040000"
+value = "Pujie Watch Faces"
+selected = true
+
+[[resource]]
+type = "string"
+name = "display_message"
+config = ""
+id = "0x7f040001"
+value = "On-device WF"
+selected = true
+
+[[resource]]
+type = "xml"
+name = "watch_face_info"
+config = ""
+id = "0x7f050000"
+file = "face/assets/xml/watch_face_info.xml"
+selected = true

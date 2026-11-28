@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "key": "0b19e85579104ffca8447b063f2afef1_d",
+      "path": "assets/drawable/0b19e85579104ffca8447b063f2afef1_d.png"
+    },
+    {
+      "key": "13f9bc44daec440ba90a9503240d6c6c_d",
+      "path": "assets/drawable/13f9bc44daec440ba90a9503240d6c6c_d.png"
+    },
+    {
+      "key": "313232d7e13c46c8a4375adfd5f40848_d",
+      "path": "assets/drawable/313232d7e13c46c8a4375adfd5f40848_d.png"
+    },
+    {
+      "key": "80c5b08a4e604dbfbae4b30194a48da7_d",
+      "path": "assets/drawable/80c5b08a4e604dbfbae4b30194a48da7_d.png"
+    },
+    {
+      "key": "af24884b5ca74a6c8973b7eebbc9eb32_d",
+      "path": "assets/drawable/af24884b5ca74a6c8973b7eebbc9eb32_d.png"
+    },
+    {
+      "key": "cd19a2517a574f5384098470c7adb618_d",
+      "path": "assets/drawable/cd19a2517a574f5384098470c7adb618_d.png"
+    },
+    {
+      "key": "cinzel_600_v26",
+      "path": "assets/font/cinzel_600_v26.ttf"
+    },
+    {
+      "key": "d01c4d801a734345ac177b9bacbf5c66_d",
+      "path": "assets/drawable/d01c4d801a734345ac177b9bacbf5c66_d.png"
+    },
+    {
+      "key": "preview",
+      "path": "assets/drawable/preview.png"
+    }
+  ],
+  "strings": [
+    "res/values/strings.xml"
+  ],
+  "xml": "watchface.xml"
+}
