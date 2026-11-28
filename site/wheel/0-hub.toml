@@ -69,7 +69,8 @@ face = "nadir"
 [[set.working]]
 name = "Samāna"
 seq = 7
-line = "Assimilation, equilibrium, and quiet internal repair."
+line = "Core assimilation, metabolic equilibrium, and quiet internal repair."
+face = "athanor"
 
 [[set.working]]
 name = "Udāna"
