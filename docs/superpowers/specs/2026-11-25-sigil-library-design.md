@@ -593,9 +593,11 @@ one's right, and else in the row below. Where one strand ends its column
 ends, and the other runs on alone. A working is placed by its strand and its
 place in the sequence, and by nothing else: a pass that has more clearings
 than chargings closes on a clearing, the next then opens on a charging, and
-the first column of its first row stands empty beside it. On a narrow screen
-the same list runs in one column, in the same order, each working under its
-mark. Nothing is indented, and nothing is drawn across the columns.
+the first column of its first row stands empty beside it. A narrow screen
+keeps the two columns, so that the two strands are seen there as two groups,
+at a glance: a working is stacked in its column, its face above its mark and
+name, and a face stands whole. Nothing is indented, and nothing is drawn
+across the columns.
 
 Every working has one form, in either column and at every width: its
 breath's mark, its face where it is made, then its name, its line, and its
@@ -1217,11 +1219,12 @@ service, since the tailnet also holds the city's servers.
 - **The ledger:** the render tests prove a pass's workings in the order of
   their numbers, whatever a rule of alternation would give, each under its
   strand's mark and class, on the map and on its page. The browser tests
-  prove the layout: on a wide screen, at 100% and at 150%, each strand is
-  one column with every name of it on one line, the workings read across
-  stand in their order, and a clearing and the charging after it share a
-  row; a pass that opens on its second strand keeps its first column empty
-  beside it; and on a phone the workings run in one column, in order.
+  prove the layout: on a wide screen, at 100% and at 150%, and on a phone,
+  each strand is one column with every name of it on one line, the workings
+  read across stand in their order, and a clearing and the charging after it
+  share a row; a pass that opens on its second strand keeps its first column
+  empty beside it; and on a phone a working's face stands whole in its
+  column, above its name.
 - **The path:** the render tests prove the home page's map, each face under
   its group and a group with none keeping its row, a pass of two strands
   with a face set as a ledger, every working of it shown, and one

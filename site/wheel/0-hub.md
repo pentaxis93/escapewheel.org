@@ -9,6 +9,5 @@ technical vocabularies, one set for the clearing and one for the charging,
 and no two sets are synonymous. The vocabulary varies from pass to pass; the
 referent is invariant.
 
-Within a pass the two strands are braided. Clearing and charge interleave,
-as exhalation and inhalation: the pass opens with a clearing, the two take
-turns while both last, and the longer strand then runs on to its end.
+Within a pass the two strands are braided: clearing and charge interleave,
+as exhalation and inhalation.

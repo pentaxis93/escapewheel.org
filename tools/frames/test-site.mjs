@@ -19,8 +19,9 @@
 // domain on it is a link the keyboard reaches; a pass's ledger sets its two
 // strands in two columns on a wide screen, at 100% and at 150%, a row to
 // each turn, read across in the workings' order, with every name of a column
-// on one line, and runs in one column on a phone; a ledger places a working
-// by its strand alone, whichever strand a pass opens or closes on; and no
+// on one line, and keeps the two columns on a phone, where a working's face
+// stands whole above its name; a ledger places a working by its strand
+// alone, whichever strand a pass opens or closes on; and no
 // page scrolls sideways at a phone's width.
 //
 // Usage: node tools/frames/test-site.mjs
@@ -379,13 +380,24 @@ window.ready = true;
 {
   // The Wheel's figure and a pass's ledger, in the rendered site.
   const site = await serve(join(root, "target/check-a"));
-  // What a ledger's workings measure: each one's strand, its place, and
-  // where its name begins.
+  // What a ledger's workings measure: each one's strand, its place, where
+  // its name begins, and its face where it has one.
   const turns = p => p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => [...ledger.querySelectorAll(".turn")].map(turn => {
-    const [box, name] = [turn.getBoundingClientRect(), turn.querySelector(".name").getBoundingClientRect()];
-    return { side: turn.classList.contains("a") ? "a" : "b", top: box.top, left: box.left, bottom: box.bottom, name: name.left };
+    const [box, name, face] = [turn.getBoundingClientRect(), turn.querySelector(".name").getBoundingClientRect(), turn.querySelector(".face-link")?.getBoundingClientRect()];
+    return { side: turn.classList.contains("a") ? "a" : "b", top: box.top, left: box.left, right: box.right, bottom: box.bottom, name: name.left, nameTop: name.top, face: face && { left: face.left, right: face.right, bottom: face.bottom, width: face.width } };
   })).filter(found => found.length > 0));
   const near = (a, b) => Math.abs(a - b) < 1;
+  // A ledger's matrix, at every width. Each strand is one column, the first
+  // to the left, and every name of a column begins on one line.
+  const columns = found => {
+    const [a, b] = ["a", "b"].map(side => found.filter(t => t.side === side));
+    return [a, b].every(strand => strand.every(t => near(t.left, strand[0].left) && near(t.name, strand[0].name))) && (a.length === 0 || b.length === 0 || a[0].left < b[0].left);
+  };
+  // Read across, row by row, the workings come in their order: each stands
+  // in the row of the one before it, to its right, or in a row below.
+  const across = found => found.every((t, i) => i === 0 || (near(t.top, found[i - 1].top) ? t.left > found[i - 1].left : t.top > found[i - 1].top));
+  // A working of the first strand and the second's after it share a row.
+  const paired = found => found.every((t, i) => i === 0 || !(found[i - 1].side === "a" && t.side === "b") || near(t.top, found[i - 1].top));
   let hub = "/";
   {
     // A phone.
@@ -417,8 +429,15 @@ window.ready = true;
     check(dial.focused, "and the keyboard reaches it");
     await p.goto(`${site.origin}${hub}`);
     await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 30000 });
+    await p.evaluate(() => document.fonts.ready);
     const ledgers = await turns(p);
-    check(ledgers.length > 0 && ledgers.every(found => found.every((t, i) => near(t.left, found[0].left) && (i === 0 || t.top >= found[i - 1].bottom - 1))), `at a phone's width a pass's workings run in one column, in their order (${ledgers.length} passes)`);
+    // A phone keeps the two columns, so that the strands are seen as two
+    // groups there too.
+    check(ledgers.length > 0 && ledgers.every(columns), `at a phone's width each strand of a pass is one column, every name of it on one line (${ledgers.length} passes)`);
+    check(ledgers.every(across), "at a phone's width, read across, a pass's workings stand in their order");
+    check(ledgers.every(paired), "at a phone's width a clearing and the charging after it share a row");
+    const faces = ledgers.flat().filter(t => t.face);
+    check(faces.length > 0 && faces.every(t => t.face.left >= t.left - 1 && t.face.right <= t.right + 1 && t.face.bottom <= t.nameTop + 1 && t.face.width >= 72), `at a phone's width a working's face stands whole in its column, above its name (${faces.length} faces)`);
     await p.close();
   }
   for (const [width, scale, zoom] of [[1440, 1, "100%"], [960, 1.5, "150%"]]) {
@@ -429,18 +448,9 @@ window.ready = true;
     await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 30000 });
     await p.evaluate(() => document.fonts.ready);
     const ledgers = await turns(p);
-    const columns = ledgers.every(found => {
-      const [a, b] = ["a", "b"].map(side => found.filter(t => t.side === side));
-      return [a, b].every(strand => strand.every(t => near(t.left, strand[0].left) && near(t.name, strand[0].name))) && (a.length === 0 || b.length === 0 || a[0].left < b[0].left);
-    });
-    check(ledgers.length > 0 && columns, `wide at ${zoom}: each strand of a pass is one column, every name of it on one line (${ledgers.length} passes)`);
-    // Read across, row by row, the workings come in their order: each
-    // stands in the row of the one before it, to its right, or in a row
-    // below.
-    const across = ledgers.every(found => found.every((t, i) => i === 0 || (near(t.top, found[i - 1].top) ? t.left > found[i - 1].left : t.top > found[i - 1].top)));
-    check(across, `wide at ${zoom}: read across, a pass's workings stand in their order`);
-    const paired = ledgers.every(found => found.every((t, i) => i === 0 || !(found[i - 1].side === "a" && t.side === "b") || near(t.top, found[i - 1].top)));
-    check(paired, `wide at ${zoom}: a clearing and the charging after it share a row`);
+    check(ledgers.length > 0 && ledgers.every(columns), `wide at ${zoom}: each strand of a pass is one column, every name of it on one line (${ledgers.length} passes)`);
+    check(ledgers.every(across), `wide at ${zoom}: read across, a pass's workings stand in their order`);
+    check(ledgers.every(paired), `wide at ${zoom}: a clearing and the charging after it share a row`);
     await context.close();
   }
   {

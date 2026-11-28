@@ -1316,9 +1316,9 @@ enum Ledger<'a> {
 /// carries the same mark. The workings stand in one list in the Wheel's
 /// sequence, which is the markup's order; the stylesheet sets each in its
 /// strand's column, in the row of the working before it where it stands to
-/// that one's right and else in the row below, so that on a wide screen the
-/// two strands stand side by side and are read across, turn by turn, in that
-/// same sequence, and on a narrow one the list runs in one column. A cell is
+/// that one's right and else in the row below, so that at every width the
+/// two strands stand side by side, seen as two groups, and are read across,
+/// turn by turn, in that same sequence. A cell is
 /// placed by its strand alone: nothing here assumes which strand a pass
 /// opens on, or which is the longer. A working carries its strand's heading
 /// as text that only a reader who cannot see its column is told.

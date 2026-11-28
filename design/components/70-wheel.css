@@ -98,25 +98,32 @@
 
 /* The ledger: a pass of two strands, on the map and on its part's page. Its
    strands' headings stand first, each under its breath's mark, and then its
-   workings, one list in the Wheel's sequence. On a wide screen the list is
+   workings, one list in the Wheel's sequence. At every width the list is
    set in two columns, the first strand's on the left and the second's on
-   the right: each working takes its strand's column, in the row of the
-   working before it where it stands to that one's right, and else in the
-   row below, so a row is a turn, and the rows read across are the sequence.
-   Where one
-   strand ends its column ends, and the other runs on alone. On a narrow
-   screen the same list runs in one column. Every working has one form in
-   either column and at every width: its breath's mark, its face where it
-   is made, then its name, its line and its entry. A pass with a face keeps
-   the faces' column for all its workings, so that their names stand in one
-   line. Nothing is drawn across the columns but a rule between them. */
-.ledger { margin-top: var(--space-2); }
-.strand-head { display: flex; align-items: center; gap: var(--space-3); margin: 0; padding-block: var(--space-2); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
-.turns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
-.turn { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: var(--space-3); align-items: center; padding-block: var(--space-3); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
-.ledger.faced .turn { grid-template-columns: 9px var(--well-size) minmax(0, 1fr); }
-.ledger.faced .turn:not(.made) > .what { grid-column: 3; }
-.turn > .what { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; row-gap: 2px; min-width: 0; }
+   the right, so that the two strands are seen as two groups: each working
+   takes its strand's column, in the row of the working before it where it
+   stands to that one's right, and else in the row below, so a row is a
+   turn, and the rows read across are the sequence. Where one strand ends
+   its column ends, and the other runs on alone. Every working has one form
+   in either column: its breath's mark, its face where it is made, then its
+   name, its line and its entry. On a narrow screen a working is stacked,
+   its face above its mark and name, so that a column holds a face whole; on
+   a wide one it runs across, and a pass with a face keeps the faces' column
+   for all its workings, so that their names stand in one line. Nothing is
+   drawn across the columns but a rule between them. */
+.ledger { margin-top: var(--space-2); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.strand-head { display: block; margin: 0; padding-left: calc(9px + var(--space-2)); padding-block: var(--space-2); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); min-width: 0; overflow-wrap: break-word; }
+.turns { list-style: none; margin: 0; padding: 0; display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.strand-head > .breath { margin-left: calc(-9px - var(--space-2)); margin-right: var(--space-2); }
+.turn { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: var(--space-2); row-gap: var(--space-2); align-items: start; align-content: start; padding-block: var(--space-3); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
+.strand-head.a, .turn.a { grid-column: 1; padding-right: var(--space-3); border-right: 1px solid var(--color-hairline); }
+.strand-head.b, .turn.b { grid-column: 2; padding-left: var(--space-3); border-left: 1px solid var(--color-hairline); margin-left: -1px; }
+.strand-head.b { padding-left: calc(var(--space-3) + 9px + var(--space-2)); }
+.turn > .breath { margin-top: .45em; margin-top: calc((1lh - 9px) / 2); }
+.turn.made > .face-link { grid-area: 1 / 1 / 2 / -1; justify-self: start; }
+.turn.made > .breath { grid-area: 2 / 1; }
+.turn.made > .what { grid-area: 2 / 2; }
+.turn > .what { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; row-gap: 2px; min-width: 0; overflow-wrap: break-word; }
 .turn .name { font-weight: var(--font-weight-bold); }
 .turn .line { color: var(--color-ink-quiet); }
 .turn .entry-link { margin-top: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
@@ -133,10 +140,15 @@
 .turn:target > .breath { border-color: var(--color-accent); }
 .turn.b:target > .breath { background: var(--color-accent); }
 @media (min-width: 721px) {
-  .ledger { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .ledger > .turns { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .strand-head.a, .turn.a { grid-column: 1; padding-right: var(--space-6); border-right: 1px solid var(--color-hairline); }
-  .strand-head.b, .turn.b { grid-column: 2; padding-left: var(--space-6); border-left: 1px solid var(--color-hairline); margin-left: -1px; }
+  .strand-head { display: flex; align-items: center; gap: var(--space-3); padding-left: 0; }
+  .strand-head > .breath { margin-inline: 0; }
+  .turn { column-gap: var(--space-3); align-items: center; align-content: normal; }
+  .turn > .breath { margin-top: 0; }
+  .ledger.faced .turn { grid-template-columns: 9px var(--well-size) minmax(0, 1fr); }
+  .ledger.faced .turn.made > .breath, .ledger.faced .turn.made > .face-link, .ledger.faced .turn.made > .what { grid-area: auto; }
+  .ledger.faced .turn:not(.made) > .what { grid-column: 3; }
+  .strand-head.a, .turn.a { padding-right: var(--space-6); }
+  .strand-head.b, .turn.b { padding-left: var(--space-6); }
 }
 
 /* A part's page: its head and telling at the text's measure, then its
