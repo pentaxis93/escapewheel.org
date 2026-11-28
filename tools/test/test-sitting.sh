@@ -37,6 +37,7 @@ test_whole_sitting() {
 	assert_nowhere "$ADDRESS" "$T/unpacked"
 	assert_nowhere "10.0.0.5" "$T/unpacked"
 	assert_no_file "$T/hold"
+	assert_sent
 	teardown
 }
 
@@ -62,6 +63,7 @@ EOF
 	assert_no_file "$T/hold"
 	assert_calls '^adb disconnect'
 	assert_log "interrupted"
+	assert_not_sent
 	wait
 	teardown
 }
@@ -74,9 +76,11 @@ test_pull_refused() {
 	assert_status 1
 	assert_output "Nothing on the watch has changed"
 	assert_log "route failed: the watch refused"
+	assert_output "nothing is sent to Babbie"
 	assert_calls '^adb disconnect'
 	assert_file "$(archive)"
 	assert_no_file "$T/hold"
+	assert_not_sent
 	teardown
 }
 
@@ -87,6 +91,7 @@ test_not_a_face() {
 	assert_status 1
 	assert_output "Nothing on the watch has changed"
 	assert_log "route failed: the package copied is not a Watch Face Format package"
+	assert_not_sent
 	teardown
 }
 
@@ -98,6 +103,7 @@ test_connect_fails() {
 	assert_status 1
 	assert_output "Nothing has been sent to it"
 	assert_no_calls '^adb -s'
+	assert_not_sent
 	teardown
 }
 
@@ -171,6 +177,8 @@ EOF
 	chmod -R u+w "$T/hold" 2> /dev/null
 	assert_status 1
 	assert_output "could not be deleted"
+	assert_not_sent
+	assert_output "nothing is sent"
 	teardown
 }
 
@@ -331,6 +339,7 @@ test_input_ends_at_the_name() {
 	[ -z "$(ls "$OUTD"/sitting-*/packages)" ] || fail "a package was kept"
 	assert_no_file "$T/hold"
 	assert_calls '^adb disconnect'
+	assert_not_sent
 	teardown
 }
 
@@ -351,48 +360,84 @@ test_named_at_step_3_and_again() {
 	teardown
 }
 
-# run_one_line FACE: runs the one line of sitting-steps.md's "Copying one
-# face", with the day's face, under a home of its own, with seal running the
-# script and scp copying into $T/babbie; sets STATUS.
-run_one_line() {
-	line=$(grep "^printf '1" "$ROOT/docs/sitting-steps.md" | sed "s/'Cupel'/'$1'/")
-	[ -n "$line" ] || fail "sitting-steps.md gives no one line"
-	export HOME="$T/home"
-	mkdir -p "$HOME/.local/state/face-code/sittings" "$T/babbie"
-	printf '#!/bin/sh\nexec %s %s "$HOME/.local/state/face-code/sittings"\n' "$SHELL_UNDER_TEST" "$ROOT/tools/sitting.sh" > "$T/bin/seal"
-	printf '#!/bin/sh\ncp "$1" "%s/"\n' "$T/babbie" > "$T/bin/scp"
-	chmod +x "$T/bin/seal" "$T/bin/scp"
-	PATH="$T/bin:$PATH" "$SHELL_UNDER_TEST" -c "$line" > "$T/output.txt" 2>&1
+# run_seal ANSWER...: installs seal by the line of sitting-steps.md's step B,
+# under a home of its own, and runs it with the answers typed at the
+# keyboard; sets STATUS. The sittings folder stands in for $OUTD.
+run_seal() {
+	line=$(grep "^printf '%s\\\\n' '#!/bin/sh'" "$ROOT/docs/sitting-steps.md")
+	[ -n "$line" ] || fail "sitting-steps.md's step B gives no line that writes seal"
+	h=$T/home
+	mkdir -p "$h/.local/bin" "$h/.local/state/face-code/sittings" "$h/.local/share/face-code"
+	ln -s "$ROOT/tools" "$h/.local/share/face-code/tools"
+	HOME=$h "$SHELL_UNDER_TEST" -c "$line" && chmod +x "$h/.local/bin/seal"
+	rmdir "$OUTD" && ln -s "$h/.local/state/face-code/sittings" "$OUTD"
+	printf '%s\n' "$@" > "$T/answers"
+	HOME=$h PATH="$h/.local/bin:$T/bin:$PATH" "$SHELL_UNDER_TEST" -c seal < "$T/answers" > "$T/output.txt" 2>&1
 	STATUS=$?
 }
 
-test_one_line() {
-	TEST=one_line
-	# The documented line answers all at once; the answers reach the script
-	# though adb shell reads its input, and the archive is sent.
+test_seal() {
+	TEST=seal
+	# The day's sitting is seal alone. The remembered port fails, as it does
+	# whenever Wireless debugging restarts, and mDNS finds nothing: the
+	# operator types the address when asked, and seal ends the sitting by
+	# sending the archive to Babbie and printing its SHA-256.
 	setup "$PUJIE_PKG" first.apk
 	rm -f "$STANDIN/after-pull"
 	remember_address "$ADDRESS"
-	run_one_line Cupel
+	touch "$STANDIN/dropped"
+	echo 10.0.0.5:40777 > "$STANDIN/new-address"
+	run_seal 10.0.0.5:40777 1 Cupel done
 	assert_status 0
-	[ "$(ls "$T/babbie")" = "$(ls "$HOME/.local/state/face-code/sittings" | grep '[.]tar$')" ] || fail "sent: $(ls "$T/babbie")"
-	tar -xf "$T/babbie"/*.tar -C "$T/babbie"
+	assert_output "Enter the address the watch shows under Wireless debugging"
+	assert_sent
+	tar -xf "$(archive)" -C "$T/babbie"
 	[ "$(ls "$T"/babbie/sitting-*/packages)" = cupel.apk ] || fail "packages: $(ls "$T"/babbie/sitting-*/packages)"
-	grep -q "$(sha256sum "$T"/babbie/*.tar | cut -d ' ' -f 1)" "$T/output.txt" || fail "the line printed no SHA-256 of the archive"
+	assert_allowed_calls
+	assert_nothing_after_disconnect
 	teardown
 }
 
-test_one_line_two_packages() {
-	TEST=one_line_two_packages
-	# With two packages listed, the line sends nothing, and says so.
+test_two_packages_listed() {
+	TEST=two_packages_listed
+	# With two packages listed, a face may be kept under another's name: the
+	# sitting packs its archive but sends nothing, and says so.
 	setup "$PUJIE_PKG" first.apk
 	rm -f "$STANDIN/after-pull"
 	printf '%s\n%s\n' "$PUJIE_PKG" "$SV_PKG" > "$STANDIN/packages"
-	remember_address "$ADDRESS"
-	run_one_line Cupel
-	[ "$STATUS" -ne 0 ] || fail "the line succeeded"
-	[ -z "$(ls "$T/babbie")" ] || fail "sent: $(ls "$T/babbie")"
+	run_sitting "$ADDRESS" 1 Cupel done
+	assert_status 1
+	assert_file "$(archive)"
+	assert_not_sent
 	assert_output "nothing is sent"
+	assert_output "Tell the liaison"
+	teardown
+}
+
+test_two_packages_at_step_4() {
+	TEST=two_packages_at_step_4
+	# One package at step 2, two at step 4: nothing is sent.
+	setup "$FIRST_PKG" first.apk
+	printf '%s\n%s\n' "$FIRST_PKG" "$SV_PKG" > "$STANDIN/after-pull"
+	run_sitting "$ADDRESS" 1 Panthera salt-and-void 2 done
+	assert_status 1
+	assert_log "face copied: the Wheel working salt-and-void, package $SV_PKG"
+	assert_not_sent
+	assert_output "nothing is sent"
+	teardown
+}
+
+test_send_fails() {
+	TEST=send_fails
+	# Babbie cannot be reached: the archive stays packed, and the operator is
+	# told to copy it by hand.
+	setup "$FIRST_PKG" first.apk
+	touch "$T/scp-fails"
+	run_sitting $WHEEL
+	assert_status 1
+	assert_file "$(archive)"
+	assert_output "could not be sent to Babbie"
+	[ -z "$(ls "$T/babbie")" ] || fail "sent: $(ls "$T/babbie")"
 	teardown
 }
 
@@ -401,7 +446,7 @@ TESTS=${*:-"whole_sitting interrupted_before_the_name \
 	drop_in_a_command_substitution hold_not_deleted one_package_for_every_face one_face \
 	input_ends_at_step_4 remembered_address already_connected remembered_port_changed \
 	remembered_and_lookup_fail input_ends_at_the_name named_at_step_3_and_again \
-	one_line one_line_two_packages"}
+	seal two_packages_listed two_packages_at_step_4 send_fails"}
 for t in $TESTS; do
 	echo "test_$t"
 	"test_$t"

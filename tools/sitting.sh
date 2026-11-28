@@ -2,7 +2,10 @@
 # face-code's sitting script. It runs on the operator's own computer beside
 # the watch and follows the steps in docs/sitting-steps.md. It copies faces'
 # packages off the watch, and only reads from it: it sends the watch no input
-# and leaves nothing on it. It copies the face that is on the watch.
+# and leaves nothing on it. It copies the face that is on the watch. At the
+# end of a sitting that copied its faces, it prints the SHA-256 of the
+# sitting's archive and sends the archive to Babbie's ~/face-code/incoming/,
+# unless the watch listed more than one Watch Face Push package.
 #
 # The script takes every face it copies to be a Wheel working, and asks only
 # for each face's name. Nothing that names a face is written into the sitting
@@ -17,7 +20,8 @@
 #
 # Usage: sh tools/sitting.sh <directory to hold the sitting folder>
 #
-# ADB names the program to run (the tests point it at a stand-in).
+# ADB names the program to run (the tests point it at a stand-in), and scp
+# is the one on the PATH (the tests put a stand-in there).
 # SITTING_HOLD names the holding folder, for the tests only.
 
 set -u
@@ -47,6 +51,10 @@ REMEMBER_DIR=${XDG_STATE_HOME:-$HOME/.local/state}/face-code
 REMEMBER=$REMEMBER_DIR/watch-address
 INPUT_ENDED=no
 RESULT=0
+# Babbie's folder for sittings, and whether any listing of the watch's
+# Watch Face Push packages showed more than one.
+SEND_TO=babbie:face-code/incoming/
+LISTED_MORE=no
 
 # --- Small helpers -------------------------------------------------------
 
@@ -182,10 +190,12 @@ find_watch() {
 prop() { w shell getprop "$1" | tr -d '\r'; }
 
 # list_faces FILE: writes every Watch Face Push package on the watch into FILE,
-# which is always in the holding folder.
+# which is always in the holding folder. A listing of more than one keeps the
+# archive from being sent.
 list_faces() {
 	w shell pm list packages | tr -d '\r' | sed -n 's/^package://p' |
 		grep '\.watchfacepush\.' | sort > "$1"
+	[ "$(wc -l < "$1" | tr -d ' ')" -le 1 ] || LISTED_MORE=yes
 }
 
 # choose_active: asks the operator which listed face is on the watch and sets
@@ -244,7 +254,21 @@ pack() {
 	say ""
 	say "The sitting folder is packed: $OUT/$NAME.tar"
 	say "Its SHA-256 is $(sha "$OUT/$NAME.tar")."
-	say "Copy it to Babbie as step 6 of the steps says."
+}
+
+# send: step 6, the archive copied to Babbie. It is not sent where the watch
+# listed more than one Watch Face Push package, since a face chosen from the
+# list may then be kept under another's name.
+send() {
+	if [ "$LISTED_MORE" = yes ]; then
+		say "The watch listed more than one Watch Face Push package, so nothing is sent. Tell the liaison."
+		return 1
+	fi
+	if ! scp -q -o ConnectTimeout=30 "$OUT/$NAME.tar" "$SEND_TO"; then
+		say "The archive could not be sent to Babbie. Copy it as step 6 of the steps says, and tell the liaison."
+		return 1
+	fi
+	say "It is sent to Babbie. Tell the liaison it is sent, with its SHA-256."
 }
 
 undo_reminder() {
@@ -255,13 +279,23 @@ undo_reminder() {
 	return 0
 }
 
-# finish STATUS: ends the sitting, packing what it has. It exits with STATUS,
-# or with 1 if anything in the ending failed.
+# finish STATUS: ends the sitting, packing what it has, and sends the archive
+# when the sitting has gone well. It exits with STATUS, or with 1 if anything
+# in the ending failed.
 finish() {
 	disconnect
 	delete_hold || RESULT=1
 	rm -rf "$STATE"
-	pack
+	if pack; then
+		if [ "$1" -eq 0 ] && [ "$RESULT" -eq 0 ]; then
+			send || RESULT=1
+		else
+			say "The sitting did not end well, so nothing is sent to Babbie."
+		fi
+	else
+		say "The sitting folder could not be packed, so nothing is sent. Tell the liaison."
+		RESULT=1
+	fi
 	undo_reminder
 	[ "$1" -ne 0 ] && exit "$1"
 	exit "$RESULT"

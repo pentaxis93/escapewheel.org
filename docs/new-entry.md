@@ -127,13 +127,13 @@ t=$(mktemp -d); tar -xf ~/face-code/outgoing/face-code-sitting-kit.tar -C "$t"
 sh "$t/tools/test/test-sitting.sh"
 ```
 
-**The mail for the operator.** Mail the liaison, with `--notify`, the
-commands the operator runs: step B's "A new kit" with the kit's SHA-256
-where the kit is new, then the one line of "Copying one face", with the
-day's face name in it. The operator's daily act is then to turn on
-Wireless debugging at the watch, paste that line on Oreb, and give the
-liaison the SHA-256 it prints. The liaison mails it back once the archive
-reaches `~/face-code/incoming/`.
+**The mail for the operator.** Mail the liaison, with `--notify`, what the
+operator runs: step B's "A new kit" with the kit's SHA-256 where the kit is
+new, then `seal` alone, with the name of the day's face. The operator's
+daily act is then to turn on Wireless debugging at the watch, run `seal` on
+Oreb, answering its questions at the keyboard, and give the liaison the
+SHA-256 it prints: `seal` sends the archive to `~/face-code/incoming/`
+itself. The liaison mails the SHA-256 back once the archive is there.
 
 ## 4. Keep the face
 
@@ -318,7 +318,7 @@ liaison that it is live, with its address. A fix found afterward is a new
 patch, merged and published the same way.
 
 Where the change touched the sitting's files, pack the new kit from `main`
-(step 3) and mail its SHA-256 with the next sitting's line.
+(step 3) and mail its SHA-256 with the next sitting's `seal`.
 
 ## 9. The gaps
 

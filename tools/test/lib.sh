@@ -29,6 +29,19 @@ setup() {
 	export ADB="$ROOT/tools/test/stand-in/adb"
 	export SITTING_HOLD="$T/hold"
 	export XDG_STATE_HOME="$T/xdg-state"
+	# Babbie, for the sending at the sitting's end: scp records each call and
+	# copies the file it is given into $T/babbie, unless scp-fails is present.
+	mkdir -p "$T/babbie"
+	cat > "$T/bin/scp" << EOF
+#!/bin/sh
+printf 'scp %s\n' "\$*" >> "$T/scp.log"
+[ -e "$T/scp-fails" ] && { echo "ssh: connect to host babbie: Connection refused" >&2; exit 1; }
+while [ \$# -gt 0 ]; do
+	case \$1 in -o) shift 2 ;; -*) shift ;; *) exec cp "\$1" "$T/babbie/" ;; esac
+done
+exit 1
+EOF
+	chmod +x "$T/bin/scp"
 }
 
 # remember_address ADDRESS: the address a previous sitting kept.
@@ -46,6 +59,25 @@ run_sitting() {
 }
 
 archive() { ls "$OUTD"/*.tar 2> /dev/null | head -n 1; }
+
+# assert_sent: the sitting's archive, and only it, reached Babbie's
+# ~/face-code/incoming/, whole, and its SHA-256 was printed.
+assert_sent() {
+	a=$(archive)
+	[ -n "$a" ] || { fail "no archive was packed"; return; }
+	[ "$(ls "$T/babbie")" = "$(basename "$a")" ] || { fail "sent: $(ls "$T/babbie")"; return; }
+	cmp -s "$T/babbie/$(basename "$a")" "$a" || fail "the archive sent is not the one packed"
+	[ "$(sed "s|^scp -q -o ConnectTimeout=30 [^ ]*/\([^ /]*\) babbie:face-code/incoming/$|\1|" "$T/scp.log")" = "$(basename "$a")" ] ||
+		fail "scp calls: $(cat "$T/scp.log")"
+	assert_output "Its SHA-256 is $(sha256sum "$a" | cut -d ' ' -f 1)."
+	assert_output "It is sent to Babbie"
+}
+
+# assert_not_sent: nothing reached Babbie.
+assert_not_sent() {
+	[ ! -e "$T/scp.log" ] || fail "scp was called: $(cat "$T/scp.log")"
+	[ -z "$(ls "$T/babbie")" ] || fail "sent: $(ls "$T/babbie")"
+}
 
 # unpack_archive: extracts the archive into $T/unpacked.
 unpack_archive() {

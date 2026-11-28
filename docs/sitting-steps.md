@@ -37,7 +37,8 @@ ssh babbie 'mkdir -p ~/face-code/incoming'
 scp face-code-test.txt babbie:face-code/incoming/
 ```
 
-Tell the liaison it is sent; the build confirms it arrived.
+Tell the liaison it is sent; the build confirms it arrived. Each sitting
+sends its archive by this route.
 *Undo:* `rm face-code-test.txt`, and the build deletes its copy on Babbie.
 If `scp` cannot reach Babbie, put the test file wherever you can reach from
 both and tell the liaison where.
@@ -114,7 +115,7 @@ Enter the code. When the watch asks whether to allow debugging, answer
 **Allow**, not "Always allow on this network".
 *Undo:* step 7.
 
-### 2 to 5. The sitting script
+### 2 to 6. The sitting script
 
 **Run the sitting script.**
 
@@ -123,7 +124,8 @@ seal
 ```
 
 It runs `~/.local/share/face-code/tools/sitting.sh` on
-`~/.local/state/face-code/sittings`.
+`~/.local/state/face-code/sittings`, and asks its questions at the keyboard:
+answer each one there.
 
 It connects at the address remembered from the last sitting. If that fails,
 as it does when Wireless debugging has restarted and its port has changed,
@@ -149,7 +151,10 @@ sitting, the script reconnects the same way and goes on. Then:
   knows a new face by its package's content: if the copy matches a face
   already copied, it says that the face on the watch is still that one, and
   asks again. Enter **done** when no face is left;
-- step 5: after **done**, it disconnects from the watch.
+- step 5: after **done**, it disconnects from the watch;
+- step 6: it packs the sitting into an archive, prints the archive's
+  SHA-256, and sends it to Babbie's `~/face-code/incoming/`, unless the
+  watch listed more than one Watch Face Push package.
 
 If the script says **The route failed**, the first face could not be copied
 and nothing on the watch has changed; tell the liaison what it said.
@@ -158,14 +163,23 @@ copies packages off it.
 
 ### 6. Send
 
-**Copy the sitting's archive to Babbie.** The script printed its path and
-SHA-256. On the side computer:
+**The script does step 6 itself.** It sends the sitting's archive to
+Babbie's `~/face-code/incoming/` and prints the archive's SHA-256. When it
+says the archive is sent, tell the liaison so, with that SHA-256.
+
+It sends nothing in three cases, and says so:
+
+- the watch listed more than one Watch Face Push package, at any time the
+  script looked: a face chosen from the list may then be kept under
+  another's name, so tell the liaison;
+- the sitting stopped on a failure, such as **The route failed**;
+- Babbie could not be reached. Copy the archive by hand, from the path the
+  script printed, then tell the liaison:
 
 ```sh
 scp ~/.local/state/face-code/sittings/sitting-<stamp>.tar babbie:face-code/incoming/
 ```
 
-Tell the liaison it is sent, with the SHA-256 the script printed.
 *Undo:* once the build confirms it arrived whole, the side computer's copy
 may go:
 `rm -r ~/.local/state/face-code/sittings/sitting-<stamp> ~/.local/state/face-code/sittings/sitting-<stamp>.tar`.
@@ -195,35 +209,23 @@ once:
 
 1. On the watch, turn on Wireless debugging (step 1b). Oreb keeps `adb` and
    its key between sittings, so steps 1a and 1c are skipped.
-2. On Oreb, run `seal`. It connects at the remembered address, and asks for
-   the address only if it cannot find the watch.
+2. On Oreb, run `seal`, and answer its questions at the keyboard. It
+   connects at the remembered address, and asks for the address only if it
+   cannot find the watch.
 3. At step 3, choose the listed face and give its name as the Wheel names
    it.
 4. At step 4's first question, whether there is another face to copy,
-   answer **done**. The script disconnects and
-   packs the sitting.
-5. Send the archive to Babbie, and tell the liaison its SHA-256 (step 6).
+   answer **done**. The script disconnects, packs the sitting, sends the
+   archive to Babbie, and prints its SHA-256.
+5. Tell the liaison the archive is sent, with its SHA-256 (step 6).
 
 Step 7's undoing is at your choice. Wireless debugging cannot be turned on
 from afar, so a sitting needs a hand at the watch.
 
-**In one line.** The script reads its answers from its input, so steps 2
-to 6 of a one-face sitting can be one line, pasted on Oreb once Wireless
-debugging is on. It answers `1`, the face's name, and `done`; then, only
-if the watch listed exactly one Watch Face Push package, it sends the
-newest archive and prints its SHA-256, for the liaison:
-
-```sh
-printf '1\n%s\ndone\n' 'Cupel' | seal && a=$(ls -t ~/.local/state/face-code/sittings/sitting-*.tar | head -n 1) && { grep -q ' slots: 1 Watch Face Push' "${a%.tar}/log.txt" || { echo 'The watch listed more than one package: nothing is sent. Tell the liaison.'; false; }; } && scp "$a" babbie:face-code/incoming/ && { sha256sum "$a" 2>/dev/null || shasum -a 256 "$a"; }
-```
-
-with the day's face in place of `Cupel`. Pujie keeps its faces in one
-package, so the answer `1` is the face on the watch. Where the watch lists
-more than one, `1` may name another face, which would be kept under the
-day's name; so the line then sends nothing and says so, and the sitting is
-run again by hand. Where the script cannot find the watch, it asks for the
-address and takes `1` as one: it fails to connect, changes nothing on the
-watch, and the line stops before anything is sent.
+The day's sitting is `seal` alone, answered at the keyboard. Its answers
+are not piped in: Wireless debugging takes a new port each time it starts,
+so the script may have to ask for the address, and answers given ahead
+would be read as addresses.
 
 ## What a session does
 
@@ -234,7 +236,7 @@ does the rest:
 |---|---|
 | you, at the watch | turn on Wireless debugging (step 1b) |
 | you, on Oreb | run `seal` and answer its questions |
-| you | send the archive to Babbie and tell the liaison its SHA-256 (step 6) |
+| you | tell the liaison the archive is sent, with the SHA-256 `seal` prints (step 6) |
 | the session, on Babbie | match the archive's SHA-256 and run the checks on it |
 | the session, on Babbie | pack a new kit, which you install as step B does |
 
