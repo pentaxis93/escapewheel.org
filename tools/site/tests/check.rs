@@ -290,6 +290,31 @@ fn the_copy_is_text_alone() {
 }
 
 #[test]
+fn the_home_copy_names_its_ideas_in_the_figures_form() {
+    let refused = "site/copy/home.md: its ideas are three paragraphs after its first";
+    let s = site();
+    for copy in [
+        // Two ideas, or four, or none after them, or one named later.
+        "First.\n\n**A** one.\n\n**B** two.\n\nAfter.\n",
+        "First.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n\n**D** four.\n\nAfter.\n",
+        "First.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n",
+        "First.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n\n**E** again.\n",
+        "**First** in bold.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n",
+    ] {
+        write(s.path(), "site/copy/home.md", copy);
+        has(s.path(), refused);
+    }
+    // Three ideas and what comes of them, or none at all, pass.
+    for copy in [
+        "First.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n\nMore.\n",
+        "First.\n\nAfter.\n",
+    ] {
+        write(s.path(), "site/copy/home.md", copy);
+        assert_eq!(problems(s.path()), Vec::<String>::new(), "{copy}");
+    }
+}
+
+#[test]
 fn the_copy_does_not_set_its_pages_own_title() {
     let s = site();
     write(s.path(), "site/copy/colophon.md", "## Colophon\n\nText.\n");

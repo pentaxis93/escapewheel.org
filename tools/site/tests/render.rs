@@ -971,6 +971,98 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
     );
 }
 
+#[test]
+fn the_opening_sets_its_three_ideas_and_what_comes_of_them_as_one_figure() {
+    // The repository's own copy, and its glossary.
+    let s = site();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let lead =
+        &home[home.find("<section class=\"lead\">").unwrap()..home.find("</section>").unwrap()];
+    let at = |part: &str| {
+        lead.find(part)
+            .unwrap_or_else(|| panic!("{part:?} in {lead}"))
+    };
+    // The first line stands before the figure, and the rest after it.
+    let order = [
+        at("<p>Three ancient ideas. One escape wheel.</p>\n<div class=\"genesis\">"),
+        at(
+            "<div class=\"pole a\">\n<p><strong><a class=\"term\" href=\"/glossary/#chora\">Chora</a></strong>",
+        ),
+        at(
+            "<div class=\"pole b\">\n<p><strong><a class=\"term\" href=\"/glossary/#zoe\">Zoe</a></strong>",
+        ),
+        at(
+            "<div class=\"alternation\">\n<p><strong><a class=\"term\" href=\"/glossary/#the-braid\">The Braid</a></strong>",
+        ),
+        at("<div class=\"issue\">\n<span class=\"issue-mark\" aria-hidden=\"true\"><svg "),
+        at("<p>Out of these three turns the Wheel"),
+        at("</div>\n</div>\n<p>Its order is inherited."),
+    ];
+    assert!(order.is_sorted(), "{lead}");
+    // The mark takes the figure's ink, not the head's own.
+    assert!(!lead.contains("<style>"), "{lead}");
+    // A term is linked once across the whole copy, figure or not.
+    assert_eq!(
+        lead.matches("href=\"/glossary/#charging\"").count(),
+        1,
+        "{lead}"
+    );
+    // The figure is drawn, not told: the twin and the search index keep the
+    // copy's words alone.
+    let twin = fs::read_to_string(out.join("index.md")).unwrap();
+    assert!(twin.contains("**Chora** is the receptacle"), "{twin}");
+    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    assert!(!index.contains("mark-small"), "{index}");
+}
+
+#[test]
+fn a_copy_with_no_ideas_has_no_figure() {
+    let s = site();
+    common::write(s.path(), "site/copy/home.md", "Home.\n\nMore.\n");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(
+        home.contains("<section class=\"lead\">\n<p>Home.</p>\n<p>More.</p>\n</section>"),
+        "{home}"
+    );
+}
+
+#[test]
+fn the_map_sets_each_group_with_its_faces_under_it() {
+    let s = site();
+    braided(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let pass = home
+        .find("<li><a class=\"group-name\" href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a>\n<div class=\"map-faces\">")
+        .unwrap_or_else(|| panic!("{home}"));
+    let after = home
+        .find("<li><a class=\"group-name\" href=\"/wheel/hub/#the-return\">The return</a></li>")
+        .unwrap_or_else(|| panic!("{home}"));
+    // Every face of the pass stands under it, and a group with none keeps
+    // its row, its name alone.
+    for n in 0..4 {
+        let face = home
+            .find(&format!("<span class=\"number\">№ {n}</span>"))
+            .unwrap();
+        assert!(pass < face && face < after, "№ {n}: {home}");
+    }
+    assert!(
+        !home.contains("<ul class=\"names\"><li><a href=\"/wheel/hub/"),
+        "{home}"
+    );
+
+    let twin = fs::read_to_string(out.join("index.md")).unwrap();
+    assert!(
+        twin.contains("  - Pass 1 · The body\n    - [№ 0 Salt & Void](/entries/0-salt-and-void/index.md)\n    - [№ 1 Panthera](/entries/1-panthera/index.md)\n    - [№ 2 Meniscus](/entries/2-meniscus/index.md)\n    - [№ 3 Nadir](/entries/3-nadir/index.md)\n  - The return\n"),
+        "{twin}"
+    );
+}
+
 /// A hub of one pass in two strands, as the Hub's passes are, and a group of
 /// one list after it: the clearing set names the faces of entries 0 and 2,
 /// the charging set those of 1 and 3, and each working carries its number.

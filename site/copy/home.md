@@ -10,9 +10,9 @@ self or narrative.
 **The Braid** is their alternation, as of exhalation and inhalation. The
 vessel is cleared, then charged. Neither state persists without the other.
 
-The Wheel is a sequence of workings. Each holds one archetype, an innate and
-timeless state: the strength of a tiger, wu wei, the stillness of
-equanimity. Each masks itself as a watch dial.
+Out of these three turns the Wheel, a sequence of workings. Each holds one
+archetype, an innate and timeless state: the strength of a tiger, wu wei,
+the stillness of equanimity. Each masks itself as a watch dial.
 
 Its order is inherited. The paramparā and the silsila, each a chain of
 transmission from master to successor, labored for centuries to perfect a

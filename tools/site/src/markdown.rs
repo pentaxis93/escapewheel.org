@@ -162,6 +162,17 @@ pub fn link_among(text: &str, links: &Links, used: &mut BTreeSet<String>) -> Str
 ///
 /// What the text holds that a section may not: raw HTML or an image.
 pub fn render_linked(text: &str, links: &Links) -> Result<String, String> {
+    Ok(render_linked_blocks(text, links)?.concat())
+}
+
+/// `text` as HTML, one string to each of its top-level blocks, linked as
+/// [`render_linked`] links the whole: a term's first use in any block is
+/// its first in the text.
+///
+/// # Errors
+///
+/// What the text holds that a section may not: raw HTML or an image.
+pub fn render_linked_blocks(text: &str, links: &Links) -> Result<Vec<String>, String> {
     let events = checked(text)?;
     let mut merged: Vec<Event> = Vec::new();
     for event in events {
@@ -194,9 +205,51 @@ pub fn render_linked(text: &str, links: &Links) -> Result<String, String> {
         }
         out.push(event);
     }
-    let mut html_out = String::new();
-    html::push_html(&mut html_out, out.into_iter());
-    Ok(html_out)
+    Ok(blocks(out)
+        .into_iter()
+        .map(|block| {
+            let mut html_out = String::new();
+            html::push_html(&mut html_out, block.into_iter());
+            html_out
+        })
+        .collect())
+}
+
+/// `events` cut into their top-level blocks, each block's events in order.
+fn blocks(events: Vec<Event<'_>>) -> Vec<Vec<Event<'_>>> {
+    let mut out = Vec::new();
+    let mut open = Vec::new();
+    let mut depth = 0usize;
+    for event in events {
+        match &event {
+            Event::Start(_) => depth += 1,
+            Event::End(_) => depth = depth.saturating_sub(1),
+            _ => {}
+        }
+        open.push(event);
+        if depth == 0 {
+            out.push(std::mem::take(&mut open));
+        }
+    }
+    if !open.is_empty() {
+        out.push(open);
+    }
+    out
+}
+
+/// For each of `text`'s top-level blocks, whether it is a paragraph that
+/// opens with a name in bold, as `**Chora** is the receptacle…`.
+#[must_use]
+pub fn named(text: &str) -> Vec<bool> {
+    blocks(Parser::new_ext(text, Options::empty()).collect())
+        .iter()
+        .map(|block| {
+            matches!(
+                block.as_slice(),
+                [Event::Start(Tag::Paragraph), Event::Start(Tag::Strong), ..]
+            )
+        })
+        .collect()
 }
 
 /// `text` as HTML.
@@ -358,6 +411,17 @@ mod tests {
             link_among("Hub, by zero point", &links(), &mut used),
             "Hub, by <a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>"
         );
+    }
+
+    #[test]
+    fn blocks_link_as_the_whole_does() {
+        let text = "**One** and the Hub.\n\nThe Hub again.\n\n- a list\n- of two\n";
+        let blocks = render_linked_blocks(text, &links()).unwrap();
+        assert_eq!(blocks.len(), 3);
+        assert_eq!(blocks.concat(), render_linked(text, &links()).unwrap());
+        assert!(blocks[0].contains("href=\"/glossary/#hub\""));
+        assert!(!blocks[1].contains("href="));
+        assert_eq!(named(text), [true, false, false]);
     }
 
     #[test]

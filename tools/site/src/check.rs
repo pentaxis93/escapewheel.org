@@ -43,6 +43,11 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 if let Err(e) = markdown::render(&text) {
                     problems.push(format!("{rel}: {e}"));
                 }
+                if page == "home"
+                    && let Err(e) = source::opening(&markdown::named(&text))
+                {
+                    problems.push(e);
+                }
                 for (level, heading) in markdown::headings(&text) {
                     if heading.trim() == title {
                         problems.push(format!(

@@ -8,11 +8,22 @@
 .map .part:hover .part-name { color: var(--color-accent); }
 /* A part's theme is its name's subtitle, in the text's own face. */
 .theme { font: italic var(--font-weight-regular) var(--type-body)/1.4 var(--font-text); color: var(--color-ink-quiet); margin: var(--space-2) 0 0; }
-.map .theme, .map .names, .map-faces { margin-left: calc(140px + var(--space-4)); }
-/* What a part holds, by name: its groups, or its workings still to be made. */
+.map .theme, .map .names, .map-faces, .map .groups { margin-left: calc(140px + var(--space-4)); }
+/* What a part in one list holds, by name: its workings still to be made. */
 .names { list-style: none; padding: 0; margin-top: var(--space-4); margin-bottom: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); font: var(--type-note)/1.5 var(--font-data); }
 .names a, .passes a { color: var(--color-ink-quiet); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
 .names a:hover, .passes a:hover { color: var(--color-accent); }
+/* A part in groups, as the Hub in its passes, sets each group as a row:
+   its name, and under it the faces of its published entries. A group with
+   none yet keeps its row, its name alone. */
+.groups { list-style: none; padding: 0; margin-top: var(--space-4); margin-bottom: 0; border-top: 1px solid var(--color-hairline); }
+.groups > li { padding-block: var(--space-2); border-bottom: 1px solid var(--color-hairline); }
+.groups > li:has(.map-faces) { padding-bottom: var(--space-6); }
+.group-name { font: var(--type-note)/1.5 var(--font-data); color: var(--color-ink-quiet); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
+.group-name:hover { color: var(--color-accent); }
+.groups > li:has(.map-faces) > .group-name { color: var(--color-ink); }
+.groups > li:has(.map-faces) > .group-name:hover { color: var(--color-accent); }
+.map .groups .map-faces { margin-left: 0; margin-top: var(--space-4); }
 /* The faces stand on an even grid, each caption under its own dial. */
 .map-faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--well-size) + var(--space-6)), 1fr)); align-items: start; gap: var(--space-6); margin-top: var(--space-6); }
 .map-face { margin: 0; display: grid; justify-items: start; gap: var(--space-3); }
@@ -88,11 +99,11 @@
    A crossing is drawn of four arcs, each an eighth of a circle, so that each
    thread leaves its line upright, crosses the other square, and arrives
    upright: 24px across between the threads' centres and 58px down, half of
-   it beside the row above and half beside the row below. */
-.braid {
+   it beside the row above and half beside the row below. The home page's
+   opening draws its figure with the same threads and crossings. */
+.braid, .genesis {
   --thread: var(--color-ink-quiet); --counter: var(--color-hairline);
-  --braid-w: 26px; --braid-x: 58px; --braid-gap: var(--space-4); --braid-in: var(--space-6);
-  --lane-x: 0px; --head-l: var(--thread); --head-r: var(--counter);
+  --braid-w: 26px; --braid-x: 58px;
   --arc-thread: transparent 39.5px, var(--thread) 40px 42px, transparent 42.5px;
   --arc-counter: transparent 39.5px, var(--counter) 40px 42px, transparent 42.5px;
   /* The thread from the left line down to the right, and from the right down to the left. */
@@ -106,6 +117,10 @@
     radial-gradient(circle at 42px 29px, var(--arc-thread)) 0 29px / 13px 29px no-repeat,
     radial-gradient(circle at 42px 0, var(--arc-counter)) 0 0 / 13px 29px no-repeat,
     radial-gradient(circle at -29px 29px, var(--arc-counter)) 13px 29px / 13px 29px no-repeat;
+}
+.braid {
+  --braid-gap: var(--space-4); --braid-in: var(--space-6);
+  --lane-x: 0px; --head-l: var(--thread); --head-r: var(--counter);
   position: relative; grid-template-columns: var(--braid-w) minmax(0, 1fr); column-gap: 0;
 }
 .pass.braid[id] { padding-top: 0; border-top: 0; }
@@ -184,7 +199,7 @@
 
 @media (max-width: 720px) {
   .map .part { grid-template-columns: 1fr; }
-  .map .theme, .map .names, .map-faces { margin-left: 0; }
+  .map .theme, .map .names, .map-faces, .map .groups { margin-left: 0; }
   .map, .workings { --dial-size: 80px; }
   .map-faces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); }
 }

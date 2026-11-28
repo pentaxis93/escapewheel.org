@@ -16,7 +16,7 @@ definition = "The low-power, always-on state of a watch's display. Each face has
 [[term]]
 name = "Apex"
 forms = ["apex"]
-definition = "The Hub's first two workings, Banishing and Strength, which its eight passes elaborate."
+definition = "The Hub's first two workings, Banishing and Strength, which its passes elaborate."
 
 [[term]]
 name = "Arc"
@@ -116,7 +116,7 @@ definition = "The second operation of [the method](/method/): the encoding of a 
 [[term]]
 name = "The Hub"
 forms = ["Hub"]
-definition = "The Wheel's first Arc and its foundation: Banishing and Strength, its apex, elaborated in eight braided passes."
+definition = "The Wheel's first Arc and its foundation: Banishing and Strength, its apex, which its passes elaborate, each of them braided."
 
 [[term]]
 name = "Iddhipāda"
@@ -191,8 +191,8 @@ definition = "The mapping of a symbolic primitive's letter counts onto the count
 
 [[term]]
 name = "Pass"
-forms = ["Pass", "Eight passes", "eight passes"]
-definition = "One of the eight elaborations of the Hub's apex. Each restates the clearing and the charge in one register, from the somatic to the most subtle."
+forms = ["Pass", "a pass", "its passes", "Its passes"]
+definition = "An elaboration within an Arc. The Hub's passes are the first written out: each elaborates its apex, and restates the clearing and the charge in one register, from the somatic to the most subtle."
 
 [[term]]
 name = "Passive Kinetic Somatic Loop"

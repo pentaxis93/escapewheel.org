@@ -597,6 +597,29 @@ impl Part {
     }
 }
 
+/// Whether the home copy opens with its ideas, given which of its top-level
+/// blocks are paragraphs that open with a name in bold: its first line, then
+/// the three ideas the Wheel rests on (two, and the third their alternation),
+/// each a paragraph that opens with its name in bold, and then a paragraph on
+/// what comes of them. The page draws that opening as one figure. A copy with
+/// no such paragraph has no figure.
+///
+/// # Errors
+///
+/// A copy that names ideas in another form, which the figure cannot draw.
+pub fn opening(named: &[bool]) -> Result<bool, String> {
+    if !named.contains(&true) {
+        return Ok(false);
+    }
+    if named.len() > 4
+        && named[..5] == [false, true, true, true, false]
+        && !named[5..].contains(&true)
+    {
+        return Ok(true);
+    }
+    Err("site/copy/home.md: its ideas are three paragraphs after its first, each opening with its name in bold, and a paragraph follows them on what comes of them; no other paragraph opens in bold".to_owned())
+}
+
 /// Reads every part under `site/wheel/`, in order, each with the problems it
 /// has. A part that cannot be read at all is left out, with its problems.
 #[must_use]

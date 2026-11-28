@@ -281,8 +281,11 @@ The ink-on-ground pairs the contrast check reads are declared in
 - **the section:** a mono label over serif text, the label a heading with a
   quiet link to itself, and a block quote set as a statement;
 - **the data list:** the hash and the code's links, in mono;
+- **the opening's figure:** the three ideas the Wheel rests on and what
+  comes of them, with two threads drawn beside them in the braid's idiom;
 - **the map row:** an arc's label, name, and theme, with what it holds named
-  and the small live faces of its published entries;
+  and the small live faces of its published entries, each under its group
+  where the arc has groups;
 - **the working list:** an arc's workings in order, each a name and its
   line, with a small live face where its entry is published;
 - **the braid:** two threads, their crossings, and their beads, which carry
@@ -328,19 +331,26 @@ each arc, each working's entry, and at the end, the method.
 
 - **`/`:** the home page. Its first line is the operator's: "Three ancient
   ideas. One escape wheel." It opens with the three concepts the Wheel rests
-  on (Chora, Zoe, and the Braid) and the Wheel's order. Its last paragraph
+  on (Chora, Zoe, and the Braid), the Wheel that comes of them, and the
+  Wheel's order. The three and the Wheel stand as one figure (see [The
+  opening](#the-opening)). Its last paragraph
   says that the map shows the whole architecture while only part of it is
   elaborated and few faces exist, that the unfolding continues, and that
   the feed, linked there, is the way to follow it; it names no cadence and
   asks for no address. Then the map, headed "The Arcs": the Hub and the four
   Pantheons in order, each row linked to its arc's page by its label and
-  name, with its theme, what it holds by name (an arc in groups names its
-  groups; an arc in one list names the workings whose faces are not shown),
-  and a small live face for each of its workings' published entries, linked
-  to the entry. An arc with no published entry still has its row and its
-  link.
+  name, with its theme, what it holds, and a small live face for each of its
+  workings' published entries, linked to the entry. An arc in groups, as the
+  Hub in its passes, sets each group as a row of its own, its name linked to
+  the group on the arc's page and the faces of its published entries under
+  it, so that every face stands under its pass; a group with no face yet
+  keeps its row, its name alone, since the map shows the whole architecture.
+  An arc in one list names the workings whose faces are not shown, and its
+  faces follow. An arc with no published entry still has its row and its
+  link. The page's twin lists an arc's groups so, each with its entries
+  under it.
 - **`/wheel/<part>/`:** one page for each arc. Its telling, then its
-  workings, grouped as the arc groups them, as the Hub's eight
+  workings, grouped as the arc groups them, as the Hub's
   passes: a group's workings in their listed order, and a pass of two
   strands as a braid, in its own sequence (see [The braid](#the-braid)). A working shows its name, and its line where it
   has one. A working with a published entry also shows its face, drawn live,
@@ -418,6 +428,28 @@ The main navigation names the Wheel (the home page), the glossary, the
 colophon, and search. The footer names the arcs and the method and, on its last line,
 the feed under a small feed sign. Every page's head also names the feed as
 its Atom alternate, so a feed reader finds it from any address.
+
+**The opening.** The home copy's first line stands alone, and then its
+three ideas and what comes of them stand as one figure: Chora and Zoe, the
+two the Wheel rests on; the Braid, which is their alternation and no third
+thing beside them; and the paragraph on the Wheel, which comes of the
+three. A gutter beside them draws that relation in the braid's own inks and
+geometry. Chora's paragraph begins the pale thread at an open bead, as the
+receptacle is open, and Zoe's the graphite thread at a closed one. Beside
+the Braid's paragraph the same two threads cross and cross back, drawn as
+the braid's crossings are, so that the Braid is shown as the two in
+alternation. Beside the Wheel's paragraph the threads run on into the small
+mark, the escape wheel. The rest of the copy follows the figure. The
+drawing is the stylesheet's and the mark's alone, takes the figure's ink,
+and holds no word, so the twin and the search index keep the copy as
+written.
+
+The figure is found in `site/copy/home.md` by its form, so the copy stays
+Markdown text: after the first paragraph, three paragraphs that each open
+with the idea's name in bold, as `**Chora** is…`, then the paragraph on what
+comes of them. `site check` refuses a home copy that names ideas so in any
+other form, and a copy with no such paragraph is set plainly, with no
+figure.
 
 **The braid.** From its first pass on, the Hub's page shows the braid and
 adds no word about it. A pass of two strands is one list of its workings in
@@ -609,7 +641,9 @@ one small file.
 All the site's words are the operator's to change, in the source, without
 code:
 
-- `site/copy/home.md`: the concepts and the Wheel's order;
+- `site/copy/home.md`: the concepts and the Wheel's order, its three ideas
+  each a paragraph that opens with the idea's name in bold, which sets them
+  as the opening's figure (see [The opening](#the-opening));
 - `site/wheel/`: each arc's telling and its workings' lines;
 - `site/copy/method.md`: the method;
 - `site/copy/colophon.md`: the colophon;
@@ -895,7 +929,8 @@ proves that:
 - the glossary's terms, anchors, and forms are each unique, every term has a
   form, and every definition is Markdown text alone;
 - the copy is Markdown text alone, and holds neither a level-1 heading nor
-  its page's own title, which the page sets.
+  its page's own title, which the page sets; and the home copy names its
+  ideas only in the opening figure's form.
 
 An entry whose face's code is not kept passes the check, with no face and no
 prayer. Its page shows an empty dial well and says the code is not kept,
@@ -1003,7 +1038,12 @@ service, since the tailnet also holds the city's servers.
   that holds it, a plainly typed word finds its transliteration, every word
   asked must be present, the address carries the query, the field does not
   move when results arrive, and no request leaves the site.
-- **The path:** the render tests prove the home page's map, an arc's page
+- **The opening:** the render tests prove the figure's order (the first
+  line, the two ideas, their alternation, the mark and what comes of them,
+  then the rest), one link to a term across the whole copy, and a copy with
+  no ideas set plainly; the check refuses ideas in any other form.
+- **The path:** the render tests prove the home page's map, each face under
+  its group and a group with none keeping its row, an arc's page
   with a published working's face and link, the entry's link up to its arc,
   the method in every footer and the sitemap and absent from the top
   navigation, a twin beside every page, and `llms.txt` listing them.

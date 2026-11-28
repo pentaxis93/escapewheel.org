@@ -899,8 +899,51 @@ fn numbered(entry: &Entry) -> String {
     )
 }
 
+/// The home page's copy. Where it opens with its ideas, they and the
+/// paragraph on what comes of them stand as one figure, drawn beside them
+/// in the braid's idiom: each of the two first begins a thread, the third,
+/// their alternation, is those threads crossing, and the threads run on into
+/// the mark, beside what comes of them. `mark` is the small mark, which
+/// takes the figure's ink.
+fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
+    let blocks = markdown::render_linked_blocks(copy, links)?;
+    if !source::opening(&markdown::named(copy))? {
+        return Ok(blocks.concat());
+    }
+    let mark = without(mark, "<style>", "</style>");
+    Ok(format!(
+        "{}<div class=\"genesis\">\n<div class=\"pole a\">\n{}</div>\n<div class=\"pole b\">\n{}</div>\n<div class=\"alternation\">\n{}</div>\n<div class=\"issue\">\n<span class=\"issue-mark\" aria-hidden=\"true\">{}</span>\n{}</div>\n</div>\n{}",
+        blocks[0],
+        blocks[1],
+        blocks[2],
+        blocks[3],
+        mark.trim(),
+        blocks[4],
+        blocks[5..].concat(),
+    ))
+}
+
+/// The small faces of `published`, each over its number and name, linked to
+/// its entry.
+fn map_faces(published: &[&(Entry, Option<Face>)]) -> String {
+    let mut out = String::from("<div class=\"map-faces\">\n");
+    for (entry, face) in published {
+        let _ = writeln!(
+            out,
+            "<figure class=\"map-face\">\n{}<figcaption><a href=\"{}\">{}</a></figcaption>\n</figure>",
+            small_linked(face.as_ref(), entry),
+            entry_path(entry),
+            numbered(entry),
+        );
+    }
+    out.push_str("</div>\n");
+    out
+}
+
 /// The home page's map: each part, with what it holds named and the faces
-/// of its published entries, in the entries' order.
+/// of its published entries, in the entries' order. A part in groups, as
+/// the Hub in its passes, sets each group as a row of its own, its name over
+/// its faces, and keeps the row of a group with no face yet.
 fn map(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     let mut out = String::from("<ol class=\"map\">\n");
     for part in parts {
@@ -913,19 +956,38 @@ fn map(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
             escape(&f.name),
             escape(&f.theme),
         );
-        // A part in groups names its groups; a part in one list names its
-        // workings, but for those whose faces stand below.
         let groups = part.groups();
-        let names: Vec<&str> = if groups.len() > 1 {
-            groups.iter().filter_map(|(g, _)| *g).collect()
-        } else {
-            f.sets
-                .iter()
-                .flat_map(|s| &s.workings)
-                .filter(|w| entry_of(w, entries).is_none())
-                .map(|w| w.name.as_str())
-                .collect()
-        };
+        if groups.len() > 1 {
+            out.push_str("<ol class=\"groups\">\n");
+            for (group, sets) in &groups {
+                out.push_str("<li>");
+                if let Some(name) = group {
+                    let _ = write!(
+                        out,
+                        "<a class=\"group-name\" href=\"{path}#{}\">{}</a>",
+                        source::anchor(name),
+                        escape(name)
+                    );
+                }
+                let published = published_of(sets, entries);
+                if !published.is_empty() {
+                    out.push('\n');
+                    out.push_str(&map_faces(&published));
+                }
+                out.push_str("</li>\n");
+            }
+            out.push_str("</ol>\n</li>\n");
+            continue;
+        }
+        // A part in one list names its workings, but for those whose faces
+        // stand below.
+        let names: Vec<&str> = f
+            .sets
+            .iter()
+            .flat_map(|s| &s.workings)
+            .filter(|w| entry_of(w, entries).is_none())
+            .map(|w| w.name.as_str())
+            .collect();
         if !names.is_empty() {
             out.push_str("<ul class=\"names\">");
             for name in names {
@@ -940,17 +1002,7 @@ fn map(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
         }
         let published = published(part, entries);
         if !published.is_empty() {
-            out.push_str("<div class=\"map-faces\">\n");
-            for (entry, face) in published {
-                let _ = writeln!(
-                    out,
-                    "<figure class=\"map-face\">\n{}<figcaption><a href=\"{}\">{}</a></figcaption>\n</figure>",
-                    small_linked(face.as_ref(), entry),
-                    entry_path(entry),
-                    numbered(entry),
-                );
-            }
-            out.push_str("</div>\n");
+            out.push_str(&map_faces(&published));
         }
         out.push_str("</li>\n");
     }
@@ -963,9 +1015,15 @@ fn published<'a>(
     part: &Part,
     entries: &'a [(Entry, Option<Face>)],
 ) -> Vec<&'a (Entry, Option<Face>)> {
-    let mut found: Vec<&(Entry, Option<Face>)> = part
-        .facts
-        .sets
+    published_of(&part.facts.sets.iter().collect::<Vec<_>>(), entries)
+}
+
+/// The published entries of `sets`, in the entries' order.
+fn published_of<'a>(
+    sets: &[&Set],
+    entries: &'a [(Entry, Option<Face>)],
+) -> Vec<&'a (Entry, Option<Face>)> {
+    let mut found: Vec<&(Entry, Option<Face>)> = sets
         .iter()
         .flat_map(|s| &s.workings)
         .filter_map(|w| entry_of(w, entries))
@@ -1337,7 +1395,7 @@ mod twin {
     use super::{
         Entry, Face, Facet, Faceted, Kept, METHOD, Part, Settings, TAGS, Tagged, Term, Use, Words,
         Working, code, day, describe, entry_of, entry_path, facet_path, number, package, part_path,
-        place, published, tag_path, woven,
+        place, published, published_of, tag_path, woven,
     };
     use crate::source::braids;
 
@@ -1396,16 +1454,34 @@ mod twin {
                 part_path(part),
                 f.theme
             );
+            // A part in groups lists each group, with its entries under it.
             let groups = part.groups();
-            let names: Vec<&str> = if groups.len() > 1 {
-                groups.iter().filter_map(|(g, _)| *g).collect()
-            } else {
-                f.sets
-                    .iter()
-                    .flat_map(|s| &s.workings)
-                    .map(|w| w.name.as_str())
-                    .collect()
-            };
+            if groups.len() > 1 {
+                for (group, sets) in &groups {
+                    let indent = if let Some(name) = group {
+                        let _ = writeln!(out, "  - {name}");
+                        "    "
+                    } else {
+                        "  "
+                    };
+                    for (entry, _) in published_of(sets, entries) {
+                        let _ = writeln!(
+                            out,
+                            "{indent}- [{} {}]({}index.md)",
+                            number(entry),
+                            entry.facts.name,
+                            entry_path(entry)
+                        );
+                    }
+                }
+                continue;
+            }
+            let names: Vec<&str> = f
+                .sets
+                .iter()
+                .flat_map(|s| &s.workings)
+                .map(|w| w.name.as_str())
+                .collect();
             if !names.is_empty() {
                 let _ = writeln!(out, "  - In it: {}", names.join("; "));
             }
@@ -2180,7 +2256,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
 
     let home = format!(
         "<h1 class=\"label\">The Wheel</h1>\n<section class=\"lead\">\n{}</section>\n<h2 class=\"label\">The Arcs</h2>\n{}",
-        markdown::render_linked(&home_copy, &links).map_err(one)?,
+        lead(&home_copy, &links, &frame.mark).map_err(one)?,
         map(parts, entries),
     );
     emit(

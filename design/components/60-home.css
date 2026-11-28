@@ -2,7 +2,34 @@
 h1.label { margin-top: var(--space-12); }
 .lead { font: var(--type-lead)/1.5 var(--font-text); max-width: calc(var(--measure-text) * 1ch); margin: var(--space-6) 0 var(--space-16); text-wrap: pretty; }
 .lead p { margin: 0 0 var(--space-4); }
-.lead p:first-child { font-size: var(--type-opening); line-height: 1.35; }
+.lead > p:first-child { font-size: var(--type-opening); line-height: 1.35; }
+/* The opening's figure: the three ideas and what comes of them, with two
+   threads beside them in the braid's idiom. Chora's paragraph begins the
+   pale thread at an open bead, and Zoe's the graphite thread at a closed
+   one. Beside the Braid's the two cross and cross back, as the braid's
+   crossings are drawn, and beside the last they run into the mark. */
+.genesis { --gutter: 48px; --g-x: calc((var(--gutter) - var(--braid-w)) / 2); --bead-y: .75em; --mark-y: var(--space-2); margin-bottom: var(--space-4); }
+.genesis > div { position: relative; padding: 0 0 var(--space-4) calc(var(--gutter) + var(--space-4)); }
+.genesis > div > p { margin: 0; }
+.genesis > div::before, .genesis > div::after, .genesis > div > p::before { content: ""; position: absolute; box-sizing: border-box; left: var(--g-x); width: var(--braid-w); pointer-events: none; }
+/* The threads, each begun by its idea, */
+.genesis > .a::before { top: var(--bead-y); bottom: 0; border-left: 2px solid var(--counter); }
+.genesis > .b::before { top: 0; bottom: 0; border-left: 2px solid var(--counter); }
+.genesis > .b::after { top: var(--bead-y); bottom: 0; border-right: 2px solid var(--thread); }
+/* and their beads: Chora's open, as the receptacle is, and Zoe's closed. */
+.genesis > .pole > p::before { top: var(--bead-y); width: 9px; height: 9px; margin: -4.5px 0 0 -3.5px; border: 2px solid var(--thread); border-radius: 50%; background: var(--color-ground); }
+.genesis > .b > p::before { left: calc(var(--g-x) + var(--braid-w) - 1px); margin-left: -4.5px; background: var(--thread); }
+/* The Braid: the two cross, and cross back. */
+.genesis > .alternation { min-height: calc(var(--braid-x) * 2); }
+.genesis > .alternation::before { top: 0; height: var(--braid-x); background: var(--cross-back); }
+.genesis > .alternation::after { top: var(--braid-x); height: var(--braid-x); background: var(--cross-out); }
+.genesis > .alternation > p::before { top: calc(var(--braid-x) * 2); bottom: 0; border-left: 2px solid var(--counter); border-right: 2px solid var(--thread); }
+/* What comes of them: the threads run into the mark. */
+.genesis > .issue { min-height: calc(var(--mark-y) + var(--gutter)); padding-bottom: 0; }
+.genesis > .issue::before { top: 0; height: calc(var(--mark-y) + 10px); border-left: 2px solid var(--counter); border-right: 2px solid var(--thread); }
+.issue-mark { position: absolute; left: 0; top: var(--mark-y); width: var(--gutter); height: var(--gutter); }
+/* The mark sets its own ink for the head; here it takes the text's. */
+.issue-mark svg { display: block; width: 100%; height: 100%; color: var(--color-ink); }
 .colophon { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
 .colophon h1 { margin: 0 0 var(--space-8); }
 .colophon p { margin: 0 0 var(--space-4); }
