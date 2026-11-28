@@ -440,19 +440,23 @@ window.ready = true;
     check(faces.length > 0 && faces.every(t => t.face.left >= t.left - 1 && t.face.right <= t.right + 1 && t.face.bottom <= t.nameTop + 1 && t.face.width >= 72), `at a phone's width a working's face stands whole in its column, above its name (${faces.length} faces)`);
     // The narrowest phone: a word longer than its column breaks inside it.
     await p.setViewportSize({ width: 320, height: 844 });
-    const over = await p.evaluate(() => [...document.querySelectorAll(".turn, .strand-head")].flatMap(cell => {
+    const cells = await p.evaluate(() => [...document.querySelectorAll(".turn, .strand-head")].map(cell => {
+      // A cell's own padding stands between its words and the rule.
       const box = cell.getBoundingClientRect();
+      const style = getComputedStyle(cell);
+      const [left, right] = [box.left + parseFloat(style.paddingLeft), box.right - parseFloat(style.paddingRight)];
       const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
       const out = [];
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
         if (!n.textContent.trim() || n.parentElement.closest(".strand-of")) continue;
         const range = document.createRange();
         range.selectNodeContents(n);
-        if ([...range.getClientRects()].some(r => r.right > box.right + 0.5 || r.left < box.left - 0.5)) out.push(n.textContent.trim().split(/\s+/)[0]);
+        if ([...range.getClientRects()].some(r => r.right > right + 0.5 || r.left < left - 0.5)) out.push(n.textContent.trim().split(/\s+/)[0]);
       }
       return out;
     }));
-    check(over.length === 0, `at 320 px every word of a pass stands inside its column (${over.join(", ") || "all"})`);
+    const over = cells.flat();
+    check(cells.length > 0 && over.length === 0, `at 320 px every word of a pass stands inside its column (${over.join(", ") || `${cells.length} cells`})`);
     await p.close();
   }
   for (const [width, scale, zoom] of [[1440, 1, "100%"], [960, 1.5, "150%"]]) {
