@@ -1,0 +1,23 @@
+# The layers every Quarter is worked out in, from gross to subtle. They are
+# the same in all the Quarters, so they are written once, here, and each
+# Quarter's page shows them. `pending` stands with them on the page of a
+# Quarter that has no pass yet.
+title = "The four layers"
+text = "A Quarter is, like the Hub, a braided pyramid of passes, from gross to subtle, in four layers. Each pass pairs a clearing strand with a charging one, each in its tradition's own terms."
+pending = "Its passes are worked out when the Wheel reaches it."
+
+[[layer]]
+name = "Somatic and material"
+line = "Grounds the element in the nervous system, breath, posture, and the body's mechanics, before any cognitive or mythic load."
+
+[[layer]]
+name = "Cognitive and operational"
+line = "Carries the element into clean mental hygiene, disciplined systems, and frictionless execution."
+
+[[layer]]
+name = "Archetypal and executive"
+line = "Engages high-amplitude Hermetic, Tantric, or mythic intelligences as precise executive modules, each first cleared by its paired clearing strand."
+
+[[layer]]
+name = "Non-dual and radiant"
+line = "Dissolves effort within the element into effortless, self-sustaining coherence, and prepares the hand-off to the next Quarter or back to the Center."

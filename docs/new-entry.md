@@ -234,7 +234,7 @@ On a branch named for the change, from the Site entry:
 
 | The Site entry's part | The entry's file |
 |---|---|
-| its head line (№, name, arc, pass, working, line) | none: `site/wheel/` gives the head; check that the working's `line` there is the head line's |
+| its head line (№, name, domain, pass, working, line) | none: `site/wheel/` gives the head; check that the working's `line` there is the head line's |
 | Function | `function.md` |
 | Synthesis | `synthesis.md` |
 | Formulation | `formulation.md`, its first line, the statement of intent, as a block quote (`> …`) |
@@ -306,7 +306,7 @@ Field notes about the notes themselves, and nothing of the method page's
 rule restated in any section. Look at the rendered entry yourself, as a
 reader meets it: shoot the review pack ([site.md](site.md#the-preview))
 and read the entry's stills, wide and narrow, light and dark, with its
-place on its arc's page and its tags' pages. Commit, push the branch, and
+place on its domain's page and its tags' pages. Commit, push the branch, and
 open the patch (the radicle skill).
 
 ## 8. Merge and publish

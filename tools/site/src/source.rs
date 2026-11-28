@@ -500,17 +500,90 @@ pub fn wheel(root: &Path) -> Result<Vec<Prayer>, Vec<String>> {
     }
 }
 
-/// A part's `site/wheel/<n>-<part>.toml`: a part of the Wheel's architecture.
+/// A part's `site/wheel/<n>-<part>.toml`: one of the Wheel's domains.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PartFacts {
-    /// Where it stands in the Wheel, as `The Hub` or `Pantheon I`.
+    /// Where it stands in the Wheel, as `The Hub` or `Quarter I`.
     pub label: String,
     pub name: String,
+    /// Its element, as `Air`.
+    pub element: Option<String>,
+    /// Its hour, as `Dawn`.
+    pub hour: Option<String>,
     pub theme: String,
+    /// Its anchor seeds, in order: what stands in it before its passes are
+    /// worked out. A seed is not a working, and carries no number.
+    #[serde(default, rename = "seed")]
+    pub seeds: Vec<Seed>,
     /// Its workings, in sets, in order.
     #[serde(default, rename = "set")]
     pub sets: Vec<Set>,
+}
+
+impl PartFacts {
+    /// Its station: its element and its hour, those it has, as `Air · Dawn`.
+    #[must_use]
+    pub fn station(&self) -> Option<String> {
+        let held: Vec<&str> = [&self.element, &self.hour]
+            .into_iter()
+            .filter_map(|v| v.as_deref())
+            .collect();
+        (!held.is_empty()).then(|| held.join(" · "))
+    }
+}
+
+/// One anchor seed of a part.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Seed {
+    pub name: String,
+    /// One line on what it holds, as plain text.
+    pub line: Option<String>,
+}
+
+/// `site/wheel/layers.toml`: the layers every Quarter is worked out in,
+/// which are the same in all of them, and so are written once.
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Layers {
+    /// The heading over them on a Quarter's page.
+    pub title: String,
+    /// Markdown set under the heading.
+    pub text: Option<String>,
+    /// One plain line that stands with them while a Quarter has no pass.
+    pub pending: Option<String>,
+    #[serde(default, rename = "layer")]
+    pub layers: Vec<Layer>,
+}
+
+/// One layer: its name, and a plain line on what it does.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Layer {
+    pub name: String,
+    pub line: String,
+}
+
+/// The layers' file, among the parts' files.
+pub const LAYERS: &str = "layers.toml";
+
+/// Reads `site/wheel/layers.toml`, where it is kept: a Wheel with no Quarter
+/// needs none.
+///
+/// # Errors
+///
+/// A file that cannot be read as the layers.
+pub fn layers(root: &Path) -> Result<Option<Layers>, String> {
+    let path = root.join("site/wheel").join(LAYERS);
+    if !path.is_file() {
+        return Ok(None);
+    }
+    fs::read_to_string(&path)
+        .map_err(|e| e.to_string())
+        .and_then(|t| toml::from_str(&t).map_err(|e| one_line(&e.to_string())))
+        .map(Some)
+        .map_err(|e| format!("site/wheel/{LAYERS}: {e}"))
 }
 
 /// One set of a part's workings.
@@ -575,11 +648,24 @@ pub struct Part {
     /// Its name in the site's paths, as `hub`.
     pub slug: String,
     pub facts: PartFacts,
-    /// Its telling, in Markdown.
+    /// Its telling, in Markdown; empty where it has none.
     pub telling: String,
 }
 
 impl Part {
+    /// Whether it is the Wheel's center, as the Hub is: the first part. The
+    /// parts after it stand round it, each a Quarter.
+    #[must_use]
+    pub fn center(&self) -> bool {
+        self.number == 0
+    }
+
+    /// Whether any working is written out in it.
+    #[must_use]
+    pub fn worked(&self) -> bool {
+        self.facts.sets.iter().any(|s| !s.workings.is_empty())
+    }
+
     /// Its sets gathered under their groups, in order: each group's name,
     /// if it has one, and its sets. A set with no group of its own stays in
     /// the group before it.
@@ -621,7 +707,8 @@ pub fn opening(named: &[bool]) -> Result<bool, String> {
 }
 
 /// Reads every part under `site/wheel/`, in order, each with the problems it
-/// has. A part that cannot be read at all is left out, with its problems.
+/// has. A part that cannot be read at all is left out, with its problems. A
+/// part is its `.toml`, and its `.md` where it has a telling.
 #[must_use]
 pub fn parts(root: &Path) -> (Vec<Part>, Vec<String>) {
     let mut found = Vec::new();
@@ -632,6 +719,9 @@ pub fn parts(root: &Path) -> (Vec<Part>, Vec<String>) {
     };
     let mut stems: Vec<String> = Vec::new();
     for (name, _) in &files {
+        if name == LAYERS {
+            continue;
+        }
         let stem = name
             .strip_suffix(".toml")
             .or_else(|| name.strip_suffix(".md"));
@@ -647,8 +737,10 @@ pub fn parts(root: &Path) -> (Vec<Part>, Vec<String>) {
             root.join(format!("{at}.toml")),
             root.join(format!("{at}.md")),
         );
-        if !toml_path.is_file() || !md_path.is_file() {
-            problems.push(format!("{at}: a part is a .toml and a .md"));
+        if !toml_path.is_file() {
+            problems.push(format!(
+                "{at}: a part is a .toml, with a .md where it has a telling"
+            ));
             continue;
         }
         let parsed = stem.split_once('-').and_then(|(n, slug)| {
@@ -678,12 +770,16 @@ pub fn parts(root: &Path) -> (Vec<Part>, Vec<String>) {
                 continue;
             }
         };
-        let telling = match fs::read_to_string(&md_path) {
-            Ok(text) => text,
-            Err(e) => {
-                problems.push(format!("{at}.md: {e}"));
-                continue;
+        let telling = if md_path.is_file() {
+            match fs::read_to_string(&md_path) {
+                Ok(text) => text,
+                Err(e) => {
+                    problems.push(format!("{at}.md: {e}"));
+                    continue;
+                }
             }
+        } else {
+            String::new()
         };
         found.push(Part {
             stem,

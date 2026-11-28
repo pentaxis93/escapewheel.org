@@ -1,52 +1,84 @@
-/* The Wheel: the home page's map of its parts, a part's page and its
-   workings, and the method. */
-.map { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--color-ink-quiet); }
-.map > li { padding-block: var(--space-8); border-bottom: 1px solid var(--color-hairline); }
-.map .part { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; gap: var(--space-2) var(--space-4); text-decoration: none; color: var(--color-ink); }
+/* The Wheel: the home page's figure and its map of the domains, a part's
+   page and its workings, and the method. */
+
+/* The two marks. A breath's mark is the Braid's alone: open for a clearing,
+   as Chora's is in the opening, and closed for a charging, as Zoe's. An
+   anchor seed's mark is a lozenge, which is no breath's. */
+.breath { display: inline-block; flex: none; width: 9px; height: 9px; box-sizing: border-box; border: 2px solid var(--color-ink-quiet); border-radius: 50%; background: var(--color-ground); }
+.breath.b { background: var(--color-ink-quiet); }
+.seed-mark { display: inline-block; flex: none; width: 8px; height: 8px; box-sizing: border-box; border: 1.5px solid var(--color-ink-quiet); background: var(--color-ground); transform: scaleX(.72) rotate(45deg); }
+
+/* The figure: the Wheel's domains as one dial, drawn by the page as one SVG
+   in one system of coordinates, and inked here, by class. The center's
+   workings are its inner track, a tick to each, heavier and longer where
+   the working's face is made; the domains round it are the arcs of the
+   outer ring, each with a lozenge for each anchor seed until it has passes,
+   and then a track of its own. Both tracks break at one seam, where the
+   course crosses out to the ring and back in, on two dashed curves. One
+   hand, in the accent, stands on the last working made. Beside the figure,
+   or under it on a narrow screen, a key names its marks. */
+.wheel-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: center; margin: var(--space-4) 0 var(--space-12); }
+.dial-figure { display: block; width: 100%; max-width: 460px; height: auto; overflow: visible; }
+:is(.dial-figure, .key-mark) :is(.rim, .ring, .bound) { fill: none; stroke: var(--color-ink-quiet); stroke-width: 1px; }
+:is(.dial-figure, .key-mark) .tick { stroke: var(--color-ink-quiet); stroke-width: 1px; }
+:is(.dial-figure, .key-mark) .tick.made { stroke: var(--color-ink); stroke-width: 2.4px; }
+:is(.dial-figure, .key-mark) .seed { fill: var(--color-ground); stroke: var(--color-ink-quiet); stroke-width: 1.4px; stroke-linejoin: round; }
+.dial-figure .handoff { fill: none; stroke: var(--color-ink-quiet); stroke-width: 1px; stroke-dasharray: 2 3; }
+.dial-figure .head { fill: var(--color-ink-quiet); }
+:is(.dial-figure, .key-mark) .hand { stroke: var(--color-accent); stroke-width: 1.8px; stroke-linecap: round; }
+.dial-figure .pivot { fill: var(--color-accent); }
+.dial-figure text { text-anchor: middle; }
+.dial-label { font: var(--font-weight-medium) 10px var(--font-data); letter-spacing: .12em; text-transform: uppercase; fill: var(--color-ink-quiet); }
+.dial-name { font: var(--font-weight-bold) 19px var(--font-text); fill: var(--color-ink); }
+.dial-station { font: var(--font-weight-regular) 10.5px var(--font-data); fill: var(--color-ink-quiet); }
+/* A domain's name on the figure leads to its page, and takes the accent
+   when pointed at or reached by the keyboard. */
+.dial-figure a { text-decoration: none; outline: none; }
+.dial-figure .hit { fill: transparent; stroke: none; }
+.dial-figure a:hover .dial-name, .dial-figure a.center:hover .dial-label { fill: var(--color-accent); }
+.dial-figure a:focus-visible .hit { stroke: var(--color-accent); stroke-width: 2px; }
+.dial-key { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); font: var(--type-note)/1.5 var(--font-data); color: var(--color-ink-quiet); }
+.dial-key li { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--space-3); align-items: center; }
+.key-mark { display: block; width: 20px; height: 14px; overflow: visible; }
+@media (min-width: 900px) {
+  .wheel-figure { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); column-gap: var(--space-16); }
+}
+
+/* The map: each domain as a row, under a heading that leads to its page:
+   its label and station beside its name. */
+.domain-head { margin: 0; font: inherit; }
+.domains { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--color-ink-quiet); }
+.domains > li { padding-block: var(--space-8); border-bottom: 1px solid var(--color-hairline); }
+.domains .part { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; gap: var(--space-2) var(--space-4); text-decoration: none; color: var(--color-ink); }
 .part-label { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
+.station { display: block; margin-top: var(--space-1); font: var(--font-weight-regular) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-transform: none; }
 .part-name { font: var(--font-weight-bold) var(--type-part)/1.2 var(--font-text); text-wrap: balance; }
-.map .part:hover .part-name { color: var(--color-accent); }
+.domains .part:hover .part-name { color: var(--color-accent); }
 /* A part's theme is its name's subtitle, in the text's own face. */
 .theme { font: italic var(--font-weight-regular) var(--type-body)/1.4 var(--font-text); color: var(--color-ink-quiet); margin: var(--space-2) 0 0; }
-.map .theme, .map .names, .map-faces, .map .groups { margin-left: calc(140px + var(--space-4)); }
-/* What a part in one list holds, by name: its workings still to be made. */
-.names { list-style: none; padding: 0; margin-top: var(--space-4); margin-bottom: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); font: var(--type-note)/1.5 var(--font-data); }
-.names a, .passes a { color: var(--color-ink-quiet); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
-.names a:hover, .passes a:hover { color: var(--color-accent); }
+.domains .theme, .domains .names, .domains .seeds, .map-faces, .domains .groups { margin-left: calc(140px + var(--space-4)); }
+/* What a part in one list holds, by name: its workings still to be made.
+   A part's anchor seeds are named so too, each under its lozenge. */
+.names, .seeds { list-style: none; padding: 0; margin-top: var(--space-4); margin-bottom: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); font: var(--type-note)/1.5 var(--font-data); }
+.seeds li { display: flex; align-items: center; gap: var(--space-2); }
+.names a, .seeds a, .passes a { color: var(--color-ink-quiet); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
+.names a:hover, .seeds a:hover, .passes a:hover { color: var(--color-accent); }
 /* A part in groups, as the Hub in its passes, sets each group as a row:
-   its name, and under it the faces of its published entries. A group with
-   none yet keeps its row, its name alone. */
+   its name, and under it its strands' headings, and its workings once one
+   of them has a face. */
 .groups { list-style: none; padding: 0; margin-top: var(--space-4); margin-bottom: 0; border-top: 1px solid var(--color-hairline); }
 .groups > li { padding-block: var(--space-2); border-bottom: 1px solid var(--color-hairline); }
-.groups > li:has(.map-faces) { padding-bottom: var(--space-6); }
+.groups > li.open { padding-bottom: var(--space-6); }
 .group-name { font: var(--type-note)/1.5 var(--font-data); color: var(--color-ink-quiet); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
 .group-name:hover { color: var(--color-accent); }
-.groups > li:has(.map-faces) > .group-name { color: var(--color-ink); }
-.groups > li:has(.map-faces) > .group-name:hover { color: var(--color-accent); }
-.map .groups .map-faces { margin-left: 0; margin-top: var(--space-4); }
+.groups > li.open > .group-name { color: var(--color-ink); }
+.groups > li.open > .group-name:hover { color: var(--color-accent); }
+.domains .groups .map-faces { margin-left: 0; margin-top: var(--space-4); }
 /* Where the faces that exist end, the first place after the last of them
    says that more are coming. */
 .soon { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink); }
 .group-name + .soon { margin-left: var(--space-4); }
-.map .soon-line { margin: var(--space-4) 0 0 calc(140px + var(--space-4)); }
-/* A pass of two strands with a face is woven on the map as on its page:
-   the strands' headings, each at the head of its side, then every working
-   in its sequence on its strand's side, the threads beside them. The
-   working's name stands over its entry's; one not made yet shows its name
-   alone, quietly. */
-.groups > li.weave { padding-bottom: var(--space-6); }
-.groups > li.weave > .group-name { color: var(--color-ink); }
-.groups > li.weave > .group-name:hover { color: var(--color-accent); }
-.weave { --braid-gap: var(--space-4); --braid-in: var(--space-6); --lane-x: 0px; --head-l: var(--thread); --head-r: var(--counter); }
-.weave:has(> .woven > .b:first-child) { --head-l: var(--counter); --head-r: var(--thread); }
-.weave > .heads { position: relative; display: grid; justify-items: start; row-gap: var(--space-1); margin-top: var(--space-4); padding: 0 0 var(--space-4) calc(var(--braid-w) + var(--braid-gap)); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
-.weave > .heads > .b { padding-left: var(--braid-in); }
-.weave > .heads::before { content: ""; position: absolute; box-sizing: border-box; left: var(--lane-x); top: 0; bottom: 0; width: var(--braid-w); border-left: 2px solid var(--head-l); border-right: 2px solid var(--head-r); pointer-events: none; }
-.weave > .woven { margin-top: 0; border-top: 0; }
-.weave .what { row-gap: var(--space-1); justify-items: start; }
-.weave .working .entry-link { margin-top: 0; }
-.weave a.name { color: var(--color-ink-quiet); font-weight: var(--font-weight-regular); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
-.weave a.name:hover { color: var(--color-accent); }
+.domains .soon-line { margin: var(--space-4) 0 0 calc(140px + var(--space-4)); }
 /* The faces stand on an even grid, each caption under its own dial. */
 .map-faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--well-size) + var(--space-6)), 1fr)); align-items: start; gap: var(--space-6); margin-top: var(--space-6); }
 .map-face { margin: 0; display: grid; justify-items: start; gap: var(--space-3); }
@@ -60,31 +92,90 @@
 .face-link:hover .dial-empty { box-shadow: inset 0 0 0 1px var(--color-hairline), 0 0 0 calc(var(--dial-ring, 8px) - 1px) var(--color-raised), 0 0 0 var(--dial-ring, 8px) var(--color-accent); }
 /* A small dial: its ring sits inside its well's own width, so the ring's
    edge, not the dial's, stands on the text's edge. It has no minute track. */
-.map, .workings { --dial-size: 96px; --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); }
-.map .well, .workings .well { width: var(--well-size); padding: var(--dial-ring); }
-.map .ticks, .workings .ticks { display: none; }
+.domains, .workings, .turns { --dial-size: 96px; --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); }
+.domains .well, .workings .well, .turns .well { width: var(--well-size); padding: var(--dial-ring); }
+.domains .ticks, .workings .ticks, .turns .ticks { display: none; }
+
+/* The ledger: a pass of two strands, on the map and on its part's page. Its
+   strands' headings stand first, each under its breath's mark, and then its
+   workings, one list in the Wheel's sequence. On a wide screen the list is
+   set in two columns, the first strand's on the left and the second's on
+   the right: each working takes its strand's column, in the row of the
+   working before it where it stands to that one's right, and else in the
+   row below, so a row is a turn, and the rows read across are the sequence.
+   Where one
+   strand ends its column ends, and the other runs on alone. On a narrow
+   screen the same list runs in one column. Every working has one form in
+   either column and at every width: its breath's mark, its face where it
+   is made, then its name, its line and its entry. A pass with a face keeps
+   the faces' column for all its workings, so that their names stand in one
+   line. Nothing is drawn across the columns but a rule between them. */
+.ledger { margin-top: var(--space-2); }
+.strand-head { display: flex; align-items: center; gap: var(--space-3); margin: 0; padding-block: var(--space-2); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
+.turns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.turn { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: var(--space-3); align-items: center; padding-block: var(--space-3); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
+.ledger.faced .turn { grid-template-columns: 9px var(--well-size) minmax(0, 1fr); }
+.ledger.faced .turn:not(.made) > .what { grid-column: 3; }
+.turn > .what { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; row-gap: 2px; min-width: 0; }
+.turn .name { font-weight: var(--font-weight-bold); }
+.turn .line { color: var(--color-ink-quiet); }
+.turn .entry-link { margin-top: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
+.turn .entry-link .number { letter-spacing: .1em; }
+.turn .soon { margin-top: var(--space-1); }
+/* On the map a working not made yet is named quietly, and leads to its
+   place on its part's page. */
+.turn a.name { color: var(--color-ink-quiet); font-weight: var(--font-weight-regular); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
+.turn a.name:hover { color: var(--color-accent); }
+/* A working's strand is told to a reader who cannot see its column. */
+.strand-of { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+/* A working one came for is marked by its name and its breath's mark. */
+.turn:target .name { color: var(--color-accent); }
+.turn:target > .breath { border-color: var(--color-accent); }
+.turn.b:target > .breath { background: var(--color-accent); }
+@media (min-width: 721px) {
+  .ledger { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ledger > .turns { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .strand-head.a, .turn.a { grid-column: 1; padding-right: var(--space-6); border-right: 1px solid var(--color-hairline); }
+  .strand-head.b, .turn.b { grid-column: 2; padding-left: var(--space-6); border-left: 1px solid var(--color-hairline); margin-left: -1px; }
+}
 
 /* A part's page: its head and telling at the text's measure, then its
-   workings. A part in several groups, as the Hub in its passes, opens with
-   their index, and each group begins on a heavier rule, as every fifth
-   minute does. A pass of two strands is set as a braid, below. */
+   anchor seeds, the layers it is worked out in, and its workings. A part in
+   several groups, as the Hub in its passes, opens with their index, and
+   each group begins on a heavier rule, as every fifth minute does. A pass
+   of two strands is set as a ledger, above. */
 .part-page { margin-top: var(--space-12); }
 .part-head h1 { margin: var(--space-2) 0 0; }
 .part-head .theme { font-size: var(--type-lead); margin-top: var(--space-3); }
-.part-head, .telling, .pass-theme { max-width: calc(var(--measure-text) * 1ch); }
+.part-head, .telling, .pass-theme, .seeds-of, .layers-of { max-width: calc(var(--measure-text) * 1ch); }
 .telling { margin-top: var(--space-8); }
 .telling p { margin: 0 0 var(--space-4); }
+.seeds-of, .layers-of { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-ink-quiet); }
+.seed-list, .layers { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+.seed-list > li, .layers > li { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
+.seed-list .seed-mark { margin-top: .5em; }
+.seed-list .what, .layers .what { display: grid; row-gap: 2px; min-width: 0; }
+.seed-list .name, .layers .name { font-weight: var(--font-weight-bold); }
+.seed-list .line, .layers .line { color: var(--color-ink-quiet); }
+.seed-list > li:target .name { color: var(--color-accent); }
+.layers-text { margin-top: var(--space-3); }
+.layers-text p { margin: 0 0 var(--space-3); }
+.pending { margin: 0 0 var(--space-4); font-style: italic; color: var(--color-ink-quiet); }
+/* The layers are counted, from gross to subtle. */
+.layers { counter-reset: layer; }
+.layers > li { counter-increment: layer; grid-template-columns: 1.5em minmax(0, 1fr); }
+.layers > li::before { content: counter(layer); font: var(--font-weight-medium) var(--type-number)/1.6 var(--font-data); color: var(--color-ink-quiet); }
 .passes { margin-top: var(--space-12); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .14em; text-transform: uppercase; }
 .passes ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); }
 .passes a { display: block; padding-block: var(--space-1); }
-.pass { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--space-12); margin-top: var(--space-16); scroll-margin-top: var(--space-4); }
-.pass > * { grid-column: 1 / -1; }
+.pass { margin-top: var(--space-16); scroll-margin-top: var(--space-4); }
 .pass[id] { padding-top: var(--space-6); border-top: 1px solid var(--color-ink-quiet); }
 .pass .group { font: var(--font-weight-bold) var(--type-part)/1.2 var(--font-text); margin: 0; }
 .pass-theme p { color: var(--color-ink-quiet); font-style: italic; margin: var(--space-2) 0 0; }
+.pass > .ledger { margin-top: var(--space-6); }
 .strand { margin-top: var(--space-8); min-width: 0; }
 /* One list alone is set at the measure, with its faces in the margin beside. */
-.pass > .workings:not(.woven) { max-width: calc(var(--measure-text) * 1ch + var(--well-size) + var(--space-6)); }
+.pass > .workings { max-width: calc(var(--measure-text) * 1ch + var(--well-size) + var(--space-6)); }
 .workings { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--color-hairline); }
 .working { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: var(--space-3); border-bottom: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
 .working.made { grid-template-columns: var(--well-size) minmax(0, 1fr); align-items: center; column-gap: var(--space-4); padding-block: var(--space-4); }
@@ -100,119 +191,20 @@
   .working.made > .face-link { order: 2; }
   /* In one list alone the names stand in a column of their own, and the
      lines in a second, across every row, made or not. */
-  .pass > .workings:not(.woven) .what { grid-template-columns: 12.5em minmax(0, 1fr); grid-template-areas: "name line" "link line"; column-gap: var(--space-4); align-items: baseline; }
-  .pass > .workings:not(.woven) .name { grid-area: name; }
-  .pass > .workings:not(.woven) .line { grid-area: line; }
-  .pass > .workings:not(.woven) .entry-link { grid-area: link; }
+  .pass > .workings .what { grid-template-columns: 12.5em minmax(0, 1fr); grid-template-areas: "name line" "link line"; column-gap: var(--space-4); align-items: baseline; }
+  .pass > .workings .name { grid-area: name; }
+  .pass > .workings .line { grid-area: line; }
+  .pass > .workings .entry-link { grid-area: link; }
 }
 
-/* The braid. A pass of two strands is one list in the Wheel's sequence,
-   one working to a row, each on its strand's side: the first
-   strand's (.a) on one, the second's (.b) on the other, under the strand's
-   heading. Two threads run down the page through every such pass, one in
-   graphite and one pale. The graphite thread runs on the side of the working
-   at hand, with a bead on it for that working, closed where the working is
-   made and open where it is not yet, and the threads cross between two
-   workings on different sides; between two on the same side they run
-   straight. On a wide screen the threads run down the middle with a side to
-   their left and a side to their right; on a narrow one they run down the
-   left edge, and the second strand, its heading as its workings, stands
-   indented.
-
-   A crossing is drawn by the page as strokes (.cross), 26px across and
-   58px down, half of it beside the row above and half beside the row below,
-   as a line is, so that it stands wherever a straight thread does. The home
-   page's opening and its map draw with the same threads and crossings. */
-.braid, .genesis, .weave {
-  --thread: var(--color-ink-quiet); --counter: var(--color-hairline);
-  --braid-w: 26px; --braid-x: 58px;
-}
-/* A crossing is placed from its row's own edges, never from a grid area. */
-.cross, .crossings { position: absolute; grid-area: auto; left: var(--lane-x); display: block; overflow: visible; fill: none; stroke-width: 2px; pointer-events: none; }
-.cross .thread, .crossings .thread { stroke: var(--thread); }
-.cross .counter, .crossings .counter { stroke: var(--counter); }
-/* Where the browser forces its own colors, the crossings take the color it
-   gives the straight threads. */
+/* Where the browser forces its own colors, the figure and the marks take
+   them: a mark's fill is what tells a clearing from a charging, and the
+   forced colors would otherwise empty every one. */
 @media (forced-colors: active) {
-  .cross .thread, .cross .counter, .crossings .thread, .crossings .counter { stroke: CanvasText; }
-  /* A made working's bead, and Zoe's, stay closed: the forced colors would
-     otherwise empty them, and every bead would read as not made. */
-  .woven .made > .what::before, .genesis > .b > p::before { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; }
-}
-.braid {
-  --braid-gap: var(--space-4); --braid-in: var(--space-6);
-  --lane-x: 0px; --head-l: var(--thread); --head-r: var(--counter);
-  position: relative; grid-template-columns: var(--braid-w) minmax(0, 1fr); column-gap: 0;
-}
-.pass.braid[id] { padding-top: 0; border-top: 0; }
-/* After a braided pass the next begins a crossing's height below. */
-.braid + .braid { margin-top: var(--braid-x); }
-.braid > * { grid-column: 2; padding-left: var(--braid-gap); }
-.braid > .group { grid-row: 1; padding-top: var(--space-6); border-top: 1px solid var(--color-ink-quiet); }
-.braid > .pass-theme { grid-row: 2; }
-.braid > .strand.a { grid-row: 3; }
-.braid > .strand.b { grid-row: 4; margin-top: var(--space-2); padding-left: calc(var(--braid-gap) + var(--braid-in)); }
-.braid > .woven { grid-row: 5; grid-column: 1 / -1; padding-left: 0; margin-top: 0; padding-top: 0; border-top: 0; }
-.braid > .strand { padding-bottom: var(--space-4); }
-.braid > .strand.a:has(+ .strand) { padding-bottom: 0; }
-/* Beside the pass's head the graphite thread runs on the side of the pass's
-   first working. */
-.braid:has(> .woven > .b:first-child) { --head-l: var(--counter); --head-r: var(--thread); }
-.braid::before, .braid + .braid::after, .woven > .working::before { content: ""; box-sizing: border-box; width: var(--braid-w); pointer-events: none; }
-.braid::before { grid-column: 1; grid-row: 1 / 5; border-left: 2px solid var(--head-l); border-right: 2px solid var(--head-r); }
-/* Between two braided passes the threads run on, and cross where the one
-   ends on the side the next does not begin on. */
-.braid + .braid::after { position: absolute; left: var(--lane-x); top: calc(var(--braid-x) * -1); height: var(--braid-x); border-left: 2px solid var(--head-l); border-right: 2px solid var(--head-r); }
-.braid + .braid:has(> .cross)::after { content: none; }
-.braid > .cross { grid-area: auto; top: calc(var(--braid-x) * -1); padding: 0; }
-
-/* One working, on its side, with the threads beside it. */
-.woven > .working {
-  --l: var(--thread); --r: var(--counter); --bead-x: calc(var(--lane-x) + 1px); --above: 0px; --below: 0px;
-  position: relative; align-items: center; min-height: calc(var(--braid-x) + var(--space-6));
-  padding-left: calc(var(--braid-w) + var(--braid-gap)); border-bottom: 0;
-}
-.woven > .b { --l: var(--counter); --r: var(--thread); --bead-x: calc(var(--lane-x) + var(--braid-w) - 1px); padding-left: calc(var(--braid-w) + var(--braid-gap) + var(--braid-in)); }
-.woven > .working.made { grid-template-columns: var(--well-size) minmax(0, 1fr); column-gap: var(--space-4); }
-.woven > .working.made > .face-link { order: 0; }
-/* The threads beside it, clear of a crossing above or below, */
-.woven > .a + .b, .woven > .b + .a { --above: calc(var(--braid-x) / 2); }
-.woven > .a:has(+ .b), .woven > .b:has(+ .a) { --below: calc(var(--braid-x) / 2); }
-.woven > .working::before { position: absolute; left: var(--lane-x); top: var(--above); bottom: var(--below); border-left: 2px solid var(--l); border-right: 2px solid var(--r); }
-/* the crossing from the working before it, */
-.woven > .working > .cross { grid-area: auto; top: calc(var(--braid-x) / -2); }
-/* and its bead on the graphite thread. */
-.woven .what::before { content: ""; position: absolute; left: var(--bead-x); top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; box-sizing: border-box; border: 2px solid var(--thread); border-radius: 50%; background: var(--color-ground); pointer-events: none; }
-.woven .made > .what::before { background: var(--thread); }
-/* A working's strand is told to a reader who cannot see its side. */
-.strand-of { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
-/* A working one came for is marked by its bead and its name. */
-.braid .working:target { background: none; box-shadow: none; }
-.braid .working:target > .what::before { border-color: var(--color-accent); }
-.braid .made:target > .what::before { background: var(--color-accent); }
-.braid .working:target .name { color: var(--color-accent); }
-@media (min-width: 900px) {
-  /* The threads run down the middle. Each side keeps a lane beside them
-     for its faces, so the dials stand on either side of the braid. */
-  .braid { grid-template-columns: minmax(0, 1fr) var(--braid-w) minmax(0, 1fr); --lane-x: calc(50% - var(--braid-w) / 2); --braid-gap: var(--space-6); }
-  .braid > * { grid-column: 1; padding-left: 0; padding-right: var(--braid-gap); }
-  .braid::before { grid-column: 2; }
-  .braid > .strand.b { grid-column: 3; grid-row: 3; margin-top: var(--space-8); padding-left: var(--braid-gap); padding-right: 0; }
-  .braid > .strand.a:has(+ .strand) { padding-bottom: var(--space-4); }
-  .braid > .woven { padding-right: 0; }
-  .woven { --lane: calc(var(--well-size) + var(--space-6)); }
-  .woven > .working, .woven > .working.made { grid-template-columns: minmax(0, 1fr) var(--lane) var(--braid-w) var(--lane) minmax(0, 1fr); column-gap: 0; padding-left: 0; }
-  .woven > .working > * { grid-row: 1; }
-  .woven > .a > .what { grid-column: 1 / 3; padding-right: var(--braid-gap); }
-  .woven > .a.made > .what { grid-column: 1; padding-right: var(--space-2); }
-  .woven > .a > .face-link { grid-column: 2; justify-self: center; }
-  .woven > .b > .what { grid-column: 4 / 6; padding-left: var(--braid-gap); }
-  .woven > .b.made > .what { grid-column: 5; padding-left: var(--space-2); }
-  .woven > .b > .face-link { grid-column: 4; justify-self: center; }
-  .weave { --lane-x: calc(50% - var(--braid-w) / 2); --braid-gap: var(--space-6); }
-  .weave > .heads { grid-template-columns: minmax(0, 1fr) var(--braid-w) minmax(0, 1fr); padding-left: 0; }
-  .weave > .heads > .a { grid-column: 1; padding-right: var(--braid-gap); }
-  .weave > .heads > .b { grid-column: 3; grid-row: 1; padding-left: var(--braid-gap); }
+  .dial-figure, .key-mark { forced-color-adjust: none; --color-ink: CanvasText; --color-ink-quiet: CanvasText; --color-hairline: GrayText; --color-ground: Canvas; --color-accent: Highlight; }
+  .dial-figure a .dial-name { fill: LinkText; }
+  .breath, .seed-mark { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
+  .breath.b { background: CanvasText; }
 }
 
 .method { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
@@ -221,8 +213,8 @@
 .method p { margin: 0 0 var(--space-4); }
 
 @media (max-width: 720px) {
-  .map .part { grid-template-columns: 1fr; }
-  .map .theme, .map .names, .map-faces, .map .groups, .map .soon-line { margin-left: 0; }
-  .map, .workings { --dial-size: 80px; }
+  .domains .part { grid-template-columns: 1fr; }
+  .domains .theme, .domains .names, .domains .seeds, .map-faces, .domains .groups, .domains .soon-line { margin-left: 0; }
+  .domains, .workings, .turns { --dial-size: 80px; }
   .map-faces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); }
 }

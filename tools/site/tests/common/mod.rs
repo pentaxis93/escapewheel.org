@@ -108,7 +108,8 @@ impl Cards for FakeCards {
 }
 
 /// Replaces the parts of `site/wheel/` with these, each a file stem, its
-/// `.toml` and its `.md`.
+/// `.toml` and its `.md`; a part with an empty `.md` has none. The layers'
+/// file goes with the rest.
 pub fn parts(root: &Path, parts: &[(&str, &str, &str)]) {
     let dir = root.join("site/wheel");
     if dir.exists() {
@@ -116,7 +117,9 @@ pub fn parts(root: &Path, parts: &[(&str, &str, &str)]) {
     }
     for (stem, toml, md) in parts {
         write(root, &format!("site/wheel/{stem}.toml"), toml);
-        write(root, &format!("site/wheel/{stem}.md"), md);
+        if !md.is_empty() {
+            write(root, &format!("site/wheel/{stem}.md"), md);
+        }
     }
 }
 
@@ -133,7 +136,7 @@ pub fn two_parts(root: &Path) {
             ),
             (
                 "1-far",
-                "label = \"Pantheon I\"\nname = \"Far currents\"\ntheme = \"Made up\"\n\n[[set]]\n\n[[set.working]]\nname = \"Water\"\nseq = 2\n",
+                "label = \"Quarter I\"\nname = \"Far currents\"\ntheme = \"Made up\"\n\n[[set]]\n\n[[set.working]]\nname = \"Water\"\nseq = 2\n",
                 "The far part's telling.\n",
             ),
         ],

@@ -17,12 +17,15 @@ the stillness of equanimity. Each masks itself as a watch dial.
 Its order is inherited. The paramparā and the silsila, each a chain of
 transmission from master to successor, labored for centuries to perfect a
 technology for doing this work without harm. The Wheel weaves their forms
-anew: it keeps faith with them, and renews them in play and for use. Of its
-five Arcs, the Hub comes first: the vessel is cleared, and the body is
-charged. Four Pantheons then take up that strength in turn. The first
-teaches it wu wei. The second gives it form and boundary. The third, once
-the boundaries hold, brings it before the great mythic figures. The fourth
-stills it in equanimity, and the Wheel returns to its zero point.
+anew: it keeps faith with them, and renews them in play and for use. It is a
+mandala of five domains. The Hub stands at its center: the vessel is
+cleared, and the body is charged. Four Quarters stand round it on the
+compass, and take up that strength clockwise. The East, in Air and at dawn,
+brings it lucidity, craft, and discernment. The South, in Fire and at noon,
+brings it will, sovereignty, and threshold severance. The West, in Water and
+at dusk, brings it flow, yield, and relational resonance. The North, in
+Earth and at midnight, brings it structure, containment, and grounded
+stillness, and the Wheel returns to its zero point.
 
 The whole architecture stands below, though only part of it is yet
 elaborated and few of its faces exist. More are on their way, and

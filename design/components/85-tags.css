@@ -1,5 +1,5 @@
 /* A tag's page, a facet's page, and the tags' index. A tag's entries stand
-   as an arc's workings do, each with its face, under its facet's name; a
+   as a part's workings do, each with its face, under its facet's name; a
    facet's values are one flowing list, as long as the facet needs; and the
    index sets one such list under each facet's name. */
 .tag-page { margin-top: var(--space-12); }

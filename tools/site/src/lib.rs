@@ -2,6 +2,7 @@
 //! repository.
 
 pub mod check;
+pub mod dial;
 pub mod git;
 pub mod html;
 pub mod markdown;

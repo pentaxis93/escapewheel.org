@@ -1,9 +1,11 @@
 label = "The Hub"
 name = "The vessel and the engine"
+element = "Spirit"
 theme = "Clearing and ignition"
 
 [[set]]
 group = "The apex"
+heading = "Clearing"
 sign = "Spare · {}"
 
 [[set.working]]
@@ -12,10 +14,15 @@ seq = 0
 line = "The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns."
 face = "salt-and-void"
 
+[[set]]
+group = "The apex"
+heading = "Charging"
+sign = "Spare · {}"
+
 [[set.working]]
 name = "Strength"
 seq = 1
-line = "Embodied vitality and immediate presence. The fuel the four Pantheons steer, shape, focus, and refine."
+line = "Embodied vitality and immediate presence. The fuel the four Quarters clarify, direct, flow, and ground."
 face = "panthera"
 
 [[set]]
@@ -351,7 +358,7 @@ line = "Foundation: carrying subtle current into concrete reality."
 
 [[set]]
 group = "Pass 8 · The bridge"
-text = "Both poles joined in one continuous current, which passes into the first Pantheon."
+text = "Both poles joined in one continuous current, which passes into the first Quarter, the East."
 heading = "Clearing, by wu"
 
 [[set.working]]

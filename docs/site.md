@@ -61,12 +61,13 @@ field or a file outside these lists.
 An entry's `number` is its working's number in the Wheel's canonical
 sequence: the `seq` of the working in `site/wheel/` that names its face.
 Every working carries its `seq`, as the operator's own record settles it,
-and an arc's page orders a braided pass by those numbers alone. `site check`
-refuses a working with no `seq`, a number used twice or left out, and an
-entry whose number is not its working's.
+and a domain's page orders a pass of two strands by those numbers alone.
+`site check` refuses a working with no `seq`, a number used twice or left
+out, and an entry whose number is not its working's.
 
-A working stands on its arc's page under its name's anchor, as `#sunnata`.
-Where two workings of one page bear one name, the later carries an `anchor`
+A working stands on its domain's page under its name's anchor, as
+`#sunnata`. Where two workings of one page bear one name, the later carries
+an `anchor`
 of its own in the source: the Hub's fifth pass has a Viriya, at
 `#viriya-bala`, as its second has, at `#viriya`. `site check` refuses two
 anchors alike on a page.
@@ -81,6 +82,76 @@ printf '%s  %s\n' "$h" "Panthera" >> wheel/manifest
 
 The manifest lists the prayers in the Wheel's order, one per entry, under
 the entry's name. `target/bin/site check` proves all of this.
+
+## The Wheel's domains
+
+The Wheel is five domains: the Hub at the center, and the Quarters East,
+South, West, and North round it. Each is one file,
+`site/wheel/<n>-<name>.toml`, numbered from 0 with no gap; the first is the
+center. The home page's dial, its map, and each domain's page,
+`/wheel/<name>/`, are drawn from these files, so filling a domain needs no
+change to the renderer or the stylesheet.
+
+- **A Quarter not yet worked out** holds its `label`, `name`, `element`,
+  `hour`, and `theme`, and its anchor seeds, each a `[[seed]]` with a `name`
+  and, where it has one, a `line`. A seed carries no `seq`. Its page shows
+  those and the layers of `site/wheel/layers.toml`, which every Quarter
+  shares, with the layers' `pending` line, and the dial shows a lozenge for
+  each seed.
+- **A Quarter that is reached** gains its passes as the Hub has them. A pass
+  is two `[[set]]` tables under one `group`, each with a `heading`: the
+  first is its clearing strand and the second its charging strand.
+
+  ```toml
+  [[set]]
+  group = "Pass 1 · The breath"
+  text = "The pass's own line, in Markdown."
+  heading = "Clearing, by its tradition's term"
+  sign = "Lineage · {}"       # optional: what a card names under a working
+
+  [[set.working]]
+  name = "A clearing"
+  seq = 58
+  line = "One plain line on what it holds."
+
+  [[set]]
+  group = "Pass 1 · The breath"
+  heading = "Charging, by its tradition's term"
+
+  [[set.working]]
+  name = "A charging"
+  seq = 59
+  ```
+
+  Exactly two sets, each headed, make a ledger. A group of any other shape
+  is set as plain lists, and `site check` then holds its workings to the
+  order listed, which a pass's numbers, shared between its strands by
+  turns, seldom keep: a pass that lacks a heading is most often refused for
+  its numbers, and otherwise set as lists. A pass's two strands share its numbers by their turns,
+  and the numbers go on from the last working before the pass. A working
+  gains `face` with its entry ([new-entry.md](new-entry.md)).
+
+  The Quarter's page then shows each pass as a ledger, and drops the
+  `pending` line. The map shows the pass as a row under the Quarter. The
+  dial shows a tick for each of the Quarter's workings in place of its
+  lozenges, and the hand reaches it once one of them is made. Its seeds stay
+  on its page and the map until they are taken out of its file.
+- **A telling** is `site/wheel/<n>-<name>.md`. A part may have none.
+
+`target/bin/site check` proves these files. Three things outside them
+follow a change to them, and nothing checks these:
+
+- A working added before the Wheel's last shifts the `seq` of every working
+  after it, and with it the `number`, and so the directory and address, of
+  every later entry, since an entry's number is its working's.
+- A domain added or taken away changes what the home copy says,
+  `site/copy/home.md`, which names the five domains and the four Quarters
+  in words.
+- The layers' `title` in `layers.toml` states how many there are.
+
+The design gives the forms:
+[The dial](superpowers/specs/2026-11-25-sigil-library-design.md#the-dial)
+and [The ledger](superpowers/specs/2026-11-25-sigil-library-design.md#the-ledger).
 
 ## Drafting an entry
 

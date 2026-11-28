@@ -14,7 +14,7 @@ faces' code, and documents the Wheel itself.
 | `faces/<face>/` | A kept face: its package, its unpacked tree, its manifest and its evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting. |
 | `wheel/` | The Escape Wheel, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
 | `design/` | The design system: its tokens, components, fonts, mark, icons and specimen ([design/README.md](design/README.md)). |
-| `site/` | The site's settings, page template, copy, and its scripts: the face module, search and share. `site/wheel/` is the Wheel's topology: its arcs, their passes and workings in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. |
+| `site/` | The site's settings, page template, copy, and its scripts: the face module, search and share. `site/wheel/` is the Wheel's topology: its five domains, the Hub and the four Quarters, with their anchor seeds, passes and workings in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. |
 | `tools/` | `tokens` and `site` (Rust), the frames driver, and face-code's tools. |
 | `proof/`, `vendor/wff_web/` | face-code's proof page, and the pinned renderer. |
 

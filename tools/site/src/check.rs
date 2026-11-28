@@ -5,7 +5,7 @@ use std::fs;
 use std::path::Path;
 
 use crate::markdown;
-use crate::source::{self, Entry, Face, Part, Prayer, Term, Words};
+use crate::source::{self, Entry, Face, Layers, Part, Prayer, Term, Words};
 
 /// What a check found: the entries and their faces, ready to render, or every
 /// problem.
@@ -14,6 +14,9 @@ pub struct Checked {
     pub entries: Vec<(Entry, Option<Face>)>,
     /// The parts of the Wheel's architecture, in order.
     pub parts: Vec<Part>,
+    /// The layers the parts round the center are worked out in, where the
+    /// sources keep them.
+    pub layers: Option<Layers>,
     /// The technical glossary's terms, as written.
     pub terms: Vec<Term>,
     /// The words of the tags' values shown otherwise than written.
@@ -141,6 +144,16 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     problems.append(&mut found);
     problems.extend(places(&parts, &ready));
     problems.extend(sequence(&parts, &ready));
+    let layers = match source::layers(root) {
+        Ok(layers) => {
+            problems.extend(layers.iter().flat_map(layered));
+            layers
+        }
+        Err(e) => {
+            problems.push(e);
+            None
+        }
+    };
     let terms = match source::glossary(root) {
         Ok(terms) => {
             problems.extend(glossary(&terms));
@@ -165,6 +178,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         Ok(Checked {
             entries: ready,
             parts,
+            layers,
             terms,
             words,
         })
@@ -433,8 +447,14 @@ fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
             problems.push(format!("{at}: another part is named {}", part.slug));
         }
         let f = &part.facts;
-        for (field, value) in [("label", &f.label), ("name", &f.name), ("theme", &f.theme)] {
-            if !plain(value) {
+        for (field, value) in [
+            ("label", Some(&f.label)),
+            ("name", Some(&f.name)),
+            ("theme", Some(&f.theme)),
+            ("element", f.element.as_ref()),
+            ("hour", f.hour.as_ref()),
+        ] {
+            if value.is_some_and(|v| !plain(v)) {
                 problems.push(format!(
                     "{at}: its {field} is empty, begins or ends with a space, or holds a control character"
                 ));
@@ -472,6 +492,16 @@ fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
                     _ => anchored(&working.name, working.anchor(), &mut problems),
                 }
             }
+        }
+        // A seed stands on its part's page under its name's anchor.
+        for seed in &f.seeds {
+            if !plain(&seed.name) {
+                problems.push(format!("{at}: a seed's name {:?} is not plain", seed.name));
+            }
+            if seed.line.as_deref().is_some_and(|l| !plain(l)) {
+                problems.push(format!("{at}: {}'s line is not plain", seed.name));
+            }
+            anchored(&seed.name, source::anchor(&seed.name), &mut problems);
         }
         for set in &f.sets {
             for value in [&set.group, &set.heading].into_iter().flatten() {
@@ -524,6 +554,33 @@ fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
             problems.push(format!(
                 "entries/{}: no working in site/wheel/ names its face, {}",
                 entry.slug, entry.facts.face
+            ));
+        }
+    }
+    problems
+}
+
+/// The layers' heading, lines and text: each plain, and the text Markdown a
+/// page can hold.
+fn layered(layers: &Layers) -> Vec<String> {
+    let at = format!("site/wheel/{}", source::LAYERS);
+    let mut problems = Vec::new();
+    if !plain(&layers.title) {
+        problems.push(format!("{at}: its title is not plain"));
+    }
+    if layers.pending.as_deref().is_some_and(|p| !plain(p)) {
+        problems.push(format!("{at}: its pending line is not plain"));
+    }
+    if let Some(text) = &layers.text
+        && let Err(e) = markdown::render(text)
+    {
+        problems.push(format!("{at}: its text: {e}"));
+    }
+    for layer in &layers.layers {
+        if !plain(&layer.name) || !plain(&layer.line) {
+            problems.push(format!(
+                "{at}: a layer's name and line are plain: {:?}",
+                layer.name
             ));
         }
     }

@@ -14,8 +14,14 @@
 // the device's share sheet where there is one and otherwise copies the
 // page's address, and says so; the frame holds its places (the name and what
 // the site is at a phone's width, the foot row's centre, the forms' keys
-// under a finger, and the focused link past the head clear of the mark); and
-// no page scrolls sideways at a phone's width.
+// under a finger, and the focused link past the head clear of the mark); the
+// Wheel's figure reads at a phone's width, every label of it, and each
+// domain on it is a link the keyboard reaches; a pass's ledger sets its two
+// strands in two columns on a wide screen, at 100% and at 150%, a row to
+// each turn, read across in the workings' order, with every name of a column
+// on one line, and runs in one column on a phone; a ledger places a working
+// by its strand alone, whichever strand a pass opens or closes on; and no
+// page scrolls sideways at a phone's width.
 //
 // Usage: node tools/frames/test-site.mjs
 
@@ -366,6 +372,87 @@ window.ready = true;
       });
       check(off <= 1, `${path}: the foot row's place stands at its centre (${off} px off)`);
     }
+    await p.close();
+  }
+  site.close();
+}
+{
+  // The Wheel's figure and a pass's ledger, in the rendered site.
+  const site = await serve(join(root, "target/check-a"));
+  // What a ledger's workings measure: each one's strand, its place, and
+  // where its name begins.
+  const turns = p => p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => [...ledger.querySelectorAll(".turn")].map(turn => {
+    const [box, name] = [turn.getBoundingClientRect(), turn.querySelector(".name").getBoundingClientRect()];
+    return { side: turn.classList.contains("a") ? "a" : "b", top: box.top, left: box.left, bottom: box.bottom, name: name.left };
+  })).filter(found => found.length > 0));
+  const near = (a, b) => Math.abs(a - b) < 1;
+  let hub = "/";
+  {
+    // A phone.
+    const p = await full.newPage({ viewport: { width: 390, height: 844 } });
+    await p.goto(`${site.origin}/`);
+    await p.evaluate(() => document.fonts.ready);
+    const dial = await p.evaluate(() => {
+      const svg = document.querySelector(".dial-figure");
+      const box = svg.getBoundingClientRect();
+      const scale = box.width / svg.viewBox.baseVal.width;
+      const texts = [...svg.querySelectorAll("text")];
+      const first = svg.querySelector("a");
+      return {
+        smallest: Math.min(...texts.map(t => parseFloat(getComputedStyle(t).fontSize) * scale)),
+        // The labels that run past the figure's edge, and those that stand
+        // on another, which cannot be read.
+        outside: texts.filter(t => { const r = t.getBoundingClientRect(); return r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom; }).map(t => t.textContent),
+        upon: texts.flatMap((t, i) => texts.slice(i + 1).filter(u => { const [a, b] = [t.getBoundingClientRect(), u.getBoundingClientRect()]; return !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top); }).map(u => `${t.textContent} on ${u.textContent}`)),
+        links: [...svg.querySelectorAll("a")].map(a => a.getAttribute("href")),
+        parts: [...document.querySelectorAll(".domains .part")].map(a => a.getAttribute("href")),
+        // Asked last, since the focus scrolls the page to the figure.
+        focused: (first.focus(), document.activeElement === first),
+      };
+    });
+    hub = dial.parts[0];
+    check(dial.smallest >= 9.5, `at a phone's width the dial's smallest label is ${dial.smallest.toFixed(1)} px`);
+    check(dial.outside.length === 0 && dial.upon.length === 0, `every label of the dial stands inside it, and clear of the others (${[...dial.outside, ...dial.upon].join("; ") || "all"})`);
+    check(dial.links.length > 0 && dial.links.join() === dial.parts.join(), `each domain on the dial is a link to its page (${dial.links.length} of ${dial.parts.length})`);
+    check(dial.focused, "and the keyboard reaches it");
+    await p.goto(`${site.origin}${hub}`);
+    await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 30000 });
+    const ledgers = await turns(p);
+    check(ledgers.length > 0 && ledgers.every(found => found.every((t, i) => near(t.left, found[0].left) && (i === 0 || t.top >= found[i - 1].bottom - 1))), `at a phone's width a pass's workings run in one column, in their order (${ledgers.length} passes)`);
+    await p.close();
+  }
+  for (const [width, scale, zoom] of [[1440, 1, "100%"], [960, 1.5, "150%"]]) {
+    // A wide screen, and the same screen zoomed.
+    const context = await full.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: scale });
+    const p = await context.newPage();
+    await p.goto(`${site.origin}${hub}`);
+    await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 30000 });
+    await p.evaluate(() => document.fonts.ready);
+    const ledgers = await turns(p);
+    const columns = ledgers.every(found => {
+      const [a, b] = ["a", "b"].map(side => found.filter(t => t.side === side));
+      return [a, b].every(strand => strand.every(t => near(t.left, strand[0].left) && near(t.name, strand[0].name))) && (a.length === 0 || b.length === 0 || a[0].left < b[0].left);
+    });
+    check(ledgers.length > 0 && columns, `wide at ${zoom}: each strand of a pass is one column, every name of it on one line (${ledgers.length} passes)`);
+    // Read across, row by row, the workings come in their order: each
+    // stands in the row of the one before it, to its right, or in a row
+    // below.
+    const across = ledgers.every(found => found.every((t, i) => i === 0 || (near(t.top, found[i - 1].top) ? t.left > found[i - 1].left : t.top > found[i - 1].top)));
+    check(across, `wide at ${zoom}: read across, a pass's workings stand in their order`);
+    const paired = ledgers.every(found => found.every((t, i) => i === 0 || !(found[i - 1].side === "a" && t.side === "b") || near(t.top, found[i - 1].top)));
+    check(paired, `wide at ${zoom}: a clearing and the charging after it share a row`);
+    await context.close();
+  }
+  {
+    // A ledger places a working by its strand alone: a pass that opens on
+    // its second strand, and closes on two of its first.
+    const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
+    const order = ["b", "a", "b", "a", "a"];
+    await p.setContent(`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="${site.origin}/assets/site.css"><body><div class="ledger"><div class="strand-head a">First</div><div class="strand-head b">Second</div><ol class="turns">${order.map((side, i) => `<li class="turn ${side}"><span class="breath ${side}"></span><div class="what"><span class="name">Working ${i}</span></div></li>`).join("")}</ol></div>`, { waitUntil: "load" });
+    const [found] = await turns(p);
+    const row = i => found.filter((t, j) => j < i && !near(t.top, found[i].top) && t.top < found[i].top).map(t => t.top).filter((top, j, all) => all.findIndex(other => near(other, top)) === j).length;
+    const placed = found.map((t, i) => `${row(i)}${t.side}`).join(" ");
+    check(placed === "0b 1a 1b 2a 3a" && found.filter(t => t.side === "a").every(t => t.left < found[0].left), `a pass that opens on its second strand keeps its first column empty beside it, and the rest follow in order (${placed})`);
     await p.close();
   }
   site.close();

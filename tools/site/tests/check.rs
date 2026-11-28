@@ -440,7 +440,7 @@ fn a_working_takes_its_own_anchor_where_its_name_stands_twice() {
 /// numbers put it in the order Calcination, Prāṇa, Dissolution, Apāna,
 /// Separation, Samāna, Udāna, Vyāna; then a far part of two.
 const NUMBERED: &str = "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\n[[set.working]]\nname = \"Banishing\"\nseq = 0\nface = \"salt-and-void\"\n[[set.working]]\nname = \"Strength\"\nseq = 1\nface = \"panthera\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing\"\n[[set.working]]\nname = \"Calcination\"\nseq = 2\n[[set.working]]\nname = \"Dissolution\"\nseq = 4\n[[set.working]]\nname = \"Separation\"\nseq = 6\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging\"\n[[set.working]]\nname = \"Prāṇa\"\nseq = 3\n[[set.working]]\nname = \"Apāna\"\nseq = 5\nface = \"nadir\"\n[[set.working]]\nname = \"Samāna\"\nseq = 7\n[[set.working]]\nname = \"Udāna\"\nseq = 8\n[[set.working]]\nname = \"Vyāna\"\nseq = 9\n";
-const FAR: &str = "label = \"Pantheon I\"\nname = \"Far\"\ntheme = \"T\"\n[[set]]\n[[set.working]]\nname = \"Water\"\nseq = 10\n[[set.working]]\nname = \"Block\"\nseq = 11\n";
+const FAR: &str = "label = \"Quarter I\"\nname = \"Far\"\ntheme = \"T\"\n[[set]]\n[[set.working]]\nname = \"Water\"\nseq = 10\n[[set.working]]\nname = \"Block\"\nseq = 11\n";
 
 /// The numbered site, with each `(from, to)` of `changes` made in the hub's
 /// source and each of `far` in the far part's.
@@ -608,11 +608,18 @@ fn a_working_names_a_face_plainly() {
 }
 
 #[test]
-fn parts_come_in_pairs_numbered_from_zero() {
+fn a_part_is_its_toml_with_a_telling_where_it_has_one_numbered_from_zero() {
     let s = site();
     common::two_parts(s.path());
+    // A part may have no telling, as a Quarter not yet worked out has none.
     fs::remove_file(s.path().join("site/wheel/1-far.md")).unwrap();
-    has(s.path(), "site/wheel/1-far: a part is a .toml and a .md");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    common::two_parts(s.path());
+    fs::remove_file(s.path().join("site/wheel/1-far.toml")).unwrap();
+    has(
+        s.path(),
+        "site/wheel/1-far: a part is a .toml, with a .md where it has a telling",
+    );
     common::two_parts(s.path());
     for ext in ["toml", "md"] {
         fs::rename(
@@ -628,6 +635,82 @@ fn parts_come_in_pairs_numbered_from_zero() {
     common::two_parts(s.path());
     write(s.path(), "site/wheel/notes.txt", "x");
     has(s.path(), "site/wheel/notes.txt: not a part's .toml or .md");
+}
+
+/// A part's station and its anchor seeds: its element and hour are plain
+/// lines, and each seed has a plain name, a plain line where it has one,
+/// and an anchor that is no other's on its page.
+#[test]
+fn a_parts_station_and_seeds_are_plain_and_a_seed_has_its_own_anchor() {
+    let quarter =
+        |more: &str| format!("label = \"Quarter I\"\nname = \"East\"\ntheme = \"T\"\n{more}");
+    let s = site();
+    let hub = fs::read_to_string(s.path().join("site/wheel/0-hub.toml")).unwrap();
+    let with = |more: &str| {
+        common::parts(
+            s.path(),
+            &[("0-hub", &hub, "Told.\n"), ("1-east", &quarter(more), "")],
+        );
+    };
+    with(
+        "element = \"Air\"\nhour = \"Dawn\"\n[[seed]]\nname = \"Raphael\"\nline = \"Air: precision.\"\n[[seed]]\nname = \"Sarasvatī\"\n",
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    with("element = \" Air\"\n");
+    has(s.path(), "site/wheel/1-east.toml: its element is empty");
+    with("hour = \"\"\n");
+    has(s.path(), "site/wheel/1-east.toml: its hour is empty");
+    with("[[seed]]\nname = \"Raphael \"\n");
+    has(
+        s.path(),
+        "site/wheel/1-east.toml: a seed's name \"Raphael \" is not plain",
+    );
+    with("[[seed]]\nname = \"Raphael\"\nline = \"\"\n");
+    has(
+        s.path(),
+        "site/wheel/1-east.toml: Raphael's line is not plain",
+    );
+    with("[[seed]]\nname = \"Raphael\"\n[[seed]]\nname = \"Raphael\"\n");
+    has(
+        s.path(),
+        "site/wheel/1-east.toml: Raphael's anchor, raphael, is another's on its page",
+    );
+    with("[[seed]]\nname = \"Raphael\"\nseq = 58\n");
+    has(s.path(), "unknown field `seq`");
+}
+
+/// The layers are one file among the parts': a title, a text, a line for a
+/// part with no pass yet, and each layer's name and line.
+#[test]
+fn the_layers_are_plain_lines_and_text_a_page_can_hold() {
+    let s = site();
+    assert!(s.path().join("site/wheel/layers.toml").is_file());
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    let layers = |text: &str| write(s.path(), "site/wheel/layers.toml", text);
+    layers("title = \"The layers\"\n[[layer]]\nname = \"One\"\nline = \"First.\"\n");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    layers("title = \"\"\n");
+    has(s.path(), "site/wheel/layers.toml: its title is not plain");
+    layers("title = \"T\"\ntext = \"<div>x</div>\"\n");
+    has(
+        s.path(),
+        "site/wheel/layers.toml: its text: it holds raw HTML",
+    );
+    layers("title = \"T\"\npending = \" soon\"\n");
+    has(
+        s.path(),
+        "site/wheel/layers.toml: its pending line is not plain",
+    );
+    layers("title = \"T\"\n[[layer]]\nname = \"One\"\nline = \"\"\n");
+    has(
+        s.path(),
+        "site/wheel/layers.toml: a layer's name and line are plain: \"One\"",
+    );
+    layers("title = \"T\"\ncolour = \"red\"\n");
+    has(s.path(), "site/wheel/layers.toml: TOML parse error");
+    // A Wheel with no layers kept has none to show.
+    fs::remove_file(s.path().join("site/wheel/layers.toml")).unwrap();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
 }
 
 #[test]

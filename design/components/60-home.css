@@ -3,30 +3,32 @@ h1.label { margin-top: var(--space-12); }
 .lead { font: var(--type-lead)/1.5 var(--font-text); max-width: calc(var(--measure-text) * 1ch); margin: var(--space-6) 0 var(--space-16); text-wrap: pretty; }
 .lead p { margin: 0 0 var(--space-4); }
 .lead > p:first-child { font-size: var(--type-opening); line-height: 1.35; }
-/* The opening's figure: the three ideas and what comes of them, with two
-   threads beside them in the braid's idiom. Chora's paragraph begins the
-   pale thread at an open bead, and Zoe's the graphite thread at a closed
-   one. Beside the Braid's the two cross and cross back, drawn by the page
-   as the braid's crossings are (.crossings), and beside the last they run
-   into the mark. */
-.genesis { --gutter: 48px; --g-x: calc((var(--gutter) - var(--braid-w)) / 2); --bead-y: .75em; --mark-y: var(--space-2); margin-bottom: var(--space-4); }
+/* The opening's figure: the three ideas and what comes of them, drawn in a
+   pass's own grammar. One rule runs down the gutter, as between a pass's two
+   columns. Chora's paragraph stands beside an open mark on one side of it,
+   and Zoe's beside a closed mark on the other, as a clearing and a charging
+   are marked. Beside the Braid's the two marks take turns down the rule,
+   each on its side, and beside the last the rule runs into the mark.
+   Nothing in it crosses: the alternation is shown by position. */
+.genesis { --gutter: 48px; --axis: calc(var(--gutter) / 2); --bead-y: .75em; --mark-y: var(--space-2); margin-bottom: var(--space-4); }
 .genesis > div { position: relative; padding: 0 0 var(--space-4) calc(var(--gutter) + var(--space-4)); }
 .genesis > div > p { margin: 0; }
-.genesis > .pole::before, .genesis > .b::after, .genesis > div > p::before, .genesis > .issue::before { content: ""; position: absolute; box-sizing: border-box; left: var(--g-x); width: var(--braid-w); pointer-events: none; }
-/* The threads, each begun by its idea, */
-.genesis > .a::before { top: var(--bead-y); bottom: 0; border-left: 2px solid var(--counter); }
-.genesis > .b::before { top: 0; bottom: 0; border-left: 2px solid var(--counter); }
-.genesis > .b::after { top: var(--bead-y); bottom: 0; border-right: 2px solid var(--thread); }
-/* and their beads: Chora's open, as the receptacle is, and Zoe's closed. */
-.genesis > .pole > p::before { top: var(--bead-y); width: 9px; height: 9px; margin: -4.5px 0 0 -3.5px; border: 2px solid var(--thread); border-radius: 50%; background: var(--color-ground); }
-.genesis > .b > p::before { left: calc(var(--g-x) + var(--braid-w) - 1px); margin-left: -4.5px; background: var(--thread); }
-/* The Braid: the two cross, and cross back. */
-.genesis > .alternation { min-height: calc(var(--braid-x) * 2); }
-.genesis > .alternation > .crossings { left: var(--g-x); top: 0; }
-.genesis > .alternation > p::before { top: calc(var(--braid-x) * 2); bottom: 0; border-left: 2px solid var(--counter); border-right: 2px solid var(--thread); }
-/* What comes of them: the threads run into the mark. */
+/* The rule, begun beside the first idea, */
+.genesis > div::before { content: ""; position: absolute; left: var(--axis); top: 0; bottom: 0; border-left: 1px solid var(--color-ink-quiet); pointer-events: none; }
+.genesis > .a::before { top: var(--bead-y); }
+/* and the two marks, one on each side of it. */
+.genesis .breath { position: absolute; top: var(--bead-y); margin-top: -4.5px; }
+.genesis .breath.a { left: calc(var(--axis) - 14px); }
+.genesis .breath.b { left: calc(var(--axis) + 6px); }
+/* The Braid: the two take turns. */
+.genesis > .alternation { min-height: calc(var(--bead-y) + 64px); }
+.genesis .breaths { position: absolute; left: 0; top: var(--bead-y); width: var(--gutter); margin-top: -4.5px; display: grid; justify-items: start; row-gap: 7px; }
+.genesis .breaths .breath { position: static; margin-top: 0; }
+.genesis .breaths .breath.a { margin-left: calc(var(--axis) - 14px); }
+.genesis .breaths .breath.b { margin-left: calc(var(--axis) + 6px); }
+/* What comes of them: the rule runs into the mark. */
 .genesis > .issue { min-height: calc(var(--mark-y) + var(--gutter)); padding-bottom: 0; }
-.genesis > .issue::before { top: 0; height: calc(var(--mark-y) + 10px); border-left: 2px solid var(--counter); border-right: 2px solid var(--thread); }
+.genesis > .issue::before { bottom: auto; height: calc(var(--mark-y) + 10px); }
 .issue-mark { position: absolute; left: 0; top: var(--mark-y); width: var(--gutter); height: var(--gutter); }
 /* The mark sets its own ink for the head; here it takes the text's. */
 .issue-mark svg { display: block; width: 100%; height: 100%; color: var(--color-ink); }

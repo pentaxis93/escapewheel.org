@@ -25,7 +25,7 @@ published, and there is no second archive.
 ## What these documents hold
 
 The repository's documents and the site record the Wheel's topology: its
-arcs (the Hub and the four Pantheons), their passes, the workings and their
+domains (the Hub and the four Quarters), their passes, the workings and their
 order, and what each face holds, which is its form, its code, and its prayer.
 They record nothing of the practice's ceremony, which is the operator's own
 and is written down nowhere here. The site shows the sigils, their symbology,
@@ -42,9 +42,15 @@ personal face outside the Wheel never enters the repository or the site.
   city, and drafts for them.
 - **The Wheel** is the operator's sequence of workings. Each working holds
   one archetype and takes the form of a watch face.
-- **An arc** is one of the Wheel's five divisions: the Hub, then Pantheons I
-  to IV. The word is the operator's. In the source and the program an arc is
-  a **part**, as `site/wheel/<n>-<part>`.
+- **A domain** is one of the Wheel's five divisions: the Hub, at the
+  center, and Quarters I to IV round it, which are East, South, West, and
+  North, travelled clockwise. The Wheel is a mandala of these five, by the
+  operator's decision of 28 November 2026, and "arc" and "Pantheon" name
+  nothing in it. In the source and the program a
+  domain is a **part**, as `site/wheel/<n>-<part>`: the first part is the
+  center, and the parts after it stand round it.
+- **An anchor seed** is a figure or form that stands in a Quarter before its
+  passes are worked out. A seed is not a working, and carries no number.
 - **An entry** is one working's page on the site, numbered in the Wheel's
   order from #0.
 - **A kept face** is a face in the form face-code sets
@@ -75,12 +81,12 @@ personal face outside the Wheel never enters the repository or the site.
   has an entry.
 - **The site does not explain itself.** It begins with the concepts the
   Wheel rests on, builds up to the Wheel's architecture, and then breaks it
-  down: each arc opens to its workings, and each working to its entry. A
+  down: each domain opens to its workings, and each working to its entry. A
   reader is led through the concepts to the architecture, not told how the
   site works.
 - **The site teaches the method, and does not advertise it,** so that others
   can forge workings of their own. The method is a first-class page: it is
-  in the sitemap, in every page's footer beside the arcs, among the
+  in the sitemap, in every page's footer beside the domains, among the
   glossary's locators, and linked wherever the copy names it. It is not in
   the top navigation, and no page calls the reader to it.
 - **The register is erudite and exact.** The site is written for
@@ -90,9 +96,9 @@ personal face outside the Wheel never enters the repository or the site.
   serial comma, as the operator decided on 27 November 2026: British
   spelling had entered the design in its review before publication, without
   their word.
-- **Names are the traditions' own terms, glossed and linked.** Pantheon IV
-  is "The Brahmaviharas," and the Hub's fourteen strands are headed by their
-  traditions' terms. One thing has one name: what a working is set into is
+- **Names are the traditions' own terms, glossed and linked.** A Quarter's
+  seed bears its tradition's name for it, as Upekkhā and Sarasvatī do, and
+  the Hub's strands are headed by their traditions' terms. One thing has one name: what a working is set into is
   the vessel, the Hub's own term and alchemy's, in the copy, the lines, the
   glossary, and the entries alike.
 - **Transliteration is the scholarly one,** with its marks (iddhipāda,
@@ -101,8 +107,8 @@ personal face outside the Wheel never enters the repository or the site.
   and an acute from their combining marks; a word that needs any other mark
   keeps its plain form (`design/fonts/README.md`). Chinese stays in pinyin
   without tone marks, as its scholarship writes it.
-- **Each arc is shown as far as it is elaborated.** Nothing developed is
-  trimmed, an arc's page grows as the arc does, and the site states no count
+- **Each domain is shown as far as it is elaborated.** Nothing developed is
+  trimmed, a domain's page grows as the domain does, and the site states no count
   of workings or of entries, anywhere: not a total, and not a tag's.
 - **The look comes from the Wheel's own design language:** horological
   geometry, the escape wheel turning steady tension into separate pulses,
@@ -152,8 +158,9 @@ site/                        the site's settings, template, copy, and face modul
   templates/page.html        the one page template
   copy/                      the home page's, the method's, and the colophon's copy
   tags.toml                  the words of the tags shown otherwise than written
-  wheel/<n>-<part>.toml      a part of the architecture: its name, theme, and workings
-  wheel/<n>-<part>.md        that part's telling
+  wheel/<n>-<part>.toml      a part of the architecture: its name, station, theme, seeds, and workings
+  wheel/<n>-<part>.md        that part's telling, where it has one
+  wheel/layers.toml          the layers every Quarter is worked out in
   glossary.toml              the technical glossary
   face.js                    the module that draws a face
 tools/tokens/                Rust: tokens.json to CSS; knows nothing of the site
@@ -178,9 +185,18 @@ The layout carries these rules:
   prayer's name is the face's name, as `Salt & Void`.
 - **`design/` and `tools/tokens/` depend on nothing in `site/`.**
 - **`site/wheel/` is the one home of the Wheel's topology.** The site
-  renders its arcs from it, and the colophon links to it in the repository.
-- **A part's `.toml`** holds `label` (as `The Hub`), `name`, and `theme`,
-  each one plain line, and its workings in `[[set]]` tables, in order. A set
+  renders its domains from it, the home page's figure included, and the
+  colophon links to it in the repository. Filling a domain with a pass or a
+  working is a change there, and none to the renderer or the stylesheet;
+  [docs/site.md](../../site.md#the-wheels-domains) says what else follows
+  such a change.
+- **A part's `.toml`** holds `label` (as `The Hub` or `Quarter I`), `name`,
+  and `theme`, each one plain line; it may hold `element` and `hour`, plain
+  lines that are its station (as `Air` and `Dawn`); its anchor seeds in
+  `[[seed]]` tables, in order, each a `name` and, where it has one, a `line`
+  (one plain line); and its workings in `[[set]]` tables, in order. A seed
+  holds no `seq`. A part's `.md` is its telling, and a part may have none,
+  as a Quarter not yet worked out has none. A set
   may hold `group` (a heading over it and the sets after it, until the next
   group), `text` (Markdown, set after the group's heading), `heading` (its
   own), `sign` (what a card names under a working's name, its lineage and
@@ -188,7 +204,7 @@ The layout carries these rules:
   social preview](#the-sites-pages)), and its `[[set.working]]` tables. A
   working holds `name` and `seq`, and may hold `line` (one plain line),
   `face`, and `anchor` (its anchor
-  on the arc's page, in place of its name's, where two workings of one page
+  on the domain's page, in place of its name's, where two workings of one page
   bear one name: the Hub's fifth pass has a Viriya, at `#viriya-bala`, as
   its second has, at `#viriya`). How much a part tells is
   the copy's choice, not the schema's: a working may simply have no line.
@@ -196,14 +212,27 @@ The layout carries these rules:
   from 0. The sequence is settled in the operator's own record, and these
   sources carry it: the site follows the numbers and derives no order of
   its own, and where the two disagree the record is right and the sources
-  are corrected. The numbers run through the arcs in their order, and
-  through each arc's groups in theirs. A group's workings are numbered in
-  the order listed, except in a braided pass, whose two strands share the
+  are corrected. The numbers run through the parts in their order, and
+  through each part's groups in theirs. A group's workings are numbered in
+  the order listed, except in a pass of two strands, which share the
   pass's numbers between them. An entry's `number` is its working's `seq`.
 - **A working names its face, by the face's directory name,** whether or not
   the face's code is kept. The working shows that face and links to its
   entry only once the entry is published; until then it shows its name and
   line alone.
+- **A pass of two strands** is a group of exactly two sets, each under its
+  own `heading`. Its first set is its clearing strand and its second its
+  charging strand, and the page marks them so (see
+  [The ledger](#the-ledger)). The sources carry that as their order, and
+  the workings' `seq` carry the pass's sequence: a pass may open on either
+  strand and close on either, and either strand may be the longer.
+- **`site/wheel/layers.toml`** holds the layers every Quarter is worked out
+  in, from gross to subtle, which are the same in all the Quarters and so
+  are written once: `title` (the heading over them), `text` (Markdown, set
+  under the heading), `pending` (one plain line, shown while a Quarter has
+  no pass), and the `[[layer]]` tables, each a `name` and a `line`. Every
+  part round the center shows them on its page. A Wheel with no such file
+  shows none.
 - **The glossary** holds `[[term]]` tables, each with `name`, `forms` (the
   exact forms that link to it), and `definition` (Markdown). A term's anchor
   is its name in lowercase, with each run of other characters a hyphen. An
@@ -281,16 +310,24 @@ The ink-on-ground pairs the contrast check reads are declared in
 - **the section:** a mono label over serif text, the label a heading with a
   quiet link to itself, and a block quote set as a statement;
 - **the data list:** the hash and the code's links, in mono;
+- **the two marks:** a breath's mark, a small bead, open for a clearing and
+  closed for a charging, which is the Braid's alone; and an anchor seed's
+  mark, a lozenge, which is no breath's. One mark has one meaning;
 - **the opening's figure:** the three ideas the Wheel rests on and what
-  comes of them, with two threads drawn beside them in the braid's idiom;
-- **the map row:** an arc's label, name, and theme, with what it holds named
-  and the small live faces of its published entries, each under its group
-  where the arc has groups, a pass of two strands with a face woven as the
-  braid, and the first place after the last face marked as coming soon;
-- **the working list:** an arc's workings in order, each a name and its
+  comes of them, with one rule beside them and the breath's two marks on
+  either side of it;
+- **the dial:** the Wheel's domains as one figure, with a key to its marks;
+- **the map row:** a domain's label, station, name, and theme, with what it
+  holds named: its anchor seeds, each under its lozenge, and the small live
+  faces of its published entries, each under its group where the domain has
+  groups, a pass of two strands as a ledger, and the first place after the
+  last face marked as coming soon;
+- **the working list:** a part's workings in order, each a name and its
   line, with a small live face where its entry is published;
-- **the braid:** two threads, their crossings, and their beads, which carry
-  a pass's workings in sequence, each on its strand's side;
+- **the ledger:** a pass of two strands in two columns, a row to each turn,
+  each working under its breath's mark;
+- **the seeds and the layers:** a Quarter's anchor seeds, each under its
+  lozenge with its line, and the layers it is worked out in, counted;
 - **the glossary's terms and the term link:** a term in running text is
   marked lightly, so a passage full of terms still reads as text.
 
@@ -328,48 +365,58 @@ is published.
 ## The site's pages
 
 The site is one path, read in order: the concepts, the Wheel's architecture,
-each arc, each working's entry, and at the end, the method.
+each domain, each working's entry, and at the end, the method.
 
 - **`/`:** the home page. Its first line is the operator's: "Three ancient
   ideas. One escape wheel." It opens with the three concepts the Wheel rests
   on (Chora, Zoe, and the Braid), the Wheel that comes of them, and the
-  Wheel's order. The three and the Wheel stand as one figure (see [The
-  opening](#the-opening)). Its last paragraph
-  says that the map shows the whole architecture while only part of it is
-  elaborated and few faces exist, that more are on their way, and that
-  the feed, linked there, is the way to follow it; it names no cadence and
-  asks for no address. Then the map, headed "The Arcs": the Hub and the four
-  Pantheons in order, each row linked to its arc's page by its label and
-  name, with its theme, what it holds, and a small live face for each of its
-  workings' published entries, linked to the entry. An arc in groups, as the
-  Hub in its passes, sets each group as a row of its own, its name linked to
-  the group on the arc's page and the faces of its published entries under
-  it, so that every face stands under its pass; a group with no face yet
-  keeps its row, its name alone, since the map shows the whole architecture.
-  A pass of two strands with a face is woven, as its page weaves it (see
-  [The braid](#the-braid)): its strands' headings at the head of their
-  sides, then every working of it in the sequence, each on its strand's
-  side with the threads beside it, so that the reader sees the two
-  traditions braided in one pass. A made working shows its face, its name
-  and its entry's number and name; one not made yet, its name alone, quiet,
-  leading to its place on the arc's page. Later passes are woven so as
-  their faces come. An arc in one list names the workings whose faces are
-  not shown, and its faces follow. An arc with no published entry still has
-  its row and its link. Where the faces that exist end, the first place
-  after the last of them, the next working of a woven pass or else the next
-  group or arc, says "Coming soon", once, so that a reader sees at a glance
-  that the Wheel is still unfolding. The page's twin lists an arc's groups
-  so, each with its entries under it, a woven pass each working with its
-  strand, and the same mark.
-- **`/wheel/<part>/`:** one page for each arc. Its telling, then its
-  workings, grouped as the arc groups them, as the Hub's
+  Wheel's order: a mandala of five domains, the Hub at the center and the
+  four Quarters round it. The three and the Wheel stand as one figure (see
+  [The opening](#the-opening)). Its last paragraph says that the map shows
+  the whole architecture while only part of it is elaborated and few faces
+  exist, that more are on their way, and that the feed, linked there, is the
+  way to follow it; it names no cadence and asks for no address. Then, under
+  a heading that counts the domains from the sources, as "The five domains",
+  the dial (see [The dial](#the-dial)), and under it the map: the Hub and
+  the four Quarters in order, each row linked to its domain's page by its
+  label and name, with its station, its theme, and what it holds. A domain
+  in groups, as the Hub in its passes, sets each group as a row of its own,
+  its name linked to the group on the domain's page. A pass of two strands
+  is set as a ledger, as its page sets it (see [The ledger](#the-ledger)):
+  its strands' headings, each under its breath's mark, and, once it has a
+  face, every working of it in the sequence, so that every face stands under
+  its pass and the reader sees two traditions braided in one pass. A made
+  working shows its face, its name, and its entry's number and name; one not
+  made yet, its name alone, quiet, leading to its place on the domain's
+  page. A pass with no face yet keeps its row, its name over its strands'
+  headings, since the map shows the whole architecture. A group of one list
+  with a face sets its faces on a grid, each over its entry's number and
+  name. A domain in one list names the workings whose faces are not shown,
+  and its faces follow. A domain's anchor seeds are named under it, each
+  under its lozenge, each leading to its place on the domain's page. A
+  domain with no published entry still has its row and its link. Where the
+  faces that exist end, the first place after the last of them, the next
+  working of an open pass or else the next group or domain, says "Coming
+  soon", once, so that a reader sees at a glance that the Wheel is still
+  unfolding. The page's twin says in a line where the Wheel stands, and
+  lists a domain's seeds and its groups, each group with its entries under
+  it, an open pass each working with its strand, and the same mark.
+- **`/wheel/<part>/`:** one page for each domain: `/wheel/hub/`, and
+  `/wheel/east/`, `/wheel/south/`, `/wheel/west/`, and `/wheel/north/`. Its
+  head gives its label and station, its name, and its theme. Then its
+  telling, where it has one; its anchor seeds, each under its lozenge, with
+  its line where it has one; for a domain round the center, the layers it is
+  worked out in, under their heading and text, counted from gross to subtle,
+  with the line that says its passes are still to be worked out while it has
+  none; and its workings, grouped as the domain groups them, as the Hub's
   passes: a group's workings in their listed order, and a pass of two
-  strands as a braid, in its own sequence (see [The braid](#the-braid)). A working shows its name, and its line where it
-  has one. A working with a published entry also shows its face, drawn live,
-  its number, and its entry's name; the face and the name both lead to the
-  entry. Each group and each
-  working has an anchor of its own. The foot row names the arc before and
-  after by its label; the last arc's leads on to the method.
+  strands as a ledger, in its own sequence (see
+  [The ledger](#the-ledger)). A working shows its name, and its line where
+  it has one. A working with a published entry also shows its face, drawn
+  live, its number, and its entry's name; the face and the name both lead to
+  the entry. Each group, each working, and each seed has an anchor of its
+  own. The foot row names the domain before and after by its label; the
+  last domain's leads on to the method.
 - **`/method/`:** the method on one page: the rule every working keeps, and
   the two operations that make the sigil, symbolic reduction and horological
   transmutation.
@@ -382,11 +429,11 @@ each arc, each working's entry, and at the end, the method.
   work, and that page is a lineage's own or a recognized scholarly
   reference; where no such page is found the term has no link.
 - **`/entries/<n>-<face>/`:** an entry (see [An entry](#an-entry)). Its head
-  links up to its arc, its group, and its working's place there.
+  links up to its domain, its group, and its working's place there.
 - **`/tags/<facet>/<value>/`**, **`/tags/<facet>/`**, and **`/tags/`:** a
   page for each tag in use, as `/tags/condition/rumination/`, with its
   facet's name over its value and its entries in the Wheel's order, each as
-  a working stands on its arc's page, with its face, its working's name and
+  a working stands on its part's page, with its face, its working's name and
   line, and its own name; a page for each facet in use, as
   `/tags/condition/`, which says in a line what the facet is and sets its
   values in one flowing list, which wraps as a long facet needs; and the
@@ -405,7 +452,7 @@ each arc, each working's entry, and at the end, the method.
 - **`/feed.xml`:** an Atom feed of the entries, titled with the site's name
   and subtitled with its description, the newest first, each with
   its sections in full, since even a fragment may be of use and the feed
-  links back to the site. An entry's categories are its arc and its tags, each tag as written
+  links back to the site. An entry's categories are its domain and its tags, each tag as written
   (`condition:rumination`) under a label to read (`Condition: rumination`), which gives the value as the site shows it. Each entry's `<updated>`, and the feed's own, come
   from `published`, never from the time of the build.
 - **`/sitemap.xml`** and **`/404.html`:** every page's address in the path's
@@ -415,29 +462,29 @@ each arc, each working's entry, and at the end, the method.
   [A missing address](#a-missing-address)); every address in the page is
   given from the site's root, so it serves at any depth.
 - **The Markdown twins:** beside the `index.html` of the home page, each
-  arc, the method, the glossary, the colophon, each entry, each tag's page,
+  domain, the method, the glossary, the colophon, each entry, each tag's page,
   each facet's page, and the tags' index, an `index.md`,
   named in the page's head as its `text/markdown` alternate, so that an
   agent reads the site as text. A twin holds the page's text from the same
   sources: the copy and sections as written, and the facts the page shows
   (an entry's number, name, day published, place in the Wheel, tags by facet, code,
-  prayer, and package; an arc's workings with their lines). It holds no control and no
+  prayer, and package; a domain's station, seeds, layers, and workings with their lines). It holds no control and no
   site navigation beyond the path's next and previous links.
   A link to a page that has a twin goes to that twin; a link to a face's
   code, the repository, or another site stays as it is. An entry's twin is
   that entry in another form, so its statement of intent is in it, as on the
-  page. Terms are not linked to the glossary in a twin. An arc's twin lists
-  a braided pass as one list in the page's sequence, each working with its
+  page. Terms are not linked to the glossary in a twin. A domain's twin lists
+  a pass of two strands as one list in the page's sequence, each working with its
   strand's heading after its name, as
   `- **Calcination** (Clearing, by solve): …`.
 - **`/llms.txt`:** the site for agents, in the llms.txt form: a title, one
-  line, then the twins in the path's order: the home page, the arcs, the
+  line, then the twins in the path's order: the home page, the domains, the
   method, then the entries in number order, then the glossary, the
   colophon, the tags' index where there are tags, the feed, and the search
   index.
 
 The main navigation names the Wheel (the home page), the glossary, the
-colophon, and search. The footer names the arcs and the method and, on its last line,
+colophon, and search. The footer names the domains, each by its label, and the method and, on its last line,
 the feed under a small feed sign. Every page's head also names the feed as
 its Atom alternate, so a feed reader finds it from any address.
 
@@ -445,16 +492,21 @@ its Atom alternate, so a feed reader finds it from any address.
 three ideas and what comes of them stand as one figure: Chora and Zoe, the
 two the Wheel rests on; the Braid, which is their alternation and no third
 thing beside them; and the paragraph on the Wheel, which comes of the
-three. A gutter beside them draws that relation in the braid's own inks and
-geometry. Chora's paragraph begins the pale thread at an open bead, as the
-receptacle is open, and Zoe's the graphite thread at a closed one. Beside
-the Braid's paragraph the same two threads cross and cross back, drawn as
-the braid's crossings are, so that the Braid is shown as the two in
-alternation, on a phone as on a wide screen. Beside the Wheel's paragraph
-the threads run on into the small mark, the escape wheel. The rest of the
-copy follows the figure. The drawing is the stylesheet's, the crossings'
-and the mark's alone, takes the figure's ink, and holds no word, so the
-twin and the search index keep the copy as written.
+three. A gutter beside them draws that relation in a pass's own grammar, the
+ledger's. One rule runs down the gutter, as between a pass's two columns.
+Chora's paragraph stands beside an open mark on one side of the rule, as a
+clearing is marked and as the receptacle is open, and Zoe's beside a closed
+mark on the other, as a charging is marked. Beside the Braid's paragraph the
+two marks take turns down the rule, each on its side, so that the Braid is
+shown as the two in alternation, by position, on a phone as on a wide
+screen. Beside the Wheel's paragraph the rule runs into the small mark, the
+escape wheel. Nothing in the figure crosses, and the page draws no stroke in
+it but the mark's own: the rule and the marks are the stylesheet's, in the
+design system's inks, and hold no word, so the twin and the search index
+keep the copy as written. The figure draws nothing that crosses on purpose.
+Two threads that cross need the page to draw each crossing and the
+stylesheet the straight runs between, and those are two drawings, which a
+browser may ink apart, as the operator's phone did.
 
 The figure is found in `site/copy/home.md` by its form, so the copy stays
 Markdown text: after the first paragraph, three paragraphs that each open
@@ -463,11 +515,94 @@ comes of them. `site check` refuses a home copy that names ideas so in any
 other form, and a copy with no such paragraph is set plainly, with no
 figure.
 
-**The braid.** From its first pass on, the Hub's page shows the braid and
-adds no word about it. A pass of two strands is one list of its workings in
-their sequence, one working to a row, so that vertical position is the
-order. Each working stands on its strand's side, and each strand's heading
-stands at the head of its side.
+**The dial.** The home page shows the Wheel's domains as one figure, a
+dial. A compass with north at the top is also a dial of twenty-four hours
+with midnight at the top: dawn falls at the right, noon at the bottom, and
+dusk at the left. The Quarters' own correspondences put East, South, West,
+and North there, in the order they are travelled, clockwise, so the mandala
+and the dial are one drawing. North stays at the top, by the operator's
+decision of 28 November 2026, since the compass and the dial agree.
+
+- The center is the first part, the Hub. Its workings are its inner track,
+  as a minute track is: a tick to each, in the Wheel's order, a gap between
+  two passes; a tick is heavier and longer where the working is made, which
+  is to say has its entry.
+- The parts after the first share the outer ring, each a span of it, in
+  order, the first centered on three o'clock. Each is named inside the ring
+  by its label, its name, and its station. While it has no pass, each of its
+  anchor seeds is a lozenge on its span. Once it has passes it takes a track of its
+  own, ticks grouped by pass as the Hub's are, in place of the lozenges, so
+  that filling a Quarter is a change of the sources and none of the figure.
+- The course is one line: round the inner track, out to the ring, round the
+  ring, and back in to where it began. Both tracks therefore break at one
+  seam, where the ring's last domain ends and its first begins, and two
+  dashed curves cross between them there: one out, from the inner track's
+  end to the ring's start, and one in, from the ring's end to the inner
+  track's start. A line that goes twice round a center crosses itself once,
+  and it crosses there. Each bound between two domains of the ring carries a
+  head that points clockwise; no head leads from the last domain into the
+  first, since the last does not pass into the first: it returns to the
+  center. The two curves are strokes of the one drawing, inked by the one
+  rule as every line of it is, so they cannot part from the tracks they
+  join; that is what a crossing in the opening or in a pass could not
+  promise.
+- One hand, in the accent, stands on the last working made, in the center's
+  track or a Quarter's. That is where the Wheel stands.
+- Under the figure, or beside it on a wide screen, a key names the marks the
+  figure holds and no other: the tick of a made working, the tick of one
+  still to come, the lozenge, and the hand, with where the Wheel stands
+  given as the entry's link and its place's.
+
+The figure is one inline SVG in one system of coordinates, so it scales as
+a piece. It holds no color of its own: every stroke and fill is a class
+that the stylesheet inks from the tokens, so the dark theme and a browser
+that forces its own colors both hold. It draws no face. Each domain's name
+on it is a link to its page, with its words as text, which a keyboard and a
+screen reader reach; its other marks are kept from a screen reader, which
+the map under it serves. Every label on it reads at a phone's width: the
+smallest is set at 10 px where the figure is 352 px wide, and the browser
+tests fail where a label falls under 9.5 px at a phone's width, leaves the
+figure, or stands on another.
+
+The figure is drawn by `tools/site/src/dial.rs`, which knows nothing of the
+sources: the renderer hands it each domain's page, label, name, and
+station, its passes' workings as made or not, and how many seeds it has.
+The stylesheet, `design/components/70-wheel.css`, inks its classes, and a
+change to one is a change to the other: `rim` and `ring`, the two tracks'
+lines; `tick`, and `tick made`; `seed`; `bound` and `head`, a bound between
+two domains and an arrow's head; `handoff`, the two crossing curves; `hand`
+and `pivot`; `hit`, the unseen area of a link; and `dial-label`,
+`dial-name`, and `dial-station`, a domain's three lines. A domain of the
+ring is named in a box 92 units wide and 66 tall, which four domains leave
+room for; a ring of more is drawn, each domain keeping a span that runs
+forward, but nothing proves that its labels stand clear.
+
+**The ledger.** From its apex on, the Hub's page shows the Braid by
+position and adds no word about it. A pass of two strands is one list of
+its workings in their sequence, which is the markup's order. Its first
+strand is its clearing and its second its charging. Each strand's heading
+stands first, under its breath's mark, open for the clearing and closed for
+the charging, and each working carries its strand's mark.
+
+On a wide screen the list is set in two columns, the clearing strand's on
+the left and the charging strand's on the right, with a rule between them.
+Each working takes its strand's column. A row is therefore a turn of the
+braid, and the rows read across, as text is read, are the Wheel's sequence:
+a working stands in the row of the one before it where it stands to that
+one's right, and else in the row below. Where one strand ends its column
+ends, and the other runs on alone. A working is placed by its strand and its
+place in the sequence, and by nothing else: a pass that has more clearings
+than chargings closes on a clearing, the next then opens on a charging, and
+the first column of its first row stands empty beside it. On a narrow screen
+the same list runs in one column, in the same order, each working under its
+mark. Nothing is indented, and nothing is drawn across the columns.
+
+Every working has one form, in either column and at every width: its
+breath's mark, its face where it is made, then its name, its line, and its
+entry. A pass with a face keeps the faces' column for all its workings, so
+that every name of a column stands on one line. The apex is a pass of one
+turn, Banishing under Clearing and Strength under Charging, so every pass
+of the Hub has the one form.
 
 The sequence is the Wheel's canonical one: the workings stand in the order
 of their `seq`, whatever order their strands list them in, and whether or
@@ -475,46 +610,36 @@ not they are made. A new entry therefore changes nothing of the order. A
 working shows a number only once it has an entry, and the number is the
 entry's, which is its `seq`. The site states no count of the workings.
 
-Two threads run down the page through every such pass, one in graphite and
-one pale. The graphite thread runs on the side of the working at hand and
-carries a bead for it, closed where the working is made and open where it is
-not yet. The threads cross between two consecutive workings on different
-sides and run straight between two on the same side; between two passes they
-cross where the one ends on the side the next does not begin on. On a wide
-screen the threads run down the middle of the page, the first strand to
-their left and the second to their right, with the faces in a lane on either
-side of the threads. On a narrow screen the threads run down the left edge,
-the workings keep their one sequence beside them, and the second strand, its
-heading as its workings, stands indented. The straight threads and the
-beads are drawn by the stylesheet, and each crossing by the page as strokes
-that the stylesheet inks, in the design system's own inks and with no word.
-A crossing is not drawn as a background image: a browser that forces its
-own colors, as a phone's high-contrast setting does, drops those and keeps
-lines, so the crossings vanished and the straight threads stood. A
-working arrived at by its anchor is marked by its bead and its name, in the
-accent.
+On a domain's page each strand's heading is a heading; on the map, under
+the group's name, it is a line. Each working carries its
+strand's heading as text that is not shown, so that a screen reader hears
+the workings in order, each with its strand. That text is left out of the
+search index. Any part with a group of exactly two headed sets is set the
+same way. A working arrived at by its anchor is marked by its name and its
+breath's mark, in the accent.
 
-The markup's order is the sequence. Each strand's heading remains a heading,
-and each working carries its strand's heading as text that is not shown, so
-that a screen reader hears the workings in order, each with its strand. That
-text is left out of the search index. Any arc with a group of exactly two
-headed sets is set the same way.
+A pass shows the Braid by position, and not as a drawn braid of two threads
+crossing between workings set either side of them, for what the operator
+found in such a drawing (28 November 2026): on a wide screen nothing lined
+up, the names stood apart from their faces, the apex and the first pass
+were in two formats, and the drawing was brittle on a phone. The Braid
+remains an idea of the site, in the opening and the glossary.
 
-A small face on the map or an arc's page is a link to its entry for a
+A small face on the map or a domain's page is a link to its entry for a
 pointer. Its entry's name beside it is the same link, and is the one a
 keyboard and a screen reader meet.
 
-**The foot row.** An arc's page, the method, and an entry end with a row that
+**The foot row.** A domain's page, the method, and an entry end with a row that
 names the neighbors with arrows, and between them the page's place, as
-`← Panthera   The Hub · Pass 1   Meniscus →`. An arc goes by its label
-alone, as `← The Hub   The Wheel   Pantheon II →`. The row's two sides are
+`← Panthera   The Hub · Pass 1   Meniscus →`. A domain goes by its label
+alone, as `← The Hub   The Wheel   Quarter II →`. The row's two sides are
 equal columns and the place takes its own width, so the place stands at the
 row's center whatever stands beside it; below 720 px the three stand one
 under another. It carries no words of time: every working is in the Wheel
 at all times.
 
 **The glossary's links.** In every section of an entry, in the copy, in each
-arc's telling and lines, and in the glossary's own definitions, the first
+domain's telling and lines, and in the glossary's own definitions, the first
 use of a term in each section, telling, line, or definition links to the
 term's anchor on `/glossary/`. A term is matched by the exact forms the
 glossary lists for it, case and all, as whole words, the longest form first.
@@ -522,7 +647,8 @@ A term is never linked inside a link, a heading, code, or a block quote, so a
 statement of intent stays bare; nor within its own definition. Linking adds
 markup and changes no word. A section's own label links to its term where
 the glossary defines one, as Morphology, and the headings of a pass's
-strands link their terms once on the page.
+strands link their terms once on the page. A seed's line and the layers'
+lines and text are linked so too.
 
 The site sets no cookies, runs no analytics, and loads nothing from another
 host. Every page names its address under the apex, `https://escapewheel.org/`,
@@ -563,7 +689,7 @@ words stand within that middle 630 px.
   small mark at 96 px over "escapewheel" and ".org" on two lines at 36 px,
   the most that keeps it outside. It is known by its mark, which at the
   guidelines' 32 to 44 px would be a speck at two inches wide.
-- **every other page** (the home page, the arcs, the method, the glossary,
+- **every other page** (the home page, the domains, the method, the glossary,
   and the colophon): the home card, the mark in the dial, which holds the
   frame alone, over the first paragraph of the home page's copy ("Three
   ancient ideas. One escape wheel."), and under that "escapewheel.org" on
@@ -580,7 +706,7 @@ page, so each new entry's card follows from the entry with no step of its
 own.
 
 **The shared title and description.** No shared title leans on the site's
-own numbering or names (a number, an Arc, a pass).
+own numbering or names (a number, a Quarter, a pass).
 
 - The home page's shared title is its title, "escapewheel.org · a
   horological grimoire", which keeps the operator's phrase. Its
@@ -619,7 +745,7 @@ leaves the browser. A site of this size needs no search engine: the index is
 one small file.
 
 - **The index** is `/assets/search.json`: one record for each page (the home
-  page, each arc, the method, the colophon, and each entry) and one for each
+  page, each domain, the method, the colophon, and each entry) and one for each
   term of the glossary, under the term's own anchor. A record holds its
   path, its title and its text: the words of the page's body as rendered,
   without markup, navigation, the control of a face's forms, or the data
@@ -660,7 +786,7 @@ code:
 - `site/copy/home.md`: the concepts and the Wheel's order, its three ideas
   each a paragraph that opens with the idea's name in bold, which sets them
   as the opening's figure (see [The opening](#the-opening));
-- `site/wheel/`: each arc's telling and its workings' lines;
+- `site/wheel/`: each domain's telling, its seeds' and workings' lines, and the layers;
 - `site/copy/method.md`: the method;
 - `site/copy/colophon.md`: the colophon;
 - `site/glossary.toml`: the glossary's terms, their forms, and definitions.
@@ -795,7 +921,7 @@ only be text, so nothing in an entry can stand in for its face.
 
 ### Its page
 
-1. **The entry head:** its place in the Wheel (arc, group, working), each
+1. **The entry head:** its place in the Wheel (domain, group, working), each
    linked; the number; the name; the working's line; and the day published,
    small. It does not list the sections: their headings name them.
 2. **The dial well, large,** with the face drawn live and the control of
@@ -854,7 +980,7 @@ An entry is drafted as any content site's is:
 ## Drawing a face on the site
 
 One module, `site/face.js`, draws a face wherever one appears. Its rules are
-the same on an entry, on the home page's map, on an arc's page, and on the
+the same on an entry, on the home page's map, on a domain's page, and on the
 specimen:
 
 - The face is drawn by the pinned wff_web from its tree, which the site
@@ -881,7 +1007,7 @@ motion, are choices about drawing; neither is a stored image.
 **The two forms.** A face has an active form, which answers the wearer, and
 an ambient form, the reduced one a watch shows at rest. A control under the
 wells of an entry and the specimen, not under the small wells of the map or
-an arc's page, names both, Active and Ambient, as two buttons in one group,
+a domain's page, names both, Active and Ambient, as two buttons in one group,
 and shows which is chosen. A face starts active. Choosing a form sets
 wff_web's ambient mode and redraws at once, under reduced motion too. The
 control answers the keyboard, and without script it is hidden.
@@ -950,10 +1076,15 @@ proves that:
   paths, no two anchors on a part's page are the same, and a working's
   own `anchor` is in an anchor's plain form, as `viriya-bala`;
 - every working has a `seq`, and no two share one; the numbers run from 0
-  to the last with no gap, through the arcs in their order and each arc's
+  to the last with no gap, through the parts in their order and each part's
   groups in theirs; a group's workings are numbered in the order listed,
-  and a braided pass holds the numbers of its place between its strands;
-  and an entry's `number` is the `seq` of the working that names its face;
+  and a pass of two strands holds the numbers of its place between its
+  strands; and an entry's `number` is the `seq` of the working that names
+  its face;
+- a part's `element` and `hour` are plain lines; each of its seeds has a
+  plain name, a plain line where it has one, an anchor that is no other's on
+  its page, and no `seq`; and the layers' title, pending line, lines, and
+  text are plain and hold what a page can hold;
 - the glossary's terms, anchors, and forms are each unique, every term has a
   form, and every definition is Markdown text alone;
 - the copy is Markdown text alone, and holds neither a level-1 heading nor
@@ -1053,7 +1184,7 @@ service, since the tailnet also holds the city's servers.
   line of its own, with its leading; under a coarse pointer the keys of the
   forms' control are 40 px tall; the focused link past the head stands clear
   of the mark; and the foot row's place stands at the row's center on an
-  entry, the method, and every arc. The render tests prove the icons the head
+  entry, the method, and every domain. The render tests prove the icons the head
   names, byte for byte the design system's, and `bin/check` proves those are
   what `icons.mjs` draws.
 - **Installation and share:** the render tests prove the package's link and,
@@ -1069,14 +1200,36 @@ service, since the tailnet also holds the city's servers.
   asked must be present, the address carries the query, the field does not
   move when results arrive, and no request leaves the site.
 - **The opening:** the render tests prove the figure's order (the first
-  line, the two ideas, their alternation, the mark and what comes of them,
-  then the rest), one link to a term across the whole copy, and a copy with
-  no ideas set plainly; the check refuses ideas in any other form.
+  line, the two ideas each beside its mark, their alternation as the two
+  marks by turns, the mark and what comes of them, then the rest), that the
+  page draws no stroke in it but the mark's own, one link to a term across
+  the whole copy, and a copy with no ideas set plainly; the check refuses
+  ideas in any other form.
+- **The dial:** the dial's own tests prove a tick for each working and a
+  lozenge for each seed, the two crossings at the seam with no head from
+  the last domain into the first, a Quarter with passes taking ticks in
+  place of its lozenges with the hand reaching it, and each domain a link
+  with its name as text. The render tests prove the figure as the sources
+  give it, that it holds no color of its own, and that its key names where
+  the Wheel stands. The browser tests prove that every label of it reads at
+  a phone's width, inside the figure and clear of the others, and that the
+  keyboard reaches a domain on it.
+- **The ledger:** the render tests prove a pass's workings in the order of
+  their numbers, whatever a rule of alternation would give, each under its
+  strand's mark and class, on the map and on its page. The browser tests
+  prove the layout: on a wide screen, at 100% and at 150%, each strand is
+  one column with every name of it on one line, the workings read across
+  stand in their order, and a clearing and the charging after it share a
+  row; a pass that opens on its second strand keeps its first column empty
+  beside it; and on a phone the workings run in one column, in order.
 - **The path:** the render tests prove the home page's map, each face under
   its group and a group with none keeping its row, a pass of two strands
-  with a face woven in its sequence, every working of it shown, and one
-  "Coming soon" at the first place after the last face, an arc's page
-  with a published working's face and link, the entry's link up to its arc,
+  with a face set as a ledger, every working of it shown, and one
+  "Coming soon" at the first place after the last face, a domain's page
+  with a published working's face and link, a Quarter's page with its
+  station, seeds, and layers, a Quarter with a pass set as the Hub's are on
+  its page, on the map, and in the twins, with a track of its own on the
+  dial, the entry's link up to its domain,
   the method in every footer and the sitemap and absent from the top
   navigation, a twin beside every page, and `llms.txt` listing them.
 - **The glossary:** a term's first use in a section links to its anchor, a

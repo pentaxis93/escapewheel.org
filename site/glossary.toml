@@ -19,9 +19,9 @@ forms = ["apex"]
 definition = "The Hub's first two workings, Banishing and Strength, which its passes elaborate."
 
 [[term]]
-name = "Arc"
-forms = ["Arcs", "first Arc", "last Arc"]
-definition = "A division of the Wheel. There are five: the Hub and the four Pantheons."
+name = "Anchor seed"
+forms = ["anchor seeds", "anchor seed"]
+definition = "A figure or form that stands in a Quarter before its passes are worked out, and anchors it. A seed is not yet a working, and bears no number."
 
 [[term]]
 name = "Archetype"
@@ -56,7 +56,7 @@ definition = "The state a banishing establishes: cleared and receptive, with not
 [[term]]
 name = "The Brahmavihāras"
 forms = ["Brahmavihāras", "brahmavihāras", "Brahmavihāra", "brahmavihāra", "Brahmaviharas", "brahmaviharas", "Brahmavihara", "brahmavihara"]
-definition = "The four *brahmavihāras* (Pāli, 'divine abidings'), also the *appamaññā*, the immeasurables, of Buddhist practice: *mettā*, goodwill; *karuṇā*, compassion; *muditā*, empathetic joy; *upekkhā*, equanimity. Ṭhānissaro Bhikkhu's study guide, [*The Sublime Attitudes*](https://www.dhammatalks.org/books/SublimeAttitudes/), gathers their canonical sources from within the Thai Forest tradition. They are the Wheel's fourth Pantheon."
+definition = "The four *brahmavihāras* (Pāli, 'divine abidings'), also the *appamaññā*, the immeasurables, of Buddhist practice: *mettā*, goodwill; *karuṇā*, compassion; *muditā*, empathetic joy; *upekkhā*, equanimity. Ṭhānissaro Bhikkhu's study guide, [*The Sublime Attitudes*](https://www.dhammatalks.org/books/SublimeAttitudes/), gathers their canonical sources from within the Thai Forest tradition. *Mettā*, *karuṇā*, and *muditā* are anchor seeds of the West, and *upekkhā* of the North, where it closes the Wheel."
 
 [[term]]
 name = "The Braid"
@@ -89,6 +89,11 @@ forms = ["core payload"]
 definition = "A statement of intent without its opening formula, THIS MY WISH: the words that name the state itself."
 
 [[term]]
+name = "Domain"
+forms = ["five domains", "domains", "domain"]
+definition = "A division of the Wheel. There are five: the Hub at the center, and the four Quarters round it."
+
+[[term]]
 name = "Engine"
 forms = ["Engine"]
 definition = "The pairing on which a face is built: a method of reduction, such as Spare Direct, and a mode of launch, such as the Kinetic Watch-Mounted Sweep."
@@ -116,7 +121,7 @@ definition = "The second operation of [the method](/method/): the encoding of a 
 [[term]]
 name = "The Hub"
 forms = ["Hub"]
-definition = "The Wheel's first Arc and its foundation: Banishing and Strength, its apex, which its passes elaborate, each of them braided."
+definition = "The Wheel's center, in Spirit, or Aether, and the first of its five domains: Banishing and Strength, its apex, which its passes elaborate, each of them braided. Its last pass hands off into the East, the first Quarter."
 
 [[term]]
 name = "Iddhipāda"
@@ -174,12 +179,6 @@ forms = ["OLED"]
 definition = "A display whose pixels emit their own light, so that black is unlit. The ambient forms are drawn on black for that reason."
 
 [[term]]
-name = "Pantheon"
-forms = ["Pantheon", "Pantheons"]
-definition = "One of the Wheel's four outer Arcs, each a sequence of one tradition's forms: Daoist, Hermetic, Tantric, and the Brahmavihāras."
-
-
-[[term]]
 name = "Paramparā"
 forms = ["paramparā", "Paramparā", "parampara"]
 definition = "Sanskrit, 'succession': the unbroken chain of teacher and disciple, *guru–śiṣya paramparā*, by which a teaching is transmitted."
@@ -192,7 +191,7 @@ definition = "The mapping of a symbolic primitive's letter counts onto the count
 [[term]]
 name = "Pass"
 forms = ["Pass", "a pass", "its passes", "Its passes"]
-definition = "An elaboration within an Arc. The Hub's passes are the first written out: each elaborates its apex, and restates the clearing and the charge in one register, from the somatic to the most subtle."
+definition = "An elaboration within a domain, which pairs a clearing strand with a charging one, each in its tradition's own terms. The Hub's passes are the first written out: each elaborates its apex, and restates the clearing and the charge in one register, from the somatic to the most subtle."
 
 [[term]]
 name = "Passive Kinetic Somatic Loop"
@@ -218,6 +217,11 @@ definition = "The faculty of the conscious mind that screens what reaches the su
 name = "Pu"
 forms = ["pu", "Pu"]
 definition = "Chinese, 'the uncarved block': in the *Daodejing*, original simplicity, the state of a thing before it is cut to a use (ch. 15, 19, 28, 32, 37) ([Stanford Encyclopedia of Philosophy, \"Laozi\"](https://plato.stanford.edu/entries/laozi/))."
+
+[[term]]
+name = "Quarter"
+forms = ["Quarters", "Quarter"]
+definition = "One of the four domains that stand round the Hub on the compass quarters of the Lesser Banishing Ritual of the Pentagram, and are travelled clockwise: East, in Air, at dawn; South, in Fire, at noon; West, in Water, at dusk; North, in Earth, at midnight. Each is, like the Hub, a braided pyramid of passes, from gross to subtle, in four layers. Its passes are worked out as the Wheel reaches it, and until then it holds its anchor seeds."
 
 [[term]]
 name = "Sanbao"
