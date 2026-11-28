@@ -11,6 +11,7 @@ use crate::check::{self, date};
 use crate::html::{escape, fill};
 use crate::markdown::{self, Links};
 use crate::output;
+use crate::served;
 use crate::source::{
     self, Entry, Face, Facet, Part, Set, Settings, Term, Words, Working, json_escape,
 };
@@ -189,7 +190,9 @@ fn write(out: &Path, rel: &str, bytes: &[u8]) -> Result<(), String> {
 /// fonts, and its strings, with a `resources.json` that lists just those. The
 /// preview still bundled in every package, the resource `preview`, is
 /// left out unless the XML itself names it. Every other resource is kept,
-/// since the XML may name one by an expression.
+/// since the XML may name one by an expression. Its images and the fonts
+/// its texts are set in are served lighter, drawing the same (see
+/// [`served`]).
 fn copy_face(root: &Path, name: &str, out: &Path) -> Result<(), String> {
     let tree = root.join("faces").join(name).join("face");
     let target = out.join("faces").join(name);
@@ -217,15 +220,62 @@ fn copy_face(root: &Path, name: &str, out: &Path) -> Result<(), String> {
         .as_array()
         .map(|a| a.iter().collect())
         .unwrap_or_default();
-    let mut files: Vec<&str> = vec![xml_rel];
-    files.extend(assets.iter().filter_map(|a| a["path"].as_str()));
-    files.extend(strings.iter().filter_map(|s| s.as_str()));
-    for rel in files {
+    // The fonts the face carries, by the family its texts name them by.
+    let fonts: BTreeSet<&str> = assets
+        .iter()
+        .filter(|a| a["path"].as_str().is_some_and(|p| p.ends_with(".ttf")))
+        .filter_map(|a| a["key"].as_str())
+        .collect();
+    // The names of its strings, and the sources its sample data sets.
+    let mut names = BTreeSet::new();
+    for rel in strings.iter().filter_map(|s| s.as_str()) {
+        let text = read(root, &format!("faces/{name}/face/{rel}"))?;
+        let doc = roxmltree::Document::parse(&text)
+            .map_err(|e| format!("faces/{name}/face/{rel}: {e}"))?;
+        names.extend(
+            doc.descendants()
+                .filter(|n| n.has_tag_name("string"))
+                .filter_map(|n| n.attribute("name").map(str::to_owned)),
+        );
+    }
+    let (manifest, _) = source::face(root, name)?;
+    let sample: BTreeSet<String> =
+        serde_json::from_str::<serde_json::Map<String, serde_json::Value>>(&manifest.sample)
+            .map_err(|e| format!("faces/{name}: its sample data: {e}"))?
+            .keys()
+            .cloned()
+            .collect();
+    let texts = served::texts(
+        &xml,
+        &served::Face {
+            families: &fonts,
+            strings: &names,
+            sample: &sample,
+        },
+    )
+    .map_err(|e| format!("faces/{name}/face/{xml_rel}: {e}"))?;
+    // Each file, with the family its texts are set in where it is a font.
+    let mut files: Vec<(&str, Option<&str>)> = vec![(xml_rel, None)];
+    files.extend(
+        assets
+            .iter()
+            .filter_map(|a| Some((a["path"].as_str()?, a["key"].as_str()))),
+    );
+    files.extend(strings.iter().filter_map(|s| Some((s.as_str()?, None))));
+    for (rel, key) in files {
         if rel.contains("..") || Path::new(rel).has_root() {
             return Err(format!("faces/{name}: {rel} leaves the tree"));
         }
-        let bytes =
-            fs::read(tree.join(rel)).map_err(|e| format!("faces/{name}/face/{rel}: {e}"))?;
+        let kept = fs::read(tree.join(rel)).map_err(|e| format!("faces/{name}/face/{rel}: {e}"))?;
+        let set = key.and_then(|k| texts.get(k));
+        let bytes = if rel.ends_with(".png") {
+            served::png(&kept)
+        } else if let (Some(strings), true) = (set, rel.ends_with(".ttf")) {
+            served::font(&kept, strings)
+        } else {
+            Ok(kept)
+        }
+        .map_err(|e| format!("faces/{name}/face/{rel}: {e}"))?;
         write(&target, rel, &bytes)?;
     }
     let kept = serde_json::json!({ "xml": xml_rel, "assets": assets, "strings": strings });

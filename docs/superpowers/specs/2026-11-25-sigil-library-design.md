@@ -887,9 +887,15 @@ wff_web's ambient mode and redraws at once, under reduced motion too. The
 control answers the keyboard, and without script it is hidden.
 
 **What the site serves of a face.** Only what drawing it needs: its XML, its
-images and fonts, and its strings. A face's tree is about 300 KB and
-wff_web's bundle 129 KB, so the site stays far below Pages' limit of
-128 MiB.
+images and fonts, and its strings, and those lighter than they are kept,
+drawing the same. Each image is recompressed without loss. Each font the
+face carries keeps the outlines of only the glyphs its texts can set,
+found by shaping every string each text can show; every glyph keeps its
+number, its metrics, its kerning and its substitutions, and the render
+stops if any string would come out otherwise, or if a text's strings
+cannot all be known. The kept face under `faces/` is never changed. A
+face's tree as served is about 150 to 500 KB and wff_web's bundle
+129 KB, so the site stays far below Pages' limit of 128 MiB.
 
 ## The site program
 
@@ -1037,10 +1043,11 @@ service, since the tailnet also holds the city's servers.
   fixtures, as face-code's proof tests are. It draws; its canvas follows
   the dial's size; it stops when scrolled off-screen; it holds one instant
   under reduced motion; faces near the screen load before one far below,
-  and a face's files load together; the control of its two forms shows
-  which is chosen, changes the form by pointer and by keyboard, and
-  redraws at once; and a face that cannot be drawn leaves its well empty.
-  No rendered page scrolls sideways at a phone's width.
+  and a face's files load together; every face as served draws as its kept
+  face does, pixel for pixel, on days that set every weekday; the control
+  of its two forms shows which is chosen, changes the form by pointer and
+  by keyboard, and redraws at once; and a face that cannot be drawn leaves
+  its well empty. No rendered page scrolls sideways at a phone's width.
 - **The frame:** in the browser, on the rendered site, at a phone's width
   the name stands beside the mark and what the site is stands whole on a
   line of its own, with its leading; under a coarse pointer the keys of the

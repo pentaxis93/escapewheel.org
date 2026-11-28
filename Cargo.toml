@@ -23,3 +23,19 @@ toml = "1.2.1"
 # anything more.
 [profile.dev.package.face-measure]
 opt-level = 2
+
+# The render serves every face's images recompressed and its fonts shaped,
+# and the tests render many sites; unoptimised, the compression alone would
+# make them ten times as slow without testing anything more.
+[profile.dev.package.oxipng]
+opt-level = 2
+[profile.dev.package.libdeflater]
+opt-level = 2
+[profile.dev.package.libdeflate-sys]
+opt-level = 2
+[profile.dev.package.rustybuzz]
+opt-level = 2
+[profile.dev.package.ttf-parser]
+opt-level = 2
+[profile.dev.package.png]
+opt-level = 2

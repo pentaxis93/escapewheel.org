@@ -2,7 +2,8 @@
 // three of wff_web's own fixtures (proof/test/): it draws; its canvas
 // follows the dial's size; a face scrolled off-screen stops drawing; under
 // reduced motion a face holds its instant; faces near the screen load before
-// one far below, and a face's files load together; the control of a face's
+// one far below, and a face's files load together; a face as served draws
+// as its kept face does; the control of a face's
 // two forms names Active and Ambient, shows which is chosen, changes the
 // form and redraws at once, under reduced motion too, answers the keyboard,
 // and is hidden until the face is drawn; and a face that cannot be drawn
@@ -138,6 +139,60 @@ async function open(reducedMotion) {
   check(!(await shown(p, "#ambient .forms")), "without script the forms' control is hidden");
   check(await p.evaluate(() => document.getElementById("clock").textContent.trim() === ""), "without script the well stands empty, with no caption");
   await p.close();
+}
+{
+  // A face as the rendered site serves it, its images recompressed and its
+  // fonts cut to what its texts set, draws as its kept face does: every
+  // served face, pixel for pixel, at fixed instants, on days that set every
+  // weekday and both one and two digits.
+  const site = await serve(root, {
+    mounts: {
+      "/kept/": join(root, "faces"),
+      "/served/": join(root, "target/check-a/faces"),
+      "/assets/wff_web.js": join(root, "vendor/wff_web/dist/index.js"),
+    },
+    routes: { "/draw.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><body>
+<script type="module">
+import { renderWatchFace } from "/assets/wff_web.js";
+window.draw = async (tree, days) => {
+  const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r; };
+  const map = await (await get(tree + "resources.json")).json();
+  const xml = await (await get(tree + map.xml)).text();
+  const assets = new Map();
+  for (const a of map.assets) assets.set(a.key, await (await get(tree + a.path)).arrayBuffer());
+  for (const s of map.strings ?? []) assets.set(s, await (await get(tree + s)).arrayBuffer());
+  const out = [];
+  for (const day of days) {
+    const canvas = document.createElement("canvas");
+    document.body.append(canvas);
+    await renderWatchFace(canvas, { xml, assets, width: 300, height: 300, time: new Date(day), animate: false, dataSources: {} });
+    await document.fonts.ready;
+    out.push(canvas.toDataURL());
+    canvas.remove();
+  }
+  return out;
+};
+window.ready = true;
+</script>`] },
+  });
+  const days = ["2026-01-01", "2026-01-02", "2026-01-03", "2026-01-04", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-10", "2026-01-31"].map(d => `${d}T10:08:37`);
+  const faces = (await readdir(join(root, "target/check-a/faces"))).sort();
+  const drawn = async (tree) => {
+    const p = await full.newPage({ viewport: { width: 400, height: 400 } });
+    await p.goto(`${site.origin}/draw.html`);
+    await p.waitForFunction(() => window.ready === true);
+    const images = await p.evaluate(([t, d]) => window.draw(t, d), [tree, days]);
+    await p.close();
+    return images;
+  };
+  const differ = [];
+  for (const face of faces) {
+    const kept = await drawn(`/kept/${face}/face/`);
+    const served = await drawn(`/served/${face}/`);
+    if (kept.some((k, i) => k !== served[i])) differ.push(face);
+  }
+  check(faces.length > 0 && differ.length === 0, `each face as served draws as its kept face does (${faces.length} faces, ${days.length} days${differ.length ? `; differ: ${differ.join(", ")}` : ""})`);
+  site.close();
 }
 {
   // A kept face's files, in the rendered site, are asked for together: each

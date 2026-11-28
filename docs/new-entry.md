@@ -288,6 +288,18 @@ target/bin/site check
 bin/check
 ```
 
+The render serves each face's fonts cut to the strings its texts can set
+(see [docs/site.md](site.md#what-a-face-is-served-as)). Where it cannot
+know every string a text in a font the face carries can show, it stops and
+names the text: a data source whose values it does not know, such as
+`[STEP_COUNT]`, or one the face's sample data sets; a template format
+other than `%s` and `%d`, or a pattern wff_web reads as an expression or a
+string's name; a text in a time, a clock or a complication; a face with a
+`Localization`. For a data source, teach the render its values in `values`
+in `tools/site/src/served.rs`, as wff_web gives them; for anything else,
+the module's head says what it holds. Then run the checks again; the face
+is not published with a font that might lack a letter.
+
 Read the entry once more against the two rules of
 [what holds for every entry](#what-holds-for-every-entry): no line in the
 Field notes about the notes themselves, and nothing of the method page's
