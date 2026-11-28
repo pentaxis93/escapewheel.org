@@ -21,7 +21,11 @@
 // - a large well's dial carries a minute track round it; a small one is too
 //   small for sixty ticks to read, and has none;
 // - when drawing fails the well stands as it is, an empty instrument with no
-//   caption. There is no still fallback.
+//   caption. There is no still fallback;
+// - the faces load in the order a reader meets them: those on or near the
+//   screen first, two at a time so that they do not share the connection
+//   with faces far below, and then the rest down the page, each taken ahead
+//   as the reader scrolls toward it. A face's own files load together.
 // Each well's data-state becomes "drawn" or "failed", which the tests read.
 import { renderWatchFace } from "/assets/wff_web.js";
 
@@ -35,11 +39,13 @@ async function fetchOk(url) {
 
 async function loadTree(tree) {
   const map = await (await fetchOk(`${tree}resources.json`)).json();
-  const xml = await (await fetchOk(`${tree}${map.xml}`)).text();
-  const assets = new Map();
-  for (const a of map.assets) assets.set(a.key, await (await fetchOk(`${tree}${a.path}`)).arrayBuffer());
-  for (const s of map.strings ?? []) assets.set(s, await (await fetchOk(`${tree}${s}`)).arrayBuffer());
-  return { xml, assets };
+  const bytes = async (key, path) => [key, await (await fetchOk(`${tree}${path}`)).arrayBuffer()];
+  const [xml, assets, strings] = await Promise.all([
+    fetchOk(`${tree}${map.xml}`).then((r) => r.text()),
+    Promise.all(map.assets.map((a) => bytes(a.key, a.path))),
+    Promise.all((map.strings ?? []).map((s) => bytes(s, s))),
+  ]);
+  return { xml, assets: new Map([...assets, ...strings]) };
 }
 
 function ticks(dial) {
@@ -68,8 +74,8 @@ async function draw(canvas) {
   const dial = canvas.parentElement;
   const well = dial.parentElement;
   const forms = well.querySelector(".forms");
-  if (well.classList.contains("well-large")) ticks(dial);
   try {
+    if (well.classList.contains("well-large")) ticks(dial);
     const face = await loadTree(canvas.dataset.face);
     const side = Math.max(1, Math.round(dial.getBoundingClientRect().width * devicePixelRatio));
     let ambient = false;
@@ -124,5 +130,45 @@ async function draw(canvas) {
   }
 }
 
-await Promise.all([...document.querySelectorAll("canvas[data-face]")].map(draw));
+// The faces wait in the page's order; one on or near the screen goes first.
+// A face holds its turn until it is drawn, or for SLOT_MS at most, so that a
+// face whose files stall does not hold back the rest; it goes on loading.
+// The page is settled once every face is drawn or has failed.
+const waiting = [...document.querySelectorAll("canvas[data-face]")];
+const near = new Set();
+const drawing = [];
+const AT_ONCE = 2;
+const SLOT_MS = 15_000;
+let running = 0;
+let allStarted;
+const started = new Promise((r) => { allStarted = r; });
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting) near.add(e.target);
+    else near.delete(e.target);
+  }
+  pump();
+}, { rootMargin: "100% 0px" });
+function pump() {
+  while (running < AT_ONCE && waiting.length) {
+    const i = Math.max(0, waiting.findIndex((c) => near.has(c)));
+    const [canvas] = waiting.splice(i, 1);
+    seen.unobserve(canvas);
+    running++;
+    const done = draw(canvas);
+    drawing.push(done);
+    Promise.race([done, new Promise((r) => setTimeout(r, SLOT_MS))]).then(() => {
+      running--;
+      pump();
+    });
+  }
+  if (!waiting.length) allStarted();
+}
+for (const canvas of waiting) seen.observe(canvas);
+// The observer first answers when the page is next drawn; a page that is not
+// drawn yet, as a tab opened behind another, starts in the page's order.
+setTimeout(pump, 1000);
+if (!waiting.length) allStarted();
+await started;
+await Promise.all(drawing);
 document.documentElement.dataset.faces = "settled";

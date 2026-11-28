@@ -1,19 +1,20 @@
 // The site's face module, site/face.js, tested in the pinned Chromium on
-// three of wff_web's own fixtures (proof/test/): it draws; its canvas follows
-// the dial's size; a face scrolled off-screen stops drawing; under reduced
-// motion a face holds its instant; the control of a face's two forms names
-// Active and Ambient, shows which is chosen, changes the form and redraws at
-// once, under reduced motion too, answers the keyboard, and is hidden until
-// the face is drawn; and a face that cannot be drawn leaves its well empty,
-// with no caption. Then, in the site bin/check rendered to target/check-a,
-// the search page (site/search.js) finds pages by their words from the
-// site's own index, asking nothing of another host, without moving its
-// field; an entry's share action (site/share.js) opens the device's share
-// sheet where there is one and otherwise copies the page's address, and
-// says so; the frame holds its places (the name and what the site is at a
-// phone's width, the foot row's centre, the forms' keys under a finger, and
-// the focused link past the head clear of the mark); and no page scrolls
-// sideways at a phone's width.
+// three of wff_web's own fixtures (proof/test/): it draws; its canvas
+// follows the dial's size; a face scrolled off-screen stops drawing; under
+// reduced motion a face holds its instant; faces near the screen load before
+// one far below, and a face's files load together; the control of a face's
+// two forms names Active and Ambient, shows which is chosen, changes the
+// form and redraws at once, under reduced motion too, answers the keyboard,
+// and is hidden until the face is drawn; and a face that cannot be drawn
+// leaves its well empty, with no caption. Then, in the site bin/check
+// rendered to target/check-a, the search page (site/search.js) finds pages
+// by their words from the site's own index, asking nothing of another host,
+// without moving its field; an entry's share action (site/share.js) opens
+// the device's share sheet where there is one and otherwise copies the
+// page's address, and says so; the frame holds its places (the name and what
+// the site is at a phone's width, the foot row's centre, the forms' keys
+// under a finger, and the focused link past the head clear of the mark); and
+// no page scrolls sideways at a phone's width.
 //
 // Usage: node tools/frames/test-site.mjs
 
@@ -38,7 +39,15 @@ const server = await serve(root, {
     "/assets/face.js": join(root, "site/face.js"),
     "/assets/wff_web.js": join(root, "vendor/wff_web/dist/index.js"),
   },
-  routes: { "/test.html": async () => ["text/html; charset=utf-8", page] },
+  routes: {
+    "/test.html": async () => ["text/html; charset=utf-8", page],
+    // A face far down the page comes first in its markup, then two near the
+    // top: the near ones load first all the same.
+    "/order.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><body style="margin:0">
+<div style="position:absolute;top:6000px">${well("far", "07-shape-primitives", false)}</div>
+${well("clock", "12-analog-clock", false)}${well("ambient", "15-ambient-mode", false)}
+<div style="height:7000px"></div><script type="module" src="/assets/face.js"></script>`],
+  },
 });
 
 const browser = await chromium.launch();
@@ -113,11 +122,36 @@ async function open(reducedMotion) {
   await p.close();
 }
 {
+  const p = await browser.newPage({ viewport: { width: 800, height: 900 } });
+  const asked = [];
+  p.on("request", r => asked.push(new URL(r.url()).pathname));
+  await p.goto(`${server.origin}/order.html`);
+  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: 30000 });
+  const at = face => asked.indexOf(`/faces/${face}/resources.json`);
+  check(at("12-analog-clock") >= 0 && at("15-ambient-mode") >= 0 && at("07-shape-primitives") > at("12-analog-clock") && at("07-shape-primitives") > at("15-ambient-mode"), "faces near the screen load before one far below, whatever the markup's order");
+  check(await p.evaluate(() => document.getElementById("far").dataset.state) === "drawn", "and the far one is drawn too");
+  await p.close();
+}
+{
   const p = await browser.newPage({ javaScriptEnabled: false });
   await p.goto(`${server.origin}/test.html`);
   check(!(await shown(p, "#ambient .forms")), "without script the forms' control is hidden");
   check(await p.evaluate(() => document.getElementById("clock").textContent.trim() === ""), "without script the well stands empty, with no caption");
   await p.close();
+}
+{
+  // A kept face's files, in the rendered site, are asked for together: each
+  // is asked before the first of them has arrived.
+  const site = await serve(join(root, "target/check-a"));
+  const p = await full.newPage({ viewport: { width: 800, height: 900 } });
+  await p.goto(`${site.origin}/entries/0-salt-and-void/`);
+  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: 30000 });
+  const timing = await p.evaluate(() => performance.getEntriesByType("resource")
+    .filter(e => new URL(e.name).pathname.startsWith("/faces/salt-and-void/") && !e.name.endsWith("resources.json"))
+    .map(e => [e.startTime, e.responseEnd]));
+  check(timing.length > 1 && Math.max(...timing.map(t => t[0])) < Math.min(...timing.map(t => t[1])), `a face's files load together (${timing.length} files)`);
+  await p.close();
+  await site.close();
 }
 {
   // The search page, in the rendered site.

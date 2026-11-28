@@ -126,6 +126,24 @@ preview's render into a folder outside the repository:
 node tools/frames/pack.mjs target/preview <folder outside the repository>
 ```
 
+## How soon the faces draw
+
+The faces are the heaviest part of a page: each is drawn from its tree, its
+XML, images and fonts, which the page fetches before the face appears.
+`tools/frames/measure-faces.mjs` measures, for each face on a page, the time
+until it is drawn, as the median of several loads with nothing cached:
+
+```sh
+node tools/frames/measure-faces.mjs https://escapewheel.org/ phone   # or wide; a third argument sets the loads
+```
+
+`phone` is a 390 px phone on a slow 4G connection with a quarter of the
+host's processor; `wide` is a 1280 px window on the network as it is.
+Measure the live site, or the preview's address, before and after a change
+to how faces load or what they ship, on both profiles. The face module's
+rules, the order the faces load in among them, are in the design's
+[Drawing a face on the site](superpowers/specs/2026-11-25-sigil-library-design.md#drawing-a-face-on-the-site).
+
 ## Publishing
 
 From a clean checkout of the seed's canonical `main`:

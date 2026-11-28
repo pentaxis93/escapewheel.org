@@ -868,6 +868,12 @@ specimen:
   does not animate.
 - Without script, or when drawing fails, the dial well stands as an empty
   instrument, with no caption. There is no still fallback.
+- The faces load in the order a reader meets them: those on or near the
+  screen first, two at a time, so that they do not share the connection
+  with faces far below, then the rest down the page, a face the reader
+  scrolls toward going next. A face's own files load together. A face
+  whose files stall gives up its turn after a while and goes on loading,
+  so that it holds back no other.
 
 Pausing a face that is off-screen, and drawing one instant under reduced
 motion, are choices about drawing; neither is a stored image.
@@ -1028,12 +1034,13 @@ service, since the tailnet also holds the city's servers.
   byte-identical, cards and feed included. The check of the rendered output
   runs on it.
 - **The face module:** run in the pinned Chromium against wff_web's own
-  fixtures, as face-code's proof tests are. It draws; its canvas follows the
-  dial's size; it stops when scrolled off-screen; it holds one instant under
-  reduced motion; the control of its two forms shows which is chosen,
-  changes the form by pointer and by keyboard, and redraws at once; and a
-  face that cannot be drawn leaves its well empty. No rendered page scrolls
-  sideways at a phone's width.
+  fixtures, as face-code's proof tests are. It draws; its canvas follows
+  the dial's size; it stops when scrolled off-screen; it holds one instant
+  under reduced motion; faces near the screen load before one far below,
+  and a face's files load together; the control of its two forms shows
+  which is chosen, changes the form by pointer and by keyboard, and
+  redraws at once; and a face that cannot be drawn leaves its well empty.
+  No rendered page scrolls sideways at a phone's width.
 - **The frame:** in the browser, on the rendered site, at a phone's width
   the name stands beside the mark and what the site is stands whole on a
   line of its own, with its leading; under a coarse pointer the keys of the
