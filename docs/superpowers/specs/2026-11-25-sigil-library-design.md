@@ -285,7 +285,8 @@ The ink-on-ground pairs the contrast check reads are declared in
   comes of them, with two threads drawn beside them in the braid's idiom;
 - **the map row:** an arc's label, name, and theme, with what it holds named
   and the small live faces of its published entries, each under its group
-  where the arc has groups;
+  where the arc has groups, a pass of two strands with a face woven as the
+  braid, and the first place after the last face marked as coming soon;
 - **the working list:** an arc's workings in order, each a name and its
   line, with a small live face where its entry is published;
 - **the braid:** two threads, their crossings, and their beads, which carry
@@ -335,7 +336,7 @@ each arc, each working's entry, and at the end, the method.
   Wheel's order. The three and the Wheel stand as one figure (see [The
   opening](#the-opening)). Its last paragraph
   says that the map shows the whole architecture while only part of it is
-  elaborated and few faces exist, that the unfolding continues, and that
+  elaborated and few faces exist, that more are on their way, and that
   the feed, linked there, is the way to follow it; it names no cadence and
   asks for no address. Then the map, headed "The Arcs": the Hub and the four
   Pantheons in order, each row linked to its arc's page by its label and
@@ -345,10 +346,21 @@ each arc, each working's entry, and at the end, the method.
   the group on the arc's page and the faces of its published entries under
   it, so that every face stands under its pass; a group with no face yet
   keeps its row, its name alone, since the map shows the whole architecture.
-  An arc in one list names the workings whose faces are not shown, and its
-  faces follow. An arc with no published entry still has its row and its
-  link. The page's twin lists an arc's groups so, each with its entries
-  under it.
+  A pass of two strands with a face is woven, as its page weaves it (see
+  [The braid](#the-braid)): its strands' headings at the head of their
+  sides, then every working of it in the sequence, each on its strand's
+  side with the threads beside it, so that the reader sees the two
+  traditions braided in one pass. A made working shows its face, its name
+  and its entry's number and name; one not made yet, its name alone, quiet,
+  leading to its place on the arc's page. Later passes are woven so as
+  their faces come. An arc in one list names the workings whose faces are
+  not shown, and its faces follow. An arc with no published entry still has
+  its row and its link. Where the faces that exist end, the first place
+  after the last of them, the next working of a woven pass or else the next
+  group or arc, says "Coming soon", once, so that a reader sees at a glance
+  that the Wheel is still unfolding. The page's twin lists an arc's groups
+  so, each with its entries under it, a woven pass each working with its
+  strand, and the same mark.
 - **`/wheel/<part>/`:** one page for each arc. Its telling, then its
   workings, grouped as the arc groups them, as the Hub's
   passes: a group's workings in their listed order, and a pass of two
@@ -438,11 +450,11 @@ geometry. Chora's paragraph begins the pale thread at an open bead, as the
 receptacle is open, and Zoe's the graphite thread at a closed one. Beside
 the Braid's paragraph the same two threads cross and cross back, drawn as
 the braid's crossings are, so that the Braid is shown as the two in
-alternation. Beside the Wheel's paragraph the threads run on into the small
-mark, the escape wheel. The rest of the copy follows the figure. The
-drawing is the stylesheet's and the mark's alone, takes the figure's ink,
-and holds no word, so the twin and the search index keep the copy as
-written.
+alternation, on a phone as on a wide screen. Beside the Wheel's paragraph
+the threads run on into the small mark, the escape wheel. The rest of the
+copy follows the figure. The drawing is the stylesheet's, the crossings'
+and the mark's alone, takes the figure's ink, and holds no word, so the
+twin and the search index keep the copy as written.
 
 The figure is found in `site/copy/home.md` by its form, so the copy stays
 Markdown text: after the first paragraph, three paragraphs that each open
@@ -473,8 +485,12 @@ screen the threads run down the middle of the page, the first strand to
 their left and the second to their right, with the faces in a lane on either
 side of the threads. On a narrow screen the threads run down the left edge,
 the workings keep their one sequence beside them, and the second strand, its
-heading as its workings, stands indented. The threads, crossings, and beads
-are drawn by the stylesheet alone, in the design system's own inks. A
+heading as its workings, stands indented. The straight threads and the
+beads are drawn by the stylesheet, and each crossing by the page as strokes
+that the stylesheet inks, in the design system's own inks and with no word.
+A crossing is not drawn as a background image: a browser that forces its
+own colors, as a phone's high-contrast setting does, drops those and keeps
+lines, so the crossings vanished and the straight threads stood. A
 working arrived at by its anchor is marked by its bead and its name, in the
 accent.
 
@@ -1043,7 +1059,9 @@ service, since the tailnet also holds the city's servers.
   then the rest), one link to a term across the whole copy, and a copy with
   no ideas set plainly; the check refuses ideas in any other form.
 - **The path:** the render tests prove the home page's map, each face under
-  its group and a group with none keeping its row, an arc's page
+  its group and a group with none keeping its row, a pass of two strands
+  with a face woven in its sequence, every working of it shown, and one
+  "Coming soon" at the first place after the last face, an arc's page
   with a published working's face and link, the entry's link up to its arc,
   the method in every footer and the sitemap and absent from the top
   navigation, a twin beside every page, and `llms.txt` listing them.

@@ -99,7 +99,8 @@ fn an_empty_site_renders() {
         "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\n<link rel=\"icon\" href=\"/assets/mark-small.svg\" type=\"image/svg+xml\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">",
         "<p>Notes from the escapement</p>",
         "<p>Three ancient ideas. One escape wheel.</p>",
-        "<a href=\"/feed.xml\">The feed</a> follows the\nunfolding.</p>\n</section>\n<h2 class=\"label\">The Arcs</h2>",
+        // The copy says that more are coming.
+        "few of its faces exist. More are on their way, and\n<a href=\"/feed.xml\">the feed</a> follows the unfolding.</p>\n</section>\n<h2 class=\"label\">The Arcs</h2>",
     ] {
         assert!(home.contains(part), "{part:?} in {home}");
     }
@@ -668,7 +669,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     let home = fs::read_to_string(out.join("index.md")).unwrap();
     assert!(home.starts_with("# The Wheel\n\n"), "{home}");
     assert!(
-        home.contains("[The feed](/feed.xml) follows the\nunfolding.\n\n## The Arcs\n"),
+        home.contains("[the feed](/feed.xml) follows the unfolding.\n\n## The Arcs\n"),
         "{home}"
     );
     assert!(home.contains("\n## The Arcs\n\n- [The Hub · The vessel]"));
@@ -993,9 +994,12 @@ fn the_opening_sets_its_three_ideas_and_what_comes_of_them_as_one_figure() {
         at(
             "<div class=\"pole b\">\n<p><strong><a class=\"term\" href=\"/glossary/#zoe\">Zoe</a></strong>",
         ),
-        at(
-            "<div class=\"alternation\">\n<p><strong><a class=\"term\" href=\"/glossary/#the-braid\">The Braid</a></strong>",
-        ),
+        // Beside the Braid the threads cross and cross back, drawn as
+        // strokes.
+        at(&format!(
+            "<div class=\"alternation\">\n{}\n<p><strong><a class=\"term\" href=\"/glossary/#the-braid\">The Braid</a></strong>",
+            crossings(&[false, true], "crossings")
+        )),
         at("<div class=\"issue\">\n<span class=\"issue-mark\" aria-hidden=\"true\"><svg "),
         at("<p>Out of these three turns the Wheel"),
         at("</div>\n</div>\n<p>Its order is inherited."),
@@ -1037,20 +1041,37 @@ fn the_map_sets_each_group_with_its_faces_under_it() {
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let home = fs::read_to_string(out.join("index.html")).unwrap();
+    // A pass of two strands with a face is woven: its strands' headings,
+    // each at the head of its side, then its workings in their sequence.
     let pass = home
-        .find("<li><a class=\"group-name\" href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a>\n<div class=\"map-faces\">")
+        .find("<li class=\"weave\"><a class=\"group-name\" href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a>\n<div class=\"heads\"><span class=\"strand-head a\">Clearing</span><span class=\"strand-head b\">Charging</span></div>\n<ol class=\"workings woven\">\n<li class=\"working made a\"><a class=\"face-link\" href=\"/entries/0-salt-and-void/\"")
         .unwrap_or_else(|| panic!("{home}"));
+    // A group with no face keeps its row, its name alone; the first after
+    // the last face says that more are coming.
     let after = home
-        .find("<li><a class=\"group-name\" href=\"/wheel/hub/#the-return\">The return</a></li>")
+        .find("<li><a class=\"group-name\" href=\"/wheel/hub/#the-return\">The return</a><span class=\"soon\">Coming soon</span></li>")
         .unwrap_or_else(|| panic!("{home}"));
-    // Every face of the pass stands under it, and a group with none keeps
-    // its row, its name alone.
+    // Every face of the pass stands under it.
     for n in 0..4 {
         let face = home
             .find(&format!("<span class=\"number\">№ {n}</span>"))
             .unwrap();
         assert!(pass < face && face < after, "№ {n}: {home}");
     }
+    // Each working names its strand to a reader who cannot see its side,
+    // and the threads cross between two on different sides.
+    assert!(
+        home.contains(&format!(
+            "<li class=\"working made b\">{}<a class=\"face-link\" href=\"/entries/1-panthera/\" tabindex=\"-1\" aria-hidden=\"true\">"
+            , crossings(&[true], "cross")
+        )),
+        "{home}"
+    );
+    assert!(
+        home.contains("<div class=\"what\"><span class=\"strand-of\">Charging: </span><span class=\"name\">Intake</span><a class=\"entry-link\" href=\"/entries/1-panthera/\"><span class=\"number\">№ 1</span> Panthera</a></div></li>"),
+        "{home}"
+    );
+    assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
     assert!(
         !home.contains("<ul class=\"names\"><li><a href=\"/wheel/hub/"),
         "{home}"
@@ -1058,9 +1079,87 @@ fn the_map_sets_each_group_with_its_faces_under_it() {
 
     let twin = fs::read_to_string(out.join("index.md")).unwrap();
     assert!(
-        twin.contains("  - Pass 1 · The body\n    - [№ 0 Salt & Void](/entries/0-salt-and-void/index.md)\n    - [№ 1 Panthera](/entries/1-panthera/index.md)\n    - [№ 2 Meniscus](/entries/2-meniscus/index.md)\n    - [№ 3 Nadir](/entries/3-nadir/index.md)\n  - The return\n"),
+        twin.contains("  - Pass 1 · The body\n    - Burning (Clearing) [№ 0 Salt & Void](/entries/0-salt-and-void/index.md)\n    - Intake (Charging) [№ 1 Panthera](/entries/1-panthera/index.md)\n    - Melting (Clearing) [№ 2 Meniscus](/entries/2-meniscus/index.md)\n    - Release (Charging) [№ 3 Nadir](/entries/3-nadir/index.md)\n  - The return: coming soon\n"),
         "{twin}"
     );
+}
+
+#[test]
+fn the_map_weaves_a_pass_with_a_face_and_marks_where_the_faces_end() {
+    let s = site();
+    first_pass(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    // The apex, one list, keeps its faces on their grid; the first pass,
+    // which has faces, is woven, every working of it in its sequence; the
+    // second, with none, keeps its row.
+    assert!(
+        home.contains("<li><a class=\"group-name\" href=\"/wheel/hub/#the-apex\">The apex</a>\n<div class=\"map-faces\">"),
+        "{home}"
+    );
+    let from = home.find("<li class=\"weave\">").unwrap();
+    let pass = &home[from..from + home[from..].find("</ol>").unwrap()];
+    let names: Vec<&str> = pass
+        .split("<li class=\"working ")
+        .skip(1)
+        .map(|item| {
+            let name = &item[item.find("class=\"name\"").unwrap()..];
+            &name[name.find('>').unwrap() + 1..name.find('<').unwrap()]
+        })
+        .collect();
+    assert_eq!(
+        names,
+        [
+            "Calcination",
+            "Prana",
+            "Dissolution",
+            "Apana",
+            "Separation",
+            "Samana",
+            "Udana",
+            "Vyana"
+        ],
+        "{pass}"
+    );
+    // A working not made yet shows its name, leading to its place on the
+    // part's page; the first of them after the last face, Apana's, says
+    // that more are coming, and only it.
+    assert!(
+        pass.contains(&format!(
+            "<li class=\"working a\">{}<div class=\"what\"><span class=\"strand-of\">Clearing, by solve: </span><a class=\"name\" href=\"/wheel/hub/#separation\">Separation</a><span class=\"soon\">Coming soon</span></div></li>",
+            crossings(&[false], "cross")
+        )),
+        "{pass}"
+    );
+    assert!(
+        pass.contains("<li class=\"working b\"><div class=\"what\"><span class=\"strand-of\">Charging, by the five winds: </span><a class=\"name\" href=\"/wheel/hub/#udana\">Udana</a></div></li>"),
+        "{pass}"
+    );
+    assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
+    assert!(
+        home.contains("<li><a class=\"group-name\" href=\"/wheel/hub/#pass-2\">Pass 2</a></li>"),
+        "{home}"
+    );
+    let twin = fs::read_to_string(out.join("index.md")).unwrap();
+    assert!(
+        twin.contains("    - Separation (Clearing, by solve): coming soon\n    - Samana (Charging, by the five winds)\n    - Udana (Charging, by the five winds)\n    - Vyana (Charging, by the five winds)\n  - Pass 2\n"),
+        "{twin}"
+    );
+
+    // Once Separation's face is made, the mark moves on to the next.
+    common::unkept_entry(s.path(), 6, "cupel", "Cupel");
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(
+        home.contains(&format!(
+            "<li class=\"working b\">{}<div class=\"what\"><span class=\"strand-of\">Charging, by the five winds: </span><a class=\"name\" href=\"/wheel/hub/#samana\">Samana</a><span class=\"soon\">Coming soon</span></div></li>",
+            crossings(&[true], "cross")
+        )),
+        "{home}"
+    );
+    assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
 }
 
 /// A hub of one pass in two strands, as the Hub's passes are, and a group of
@@ -1135,7 +1234,7 @@ fn a_pass_shows_its_braid_and_the_map_keeps_the_entries_order() {
     }
     // A face not kept yet leads to its entry too.
     assert!(
-        hub.contains("<li class=\"working made b\" id=\"release\">\n<a class=\"face-link\" href=\"/entries/3-nadir/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\"><div class=\"dial dial-empty\""),
+        hub.contains(&format!("<li class=\"working made b\" id=\"release\">\n{}<a class=\"face-link\" href=\"/entries/3-nadir/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\"><div class=\"dial dial-empty\"", crossings(&[true], "cross"))),
         "{hub}"
     );
     for part in [
@@ -1254,6 +1353,103 @@ fn a_working_stands_under_its_own_anchor() {
     );
 }
 
+/// The threads' crossings as the site draws them, as strokes: for each,
+/// whether the graphite thread comes from the left line.
+fn crossings(from_left: &[bool], class: &str) -> String {
+    let rightward = |y: usize| format!("A41 41 0 0 0 13 {}A41 41 0 0 1 25 {}", y + 29, y + 58);
+    let leftward = |y: usize| format!("A41 41 0 0 1 13 {}A41 41 0 0 0 1 {}", y + 29, y + 58);
+    let path = |graphite: bool| {
+        let mut d = String::from(if from_left[0] == graphite {
+            "M1 0"
+        } else {
+            "M25 0"
+        });
+        for (i, &left) in from_left.iter().enumerate() {
+            d.push_str(&if left == graphite {
+                rightward(i * 58)
+            } else {
+                leftward(i * 58)
+            });
+        }
+        d
+    };
+    let h = from_left.len() * 58;
+    format!(
+        "<svg class=\"{class}\" viewBox=\"0 0 26 {h}\" width=\"26\" height=\"{h}\" aria-hidden=\"true\" focusable=\"false\"><path class=\"counter\" d=\"{}\"/><path class=\"thread\" d=\"{}\"/></svg>",
+        path(false),
+        path(true)
+    )
+}
+
+#[test]
+fn a_pass_of_one_list_breaks_the_threads_between_two_braids() {
+    // A braid that ends on its second strand, a group of one list, and a
+    // braid that begins on its first: the threads stop at the list, so the
+    // second braid begins with no crossing from the first.
+    let s = site();
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"One\"\nheading = \"Clearing\"\n[[set.working]]\nname = \"A1\"\nseq = 0\n[[set]]\ngroup = \"One\"\nheading = \"Charging\"\n[[set.working]]\nname = \"B1\"\nseq = 1\n[[set]]\ngroup = \"Between\"\n[[set.working]]\nname = \"M\"\nseq = 2\n[[set]]\ngroup = \"Two\"\nheading = \"Clearing\"\n[[set.working]]\nname = \"A2\"\nseq = 3\n[[set]]\ngroup = \"Two\"\nheading = \"Charging\"\n[[set.working]]\nname = \"B2\"\nseq = 4\n",
+            "Told.\n",
+        )],
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    assert!(
+        hub.contains(
+            "<section class=\"pass braid\" id=\"two\">\n<h2 class=\"group\">Two</h2>\n<h3 "
+        ),
+        "{hub}"
+    );
+    assert_eq!(hub.matches("<svg class=\"cross\"").count(), 2, "{hub}");
+}
+
+#[test]
+fn the_mark_after_the_last_face_passes_on_to_the_next_part() {
+    // The hub's faces are all made, so the next part says that more are
+    // coming, on the map and in its twin.
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let far = home
+        .find("<span class=\"part-label\">Pantheon I</span>")
+        .unwrap();
+    let mark = home
+        .find("<p class=\"soon-line\"><span class=\"soon\">Coming soon</span></p>\n<ul class=\"names\"><li><a href=\"/wheel/far/#water\">Water</a></li></ul>")
+        .unwrap_or_else(|| panic!("{home}"));
+    assert!(far < mark, "{home}");
+    assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
+    let twin = fs::read_to_string(out.join("index.md")).unwrap();
+    assert!(
+        twin.contains("Made up\n  - Coming soon\n  - In it: Water\n"),
+        "{twin}"
+    );
+}
+
+#[test]
+fn a_crossing_is_drawn_as_strokes_from_line_to_line() {
+    // Spelled out once: from the left line down to the right, and back.
+    assert_eq!(
+        crossings(&[true], "cross"),
+        "<svg class=\"cross\" viewBox=\"0 0 26 58\" width=\"26\" height=\"58\" aria-hidden=\"true\" focusable=\"false\"><path class=\"counter\" d=\"M25 0A41 41 0 0 1 13 29A41 41 0 0 0 1 58\"/><path class=\"thread\" d=\"M1 0A41 41 0 0 0 13 29A41 41 0 0 1 25 58\"/></svg>"
+    );
+    assert_eq!(
+        crossings(&[false], "cross"),
+        "<svg class=\"cross\" viewBox=\"0 0 26 58\" width=\"26\" height=\"58\" aria-hidden=\"true\" focusable=\"false\"><path class=\"counter\" d=\"M1 0A41 41 0 0 0 13 29A41 41 0 0 1 25 58\"/><path class=\"thread\" d=\"M25 0A41 41 0 0 1 13 29A41 41 0 0 0 1 58\"/></svg>"
+    );
+    assert_eq!(
+        crossings(&[false, true], "crossings"),
+        "<svg class=\"crossings\" viewBox=\"0 0 26 116\" width=\"26\" height=\"116\" aria-hidden=\"true\" focusable=\"false\"><path class=\"counter\" d=\"M1 0A41 41 0 0 0 13 29A41 41 0 0 1 25 58A41 41 0 0 1 13 87A41 41 0 0 0 1 116\"/><path class=\"thread\" d=\"M25 0A41 41 0 0 1 13 29A41 41 0 0 0 1 58A41 41 0 0 0 13 87A41 41 0 0 1 25 116\"/></svg>"
+    );
+}
+
 /// The workings of the pass at `anchor` on a part's page, in the page's
 /// order: each one's side, `a` for the first strand and `b` for the second,
 /// and its anchor.
@@ -1343,11 +1539,37 @@ fn a_braided_pass_stands_in_the_order_of_its_workings_numbers() {
     for part in [
         "<li class=\"working made a\" id=\"calcination\">\n<a class=\"face-link\" href=\"/entries/2-datum-zero/\" tabindex=\"-1\" aria-hidden=\"true\">",
         "<div class=\"what\"><span class=\"strand-of\">Clearing, by solve: </span><span class=\"name\">Calcination</span><span class=\"line\">Burning off.</span><a class=\"entry-link\" href=\"/entries/2-datum-zero/\"><span class=\"number\">№ 2</span> Datum Zero</a></div>\n</li>",
-        "<li class=\"working a\" id=\"separation\"><div class=\"what\"><span class=\"strand-of\">Clearing, by solve: </span><span class=\"name\">Separation</span><span class=\"line\">Signal from noise.</span></div></li>",
+        &format!(
+            "<li class=\"working a\" id=\"separation\">{}<div class=\"what\"><span class=\"strand-of\">Clearing, by solve: </span><span class=\"name\">Separation</span><span class=\"line\">Signal from noise.</span></div></li>",
+            crossings(&[false], "cross")
+        ),
+        // Between two on the same side the threads run straight.
         "<li class=\"working b\" id=\"vyana\"><div class=\"what\"><span class=\"strand-of\">Charging, by the five winds: </span><span class=\"name\">Vyana</span></div></li>",
     ] {
         assert!(hub.contains(part), "{part:?} in {hub}");
     }
+    // The first working of a pass crosses from nothing, and between two
+    // braided passes the threads cross where the one ends on the side the
+    // next does not begin on: the first ends on the charging strand, and
+    // the second begins on the clearing one.
+    assert!(
+        hub.contains("<li class=\"working made a\" id=\"calcination\">\n<a "),
+        "{hub}"
+    );
+    assert!(
+        hub.contains(&format!(
+            "<section class=\"pass braid\" id=\"pass-2\">\n<h2 class=\"group\">Pass 2</h2>\n{}\n<h3 class=\"label strand a\">",
+            crossings(&[false], "cross")
+        )),
+        "{hub}"
+    );
+    // After a pass of one list, a braided pass begins with no crossing.
+    assert!(
+        hub.contains(
+            "<section class=\"pass braid\" id=\"pass-1\">\n<h2 class=\"group\">Pass 1</h2>\n<h3 "
+        ),
+        "{hub}"
+    );
     // The apex, one list, names no strand.
     let apex = &hub[hub.find("id=\"the-apex\"").unwrap()..hub.find("id=\"pass-1\"").unwrap()];
     assert!(!apex.contains("strand"), "{apex}");
@@ -1383,7 +1605,7 @@ fn a_new_entry_leaves_the_braid_in_its_order() {
         "{hub}"
     );
     assert!(
-        hub.contains("<li class=\"working made a\" id=\"separation\">\n<a class=\"face-link\" href=\"/entries/6-cupel/\""),
+        hub.contains(&format!("<li class=\"working made a\" id=\"separation\">\n{}<a class=\"face-link\" href=\"/entries/6-cupel/\"", crossings(&[false], "cross"))),
         "{hub}"
     );
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();

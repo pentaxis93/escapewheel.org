@@ -6,12 +6,13 @@ h1.label { margin-top: var(--space-12); }
 /* The opening's figure: the three ideas and what comes of them, with two
    threads beside them in the braid's idiom. Chora's paragraph begins the
    pale thread at an open bead, and Zoe's the graphite thread at a closed
-   one. Beside the Braid's the two cross and cross back, as the braid's
-   crossings are drawn, and beside the last they run into the mark. */
+   one. Beside the Braid's the two cross and cross back, drawn by the page
+   as the braid's crossings are (.crossings), and beside the last they run
+   into the mark. */
 .genesis { --gutter: 48px; --g-x: calc((var(--gutter) - var(--braid-w)) / 2); --bead-y: .75em; --mark-y: var(--space-2); margin-bottom: var(--space-4); }
 .genesis > div { position: relative; padding: 0 0 var(--space-4) calc(var(--gutter) + var(--space-4)); }
 .genesis > div > p { margin: 0; }
-.genesis > div::before, .genesis > div::after, .genesis > div > p::before { content: ""; position: absolute; box-sizing: border-box; left: var(--g-x); width: var(--braid-w); pointer-events: none; }
+.genesis > .pole::before, .genesis > .b::after, .genesis > div > p::before, .genesis > .issue::before { content: ""; position: absolute; box-sizing: border-box; left: var(--g-x); width: var(--braid-w); pointer-events: none; }
 /* The threads, each begun by its idea, */
 .genesis > .a::before { top: var(--bead-y); bottom: 0; border-left: 2px solid var(--counter); }
 .genesis > .b::before { top: 0; bottom: 0; border-left: 2px solid var(--counter); }
@@ -21,8 +22,7 @@ h1.label { margin-top: var(--space-12); }
 .genesis > .b > p::before { left: calc(var(--g-x) + var(--braid-w) - 1px); margin-left: -4.5px; background: var(--thread); }
 /* The Braid: the two cross, and cross back. */
 .genesis > .alternation { min-height: calc(var(--braid-x) * 2); }
-.genesis > .alternation::before { top: 0; height: var(--braid-x); background: var(--cross-back); }
-.genesis > .alternation::after { top: var(--braid-x); height: var(--braid-x); background: var(--cross-out); }
+.genesis > .alternation > .crossings { left: var(--g-x); top: 0; }
 .genesis > .alternation > p::before { top: calc(var(--braid-x) * 2); bottom: 0; border-left: 2px solid var(--counter); border-right: 2px solid var(--thread); }
 /* What comes of them: the threads run into the mark. */
 .genesis > .issue { min-height: calc(var(--mark-y) + var(--gutter)); padding-bottom: 0; }

@@ -25,5 +25,5 @@ the boundaries hold, brings it before the great mythic figures. The fourth
 stills it in equanimity, and the Wheel returns to its zero point.
 
 The whole architecture stands below, though only part of it is yet
-elaborated and few of its faces exist. [The feed](/feed.xml) follows the
-unfolding.
+elaborated and few of its faces exist. More are on their way, and
+[the feed](/feed.xml) follows the unfolding.

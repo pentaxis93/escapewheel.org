@@ -24,6 +24,29 @@
 .groups > li:has(.map-faces) > .group-name { color: var(--color-ink); }
 .groups > li:has(.map-faces) > .group-name:hover { color: var(--color-accent); }
 .map .groups .map-faces { margin-left: 0; margin-top: var(--space-4); }
+/* Where the faces that exist end, the first place after the last of them
+   says that more are coming. */
+.soon { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink); }
+.group-name + .soon { margin-left: var(--space-4); }
+.map .soon-line { margin: var(--space-4) 0 0 calc(140px + var(--space-4)); }
+/* A pass of two strands with a face is woven on the map as on its page:
+   the strands' headings, each at the head of its side, then every working
+   in its sequence on its strand's side, the threads beside them. The
+   working's name stands over its entry's; one not made yet shows its name
+   alone, quietly. */
+.groups > li.weave { padding-bottom: var(--space-6); }
+.groups > li.weave > .group-name { color: var(--color-ink); }
+.groups > li.weave > .group-name:hover { color: var(--color-accent); }
+.weave { --braid-gap: var(--space-4); --braid-in: var(--space-6); --lane-x: 0px; --head-l: var(--thread); --head-r: var(--counter); }
+.weave:has(> .woven > .b:first-child) { --head-l: var(--counter); --head-r: var(--thread); }
+.weave > .heads { position: relative; display: grid; justify-items: start; row-gap: var(--space-1); margin-top: var(--space-4); padding: 0 0 var(--space-4) calc(var(--braid-w) + var(--braid-gap)); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
+.weave > .heads > .b { padding-left: var(--braid-in); }
+.weave > .heads::before { content: ""; position: absolute; box-sizing: border-box; left: var(--lane-x); top: 0; bottom: 0; width: var(--braid-w); border-left: 2px solid var(--head-l); border-right: 2px solid var(--head-r); pointer-events: none; }
+.weave > .woven { margin-top: 0; border-top: 0; }
+.weave .what { row-gap: var(--space-1); justify-items: start; }
+.weave .working .entry-link { margin-top: 0; }
+.weave a.name { color: var(--color-ink-quiet); font-weight: var(--font-weight-regular); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
+.weave a.name:hover { color: var(--color-accent); }
 /* The faces stand on an even grid, each caption under its own dial. */
 .map-faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--well-size) + var(--space-6)), 1fr)); align-items: start; gap: var(--space-6); margin-top: var(--space-6); }
 .map-face { margin: 0; display: grid; justify-items: start; gap: var(--space-3); }
@@ -96,27 +119,25 @@
    left edge, and the second strand, its heading as its workings, stands
    indented.
 
-   A crossing is drawn of four arcs, each an eighth of a circle, so that each
-   thread leaves its line upright, crosses the other square, and arrives
-   upright: 24px across between the threads' centres and 58px down, half of
-   it beside the row above and half beside the row below. The home page's
-   opening draws its figure with the same threads and crossings. */
-.braid, .genesis {
+   A crossing is drawn by the page as strokes (.cross), 26px across and
+   58px down, half of it beside the row above and half beside the row below,
+   as a line is, so that it stands wherever a straight thread does. The home
+   page's opening and its map draw with the same threads and crossings. */
+.braid, .genesis, .weave {
   --thread: var(--color-ink-quiet); --counter: var(--color-hairline);
   --braid-w: 26px; --braid-x: 58px;
-  --arc-thread: transparent 39.5px, var(--thread) 40px 42px, transparent 42.5px;
-  --arc-counter: transparent 39.5px, var(--counter) 40px 42px, transparent 42.5px;
-  /* The thread from the left line down to the right, and from the right down to the left. */
-  --cross-out:
-    radial-gradient(circle at 42px 0, var(--arc-thread)) 0 0 / 13px 29px no-repeat,
-    radial-gradient(circle at -29px 29px, var(--arc-thread)) 13px 29px / 13px 29px no-repeat,
-    radial-gradient(circle at -29px 0, var(--arc-counter)) 13px 0 / 13px 29px no-repeat,
-    radial-gradient(circle at 42px 29px, var(--arc-counter)) 0 29px / 13px 29px no-repeat;
-  --cross-back:
-    radial-gradient(circle at -29px 0, var(--arc-thread)) 13px 0 / 13px 29px no-repeat,
-    radial-gradient(circle at 42px 29px, var(--arc-thread)) 0 29px / 13px 29px no-repeat,
-    radial-gradient(circle at 42px 0, var(--arc-counter)) 0 0 / 13px 29px no-repeat,
-    radial-gradient(circle at -29px 29px, var(--arc-counter)) 13px 29px / 13px 29px no-repeat;
+}
+/* A crossing is placed from its row's own edges, never from a grid area. */
+.cross, .crossings { position: absolute; grid-area: auto; left: var(--lane-x); display: block; overflow: visible; fill: none; stroke-width: 2px; pointer-events: none; }
+.cross .thread, .crossings .thread { stroke: var(--thread); }
+.cross .counter, .crossings .counter { stroke: var(--counter); }
+/* Where the browser forces its own colors, the crossings take the color it
+   gives the straight threads. */
+@media (forced-colors: active) {
+  .cross .thread, .cross .counter, .crossings .thread, .crossings .counter { stroke: CanvasText; }
+  /* A made working's bead, and Zoe's, stay closed: the forced colors would
+     otherwise empty them, and every bead would read as not made. */
+  .woven .made > .what::before, .genesis > .b > p::before { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; }
 }
 .braid {
   --braid-gap: var(--space-4); --braid-in: var(--space-6);
@@ -137,13 +158,13 @@
 /* Beside the pass's head the graphite thread runs on the side of the pass's
    first working. */
 .braid:has(> .woven > .b:first-child) { --head-l: var(--counter); --head-r: var(--thread); }
-.braid::before, .braid + .braid::after, .woven > .working::before, .woven > .working::after { content: ""; box-sizing: border-box; width: var(--braid-w); pointer-events: none; }
+.braid::before, .braid + .braid::after, .woven > .working::before { content: ""; box-sizing: border-box; width: var(--braid-w); pointer-events: none; }
 .braid::before { grid-column: 1; grid-row: 1 / 5; border-left: 2px solid var(--head-l); border-right: 2px solid var(--head-r); }
 /* Between two braided passes the threads run on, and cross where the one
    ends on the side the next does not begin on. */
 .braid + .braid::after { position: absolute; left: var(--lane-x); top: calc(var(--braid-x) * -1); height: var(--braid-x); border-left: 2px solid var(--head-l); border-right: 2px solid var(--head-r); }
-.braid:has(> .woven > .b:last-child) + .braid:not(:has(> .woven > .b:first-child))::after { border: 0; background: var(--cross-back); }
-.braid:has(> .woven > .a:last-child) + .braid:has(> .woven > .b:first-child)::after { border: 0; background: var(--cross-out); }
+.braid + .braid:has(> .cross)::after { content: none; }
+.braid > .cross { grid-area: auto; top: calc(var(--braid-x) * -1); padding: 0; }
 
 /* One working, on its side, with the threads beside it. */
 .woven > .working {
@@ -159,9 +180,7 @@
 .woven > .a:has(+ .b), .woven > .b:has(+ .a) { --below: calc(var(--braid-x) / 2); }
 .woven > .working::before { position: absolute; left: var(--lane-x); top: var(--above); bottom: var(--below); border-left: 2px solid var(--l); border-right: 2px solid var(--r); }
 /* the crossing from the working before it, */
-.woven > .a + .b::after, .woven > .b + .a::after { position: absolute; left: var(--lane-x); top: calc(var(--braid-x) / -2); height: var(--braid-x); }
-.woven > .a + .b::after { background: var(--cross-out); }
-.woven > .b + .a::after { background: var(--cross-back); }
+.woven > .working > .cross { grid-area: auto; top: calc(var(--braid-x) / -2); }
 /* and its bead on the graphite thread. */
 .woven .what::before { content: ""; position: absolute; left: var(--bead-x); top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; box-sizing: border-box; border: 2px solid var(--thread); border-radius: 50%; background: var(--color-ground); pointer-events: none; }
 .woven .made > .what::before { background: var(--thread); }
@@ -190,6 +209,10 @@
   .woven > .b > .what { grid-column: 4 / 6; padding-left: var(--braid-gap); }
   .woven > .b.made > .what { grid-column: 5; padding-left: var(--space-2); }
   .woven > .b > .face-link { grid-column: 4; justify-self: center; }
+  .weave { --lane-x: calc(50% - var(--braid-w) / 2); --braid-gap: var(--space-6); }
+  .weave > .heads { grid-template-columns: minmax(0, 1fr) var(--braid-w) minmax(0, 1fr); padding-left: 0; }
+  .weave > .heads > .a { grid-column: 1; padding-right: var(--braid-gap); }
+  .weave > .heads > .b { grid-column: 3; grid-row: 1; padding-left: var(--braid-gap); }
 }
 
 .method { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
@@ -199,7 +222,7 @@
 
 @media (max-width: 720px) {
   .map .part { grid-template-columns: 1fr; }
-  .map .theme, .map .names, .map-faces, .map .groups { margin-left: 0; }
+  .map .theme, .map .names, .map-faces, .map .groups, .map .soon-line { margin-left: 0; }
   .map, .workings { --dial-size: 80px; }
   .map-faces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); }
 }
