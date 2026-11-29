@@ -1,0 +1,255 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="426" width="426">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="390" name="Ambient Trace" pivotX="0.5" pivotY="0.5" width="390" x="18" y="18">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="7" name="Ambient Trace - 0" width="7" x="180" y="2">
+            <Image resource="6f489aa514ad42698343d64eff90cc03_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Trace - 1" width="7" x="203" y="2">
+            <Image resource="d055bbbd2ad44a81a9c99f8c37304e19_d"/>
+         </PartImage>
+         <PartImage height="8" name="Ambient Trace - 2" width="8" x="157" y="4">
+            <Image resource="22c93b8cc0c64500848b213dce3a92ef_d"/>
+         </PartImage>
+         <PartImage height="8" name="Ambient Trace - 3" width="7" x="225" y="4">
+            <Image resource="b71e8d779981465a9d52a6011d8fd1b5_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Trace - 4" width="8" x="135" y="9">
+            <Image resource="a91407105cd84e0bbbfe02e84c6c49f9_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Trace - 5" width="8" x="247" y="9">
+            <Image resource="c33d4e5be75342e487e9a3b465f5923f_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Trace - 6" width="9" x="113" y="17">
+            <Image resource="4c888a009fd442bf98e2175b94216bd0_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Trace - 7" width="31" x="179" y="27">
+            <Image resource="ec4d1792cef84f7d98063a2d4d16bb49_d"/>
+         </PartImage>
+         <PartImage height="12" name="Ambient Trace - 8" width="30" x="127" y="32">
+            <Image resource="e2af870db20f4836bbddd722386260e8_d"/>
+         </PartImage>
+         <PartImage height="12" name="Ambient Trace - 9" width="30" x="232" y="32">
+            <Image resource="ad46925dc0a044ca9d33689cfc37b4ef_d"/>
+         </PartImage>
+         <PartImage height="21" name="Ambient Trace - 10" width="26" x="82" y="52">
+            <Image resource="2cca598d82a7415b91498370b4ae643d_d"/>
+         </PartImage>
+         <PartImage height="21" name="Ambient Trace - 11" width="26" x="281" y="52">
+            <Image resource="fbe97289553449c68ee263b627713cfc_d"/>
+         </PartImage>
+         <PartImage height="26" name="Ambient Trace - 12" width="19" x="49" y="88">
+            <Image resource="df97acc2fc3b4956bfbff839a2e3e179_d"/>
+         </PartImage>
+         <PartImage height="26" name="Ambient Trace - 13" width="20" x="321" y="88">
+            <Image resource="1bf510df462640a2aede6aef8fec4097_d"/>
+         </PartImage>
+         <PartImage height="30" name="Ambient Trace - 14" width="11" x="30" y="134">
+            <Image resource="127fb2f426d947cfa026205243426835_d"/>
+         </PartImage>
+         <PartImage height="14" name="Ambient Trace - 15" width="18" x="283" y="322">
+            <Image resource="4557ccb20f4f45da8e5542995a0760f8_d"/>
+         </PartImage>
+         <PartImage height="11" name="Ambient Trace - 16" width="19" x="113" y="339">
+            <Image resource="519d95514f1c4b6998241dc9c71be3c9_d"/>
+         </PartImage>
+         <PartImage height="11" name="Ambient Trace - 17" width="19" x="257" y="339">
+            <Image resource="8df4b2ebd6344a7182d25e575932461f_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Trace - 18" width="21" x="140" y="350">
+            <Image resource="378865a0a7c34e0aaff4f6ae84776fde_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Trace - 19" width="20" x="229" y="350">
+            <Image resource="c49d46be6d1146e9970b63381338cf91_d"/>
+         </PartImage>
+         <PartImage height="5" name="Ambient Trace - 20" width="21" x="169" y="357">
+            <Image resource="8a879ce425f74f5cb1ca0147c286fb38_d"/>
+         </PartImage>
+         <PartImage height="5" name="Ambient Trace - 21" width="21" x="199" y="357">
+            <Image resource="d66e78e7387f460bb1a389defcb911f9_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="143" name="Ambient Hour Hand" pivotX="0.5" pivotY="0.7972028" width="22" x="202" y="99">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="140" name="Ambient Hour Hand - 0" width="19" x="2" y="2">
+            <Image resource="b282b4e6c969478e8cdde81d2b4ffc00_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="208" name="Ambient Minute Hand" pivotX="0.5" pivotY="0.8173077" width="18" x="204" y="43">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="203" name="Ambient Minute Hand - 0" width="15" x="2" y="2">
+            <Image resource="30d29dcb01684396a28f53f80286300d_d"/>
+         </PartImage>
+      </Group>
+      <Group height="430" name="Dial Ground" pivotX="0.5" pivotY="0.5" width="430" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="426" name="Dial Ground - 0" width="426" x="2" y="2">
+            <Image resource="24bc34b4eda14f42bc97b5eb382ac44e_d"/>
+         </PartImage>
+      </Group>
+      <Group height="60" name="Thermal Column" pivotX="0.5" pivotY="0.5" width="60" x="183" y="183">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="60" name="Thermal Ring 1 - automation" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+            <Transform mode="TO" target="y" value="183 + (((0.44 - (0.9 * ((([UTC_TIMESTAMP] % 16000.0)) / 16000.0)))) / 2.0) * 426 + -183.0"/>
+            <Group height="60" name="Thermal Ring 1" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+               <PartDraw alpha="78" height="60" width="60" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 * sin((3.141592653589793 * ((([UTC_TIMESTAMP] % 16000.0)) / 16000.0))))) * 255"/>
+                  <Ellipse height="60.0" width="60.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-30.0) * ((0.55 + (0.9 * ((([UTC_TIMESTAMP] % 16000.0)) / 16000.0)))) + 30.0"/>
+                     <Transform target="width" value="((30.0) * ((0.55 + (0.9 * ((([UTC_TIMESTAMP] % 16000.0)) / 16000.0)))) + 30.0) - ((-30.0) * ((0.55 + (0.9 * ((([UTC_TIMESTAMP] % 16000.0)) / 16000.0)))) + 30.0)"/>
+                     <Transform target="y" value="(-30.0) * ((0.24 + (0.36 * ((([UTC_TIMESTAMP] % 16000.0)) / 16000.0)))) + 30.0"/>
+                     <Transform target="height" value="((30.0) * ((0.24 + (0.36 * ((([UTC_TIMESTAMP] % 16000.0)) / 16000.0)))) + 30.0) - ((-30.0) * ((0.24 + (0.36 * ((([UTC_TIMESTAMP] % 16000.0)) / 16000.0)))) + 30.0)"/>
+                     <Stroke cap="BUTT" color="#FF457295" thickness="2.263125"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="60" name="Thermal Ring 2 - automation" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+            <Transform mode="TO" target="y" value="183 + (((0.44 - (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.2)) % 1.0)))) / 2.0) * 426 + -183.0"/>
+            <Group height="60" name="Thermal Ring 2" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+               <PartDraw alpha="17" height="60" width="60" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.2)) % 1.0))))) * 255"/>
+                  <Ellipse height="60.0" width="60.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.2)) % 1.0)))) + 30.0"/>
+                     <Transform target="width" value="((30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.2)) % 1.0)))) + 30.0) - ((-30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.2)) % 1.0)))) + 30.0)"/>
+                     <Transform target="y" value="(-30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.2)) % 1.0)))) + 30.0"/>
+                     <Transform target="height" value="((30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.2)) % 1.0)))) + 30.0) - ((-30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.2)) % 1.0)))) + 30.0)"/>
+                     <Stroke cap="BUTT" color="#FF457295" thickness="2.263125"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="60" name="Thermal Ring 3 - automation" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+            <Transform mode="TO" target="y" value="183 + (((0.44 - (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.4)) % 1.0)))) / 2.0) * 426 + -183.0"/>
+            <Group height="60" name="Thermal Ring 3" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+               <PartDraw alpha="106" height="60" width="60" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.4)) % 1.0))))) * 255"/>
+                  <Ellipse height="60.0" width="60.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.4)) % 1.0)))) + 30.0"/>
+                     <Transform target="width" value="((30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.4)) % 1.0)))) + 30.0) - ((-30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.4)) % 1.0)))) + 30.0)"/>
+                     <Transform target="y" value="(-30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.4)) % 1.0)))) + 30.0"/>
+                     <Transform target="height" value="((30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.4)) % 1.0)))) + 30.0) - ((-30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.4)) % 1.0)))) + 30.0)"/>
+                     <Stroke cap="BUTT" color="#FF457295" thickness="2.263125"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="60" name="Thermal Ring 4 - automation" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+            <Transform mode="TO" target="y" value="183 + (((0.44 - (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.6)) % 1.0)))) / 2.0) * 426 + -183.0"/>
+            <Group height="60" name="Thermal Ring 4" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+               <PartDraw alpha="154" height="60" width="60" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.6)) % 1.0))))) * 255"/>
+                  <Ellipse height="60.0" width="60.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.6)) % 1.0)))) + 30.0"/>
+                     <Transform target="width" value="((30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.6)) % 1.0)))) + 30.0) - ((-30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.6)) % 1.0)))) + 30.0)"/>
+                     <Transform target="y" value="(-30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.6)) % 1.0)))) + 30.0"/>
+                     <Transform target="height" value="((30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.6)) % 1.0)))) + 30.0) - ((-30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.6)) % 1.0)))) + 30.0)"/>
+                     <Stroke cap="BUTT" color="#FF457295" thickness="2.263125"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="60" name="Thermal Ring 5 - automation" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+            <Transform mode="TO" target="y" value="183 + (((0.44 - (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.8)) % 1.0)))) / 2.0) * 426 + -183.0"/>
+            <Group height="60" name="Thermal Ring 5" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+               <PartDraw alpha="144" height="60" width="60" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.8)) % 1.0))))) * 255"/>
+                  <Ellipse height="60.0" width="60.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.8)) % 1.0)))) + 30.0"/>
+                     <Transform target="width" value="((30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.8)) % 1.0)))) + 30.0) - ((-30.0) * ((0.55 + (0.9 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.8)) % 1.0)))) + 30.0)"/>
+                     <Transform target="y" value="(-30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.8)) % 1.0)))) + 30.0"/>
+                     <Transform target="height" value="((30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.8)) % 1.0)))) + 30.0) - ((-30.0) * ((0.24 + (0.36 * (((((([UTC_TIMESTAMP] % 16000.0)) / 16000.0) + 0.8)) % 1.0)))) + 30.0)"/>
+                     <Stroke cap="BUTT" color="#FF457295" thickness="2.263125"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="426" name="Hour Indices" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="21" name="Hour Indices - 0" width="15" x="118" y="51">
+            <Image resource="2540b413a5dc4e2b813e648ce7f3b52d_d"/>
+         </PartImage>
+         <PartImage height="21" name="Hour Indices - 1" width="15" x="293" y="51">
+            <Image resource="3727cea4b5a240c886be5b11b5f47659_d"/>
+         </PartImage>
+         <PartImage height="15" name="Hour Indices - 2" width="21" x="51" y="118">
+            <Image resource="a7dcb508e3c54fb9b5735ec3d167287d_d"/>
+         </PartImage>
+         <PartImage height="15" name="Hour Indices - 3" width="21" x="354" y="118">
+            <Image resource="cff6d9a0406f4f0e8551001cd527b383_d"/>
+         </PartImage>
+         <PartImage height="6" name="Hour Indices - 4" width="23" x="27" y="210">
+            <Image resource="7d933ef597c643d8bd8e7394f85058bb_d"/>
+         </PartImage>
+         <PartImage height="6" name="Hour Indices - 5" width="23" x="376" y="210">
+            <Image resource="015fbd15828743cea925083b167a0d19_d"/>
+         </PartImage>
+         <PartImage height="15" name="Hour Indices - 6" width="21" x="51" y="293">
+            <Image resource="cce6917b4a1d4315aa7b3d3354e782d9_d"/>
+         </PartImage>
+         <PartImage height="15" name="Hour Indices - 7" width="21" x="354" y="293">
+            <Image resource="e32340300ef44102bb00f0780b49085a_d"/>
+         </PartImage>
+      </Group>
+      <Group height="426" name="Lower Indices" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="21" name="Lower Indices - 0" width="15" x="118" y="354">
+            <Image resource="b746c08d78af4c0daf7a185255453ab5_d"/>
+         </PartImage>
+         <PartImage height="21" name="Lower Indices - 1" width="15" x="293" y="354">
+            <Image resource="4f66acf46e204de6b279acda44972e7e_d"/>
+         </PartImage>
+         <PartImage height="23" name="Lower Indices - 2" width="6" x="210" y="376">
+            <Image resource="7f25e8644d0844b9966067745871b3fc_d"/>
+         </PartImage>
+      </Group>
+      <Group height="37" name="Zenith Date" pivotX="0.5" pivotY="4.135135" width="42" x="192" y="60">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="37" name="Hanko Frame" pivotX="0.5" pivotY="0.5" width="42" x="0" y="0">
+            <PartImage height="40" name="Hanko Frame - 0" width="44" x="-1" y="-1">
+               <Image resource="5d5909d8682440ea950438cd8adfd637_d"/>
+            </PartImage>
+         </Group>
+         <Group height="29" name="Date Numeral" pivotX="0.5" pivotY="0.5" width="33" x="5" y="3">
+            <Group height="29" name="Date Numeral - fill" width="33" x="0" y="0">
+               <PartText alpha="255" height="29" width="33" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF172B44" family="jost_600_v20" size="29">
+                        <Template>%s
+                           <Parameter expression="[DAY]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="143" name="Hour Hand" pivotX="0.5" pivotY="0.7972028" width="22" x="202" y="99">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="139" name="Hour Hand - 0" width="18" x="2" y="2">
+            <Image resource="c13440395cea4595b0c4af49d500aa31_d"/>
+         </PartImage>
+      </Group>
+      <Group height="206" name="Minute Hand" pivotX="0.5" pivotY="0.8203884" width="18" x="204" y="44">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="203" name="Minute Hand - 0" width="14" x="2" y="2">
+            <Image resource="5e978201b7e24411b8770f6902365a14_d"/>
+         </PartImage>
+      </Group>
+      <Group height="238" name="Second Hand" pivotX="0.5" pivotY="0.76890755" width="28" x="199" y="30">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="233" name="Second Hand - 0" width="25" x="2" y="3">
+            <Image resource="0689d3b35d9d419b98a2263eb50b0210_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>
