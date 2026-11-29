@@ -1056,6 +1056,42 @@ fn a_sections_label_links_to_its_term_where_the_glossary_has_one() {
 }
 
 #[test]
+fn an_entry_links_the_workings_and_faces_it_names_but_not_its_own() {
+    let s = site();
+    common::two_parts(s.path());
+    common::glossary(s.path(), common::TWO_TERMS);
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    common::write(
+        s.path(),
+        "entries/1-panthera/reflections.md",
+        "Panthera, Strength, follows Salt & Void and Clearing at the Hub.\n\nWater, and Salt & Void again.\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/1-panthera/index.html")).unwrap();
+    assert!(
+        page.contains(
+            "<p>Panthera, Strength, follows <a class=\"term\" href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a> and <a class=\"term\" href=\"/wheel/hub/#clearing\">Clearing</a> at the <a class=\"term\" href=\"/glossary/#hub\">Hub</a>.</p>\n<p><a class=\"term\" href=\"/wheel/far/#water\">Water</a>, and Salt &amp; Void again.</p>"
+        ),
+        "{page}"
+    );
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    assert!(
+        feed.contains(
+            "&lt;a href=&quot;https://escapewheel.org/wheel/far/#water&quot;&gt;Water&lt;/a&gt;"
+        ),
+        "{feed}"
+    );
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    let at = glossary.find("<dt id=\"hub\">").unwrap();
+    assert!(
+        glossary[at..].contains("<a href=\"/entries/1-panthera/\">"),
+        "the entry's use of a term is among its locators: {glossary}"
+    );
+}
+
+#[test]
 fn a_transliterated_name_keeps_a_plain_anchor_and_its_place_in_the_alphabet() {
     let s = site();
     common::parts(

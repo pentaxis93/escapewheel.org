@@ -55,6 +55,17 @@ An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
   no file, and the page leaves no gap. The Markdown is text alone: no raw
   HTML and no images.
 
+  A section writes no link to the site's own pages: the render makes them,
+  so that every entry links alike and its words stay the record's. In each
+  section, the first use of a glossary term's form links to the term, the
+  first use of a working's name, as `site/wheel/` writes it, to the
+  working's place on its domain's page, and the first use of an entry's
+  name to the entry. A name matches whole and as written, case and
+  diacritics and all, so a Site entry names a working as the Wheel does
+  (`Samāna`, `Prāṇa`) and a face by its name (`Athanor`). An entry links
+  neither its own working nor itself, a name two workings bear links to
+  neither, and a name that is also a term's form links to the term.
+
 `entry.toml` has those fields and no other, and `site check` refuses a
 field or a file outside these lists.
 

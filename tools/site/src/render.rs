@@ -756,6 +756,51 @@ fn entry_path(entry: &Entry) -> String {
     format!("/entries/{}/", entry.slug)
 }
 
+/// The names an entry's sections link, each with its page: every working's
+/// name as the Wheel writes it, to its place on its part's page, and every
+/// entry's name, to the entry. A name two workings bear leads to neither.
+fn wheel_names(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<(String, String)> {
+    let workings: Vec<(&str, String)> = parts
+        .iter()
+        .flat_map(|part| {
+            part.facts.sets.iter().flat_map(move |set| {
+                set.workings.iter().map(move |w| {
+                    (
+                        w.name.as_str(),
+                        format!("{}#{}", part_path(part), w.anchor()),
+                    )
+                })
+            })
+        })
+        .collect();
+    let mut names: Vec<(String, String)> = workings
+        .iter()
+        .filter(|(name, _)| workings.iter().filter(|(n, _)| n == name).count() == 1)
+        .map(|(name, href)| ((*name).to_owned(), href.clone()))
+        .collect();
+    names.extend(
+        entries
+            .iter()
+            .map(|(e, _)| (e.facts.name.clone(), entry_path(e))),
+    );
+    names
+}
+
+/// The links of `entry`'s sections: the glossary's terms and the Wheel's
+/// names, but none to the entry itself or to its own working.
+fn section_links(
+    links: &Links,
+    names: &[(String, String)],
+    parts: &[Part],
+    entry: &Entry,
+) -> Links {
+    let own = links.with_names(names).except(&entry_path(entry));
+    match place(parts, &entry.facts.face) {
+        Some(p) => own.except(&p.href()),
+        None => own,
+    }
+}
+
 /// The tags' index.
 const TAGS: &str = "/tags/";
 
@@ -2369,6 +2414,7 @@ fn feed(
         escape(&settings.description),
         origin = escape(&settings.origin)
     );
+    let names = wheel_names(parts, entries);
     for (entry, _) in entries.iter().rev() {
         let url = escape(&format!("{}/entries/{}/", settings.origin, entry.slug));
         let at = instant(entry);
@@ -2400,7 +2446,11 @@ fn feed(
             "<summary>{}</summary>",
             escape(&describe(entry, parts))
         );
-        let content = feed_content(entry, &settings.origin, links)?;
+        let content = feed_content(
+            entry,
+            &settings.origin,
+            &section_links(links, &names, parts, entry),
+        )?;
         if !content.is_empty() {
             let _ = writeln!(out, "<content type=\"html\">{}</content>", escape(&content));
         }
@@ -2914,12 +2964,22 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         terms: links.taken(),
     };
 
+    let names = wheel_names(parts, entries);
     for (i, (entry, face)) in entries.iter().enumerate() {
         let before = i.checked_sub(1).map(|j| &entries[j].0);
         let after = entries.get(i + 1).map(|(e, _)| e);
         let face = face.as_ref();
-        let content = entry_page(entry, face, settings, parts, (before, after), &links, words)
-            .map_err(one)?;
+        let entry_links = section_links(&links, &names, parts, entry);
+        let content = entry_page(
+            entry,
+            face,
+            settings,
+            parts,
+            (before, after),
+            &entry_links,
+            words,
+        )
+        .map_err(one)?;
         let path = entry_path(entry);
         let card = entry_cards
             .get(entry.slug.as_str())
@@ -2970,7 +3030,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         uses.push(Use {
             path,
             name: entry.facts.name.clone(),
-            terms: links.taken(),
+            terms: entry_links.taken(),
         });
     }
     uses.push(colophon_use);

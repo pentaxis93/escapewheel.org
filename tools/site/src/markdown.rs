@@ -44,12 +44,25 @@ fn escape(text: &str) -> String {
     out
 }
 
-/// The glossary's terms, as the forms that link to them: each form with its
-/// term's anchor, the longest form first.
+/// What a form links to: a glossary term, by its anchor, or one of the
+/// Wheel's own pages, by its address.
+#[derive(Debug, Clone)]
+struct Target {
+    form: String,
+    /// What a page links once: a term's anchor, or a page's address.
+    key: String,
+    href: String,
+    /// Whether the target is a glossary term, which a page's use counts.
+    term: bool,
+}
+
+/// The glossary's terms, as the forms that link to them, and the names of
+/// the Wheel's workings and faces where a text may name them: each form
+/// with what it links to, the longest form first.
 #[derive(Debug, Clone, Default)]
 pub struct Links {
-    forms: Vec<(String, String)>,
-    except: Option<String>,
+    targets: Vec<Target>,
+    except: BTreeSet<String>,
     /// The anchors linked since `taken` was last called.
     linked: RefCell<BTreeSet<String>>,
 }
@@ -58,22 +71,69 @@ impl Links {
     /// The links of `forms`, each a form and its term's anchor.
     #[must_use]
     pub fn new(forms: &[(String, String)]) -> Self {
-        let mut forms = forms.to_vec();
-        forms.sort_by(|a, b| b.0.len().cmp(&a.0.len()).then_with(|| a.0.cmp(&b.0)));
-        Self {
-            forms,
-            except: None,
+        let mut links = Self {
+            targets: forms
+                .iter()
+                .map(|(form, anchor)| Target {
+                    form: form.clone(),
+                    key: anchor.clone(),
+                    href: format!("/glossary/#{anchor}"),
+                    term: true,
+                })
+                .collect(),
+            ..Self::default()
+        };
+        links.sort();
+        links
+    }
+
+    fn sort(&mut self) {
+        self.targets.sort_by(|a, b| {
+            b.form
+                .len()
+                .cmp(&a.form.len())
+                .then_with(|| a.form.cmp(&b.form))
+                .then_with(|| b.term.cmp(&a.term))
+        });
+    }
+
+    /// These links, and also `names`, each a name as a text writes it and
+    /// the address of its page, as `Samāna` and `/wheel/hub/#samana`: for an
+    /// entry's sections, so that a working or a face they name leads to its
+    /// own place. A name that is also a term's form, case and all, links to
+    /// the term.
+    #[must_use]
+    pub fn with_names(&self, names: &[(String, String)]) -> Self {
+        let mut links = Self {
+            targets: self.targets.clone(),
+            except: self.except.clone(),
             linked: RefCell::default(),
-        }
+        };
+        links.targets.extend(
+            names
+                .iter()
+                .filter(|(name, _)| !self.targets.iter().any(|t| &t.form == name))
+                .map(|(name, href)| Target {
+                    form: name.clone(),
+                    key: href.clone(),
+                    href: href.clone(),
+                    term: false,
+                }),
+        );
+        links.sort();
+        links
     }
 
     /// These links, but none to the term whose anchor is `anchor`, for its
-    /// own definition.
+    /// own definition, or to the page whose address is `anchor`, for the
+    /// page itself.
     #[must_use]
     pub fn except(&self, anchor: &str) -> Self {
+        let mut except = self.except.clone();
+        except.insert(anchor.to_owned());
         Self {
-            forms: self.forms.clone(),
-            except: Some(anchor.to_owned()),
+            targets: self.targets.clone(),
+            except,
             linked: RefCell::default(),
         }
     }
@@ -90,7 +150,7 @@ impl Links {
     /// site itself sets, as an entry's `Prayer`.
     #[must_use]
     pub fn named(&self, anchor: &str, text: &str) -> String {
-        if self.forms.iter().any(|(_, a)| a == anchor) {
+        if self.targets.iter().any(|t| t.term && t.key == anchor) {
             self.linked.borrow_mut().insert(anchor.to_owned());
             format!(
                 "<a class=\"term\" href=\"/glossary/#{anchor}\">{}</a>",
@@ -101,9 +161,9 @@ impl Links {
         }
     }
 
-    /// `text` as escaped HTML, with the first use of each term not yet in
-    /// `used` linked to its anchor. A form matches as a whole word, case and
-    /// all.
+    /// `text` as escaped HTML, with the first use of each term or name not
+    /// yet in `used` linked to its target. A form matches as a whole word,
+    /// case and all.
     fn link(&self, text: &str, used: &mut BTreeSet<String>) -> String {
         let mut out = String::new();
         let mut plain = 0;
@@ -114,23 +174,26 @@ impl Links {
             let found = if word(before) {
                 None
             } else {
-                self.forms.iter().find(|(form, _)| {
-                    text[i..].starts_with(form.as_str())
-                        && !word(text[i + form.len()..].chars().next())
+                self.targets.iter().find(|t| {
+                    text[i..].starts_with(t.form.as_str())
+                        && !word(text[i + t.form.len()..].chars().next())
                 })
             };
             match found {
-                Some((form, anchor)) => {
-                    if self.except.as_deref() != Some(anchor) && used.insert(anchor.clone()) {
-                        self.linked.borrow_mut().insert(anchor.clone());
+                Some(t) => {
+                    if !self.except.contains(&t.key) && used.insert(t.key.clone()) {
+                        if t.term {
+                            self.linked.borrow_mut().insert(t.key.clone());
+                        }
                         out.push_str(&escape(&text[plain..i]));
                         out.push_str(&format!(
-                            "<a class=\"term\" href=\"/glossary/#{anchor}\">{}</a>",
-                            escape(form)
+                            "<a class=\"term\" href=\"{}\">{}</a>",
+                            escape(&t.href),
+                            escape(&t.form)
                         ));
-                        plain = i + form.len();
+                        plain = i + t.form.len();
                     }
-                    i += form.len();
+                    i += t.form.len();
                 }
                 None => i += text[i..].chars().next().map_or(1, char::len_utf8),
             }
@@ -390,6 +453,40 @@ mod tests {
     fn a_term_does_not_link_to_itself() {
         let html = render_linked("The Hub.\n", &links().except("hub")).unwrap();
         assert_eq!(html, "<p>The Hub.</p>\n");
+    }
+
+    #[test]
+    fn names_link_to_their_pages_once_and_terms_keep_their_forms() {
+        let names = [
+            ("Samāna".to_owned(), "/wheel/hub/#samana".to_owned()),
+            ("Athanor".to_owned(), "/entries/7-athanor/".to_owned()),
+            ("Hub".to_owned(), "/wheel/hub/".to_owned()),
+        ];
+        let links = links().with_names(&names);
+        let html = render_linked(
+            "Athanor (Samāna), then Samāna and Athanors.\n\nThe Hub.\n",
+            &links,
+        )
+        .unwrap();
+        assert_eq!(
+            html,
+            "<p><a class=\"term\" href=\"/entries/7-athanor/\">Athanor</a> (<a class=\"term\" href=\"/wheel/hub/#samana\">Samāna</a>), then Samāna and Athanors.</p>\n<p>The <a class=\"term\" href=\"/glossary/#hub\">Hub</a>.</p>\n"
+        );
+        assert_eq!(links.taken(), BTreeSet::from(["hub".to_owned()]));
+    }
+
+    #[test]
+    fn a_page_does_not_link_to_itself() {
+        let names = [("Athanor".to_owned(), "/entries/7-athanor/".to_owned())];
+        let html = render_linked(
+            "Athanor and the Hub.\n",
+            &links().with_names(&names).except("/entries/7-athanor/"),
+        )
+        .unwrap();
+        assert_eq!(
+            html,
+            "<p>Athanor and the <a class=\"term\" href=\"/glossary/#hub\">Hub</a>.</p>\n"
+        );
     }
 
     #[test]
