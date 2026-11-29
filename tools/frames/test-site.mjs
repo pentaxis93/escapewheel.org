@@ -151,14 +151,17 @@ async function open(reducedMotion) {
   // A face as the rendered site serves it, its images recompressed and its
   // fonts cut to what its texts set, draws as its kept face does: every
   // served face, pixel for pixel, at fixed instants, on days that set every
-  // weekday and both one and two digits.
+  // weekday and both one and two digits. Each is drawn in a dial under the
+  // site's stylesheet, as a reader's page draws it, since a canvas's text
+  // takes the figures its page sets.
   const site = await serve(root, {
     mounts: {
       "/kept/": join(root, "faces"),
       "/served/": join(root, "target/check-a/faces"),
       "/assets/wff_web.js": join(root, "vendor/wff_web/dist/index.js"),
+      "/assets/site.css": join(root, "target/check-a/assets/site.css"),
     },
-    routes: { "/draw.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><body>
+    routes: { "/draw.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/assets/site.css"><body><div class="dial"></div>
 <script type="module">
 import { renderWatchFace } from "/assets/wff_web.js";
 window.draw = async (tree, days) => {
@@ -171,7 +174,7 @@ window.draw = async (tree, days) => {
   const out = [];
   for (const day of days) {
     const canvas = document.createElement("canvas");
-    document.body.append(canvas);
+    document.querySelector(".dial").append(canvas);
     await renderWatchFace(canvas, { xml, assets, width: 300, height: 300, time: new Date(day), animate: false, dataSources: {} });
     await document.fonts.ready;
     out.push(canvas.toDataURL());
