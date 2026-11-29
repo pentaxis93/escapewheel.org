@@ -84,8 +84,8 @@ precondition, and nothing more is said of it.
   over `ssh`, as the route with the least friction. On 27 November 2026 the
   operator restored their decision of 18 November that Babbie's general key
   comes off their own devices, so no session holds a key to the side
-  computer. A narrow key, one that runs a single program and gives no
-  shell, could let a session run it again; a later change designs it.
+  computer. The change `device-keys` turned the direction around: Oreb
+  runs the sealing and calls Babbie, and no session reaches Oreb.
 - **The renderer is wff_web, pinned to one commit and kept in the
   repository.** A small kept patch is allowed where a shortfall changes the
   face, each listed as a departure and prepared as an upstream report. A
@@ -148,10 +148,10 @@ precondition, and nothing more is said of it.
   - once the gate clears, the unpacker;
   - for #0, the measures against the watch's captures.
 - **The sitting folder** is what the sitting script writes: the copied
-  packages and a log. The script packs it into one archive, which reaches
-  Babbie over the tailnet with `scp`: the operator copies it from the side
-  computer. Its SHA-256, which the script prints, is matched on arrival.
-  Taildrop is not used, because receiving files on Babbie needs root there.
+  packages and a log. The script packs it into one archive, which the
+  operator's `seal` sends to Babbie over the tailnet, into the sealing's
+  exchange, and whose SHA-256 it compares on both sides. Taildrop is not
+  used, because receiving files on Babbie needs root there.
 
 ### What the sitting script touches on the watch
 
@@ -217,7 +217,8 @@ with what it does and how it is undone. They follow this order:
    adb's own mDNS may have connected the watch first.
 5. **Disconnect.** The script disconnects `adb` and deletes the holding
    folder. Nothing reaches the watch after this.
-6. **Send.** The sitting folder is packed and copied to Babbie.
+6. **Send.** The sitting folder is packed, and `seal` sends the archive to
+   Babbie and checks that it arrived whole.
 7. **Undo, each at the operator's choice:**
    - wireless debugging off;
    - ADB debugging off;

@@ -1,50 +1,39 @@
-# The sitting: copying a face's code off the watch
+# The sealing: copying a face's code off the watch
 
-A sitting copies a face's code off the watch: the Watch Face Push package
-Pujie sent it, which holds the face's WFF XML and resources. It copies code
-only. A face's pictures are drawn in the browser from the code it keeps, so
-nothing is photographed off the watch. The script copies the face that is on
-the watch, so a face is copied while it is there.
+A sealing copies a face's code off the watch and sends it to Babbie: the
+Watch Face Push package Pujie sent the watch, which holds the face's WFF
+XML and resources. It copies code only. A face's pictures are drawn in the
+browser from the code it keeps, so nothing is photographed off the watch.
+It copies the face that is on the watch, so a face is sealed while it is
+there. The sitting script, these steps, and the kit keep the act's older
+name, the sitting: `tools/sitting.sh`, `sitting-steps.md`,
+`face-code-sitting-kit.tar`, and the folder `sitting-<stamp>` in each
+archive.
 
 Everything here runs on your own computer beside the watch (the side
 computer, Oreb) and at the watch, by your hand, as the steps below
-describe. A session on Babbie holds no key to the side computer and does
-not log into it; it builds the kit and receives the archive (see
+describe. A sealing takes a few minutes, and Wireless debugging cannot be
+turned on from afar, so it needs a hand at the watch. `seal` calls Babbie
+with a key that runs one program there and nothing else. A session on
+Babbie holds no key to Oreb and does not log into it (see
 [What a session does](#what-a-session-does)).
 
 The kit lives on Oreb in the XDG layout:
 
 - `~/.local/share/face-code/` holds the kit, unpacked: `tools/` and `docs/`;
-- `~/.local/state/face-code/sittings/` holds each sitting's folder and
+- `~/.local/state/face-code/sittings/` holds each sealing's folder and
   archive, with `~/.local/state/face-code` at mode 700;
 - `~/.local/state/face-code/watch-address` keeps the watch's
-  wireless-debugging address from the last sitting, so that a sitting does
-  not ask for it again;
-- `~/.local/bin/seal` runs the sitting script on that folder.
+  wireless-debugging address, written once at step 1c;
+- `~/.local/bin/seal`, installed by your dotfiles, runs one sealing.
 
-Each step says what it does and how it is undone. The steps are numbered as
-the sitting script and face-code's design number them. A sitting takes a few
-minutes. Steps A and B are done once, before the first sitting.
+Each step says what it does and how it is undone. Step B is done once,
+before the first sealing.
 
-## Before the first sitting
-
-**A. Try the copy route to Babbie with a test file.**
-On the side computer:
-
-```sh
-printf 'face-code transfer test\n' > face-code-test.txt
-ssh babbie 'mkdir -p ~/face-code/incoming'
-scp face-code-test.txt babbie:face-code/incoming/
-```
-
-Tell the liaison it is sent; the build confirms it arrived. Each sitting
-sends its archive by this route.
-*Undo:* `rm face-code-test.txt`, and the build deletes its copy on Babbie.
-If `scp` cannot reach Babbie, put the test file wherever you can reach from
-both and tell the liaison where.
+## Before the first sealing
 
 **B. Install the sitting kit on the side computer.**
-The kit, `face-code-sitting-kit.tar`, holds the sitting script, its tests
+The kit, `face-code-sitting-kit.tar`, holds the sitting script, its tests,
 and these steps. The build leaves it on Babbie, and it is fetched into a
 temporary file. On the side computer:
 
@@ -63,24 +52,22 @@ mkdir -p ~/.local/share/face-code
 tar -xf "$kit" -C ~/.local/share/face-code && rm "$kit"
 mkdir -p ~/.local/state/face-code/sittings
 chmod 700 ~/.local/state/face-code
-mkdir -p ~/.local/bin
-printf '%s\n' '#!/bin/sh' 'exec sh "$HOME/.local/share/face-code/tools/sitting.sh" "$HOME/.local/state/face-code/sittings"' > ~/.local/bin/seal
-chmod +x ~/.local/bin/seal
 sh ~/.local/share/face-code/tools/test/test-sitting.sh
 ```
 
 The last line should read `All the sitting script's tests pass.` The tests
-run against a stand-in for the watch; nothing touches the watch.
-`~/.local/bin` should be on your `PATH`, so that `seal` runs by name.
+run against a stand-in for the watch; nothing touches the watch. `seal`
+comes from your dotfiles, not from the kit, and `~/.local/bin` should be
+on your `PATH`, so that it runs by name.
 
 **A new kit** is installed the same way, over the old one: fetch it to a
-temporary file, check its SHA-256, unpack it into `~/.local/share/face-code`
+temporary file, check its SHA-256, unpack it into `~/.local/share/face-code`,
 and delete the file, then run the tests. The sittings folder and `seal` stay
 as they are.
 
 *Undo:* step 7 removes the installation.
 
-## At the sitting
+## At the sealing
 
 ### 1. Prepare
 
@@ -98,7 +85,7 @@ Check: `adb version` answers, and `unzip -v` is present.
 On the watch: Settings → System → About → Versions, tap **Build number** seven
 times until it says you are a developer. Then Settings → Developer options:
 turn on **ADB debugging** and **Wireless debugging**. Keep the watch's Wi-Fi
-on, on the same network as the side computer, for the whole sitting (Settings
+on, on the same network as the side computer, for the whole sealing (Settings
 → Connectivity → Wi-Fi). Wear OS turns Wi-Fi off while Bluetooth carries the
 phone, so if it is set to switch on and off by itself, set it to on.
 *Undo:* step 7.
@@ -112,77 +99,77 @@ adb pair <the address and port the pairing screen shows>
 ```
 
 Enter the code. When the watch asks whether to allow debugging, answer
-**Allow**, not "Always allow on this network".
+**Allow**, not "Always allow on this network". Then write down the
+address Wireless debugging shows on its main screen, which is not the
+pairing screen's:
+
+```sh
+mkdir -p ~/.local/state/face-code && chmod 700 ~/.local/state/face-code
+printf '%s\n' '<the address and port Wireless debugging shows on its main screen>' > ~/.local/state/face-code/watch-address
+```
+
+`seal` finds a changed port by itself, as it is when Wireless debugging
+has restarted, and keeps the new one. This line is needed again only when
+the watch's address itself changes.
 *Undo:* step 7.
 
-### 2 to 6. The sitting script
+### 2 to 6. The sealing
 
-**Run the sitting script.**
+1. On the watch, turn on Wireless debugging (step 1b). Oreb keeps `adb`,
+   its key, and the watch's address between sealings, so steps 1a and 1c
+   are not repeated.
+2. Put the face on the watch.
+3. On Oreb, run:
 
-```sh
-seal
-```
+   ```sh
+   seal
+   ```
 
-It runs `~/.local/share/face-code/tools/sitting.sh` on
-`~/.local/state/face-code/sittings`, and asks its questions at the keyboard:
-answer each one there.
+`seal` asks nothing more when a face is due, and does this in order:
 
-It connects at the address remembered from the last sitting. If that fails,
-as it does when Wireless debugging has restarted and its port has changed,
-it looks the new port up on the watch's own address. Only when both fail
-does it ask for the address Wireless debugging shows (its main screen, not
-the pairing screen). The first sitting asks for it, and each sitting keeps
-the address that connected. When the watch drops its connection during the
-sitting, the script reconnects the same way and goes on. Then:
+- it asks Babbie which face is due. When none is, it asks you for the
+  face's name, as the Wheel names it;
+- it holds the name to the Wheel's rule for a face's name and prints it:
+  `Sealing the face on the watch as: <name>`. If that is not the face on
+  the watch, press Ctrl-C; nothing is sent;
+- it runs the kit's unattended form, which connects to the watch at its
+  address, or at the new port it finds there; reads the watch's model,
+  build, screen, time zone, 12/24-hour setting, locale, and configuration;
+  copies the face's package only if the watch lists exactly one Watch Face
+  Push package, and checks that it is a face; then disconnects;
+- it sends the archive to Babbie;
+- it compares the archive's SHA-256 on Oreb with the one Babbie took, and
+  says whether the sealing arrived whole:
+  `The sealing of <name> arrived whole on Babbie.`
 
-- step 2: it reads the watch's model, build, screen, time zone, 12/24-hour
-  setting, locale and configuration;
-- step 2: it lists the Watch Face Push packages on the watch and asks which
-  one holds the face on the watch;
-- step 3: it copies that face's package, checks it, and asks for its name as
-  the Wheel names it, then says that the face is copied. The script takes
-  every face it copies to be a Wheel working, so it does not ask whether
-  this one is;
-- step 4: it asks whether there is another face to copy, and copies further
-  faces, one at a time. The face of step 3 is already copied, so step 4
-  never asks for its name again. It copies the face that is on the watch,
-  so enter a face's name, as the Wheel names it, while that face is on the
-  watch. Pujie keeps every face in one package, so the script
-  knows a new face by its package's content: if the copy matches a face
-  already copied, it says that the face on the watch is still that one, and
-  asks again. Enter **done** when no face is left;
-- step 5: after **done**, it disconnects from the watch;
-- step 6: it packs the sitting into an archive, prints the archive's
-  SHA-256, and sends it to Babbie's `~/face-code/incoming/`, unless the
-  watch listed more than one Watch Face Push package.
+Several faces are sealed by one run of `seal` for each, with each face on
+the watch in turn. Babbie names one due face at a time.
 
-If the script says **The route failed**, the first face could not be copied
-and nothing on the watch has changed; tell the liaison what it said.
-*Undo:* nothing is left on the watch. The script only reads from it and
-copies packages off it.
-
-### 6. Send
-
-**The script does step 6 itself.** It sends the sitting's archive to
-Babbie's `~/face-code/incoming/` and prints the archive's SHA-256. When it
-says the archive is sent, tell the liaison so, with that SHA-256.
-
-It sends nothing in three cases, and says so:
-
-- the watch listed more than one Watch Face Push package, at any time the
-  script looked: a face chosen from the list may then be kept under
-  another's name, so tell the liaison;
-- the sitting stopped on a failure, such as **The route failed**;
-- Babbie could not be reached. Copy the archive by hand, from the path the
-  script printed, then tell the liaison:
-
-```sh
-scp ~/.local/state/face-code/sittings/sitting-<stamp>.tar babbie:face-code/incoming/
-```
-
-*Undo:* once the build confirms it arrived whole, the side computer's copy
-may go:
+*Undo:* nothing is left on the watch, which `seal` only reads from. Each
+sealing's folder and archive stay in `~/.local/state/face-code/sittings`;
+once the sealing has arrived whole they may go:
 `rm -r ~/.local/state/face-code/sittings/sitting-<stamp> ~/.local/state/face-code/sittings/sitting-<stamp>.tar`.
+
+**When `seal` stops**, it says why, and nothing is sent:
+
+- *the kit refused its arguments*: the kit installed has no unattended
+  form. Install the new kit (step B), then seal again.
+- *the watch was not found*: turn Wireless debugging on (step 1b). If the
+  watch's address itself has changed, or none was written, write it as
+  step 1c does.
+- *the watch does not list exactly one face*: more or fewer than one Watch
+  Face Push package is on the watch, and nothing was copied. Tell the
+  liaison.
+- *Babbie did not answer*: Oreb did not reach Babbie, and nothing was
+  copied. Seal again later, and tell the liaison if it goes on.
+- *the due name on Babbie is out of form*, or *the name is not a face's
+  name*: the name Babbie gave, or the one you typed, breaks the rule.
+  Tell the liaison, or type the name again as the Wheel names it.
+- *Babbie did not take the archive*, or *the sums differ*: the sealing did
+  not arrive whole. The archive is kept on Oreb; tell the liaison.
+- *the sitting kit stopped*, after **The route failed**: the face could not
+  be copied, and nothing on the watch has changed. Tell the liaison what
+  it said.
 
 ### 7. Undo, each at your choice
 
@@ -195,51 +182,25 @@ may go:
   android-platform-tools`, or your distribution's removal), and adb's key
   deleted: `rm ~/.android/adbkey ~/.android/adbkey.pub`. Deleting the key
   ends the pairing with every device that computer had paired with, so the
-  next sitting pairs again (step 1c).
-- The remembered address: `rm ~/.local/state/face-code/watch-address`. The
-  next sitting asks for it again.
-- The installation: `rm -rf ~/.local/share/face-code ~/.local/bin/seal`.
-  The sittings go with `rm -rf ~/.local/state/face-code`, once the build has
-  confirmed that every archive in it arrived whole.
-
-## Copying one face
-
-A sitting that copies one face is the steps above with step 4 ended at
-once:
-
-1. On the watch, turn on Wireless debugging (step 1b). Oreb keeps `adb` and
-   its key between sittings, so steps 1a and 1c are skipped.
-2. On Oreb, run `seal`, and answer its questions at the keyboard. It
-   connects at the remembered address, and asks for the address only if it
-   cannot find the watch.
-3. At step 3, choose the listed face and give its name as the Wheel names
-   it.
-4. At step 4's first question, whether there is another face to copy,
-   answer **done**. The script disconnects, packs the sitting, sends the
-   archive to Babbie, and prints its SHA-256.
-5. Tell the liaison the archive is sent, with its SHA-256 (step 6).
-
-Step 7's undoing is at your choice. Wireless debugging cannot be turned on
-from afar, so a sitting needs a hand at the watch.
-
-The day's sitting is `seal` alone, answered at the keyboard. Its answers
-are not piped in: Wireless debugging takes a new port each time it starts,
-so the script may have to ask for the address, and answers given ahead
-would be read as addresses.
+  next sealing pairs again (step 1c).
+- The remembered address: `rm ~/.local/state/face-code/watch-address`.
+  `seal` then stops until step 1c writes it again.
+- The installation: `rm -rf ~/.local/share/face-code`. `seal` is your
+  dotfiles', and goes with them. The sealings go with
+  `rm -rf ~/.local/state/face-code`, once every archive in it has arrived
+  whole.
 
 ## What a session does
 
-Your hand runs the sitting's computer side on Oreb, and a session on Babbie
-does the rest:
+Your hand runs the sealing on Oreb and at the watch, and a session on
+Babbie does the rest:
 
 | Who | What |
 |---|---|
-| you, at the watch | turn on Wireless debugging (step 1b) |
-| you, on Oreb | run `seal` and answer its questions |
-| you | tell the liaison the archive is sent, with the SHA-256 `seal` prints (step 6) |
-| the session, on Babbie | match the archive's SHA-256 and run the checks on it |
+| the session, on Babbie | name the face that is due, before you seal |
+| you, at the watch | turn on Wireless debugging (step 1b) and put the face on the watch |
+| you, on Oreb | run `seal` |
+| the session, on Babbie | take the archive, check that the face is the working named, and keep it |
 | the session, on Babbie | pack a new kit, which you install as step B does |
 
-Step 7's undoing on the watch stays at your choice. A session could run the
-computer side only with a narrow key: one that runs a single program and
-gives no shell. None exists; a later change designs it.
+Step 7's undoing stays at your choice.

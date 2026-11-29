@@ -31,11 +31,16 @@ The commands and the undo for each step are in
 | 3 | the script copies the face on the watch, checks it, and asks for its name as the Wheel names it | the script, with the operator's answer |
 | 4 | the script copies each further face named to it, taking the face that is on the watch, until `done` | the script, with the operator's answers |
 | 5 | the script disconnects from the watch | the script |
-| 6 | the script packs the sitting, prints the archive's SHA-256 and sends the archive to Babbie, unless the watch listed more than one Watch Face Push package | the script |
+| 6 | the sitting's archive is sent to Babbie, and its SHA-256 checked on both sides | `seal` |
 | 7 | debugging and the tools are undone, at the operator's choice | the operator's hand |
 
-On Oreb the script runs as `seal`, answered at the keyboard. A sitting that
-copies one face answers `done` at step 4's first question.
+On Oreb the operator runs `seal`, their own command, which runs the
+script's unattended form. `seal` asks Babbie which face is due and passes
+its name to the script, which then asks nothing: it copies the face only
+when the watch lists exactly one Watch Face Push package. `seal` sends the
+archive to Babbie and checks that it arrived whole, so steps 2 to 6 need no
+answer. That act is called the sealing, and the script and its files keep
+the older word.
 
 Wireless debugging cannot be turned on from afar, so step 1 needs a hand at
 the watch. That is what any fully automatic copy would have to overcome.

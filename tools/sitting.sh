@@ -314,7 +314,7 @@ send() {
 		return 1
 	fi
 	if ! scp -q -o ConnectTimeout=30 "$OUT/$NAME.tar" "$SEND_TO"; then
-		say "The archive could not be sent to Babbie. Copy it as step 6 of the steps says, and tell the liaison."
+		say "The archive could not be sent to Babbie. Copy it there by hand, and tell the liaison."
 		return 1
 	fi
 	say "It is sent to Babbie. Tell the liaison it is sent, with its SHA-256."

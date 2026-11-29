@@ -360,44 +360,6 @@ test_named_at_step_3_and_again() {
 	teardown
 }
 
-# run_seal ANSWER...: installs seal by the line of sitting-steps.md's step B,
-# under a home of its own, and runs it with the answers typed at the
-# keyboard; sets STATUS. The sittings folder stands in for $OUTD.
-run_seal() {
-	line=$(grep "^printf '%s\\\\n' '#!/bin/sh'" "$ROOT/docs/sitting-steps.md")
-	[ -n "$line" ] || fail "sitting-steps.md's step B gives no line that writes seal"
-	h=$T/home
-	mkdir -p "$h/.local/bin" "$h/.local/state/face-code/sittings" "$h/.local/share/face-code"
-	ln -s "$ROOT/tools" "$h/.local/share/face-code/tools"
-	HOME=$h "$SHELL_UNDER_TEST" -c "$line" && chmod +x "$h/.local/bin/seal"
-	rmdir "$OUTD" && ln -s "$h/.local/state/face-code/sittings" "$OUTD"
-	printf '%s\n' "$@" > "$T/answers"
-	HOME=$h PATH="$h/.local/bin:$T/bin:$PATH" "$SHELL_UNDER_TEST" -c seal < "$T/answers" > "$T/output.txt" 2>&1
-	STATUS=$?
-}
-
-test_seal() {
-	TEST=seal
-	# The day's sitting is seal alone. The remembered port fails, as it does
-	# whenever Wireless debugging restarts, and mDNS finds nothing: the
-	# operator types the address when asked, and seal ends the sitting by
-	# sending the archive to Babbie and printing its SHA-256.
-	setup "$PUJIE_PKG" first.apk
-	rm -f "$STANDIN/after-pull"
-	remember_address "$ADDRESS"
-	touch "$STANDIN/dropped"
-	echo 10.0.0.5:40777 > "$STANDIN/new-address"
-	run_seal 10.0.0.5:40777 1 Cupel done
-	assert_status 0
-	assert_output "Enter the address the watch shows under Wireless debugging"
-	assert_sent
-	tar -xf "$(archive)" -C "$T/babbie"
-	[ "$(ls "$T"/babbie/sitting-*/packages)" = cupel.apk ] || fail "packages: $(ls "$T"/babbie/sitting-*/packages)"
-	assert_allowed_calls
-	assert_nothing_after_disconnect
-	teardown
-}
-
 test_two_packages_listed() {
 	TEST=two_packages_listed
 	# With two packages listed, a face may be kept under another's name: the
@@ -637,7 +599,7 @@ TESTS=${*:-"whole_sitting interrupted_before_the_name \
 	drop_in_a_command_substitution hold_not_deleted one_package_for_every_face one_face \
 	input_ends_at_step_4 remembered_address already_connected remembered_port_changed \
 	remembered_and_lookup_fail input_ends_at_the_name named_at_step_3_and_again \
-	seal two_packages_listed two_packages_at_step_4 send_fails \
+	two_packages_listed two_packages_at_step_4 send_fails \
 	unattended_one_face unattended_name_with_ampersand unattended_no_face \
 	unattended_two_faces unattended_no_address unattended_watch_not_found \
 	unattended_port_changed unattended_drop_finds_the_new_port \
