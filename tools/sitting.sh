@@ -4,8 +4,9 @@
 # packages off the watch, and only reads from it: it sends the watch no input
 # and leaves nothing on it. It copies the face that is on the watch. At the
 # end of a sitting that copied its faces, it prints the SHA-256 of the
-# sitting's archive and sends the archive to Babbie's ~/face-code/incoming/,
-# unless the watch listed more than one Watch Face Push package.
+# sitting's archive. The interactive form then sends the archive to Babbie's
+# ~/face-code/incoming/, unless the watch listed more than one Watch Face Push
+# package; the unattended form sends nothing, since seal sends what it packs.
 #
 # The script takes every face it copies to be a Wheel working, and asks only
 # for each face's name. Nothing that names a face is written into the sitting
@@ -19,6 +20,26 @@
 # when the remembered address and an mDNS lookup both fail.
 #
 # Usage: sh tools/sitting.sh <directory to hold the sitting folder>
+#        sh tools/sitting.sh <directory> --face -- <name>
+#
+# With one argument the script is interactive: it asks for the address when
+# it must, which listed face is on the watch, each face's name, and whether
+# there is another.
+#
+# With --face -- <name> it is the unattended form, which the operator's seal
+# command runs. It reads no input and asks nothing. It connects at the
+# remembered address, or at the port mDNS finds on the same host, and copies
+# the face only when exactly one Watch Face Push package is listed, naming it
+# <name>. On success it writes exactly two lines to stdout, and nothing else
+# goes there:
+#
+#   archive <absolute path of the tar>
+#   sha256 <64 hex digits>
+#
+# What a person reads goes to stderr in both forms. The statuses: 0 copied;
+# 1 the route failed or the ending did; 2 usage, or a name that makes no file
+# name; 3 not exactly one face listed (unattended); 4 the watch was not found,
+# or no address is remembered (unattended); 130 interrupted.
 #
 # ADB names the program to run (the tests point it at a stand-in), and scp
 # is the one on the PATH (the tests put a stand-in there).
@@ -27,8 +48,23 @@
 set -u
 
 ADB=${ADB:-adb}
+# A set CDPATH would make cd print the folder it enters, and the unattended
+# form's stdout holds its two lines and nothing else.
+unset CDPATH
 
-[ $# -eq 1 ] || { echo "usage: sh tools/sitting.sh <directory>" >&2; exit 2; }
+USAGE="usage: sh tools/sitting.sh <directory> [--face -- <name>]"
+UNATTENDED=no
+FACE_NAME=
+SEALED=no
+case $# in
+1) ;;
+4)
+	[ "$2" = --face ] && [ "$3" = -- ] || { echo "$USAGE" >&2; exit 2; }
+	UNATTENDED=yes
+	FACE_NAME=$4
+	;;
+*) echo "$USAGE" >&2; exit 2 ;;
+esac
 OUT=$1
 [ -d "$OUT" ] || { echo "No such directory: $OUT" >&2; exit 2; }
 
@@ -78,6 +114,11 @@ log() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >> "$LOG"; }
 # gives the answer that leaves its loop, so the sitting ends instead of
 # asking forever. The prompt is not logged, since it can name a face.
 ask() {
+	if [ "$UNATTENDED" = yes ]; then
+		log "the unattended form reached a question; it stops"
+		say "The unattended form asks nothing, and stops here."
+		finish 4
+	fi
 	printf '%s ' "$1" >&3
 	REPLY=
 	if ! read -r REPLY <&4; then
@@ -168,16 +209,24 @@ reconnect() {
 	find_watch
 }
 
-# find_watch: looks the watch's port up by mDNS on the host of ADDR, and asks
-# the operator for the address when that finds nothing.
-find_watch() {
+# lookup_watch: looks the watch's port up by mDNS on the host of ADDR.
+lookup_watch() {
 	host=${ADDR%:*}
 	found=$("$ADB" mdns services 2> /dev/null | tr '\t' ' ' |
 		grep '_adb-tls-connect' | grep -o "$host:[0-9]*" | head -n 1)
-	if [ -n "$found" ]; then
-		ADDR=$found
-		connect && return 0
-	fi
+	[ -n "$found" ] || return 1
+	ADDR=$found
+	connect
+}
+
+# find_watch: looks the watch's port up by mDNS, and asks the operator for the
+# address when that finds nothing. The unattended form asks nothing and
+# fails instead: find_watch runs inside command substitutions, where a
+# finish would end only the subshell, so the caller's own failure ends the
+# sitting.
+find_watch() {
+	lookup_watch && return 0
+	[ "$UNATTENDED" = yes ] && return 1
 	while :; do
 		ask "Enter the address the watch shows under Wireless debugging (for example 192.168.1.20:41234), or s to stop:" s
 		[ "$REPLY" = s ] && return 1
@@ -279,25 +328,35 @@ undo_reminder() {
 	return 0
 }
 
-# finish STATUS: ends the sitting, packing what it has, and sends the archive
-# when the sitting has gone well. It exits with STATUS, or with 1 if anything
-# in the ending failed.
+# finish STATUS: ends the sitting, packing what it has. The interactive form
+# sends the archive when the sitting has gone well; the unattended form sends
+# nothing, and writes its two lines to stdout only when it ends with 0, a face
+# copied and the archive packed. It exits with STATUS, or with 1 if anything in
+# the ending failed.
 finish() {
 	disconnect
 	delete_hold || RESULT=1
 	rm -rf "$STATE"
-	if pack; then
+	PACKED=yes
+	if ! pack; then
+		PACKED=no
+		RESULT=1
+		[ "$UNATTENDED" = yes ] ||
+			say "The sitting folder could not be packed, so nothing is sent. Tell the liaison."
+	elif [ "$UNATTENDED" = no ]; then
 		if [ "$1" -eq 0 ] && [ "$RESULT" -eq 0 ]; then
 			send || RESULT=1
 		else
 			say "The sitting did not end well, so nothing is sent to Babbie."
 		fi
-	else
-		say "The sitting folder could not be packed, so nothing is sent. Tell the liaison."
-		RESULT=1
 	fi
 	undo_reminder
 	[ "$1" -ne 0 ] && exit "$1"
+	if [ "$UNATTENDED" = yes ]; then
+		[ "$PACKED" = yes ] && [ "$SEALED" = yes ] || exit 1
+		[ "$RESULT" -eq 0 ] &&
+			printf 'archive %s\nsha256 %s\n' "$(cd "$OUT" && pwd)/$NAME.tar" "$(sha "$OUT/$NAME.tar")"
+	fi
 	exit "$RESULT"
 }
 
@@ -325,9 +384,36 @@ route_failed() {
 
 # --- The sitting -----------------------------------------------------------
 
+# The name is used only quoted, and never in an eval or a command's text. A
+# name that makes no file name stops the unattended form before the watch is
+# reached, and leaves no sitting folder.
+if [ "$UNATTENDED" = yes ]; then
+	FACE_SLUG=$(kebab "$FACE_NAME")
+	if [ -z "$FACE_SLUG" ]; then
+		echo "The name makes no file name: nothing is copied." >&2
+		rm -rf "$STATE" "$F"
+		exit 2
+	fi
+fi
+
 say "face-code's sitting. Step 1 is done when the watch is paired."
 ADDR=$(head -n 1 "$REMEMBER" 2> /dev/null | tr -d '\r')
-if [ -n "$ADDR" ]; then
+if [ "$UNATTENDED" = yes ]; then
+	if [ -z "$ADDR" ]; then
+		log "no address is remembered"
+		say "No address of the watch is remembered. Write it as step 1c says, then seal again."
+		finish 4
+	fi
+	if connect; then
+		log "connected at the remembered address"
+	elif lookup_watch; then
+		log "connected after the remembered address failed"
+	else
+		log "could not connect to the watch"
+		say "The watch was not found. Turn Wireless debugging on. If its address changed, write the new one as step 1c says."
+		finish 4
+	fi
+elif [ -n "$ADDR" ]; then
 	say "Connecting to the watch at the address remembered from the last sitting."
 	if connect; then
 		log "connected at the remembered address"
@@ -363,7 +449,19 @@ log "locale: $loc"
 # country and network codes are left out.
 cfg=$(w shell am get-config | tr -d '\r' | sed -n 's/^config: //p' | sed -e 's/^mcc[0-9]*-//' -e 's/^mnc[0-9]*-//')
 log "config: $cfg"
-choose_active || route_failed "no Pujie face is on the watch, or none was confirmed"
+if [ "$UNATTENDED" = yes ]; then
+	list_faces "$HOLD/packages"
+	SLOTS=$(wc -l < "$HOLD/packages" | tr -d ' ')
+	if [ "$SLOTS" -ne 1 ]; then
+		log "unattended: $SLOTS Watch Face Push face(s) listed; nothing is copied"
+		say "The watch lists $SLOTS faces, not one: nothing is copied."
+		finish 3
+	fi
+	ACTIVE=$(cat "$HOLD/packages")
+	PREFIX=${ACTIVE%%.watchfacepush.*}
+else
+	choose_active || route_failed "no Pujie face is on the watch, or none was confirmed"
+fi
 log "slots: $SLOTS Watch Face Push face(s) on the watch"
 log "observed prefix: $PREFIX"
 FIRST=$ACTIVE
@@ -377,19 +475,25 @@ case $? in
 *) route_failed "the watch refused to give up the face's package (pm path or adb pull)" ;;
 esac
 log "route: the package was found, copied and opened; it holds WFF XML"
-slug=
-while [ -z "$slug" ]; do
-	ask "The face on the watch: its name, as the Wheel names it:"
-	FIRST_NAME=$REPLY
-	slug=$(kebab "$FIRST_NAME")
-	if [ -z "$slug" ] && [ "$INPUT_ENDED" = yes ]; then
-		log "the first face was not named; its package is not kept"
-		delete_hold || :
-		finish 1
-	fi
-done
+if [ "$UNATTENDED" = yes ]; then
+	FIRST_NAME=$FACE_NAME
+	slug=$FACE_SLUG
+else
+	slug=
+	while [ -z "$slug" ]; do
+		ask "The face on the watch: its name, as the Wheel names it:"
+		FIRST_NAME=$REPLY
+		slug=$(kebab "$FIRST_NAME")
+		if [ -z "$slug" ] && [ "$INPUT_ENDED" = yes ]; then
+			log "the first face was not named; its package is not kept"
+			delete_hold || :
+			finish 1
+		fi
+	done
+fi
 mv "$HOLD/first.apk" "$F/packages/$slug.apk"
 log "first face: the Wheel working $FIRST_NAME, package $FIRST, sha256 $hash"
+SEALED=yes
 COPIED="$hash $slug"
 delete_hold || finish 1
 log "holding folder deleted at the end of step 3"
@@ -401,63 +505,65 @@ say "$FIRST_NAME is copied."
 # name: a copy whose hash matches one already taken at this sitting is not a
 # new face. Each face is named before it is copied.
 MORE=0
-while :; do
-	make_hold
-	ask "Step 4: is there another face to copy? If there is, put it on the watch and enter its name as the Wheel names it; if not, enter done:" done
-	if [ "$REPLY" = done ]; then
-		delete_hold || finish 1
-		break
-	fi
-	NEXT_NAME=$REPLY
-	slug=$(kebab "$NEXT_NAME")
-	if [ -z "$slug" ]; then
-		delete_hold || finish 1
-		continue
-	fi
-	if [ -e "$F/packages/$slug.apk" ]; then
-		say "$NEXT_NAME is already copied at this sitting."
-		delete_hold || finish 1
-		continue
-	fi
-	list_faces "$HOLD/packages"
-	if [ "$(wc -l < "$HOLD/packages" | tr -d ' ')" -eq 1 ]; then
-		ACTIVE=$(cat "$HOLD/packages")
-	elif ! choose_active; then
-		say "No Watch Face Push face was confirmed on the watch."
-		delete_hold || finish 1
-		continue
-	fi
-	hash=$(copy "$ACTIVE" "$HOLD/next.apk")
-	case $? in
-	0) ;;
-	2)
-		say "The package copied is not a Watch Face Format package."
-		log "a copy at step 4 was not a Watch Face Format package"
-		delete_hold || finish 1
-		continue
-		;;
-	*)
-		say "The watch did not give up the face's package."
-		log "a copy at step 4 was refused (pm path or adb pull)"
-		delete_hold || finish 1
-		continue
-		;;
-	esac
-	same=$(printf '%s\n' "$COPIED" | grep "^$hash " | head -n 1 | cut -d ' ' -f 2-)
-	if [ -n "$same" ]; then
-		say "The face on the watch is still the one copied as $same, not $NEXT_NAME. Enter the name again when $NEXT_NAME is on the watch."
-		log "a copy at step 4 matched a face already copied; not kept"
-		delete_hold || finish 1
-		continue
-	fi
-	mv "$HOLD/next.apk" "$F/packages/$slug.apk"
-	COPIED="$COPIED
+if [ "$UNATTENDED" = no ]; then
+	while :; do
+		make_hold
+		ask "Step 4: is there another face to copy? If there is, put it on the watch and enter its name as the Wheel names it; if not, enter done:" done
+		if [ "$REPLY" = done ]; then
+			delete_hold || finish 1
+			break
+		fi
+		NEXT_NAME=$REPLY
+		slug=$(kebab "$NEXT_NAME")
+		if [ -z "$slug" ]; then
+			delete_hold || finish 1
+			continue
+		fi
+		if [ -e "$F/packages/$slug.apk" ]; then
+			say "$NEXT_NAME is already copied at this sitting."
+			delete_hold || finish 1
+			continue
+		fi
+		list_faces "$HOLD/packages"
+		if [ "$(wc -l < "$HOLD/packages" | tr -d ' ')" -eq 1 ]; then
+			ACTIVE=$(cat "$HOLD/packages")
+		elif ! choose_active; then
+			say "No Watch Face Push face was confirmed on the watch."
+			delete_hold || finish 1
+			continue
+		fi
+		hash=$(copy "$ACTIVE" "$HOLD/next.apk")
+		case $? in
+		0) ;;
+		2)
+			say "The package copied is not a Watch Face Format package."
+			log "a copy at step 4 was not a Watch Face Format package"
+			delete_hold || finish 1
+			continue
+			;;
+		*)
+			say "The watch did not give up the face's package."
+			log "a copy at step 4 was refused (pm path or adb pull)"
+			delete_hold || finish 1
+			continue
+			;;
+		esac
+		same=$(printf '%s\n' "$COPIED" | grep "^$hash " | head -n 1 | cut -d ' ' -f 2-)
+		if [ -n "$same" ]; then
+			say "The face on the watch is still the one copied as $same, not $NEXT_NAME. Enter the name again when $NEXT_NAME is on the watch."
+			log "a copy at step 4 matched a face already copied; not kept"
+			delete_hold || finish 1
+			continue
+		fi
+		mv "$HOLD/next.apk" "$F/packages/$slug.apk"
+		COPIED="$COPIED
 $hash $slug"
-	MORE=$((MORE + 1))
-	delete_hold || finish 1
-	log "face copied: the Wheel working $NEXT_NAME, package $ACTIVE, sha256 $hash"
-	say "$NEXT_NAME is copied."
-done
+		MORE=$((MORE + 1))
+		delete_hold || finish 1
+		log "face copied: the Wheel working $NEXT_NAME, package $ACTIVE, sha256 $hash"
+		say "$NEXT_NAME is copied."
+	done
+fi
 FIRST=
 log "faces copied after the first: $MORE"
 

@@ -441,12 +441,207 @@ test_send_fails() {
 	teardown
 }
 
+# The unattended form: sh tools/sitting.sh <directory> --face -- <name>.
+
+# assert_asked_nothing: the unattended form neither asked nor read its input.
+assert_asked_nothing() {
+	! grep -q "Enter the address" "$T/output.txt" || fail "the sitting asked for the address"
+	! cat "$OUTD"/sitting-*/log.txt 2> /dev/null | grep -q -e "the input ended" -e "reached a question" || fail "the sitting read its input"
+}
+
+test_unattended_one_face() {
+	TEST=unattended_one_face
+	setup "$FIRST_PKG" first.apk
+	remember_address "$ADDRESS"
+	run_unattended "Tide Basin"
+	assert_status 0
+	assert_two_lines
+	unpack_archive
+	[ "$(ls "$T"/unpacked/sitting-*/packages)" = tide-basin.apk ] || fail "packages: $(ls "$T"/unpacked/sitting-*/packages)"
+	assert_log "first face: the Wheel working Tide Basin, package $FIRST_PKG"
+	assert_log "faces copied after the first: 0"
+	assert_no_calls '^adb -s [^ ]+ shell dumpsys'
+	assert_asked_nothing
+	assert_allowed_calls
+	assert_nothing_after_disconnect
+	assert_no_file "$T/hold"
+	# seal sends the archive; the unattended form sends nothing itself.
+	assert_not_sent
+	teardown
+}
+
+test_unattended_name_with_ampersand() {
+	TEST=unattended_name_with_ampersand
+	setup "$FIRST_PKG" first.apk
+	remember_address "$ADDRESS"
+	run_unattended "Salt & Void"
+	assert_status 0
+	assert_two_lines
+	unpack_archive
+	[ "$(ls "$T"/unpacked/sitting-*/packages)" = salt-and-void.apk ] || fail "packages: $(ls "$T"/unpacked/sitting-*/packages)"
+	assert_log "first face: the Wheel working Salt & Void"
+	teardown
+}
+
+test_unattended_no_face() {
+	TEST=unattended_no_face
+	setup "$FIRST_PKG" first.apk
+	: > "$STANDIN/packages"
+	remember_address "$ADDRESS"
+	run_unattended "Tide Basin"
+	assert_status 3
+	assert_no_stdout
+	assert_output "nothing is copied"
+	unpack_archive
+	[ -z "$(ls "$T"/unpacked/sitting-*/packages)" ] || fail "a package was kept"
+	assert_no_calls ' pull '
+	assert_asked_nothing
+	assert_no_file "$T/hold"
+	teardown
+}
+
+test_unattended_two_faces() {
+	TEST=unattended_two_faces
+	setup "$FIRST_PKG" first.apk
+	printf '%s\n%s\n' "$FIRST_PKG" "$SV_PKG" > "$STANDIN/packages"
+	remember_address "$ADDRESS"
+	run_unattended "Tide Basin"
+	assert_status 3
+	assert_no_stdout
+	assert_output "nothing is copied"
+	unpack_archive
+	[ -z "$(ls "$T"/unpacked/sitting-*/packages)" ] || fail "a package was kept"
+	assert_no_calls ' pm path '
+	assert_no_calls ' pull '
+	assert_nowhere "$FIRST_PKG" "$T/unpacked"
+	assert_nowhere "$SV_PKG" "$T/unpacked"
+	assert_asked_nothing
+	assert_calls '^adb disconnect'
+	assert_no_file "$T/hold"
+	teardown
+}
+
+test_unattended_no_address() {
+	TEST=unattended_no_address
+	setup "$FIRST_PKG" first.apk
+	run_unattended "Tide Basin"
+	assert_status 4
+	assert_no_stdout
+	assert_output "step 1c"
+	assert_no_file "$STANDIN/calls.log"
+	assert_asked_nothing
+	teardown
+}
+
+test_unattended_watch_not_found() {
+	TEST=unattended_watch_not_found
+	setup "$FIRST_PKG" first.apk
+	remember_address "$ADDRESS"
+	touch "$STANDIN/connect-fails"
+	run_unattended "Tide Basin"
+	assert_status 4
+	assert_no_stdout
+	assert_output "The watch was not found"
+	assert_calls '^adb mdns services$'
+	assert_no_calls '^adb -s'
+	assert_asked_nothing
+	teardown
+}
+
+test_unattended_port_changed() {
+	TEST=unattended_port_changed
+	setup "$FIRST_PKG" first.apk
+	# Wireless debugging restarted since the last sealing: the remembered port
+	# fails, and mDNS finds the new one.
+	remember_address "$ADDRESS"
+	touch "$STANDIN/dropped"
+	echo 10.0.0.5:40555 > "$STANDIN/new-address"
+	printf 'adb-ABC123\t_adb-tls-connect._tcp\t10.0.0.5:40555\n' > "$STANDIN/mdns"
+	run_unattended "Tide Basin"
+	assert_status 0
+	assert_two_lines
+	assert_log "connected after the remembered address failed"
+	assert_calls '^adb connect 10.0.0.5:40555$'
+	[ "$(cat "$XDG_STATE_HOME/face-code/watch-address")" = 10.0.0.5:40555 ] || fail "the new address was not remembered"
+	assert_asked_nothing
+	teardown
+}
+
+test_unattended_drop_finds_the_new_port() {
+	TEST=unattended_drop_finds_the_new_port
+	setup "$FIRST_PKG" first.apk
+	remember_address "$ADDRESS"
+	# The face's pm path, read inside a command substitution, drops the
+	# connection; mDNS finds the new port, and every later call uses it.
+	echo 1 > "$STANDIN/drop-at-path"
+	echo 10.0.0.5:40321 > "$STANDIN/new-address"
+	printf 'adb-ABC123\t_adb-tls-connect._tcp\t10.0.0.5:40321\n' > "$STANDIN/mdns"
+	run_unattended "Tide Basin"
+	assert_status 0
+	assert_two_lines
+	assert_calls '^adb connect 10.0.0.5:40321$'
+	after=$(sed -n '/^adb connect 10.0.0.5:40321$/,$p' "$STANDIN/calls.log" | grep -c '37001')
+	[ "$after" -eq 0 ] || fail "$after calls used the old port after the reconnection"
+	assert_log "first face: the Wheel working Tide Basin"
+	assert_asked_nothing
+	teardown
+}
+
+test_unattended_drop_with_no_answer() {
+	TEST=unattended_drop_with_no_answer
+	setup "$FIRST_PKG" first.apk
+	remember_address "$ADDRESS"
+	# The same drop, and mDNS finds nothing: the form asks for no address
+	# and the sealing ends.
+	echo 1 > "$STANDIN/drop-at-path"
+	echo 10.0.0.5:40321 > "$STANDIN/new-address"
+	run_unattended "Tide Basin"
+	[ "$STATUS" -ne 0 ] || fail "the sealing succeeded"
+	assert_no_stdout
+	assert_asked_nothing
+	unpack_archive
+	[ -z "$(ls "$T"/unpacked/sitting-*/packages)" ] || fail "a package was kept"
+	assert_no_file "$T/hold"
+	teardown
+}
+
+test_unattended_name_makes_no_slug() {
+	TEST=unattended_name_makes_no_slug
+	setup "$FIRST_PKG" first.apk
+	remember_address "$ADDRESS"
+	run_unattended '!!!'
+	assert_status 2
+	assert_no_stdout
+	assert_output "The name makes no file name"
+	[ -z "$(ls "$OUTD")" ] || fail "the directory holds: $(ls "$OUTD")"
+	assert_no_file "$STANDIN/calls.log"
+	teardown
+}
+
+test_unattended_usage() {
+	TEST=unattended_usage
+	setup "$FIRST_PKG" first.apk
+	remember_address "$ADDRESS"
+	PATH="$T/bin:$PATH" "$SHELL_UNDER_TEST" "$ROOT/tools/sitting.sh" "$OUTD" --face Tide < /dev/null > "$T/stdout.txt" 2> "$T/output.txt"
+	STATUS=$?
+	assert_status 2
+	assert_no_stdout
+	assert_output "usage: sh tools/sitting.sh <directory> [--face -- <name>]"
+	[ -z "$(ls "$OUTD")" ] || fail "the directory holds: $(ls "$OUTD")"
+	assert_no_file "$STANDIN/calls.log"
+	teardown
+}
+
 TESTS=${*:-"whole_sitting interrupted_before_the_name \
 	pull_refused not_a_face connect_fails drop_and_new_port drop_asks_for_port \
 	drop_in_a_command_substitution hold_not_deleted one_package_for_every_face one_face \
 	input_ends_at_step_4 remembered_address already_connected remembered_port_changed \
 	remembered_and_lookup_fail input_ends_at_the_name named_at_step_3_and_again \
-	seal two_packages_listed two_packages_at_step_4 send_fails"}
+	seal two_packages_listed two_packages_at_step_4 send_fails \
+	unattended_one_face unattended_name_with_ampersand unattended_no_face \
+	unattended_two_faces unattended_no_address unattended_watch_not_found \
+	unattended_port_changed unattended_drop_finds_the_new_port \
+	unattended_drop_with_no_answer unattended_name_makes_no_slug unattended_usage"}
 for t in $TESTS; do
 	echo "test_$t"
 	"test_$t"
