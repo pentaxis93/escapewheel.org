@@ -75,7 +75,8 @@ face = "athanor"
 [[set.working]]
 name = "Udāna"
 seq = 8
-line = "Effortless upward carriage, and clear expression."
+line = "Effortless upward carriage, clear expression, and unforced projection."
+face = "thermal"
 
 [[set.working]]
 name = "Vyāna"

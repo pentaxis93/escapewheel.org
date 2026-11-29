@@ -1,0 +1,13 @@
+The name honors the thermal, a rising column of warm air on which a glider ascends effortlessly without beating its wings.
+
+- Engine: Spare Direct, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.
+- Symbolic Reduction
+  - Statement of intent: THIS MY WISH BUOYANT EXPRESSION, Udāna.
+  - Clauses: THIS MY WISH (T H I S M Y W, 7) · BUOYANT (B U O Y A N T, 7) · EXPRESSION (E X P R S I O N, 8).
+  - The core payload, BUOYANT EXPRESSION, has 13 unique letters: 8 consonants (B, Y, N, T, X, P, R, S) and all 5 vowels (U, O, A, E, I).
+  - Full unique set (16): T, H, I, S, M, Y, W, B, U, O, A, N, E, X, P, R. That is 11 consonants (T, H, S, M, Y, W, B, N, X, P, R) and 5 vowels (I, U, O, A, E).
+- Horological Transmutation
+  - Palette and material: a sunlit light-mode dial opening from pale mist (#D7E5E7) through warm off-white (#F4EFE3) to pale cream (#F6F1E5) in a flat top-to-bottom linear gradient with zero shadows or bevels, bounded by a thin deep-indigo perimeter ring (#172B44). Three flat, layered curves anchor the lower third in pale blue-gray (#C9DBE0), Prussian sky blue (#457295), and deep indigo (#172B44). Eleven rounded hour batons divide by ground contrast: eight upper and lateral batons (hours 1 through 4 and 8 through 11) in deep indigo (#172B44), and three lower batons (hours 5 through 7) in warm off-white (#F4EFE3). Tapered deep-indigo hour and minute blades edged in warm off-white (#F4EFE3) pair with a slender persimmon-vermilion second needle (#D64B2F), an open circular counterweight, and a central vermilion pinion cap ringed in warm off-white.
+  - Parametric encoding (7 · 7 · 8 and 5): 7 persimmon-vermilion zenith ticks (#D64B2F) crown 12 o'clock (THIS MY WISH), 7 warm off-white arc segments (#E8E0CE) cradle the lower indigo horizon (BUOYANT), 8 Prussian sky-blue arc segments (#457295) span the upper hemisphere (EXPRESSION), and 5 ascending elliptical rings carry the five unified vowels (A, E, I, O, U). A vermilion-bordered date frame (#F9F5EC ground, #D64B2F border) sits at 12 o'clock in Jost 600 (#172B44), optically centered with a slight upward offset of the numeral.
+  - Kinetic choreography: a 16-second upward ascent loop encodes the 16 unique letters through five effect-free, natively drawn circles (#457295) staggered evenly across the cycle. Independent horizontal and vertical scaling flattens each circle into an expanding buoyant ring as it glides smoothly from the lower horizon toward the zenith and fades along a sine opacity curve.
+  - Stealth ambient mode: the dial collapses to pure OLED black, retaining the 7 muted vermilion zenith ticks (#8C3C2A), the 8 upper and 7 lower muted slate-blue arc segments (#3B5C78), and hollow outlined pale-blue-gray hour and minute blades (#CFD9E0).
