@@ -1,3 +1,3 @@
-Opening the outer chapter ring to warm ivory breaks the dark-dial gravity of earlier Pass 1 faces and gives the concentric furnace immediate legibility at wrist scale.
+The outer chapter ring opens to warm ivory, breaking the dark-dial gravity of earlier Pass 1 faces, and the concentric furnace is legible at once at wrist scale.
 
-Reversing the direction of motion carries the archetype's physics: where Nadir discharges downward and Cupel distills upward, Athanor draws radially inward into a steady central bloom, keeping both moving ellipses effect-free and natively drawn for clean motion.
+The direction of motion reverses and carries the archetype's physics: where Nadir discharges downward and Cupel distills upward, Athanor draws radially inward into a steady central bloom. Both moving ellipses are effect-free and natively drawn, and the motion is clean.

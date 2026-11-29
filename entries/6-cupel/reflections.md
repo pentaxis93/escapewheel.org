@@ -1,5 +1,5 @@
-Boolean-carved off-center negative space carries the alchemical physics before any moving layer is added. Shifting the clarified crucible upward so that the heavier slag pools physically beneath it makes the parting line legible at a glance.
+Boolean-carved off-center negative space carries the alchemical physics even without the moving layers. The clarified crucible sits high, the heavier slag pools physically beneath it, and the parting line is legible at a glance.
 
-Keeping the animated filaments and rising bead strictly as effect-free, natively drawn shapes preserves clean motion across the display without surface ornament interfering with the loop.
+The animated filaments and the rising bead are effect-free, natively drawn shapes, and the motion runs clean across the display, with no surface ornament in the loop.
 
 The date window is optically centered. Cormorant Garamond numerals sag slightly at cap height, and a slight upward offset brings the readout into dead-center balance within its frame.
