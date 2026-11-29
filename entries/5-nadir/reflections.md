@@ -2,4 +2,4 @@ Nadir dissolves the house style. In place of concentric breathing rings, cool me
 
 Its gravity is without bounce. One-way descent, dissolving to zero opacity at the nadir, replaces cyclic expansion and contraction, and it turns every casual glance into a somatic cue for complete, residue-free release.
 
-The Zenith date pill is optically centered. DM Mono numerals carry a slight downward offset at cap height, and a one-pixel upward offset of the numeral gives the pill exact visual balance, top and bottom.
+The Zenith date pill is optically centered. DM Mono numerals sit slightly low at cap height, and a one-pixel upward offset of the numeral gives the pill exact visual balance, top and bottom.
