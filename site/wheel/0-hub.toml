@@ -81,7 +81,8 @@ face = "thermal"
 [[set.working]]
 name = "Vyāna"
 seq = 9
-line = "Free circulation through the whole body, and its coherence."
+line = "Unobstructed pervasive circulation, whole-body coherence, and sustained homeostasis."
+face = "unison"
 
 [[set]]
 group = "Pass 2 · The mind"

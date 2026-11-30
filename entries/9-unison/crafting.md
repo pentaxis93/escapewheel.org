@@ -1,0 +1,13 @@
+The name honors acoustic unison, the condition in which distinct vibrating layers lock into a single shared frequency and ring as one body.
+
+- Engine: Spare Direct, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.
+- Symbolic Reduction
+  - Statement of intent: THIS MY WISH FIVE SHEATHS ONE BELL, Vyāna.
+  - Clauses: THIS MY WISH (T H I S M Y W, 7) · FIVE SHEATHS (F I V E S H A T, 8) · ONE BELL (O N E B L, 5).
+  - The core payload, FIVE SHEATHS ONE BELL, has 12 unique letters: 8 consonants (F, V, S, H, T, N, B, L) and 4 vowels (I, E, A, O).
+  - Full unique set (15): T, H, I, S, M, Y, W, F, V, E, A, O, N, B, L. That is 11 consonants (T, H, S, M, Y, W, F, V, N, B, L) and 4 vowels (I, E, A, O).
+- Horological Transmutation
+  - Palette and material: a dark oxidized verdigris-bronze dial opening from deep patina teal (#1B312E) through dark slate-teal (#10201E) to near-black bronze (#091312) in a flat radial gradient with zero shadows or bevels. Five concentric static rings step inward from verdigris to warm gold: Sheath 5 (#3D6E67), Sheath 4 (#5E867B), Sheath 3 (#9A8E62), Sheath 2 (#C59E53), and Sheath 1 (#E4C47A), which encloses a subtle radial inner disc (#213632 to #132321). Inside the innermost sheath sits a centered typographic time readout in DM Serif Display (#F4E8CD), a fine bronze horizontal hairline (#8F774B), and an abbreviated day-and-date readout in Albert Sans 600 (#D8B162). A pale champagne orbital seconds bead (#F5E6C4 fill, #D4A857 stroke) steps once a second along the outermost sheath.
+  - Parametric encoding (7 · 8 · 5, 12, and 15): 7 bright gold ticks (#E8C67A) step clockwise from 12 o'clock (THIS MY WISH), 8 muted verdigris arc segments (#2A544E) ring the outer track between the fourth and fifth sheaths (FIVE SHEATHS), 5 nested static rings paired with 5 synchronized expanding rings embody ONE BELL and the five sheaths, and 12 circular bronze studs (#D4A857) mark the twelve hour positions around the outer rim (the 12 unique letters of the core payload).
+  - Kinetic choreography: a 15-second outward radial loop encodes the 15 unique letters through five effect-free, natively drawn circles (#E8C67A) staggered evenly across the cycle. Each ring launches from the boundary of the innermost sheath and expands smoothly outward across all five sheaths to the perimeter while decaying along a sine-weighted opacity envelope, echoing the radial sustain of a struck bell.
+  - Stealth ambient mode: the dial collapses to pure OLED black, retaining the muted verdigris outer sheath (#33544F), the muted bronze inner sheath (#7A6338), the 7 muted gold zenith ticks (#8A703F), and the centered pale champagne DM Serif Display time readout (#CFC4AC).
