@@ -298,10 +298,34 @@ const MONTHS: [&str; 12] = [
     "December",
 ];
 
+/// The two branches of a choice, `(<source> ? <a> : <b>)`, where the
+/// condition is one data source and each branch one data source, as Pujie
+/// writes a time that follows the watch's 24-hour setting. The condition only
+/// chooses a branch, so the choice shows what either branch shows.
+fn choice(expression: &str) -> Option<(&str, &str)> {
+    let inner = expression.trim().strip_prefix('(')?.strip_suffix(')')?;
+    let (condition, rest) = inner.split_once(" ? ")?;
+    let (a, b) = rest.split_once(" : ")?;
+    let source = |s: &str| {
+        let s = s.trim();
+        s.starts_with('[')
+            && s.ends_with(']')
+            && s[1..s.len() - 1]
+                .chars()
+                .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_')
+    };
+    (source(condition) && source(a) && source(b)).then_some((a, b))
+}
+
 /// Every value an expression can take, where the expression is one data
-/// source of the date or time whose values are known, and the face's sample
-/// data does not set it.
+/// source of the date or time whose values are known, or a [`choice`] between
+/// two, and the face's sample data does not set it.
 fn values(expression: &str, face: &Face) -> Result<Vec<String>, String> {
+    if let Some((a, b)) = choice(expression) {
+        let mut both = values(a, face)?;
+        both.extend(values(b, face)?);
+        return Ok(both);
+    }
     let source = expression
         .trim()
         .trim_start_matches('[')
@@ -747,6 +771,26 @@ mod tests {
         let strings = &found["f"];
         assert_eq!(strings.len(), 7 * 31);
         assert!(strings.contains("Sun 1") && strings.contains("Sat 31"));
+    }
+
+    #[test]
+    fn a_choice_between_two_sources_sets_the_values_of_both() {
+        let xml = r#"<WatchFace><PartText><Text><Font family="f" size="9"><Template>%s:%s<Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text></PartText></WatchFace>"#;
+        let strings = &texts(xml, &face(&["f"])).unwrap()["f"];
+        assert_eq!(strings.len(), 24 * 60);
+        assert!(strings.contains("0:00") && strings.contains("23:59") && strings.contains("12:30"));
+        // A branch whose values are not known, or a condition that is no
+        // single source, is still refused.
+        for expression in [
+            "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [STEP_COUNT])",
+            "([DAY] > 3 ? [HOUR_0_23] : [HOUR_1_12])",
+            "([IS_24_HOUR_MODE] ? ([DAY] ? [DAY] : [DAY]) : [DAY])",
+        ] {
+            let xml = format!(
+                r#"<WatchFace><Text><Font family="f"><Template>%s<Parameter expression="{expression}"/></Template></Font></Text></WatchFace>"#
+            );
+            assert!(texts(&xml, &face(&["f"])).is_err(), "{expression}");
+        }
     }
 
     #[test]
