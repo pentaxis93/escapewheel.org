@@ -51,7 +51,10 @@ order of work. No 6 Cupel was the first entry carried this way.
   carries it, as Cupel's "going in" does. This is the operator's decision
   of 27 November 2026: the marking was meant for the first few notes,
   which were made retrospectively; repeated on every paragraph, it ruins
-  the notes.
+  the notes. They record the operator's impressions and the events of the
+  wear, and never claim a cause or judge whether the working was helped
+  or hindered, since there is no data for that. This is the operator's
+  decision of 30 November 2026, made on reading Unison's entry.
 - **An entry holds its own working.** What every working shares is
   stated once, on the method page
   ([site/copy/method.md](../site/copy/method.md), "The rule"): the
@@ -394,8 +397,9 @@ is not published with a font that might lack a letter.
 
 Read the entry once more against the two rules of
 [what holds for every entry](#what-holds-for-every-entry): no line in the
-Field notes about the notes themselves, and nothing of the method page's
-rule restated in any section. Look at the rendered entry yourself, as a
+Field notes about the notes themselves and none that claims a cause or
+judges whether the working was helped or hindered, and nothing of the
+method page's rule restated in any section. Look at the rendered entry yourself, as a
 reader meets it: shoot the review pack ([site.md](site.md#the-preview))
 and read the entry's stills, wide and narrow, light and dark, with its
 place on its domain's page and its tags' pages. Commit, push the branch, and
@@ -433,6 +437,7 @@ this routine writes in `sigil-workings`.
 Where the draft did not give what the site needs (a section missing or
 unfinished, a file not in the site's form, a fact of form the code
 contradicts, a tag outside the ranges, a timing line in the Field notes,
+a claim of cause or a judgment of help or hindrance in the Field notes,
 the method's rule restated in any section), mail the liaison once, listing
 each gap with what the site took instead, so that it is carried back into
 the skills that write the folder.
