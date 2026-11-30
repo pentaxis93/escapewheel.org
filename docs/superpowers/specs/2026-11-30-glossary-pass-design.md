@@ -8,7 +8,7 @@ the operator's envoy, and revised the same day to the outside review
 (Gemini Neon), whose findings the liaison verified against the files and
 disposed; awaiting the liaison's approval.
 
-## What this is
+## Intent
 
 escapewheel.org is written in exact terms: a tradition's own word for a
 thing, a watchmaker's, a physiologist's. Its glossary defines those terms,
@@ -721,7 +721,7 @@ In the second:
   look changes nothing by itself. If a passage no longer reads as text,
   that goes to the liaison.
 
-## Out of scope
+## Non-goals
 
 - The Reflections section, which the operator decided separately on
   2026-11-30.
