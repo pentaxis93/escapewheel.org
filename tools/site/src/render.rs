@@ -2090,10 +2090,14 @@ mod twin {
                 let _ = writeln!(out, "{n}. **{}**: {}", layer.name, layer.line);
             }
         }
-        // A working's line: its name, its strand in a braid, its line and
-        // its entry.
+        // A working's line: its number in the Wheel's sequence, its name,
+        // its strand in a braid, its line and its entry. The number is
+        // there for a reader that must find the next open place.
         let working_line = |working: &Working, strand: Option<&str>| {
-            let mut out = format!("**{}**", working.name);
+            let mut out = match working.seq {
+                Some(seq) => format!("№ {seq} **{}**", working.name),
+                None => format!("**{}**", working.name),
+            };
             if let Some(strand) = strand {
                 let _ = write!(out, " ({strand})");
             }
@@ -2116,8 +2120,8 @@ mod twin {
                 let _ = write!(out, "\n## {g}\n");
             }
             // A braid's workings are one list in their sequence, each with
-            // its strand's heading in place of a heading over it. A working
-            // shows a number only as its entry's.
+            // its strand's heading in place of a heading over it, and its
+            // number in the Wheel's sequence before its name.
             let braid = braids(&sets);
             for set in &sets {
                 if let Some(text) = &set.text {

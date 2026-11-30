@@ -476,7 +476,9 @@ each domain, each working's entry, and at the end, the method.
   page. Terms are not linked to the glossary in a twin. A domain's twin lists
   a pass of two strands as one list in the page's sequence, each working with its
   strand's heading after its name, as
-  `- **Calcination** (Clearing, by solve): …`.
+  `- № 2 **Calcination** (Clearing, by solve): …`. Each working's line opens
+  with its number in the Wheel's sequence, so that an agent reads the next
+  open place and its neighbors without counting.
 - **`/llms.txt`:** the site for agents, in the llms.txt form: a title, one
   line, then the twins in the path's order: the home page, the domains, the
   method, then the entries in number order, then the glossary, the
