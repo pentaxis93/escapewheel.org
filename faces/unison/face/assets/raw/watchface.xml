@@ -1,0 +1,202 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="426" width="426">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="414" name="Ambient Sheaths" pivotX="0.5" pivotY="0.5" width="414" x="6" y="6">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="4" name="Ambient Sheaths - 0" width="7" x="203" y="2">
+            <Image resource="17ed2701db1947f7a33c7fce3e7fc083_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Sheaths - 1" width="7" x="220" y="2">
+            <Image resource="55648bce88c045f3be3648834e5e50d8_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Sheaths - 2" width="7" x="236" y="4">
+            <Image resource="f7adee25cad2427c85a545e770929c08_d"/>
+         </PartImage>
+         <PartImage height="393" name="Ambient Sheaths - 3" width="386" x="14" y="7">
+            <Image resource="bc5887d4e26c4b82ae587fb83895037d_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="36" name="Ambient Time" pivotX="0.49411765" pivotY="0.44444445" width="85" x="171" y="197">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="60" name="Ambient Time Readout" pivotX="0.5" pivotY="0.5" width="138" x="-27" y="-14">
+            <Group height="60" name="Ambient Time Readout - fill" width="138" x="0" y="0">
+               <PartText alpha="255" height="60" width="138" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FFCFC4AC" family="dm_serif_display_regular_v17" size="85">
+                        <Template>%s:%s
+                           <Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])"/>
+                           <Parameter expression="[MINUTE_Z]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="430" name="Bell Dial" pivotX="0.5" pivotY="0.5" width="430" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="426" name="Bell Dial - 0" width="426" x="2" y="2">
+            <Image resource="33de9dde7e8245e1b8c0347df2019dc5_d"/>
+         </PartImage>
+      </Group>
+      <Group height="384" name="Acoustic Waves" pivotX="0.5" pivotY="0.5" width="384" x="21" y="21">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="384" name="Wave 1 - automation" pivotX="0.5" pivotY="0.5" width="384" x="0" y="0">
+            <Group height="384" name="Wave 1" pivotX="0.5" pivotY="0.5" width="384" x="0" y="0">
+               <PartDraw alpha="66" height="384" width="384" x="0" y="0">
+                  <Transform target="alpha" value="(((sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.0)) % 1.0))) * ((1.0 - (0.35 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.0)) % 1.0))))) * 0.72)) * 255"/>
+                  <Ellipse height="384.0" width="384.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.0)) % 1.0)))) + 192.0"/>
+                     <Transform target="width" value="((192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.0)) % 1.0)))) + 192.0) - ((-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.0)) % 1.0)))) + 192.0)"/>
+                     <Transform target="y" value="(-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.0)) % 1.0)))) + 192.0"/>
+                     <Transform target="height" value="((192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.0)) % 1.0)))) + 192.0) - ((-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.0)) % 1.0)))) + 192.0)"/>
+                     <Stroke cap="BUTT" color="#FFE8C67A" thickness="2.3962498"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="384" name="Wave 2 - automation" pivotX="0.5" pivotY="0.5" width="384" x="0" y="0">
+            <Group height="384" name="Wave 2" pivotX="0.5" pivotY="0.5" width="384" x="0" y="0">
+               <PartDraw alpha="138" height="384" width="384" x="0" y="0">
+                  <Transform target="alpha" value="(((sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.2)) % 1.0))) * ((1.0 - (0.35 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.2)) % 1.0))))) * 0.72)) * 255"/>
+                  <Ellipse height="384.0" width="384.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.2)) % 1.0)))) + 192.0"/>
+                     <Transform target="width" value="((192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.2)) % 1.0)))) + 192.0) - ((-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.2)) % 1.0)))) + 192.0)"/>
+                     <Transform target="y" value="(-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.2)) % 1.0)))) + 192.0"/>
+                     <Transform target="height" value="((192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.2)) % 1.0)))) + 192.0) - ((-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.2)) % 1.0)))) + 192.0)"/>
+                     <Stroke cap="BUTT" color="#FFE8C67A" thickness="2.3962498"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="384" name="Wave 3 - automation" pivotX="0.5" pivotY="0.5" width="384" x="0" y="0">
+            <Group height="384" name="Wave 3" pivotX="0.5" pivotY="0.5" width="384" x="0" y="0">
+               <PartDraw alpha="149" height="384" width="384" x="0" y="0">
+                  <Transform target="alpha" value="(((sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.4)) % 1.0))) * ((1.0 - (0.35 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.4)) % 1.0))))) * 0.72)) * 255"/>
+                  <Ellipse height="384.0" width="384.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.4)) % 1.0)))) + 192.0"/>
+                     <Transform target="width" value="((192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.4)) % 1.0)))) + 192.0) - ((-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.4)) % 1.0)))) + 192.0)"/>
+                     <Transform target="y" value="(-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.4)) % 1.0)))) + 192.0"/>
+                     <Transform target="height" value="((192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.4)) % 1.0)))) + 192.0) - ((-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.4)) % 1.0)))) + 192.0)"/>
+                     <Stroke cap="BUTT" color="#FFE8C67A" thickness="2.3962498"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="384" name="Wave 4 - automation" pivotX="0.5" pivotY="0.5" width="384" x="0" y="0">
+            <Group height="384" name="Wave 4" pivotX="0.5" pivotY="0.5" width="384" x="0" y="0">
+               <PartDraw alpha="104" height="384" width="384" x="0" y="0">
+                  <Transform target="alpha" value="(((sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.6)) % 1.0))) * ((1.0 - (0.35 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.6)) % 1.0))))) * 0.72)) * 255"/>
+                  <Ellipse height="384.0" width="384.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.6)) % 1.0)))) + 192.0"/>
+                     <Transform target="width" value="((192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.6)) % 1.0)))) + 192.0) - ((-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.6)) % 1.0)))) + 192.0)"/>
+                     <Transform target="y" value="(-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.6)) % 1.0)))) + 192.0"/>
+                     <Transform target="height" value="((192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.6)) % 1.0)))) + 192.0) - ((-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.6)) % 1.0)))) + 192.0)"/>
+                     <Stroke cap="BUTT" color="#FFE8C67A" thickness="2.3962498"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="384" name="Wave 5 - automation" pivotX="0.5" pivotY="0.5" width="384" x="0" y="0">
+            <Group height="384" name="Wave 5" pivotX="0.5" pivotY="0.5" width="384" x="0" y="0">
+               <PartDraw alpha="29" height="384" width="384" x="0" y="0">
+                  <Transform target="alpha" value="(((sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.8)) % 1.0))) * ((1.0 - (0.35 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.8)) % 1.0))))) * 0.72)) * 255"/>
+                  <Ellipse height="384.0" width="384.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.8)) % 1.0)))) + 192.0"/>
+                     <Transform target="width" value="((192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.8)) % 1.0)))) + 192.0) - ((-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.8)) % 1.0)))) + 192.0)"/>
+                     <Transform target="y" value="(-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.8)) % 1.0)))) + 192.0"/>
+                     <Transform target="height" value="((192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.8)) % 1.0)))) + 192.0) - ((-192.0) * ((0.422 + (0.578 * (((((([UTC_TIMESTAMP] % 15000.0)) / 15000.0) + 0.8)) % 1.0)))) + 192.0)"/>
+                     <Stroke cap="BUTT" color="#FFE8C67A" thickness="2.3962498"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="426" name="Perimeter Twelve Nodes" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="10" name="Perimeter Twelve Nodes - 0" width="10" x="208" y="20">
+            <Image resource="472fc163a27149bba9f3b03bfaa1e1e7_d"/>
+         </PartImage>
+         <PartImage height="9" name="Perimeter Twelve Nodes - 1" width="10" x="114" y="46">
+            <Image resource="67540b2ccf584281ae443267a0b2e5da_d"/>
+         </PartImage>
+         <PartImage height="9" name="Perimeter Twelve Nodes - 2" width="10" x="302" y="46">
+            <Image resource="131f7c7863b7472f89f585ed49972117_d"/>
+         </PartImage>
+         <PartImage height="10" name="Perimeter Twelve Nodes - 3" width="9" x="46" y="114">
+            <Image resource="08888bbc02c042098ebd15fff128dc72_d"/>
+         </PartImage>
+         <PartImage height="10" name="Perimeter Twelve Nodes - 4" width="9" x="371" y="114">
+            <Image resource="ac58b06e072749e39944279edf041072_d"/>
+         </PartImage>
+         <PartImage height="10" name="Perimeter Twelve Nodes - 5" width="10" x="20" y="208">
+            <Image resource="5e3454dc96bd4da590225c4deadc35b7_d"/>
+         </PartImage>
+         <PartImage height="10" name="Perimeter Twelve Nodes - 6" width="9" x="396" y="208">
+            <Image resource="2be76ad79ca4467785e01bb222cc36ee_d"/>
+         </PartImage>
+         <PartImage height="10" name="Perimeter Twelve Nodes - 7" width="9" x="46" y="302">
+            <Image resource="3ae85e91539b42a6b716ad9ec0036186_d"/>
+         </PartImage>
+         <PartImage height="10" name="Perimeter Twelve Nodes - 8" width="9" x="371" y="302">
+            <Image resource="d7bac5f5a50e4d09b0086868f49d28c7_d"/>
+         </PartImage>
+         <PartImage height="9" name="Perimeter Twelve Nodes - 9" width="10" x="114" y="371">
+            <Image resource="577090646fd440d5ab48a1cb9a92cc25_d"/>
+         </PartImage>
+         <PartImage height="9" name="Perimeter Twelve Nodes - 10" width="10" x="302" y="371">
+            <Image resource="5e23c9c0efc54bab89d7c74bfb2d3b6c_d"/>
+         </PartImage>
+         <PartImage height="9" name="Perimeter Twelve Nodes - 11" width="10" x="208" y="396">
+            <Image resource="5d38675adedc4f43be52cb33dc96ba06_d"/>
+         </PartImage>
+      </Group>
+      <Group height="24" name="Orbital Seconds" pivotX="0.5" pivotY="8.5" width="24" x="201" y="9">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="20" name="Orbital Seconds - 0" width="20" x="2" y="2">
+            <Image resource="90d54ad8e01b46d0971183d533ea184e_d"/>
+         </PartImage>
+      </Group>
+      <Group height="81" name="Time Core" pivotX="0.49462366" pivotY="0.4691358" width="93" x="167" y="175">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="67" name="Time Readout" pivotX="0.5" pivotY="0.5" width="146" x="-27" y="-15">
+            <Group height="67" name="Time Readout - fill" width="146" x="0" y="0">
+               <PartText alpha="255" height="67" width="146" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FFF4E8CD" family="dm_serif_display_regular_v17" size="85">
+                        <Template>%s:%s
+                           <Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])"/>
+                           <Parameter expression="[MINUTE_Z]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+         <Group height="1" name="Core Divider" pivotX="0.5" pivotY="0.5" width="60" x="16" y="55">
+            <PartDraw alpha="255" height="1" width="60" x="0" y="0">
+               <Line endX="59.819992" endY="0.040008545" startX="0.18000793" startY="0.040008545">
+                  <Stroke cap="BUTT" color="#FF8F774B" thickness="1.1981249"/>
+               </Line>
+            </PartDraw>
+         </Group>
+         <Group height="24" name="Date Readout" pivotX="0.5" pivotY="0.5" width="94" x="-1" y="61">
+            <Group height="24" name="Date Readout - fill" width="94" x="0" y="0">
+               <PartText alpha="255" height="24" width="94" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FFD8B162" family="albert_sans_600_v4" size="23">
+                        <Template>%s %s
+                           <Parameter expression="[DAY_OF_WEEK_S]"/>
+                           <Parameter expression="[DAY]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+   </Scene>
+</WatchFace>

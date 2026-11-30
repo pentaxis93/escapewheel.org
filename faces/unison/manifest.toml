@@ -1,0 +1,339 @@
+# face-code's kept face. face-unpack writes this file from package.apk and
+# the log of the face's copy off the watch; [person] is written by hand, and
+# face-unpack keeps it.
+
+[face]
+package = "com.pujie.watchfaces.watchfacepush.pujieva"
+version_code = "1"
+wff_version = "4"
+watchface = "watchface.xml"
+sha256 = "5e6225d7dd1028ff8fb8e557ab5fdf78aa6a63f367a9607cf0b2bd6a8f4e2674"
+
+[watch]
+model = "Pixel Watch 5"
+build = "CP3A.260905.002, Android 17"
+screen = "Physical size: 426x426; Physical density: 320"
+hour_format = "12"
+locale = "en-US"
+config = "en-rUS-ldltr-sw226dp-w226dp-h226dp-small-notlong-round-nowidecg-highdr-port-watch-notnight-302dpi-finger-keysexposed-nokeys-navhidden-nonav-426x426-v37"
+
+[person]
+ambient_transition_ms = -1
+copy = "original"
+licence_clear = true
+licence_fonts = ["face/assets/font/albert_sans_600_v4.ttf: Albert Sans SemiBold, version 1.025, copyright 2021 The Albert Sans Project Authors, licensed under the SIL Open Font License, Version 1.1 (its name table). Clear.", "face/assets/font/dm_serif_display_regular_v17.ttf: DM Serif Display Regular, version 5.200, copyright 2014 - 2017 Adobe Systems Incorporated, with Reserved Font Name 'Source', and 2019 Google LLC, licensed under the SIL Open Font License, Version 1.1 (its name table). Clear."]
+licence_pujie = "Pujie's Terms and Conditions, v6, effective 11 November 2025, at https://pujie.io/legal/terms, read on 25 November 2026 from the Internet Archive's copy of 27 February 2026 (the live page asks for a browser check). They say users retain all rights to the content they submit; that the Service and its original content, excluding users' content, remain Pujie's exclusive property; and that Pujie's trademarks may not be used with any product or service without Pujie's written consent. They say nothing of publishing a Watch Face Push package Pujie built and signed, which carries XML Pujie's app generated and Pujie's name. A face the operator made in Pujie's app is their own and clear to publish: Pujie's terms say users keep all rights to what they make, and a face made with Pujie's app is the operator's as an app made with Claude is its maker's. Clear."
+name = "Unison"
+number = 9
+
+[person.configuration]
+
+[person.sample_data]
+
+[[file]]
+path = "face/assets/drawable/08888bbc02c042098ebd15fff128dc72_d.png"
+sha256 = "84119467ef44035e9232e6f0fbb43507909bbeb5f7c9e5b765f5656559d80b67"
+
+[[file]]
+path = "face/assets/drawable/131f7c7863b7472f89f585ed49972117_d.png"
+sha256 = "d081345d352603e0b1a6266a9fe669f05f07920bed4864af7ef762d0ae3d7782"
+
+[[file]]
+path = "face/assets/drawable/17ed2701db1947f7a33c7fce3e7fc083_d.png"
+sha256 = "d4aa07d412efe366a0074aa6eba4864a0c3ab447d4e90f97909279b25f4feb03"
+
+[[file]]
+path = "face/assets/drawable/2be76ad79ca4467785e01bb222cc36ee_d.png"
+sha256 = "cf465fd4448128c8d8fe1c5f413c86495d8b0b35d36e6ee849e18999289fd72a"
+
+[[file]]
+path = "face/assets/drawable/33de9dde7e8245e1b8c0347df2019dc5_d.png"
+sha256 = "19fcb9439116adaa17541a332d45551197cd7ff45bb075007850ae8680e58f51"
+
+[[file]]
+path = "face/assets/drawable/3ae85e91539b42a6b716ad9ec0036186_d.png"
+sha256 = "dedcc7c6d5b414687a1d887b94f0cfeeda4f61bccd41792785ee82b8b9fbcff0"
+
+[[file]]
+path = "face/assets/drawable/472fc163a27149bba9f3b03bfaa1e1e7_d.png"
+sha256 = "7cbcfaf683afa0d2131bb04fdb386f94228a9312753093cd4c08db386b4a6c97"
+
+[[file]]
+path = "face/assets/drawable/55648bce88c045f3be3648834e5e50d8_d.png"
+sha256 = "8c2c3bf676a073f9f0cc721f938e27c3fc5b3a764935cb9c6edc37e56dbf0a7f"
+
+[[file]]
+path = "face/assets/drawable/577090646fd440d5ab48a1cb9a92cc25_d.png"
+sha256 = "4f1b6afc617416d8a29f4741348fe272217843e660c87fcf880f5341e80e0853"
+
+[[file]]
+path = "face/assets/drawable/5d38675adedc4f43be52cb33dc96ba06_d.png"
+sha256 = "18760b2d6bb765e3b2547c0593d53ca41d61b5d089b7f405a7a7b67cd9daf65f"
+
+[[file]]
+path = "face/assets/drawable/5e23c9c0efc54bab89d7c74bfb2d3b6c_d.png"
+sha256 = "b3b047a217795ade9164c1c7cbb4b6aaf987616c1e965e2c26836f7d99229ccb"
+
+[[file]]
+path = "face/assets/drawable/5e3454dc96bd4da590225c4deadc35b7_d.png"
+sha256 = "f4f122a31e8f754b8e1d979552585cbfe9a5af99aa2a955258e4785e1aaa2de0"
+
+[[file]]
+path = "face/assets/drawable/67540b2ccf584281ae443267a0b2e5da_d.png"
+sha256 = "8a72b9f333a5f5585f32056bd444ce02cc9fddea3b5e6f1477d657e530f6a567"
+
+[[file]]
+path = "face/assets/drawable/90d54ad8e01b46d0971183d533ea184e_d.png"
+sha256 = "dd95f26491462d2da8ad558aa74bde618710ea6d0c8af2e2375546877de3d0fa"
+
+[[file]]
+path = "face/assets/drawable/ac58b06e072749e39944279edf041072_d.png"
+sha256 = "4ec1f9e13fe6db34e2f5c8f8cdea5915a9912436a3b17937eb632e696b9702d9"
+
+[[file]]
+path = "face/assets/drawable/bc5887d4e26c4b82ae587fb83895037d_d.png"
+sha256 = "e7a03a08cd0bd4a2716adeaca37ec6a9253f2c207a09b2db6ed3f7a2e10977f6"
+
+[[file]]
+path = "face/assets/drawable/d7bac5f5a50e4d09b0086868f49d28c7_d.png"
+sha256 = "56fd70ee8c796fd7d37e55d22d3104f8946c3b83d674cb227825d5ae8ecde4f9"
+
+[[file]]
+path = "face/assets/drawable/f7adee25cad2427c85a545e770929c08_d.png"
+sha256 = "67481f83b9a846c8ea6852242c86791d19d4d124fedcd477790fa83b979816c8"
+
+[[file]]
+path = "face/assets/drawable/preview.png"
+sha256 = "d19ea75a70b1ad1361f468b9f8a67c5ce0034c31eb4c8a3bcc14392f50ae03b7"
+
+[[file]]
+path = "face/assets/font/albert_sans_600_v4.ttf"
+sha256 = "4f073e442d4164c14f6ab9b6d3e1b023196137b8726a2866314fe340277e8672"
+
+[[file]]
+path = "face/assets/font/dm_serif_display_regular_v17.ttf"
+sha256 = "3722299d62af9b61d36c7834c0845269462de7dce47e810cac3be4c683b8e8b2"
+
+[[file]]
+path = "face/assets/raw/watchface.xml"
+sha256 = "1d6fe9ccda271f39deef9c69b0dd1dea68b19bed8b198048f4a2e5a099ba5e78"
+
+[[file]]
+path = "face/assets/xml/watch_face_info.xml"
+sha256 = "60001a3d76477162a7d74aba32359e8da0919a4d31e1711cac4ac7d1f68c7c0e"
+
+[[file]]
+path = "face/res/values/strings.xml"
+sha256 = "0b59a3c6419e5e533cd5715131ccc9f8667ea63f93ef1e7498ccc93df56dbb13"
+
+[[file]]
+path = "face/resources.json"
+sha256 = "3f0421d7721c15acb4cef64acb95097b344aa9ba66c969f8ca815ad0e9d62b72"
+
+[[file]]
+path = "face/watchface.xml"
+sha256 = "1d6fe9ccda271f39deef9c69b0dd1dea68b19bed8b198048f4a2e5a099ba5e78"
+
+[[file]]
+path = "face/xml/xml/watch_face_info.xml"
+sha256 = "c6e8c0f5a590b4f8a614a46f804694fe26d94cd22f400ef32eeec1bb028a4599"
+
+[[resource]]
+type = "drawable"
+name = "08888bbc02c042098ebd15fff128dc72_d"
+config = ""
+id = "0x7f010005"
+file = "face/assets/drawable/08888bbc02c042098ebd15fff128dc72_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "131f7c7863b7472f89f585ed49972117_d"
+config = ""
+id = "0x7f010004"
+file = "face/assets/drawable/131f7c7863b7472f89f585ed49972117_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "17ed2701db1947f7a33c7fce3e7fc083_d"
+config = ""
+id = "0x7f01000f"
+file = "face/assets/drawable/17ed2701db1947f7a33c7fce3e7fc083_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "2be76ad79ca4467785e01bb222cc36ee_d"
+config = ""
+id = "0x7f010008"
+file = "face/assets/drawable/2be76ad79ca4467785e01bb222cc36ee_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "33de9dde7e8245e1b8c0347df2019dc5_d"
+config = ""
+id = "0x7f01000e"
+file = "face/assets/drawable/33de9dde7e8245e1b8c0347df2019dc5_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "3ae85e91539b42a6b716ad9ec0036186_d"
+config = ""
+id = "0x7f010009"
+file = "face/assets/drawable/3ae85e91539b42a6b716ad9ec0036186_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "472fc163a27149bba9f3b03bfaa1e1e7_d"
+config = ""
+id = "0x7f010002"
+file = "face/assets/drawable/472fc163a27149bba9f3b03bfaa1e1e7_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "55648bce88c045f3be3648834e5e50d8_d"
+config = ""
+id = "0x7f010010"
+file = "face/assets/drawable/55648bce88c045f3be3648834e5e50d8_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "577090646fd440d5ab48a1cb9a92cc25_d"
+config = ""
+id = "0x7f01000b"
+file = "face/assets/drawable/577090646fd440d5ab48a1cb9a92cc25_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "5d38675adedc4f43be52cb33dc96ba06_d"
+config = ""
+id = "0x7f01000d"
+file = "face/assets/drawable/5d38675adedc4f43be52cb33dc96ba06_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "5e23c9c0efc54bab89d7c74bfb2d3b6c_d"
+config = ""
+id = "0x7f01000c"
+file = "face/assets/drawable/5e23c9c0efc54bab89d7c74bfb2d3b6c_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "5e3454dc96bd4da590225c4deadc35b7_d"
+config = ""
+id = "0x7f010007"
+file = "face/assets/drawable/5e3454dc96bd4da590225c4deadc35b7_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "67540b2ccf584281ae443267a0b2e5da_d"
+config = ""
+id = "0x7f010003"
+file = "face/assets/drawable/67540b2ccf584281ae443267a0b2e5da_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "90d54ad8e01b46d0971183d533ea184e_d"
+config = ""
+id = "0x7f010001"
+file = "face/assets/drawable/90d54ad8e01b46d0971183d533ea184e_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "ac58b06e072749e39944279edf041072_d"
+config = ""
+id = "0x7f010006"
+file = "face/assets/drawable/ac58b06e072749e39944279edf041072_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "bc5887d4e26c4b82ae587fb83895037d_d"
+config = ""
+id = "0x7f010012"
+file = "face/assets/drawable/bc5887d4e26c4b82ae587fb83895037d_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "d7bac5f5a50e4d09b0086868f49d28c7_d"
+config = ""
+id = "0x7f01000a"
+file = "face/assets/drawable/d7bac5f5a50e4d09b0086868f49d28c7_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "f7adee25cad2427c85a545e770929c08_d"
+config = ""
+id = "0x7f010011"
+file = "face/assets/drawable/f7adee25cad2427c85a545e770929c08_d.png"
+selected = true
+
+[[resource]]
+type = "drawable"
+name = "preview"
+config = ""
+id = "0x7f010000"
+file = "face/assets/drawable/preview.png"
+selected = true
+
+[[resource]]
+type = "font"
+name = "albert_sans_600_v4"
+config = ""
+id = "0x7f020001"
+file = "face/assets/font/albert_sans_600_v4.ttf"
+selected = true
+
+[[resource]]
+type = "font"
+name = "dm_serif_display_regular_v17"
+config = ""
+id = "0x7f020000"
+file = "face/assets/font/dm_serif_display_regular_v17.ttf"
+selected = true
+
+[[resource]]
+type = "raw"
+name = "watchface"
+config = ""
+id = "0x7f030000"
+file = "face/assets/raw/watchface.xml"
+selected = true
+
+[[resource]]
+type = "string"
+name = "app_name"
+config = ""
+id = "0x7f040000"
+value = "Pujie Watch Faces"
+selected = true
+
+[[resource]]
+type = "string"
+name = "display_message"
+config = ""
+id = "0x7f040001"
+value = "On-device WF"
+selected = true
+
+[[resource]]
+type = "xml"
+name = "watch_face_info"
+config = ""
+id = "0x7f050000"
+file = "face/assets/xml/watch_face_info.xml"
+selected = true
