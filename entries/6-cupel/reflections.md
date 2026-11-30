@@ -1,5 +1,5 @@
-Boolean-carved off-center negative space carries the alchemical physics even without the moving layers. The clarified crucible sits high, the heavier slag pools physically beneath it, and the parting line is legible at a glance.
+The off-center circle returns in Cupel. Tide Basin opened it, Meniscus exposed it hardening into a house style, and Nadir has none. In the two earlier faces the circle lies below the center of the dial and holds a basin. Here it lies above the center, and what it does is divide: one dark plate is two planes, the crucible well above and the slag below, with a gold rim between them. Separation is a parting line, and the form that had become a habit is here the operation itself.
 
-The animated filaments and the rising bead are effect-free, natively drawn shapes, and the motion runs clean across the display, with no surface ornament in the loop.
+Nadir's motion carries forward too, turned over. Its droplets fall along the vertical meridian and vanish at the throat of the sluice. Cupel's bead starts at the lowest point of the gold rim and rises along the same meridian to the center of the dial. Apāna lets the spent thing drop; Separation follows what is left.
 
-The date window is optically centered. Cormorant Garamond numerals sag slightly at cap height, and a slight upward offset brings the readout into dead-center balance within its frame.
+The clearing strand of Pass 1 closes here, and across its three faces the metal changes: copper in Datum Zero, quicksilver in Meniscus, and gold in Cupel, the metal that cupellation leaves in the vessel.

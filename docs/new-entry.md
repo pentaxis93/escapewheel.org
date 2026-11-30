@@ -55,6 +55,20 @@ order of work. No 6 Cupel was the first entry carried this way.
   wear, and never claim a cause or judge whether the working was helped
   or hindered, since there is no data for that. This is the operator's
   decision of 30 November 2026, made on reading Unison's entry.
+- **Reflections are the shift in the craft.** A Reflection names a real
+  change in the craft from the workings before it (material, motion,
+  polarity, layout, or the craft's own habits, as Meniscus caught a house
+  style hardening and Nadir dissolved it) and reads it as the archetypal
+  movement that asked for it; continuity carried forward is movement too.
+  It does not describe the face alone, which is Morphology's place, nor
+  the wear, which is the Field notes'. A Reflection with no real shift to
+  name is left out rather than forced, and a formula repeated across
+  entries is the decay to avoid (Athanor's and Thermal's "breaking the
+  dark-dial gravity of earlier Pass 1 faces"). This is the operator's
+  decision of 30 November 2026. Their reason: the early Reflections,
+  Panthera to Nadir, did exactly this and added what no other section
+  does, the transitions that make the Wheel one flowing movement; from
+  Cupel on, the section decayed into design commentary.
 - **An entry holds its own working.** What every working shares is
   stated once, on the method page
   ([site/copy/method.md](../site/copy/method.md), "The rule"): the
@@ -395,10 +409,12 @@ in `tools/site/src/served.rs`, as wff_web gives them; for anything else,
 the module's head says what it holds. Then run the checks again; the face
 is not published with a font that might lack a letter.
 
-Read the entry once more against the two rules of
+Read the entry once more against the rules of
 [what holds for every entry](#what-holds-for-every-entry): no line in the
-Field notes about the notes themselves and none that claims a cause or
-judges whether the working was helped or hindered, and nothing of the
+Field notes about the notes themselves, and none that claims a cause or
+judges whether the working was helped or hindered; Reflections that name
+a shift from the published entries before them, read whole, with no
+design commentary and no earlier entry's formula; and nothing of the
 method page's rule restated in any section. Look at the rendered entry yourself, as a
 reader meets it: shoot the review pack ([site.md](site.md#the-preview))
 and read the entry's stills, wide and narrow, light and dark, with its
@@ -438,6 +454,7 @@ Where the draft did not give what the site needs (a section missing or
 unfinished, a file not in the site's form, a fact of form the code
 contradicts, a tag outside the ranges, a timing line in the Field notes,
 a claim of cause or a judgment of help or hindrance in the Field notes,
+Reflections that name no shift from the entries before them, or repeat one,
 the method's rule restated in any section), mail the liaison once, listing
 each gap with what the site took instead, so that it is carried back into
 the skills that write the folder.

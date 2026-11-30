@@ -1,5 +1,3 @@
-The dial shifted to an open daylight polarity with flat mineral color bands, breaking the dense radial gravity of earlier Pass 1 faces and giving upward motion unobstructed space to breathe.
+Every dial from Tide Basin to Athanor has at its heart something that holds or channels: two basins, a sluice, a crucible, a furnace. Thermal has no container. A pale ground stands over a horizon of three layered curves, with only a thin ring near its edge, and the five rings that rise from the horizon toward the zenith widen as they go, with nothing around them. Udāna is lift by buoyancy alone, and what rises in a thermal is carried, not held.
 
-Under independent horizontal and vertical scaling, five effect-free, natively drawn circles keep the perspective geometry of rising thermal rings, and every animated layer stays cleanly native to the watch format.
-
-The lower three hour batons are warm off-white, and legibility holds clean across the deep indigo horizon; a slight upward offset of the Jost 600 date numeral balances its cap height inside the 12 o'clock frame.
+Weight leaves with the container. The earlier faces are of stone, metal, and shell, under grain, bevel, and shadow, and Athanor's furnace, for all the light around it, still lies under inset shadow. Thermal's ground is flat color with no shadow or bevel. Samāna's furnace is a thing with walls; Udāna is the air that its heat lifts.
