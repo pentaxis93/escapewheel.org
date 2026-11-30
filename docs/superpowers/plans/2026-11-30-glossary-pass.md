@@ -162,17 +162,22 @@ each, as the spec's two patches.
     table of every page's candidates and what became of each, and
     `report.md`, the list the operator receives. They are the build's
     evidence, which the epic's close reads.
-14. **The outside review's route.** Proposed to the Mayor on 2026-11-30 and
-    to be confirmed by the Mayor when the list is ready: `codex exec` from
-    Part 2's hand, once Codex is free of Gazette (after Thursday
-    2026-12-03 00:00Z), given the list as a file in the worktree; Gemini
+14. **The outside review's route,** settled with the Mayor on 2026-11-30:
+    `codex exec` from Part 2's hand, once Codex is free (after
+    Thursday 2026-12-03 00:00Z's reset), given the list as a file in the
+    worktree and run with its standard input from `/dev/null`, since
+    `codex exec` in a background shell otherwise hangs reading it; Gemini
     through the operator only where Codex cannot be had then. The city
-    reaches the first itself, which the spec prefers.
+    reaches the first itself, which the spec prefers. The Mayor confirms
+    the route when the list is ready, since by then Gemini may be the
+    city's own route.
 
 ## File structure
 
 ```text
 tools/site/Cargo.toml                 + unicode-normalization (Part 1)
+Cargo.lock                            + unicode-normalization and its
+                                      dependency, pinned (Part 1)
 tools/site/src/lib.rs                 + pub mod glossary; pub mod links;
 tools/site/src/source.rs              Term's new fields, Source, readings()
 tools/site/src/glossary.rs            new: LINEAGES, shaped, seal, rules,
@@ -225,7 +230,9 @@ site's term links and those a change makes or unmakes. The skill
 `docs/site.md` gains the glossary's section, and the 2026-11-25 design one
 line. It publishes nothing a reader sees. The part is complete when its
 patch is merged into `main` with `bin/check` passing, and a render of
-`main` before and after it is the same, byte for byte.
+`main` before and after it is the same, byte for byte. It is built by the
+dispatched path: it is code and its documentation, every requirement is
+proven by a test or by `bin/check`, and it waits on no one's ruling.
 
 **Requirements**
 
@@ -278,7 +285,7 @@ patch is merged into `main` with `bin/check` passing, and a render of
 **Covers:** 1, 2, 3, 4, 5, 6, 15
 
 **Files:**
-- Modify: `tools/site/Cargo.toml`
+- Modify: `tools/site/Cargo.toml`, `Cargo.lock`
 - Modify: `tools/site/src/lib.rs`
 - Modify: `tools/site/src/source.rs:803-829` (`GlossaryFile`, `Term`)
 - Create: `tools/site/src/glossary.rs`
@@ -286,10 +293,20 @@ patch is merged into `main` with `bin/check` passing, and a render of
 - Modify: `tools/site/src/check.rs:700-736` (`glossary`)
 - Test: `tools/site/tests/check.rs`, `tools/site/tests/common/mod.rs`
 
-- [ ] **Step 1: Add the crate.** `cargo add -p site unicode-normalization@0.1.24`,
-  so that `Cargo.lock` pins it.
+- [ ] **Step 1: Add the crate.**
+  Run `cargo add -p site unicode-normalization@0.1.24`,
+  so that `Cargo.lock` pins it. On Babbie `cargo` is the compute host's
+  client, which works in a mirror of the tree: confirm with `git diff
+  Cargo.lock` that the local lock gained `unicode-normalization` and its
+  dependency `tinyvec`; where it did not, bring the mirror's lock back as
+  `tools/build-tool.sh` brings back a binary (`"$(readlink -f "$(command
+  -v cargo)")" fetch Cargo.lock Cargo.lock`), and if the client cannot,
+  stop and note it on the task's bead. The proof is that `sh
+  tools/build-tool.sh site`, which builds `--locked`, passes from a clean
+  checkout of the commit.
 
-- [ ] **Step 2: Write the failing tests** in `tools/site/tests/check.rs`,
+- [ ] **Step 2: Write the failing tests.**
+  Write them in `tools/site/tests/check.rs`,
   one test per rule, each writing a made-up glossary with
   `common::glossary` and asserting the problem with `has`, as
   `the_glossarys_terms_are_unique_and_text` does. Add to
@@ -323,8 +340,9 @@ patch is merged into `main` with `bin/check` passing, and a render of
     place`, `Tonos's source 1's rung is 3, not 1 or 2`; a source with an
     unknown field is refused by the parser.
   - `names_forms_and_definitions_are_in_nfc`: a form written `"va\u{304}yu"`
-    (a decomposed macron) gives `X's form "vāyu" is not in Unicode's NFC`;
-    likewise a name and a definition. This rule holds for every term,
+    (a decomposed macron) gives `X's form "va\u{304}yu" is not in Unicode's
+    NFC`, the form printed with `{:?}` as the check's other messages print
+    it; likewise a name and a definition. This rule holds for every term,
     shaped or not.
   - `the_page_and_the_file_show_the_same_sources`: Tonos with its link
     removed from the definition gives `Tonos's source
@@ -338,10 +356,11 @@ patch is merged into `main` with `bin/check` passing, and a render of
     problem.
 
 - [ ] **Step 3: Run them and watch them fail.**
-  `cargo test -p site --test check glossary` (and the names above). They
+  Run `cargo test -p site --test check glossary` (and the names above). They
   fail: the fields are unknown to the parser.
 
-- [ ] **Step 4: Read the fields.** In `tools/site/src/source.rs`:
+- [ ] **Step 4: Read the fields.**
+  In `tools/site/src/source.rs`:
 
   ```rust
   /// One term of the technical glossary.
@@ -383,7 +402,8 @@ patch is merged into `main` with `bin/check` passing, and a render of
   }
   ```
 
-- [ ] **Step 5: Write `tools/site/src/glossary.rs`** with the list and the
+- [ ] **Step 5: Write `tools/site/src/glossary.rs`.**
+  Write it with the list and the
   rules, and declare `pub mod glossary;` in `lib.rs`:
 
   ```rust
@@ -426,7 +446,8 @@ patch is merged into `main` with `bin/check` passing, and a render of
   compares sets of addresses normalised by `lower_host`: the scheme and
   the host in lowercase, the rest as written.
 
-- [ ] **Step 6: Read a definition's links as the render does.** In
+- [ ] **Step 6: Read a definition's links as the render does.**
+  In
   `tools/site/src/markdown.rs`:
 
   ```rust
@@ -445,7 +466,8 @@ patch is merged into `main` with `bin/check` passing, and a render of
 
   A root-relative link is one that starts with `/` and not `//`.
 
-- [ ] **Step 7: Call the rules from the check.** In
+- [ ] **Step 7: Call the rules from the check.**
+  In
   `tools/site/src/check.rs`'s `glossary`, after the present rules, for
   each term:
 
@@ -458,13 +480,15 @@ patch is merged into `main` with `bin/check` passing, and a render of
   ```
 
   `readings` is `&[]` in this task, and `rules` checks no seal yet: Task
-  1.2 reads the file and adds the seal's rules, so that a test here that
-  asserts a term passes is not refused for its reading.
+  1.2 reads the file and adds the seal's rules, and moves this task's
+  tests with it (Task 1.2, Step 1).
 
-- [ ] **Step 8: Run the tests and watch them pass,** then
+- [ ] **Step 8: Run the tests and watch them pass.**
+  Then
   `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check`.
 
-- [ ] **Step 9: Commit.** "Read the glossary's lineage, sources and own
+- [ ] **Step 9: Commit.**
+  "Read the glossary's lineage, sources and own
   mark, and hold a term that carries them to their rules".
 
 Verify: `cargo test -p site --test check` passes, each new test failing
@@ -483,6 +507,16 @@ target/bin/site check` passes on the repository's own glossary, unchanged.
 - Test: `tools/site/tests/check.rs`, and a unit test in `glossary.rs`
 
 - [ ] **Step 1: Write the failing tests.**
+  First, keep the made-up sites apart from the repository's readings:
+  `tests/common/mod.rs`'s `site_in` copies the whole of `site/`, so
+  `common::glossary` now also removes `site/glossary-readings.md`, and a
+  test that wants a readings' file writes one after it. Then move Task
+  1.1's tests onto the seal: each test there that asserts a term with a
+  lineage passes, or that a changed `TONOS` gives only the problem it
+  names (the host in capitals, `/method/` free), either writes a
+  readings' file holding `## Tonos (92e4626f94fa)` and keeps `TONOS`'s
+  text whole, or asserts with `has` the one problem it is about and that
+  no other problem names that rule.
   - In `glossary.rs`, `#[cfg(test)] mod tests`: `tonos_seals_as_its_vector`
     parses `TONOS`'s text (copied into the test) and asserts
     `seal(&term) == Some("92e4626f94fa".to_owned())`; a copy whose
@@ -509,7 +543,8 @@ target/bin/site check` passes on the repository's own glossary, unchanged.
 
 - [ ] **Step 2: Run them and watch them fail.**
 
-- [ ] **Step 3: The seal,** in `glossary.rs`, as the spec's four steps:
+- [ ] **Step 3: The seal.**
+  Write it in `glossary.rs`, as the spec's four steps:
 
   ```rust
   /// The seal of a term's text: its name, definition and lineage, then
@@ -537,31 +572,40 @@ target/bin/site check` passes on the repository's own glossary, unchanged.
   }
   ```
 
-- [ ] **Step 4: The readings.** `source::readings(root) -> Result<Vec<String>,
+- [ ] **Step 4: The readings.**
+  Write `source::readings(root) -> Result<Vec<String>,
   String>` returns the text of each level-2 heading of
   `site/glossary-readings.md`, by `markdown::headings`, or an empty list
   when the file is absent. `check::check` reads it beside the glossary
   and passes it to `glossary::rules`, which checks `sealed` against
   `seal` and looks for `format!("{} ({})", term.name, sealed)` among the
-  headings. A new `glossary::readings_answered(terms, readings)` returns
-  the problem for each heading that is not a sealed term's name and
-  present seal, prefixed `site/glossary-readings.md: `.
+  headings, `sealed` being the field as written. A new
+  `glossary::readings_answered(terms, readings)` returns the problem for
+  each heading that is not some sealed term's name and its `sealed` field
+  as written, prefixed `site/glossary-readings.md: `; it compares with the
+  field and never with the computed seal, so that a changed term gives
+  the one problem "changed after its reading" and not a second.
 
-- [ ] **Step 5: `site seal <name>`.** In `main.rs`, the arm `["seal", name]`
+- [ ] **Step 5: `site seal <name>`.**
+  In `main.rs`, the arm `["seal", name]`
   reads `source::glossary(root)` alone (not the whole check, which
   refuses the term until its seal is written) and prints the seal. It
   exits 1 with `site seal: no term is named <name>`, `site seal: <name> is
   the site's own and takes no seal`, or `site seal: <name> has no
   lineage`. Add the line to the module's usage comment and `USAGE`.
 
-- [ ] **Step 6: Run the tests and watch them pass;** clippy and fmt.
+- [ ] **Step 6: Run the tests and watch them pass.**
+  Then clippy and fmt.
 
-- [ ] **Step 7: Commit.** "Seal a sourced term's definition and tie the
+- [ ] **Step 7: Commit.**
+  "Seal a sourced term's definition and tie the
   seal to its reading".
 
 Verify: `cargo test -p site` passes; with the repository's glossary
 copied to a scratch directory and `TONOS` appended, `target/bin/site seal
-Tonos` prints `92e4626f94fa`, and `target/bin/site seal Hub` exits 1.
+Tonos` prints `92e4626f94fa`, `target/bin/site seal Bala` exits 1 with
+`has no lineage`, and `target/bin/site seal Nothing` exits 1 with `no
+term is named Nothing`.
 
 #### Task 1.3: `site sources`
 
@@ -572,7 +616,8 @@ Tonos` prints `92e4626f94fa`, and `target/bin/site seal Hub` exits 1.
 - Modify: `tools/site/src/main.rs`
 - Test: `tools/site/tests/check.rs` (or a unit test in `glossary.rs`)
 
-- [ ] **Step 1: Write the failing test** `sources_are_listed_by_lineage`: a
+- [ ] **Step 1: Write the failing test.**
+  Write `sources_are_listed_by_lineage`: a
   glossary of `TONOS`, a second stoicism term resting on the same source
   at another place, and a buddhism term, gives:
 
@@ -595,14 +640,17 @@ Tonos` prints `92e4626f94fa`, and `target/bin/site seal Hub` exits 1.
 
 - [ ] **Step 2: Run it and watch it fail.**
 
-- [ ] **Step 3: Implement** `pub fn sources(terms: &[Term], lineage:
+- [ ] **Step 3: Implement.**
+  Write `pub fn sources(terms: &[Term], lineage:
   Option<&str>) -> Result<Vec<String>, String>`, and the arms `["sources"]`
   and `["sources", lineage]` in `main.rs`, which read the glossary alone.
   Two sources are one when their `cite`, `url` and `rung` agree.
 
-- [ ] **Step 4: Run it and watch it pass;** clippy and fmt.
+- [ ] **Step 4: Run it and watch it pass.**
+  Then clippy and fmt.
 
-- [ ] **Step 5: Commit.** "List the glossary's sources by lineage".
+- [ ] **Step 5: Commit.**
+  "List the glossary's sources by lineage".
 
 Verify: `cargo test -p site` passes; `target/bin/site sources` on the
 repository's glossary prints nothing and exits 0, since no term there
@@ -619,7 +667,8 @@ carries a source yet.
 - Modify: `tools/site/src/lib.rs`, `tools/site/src/main.rs`
 - Test: `tools/site/tests/links.rs`
 
-- [ ] **Step 1: Write the failing tests** in `tools/site/tests/links.rs`, on
+- [ ] **Step 1: Write the failing tests.**
+  Write them in `tools/site/tests/links.rs`, on
   made-up renderings written into a temporary directory:
   - `a_term_link_is_listed_with_its_page_and_section`:
     `entries/9-unison/index.html` holding
@@ -642,25 +691,31 @@ carries a source yet.
 
 - [ ] **Step 2: Run them and watch them fail.**
 
-- [ ] **Step 3: Implement** `links::list(rendering: &Path, page:
+- [ ] **Step 3: Implement.**
+  Write `links::list(rendering: &Path, page:
   Option<&str>) -> Result<Vec<String>, String>`: walk the rendering for
   `.html` files in path order; for each, scan its text in order, keeping
-  the last `id="…"` attribute seen on any element; for each `<a` start
+  the last `id` attribute seen on any element (an attribute named
+  exactly `id`, preceded by white space within a tag, so that
+  `data-id` or `valid` are not read as one); for each `<a` start
   tag whose `class` attribute's words include `term`, read its `href`
   and its content up to `</a>`, drop any tags inside, decode `&amp;`,
   `&lt;`, `&gt;`, `&quot;` and `&#39;`, and print the four fields
   joined by tabs. Move `NoCards` to `render.rs` as `pub struct NoCards;`
   with its `impl Cards`, and use it from `preview.rs`.
 
-- [ ] **Step 4: The commands.** In `main.rs`, `["render", "--preview",
+- [ ] **Step 4: The commands.**
+  In `main.rs`, `["render", "--preview",
   "--out", out]` renders with `Mode { preview: true, cards: &NoCards }`;
   `["links", rendering]` and `["links", rendering, page]` print
   `links::list`'s lines, exit 1 with its error. Add both to the usage
   comment and `USAGE`.
 
-- [ ] **Step 5: Run the tests and watch them pass;** clippy and fmt.
+- [ ] **Step 5: Run the tests and watch them pass.**
+  Then clippy and fmt.
 
-- [ ] **Step 6: Commit.** "Render without cards on demand, and list a
+- [ ] **Step 6: Commit.**
+  "Render without cards on demand, and list a
   rendering's term links".
 
 Verify: `cargo test -p site` passes; `target/bin/site render --preview
@@ -674,9 +729,11 @@ prints Unison's term links, each with four tab-separated fields.
 **Files:**
 - Create: `tools/glossary-links.sh`
 - Create: `tools/test/test-glossary-links.sh`
-- Modify: `bin/check` (run the test after `test-take-entry.sh`)
+- Modify: `bin/check` (run the test after `sh tools/build-tool.sh site`,
+  which it needs)
 
-- [ ] **Step 1: Write the failing test** `tools/test/test-glossary-links.sh`,
+- [ ] **Step 1: Write the failing test.**
+  Write `tools/test/test-glossary-links.sh`,
   in the manner of `test-take-entry.sh`: it makes a temporary git
   repository with `tools/glossary-links.sh` copied in and a committed
   `page.html`, and a stand-in tool named by `GLOSSARY_LINKS_SITE`:
@@ -706,9 +763,10 @@ prints Unison's term links, each with four tab-separated fields.
   - `diff --published` in a repository with no `rad` remote exits 2.
   - With `GLOSSARY_LINKS_SITE` naming no file, it exits 2.
 
-- [ ] **Step 2: Run it and watch it fail** (the script does not exist).
+- [ ] **Step 2: Run it and watch it fail.**
+  The script does not exist yet.
 
-- [ ] **Step 3: Write `tools/glossary-links.sh`:**
+- [ ] **Step 3: Write `tools/glossary-links.sh`.**
 
   ```sh
   #!/bin/sh
@@ -795,11 +853,13 @@ prints Unison's term links, each with four tab-separated fields.
   A relative `--rendering` is read from where the script was run; every
   other path is the repository's.
 
-- [ ] **Step 4: Run the test and watch it pass;** add `sh
-  tools/test/test-glossary-links.sh` to `bin/check` after
-  `test-take-entry.sh`, and run `bin/check`.
+- [ ] **Step 4: Run the test and watch it pass.**
+  Then add `sh tools/test/test-glossary-links.sh` to `bin/check` on the
+  line after `sh tools/build-tool.sh site > /dev/null`, since the test
+  runs the built `target/bin/site links`, and run `bin/check`.
 
-- [ ] **Step 5: Commit.** "List the rendered site's term links, and those a
+- [ ] **Step 5: Commit.**
+  "List the rendered site's term links, and those a
   change makes or unmakes".
 
 Verify: `sh tools/test/test-glossary-links.sh` passes; on the repository,
@@ -815,7 +875,8 @@ lines that open with `+` or `-`.
 - Create: `skills/glossary-pass/SKILL.md`
 - Create: `skills/glossary-pass/references/sources.md`
 
-- [ ] **Step 1: Write `SKILL.md`.** Front matter:
+- [ ] **Step 1: Write `SKILL.md`.**
+  Front matter:
 
   ```yaml
   ---
@@ -898,7 +959,8 @@ lines that open with `+` or `-`.
     the routine waits for the sealing, and a term still unread follows as
     a quick revision.
 
-- [ ] **Step 2: Write `references/sources.md`.** It opens by saying what it
+- [ ] **Step 2: Write `references/sources.md`.**
+  It opens by saying what it
   is: what is no rung, and the standing of sources judged and not cited;
   it lists no cited source, since `site/glossary.toml` is the one record
   of those, which `site sources` prints; each lead is to be verified, and
@@ -910,14 +972,15 @@ lines that open with `+` or `-`.
   section "Judged since", where a session records a source it refused,
   with the reason, or found good and has not yet cited.
 
-- [ ] **Step 3: Commit.** "Write the glossary pass as a skill, with its
+- [ ] **Step 3: Commit.**
+  "Write the glossary pass as a skill, with its
   notes on sources".
 
 Verify: every section of the spec's "The skill's steps", "A family and its
 members", "The second reader", "The report and its gaps" and "The ladder
 of sources" has its counterpart in `SKILL.md`, and every command the skill
-names runs as written on the repository (`target/bin/site seal Hub` exits
-1 with the message of a term with no lineage).
+names runs as written on the repository (`target/bin/site seal Bala`
+exits 1 with the message of a term with no lineage).
 
 #### Task 1.7: the glossary's reference in `docs/site.md`, and the proof that nothing a reader sees changed
 
@@ -931,7 +994,8 @@ names runs as written on the repository (`target/bin/site seal Hub` exits
 - Modify: `README.md:18-20` (the layout's rows), `README.md:26-34` (the
   commands)
 
-- [ ] **Step 1: Write `docs/site.md`'s section "## The glossary".** It is
+- [ ] **Step 1: Write `docs/site.md`'s section "## The glossary".**
+  It is
   the glossary's reference from now on: what the glossary is for (the
   exact term, glossed and linked, two steps from its source); the two
   shapes of a term and their fields; the lineages, as
@@ -943,27 +1007,32 @@ names runs as written on the repository (`target/bin/site seal Hub` exits
   `tools/glossary-links.sh`, with their usage and exits; and the skill,
   `skills/glossary-pass/SKILL.md`, which a change to a term runs.
 
-- [ ] **Step 2: The design's line.** At the end of the bullet "**The
+- [ ] **Step 2: The design's line.**
+  At the end of the bullet "**The
   glossary** holds `[[term]]` tables…", add: "Since glossary-pass,
   [docs/site.md](../../site.md#the-glossary) governs the glossary." The
   design is otherwise left as written.
 
-- [ ] **Step 3: The README.** A row `| skills/ | The glossary pass, the
+- [ ] **Step 3: The README.**
+  A row `| skills/ | The glossary pass, the
   skill that defines, sources and links each entry's terms of art. |`
   after `tools/`'s; the commands block gains `target/bin/site seal
   <name>`, `target/bin/site sources [<lineage>]`, and `sh
   tools/glossary-links.sh list | diff`.
 
-- [ ] **Step 4: Prove that nothing a reader sees changed.** Render `main`
+- [ ] **Step 4: Prove that nothing a reader sees changed.**
+  Render `main`
   as Part 1 started from with its own tool, and this branch's head with
-  the new one, cards included:
+  the new one, cards included. The base is built in a sibling worktree,
+  beside this one and never inside its `target/`:
 
   ```sh
   base=$(git merge-base HEAD rad/main)
-  git worktree add --detach target/before-tree "$base"
-  (cd target/before-tree && sh tools/build-tool.sh site &&
-    target/bin/site render --out "$PWD/../before")
-  git worktree remove --force target/before-tree
+  here=$(pwd)
+  git worktree add --detach "$here/../glossary-pass-before" "$base"
+  (cd "$here/../glossary-pass-before" && sh tools/build-tool.sh site &&
+    target/bin/site render --out "$here/target/before")
+  git worktree remove --force "$here/../glossary-pass-before"
   sh tools/build-tool.sh site && target/bin/site render --out target/after
   diff -r target/before target/after
   ```
@@ -971,7 +1040,8 @@ names runs as written on the repository (`target/bin/site seal Hub` exits
   `diff` prints nothing. Record the two commits and the empty diff in the
   patch's description.
 
-- [ ] **Step 5: Run `bin/check`, then commit.** "Make docs/site.md the
+- [ ] **Step 5: Run `bin/check`, then commit.**
+  "Make docs/site.md the
   glossary's reference".
 
 Verify: `bin/check` passes; `diff -r` of the two renders is empty; the
@@ -1004,7 +1074,11 @@ been read and no word links where it is not the term; every sourced term
 is sealed after a fresh reading on a source opened at the passage; the
 operator has ruled on each present term with no rung found; each finding
 of the outside review is mended or answered; the once-over is published;
-and the liaison has the list for the operator.
+and the liaison has the list for the operator. It is built by a hand, not
+the dispatched path: it is research over many sessions, it waits on the
+operator's ruling on the terms with no source found and on an outside
+review, and it ends in a publication, none of which a dispatched worker
+can wait for or do.
 
 **Requirements**
 
@@ -1049,9 +1123,11 @@ and the liaison has the list for the operator.
 **Files:**
 - Create: `docs/superpowers/builds/glossary-pass/candidates.md`
 
-- [ ] **Step 1:** Build the tool, and list what links now: `sh
+- [ ] **Step 1.**
+  Build the tool, and list what links now: `sh
   tools/glossary-links.sh list > target/glossary-links/before.txt`.
-- [ ] **Step 2:** Read every section of every entry under `entries/`, the
+- [ ] **Step 2.**
+  Read every section of every entry under `entries/`, the
   home copy and the method page under `site/copy/`, and each domain's
   telling, lines and seeds under `site/wheel/`, by the skill's step 1.
   Each candidate is a row: the term, its kind (a tradition's word, the
@@ -1063,7 +1139,8 @@ and the liaison has the list for the operator.
   belief economy, shared spine, consonant matrix, sigil node, tourbillon,
   dauphine, chapter ring, cloisonné, parasympathetic, laminar,
   equipotential, postpositive, copula.
-- [ ] **Step 3:** Commit the table. "Gather the once-over's candidates".
+- [ ] **Step 3.**
+  Commit the table. "Gather the once-over's candidates".
 
 Verify: the table has a row for every term of art on every page named,
 and each row names its pages and sections; a second session's reading of
@@ -1076,12 +1153,14 @@ two entries chosen at random finds no candidate missing.
 **Files:**
 - Modify: `site/glossary.toml`
 
-- [ ] **Step 1:** Mark each of the site's own coinages and tools `own =
+- [ ] **Step 1.**
+  Mark each of the site's own coinages and tools `own =
   true` (about 38 today: the Wheel's parts and figures, the method's
   words, wff_web, the Escape Wheel), each checked against the method
   page, the Wheel's files and the entries' use. A definition that links
   an outside page loses the link or the term is not the site's own.
-- [ ] **Step 2:** `target/bin/site check`, `bin/check`; commit. "Mark the
+- [ ] **Step 2.**
+  `target/bin/site check`, `bin/check`; commit. "Mark the
   glossary's own terms as the site's".
 
 Verify: `site check` passes; every term marked `own = true` is a coinage
@@ -1095,17 +1174,20 @@ or a tool of the site's, by the method page or the Wheel's files.
 - Modify: `site/glossary.toml`
 - Modify: `docs/superpowers/builds/glossary-pass/candidates.md`
 
-- [ ] **Step 1:** For each form of every present term, search `entries/`,
+- [ ] **Step 1.**
+  For each form of every present term, search `entries/`,
   `site/copy/`, `site/wheel/` and `site/glossary.toml` for the bare word,
   read each use, and keep the form only where every use is the term;
   else narrow it to its technical phrase. Begin with `solve`,
   `transmutation`, `Transmute`, `cleared`, `charged`, `braids`, `domain`,
   `apex`, `working`, `prayer` and `Launch`. No form is a working's bare
   name.
-- [ ] **Step 2:** `sh tools/glossary-links.sh diff`, and read every line:
+- [ ] **Step 2.**
+  `sh tools/glossary-links.sh diff`, and read every line:
   each `-` is a link the narrowing took away, and each must be a use that
   is not the term. Record each narrowed form in the table.
-- [ ] **Step 3:** `bin/check`; commit. "Narrow the glossary's common
+- [ ] **Step 3.**
+  `bin/check`; commit. "Narrow the glossary's common
   words to their technical phrases".
 
 Verify: every narrowed form is in the table with the uses that narrowed
@@ -1121,7 +1203,8 @@ it; the helper's diff shows no `-` line on a use that is the term.
 - Modify: `skills/glossary-pass/references/sources.md` ("Judged since")
 - Modify: `docs/superpowers/builds/glossary-pass/candidates.md`
 
-- [ ] **Step 1:** For each lineage and discipline in turn, one researcher
+- [ ] **Step 1.**
+  For each lineage and discipline in turn, one researcher
   (a subagent with the skill and the lineage's leads) takes every term of
   that lineage, present and new: the present 23 with a link, brought to a
   source that opens at the passage and in its own tradition (the vāyus'
@@ -1133,17 +1216,20 @@ it; the helper's diff shows no `-` line on a use that is the term.
   (Vyāna Vāyu, Samāna Vāyu, Udāna Vāyu, Prāṇa Vāyu, Apāna Vāyu, with
   "Vāyu"), the solve's operations, and the five sheaths; and the new
   terms of the table. It writes each definition by the skill's step 5.
-- [ ] **Step 2:** For each definition, a fresh subagent that wrote none of
+- [ ] **Step 2.**
+  For each definition, a fresh subagent that wrote none of
   them reads it by the skill's brief. A refused sentence is cut, marked
   the site's own, or sourced again, and read again. A passed reading
   goes into `site/glossary-readings.md` under `## <name> (<seal>)`, with
   the seal from `target/bin/site seal <name>`, and the seal into the
   term.
-- [ ] **Step 3:** A term with no rung found, or whose only source cannot
+- [ ] **Step 3.**
+  A term with no rung found, or whose only source cannot
   be opened, is not written (a new term) or is left as it stands (a
   present term) and goes on the short list of Task 2.5. A word used
   against its source has its form withheld and is recorded.
-- [ ] **Step 4:** `sh tools/glossary-links.sh diff`, read every line, then
+- [ ] **Step 4.**
+  `sh tools/glossary-links.sh diff`, read every line, then
   `bin/check`; commit each lineage on its own. "Source, read and seal the
   glossary's <lineage> terms".
 
@@ -1160,15 +1246,18 @@ term of that lineage has its reading; `sh tools/glossary-links.sh list
 - Modify: `site/glossary.toml`
 - Modify: `docs/superpowers/builds/glossary-pass/candidates.md`
 
-- [ ] **Step 1:** Mail the liaison the short list: each present term with
+- [ ] **Step 1.**
+  Mail the liaison the short list: each present term with
   no rung found, what was searched, and the three rulings open to the
   operator (a source, `own = true`, or removal). No present term is
   removed by default. Note the mail on the part's bead.
-- [ ] **Step 2:** When the liaison brings the operator's ruling, carry it
+- [ ] **Step 2.**
+  When the liaison brings the operator's ruling, carry it
   out for each term: a source given is researched and read as in Task
   2.4; `own = true` is marked; a removal removes the term and its forms,
   and `sh tools/glossary-links.sh diff` shows the links that go.
-- [ ] **Step 3:** `bin/check`; commit. "Carry out the operator's rulings
+- [ ] **Step 3.**
+  `bin/check`; commit. "Carry out the operator's rulings
   on the glossary's unsourced terms".
 
 Verify: every term of the short list has the operator's ruling, recorded
@@ -1181,40 +1270,59 @@ with its date in the table, and the file carries it out.
 **Files:**
 - Modify: `tools/site/src/check.rs` (the condition of Task 1.1 Step 7)
 - Modify: `tools/site/tests/check.rs`
-  (`a_term_with_no_shape_passes_until_the_once_over`)
+  (`a_term_with_no_shape_passes_until_the_once_over`,
+  `the_glossarys_terms_are_unique_and_text`)
+- Modify: `tools/site/tests/common/mod.rs` (`TWO_TERMS`)
+- Modify: `tools/site/tests/render.rs` (every made-up `[[term]]`)
 - Modify: `site/glossary.toml:1-9` (the header)
 - Modify: `docs/new-entry.md`
 - Modify: `docs/site.md` (the glossary's section, and the anchor
   `#7-check-look-and-patch` at its section "What a face is served as")
 
-- [ ] **Step 1:** Rewrite the test as
-  `every_term_has_a_shape`: `TWO_TERMS` gives `site/glossary.toml: Hub has
-  neither own = true nor a lineage`. Run it and watch it fail.
-- [ ] **Step 2:** Remove the condition in `check.rs`, so that
+- [ ] **Step 1.**
+  Every made-up glossary in the tests becomes shaped, since the switch
+  holds them too: `common::TWO_TERMS`'s two terms and each `[[term]]`
+  written in `tools/site/tests/render.rs` (the Morphology term among
+  them; `grep -n '\[\[term\]\]' tools/site/tests/*.rs
+  tools/site/tests/common/mod.rs` finds each) gain `own = true`. A new
+  `common::SHAPELESS`, the old `TWO_TERMS` text, serves the one test of
+  the rule. Rewrite the test as
+  `every_term_has_a_shape`: `SHAPELESS` gives `site/glossary.toml: Hub has
+  neither own = true nor a lineage`, and `TWO_TERMS` passes. Run it and watch it fail.
+- [ ] **Step 2.**
+  Remove the condition in `check.rs`, so that
   `glossary::rules` holds every term. Run the tests; `site check` on the
   repository's glossary passes, since every term now has its shape.
-- [ ] **Step 3:** The glossary's header: it no longer says that every
+- [ ] **Step 3.**
+  The glossary's header: it no longer says that every
   definition is the operator's to change. It says that a definition rests
   on its source in its lineage and says only what that source says; it
   gives the fields (`own`, `lineage`, `sealed`, `[[term.source]]`); it
   says that any change to a sealed definition is read again; and it names
   `skills/glossary-pass/SKILL.md` and `docs/site.md#the-glossary`.
-- [ ] **Step 4:** `docs/new-entry.md`: a new step "## 7. The glossary
+- [ ] **Step 4.**
+  `docs/new-entry.md`: a new step "## 7. The glossary
   pass", after "6. Check every fact of form against the code" and before
   the checks, which says to run the skill on this entry, that the
   gathering and the research may begin as soon as the draft is taken,
   that the entry goes up at the sealing with every term read by then,
   and that a term still unread follows as a quick revision, named in the
   closing mail. The later sections become 8, 9 and 10, and each
-  reference to them is corrected: "step 9" in step 6 becomes "step 10",
-  and `docs/site.md`'s link to `new-entry.md#7-check-look-and-patch`
-  becomes `#8-check-look-and-patch`. The closing mail in "Merge and
+  reference to them is corrected: "report it under section 9" and
+  "reported under section 9" in step 5 and "(step 9)" in step 6 become
+  section and step 10; `docs/site.md`'s link to
+  `new-entry.md#7-check-look-and-patch` becomes
+  `#8-check-look-and-patch`; "section 6" and "step 3" stay. Check with
+  `grep -n "section [0-9]\|step [0-9]\|#[0-9]-" docs/new-entry.md
+  docs/site.md` that every number left points where it meant. The closing mail in "Merge and
   publish" carries the pass's report. Under "What holds for every entry",
   a line: every term of art the entry uses is defined in the glossary,
   sourced in its lineage and read, or reported.
-- [ ] **Step 5:** `docs/site.md`'s glossary section: the sentence that a
+- [ ] **Step 5.**
+  `docs/site.md`'s glossary section: the sentence that a
   term may carry no shape becomes the rule that every term has one.
-- [ ] **Step 6:** `bin/check`; commit. "Hold every glossary term to its
+- [ ] **Step 6.**
+  `bin/check`; commit. "Hold every glossary term to its
   shape, and run the glossary pass in the entry routine".
 
 Verify: `bin/check` passes at this commit, and failed at no earlier one
@@ -1230,17 +1338,20 @@ site/glossary.toml` finds nothing; every `#N-` anchor into
 **Files:**
 - Modify: `docs/superpowers/builds/glossary-pass/candidates.md`
 
-- [ ] **Step 1:** `sh tools/glossary-links.sh diff --published >
+- [ ] **Step 1.**
+  `sh tools/glossary-links.sh diff --published >
   target/glossary-links/whole.txt` and read every line. A link made where
   the word is not the term narrows its form (by Task 2.3's method) and is
   read again. Each candidate of the table now links, or its row says why
   not: a heading or a block quote, the entry's own working, a term to
   come, or a form withheld.
-- [ ] **Step 2:** Shoot the review pack (`docs/site.md`, "The preview") and
+- [ ] **Step 2.**
+  Shoot the review pack (`docs/site.md`, "The preview") and
   look at the stills of the entry with the most new links, wide and
   narrow. If a passage no longer reads as text, write it for the
   liaison's mail in Task 2.9; it changes nothing by itself.
-- [ ] **Step 3:** Commit the table. "Read every term link the once-over
+- [ ] **Step 3.**
+  Commit the table. "Read every term link the once-over
   makes or unmakes".
 
 Verify: every line of `whole.txt` is accounted for in the table or is a
@@ -1255,17 +1366,22 @@ not.
 - Create: `docs/superpowers/builds/glossary-pass/review.md`
 - Modify: `site/glossary.toml`, `site/glossary-readings.md`
 
-- [ ] **Step 1:** Write the list: every term with its forms, definition,
+- [ ] **Step 1.**
+  Write the list: every term with its forms, definition,
   sources, places and rungs, and its reading. Ask the Mayor to confirm
   the route (Decision 14), then send it to the reviewer with the spec's
   four questions for each term: whether the definition is accurate to the
   tradition it names; whether each source stands on the rung claimed and
   in that tradition; whether any form collides with a common word or
   another term; and which sources it could open and which it could not.
-- [ ] **Step 2:** Record each finding in `review.md` with what was done:
+- [ ] **Step 2.**
+  Record each finding in `review.md` with what was done:
   mended, with the term read and sealed again by a fresh reader, or
   answered with its reason. Mend in the files.
-- [ ] **Step 3:** `bin/check`; commit. "Answer the outside review of the
+- [ ] **Step 3.**
+  Run `sh tools/glossary-links.sh diff --published` again and read each
+  line not read in Task 2.7, then `bin/check`; commit. "Answer the
+  outside review of the
   glossary".
 
 Verify: every finding in `review.md` is marked mended or answered; every
@@ -1278,18 +1394,22 @@ mended term has a new reading under its new seal.
 **Files:**
 - Create: `docs/superpowers/builds/glossary-pass/report.md`
 
-- [ ] **Step 1:** Write `report.md`, the list for the operator: each term
+- [ ] **Step 1.**
+  Write `report.md`, the list for the operator: each term
   added, with its lineage, source and rung and the pages it now links on;
   each form added, narrowed or withheld; each present definition changed,
   and how; the outside review's findings and what was done with each; and
   the gaps. Commit it.
-- [ ] **Step 2:** Open the patch (the radicle skill), with the report as
+- [ ] **Step 2.**
+  Open the patch (the radicle skill), with the report as
   its description; carry it through the ship skill; merge into `main`.
-- [ ] **Step 3:** Publish from a clean checkout of the seed's canonical
+- [ ] **Step 3.**
+  Publish from a clean checkout of the seed's canonical
   `main` (`docs/site.md`, "Publishing"). Confirm that
   `https://escapewheel.org/entries/9-unison/` links "Vyāna Vāyu" to the
   glossary's vāyus.
-- [ ] **Step 4:** Mail the liaison the report, with the merge's commit and
+- [ ] **Step 4.**
+  Mail the liaison the report, with the merge's commit and
   the address of the glossary. Note it on the part's bead.
 
 Verify: `main` holds the merge; the published `/glossary/` shows every
