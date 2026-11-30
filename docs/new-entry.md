@@ -4,15 +4,15 @@ Each of the Wheel's workings that the operator completes gets an entry on
 escapewheel.org: its face, drawn live from its kept code, and the notes of
 the working. This page is the routine a session follows to carry one entry
 from the liaison's mail to the published site. Nothing in it is designed
-anew for each entry: the operator's own record gives the entry's text and
-tags in the site's form, the watch gives the face's code, and the session
+anew for each entry: the working's folder in
+`sigil-workings`, the operator's private workshop, gives the entry's text
+and tags in the site's form, the watch gives the face's code, and the session
 joins the two, checks them against each other, and publishes the result.
 
 The operator's hands come in once: at the sealing, when they run `seal` on
 Oreb, which copies the face's code off the watch and sends it to Babbie.
 The sealing is also their word to publish. Once its archive is taken and
-the face kept, and the working's Site entry is
-finished, the session publishes the entry, with no preview, and a fix found
+the face kept, and the working's entry is finished in its folder, the session publishes the entry, with no preview, and a fix found
 afterward is made as a quick revision. This is the operator's decision of
 27 November 2026: the preview was needed while the site was unpublished
 and its form, content, and style were unsettled, and these are now
@@ -24,25 +24,26 @@ order of work. No 6 Cupel was the first entry carried this way.
 ## What holds for every entry
 
 - **The wear first.** An entry goes up only after its working's 24-hour
-  wear has closed. The record notes the close in the Field Notes of the
-  working's Crafting Notes.
+  wear has closed. The working's folder records the close: `wear_closed`
+  in its `working.toml`.
 - **The sealing is the word.** An entry goes up once its face is kept
-  from the operator's sealing and its Site entry is finished: its Field
-  notes written, and no placeholder anywhere in it. An unfinished Site
-  entry waits, and the liaison hears what it lacks.
+  from the operator's sealing and its entry is finished: `wear_closed` is
+  set, `entry/` holds its sections, `field-notes.md` among them, and no
+  placeholder is anywhere in it. An unfinished entry waits, and the
+  liaison hears what it lacks.
 - **The history is public.** What is committed stays in the repository's
   history, so a private detail cannot be revised away after publishing.
-  The Field notes come only from the Site entry, and the personal-data
-  check runs on every face.
+  The Field notes come only from `entry/field-notes.md`, and the
+  personal-data check runs on every face.
 - **The code settles form.** Every fact of form in the entry (a color, a
   count, a cadence, a font, a position, what the always-on look keeps) is
   checked against the face's kept code before the entry is published.
-- **Only the Site entry is published.** An entry's text comes from the
-  working's Site entry in the record, and its tags from the working's Tags.
-  The working's Crafting Notes are private: their dated Field Notes hold
-  people and places that do not go public, and nothing of them is copied
-  into an entry, the field notes least of all. This is the operator's
-  constraint.
+- **Only `entry/` is read.** An entry's text comes from the files in the
+  working's `entry/`, and its tags from its `working.toml`. Everything
+  else in the folder is private: its notes and its private field notes
+  hold people and places that do not go public. The session never has
+  them, and nothing of them is copied into an entry. This is the
+  operator's constraint.
 - **Field notes are the observations.** They read as an anthropologist's
   notes: what was seen, felt, and done, with no line about the notes
   themselves. No sentence says whether an observation is contemporaneous
@@ -64,41 +65,40 @@ order of work. No 6 Cupel was the first entry carried this way.
 - **The site's English.** American spelling and the serial comma, as the
   rest of the site; the tags by the vocabulary's ranges
   ([site.md](site.md#an-entry)).
-- **The record stays private.** Public text (this repository's pages, a
-  commit, a patch, a bead, a mail) names it only as the operator's own
-  record, and never its tool, its ids or its address. The record's key is
-  never printed.
+- **`sigil-workings` stays private.** Public text (this repository's
+  pages, a commit, a patch, a bead, a mail) names the repository and a
+  file's name or path, and nothing of what a file holds.
 
 ## 1. The mail
 
 The liaison's mail names the working as the Wheel names it, and its
-number, the working's `seq` in `site/wheel/`. The face's name is the
-watch face's title in the record, and its directory is that name in kebab
+number, the working's `seq` in `site/wheel/`. The face's name is `face` in the working's `working.toml`
+(section 2), and its directory is that name in kebab
 case: Cupel is `faces/cupel/` and `entries/6-cupel/`.
 
-## 2. Read the record
+## 2. Read the working's folder
 
-The session reaches the record by the route its own instructions give;
-this page does not name it, since the route is private. Find the working
-in the record by its face's name, then read its subtree whole: the
-working and everything beneath it.
+A working's folder holds private notes beside its entry, and this routine
+does not see them. Take the two things it needs, and nothing else, into the
+session's scratch space, outside this repository:
 
-The working holds three children:
+    sh tools/take-entry.sh <number>-<name> <an empty scratch directory>
 
-- **Crafting Notes** (private): the face's design, its charging and release,
-  and the dated Field Notes of the wear. Read them for the wear's close and
-  for the design's intent; draft nothing from them.
-- **Tags** (dated): one `facet:value` per line.
-- **Site entry**: a head line, then one child for each section the operator
-  publishes.
+The tool makes a clone that holds no file's content and checks out two
+paths of the working alone, so no private file is ever on this session's
+disk. Do not read `sigil-workings` any other way: not its checkout on
+Babbie, and not its repository on GitHub.
 
-Keep a copy of the subtree in the session's scratch space, outside the
-repository, so that the facts can be checked line by line.
+- `working.toml`: `number`, `working`, `stage`, `face`, `tags`, and
+  `wear_closed`.
+- `entry/`: one Markdown file for each section the operator publishes, named
+  as this repository names them, and in this site's own form. `crafting.md`
+  is the section the operator's craft calls Morphology.
 
-The record and its readers move: the Site entry may still be changing while
-the face is copied. Read it again before publishing, and take any change.
-Read the wear's close there too: the Crafting Notes' Field Notes record the
-24-hour close, and without it the entry waits.
+Without `wear_closed`, or without `entry/field-notes.md`, the entry waits;
+tell the liaison which is missing. The operator may still be revising the
+draft: take it again, into a new empty directory, before publishing, and
+take any change.
 
 ## 3. The face's code: the sealing
 
@@ -245,8 +245,8 @@ as Cupel does).
 **The face is the working named.** Before anything is kept, check that the
 face on the watch was the one the due name names. Read its code where the
 gate unzipped it, `target/gate/<face>`, outside the tree git tracks,
-against the working's Site entry in the copy of the subtree kept in
-scratch space (section 2). Compare each color the Site entry names with
+against the working's `entry/` in the directory `take-entry.sh` filled
+(section 2). Compare each color the draft names with
 the colors `watchface.xml` declares and with the images' pixels, each
 count it names (segments, marks, hands) with the code, and its motion (a
 cadence, a sweep) with the XML's expressions. It is read the way section 6
@@ -314,31 +314,39 @@ and its font to that page's open edges.
 
 ## 5. Write the entry
 
-On a branch named for the change, from the Site entry:
+On a branch named for the change, copy the draft: each file of the
+working's `entry/` to the file of the same name in `entries/<n>-<face>/`.
 
-| The Site entry's part | The entry's file |
+| The draft's file | The entry's file |
 |---|---|
-| its head line (№, name, domain, pass, working, line) | none: `site/wheel/` gives the head; check that the working's `line` there is the head line's |
-| Function | `function.md` |
-| Synthesis | `synthesis.md` |
-| Formulation | `formulation.md`, its first line, the statement of intent, as a block quote (`> …`) |
-| Morphology | `crafting.md`: the name's line as a paragraph, then a list, its groups named "Symbolic Reduction" and "Horological Transmutation" as on every entry |
-| Reflections | `reflections.md` |
-| Field notes | `field-notes.md` |
+| none | none: `site/wheel/` gives the head; check that the working's `line` there is the one the liaison's mail names |
+| `entry/function.md` | `function.md` |
+| `entry/synthesis.md` | `synthesis.md` |
+| `entry/formulation.md` | `formulation.md` |
+| `entry/crafting.md` | `crafting.md` |
+| `entry/reflections.md` | `reflections.md` |
+| `entry/field-notes.md` | `field-notes.md` |
 
-Each child of a part is a paragraph, or in Morphology a list item, and its
-words are the record's, with two exceptions, both from
+The draft is written in this site's own form, so the copy converts
+nothing: the Formulation opens with the statement of intent as a block
+quote (`> …`), and `crafting.md` is the name's line as a paragraph, then a
+list whose groups are named "Symbolic Reduction" and "Horological
+Transmutation". Where a file is not in that form, put it in the form the
+other entries keep, and report it under section 9. A file the draft does
+not hold has no file here.
+
+Two things are still checked, both from
 [what holds for every entry](#what-holds-for-every-entry). In the Field
 notes, a sentence or a word that marks an observation contemporaneous or
-retrospective is left out ("I recalled" becomes "I felt"). In any part, a
-sentence that restates the method page's rule is left out, or rewritten
+retrospective is left out ("I recalled" becomes "I felt"). In any section,
+a sentence that restates the method page's rule is left out, or rewritten
 without the restatement where it also carries the working's own content
 (Cupel's Statement of intent keeps "Separatio" and loses "a verbless noun
-phrase: zero copula, zero infinitive, pure present-state"). A part the
-Site entry does not hold has no file.
+phrase: zero copula, zero infinitive, pure present-state"). Either is
+reported under section 9.
 
-`entry.toml` takes `number`, `name`, `face`, the day `published`, and the
-Tags in the record's order. In the same change:
+`entry.toml` takes `number`, `name`, `face`, the day `published`, and
+`tags` from `working.toml`, in its order. In the same change:
 
 - the working in `site/wheel/` gains `face = "<face>"`;
 - a word of a tag shown otherwise than written gains its line in
@@ -361,7 +369,7 @@ images under `assets/drawable/`: there, a color is read from the image's
 pixels and a count from its marks, by sampling the image with a short
 script and by looking at it at full size beside the first look.
 
-Where the record and the code differ, the code is the face: write the
+Where the draft and the code differ, the code is the face: write the
 entry to the code, and keep the difference for the gaps' mail (step 9).
 For Cupel every fact held.
 
@@ -404,11 +412,27 @@ patch, merged and published the same way.
 Where the change touched the sitting's files, pack the new kit from `main`
 (step 3) and mail its SHA-256 with the next sealing's mail.
 
+Once the entry is live, retire its draft, so that this site holds the one
+copy. In the scratch directory `take-entry.sh` filled, which holds those
+two paths and no other:
+
+    w=workings/<number>-<name>
+    git pull --ff-only
+    git rm -r -q "$w/entry"
+    sed -i 's/^stage = .*/stage = "published"/' "$w/working.toml"
+    printf 'entry = "https://escapewheel.org/entries/<n>-<face>/"\n' >> "$w/working.toml"
+    git add "$w/working.toml"
+    git commit -m "Retire a published entry's draft; the site holds it"
+    git push
+
+Then delete that scratch directory. This is the only thing a session of
+this routine writes in `sigil-workings`.
+
 ## 9. The gaps
 
-Where the record did not give what the site needs (a section missing or
-unfinished, a fact of form the code contradicts, a tag outside the ranges,
-a timing line in the Field notes, the method's rule restated in any
-section), mail the liaison once, listing each gap with what the site
-took instead, so that it is carried back into the skills that write the
-record.
+Where the draft did not give what the site needs (a section missing or
+unfinished, a file not in the site's form, a fact of form the code
+contradicts, a tag outside the ranges, a timing line in the Field notes,
+the method's rule restated in any section), mail the liaison once, listing
+each gap with what the site took instead, so that it is carried back into
+the skills that write the folder.

@@ -56,12 +56,13 @@ An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
   HTML and no images.
 
   A section writes no link to the site's own pages: the render makes them,
-  so that every entry links alike and its words stay the record's. In each
+  so that every entry links alike and its words stay
+the draft's. In each
   section, the first use of a glossary term's form links to the term, the
   first use of a working's name, as `site/wheel/` writes it, to the
   working's place on its domain's page, and the first use of an entry's
   name to the entry. A name matches whole and as written, case and
-  diacritics and all, so a Site entry names a working as the Wheel does
+  diacritics and all, so a draft names a working as the Wheel does
   (`Samāna`, `Prāṇa`) and a face by its name (`Athanor`). An entry links
   neither its own working nor itself, a name two workings bear links to
   neither, and a name that is also a term's form links to the term.
@@ -71,8 +72,9 @@ field or a file outside these lists.
 
 An entry's `number` is its working's number in the Wheel's canonical
 sequence: the `seq` of the working in `site/wheel/` that names its face.
-Every working carries its `seq`, as the operator's own record settles it,
-and a domain's page orders a pass of two strands by those numbers alone.
+Every working carries its `seq`; the Wheel's sequence is settled here, in
+`site/wheel/`, at the operator's word, and a domain's page orders a pass of
+two strands by those numbers alone.
 `site check` refuses a working with no `seq`, a number used twice or left
 out, and an entry whose number is not its working's.
 
@@ -168,16 +170,17 @@ and [The ledger](superpowers/specs/2026-11-25-sigil-library-design.md#the-ledger
 
 An entry is drafted as any content site's is:
 
-1. A session writes the entry's files on a branch, from the working's Site
-   entry and Tags in the operator's own record, and opens a patch. Nothing
-   the operator would withhold is drafted.
+1. A session writes the entry's files on a branch, from `entry/` and
+   `working.toml` in the working's folder in `sigil-workings`, and opens a
+   patch. Nothing the operator would withhold is drafted.
 2. The patch merges, and `target/bin/site publish` runs. The operator's
    sitting, which copies the entry's face off the watch, is their word to
    publish; there is no preview, and a fix found afterward is a quick
    revision.
 
 An entry goes up only after its working's 24-hour wear has closed, once its
-face is kept and its Site entry is finished. [new-entry.md](new-entry.md)
+face is kept and its entry is finished in its working's folder.
+[new-entry.md](new-entry.md)
 gives the routine step by step, from the liaison's mail to the published
 page.
 

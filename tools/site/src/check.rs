@@ -593,7 +593,7 @@ fn layered(layers: &Layers) -> Vec<String> {
 /// theirs; a group's workings are numbered in the order listed, save in a
 /// braided pass, whose two strands share its numbers between them; and an
 /// entry's number is its working's. The sequence is settled in the
-/// operator's own record: the sources carry it, and nothing derives it.
+/// sources, at the operator's word, and nothing derives it.
 fn sequence(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
     let mut problems = Vec::new();
     // Each number, with the working that first took it.

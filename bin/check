@@ -9,6 +9,7 @@ cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
 sh tools/test/test-sitting.sh
+sh tools/test/test-take-entry.sh
 (cd tools/frames && corepack pnpm install --frozen-lockfile > /dev/null)
 sh tools/build-tool.sh tokens > /dev/null
 sh tools/build-tool.sh site > /dev/null

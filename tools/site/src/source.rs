@@ -615,8 +615,8 @@ pub struct Working {
     /// anchor of its own.
     pub anchor: Option<String>,
     /// Its number in the Wheel's canonical sequence, from 0: its entry's
-    /// number, once it has one. The sequence is settled in the operator's
-    /// own record and written here; nothing derives it.
+    /// number, once it has one. The sequence is settled here, at the
+    /// operator's word; nothing derives it.
     pub seq: Option<u32>,
     /// One line on what it holds, as plain text.
     pub line: Option<String>,
