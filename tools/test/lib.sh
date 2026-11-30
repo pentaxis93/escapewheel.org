@@ -99,6 +99,7 @@ fail() {
 
 assert_status() { [ "$STATUS" -eq "$1" ] || fail "exit status $STATUS, expected $1"; }
 assert_output() { grep -q -F -- "$1" "$T/output.txt" || fail "output lacks: $1"; }
+assert_no_output() { ! grep -q -F -- "$1" "$T/output.txt" || fail "output holds: $1"; }
 assert_log() { cat "$OUTD"/sitting-*/log.txt | grep -q -F -- "$1" || fail "log lacks: $1"; }
 assert_calls() { grep -q -E -- "$1" "$STANDIN/calls.log" || fail "no call matches: $1"; }
 assert_no_calls() { ! grep -q -E -- "$1" "$STANDIN/calls.log" || fail "a call matches: $1"; }

@@ -151,13 +151,18 @@ sealing's folder and archive stay in `~/.local/state/face-code/sittings`;
 once the sealing has arrived whole they may go:
 `rm -r ~/.local/state/face-code/sittings/sitting-<stamp> ~/.local/state/face-code/sittings/sitting-<stamp>.tar`.
 
-**When `seal` stops**, it says why, and nothing is sent:
+**When `seal` stops**, it says why, and nothing is sent. Where the watch
+was not found, or no address was written, the kit prints the step itself
+last, above `seal`'s own line, so that nothing beyond the terminal is
+needed:
 
 - *the kit refused its arguments*: the kit installed has no unattended
   form. Install the new kit (step B), then seal again.
-- *the watch was not found*: turn Wireless debugging on (step 1b). If the
-  watch's address itself has changed, or none was written, write it as
-  step 1c does.
+- *the watch was not found*: the kit prints where Wireless debugging is on
+  the watch, which is step 1b, and the one line that writes a changed
+  address, from step 1c. Turn Wireless debugging on, and seal again.
+- *no address of the watch is remembered*: the kit prints how to pair
+  this computer with the watch and write its address, which is step 1c.
 - *the watch does not list exactly one face*: more or fewer than one Watch
   Face Push package is on the watch, and nothing was copied. Tell the
   liaison.

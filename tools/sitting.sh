@@ -87,6 +87,8 @@ REMEMBER_DIR=${XDG_STATE_HOME:-$HOME/.local/state}/face-code
 REMEMBER=$REMEMBER_DIR/watch-address
 INPUT_ENDED=no
 RESULT=0
+# The words a stop prints last, by finish: a function's name, or empty.
+STOP_SAYS=
 # Babbie's folder for sittings, and whether any listing of the watch's
 # Watch Face Push packages showed more than one.
 SEND_TO=babbie:face-code/incoming/
@@ -320,6 +322,62 @@ send() {
 	say "It is sent to Babbie. Tell the liaison it is sent, with its SHA-256."
 }
 
+# --- What a stop prints --------------------------------------------------
+#
+# The sitting steps are not on the screen where seal runs, so a stop prints
+# the step the operator needs and points at none by number. A stop names its
+# words in STOP_SAYS, and finish prints them last, so that they are the last
+# thing on the screen above seal's own line.
+
+# say_write_address: the one line that writes the address Wireless
+# debugging shows, to the file the next sealing reads it from.
+say_write_address() {
+	say ""
+	say "  printf '%s\\n' '<the address and port Wireless debugging shows on its main screen>' > '$REMEMBER'"
+}
+
+# say_wireless_debugging: where Wireless debugging is on the watch, for a
+# watch that was not found.
+say_wireless_debugging() {
+	say "On the watch, open Settings → Developer options → Wireless debugging and"
+	say "turn it on. Keep the watch's Wi-Fi on, on the same network as this computer"
+	say "(Settings → Connectivity → Wi-Fi). If Developer options is not in Settings,"
+	say "open Settings → System → About → Versions and tap Build number seven times;"
+	say "then, in Developer options, turn on ADB debugging and Wireless debugging."
+	say "Then seal again. A changed port is found by itself. If the address before"
+	say "the colon on Wireless debugging's main screen has changed, write the address"
+	say "and port it shows there first, on this computer:"
+	say_write_address
+}
+
+say_watch_not_found() {
+	say "The watch was not found."
+	say_wireless_debugging
+}
+
+# say_pair_and_write: how to pair this computer with the watch and write
+# the watch's address, for a sealing that has no address remembered.
+say_pair_and_write() {
+	say "On the watch, turn Wireless debugging on: Settings → Developer options →"
+	say "Wireless debugging. If this computer has never been paired with the watch,"
+	say "open Wireless debugging → Pair new device on the watch, which shows a code"
+	say "and an address with a port, and run on this computer:"
+	say ""
+	say "  adb pair <the address and port the pairing screen shows>"
+	say ""
+	say "Enter the code, and answer Allow when the watch asks. Then write the"
+	say "address and port Wireless debugging shows on its main screen, which is not"
+	say "the pairing screen's, and seal again:"
+	say ""
+	say "  mkdir -p '$REMEMBER_DIR' && chmod 700 '$REMEMBER_DIR'"
+	say_write_address
+}
+
+say_no_address() {
+	say "No address of the watch is remembered."
+	say_pair_and_write
+}
+
 undo_reminder() {
 	say ""
 	say "Step 7, each at your choice: wireless debugging off, ADB debugging off,"
@@ -351,6 +409,10 @@ finish() {
 		fi
 	fi
 	undo_reminder
+	if [ -n "$STOP_SAYS" ]; then
+		say ""
+		"$STOP_SAYS"
+	fi
 	[ "$1" -ne 0 ] && exit "$1"
 	if [ "$UNATTENDED" = yes ]; then
 		[ "$PACKED" = yes ] && [ "$SEALED" = yes ] || exit 1
@@ -401,7 +463,7 @@ ADDR=$(head -n 1 "$REMEMBER" 2> /dev/null | tr -d '\r')
 if [ "$UNATTENDED" = yes ]; then
 	if [ -z "$ADDR" ]; then
 		log "no address is remembered"
-		say "No address of the watch is remembered. Write it as step 1c says, then seal again."
+		STOP_SAYS=say_no_address
 		finish 4
 	fi
 	if connect; then
@@ -410,7 +472,7 @@ if [ "$UNATTENDED" = yes ]; then
 		log "connected after the remembered address failed"
 	else
 		log "could not connect to the watch"
-		say "The watch was not found. Turn Wireless debugging on. If its address changed, write the new one as step 1c says."
+		STOP_SAYS=say_watch_not_found
 		finish 4
 	fi
 elif [ -n "$ADDR" ]; then
@@ -456,7 +518,7 @@ if [ "$UNATTENDED" = yes ]; then
 	# found, not a watch with no face.
 	if [ "$SLOTS" -eq 0 ] && ! w get-state > /dev/null 2>&1; then
 		log "unattended: the watch did not answer at the listing"
-		say "The watch was not found. Turn Wireless debugging on. If its address changed, write the new one as step 1c says."
+		STOP_SAYS=say_watch_not_found
 		finish 4
 	fi
 	if [ "$SLOTS" -ne 1 ]; then

@@ -483,13 +483,42 @@ test_unattended_two_faces() {
 	teardown
 }
 
+# A stop prints the step the operator needs, since the sitting steps are not
+# on the screen where seal runs: it points at no step by number.
+assert_no_step_pointed_at() {
+	assert_no_output "step 1"
+	assert_no_output "steps 1"
+}
+
+# assert_writes_the_address: the one line that writes a changed address, to
+# the remembered address's own file.
+assert_writes_the_address() {
+	assert_output "printf '%s\\n' '<the address and port Wireless debugging shows on its main screen>' > '$XDG_STATE_HOME/face-code/watch-address'"
+}
+
+assert_says_where_wireless_debugging_is() {
+	assert_output "Settings → Developer options → Wireless debugging"
+	assert_output "Settings → System → About → Versions"
+	assert_output "same network as this computer"
+	assert_writes_the_address
+	assert_no_step_pointed_at
+}
+
+assert_says_how_to_pair_and_write() {
+	assert_output "Wireless debugging → Pair new device"
+	assert_output "adb pair <the address and port the pairing screen shows>"
+	assert_output "mkdir -p '$XDG_STATE_HOME/face-code' && chmod 700 '$XDG_STATE_HOME/face-code'"
+	assert_writes_the_address
+	assert_no_step_pointed_at
+}
+
 test_unattended_no_address() {
 	TEST=unattended_no_address
 	setup "$FIRST_PKG" first.apk
 	run_unattended "Tide Basin"
 	assert_status 4
 	assert_no_stdout
-	assert_output "step 1c"
+	assert_says_how_to_pair_and_write
 	assert_no_file "$STANDIN/calls.log"
 	assert_asked_nothing
 	teardown
@@ -504,6 +533,7 @@ test_unattended_watch_not_found() {
 	assert_status 4
 	assert_no_stdout
 	assert_output "The watch was not found"
+	assert_says_where_wireless_debugging_is
 	assert_calls '^adb mdns services$'
 	assert_no_calls '^adb -s'
 	assert_asked_nothing
@@ -583,6 +613,7 @@ EOF
 	assert_status 4
 	assert_no_stdout
 	assert_output "The watch was not found"
+	assert_says_where_wireless_debugging_is
 	assert_no_calls ' pm path '
 	assert_asked_nothing
 	assert_no_file "$T/hold"
