@@ -1576,7 +1576,10 @@ fn ledger(sets: &[&Set], entries: &[(Entry, Option<Face>)], mut mode: Ledger) ->
     let turns = !sequence.is_empty() && !matches!(mode, Ledger::Map { open: false, .. });
     // A pass with a face keeps a column for its faces, so that every name
     // in it stands in one line with the others.
-    let faced = turns && sequence.iter().any(|(_, w)| entry_of(w, entries).is_some());
+    let faced = turns
+        && sequence
+            .iter()
+            .any(|(_, w)| !entries_of(w, entries).is_empty());
     let mut out = String::from(if faced {
         "<div class=\"ledger faced\">\n"
     } else {
@@ -1602,39 +1605,28 @@ fn ledger(sets: &[&Set], entries: &[(Entry, Option<Face>)], mut mode: Ledger) ->
         for (strand, station) in sequence {
             let side = SIDES[strand];
             let mark = breath(side);
-            let of = format!(
+            let strand_of = format!(
                 "<span class=\"strand-of\">{}: </span>",
                 escape(headings[strand])
             );
             let name = escape(&station.name);
-            let entry = entry_of(station, entries);
-            let face = entry.map_or_else(String::new, |(entry, face)| {
-                small_linked(face.as_ref(), entry).trim_end().to_owned()
-            });
-            let link = entry.map_or_else(String::new, |(entry, _)| {
-                format!(
-                    "<a class=\"entry-link\" href=\"{}\">{}</a>",
-                    entry_path(entry),
-                    numbered(entry)
-                )
-            });
-            let class = if entry.is_some() { " made" } else { "" };
+            let of = entries_of(station, entries);
+            let (face, link, class) = unit(&of);
             let _ = match &mut mode {
                 Ledger::Map { path, soon, .. } => {
-                    let what = match entry {
-                        Some((entry, _)) => {
-                            soon.after([entry]);
-                            format!("<span class=\"name\">{name}</span>{link}")
-                        }
-                        None => format!(
+                    let what = if of.is_empty() {
+                        format!(
                             "<a class=\"name\" href=\"{path}#{}\">{name}</a>{}",
                             station.anchor(),
                             if soon.here() { SOON } else { "" }
-                        ),
+                        )
+                    } else {
+                        soon.after(of.iter().map(|(e, _)| e));
+                        format!("<span class=\"name\">{name}</span>{link}")
                     };
                     writeln!(
                         out,
-                        "<li class=\"turn {side}{class}\">{mark}{face}<div class=\"what\">{of}{what}</div></li>"
+                        "<li class=\"turn {side}{class}\">{mark}{face}<div class=\"what\">{strand_of}{what}</div></li>"
                     )
                 }
                 Ledger::Page { links, .. } => {
@@ -1646,7 +1638,7 @@ fn ledger(sets: &[&Set], entries: &[(Entry, Option<Face>)], mut mode: Ledger) ->
                     });
                     writeln!(
                         out,
-                        "<li class=\"turn {side}{class}\" id=\"{}\">{mark}{face}<div class=\"what\">{of}<span class=\"name\">{name}</span>{line}{link}</div></li>",
+                        "<li class=\"turn {side}{class}\" id=\"{}\">{mark}{face}<div class=\"what\">{strand_of}<span class=\"name\">{name}</span>{line}{link}</div></li>",
                         station.anchor()
                     )
                 }
@@ -1656,6 +1648,37 @@ fn ledger(sets: &[&Set], entries: &[(Entry, Option<Face>)], mut mode: Ledger) ->
     }
     out.push_str("</div>\n");
     out
+}
+
+/// What a station's entries make of it wherever it stands: its faces, its
+/// link and its class. A station with no face has none of them. One face is
+/// set as a station always was: the small face, linked, and the entry's
+/// number and name. A chord's faces stand together in one row, first cast
+/// first, each linked for a pointer, and after the number, once, each
+/// face's name is the link a keyboard meets.
+fn unit(of: &[&Kept]) -> (String, String, &'static str) {
+    match of {
+        [] => (String::new(), String::new(), ""),
+        [(entry, face)] => (
+            small_linked(face.as_ref(), entry).trim_end().to_owned(),
+            format!(
+                "<a class=\"entry-link\" href=\"{}\">{}</a>",
+                entry_path(entry),
+                numbered(entry)
+            ),
+            " made",
+        ),
+        _ => (
+            format!(
+                "<div class=\"faces\">{}</div>",
+                of.iter()
+                    .map(|(entry, face)| small_linked(face.as_ref(), entry).trim_end().to_owned())
+                    .collect::<String>()
+            ),
+            faces_linked(of),
+            " made chord",
+        ),
+    }
 }
 
 /// A part's published entries, in the entries' order.

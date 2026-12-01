@@ -1,0 +1,17 @@
+/* A chord: a station's faces together, in the order they were cast, all of
+   one size, with nothing between them. In a turn of the ledger they take a
+   row of their own across the turn's width, above the station's mark and
+   name, which keep their columns, so that no station of one face moves and
+   a column's names stay in line. Where the row is narrow the faces shrink
+   together, down to the least size, and then the row wraps. */
+.faces { display: flex; flex-wrap: wrap; gap: var(--space-2); min-width: 0; }
+.faces > .face-link { flex: 0 1 var(--well-size); min-width: calc(var(--geometry-face-least) + 2 * var(--dial-ring)); }
+.faces .well { width: 100%; }
+.turn.chord > .faces { grid-area: 1 / 1 / 2 / -1; }
+.turn.chord > .breath { grid-area: 2 / 1; }
+.turn.chord > .what { grid-area: 2 / 2; }
+@media (min-width: 721px) {
+  .ledger.faced .turn.chord > .faces { grid-area: 1 / 2 / 2 / -1; }
+  .ledger.faced .turn.chord > .breath { grid-area: 2 / 1; }
+  .ledger.faced .turn.chord > .what { grid-area: 2 / 3; }
+}

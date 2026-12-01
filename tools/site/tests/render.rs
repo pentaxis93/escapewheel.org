@@ -3236,3 +3236,60 @@ fn the_dial_marks_a_chord_and_its_key_says_so_only_then() {
     assert!(!home.contains("chord-mark"), "{home}");
     assert!(!home.contains("A station holding a chord"), "{home}");
 }
+
+#[test]
+fn a_station_that_holds_a_chord_shows_its_faces_as_one_unit() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    let turn = |page: &str, open: &str| -> String {
+        let at = page
+            .find(open)
+            .unwrap_or_else(|| panic!("{open:?} in {page}"));
+        page[at..at + page[at..].find("</li>").unwrap()].to_owned()
+    };
+    let calcination = turn(
+        &hub,
+        "<li class=\"turn a made chord\" id=\"calcination\"><span class=\"breath a\" aria-hidden=\"true\"></span><div class=\"faces\">",
+    );
+    assert_eq!(
+        entry_order(&calcination),
+        ["2-tide-basin", "2-meniscus", "2-nadir"],
+        "{calcination}"
+    );
+    assert_eq!(calcination.matches("class=\"face-link\"").count(), 3);
+    assert!(
+        calcination.contains("</div><div class=\"what\"><span class=\"strand-of\">"),
+        "{calcination}"
+    );
+    assert!(
+        calcination.contains("<span class=\"entry-link\"><span class=\"number\">№ 2</span> <a href=\"/entries/2-tide-basin/\">Tide Basin</a> · <a href=\"/entries/2-meniscus/\">Meniscus</a> · <a href=\"/entries/2-nadir/\">Nadir</a></span>"),
+        "{calcination}"
+    );
+    // A station with one face is set as it always was.
+    let prana = turn(&hub, "<li class=\"turn b made\" id=\"prana\">");
+    assert!(
+        prana.contains("<a class=\"entry-link\" href=\"/entries/3-cupel/\"><span class=\"number\">№ 3</span> Cupel</a>"),
+        "{prana}"
+    );
+    assert!(!prana.contains("class=\"faces\""), "{prana}");
+    // The apex holds a chord of two, and the map sets both chords alike.
+    turn(&hub, "<li class=\"turn a made chord\" id=\"banishing\">");
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let banishing = turn(
+        &home,
+        "<li class=\"turn a made chord\"><span class=\"breath a\" aria-hidden=\"true\"></span><div class=\"faces\">",
+    );
+    assert_eq!(
+        entry_order(&banishing),
+        ["0-salt-and-void", "0-panthera"],
+        "{banishing}"
+    );
+    assert_eq!(
+        home.matches("class=\"turn a made chord\"").count(),
+        2,
+        "{home}"
+    );
+}
