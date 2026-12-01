@@ -575,6 +575,9 @@ window.ready = true;
   const chords = p => p.evaluate(() => [...document.querySelectorAll(".faces, .chord-faces")].map(row => [...row.querySelectorAll(".well")].map(w => { const r = w.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width }; })));
   const even = row => row.every(w => Math.abs(w.width - row[0].width) < 1);
   const ordered = row => row.every((w, i) => i === 0 || w.top > row[i - 1].top + 1 || (Math.abs(w.top - row[i - 1].top) < 1 && w.left > row[i - 1].left));
+  // Faces side by side in a row stand a gap apart and no more, so that a
+  // wide row does not spread them across its width.
+  const together = row => row.every((w, i) => i === 0 || Math.abs(w.top - row[i - 1].top) >= 1 || w.left - (row[i - 1].left + row[i - 1].width) <= 24);
   const sideways = p => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
   {
     const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
@@ -582,6 +585,7 @@ window.ready = true;
     await settle(p);
     const rows = await chords(p);
     check(rows.length === 2 && rows.every(even) && rows.every(ordered) && rows.every(row => row.every(w => Math.abs(w.top - row[0].top) < 1)), `wide, a station's faces stand in one row, of one size and in casting order (${rows.map(r => r.length).join(", ")})`);
+    check(rows.every(together), `wide, a station's faces stand together, a gap apart (${rows.map(r => r.map(w => w.left.toFixed(0)).join("/")).join(", ")})`);
     const single = await p.evaluate(() => {
       const one = document.querySelector("#prana .well").getBoundingClientRect().width;
       const turn = document.querySelector("#calcination .faces .well").getBoundingClientRect().width;
@@ -631,6 +635,7 @@ window.ready = true;
     const [row] = await chords(p);
     check(found.after && found.before && found.below, `at ${width} px a face's chord stands after its face and before its notes`);
     check(row.length === 3 && even(row) && ordered(row), `at ${width} px the chord's three faces are of one size, in casting order`);
+    check(together(row), `at ${width} px the chord's faces stand together, a gap apart (${row.map(w => w.left.toFixed(0)).join("/")})`);
     check(found.current === "page" && found.unlinked && found.linked, "the page's own face in its chord is no link, and is the current page");
     check(asked === 1, `the page asks for its own face's code once, though two wells draw it (${asked})`);
     await p.close();
