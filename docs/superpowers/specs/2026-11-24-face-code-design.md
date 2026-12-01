@@ -80,12 +80,23 @@ precondition, and nothing more is said of it.
 - **Nothing is left changed on the watch or the phone without the
   operator's agreement.**
 - **The operator's hand runs a sitting's computer side, at the side
-  computer.** This design first decided that a session on Babbie runs it
-  over `ssh`, as the route with the least friction. On 27 November 2026 the
-  operator restored their decision of 18 November that Babbie's general key
-  comes off their own devices, so no session holds a key to the side
-  computer. The change `device-keys` turned the direction around: Oreb
-  runs the sealing and calls Babbie, and no session reaches Oreb.
+  computer.** No session holds a key to the side computer. The change
+  `device-keys` turned the direction around: Oreb runs the sealing and
+  calls Babbie, and no session reaches Oreb. The principle's record, in
+  order:
+  - 24 November 2026, as this design was first written, before the
+    repository's fresh root: no route rests on Babbie logging into the
+    operator's computers, since that access was to come off them, by the
+    operator's decision of 18 November, about 16:29 UTC, given for
+    security.
+  - 26 November 2026: a session on Babbie runs the sitting over `ssh`, as
+    the route with the least friction, by the operator's decision of that
+    day that sessions on Babbie log into the operator's own computers. When
+    that decision was put to the operator, their decision of 18 November
+    was not named to them. Superseded the next day; it no longer holds.
+  - 27 November 2026: after the Gazette's report of that day, the operator
+    restored their decision of 18 November. Babbie's general key came off
+    Oreb that day and off Mani on 30 November.
 - **The renderer is wff_web, pinned to one commit and kept in the
   repository.** A small kept patch is allowed where a shortfall changes the
   face, each listed as a departure and prepared as an upstream report. A
