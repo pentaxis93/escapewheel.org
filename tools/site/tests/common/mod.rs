@@ -163,7 +163,10 @@ pub fn readings(root: &Path, text: &str) {
 pub const TONOS_READING: &str = "# Readings\n\n## Tonos (92e4626f94fa)\n\nRead.\n";
 
 /// A made-up glossary of two terms.
-pub const TWO_TERMS: &str = "[[term]]\nname = \"Zero point\"\nforms = [\"zero point\", \"zero-point\"]\ndefinition = \"Where the Hub begins, and the Wheel returns.\"\n\n[[term]]\nname = \"Hub\"\nforms = [\"Hub\"]\ndefinition = \"The first part, the Hub, and its zero point.\"\n";
+pub const TWO_TERMS: &str = "[[term]]\nname = \"Zero point\"\nforms = [\"zero point\", \"zero-point\"]\ndefinition = \"Where the Hub begins, and the Wheel returns.\"\nown = true\n\n[[term]]\nname = \"Hub\"\nforms = [\"Hub\"]\ndefinition = \"The first part, the Hub, and its zero point.\"\nown = true\n";
+
+/// The two terms of `TWO_TERMS` with no shape, which the check refuses.
+pub const SHAPELESS: &str = "[[term]]\nname = \"Zero point\"\nforms = [\"zero point\", \"zero-point\"]\ndefinition = \"Where the Hub begins, and the Wheel returns.\"\n\n[[term]]\nname = \"Hub\"\nforms = [\"Hub\"]\ndefinition = \"The first part, the Hub, and its zero point.\"\n";
 
 /// The spec's example term, the seal's fixed vector: it seals as
 /// `92e4626f94fa`.

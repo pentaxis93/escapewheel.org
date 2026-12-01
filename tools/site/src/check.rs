@@ -785,14 +785,11 @@ fn glossary(terms: &[Term], readings: &[String]) -> Vec<String> {
                 .into_iter()
                 .map(|p| format!("{at}: {p}")),
         );
-        // Until the once-over, a term that carries no shape passes as it did.
-        if glossary::shaped(term) {
-            problems.extend(
-                glossary::rules(term, readings)
-                    .into_iter()
-                    .map(|p| format!("{at}: {p}")),
-            );
-        }
+        problems.extend(
+            glossary::rules(term, readings)
+                .into_iter()
+                .map(|p| format!("{at}: {p}")),
+        );
     }
     problems
 }

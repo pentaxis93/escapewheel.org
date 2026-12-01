@@ -1070,7 +1070,7 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
     common::glossary(
         s.path(),
         &format!(
-            "{}\n[[term]]\nname = \"Quarter\"\nforms = [\"Quarter\"]\ndefinition = \"A part beside the Hub.\"\n",
+            "{}\n[[term]]\nname = \"Quarter\"\nforms = [\"Quarter\"]\ndefinition = \"A part beside the Hub.\"\nown = true\n",
             common::TWO_TERMS
         ),
     );
@@ -1196,7 +1196,7 @@ fn a_sections_label_links_to_its_term_where_the_glossary_has_one() {
     common::glossary(
         s.path(),
         &format!(
-            "{}\n[[term]]\nname = \"Morphology\"\nforms = [\"Morphology\"]\ndefinition = \"A face's form.\"\n",
+            "{}\n[[term]]\nname = \"Morphology\"\nforms = [\"Morphology\"]\ndefinition = \"A face's form.\"\nown = true\n",
             common::TWO_TERMS
         ),
     );
@@ -1272,7 +1272,7 @@ fn a_transliterated_name_keeps_a_plain_anchor_and_its_place_in_the_alphabet() {
     );
     common::glossary(
         s.path(),
-        "[[term]]\nname = \"Verbless\"\nforms = [\"verbless\"]\ndefinition = \"Without a verb.\"\n\n[[term]]\nname = \"Vāyus\"\nforms = [\"vāyus\"]\ndefinition = \"The winds.\"\n\n[[term]]\nname = \"Taḥliya\"\nforms = [\"taḥliya\"]\ndefinition = \"Adorning.\"\n",
+        "[[term]]\nname = \"Verbless\"\nforms = [\"verbless\"]\ndefinition = \"Without a verb.\"\nown = true\n\n[[term]]\nname = \"Vāyus\"\nforms = [\"vāyus\"]\ndefinition = \"The winds.\"\nown = true\n\n[[term]]\nname = \"Taḥliya\"\nforms = [\"taḥliya\"]\ndefinition = \"Adorning.\"\nown = true\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
@@ -1829,7 +1829,7 @@ fn a_strands_heading_links_its_terms_once_on_the_page() {
     );
     common::glossary(
         s.path(),
-        "[[term]]\nname = \"Clearing\"\nforms = [\"Clearing\"]\ndefinition = \"Making space.\"\n\n[[term]]\nname = \"Solve\"\nforms = [\"solve\"]\ndefinition = \"Dissolving.\"\n\n[[term]]\nname = \"Vayus\"\nforms = [\"five vayus\"]\ndefinition = \"Winds.\"\n",
+        "[[term]]\nname = \"Clearing\"\nforms = [\"Clearing\"]\ndefinition = \"Making space.\"\nown = true\n\n[[term]]\nname = \"Solve\"\nforms = [\"solve\"]\ndefinition = \"Dissolving.\"\nown = true\n\n[[term]]\nname = \"Vayus\"\nforms = [\"five vayus\"]\ndefinition = \"Winds.\"\nown = true\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
@@ -2211,7 +2211,7 @@ fn the_glossary_is_a_second_way_through_the_method_included() {
     common::two_parts(s.path());
     common::glossary(
         s.path(),
-        "[[term]]\nname = \"Zero point\"\nforms = [\"zero point\"]\ndefinition = \"Where it begins.\"\n\n[[term]]\nname = \"Carrier seal\"\nforms = [\"carrier seal\"]\ndefinition = \"A seal.\"\n\n[[term]]\nname = \"The Braid\"\nforms = [\"the Braid\"]\ndefinition = \"Two in turn.\"\n",
+        "[[term]]\nname = \"Zero point\"\nforms = [\"zero point\"]\ndefinition = \"Where it begins.\"\nown = true\n\n[[term]]\nname = \"Carrier seal\"\nforms = [\"carrier seal\"]\ndefinition = \"A seal.\"\nown = true\n\n[[term]]\nname = \"The Braid\"\nforms = [\"the Braid\"]\ndefinition = \"Two in turn.\"\nown = true\n",
     );
     common::write(s.path(), "site/copy/home.md", "Home, with the Braid.\n");
     common::write(
@@ -2263,7 +2263,7 @@ fn a_link_to_the_method_leads_to_it_and_in_a_twin_to_its_twin() {
     common::two_parts(s.path());
     common::glossary(
         s.path(),
-        "[[term]]\nname = \"Zero point\"\nforms = [\"zero point\"]\ndefinition = \"Where it begins, by [the method](/method/).\"\n",
+        "[[term]]\nname = \"Zero point\"\nforms = [\"zero point\"]\ndefinition = \"Where it begins, by [the method](/method/).\"\nown = true\n",
     );
     common::write(
         s.path(),
@@ -3028,7 +3028,7 @@ fn the_installation_pages_copy_links_the_glossary_and_is_listed_there() {
     let s = site();
     common::glossary(
         s.path(),
-        "[[term]]\nname = \"Watch Face Format\"\nforms = [\"Watch Face Format\"]\ndefinition = \"A format.\"\n",
+        "[[term]]\nname = \"Watch Face Format\"\nforms = [\"Watch Face Format\"]\ndefinition = \"A format.\"\nown = true\n",
     );
     common::write(
         s.path(),

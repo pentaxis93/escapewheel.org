@@ -386,11 +386,10 @@ that says so, and the form links.
 
 ## Where the step runs
 
-The step belongs in `docs/new-entry.md`'s routine, once the routine names it:
-after the facts of form are checked against the face's code, since that check
-may still rewrite a sentence, and before the checks and the look, run this skill
-on the entry. And in the once-over, which
-runs the steps over what is already published.
+The step is `docs/new-entry.md`'s step 7, "The glossary pass": after the
+facts of form are checked against the face's code, since that check may still
+rewrite a sentence, and before the checks and the look, run this skill on the
+entry. The once-over runs the same steps over what is already published.
 
 The gathering and the research may begin as soon as the draft is taken from the
 working's folder, in the wait for the sealing. The sealing is the operator's

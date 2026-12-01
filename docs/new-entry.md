@@ -79,6 +79,9 @@ order of work. No 6 Cupel was the first entry carried this way.
   Zero's physics of ground, Tide Basin's three registers, or Cupel's
   polarity of essence and dross. This is the operator's decision of
   27 November 2026: the shared method belongs where the method is taught.
+- **Every term is defined.** Every term of art the entry uses is defined
+  in the glossary, sourced in its own lineage and read by a second reader,
+  or reported (step 7).
 - **The site's English.** American spelling and the serial comma, as the
   rest of the site; the tags by the vocabulary's ranges
   ([site.md](site.md#an-entry)).
@@ -349,7 +352,7 @@ nothing: the Formulation opens with the statement of intent as a block
 quote (`> …`), and `crafting.md` is the name's line as a paragraph, then a
 list whose groups are named "Symbolic Reduction" and "Horological
 Transmutation". Where a file is not in that form, put it in the form the
-other entries keep, and report it under section 9. A file the draft does
+other entries keep, and report it under section 10. A file the draft does
 not hold has no file here.
 
 Two things are still checked, both from
@@ -360,7 +363,7 @@ a sentence that restates the method page's rule is left out, or rewritten
 without the restatement where it also carries the working's own content
 (Cupel's Statement of intent keeps "Separatio" and loses "a verbless noun
 phrase: zero copula, zero infinitive, pure present-state"). Either is
-reported under section 9.
+reported under section 10.
 
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and
 `tags` from `working.toml`, in its order. In the same change:
@@ -387,10 +390,23 @@ pixels and a count from its marks, by sampling the image with a short
 script and by looking at it at full size beside the first look.
 
 Where the draft and the code differ, the code is the face: write the
-entry to the code, and keep the difference for the gaps' mail (step 9).
+entry to the code, and keep the difference for the gaps' mail (step 10).
 For Cupel every fact held.
 
-## 7. Check, look, and patch
+## 7. The glossary pass
+
+Run [the glossary-pass skill](../skills/glossary-pass/SKILL.md) on the
+entry, now that its facts of form stand: find the terms of art the entry
+uses and the render leaves bare, source each in its own lineage, have a
+second reader check each definition against its source, seal what passes,
+and confirm from the rendered entry what now links. The gathering and the
+research may begin as soon as the draft is taken from the working's
+folder, in the wait for the sealing. The entry goes up at the sealing with
+every term that is read by then; a term still unread follows as a quick
+revision, and the closing mail names it. The pass's report goes into the
+patch's description and into that mail.
+
+## 8. Check, look, and patch
 
 ```sh
 target/bin/site check
@@ -426,12 +442,13 @@ and read the entry's stills, wide and narrow, light and dark, with its
 place on its domain's page and its tags' pages. Commit, push the branch, and
 open the patch (the radicle skill).
 
-## 8. Merge and publish
+## 9. Merge and publish
 
 Merge the patch into `main`, then publish from a clean checkout of the
 seed's canonical `main` ([site.md](site.md#publishing)). The entry is live
 when `https://escapewheel.org/entries/<n>-<face>/` serves it; mail the
-liaison that it is live, with its address. A fix found afterward is a new
+liaison that it is live, with its address and the glossary pass's report,
+naming any term still unread (step 7). A fix found afterward is a new
 patch, merged and published the same way.
 
 Until the entry has `library`, the Installation page says "Not linked yet"
@@ -458,7 +475,7 @@ two paths and no other:
 Then delete that scratch directory. This is the only thing a session of
 this routine writes in `sigil-workings`.
 
-## 9. The gaps
+## 10. The gaps
 
 Where the draft did not give what the site needs (a section missing or
 unfinished, a file not in the site's form, a fact of form the code

@@ -836,8 +836,13 @@ fn glossary_has(root: &Path, terms: &str, part: &str) {
 }
 
 #[test]
-fn a_term_with_no_shape_passes_until_the_once_over() {
+fn every_term_has_a_shape() {
     let s = site();
+    glossary_has(
+        s.path(),
+        common::SHAPELESS,
+        "Hub has neither own = true nor a lineage",
+    );
     common::glossary(s.path(), common::TWO_TERMS);
     assert_eq!(problems(s.path()), Vec::<String>::new());
     common::glossary(
@@ -924,7 +929,7 @@ fn names_forms_and_definitions_are_in_nfc() {
     // A decomposed macron, written as the file writes it: an escape.
     let term = |name: &str, form: &str, definition: &str| {
         format!(
-            "[[term]]\nname = \"{name}\"\nforms = [\"{form}\"]\ndefinition = \"{definition}\"\n"
+            "[[term]]\nname = \"{name}\"\nforms = [\"{form}\"]\ndefinition = \"{definition}\"\nown = true\n"
         )
     };
     glossary_has(

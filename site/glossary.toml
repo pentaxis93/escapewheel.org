@@ -2,11 +2,22 @@
 # (case and all, as whole words), and its definition in Markdown. The first
 # use of a form on each page links to the term, and no later use on that
 # page; each definition, and each fold of a page, links its own first uses.
-# It is the entries' vocabulary, so it defines the terms the entries lean on. Transliterations are the scholarly ones, with the
-# marks the site's own fonts can set (the macron, the dot below, the tilde
-# and the acute), written precomposed. A term keeps its plain form among its
-# forms where an entry may write it so. Every definition is the operator's to
-# change.
+# It is the entries' vocabulary, so it defines the terms the entries lean
+# on. Transliterations are the scholarly ones, with the marks the site's own
+# fonts can set (the macron, the dot below, the tilde and the acute), written
+# precomposed. A term keeps its plain form among its forms where an entry may
+# write it so.
+#
+# Every term has one of two shapes. A coinage of the site's own carries
+# `own = true` and nothing else. A term of a lineage or a discipline carries
+# its `lineage`, one `[[term.source]]` for each source its definition rests
+# on (its `cite`, `url`, `at` and `rung`), and `sealed`, the seal of its
+# text as a second reader passed it, whose reading is in
+# site/glossary-readings.md. Such a definition rests on its source in its
+# own lineage and says only what that source says; a sentence of the site's
+# own says so. Any change to a sealed definition, or to its sources, is read
+# again and sealed again. The procedure is skills/glossary-pass/SKILL.md,
+# and the reference is docs/site.md#the-glossary.
 
 [[term]]
 name = "Ambient mode"

@@ -358,8 +358,10 @@ each name, form and definition in Unicode's NFC. Of a term that carries any of
   stands, and `site/glossary-readings.md` holds a reading under that name and
   that seal.
 
-A term that carries none of these has no shape, and until the once-over
-gives each term one, a term with no shape passes as every term did before.
+Every term has a shape: a term that carries none of these, neither
+`own = true` nor a lineage, is refused. The once-over gave every term its
+shape, and the rule holds from the commit at which the file first satisfied
+it.
 `site render` and `site publish` run the check before anything is rendered,
 so a glossary that breaks a rule cannot be published.
 
@@ -533,7 +535,7 @@ template, shapes it with HarfBuzz's rules whole, a word at a time and a
 letter at a time, and keeps those glyphs' outlines, every glyph keeping
 its number and metrics; then it shapes every string again in the font as
 served and stops unless each comes out the same. A text whose strings it
-cannot know stops it too ([new-entry.md](new-entry.md#7-check-look-and-patch)
+cannot know stops it too ([new-entry.md](new-entry.md#8-check-look-and-patch)
 lists them). `tools/site/src/served.rs` holds the rules, and the face
 module's test draws every served face beside its kept one, pixel for
 pixel. For the home page's seven faces this serves 1.8 MB where 2.9 MB is
