@@ -103,10 +103,10 @@ names…").
 misspelling cannot make a lineage of its own.
 
 - **The traditions:** `alchemy`, `buddhism`, `chaos-magic`, `daoism`,
-  `hermeticism`, `kabbalah`, `kashmir-shaivism`, `spare`, `stoicism`,
-  `sufism`, `tantra`, `yoga`.
-- **The disciplines:** `computing`, `grammar`, `horology`, `philosophy`,
-  `physics`, `physiology`.
+  `hermetic-qabalah`, `hermeticism`, `kabbalah`, `kashmir-shaivism`,
+  `spare`, `stoicism`, `sufism`, `tantra`, `thelema`, `yoga`.
+- **The disciplines:** `astronomy`, `computing`, `grammar`, `horology`,
+  `mathematics`, `philosophy`, `physics`, `physiology`.
 
 A person takes their tradition: Austin Osman Spare's term is `spare`. A patch
 whose term needs a lineage the list lacks adds it to the list in the same

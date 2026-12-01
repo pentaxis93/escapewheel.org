@@ -327,10 +327,10 @@ lineage of its own. The list is `LINEAGES` in `tools/site/src/glossary.rs`,
 and it is the code's, not this page's:
 
 - the traditions: `alchemy`, `buddhism`, `chaos-magic`, `daoism`,
-  `hermeticism`, `kabbalah`, `kashmir-shaivism`, `spare`, `stoicism`,
-  `sufism`, `tantra` and `yoga`; and
-- the disciplines: `computing`, `grammar`, `horology`, `philosophy`,
-  `physics` and `physiology`.
+  `hermetic-qabalah`, `hermeticism`, `kabbalah`, `kashmir-shaivism`,
+  `spare`, `stoicism`, `sufism`, `tantra`, `thelema` and `yoga`; and
+- the disciplines: `astronomy`, `computing`, `grammar`, `horology`,
+  `mathematics`, `philosophy`, `physics` and `physiology`.
 
 A person takes their tradition: Austin Osman Spare's term is `spare`. A patch
 whose term needs a lineage the list lacks adds it to `LINEAGES` in the same

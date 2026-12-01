@@ -11,7 +11,34 @@
 [[term]]
 name = "Ambient mode"
 forms = ["ambient mode", "ambient modes", "Ambient Mode"]
-definition = "The low-power, always-on state of a watch's display. Each face has a reduced form for it, which an entry shows when Ambient is chosen under its dial."
+definition = "The low-power state of a Wear OS device's display, in which the display dims to conserve power ([Android Developers, \"Always-on\"](https://developer.android.com/training/wearables/always-on)). Android Developers asks that every watch face have an ambient mode as well as an interactive one, and that it light as few pixels as it can ([Android Developers, \"Ambient mode\"](https://developer.android.com/training/wearables/wff/ambient)). Here each face has a reduced form for the state, which an entry shows when Ambient is chosen under its dial."
+lineage = "computing"
+sealed = "270cee83957b"
+
+[[term.source]]
+cite = "Android Developers, \"Always-on\""
+url = "https://developer.android.com/training/wearables/always-on"
+at = "Key Concepts, the Ambient bullet"
+rung = 1
+
+[[term.source]]
+cite = "Android Developers, \"Ambient mode\" (Watch Face Format)"
+url = "https://developer.android.com/training/wearables/wff/ambient"
+at = "the page's opening paragraph, \"All watch faces should have not only an interactive mode...\""
+rung = 1
+
+[[term]]
+name = "Amplitude modulation"
+forms = ["amplitude modulation"]
+definition = "Changing the amplitude of a carrier wave by some means so that the resultant waveform transmits a signal conveying information ([Glossary of Meteorology, \"amplitude modulation\"](https://glossary.ametsoc.org/wiki/Amplitude_modulation)). Here Unison's notes mean no carrier or signal: the term names the sine-weighted swelling and fading of the expanding ripples, which they liken to the sound of a struck bell."
+lineage = "physics"
+sealed = "d94cd210dc4a"
+
+[[term.source]]
+cite = "American Meteorological Society, Glossary of Meteorology, \"amplitude modulation\""
+url = "https://glossary.ametsoc.org/wiki/Amplitude_modulation"
+at = "The entry \"amplitude modulation\", first sentence"
+rung = 2
 
 [[term]]
 name = "Apex"
@@ -22,34 +49,167 @@ own = true
 [[term]]
 name = "Anchor seed"
 forms = ["anchor seeds", "anchor seed"]
-definition = "A figure or form that stands in a Quarter before its passes are worked out, and anchors it. A seed is not yet a working, and bears no number."
+definition = "A figure or form that stands in a Quarter before its passes are worked out, as Raphael and Sarasvatī stand in the East. A seed is not a working, and bears no number."
 own = true
+
+[[term]]
+name = "API level"
+forms = ["API level"]
+definition = "An integer value that uniquely identifies the framework API revision offered by a version of the Android platform; each platform version supports exactly one API level ([Android Developers, \"What is API level?\"](https://developer.android.com/guide/topics/manifest/uses-sdk-element)). Watch Face Format's fourth version requires Wear OS 6 and API level 36 ([Android Developers, \"Watch Face Format\"](https://developer.android.com/training/wearables/wff)). Here Wear OS 6 is the release that the Installation page names as API level 36."
+lineage = "computing"
+sealed = "8cfa94eb87c4"
+
+[[term.source]]
+cite = "Android Developers, \"<uses-sdk>\" (What is API level?)"
+url = "https://developer.android.com/guide/topics/manifest/uses-sdk-element"
+at = "What is API level?"
+rung = 1
+
+[[term.source]]
+cite = "Android Developers, \"Watch Face Format\""
+url = "https://developer.android.com/training/wearables/wff"
+at = "Versioning in WFF, the table"
+rung = 1
 
 [[term]]
 name = "Archetype"
 forms = ["archetype", "archetypes", "Archetype", "archetypal"]
-definition = "An innate, timeless state or figure, such as the strength of a tiger or the stillness of equanimity. Each working holds one."
+definition = "An innate, timeless state, such as the strength of a tiger or the stillness of equanimity. Each working holds one."
 own = true
+
+[[term]]
+name = "Athanor"
+forms = ["athanor"]
+definition = "The alchemists' furnace: Ruland's *Lexicon of Alchemy* calls it, 'both philosophical and arcane', 'an oven adapted for composing the stone of the philosophers', in which 'the required heat is suitably and uniformly imparted' ([Ruland, *Lexicon of Alchemy*, trans. Waite, s.v. Athanor](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)); Newman's glossary of Newton's chymistry has it, simply, as 'A chemical furnace' ([*The Chymistry of Isaac Newton*, Glossary, s.v. Athanor](https://webapp1.dlib.indiana.edu/newton/reference/glossary.do)). Here the face Athanor takes its name from it."
+lineage = "alchemy"
+sealed = "79fc245482a3"
+
+[[term.source]]
+cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
+url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
+at = "s.v. Athanor (\"Called both philosophical and arcane\")"
+rung = 1
+
+[[term.source]]
+cite = "*The Chymistry of Isaac Newton*, Glossary (Indiana University; William R. Newman, general editor)"
+url = "https://webapp1.dlib.indiana.edu/newton/reference/glossary.do"
+at = "Athanor"
+rung = 2
 
 [[term]]
 name = "Austin Osman Spare"
 forms = ["Austin Osman Spare", "Spare"]
-definition = "English draftsman and occultist (1886–1956). *The Book of Pleasure (Self-Love): The Psychology of Ecstasy* (1913) sets out the procedure from which these workings descend: a desire stated in one sentence, reduced to its letters, combined into a sigil, and consigned to the subconscious. Kia and Zos are his terms. The Internet Archive holds [*The Writings of Austin Osman Spare*](https://archive.org/details/writingsofaustin0000aust), which gathers *The Book of Pleasure* with *Automatic Drawings*, *Anathema of Zos*, and *The Focus of Life*."
+definition = "British artist and occult writer (1886–1956), listed so by the [Victoria and Albert Museum](https://collections.vam.ac.uk/item/O79290/self-portrait-drawing-spare-austin-osman/). His *The Book of Pleasure* (1913) tells how a sentence of desire is made into a sigil by combining its letters, and the sigil sent into the subconsciousness ([*The Book of Pleasure*, \"Sigils. Belief with Protection\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). Here, the site's workings descend from it. Kia ([*The Book of Pleasure*, \"Definitions\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)) and Zos ([*The Anathema of Zos*](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Anathema_of_Zos.html)) are his terms."
+lineage = "spare"
+sealed = "abc08762a652"
+
+[[term.source]]
+cite = "Victoria and Albert Museum, Self portrait (drawing by Austin Osman Spare)"
+url = "https://collections.vam.ac.uk/item/O79290/self-portrait-drawing-spare-austin-osman/"
+at = "Brief description; Gallery label"
+rung = 2
+
+
+[[term.source]]
+cite = "Austin Osman Spare, The Book of Pleasure (Self-Love): The Psychology of Ecstasy (1913), Thelemagick Library transcription"
+url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html"
+at = "\"Sigils. Belief with Protection\" (opens \"I will now explain their creation and use\"); \"Definitions\" (\"Kia: The absolute freedom\")"
+rung = 1
+
+[[term.source]]
+cite = "Austin Osman Spare, Anathema of Zos: The Sermon to the Hypocrites, Thelemagick Library transcription"
+url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Anathema_of_Zos.html"
+at = "The sermon's opening speech (\"O, ye whose future is in other hands!\")"
+rung = 1
+
+[[term]]
+name = "Autonomic nervous system"
+forms = ["autonomic", "parasympathetic"]
+definition = "The autonomic nervous system \"regulates many of the internal organs through a balance of two aspects, or divisions\", the sympathetic and the parasympathetic. The sympathetic is associated with the fight-or-flight response, and parasympathetic activity is called \"rest and digest\" ([OpenStax, *Anatomy and Physiology 2e*, \"15.1 Divisions of the Autonomic Nervous System\"](https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system))."
+lineage = "physiology"
+sealed = "80ce8438bfd6"
+
+[[term.source]]
+cite = "OpenStax (Rice University), Anatomy and Physiology 2e, \"15.1 Divisions of the Autonomic Nervous System\""
+url = "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system"
+at = "15.1, the opening paragraphs; Parasympathetic Division of the Autonomic Nervous System"
+rung = 2
 
 [[term]]
 name = "Bala"
 forms = ["pañca bala", "bala", "balas", "five powers"]
-definition = "The five *bala* (Pāli, 'powers'): *saddhā*, confidence; *viriya*, vigor; *sati*, mindfulness; *samādhi*, collectedness; *paññā*, wisdom ([*Numbered Discourses* 5.13, \"In Brief,\" tr. Bhikkhu Sujato](https://suttacentral.net/an5.13/en/sujato)). They are the five faculties, *indriya*, in their aspect of firmness, each unshakable by its opposite: confidence by faithlessness, vigor by laziness, mindfulness by forgetfulness, collectedness by distraction, wisdom by ignorance (Nyanatiloka, [*Buddhist Dictionary*, s.v. *bala*](https://www.palikanon.com/english/wtb/b_f/bala.htm)). Their *viriya* is that of the iddhipāda, which there founds a concentration and here stands as a power. They are one of the seven sets of the wings to awakening."
+definition = "The five *bala* (Pāli, 'powers'): *saddhā*, faith; *viriya*, energy; *sati*, mindfulness; *samādhi*, concentration; *paññā*, wisdom ([*Numbered Discourses* 5.13, \"In Brief,\" tr. Bhikkhu Sujato](https://suttacentral.net/an5.13/en/sujato); Nyanatiloka, [*Buddhist Dictionary*, s.v. *bala*](https://www.palikanon.com/english/wtb/b_f/bala.htm)). They are the five faculties, *indriya*, in their aspect of firmness, each unshakable by its opposite: faith by faithlessness, energy by laziness, mindfulness by forgetfulness, concentration by distractedness, wisdom by ignorance (Nyanatiloka). Ṭhānissaro Bhikkhu's [table of the wings to awakening](https://www.dhammatalks.org/books/Wings/Section0006.html) lists them, as the five strengths, among the seven sets of the wings to awakening. Here the Wheel's workings render them confidence, vigor, mindfulness, collectedness, and wisdom, and work *viriya* twice, as a base of power in Pass 2 and as a power in Pass 5."
+lineage = "buddhism"
+sealed = "0483b40fbb2b"
+
+[[term.source]]
+cite = "Numbered Discourses 5.13, \"In Brief,\" tr. Bhikkhu Sujato"
+url = "https://suttacentral.net/an5.13/en/sujato"
+at = "the whole discourse, segment 1.3: \"The powers of faith, energy, mindfulness, immersion, and wisdom\""
+rung = 1
+
+[[term.source]]
+cite = "Nyanatiloka, Buddhist Dictionary, s.v. bala"
+url = "https://www.palikanon.com/english/wtb/b_f/bala.htm"
+at = "the entry's opening paragraph, \"Among various groups of powers the following five…\""
+rung = 2
+
+[[term.source]]
+cite = "Ṭhānissaro Bhikkhu, The Wings to Awakening, \"A Table of the Wings to Awakening\""
+url = "https://www.dhammatalks.org/books/Wings/Section0006.html"
+at = "I. The Seven Sets: the heading \"The Five Strengths (bala)\""
+rung = 1
+
+[[term]]
+name = "Balance-cock"
+forms = ["balance-cock", "balance cock"]
+definition = "In a watch, the protective part that supports the top of the balance pivot ([Berner, *cock*](https://dictionary.fhs.swiss/xhr/definition.php?id=845&lang=en&i=0)), a bridge that in its modern form has a lug anchored to a stud ([Fondation de la Haute Horlogerie, \"Balance cock (modern)\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/balance-cock-modern)). In the eighteenth century balance-cocks were decorated with elaborate chasing and engraved with animals, flowers, and leaves ([Fondation de la Haute Horlogerie, \"Balance cock (traditional)\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/balance-cock-traditional)). Here the term names the sweeping curved strokes of Panthera's Solar Cage Bridge that encode the letters S and G."
+lineage = "horology"
+sealed = "0dd02bcb72f5"
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"cock\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=845&lang=en&i=0"
+at = "entry \"cock\" n. (845), opening \"Balance-cock. Protective part that supports the top of the balance pivot\""
+rung = 2
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Balance cock (modern)\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/balance-cock-modern"
+at = "the entry's definition"
+rung = 2
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Balance cock (traditional)\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/balance-cock-traditional"
+at = "the entry's first paragraph, \"In the eighteenth century they were decorated\""
+rung = 2
 
 [[term]]
 name = "Banishing"
 forms = ["banishing"]
-definition = "The classical preliminary operation: the clearing from a space of whatever presides in it, before anything is invoked. What it establishes is baseline vacuity."
+definition = "In Aleister Crowley's *Liber O vel Manus et Sagittae*, one of the \"Rituals of 'Banishing' and 'Invoking'\" to be mastered before the harder methods, the banishing rituals \"should be used at the commencement of any ceremony whatever,\" before a general invocation and a special one; success in banishing \"is known by a 'feeling of cleanliness' in the atmosphere\" ([Crowley, *Liber O*, *The Equinox* I:2, 1909](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). Here the term names the working Banishing and a banishing as the Wheel's faces use it: the clearing that establishes baseline vacuity."
+lineage = "thelema"
+sealed = "34f82756d800"
+
+[[term.source]]
+cite = "Aleister Crowley, Liber O vel Manus et Sagittae sub figura VI, The Equinox vol. I no. 2 (September 1909)"
+url = "https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt"
+at = "Liber O, section II, paragraph 6, item (3) \"Rituals of 'Banishing' and 'Invoking'\"; section IV, paragraphs 3 and 4"
+rung = 1
 
 [[term]]
 name = "Bare life"
 forms = ["bare life", "Bare life"]
-definition = "Giorgio Agamben's *nuda vita* (*Homo Sacer*, 1995): in his account, life as sovereign power strips it and exposes it to death, which is neither *zōē*, the mere fact of living, nor *bios*, a qualified form of life ([Internet Encyclopedia of Philosophy, \"Giorgio Agamben\"](https://iep.utm.edu/agamben/)). These notes take the phrase affirmatively, for the life itself, prior to any qualification."
+definition = "Giorgio Agamben's *nuda vita* (*Homo Sacer*, 1995): in his account, \"life exposed to death,\" especially in the form of sovereign violence, which is neither *bios* nor *zōē* ([Internet Encyclopedia of Philosophy, \"Giorgio Agamben\"](https://iep.utm.edu/agamben/)). These notes take the phrase affirmatively, for the life itself, prior to any qualification."
+lineage = "philosophy"
+sealed = "709304292d63"
+
+[[term.source]]
+cite = "Internet Encyclopedia of Philosophy, \"Giorgio Agamben\""
+url = "https://iep.utm.edu/agamben/"
+at = "3. Politics, on bare life (\"life exposed to death\"; \"Being neither bios nor zoe\"); the bibliography for Homo sacer (1995)"
+rung = 2
 
 [[term]]
 name = "Baseline vacuity"
@@ -58,15 +218,105 @@ definition = "The state a banishing establishes: cleared and receptive, with not
 own = true
 
 [[term]]
+name = "Baton"
+forms = ["baton indices", "hour batons"]
+definition = "In watchmaking, a thick shape: [Berner's dictionary](https://dictionary.fhs.swiss/xhr/definition.php?id=325&lang=en&i=0) gives baton hands, baton indices, and baton numerals as \"of a shape that is quite thick\", and lists the baton among the dial's indexes ([Berner, *dial*](https://dictionary.fhs.swiss/xhr/definition.php?id=511&lang=en&i=0)), while the [Fondation de la Haute Horlogerie](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/hand) lists it among the most common forms of hand. Here the term names the hour indices of Tide Basin, Athanor, and Thermal."
+lineage = "horology"
+sealed = "e6abe6c60511"
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"stick\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=325&lang=en&i=0"
+at = "entry \"stick\" n. (French bâton, 325), the clause \"baton hands, baton indices or baton numerals\""
+rung = 2
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"dial\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=511&lang=en&i=0"
+at = "entry \"dial\" n. (511), the list \"dial indexes\", item 4"
+rung = 2
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Hand\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/hand"
+at = "the list after \"The most common forms are:\""
+rung = 2
+
+[[term]]
+name = "Belief economy"
+forms = ["belief economy"]
+definition = "In these notes, the name for Austin Osman Spare's account of belief as energy that is spent and freed. In *The Book of Pleasure* (1913) a belief can be \"subtracted,\" and what is left is \"free belief or energy,\" which a sigil unites with an organic desire ([*The Book of Pleasure*, \"Ecstasy in Self-love the Obsession\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)); belief, he writes, \"exhausts itself by confession and non-resistance,\" and he calls his formula and sigils \"an economy of energy\" (the same, \"The Psychology of Believing\" and \"The Key to Prophecy\"). Spare does not use the phrase \"belief economy\"; it is the notes' own."
+lineage = "spare"
+sealed = "7146260a0704"
+
+[[term.source]]
+cite = "Austin Osman Spare, The Book of Pleasure (Self-Love): The Psychology of Ecstasy (1913), Thelemagick Library transcription"
+url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html"
+at = "\"Ecstasy in Self-love the Obsession\" (\"Hence let him wait for a belief to be subtracted\"); \"The Psychology of Believing\" (\"Belief exhausts itself by confession and non-resistance\"); \"The Key to Prophecy\" (\"An economy of energy and method of learning by enjoyment\")"
+rung = 1
+
+[[term]]
+name = "Bios"
+forms = ["bios"]
+definition = "Greek, 'life': in the Liddell–Scott–Jones lexicon, not animal life (*zōē*) but life as a mode or manner of living ([Liddell–Scott–Jones, *A Greek–English Lexicon*, entry *bios*](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0057:entry=bi/os1)). Agamben, in the ancient Greek distinction he draws on, takes it as a particular form of life, against *zōē*, natural life ([Internet Encyclopedia of Philosophy, \"Giorgio Agamben\"](https://iep.utm.edu/agamben/))."
+lineage = "philosophy"
+sealed = "f55f1b80094d"
+
+[[term.source]]
+cite = "Liddell, Scott, and Jones, A Greek-English Lexicon, entry bios (Perseus Digital Library)"
+url = "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0057:entry=bi/os1"
+at = "sense A, \"life, i. e. not animal life (ζωή), but mode of life\""
+rung = 2
+
+[[term.source]]
+cite = "Internet Encyclopedia of Philosophy, \"Giorgio Agamben\""
+url = "https://iep.utm.edu/agamben/"
+at = "3. Politics, the paragraph beginning \"As provocative as it is, understanding this claim…\""
+rung = 2
+
+[[term]]
 name = "The Brahmavihāras"
-forms = ["Brahmavihāras", "brahmavihāras", "Brahmavihāra", "brahmavihāra", "Brahmaviharas", "brahmaviharas", "Brahmavihara", "brahmavihara"]
-definition = "The four *brahmavihāras* (Pāli, 'divine abidings'), also the *appamaññā*, the immeasurables, of Buddhist practice: *mettā*, goodwill; *karuṇā*, compassion; *muditā*, empathetic joy; *upekkhā*, equanimity. Ṭhānissaro Bhikkhu's study guide, [*The Sublime Attitudes*](https://www.dhammatalks.org/books/SublimeAttitudes/), gathers their canonical sources from within the Thai Forest tradition. *Mettā*, *karuṇā*, and *muditā* are anchor seeds of the West, and *upekkhā* of the North, where it closes the Wheel."
+forms = ["Brahmavihāras", "brahmavihāras", "Brahmavihāra", "brahmavihāra", "Brahmaviharas", "brahmaviharas", "Brahmavihara", "brahmavihara", "Upekkhā"]
+definition = "The four *brahmavihāras* (Pāli, 'divine abodes'; literally, Ṭhānissaro Bhikkhu says, the 'dwelling place of brahmās'), also called the *appamaññā*, the boundless states: *mettā*, goodwill; *karuṇā*, compassion; *muditā*, empathetic joy; *upekkhā*, equanimity (Nyanatiloka, [*Buddhist Dictionary*, s.v. *brahma-vihāra*](https://www.palikanon.com/english/wtb/b_f/brahma_vihaara.htm); Ṭhānissaro Bhikkhu, [*The Sublime Attitudes*, Introduction, I](https://www.dhammatalks.org/books/SublimeAttitudes/Section0003.html)). Goodwill is the most fundamental of the four, compassion and empathetic joy are applications of it, and equanimity \"acts as an aid to and a check on the other three\" (Ṭhānissaro Bhikkhu). Here *mettā*, *karuṇā*, and *muditā* are anchor seeds of the West, and *upekkhā* is an anchor seed of the North, the last of the Quarters."
+lineage = "buddhism"
+sealed = "35dfee892e74"
+
+[[term.source]]
+cite = "Nyanatiloka, Buddhist Dictionary, s.v. brahma-vihāra"
+url = "https://www.palikanon.com/english/wtb/b_f/brahma_vihaara.htm"
+at = "the entry's opening sentence, \"the 4 'sublime' or 'divine abodes'…\""
+rung = 2
+
+[[term.source]]
+cite = "Ṭhānissaro Bhikkhu, The Sublime Attitudes: A Study Guide on the Brahmavihāras, Introduction"
+url = "https://www.dhammatalks.org/books/SublimeAttitudes/Section0003.html"
+at = "I : Head & Heart Together, the first four paragraphs (\"The term brahmavihāra literally means…\" to \"Equanimity (upekkhā) is a different attitude…\")"
+rung = 1
 
 [[term]]
 name = "The Braid"
 forms = ["the Braid", "The Braid", "braids", "braided"]
 definition = "Chora and Zoe interleaved, clearing and charge, as exhalation and inhalation. Every pass is braided so."
 own = true
+
+[[term]]
+name = "Bridge"
+forms = ["bridgework"]
+definition = "A metal plate under which the pivots of the wheels and pinions turn, secured to the plate by screws and generally named for its function ([Fondation de la Haute Horlogerie, \"Bridge\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/bridge)); in [Berner's dictionary](https://dictionary.fhs.swiss/xhr/definition.php?id=2686&lang=en&i=0) the same part is a bar, and its shape and layout were once cared for \"for the sake of originality or aesthetic effect\". Here the dials draw bridges for their look: Panthera's gold bridgework, and its Solar Cage Bridge, which spans the central aperture and encodes the letters of its matrix."
+lineage = "horology"
+sealed = "8a4c38b73905"
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Bridge\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/bridge"
+at = "the entry's definition and its second sentence"
+rung = 2
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"bar\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=2686&lang=en&i=0"
+at = "entry \"bar\" n. (French pont), the third sense, the one opening \"Metal part in which at least one of the pivots\""
+rung = 2
 
 [[term]]
 name = "Cap height"
@@ -82,10 +332,36 @@ at = "6.1.1 Font-relative Lengths, the cap unit: \"Equal to the used cap-height 
 rung = 1
 
 [[term]]
+name = "Capacitance"
+forms = ["capacitive charge"]
+definition = "The capacitance C of a capacitor is the ratio of the maximum charge Q that can be stored in it to the voltage V applied across its plates, C = Q/V; V is the potential difference between the plates ([OpenStax, *University Physics Volume 2*, 8.1](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance)). A capacitor is a device used to store electrical charge and electrical energy (same section). Here Datum Zero's \"capacitive charge\" names charge held in this way, among the stray charges that earthing drains."
+lineage = "physics"
+sealed = "b53d993de3f3"
+
+[[term.source]]
+cite = "OpenStax, University Physics Volume 2, \"8.1 Capacitors and Capacitance\""
+url = "https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance"
+at = "The opening paragraph (\"A capacitor is a device used to store electrical charge\") and the paragraph opening \"The capacitance C of a capacitor is defined\""
+rung = 2
+
+[[term]]
 name = "Carrier seal"
 forms = ["carrier seal", "Carrier Seal"]
-definition = "The seal at the center of a dial that carries the working's compressed statement."
+definition = "The seal at the center of a dial, framed by its ward geometry and ringed by its sigil nodes, as Salt & Void's is."
 own = true
+
+[[term]]
+name = "Chapter ring"
+forms = ["chapter ring"]
+definition = "The ring of hour numerals arranged on a dial, which [Berner's dictionary](https://dictionary.fhs.swiss/xhr/definition.php?id=3316&lang=en&i=0) gives as the technical term beside \"hour circle\". Here the term names Athanor's warm ivory outer ring, which frames the dial's concentric chambers."
+lineage = "horology"
+sealed = "7c38f030d989"
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"turn\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=3316&lang=en&i=0"
+at = "entry \"turn\" n. (3316), sense II, the clause \"hour circle: chapter ring\""
+rung = 2
 
 [[term]]
 name = "Charging"
@@ -96,13 +372,40 @@ own = true
 [[term]]
 name = "Chora"
 forms = ["Chora"]
-definition = "The receptacle (*chōra*) of Plato's *Timaeus*, 48e–52d: the third kind beside being and becoming, in which whatever comes to be comes to be, itself without character and retaining nothing ([Stanford Encyclopedia of Philosophy, \"Plato's *Timaeus*\"](https://plato.stanford.edu/entries/plato-timaeus/)). Austin Osman Spare's Kia is its likeness."
+definition = "The receptacle (*hupodochē*) of Plato's *Timaeus*, which Timaeus also calls *chōra*, 'space': a 'third kind' alongside the forms and their imitations, providing a spatial location for the things that enter it and disappear from it, itself \"a totally characterless subject\" that is only temporarily characterized in various ways ([Stanford Encyclopedia of Philosophy, \"Plato's *Timaeus*\"](https://plato.stanford.edu/entries/plato-timaeus/)). In these notes, Austin Osman Spare's Kia is its likeness."
+lineage = "philosophy"
+sealed = "62dc711bea42"
+
+[[term.source]]
+cite = "Stanford Encyclopedia of Philosophy, \"Plato's Timaeus\""
+url = "https://plato.stanford.edu/entries/plato-timaeus/"
+at = "6. The Receptacle (and 5, for \"space\", chôra)"
+rung = 2
 
 [[term]]
 name = "Clearing"
 forms = ["clearing", "Clearing", "cleared"]
-definition = "The Braid's first movement, which is Chora's: the evacuation of the vessel before each charge. Banishing is the first clearing."
+definition = "The Braid's first movement, which is Chora's: the vessel cleared of whatever presides in it. Banishing is the first clearing."
 own = true
+
+[[term]]
+name = "Cloisonné"
+forms = ["cloisonné"]
+definition = "An enameling technique in which the outline of the subject is formed by thin flat metal wires set on the surface to be enameled, forming cells that are filled with enamel and fired, after which polishing brings out the pattern set in the enamel ([Fondation de la Haute Horlogerie, \"Cloisonné\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/cloisonne); [Berner, *cloisonné*](https://dictionary.fhs.swiss/xhr/definition.php?id=711&lang=en&i=0)). Here the term names a look drawn on a screen, not enamel: Athanor's field notes call its dial work cloisonné."
+lineage = "horology"
+sealed = "446b913b72bc"
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Cloisonné\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/cloisonne"
+at = "the entry's definition, opening \"An enamelling technique\""
+rung = 2
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"cloisonné\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=711&lang=en&i=0"
+at = "entry \"cloisonné\" n. and adj. (711), sense II, \"cloisonné enamels\""
+rung = 2
 
 [[term]]
 name = "Consonant matrix"
@@ -117,16 +420,137 @@ definition = "A statement of intent without its opening formula, THIS MY WISH: t
 own = true
 
 [[term]]
+name = "Counterpoise"
+forms = ["counterpoise", "circular counterweight"]
+definition = "A weight used for counterbalancing a force or another weight, or for maintaining them in equilibrium, which [Berner's dictionary](https://dictionary.fhs.swiss/xhr/definition.php?id=831&lang=en&i=0) says includes counterpoise levers, pallets, and hands. Here the term names the weighted tail of a seconds hand: Tide Basin's ring counterpoise, and the circular counterweights of Athanor and Thermal."
+lineage = "horology"
+sealed = "cddcf25e71dd"
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"counterpoise\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=831&lang=en&i=0"
+at = "entry \"counterpoise\" n. (French contrepoids, 831), the whole entry"
+rung = 2
+
+[[term]]
+name = "Cupellation"
+forms = ["cupellation", "cupel", "assay vessel"]
+definition = "The cupel, the alchemists' assay vessel, and the testing of metal in it. Ruland's *Lexicon of Alchemy* names 'a species of crucible which is vulgarly called a Cupel', and gives the *catillus cinereus*, 'A Coppel', as 'a Melting Vessel with two parts of moistened cinders of light wood' and 'one part of cinders properly ground out of bones'. In probatory liquefaction, he writes, 'the body is tested, and the imperfect part separated from the perfect, either by antimony or earth ashes', and he speaks of 'the Flowers of Cupellated Silver, in the cleansing thereof with lead' ([Ruland, *Lexicon of Alchemy*, trans. Waite, s.vv. Crucibulum, Catillus cinereus, Liquefactio, Fulmen](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Here the term names the parting of pure gold from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation."
+lineage = "alchemy"
+sealed = "b3210c62eb0e"
+
+[[term.source]]
+cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
+url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
+at = "s.vv. Crucibulum (\"vulgarly called a Cupel\"); Catillus Cinereus (\"A Coppel\"; \"is a Melting Vessel with two parts of moistened cinders\"); Liquefactio (\"Probatory Liquefaction\"); Fulmen (\"the Flowers of Cupellated Silver\")"
+rung = 1
+
+[[term]]
+name = "Date aperture"
+forms = ["date aperture", "date window"]
+definition = "A small opening in a dial through which an indication is read: in an aperture watch, the month, moon phase, day, date, hour, and minute are visible through such openings ([Fondation de la Haute Horlogerie, \"Aperture\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/aperture)), and [Berner's dictionary](https://dictionary.fhs.swiss/xhr/definition.php?id=1764&lang=en&i=0) adds that a modern watch usually has a single aperture at 3 o'clock. The date is the number, in order, of each day in the month ([Fondation de la Haute Horlogerie, \"Date\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/date)). Here the term names the framed readout of the day of the month that a dial draws, which the entries call a date window or a date aperture."
+lineage = "horology"
+sealed = "d5e63f47dd26"
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Aperture\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/aperture"
+at = "the entry's definition and its second sentence"
+rung = 2
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"aperture\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=1764&lang=en&i=0"
+at = "entry \"aperture\" n. (French guichet, 1764), sense I"
+rung = 2
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Date\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/date"
+at = "the entry's definition"
+rung = 2
+
+[[term]]
+name = "Dauphine"
+forms = ["dauphine"]
+definition = "A shape of watch hand, an elongated triangle ([Fondation de la Haute Horlogerie, \"Dauphine\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/dauphine)), named among the simple geometrical shapes of modern hands in [Berner's dictionary](https://dictionary.fhs.swiss/xhr/definition.php?id=55&lang=en&i=0). Here Panthera and Cupel give their hour and minute blades this shape."
+lineage = "horology"
+sealed = "df955f840eb8"
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Dauphine\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/dauphine"
+at = "the entry's definition"
+rung = 2
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"hand\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=55&lang=en&i=0"
+at = "entry \"hand\" n. (55), the paragraph \"modern hands or fancy hands\""
+rung = 2
+
+[[term]]
 name = "Domain"
 forms = ["five domains", "domains", "domain"]
 definition = "A division of the Wheel. There are five: the Hub at the center, and the four Quarters round it."
 own = true
 
 [[term]]
+name = "Earth"
+forms = ["earthing", "Chassis ground", "Ground"]
+definition = "In the law of electrical safety, a conductor is regarded as earthed when it is connected to the general mass of earth by conductors able to discharge electrical energy to earth ([Electricity at Work Regulations 1989 (UK), reg. 8, \"Earthing or other suitable precautions\"](https://www.legislation.gov.uk/uksi/1989/635/regulation/8)). The U.S. regulation calls the connection a ground: a conducting connection, intentional or accidental, between an electric circuit or equipment and the earth, or some conducting body that serves in place of the earth ([29 CFR 1910.399, \"Ground\"](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.399)). In Datum Zero's notes, Ground names the planetary reference to which its node is tied, and the chassis ground bus is the dial's copper bus at 6 o'clock."
+lineage = "physics"
+sealed = "7e99c1dd1b0f"
+
+[[term.source]]
+cite = "The Electricity at Work Regulations 1989 (UK), regulation 8, \"Earthing or other suitable precautions\""
+url = "https://www.legislation.gov.uk/uksi/1989/635/regulation/8"
+at = "Regulation 8, the clause \"and, for the purposes of ensuring compliance with this regulation, a conductor shall be regarded as earthed\""
+rung = 1
+
+[[term.source]]
+cite = "U.S. Occupational Safety and Health Administration, 29 CFR 1910.399, \"Definitions applicable to this subpart\""
+url = "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.399"
+at = "The entry \"Ground\""
+rung = 1
+
+[[term]]
+name = "Electric potential"
+forms = ["zero-potential", "Absolute potential"]
+definition = "The electric potential is the potential energy per unit charge, and the difference between its values at two points is the potential difference, which is the common name voltage; the point chosen as zero volts is arbitrary ([OpenStax, *University Physics Volume 2*, 7.2](https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference)). That difference is the work done by an external force in moving a unit charge between the two points ([Glossary of Meteorology, \"electric potential\"](https://glossary.ametsoc.org/wiki/Electric_potential)). Here Datum Zero's \"zero-potential\" names the chosen zero to which a node is tied, and \"absolute potential\" is the notes' word for a potential taken without any such reference, which they say does not exist."
+lineage = "physics"
+sealed = "53fad93bb365"
+
+[[term.source]]
+cite = "OpenStax, University Physics Volume 2, \"7.2 Electric Potential and Potential Difference\""
+url = "https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference"
+at = "The paragraph opening \"The change in potential energy\" through \"the point you choose to be zero volts is arbitrary\""
+rung = 2
+
+[[term.source]]
+cite = "American Meteorological Society, Glossary of Meteorology, \"electric potential\""
+url = "https://glossary.ametsoc.org/wiki/Electric_potential"
+at = "The entry \"electric potential\", the sentence beginning \"Physically\""
+rung = 2
+
+[[term]]
 name = "Engine"
 forms = ["Engine"]
-definition = "The pairing on which a face is built: a method of reduction, such as Spare Direct, and a mode of launch, such as the Kinetic Watch-Mounted Sweep."
+definition = "What a face is built on, as an entry's crafting states it: its reduction, such as Spare Direct, single-sigil and archetypal, with its launch, such as the Kinetic Watch-Mounted Sweep."
 own = true
+
+[[term]]
+name = "Equipotential"
+forms = ["equipotential"]
+definition = "A place where the electric potential is constant: an equipotential surface in three dimensions, an equipotential line in two, and, used as a noun, that line or surface itself; no work is required to move a charge along one ([OpenStax, *University Physics Volume 2*, 7.5](https://openstax.org/books/university-physics-volume-2/pages/7-5-equipotential-surfaces-and-conductors)). Here Thermal's notes use the word figuratively, for a state of practice with no pull in either direction."
+lineage = "physics"
+sealed = "70931fd3bdb4"
+
+[[term.source]]
+cite = "OpenStax, University Physics Volume 2, \"7.5 Equipotential Surfaces and Conductors\""
+url = "https://openstax.org/books/university-physics-volume-2/pages/7-5-equipotential-surfaces-and-conductors"
+at = "The paragraph with \"These are called equipotential surfaces in three dimensions\", and the caption of Figure 7.30"
+rung = 2
 
 [[term]]
 name = "Escape Wheel"
@@ -135,9 +559,43 @@ definition = "The Wheel's own prayer wheel, kept in this site's repository. Its 
 own = true
 
 [[term]]
+name = "Fascia"
+forms = ["fascia"]
+definition = "The connective tissue between skin and bones, to which a skeletal muscle's connective tissue may fuse ([OpenStax, *Anatomy and Physiology 2e*, \"10.2 Skeletal Muscle\"](https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle))."
+lineage = "physiology"
+sealed = "3235448c39fb"
+
+[[term.source]]
+cite = "OpenStax (Rice University), Anatomy and Physiology 2e, \"10.2 Skeletal Muscle\""
+url = "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle"
+at = "the paragraph on mysia, tendon and aponeurosis, \"In other places, the mysia may fuse with a broad, tendon-like sheet...\""
+rung = 2
+
+[[term]]
+name = "Fourier transform"
+forms = ["Fourier transform"]
+definition = "The Fourier transform of a real- or complex-valued function f(t) is the function of x defined by (2π)^(−1/2) times the integral of f(t) e^(ixt) dt over the whole real line ([NIST Digital Library of Mathematical Functions, §1.14(i), Eq. 1.14.1](https://dlmf.nist.gov/1.14)). Here the likeness is the site's own: Cupel's notes say the solve's triad acts on lived experience as the transform does, taking its raw, tangled substance and resolving it into separated constituent factors."
+lineage = "mathematics"
+sealed = "a6c1902551be"
+
+[[term.source]]
+cite = "NIST Digital Library of Mathematical Functions, §1.14(i) Fourier Transform"
+url = "https://dlmf.nist.gov/1.14"
+at = "§1.14(i), the sentence \"The Fourier transform of a real- or complex-valued function f(t) is defined by\" and Eq. 1.14.1"
+rung = 2
+
+[[term]]
 name = "Free belief"
 forms = ["free belief"]
-definition = "Spare's term for belief released from every object and conviction that had bound it, and so available again as energy."
+definition = "Austin Osman Spare's term, in *The Book of Pleasure* (1913), glossed there as \"Free belief or energy, i.e., a disappointed desire, not yet an obsession\"; it is left when \"a belief [is] subtracted, that period when disillusionment has taken place,\" and sigils are \"the means of guiding and uniting the partially free belief with an organic desire\" ([*The Book of Pleasure*, \"The Complete Ritual and Doctrine of Magic\" and \"Sigils. Belief with Protection\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). Here the term names the belief left free when a working burns away fixed expectations and narrative commitments."
+lineage = "spare"
+sealed = "fe62008d14c4"
+
+[[term.source]]
+cite = "Austin Osman Spare, The Book of Pleasure (Self-Love): The Psychology of Ecstasy (1913), Thelemagick Library transcription"
+url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html"
+at = "\"Ecstasy in Self-love the Obsession\" (\"Hence let him wait for a belief to be subtracted\"; its closing line \"depending on the amount of free belief\"); \"Sigils. Belief with Protection\" and its footnote beginning \"Free belief or energy\""
+rung = 1
 
 [[term]]
 name = "Full unique set"
@@ -152,6 +610,19 @@ definition = "The criterion of stealth: at a glance, a face reads as ordinary ho
 own = true
 
 [[term]]
+name = "Homeostasis"
+forms = ["homeostasis"]
+definition = "Maintaining homeostasis requires that the body continuously monitor its internal conditions: each physiological condition has a set point, around which its normal range fluctuates, and control centers react to deviations from homeostasis by negative feedback ([OpenStax, *Anatomy and Physiology 2e*, \"1.5 Homeostasis\"](https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis))."
+lineage = "physiology"
+sealed = "02f007633a3e"
+
+[[term.source]]
+cite = "OpenStax (Rice University), Anatomy and Physiology 2e, \"1.5 Homeostasis\""
+url = "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis"
+at = "the first two paragraphs after the Learning Objectives"
+rung = 2
+
+[[term]]
 name = "Horological transmutation"
 forms = ["Horological Transmutation", "Horological transmutation", "horological transmutation", "Transmutation Gate", "transmutation", "Transmute"]
 definition = "The second operation of [the method](/method/): the encoding of a working's symbolic primitive in a dial's geometry, its rings, hands, counts, and motion, until the face passes the Glance Test."
@@ -160,23 +631,53 @@ own = true
 [[term]]
 name = "The Hub"
 forms = ["Hub", "the Center"]
-definition = "The Wheel's center, in Spirit, or Aether, and the first of its five domains: Banishing and Strength, its apex, which its passes elaborate, each of them braided. Its last pass hands off into the East, the first Quarter."
+definition = "The Wheel's center, in Spirit, and the first of its five domains: Banishing and Strength, its apex, which its passes elaborate, each of them braided. Its last pass hands off into the East, the first Quarter."
 own = true
 
 [[term]]
 name = "Iddhipāda"
 forms = ["iddhipāda", "iddhipādas", "iddhipada", "iddhipadas"]
-definition = "The four *iddhipāda* (Pāli, 'bases of power'): concentration founded on *chanda*, will; on *viriya*, energy; on *citta*, mind; and on *vīmaṃsā*, investigation. They are one of the seven sets of the wings to awakening (Ṭhānissaro Bhikkhu, [*The Wings to Awakening*, II.D](https://www.dhammatalks.org/books/Wings/Section0013.html))."
+definition = "The four *iddhipāda* (Pāli, 'bases of psychic power'): each a concentration, *samādhi*, joined with active effort, *padhānasaṅkhāra*, and founded on *chanda*, enthusiasm; on *vīriya*, energy; on *citta*, mental development; or on *vīmaṃsā*, inquiry ([*Linked Discourses* 51.13, \"Immersion Due to Enthusiasm,\" tr. Bhikkhu Sujato](https://suttacentral.net/sn51.13/en/sujato)). They are the four bases of power, one of the seven sets of the wings to awakening (Ṭhānissaro Bhikkhu, [\"A Table of the Wings to Awakening\"](https://www.dhammatalks.org/books/Wings/Section0006.html)). Here the Wheel's workings in Pass 2 render *chanda* as will, *viriya* as energy, *citta* as mind, and *vīmaṃsā* as investigation."
+lineage = "buddhism"
+sealed = "31c3b88e376e"
+
+[[term.source]]
+cite = "Linked Discourses 51.13, \"Immersion Due to Enthusiasm,\" tr. Bhikkhu Sujato"
+url = "https://suttacentral.net/sn51.13/en/sujato"
+at = "the whole discourse, segments 1.1 to 4.7"
+rung = 1
+
+[[term.source]]
+cite = "Ṭhānissaro Bhikkhu, The Wings to Awakening, \"A Table of the Wings to Awakening\""
+url = "https://www.dhammatalks.org/books/Wings/Section0006.html"
+at = "I. The Seven Sets: the heading \"The Four Bases of Power (iddhipāda)\""
+rung = 1
 
 [[term]]
 name = "Jhāna"
 forms = ["jhāna", "jhānas", "jhana", "jhanas"]
-definition = "Pāli, 'meditative absorption' (Sanskrit *dhyāna*): each of the four successive states of full collectedness, *samādhi*, of which the first is entered upon the abandoning of the five hindrances. Henepola Gunaratana's [*The Jhanas in Theravada Buddhist Meditation*](https://accesstoinsight.org/lib/authors/gunaratana/wheel351.html) sets them out from the Pāli Canon and its commentaries."
+definition = "Pāli (Sanskrit *dhyāna*), in Henepola Gunaratana's words 'total immersion in the object': each of the four *jhānas*, 'states of deep mental unification which result from the centering of the mind upon a single object', named by their place in the series, the first jhāna, the second, the third, and the fourth. The five hindrances alone are called the first jhāna's 'factors of abandoning'. Henepola Gunaratana's [*The Jhanas in Theravada Buddhist Meditation*](https://accesstoinsight.org/lib/authors/gunaratana/wheel351.html) sets them out from the Pāli Canon and its commentaries."
+lineage = "buddhism"
+sealed = "49e57dc6375c"
+
+[[term.source]]
+cite = "Henepola Gunaratana, The Jhanas in Theravada Buddhist Meditation (Wheel 351/353)"
+url = "https://accesstoinsight.org/lib/authors/gunaratana/wheel351.html"
+at = "1. Introduction (\"The Doctrinal Context of Jhana\", \"Etymology of Jhana\") and 3. The First Jhana and its Factors: \"The Abandoning of the Hindrances\""
+rung = 1
 
 [[term]]
 name = "Kia"
 forms = ["Kia"]
-definition = "Austin Osman Spare's name for the empty, free ground behind all belief. In these notes it is another name for Chora."
+definition = "Austin Osman Spare's name for \"the absolute freedom\" that comes \"by being free of ideas about it and by not believing\" ([*The Book of Pleasure*, \"Definitions\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). The \"eternal Kia\" is the one \"which burns up all belief,\" and \"the Kia which can be vaguely expressed in words\" is the \"Neither-Neither\" (the same, \"Kia, in its Transcendental and Conceivable Manifestation\"). In these notes it is another name for Chora."
+lineage = "spare"
+sealed = "4b42c1232430"
+
+[[term.source]]
+cite = "Austin Osman Spare, The Book of Pleasure (Self-Love): The Psychology of Ecstasy (1913), Thelemagick Library transcription"
+url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html"
+at = "\"Definitions\" (\"Kia: The absolute freedom which being free\"); \"Kia, in its Transcendental and Conceivable Manifestation\" (\"Of name it has no name\")"
+rung = 1
 
 [[term]]
 name = "Kinetic choreography"
@@ -187,7 +688,7 @@ own = true
 [[term]]
 name = "Kinetic Watch-Mounted Launch"
 forms = ["Kinetic Watch-Mounted Launch", "Launch"]
-definition = "The mode in which a sigil is set off not by a single act but by a dial's continuous motion, and released in ordinary glances. The Sweep and the Passive Kinetic Somatic Loop are two of its choreographies."
+definition = "A launch carried on the wrist, in which the dial's own motion cues the working in ordinary glances: Datum Zero's second needle crosses its ground spine once a minute, and turns a routine reading of the time into a quiet somatic cue. Panthera's, a biometric one, binds its cue to the wearer's heart rate."
 own = true
 
 [[term]]
@@ -197,10 +698,36 @@ definition = "A Launch in which a sweeping hand passes the sigil nodes in turn."
 own = true
 
 [[term]]
+name = "Laminar flow"
+forms = ["laminar"]
+definition = "A flow regime in which fluid motion is smooth and orderly, adjacent layers or laminas slipping past each other with little mixing between them, in contrast to the chaotic and random nature of turbulent flow ([Glossary of Meteorology, \"laminar flow\"](https://glossary.ametsoc.org/wiki/Laminar_flow)). Here Nadir calls its release laminar: one downward fall without bounce, build-up, or backflow."
+lineage = "physics"
+sealed = "50f2f0e44200"
+
+[[term.source]]
+cite = "American Meteorological Society, Glossary of Meteorology, \"laminar flow\""
+url = "https://glossary.ametsoc.org/wiki/Laminar_flow"
+at = "The entry \"laminar flow\", first two sentences"
+rung = 2
+
+[[term]]
 name = "Layer"
 forms = ["four layers"]
-definition = "One of the four registers, from gross to subtle, in which each Quarter's passes are worked out: somatic and material; cognitive and operational; archetypal and executive; non-dual and radiant. They are the same in every Quarter."
+definition = "One of the four registers, from gross to subtle, in which each Quarter's passes are worked out: Somatic and material; Cognitive and operational; Archetypal and executive; Non-dual and radiant. They are the same in every Quarter."
 own = true
+
+[[term]]
+name = "Lesser Banishing Ritual of the Pentagram"
+forms = ["Lesser Banishing Ritual of the Pentagram"]
+definition = "The ritual that Aleister Crowley gives in *Liber O vel Manus et Sagittae* as \"The Lesser Ritual of the Pentagram\": after the Qabalistic Cross, the practitioner turns to the East, the South, the West, and the North in turn, makes in each a pentagram, \"that of Earth,\" with the proper weapon, and vibrates *I H V H*, *A D N I*, *A H I H*, and *A G L A*; then, \"extending the arms in the form of a Cross,\" says, \"Before me Raphael; Behind me Gabriel; On my right hand Michael; On my left hand Auriel\" ([Crowley, *Liber O*, *The Equinox* I:2, 1909](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). The name with \"Banishing\" is the site's own, as are the Quarters' elements (Air in the East, Fire in the South, Water in the West, Earth in the North), their hours, and the placing of the archangels in them (Raphael in the East, Michael in the South, Gabriel in the West, Uriel in the North, as the ritual stands when faced to the East)."
+lineage = "thelema"
+sealed = "a5aea106083f"
+
+[[term.source]]
+cite = "Aleister Crowley, Liber O vel Manus et Sagittae sub figura VI, The Equinox vol. I no. 2 (September 1909)"
+url = "https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt"
+at = "Liber O, section IV, paragraph 1, \"The Lesser Ritual of the Pentagram\", items (i) to (xxi)"
+rung = 1
 
 [[term]]
 name = "Letter-space"
@@ -211,7 +738,21 @@ own = true
 [[term]]
 name = "Lust of result"
 forms = ["lust of result"]
-definition = "Attachment to a working's outcome, which binds the working to conscious desire. The phrase is from *Liber AL vel Legis*, I:44: pure will is \"delivered from the lust of result.\""
+definition = "The phrase is from *Liber AL vel Legis*, I:44: \"For pure will, unassuaged of purpose, delivered from the lust of result, is every way perfect\" ([Crowley, *Liber L vel Legis*, *The Equinox* I:10, 1913](https://archive.org/stream/Equinoxs/Eq1v10_djvu.txt)). Aleister Crowley remarks of it that \"clearly the 'lust of result' is a thing from which\" pure will \"must be delivered\" ([Crowley, *Liber II*, *The Equinox* III:1, 1919](https://archive.org/stream/Equinoxs/Eq3v1_djvu.txt)). Here the term names attachment to a working's outcome, which binds the working to conscious desire."
+lineage = "thelema"
+sealed = "2ebeba8d9d77"
+
+[[term.source]]
+cite = "Aleister Crowley, Liber L vel Legis sub figura CCXX (Liber AL), The Equinox vol. I no. 10 (September 1913)"
+url = "https://archive.org/stream/Equinoxs/Eq1v10_djvu.txt"
+at = "Chapter I, verse 44, \"For pure will, unassuaged of purpose\""
+rung = 1
+
+[[term.source]]
+cite = "Aleister Crowley, Liber II, The Message of the Master Therion, The Equinox vol. III no. 1 (March 1919)"
+url = "https://archive.org/stream/Equinoxs/Eq3v1_djvu.txt"
+at = "the paragraph beginning \"Note further that this will is not only to be pure\""
+rung = 1
 
 [[term]]
 name = "Madhya"
@@ -219,24 +760,81 @@ forms = ["madhya"]
 definition = "Sanskrit, 'the center': in the nondual Śaivism of Kashmir, the interval between two breaths, two thoughts, or two movements, in which awareness rests unmodified. Swami Lakshmanjoo's lineage teaches meditation on this junction, *sandhi*, and on the central breath, *madhyama-prāṇan*, which is neither the ingoing nor the outgoing ([Lakshmanjoo Academy, \"Practice\"](https://www.lakshmanjooacademy.org/practice))."
 
 [[term]]
+name = "Mandala"
+forms = ["mandala"]
+definition = "In the Medicine Buddha practice that Lama Zopa Rinpoche teaches, the visualized realm arranged around the deity at its center: the visualizer is seated in the center, with deities around in the directions and four guardians at 'the four doors of the mandala', and 'the whole mandala is constructed from wisdom understanding emptiness' ([*Teachings from the Medicine Buddha Retreat*, Chapters 5 and 6](https://www.lamayeshe.com/article/chapter/chapter-5-chapter-6)). Here the home page calls the Wheel 'a mandala of five domains', with the Hub at the center and four Quarters round it, which is the site's own use of the word."
+lineage = "buddhism"
+sealed = "b97cd23fc9e1"
+
+[[term.source]]
+cite = "Lama Zopa Rinpoche, Teachings from the Medicine Buddha Retreat, Chapter 5, \"Simple visualization\" (Lama Yeshe Wisdom Archive, #1331)"
+url = "https://www.lamayeshe.com/article/chapter/chapter-5-chapter-6"
+at = "Chapter 5, Saturday, October 27: Medicine Buddha Session, \"Simple visualization\" (\"In the center, you yourself, Medicine Buddha, are seated…\")"
+rung = 1
+
+[[term]]
+name = "Meniscus"
+forms = ["meniscus", "mēniskos"]
+definition = "The crescent-shaped upper surface of a column of liquid, whose curvature depends on the liquid's ability to wet the walls of its enclosure and is concave where it does ([Glossary of Meteorology, \"meniscus\"](https://glossary.ametsoc.org/wiki/Meniscus)). Here Meniscus's notes, which trace the name to the Greek *mēniskos*, the crescent, take this curved interface, where a fluid meets the wall of its vessel, as the working's physics, and \"meniscus\" also names the dial's aqua rim."
+lineage = "physics"
+sealed = "c702786bd345"
+
+[[term.source]]
+cite = "American Meteorological Society, Glossary of Meteorology, \"meniscus\""
+url = "https://glossary.ametsoc.org/wiki/Meniscus"
+at = "The entry \"meniscus\", first two sentences"
+rung = 2
+
+[[term]]
 name = "Morphology"
 forms = ["Morphology", "morphology"]
-definition = "The study of form, and a form so studied. Here it heads the section of an entry that sets out a face's form: its statement of intent reduced to a symbolic primitive, and the palette, geometry, counts, and motion of the dial that encodes it."
+definition = "The heading of the section of an entry that sets out a face's form: its statement of intent reduced to a symbolic primitive, and the palette, geometry, counts, and motion of the dial that encodes it."
+own = true
 
 [[term]]
 name = "Neither-Neither"
 forms = ["Neither-Neither", "neither-neither"]
-definition = "Austin Osman Spare's practice, in *The Book of Pleasure* (1913), of holding an idea and its opposite together until neither binds. The belief the pair held is released as free belief, and what is left is the ground he calls Kia."
+definition = "Austin Osman Spare's term, in *The Book of Pleasure* (1913), for the state \"where the mind has passed beyond conception\": having transcended \"Man\" and \"Woman\" by the Hermaphrodite, and that again by a \"Neither\" principle, he finds the \"Neither\" itself implies another, and the \"Neither-Neither\" of the two is the state beyond ([*The Book of Pleasure*, \"Transgressing Conception by a Lucid Symbolism\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). It is \"the Kia which can be vaguely expressed in words\" (the same, \"Kia, in its Transcendental and Conceivable Manifestation\"), and he bids the reader \"Kiaize desire by the “Neither-Neither”\" (the same, \"Preface to Self-Love\"). Thermal's notes use the term for holding both outcomes of a hope on equal footing, so that neither pole pulls."
+lineage = "spare"
+sealed = "dd3f3a1ec934"
+
+[[term.source]]
+cite = "Austin Osman Spare, The Book of Pleasure (Self-Love): The Psychology of Ecstasy (1913), Thelemagick Library transcription"
+url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html"
+at = "\"Transgressing Conception by a Lucid Symbolism\" (\"Man implies Woman\"); \"Kia, in its Transcendental and Conceivable Manifestation\"; \"Preface to Self-Love\" (\"Therefore Kiaize desire\")"
+rung = 1
 
 [[term]]
 name = "Nīvaraṇa"
 forms = ["pañca nīvaraṇa", "nīvaraṇa", "nīvaraṇas", "nivarana", "nivaranas", "five hindrances"]
-definition = "The five *nīvaraṇa* (Pāli, 'hindrances'): *kāmacchanda*, sensual desire; *byāpāda*, ill will; *thīna-middha*, sloth and torpor; *uddhacca-kukkucca*, restlessness and worry; *vicikicchā*, doubt. They obstruct concentration and dim discernment, and their abandoning opens the first jhāna. Nyanaponika Thera's anthology, [*The Five Mental Hindrances and Their Conquest*](https://accesstoinsight.org/lib/authors/nyanaponika/wheel026.html), gathers the texts of the Pāli Canon and its commentaries on each."
+definition = "The five *nīvaraṇa* (Pāli, 'hindrances'): *kāmacchanda*, sensual desire; *byāpāda*, ill will; *thīna-middha*, sloth and torpor; *uddhacca-kukkucca*, restlessness and remorse; *vicikicchā*, doubt. Nyanaponika Thera writes that 'they hinder and envelop the mind in many ways, obstructing its development', and that the overcoming of the five 'at least temporarily, is a preliminary condition' of the meditative absorptions ([*The Five Mental Hindrances and Their Conquest*, Introduction](https://accesstoinsight.org/lib/authors/nyanaponika/wheel026.html)). In their presence one cannot reach concentration and is unable to discern the truth clearly, and on entering the first absorption they are for a time suspended (Nyanatiloka, [*Buddhist Dictionary*, s.v. *nīvaraṇa*](https://www.palikanon.com/english/wtb/n_r/niivarana.htm))."
+lineage = "buddhism"
+sealed = "116f7aecfe9e"
+
+[[term.source]]
+cite = "Nyanaponika Thera, The Five Mental Hindrances and Their Conquest, Introduction"
+url = "https://accesstoinsight.org/lib/authors/nyanaponika/wheel026.html"
+at = "Introduction, the paragraph opening \"Many are the obstacles which block the road to spiritual progress\" and the one after \"They are called 'hindrances'…\""
+rung = 1
+
+[[term.source]]
+cite = "Nyanatiloka, Buddhist Dictionary, s.v. nīvarana"
+url = "https://www.palikanon.com/english/wtb/n_r/niivarana.htm"
+at = "the entry's first paragraph (\"'hindrances', are 5 qualities which are obstacles to the mind…\") and the paragraph beginning \"Regarding the temporary suspension…\""
+rung = 2
 
 [[term]]
 name = "OLED"
 forms = ["OLED"]
-definition = "A display whose pixels emit their own light, so that black is unlit. The ambient forms are drawn on black for that reason."
+definition = "An organic light-emitting diode: a light-emitting diode whose emissive electroluminescent layer is a film of organic compound that emits light in response to an electric current ([European Commission Joint Research Centre, *2014 Status Report on Organic Light Emitting Diodes (OLED)*](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC92975/jrc92975%20online.pdf)). Its light's intensity is controlled by the current applied. Here a display of such diodes is meant, in which each pixel is its own source of light, so that a black pixel is unlit; the ambient forms are drawn on black for that reason."
+lineage = "physics"
+sealed = "8039005ef694"
+
+[[term.source]]
+cite = "European Commission Joint Research Centre, 2014 Status Report on Organic Light Emitting Diodes (OLED), EUR 26999 EN"
+url = "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC92975/jrc92975%20online.pdf"
+at = "the opening section, \"An OLED (organic light-emitting diode) is a light-emitting diode (LED) in which the...\", and the section \"Basics of the OLED technology\""
+rung = 2
 
 [[term]]
 name = "Paramparā"
@@ -258,7 +856,7 @@ own = true
 [[term]]
 name = "Passive Kinetic Somatic Loop"
 forms = ["Passive Kinetic Somatic Loop"]
-definition = "A Launch whose dial carries a continuous animation at the body's own tempo, such as a breath, a weightless swell, or a falling drop, so that each glance entrains the nervous system without deliberate effort. A hand's crossing, where there is one, only punctuates it."
+definition = "A launch whose dial carries a continuous motion at the body's own tempo, such as a breath, a swell, or a falling drop, so that each glance becomes a somatic cue."
 own = true
 
 [[term]]
@@ -296,7 +894,15 @@ own = true
 [[term]]
 name = "Prayer wheel"
 forms = ["prayer wheel", "Prayer Wheel"]
-definition = "The Tibetan Buddhist *maṇi 'khor lo*: a cylinder filled with written mantras, most often Avalokiteśvara's six syllables, whose turning is held to be equivalent to their recitation. Lama Zopa Rinpoche's teaching, [*The Benefits of Prayer Wheels*](https://www.lamayeshe.com/article/benefits-prayer-wheels), speaks from within the living Gelug lineage. Here the term names a program, Prayer Wheel, which turns each prayer's bytes through memory without end."
+definition = "A device of Tibetan Buddhism, spread through Tibet with the Vajrayāna teachings, that contains mantras, among them *om mani padme hum*: Lama Zopa Rinpoche teaches that turning a prayer wheel containing 100 million of the mantras 'accumulates the same merit as having recited 100 million' ([*The Benefits of Prayer Wheels*](https://www.lamayeshe.com/article/benefits-prayer-wheels), Lama Yeshe Wisdom Archive, #819). Here the term names a program, Prayer Wheel, which turns each prayer's bytes through memory without end."
+lineage = "buddhism"
+sealed = "111d8861934c"
+
+[[term.source]]
+cite = "Lama Zopa Rinpoche, The Benefits of Prayer Wheels (Lama Yeshe Wisdom Archive, #819)"
+url = "https://www.lamayeshe.com/article/benefits-prayer-wheels"
+at = "the paragraph opening \"In Tibet, and generally wherever there are the Mahayana teachings of Vajrayana…\" and the paragraph beginning \"Simply touching a prayer wheel…\" (\"Turning a prayer wheel containing 100 million\")"
+rung = 1
 
 [[term]]
 name = "Preposition"
@@ -318,13 +924,21 @@ definition = "The faculty of the conscious mind that screens what reaches the su
 
 [[term]]
 name = "Pu"
-forms = ["pu", "Pu"]
-definition = "Chinese, 'the uncarved block': in the *Daodejing*, original simplicity, the state of a thing before it is cut to a use (ch. 15, 19, 28, 32, 37) ([Stanford Encyclopedia of Philosophy, \"Laozi\"](https://plato.stanford.edu/entries/laozi/))."
+forms = ["pu", "Pu", "uncarved block"]
+definition = "Chinese, 'the uncarved block': in the *Daodejing*, 'a plain uncarved block of wood', 'utterly simple, unaffected, and seemingly valueless', which 'brings into sharp relief the integrity of Daoist virtue' (chs. 28, 32) ([Stanford Encyclopedia of Philosophy, \"Laozi\"](https://plato.stanford.edu/entries/laozi/)). Here the North's seed takes it as original simplicity, 'the superfluous stripped away before action begins'."
+lineage = "daoism"
+sealed = "63cd7a14965c"
+
+[[term.source]]
+cite = "Stanford Encyclopedia of Philosophy, \"Laozi\""
+url = "https://plato.stanford.edu/entries/laozi/"
+at = "7. Naturalness and Nonaction, the paragraph on symbols of Dao and de (\"Carefully crafted and ornately decorated objects…\")"
+rung = 2
 
 [[term]]
 name = "Quarter"
 forms = ["Quarters", "Quarter"]
-definition = "One of the four domains that stand round the Hub on the compass quarters of the Lesser Banishing Ritual of the Pentagram, and are traveled clockwise: East, in Air, at dawn; South, in Fire, at noon; West, in Water, at dusk; North, in Earth, at midnight. Each is, like the Hub, a braided pyramid of passes, from gross to subtle, in four layers. Its passes are worked out as the Wheel reaches it, and until then it holds its anchor seeds."
+definition = "One of the four domains that stand round the Hub on the compass, and are traveled clockwise: East, in Air, at dawn; South, in Fire, at noon; West, in Water, at dusk; North, in Earth, at midnight. In these notes the four stand on the quarters of the Lesser Banishing Ritual of the Pentagram. Each is, like the Hub, a braided pyramid of passes, from gross to subtle, in four layers. Its passes are worked out as the Wheel reaches it, and until then it holds its anchor seeds."
 own = true
 
 [[term]]
@@ -349,7 +963,41 @@ rung = 2
 [[term]]
 name = "Sanbao"
 forms = ["sanbao", "three treasures"]
-definition = "The three treasures of Daoist inner alchemy, *neidan*: *jing*, essence; *qi*, breath; *shen*, spirit, each refined into the next ([Stanford Encyclopedia of Philosophy, \"Religious Daoism\"](https://plato.stanford.edu/entries/daoism-religion/))."
+definition = "Chinese, 'three treasures': the three main components of the cosmos that the Dao gives birth to, and the primary components of the human being, *jing*, Essence, *qi*, Breath, and *shen*, Spirit ([Stanford Encyclopedia of Philosophy, \"Religious Daoism\"](https://plato.stanford.edu/entries/daoism-religion/), §4.2). *Jing* is 'the principle that presides over material entities'; in the human being its main materializations include the liquid components of the body. *Qi* is 'the principle that maintains the whole cosmos for its entire extent and duration and throughout its continuous changes'; in the human being it appears as breath. *Shen* is 'the principle that presides over non-material entities'; in the human being it emerges as the mind. In *neidan*, Internal Alchemy, the practice 'consists of three main stages', and leads 'through the gradual reintegration of each of the three main components… into the one that precedes it' (§10.3)."
+lineage = "daoism"
+sealed = "a0e67fa2694f"
+
+[[term.source]]
+cite = "Stanford Encyclopedia of Philosophy, \"Religious Daoism\""
+url = "https://plato.stanford.edu/entries/daoism-religion/"
+at = "4.2 Essence, Breath, Spirit; and 10.3 Neidan or Internal Alchemy"
+rung = 2
+
+[[term]]
+name = "Sense doors"
+forms = ["sense doors"]
+definition = "Pāli *dvāra*, 'door': the six, the eye, ear, nose, tongue, body, and mind, as the faculties through which a sight, a sound, an odor, a flavor, a touch, or an idea is met. A mendicant who is *indriyesu guttadvāro* 'guards the sense doors': on meeting a sight, or any of the rest, 'they don't get caught up in the features and details', and 'practice restraint, protecting the faculty' ([*Long Discourses* 2, \"The Fruits of the Ascetic Life,\" tr. Bhikkhu Sujato](https://suttacentral.net/dn2/en/sujato#64.1)). Here the Hub's line for *Sati* takes mindfulness as 'unbroken presence at the sense doors', which is the Wheel's own rendering."
+lineage = "buddhism"
+sealed = "53c7865b1f86"
+
+[[term.source]]
+cite = "Long Discourses 2, \"The Fruits of the Ascetic Life\" (Sāmaññaphalasutta), tr. Bhikkhu Sujato"
+url = "https://suttacentral.net/dn2/en/sujato#64.1"
+at = "4.3.2.1 Sense Restraint, segments 64.1-64.11, \"And how does a mendicant guard the sense doors?\""
+rung = 1
+
+[[term]]
+name = "SHA-256"
+forms = ["SHA-256"]
+definition = "One of the secure hash algorithms of the Secure Hash Standard, an iterative, one-way hash function that processes a message to produce a condensed representation called a message digest, which for SHA-256 is 256 bits ([NIST, FIPS 180-4, *Secure Hash Standard*](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf)). Any change to the message will, with a very high probability, result in a different message digest. Here a face's package is named by the SHA-256 of its bytes."
+lineage = "computing"
+sealed = "32bf6e1797e9"
+
+[[term.source]]
+cite = "NIST, FIPS PUB 180-4, Secure Hash Standard (SHS), August 2015"
+url = "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf"
+at = "1. Introduction, and 6.2 SHA-256"
+rung = 1
 
 [[term]]
 name = "Shared spine"
@@ -366,7 +1014,15 @@ own = true
 [[term]]
 name = "Sigil"
 forms = ["sigil", "sigils"]
-definition = "A mark compressed from a statement of intent, which the subconscious reads and the conscious mind passes over."
+definition = "Austin Osman Spare's term, in *The Book of Pleasure* (1913), for \"a mathematical means of symbolising desire and giving it form\" that is \"made by combining the letters of the alphabet simplified,\" which prevents any thought on the desire and so, \"escaping the detection of the Ego,\" \"allows it free passage to the sub-consciousness\" ([*The Book of Pleasure*, \"Sigils. Belief with Protection\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). When one is conscious of its form outside the magical time, it \"should be repressed, a deliberate striving to forget it\" (the same, \"The Psychology of Believing\")."
+lineage = "spare"
+sealed = "fa4b6221d808"
+
+[[term.source]]
+cite = "Austin Osman Spare, The Book of Pleasure (Self-Love): The Psychology of Ecstasy (1913), Thelemagick Library transcription"
+url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html"
+at = "\"Sigils. Belief with Protection\" (\"Sigils are the means of guiding and uniting\"; \"Sigils are made by combining the letters\"); \"The Psychology of Believing\" (\"When conscious of the Sigil form\")"
+rung = 1
 
 [[term]]
 name = "Sigil node"
@@ -377,17 +1033,33 @@ own = true
 [[term]]
 name = "Silsila"
 forms = ["silsila", "Silsila"]
-definition = "Arabic, 'chain': in Sufism, the chain of transmission that links each shaykh to his master, and so back to the order's source."
+definition = "Arabic, 'chain': in Sufism, the spiritual genealogy of a lineage, a series of links that connects back to the Prophet and is used to legitimize the authority of Sufi shaykhs ([Arthur F. Buehler, \"Silsila,\" *Encyclopedia of Islam and the Muslim World*](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/silsila))."
+lineage = "sufism"
+sealed = "04da6b6f845c"
+
+[[term.source]]
+cite = "Arthur F. Buehler, \"Silsila,\" Encyclopedia of Islam and the Muslim World (Macmillan Reference USA)"
+url = "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/silsila"
+at = "the entry's opening sentence, \"Silsila, Arabic for chain…\""
+rung = 2
 
 [[term]]
 name = "Solve"
-forms = ["solve et coagula", "solve"]
-definition = "The first half of the alchemical maxim *solve et coagula*, 'dissolve and coagulate': the reduction of a fixed body to its first matter, before it is recombined. Calcination, dissolution, and separation are among its operations."
+forms = ["solve et coagula", "solve", "Separatio", "calcination"]
+definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, 'that chemistry consists in solution and coagulation', and defines solution as 'the first part of Practical Chemistry, whereby the bonds of coagulated substances are dissolved and attenuated', of two kinds, 'Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution' ([Ruland, *Lexicon of Alchemy*, trans. Waite](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Calcination is 'Combustion, which takes place in a strong heat; or ... the solution of coagulated matters into Calx'. Separation (*segregatio*, *separatio*) is the 'Separation of a Composite Substance into its Elements', whose portions 'remain intact one from another', an alteration 'which separates the pure from the impure'. Dissolution, the other of solution's kinds that Ruland names with Calcination, he shows in the bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'. Here the term names the Hub's clearing strand of Pass 1, whose three workings are Calcination, Dissolution, and Separation."
+lineage = "alchemy"
+sealed = "5dbfa32a20fd"
+
+[[term.source]]
+cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
+url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
+at = "s.vv. Coadunatio (\"hence that dogma of the philosophers\"); Solutio Diakrisis (\"The first part of Practical Chemistry\"); Calcinatio (\"Calcination of Bodies is Combustion\"); Segregatio (\"Separation of a Composite Substance\"); Separatio Elementorum (\"Much has been said\"); Balneum Maris or Mariae (\"is the dissolution of a substance\")"
+rung = 1
 
 [[term]]
 name = "Somatic voltage"
 forms = ["somatic voltage"]
-definition = "Zoe as felt intensity: the body's own charge."
+definition = "The charge the body is given at the Hub's apex, where Strength, Panthera's working, stands for Zoe."
 own = true
 
 [[term]]
@@ -398,7 +1070,7 @@ definition = "Sanskrit, 'vibration': in the nondual Śaivism of Kashmir, the sub
 [[term]]
 name = "Spare Direct"
 forms = ["Spare Direct"]
-definition = "Austin Osman Spare's method of reduction, applied to a verbless statement: its letters, each kept once, are built into a single sigil."
+definition = "The engine's reduction: the letters of a verbless statement, each kept once, built into a single sigil."
 own = true
 
 [[term]]
@@ -422,22 +1094,86 @@ own = true
 [[term]]
 name = "Taḥliya"
 forms = ["taḥliya", "tahliya"]
-definition = "Arabic, 'adorning': in Sufi discipline, the investing of the emptied heart with the praiseworthy qualities, remembrance, steadfastness, and certainty among them. It follows takhliya: the virtues are an adornment, for which the wayfarer is made ready by the removal of the lower self's traits ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5)."
+definition = "Arabic, 'adornment': in Sufi discipline, virtue as an adornment by which God beautifies a person, for which the wayfarer readies himself by takhliya ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5). Here it names the charging strand of the Hub's Pass 4."
+lineage = "sufism"
+sealed = "4d39d6e990ca"
+
+[[term.source]]
+cite = "St Andrews Encyclopaedia of Theology, \"Sufism\" (Aiyub Palmer)"
+url = "https://www.saet.ac.uk/Islam/Sufism"
+at = "2.5 Virtues: \"Sufis also talk about virtues as an adornment (taḥliya)…\""
+rung = 2
 
 [[term]]
 name = "Takhliya"
 forms = ["takhliya"]
-definition = "Arabic, 'emptying': in Sufi discipline, the voiding from the heart of the blameworthy qualities and of everything other than God. It precedes taḥliya, by the maxim that emptying comes before adorning ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5)."
+definition = "Arabic, 'removal': in Sufi discipline, the removal of the negative traits of the lower self, by which the wayfarer readies himself for taḥliya, the adornment of virtue ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5). Here it names the clearing strand of the Hub's Pass 4."
+lineage = "sufism"
+sealed = "b3ec33ab6eab"
+
+[[term.source]]
+cite = "St Andrews Encyclopaedia of Theology, \"Sufism\" (Aiyub Palmer)"
+url = "https://www.saet.ac.uk/Islam/Sufism"
+at = "2.5 Virtues: \"he must remove (takhliya) the negative traits of the lower self\""
+rung = 2
+
+[[term]]
+name = "Thermal"
+forms = ["atmospheric thermal", "a thermal", "rising thermal"]
+definition = "A relatively small-scale, rising current of air produced when the atmosphere is heated enough locally by the earth’s surface to produce absolute instability in its lowest layers; it is generally believed that the term originated in glider flying ([Glossary of Meteorology, \"thermal\"](https://glossary.ametsoc.org/wiki/Thermal)). Here Thermal's notes take the working's physics from it: warm air rising by density difference alone, lifting a wing that rests in the current."
+lineage = "physics"
+sealed = "cd6c1bc98f7e"
+
+[[term.source]]
+cite = "American Meteorological Society, Glossary of Meteorology, \"thermal\""
+url = "https://glossary.ametsoc.org/wiki/Thermal"
+at = "The entry \"thermal\", the sense beginning \"A relatively small-scale, rising current of air\""
+rung = 2
 
 [[term]]
 name = "Three veils of negative existence"
 forms = ["three veils of negative existence", "negative existence"]
-definition = "*Ain*, *Ain Soph*, and *Ain Soph Aur*: nothing, the limitless, and the limitless light, which Hermetic Qabalah sets behind Kether as the unmanifest. The phrase is S. L. MacGregor Mathers's (*The Kabbalah Unveiled*, 1887). The Kabbalists' own term for the limitless is [*Ein Sof*](https://www.jewishvirtuallibrary.org/ein-sof)."
+definition = "*Ain*, *Ain Soph*, and *Ain Soph Aur*: in S. L. MacGregor Mathers's *The Kabbalah Unveiled* (1887), \"three qabalistical veils of the negative existence\" that \"formulate the hidden ideas of the Sephiroth not yet called into being\" and are \"concentrated in Kether\" ([Mathers, *The Kabbalah Unveiled*, Introduction, §38](https://archive.org/stream/b24884443/b24884443_djvu.txt)). The first veil is *Ain*, Negativity; the second, *Ain Soph*, the Limitless; the third, *Ain Soph Aur*, the Limitless Light. Behind the manifested Sephiroth, the limitless light \"concentrates a centre, which is the number one of the manifested Sephiroth, Kether.\" Here the three are the workings of Pass 7, the emergence of form from the limitless."
+lineage = "hermetic-qabalah"
+sealed = "2f9b2f1b4c88"
+
+[[term.source]]
+cite = "S. L. MacGregor Mathers, The Kabbalah Unveiled (London: George Redway, 1887), Introduction"
+url = "https://archive.org/stream/b24884443/b24884443_djvu.txt"
+at = "Introduction, §38, opening \"There are three qabalistical veils of the negative existence\""
+rung = 1
 
 [[term]]
 name = "Tonos"
 forms = ["tonos"]
-definition = "Greek, 'tension': in Stoic physics, the tensile movement of *pneuma* that gives a body its cohesion and a soul its strength ([Internet Encyclopedia of Philosophy, \"Stoic Philosophy of Mind\"](https://iep.utm.edu/stoicmind/)). A slack tonos is *atonia*, weakness of soul: the term is Chrysippus's, as Galen reports him (*On the Doctrines of Hippocrates and Plato*, IV.6)."
+definition = "Greek, 'tension': in Stoic physics, the tensional motion (*tonikē kinēsis*) of *pneuma* in a body, which moves from the center to the surface and from the surface back to the center. By this tension a body holds together, and the soul has a high degree of it ([Internet Encyclopedia of Philosophy, \"Stoic Philosophy of Mind\"](https://iep.utm.edu/stoicmind/))."
+lineage = "stoicism"
+sealed = "b32536d4c41e"
+
+[[term.source]]
+cite = "Internet Encyclopedia of Philosophy, \"Stoic Philosophy of Mind\""
+url = "https://iep.utm.edu/stoicmind/"
+at = "2. Philosophy of Mind and Stoic Physics, b. Pneuma and Tension, and the Scala naturae; and d. The Parts of the Soul (\"a sensory tension [ tonos ]\")"
+rung = 2
+
+[[term]]
+name = "Tourbillon"
+forms = ["tourbillon"]
+definition = "A device devised by Abraham-Louis Breguet to compensate for errors of rate caused by gravity in upright positions: the escapement is mounted in a revolving cage with the balance at its center, and the cage generally turns once a minute ([Fondation de la Haute Horlogerie, \"Tourbillon\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/tourbillon); [Berner, *tourbillon*](https://dictionary.fhs.swiss/xhr/definition.php?id=3317&lang=en&i=0)). Here the dials use the word only for the look of one: Panthera's \"tourbillon bridgework\" and \"tourbillon architecture\" are drawn, and its \"tourbillon ring\" is a ring of ten segments that counter-rotates on the dial, not a mechanism."
+lineage = "horology"
+sealed = "39c9d9db03a4"
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Tourbillon\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/tourbillon"
+at = "the entry's definition, opening \"A system devised and patented by Abraham-Louis Breguet\""
+rung = 2
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"tourbillon\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=3317&lang=en&i=0"
+at = "entry \"tourbillon\" n. (3317), the first paragraph"
+rung = 2
 
 [[term]]
 name = "Tzimtzum"
@@ -463,7 +1199,15 @@ definition = "The field of attention into which a working is set: that which the
 [[term]]
 name = "Vimokkhamukha"
 forms = ["vimokkhamukha"]
-definition = "The three *vimokkhamukha* (Pāli, 'doors of liberation'): *suññatā*, emptiness; *animitta*, signlessness; *appaṇihita*, wishlessness (Nyanatiloka, [*Buddhist Dictionary*, s.v. *vimokkha*](https://www.palikanon.com/english/wtb/u_v/vimokkha.htm)). Each is at once a concentration and an aspect of release. The teaching lives in recitation in the Plum Village tradition, as the [Discourse on the Dharma Seal and the Three Doors of Liberation](https://plumvillage.org/library/sutras/discourse-on-the-dharma-seal-the-three-doors-of-liberation)."
+definition = "The three *vimokkhamukha* (Pāli; Nyanatiloka: 'the triple gateway to liberation'): *suññatā*, emptiness; *animitta*, the conditionless or signless; *appaṇihita*, the desireless. They are 'three different approaches to the paths of holiness' (Nyanatiloka, [*Buddhist Dictionary*, s.v. *vimokkha*](https://www.palikanon.com/english/wtb/u_v/vimokkha.htm)). Here the Wheel's workings of Pass 2 name them Suññatā, Animitta, and Appaṇihita, and render the last as wishlessness."
+lineage = "buddhism"
+sealed = "29c473d5ea8e"
+
+[[term.source]]
+cite = "Nyanatiloka, Buddhist Dictionary, s.v. vimokkha"
+url = "https://www.palikanon.com/english/wtb/u_v/vimokkha.htm"
+at = "I. the 3 (the entry's opening paragraph)"
+rung = 2
 
 [[term]]
 name = "Vocalic"
@@ -487,12 +1231,53 @@ own = true
 [[term]]
 name = "Watch Face Format"
 forms = ["Watch Face Format"]
-definition = "The declarative XML format of a Wear OS watch face ([Android Developers, \"Watch Face Format\"](https://developer.android.com/training/wearables/wff)). Each face is kept here as its Watch Face Format code, and drawn from it."
+definition = "The declarative XML format of a Wear OS watch face ([Android Developers, \"Watch Face Format\"](https://developer.android.com/training/wearables/wff)), which needs only resources and declarative instructions, since the Wear OS platform handles the logic that renders the face. Each face is kept here as its Watch Face Format code, and drawn from it."
+lineage = "computing"
+sealed = "f8c74160c31f"
+
+[[term.source]]
+cite = "Android Developers, \"Watch Face Format\""
+url = "https://developer.android.com/training/wearables/wff"
+at = "Options for creating watch faces, and About the format"
+rung = 1
+
+[[term]]
+name = "Watch Face Push"
+forms = ["Watch Face Push"]
+definition = "An API on Wear OS that allows the developer to add, update, or remove watch faces directly, introduced in [Wear OS 6](https://developer.android.com/training/wearables/versions/6) ([Android Developers, \"Watch Face Push\"](https://developer.android.com/training/wearables/watch-face-push)). Its canonical use is a marketplace app, from which users select watch faces on their phone and directly control their installation onto a connected watch; the faces are regular Watch Face Format watch faces, and as regular APKs they must be signed. Here a Watch Face Push package is the package that such an app builds, signs, and delivers to a watch."
+lineage = "computing"
+sealed = "7fd66f14cdea"
+
+[[term.source]]
+cite = "Android Developers, \"Watch Face Push\""
+url = "https://developer.android.com/training/wearables/watch-face-push"
+at = "Identify when to use Watch Face Push; Purpose; Considerations, APK signing"
+rung = 1
+
+[[term.source]]
+cite = "Android Developers, \"Wear OS 6\""
+url = "https://developer.android.com/training/wearables/versions/6"
+at = "Capabilities to explore in Wear OS 6, Watch face enhancements"
+rung = 1
 
 [[term]]
 name = "Wear OS"
 forms = ["Wear OS"]
-definition = "Google's operating system for watches, in whose Watch Face Format the faces are written."
+definition = "The platform for watches that Android Developers describes as based on Android and optimized for the wrist ([Android Developers, \"Principles of Wear OS development\"](https://developer.android.com/training/wearables/principles)). Its system includes a watch face renderer, which parses a Watch Face Format document and renders a watch face from it ([Android Developers, \"Watch Face Format\"](https://developer.android.com/training/wearables/wff)). Here the faces are written in its Watch Face Format."
+lineage = "computing"
+sealed = "5700c13c54a3"
+
+[[term.source]]
+cite = "Android Developers, \"Principles of Wear OS development\""
+url = "https://developer.android.com/training/wearables/principles"
+at = "the page's opening paragraph, \"Wear OS is based on Android...\""
+rung = 1
+
+[[term.source]]
+cite = "Android Developers, \"Watch Face Format\""
+url = "https://developer.android.com/training/wearables/wff"
+at = "About the format"
+rung = 1
 
 [[term]]
 name = "wff_web"
@@ -503,7 +1288,21 @@ own = true
 [[term]]
 name = "Widdershins"
 forms = ["Widdershins", "widdershins"]
-definition = "Counterclockwise: contrary to the sun's apparent course."
+definition = "Scots and English, from Middle Low German *weddersin(ne)s*: counterclockwise, \"in a direction from right to left contrary to that of the sun's apparent motion,\" usually with the implication of ill omen or failure ([*Scottish National Dictionary*, \"withershins\"](https://www.dsl.ac.uk/entry/snd/sndns4167); [*Dictionary of the Older Scottish Tongue*, \"widdersyns\"](https://www.dsl.ac.uk/entry/dost/widdersyns))."
+lineage = "grammar"
+sealed = "9fca27b60aac"
+
+[[term.source]]
+cite = "Scottish National Dictionary, \"WITHERSHINS\" (Dictionaries of the Scots Language)"
+url = "https://www.dsl.ac.uk/entry/snd/sndns4167"
+at = "adv. I.2, \"Specif. Anti-clockwise\""
+rung = 2
+
+[[term.source]]
+cite = "Dictionary of the Older Scottish Tongue, \"widdersyns\" (Dictionaries of the Scots Language)"
+url = "https://www.dsl.ac.uk/entry/dost/widdersyns"
+at = "etymology note"
+rung = 2
 
 [[term]]
 name = "Working"
@@ -514,25 +1313,94 @@ own = true
 [[term]]
 name = "Wu"
 forms = ["wu"]
-definition = "Chinese, 'non-being': in the *Daodejing*, the emptiness by which a hub, a vessel, or a room is of use (ch. 11), and from which being arises (ch. 40) ([Stanford Encyclopedia of Philosophy, \"Laozi\"](https://plato.stanford.edu/entries/laozi/))."
+definition = "Chinese, 'non-being': in the *Daodejing*, the term that describes Dao as literally 'not having' any name, form, or other characteristics of things; it is also translated 'nothing' or 'nothingness'. From it, the text says, being is born: 'All things under heaven are born of being (*you*); being is born of *wu*' (ch. 40) ([Stanford Encyclopedia of Philosophy, \"Laozi\"](https://plato.stanford.edu/entries/laozi/), §6). In chapter 11, in James Legge's translation, the use of a wheel, a vessel, and a room depends on their empty space: 'it is on the empty space (for the axle), that the use of the wheel depends' ([*Tao Te Ching*, tr. Legge, ch. 11](https://www.terebess.hu/english/tao/legge.html)). Here the Hub takes it as 'generative emptiness: the cauldron's space that holds the current'."
+lineage = "daoism"
+sealed = "5d03da3c9c4c"
+
+[[term.source]]
+cite = "Stanford Encyclopedia of Philosophy, \"Laozi\""
+url = "https://plato.stanford.edu/entries/laozi/"
+at = "6. Dao and Virtue, the paragraphs beginning \"Nameless and formless, Dao can only be described…\" and \"The concept of wu is central to understanding the Laozi\""
+rung = 2
+
+[[term.source]]
+cite = "James Legge, trans., The Tao Te Ching (The Sacred Books of the East, vol. 39, 1891), ch. 11"
+url = "https://www.terebess.hu/english/tao/legge.html"
+at = "chapter 11, \"The thirty spokes unite in the one nave…\""
+rung = 1
 
 [[term]]
 name = "Wu wei"
 forms = ["wu wei", "Wu Wei"]
-definition = "Chinese, 'non-action': action that does not contend with the course of things, and so meets no friction ([Stanford Encyclopedia of Philosophy, \"Laozi\"](https://plato.stanford.edu/entries/laozi/))."
+definition = "Chinese, 'nonaction': in the *Daodejing*, the concept that 'serves to explain naturalness in practice'. It 'does not mean total inaction', but is used 'as a contrast against any form of action driven by self-serving desire (e.g., chs. 3, 37)' ([Stanford Encyclopedia of Philosophy, \"Laozi\"](https://plato.stanford.edu/entries/laozi/), §7). So the *Daodejing* says of the Dao that it 'in its regular course does nothing (for the sake of doing it), and so there is nothing which it does not do' (ch. 37, tr. James Legge, [*Tao Te Ching*](https://www.terebess.hu/english/tao/legge.html)). Here the West's seed, Wu Wei, takes it as 'action without friction, where effort and outcome move as one wave', which is the Wheel's own."
+lineage = "daoism"
+sealed = "b254358f2461"
+
+[[term.source]]
+cite = "Stanford Encyclopedia of Philosophy, \"Laozi\""
+url = "https://plato.stanford.edu/entries/laozi/"
+at = "7. Naturalness and Nonaction, the paragraph beginning \"The concept of wuwei, 'nonaction,' serves to explain naturalness in practice.\""
+rung = 2
+
+[[term.source]]
+cite = "James Legge, trans., The Tao Te Ching (The Sacred Books of the East, vol. 39, 1891), ch. 37"
+url = "https://www.terebess.hu/english/tao/legge.html"
+at = "chapter 37, \"The Tao in its regular course does nothing…\""
+rung = 1
+
+[[term]]
+name = "Zenith and nadir"
+forms = ["nadir", "zenith", "Zenith"]
+definition = "The zenith is the point on the celestial sphere directly above the observer, and the nadir is the point directly below the observer, diametrically opposite the zenith ([Department of Physics and Astronomy, University of Nevada, Las Vegas, \"Zenith & Nadir\"](https://www.physics.unlv.edu/~jeffery/astro/glossary/zenith.html)). Here the two words name the top and the bottom of a dial: Thermal's zenith ticks crown 12 o'clock, Unison's zenith ticks step clockwise from it, and Nadir's Zenith date aperture stands there, while Nadir's nadir arc and the throat of its sluice lie at 6 o'clock."
+lineage = "astronomy"
+sealed = "77ee8b253d19"
+
+[[term.source]]
+cite = "Department of Physics and Astronomy, University of Nevada, Las Vegas, glossary entry \"Zenith & Nadir\""
+url = "https://www.physics.unlv.edu/~jeffery/astro/glossary/zenith.html"
+at = "the entries \"Zenith\" (\"The point on the Celestial Sphere directly above the observer\") and \"Nadir\" (\"The point on the Celestial Sphere directly below the observer\") on the one page"
+rung = 2
 
 [[term]]
 name = "Zero point"
-forms = ["zero point", "zero-point"]
-definition = "The center from which the Wheel proceeds and to which it returns: empty at the outset, full at the close. Salt & Void holds it."
+forms = ["The zero point", "its zero point", "zero-point"]
+definition = "The point from which every subsequent form proceeds, and to which the Wheel returns. Salt & Void holds it."
 own = true
 
 [[term]]
 name = "Zoe"
-forms = ["Zoe"]
-definition = "The Greek *zōē* is the fact of living common to all that lives, as against *bios*, a life of some particular form. Spare's Zos is its likeness."
+forms = ["Zoe", "zōē"]
+definition = "Greek, 'life': in the Liddell–Scott–Jones lexicon, *zōē* is life, existence, as against death ([Liddell–Scott–Jones, *A Greek–English Lexicon*, entry *zōē*](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0057:entry=zwh/)); it is set against *bios*, life as a mode or manner of living ([entry *bios*](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0057:entry=bi/os1)). Agamben, in the ancient Greek distinction he draws on, takes *zōē* as natural life and *bios* as a particular form of life ([Internet Encyclopedia of Philosophy, \"Giorgio Agamben\"](https://iep.utm.edu/agamben/)). In these notes, Spare's Zos is its likeness."
+lineage = "philosophy"
+sealed = "fc61a7e6fb43"
+
+[[term.source]]
+cite = "Liddell, Scott, and Jones, A Greek-English Lexicon, entry zōē (Perseus Digital Library)"
+url = "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0057:entry=zwh/"
+at = "sense 2, \"after Hom., life, existence, opp. death\""
+rung = 2
+
+[[term.source]]
+cite = "Liddell, Scott, and Jones, A Greek-English Lexicon, entry bios (Perseus Digital Library)"
+url = "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0057:entry=bi/os1"
+at = "sense A, \"life, i. e. not animal life (ζωή), but mode of life\""
+rung = 2
+
+[[term.source]]
+cite = "Internet Encyclopedia of Philosophy, \"Giorgio Agamben\""
+url = "https://iep.utm.edu/agamben/"
+at = "3. Politics, the paragraph beginning \"As provocative as it is, understanding this claim…\""
+rung = 2
 
 [[term]]
 name = "Zos"
 forms = ["Zos"]
-definition = "Spare's name for the body taken as a whole, with all its life. In these notes it is another name for Zoe."
+definition = "The name Austin Osman Spare takes for the speaker of his *Anathema of Zos*: \"Know me as Zos the Goatherd, saviour of myself\" ([*Anathema of Zos*](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Anathema_of_Zos.html)). In these notes it is another name for Zoe: the body taken as a whole, with all its life."
+lineage = "spare"
+sealed = "f7a26c2996fd"
+
+[[term.source]]
+cite = "Austin Osman Spare, Anathema of Zos: The Sermon to the Hypocrites, Thelemagick Library transcription"
+url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Anathema_of_Zos.html"
+at = "The sermon's opening speech (\"O, ye whose future is in other hands!\")"
+rung = 1
