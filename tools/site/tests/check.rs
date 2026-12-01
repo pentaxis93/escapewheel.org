@@ -689,11 +689,11 @@ fn a_part_is_its_toml_with_a_telling_where_it_has_one_numbered_from_zero() {
     has(s.path(), "site/wheel/notes.txt: not a part's .toml or .md");
 }
 
-/// A part's station and its anchor seeds: its element and hour are plain
+/// A part's aspect and its anchor seeds: its element and hour are plain
 /// lines, and each seed has a plain name, a plain line where it has one,
 /// and an anchor that is no other's on its page.
 #[test]
-fn a_parts_station_and_seeds_are_plain_and_a_seed_has_its_own_anchor() {
+fn a_parts_aspect_and_seeds_are_plain_and_a_seed_has_its_own_anchor() {
     let quarter =
         |more: &str| format!("label = \"Quarter I\"\nname = \"East\"\ntheme = \"T\"\n{more}");
     let s = site();

@@ -190,7 +190,7 @@ fn an_empty_site_renders() {
 /// The Wheel as the sources have it: the Hub at the center and four
 /// Quarters round it. The home page draws them as one dial, with a tick for
 /// each of the Hub's workings and a lozenge for each anchor seed, and names
-/// each under it; a Quarter's page gives its station, its seeds and the
+/// each under it; a Quarter's page gives its aspect, its seeds and the
 /// layers, and says that its passes are still to be worked out.
 #[test]
 fn the_wheel_is_five_domains_drawn_as_one_dial() {
@@ -238,10 +238,10 @@ fn the_wheel_is_five_domains_drawn_as_one_dial() {
         assert!(!figure.contains(ink), "{ink:?} in {figure}");
     }
     for part in [
-        "<a class=\"part\" href=\"/wheel/east/\"><span class=\"part-label\">Quarter I<span class=\"station\">Air · Dawn</span></span><span class=\"part-name\">East</span></a></h3>\n<p class=\"theme\">Lucidity, craft, and discernment</p>\n<ul class=\"seeds\"><li><span class=\"seed-mark\" aria-hidden=\"true\"></span><a href=\"/wheel/east/#raphael\">Raphael</a></li>",
+        "<a class=\"part\" href=\"/wheel/east/\"><span class=\"part-label\">Quarter I<span class=\"aspect\">Air · Dawn</span></span><span class=\"part-name\">East</span></a></h3>\n<p class=\"theme\">Lucidity, craft, and discernment</p>\n<ul class=\"seeds\"><li><span class=\"seed-mark\" aria-hidden=\"true\"></span><a href=\"/wheel/east/#raphael\">Raphael</a></li>",
         // Each domain's name is a heading, under the map's own, that leads
         // to its page.
-        "<h3 class=\"domain-head\"><a class=\"part\" href=\"/wheel/hub/\"><span class=\"part-label\">The Hub<span class=\"station\">Spirit</span></span>",
+        "<h3 class=\"domain-head\"><a class=\"part\" href=\"/wheel/hub/\"><span class=\"part-label\">The Hub<span class=\"aspect\">Spirit</span></span>",
         // A pass with no face yet keeps its row, under its strands' headings.
         "<li><a class=\"group-name\" href=\"/wheel/hub/#pass-8-the-bridge\">Pass 8 · The bridge</a>\n<div class=\"ledger\">\n<div class=\"strand-head a\"><span class=\"breath a\" aria-hidden=\"true\"></span>Clearing, by wu</div>\n<div class=\"strand-head b\"><span class=\"breath b\" aria-hidden=\"true\"></span>Charging, by sanbao</div>\n</div>\n</li>",
     ] {

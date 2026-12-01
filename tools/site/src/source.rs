@@ -568,9 +568,9 @@ pub struct PartFacts {
 }
 
 impl PartFacts {
-    /// Its station: its element and its hour, those it has, as `Air · Dawn`.
+    /// Its aspect: its element and its hour, those it has, as `Air · Dawn`.
     #[must_use]
-    pub fn station(&self) -> Option<String> {
+    pub fn aspect(&self) -> Option<String> {
         let held: Vec<&str> = [&self.element, &self.hour]
             .into_iter()
             .filter_map(|v| v.as_deref())

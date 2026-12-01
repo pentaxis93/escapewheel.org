@@ -1276,7 +1276,7 @@ fn drawn_domain<'a>(part: &'a Part, entries: &[(Entry, Option<Face>)]) -> dial::
         href: part_path(part),
         label: &part.facts.label,
         name: &part.facts.name,
-        station: part.facts.station(),
+        aspect: part.facts.aspect(),
         passes: made(part, entries),
         seeds: part.facts.seeds.len(),
     }
@@ -1371,12 +1371,12 @@ fn domains(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     for part in parts {
         let f = &part.facts;
         let path = part_path(part);
-        let station = f.station().map_or_else(String::new, |s| {
-            format!("<span class=\"station\">{}</span>", escape(&s))
+        let aspect = f.aspect().map_or_else(String::new, |s| {
+            format!("<span class=\"aspect\">{}</span>", escape(&s))
         });
         let _ = write!(
             out,
-            "<li>\n<h3 class=\"domain-head\"><a class=\"part\" href=\"{path}\"><span class=\"part-label\">{}{station}</span><span class=\"part-name\">{}</span></a></h3>\n<p class=\"theme\">{}</p>\n",
+            "<li>\n<h3 class=\"domain-head\"><a class=\"part\" href=\"{path}\"><span class=\"part-label\">{}{aspect}</span><span class=\"part-name\">{}</span></a></h3>\n<p class=\"theme\">{}</p>\n",
             escape(&f.label),
             escape(&f.name),
             escape(&f.theme),
@@ -1736,7 +1736,7 @@ fn layers_of(part: &Part, layers: &Layers, links: &Links) -> Result<String, Stri
 }
 
 /// A part's page, with the parts before and after it: its head, with its
-/// station; its telling, where it has one; its anchor seeds; the layers,
+/// aspect; its telling, where it has one; its anchor seeds; the layers,
 /// for a part round the center; and its workings, grouped as it groups
 /// them.
 fn part_page(
@@ -1747,11 +1747,11 @@ fn part_page(
     links: &Links,
 ) -> Result<String, String> {
     let f = &part.facts;
-    let station = f
-        .station()
+    let aspect = f
+        .aspect()
         .map_or_else(String::new, |s| format!(" · {}", escape(&s)));
     let mut out = format!(
-        "<article class=\"part-page\">\n<header class=\"part-head\"><div class=\"part-label\">{}{station}</div><h1>{}</h1>\n<p class=\"theme\">{}</p></header>\n",
+        "<article class=\"part-page\">\n<header class=\"part-head\"><div class=\"part-label\">{}{aspect}</div><h1>{}</h1>\n<p class=\"theme\">{}</p></header>\n",
         escape(&f.label),
         escape(&f.name),
         escape(&f.theme),
@@ -2080,10 +2080,10 @@ mod twin {
         format!("[{}]({}index.md)", p.facts.label, part_path(p))
     }
 
-    /// A part's station and theme, as one line: `Air · Dawn. Lucidity…`.
-    fn stationed(part: &Part) -> String {
-        match part.facts.station() {
-            Some(station) => format!("{station}. {}", part.facts.theme),
+    /// A part's aspect and theme, as one line: `Air · Dawn. Lucidity…`.
+    fn aspected(part: &Part) -> String {
+        match part.facts.aspect() {
+            Some(aspect) => format!("{aspect}. {}", part.facts.theme),
             None => part.facts.theme.clone(),
         }
     }
@@ -2123,7 +2123,7 @@ mod twin {
                 f.label,
                 f.name,
                 part_path(part),
-                stationed(part)
+                aspected(part)
             );
             if !f.seeds.is_empty() {
                 let names: Vec<&str> = f.seeds.iter().map(|s| s.name.as_str()).collect();
@@ -2218,7 +2218,7 @@ mod twin {
         layers: Option<&Layers>,
     ) -> String {
         let f = &part.facts;
-        let mut out = format!("# {} · {}\n\n{}\n", f.label, f.name, stationed(part));
+        let mut out = format!("# {} · {}\n\n{}\n", f.label, f.name, aspected(part));
         if !part.telling.trim().is_empty() {
             let _ = write!(out, "\n{}", ensure_newline(&part.telling));
         }

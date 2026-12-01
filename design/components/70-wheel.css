@@ -30,7 +30,7 @@
 .dial-figure text { text-anchor: middle; }
 .dial-label { font: var(--font-weight-medium) 10px var(--font-data); letter-spacing: .12em; text-transform: uppercase; fill: var(--color-ink-quiet); }
 .dial-name { font: var(--font-weight-bold) 19px var(--font-text); fill: var(--color-ink); }
-.dial-station { font: var(--font-weight-regular) 10.5px var(--font-data); fill: var(--color-ink-quiet); }
+.dial-aspect { font: var(--font-weight-regular) 10.5px var(--font-data); fill: var(--color-ink-quiet); }
 /* A domain's name on the figure leads to its page, and takes the accent
    when pointed at or reached by the keyboard. */
 .dial-figure a { text-decoration: none; outline: none; }
@@ -45,13 +45,13 @@
 }
 
 /* The map: each domain as a row, under a heading that leads to its page:
-   its label and station beside its name. */
+   its label and aspect beside its name. */
 .domain-head { margin: 0; font: inherit; }
 .domains { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--color-ink-quiet); }
 .domains > li { padding-block: var(--space-8); border-bottom: 1px solid var(--color-hairline); }
 .domains .part { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; gap: var(--space-2) var(--space-4); text-decoration: none; color: var(--color-ink); }
 .part-label { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
-.station { display: block; margin-top: var(--space-1); font: var(--font-weight-regular) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-transform: none; }
+.aspect { display: block; margin-top: var(--space-1); font: var(--font-weight-regular) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-transform: none; }
 .part-name { font: var(--font-weight-bold) var(--type-part)/1.2 var(--font-text); text-wrap: balance; }
 .domains .part:hover .part-name { color: var(--color-accent); }
 /* A part's theme is its name's subtitle, in the text's own face. */

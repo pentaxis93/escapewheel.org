@@ -49,10 +49,10 @@ pub struct Domain<'a> {
     /// Its page.
     pub href: String,
     /// Where it stands, as `Quarter I`; its name, as `East`; and its
-    /// station, as `Air · Dawn`. The center shows its label alone.
+    /// aspect, as `Air · Dawn`. The center shows its label alone.
     pub label: &'a str,
     pub name: &'a str,
-    pub station: Option<String>,
+    pub aspect: Option<String>,
     /// Its passes, each the workings in it in the Wheel's order: whether
     /// each is made.
     pub passes: Vec<Vec<bool>>,
@@ -241,13 +241,13 @@ fn label(domain: &Domain, x: f64, y: f64, center: bool) -> String {
         n(y + 3.0),
         escape(domain.name),
     );
-    if let Some(station) = &domain.station {
+    if let Some(aspect) = &domain.aspect {
         let _ = write!(
             out,
-            "<text class=\"dial-station\" x=\"{}\" y=\"{}\">{}</text>",
+            "<text class=\"dial-aspect\" x=\"{}\" y=\"{}\">{}</text>",
             n(x),
             n(y + 24.0),
-            escape(station)
+            escape(aspect)
         );
     }
     out.push_str("</a>");
@@ -352,7 +352,7 @@ mod tests {
             href: format!("/wheel/{}/", label.to_lowercase()),
             label,
             name: label,
-            station: None,
+            aspect: None,
             passes,
             seeds,
         }
