@@ -3444,3 +3444,31 @@ fn a_face_published_into_a_chord_says_so_in_the_feed() {
         assert!(!item(slug).contains("Chord at"), "{}", item(slug));
     }
 }
+
+#[test]
+fn a_shared_number_stands_with_its_stations_name() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let install = fs::read_to_string(out.join("install/index.html")).unwrap();
+    for part in [
+        "<h3><a href=\"/entries/0-panthera/\"><span class=\"number\">№ 0</span> Banishing · Panthera</a></h3>",
+        "<h3><a href=\"/entries/3-cupel/\"><span class=\"number\">№ 3</span> Cupel</a></h3>",
+    ] {
+        assert!(install.contains(part), "{part:?} in {install}");
+    }
+    let twin = fs::read_to_string(out.join("install/index.md")).unwrap();
+    assert!(
+        twin.contains("### [№ 0 Banishing · Panthera](/entries/0-panthera/index.md)"),
+        "{twin}"
+    );
+    let calcination = " [№ 2 Tide Basin](/entries/2-tide-basin/index.md), [Meniscus](/entries/2-meniscus/index.md), [Nadir](/entries/2-nadir/index.md)";
+    let hub = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
+    assert!(hub.contains(calcination), "{hub}");
+    let home = fs::read_to_string(out.join("index.md")).unwrap();
+    assert!(
+        home.contains(&format!("Calcination (Clearing, by solve){calcination}\n")),
+        "{home}"
+    );
+}

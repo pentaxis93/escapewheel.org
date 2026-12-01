@@ -698,15 +698,6 @@ fn faces_linked_md(of: &[&Kept]) -> String {
         .join(", ")
 }
 
-/// The entry of the first face a station lists, if it lists any.
-fn entry_of<'a>(
-    station: &Station,
-    entries: &'a [(Entry, Option<Face>)],
-) -> Option<&'a (Entry, Option<Face>)> {
-    let face = station.faces.first()?;
-    entries.iter().find(|(e, _)| e.facts.face == *face)
-}
-
 /// Where a station stands in the Wheel.
 struct Place<'a> {
     part: &'a Part,
@@ -1053,7 +1044,11 @@ fn installed(face: &Face) -> String {
 /// in the public library where its entry names one, and its package with
 /// its hash. Every value is read from the packages and the faces' code
 /// (`package.rs`), so the page says nothing a check has not proven.
-fn install_page(copy: &str, entries: &[(Entry, Option<Face>)], settings: &Settings) -> String {
+fn install_page(
+    copy: &str,
+    (parts, entries): (&[Part], &[(Entry, Option<Face>)]),
+    settings: &Settings,
+) -> String {
     let kept: Vec<(&Entry, &Face)> = entries
         .iter()
         .filter_map(|(e, f)| f.as_ref().map(|f| (e, f)))
@@ -1087,7 +1082,7 @@ fn install_page(copy: &str, entries: &[(Entry, Option<Face>)], settings: &Settin
             "<section class=\"package\" id=\"{}\"><h3><a href=\"{}\">{}</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>{}</dd>\n",
             escape(&face.name),
             escape(&entry_path(entry)),
-            numbered(entry),
+            numbered_at(entry, parts, entries).0,
             escape(&package::reads_line(&face.reads)),
         );
         if requires.is_none() {
@@ -1158,6 +1153,30 @@ fn numbered(entry: &Entry) -> String {
         escape(&number(entry)),
         escape(&entry.facts.name)
     )
+}
+
+/// An entry's number and name, with its station's name between them where
+/// the station holds a chord, so that a number two faces share is read as
+/// their station's: `№ 9 Vyāna · Perfusion`. As HTML, and as Markdown.
+fn numbered_at(entry: &Entry, parts: &[Part], entries: &[Kept]) -> (String, String) {
+    let station = place(parts, &entry.facts.face)
+        .filter(|p| entries_of(p.station, entries).len() > 1)
+        .map(|p| p.station.name.clone());
+    match station {
+        Some(station) => (
+            format!(
+                "<span class=\"number\">{}</span> {} · {}",
+                escape(&number(entry)),
+                escape(&station),
+                escape(&entry.facts.name)
+            ),
+            format!("{} {station} · {}", number(entry), entry.facts.name),
+        ),
+        None => (
+            numbered(entry),
+            format!("{} {}", number(entry), entry.facts.name),
+        ),
+    }
 }
 
 /// A breath's mark: open for a clearing, the first strand's (`a`), and
@@ -2176,8 +2195,9 @@ mod twin {
     use super::{
         Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part, Settings, Soon, Station,
         TAGS, Tagged, Term, Use, Words, code, common, count_word, day, describe, domains_heading,
-        entry_of, entry_path, faces_linked_md, facet_path, format_words, in_rows, number,
-        package_link, part_path, place, published, published_of, stands, tag_path, woven,
+        entries_of, entry_path, faces_linked_md, facet_path, format_words, in_rows, number,
+        numbered_at, package_link, part_path, place, published, published_of, stands, tag_path,
+        woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -2297,16 +2317,11 @@ mod twin {
                         for (strand, station) in woven(sets) {
                             let _ =
                                 write!(out, "{indent}- {} ({})", station.name, headings[strand]);
-                            match entry_of(station, entries) {
-                                Some((entry, _)) => {
-                                    let _ = writeln!(
-                                        out,
-                                        " [{} {}]({}index.md)",
-                                        number(entry),
-                                        entry.facts.name,
-                                        entry_path(entry)
-                                    );
-                                    soon.after([entry]);
+                            let of = entries_of(station, entries);
+                            match of.first() {
+                                Some(_) => {
+                                    let _ = writeln!(out, " {}", faces_linked_md(&of));
+                                    soon.after(of.iter().map(|(e, _)| e));
                                 }
                                 None => {
                                     let _ = writeln!(out, "{}", mark(&mut soon));
@@ -2402,14 +2417,9 @@ mod twin {
             if let Some(line) = &station.line {
                 let _ = write!(out, ": {line}");
             }
-            if let Some((entry, _)) = entry_of(station, entries) {
-                let _ = write!(
-                    out,
-                    " [{} {}]({}index.md)",
-                    number(entry),
-                    entry.facts.name,
-                    entry_path(entry)
-                );
+            let of = entries_of(station, entries);
+            if !of.is_empty() {
+                let _ = write!(out, " {}", faces_linked_md(&of));
             }
             out
         };
@@ -2631,7 +2641,11 @@ mod twin {
 
     /// The Installation page's twin: its copy, then its two lists as the
     /// page has them, a label and its value to an item.
-    pub fn install(copy: &str, entries: &[(Entry, Option<Face>)], settings: &Settings) -> String {
+    pub fn install(
+        copy: &str,
+        (parts, entries): (&[Part], &[(Entry, Option<Face>)]),
+        settings: &Settings,
+    ) -> String {
         let kept: Vec<(&Entry, &Face)> = entries
             .iter()
             .filter_map(|(e, f)| f.as_ref().map(|f| (e, f)))
@@ -2656,9 +2670,8 @@ mod twin {
         for (entry, face) in kept {
             let _ = write!(
                 out,
-                "\n### [{} {}]({}index.md)\n\n- Reads: {}\n",
-                number(entry),
-                entry.facts.name,
+                "\n### [{}]({}index.md)\n\n- Reads: {}\n",
+                numbered_at(entry, parts, entries).1,
                 entry_path(entry),
                 package::reads_line(&face.reads),
             );
@@ -3415,7 +3428,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let install_copy = read(root, "site/copy/install.md").map_err(one)?;
     let install = install_page(
         &markdown::render_linked(&install_copy, &links).map_err(one)?,
-        entries,
+        (parts, entries),
         settings,
     );
     emit(
@@ -3428,7 +3441,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             ..Page::default()
         },
         &install,
-        Some(&twin::install(&install_copy, entries, settings)),
+        Some(&twin::install(&install_copy, (parts, entries), settings)),
     )?;
     let install_use = Use {
         path: INSTALL.0.to_owned(),
@@ -3763,7 +3776,7 @@ mod tests {
     #[test]
     fn a_line_two_packages_differ_in_stands_with_each_face() {
         let entries = [kept(0, "one", 36, "4"), kept(1, "two", 37, "4")];
-        let page = install_page("", &entries, &settings());
+        let page = install_page("", (&[], &entries), &settings());
         assert!(
             page.contains("<dl class=\"data\">\n<dt>Format</dt><dd>Watch Face Format, version 4</dd>\n<dt>Code</dt>"),
             "{page}"
@@ -3773,7 +3786,7 @@ mod tests {
                 && page.contains("<dt>Reads</dt><dd>The clock</dd>\n<dt>Requires</dt><dd>API level 37 or later</dd>\n<dt>Library</dt>"),
             "{page}"
         );
-        let twin = twin::install("Copy.\n", &entries, &settings());
+        let twin = twin::install("Copy.\n", (&[], &entries), &settings());
         assert!(
             twin.contains(
                 "## Every package\n\n- Format: Watch Face Format, version 4\n- Code: None\n"
@@ -3784,7 +3797,7 @@ mod tests {
         );
 
         let entries = [kept(0, "one", 36, "4"), kept(1, "two", 36, "5")];
-        let page = install_page("", &entries, &settings());
+        let page = install_page("", (&[], &entries), &settings());
         assert!(
             page.contains("<dl class=\"data\">\n<dt>Requires</dt><dd>Wear OS 6 or later (API level 36)</dd>\n<dt>Code</dt>")
                 && page.contains("<dt>Format</dt><dd>Watch Face Format, version 5</dd>\n<dt>Library</dt>"),
