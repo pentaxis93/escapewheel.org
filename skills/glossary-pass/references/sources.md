@@ -161,8 +161,8 @@ blog.
 
 ## Judged since
 
-The once-over's judgments of 2026-12-01, by lineage, of sources found and not
-cited. A copy of a work still in copyright that its holder did not publish is
+The once-over's judgments of 2026-12-01, and those of Diaphane's glossary pass
+the same day, by lineage, of sources found and not cited. A copy of a work still in copyright that its holder did not publish is
 not cited, however well it opens at the passage: the reader would be sent to
 it. A public-domain text in a named library's scan is cited.
 
@@ -189,6 +189,21 @@ it. A public-domain text in a named library's scan is cited.
 - The Lakshmanjoo Academy's pages: they neither name *madhya* nor define
   *spanda*.
 
+### Buddhism
+
+- The Rangjung Yeshe Wiki and the Rigpa Wiki, for *zang thal*: wikis, which
+  stand on no rung, however well their dictionaries are made. Patrul
+  Rinpoche's commentary in Rigpa Translations, at Lotsawa House, names the
+  word in its own passage.
+- Nyanatiloka's entries at palikanon.com name neither him nor the
+  dictionary; the host's title page,
+  `https://www.palikanon.com/english/wtb/dic1-titel.html`, gives both and
+  the Buddhist Publication Society's fourth edition. A second reader refused
+  the entries without it, so a source's place points to it.
+- The Mahāprajñāpāramitāśāstra in Lamotte's translation, at wisdomlib.org,
+  for *svabhāvaśūnyatā*: an aggregator's copy, set aside for 84000's
+  glossary to Toh 25.
+
 ### Spare and chaos magic
 
 - Peter J. Carroll's *Liber Null* on the Internet Archive: refused, an
@@ -212,6 +227,10 @@ it. A public-domain text in a named library's scan is cited.
 - Open-heart, lancet hands, pinion cap, and boss: only retailers and brands
   were found, which are no rung. Berner's *boss* is a movement part around a
   hole, not a dial's central hub.
+- Mystery hands: no institution names the hands so. Berner's "mysterious"
+  and the Fondation de la Haute Horlogerie's "Mysterious (clock or watch)"
+  name the timepiece, and the term takes their name. Pages on Cartier's
+  mystery clocks from retailers and collectors are no rung.
 
 ### Science, physiology and grammar
 

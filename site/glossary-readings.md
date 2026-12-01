@@ -5,6 +5,72 @@ under the term's name and the seal its reading passed. A term read again has
 its reading replaced here; the repository's history keeps the earlier one.
 The procedure is [the glossary-pass skill](../skills/glossary-pass/SKILL.md).
 
+## Ākāśa (146f6c149142)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+
+- Pali Text Society, Pali-English Dictionary, s.v. ākāsa, at the first headword, Ākāsa 1 (p. 93): opened at the passage; names the term; of its tradition; rung 2.
+- Nyanatiloka, Buddhist Dictionary, s.v. ākāsa, at the entry's opening sentence and its paragraphs 1 and 2: opened at the passage; names the term; of its tradition; rung 2.
+
+1. "Sanskrit, from *ā* and *kāś*, literally 'shining forth', the illuminated space; in Pāli *ākāsa*, \"air, sky, atmosphere; space\"": supported. "[Sk. ākāśa fr. ā + kāś , lit. shining forth, i. e. the illuminated space] air, sky, atmosphere; space."
+2. "According to the commentaries it is of two kinds: limited space, the space element, which delimits matter; and endless space, the object of the first immaterial absorption, the sphere of boundless space": supported. "'space', is, according to Com., of two kinds: limited space ( paricchinnākāsa or paricchedākāsa ), endless space ( anantākāsa )"; "The space element has the characteristic of delimiting matter."; "It is the object of the first immaterial absorption (s. jhāna), the sphere of boundless space ( ākāsānañcāyatana )."
+3. "Here Diaphane's formulation names it among the spatial metaphors of open sky, which it sets aside because they invite mental picturing.": the site's own, marked so.
+
+## Anattā (31501216b414)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5. Two earlier readings of the same day refused it: the first because the entry does not call the word Pāli, and the word was cut; the second because the host's entry pages name neither Nyanatiloka nor his dictionary, and each source's place now gives the host's title page for the dictionary.
+
+- Nyanatiloka, Buddhist Dictionary, s.v. anattā, at the entry's first two sentences, with the host's title page: opened at the passage; names the term; of its tradition; rung 2.
+- Nyanatiloka, Buddhist Dictionary, s.v. suñña, at the entry's opening sentences, with the host's title page: opened at the passage; names the term; of its tradition; rung 2.
+
+1. "'Not-self': the last of the three characteristics of existence.": supported. "'not-self', non-ego, egolessness, impersonality, is the last of the three characteristics of existence (ti-lakkhana, q.v.)"
+2. "The doctrine teaches that neither within the bodily and mental phenomena of existence nor outside them can anything be found that in the ultimate sense could be regarded as a self-existing real ego-entity, soul, or any other abiding substance.": supported. "The anattā doctrine teaches that neither within the bodily and mental phenomena of existence, nor outside of them, can be found anything that in the ultimate sense could be regarded as a self-existing real ego-entity, soul or any other abiding substance."
+3. "As a doctrinal term, *suññatā*, emptiness, refers in Theravāda exclusively to the anattā doctrine: the world is void \"because it is void of a self and anything belonging to a self\" (*suññam attena vā attaniyena vā*).": supported. "As a doctrinal term it refers, in Theravāda, exclusively to the anattā doctrine, i.e. the unsubstantiality of all phenomena: 'Void is the world ... because it is void of a self and anything belonging to a self' (suññam attena vā attaniyena vā; S. XXXV, 85)"
+
+## Mysterious clock or watch (3edd2e551efe)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5. An earlier reading of the same day refused the term as "Mystery hands", since its one source, Berner's "mysterious", does not name the hands so; the term took the name its sources give it, and the Fondation de la Haute Horlogerie's entry as a second source.
+
+- Berner, "mysterious", at entry 2305, sense I: opened at the passage; names the term; of its tradition; rung 2.
+- Fondation de la Haute Horlogerie, encyclopedia, "Mysterious (clock or watch)", at the entry's definition: opened at the passage; names the term; of its tradition; rung 2.
+
+1. "A clock or watch whose hands appear to float in mid-air over a transparent dial, since they are painted or fixed on two crystal or sapphire discs whose edges are moved by a chain or an invisible wheel connected to the movement in the base or the case middle": supported. "having a transparent dial, whose hands appear to float in mid-air. These are in fact painted or fixed on two crystal or sapphire discs, whose edge groove or teeth (concealed by the hour circle) are moved by a chain or an invisible wheel connected to the movement housed in the base or in the case middle."
+2. "Its invention was attributed to the conjurer Jean-Eugène Robert-Houdin, who is said to have made it in 1840, and Cartier took it into its collection from 1912.": supported. "Its invention was attributed to the conjurer and son of Parisian watchmaker Jean-Eugène Robert-Houdin (1805 – 1871), who is said to have made it in 1840. Cartier incorporated it into its collection from 1912"
+3. "The Fondation de la Haute Horlogerie gives it as a system patented by Armand Schwob et Frères on January 24, 1889, inspired by Robert-Houdin's clocks, in which transparent crystal discs carry the hands and are driven by pinions concealed inside the case frame.": supported. "A system patented by Armand Schwob et Frères on January 24th 1889 ... Inspired by Jean-Eugène Robert-Houdin's clocks, it uses transparent crystal discs with serrated edges to carry the hands. These wheels are driven by pinions, concealed inside the case frame."
+4. "Here Diaphane's hour and minute hands are drawn so, orbiting the outer field with no central pinion or shaft, and its notes call them mystery hands.": the site's own, marked so.
+
+## Pinion (923d1dc03434)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+
+- Berner, "pinion", at entry 2575: its opening definition, the parts of a pinion, and the sub-entry "pinions of a watch train": opened at the passage; names the term; of its tradition; rung 2.
+- Fondation de la Haute Horlogerie, encyclopedia, "Cannon pinion", at the entry's definition: opened at the passage; names the term; of its tradition; rung 2.
+
+1. "In watches and clocks, a toothed part, usually with 6 to 14 teeth; its parts are the leaves, the side, the seat to which the wheel is riveted, the shank, and the pivots, and the pinions of a watch's train are the center pinion, the third and fourth wheel pinions, and the escape pinion": supported. "In watches and clocks, a toothed part , usually with 6 to 14 teeth."; "The various parts of a pinion are: a the leaves; e the side; d the seat to which the wheel is riveted; c the shank and; b the pivots."; "The pinions have the following names: a centre pinion; b third wheel pinion; c fourth wheel pinion; d escape pinion."
+2. "The minute hand is carried by the cannon pinion, a friction-fit pinion of the motion work.": supported. "A friction-fit pinion, part of the motion work, that carries the minute hand."
+3. "Here Diaphane's hands turn with no central pinion, and the center of its dial is left vacant.": the site's own, marked so.
+
+## Svabhāva-śūnyatā (7cb36985292c)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5. An earlier reading of the same day refused the first source's cite, which named the wrong translator; it was corrected to Lowell Cook, whom the text's acknowledgment names.
+
+- The One Hundred and Eight Names of the Perfection of Wisdom (Toh 25), trans. Lowell Cook, 84000, glossary, at entry g.22: opened at the passage; names the term; of its tradition; rung 2.
+- Stanford Encyclopedia of Philosophy, "Nāgārjuna", at section 2, "Emptiness and svabhāva", its first paragraph: opened at the passage; names the term; of its tradition; rung 2.
+
+1. "Sanskrit, 'emptiness of essential nature': the seventeenth of the eighteen aspects of emptiness, as the glossary to 84000's translation of *The One Hundred and Eight Names of the Perfection of Wisdom* gives it.": supported. "emptiness of essential nature … svabhāvaśūnyatā (Attested Other) The seventeenth of the eighteen aspects of emptiness"
+2. "For Nāgārjuna, emptiness (*śūnyatā*) is always the emptiness of something, and that something is *svabhāva*, which has been rendered 'inherent existence' and 'intrinsic nature', and also 'substance' and 'essence'.": supported. "Emptiness is of course always the emptiness of something, and the something Nāgārjuna has in mind here is svabhāva."; "'inherent existence' and 'intrinsic nature' appear to be the more popular choices, but 'substance' and 'essence' have also been proposed."
+3. "Here Diaphane's synthesis sets it beside the Pāli canon's *suññatā*.": the site's own, marked so.
+
+## Zang thal (c77a13b3f6af)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5. An earlier reading of the same day refused a first sentence that said the word of naked awareness, where the passage says it of "all"; the sentence was cut back to the word's sense and its teaching.
+
+- Patrul Rinpoche, The Special Teaching of the Wise and Glorious King, the commentary, trans. Rigpa Translations (Lotsawa House), at the paragraphs on "There is nothing there: transfixed in wonder" and "Struck by wonder (hedawa), and yet all is transparently clear (zang tal lé)": opened at the passage; names the term, as "zang tal lé"; of its tradition; rung 1.
+
+1. "Tibetan, 'transparently clear', a word of the Dzogchen teaching.": supported. "Struck by wonder (hedawa), and yet all is transparently clear (zang tal lé)"; the page is of Dzogchen trekchö and speaks of "natural Dzogpachenpo".
+2. "In Patrul Rinpoche's commentary to his *Special Teaching of the Wise and Glorious King*, when one is free of all fixed notions of what mind might be, naked awareness dwells as the wisdom that transcends the mind: \"Struck by wonder (hedawa), and yet all is transparently clear (zang tal lé)\"; and this \"all-penetrating, unimpeded awareness is the key point of inexpressible and naturally inherent wisdom\"": supported. "At this moment, you are free from all fixed notions of what mind might be"; "all-penetrating, naked awareness dwells, just as it is, as the wisdom that transcends the mind"; "This all-penetrating, unimpeded awareness is the key point of inexpressible and naturally inherent wisdom"
+3. "Here Diaphane's synthesis renders it unobstructed transparency.": the site's own, marked so.
+
 ## Postpositive (f36ade851f25)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.

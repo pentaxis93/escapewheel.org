@@ -20,6 +20,25 @@
 # and the reference is docs/site.md#the-glossary.
 
 [[term]]
+name = "Ākāśa"
+forms = ["ākāśa", "ākāsa"]
+definition = "Sanskrit, from *ā* and *kāś*, literally 'shining forth', the illuminated space; in Pāli *ākāsa*, \"air, sky, atmosphere; space\" ([Pali Text Society, *Pali-English Dictionary*, s.v. *ākāsa*](https://dsal.uchicago.edu/cgi-bin/app/pali_query.py?qs=%C4%81k%C4%81sa&searchhws=yes&matchtype=exact)). According to the commentaries it is of two kinds: limited space, the space element, which delimits matter; and endless space, the object of the first immaterial absorption, the sphere of boundless space ([Nyanatiloka, *Buddhist Dictionary*, s.v. *ākāsa*](https://www.palikanon.com/english/wtb/a/akasa.htm)). Here Diaphane's formulation names it among the spatial metaphors of open sky, which it sets aside because they invite mental picturing."
+lineage = "buddhism"
+sealed = "146f6c149142"
+
+[[term.source]]
+cite = "Pali Text Society, Pali-English Dictionary, ed. T. W. Rhys Davids and William Stede, s.v. ākāsa (Digital Dictionaries of South Asia, University of Chicago)"
+url = "https://dsal.uchicago.edu/cgi-bin/app/pali_query.py?qs=%C4%81k%C4%81sa&searchhws=yes&matchtype=exact"
+at = "the first headword, Ākāsa 1 (p. 93): its etymology in brackets and its opening gloss, \"air, sky, atmosphere; space\""
+rung = 2
+
+[[term.source]]
+cite = "Nyanatiloka, Buddhist Dictionary, s.v. ākāsa"
+url = "https://www.palikanon.com/english/wtb/a/akasa.htm"
+at = "the entry's opening sentence (\"'space', is, according to Com., of two kinds\") and its paragraphs 1 and 2"
+rung = 2
+
+[[term]]
 name = "Ambient mode"
 forms = ["ambient mode", "ambient modes", "Ambient Mode"]
 definition = "The low-power state of a Wear OS device's display, in which the display dims to conserve power ([Android Developers, \"Always-on\"](https://developer.android.com/training/wearables/always-on)). Android Developers asks that every watch face have an ambient mode as well as an interactive one, and that it light as few pixels as it can ([Android Developers, \"Ambient mode\"](https://developer.android.com/training/wearables/wff/ambient)). Here each face has a reduced form for the state, which an entry shows when Ambient is chosen under its dial."
@@ -49,6 +68,25 @@ sealed = "d94cd210dc4a"
 cite = "American Meteorological Society, Glossary of Meteorology, \"amplitude modulation\""
 url = "https://glossary.ametsoc.org/wiki/Amplitude_modulation"
 at = "The entry \"amplitude modulation\", first sentence"
+rung = 2
+
+[[term]]
+name = "Anattā"
+forms = ["anattā", "anatta"]
+definition = "'Not-self': the last of the three characteristics of existence. The doctrine teaches that neither within the bodily and mental phenomena of existence nor outside them can anything be found that in the ultimate sense could be regarded as a self-existing real ego-entity, soul, or any other abiding substance ([Nyanatiloka, *Buddhist Dictionary*, s.v. *anattā*](https://www.palikanon.com/english/wtb/a/anatta.htm)). As a doctrinal term, *suññatā*, emptiness, refers in Theravāda exclusively to the anattā doctrine: the world is void \"because it is void of a self and anything belonging to a self\" (*suññam attena vā attaniyena vā*) (Nyanatiloka, [s.v. *suñña*](https://www.palikanon.com/english/wtb/s_t/sunna.htm))."
+lineage = "buddhism"
+sealed = "31501216b414"
+
+[[term.source]]
+cite = "Nyanatiloka, Buddhist Dictionary, s.v. anattā"
+url = "https://www.palikanon.com/english/wtb/a/anatta.htm"
+at = "the entry's first two sentences (\"'not-self', non-ego, egolessness, impersonality, is the last of the three characteristics of existence\"); the host's title page for the dictionary, naming Nyanatiloka and the Buddhist Publication Society's fourth edition, is https://www.palikanon.com/english/wtb/dic1-titel.html"
+rung = 2
+
+[[term.source]]
+cite = "Nyanatiloka, Buddhist Dictionary, s.v. suñña"
+url = "https://www.palikanon.com/english/wtb/s_t/sunna.htm"
+at = "the entry's opening sentences (\"As a doctrinal term it refers, in Theravāda, exclusively to the anattā doctrine\"); the host's title page for the dictionary, naming Nyanatiloka and the Buddhist Publication Society's fourth edition, is https://www.palikanon.com/english/wtb/dic1-titel.html"
 rung = 2
 
 [[term]]
@@ -829,6 +867,25 @@ definition = "The heading of the section of an entry that sets out a face's form
 own = true
 
 [[term]]
+name = "Mysterious clock or watch"
+forms = ["mystery hour and minute hands", "mystery hands"]
+definition = "A clock or watch whose hands appear to float in mid-air over a transparent dial, since they are painted or fixed on two crystal or sapphire discs whose edges are moved by a chain or an invisible wheel connected to the movement in the base or the case middle ([Berner's dictionary, \"mysterious\"](https://dictionary.fhs.swiss/xhr/definition.php?id=2305&lang=en&i=0)). Its invention was attributed to the conjurer Jean-Eugène Robert-Houdin, who is said to have made it in 1840, and Cartier took it into its collection from 1912. The [Fondation de la Haute Horlogerie](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/mysterious-clock-or-watch) gives it as a system patented by Armand Schwob et Frères on January 24, 1889, inspired by Robert-Houdin's clocks, in which transparent crystal discs carry the hands and are driven by pinions concealed inside the case frame. Here Diaphane's hour and minute hands are drawn so, orbiting the outer field with no central pinion or shaft, and its notes call them mystery hands."
+lineage = "horology"
+sealed = "3edd2e551efe"
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"mysterious\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=2305&lang=en&i=0"
+at = "entry \"mysterious\" adj. (French mystérieux, 2305), sense I"
+rung = 2
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Mysterious (clock or watch)\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/mysterious-clock-or-watch"
+at = "the entry's definition, opening \"A system patented by Armand Schwob et Frères\""
+rung = 2
+
+[[term]]
 name = "Neither-Neither"
 forms = ["Neither-Neither", "neither-neither"]
 definition = "Austin Osman Spare's term, in *The Book of Pleasure* (1913), for the state \"where the mind has passed beyond conception\": having transcended \"Man\" and \"Woman\" by the Hermaphrodite, and that again by a \"Neither\" principle, he finds the \"Neither\" itself implies another, and the \"Neither-Neither\" of the two is the state beyond ([*The Book of Pleasure*, \"Transgressing Conception by a Lucid Symbolism\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). It is \"the Kia which can be vaguely expressed in words\" (the same, \"Kia, in its Transcendental and Conceivable Manifestation\"), and he bids the reader \"Kiaize desire by the “Neither-Neither”\" (the same, \"Preface to Self-Love\"). Thermal's notes use the term for holding both outcomes of a hope on equal footing, so that neither pole pulls."
@@ -934,6 +991,25 @@ sealed = "f1bb701c5480"
 cite = "Cambridge Dictionary, \"past participle\""
 url = "https://dictionary.cambridge.org/dictionary/english/past-participle"
 at = "the first definition, \"the form of a verb, usually made by adding -ed\""
+rung = 2
+
+[[term]]
+name = "Pinion"
+forms = ["central pinion"]
+definition = "In watches and clocks, a toothed part, usually with 6 to 14 teeth; its parts are the leaves, the side, the seat to which the wheel is riveted, the shank, and the pivots, and the pinions of a watch's train are the center pinion, the third and fourth wheel pinions, and the escape pinion ([Berner's dictionary, \"pinion\"](https://dictionary.fhs.swiss/xhr/definition.php?id=2575&lang=en&i=0)). The minute hand is carried by the cannon pinion, a friction-fit pinion of the motion work ([Fondation de la Haute Horlogerie, \"Cannon pinion\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/cannon-pinion)). Here Diaphane's hands turn with no central pinion, and the center of its dial is left vacant."
+lineage = "horology"
+sealed = "923d1dc03434"
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"pinion\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=2575&lang=en&i=0"
+at = "entry \"pinion\" n. (French pignon, 2575): its opening definition, the parts of a pinion, and the sub-entry \"pinions of a watch train\""
+rung = 2
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Cannon pinion\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/cannon-pinion"
+at = "the entry's definition"
 rung = 2
 
 [[term]]
@@ -1150,6 +1226,25 @@ name = "Stealth"
 forms = ["stealth", "Stealth"]
 definition = "The discipline by which a face shows nothing of its sigil, and reads wholly as an ordinary watch."
 own = true
+
+[[term]]
+name = "Svabhāva-śūnyatā"
+forms = ["svabhāva-śūnyatā", "svabhāvaśūnyatā"]
+definition = "Sanskrit, 'emptiness of essential nature': the seventeenth of the eighteen aspects of emptiness, as the glossary to [84000's translation of *The One Hundred and Eight Names of the Perfection of Wisdom*](https://84000.co/translation/toh25#0356c0db-2fec-4b57-b554-94d8626c0e30) gives it. For Nāgārjuna, emptiness (*śūnyatā*) is always the emptiness of something, and that something is *svabhāva*, which has been rendered 'inherent existence' and 'intrinsic nature', and also 'substance' and 'essence' ([Stanford Encyclopedia of Philosophy, \"Nāgārjuna\"](https://plato.stanford.edu/entries/nagarjuna/#EmptSvab)). Here Diaphane's synthesis sets it beside the Pāli canon's *suññatā*."
+lineage = "buddhism"
+sealed = "7cb36985292c"
+
+[[term.source]]
+cite = "The One Hundred and Eight Names of the Perfection of Wisdom (Toh 25), trans. Lowell Cook, 84000: Translating the Words of the Buddha, glossary"
+url = "https://84000.co/translation/toh25#0356c0db-2fec-4b57-b554-94d8626c0e30"
+at = "glossary entry g.22, \"emptiness of essential nature\" (svabhāvaśūnyatā)"
+rung = 2
+
+[[term.source]]
+cite = "Stanford Encyclopedia of Philosophy, \"Nāgārjuna\""
+url = "https://plato.stanford.edu/entries/nagarjuna/#EmptSvab"
+at = "2. Emptiness and svabhāva, the section's first paragraph"
+rung = 2
 
 [[term]]
 name = "Symbolic reduction"
@@ -1442,6 +1537,19 @@ rung = 2
 cite = "James Legge, trans., The Tao Te Ching (The Sacred Books of the East, vol. 39, 1891), ch. 37"
 url = "https://www.terebess.hu/english/tao/legge.html"
 at = "chapter 37, \"The Tao in its regular course does nothing…\""
+rung = 1
+
+[[term]]
+name = "Zang thal"
+forms = ["zang thal"]
+definition = "Tibetan, 'transparently clear', a word of the Dzogchen teaching. In Patrul Rinpoche's commentary to his *Special Teaching of the Wise and Glorious King*, when one is free of all fixed notions of what mind might be, naked awareness dwells as the wisdom that transcends the mind: \"Struck by wonder (hedawa), and yet all is transparently clear (zang tal lé)\"; and this \"all-penetrating, unimpeded awareness is the key point of inexpressible and naturally inherent wisdom\" ([Rigpa Translations, at Lotsawa House](https://www.lotsawahouse.org/tibetan-masters/patrul-rinpoche/tsik-sum-nedek-commentary)). Here Diaphane's synthesis renders it unobstructed transparency."
+lineage = "buddhism"
+sealed = "c77a13b3f6af"
+
+[[term.source]]
+cite = "Patrul Rinpoche, The Special Teaching of the Wise and Glorious King, the commentary, trans. Rigpa Translations (Lotsawa House)"
+url = "https://www.lotsawahouse.org/tibetan-masters/patrul-rinpoche/tsik-sum-nedek-commentary"
+at = "the paragraphs on the root text's \"There is nothing there: transfixed in wonder\" and \"Struck by wonder (hedawa), and yet all is transparently clear (zang tal lé)\""
 rung = 1
 
 [[term]]
