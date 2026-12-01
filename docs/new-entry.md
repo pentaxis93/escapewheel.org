@@ -140,23 +140,32 @@ steps, and the kit keep the older word, sitting: `tools/sitting.sh`,
 `docs/sitting-steps.md`, `face-code-sitting-kit.tar`, and the folder
 `sitting-<stamp>` inside an archive.
 
-**The kit.** The kit Oreb runs must be the one packed from `main`. The kit
-left in `~/face-code/outgoing/` is current when its files are `main`'s:
+**The kit.** The kit Oreb runs must be the one packed from `main`. It
+holds the sitting script, its test with the test's library, stand-in and
+fixtures, and the sitting steps, and no other file: each new kit is an act
+on the operator's device, so a change to the site's own tests makes none.
+The kit left in `~/face-code/outgoing/` is current when those files are
+`main`'s:
 
 ```sh
 k=$(mktemp -d)
 tar -xf ~/face-code/outgoing/face-code-sitting-kit.tar -C "$k"
-git diff --no-index --stat "$k/tools/sitting.sh" tools/sitting.sh
-git diff --no-index --stat "$k/tools/test" tools/test
-git diff --no-index --stat "$k/docs/sitting-steps.md" docs/sitting-steps.md
+for f in tools/sitting.sh tools/test/test-sitting.sh tools/test/lib.sh \
+  tools/test/stand-in tools/test/fixtures docs/sitting-steps.md; do
+  git diff --no-index --stat "$k/$f" "$f"
+done
 ```
+
+A file the old kit lacks makes `git diff` report that it could not access
+it, which is a difference too.
 
 Where any differs, pack a new one from `main`'s commit, keeping the old as
 `face-code-sitting-kit-previous.tar`, and run its tests from the packed tar:
 
 ```sh
 mv ~/face-code/outgoing/face-code-sitting-kit.tar ~/face-code/outgoing/face-code-sitting-kit-previous.tar
-git archive --format=tar <main's commit> tools/sitting.sh tools/test docs/sitting-steps.md \
+git archive --format=tar <main's commit> tools/sitting.sh tools/test/test-sitting.sh \
+  tools/test/lib.sh tools/test/stand-in tools/test/fixtures docs/sitting-steps.md \
   > ~/face-code/outgoing/face-code-sitting-kit.tar
 sha256sum ~/face-code/outgoing/face-code-sitting-kit.tar
 t=$(mktemp -d); tar -xf ~/face-code/outgoing/face-code-sitting-kit.tar -C "$t"
