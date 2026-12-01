@@ -92,6 +92,12 @@ definition = "The Braid's first movement, which is Chora's: the evacuation of th
 own = true
 
 [[term]]
+name = "Consonant matrix"
+forms = ["Consonant matrix", "consonant matrix"]
+definition = "The consonants of a statement of intent, each kept once, taken as one set: Panthera's ten, which its tourbillon ring carries as ten segments."
+own = true
+
+[[term]]
 name = "Core payload"
 forms = ["core payload"]
 definition = "A statement of intent without its opening formula, THIS MY WISH: the words that name the state itself."
@@ -121,6 +127,12 @@ forms = ["free belief"]
 definition = "Spare's term for belief released from every object and conviction that had bound it, and so available again as energy."
 
 [[term]]
+name = "Full unique set"
+forms = ["Full unique set", "full unique set"]
+definition = "Every letter of a statement of intent, its opening formula THIS MY WISH included, each kept once, and counted as consonants and vowels. The core payload, the statement without its formula, is counted apart."
+own = true
+
+[[term]]
 name = "Glance Test"
 forms = ["Glance Test"]
 definition = "The criterion of stealth: at a glance, a face reads as ordinary horological design, and as nothing else."
@@ -134,7 +146,7 @@ own = true
 
 [[term]]
 name = "The Hub"
-forms = ["Hub"]
+forms = ["Hub", "the Center"]
 definition = "The Wheel's center, in Spirit, or Aether, and the first of its five domains: Banishing and Strength, its apex, which its passes elaborate, each of them braided. Its last pass hands off into the East, the first Quarter."
 own = true
 
@@ -169,6 +181,18 @@ own = true
 name = "Kinetic Watch-Mounted Sweep"
 forms = ["Kinetic Watch-Mounted Sweep", "The Sweep"]
 definition = "A Launch in which a sweeping hand passes the sigil nodes in turn."
+own = true
+
+[[term]]
+name = "Layer"
+forms = ["four layers"]
+definition = "One of the four registers, from gross to subtle, in which each Quarter's passes are worked out: somatic and material; cognitive and operational; archetypal and executive; non-dual and radiant. They are the same in every Quarter."
+own = true
+
+[[term]]
+name = "Letter-space"
+forms = ["letter-space"]
+definition = "The letters a statement of intent keeps once it is reduced, taken together as the space a dial encodes."
 own = true
 
 [[term]]
@@ -252,9 +276,21 @@ definition = "One of the four domains that stand round the Hub on the compass qu
 own = true
 
 [[term]]
+name = "Radical"
+forms = ["radicals", "radical"]
+definition = "A letter of a statement of intent as reduction leaves it, kept once, from which a dial's geometry is built."
+own = true
+
+[[term]]
 name = "Sanbao"
 forms = ["sanbao", "three treasures"]
 definition = "The three treasures of Daoist inner alchemy, *neidan*: *jing*, essence; *qi*, breath; *shen*, spirit, each refined into the next ([Stanford Encyclopedia of Philosophy, \"Religious Daoism\"](https://plato.stanford.edu/entries/daoism-religion/))."
+
+[[term]]
+name = "Shared spine"
+forms = ["Shared spine", "shared spine"]
+definition = "The letters that recur across a statement of intent's clauses, which a dial may build as its central structure: Panthera's T, H, S, R, and G, which its Solar Cage Bridge encodes."
+own = true
 
 [[term]]
 name = "Shoal"
@@ -267,6 +303,11 @@ name = "Sigil"
 forms = ["sigil", "sigils"]
 definition = "A mark compressed from a statement of intent, which the subconscious reads and the conscious mind passes over."
 
+[[term]]
+name = "Sigil node"
+forms = ["sigil nodes", "sigil node", "sigil glyphs"]
+definition = "One of the points at which a dial sets out its sigil, laid out together as a shoal: Salt & Void's six, at the odd hours round its carrier seal, which its second hand passes in turn."
+own = true
 
 [[term]]
 name = "Silsila"
