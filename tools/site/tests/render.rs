@@ -1145,6 +1145,51 @@ fn the_morphologys_transmutation_folds_and_its_reduction_stays_open() {
 }
 
 #[test]
+fn a_fold_links_its_own_first_uses_and_the_open_prose_its_own() {
+    let s = site();
+    common::two_parts(s.path());
+    common::glossary(s.path(), common::TWO_TERMS);
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/function.md",
+        "The name.\n",
+    );
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/crafting.md",
+        "The name.\n\n- Horological Transmutation\n  - Palette and material: the Hub, at its zero point.\n",
+    );
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/reflections.md",
+        "Back to the Hub, and the Hub.\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
+    let zero = "<a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>";
+    assert!(
+        page.contains(&format!(
+            "<li>Palette and material: the {hub}, at its {zero}.</li>"
+        )),
+        "the fold links each term at its own first use: {page}"
+    );
+    assert!(
+        page.contains(&format!("<p>Back to the {hub}, and the Hub.</p>")),
+        "the open prose links a term the fold linked, at its own first use: {page}"
+    );
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    let at = glossary.find("<dt id=\"zero-point\">").unwrap();
+    let end = at + glossary[at..].find("</dd>").unwrap();
+    assert!(
+        glossary[at..end].contains("<a href=\"/entries/0-salt-and-void/\">"),
+        "a term only the fold uses has the entry among its locators: {glossary}"
+    );
+}
+
+#[test]
 fn a_sections_label_links_to_its_term_where_the_glossary_has_one() {
     let s = site();
     common::two_parts(s.path());

@@ -700,9 +700,15 @@ on `/glossary/`, and no later use on that page does; in the glossary each
 definition links on its own, at the first use of each term within it. (The
 operator's decision, 2026-12-01, by their account of the cross-linking
 discipline; it supersedes this design's first rule, the first use in each
-section, telling, line, or definition.) A term is matched by the exact forms
-the glossary lists for it, case and all, as whole words, the longest form
-first. A term is never linked inside a link, a heading, code, or a block
+section, telling, line, or definition.) A fold on a page, as the
+Morphology's "Horological Transmutation", links as a definition does: at
+the first use of each term within it, and counting for no first use outside
+it, so a term may link twice on a page. (The operator's decision,
+2026-12-01, which keeps the rule of the first use on each page for the
+page's open prose: a term links where a reader first meets it, and a reader
+who never opens a fold never meets what is inside it.) A term is matched
+by the exact forms the glossary lists for it, case and all, as whole words,
+the longest form first. A term is never linked inside a link, a heading, code, or a block
 quote, so a statement of intent stays bare; nor within its own definition.
 Linking adds markup and changes no word. A section's own label links to its
 term where the glossary defines one, as Morphology, and the page has not
@@ -1349,8 +1355,8 @@ service, since the tailnet also holds the city's servers.
   navigation, a twin beside every page, and `llms.txt` listing them.
 - **The glossary:** a term's first use on a page links to its anchor, a
   second use on the page does not, in the same section or another, a
-  definition links its own first uses, a use in a block quote or a link
-  does not, and the words are unchanged.
+  definition and a fold each link their own first uses, a use in a block
+  quote or a link does not, and the words are unchanged.
 - **Tags:** made-up tags prove the mechanism: each rule on a tag has a tag
   that breaks it; an entry shows its tags by facet; a tag's page lists its
   entries, a facet's page its values, and the index the facets, none with a

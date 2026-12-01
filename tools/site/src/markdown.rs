@@ -62,7 +62,10 @@ struct Target {
 ///
 /// A page links each term or name once, at its first use there: every text
 /// one `Links` renders until [`Links::taken`] is called stands on one page,
-/// in the order it is rendered.
+/// in the order it is rendered. A fold links on its own, as a glossary
+/// definition does: at the first use of each within it, and counting for
+/// no first use outside it, since a reader who leaves it closed never meets
+/// what it holds (the operator's decision of 2026-12-01).
 #[derive(Debug, Clone, Default)]
 pub struct Links {
     targets: Vec<Target>,
@@ -253,7 +256,8 @@ pub const FOLD: &str = "Horological Transmutation";
 /// under the item named `fold`, as an entry's `Horological Transmutation`,
 /// set in a fold: closed, under a line that names what each of its items
 /// is, so that a reader opens it at will and the record stays whole on the
-/// page.
+/// page. The fold links its own first uses, which count for none of the
+/// page's uses outside it; what it links is still the page's use.
 ///
 /// # Errors
 ///
@@ -282,6 +286,11 @@ fn fold_summary(items: &[String]) -> String {
         .collect::<Vec<_>>()
         .join(" · ")
 }
+
+/// How a fold opens, before its summary, and how it closes: the only raw
+/// HTML a rendered text holds, since [`checked`] refuses the text's own.
+const FOLD_OPENS: &str = "\n<details class=\"fold\">";
+const FOLD_CLOSES: &str = "</details>\n";
 
 /// `events` with the list under the top-level item whose text is `label`
 /// set in a `<details>`, its summary [`fold_summary`]'s line.
@@ -341,13 +350,10 @@ fn fold<'a>(events: Vec<Event<'a>>, label: &str) -> Vec<Event<'a>> {
             if lists == 2
                 && let Some((at, items)) = open.take()
             {
-                let summary = format!(
-                    "\n<details class=\"fold\"><summary>{}</summary>\n",
-                    fold_summary(&items)
-                );
+                let summary = format!("{FOLD_OPENS}<summary>{}</summary>\n", fold_summary(&items));
                 out.insert(at, Event::Html(CowStr::from(summary)));
                 out.push(event);
-                out.push(Event::Html(CowStr::from("</details>\n")));
+                out.push(Event::Html(CowStr::from(FOLD_CLOSES)));
                 lists -= 1;
                 continue;
             }
@@ -374,9 +380,17 @@ fn render_events(text: &str, links: &Links, fold_at: Option<&str>) -> Result<Vec
         merged = fold(merged, label);
     }
     let mut bare = 0usize;
+    // The links of the fold the events are inside, which begin afresh.
+    let mut folded: Option<Links> = None;
     let mut out = Vec::new();
     for event in merged {
         match &event {
+            Event::Html(html) if html.starts_with(FOLD_OPENS) => folded = Some(links.page()),
+            Event::Html(html) if html.as_ref() == FOLD_CLOSES => {
+                if let Some(fold) = folded.take() {
+                    links.linked.borrow_mut().extend(fold.linked.take());
+                }
+            }
             Event::Start(
                 Tag::Link { .. } | Tag::Heading { .. } | Tag::CodeBlock(_) | Tag::BlockQuote(_),
             ) => {
@@ -388,6 +402,7 @@ fn render_events(text: &str, links: &Links, fold_at: Option<&str>) -> Result<Vec
                 bare = bare.saturating_sub(1);
             }
             Event::Text(text) if bare == 0 => {
+                let links = folded.as_ref().unwrap_or(links);
                 out.push(Event::InlineHtml(CowStr::from(links.link(text))));
                 continue;
             }
@@ -715,6 +730,66 @@ mod tests {
             render_linked(text, &links()).unwrap(),
             "a text without the item is rendered as it is"
         );
+    }
+
+    #[test]
+    fn a_fold_links_its_own_first_uses_and_counts_for_none_outside_it() {
+        let page = links();
+        let text = "The Hub.\n\n- Transmutation\n  - Palette: a Hub, a zero.\n  - Encoding: zero, Hub.\n\nThen zero, and the Hub.\n";
+        let html = render_linked_folding(text, &page, "Transmutation").unwrap();
+        let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
+        let zero = "<a class=\"term\" href=\"/glossary/#zero\">zero</a>";
+        assert!(html.contains(&format!("<p>The {hub}.</p>")), "{html}");
+        assert!(
+            html.contains(&format!(
+                "<li>Palette: a {hub}, a {zero}.</li>\n<li>Encoding: zero, Hub.</li>"
+            )),
+            "a fold links a term at its own first use, whatever the page linked before it: {html}"
+        );
+        assert!(
+            html.contains(&format!("<p>Then {zero}, and the Hub.</p>")),
+            "a use in a fold is no first use for the open prose after it: {html}"
+        );
+        assert_eq!(
+            link_plain("zero, Hub", &page),
+            "zero, Hub",
+            "the open prose's links hold for the page's next text"
+        );
+        assert_eq!(
+            page.taken(),
+            BTreeSet::from(["hub".to_owned(), "zero".to_owned()]),
+            "what a fold links is the page's use"
+        );
+    }
+
+    #[test]
+    fn a_fold_links_a_name_at_its_own_first_use_but_never_the_page_itself() {
+        let names = [
+            ("Samāna".to_owned(), "/wheel/hub/#samana".to_owned()),
+            ("Athanor".to_owned(), "/entries/7-athanor/".to_owned()),
+        ];
+        let page = links().with_names(&names).except("/entries/7-athanor/");
+        let text = "Samāna.\n\n- Transmutation\n  - Palette: Samāna, Athanor.\n";
+        let html = render_linked_folding(text, &page, "Transmutation").unwrap();
+        let samana = "<a class=\"term\" href=\"/wheel/hub/#samana\">Samāna</a>";
+        assert!(html.contains(&format!("<p>{samana}.</p>")), "{html}");
+        assert!(
+            html.contains(&format!("<li>Palette: {samana}, Athanor.</li>")),
+            "{html}"
+        );
+    }
+
+    #[test]
+    fn a_term_only_a_fold_links_is_the_pages_use() {
+        let page = links();
+        let text = "- Transmutation\n  - Palette: a zero point.\n";
+        let html = render_linked_folding(text, &page, "Transmutation").unwrap();
+        assert!(html.contains("href=\"/glossary/#zero-point\""), "{html}");
+        assert_eq!(
+            link_plain("zero point", &page),
+            "<a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>"
+        );
+        assert_eq!(page.taken(), BTreeSet::from(["zero-point".to_owned()]));
     }
 
     #[test]

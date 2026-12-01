@@ -29,8 +29,10 @@ them.
 
 A candidate is a term of art that the entry uses and the render leaves bare
 at every use on the page (a use after the page's first link of a term is bare
-by rule): a word or phrase with an exact sense in a tradition, in horology,
-in a science or in grammar, or in the site's own method. Each goes into a
+by rule, and a fold, as the Morphology's "Horological Transmutation", links
+its own first uses apart from the rest of the page, so a term it links is no
+candidate): a word or phrase with an exact sense in a tradition, in
+horology, in a science or in grammar, or in the site's own method. Each goes into a
 table with its lineage, the forms exactly as the entry writes them, and the
 sections that use it.
 

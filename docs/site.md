@@ -69,8 +69,10 @@ An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
   entry's page, the first use of a glossary term's form links to the term,
   the first use of a working's name, as `site/wheel/` writes it, to the
   working's place on its domain's page, and the first use of an entry's name
-  to the entry; a later use, in the same section or another, does not. A
-  name matches whole and as written, case and diacritics and all, so a draft
+  to the entry; a later use, in the same section or another, does not. The
+  Morphology's fold counts on its own: within it, the first use of each
+  links, and a use there is no first use for the rest of the page. A name
+  matches whole and as written, case and diacritics and all, so a draft
   names a working as the Wheel does (`Samāna`, `Prāṇa`) and a face by its
   name (`Athanor`). An entry links neither its own working nor itself, a
   name two workings bear links to neither, and a name that is also a term's
@@ -244,7 +246,13 @@ first use of a term's form on each page to the term's definition, and no
 later use on that page; each definition in the glossary links the terms it
 uses on its own, at the first use of each within it. This is the operator's
 decision of 2026-12-01, by their account of the cross-linking discipline,
-and it supersedes the rule of the first use in each section. A definition of
+and it supersedes the rule of the first use in each section. A fold, as the
+Morphology's "Horological Transmutation", links as a definition does: at
+the first use of each term within it, and counting for no first use outside
+it, so a term may link twice on a page. This is the operator's decision of
+2026-12-01, which keeps the rule above for the page's open prose: a term
+links where a reader first meets it, and a reader who never opens a fold
+never meets what is inside it. A definition of
 a lineage or a discipline links on to a source in that lineage's own
 tradition. A reader of an entry is so two steps from the passage that sets a
 term out: the exact term, glossed and linked, and then its source. The

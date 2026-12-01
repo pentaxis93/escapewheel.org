@@ -65,6 +65,12 @@ Each is the operator's. The reasons are theirs unless marked.
    again, and that each definition in the glossary keeps its own first-use
    links; the reason is their own account of the cross-linking discipline.
    That rule bounds how densely a page links.
+   *Refined 2026-12-01, by the operator:* a fold, as the Morphology's
+   "Horological Transmutation", keeps its own first-use links as a
+   definition does, and a use in it counts for no first use outside it, so
+   a term may link twice on a page. The reason is theirs: the rule is there
+   so that a reader meets the link where they first meet the term, and a
+   reader who never opens a fold never meets what is inside it.
 5. **An entry goes up with no preview: the operator's sealing is their
    word to publish, and a fix found afterward is a quick revision
    (2026-11-27).** The pass adds no gate to that word.
