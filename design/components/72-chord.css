@@ -19,3 +19,18 @@
    faces in their row, and under them the station's name and theirs. */
 .station.chord, .map-face.chord { grid-template-columns: minmax(0, 1fr); }
 .station.chord > .faces, .map-face.chord > .faces { width: 100%; }
+/* The chord on a face's page: every face of its station, the page's own
+   among them and marked only by not being a link, under one label, before
+   the face's tags and notes. */
+nav.chord { --dial-size: 96px; --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); margin: 0 0 var(--space-8); max-width: calc(var(--measure-text) * 1ch); }
+nav.chord .label { display: block; margin: 0 0 var(--space-3); }
+.chord-faces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.chord-faces > li { flex: 0 1 var(--well-size); min-width: calc(var(--geometry-face-least) + 2 * var(--dial-ring)); display: grid; justify-items: start; gap: var(--space-2); }
+.chord-faces .face-link { width: 100%; }
+.chord-faces .well { width: 100%; padding: var(--dial-ring); }
+.chord-faces .ticks { display: none; }
+.chord-faces .name { font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-decoration: none; }
+.chord-faces a.name:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 720px) {
+  nav.chord { --dial-size: 80px; }
+}

@@ -2000,11 +2000,46 @@ fn entry_step(entry: &Entry) -> Step {
     }
 }
 
+/// The chord on a face's page: its station's faces, small and live, in
+/// casting order, each over its name. The page's own face stands in its
+/// place among them, drawn as the others are; it alone is no link, and a
+/// screen reader hears that it is the current page. The others lead to
+/// their entries. A station's only face has no chord.
+fn chord_nav(entry: &Entry, of: &[&Kept], links: &Links) -> String {
+    if of.len() < 2 {
+        return String::new();
+    }
+    let mut out = format!(
+        "<nav class=\"chord\" aria-label=\"Chord\"><h2 class=\"label\">{}</h2>\n<ol class=\"chord-faces\">\n",
+        links.named("chord", "Chord")
+    );
+    for (e, face) in of {
+        if e.slug == entry.slug {
+            let _ = writeln!(
+                out,
+                "<li aria-current=\"page\">{}<span class=\"name\">{}</span></li>",
+                small(face.as_ref()).trim_end(),
+                escape(&e.facts.name)
+            );
+        } else {
+            let _ = writeln!(
+                out,
+                "<li>{}<a class=\"name\" href=\"{}\">{}</a></li>",
+                small_linked(face.as_ref(), e).trim_end(),
+                entry_path(e),
+                escape(&e.facts.name)
+            );
+        }
+    }
+    out.push_str("</ol></nav>\n");
+    out
+}
+
 fn entry_page(
     entry: &Entry,
     face: Option<&Face>,
     settings: &Settings,
-    parts: &[Part],
+    (parts, chord): (&[Part], &[&Kept]),
     (before, after): (Option<&Entry>, Option<&Entry>),
     links: &Links,
     words: &Words,
@@ -2093,6 +2128,10 @@ fn entry_page(
             "<div class=\"well well-unkept\">\n{EMPTY}\n<p class=\"dial-note\">This face's code is not kept yet, so it is not drawn.</p>\n</div>\n"
         ),
     };
+    // The chord stands after the face and its data, so that the face the
+    // reader opened is the first they see, and before the tags and the
+    // sections, which link a term only where the chord's label has not.
+    let chord = chord_nav(entry, chord, links);
     // The sections are rendered after the face's data, which stands above
     // them, so that a term links at its first use on the page.
     let mut sections = String::new();
@@ -2123,7 +2162,7 @@ fn entry_page(
         name: escape(&p.name()),
     });
     Ok(format!(
-        "<article class=\"entry\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{face}</div>\n<div class=\"entry-body\">\n{}{sections}{}</div>\n</article>\n",
+        "<article class=\"entry\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{face}</div>\n<div class=\"entry-body\">\n{chord}{}{sections}{}</div>\n</article>\n",
         tag_list(entry, words),
         path_nav(before.map(entry_step), up, after.map(entry_step)),
     ))
@@ -2425,7 +2464,7 @@ mod twin {
         entry: &Entry,
         face: Option<&Face>,
         settings: &Settings,
-        parts: &[Part],
+        (parts, chord): (&[Part], &[&Kept]),
         (before, after): (Option<&Entry>, Option<&Entry>),
         words: &Words,
     ) -> String {
@@ -2446,6 +2485,21 @@ mod twin {
                 let _ = write!(out, " / {g}");
             }
             let _ = writeln!(out, " / {}", p.station.name);
+        }
+        // Its chord, where its station holds one: the faces in casting
+        // order, each but its own a link to its entry's twin.
+        if chord.len() > 1 {
+            let faces: Vec<String> = chord
+                .iter()
+                .map(|(e, _)| {
+                    if e.slug == entry.slug {
+                        e.facts.name.clone()
+                    } else {
+                        format!("[{}]({}index.md)", e.facts.name, entry_path(e))
+                    }
+                })
+                .collect();
+            let _ = writeln!(out, "- Chord: {}", faces.join(", "));
         }
         let _ = writeln!(out, "- Published: {}", day(&entry.facts.published));
         for (facet, values) in entry.facts.facets() {
@@ -3346,11 +3400,14 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         let after = entries.get(i + 1).map(|(e, _)| e);
         let face = face.as_ref();
         let entry_links = section_links(&links, &names, parts, entry);
+        let chord: Vec<&Kept> = place(parts, &entry.facts.face)
+            .map(|p| entries_of(p.station, entries))
+            .unwrap_or_default();
         let content = entry_page(
             entry,
             face,
             settings,
-            parts,
+            (parts, &chord),
             (before, after),
             &entry_links,
             words,
@@ -3398,7 +3455,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 entry,
                 face,
                 settings,
-                parts,
+                (parts, &chord),
                 (before, after),
                 words,
             )),

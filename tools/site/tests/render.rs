@@ -3362,3 +3362,50 @@ fn a_tags_page_lists_faces_each_under_its_station() {
     }
     assert!(!page.contains("class=\"faces\""), "{page}");
 }
+
+#[test]
+fn a_faces_page_shows_its_chord_after_its_face_and_before_its_tags() {
+    let s = site();
+    common::chords(s.path());
+    common::fact(s.path(), "2-meniscus", "tags = [\"direction:clearing\"]");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("entries/2-meniscus/index.html")).unwrap();
+    let body = &page[page.find("<div class=\"entry-body\">\n").unwrap()..];
+    assert!(
+        body.starts_with("<div class=\"entry-body\">\n<nav class=\"chord\" aria-label=\"Chord\"><h2 class=\"label\">"),
+        "{body}"
+    );
+    let nav = &body[..body.find("</nav>").unwrap()];
+    assert_eq!(
+        entry_order(nav),
+        ["2-tide-basin", "2-nadir"],
+        "the page's own face is no link: {nav}"
+    );
+    let own = nav.find("<li aria-current=\"page\">").unwrap();
+    assert!(
+        nav[own..].contains("<span class=\"name\">Meniscus</span>"),
+        "{nav}"
+    );
+    assert!(nav.find("Tide Basin").unwrap() < own && own < nav.find("Nadir").unwrap());
+    assert!(
+        nav.contains("<a class=\"name\" href=\"/entries/2-tide-basin/\">Tide Basin</a>"),
+        "{nav}"
+    );
+    // The tags and the sections follow it.
+    assert!(body.find("</nav>").unwrap() < body.find("<dl class=\"tags\"").unwrap());
+    // A station's only face has no chord.
+    let cupel = fs::read_to_string(out.join("entries/3-cupel/index.html")).unwrap();
+    assert!(!cupel.contains("class=\"chord\""), "{cupel}");
+    let twin = fs::read_to_string(out.join("entries/2-meniscus/index.md")).unwrap();
+    assert!(
+        twin.contains("- Chord: [Tide Basin](/entries/2-tide-basin/index.md), Meniscus, [Nadir](/entries/2-nadir/index.md)\n"),
+        "{twin}"
+    );
+    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let record = index
+        .lines()
+        .find(|l| l.contains("\"/entries/2-meniscus/\""))
+        .unwrap();
+    assert!(!record.contains("Tide Basin"), "{record}");
+}
