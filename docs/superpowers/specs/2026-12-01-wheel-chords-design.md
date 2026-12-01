@@ -7,7 +7,8 @@ Status: written on 2026-12-01 by the hand wheel-chords, from a brainstorm in
 which the liaison sat as the operator's envoy and carried two questions to
 the operator. Revised the same day to the outside review (Gemini), whose
 findings the liaison triaged and the hand checked against `main` and the
-live site; awaiting the liaison's approval.
+live site, and to the operator's decision of 18:29Z on the dial;
+awaiting the liaison's approval.
 
 ## Intent
 
@@ -83,6 +84,15 @@ they gave. Where they gave none, this says so.
   image, of returning to a textbook, and collides with none of pass,
   harmonic, revolution, or circuit, where "another pass" would collide
   with the Hub's passes.
+- **The Five Domains dial marks a chord (18:29Z).** A station that holds
+  more than one published face has a small mark of its own beside its
+  tick, placed radially, outside or above the tick, so that it takes no
+  room along the circle; and the dial's key gains a line for it. The tick
+  itself stays one to a station, made once the station holds a face.
+  Their reason: the dial is the only figure of the whole Wheel, and as
+  returns accumulate it is where a reader sees at a glance where the
+  Wheel has been returned to. This replaces the liaison's answer as
+  envoy, given from silence, that the dial draw stations only.
 
 Three earlier decisions bear on these:
 
@@ -406,22 +416,35 @@ to its entry and named as link-once's patch names it. This change alters
 nothing of the door's copy, its links, or its check. On 2 December it is
 Perfusion.
 
-**The dial says how far the Wheel has come.** A station is one tick, made
-once it holds a face, however many it holds; the dial marks no chord and
-draws no face. The hand stands on the frontier: the highest-numbered
+**The dial says how far the Wheel has come, and where it has been
+returned to.** A station is one tick, made once it holds a face, however
+many it holds, and the dial draws no face. A station that holds a chord
+has, beside its tick, a small mark of its own, by the operator's
+decision: it is placed radially, beyond the tick's end, so that it takes
+no room along the circle and the ticks keep their spacing. The mark is
+neither the breath's bead nor the seed's lozenge, since one mark has one
+meaning; it stands clear of the hand, which may stand on the same
+station, and of every label. The program that draws the dial knows
+nothing of the sources: the renderer hands it, for each station, whether
+it holds a face and whether it holds a chord.
+
+The hand stands on the frontier: the highest-numbered
 station that holds a face. The map's one "Coming soon" stands at the
 first place after the frontier, by the rule it follows today: the next
 station where its pass already shows its stations, and otherwise the
 next pass or domain. A face cast at an earlier station moves neither.
 
 The key's two lines read "A station with a face" and "A station still to
-come". Its line on where the Wheel stands names the frontier station,
+come". It gains a third, beside the chord's mark, "A station holding a
+chord", shown as every line of the key is, only while the figure holds
+that mark. Its line on where the Wheel stands names the frontier station,
 linked to its place, and each face it holds, in casting order, linked to
 its entry. The home page's twin says the same in its line.
 
 Today the hand stands on No 9 and "Coming soon" on Pass 2's row. Once
 Diaphane is up the hand stands on No 10, Pass 2 shows its stations, and
-"Coming soon" stands on No 11's turn. Perfusion moves neither.
+"Coming soon" stands on No 11's turn. Perfusion moves neither, and
+gives No 9 the dial's first mark of a chord.
 
 ## The Escape Wheel
 
@@ -556,8 +579,8 @@ distinguished only by not being a link.
 - **The site's design of 25 November** keeps its rules. Beside each rule
   this change supersedes stands the later decision, with its date and
   reason, saying which it supersedes: one face to a working, no two
-  entries of one number, a face named ahead of its entry, and the feed's
-  order.
+  entries of one number, a face named ahead of its entry, the feed's
+  order, and the marks the dial and its key hold.
 
 ## How it is proven
 
@@ -578,7 +601,9 @@ distinguished only by not being a link.
   unchanged when a face joins its station; the chord's line in the item
   of a face published into a chord, and none in the first face's; the
   door's pick, with each step of its tie; the hand and "Coming soon" at
-  the frontier with a later casting behind it; a tag's page listing
+  the frontier with a later casting behind it; the dial with a chord, its
+  mark beside that station's tick and no other, and the key's line for it
+  only then; a tag's page listing
   faces; the search text without the chord; the twins; and the
   Installation page's order, with the station's name beside a shared
   number. Sources with no chord render as before, apart from the reworded
@@ -588,8 +613,10 @@ distinguished only by not being a link.
   stand in casting order; a turn with one face stands where it stands
   without the chord; the names of a ledger's column line up; a chord of
   two stands in one row at a phone's width, and a chord of three wraps;
-  a face fetched for two wells is fetched once; and no page scrolls
-  sideways.
+  a face fetched for two wells is fetched once; the dial's mark for a
+  chord stands inside the figure at a phone's width, clear of every
+  label, of the neighboring ticks, and of the hand where the hand stands
+  on a chord's station; and no page scrolls sideways.
 - **`tools/take-entry.sh`:** read against the renamed sources, which it
   does not read, and tested with a later casting's folder name.
 - **The look,** before Perfusion exists: the review stills are shot from
@@ -637,7 +664,6 @@ before the day.
 - Any relation between faces in the sources or on a page.
 - A page of a station's own: the station's place on its domain's page is
   where it stands.
-- A mark for a chord on the dial.
 - Any change to `sigil-workings`.
 - Rewording the operator's own copy, which waits for their word.
 - A way to leave one use of a glossary form unlinked.
@@ -658,7 +684,8 @@ All in escapewheel.org; prayer-wheel and `sigil-workings` take none.
    end of this part the site renders as before.
 2. **The two orders.** The Wheel's order wherever entries are listed; the
    feed by publication, with no item's bytes moved; the door's tie; the
-   hand, the key's line, and "Coming soon" at the frontier.
+   hand, the key's line, and "Coming soon" at the frontier; and the
+   dial's mark for a chord, with its line in the key.
 3. **The chord on the pages.** The station's unit in the ledger, the
    lists, and the grid, on fixtures with a chord of two, one at the apex,
    and one of three; the chord on an entry's page; the feed's line; the
@@ -701,15 +728,15 @@ gives what was chosen, what it rests on, and what was set aside.
   liaison's rule gave the highest number; this design extends it by one
   step, by the liaison's judgment: the highest station, then the later
   casting.
-- **The dial marks no chord.** A station is one tick, made once it holds
-  any face. It rests on the dial drawing stations and no faces, and on a
-  chord taking one beat of the Braid; the chord is shown where faces are
-  drawn, on the map directly under the dial, on the domain's page, and on
-  each face's page. Set aside: a tick of its own form for a station that
-  holds more than one face, such as a doubled tick, with a line in the
-  key. That would show at a glance where the Wheel's chords are, which
-  the operator may want; it costs a fifth mark on a figure whose inner
-  track holds 58 ticks at a phone's width.
+- **The form of the dial's mark for a chord, and its line in the key.**
+  That the dial marks a chord, beside the tick and placed radially, is
+  the operator's decision of 18:29Z, which replaced the liaison's answer
+  from silence that the dial draw stations only. The mark's form is
+  styling: a short fine stroke in line with the tick, beyond its end
+  across a small gap, in the ink of a made tick, so that a chord's
+  station reads as a tick with an echo. Set aside: a bead, which is the
+  breath's mark, and a lozenge, which is the seed's. The key's line for
+  it, "A station holding a chord", is copy.
 - **The key's two lines** read "A station with a face" and "A station
   still to come", where they read "A working whose face is made" and "A
   working still to come".
