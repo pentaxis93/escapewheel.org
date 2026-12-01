@@ -638,6 +638,8 @@ fn the_preview_adds_the_specimen_and_draws_no_cards() {
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     assert!(out.join("design/index.html").is_file());
+    let specimen = fs::read_to_string(out.join("design/index.html")).unwrap();
+    assert!(specimen.contains("<nav class=\"chord\""), "{specimen}");
     assert!(out.join("faces/panthera/resources.json").is_file());
     assert!(!out.join("card.png").exists());
     // Its pages name each card at the path it would be drawn at.
