@@ -430,7 +430,8 @@ fn without(html: &str, open: &str, close: &str) -> String {
 /// page's sections, which every entry shares. The page's navigation, the
 /// control of a face's forms, the data list and each heading's link to
 /// itself are left out too, since none is what a reader searches for; so
-/// is the home page's figure, whose words the map under it holds.
+/// is the home page's figure, whose words the map under it holds, and the
+/// line over a fold, whose words the fold holds.
 fn text_of(html: &str) -> String {
     let mut html = html.to_owned();
     for (open, close) in [
@@ -448,6 +449,7 @@ fn text_of(html: &str) -> String {
         ("<dl class=\"tags\"", "</dl>"),
         ("<p class=\"share\"", "</p>"),
         ("<a class=\"anchor\"", "</a>"),
+        ("<summary", "</summary>"),
         ("<a class=\"up\"", "</a>"),
         ("<span class=\"strand-of\"", "</span>"),
         ("<figure class=\"wheel-figure\"", "</figure>"),
@@ -1144,7 +1146,7 @@ fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
 }
 
 /// The newest of `entries`: the one published on the latest day, and of
-/// several published that day the highest numbered, as the feed orders
+/// several published that day the highest numbered, as the feed dates
 /// them.
 fn newest(entries: &[(Entry, Option<Face>)]) -> Option<&(Entry, Option<Face>)> {
     entries
@@ -1876,10 +1878,6 @@ fn time(value: &toml::value::Datetime) -> String {
     format!("<time datetime=\"{day}\">{day}</time>")
 }
 
-/// The item of an entry's Morphology whose list is folded: the
-/// specification of the dial, by the operator's decision of 2026-12-01.
-const FOLD: &str = "Horological Transmutation";
-
 /// A section's anchor on its entry's page: its file's stem, as `crafting`.
 fn section_anchor(label: &str) -> &'static str {
     source::SECTIONS
@@ -2003,7 +2001,7 @@ fn entry_page(
         // is folded under a line naming its parts, so that on a phone the
         // prose after it comes closer; the record stays whole on the page.
         let body = if anchor == "crafting" {
-            markdown::render_linked_folding(text, links, FOLD)
+            markdown::render_linked_folding(text, links, markdown::FOLD)
         } else {
             markdown::render_linked(text, links)
         }

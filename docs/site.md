@@ -50,12 +50,19 @@ An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
 - one Markdown file for each section the entry holds, from this list, which
   is also the order on the page: `function.md`, `synthesis.md`,
   `formulation.md` (a block quote there is set as the statement of intent),
-  `crafting.md` (the list under its item "Horological Transmutation" is
-  set in a fold, closed, under a line naming the list's items by the words
-  before each one's colon), `reflections.md`, `field-notes.md`. An entry holds only the
+  `crafting.md`, `reflections.md`, `field-notes.md`. An entry holds only the
   sections the operator chooses to publish: a section it does not hold has
   no file, and the page leaves no gap. The Markdown is text alone: no raw
   HTML and no images.
+
+  On the page, the list under the Morphology's item "Horological
+  Transmutation" is set in a fold, closed, under one line that names the
+  list's items by the words before each one's colon; the "Symbolic
+  Reduction" stays open, and the feed carries the list open. This is the
+  operator's decision of 2026-12-01: prose comes closer on a phone, the
+  record stays whole, and no field note becomes testimony. The unit tests
+  refuse a `crafting.md` whose list does not fold, so an entry names that
+  item exactly so.
 
   A section writes no link to the site's own pages: the render makes them,
   so that every entry links alike and its words stay the draft's. On the

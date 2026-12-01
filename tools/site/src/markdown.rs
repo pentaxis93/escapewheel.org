@@ -245,6 +245,10 @@ pub fn render_linked_blocks(text: &str, links: &Links) -> Result<Vec<String>, St
     render_events(text, links, None)
 }
 
+/// The item of an entry's Morphology whose list is folded: the
+/// specification of the dial, by the operator's decision of 2026-12-01.
+pub const FOLD: &str = "Horological Transmutation";
+
 /// `text` as HTML, linked as [`render_linked`] links it, with the list
 /// under the item named `fold`, as an entry's `Horological Transmutation`,
 /// set in a fold: closed, under a line that names what each of its items
@@ -259,12 +263,15 @@ pub fn render_linked_folding(text: &str, links: &Links, fold: &str) -> Result<St
 }
 
 /// What the line over a fold says: each item's lead, the words before its
-/// colon, without a closing aside in brackets, as `Palette and material`.
+/// first colon, without a closing aside in brackets, as `Palette and
+/// material`.
 fn fold_summary(items: &[String]) -> String {
     items
         .iter()
         .map(|item| {
-            let lead = item.split_once(':').map_or(item.as_str(), |(lead, _)| lead);
+            let lead = item
+                .split_once(": ")
+                .map_or(item.as_str(), |(lead, _)| lead);
             let lead = lead.trim();
             match lead.strip_suffix(')').and_then(|l| l.rsplit_once(" (")) {
                 Some((bare, _)) => bare.trim(),
@@ -286,8 +293,9 @@ fn fold<'a>(events: Vec<Event<'a>>, label: &str) -> Vec<Event<'a>> {
     // Once the fold's list is open: where in `out` its opening goes, and
     // its items' leads.
     let mut open: Option<(usize, Vec<String>)> = None;
-    // Whether the next text is the lead of one of the fold's items.
-    let mut lead = false;
+    // The words of one of the fold's items read so far, until its first
+    // paragraph or its own list ends them.
+    let mut lead: Option<String> = None;
     for event in events {
         match &event {
             Event::Start(Tag::List(_)) => {
@@ -301,35 +309,49 @@ fn fold<'a>(events: Vec<Event<'a>>, label: &str) -> Vec<Event<'a>> {
                 if lists == 1 {
                     armed = false;
                 }
-                lead = open.is_some() && lists == 2;
+                if open.is_some() && lists == 2 {
+                    lead = Some(String::new());
+                }
             }
-            Event::Text(text) => {
+            Event::Text(text) | Event::Code(text) => {
                 if lists == 1 && open.is_none() && text.trim() == label {
                     armed = true;
                 }
-                if lead && let Some((_, items)) = open.as_mut() {
-                    items.push(text.to_string());
+                if let Some(words) = lead.as_mut() {
+                    words.push_str(text);
                 }
-                lead = false;
             }
-            Event::End(TagEnd::List(_)) => {
-                if lists == 2
-                    && let Some((at, items)) = open.take()
-                {
-                    let summary = format!(
-                        "\n<details class=\"fold\"><summary>{}</summary>\n",
-                        fold_summary(&items)
-                    );
-                    out.insert(at, Event::Html(CowStr::from(summary)));
-                    out.push(event);
-                    out.push(Event::Html(CowStr::from("</details>\n")));
-                    lists -= 1;
-                    continue;
+            Event::SoftBreak | Event::HardBreak => {
+                if let Some(words) = lead.as_mut() {
+                    words.push(' ');
                 }
-                lists = lists.saturating_sub(1);
             }
-            Event::Start(Tag::Paragraph) | Event::End(TagEnd::Paragraph) => {}
-            _ => lead = false,
+            _ => {}
+        }
+        // An item's lead ends with its first paragraph, its own list, or
+        // the item.
+        if matches!(
+            &event,
+            Event::End(TagEnd::Paragraph | TagEnd::Item) | Event::Start(Tag::List(_))
+        ) && let (Some(words), Some((_, items))) = (lead.take(), open.as_mut())
+        {
+            items.push(words);
+        }
+        if let Event::End(TagEnd::List(_)) = &event {
+            if lists == 2
+                && let Some((at, items)) = open.take()
+            {
+                let summary = format!(
+                    "\n<details class=\"fold\"><summary>{}</summary>\n",
+                    fold_summary(&items)
+                );
+                out.insert(at, Event::Html(CowStr::from(summary)));
+                out.push(event);
+                out.push(Event::Html(CowStr::from("</details>\n")));
+                lists -= 1;
+                continue;
+            }
+            lists = lists.saturating_sub(1);
         }
         out.push(event);
     }
@@ -693,6 +715,38 @@ mod tests {
             render_linked(text, &links()).unwrap(),
             "a text without the item is rendered as it is"
         );
+    }
+
+    #[test]
+    fn a_leads_markup_and_a_loose_list_keep_it_whole_in_the_summary() {
+        let text = "- Transmutation\n\n  - **Palette** and `material`: black.\n\n  - Living pulse *core*\n    and choreography (1:2): a turn.\n\n    - deeper: not a lead.\n";
+        let html = render_linked_folding(text, &links(), "Transmutation").unwrap();
+        assert!(
+            html.contains(
+                "<details class=\"fold\"><summary>Palette and material · Living pulse core and choreography</summary>"
+            ),
+            "{html}"
+        );
+        assert_eq!(html.matches("<details").count(), 1, "{html}");
+    }
+
+    #[test]
+    fn every_entrys_morphology_folds_its_transmutation() {
+        let entries = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../entries");
+        let mut folded = 0;
+        for dir in std::fs::read_dir(&entries).unwrap() {
+            let path = dir.unwrap().path().join("crafting.md");
+            if let Ok(text) = std::fs::read_to_string(&path) {
+                let html = render_linked_folding(&text, &Links::default(), FOLD).unwrap();
+                assert!(
+                    html.contains("<details class=\"fold\">"),
+                    "{}",
+                    path.display()
+                );
+                folded += 1;
+            }
+        }
+        assert!(folded > 0);
     }
 
     #[test]

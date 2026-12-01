@@ -527,7 +527,7 @@ page. The page sets them under its title and before the opening, which they
 leave as it is, beside the newest entry's face, drawn small, as the map
 draws it, and leading to its entry. The newest entry is the one published on
 the latest day, and of several published that day the highest numbered, as
-the feed orders them; so the face follows the Wheel as entries go up, with
+the feed dates them; so the face follows the Wheel as entries go up, with
 no hand at each. (The operator's decision, 2026-12-01: the face beside the
 door is always the most recent working. It supersedes this design's first
 entry's face, which was a pointer's link alone, as a face on the map is
@@ -1080,7 +1080,7 @@ specimen:
   (`tools/frames/measure-faces.mjs`) drew the last of eleven wells after
   40 s, and with that face stepping, after 19 s, as before the door.
 - A face's tree is fetched once, however many wells of a page draw it, as
-  the home page's door and its map both draw the first entry's.
+  the home page's door and its map both draw the newest entry's.
 - Under reduced motion, a face draws the current instant once a minute and
   does not animate.
 - Without script, or when drawing fails, the dial well stands as an empty
@@ -1306,8 +1306,8 @@ service, since the tailnet also holds the city's servers.
   asked must be present, the address carries the query, the field does not
   move when results arrive, and no request leaves the site.
 - **The door:** the render tests prove that it stands under the title and
-  before the opening, with the first entry's face and no other, leading to
-  its entry; that its copy stands as written, its term linked and its own
+  before the opening, with the newest entry's face and no other, leading to
+  its entry and named for it; that its copy stands as written, its term linked and its own
   link kept; that the twin opens with it, its link led to the entry's twin;
   that the card keeps the home copy's first line; that the glossary counts
   its use of a term; and that a site with no door's copy, or with no word
