@@ -62,7 +62,8 @@ ${well("clock", "12-analog-clock", false)}${well("ambient", "15-ambient-mode", f
     // Two faces that move, one of which the test holds back.
     "/held.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><body style="margin:0">
 ${well("clock", "12-analog-clock", false)}${well("late", "late-clock", false)}<script type="module" src="/assets/face.js"></script>`],
-    // One face in two wells.
+    // One face in two wells, as the home page's door and its map draw the
+    // first entry's.
     "/twice.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><body style="margin:0">
 ${well("clock", "12-analog-clock", false)}${well("again", "12-analog-clock", false)}<script type="module" src="/assets/face.js"></script>`],
   },

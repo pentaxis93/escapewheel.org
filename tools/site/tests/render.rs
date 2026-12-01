@@ -1311,6 +1311,102 @@ fn the_opening_sets_its_three_ideas_and_what_comes_of_them_as_one_figure() {
 }
 
 #[test]
+fn the_door_says_what_the_wheel_is_beside_its_first_entrys_face() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    common::write(
+        s.path(),
+        "site/copy/door.md",
+        "The Wheel is a sequence of watch faces for Wear OS.\n\n[The first entry](/entries/0-salt-and-void/)\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    // It stands under the heading and before the opening, which it leaves
+    // as it was.
+    let from = home
+        .find("<h1 class=\"label\">The Wheel</h1>\n<div class=\"door\">\n")
+        .unwrap_or_else(|| panic!("{home}"));
+    let to = home
+        .find("</div>\n<section class=\"lead\">\n<p>Three ancient ideas. One escape wheel.</p>")
+        .unwrap_or_else(|| panic!("{home}"));
+    let door = &home[from..to];
+    // The first entry's face, and no other, leads to its entry.
+    assert!(
+        door.contains(
+            "<a class=\"face-link\" href=\"/entries/0-salt-and-void/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\">\n<div class=\"dial\"><canvas data-face=\"/faces/salt-and-void/\""
+        ),
+        "{door}"
+    );
+    assert_eq!(door.matches("data-face=").count(), 1, "{door}");
+    // The copy stands as written: its term linked, and its own link kept.
+    assert!(
+        door.contains(
+            "<div class=\"door-copy\">\n<p>The Wheel is a sequence of watch faces for <a class=\"term\" href=\"/glossary/#wear-os\">Wear OS</a>.</p>\n<p><a href=\"/entries/0-salt-and-void/\">The first entry</a></p>\n</div>"
+        ),
+        "{door}"
+    );
+    // The twin opens with it, its link led to the entry's twin.
+    let twin = fs::read_to_string(out.join("index.md")).unwrap();
+    assert!(
+        twin.starts_with(
+            "# The Wheel\n\nThe Wheel is a sequence of watch faces for Wear OS.\n\n[The first entry](/entries/0-salt-and-void/index.md)\n\nThree ancient ideas. One escape wheel.\n"
+        ),
+        "{twin}"
+    );
+    // The card's words are still the home copy's first line, and the door
+    // is searched with the page.
+    let (_, card) = card_of(&out, "index.html");
+    assert!(
+        card.contains("Home { hook: \"Three ancient ideas. One escape wheel.\" }"),
+        "{card}"
+    );
+    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    assert!(
+        index.contains("The Wheel is a sequence of watch faces for Wear OS."),
+        "{index}"
+    );
+    // The glossary counts the door's use of its term.
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    let wear = &glossary[glossary.find("<dt id=\"wear-os\">").unwrap()..];
+    let wear = &wear[..wear.find("</dd>").unwrap()];
+    assert!(wear.contains("<a href=\"/\">The Wheel</a>"), "{wear}");
+}
+
+#[test]
+fn a_site_with_no_door_copy_has_no_door_and_one_with_no_entry_no_face() {
+    let s = site();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(
+        home.contains("<h1 class=\"label\">The Wheel</h1>\n<section class=\"lead\">"),
+        "{home}"
+    );
+    common::write(s.path(), "site/copy/door.md", "What the Wheel is.\n");
+    rendered(s.path(), &out, false);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(
+        home.contains(
+            "<h1 class=\"label\">The Wheel</h1>\n<div class=\"door\">\n<div class=\"door-copy\">\n<p>What the Wheel is.</p>\n</div>\n</div>\n<section class=\"lead\">"
+        ),
+        "{home}"
+    );
+    // A door's copy with no word in it is no door.
+    common::write(s.path(), "site/copy/door.md", "\n");
+    rendered(s.path(), &out, false);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(!home.contains("class=\"door\""), "{home}");
+    let twin = fs::read_to_string(out.join("index.md")).unwrap();
+    assert!(
+        twin.starts_with("# The Wheel\n\nThree ancient ideas."),
+        "{twin}"
+    );
+}
+
+#[test]
 fn a_copy_with_no_ideas_has_no_figure() {
     let s = site();
     common::write(s.path(), "site/copy/home.md", "Home.\n\nMore.\n");

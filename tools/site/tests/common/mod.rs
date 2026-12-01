@@ -46,6 +46,9 @@ pub fn site_in(dir: &Path) {
     // The repository's table of the tags' words names words its own tags
     // hold; a site with no entries has none.
     fs::remove_file(dir.join("site/tags.toml")).unwrap();
+    // The repository's door leads to its first entry, which a site with no
+    // entries does not have. A site with no door's copy has no door.
+    let _ = fs::remove_file(dir.join("site/copy/door.md"));
     fs::create_dir_all(dir.join("wheel")).unwrap();
     fs::write(dir.join("wheel/manifest"), "").unwrap();
     fs::write(dir.join("wheel/.gitattributes"), "* -text\n").unwrap();

@@ -326,6 +326,17 @@ pub fn render(text: &str) -> Result<String, String> {
     Ok(out)
 }
 
+/// Where each of `text`'s links leads, in order.
+#[must_use]
+pub fn links(text: &str) -> Vec<String> {
+    Parser::new_ext(text, Options::empty())
+        .filter_map(|event| match event {
+            Event::Start(Tag::Link { dest_url, .. }) => Some(dest_url.into_string()),
+            _ => None,
+        })
+        .collect()
+}
+
 /// The text of `text`'s first paragraph, with its markup and links' targets
 /// left out and its lines joined.
 #[must_use]

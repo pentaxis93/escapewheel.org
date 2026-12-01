@@ -1134,6 +1134,21 @@ fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
     ))
 }
 
+/// The home page's door, under its title: the first entry's face, small and
+/// leading to its entry, beside the door's copy, which says plainly what the
+/// Wheel is and where a reader goes next. The copy's terms are linked, and
+/// its own links stand as written. A site with no entry yet shows the copy
+/// alone.
+fn door(copy: &str, links: &Links, entries: &[(Entry, Option<Face>)]) -> Result<String, String> {
+    let face = entries.first().map_or_else(String::new, |(entry, face)| {
+        small_linked(face.as_ref(), entry)
+    });
+    Ok(format!(
+        "<div class=\"door\">\n{face}<div class=\"door-copy\">\n{}</div>\n</div>\n",
+        markdown::render_linked(copy, links)?
+    ))
+}
+
 /// The small faces of `published`, each over its number and name, linked to
 /// its entry.
 fn map_faces(published: &[&(Entry, Option<Face>)]) -> String {
@@ -2048,9 +2063,17 @@ mod twin {
         }
     }
 
-    pub fn home(copy: &str, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
+    /// The home page's twin: the door's copy where the site has one, the
+    /// home copy, and the domains.
+    pub fn home(
+        door: Option<&str>,
+        copy: &str,
+        parts: &[Part],
+        entries: &[(Entry, Option<Face>)],
+    ) -> String {
         let mut out = format!(
-            "# The Wheel\n\n{}\n## {}\n\n",
+            "# The Wheel\n\n{}{}\n## {}\n\n",
+            door.map_or_else(String::new, |door| format!("{}\n", ensure_newline(door))),
             ensure_newline(copy),
             domains_heading(parts)
         );
@@ -3017,8 +3040,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .zip(addresses[1..].iter().map(String::as_str))
         .collect();
 
+    let door_copy = source::door(root).map_err(one)?;
     let home = format!(
-        "<h1 class=\"label\">The Wheel</h1>\n<section class=\"lead\">\n{}</section>\n<h2 class=\"label\">{}</h2>\n{}{}",
+        "<h1 class=\"label\">The Wheel</h1>\n{}<section class=\"lead\">\n{}</section>\n<h2 class=\"label\">{}</h2>\n{}{}",
+        match &door_copy {
+            Some(copy) => door(copy, &links, entries).map_err(one)?,
+            None => String::new(),
+        },
         lead(&home_copy, &links, &frame.mark).map_err(one)?,
         escape(&domains_heading(parts)),
         figure(parts, entries),
@@ -3034,7 +3062,12 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             ..Page::default()
         },
         &home,
-        Some(&twin::home(&home_copy, parts, entries)),
+        Some(&twin::home(
+            door_copy.as_deref(),
+            &home_copy,
+            parts,
+            entries,
+        )),
     )?;
     uses.push(Use {
         path: "/".to_owned(),

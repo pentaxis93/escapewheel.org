@@ -290,6 +290,46 @@ fn the_copy_is_text_alone() {
 }
 
 #[test]
+fn the_door_is_text_alone_and_sets_no_heading() {
+    let s = site();
+    write(s.path(), "site/copy/door.md", "<div>x</div>\n");
+    has(s.path(), "site/copy/door.md: it holds raw HTML");
+    write(s.path(), "site/copy/door.md", "## The door\n\nText.\n");
+    has(
+        s.path(),
+        "site/copy/door.md: a heading, The door; the door stands under the page's own title and sets none",
+    );
+    write(s.path(), "site/copy/door.md", "What the Wheel is.\n");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    fs::remove_file(s.path().join("site/copy/door.md")).unwrap();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn the_door_leads_to_the_entry_whose_face_stands_beside_it() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    // The face is a pointer's link alone, so the copy holds the link a
+    // keyboard and a screen reader meet.
+    let refused = "site/copy/door.md: it holds no link to /entries/0-salt-and-void/, the first entry, whose face stands beside it";
+    write(s.path(), "site/copy/door.md", "What the Wheel is.\n");
+    has(s.path(), refused);
+    write(
+        s.path(),
+        "site/copy/door.md",
+        "What the Wheel is.\n\n[An entry](/entries/1-panthera/)\n",
+    );
+    has(s.path(), refused);
+    write(
+        s.path(),
+        "site/copy/door.md",
+        "What the Wheel is.\n\n[The first entry](/entries/0-salt-and-void/)\n",
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
 fn the_home_copy_names_its_ideas_in_the_figures_form() {
     let refused = "site/copy/home.md: its ideas are three paragraphs after its first";
     let s = site();

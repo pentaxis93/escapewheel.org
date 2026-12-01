@@ -162,7 +162,7 @@ design/                      the design system, apart from the site
 site/                        the site's settings, template, copy, and face module
   site.toml                  the origin, the repository's address and where its files' bytes are served, the description
   templates/page.html        the one page template
-  copy/                      the home page's, the method's, the colophon's, and the Installation page's copy
+  copy/                      the home page's door and copy, the method's, the colophon's, and the Installation page's
   tags.toml                  the words of the tags shown otherwise than written
   wheel/<n>-<part>.toml      a part of the architecture: its name, station, theme, seeds, and workings
   wheel/<n>-<part>.md        that part's telling, where it has one
@@ -377,7 +377,10 @@ is published.
 The site is one path, read in order: the concepts, the Wheel's architecture,
 each domain, each working's entry, and at the end, the method.
 
-- **`/`:** the home page. Its first line is the operator's: "Three ancient
+- **`/`:** the home page. Under its title stands the door (see
+  [The door](#the-door)): one plain sentence on what the Wheel is, beside
+  the first entry's face, and where a reader goes next. The opening follows.
+  Its first line is the operator's: "Three ancient
   ideas. One escape wheel." It opens with the three concepts the Wheel rests
   on (Chora, Zoe, and the Braid), the Wheel that comes of them, and the
   Wheel's order: a mandala of five domains, the Hub at the center and the
@@ -509,6 +512,23 @@ The main navigation names the Wheel (the home page), the glossary, the
 colophon, and search. The footer names the domains, each by its label, and the method and, on its last line,
 the feed under a small feed sign. Every page's head also names the feed as
 its Atom alternate, so a feed reader finds it from any address.
+
+**The door.** A stranger who lands on the home page learns before
+scrolling that the Wheel is a sequence of watch faces for Wear OS, sees one
+of them, and sees where to go next. The door's words are
+`site/copy/door.md`: a sentence, then a line of links, to the first entry
+and to the Installation page. The
+page sets them under its title and before the opening, which they leave as
+it is, beside the first entry's face, drawn small, as the map draws it, and
+leading to its entry. The face is a pointer's link alone, as a face on the
+map is beside its name, so `site check` refuses a door whose copy holds no
+link to that entry: the copy's link is the one a keyboard and a screen
+reader meet. The sentence's terms are linked, the line of links is
+set as a face's caption is on the map, and the twin opens with the same
+words. The door says what the Wheel is and nothing of how a face is worn.
+The home card's words stay the home copy's first line. A site with no
+`door.md`, or with no word in it, has no door, and one with no entry shows
+the words alone.
 
 **The opening.** The home copy's first line stands alone, and then its
 three ideas and what comes of them stand as one figure: Chora and Zoe, the
@@ -807,6 +827,8 @@ one small file.
 All the site's words are the operator's to change, in the source, without
 code:
 
+- `site/copy/door.md`: the home page's door, a sentence and a line of
+  links (see [The door](#the-door));
 - `site/copy/home.md`: the concepts and the Wheel's order, its three ideas
   each a paragraph that opens with the idea's name in bold, which sets them
   as the opening's figure (see [The opening](#the-opening));
@@ -1021,8 +1043,12 @@ specimen:
 - While any face of the page is still loading, a face that is drawn holds
   still but for a step each second, and all move freely once each is drawn
   or has given up its turn. A
-  face in motion takes the processor the others need to load.
-- A face's tree is fetched once, however many wells of a page draw it.
+  face in motion takes the processor the others need to load: with one face
+  moving at the head of the home page, the measure's phone
+  (`tools/frames/measure-faces.mjs`) drew the last of eleven wells after
+  40 s, and with that face stepping, after 19 s, as before the door.
+- A face's tree is fetched once, however many wells of a page draw it, as
+  the home page's door and its map both draw the first entry's.
 - Under reduced motion, a face draws the current instant once a minute and
   does not animate.
 - Without script, or when drawing fails, the dial well stands as an empty
@@ -1128,8 +1154,9 @@ proves that:
 - the glossary's terms, anchors, and forms are each unique, every term has a
   form, and every definition is Markdown text alone;
 - the copy is Markdown text alone, and holds neither a level-1 heading nor
-  its page's own title, which the page sets; and the home copy names its
-  ideas only in the opening figure's form.
+  its page's own title, which the page sets; the home copy names its
+  ideas only in the opening figure's form; and the door's copy holds no
+  heading, and links to the first entry where there is one.
 
 An entry whose face's code is not kept passes the check, with no face and no
 prayer. Its page shows an empty dial well and says the code is not kept,
@@ -1246,6 +1273,14 @@ service, since the tailnet also holds the city's servers.
   that holds it, a plainly typed word finds its transliteration, every word
   asked must be present, the address carries the query, the field does not
   move when results arrive, and no request leaves the site.
+- **The door:** the render tests prove that it stands under the title and
+  before the opening, with the first entry's face and no other, leading to
+  its entry; that its copy stands as written, its term linked and its own
+  link kept; that the twin opens with it, its link led to the entry's twin;
+  that the card keeps the home copy's first line; that the glossary counts
+  its use of a term; and that a site with no door's copy, or with no word
+  in it, has no door. The check refuses a door with a heading, and one
+  whose copy does not link to the first entry.
 - **The opening:** the render tests prove the figure's order (the first
   line, the two ideas each beside its mark, their alternation as the two
   marks by turns, the mark and what comes of them, then the rest), that the

@@ -1,5 +1,15 @@
 /* The home page's opening, and the colophon. */
 h1.label { margin-top: var(--space-12); }
+/* The door, under the title: what the Wheel is, said once and plainly,
+   beside the first entry's face, a small dial as the map's are. */
+.door { --dial-size: 96px; --dial-ring: 5px; display: flex; align-items: center; gap: var(--space-6); max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-6); }
+.door .well { width: calc(var(--dial-size) + 2 * var(--dial-ring)); padding: var(--dial-ring); }
+.door-copy { font: var(--type-lead)/1.5 var(--font-text); text-wrap: pretty; }
+.door-copy p { margin: 0; }
+/* Where a reader goes next is set as a face's caption is on the map. */
+.door-copy p + p { margin-top: var(--space-2); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
+.door-copy p + p a { text-decoration: none; }
+.door-copy p + p a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .lead { font: var(--type-lead)/1.5 var(--font-text); max-width: calc(var(--measure-text) * 1ch); margin: var(--space-6) 0 var(--space-16); text-wrap: pretty; }
 .lead p { margin: 0 0 var(--space-4); }
 .lead > p:first-child { font-size: var(--type-opening); line-height: 1.35; }

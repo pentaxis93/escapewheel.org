@@ -185,6 +185,22 @@ pub fn words(root: &Path) -> Result<Words, String> {
     Ok(Words(file.shown))
 }
 
+/// Reads `site/copy/door.md`, the home page's door: what the Wheel is, said
+/// plainly under the page's title, and where a reader goes next. A site with
+/// no such file, or with no word in it, has no door.
+///
+/// # Errors
+///
+/// Why it cannot be read.
+pub fn door(root: &Path) -> Result<Option<String>, String> {
+    let path = root.join("site/copy/door.md");
+    if !path.exists() {
+        return Ok(None);
+    }
+    let text = fs::read_to_string(&path).map_err(|e| format!("site/copy/door.md: {e}"))?;
+    Ok(Some(text).filter(|text| !text.trim().is_empty()))
+}
+
 impl Facts {
     /// Its tags by facet, in the facets' order, each facet with its values
     /// in the order the entry lists them. A facet it does not use is left

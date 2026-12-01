@@ -77,6 +77,22 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             Err(e) => problems.push(format!("{rel}: cannot be read: {e}")),
         }
     }
+    // The door stands under the home page's title, so it sets no heading.
+    let door = source::door(root).unwrap_or_else(|e| {
+        problems.push(e);
+        None
+    });
+    if let Some(text) = &door {
+        if let Err(e) = markdown::render(text) {
+            problems.push(format!("site/copy/door.md: {e}"));
+        }
+        for (_, heading) in markdown::headings(text) {
+            problems.push(format!(
+                "site/copy/door.md: a heading, {}; the door stands under the page's own title and sets none",
+                heading.trim()
+            ));
+        }
+    }
     let (entries, mut found) = source::entries(root);
     problems.append(&mut found);
     let mut numbers = BTreeSet::new();
@@ -149,6 +165,17 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             // One line to a problem: a face's package and its code may each
             // give several.
             Err(e) => problems.extend(e.lines().map(str::to_owned)),
+        }
+    }
+    // The first entry's face stands beside the door as a pointer's link
+    // alone, as a face on the map does beside its name, so the door's copy
+    // holds the link to that entry that a keyboard and a screen reader meet.
+    if let (Some(text), Some((first, _))) = (&door, ready.first()) {
+        let path = format!("/entries/{}/", first.slug);
+        if !markdown::links(text).contains(&path) {
+            problems.push(format!(
+                "site/copy/door.md: it holds no link to {path}, the first entry, whose face stands beside it"
+            ));
         }
     }
     problems.extend(wheel(root, &ready));
