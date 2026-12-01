@@ -69,6 +69,19 @@ definition = "Chora and Zoe interleaved, clearing and charge, as exhalation and 
 own = true
 
 [[term]]
+name = "Cap height"
+forms = ["cap height"]
+definition = "The height of a capital letter in a font: [the W3C's CSS Values and Units](https://www.w3.org/TR/css-values-4/#cap) defines its `cap` unit as the used cap-height of the font, \"so called because it is approximately equal to the height of a capital Latin letter\". Here the term names the height of Montserrat's capitals, at which Meniscus's date pill is optically centered."
+lineage = "computing"
+sealed = "6355c8741920"
+
+[[term.source]]
+cite = "W3C, \"CSS Values and Units Module Level 4\""
+url = "https://www.w3.org/TR/css-values-4/#cap"
+at = "6.1.1 Font-relative Lengths, the cap unit: \"Equal to the used cap-height of the first available font\""
+rung = 1
+
+[[term]]
 name = "Carrier seal"
 forms = ["carrier seal", "Carrier Seal"]
 definition = "The seal at the center of a dial that carries the working's compressed statement."
@@ -249,6 +262,32 @@ definition = "A Launch whose dial carries a continuous animation at the body's o
 own = true
 
 [[term]]
+name = "Past participle"
+forms = ["past participle"]
+definition = "In grammar, the form of a verb, usually made by adding *-ed*, used in grammatical structures such as the passive and the present perfect ([Cambridge Dictionary, \"past participle\"](https://dictionary.cambridge.org/dictionary/english/past-participle)). Here the term names DRAWN, in DRAWN FROM DROSS, which Cupel's formulation reads as an arrived condition and not an ongoing act."
+lineage = "grammar"
+sealed = "f1bb701c5480"
+
+[[term.source]]
+cite = "Cambridge Dictionary, \"past participle\""
+url = "https://dictionary.cambridge.org/dictionary/english/past-participle"
+at = "the first definition, \"the form of a verb, usually made by adding -ed\""
+rung = 2
+
+[[term]]
+name = "Postpositive"
+forms = ["postpositive"]
+definition = "In grammar, said of an adjective or the like that comes after the word it modifies, as *new* does in \"I'd like something new to wear\" ([Cambridge Dictionary, \"postpositive\"](https://dictionary.cambridge.org/dictionary/english/postpositive)). Here the term names the qualifiers \"deep and true\", which Salt & Void sets after its noun."
+lineage = "grammar"
+sealed = "f36ade851f25"
+
+[[term.source]]
+cite = "Cambridge Dictionary, \"postpositive\""
+url = "https://dictionary.cambridge.org/dictionary/english/postpositive"
+at = "the entry's one definition, \"In grammar, a postpositive adjective, etc. comes after the word it modifies\""
+rung = 2
+
+[[term]]
 name = "Prayer"
 forms = ["prayer", "prayers"]
 definition = "In the Escape Wheel, the code of one face, byte for byte, named by its SHA-256."
@@ -258,6 +297,19 @@ own = true
 name = "Prayer wheel"
 forms = ["prayer wheel", "Prayer Wheel"]
 definition = "The Tibetan Buddhist *maṇi 'khor lo*: a cylinder filled with written mantras, most often Avalokiteśvara's six syllables, whose turning is held to be equivalent to their recitation. Lama Zopa Rinpoche's teaching, [*The Benefits of Prayer Wheels*](https://www.lamayeshe.com/article/benefits-prayer-wheels), speaks from within the living Gelug lineage. Here the term names a program, Prayer Wheel, which turns each prayer's bytes through memory without end."
+
+[[term]]
+name = "Preposition"
+forms = ["preposition"]
+definition = "In grammar, a word used before a noun, a noun phrase, or a pronoun, connecting it to another word, as *in* and *down* are in \"We jumped in the lake\" and \"She drove slowly down the track\" ([Cambridge Dictionary, \"preposition\"](https://dictionary.cambridge.org/dictionary/english/preposition)). Here the term names the word that sets the relation, as AT in AT GROUND and INTO in INTO GROUND, in Datum Zero's formulation."
+lineage = "grammar"
+sealed = "53a2a35f9fe7"
+
+[[term.source]]
+cite = "Cambridge Dictionary, \"preposition\""
+url = "https://dictionary.cambridge.org/dictionary/english/preposition"
+at = "the first definition, \"in grammar, a word that is used before a noun\", and its examples"
+rung = 2
 
 [[term]]
 name = "Psychic censor"
@@ -280,6 +332,19 @@ name = "Radical"
 forms = ["radicals", "radical"]
 definition = "A letter of a statement of intent as reduction leaves it, kept once, from which a dial's geometry is built."
 own = true
+
+[[term]]
+name = "Referent"
+forms = ["referent"]
+definition = "The person, thing, or idea that a word, phrase, or object refers to ([Cambridge Dictionary, \"referent\"](https://dictionary.cambridge.org/dictionary/english/referent)). Here the term names what every pass of the Hub points to in its own vocabulary: the pair of workings that the passes elaborate."
+lineage = "grammar"
+sealed = "c98b34b30416"
+
+[[term.source]]
+cite = "Cambridge Dictionary, \"referent\""
+url = "https://dictionary.cambridge.org/dictionary/english/referent"
+at = "the entry's one definition, \"the person, thing, or idea that a word, phrase, or object refers to\""
+rung = 2
 
 [[term]]
 name = "Sanbao"
@@ -399,6 +464,19 @@ definition = "The field of attention into which a working is set: that which the
 name = "Vimokkhamukha"
 forms = ["vimokkhamukha"]
 definition = "The three *vimokkhamukha* (Pāli, 'doors of liberation'): *suññatā*, emptiness; *animitta*, signlessness; *appaṇihita*, wishlessness (Nyanatiloka, [*Buddhist Dictionary*, s.v. *vimokkha*](https://www.palikanon.com/english/wtb/u_v/vimokkha.htm)). Each is at once a concentration and an aspect of release. The teaching lives in recitation in the Plum Village tradition, as the [Discourse on the Dharma Seal and the Three Doors of Liberation](https://plumvillage.org/library/sutras/discourse-on-the-dharma-seal-the-three-doors-of-liberation)."
+
+[[term]]
+name = "Vocalic"
+forms = ["vocalic"]
+definition = "Relating to a vowel or vowels ([Cambridge Dictionary, \"vocalic\"](https://dictionary.cambridge.org/dictionary/english/vocalic)). Here the term names what the vowels A, E, I, O, and U, held in a face's core payload, are said to encode in the Athanor and Thermal formulations."
+lineage = "grammar"
+sealed = "2db42ba39288"
+
+[[term.source]]
+cite = "Cambridge Dictionary, \"vocalic\""
+url = "https://dictionary.cambridge.org/dictionary/english/vocalic"
+at = "the entry's one definition, \"relating to a vowel or vowels\""
+rung = 2
 
 [[term]]
 name = "Ward geometry"
