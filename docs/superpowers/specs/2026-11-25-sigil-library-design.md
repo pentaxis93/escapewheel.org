@@ -460,6 +460,7 @@ each domain, each working's entry, and at the end, the method.
   [Search](#search)).
 - **`/colophon/`:** how a face is kept as its code and drawn by wff_web at
   its pinned commit; the Escape Wheel and how its prayers are named by hash;
+  the site's one notice that the faces are not medical devices;
   the type and its licenses; the repository's address, a link to
   `site/wheel/` there, the Wheel's topology in the source, and a link to
   the Installation page.
