@@ -2464,6 +2464,15 @@ fn feed(
     Ok(out)
 }
 
+/// `/robots.txt`: every crawler is admitted to the whole site and shown the
+/// sitemap. A page that is not to be listed says so itself.
+fn robots(settings: &Settings) -> String {
+    format!(
+        "User-agent: *\nAllow: /\n\nSitemap: {}/sitemap.xml\n",
+        settings.origin
+    )
+}
+
 /// `/sitemap.xml`: every page's address, in the path's order, with an
 /// entry's day published as its last change. Nothing in it comes from the
 /// time of the build.
@@ -3201,6 +3210,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         sitemap(settings, parts, entries).as_bytes(),
     )
     .map_err(one)?;
+    write(out, "robots.txt", robots(settings).as_bytes()).map_err(one)?;
     // The feed comes after the glossary, whose locators are the pages' own:
     // the terms the feed links are not counted again.
     write(

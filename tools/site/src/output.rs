@@ -1,7 +1,8 @@
 //! The check of the rendered output, run at the end of `site render`: every
 //! internal link resolves, nothing is fetched from another host, every
-//! page's card exists, every page has one title, and a Markdown twin links
-//! to a page's twin where the page has one.
+//! page's card exists, every page has one title, a Markdown twin links to a
+//! page's twin where the page has one, and `robots.txt` names the sitemap
+//! and keeps no crawler out.
 
 use std::fs;
 use std::path::Path;
@@ -146,6 +147,15 @@ fn twin(out: &Path, url: &str) -> Option<String> {
         .then(|| format!("{path}index.md"))
 }
 
+/// The lines of a `robots.txt`, each as its field's name in lower case and
+/// its value, without comments.
+fn robots(text: &str) -> Vec<(String, String)> {
+    text.lines()
+        .filter_map(|line| line.split('#').next()?.split_once(':'))
+        .map(|(key, value)| (key.trim().to_ascii_lowercase(), value.trim().to_owned()))
+        .collect()
+}
+
 /// Every problem in the output at `out`. `cards` says whether each page's
 /// card must exist, as it must in a render for publishing.
 ///
@@ -237,6 +247,27 @@ pub fn check(out: &Path, origin: &str, cards: bool) -> Result<(), Vec<String>> {
                 } else if let Some(twin) = twin(out, site) {
                     problems.push(format!("{rel}: links to {site}, whose twin is {twin}"));
                 }
+            }
+        } else if rel == "robots.txt" {
+            for (key, value) in robots(&fs::read_to_string(&path).unwrap_or_default()) {
+                if key == "disallow" && !value.is_empty() {
+                    problems.push(format!("{rel}: keeps crawlers out of {value}"));
+                } else if key == "sitemap" {
+                    match value.strip_prefix(origin) {
+                        Some(site) if resolves(out, site) => {}
+                        Some(_) => {
+                            problems.push(format!("{rel}: its sitemap {value} does not exist"));
+                        }
+                        None => problems
+                            .push(format!("{rel}: its sitemap {value} is not under {origin}")),
+                    }
+                }
+            }
+        } else if rel == "sitemap.xml" {
+            let robots = robots(&fs::read_to_string(out.join("robots.txt")).unwrap_or_default());
+            let named = format!("{origin}/{rel}");
+            if !robots.contains(&("sitemap".to_owned(), named)) {
+                problems.push(format!("{rel}: robots.txt does not name it"));
             }
         } else if rel.ends_with(".css") {
             let css = fs::read_to_string(&path).unwrap_or_default();
@@ -376,6 +407,33 @@ mod tests {
         assert_eq!(
             check(dir.path(), "https://e.org", false),
             Err(vec!["llms.txt: /b/index.md does not resolve".to_owned()])
+        );
+    }
+
+    #[test]
+    fn robots_txt_names_the_sitemap_and_shuts_no_crawler_out() {
+        const ROBOTS: &str = "User-agent: *\nAllow: /\n\nSitemap: https://e.org/sitemap.xml\n";
+        let whole = site(&[("sitemap.xml", "<urlset/>"), ("robots.txt", ROBOTS)]);
+        assert_eq!(check(whole.path(), "https://e.org", false), Ok(()));
+
+        let unnamed = site(&[("sitemap.xml", "<urlset/>")]);
+        assert_eq!(
+            check(unnamed.path(), "https://e.org", false),
+            Err(vec!["sitemap.xml: robots.txt does not name it".to_owned()])
+        );
+
+        let astray = site(&[(
+            "robots.txt",
+            "user-agent: *\nDisallow:\nDisallow: /entries/ # none\nsitemap: https://e.org/gone.xml\nSitemap: https://elsewhere.org/sitemap.xml\n",
+        )]);
+        assert_eq!(
+            check(astray.path(), "https://e.org", false),
+            Err(vec![
+                "robots.txt: keeps crawlers out of /entries/".to_owned(),
+                "robots.txt: its sitemap https://e.org/gone.xml does not exist".to_owned(),
+                "robots.txt: its sitemap https://elsewhere.org/sitemap.xml is not under https://e.org"
+                    .to_owned(),
+            ])
         );
     }
 

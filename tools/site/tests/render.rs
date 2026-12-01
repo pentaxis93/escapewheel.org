@@ -974,6 +974,20 @@ fn a_missing_page_leads_back_to_the_map_and_crawlers_have_a_sitemap() {
 }
 
 #[test]
+fn robots_txt_admits_every_crawler_and_names_the_sitemap() {
+    let s = site();
+    let out = s.path().join("out");
+    for preview in [false, true] {
+        rendered(s.path(), &out, preview);
+        assert_eq!(
+            fs::read_to_string(out.join("robots.txt")).unwrap(),
+            "User-agent: *\nAllow: /\n\nSitemap: https://escapewheel.org/sitemap.xml\n"
+        );
+        assert!(out.join("sitemap.xml").is_file());
+    }
+}
+
+#[test]
 fn the_glossary_is_linked_from_each_terms_first_use() {
     let s = site();
     common::two_parts(s.path());

@@ -461,6 +461,10 @@ each domain, each working's entry, and at the end, the method.
   does not hold, and needs no configuration to do so (see
   [A missing address](#a-missing-address)); every address in the page is
   given from the site's root, so it serves at any depth.
+- **`/robots.txt`:** every crawler is admitted to the whole site and shown
+  the sitemap's address. A page that is not to be listed, as the search page
+  and `/404.html`, says so in its own head, which a crawler must be let in
+  to read.
 - **The Markdown twins:** beside the `index.html` of the home page, each
   domain, the method, the glossary, the colophon, each entry, each tag's page,
   each facet's page, and the tags' index, an `index.md`,
@@ -1107,8 +1111,10 @@ build.
 proves that every internal link resolves, in the pages, the twins, and
 `llms.txt`; that every link with a fragment to a page of the site finds its
 anchor there; that nothing is fetched from another host (links out are
-allowed); that every page has one title and its card; and that a twin links
-to a page's twin where the page has one.
+allowed); that every page has one title and its card; that a twin links
+to a page's twin where the page has one; and that `robots.txt` names the
+sitemap, at an address the site holds, and keeps no crawler out of any
+address.
 
 **The search index** is written by `site render` as it writes the pages (see
 [Search](#search)).
