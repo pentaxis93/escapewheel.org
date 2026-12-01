@@ -169,7 +169,7 @@ step 3) decides its forms.
 | 96 | Postpositive | grammar | grammar | "postpositive" (1) | Salt & Void: formulation | no | Salt & Void, formulation. | A new term, "Postpositive" (sealed): its form "postpositive" links. |
 | 97 | Past participle | grammar | grammar | "past participle" (1) | Cupel: formulation | no | Cupel, formulation. | A new term, "Past participle" (sealed): its form "past participle" links. |
 | 98 | Preposition | grammar | grammar | "preposition" (1) | Datum Zero: formulation | no | Datum Zero, formulation. | A new term, "Preposition" (sealed): its form "preposition" links. |
-| 99 | Clause | grammar | grammar | "Clauses" (9), "clause" (4), "clauses" (1) | Salt & Void: crafting; Panthera: crafting, reflections; Tide Basin: crafting; Meniscus: crafting; Nadir: crafting; Cupel: crafting; Athanor: crafting; Thermal: crafting; Unison: crafting; Method: main | no | Symbolic reduction's own sense: a statement of intent is divided into its clauses. | Withheld: used against its source. A clause has a subject and a finite verb, and the method's "clauses" (THIS MY WISH, ONE BELL) are verbless; the forms "Clauses", "clause" and "clauses" are withheld, and the question goes to the operator. |
+| 99 | Clause | grammar | grammar | "Clauses" (9), "clause" (4), "clauses" (1) | Salt & Void: crafting; Panthera: crafting, reflections; Tide Basin: crafting; Meniscus: crafting; Nadir: crafting; Cupel: crafting; Athanor: crafting; Thermal: crafting; Unison: crafting; Method: main | no | Symbolic reduction's own sense: a statement of intent is divided into its clauses. | A new term, "Clause", the site's own by the operator's ruling (2026-12-01): its forms "Clauses", "clause", and "clauses" link, and its definition says that the method uses the word for the verbless parts of a statement of intent, not in grammar's sense, and intends it. |
 | 100 | Vocalic | grammar | grammar | "vocalic" (2) | Athanor: formulation; Thermal: formulation | no | Athanor and Thermal, formulation. | A new term, "Vocalic" (sealed): its form "vocalic" links. |
 | 101 | Shared spine | the site's own | (own) | "spine" (5), "Shared spine" (1) | Panthera: crafting; Datum Zero: crafting, reflections; Thermal: synthesis | no | Panthera's own label for the recurring radicals. "spine" bare is common ("the vertical spine", "buoys the spine"). | A new term, "Shared spine" (the site's own): its forms "Shared spine" and "shared spine" link. Bare "spine" stays bare under the operator's guard: it is common English ("the vertical spine", "buoys the spine"). |
 | 102 | Consonant matrix | the site's own | (own) | "Consonant matrix" (1), "matrix" (1) | Panthera: crafting | no | Panthera's label for its 10 consonants. | A new term, "Consonant matrix" (the site's own): its forms "Consonant matrix" and "consonant matrix" link. Bare "matrix" stays bare: common English. |
@@ -354,13 +354,23 @@ Verbless, Ward geometry, wff_web, Working, and Zero point (34). None links
 an outside page; Horological transmutation and Symbolic reduction link the
 method page.
 
+Four more are the site's own by the operator's ruling of 2026-12-01, which
+the liaison brought (no reason was given; a sourced definition may replace
+any of them later). Spanda, Madhya, and Psychic censor are present terms for
+which no source was found that opens at the passage in their own tradition:
+the one copy that did, for each, was an unauthorized copy of a book in
+copyright. Each definition now gives the site's sense and says it is the
+site's own. Clause, a new term, names the parts into which the method
+divides a statement of intent; its definition says the method uses the word
+for these verbless parts, not in grammar's sense, and intends it.
+
 Left to their lineages, since each definition gives a tradition's or a
 discipline's account: Banishing ("the classical preliminary operation"),
-Sigil, Vessel (with alchemy's *vas Hermetis*), Kia and Zos (Spare's, with
+Sigil, Vessel (with alchemy's vessel of the work), Kia and Zos (Spare's, with
 the site's own sentence), Morphology (the study of form), Widdershins,
 Ambient mode, OLED, Wear OS, Watch Face Format, Lust of result (from
-*Liber AL vel Legis*), Free belief, Neither-Neither, Psychic censor, and
-Austin Osman Spare, with every term that already names a tradition.
+*Liber AL vel Legis*), Free belief, Neither-Neither, Psychic censor (since
+the site's own, above), and Austin Osman Spare, with every term that already names a tradition.
 
 Two readings to note. Spare Direct is the site's name for its engine, and
 its definition's account of Spare's method rests on the Austin Osman Spare
@@ -402,7 +412,7 @@ Kept, with the uses read:
   or alchemy's vessel of the work. Cupel's reflections ("the metal that
   cupellation leaves in the vessel") is read as the second: the vessel
   that holds the clearing strand's three operations, as the Vessel
-  definition's *vas Hermetis* holds the whole of the work.
+  definition's Vase of the Philosophers holds the whole of the work.
 - **"solve"**, "transmutation", "braided", "domain" and "domains", "apex",
   "prayer" and "prayers", "Launch", "a pass", "Pass", and "its passes":
   every use is the term. "Transmute" and "braids" are used nowhere.

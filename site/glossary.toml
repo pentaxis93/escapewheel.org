@@ -383,6 +383,12 @@ at = "6. The Receptacle (and 5, for \"space\", chôra)"
 rung = 2
 
 [[term]]
+name = "Clause"
+forms = ["Clauses", "clause", "clauses"]
+definition = "In these notes, each of the parts into which [the method](/method/) divides a statement of intent, whose letters are counted on their own, as Unison's divides into THIS MY WISH, FIVE SHEATHS, and ONE BELL. The word is the method's own, used for these verbless parts and not in grammar's sense, and intended."
+own = true
+
+[[term]]
 name = "Clearing"
 forms = ["clearing", "Clearing", "cleared"]
 definition = "The Braid's first movement, which is Chora's: the vessel cleared of whatever presides in it. Banishing is the first clearing."
@@ -771,7 +777,8 @@ rung = 1
 [[term]]
 name = "Madhya"
 forms = ["madhya"]
-definition = "Sanskrit, 'the center': in the nondual Śaivism of Kashmir, the interval between two breaths, two thoughts, or two movements, in which awareness rests unmodified. Swami Lakshmanjoo's lineage teaches meditation on this junction, *sandhi*, and on the central breath, *madhyama-prāṇan*, which is neither the ingoing nor the outgoing ([Lakshmanjoo Academy, \"Practice\"](https://www.lakshmanjooacademy.org/practice))."
+definition = "Sanskrit, 'the middle', a word the site takes from the nondual Śaivism of Kashmir. In these notes it names the clearing of the Hub's sixth pass, the pulse: the interval rested in at the gap between breaths, between thoughts, and between actions, before stillness pulses into movement. The account is the site's own."
+own = true
 
 [[term]]
 name = "Mandala"
@@ -961,7 +968,8 @@ rung = 2
 [[term]]
 name = "Psychic censor"
 forms = ["psychic censor", "conscious censor"]
-definition = "The faculty of the conscious mind that screens what reaches the subconscious. A sigil is built to pass it unrecognized."
+definition = "In these notes, the faculty of the conscious mind that screens what reaches the subconscious. A sigil is built to pass it unrecognized, and so is a dial that passes the Glance Test. The account is the site's own."
+own = true
 
 [[term]]
 name = "Pu"
@@ -1106,7 +1114,8 @@ own = true
 [[term]]
 name = "Spanda"
 forms = ["spanda"]
-definition = "Sanskrit, 'vibration': in the nondual Śaivism of Kashmir, the subtle pulsation of consciousness, from which will (*icchā*), knowledge (*jñāna*), and action (*kriyā*) proceed. The *Spandakārikā* is its root text, and the [Lakshmanjoo Academy](https://www.lakshmanjooacademy.org/teachings) presents the Spanda school within a living lineage."
+definition = "Sanskrit, 'vibration', a word the site takes from the nondual Śaivism of Kashmir. In these notes it names the charge of the Hub's sixth pass, the pulse: the instant at which stillness pulses into movement, as will (*icchā*), knowing (*jñāna*), and action (*kriyā*). The account is the site's own."
+own = true
 
 [[term]]
 name = "Spare Direct"
