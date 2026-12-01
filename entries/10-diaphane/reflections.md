@@ -1,0 +1,3 @@
+The dial opens into cool daylight clarity with no central pinion and no connecting shafts, leaving the interior field wholly vacant beneath floating, translucent diamond-lancet blades. Where earlier faces gather around a central boss or an enclosed chamber, the inner nine-segment ring breaks into alternating arcs and equal gaps, leaving no unbroken wall around the center.
+
+Motion changes axis across the threshold into Pass 2. Instead of discharging downward, distilling upward, contracting inward, or radiating outward from a core, four effect-free, natively drawn circles enter from the lower left, glide straight through the unoccupied center along a single diagonal line, and fade cleanly out toward the upper right without pausing or rebounding.

@@ -1,0 +1,282 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="426" width="426">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="426" name="Ambient Black Ground" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="426" name="OLED Black Disc" pivotX="0.5" pivotY="0.5" width="426" x="0" y="0">
+            <PartDraw alpha="255" height="426" width="426" x="0" y="0">
+               <Ellipse height="426.0" width="426.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group alpha="0" height="326" name="Ambient Refraction Tracks" pivotX="0.5" pivotY="0.5" width="326" x="50" y="50">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="9" name="Ambient Refraction Tracks - 0" width="20" x="107" y="6">
+            <Image resource="eb07d70db2e945c6a51f0872cd5a1e1c_d"/>
+         </PartImage>
+         <PartImage height="12" name="Ambient Refraction Tracks - 1" width="19" x="83" y="14">
+            <Image resource="5feebd9709f4447fb3cc24eb48ea412c_d"/>
+         </PartImage>
+         <PartImage height="13" name="Ambient Refraction Tracks - 2" width="17" x="62" y="27">
+            <Image resource="44cd8019e22345acbdb3af86b1df7951_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Refraction Tracks - 3" width="16" x="42" y="42">
+            <Image resource="96a52e2a42f944e1902673cccae8b2e8_d"/>
+         </PartImage>
+         <PartImage height="17" name="Ambient Refraction Tracks - 4" width="14" x="26" y="62">
+            <Image resource="803cf359d1bb42bf9d41e3aecde2bd06_d"/>
+         </PartImage>
+         <PartImage height="19" name="Ambient Refraction Tracks - 5" width="12" x="14" y="83">
+            <Image resource="801c4d279cbc4b35aae3c4d7232a550d_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Refraction Tracks - 6" width="28" x="149" y="87">
+            <Image resource="4fb06a9a324640f1b7d372914696b1ef_d"/>
+         </PartImage>
+         <PartImage height="20" name="Ambient Refraction Tracks - 7" width="22" x="105" y="97">
+            <Image resource="66dbe7a18f0647beb4c18d253cdafe50_d"/>
+         </PartImage>
+         <PartImage height="20" name="Ambient Refraction Tracks - 8" width="23" x="199" y="97">
+            <Image resource="a9df6c8a812d48d184562816bce7b0d6_d"/>
+         </PartImage>
+         <PartImage height="20" name="Ambient Refraction Tracks - 9" width="9" x="6" y="107">
+            <Image resource="00a7ec7733a44bccb939c22f85e8cadc_d"/>
+         </PartImage>
+         <PartImage height="27" name="Ambient Refraction Tracks - 10" width="8" x="87" y="137">
+            <Image resource="be196b0813dc4ed1aee1076a91a61267_d"/>
+         </PartImage>
+         <PartImage height="27" name="Ambient Refraction Tracks - 11" width="7" x="232" y="137">
+            <Image resource="6318cffc796d4e29b83151f04e44a60f_d"/>
+         </PartImage>
+         <PartImage height="24" name="Ambient Refraction Tracks - 12" width="17" x="91" y="188">
+            <Image resource="724dd3a1a0f94a8e80281c9f8d622d97_d"/>
+         </PartImage>
+         <PartImage height="24" name="Ambient Refraction Tracks - 13" width="16" x="219" y="188">
+            <Image resource="9421857c5d9b435f9c4c2569a5697777_d"/>
+         </PartImage>
+         <PartImage height="20" name="Ambient Refraction Tracks - 14" width="9" x="311" y="199">
+            <Image resource="c5c5e809e2f94163ad38060dcc2e4dee_d"/>
+         </PartImage>
+         <PartImage height="19" name="Ambient Refraction Tracks - 15" width="11" x="301" y="224">
+            <Image resource="39b9714da3d543a0b64db4e096259221_d"/>
+         </PartImage>
+         <PartImage height="12" name="Ambient Refraction Tracks - 16" width="26" x="125" y="226">
+            <Image resource="b0d33d04340a4a6986dba1ce909a0799_d"/>
+         </PartImage>
+         <PartImage height="12" name="Ambient Refraction Tracks - 17" width="27" x="175" y="226">
+            <Image resource="317bed2735e548f387f2e73618695f70_d"/>
+         </PartImage>
+         <PartImage height="18" name="Ambient Refraction Tracks - 18" width="14" x="286" y="247">
+            <Image resource="2be46d8f97f14b9eb07af8cb6db2ce75_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Refraction Tracks - 19" width="16" x="268" y="268">
+            <Image resource="fe8e2571655d41598efde58efd5d9799_d"/>
+         </PartImage>
+         <PartImage height="14" name="Ambient Refraction Tracks - 20" width="18" x="247" y="286">
+            <Image resource="86b3595641c247368180c688424bb14c_d"/>
+         </PartImage>
+         <PartImage height="11" name="Ambient Refraction Tracks - 21" width="19" x="224" y="301">
+            <Image resource="62263883cdf84ef2a89d65e3cc59d08a_d"/>
+         </PartImage>
+         <PartImage height="8" name="Ambient Refraction Tracks - 22" width="20" x="199" y="312">
+            <Image resource="c5d00766d7ae487abdad5541849a29c3_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="426" name="Ambient Cardinal Vowel Prisms" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="37" name="Ambient Cardinal Vowel Prisms - 0" width="18" x="204" y="19">
+            <Image resource="ad54a8d208114385b3454b8d33e87297_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Cardinal Vowel Prisms - 1" width="37" x="19" y="205">
+            <Image resource="3b8ecfd7e9904f3aa22a149fd9034832_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Cardinal Vowel Prisms - 2" width="37" x="370" y="205">
+            <Image resource="98383dc76c904059b0b30ee20b57a6f0_d"/>
+         </PartImage>
+         <PartImage height="37" name="Ambient Cardinal Vowel Prisms - 3" width="18" x="204" y="370">
+            <Image resource="7852b1f5c2554415b659f799225bf669_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="74" name="Ambient Floating Hour Hand" pivotX="0.5" pivotY="2.108108" width="28" x="199" y="57">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="69" name="Ambient Floating Hour Hand - 0" width="24" x="2" y="1">
+            <Image resource="38274a4cf5534473a09b257eb1c393b2_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="108" name="Ambient Floating Minute Hand" pivotX="0.5" pivotY="1.7222222" width="20" x="203" y="27">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="105" name="Ambient Floating Minute Hand - 0" width="16" x="2" y="0">
+            <Image resource="c8192d9199834e0a9fbf7ac75e4fba4e_d"/>
+         </PartImage>
+      </Group>
+      <Group height="430" name="Crystal Ground" pivotX="0.5" pivotY="0.5" width="430" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="426" name="Crystal Ground - 0" width="426" x="2" y="2">
+            <Image resource="5145c1f3f5f2452d97e03420b3b901cb_d"/>
+         </PartImage>
+      </Group>
+      <Group height="326" name="Parametric Refraction Tracks" pivotX="0.5" pivotY="0.5" width="326" x="50" y="50">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="315" name="Parametric Refraction Tracks - 0" width="315" x="6" y="6">
+            <Image resource="a17577445b2b4c7395e3e84a1396f8b2_d"/>
+         </PartImage>
+      </Group>
+      <Group height="108" name="Optical Transit Field" pivotX="0.5" pivotY="0.5" width="108" x="159" y="159">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="108" name="Transit Ring 1 - automation" pivotX="0.5" pivotY="0.5" width="108" x="0" y="0">
+            <Transform mode="TO" target="x" value="159 + (((-0.62 + (1.24 * ((([UTC_TIMESTAMP] % 17000.0)) / 17000.0)))) / 2.0) * 426 + -159.0"/>
+            <Transform mode="TO" target="y" value="159 + (((0.62 - (1.24 * ((([UTC_TIMESTAMP] % 17000.0)) / 17000.0)))) / 2.0) * 426 + -159.0"/>
+            <Group height="108" name="Transit Ring 1" pivotX="0.5" pivotY="0.5" width="108" x="0" y="0">
+               <PartDraw alpha="139" height="108" width="108" x="0" y="0">
+                  <Transform target="alpha" value="((0.55 * pow(sin((3.141592653589793 * ((([UTC_TIMESTAMP] % 17000.0)) / 17000.0))), 1.4))) * 255"/>
+                  <Ellipse height="108.0" width="108.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * ((([UTC_TIMESTAMP] % 17000.0)) / 17000.0)))))) + 54.0"/>
+                     <Transform target="width" value="((54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * ((([UTC_TIMESTAMP] % 17000.0)) / 17000.0)))))) + 54.0) - ((-54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * ((([UTC_TIMESTAMP] % 17000.0)) / 17000.0)))))) + 54.0)"/>
+                     <Transform target="y" value="(-54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * ((([UTC_TIMESTAMP] % 17000.0)) / 17000.0)))))) + 54.0"/>
+                     <Transform target="height" value="((54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * ((([UTC_TIMESTAMP] % 17000.0)) / 17000.0)))))) + 54.0) - ((-54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * ((([UTC_TIMESTAMP] % 17000.0)) / 17000.0)))))) + 54.0)"/>
+                     <Stroke cap="BUTT" color="#FF2A73B5" thickness="1.9968749"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="74" name="Transit Ring 2 - automation" pivotX="0.5" pivotY="0.5" width="74" x="17" y="17">
+            <Transform mode="TO" target="x" value="176 + (((-0.62 + (1.24 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.25)) % 1.0)))) / 2.0) * 426 + -159.0"/>
+            <Transform mode="TO" target="y" value="176 + (((0.62 - (1.24 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.25)) % 1.0)))) / 2.0) * 426 + -159.0"/>
+            <Group height="74" name="Transit Ring 2" pivotX="0.5" pivotY="0.5" width="74" x="0" y="0">
+               <PartDraw alpha="81" height="74" width="74" x="0" y="0">
+                  <Transform target="alpha" value="((0.46 * pow(sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.25)) % 1.0))), 1.4))) * 255"/>
+                  <Ellipse height="74.0" width="74.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.25)) % 1.0)))))) + 37.0"/>
+                     <Transform target="width" value="((37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.25)) % 1.0)))))) + 37.0) - ((-37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.25)) % 1.0)))))) + 37.0)"/>
+                     <Transform target="y" value="(-37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.25)) % 1.0)))))) + 37.0"/>
+                     <Transform target="height" value="((37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.25)) % 1.0)))))) + 37.0) - ((-37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.25)) % 1.0)))))) + 37.0)"/>
+                     <Stroke cap="BUTT" color="#FF4D94D0" thickness="1.464375"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="108" name="Transit Ring 3 - automation" pivotX="0.5" pivotY="0.5" width="108" x="0" y="0">
+            <Transform mode="TO" target="x" value="159 + (((-0.62 + (1.24 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.5)) % 1.0)))) / 2.0) * 426 + -159.0"/>
+            <Transform mode="TO" target="y" value="159 + (((0.62 - (1.24 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.5)) % 1.0)))) / 2.0) * 426 + -159.0"/>
+            <Group height="108" name="Transit Ring 3" pivotX="0.5" pivotY="0.5" width="108" x="0" y="0">
+               <PartDraw alpha="5" height="108" width="108" x="0" y="0">
+                  <Transform target="alpha" value="((0.55 * pow(sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.5)) % 1.0))), 1.4))) * 255"/>
+                  <Ellipse height="108.0" width="108.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.5)) % 1.0)))))) + 54.0"/>
+                     <Transform target="width" value="((54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.5)) % 1.0)))))) + 54.0) - ((-54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.5)) % 1.0)))))) + 54.0)"/>
+                     <Transform target="y" value="(-54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.5)) % 1.0)))))) + 54.0"/>
+                     <Transform target="height" value="((54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.5)) % 1.0)))))) + 54.0) - ((-54.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.5)) % 1.0)))))) + 54.0)"/>
+                     <Stroke cap="BUTT" color="#FF2A73B5" thickness="1.9968749"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="74" name="Transit Ring 4 - automation" pivotX="0.5" pivotY="0.5" width="74" x="17" y="17">
+            <Transform mode="TO" target="x" value="176 + (((-0.62 + (1.24 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.75)) % 1.0)))) / 2.0) * 426 + -159.0"/>
+            <Transform mode="TO" target="y" value="176 + (((0.62 - (1.24 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.75)) % 1.0)))) / 2.0) * 426 + -159.0"/>
+            <Group height="74" name="Transit Ring 4" pivotX="0.5" pivotY="0.5" width="74" x="0" y="0">
+               <PartDraw alpha="62" height="74" width="74" x="0" y="0">
+                  <Transform target="alpha" value="((0.46 * pow(sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.75)) % 1.0))), 1.4))) * 255"/>
+                  <Ellipse height="74.0" width="74.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.75)) % 1.0)))))) + 37.0"/>
+                     <Transform target="width" value="((37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.75)) % 1.0)))))) + 37.0) - ((-37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.75)) % 1.0)))))) + 37.0)"/>
+                     <Transform target="y" value="(-37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.75)) % 1.0)))))) + 37.0"/>
+                     <Transform target="height" value="((37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.75)) % 1.0)))))) + 37.0) - ((-37.0) * ((0.85 + (0.25 * sin((3.141592653589793 * (((((([UTC_TIMESTAMP] % 17000.0)) / 17000.0) + 0.75)) % 1.0)))))) + 37.0)"/>
+                     <Stroke cap="BUTT" color="#FF4D94D0" thickness="1.464375"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="426" name="Cardinal Vowel Prisms" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="38" name="Cardinal Vowel Prisms - 0" width="18" x="204" y="18">
+            <Image resource="c163523758e64a6fbff66fa540b2307c_d"/>
+         </PartImage>
+         <PartImage height="18" name="Cardinal Vowel Prisms - 1" width="37" x="19" y="204">
+            <Image resource="49326d12c767429cadf8c59dc8731e9b_d"/>
+         </PartImage>
+         <PartImage height="18" name="Cardinal Vowel Prisms - 2" width="37" x="370" y="204">
+            <Image resource="d623b643d55c45b9a0edb1c0978da409_d"/>
+         </PartImage>
+         <PartImage height="38" name="Cardinal Vowel Prisms - 3" width="18" x="204" y="370">
+            <Image resource="3a5122ee4b5a40da9c5f3356350f4622_d"/>
+         </PartImage>
+      </Group>
+      <Group height="426" name="Hour Refraction Ticks" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="20" name="Hour Refraction Ticks - 0" width="12" x="116" y="45">
+            <Image resource="c1aead45967e4d7b9281d4bed755b809_d"/>
+         </PartImage>
+         <PartImage height="20" name="Hour Refraction Ticks - 1" width="12" x="298" y="45">
+            <Image resource="05ea223950db4f60ac22365fc56b3529_d"/>
+         </PartImage>
+         <PartImage height="12" name="Hour Refraction Ticks - 2" width="20" x="45" y="116">
+            <Image resource="af42e47eb66f45f3be5f935705dae9d2_d"/>
+         </PartImage>
+         <PartImage height="12" name="Hour Refraction Ticks - 3" width="20" x="361" y="116">
+            <Image resource="47eec10878bf44bc82e75c45d9fe850d_d"/>
+         </PartImage>
+         <PartImage height="12" name="Hour Refraction Ticks - 4" width="20" x="45" y="298">
+            <Image resource="5831c265c4f542008f82728ca6bdc95c_d"/>
+         </PartImage>
+         <PartImage height="12" name="Hour Refraction Ticks - 5" width="20" x="361" y="298">
+            <Image resource="ef12263d79cd4e8181f411986a63f044_d"/>
+         </PartImage>
+         <PartImage height="20" name="Hour Refraction Ticks - 6" width="12" x="116" y="361">
+            <Image resource="ab4ef3b30a9643e0a8d26fefaf7c8950_d"/>
+         </PartImage>
+         <PartImage height="20" name="Hour Refraction Ticks - 7" width="12" x="298" y="361">
+            <Image resource="af725088dbac4b6cb3ace4f3bdd180ed_d"/>
+         </PartImage>
+      </Group>
+      <Group height="40" name="Date Readout" pivotX="-3.9629629" pivotY="0.5" width="27" x="320" y="193">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="3" name="Date Readout - 0" width="28" x="0" y="0">
+            <Image resource="8b251556edc1465aa7a41853c1e0f420_d"/>
+         </PartImage>
+         <PartImage height="3" name="Date Readout - 1" width="28" x="0" y="38">
+            <Image resource="bb4d72e266b543e4a6fbbe41079567dc_d"/>
+         </PartImage>
+         <Group height="35" name="Date Value" pivotX="0.5" pivotY="0.5" width="39" x="-6" y="1">
+            <Group height="35" name="Date Value - fill" width="39" x="0" y="0">
+               <PartText alpha="255" height="35" width="39" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF17304A" family="manrope_500_v23" size="31">
+                        <Template>%s
+                           <Parameter expression="[DAY]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="75" name="Floating Hour Hand" pivotX="0.5" pivotY="2.0933332" width="30" x="198" y="56">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="70" name="Floating Hour Hand - 0" width="24" x="3" y="1">
+            <Image resource="92112648f47d499ea622b6da8e2e4718_d"/>
+         </PartImage>
+      </Group>
+      <Group height="110" name="Floating Minute Hand" pivotX="0.5" pivotY="1.7" width="22" x="202" y="26">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="106" name="Floating Minute Hand - 0" width="17" x="2" y="0">
+            <Image resource="bc29aa1e0d574103aa05bd613cd571bc_d"/>
+         </PartImage>
+      </Group>
+      <Group height="26" name="Orbital Prism Seconds" pivotX="0.5" pivotY="3.3846154" width="20" x="203" y="125">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="24" name="Orbital Prism Seconds - 0" width="15" x="2" y="1">
+            <Image resource="3ee40d7f7df645d296895b64471c4b2b_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>
