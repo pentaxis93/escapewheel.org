@@ -4,8 +4,10 @@ Slug: install-page
 Home: escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`).
 
 Status: written on 2026-12-01 by the hand install-page, working alone, from
-the operator's decision of that day on how a stranger gets a face. One
-ruling is open and is marked where it bears: whether the page names Pujie.
+the operator's decision of that day on how a stranger gets a face, and
+revised the same day to an outside reading (a Claude session that wrote
+none of it), whose findings the hand checked against the files. One ruling
+is open and is marked where it bears: whether the page names Pujie.
 
 ## Intent
 
@@ -65,8 +67,13 @@ On 2026-12-01, against `main` at `0bbaa00` and the live forge:
   face's XML, its images and, in seven, a font.
 - **One certificate signed all ten,** whose subject is Pujie
   (PujieWatchFaces, Amsterdam).
+- **Every package was copied off the watch.** Seven are originals, the
+  package the watch already held, and three are re-sends, which Pujie built
+  anew and sent to the watch for the copy (`docs/face-code.md`).
 - **Each package's SHA-256 is the one its manifest records,**
-  `faces/<face>/manifest.toml`, under `[face]`.
+  `faces/<face>/manifest.toml`, under `[face]`. `site check` proves it
+  already: it makes each face's tree and manifest again from the package
+  and refuses a difference.
 - **Only Panthera reads more than the clock.** Its code names the heart
   rate, the step count and goal, and the battery's level. The other nine
   name sources of the time and date alone. No face has a complication slot
@@ -88,7 +95,14 @@ On 2026-12-01, against `main` at `0bbaa00` and the live forge:
   through the Watch Face Push API, with a validation token. Whether
   `adb install` yields a usable face is untested, and the test is the
   operator's hand.
-- **No entry has `library` set.**
+- **No entry has `library` set.** The page is therefore designed to be
+  true and of use in that state, and to gain each face's link as its entry
+  gains the address.
+- **The library has a page on the open web,**
+  `https://pujie.io/watch-face-library`, which a search engine lists under
+  the title "Watch Face Library: community-made Wear OS watch faces". It
+  refuses the city's host as it refuses any automated client, so it was
+  not read; the operator is asked to open it once.
 
 ## The page
 
@@ -98,14 +112,16 @@ entry's data list already uses. It has three parts, in this order.
 ### The copy
 
 `site/copy/install.md`, rendered as the method's and the colophon's copy
-is, with glossary terms linked. It carries no number and no name of a
-data source, since those are computed below it.
+is, with glossary terms linked; the block quote below is this document's
+way of showing it, and the file holds plain paragraphs. It carries no
+number and no name of a data source, since those are computed below it.
 
 > Each face of the Wheel is a watch face for Wear OS, made in Pujie Watch
-> Faces. That app keeps a public library, and the library is the way a
-> face reaches a watch of one's own. A face published there is linked from
-> its entry, and from its place below, as "In the public library." How a
-> face is taken from the library to a watch is the library's own to say.
+> Faces. That app keeps a
+> [public library](https://pujie.io/watch-face-library), and the library
+> is the way a face reaches a watch of one's own. Each face's place below
+> links its page there once it has one, as its entry does. How a face is
+> taken from the library to a watch is the library's own to say.
 >
 > The repository keeps each face's package as its record: the file copied
 > off the watch, byte for byte, named below by its SHA-256. It is a Watch
@@ -114,14 +130,23 @@ data source, since those are computed below it.
 > not been tested, and no steps for it are given here.
 >
 > A package is a face and nothing else. It holds the face's Watch Face
-> Format code, its images, and its fonts. It holds no program, and it
-> declares no permission. What a face reads, it reads through the watch's
-> own system, and each face's place below says what that is.
+> Format code, its images, and any font it sets. It holds no program, and
+> it declares no permission. What a face reads, it reads through the
+> watch's own system, which may ask its wearer before it gives a reading.
+> Each face's place below says what its code reads.
 
 The first paragraph claims of the library only what holds whether or not a
-face is listed there: a face's link appears when its entry names its
-address. The page says nothing of how a working closes or when a face is
+face is listed there. Each face's block says whether its page there is
+linked, so that a reader of the page as it first goes live, with no
+address yet given, is told so of each face and is not sent looking for a
+link. The page says nothing of how a working closes or when a face is
 released, which the site does not write of.
+
+That Pujie built the packages is known from how a face is made
+(`docs/face-code.md`), not from the package; the check below proves only
+whose name the certificates bear. Whether a watch asks its wearer before
+it gives a face the heart rate is not documented for the format, so the
+copy says only that it may.
 
 ### Every package
 
@@ -132,28 +157,39 @@ A data list under the label "Every package", computed from the packages:
 | Requires | Wear OS 6 or later (API level 36) | each package's `minSdkVersion` |
 | Format | Watch Face Format, version 4 | each package's format property |
 | Code | None | `hasCode="false"`, and the files a package holds |
-| Permissions | None | the package's manifest |
+| Permissions | None declared | the package's manifest |
 | Signed by | Pujie | the package's certificates |
 
-The render computes the first two from the packages and refuses to render
-where two packages differ. The words for an API level come from a small
-table in the render (33 is Wear OS 4, 34 is 5, 35 is 5.1, 36 is 6), and a
-level the table lacks is refused. "None" twice and "Pujie" are words in the
-render that `site check` proves of every package.
+"Every package" means every package the page lists: each face that has an
+entry.
+
+The render computes the first two. Where every listed package declares the
+same, the line stands here; where two differ, it leaves this list and
+stands in each face's block, so that a face from a later version of the
+format or of Wear OS changes the page and breaks nothing. The words for an
+API level come from a small table in the render (33 is Wear OS 4, 34 is 5,
+35 is 5.1, 36 is 6); a level the table lacks is written as "API level 37
+or later", with no version named. "None", "None declared" and "Pujie" are
+words in the render that `site check` proves of every package, since
+Android's own rule for a Watch Face Push package requires the first two.
 
 ### The faces
 
 Under the label "The faces", one block for each entry whose face is kept,
-in the Wheel's order. A block's anchor is the face's directory name, as
+in the order of the entries' numbers. An entry whose face is not kept yet
+has no block. A block's anchor is the face's directory name, as
 `#panthera`. Its heading is the entry's number and name, linked to the
 entry. Its data list:
 
 | Label | Value |
 |---|---|
 | Reads | what the face's code reads, in words: "The clock" or "The clock, heart rate, steps, and battery" |
-| Library | "In the public library", linked, only where the entry has `library` |
-| Package | `package.apk`, linked to its bytes on the forge |
+| Library | "In the public library", linked, where the entry has `library`; otherwise "Not linked yet" |
+| Package | `package.apk`, linked to its bytes on the forge, and the words "the record" |
 | SHA-256 | the package's hash |
+
+A hash is 64 characters. The site's data lists already break a long word
+anywhere, so the hash wraps on a phone.
 
 The page draws no face. A face is the heaviest thing a page carries, and
 each block's heading leads to the entry that draws it.
@@ -170,7 +206,7 @@ begins with an upper-case letter, in any text or attribute of its
 
 | Family | Sources | Word |
 |---|---|---|
-| The clock | the time and day sources, the time zone, and the moon's phase, which the format computes from the date | The clock |
+| The clock | a name that begins `UTC_TIMESTAMP`, `MILLISECOND`, `SECOND`, `MINUTE`, `HOUR`, `DAY`, `FIRST_DAY_OF_WEEK`, `MONTH`, `YEAR`, `WEEK_IN_`, `IS_24_HOUR_MODE`, `IS_DAYLIGHT_SAVING_TIME`, `TIMEZONE`, `AMPM_` or `MOON_PHASE_`: Android's time and day sources, and the moon's phase, which the format computes from the date | The clock |
 | Language | `LANGUAGE_LOCALE_NAME` | language |
 | Heart rate | `HEART_RATE…` | heart rate |
 | Steps | `STEP_…` | steps |
@@ -180,13 +216,14 @@ begins with an upper-case letter, in any text or attribute of its
 | Weather | `WEATHER…` | weather |
 
 A word is true of any member of its family, so the line never claims more
-than the code reads. Every face reads the clock, since a watch face draws
-the time, and its line begins there. `CONFIGURATION.…` is the wearer's own
-setting of the face and is not a reading. A source in no family, a
-`COMPLICATION` source and a `ComplicationSlot` element are each refused by
-`site check`, with a message that names it: the table gains the family, or
-the page learns to say what a complication shows, before such a face is
-published.
+than the code reads. The families' words follow the clock in the table's
+order. Every face reads the clock, since a watch face draws the time, and
+its line begins there. `CONFIGURATION.…` is the wearer's own setting of
+the face and is not a reading. The families are a closed list: a source in
+none of them, a `COMPLICATION` source among them, and a `ComplicationSlot`
+element are each refused by `site check`, with a message that names it.
+The table gains the family, or the page learns to say what a complication
+shows, before such a face is published.
 
 ## The link that delivers the file
 
@@ -197,19 +234,34 @@ and each entry use it, in the page and in its Markdown twin. No package is
 copied to the site, so that rule of the design stands.
 
 The link follows the head and not a commit. A face's package is kept once
-and does not change; were one replaced, its manifest's hash and the page
-would change in the same commit.
+and does not change. Were one replaced, its manifest's hash and the page's
+source would change in the same commit, and the link would deliver the new
+bytes from the merge while the page showed the old hash until it was
+published: a mismatch that lasts as long as the publishing waits, and is
+accepted.
+
+The forge serves a package under the media type of an Android package, so
+a phone that follows the link may offer to install it. Wherever the link
+stands, the words beside it say it is the record.
 
 ## The pages that change
 
 - **An entry.** Its Installation line reads: the library's link where the
-  entry has one, then `package.apk`, linked to the bytes. The label
-  "Installation" links to the face's place on the Installation page, as the
-  label "Prayer" links to its term. The twin's line does the same.
+  entry has one, then `package.apk`, linked to the bytes, "kept as the
+  record". The label "Installation" links to the face's place on the
+  Installation page, as the label "Prayer" links to its term. The twin's
+  line does the same.
 - **The colophon.** Its data list gains a line, Installation, linked to the
   page. The colophon's copy is not touched: another change is revising it.
 - **`llms.txt`, the sitemap and the twins.** The page is listed in each,
-  and has a Markdown twin.
+  and has a Markdown twin: its copy, then each of its lists as a list of
+  Markdown items, a label and its value to an item.
+- **The glossary.** The page's copy links the glossary's terms as any
+  page's does, and the glossary lists the page among those that use a
+  term.
+- **Search.** The page's record holds its copy. The site's search leaves
+  every page's data lists out, so a face's name or a hash does not lead
+  to this page, and the face's own entry answers such a search.
 - **The home page** gains its link to the page in the change that owns the
   home page's opening, once this page is live.
 - **The navigation and the footer** stay as they are.
@@ -219,17 +271,22 @@ would change in the same commit.
 For every face that has an entry:
 
 1. `package.apk` exists, and its SHA-256 is the one its manifest records.
-2. Its manifest holds only the elements a Watch Face Push package may hold,
-   so no permission; its `application` has `hasCode="false"`; its minimum
-   API level is in the render's table.
-3. It holds only `AndroidManifest.xml`, `resources.arsc`, and files under
-   `res/` and `META-INF/`.
-4. Its certificates name Pujie.
+   The check proves this today.
+2. Its manifest holds only the elements Android allows a Watch Face Push
+   package: `manifest`, `uses-feature`, `uses-sdk`, `application`,
+   `property` and `meta-data`. None of them declares a permission. Its
+   `application` has `hasCode="false"`, and it declares a minimum API
+   level and a format version.
+3. It holds only `AndroidManifest.xml`, `resources.arsc`, files under
+   `META-INF/`, XML under `res/raw/` and `res/xml/`, images under
+   `res/drawable/`, and fonts under `res/font/`.
+4. Every common name its certificates bear, in its signing block and under
+   `META-INF/`, is Pujie. The check reads the names; it does not verify
+   the signature, which the watch did when it took the package.
 5. Every data source its code names is in a family, and it has no
    complication.
 
-Across the faces: one minimum API level and one format version. And of the
-settings: `raw` is an `https` address.
+And of the settings: `raw` is an `https` address.
 
 ## How it is proven
 
@@ -243,7 +300,9 @@ settings: `raw` is an `https` address.
 - **In the browser,** on the rendered site at a phone's width: the page
   does not scroll sideways.
 - **By hand, once live:** each of the ten package links delivers bytes
-  whose SHA-256 is the one beside it.
+  whose SHA-256 is the one beside it. Nothing proves this again later: a
+  change to the forge's addresses would break the links with no check to
+  say so.
 
 ## Non-goals
 
