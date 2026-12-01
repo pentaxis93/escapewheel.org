@@ -3409,3 +3409,38 @@ fn a_faces_page_shows_its_chord_after_its_face_and_before_its_tags() {
         .unwrap();
     assert!(!record.contains("Tide Basin"), "{record}");
 }
+
+#[test]
+fn a_face_published_into_a_chord_says_so_in_the_feed() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let item = |slug: &str| -> String {
+        feed_items(&feed)
+            .into_iter()
+            .find(|i| i.contains(&format!("<id>https://escapewheel.org/entries/{slug}/</id>")))
+            .unwrap()
+    };
+    let content = |slug: &str| -> String {
+        let i = item(slug);
+        i[i.find("<content type=\"html\">").unwrap() + 21..].to_owned()
+    };
+    assert!(
+        content("0-panthera").starts_with("&lt;p&gt;Chord at &lt;a href=&quot;https://escapewheel.org/wheel/hub/#banishing&quot;&gt;Banishing&lt;/a&gt;: &lt;a href=&quot;https://escapewheel.org/entries/0-salt-and-void/&quot;&gt;Salt &amp;amp; Void&lt;/a&gt; · &lt;a href=&quot;https://escapewheel.org/entries/0-panthera/&quot;&gt;Panthera&lt;/a&gt;&lt;/p&gt;"),
+        "{}",
+        content("0-panthera")
+    );
+    let nadir = content("2-nadir");
+    assert!(nadir.starts_with("&lt;p&gt;Chord at "), "{nadir}");
+    let line = &nadir[..nadir.find("&lt;/p&gt;").unwrap()];
+    assert_eq!(
+        entry_order(line),
+        ["2-tide-basin", "2-meniscus", "2-nadir"],
+        "{line}"
+    );
+    for slug in ["0-salt-and-void", "2-tide-basin", "2-meniscus", "3-cupel"] {
+        assert!(!item(slug).contains("Chord at"), "{}", item(slug));
+    }
+}

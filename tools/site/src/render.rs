@@ -2773,6 +2773,44 @@ fn feed_content(entry: &Entry, origin: &str, links: &Links) -> Result<String, St
         .replace(" href=\"#", &format!(" href=\"{}#", escape(&page))))
 }
 
+/// The line that opens the feed's item of a face published at a station
+/// that already held a face: the station, linked to its place, and the
+/// faces published there on earlier days with the item's own, in casting
+/// order, each linked to its entry. A face published later is never added,
+/// so an item, once it has gone out, does not change; the item of a
+/// station's first face has no line.
+fn chord_line(entry: &Entry, parts: &[Part], entries: &[Kept], origin: &str) -> String {
+    let Some(place) = place(parts, &entry.facts.face) else {
+        return String::new();
+    };
+    let published = day(&entry.facts.published);
+    let of: Vec<&Kept> = entries_of(place.station, entries)
+        .into_iter()
+        .filter(|(e, _)| e.slug == entry.slug || day(&e.facts.published) < published)
+        .collect();
+    if of.len() < 2 {
+        return String::new();
+    }
+    let faces: Vec<String> = of
+        .iter()
+        .map(|(e, _)| {
+            format!(
+                "<a href=\"{}{}\">{}</a>",
+                escape(origin),
+                entry_path(e),
+                escape(&e.facts.name)
+            )
+        })
+        .collect();
+    format!(
+        "<p>Chord at <a href=\"{}{}\">{}</a>: {}</p>\n",
+        escape(origin),
+        place.href(),
+        escape(&place.station.name),
+        faces.join(" · ")
+    )
+}
+
 /// `/feed.xml`: the entries, the newest first, each with what it is in a
 /// line and its sections in full.
 fn feed(
@@ -2828,11 +2866,15 @@ fn feed(
             "<summary>{}</summary>",
             escape(&describe(entry, parts))
         );
-        let content = feed_content(
-            entry,
-            &settings.origin,
-            &section_links(links, &names, parts, entry),
-        )?;
+        let content = format!(
+            "{}{}",
+            chord_line(entry, parts, entries, &settings.origin),
+            feed_content(
+                entry,
+                &settings.origin,
+                &section_links(links, &names, parts, entry),
+            )?
+        );
         if !content.is_empty() {
             let _ = writeln!(out, "<content type=\"html\">{}</content>", escape(&content));
         }
