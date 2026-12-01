@@ -370,7 +370,7 @@ fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
     );
     assert_eq!(figure.matches("class=\"seed\"").count(), 0, "{figure}");
     assert!(
-        figure.contains("Where the Wheel stands: <a href=\"/entries/2-meniscus/\"><span class=\"number\">№ 2</span> Meniscus</a>, in <a href=\"/wheel/east/#hush\">Quarter I · Pass 1</a>"),
+        figure.contains("Where the Wheel stands: <a href=\"/wheel/east/#hush\">Hush</a>, in Quarter I · Pass 1 · <span class=\"entry-link\"><span class=\"number\">№ 2</span> <a href=\"/entries/2-meniscus/\">Meniscus</a></span>"),
         "{figure}"
     );
     let home_twin = fs::read_to_string(out.join("index.md")).unwrap();
@@ -723,7 +723,7 @@ fn the_path_runs_from_the_map_to_the_method() {
     // The figure's key names where the Wheel stands: the last working made,
     // and its place.
     assert!(
-        home.contains("<span>Where the Wheel stands: <a href=\"/entries/0-salt-and-void/\"><span class=\"number\">№ 0</span> Salt &amp; Void</a>, in <a href=\"/wheel/hub/#clearing\">The Hub · The apex</a></span>"),
+        home.contains("<span>Where the Wheel stands: <a href=\"/wheel/hub/#clearing\">Clearing</a>, in The Hub · The apex · <span class=\"entry-link\"><span class=\"number\">№ 0</span> <a href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a></span></span>"),
         "{home}"
     );
     assert_eq!(home.matches("class=\"tick made\"").count(), 2, "{home}");
@@ -893,7 +893,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     // The heading counts the domains the sources hold, and the twin says in
     // words what the page's figure shows: where the Wheel stands.
     assert!(
-        home.contains("[the feed](/feed.xml) follows the unfolding.\n\n## The two domains\n\nThe Wheel stands at [№ 0 Salt & Void](/entries/0-salt-and-void/index.md), in The Hub · The apex.\n\n- [The Hub · The vessel]"),
+        home.contains("[the feed](/feed.xml) follows the unfolding.\n\n## The two domains\n\nThe Wheel stands at Clearing, in The Hub · The apex: [№ 0 Salt & Void](/entries/0-salt-and-void/index.md).\n\n- [The Hub · The vessel]"),
         "{home}"
     );
 }
@@ -1675,7 +1675,7 @@ fn the_map_sets_a_pass_with_a_face_as_a_ledger_and_marks_where_the_faces_end() {
     // six that are made, and the hand on the last of them.
     assert_eq!(home.matches("class=\"tick made\"").count(), 7, "{home}");
     assert!(
-        home.contains("Where the Wheel stands: <a href=\"/entries/5-nadir/\"><span class=\"number\">№ 5</span> Nadir</a>, in <a href=\"/wheel/hub/#apana\">The Hub · Pass 1</a>"),
+        home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#apana\">Apana</a>, in The Hub · Pass 1 · <span class=\"entry-link\"><span class=\"number\">№ 5</span> <a href=\"/entries/5-nadir/\">Nadir</a></span>"),
         "{home}"
     );
     let twin = fs::read_to_string(out.join("index.md")).unwrap();
@@ -3178,4 +3178,32 @@ fn the_doors_face_is_the_newest_by_day_then_station_then_casting() {
     let out = s.path().join("out-3");
     rendered(s.path(), &out, true);
     assert_eq!(door_leads_to(&out), "/entries/2-nadir/");
+}
+
+#[test]
+fn a_face_cast_behind_the_frontier_moves_neither_the_hand_nor_coming_soon() {
+    let s = site();
+    common::chords(s.path());
+    for (out, nadir) in [("out", None), ("out-2", Some("2026-12-05"))] {
+        if let Some(day) = nadir {
+            common::published(s.path(), "2-nadir", day);
+        }
+        let out = s.path().join(out);
+        rendered(s.path(), &out, true);
+        let home = fs::read_to_string(out.join("index.html")).unwrap();
+        assert!(
+            home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#prana\">Prāṇa</a>, in The Hub · Pass 1 · <span class=\"entry-link\"><span class=\"number\">№ 3</span> <a href=\"/entries/3-cupel/\">Cupel</a></span>"),
+            "{home}"
+        );
+        assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
+        assert!(
+            home.contains("<a class=\"name\" href=\"/wheel/hub/#dissolution\">Dissolution</a><span class=\"soon\">Coming soon</span>"),
+            "{home}"
+        );
+        let twin = fs::read_to_string(out.join("index.md")).unwrap();
+        assert!(
+            twin.contains("The Wheel stands at Prāṇa, in The Hub · Pass 1: [№ 3 Cupel](/entries/3-cupel/index.md).\n"),
+            "{twin}"
+        );
+    }
 }

@@ -647,6 +647,57 @@ fn number(entry: &Entry) -> String {
     format!("№ {}", entry.facts.number)
 }
 
+/// The entries of the faces a station lists, in casting order. The check
+/// holds every listed face to an entry, so a station with faces has all
+/// their entries.
+fn entries_of<'a>(station: &Station, entries: &'a [Kept]) -> Vec<&'a Kept> {
+    station
+        .faces
+        .iter()
+        .filter_map(|face| entries.iter().find(|(e, _)| e.facts.face == *face))
+        .collect()
+}
+
+/// A station's faces by name after their one number, each name a link to
+/// its entry: `№ 9 Unison · Perfusion`, or `№ 3 Cupel` for one face.
+fn faces_linked(of: &[&Kept]) -> String {
+    let Some((first, _)) = of.first() else {
+        return String::new();
+    };
+    let names: Vec<String> = of
+        .iter()
+        .map(|(e, _)| {
+            format!(
+                "<a href=\"{}\">{}</a>",
+                entry_path(e),
+                escape(&e.facts.name)
+            )
+        })
+        .collect();
+    format!(
+        "<span class=\"entry-link\"><span class=\"number\">{}</span> {}</span>",
+        escape(&number(first)),
+        names.join(" · ")
+    )
+}
+
+/// A station's faces as Markdown, each name a link to its entry's twin:
+/// `[№ 9 Unison](…), [Perfusion](…)`.
+fn faces_linked_md(of: &[&Kept]) -> String {
+    of.iter()
+        .enumerate()
+        .map(|(i, (e, _))| {
+            let name = if i == 0 {
+                format!("{} {}", number(e), e.facts.name)
+            } else {
+                e.facts.name.clone()
+            };
+            format!("[{name}]({}index.md)", entry_path(e))
+        })
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
 /// The entry of the first face a station lists, if it lists any.
 fn entry_of<'a>(
     station: &Station,
@@ -1245,14 +1296,14 @@ fn domains_heading(parts: &[Part]) -> String {
     format!("The {} domains", count_word(parts.len()))
 }
 
-/// Where the Wheel stands: the entry with the highest number, which is the
-/// last station made, and its place.
-fn stands<'a>(
-    parts: &'a [Part],
-    entries: &'a [(Entry, Option<Face>)],
-) -> Option<(&'a Entry, Place<'a>)> {
+/// Where the Wheel stands: the frontier, the highest-numbered station that
+/// holds a face, with its place and its faces' entries. A face cast at an
+/// earlier station moves it not at all.
+fn stands<'a>(parts: &'a [Part], entries: &'a [Kept]) -> Option<(Place<'a>, Vec<&'a Kept>)> {
     let (entry, _) = entries.iter().max_by_key(|(e, _)| e.facts.number)?;
-    Some((entry, place(parts, &entry.facts.face)?))
+    let place = place(parts, &entry.facts.face)?;
+    let of = entries_of(place.station, entries);
+    Some((place, of))
 }
 
 /// A part's stations by pass, each pass in the Wheel's order: whether each
@@ -1340,15 +1391,15 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
             "An anchor seed",
         ));
     }
-    if let Some((entry, place)) = stands(parts, entries) {
+    if let Some((place, of)) = stands(parts, entries) {
         keys.push_str(&key(
             "<line class=\"hand\" x1=\"1\" y1=\"7\" x2=\"19\" y2=\"7\"/>",
             &format!(
-                "Where the Wheel stands: <a href=\"{}\">{}</a>, in <a href=\"{}\">{}</a>",
-                entry_path(entry),
-                numbered(entry),
+                "Where the Wheel stands: <a href=\"{}\">{}</a>, in {} · {}",
                 place.href(),
+                escape(&place.station.name),
                 escape(&place.name()),
+                faces_linked(&of),
             ),
         ));
     }
@@ -2032,8 +2083,8 @@ mod twin {
     use super::{
         Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part, Settings, Soon, Station,
         TAGS, Tagged, Term, Use, Words, code, common, count_word, day, describe, domains_heading,
-        entry_of, entry_path, facet_path, format_words, in_rows, number, package_link, part_path,
-        place, published, published_of, stands, tag_path, woven,
+        entry_of, entry_path, faces_linked_md, facet_path, format_words, in_rows, number,
+        package_link, part_path, place, published, published_of, stands, tag_path, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -2104,14 +2155,13 @@ mod twin {
             domains_heading(parts)
         );
         // What the page's figure shows: where the Wheel stands.
-        if let Some((entry, place)) = stands(parts, entries) {
+        if let Some((place, of)) = stands(parts, entries) {
             let _ = writeln!(
                 out,
-                "The Wheel stands at [{} {}]({}index.md), in {}.\n",
-                number(entry),
-                entry.facts.name,
-                entry_path(entry),
-                place.name()
+                "The Wheel stands at {}, in {}: {}.\n",
+                place.station.name,
+                place.name(),
+                faces_linked_md(&of)
             );
         }
         let mut soon = Soon::new(entries);
