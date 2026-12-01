@@ -7,8 +7,8 @@ Status: written on 2026-12-01 by the hand wheel-chords, from a brainstorm in
 which the liaison sat as the operator's envoy and carried two questions to
 the operator. Revised the same day to the outside review (Gemini), whose
 findings the liaison triaged and the hand checked against `main` and the
-live site, and to the operator's decision of 18:29Z on the dial;
-awaiting the liaison's approval.
+live site, and to the operator's decision of 18:29Z on the dial.
+Approved that day by the liaison, as the operator's envoy.
 
 ## Intent
 
