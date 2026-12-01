@@ -1200,7 +1200,15 @@ rung = 2
 [[term]]
 name = "Tzimtzum"
 forms = ["tzimtzum and inflow", "tzimtzum"]
-definition = "Hebrew, 'contraction': in Lurianic Kabbalah, the withdrawal of the infinite light, which leaves a vacated space in which worlds can stand ([Sefaria, \"Tzimtzum\"](https://www.sefaria.org/topics/tzimtzum)). Into that space comes *shefa*, the divine influx, which *Yesod*, the ninth sefirah, conveys into the manifest world."
+definition = "Hebrew, 'contraction': in Ḥayyim Vital's *Etz Chaim* (1:2), the Ein Sof contracts itself at a central point and its light withdraws to the sides, leaving a void and an empty space in which the worlds are made; into that space its light extends through a single line, like a thin tube, and the worlds receive from it the *shefa*, the influence or abundance of the Ein Sof ([Sefaria, *Sefer Etz Chaim* 1:2, Hebrew text](https://www.sefaria.org/Sefer_Etz_Chaim.1.2?lang=he)). The English is the site's own rendering of the Hebrew."
+lineage = "kabbalah"
+sealed = "7d278b9b323e"
+
+[[term.source]]
+cite = "Ḥayyim Vital, Sefer Etz Chaim 1:2, Hebrew text (Sefaria)"
+url = "https://www.sefaria.org/Sefer_Etz_Chaim.1.2?lang=he"
+at = "1:2, paragraphs 2, 4, and 5 (\"והנה הצמצום הזה\"; \"וקו זה כעין צנור דק\"; \"והשפע הצריך לכל א' וא' מהם\")"
+rung = 1
 
 [[term]]
 name = "Vāyus"
@@ -1216,7 +1224,15 @@ own = true
 [[term]]
 name = "Vessel"
 forms = ["the vessel", "The vessel", "ritual vessel"]
-definition = "The field of attention into which a working is set: that which the Braid clears, and then charges. The term is the Hub's own, whose name is the vessel and the engine, and alchemy's, in which the *vas Hermetis*, sealed, holds the whole of the work."
+definition = "In these notes, the field of attention into which a working is set: that which the Braid clears, and then charges. The term is the Hub's own, whose name is the vessel and the engine. In alchemy, the Supplement to Ruland's *Lexicon of Alchemy* says that dissolving and coagulating, and the other terms for converting the elements, refer to one operation, which Nature, assisted by art, performs in one vessel, the Vase of the Philosophers, once the matter has been purified and sealed in the Hermetic Egg; it calls the Philosophical Vase the receptacle of all tinctures ([Ruland, *A Lexicon of Alchemy*, trans. Waite, Supplement, s.vv. Convert, Vase](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt))."
+lineage = "alchemy"
+sealed = "1f415715baa2"
+
+[[term.source]]
+cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), \"A Supplement to the Alchemical Lexicon of Martinus Rulandus\""
+url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
+at = "the Supplement, s.v. CONVERT (\"All these terms refer to one only operation\"), and s.v. VASE (\"it is indeed properly the Philosophical Vase\")"
+rung = 1
 
 [[term]]
 name = "Vimokkhamukha"

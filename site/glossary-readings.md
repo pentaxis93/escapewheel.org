@@ -729,3 +729,25 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 
 1. "Sanskrit, 'succession': in the *Bhagavad Gītā*, the line by which a teaching is handed from one teacher to the next. The Lord says he taught the imperishable Yoga to Vivasvat, …": supported. "I taught this imperishable Yoga to Vivasvan; he told it to Manu; Manu proclaimed it to Ikshvaku."; "This, handed down thus in regular succession, the royal sages knew. This Yoga, by a long lapse of time, has been lost here".
 2. "Here the term names a chain of transmission from master to successor, …": the site's own, marked so.
+
+## Vessel (1f415715baa2)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+
+- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), "A Supplement to the Alchemical Lexicon of Martinus Rulandus", at s.vv. CONVERT and VASE: opened at the passage; names the term; of its tradition; rung 1. The Supplement is Waite's addition to Ruland, as its cite says.
+
+1. "In these notes, the field of attention into which a working is set: that which the Braid clears, and then charges.": the site's own, marked so.
+2. "The term is the Hub's own, whose name is the vessel and the engine.": the site's own, marked so.
+3. "In alchemy, the Supplement to Ruland's *Lexicon of Alchemy* says that dissolving and coagulating, and the other terms for converting the elements, refer to one operation, which Nature, assisted by art, performs in one vessel, the Vase of the Philosophers, once the matter has been purified and sealed in the Hermetic Egg; it calls the Philosophical Vase the receptacle of all tinctures": supported. "All these terms refer to one only operation, which Nature, assisted by art, performs in one vessel, which is the Vase of the Philosophers, by the same process continuously persisted in, when the matter has been thoroughly purified and sealed in the Hermetic Egg."; "it is indeed properly the Philosophical Vase; it is the receptacle of all tinctures"
+
+## Tzimtzum (7d278b9b323e)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+
+- Ḥayyim Vital, *Sefer Etz Chaim* 1:2, Hebrew text (Sefaria), at paragraphs 2, 4, and 5: opened at the passage; names the term ("הצמצום הזה"); of its tradition; rung 1.
+
+1. "Hebrew, 'contraction'": the site's own rendering, marked so by the definition's last sentence.
+2. "the Ein Sof contracts itself at a central point and its light withdraws to the sides, leaving a void and an empty space in which the worlds are made": supported. "והנה אז צמצם את עצמו א"ס בנקודה האמצעית"; "וצמצם האור ההוא ונתרחק אל צדדי סביבות הנקודה האמצעית ואז נשאר מקום פנוי ואויר וחלל רקני"; "ובמקום החלל ההוא האציל וברא ויצר ועשה כל העולמות כולם"
+3. "into that space its light extends through a single line, like a thin tube": supported. "וקו זה כעין צנור דק א' אשר בו מתפשט ונמשך מימי אור העליון של א"ס אל העולמות"
+4. "and the worlds receive from it the *shefa*, the influence or abundance of the Ein Sof": supported. "ודרך הקו הזה נמשך האור והשפע הצריך לכל א' וא' מהם"; "ימשיך להם שפע כדי צרכם". The English gloss is the site's.
+5. "The English is the site's own rendering of the Hebrew.": the site's own, marked so.
