@@ -1,7 +1,7 @@
 //! The glossary's rules beyond its names and forms: a term's shape, its
 //! sources, its seal and its reading, and the listing of its sources.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use unicode_normalization::is_nfc;
 
@@ -64,6 +64,59 @@ pub fn seal(term: &Term) -> Option<String> {
         field(&source.rung.to_string());
     }
     Some(source::sha256(text.as_bytes())[..12].to_owned())
+}
+
+/// A source's identity: its `cite`, `url` and `rung`.
+type SourceKey<'a> = (&'a str, &'a str, i64);
+
+/// The glossary's sources by lineage, for `site sources`: the lineages in
+/// `LINEAGES`' order, those with no source left out; within a lineage, each
+/// source (one by its `cite`, `url` and `rung`) by `cite` then `url`, and under
+/// it the terms that rest on it by name, each with its place. With `lineage`
+/// named, only that block.
+///
+/// # Errors
+///
+/// `lineage` is not one of `LINEAGES`.
+pub fn sources(terms: &[Term], lineage: Option<&str>) -> Result<Vec<String>, String> {
+    if let Some(named) = lineage
+        && !LINEAGES.contains(&named)
+    {
+        return Err(format!(
+            "{named} is not a lineage; the lineages are {}",
+            LINEAGES.join(", ")
+        ));
+    }
+    let mut lines = Vec::new();
+    for &family in LINEAGES.iter().filter(|l| lineage.is_none_or(|n| n == **l)) {
+        // Each source, by its cite, url and rung, with the terms that rest on it.
+        let mut by_source: BTreeMap<SourceKey, BTreeSet<(&str, &str)>> = BTreeMap::new();
+        for term in terms
+            .iter()
+            .filter(|term| term.lineage.as_deref() == Some(family))
+        {
+            for source in &term.sources {
+                by_source
+                    .entry((&source.cite, &source.url, source.rung))
+                    .or_default()
+                    .insert((&term.name, &source.at));
+            }
+        }
+        if by_source.is_empty() {
+            if lineage.is_some() {
+                lines.push(format!("no term of {family} rests on a source"));
+            }
+            continue;
+        }
+        lines.push(family.to_owned());
+        for ((cite, url, rung), rests) in by_source {
+            lines.push(format!("  rung {rung}  {cite}  {url}"));
+            for (name, at) in rests {
+                lines.push(format!("    {name} ({at})"));
+            }
+        }
+    }
+    Ok(lines)
 }
 
 /// The heading of the reading a term's `sealed` answers: its name and the
@@ -290,5 +343,88 @@ mod tests {
         let mut own = tonos;
         own.lineage = None;
         assert_eq!(seal(&own), None);
+    }
+
+    /// `Pneuma`: a second stoicism term resting on `TONOS`'s source, at
+    /// another place.
+    const PNEUMA: &str = "[[term]]\nname = \"Pneuma\"\nforms = [\"pneuma\"]\ndefinition = \"Greek, 'breath'.\"\nlineage = \"stoicism\"\n\n[[term.source]]\ncite = \"Internet Encyclopedia of Philosophy, \\\"Stoic Philosophy of Mind\\\"\"\nurl = \"https://iep.utm.edu/stoicmind/\"\nat = \"1. Pneuma\"\nrung = 2\n";
+
+    /// `Bala`: a buddhism term resting on a source of its own.
+    const BALA: &str = "[[term]]\nname = \"Bala\"\nforms = [\"bala\"]\ndefinition = \"Pali and Sanskrit, 'power'.\"\nlineage = \"buddhism\"\n\n[[term.source]]\ncite = \"Nyanatiloka, Buddhist Dictionary, s.v. bala\"\nurl = \"https://www.palikanon.com/english/wtb/b_f/bala.htm\"\nat = \"s.v. bala\"\nrung = 2\n";
+
+    /// The terms of every `[[term]]` in `toml`, in its order.
+    fn terms(toml: &str) -> Vec<Term> {
+        let file: File = toml::from_str(toml).unwrap();
+        file.terms
+    }
+
+    fn lines(text: &str) -> Vec<String> {
+        text.lines().map(str::to_owned).collect()
+    }
+
+    #[test]
+    fn sources_are_listed_by_lineage() {
+        let terms = terms(&format!("{TONOS}\n{PNEUMA}\n{BALA}"));
+        let expected = lines(
+            "buddhism
+  rung 2  Nyanatiloka, Buddhist Dictionary, s.v. bala  https://www.palikanon.com/english/wtb/b_f/bala.htm
+    Bala (s.v. bala)
+stoicism
+  rung 2  Internet Encyclopedia of Philosophy, \"Stoic Philosophy of Mind\"  https://iep.utm.edu/stoicmind/
+    Pneuma (1. Pneuma)
+    Tonos (2. The Stoic Theory of the Soul)
+",
+        );
+        assert_eq!(sources(&terms, None), Ok(expected));
+    }
+
+    #[test]
+    fn a_named_lineage_gives_only_its_block() {
+        let terms = terms(&format!("{TONOS}\n{PNEUMA}\n{BALA}"));
+        let all = sources(&terms, None).unwrap();
+        let stoicism = sources(&terms, Some("stoicism")).unwrap();
+        assert_eq!(stoicism, all[3..]);
+        assert_eq!(stoicism[0], "stoicism");
+        let buddhism = sources(&terms, Some("buddhism")).unwrap();
+        assert_eq!(buddhism, all[..3]);
+    }
+
+    #[test]
+    fn a_name_that_is_no_lineage_is_refused_with_the_lineages() {
+        let terms = terms(TONOS);
+        let err = sources(&terms, Some("stoic")).unwrap_err();
+        assert_eq!(
+            err,
+            format!(
+                "stoic is not a lineage; the lineages are {}",
+                LINEAGES.join(", ")
+            )
+        );
+    }
+
+    #[test]
+    fn a_lineage_with_no_source_gives_the_one_line() {
+        let terms = terms(TONOS);
+        assert_eq!(
+            sources(&terms, Some("buddhism")),
+            Ok(vec!["no term of buddhism rests on a source".to_owned()])
+        );
+        // A lineage's term that carries no source does not list its lineage.
+        let mut bare = terms.clone();
+        bare[0].sources.clear();
+        assert_eq!(sources(&bare, None), Ok(Vec::new()));
+    }
+
+    #[test]
+    fn two_sources_are_one_when_cite_url_and_rung_agree() {
+        // The same source at two places is one source; another rung is another.
+        let mut terms = terms(&format!("{TONOS}\n{PNEUMA}"));
+        terms[1].sources[0].rung = 1;
+        let listed = sources(&terms, None).unwrap();
+        assert_eq!(listed.iter().filter(|l| l.starts_with("  rung")).count(), 2);
+        assert!(listed[1].starts_with("  rung 1  "));
+        assert_eq!(listed[2], "    Pneuma (1. Pneuma)");
+        assert!(listed[3].starts_with("  rung 2  "));
+        assert_eq!(listed[4], "    Tonos (2. The Stoic Theory of the Soul)");
     }
 }

@@ -3,6 +3,7 @@
 //! ```text
 //! site check                       the sources, before anything renders
 //! site seal <name>                 the seal of the glossary term <name>
+//! site sources [<lineage>]         the glossary's sources, by lineage
 //! site render --out <dir>          the site for publishing, with its cards
 //! site preview [--port <n>]        the working tree with the specimen, served
 //!                                  on the tailnet and loopback
@@ -21,7 +22,7 @@ use site::radicle::Rad;
 use site::render::{Chromium, Mode, render};
 use site::{check, glossary, preview, source};
 
-const USAGE: &str = "usage: site check | site seal <name> | site render --out <dir> | site preview [--port <n>] | site publish";
+const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site render --out <dir> | site preview [--port <n>] | site publish";
 
 fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     let root = Path::new(".");
@@ -52,6 +53,12 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             let seal =
                 glossary::seal(term).ok_or_else(|| fail(format!("{name} has no lineage")))?;
             Ok(vec![seal])
+        }
+        ["sources"] | ["sources", _] => {
+            let lineage = args.get(1).map(String::as_str);
+            let terms = source::glossary(root).map_err(|e| (1, vec![e]))?;
+            glossary::sources(&terms, lineage)
+                .map_err(|why| (1, vec![format!("site sources: {why}")]))
         }
         ["render", "--out", out] => {
             let cards = Chromium {
