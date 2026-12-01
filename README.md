@@ -16,6 +16,7 @@ faces' code, and documents the Wheel itself.
 | `design/` | The design system: its tokens, components, fonts, mark, icons and specimen ([design/README.md](design/README.md)). |
 | `site/` | The site's settings, page template, copy, and its scripts: the face module, search and share. `site/wheel/` is the Wheel's topology: its five domains, the Hub and the four Quarters, with their anchor seeds, passes and workings in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. |
 | `tools/` | `tokens` and `site` (Rust), the frames driver, and face-code's tools. |
+| `skills/` | The glossary pass, the skill that defines, sources and links each entry's terms of art. |
 | `proof/`, `vendor/wff_web/` | face-code's proof page, and the pinned renderer. |
 
 ## Commands
@@ -27,6 +28,9 @@ host, so the tools are built with `tools/build-tool.sh` and run from
 ```sh
 sh tools/build-tool.sh site            # target/bin/site
 target/bin/site check                  # the sources
+target/bin/site seal <name>            # a glossary term's seal
+target/bin/site sources [<lineage>]    # the glossary's sources, by lineage
+sh tools/glossary-links.sh list | diff # the term links, and those a change makes or unmakes
 target/bin/site preview                # the preview, on the tailnet and loopback
 target/bin/site render --out <dir>     # the site, with its cards
 target/bin/site publish                # canonical main's rendering, to pages

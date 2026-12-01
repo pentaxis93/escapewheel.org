@@ -244,7 +244,9 @@ The layout carries these rules:
   exact forms that link to it), and `definition` (Markdown). A term's anchor
   is its name in lowercase, with each run of other characters a hyphen. An
   anchor drops a transliteration's marks, so `Suññatā` stands at `#sunnata`,
-  and the glossary orders a marked letter as its plain one.
+  and the glossary orders a marked letter as its plain one. Since
+  glossary-pass, [docs/site.md](../../site.md#the-glossary) governs the
+  glossary.
 - **The repository root's `.gitattributes` holds `* -text`.** Git then never
   rewrites line endings in a face's XML or a prayer, since such a change
   would change its hash and so its identity.

@@ -227,6 +227,215 @@ The page gives no steps for putting a package on a watch by hand. They are
 added only once the operator has tested them on a watch that never held
 the face.
 
+## The glossary
+
+`site/glossary.toml` is the one home of every term of art the site uses, and
+the one record of every source its definitions rest on. The render links the
+first use of a term's form in each section of every page to the term's
+definition, and a definition of a lineage or a discipline links on to a
+source in that lineage's own tradition. A reader of an entry is so two steps
+from the passage that sets a term out: the exact term, glossed and linked,
+and then its source. The design is
+[The glossary pass](superpowers/specs/2026-11-30-glossary-pass-design.md);
+this section is the reference that governs the file, and the skill,
+[skills/glossary-pass/SKILL.md](../skills/glossary-pass/SKILL.md), is the
+procedure that writes to it.
+
+### A term
+
+A term keeps `name`, `forms` (the exact forms that link to it, case and marks
+and all) and `definition` (Markdown, text alone), and takes one of two
+shapes. A term's anchor is its name in lowercase, with each run of other
+characters a hyphen and a transliteration's marks dropped, so `Suññatā`
+stands at `#sunnata`.
+
+- **A coinage of the site's own** (the Escape Wheel's words, wff_web's) says
+  so, and carries nothing else:
+
+  ```toml
+  [[term]]
+  name = "Carrier seal"
+  forms = ["carrier seal", "Carrier Seal"]
+  definition = "The seal at the center of a dial that carries the working's compressed statement."
+  own = true
+  ```
+
+- **A term of a lineage or a discipline** names its lineage, records each
+  source its definition rests on, and carries a seal:
+
+  ```toml
+  [[term]]
+  name = "Tonos"
+  forms = ["tonos"]
+  definition = "Greek, 'tension': in Stoic physics, the tensile movement of *pneuma* ([Internet Encyclopedia of Philosophy, \"Stoic Philosophy of Mind\"](https://iep.utm.edu/stoicmind/))."
+  lineage = "stoicism"
+  sealed = "92e4626f94fa"
+
+  [[term.source]]
+  cite = "Internet Encyclopedia of Philosophy, \"Stoic Philosophy of Mind\""
+  url = "https://iep.utm.edu/stoicmind/"
+  at = "2. The Stoic Theory of the Soul"
+  rung = 2
+  ```
+
+  (This is the seal's fixed test vector; its definition is cut short and its
+  place is set for the vector alone.)
+
+The fields a term may carry beyond the three it keeps are these:
+
+- `own` is `true` on a term of the site's own, and absent on any other.
+- `lineage` is the tradition or the discipline, one of
+  [the lineages](#the-lineages).
+- `sealed` is the term's seal, twelve hex digits (see [The seal](#the-seal)).
+- `[[term.source]]` is one table for each source, with `cite` (what is cited,
+  as a reader would cite it), `url` (the https address at which it can be
+  opened: the passage's own page, or a text that can be fetched whole), `at`
+  (the place in the source that the definition rests on, where the second
+  reader looks) and `rung` (1, the primary account, or 2, a recognized
+  scholarly reference).
+
+A term that gives a lineage's account and also the site's own use of the word
+takes the second shape. Its definition keeps the two apart: the lineage's
+account in sentences its sources support, and the site's own use in sentences
+that say so in the site's voice ("Here the term names…").
+
+### The lineages
+
+`lineage` is one of a closed list, so that a misspelling cannot make a
+lineage of its own. The list is `LINEAGES` in `tools/site/src/glossary.rs`,
+and it is the code's, not this page's:
+
+- the traditions: `alchemy`, `buddhism`, `chaos-magic`, `daoism`,
+  `hermeticism`, `kabbalah`, `kashmir-shaivism`, `spare`, `stoicism`,
+  `sufism`, `tantra` and `yoga`; and
+- the disciplines: `computing`, `grammar`, `horology`, `philosophy`,
+  `physics` and `physiology`.
+
+A person takes their tradition: Austin Osman Spare's term is `spare`. A patch
+whose term needs a lineage the list lacks adds it to `LINEAGES` in the same
+patch, so that the list is closed against error and open to growth.
+`target/bin/site sources` says what each lineage's terms already rest on.
+
+### What `site check` proves
+
+`target/bin/site check` holds every term's name, anchor and forms unique,
+gives every term a form, holds each definition to plain Markdown, and holds
+each name, form and definition in Unicode's NFC. Of a term that carries any of
+`own`, `lineage`, `sealed` or a source, it holds also that:
+
+- the term has `own = true`, or a `lineage` from the list and at least one
+  source, and never both;
+- every source is whole: it has a `cite`, an https `url`, an `at`, and a
+  `rung` of 1 or 2;
+- the page and the file show the same sources: the https links of a
+  definition, read by the site's own Markdown parser, are the sources'
+  addresses (each compared with its scheme and host in lowercase), a link to
+  one of the site's own pages is root-relative (as `/method/`) and free, and
+  any other link is refused; and
+- a sourced term is sealed, its `sealed` is the seal of its text as it now
+  stands, and `site/glossary-readings.md` holds a reading under that name and
+  that seal.
+
+A term that carries none of these has no shape, and until the once-over
+gives each term one, a term with no shape passes as every term did before.
+`site render` and `site publish` run the check before anything is rendered,
+so a glossary that breaks a rule cannot be published.
+
+### The seal
+
+Two rules govern what goes up: no term of a lineage or a discipline without a
+source, and no definition before a second reader has checked it against that
+source. The fields hold the first rule, and the seal holds the second. It is
+computed so:
+
+1. Take the term's `name`, `definition` and `lineage`, and then, for each
+   source in the file's order, its `cite`, `url`, `at` and `rung`, the rung as
+   one digit.
+2. Take each as the text TOML decodes, not as the file's bytes, with every
+   line ending made a line feed.
+3. End every field, the last included, with the unit separator (U+001F), and
+   join them.
+4. The seal is the first twelve hex digits, in lowercase, of the SHA-256 of
+   that text in UTF-8.
+
+It covers the name, the definition, the lineage and each source's four
+fields. What it leaves out is the forms, since a form changes where a term
+links and not what the term says (the link helper guards that, and adding a
+form asks no second reading), and a term of the site's own, which takes no
+seal. Any change to a sealed definition, a corrected typo included, breaks
+the seal, and the check then names the term, says that it was changed after
+its reading, and names the skill; it does not print the seal that would pass.
+
+Its limit is that it is a tripwire and no proof. A session can print a seal,
+write it, and write a reading it never made. What the seal stops is an edit
+made in passing by a session that never met the skill; the quoted words of a
+reading raise the cost of a false seal from running a command to inventing a
+source's text.
+
+### The readings
+
+`site/glossary-readings.md` holds, for each sealed term, the reading under
+which its present seal was written. Each reading is a level-2 heading, the
+term's name and its seal in parentheses, as `## Tonos (92e4626f94fa)`, and
+under it the second reader's verdict on each sentence of the definition, with
+the words it quotes from the source. The file is absent until a term is
+sealed. When a term is read again its reading is replaced, and the
+repository's history keeps the earlier one. `site check` refuses a heading
+that answers no sealed term as it now stands.
+
+### The commands
+
+`site seal`, `site sources` and `site links` run from the repository's root,
+and exit 0 when done, 1 when the glossary, or the name or page asked for, is
+at fault, and 2 when they cannot run, a malformed command included, which
+prints the usage. The helper runs from anywhere in the repository, and has
+its own exits, given beside each of its two modes.
+
+- `target/bin/site seal <name>` prints the seal of the term as the file now
+  has it. It exits 1, with a message, for a name the glossary lacks, for a term
+  of the site's own, and for a term with no lineage.
+- `target/bin/site sources [<lineage>]` lists every source the file cites, by
+  lineage: the source, its rung, and each term that rests on it, with its
+  place. With a lineage it lists that lineage's alone, and it exits 1 for a
+  name not on the list. The file is the one record of sources, so no second
+  list is kept.
+- `target/bin/site links <rendering> [<page>]` prints the term links of a
+  rendering made with `site render --preview --out <dir>` (a rendering with
+  no cards, since a card holds no link), or of one page of it, as
+  `/entries/9-unison/`. A line holds four things, separated by tabs: the
+  page's path; the section, which is the last `id` before the link; the words
+  linked; and the address they lead to. It exits 1 for a rendering it cannot
+  read and for a page that is not in it.
+- `sh tools/glossary-links.sh list [<page>]` renders the working tree as the
+  preview does and prints its term links, or those of one page. It exits 0
+  when it has listed, and 2 when it cannot run: a render refused, or a page
+  the rendering lacks.
+- `sh tools/glossary-links.sh diff [--against <commit> | --published |
+  --rendering <dir>]` prints each term link made or unmade, a line opening
+  with `+` for one made and `-` for one unmade. It compares with the commit at
+  `HEAD` unless told otherwise: `--against` names another commit,
+  `--published` the published site (the `pages` branch, fetched from the
+  repository's seed) and `--rendering` a rendering already made. It exits 0
+  when it has listed, or compared and found no link changed; 1 when links
+  differ; and 2 when it cannot run: a render refused, a commit not found, or
+  `--published` asked where the `pages` branch cannot be had. Read the lines it
+  prints, and take no meaning from the exit status alone.
+
+A term link is an `a` element of class `term`, which is every link the render
+makes from a form or a name, so the lists show a glossary term's links, a
+working's and an entry's alike.
+
+### The skill
+
+`skills/glossary-pass/SKILL.md` is the procedure: what a candidate is, how a
+form is chosen, the ladder of sources, how a definition is written, the second
+reader's brief, and the report. A change to a term, new or old, runs it,
+whether for an entry newly written, for the once-over, or because `site
+check` refuses a term changed after its reading.
+`skills/glossary-pass/references/sources.md` holds what is no rung, and the
+leads and refusals of the outside review, by lineage; it lists no cited
+source, since `site sources` prints those.
+
 ## Drafting an entry
 
 An entry is drafted as any content site's is:
