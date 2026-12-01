@@ -8,6 +8,11 @@ none.
 The repository also holds the Escape Wheel, a prayer wheel in which each
 face's code is a prayer, named by the SHA-256 of its bytes.
 
+The Wheel borrows from traditions it does not belong to. Each working is
+drawn from one tradition, and its statement keeps to that tradition's own
+terms. Where a statement crosses into another tradition's scheme, its entry
+names the crossing where it is made.
+
 The faces are not medical devices.
 
 The text is set in Source Serif 4 and IBM Plex Mono, both under the SIL Open
