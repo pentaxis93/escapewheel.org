@@ -40,9 +40,9 @@ they gave. Where they gave none, this says so.
   part of how the working is woven. "Chord" is the operator's word.
 - **What the structure shows is that a station's faces are there together,
   in the order they were cast (17:20Z).** It need not show how one face
-  stands to another, such as a descent of one from the other; that is one
-  way of thinking of it, and no part of the structure.
-- **This is designed, not improvised (17:14Z).** It adds a structural
+  stands to another, such as a descent of one from the other: that is one
+  way of conceptualizing it.
+- **This goes to a brainstorm (17:14Z).** It adds a structural
   feature to the Wheel, which the operator wants represented the right way,
   carried into the prayer wheel, and shown visually on the site so that the
   relationship is clear. Their reason: going back over stations already
@@ -67,12 +67,21 @@ they gave. Where they gave none, this says so.
   station's faces stand on adjacent lines in casting order. Prayer Wheel
   itself takes no change now; teaching the tool a chord is a later change
   of its own, after its 0.1.0 field test, and nothing here may make that
-  change harder. The reason did not reach this design, so none is given.
+  change harder. The operator took the liaison's recommendation, whose
+  reason was that the date of 2 December holds, and that a change to a
+  public tool's format, on which other keepers' wheels depend, gets a
+  design of its own and not a rushed one.
 - **The vocabulary (17:54Z),** as [The words](#the-words) sets it out:
   station, face, working, entry, chord, and casting; a chord's members are
   simply its faces; going back to a station is a return, and the face it
-  brings a later casting. The reason did not reach this design, so none is
-  given.
+  brings a later casting. The operator took the liaison's recommendation,
+  whose reason had two parts. "Face" is the site's concrete word, while
+  "note" collides with the site's field notes and lab notes, "harmonic"
+  names the prayer wheel's stacking, and "octave" names an interval with a
+  higher and a lower, which is a rank. And "return" is the operator's own
+  image, of returning to a textbook, and collides with none of pass,
+  harmonic, revolution, or circuit, where "another pass" would collide
+  with the Hub's passes.
 
 Three earlier decisions bear on these:
 
