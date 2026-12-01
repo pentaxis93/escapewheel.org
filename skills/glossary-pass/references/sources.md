@@ -160,3 +160,60 @@ Healthline, WebMD, Verywell Mind, consumer patient pamphlets, the Grammarly
 blog.
 
 ## Judged since
+
+The once-over's judgments of 2026-12-01, by lineage, of sources found and not
+cited. A copy of a work still in copyright that its holder did not publish is
+not cited, however well it opens at the passage: the reader would be sent to
+it. A public-domain text in a named library's scan is cited.
+
+### Yoga and Vedānta
+
+- Swami Nikhilananda's *Vedāntasāra* on shastras.com: refused, a copy of a
+  work in copyright whose own page forbids copying. G. A. Jacob's translation
+  (Trübner, 1888), in the University of Toronto's scan, serves.
+- The *Praśna Upaniṣad* and the *Vedāntasāra* for the vāyus' yoga: refused
+  for that use, since they speak for Vedānta. A yoga term rests on a yoga text
+  (the *Śiva Saṃhitā*), and a Vedānta line in it names its text.
+- Max Müller's *Taittirīya Upaniṣad* (Sacred Books of the East, vol. 15):
+  good for the five selves, but it names neither *kośa* nor the Sanskrit
+  *-maya* names, so it cannot stand for the sheaths. Madhavananda's
+  *Vivekacūḍāmaṇi* (1921) names the five kośas and refers them to it.
+- P. V. Sharma's *Caraka Saṃhitā* as found online: refused, an unauthorized
+  upload. The Charak Samhita Research Centre's edition serves.
+
+### Kashmir Śaivism
+
+- Jaideva Singh's *Spanda-Kārikās* (Motilal Banarsidass) on the Internet
+  Archive: refused, an unauthorized upload of a work in copyright. No other
+  source found opens at a passage that names *spanda* or *madhya*.
+- The Lakshmanjoo Academy's pages: they neither name *madhya* nor define
+  *spanda*.
+
+### Spare and chaos magic
+
+- Peter J. Carroll's *Liber Null* on the Internet Archive: refused, an
+  unauthorized copy of a work in copyright.
+- Kenneth Grant's *The Magical Revival* as transcribed online: refused, for
+  the same reason.
+
+### Alchemy
+
+- Ruland's entries *Ovum Philosophicum* and *Sigillum Hermetis*: they name
+  the egg and the seal and not the vessel. The Supplement's entries *Convert*
+  and *Vase* name it.
+
+### Kabbalah
+
+- Sefaria's topic page "Tzimtzum": a hub that gathers passages, not a passage.
+  Vital's *Etz Chaim* 1:2, in Sefaria's Hebrew text, serves.
+
+### Horology
+
+- Open-heart, lancet hands, pinion cap, and boss: only retailers and brands
+  were found, which are no rung. Berner's *boss* is a movement part around a
+  hole, not a dial's central hub.
+
+### Science, physiology and grammar
+
+- Merriam-Webster: refuses automated readers (HTTP 403), so a second reader
+  cannot open it. The Cambridge Dictionary serves for grammar.
