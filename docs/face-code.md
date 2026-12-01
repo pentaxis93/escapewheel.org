@@ -77,10 +77,10 @@ XML file and string of the face.
 compares it byte for byte. `face-unpack unpack` refuses a package whose face
 is one already kept under another name: two faces are one when their XML is
 the same once each image's name is replaced by its content, so a re-send is
-known as the face it re-sends. Faces are numbered from zero in the Wheel's
-own order:
+known as the face it re-sends. Faces are numbered by their stations, from
+zero in the Wheel's own order, so two faces of one station bear one number:
 
-| # | Face | Copy |
+| Station | Face | Copy |
 |---|---|---|
 | 0 | `faces/salt-and-void/`, with its evidence | re-send |
 | 1 | `faces/panthera/` | original |

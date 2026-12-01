@@ -41,7 +41,16 @@ personal face outside the Wheel never enters the repository or the site.
 - **The liaison** is the session that speaks for the operator in WeForge's
   city, and drafts for them.
 - **The Wheel** is the operator's sequence of workings. Each working holds
-  one archetype and takes the form of a watch face.
+  one archetype and takes the form of a watch face. (The operator's
+  decisions of 2026-12-01, in
+  [Chords on the Wheel](2026-12-01-wheel-chords-design.md), supersede this:
+  the Wheel is a sequence of stations, and a station holds one archetype
+  and one or more faces, arranged in the order they were cast and sounding
+  together as one chord, with no root and no rank among them. Their reason:
+  a station's faces are harmonics of its one archetype, and the order of
+  casting is part of how the working is woven. By the same day's decision
+  on the words, a working is the whole act of one face, and a place of the
+  Wheel is a station, so that one thing has one name.)
 - **A domain** is one of the Wheel's five divisions: the Hub, at the
   center, and Quarters I to IV round it, which are East, South, West, and
   North, travelled clockwise. The Wheel is a mandala of these five, by the
@@ -52,7 +61,12 @@ personal face outside the Wheel never enters the repository or the site.
 - **An anchor seed** is a figure or form that stands in a Quarter before its
   passes are worked out. A seed is not a working, and carries no number.
 - **An entry** is one working's page on the site, numbered in the Wheel's
-  order from #0.
+  order from #0. (By the operator's decisions of 2026-12-01 on the chord
+  and on the words, in
+  [Chords on the Wheel](2026-12-01-wheel-chords-design.md), an entry is one
+  face's page, and its number is its station's, so two faces of one
+  station share it. This supersedes the rule above where a station holds
+  more than one face.)
 - **A kept face** is a face in the form face-code sets
   ([docs/face-code.md](../../face-code.md)): `faces/<face>/package.apk`,
   `face/`, `manifest.toml`, and `evidence/`.
@@ -226,7 +240,14 @@ The layout carries these rules:
 - **A working names its face, by the face's directory name,** whether or not
   the face's code is kept. The working shows that face and links to its
   entry only once the entry is published; until then it shows its name and
-  line alone.
+  line alone. (Superseded on 2026-12-01 by
+  [Chords on the Wheel](2026-12-01-wheel-chords-design.md), which follows
+  from the operator's decisions of that day that a station holds its faces
+  as a chord: a station lists its faces in `faces`, first cast first, and a
+  face joins the list in the change that publishes its entry. `site check`
+  holds the lists and the entries one to one, so that a name with no entry,
+  or a name misspelled, stops the check instead of showing nothing in
+  silence.)
 - **A pass of two strands** is a group of exactly two sets, each under its
   own `heading`. Its first set is its clearing strand and its second its
   charging strand, and the page marks them so (see
@@ -479,7 +500,15 @@ each domain, each working's entry, and at the end, the method.
   its sections in full, since even a fragment may be of use and the feed
   links back to the site. An entry's categories are its domain and its tags, each tag as written
   (`condition:rumination`) under a label to read (`Condition: rumination`), which gives the value as the site shows it. Each entry's `<updated>`, and the feed's own, come
-  from `published`, never from the time of the build.
+  from `published`, never from the time of the build. (On 2026-12-01
+  [Chords on the Wheel](2026-12-01-wheel-chords-design.md) set "the newest
+  first" by publication's order: the published day, then the station's
+  number, then casting order. It supersedes the order by number, which was
+  the same while the newest entry always had the highest number; once the
+  operator decided that a station holds its faces as a chord, a later
+  casting at an earlier station is newer than a higher number. An item's
+  instant is its own day and its station's number, so no item already
+  syndicated moves.)
 - **`/sitemap.xml`** and **`/404.html`:** every page's address in the path's
   order, the tags' index, each facet's page and its tags' pages after the entries, and a page for an address that is not kept, leading back to the
   map. Pages serves `/404.html`, with status 404, for any address the site
@@ -532,7 +561,12 @@ no hand at each. (The operator's decision, 2026-12-01: the face beside the
 door is always the most recent working. It supersedes this design's first
 entry's face, which was a pointer's link alone, as a face on the map is
 beside its name, with the copy's link to the first entry the one a keyboard
-and a screen reader met.) Nothing beside the face names its entry, so the
+and a screen reader met.) (On 2026-12-01
+[Chords on the Wheel](2026-12-01-wheel-chords-design.md) carried the tie
+one step on, by publication's order, since two faces of one station share
+a number: of several published on one day, the highest station, then the
+later casting. The operator's decision above stands, and the door shows
+one face.) Nothing beside the face names its entry, so the
 face is a link a keyboard and a screen reader meet too, named for its entry.
 The copy's link to the first entry leads where the Wheel begins, and
 `site check` refuses a door whose copy holds none. The sentence's terms are
@@ -606,6 +640,20 @@ decision of 28 November 2026, since the compass and the dial agree.
   figure holds and no other: the tick of a made working, the tick of one
   still to come, the lozenge, and the hand, with where the Wheel stands
   given as the entry's link and its place's.
+- (Later, by the operator's decision of 2026-12-01, 18:29Z, in
+  [Chords on the Wheel](2026-12-01-wheel-chords-design.md): the dial marks
+  a chord. A station is one tick, made once it holds a face, however many
+  it holds; a station that holds more than one published face has a small
+  mark of its own beside its tick, placed radially so that the ticks keep
+  their spacing; and the key gains "A station holding a chord" while the
+  figure holds that mark. Their reason: the dial is the only figure of the
+  whole Wheel, and it is where a reader sees at a glance where the Wheel
+  has been returned to. The hand stands at the frontier, the
+  highest-numbered station that holds a face, which a return does not
+  move, and the key's line on where the Wheel stands names that station
+  and each of its faces. This supersedes the marks and the key above,
+  whose words for the ticks now read "A station with a face" and "A
+  station still to come".)
 
 The figure is one inline SVG in one system of coordinates, so it scales as
 a piece. It holds no color of its own: every stroke and fill is a class
@@ -1141,7 +1189,11 @@ proves that:
   field the schema does not have, or a file that is not a section, is
   refused;
 - an entry's directory name is its `number` and `face`, as
-  `0-salt-and-void`, and no two entries share a number;
+  `0-salt-and-void`, and no two entries share a number (superseded on
+  2026-12-01 by [Chords on the Wheel](2026-12-01-wheel-chords-design.md),
+  by the operator's decision that a station holds its faces as a chord:
+  two entries share a number only by being faces of one station, and the
+  check holds the stations' numbers unique instead);
 - `published` is a date alone;
 - an entry's tags are each a facet and a value: the facet one of the six,
   the value lowercase words joined by hyphens, a direction's and an
@@ -1367,7 +1419,11 @@ service, since the tailnet also holds the city's servers.
   written and nothing links to one.
 - **A face named but not published:** a working that names a face with no
   entry has no face drawn, no tree served, no twin, and no line in `llms.txt`
-  or the feed.
+  or the feed. (Superseded on 2026-12-01 by
+  [Chords on the Wheel](2026-12-01-wheel-chords-design.md): a station lists
+  a face only in the change that publishes its entry, and `site check`
+  refuses a listed face with no entry, so the lists and the entries agree
+  one to one and the test is one of `site check`'s refusals.)
 - **`bin/check`:** runs fmt, clippy, every test, the contrast check,
   `site check`, the icons drawn again and compared, two renders compared
   byte for byte, and the browser tests.
