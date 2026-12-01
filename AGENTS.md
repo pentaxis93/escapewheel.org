@@ -56,5 +56,10 @@ cannot be taken back by a later change, so it is kept out from the start.
   saying which it supersedes, and the first is kept.
 - A change of design is specified in `docs/superpowers/specs/` and planned in
   `docs/superpowers/plans/`, each file named by its date.
+- The decisions of architecture that shape the site, its machinery and its
+  published form, are recorded in `docs/adr/`, indexed in the README. A change
+  that makes such a decision, or meets one not yet recorded, writes or amends
+  its record in the same change and updates the index
+  ([ADR 0001](docs/adr/0001-escapewheel-org-records-the-decisions-of-its-public-face-here.md)).
 - A commit's subject is one imperative sentence saying what changed, with no
   prefix; its body gives the reason where the subject cannot.
