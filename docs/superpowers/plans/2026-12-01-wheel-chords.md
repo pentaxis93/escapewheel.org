@@ -69,9 +69,12 @@ three terms in the glossary and two lines of the program's own.
 - **A station with one face renders as it does today.** Its markup is
   byte for byte the present markup, apart from the class names Part 1
   renames and the lines Part 5 rewords.
-- **No published address, Atom id, or syndicated feed item changes.**
-  `/entries/9-unison/` and its item in `feed.xml` are byte for byte what
-  they are on `main` (Task 2.2 and Task 3.5 prove it).
+- **No published address, Atom id, or syndicated feed item changes by
+  this change's doing.** `/entries/9-unison/` keeps its address, and its
+  item in `feed.xml` is what it is on `main` at the same glossary (Task
+  2.2 and Task 3.5 prove it). A term the glossary newly links inside an
+  old item's text is the glossary's doing, as at every change of the
+  glossary, and the deploy's step 3 tells the two apart.
 - **The operator's own copy is not reworded:** `site/copy/`, a domain's
   telling, the lines of `site/wheel/`, and every glossary definition but
   Chord, Station, and Working. Part 5 lists what it proposes and changes
@@ -117,9 +120,13 @@ three terms in the glossary and two lines of the program's own.
    so that Part 1 changes the model and the check and nothing drawn. Parts
    2 and 3 replace each call with `entries_of`, and Task 3.6 deletes
    `entry_of`.
-6. **Every fixture lists exactly the faces it publishes.** The check now
-   refuses a listed face with no entry, so a test that publishes one face
-   lists one. `common::two_parts` is replaced by `common::apex`, below.
+6. **A fixture lists the faces it publishes, and `common::entry` does
+   it.** The check now refuses a listed face with no entry, and most of
+   the 110 tests run on the real Hub, which `site_in` copies and which
+   lists every published face. So `site_in` strips every `faces` line
+   from the wheel it copies, and `entry` and `unkept_entry` list the face
+   they publish at the station of their number. A test that writes its
+   own wheel writes it before its entries, or lists its faces in it.
 7. **One made-up Wheel with chords serves every test of a chord.** Its
    files are `tools/test/chord/`, read by the Rust tests and by the script
    that makes the browser tests' site, so the two cannot drift apart. It
@@ -152,7 +159,7 @@ three terms in the glossary and two lines of the program's own.
 | `tools/site/src/check.rs` | the rules on faces; the entries sorted into the Wheel's order; the messages' words |
 | `tools/site/src/render.rs` | `entries_of`, `faces_linked`, `chord_nav`; the ledger's unit; the feed; the frontier; the Installation page; the twins |
 | `tools/site/src/dial.rs` | `Tick`, and the chord's mark |
-| `tools/site/tests/common/mod.rs` | `apex`, `keep`, `published`, `manifest`, `chords` |
+| `tools/site/tests/common/mod.rs` | `site_in` and `entry` by Decision 6; `keep`, `published`, `manifest`, `chords` |
 | `tools/site/tests/check.rs`, `tools/site/tests/render.rs` | the fixtures by Decision 6; the new tests |
 | `tools/test/chord/0-hub.toml`, `tools/test/chord/entries.tsv` | create: the made-up Wheel with chords |
 | `tools/test/chord-site.sh` | create: makes that Wheel's source tree for the browser tests |
@@ -322,28 +329,46 @@ and the rendered site's text is what it was.
   in `tools/site/tests/common/mod.rs`:
 
   ```rust
-  /// A hub whose apex is Clearing (seq 0) and Strength (seq 1), each
-  /// listing the faces given, and a far part with Water (seq 2) and no
-  /// face. A test lists exactly the faces it publishes.
-  pub fn apex(root: &Path, clearing: &[&str], strength: &[&str]);
+  /// As now, and then: strips every `faces` line from the wheel it
+  /// copied, so that a made-up site's stations list only what its test
+  /// publishes.
+  pub fn site_in(dir: &Path);
+
+  /// As now, and then: lists the face at the station whose `seq` is `n`,
+  /// at the end of its list, where the wheel holds such a station and no
+  /// station lists the face yet. `unkept_entry` does the same.
+  pub fn entry(root: &Path, n: u32, face: &str, name: &str);
+
+  /// Lists a face at the station of this `seq`, at the end of its list:
+  /// what `entry` does, for a test that needs it apart.
+  pub fn cast(root: &Path, seq: u32, face: &str);
 
   /// Keeps one more of the repository's faces in a made-up site, as
   /// `site_in` keeps Salt & Void and Panthera.
   pub fn keep(root: &Path, face: &str);
   ```
 
-  `two_parts` is removed, and each of its 24 uses becomes `apex` with the
-  faces that test publishes. The tests:
+  `cast` edits the wheel's text: it finds the one `seq = <n>` line among
+  `site/wheel/*.toml` and, in that station's table, adds the face to its
+  `faces` line or writes one. `two_parts` stays, and lists no face: its
+  24 uses then pass wherever the wheel is written before the entries, and
+  a test that writes the wheel after its entries is turned about. A
+  station's `face = \"x\"` written inside a test's own hub becomes
+  `faces = [\"x\"]`, by hand, in the 15 or so hubs of `check.rs` and
+  `render.rs` that hold one; an entry's own `face = ` field, in the same
+  files, is not a station's and stays. `publish.rs`'s fixture runs the
+  check through `site_in` and `entry`, and needs no change of its own.
+  The tests:
 
-  - `a_station_lists_its_faces_in_casting_order`: `apex(root,
-    &["salt-and-void", "panthera"], &[])` with entries `0-salt-and-void`
-    and `0-panthera`, both `number = 0`, passes.
+  - `a_station_lists_its_faces_in_casting_order`: `two_parts`, then
+    entries `0-salt-and-void` and `0-panthera`, both `number = 0`, which
+    `entry` lists at Clearing in that order, passes.
   - `a_face_is_cast_at_one_station_once` (replaces
     `a_face_has_one_working`): a face listed by two stations, and a face
     twice in one list, each give
     `site/wheel/0-hub.toml: Strength lists panthera, which is listed already; a face is cast at one station, once`.
-  - `a_listed_face_has_an_entry`: `apex(root, &["salt-and-void",
-    "panthera"], &[])` with the one entry `0-salt-and-void` gives
+  - `a_listed_face_has_an_entry`: `two_parts`, the entry
+    `0-salt-and-void`, and `cast(root, 0, "panthera")` give
     `site/wheel/0-hub.toml: Clearing lists panthera, which has no entry in entries/; a station lists a face in the change that publishes its entry`.
   - `an_entrys_face_is_listed_by_a_station`: gives
     `entries/1-panthera: no station in site/wheel/ lists its face, panthera`.
@@ -357,6 +382,9 @@ and the rendered site's text is what it was.
     is refused as an unknown field.
 - [ ] **Step 2: Run them.** `cargo test -p site --test check`.
   Expected: the new tests fail, since `faces` is an unknown field.
+  After Step 3, run the whole of `cargo test -p site`: every test that
+  ran on the real Hub with fewer entries than it lists must still pass,
+  by Decision 6.
 - [ ] **Step 3: Implement.** In `Station`, `face` gives way to:
 
   ```rust
@@ -549,8 +577,11 @@ spec gives them.
   ```
 
   `chords` reads the two files from `repo().join("tools/test/chord")`,
-  calls `keep` for the five faces `site_in` does not keep, writes each
-  entry with one made-up section, and writes the manifest with `manifest`.
+  calls `keep` for the five faces `site_in` does not keep, replaces the
+  hub with the made-up one, writes each entry with one made-up section,
+  writes the manifest with `manifest`, and writes `site/copy/door.md`,
+  which `site_in` removes, as the site's own is:
+  `The Wheel is a sequence of watch faces.\n\n[The first entry](/entries/0-salt-and-void/)\n`.
 - [ ] **Step 3: Write the failing test,** in `tools/site/tests/render.rs`:
   `the_wheels_order_is_the_stations_number_then_casting_order`. It
   renders `chords`, and asserts that `llms.txt` lists the entries'
@@ -607,9 +638,9 @@ spec gives them.
     are both `2026-11-28T00:00:02Z`, the later casting first; the feed's
     own `<updated>` is `2026-11-30T00:00:02Z`.
   - `a_feed_item_does_not_change_when_another_face_is_published`: render
-    `apex(root, &["salt-and-void"], &[])` with its one entry and keep the
-    `<entry>…</entry>` of `0-salt-and-void`; then list Panthera after it,
-    add `0-panthera` with a later day, render again, and assert the same
+    `two_parts` with the one entry `0-salt-and-void` and keep its
+    `<entry>…</entry>`; then add `0-panthera`, which `entry` lists after
+    it, with a later day, render again, and assert the same
     `<entry>…</entry>` byte for byte.
 - [ ] **Step 2: Run them.** Expected: the first fails on the order (the
   feed runs by number, reversed); the second passes already, and is kept
@@ -646,11 +677,12 @@ go on to Task 2.4 while the answer comes.
 
 - [ ] **Step 1: Write the test,**
   `the_doors_face_is_the_newest_by_day_then_station_then_casting`. On
-  `chords` the door's link leads to `/entries/2-nadir/`. With Nadir's day
-  set to `2026-11-28` by `published`, three faces share the latest day
-  but one, and Panthera's `2026-11-29` takes the door. With Panthera's
-  day also `2026-11-28`, the door is Nadir's: of one day the highest
-  station, and of one station the later casting.
+  `chords` the door's face leads to `/entries/2-nadir/`, the latest day.
+  With Nadir's day set to `2026-11-28` by `published`, it leads to
+  `/entries/0-panthera/`, whose `2026-11-29` is then the latest. With
+  Panthera's day also `2026-11-28`, four faces share the latest day, and
+  it leads to `/entries/2-nadir/`: of one day the highest station, and of
+  one station the later casting.
 - [ ] **Step 2: Run it.** `newest` takes the last of the greatest by
   `(day, number)`, and the entries stand in the Wheel's order, so the
   last of one station is its later casting: expected to pass with no
@@ -721,7 +753,7 @@ go on to Task 2.4 while the answer comes.
   whose two ends lie further from the center than `RIM`. In
   `tests/render.rs`: `the_dial_marks_a_chord_and_its_key_says_so_only_then`:
   on `chords`, the figure holds two `chord-mark`s and the key holds "A
-  station holding a chord"; on `apex` with one face, neither.
+  station holding a chord"; on `two_parts` with one entry, neither.
 - [ ] **Step 2: Run them.** Expected: fail to compile, `Tick` unknown.
 - [ ] **Step 3: Implement.**
 
@@ -758,7 +790,9 @@ go on to Task 2.4 while the answer comes.
   ));
   ```
 
-  In `70-wheel.css`, `.chord-mark` takes the stroke of `.tick.made`.
+  In `70-wheel.css`, `.chord-mark` takes the stroke of a made tick,
+  under the same scope as that rule, so that the key's swatch is inked
+  too: `:is(.dial-figure, .key-mark) .chord-mark`.
 - [ ] **Step 4: Check.** `cargo test -p site`. Expected: pass.
 - [ ] **Step 5: Commit and push.**
   `git commit -am "Mark a station that holds a chord on the dial, outside its tick"`
@@ -819,16 +853,19 @@ is complete when `bin/check` passes with the browser tests of the chord.
 - [ ] **Step 2: Run it, and render.**
 
   ```sh
-  rm -rf target/chord-src target/check-chord
+  rm -rf target/chord-src target/check-chord target/check-chord-b
   sh tools/test/chord-site.sh target/chord-src
   (cd target/chord-src && ../../target/bin/site render --preview --out ../check-chord)
+  (cd target/chord-src && ../../target/bin/site render --preview --out ../check-chord-b)
+  diff -r target/check-chord target/check-chord-b
   ```
 
-  Expected: no problem printed, and `target/check-chord/index.html`
-  exists.
+  Expected: no problem printed, no difference, and
+  `target/check-chord/index.html` exists.
 - [ ] **Step 3: Put it in `bin/check`,** after the two renders are
-  compared and before `node tools/frames/test-site.mjs`: the three lines
-  of Step 2. Say so in the file's opening comment.
+  compared and before `node tools/frames/test-site.mjs`: the five lines
+  of Step 2, so that two renders of a Wheel with chords are also held
+  byte for byte alike. Say so in the file's opening comment.
 - [ ] **Step 4: Commit.**
   `git commit -am "Render a made-up Wheel with chords for the browser tests"`
 
@@ -915,6 +952,14 @@ is complete when `bin/check` passes with the browser tests of the chord.
   and `faces_linked`'s span; the map's grid holds one
   `<figure class="map-face chord">` with both faces in
   `<div class="faces">` and the caption `faces_linked` gives.
+  And `a_tags_page_lists_faces_each_under_its_station`: on `chords`,
+  with `fact(root, "2-tide-basin", "tags = [\"direction:clearing\"]")`
+  and the same for `2-nadir`, `tags/direction/clearing/index.html` lists
+  two items in that order, each a `<li class="station made">` under the
+  name Calcination, the first linking `/entries/2-tide-basin/` as
+  `№ 2 Tide Basin` and the second `/entries/2-nadir/` as `№ 2 Nadir`,
+  and holds no `class="faces"`. It passes once `tag_page` reads
+  `p.station.name`, and holds the rule that tags match faces.
 - [ ] **Step 2: Run it.** Expected: fail.
 - [ ] **Step 3: Implement.** `published` and `published_of` return, for
   each station that holds a face, its entries: `Vec<Vec<&Kept>>`.
@@ -987,6 +1032,7 @@ is complete when `bin/check` passes with the browser tests of the chord.
   .chord .label { display: block; margin: 0 0 var(--space-3); }
   .chord-faces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
   .chord-faces > li { flex: 0 1 var(--well-size); min-width: calc(var(--geometry-face-least) + 2 * var(--dial-ring)); display: grid; justify-items: start; gap: var(--space-2); }
+  .chord-faces .face-link { width: 100%; }
   .chord-faces .well { width: 100%; padding: var(--dial-ring); }
   .chord-faces .ticks { display: none; }
   .chord-faces .name { font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-decoration: none; }
@@ -1097,15 +1143,21 @@ is complete when `bin/check` passes with the browser tests of the chord.
   - at 390 px on `/wheel/hub/` and on `/`: Banishing's two wells stand
     in one row, with one width no less than 74 px; Calcination's three
     wrap, the third below the first; no page scrolls sideways;
-  - at 320 px: the same pages do not scroll sideways;
+  - at 320 px: the same pages, and `/entries/2-meniscus/`, do not scroll
+    sideways, and the chord's wells there are of one width;
   - on `/entries/2-meniscus/` at both widths: the `nav.chord` stands
     after the large well and before the first `.section`; its three
     small wells have one width; the second `li` has
-    `aria-current="page"` and holds no link;
-  - on `/` at 352 px of figure: each `.chord-mark` lies inside the
-    figure's box, clear of every label's box, and further from the
-    figure's center than its station's tick; with the hand on Prāṇa, the
-    hand's line meets no `chord-mark`.
+    `aria-current="page"` and holds no link; and the page asks for
+    `/faces/meniscus/watchface.xml` once, though two wells draw it;
+  - on `/` at a phone's width: each `.chord-mark` lies inside the
+    figure's box, clear of every label's box, of the ticks of the
+    stations beside its own, and of the two hand-offs and their heads,
+    and further from the figure's center than its station's tick; with
+    the hand on Prāṇa, the hand's line meets no `chord-mark`. The
+    fixture's chord at No 0 stands beside the seam, where the incoming
+    hand-off ends, so this check is the one that holds the mark clear of
+    it.
 - [ ] **Step 2: Run.** `bin/check`. Expected: `bin/check: everything passes`.
   Where a check of layout fails, the fix is in `72-chord.css`, within the
   spec's rule (equal, in order, no single station moved), and never in
@@ -1391,7 +1443,10 @@ patch is open.
   1280 px, light and dark. Hold them to the spec: the faces equal, in
   order, nothing between them; no single station moved; the page's own
   face unlinked and otherwise unmarked; the dial's mark legible at a
-  phone's width and clear of the hand.
+  phone's width and clear of the hand, and No 0's mark clear of the
+  hand-off's head beside it; and a chord in the map's grid of faces,
+  which at a phone's width is three cells across, wrapping inside its
+  cell.
 - [ ] **Step 4: Fix what the look asks,** in `72-chord.css` or the
   mark's radius in `dial.rs`, each as its own commit with `bin/check`
   passing; then shoot again.
@@ -1434,9 +1489,17 @@ patch is open.
   branch's head onto `rad/main`'s head. Its title: "Let a station of the
   Wheel hold its faces as a chord". Its description, one paragraph to an
   option: what the change does; that it is held unmerged until
-  2 December 2026 and merges once, with Perfusion's entry; and the list
-  of Task 5.3. In zsh, brace the variables of a refspec:
-  `"${HEAD}:refs/patches"`.
+  2 December 2026 and merges once, with Perfusion's entry; the links the
+  three terms make and unmake, from Task 5.2; and the list of Task 5.3.
+  Set the two commits first and prove them set, since an empty source in
+  a refspec deletes its target; and in zsh brace each variable:
+
+  ```sh
+  head=$(git rev-parse wheel-chords) && base=$(git rev-parse rad/main)
+  test -n "${head}" && test -n "${base}"
+  git push -o no-sync -o "patch.base=${base}" -o "patch.message=${title}" \
+    -o "patch.message=${paragraph}" rad "${head}:refs/patches"
+  ```
 - [ ] **Step 3: Do not merge it.** Note the patch's id on the bead, and
   mail the liaison and the Mayor (`--notify`) that the site work is
   ready and held.
@@ -1460,14 +1523,30 @@ order. Until step 4 nothing here touches `main`.
    `target/bin/site render --preview --out target/last` and read:
    `/entries/9-perfusion/` and `/entries/9-unison/` each show the chord,
    Unison first; `/wheel/hub/#vyana` shows both faces; the door's face
-   is Perfusion; `feed.xml` opens with Perfusion, and Unison's item is
-   byte for byte the item on the live site
-   (`curl -s https://escapewheel.org/feed.xml`); the dial's hand is on
-   No 10 and No 9 bears the chord's mark.
+   is Perfusion; `feed.xml` opens with Perfusion; the dial's hand is on
+   No 10 and No 9 bears the chord's mark. Then compare Unison's item in
+   `target/last/feed.xml` with the live one
+   (`curl -s https://escapewheel.org/feed.xml`): its `<id>`, its
+   `<published>`, and its `<updated>` are the same, and its content
+   differs, if at all, only by term links the glossary has since made or
+   unmade. Any other difference stops the deploy: tell the liaison what
+   differs and wait.
 4. **`main` advances once.** On 2 December 2026, at the liaison's word
-   that the day has come:
-   `git push -o no-sync rad "${HEAD}:refs/heads/main"`, then
-   `rad sync --announce --replicas 1`, and confirm with
+   that the day has come. First `git fetch rad`: if `rad/main` has moved
+   since step 2, rebase the branch onto it, run `bin/check`, publish the
+   new head to the patch, and take step 3 again. Then merge as the
+   radicle skill's "Merge a patch" gives it, by fast-forwarding `main`
+   to the patch's head, with the commit set and proven set first:
+
+   ```sh
+   head=$(git rev-parse wheel-chords)
+   test -n "${head}" && git merge-base --is-ancestor rad/main "${head}"
+   git push -o no-sync rad "${head}:refs/heads/main"
+   rad sync --announce --replicas 1
+   ```
+
+   Never write that refspec with a variable that may be empty: a push of
+   `:refs/heads/main` deletes `main`. Confirm with
    `rad patch show <patch> -v` that the patch is merged.
 5. **One publish.** From a clean checkout of the seed's canonical
    `main`, as `docs/site.md` gives it:
