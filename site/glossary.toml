@@ -17,16 +17,19 @@ definition = "The low-power, always-on state of a watch's display. Each face has
 name = "Apex"
 forms = ["apex"]
 definition = "The Hub's first two workings, Banishing and Strength, which its passes elaborate."
+own = true
 
 [[term]]
 name = "Anchor seed"
 forms = ["anchor seeds", "anchor seed"]
 definition = "A figure or form that stands in a Quarter before its passes are worked out, and anchors it. A seed is not yet a working, and bears no number."
+own = true
 
 [[term]]
 name = "Archetype"
 forms = ["archetype", "archetypes", "Archetype", "archetypal"]
 definition = "An innate, timeless state or figure, such as the strength of a tiger or the stillness of equanimity. Each working holds one."
+own = true
 
 [[term]]
 name = "Austin Osman Spare"
@@ -52,6 +55,7 @@ definition = "Giorgio Agamben's *nuda vita* (*Homo Sacer*, 1995): in his account
 name = "Baseline vacuity"
 forms = ["baseline vacuity", "Baseline Vacuity"]
 definition = "The state a banishing establishes: cleared and receptive, with nothing presiding."
+own = true
 
 [[term]]
 name = "The Brahmavihāras"
@@ -62,16 +66,19 @@ definition = "The four *brahmavihāras* (Pāli, 'divine abidings'), also the *ap
 name = "The Braid"
 forms = ["the Braid", "The Braid", "braids", "braided"]
 definition = "Chora and Zoe interleaved, clearing and charge, as exhalation and inhalation. Every pass is braided so."
+own = true
 
 [[term]]
 name = "Carrier seal"
 forms = ["carrier seal", "Carrier Seal"]
 definition = "The seal at the center of a dial that carries the working's compressed statement."
+own = true
 
 [[term]]
 name = "Charging"
 forms = ["charging", "Charging", "charged"]
 definition = "The Braid's second movement, which is Zoe's: the investing of a cleared vessel with force. Each of the Hub's passes charges under one tradition's set of terms."
+own = true
 
 [[term]]
 name = "Chora"
@@ -82,26 +89,31 @@ definition = "The receptacle (*chōra*) of Plato's *Timaeus*, 48e–52d: the thi
 name = "Clearing"
 forms = ["clearing", "Clearing", "cleared"]
 definition = "The Braid's first movement, which is Chora's: the evacuation of the vessel before each charge. Banishing is the first clearing."
+own = true
 
 [[term]]
 name = "Core payload"
 forms = ["core payload"]
 definition = "A statement of intent without its opening formula, THIS MY WISH: the words that name the state itself."
+own = true
 
 [[term]]
 name = "Domain"
 forms = ["five domains", "domains", "domain"]
 definition = "A division of the Wheel. There are five: the Hub at the center, and the four Quarters round it."
+own = true
 
 [[term]]
 name = "Engine"
 forms = ["Engine"]
 definition = "The pairing on which a face is built: a method of reduction, such as Spare Direct, and a mode of launch, such as the Kinetic Watch-Mounted Sweep."
+own = true
 
 [[term]]
 name = "Escape Wheel"
 forms = ["Escape Wheel"]
 definition = "The Wheel's own prayer wheel, kept in this site's repository. Its prayers are the faces' code, one for each face."
+own = true
 
 [[term]]
 name = "Free belief"
@@ -112,16 +124,19 @@ definition = "Spare's term for belief released from every object and conviction 
 name = "Glance Test"
 forms = ["Glance Test"]
 definition = "The criterion of stealth: at a glance, a face reads as ordinary horological design, and as nothing else."
+own = true
 
 [[term]]
 name = "Horological transmutation"
 forms = ["Horological Transmutation", "Horological transmutation", "horological transmutation", "Transmutation Gate", "transmutation", "Transmute"]
 definition = "The second operation of [the method](/method/): the encoding of a working's symbolic primitive in a dial's geometry, its rings, hands, counts, and motion, until the face passes the Glance Test."
+own = true
 
 [[term]]
 name = "The Hub"
 forms = ["Hub"]
 definition = "The Wheel's center, in Spirit, or Aether, and the first of its five domains: Banishing and Strength, its apex, which its passes elaborate, each of them braided. Its last pass hands off into the East, the first Quarter."
+own = true
 
 [[term]]
 name = "Iddhipāda"
@@ -142,16 +157,19 @@ definition = "Austin Osman Spare's name for the empty, free ground behind all be
 name = "Kinetic choreography"
 forms = ["Kinetic choreography", "kinetic choreography"]
 definition = "A dial's program of motion: the periods, phases, and directions of its moving elements."
+own = true
 
 [[term]]
 name = "Kinetic Watch-Mounted Launch"
 forms = ["Kinetic Watch-Mounted Launch", "Launch"]
 definition = "The mode in which a sigil is set off not by a single act but by a dial's continuous motion, and released in ordinary glances. The Sweep and the Passive Kinetic Somatic Loop are two of its choreographies."
+own = true
 
 [[term]]
 name = "Kinetic Watch-Mounted Sweep"
 forms = ["Kinetic Watch-Mounted Sweep", "The Sweep"]
 definition = "A Launch in which a sweeping hand passes the sigil nodes in turn."
+own = true
 
 [[term]]
 name = "Lust of result"
@@ -192,21 +210,25 @@ definition = "Sanskrit, 'succession': the unbroken chain of teacher and disciple
 name = "Parametric encoding"
 forms = ["Parametric encoding", "parametric encoding"]
 definition = "The mapping of a symbolic primitive's letter counts onto the countable features of a dial: its segments, notches, rungs, and pins."
+own = true
 
 [[term]]
 name = "Pass"
 forms = ["Pass", "a pass", "its passes", "Its passes"]
 definition = "An elaboration within a domain, which pairs a clearing strand with a charging one, each in its tradition's own terms. The Hub's passes are the first written out: each elaborates its apex, and restates the clearing and the charge in one register, from the somatic to the most subtle."
+own = true
 
 [[term]]
 name = "Passive Kinetic Somatic Loop"
 forms = ["Passive Kinetic Somatic Loop"]
 definition = "A Launch whose dial carries a continuous animation at the body's own tempo, such as a breath, a weightless swell, or a falling drop, so that each glance entrains the nervous system without deliberate effort. A hand's crossing, where there is one, only punctuates it."
+own = true
 
 [[term]]
 name = "Prayer"
 forms = ["prayer", "prayers"]
 definition = "In the Escape Wheel, the code of one face, byte for byte, named by its SHA-256."
+own = true
 
 [[term]]
 name = "Prayer wheel"
@@ -226,7 +248,8 @@ definition = "Chinese, 'the uncarved block': in the *Daodejing*, original simpli
 [[term]]
 name = "Quarter"
 forms = ["Quarters", "Quarter"]
-definition = "One of the four domains that stand round the Hub on the compass quarters of the Lesser Banishing Ritual of the Pentagram, and are travelled clockwise: East, in Air, at dawn; South, in Fire, at noon; West, in Water, at dusk; North, in Earth, at midnight. Each is, like the Hub, a braided pyramid of passes, from gross to subtle, in four layers. Its passes are worked out as the Wheel reaches it, and until then it holds its anchor seeds."
+definition = "One of the four domains that stand round the Hub on the compass quarters of the Lesser Banishing Ritual of the Pentagram, and are traveled clockwise: East, in Air, at dawn; South, in Fire, at noon; West, in Water, at dusk; North, in Earth, at midnight. Each is, like the Hub, a braided pyramid of passes, from gross to subtle, in four layers. Its passes are worked out as the Wheel reaches it, and until then it holds its anchor seeds."
+own = true
 
 [[term]]
 name = "Sanbao"
@@ -237,6 +260,7 @@ definition = "The three treasures of Daoist inner alchemy, *neidan*: *jing*, ess
 name = "Shoal"
 forms = ["shoal"]
 definition = "A set of sigil nodes laid out together on a dial; Salt & Void's six sit around its seal."
+own = true
 
 [[term]]
 name = "Sigil"
@@ -258,6 +282,7 @@ definition = "The first half of the alchemical maxim *solve et coagula*, 'dissol
 name = "Somatic voltage"
 forms = ["somatic voltage"]
 definition = "Zoe as felt intensity: the body's own charge."
+own = true
 
 [[term]]
 name = "Spanda"
@@ -268,21 +293,25 @@ definition = "Sanskrit, 'vibration': in the nondual Śaivism of Kashmir, the sub
 name = "Spare Direct"
 forms = ["Spare Direct"]
 definition = "Austin Osman Spare's method of reduction, applied to a verbless statement: its letters, each kept once, are built into a single sigil."
+own = true
 
 [[term]]
 name = "Statement of intent"
 forms = ["statement of intent", "Statement of intent", "SOI"]
 definition = "A working's one line: THIS MY WISH, then the state, verbless. The dial encodes its letters."
+own = true
 
 [[term]]
 name = "Stealth"
 forms = ["stealth", "Stealth"]
 definition = "The discipline by which a face shows nothing of its sigil, and reads wholly as an ordinary watch."
+own = true
 
 [[term]]
 name = "Symbolic reduction"
 forms = ["Symbolic Reduction", "Symbolic reduction", "symbolic reduction", "symbolic primitive"]
 definition = "The first operation of [the method](/method/): a statement of intent is divided into its clauses and each letter kept once. The letters that remain, counted by clause and as consonants and vowels, are its symbolic primitive."
+own = true
 
 [[term]]
 name = "Taḥliya"
@@ -318,6 +347,7 @@ definition = "The five *vāyus* (Sanskrit, 'winds') of yogic physiology, also th
 name = "Verbless"
 forms = ["verbless", "Verbless"]
 definition = "Without a verb, and so without process or duration: the state is named as already so."
+own = true
 
 [[term]]
 name = "Vessel"
@@ -333,6 +363,7 @@ definition = "The three *vimokkhamukha* (Pāli, 'doors of liberation'): *suñña
 name = "Ward geometry"
 forms = ["ward geometry", "Ward Geometry"]
 definition = "The rings, axes, and frames that contain a dial's seal."
+own = true
 
 [[term]]
 name = "Watch Face Format"
@@ -348,6 +379,7 @@ definition = "Google's operating system for watches, in whose Watch Face Format 
 name = "wff_web"
 forms = ["wff_web"]
 definition = "The program that draws a face from its Watch Face Format code in a browser, at a pinned commit."
+own = true
 
 [[term]]
 name = "Widdershins"
@@ -358,6 +390,7 @@ definition = "Counterclockwise: contrary to the sun's apparent course."
 name = "Working"
 forms = ["working", "workings", "Working"]
 definition = "One station of the Wheel: a single archetype, formulated as a verbless statement of intent and transmuted into the geometry of a watch dial by [the method](/method/)."
+own = true
 
 [[term]]
 name = "Wu"
@@ -373,6 +406,7 @@ definition = "Chinese, 'non-action': action that does not contend with the cours
 name = "Zero point"
 forms = ["zero point", "zero-point"]
 definition = "The center from which the Wheel proceeds and to which it returns: empty at the outset, full at the close. Salt & Void holds it."
+own = true
 
 [[term]]
 name = "Zoe"

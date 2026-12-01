@@ -337,3 +337,34 @@ step 3) to settle:
   of the present glossary is broken so in `entries/`, `site/copy/`, or
   `site/wheel/`. The render's rules of linking are not glossary-pass's to
   change; the finding goes in the once-over's report.
+
+## The present terms of the site's own
+
+Marked `own = true` on 2026-12-01, each read against the method page, the
+Wheel's files, and the entries' use. A term is the site's own when it is a
+coinage or a tool of the site's, or when its definition gives only the
+site's own sense of a word and claims nothing of a tradition: Apex, Anchor
+seed, Archetype, Baseline vacuity, The Braid, Carrier seal, Charging,
+Clearing, Core payload, Domain, Engine, Escape Wheel, Glance Test,
+Horological transmutation, The Hub, Kinetic choreography, Kinetic
+Watch-Mounted Launch, Kinetic Watch-Mounted Sweep, Parametric encoding,
+Pass, Passive Kinetic Somatic Loop, Prayer, Quarter, Shoal, Somatic
+voltage, Spare Direct, Statement of intent, Stealth, Symbolic reduction,
+Verbless, Ward geometry, wff_web, Working, and Zero point (34). None links
+an outside page; Horological transmutation and Symbolic reduction link the
+method page.
+
+Left to their lineages, since each definition gives a tradition's or a
+discipline's account: Banishing ("the classical preliminary operation"),
+Sigil, Vessel (with alchemy's *vas Hermetis*), Kia and Zos (Spare's, with
+the site's own sentence), Morphology (the study of form), Widdershins,
+Ambient mode, OLED, Wear OS, Watch Face Format, Lust of result (from
+*Liber AL vel Legis*), Free belief, Neither-Neither, Psychic censor, and
+Austin Osman Spare, with every term that already names a tradition.
+
+Two readings to note. Spare Direct is the site's name for its engine, and
+its definition's account of Spare's method rests on the Austin Osman Spare
+term, which its form links. The Hub's "in Spirit, or Aether" and Zero
+point's "full at the close" are the site's own glosses, which the Wheel's
+files do not state in those words. Quarter's definition now reads
+"traveled", in the repository's American spelling.
