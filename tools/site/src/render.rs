@@ -1143,14 +1143,31 @@ fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
     ))
 }
 
-/// The home page's door, under its title: the first entry's face, small and
-/// leading to its entry, beside the door's copy, which says plainly what the
-/// Wheel is and where a reader goes next. The copy's terms are linked, and
-/// its own links stand as written. A site with no entry yet shows the copy
-/// alone.
+/// The newest of `entries`: the one published on the latest day, and of
+/// several published that day the highest numbered, as the feed orders
+/// them.
+fn newest(entries: &[(Entry, Option<Face>)]) -> Option<&(Entry, Option<Face>)> {
+    entries
+        .iter()
+        .max_by_key(|(entry, _)| (day(&entry.facts.published), entry.facts.number))
+}
+
+/// The home page's door, under its title: the newest entry's face, small
+/// and leading to its entry, beside the door's copy, which says plainly what
+/// the Wheel is and where a reader goes next. The face follows the Wheel as
+/// entries go up, with no hand at each (the operator's decision of
+/// 2026-12-01). Nothing beside it names that entry, so the face is a link a
+/// keyboard and a screen reader meet too, named for its entry. The copy's
+/// terms are linked, and its own links stand as written. A site with no
+/// entry yet shows the copy alone.
 fn door(copy: &str, links: &Links, entries: &[(Entry, Option<Face>)]) -> Result<String, String> {
-    let face = entries.first().map_or_else(String::new, |(entry, face)| {
-        small_linked(face.as_ref(), entry)
+    let face = newest(entries).map_or_else(String::new, |(entry, face)| {
+        format!(
+            "<a class=\"face-link\" href=\"{}\" aria-label=\"{}, the newest entry\">{}</a>\n",
+            entry_path(entry),
+            escape(&format!("{} {}", number(entry), entry.facts.name)),
+            small(face.as_ref()).trim_end()
+        )
     });
     Ok(format!(
         "<div class=\"door\">\n{face}<div class=\"door-copy\">\n{}</div>\n</div>\n",

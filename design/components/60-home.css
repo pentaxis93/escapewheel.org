@@ -4,6 +4,8 @@ h1.label { margin-top: var(--space-12); }
    beside the first entry's face, a small dial as the map's are. */
 .door { --dial-size: 96px; --dial-ring: 5px; display: flex; align-items: center; gap: var(--space-6); max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-6); }
 .door .well { width: calc(var(--dial-size) + 2 * var(--dial-ring)); padding: var(--dial-ring); }
+/* The door's face is a link a keyboard meets, so its focus ring is round. */
+.door .face-link:focus-visible { border-radius: 50%; }
 .door-copy { font: var(--type-lead)/1.5 var(--font-text); text-wrap: pretty; }
 .door-copy p { margin: 0; }
 /* Where a reader goes next is set as a face's caption is on the map. */

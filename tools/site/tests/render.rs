@@ -1399,7 +1399,7 @@ fn the_opening_sets_its_three_ideas_and_what_comes_of_them_as_one_figure() {
 }
 
 #[test]
-fn the_door_says_what_the_wheel_is_beside_its_first_entrys_face() {
+fn the_door_says_what_the_wheel_is_beside_its_newest_entrys_face() {
     let s = site();
     common::two_parts(s.path());
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
@@ -1421,10 +1421,11 @@ fn the_door_says_what_the_wheel_is_beside_its_first_entrys_face() {
         .find("</div>\n<section class=\"lead\">\n<p>Three ancient ideas. One escape wheel.</p>")
         .unwrap_or_else(|| panic!("{home}"));
     let door = &home[from..to];
-    // The first entry's face, and no other, leads to its entry.
+    // The newest entry's face, and no other, leads to its entry, named for
+    // it: of two published on one day, the higher numbered.
     assert!(
         door.contains(
-            "<a class=\"face-link\" href=\"/entries/0-salt-and-void/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\">\n<div class=\"dial\"><canvas data-face=\"/faces/salt-and-void/\""
+            "<a class=\"face-link\" href=\"/entries/1-panthera/\" aria-label=\"№ 1 Panthera, the newest entry\"><div class=\"well\">\n<div class=\"dial\"><canvas data-face=\"/faces/panthera/\""
         ),
         "{door}"
     );
@@ -1461,6 +1462,18 @@ fn the_door_says_what_the_wheel_is_beside_its_first_entrys_face() {
     let wear = &glossary[glossary.find("<dt id=\"wear-os\">").unwrap()..];
     let wear = &wear[..wear.find("</dd>").unwrap()];
     assert!(wear.contains("<a href=\"/\">The Wheel</a>"), "{wear}");
+    // An entry published on a later day is the newest, whatever its number.
+    let toml = s.path().join("entries/0-salt-and-void/entry.toml");
+    let later = fs::read_to_string(&toml)
+        .unwrap()
+        .replace("published = 2026-11-26", "published = 2026-11-27");
+    fs::write(&toml, later).unwrap();
+    rendered(s.path(), &out, false);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(
+        home.contains("<a class=\"face-link\" href=\"/entries/0-salt-and-void/\" aria-label=\"№ 0 Salt &amp; Void, the newest entry\">"),
+        "{home}"
+    );
 }
 
 #[test]

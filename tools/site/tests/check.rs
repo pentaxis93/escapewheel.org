@@ -318,13 +318,13 @@ fn the_door_is_text_alone_and_sets_no_heading() {
 }
 
 #[test]
-fn the_door_leads_to_the_entry_whose_face_stands_beside_it() {
+fn the_door_leads_to_the_first_entry() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     entry(s.path(), 1, "panthera", "Panthera");
-    // The face is a pointer's link alone, so the copy holds the link a
-    // keyboard and a screen reader meet.
-    let refused = "site/copy/door.md: it holds no link to /entries/0-salt-and-void/, the first entry, whose face stands beside it";
+    // The face beside the door is the newest entry's and a link of its own;
+    // the copy leads to where the Wheel begins.
+    let refused = "site/copy/door.md: it holds no link to /entries/0-salt-and-void/, the first entry, where the Wheel begins";
     write(s.path(), "site/copy/door.md", "What the Wheel is.\n");
     has(s.path(), refused);
     write(

@@ -168,14 +168,15 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             Err(e) => problems.extend(e.lines().map(str::to_owned)),
         }
     }
-    // The first entry's face stands beside the door as a pointer's link
-    // alone, as a face on the map does beside its name, so the door's copy
-    // holds the link to that entry that a keyboard and a screen reader meet.
+    // The door's copy leads a reader to where the Wheel begins, its first
+    // entry, while the face beside it, which the render chooses, is the
+    // newest and is a link of its own (the operator's decision of
+    // 2026-12-01).
     if let (Some(text), Some((first, _))) = (&door, ready.first()) {
         let path = format!("/entries/{}/", first.slug);
         if !markdown::links(text).contains(&path) {
             problems.push(format!(
-                "site/copy/door.md: it holds no link to {path}, the first entry, whose face stands beside it"
+                "site/copy/door.md: it holds no link to {path}, the first entry, where the Wheel begins"
             ));
         }
     }

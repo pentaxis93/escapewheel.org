@@ -381,7 +381,7 @@ each domain, each working's entry, and at the end, the method.
 
 - **`/`:** the home page. Under its title stands the door (see
   [The door](#the-door)): one plain sentence on what the Wheel is, beside
-  the first entry's face, and where a reader goes next. The opening follows.
+  the newest entry's face, and where a reader goes next. The opening follows.
   Its first line is the operator's: "Three ancient
   ideas. One escape wheel." It opens with the three concepts the Wheel rests
   on (Chora, Zoe, and the Braid), the Wheel that comes of them, and the
@@ -519,22 +519,28 @@ colophon, and search. The footer names the domains, each by its label, and the m
 the feed under a small feed sign. Every page's head also names the feed as
 its Atom alternate, so a feed reader finds it from any address.
 
-**The door.** A stranger who lands on the home page learns before
-scrolling that the Wheel is a sequence of watch faces for Wear OS, sees one
-of them, and sees where to go next. The door's words are
-`site/copy/door.md`: a sentence, then a line of links, to the first entry
-and to the Installation page. The
-page sets them under its title and before the opening, which they leave as
-it is, beside the first entry's face, drawn small, as the map draws it, and
-leading to its entry. The face is a pointer's link alone, as a face on the
-map is beside its name, so `site check` refuses a door whose copy holds no
-link to that entry: the copy's link is the one a keyboard and a screen
-reader meet. The sentence's terms are linked, the line of links is
-set as a face's caption is on the map, and the twin opens with the same
-words. The door says what the Wheel is and nothing of how a face is worn.
-The home card's words stay the home copy's first line. A site with no
-`door.md`, or with no word in it, has no door, and one with no entry shows
-the words alone.
+**The door.** A stranger who lands on the home page learns before scrolling
+that the Wheel is a sequence of watch faces for Wear OS, sees one of them,
+and sees where to go next. The door's words are `site/copy/door.md`: a
+sentence, then a line of links, to the first entry and to the Installation
+page. The page sets them under its title and before the opening, which they
+leave as it is, beside the newest entry's face, drawn small, as the map
+draws it, and leading to its entry. The newest entry is the one published on
+the latest day, and of several published that day the highest numbered, as
+the feed orders them; so the face follows the Wheel as entries go up, with
+no hand at each. (The operator's decision, 2026-12-01: the face beside the
+door is always the most recent working. It supersedes this design's first
+entry's face, which was a pointer's link alone, as a face on the map is
+beside its name, with the copy's link to the first entry the one a keyboard
+and a screen reader met.) Nothing beside the face names its entry, so the
+face is a link a keyboard and a screen reader meet too, named for its entry.
+The copy's link to the first entry leads where the Wheel begins, and
+`site check` refuses a door whose copy holds none. The sentence's terms are
+linked, the line of links is set as a face's caption is on the map, and the
+twin opens with the same words. The door says what the Wheel is and nothing
+of how a face is worn. The home card's words stay the home copy's first
+line. A site with no `door.md`, or with no word in it, has no door, and one
+with no entry shows the words alone.
 
 **The opening.** The home copy's first line stands alone, and then its
 three ideas and what comes of them stand as one figure: Chora and Zoe, the
