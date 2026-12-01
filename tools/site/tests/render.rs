@@ -3050,3 +3050,45 @@ fn the_installation_pages_copy_links_the_glossary_and_is_listed_there() {
         "{glossary}"
     );
 }
+
+/// The entries' addresses as a text lists them, in its order, each once.
+fn entry_order(text: &str) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for part in text.split("/entries/").skip(1) {
+        let slug: String = part.chars().take_while(|c| *c != '/').collect();
+        if !out.contains(&slug) {
+            out.push(slug);
+        }
+    }
+    out
+}
+
+/// The made-up Wheel with chords, in the Wheel's order.
+const CHORD_ORDER: [&str; 7] = [
+    "0-salt-and-void",
+    "0-panthera",
+    "1-datum-zero",
+    "2-tide-basin",
+    "2-meniscus",
+    "2-nadir",
+    "3-cupel",
+];
+
+#[test]
+fn the_wheels_order_is_the_stations_number_then_casting_order() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
+    assert_eq!(entry_order(&llms), CHORD_ORDER, "{llms}");
+    let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
+    assert_eq!(entry_order(&sitemap), CHORD_ORDER, "{sitemap}");
+    let page = fs::read_to_string(out.join("entries/0-panthera/index.html")).unwrap();
+    for part in [
+        "<a rel=\"prev\" href=\"/entries/0-salt-and-void/\">",
+        "<a rel=\"next\" href=\"/entries/1-datum-zero/\">",
+    ] {
+        assert!(page.contains(part), "{part:?} in {page}");
+    }
+}

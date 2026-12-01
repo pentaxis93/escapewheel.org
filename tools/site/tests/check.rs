@@ -216,7 +216,7 @@ fn the_manifest_is_in_entry_order() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     has(
         s.path(),
-        "wheel/manifest: it must list each entry's prayer in entry order",
+        "wheel/manifest: it must list each entry's prayer in the Wheel's order",
     );
 }
 

@@ -281,3 +281,62 @@ pub fn fact(root: &Path, entry: &str, line: &str) {
 pub fn words(root: &Path, toml: &str) {
     write(root, "site/tags.toml", toml);
 }
+
+/// Sets an entry's published day, as `2026-11-28`.
+pub fn published(root: &Path, entry: &str, day: &str) {
+    let p = root.join(format!("entries/{entry}/entry.toml"));
+    let facts: String = fs::read_to_string(&p)
+        .unwrap()
+        .lines()
+        .map(|l| {
+            if l.starts_with("published = ") {
+                format!("published = {day}\n")
+            } else {
+                format!("{l}\n")
+            }
+        })
+        .collect();
+    fs::write(&p, facts).unwrap();
+}
+
+/// Writes the Escape Wheel's manifest for these faces, each a face's
+/// directory and its name, in this order, with each prayer's file.
+pub fn manifest(root: &Path, faces: &[(&str, &str)]) {
+    let mut text = String::new();
+    for (face, name) in faces {
+        let h = hash(root, face);
+        fs::copy(
+            root.join("faces").join(face).join("face/watchface.xml"),
+            root.join(format!("wheel/{h}.xml")),
+        )
+        .unwrap();
+        text.push_str(&format!("{h}  {name}\n"));
+    }
+    fs::write(root.join("wheel/manifest"), text).unwrap();
+}
+
+/// The made-up Wheel with chords, `tools/test/chord/`: its hub, its seven
+/// entries with their days, their faces kept, its manifest in the Wheel's
+/// order, and a door, whose copy leads to the first entry.
+pub fn chords(root: &Path) {
+    let dir = repo().join("tools/test/chord");
+    let hub = fs::read_to_string(dir.join("0-hub.toml")).unwrap();
+    parts(root, &[("0-hub", &hub, "")]);
+    let tsv = fs::read_to_string(dir.join("entries.tsv")).unwrap();
+    let rows: Vec<Vec<&str>> = tsv.lines().map(|l| l.split('\t').collect()).collect();
+    for row in &rows {
+        let (n, face, name, day) = (row[0].parse().unwrap(), row[1], row[2], row[3]);
+        if !root.join("faces").join(face).exists() {
+            keep(root, face);
+        }
+        entry(root, n, face, name);
+        published(root, &format!("{n}-{face}"), day);
+    }
+    let faces: Vec<(&str, &str)> = rows.iter().map(|r| (r[1], r[2])).collect();
+    manifest(root, &faces);
+    write(
+        root,
+        "site/copy/door.md",
+        "The Wheel is a sequence of watch faces.\n\n[The first entry](/entries/0-salt-and-void/)\n",
+    );
+}

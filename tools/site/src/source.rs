@@ -681,6 +681,25 @@ impl Station {
     }
 }
 
+/// Where each listed face stands in the Wheel's order: its station's number,
+/// then its place in the station's list, which is the order of casting. A
+/// station with no number gives its faces none.
+#[must_use]
+pub fn wheel_order(parts: &[Part]) -> BTreeMap<&str, (u32, usize)> {
+    parts
+        .iter()
+        .flat_map(|part| part.facts.sets.iter().flat_map(|s| &s.stations))
+        .filter_map(|station| station.seq.map(|seq| (station, seq)))
+        .flat_map(|(station, seq)| {
+            station
+                .faces
+                .iter()
+                .enumerate()
+                .map(move |(i, face)| (face.as_str(), (seq, i)))
+        })
+        .collect()
+}
+
 /// Whether a group's sets are a braid: exactly two, each under its own
 /// heading, as a pass's clearing strand and its charging strand.
 #[must_use]

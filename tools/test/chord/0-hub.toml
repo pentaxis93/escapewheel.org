@@ -1,0 +1,50 @@
+# A made-up Hub with chords, for the tests of a station that holds more
+# than one face: a chord of two at the apex, whose second face is
+# published after two higher stations'; a chord of three, two of its faces
+# published on one day; and the frontier at No 3, behind which both chords
+# stand. tools/test/chord/entries.tsv gives the entries.
+label = "The Hub"
+name = "The vessel and the engine"
+element = "Spirit"
+theme = "Clearing and ignition"
+
+[[set]]
+group = "The apex"
+heading = "Clearing"
+
+[[set.station]]
+name = "Banishing"
+seq = 0
+line = "A made-up line."
+faces = ["salt-and-void", "panthera"]
+
+[[set]]
+group = "The apex"
+heading = "Charging"
+
+[[set.station]]
+name = "Strength"
+seq = 1
+faces = ["datum-zero"]
+
+[[set]]
+group = "Pass 1 · The body"
+heading = "Clearing, by solve"
+
+[[set.station]]
+name = "Calcination"
+seq = 2
+faces = ["tide-basin", "meniscus", "nadir"]
+
+[[set.station]]
+name = "Dissolution"
+seq = 4
+
+[[set]]
+group = "Pass 1 · The body"
+heading = "Charging, by the five vāyus"
+
+[[set.station]]
+name = "Prāṇa"
+seq = 3
+faces = ["cupel"]

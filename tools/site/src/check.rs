@@ -164,6 +164,19 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             Err(e) => problems.extend(e.lines().map(str::to_owned)),
         }
     }
+    // The entries go on in the Wheel's order: the station's number, then the
+    // order in which its faces were cast, as its list gives it. A face no
+    // station lists keeps its number, after the faces listed there; the
+    // check below refuses it.
+    let (parts, mut found) = source::parts(root);
+    problems.append(&mut found);
+    let order = source::wheel_order(&parts);
+    ready.sort_by_key(|(e, _)| {
+        order
+            .get(e.facts.face.as_str())
+            .copied()
+            .unwrap_or((e.facts.number, usize::MAX))
+    });
     // The door's copy leads a reader to where the Wheel begins, its first
     // entry, while the face beside it, which the render chooses, is the
     // newest and is a link of its own (the operator's decision of
@@ -177,8 +190,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         }
     }
     problems.extend(wheel(root, &ready));
-    let (parts, mut found) = source::parts(root);
-    problems.append(&mut found);
     problems.extend(places(&parts, &ready));
     problems.extend(sequence(&parts, &ready));
     let layers = match source::layers(root) {
@@ -437,7 +448,7 @@ fn wheel(root: &Path, entries: &[(Entry, Option<Face>)]) -> Vec<String> {
             .map(|p| format!("{}  {}", p.hash, p.name))
             .collect();
         problems.push(format!(
-            "wheel/manifest: it must list each entry's prayer in entry order, under the entry's name: {}",
+            "wheel/manifest: it must list each entry's prayer in the Wheel's order, under the entry's name: {}",
             if want.is_empty() { "none".to_owned() } else { want.join(" | ") }
         ));
     }
