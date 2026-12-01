@@ -49,12 +49,26 @@ What was read and not gathered:
 - the tags, which glossary-pass leaves alone;
 - proper names that are no term: the typefaces (Montserrat, DM Mono,
   Cormorant Garamond, Cinzel, Jost, DM Serif Display, Albert Sans, Source
-  Serif 4, IBM Plex Mono), Pujie, the SIL Open Font License, E. J. Gold's
+  Serif 4, IBM Plex Mono, Manrope), Pujie, the SIL Open Font License, E. J. Gold's
   book, Plato, and the dial's own names for its parts (Solar Cage Bridge,
   Containment Arc, Widdershins Vortex Arc, Banishing Sweep, Basin Ripple
   Ring, Flowing Current Arc, Node collar);
 - the deities among the seeds (Sarasvatī, Hanumān, Mahākāla, Gaṇeśa),
   named in their own places only.
+
+No 10 Diaphane was gathered on 2026-12-01, after its entry reached
+`main` (fcf4783, 18:06Z) and the once-over's branch was rebased onto it.
+Its sections were read whole as the others were, with what the helper
+lists on its page. Its six candidates are rows 117 to 122, its own words
+set aside close the next table, and its uses of words the other entries
+already brought take the case their rows give: "diamond-lancet" (row 39),
+"central boss" (row 42), "opacity envelope" (row 56), "clause" and
+"Clauses" (row 99), "Full unique set" and "unique letters" (row 105), and,
+among the words set aside, its sine, opacity, hairlines, ticks, gradients
+and bevels, faceted blades, consonants and vowels, and the field notes'
+"non-dual coherence" (as row 20's). Manrope, the face's numeral's
+typeface, joins the proper names below. The rest of its words of art
+link now: every one is a present term's form or the once-over's.
 
 The Install page was added to the pages gathered on 2026-12-01: its copy
 uses Wear OS and Watch Face Format and sat outside the pages the pass first
@@ -193,6 +207,12 @@ step 3) decides its forms.
 | 114 | Braided pyramid | the site's own | (own) | "braided pyramid" (4) | East: sarasvati; South: mahakala; West: mudita; North: upekkha | no | The four layers' text. | A form of a present term: "braided" joins The Braid, so that "braided pyramid" links through it. |
 | 115 | The Center | the site's own | (own) | "Center" (4) | East: sarasvati; South: mahakala; West: mudita; North: upekkha | no | "back to the Center" (the fourth layer's line) names the Hub. | A form of a present term: "the Center" joins The Hub, so that "back to the Center" (the fourth layer's line) links. |
 | 116 | Biometric launch | the site's own | (own) | "Biometric Watch-Mounted Launch" (1), "Biometric" (1) | Panthera: crafting, reflections | no | Panthera's "Kinetic/Passive Biometric Watch-Mounted Launch": Launch links, and Biometric is the variant. | A form of a present term: "Launch" joins the Kinetic Watch-Mounted Launch, so that Panthera's "Kinetic/Passive Biometric Watch-Mounted Launch" links at "Launch", and "Biometric" stays the variant. |
+| 117 | Anattā | a tradition's word | buddhism | "anattā" (2) | Diaphane: synthesis, formulation | no | "*suññatā* corresponds to *anattā* (non-self)". | Still to come, with Diaphane's own glossary pass: the entry reached `main` after the outside review had read the once-over's list, so its new terms follow the once-over as the routine's quick revision for the entry, with their own reading, and the word reads bare until then. |
+| 118 | Svabhāva-śūnyatā | a tradition's word | buddhism | "svabhāva-śūnyatā" (1) | Diaphane: synthesis | no | Emptiness of own-nature, the Mahāyāna's term, which the entry sets beside the Pāli canon's *suññatā*. | Still to come, with Diaphane's own glossary pass: the entry reached `main` after the outside review had read the once-over's list, so its new terms follow the once-over as the routine's quick revision for the entry, with their own reading, and the word reads bare until then. |
+| 119 | Zang thal | a tradition's word | buddhism | "zang thal" (1) | Diaphane: synthesis | no | Dzogchen's term ("unobstructed transparency"). | Still to come, with Diaphane's own glossary pass: the entry reached `main` after the outside review had read the once-over's list, so its new terms follow the once-over as the routine's quick revision for the entry, with their own reading, and the word reads bare until then. |
+| 120 | Ākāśa | a tradition's word | to be found: a Sanskrit word in a Buddhist passage | "ākāśa" (1) | Diaphane: formulation | no | "spatial metaphors of open sky (*ākāśa*)". Its lineage is settled with its source. | Still to come, with Diaphane's own glossary pass: the entry reached `main` after the outside review had read the once-over's list, so its new terms follow the once-over as the routine's quick revision for the entry, with their own reading, and the word reads bare until then. |
+| 121 | Mystery hands | horology | horology | "mystery hour and minute hands" (1) | Diaphane: crafting | no | Hands that float with no visible link to the movement. The phrase the entry writes splits the term, so its form is chosen with the term. | Still to come, with Diaphane's own glossary pass: the entry reached `main` after the outside review had read the once-over's list, so its new terms follow the once-over as the routine's quick revision for the entry, with their own reading, and the word reads bare until then. |
+| 122 | Pinion | horology | horology | "pinion" (2) | Diaphane: crafting, reflections | no | "no central pinion". The other entries' "pinion cap" is row 41's. | Still to come, with Diaphane's own glossary pass: the entry reached `main` after the outside review had read the once-over's list, so its new terms follow the once-over as the routine's quick revision for the entry, with their own reading, and the word reads bare until then. |
 
 ## Read and set aside
 
@@ -237,6 +257,12 @@ to be candidates here.
 | Charging loop | Datum Zero: reflections | "a passive charging loop" (Datum Zero, reflections): Charging links, and the phrase is description, not a term. |
 | Kinetic choreography | Salt & Void: crafting; Panthera: crafting; Datum Zero: crafting; Tide Basin: crafting; Meniscus: crafting; Nadir: crafting; Cupel: crafting; Athanor: crafting; Thermal: crafting; Unison: crafting | Already a term, and links where used. |
 | Operational field | Salt & Void: synthesis; Panthera: synthesis | Description ("the operational field", "the operational container"), not a term. |
+| Dzogchen | Diaphane: synthesis | Names a tradition ("in Dzogchen terms"), not a term of art; its term, *zang thal*, is row 119. |
+| Diaphanēs | Diaphane: crafting | The Greek word the entry's name honors, in the crafting section's opening line: an etymology, not a term the page uses. |
+| *Suññaṃ attena vā attaniyena vā* | Diaphane: synthesis | A quotation of the canon's Pāli, glossing *suññatā*, not a term. |
+| Reticle | Diaphane: crafting | Description of the seconds indicator's shape ("a hollow cobalt-blue diamond reticle"). |
+| Aperture | Diaphane: crafting | Ordinary English as used ("the inner aperture rim", "the open 9-segment central aperture"); the Date aperture keeps its own phrase. |
+| Transit loop | Diaphane: crafting | Description ("a 17-second continuous transit loop"), as the charging loop is. |
 
 ## The present terms and where they link now
 
@@ -457,7 +483,38 @@ check refuses `main`'s shapeless glossary (225 lines).
   the Sigil node's form; and five links in glossary definitions whose
   words those definitions, rewritten, no longer use.
 
-Against the published site the diff has 369 lines; the rest of the
-difference is site-review's link-once change, merged on `main` and not
-yet published, which unmakes every later use of a term on a page.
+Read again on 2026-12-01 after the rebase onto `main` at fcf4783, which
+brought Diaphane, the fold of each entry's Horological Transmutation, and
+the face beside the door: against a render of that commit, made by its own
+site tool, the diff has 230 lines, 196 made and 34 unmade. Outside
+Diaphane's page they are the lines read above. Diaphane's five are made by
+the once-over's terms and forms and were read in place: "Full unique set"
+(crafting), "clause" ("a symmetric 7 · 9 · 7 clause structure"),
+"letter-space", and "referent" ("Shifting the referent from perceptual
+awareness to impersonal BEING", the dictionary's sense, which the term's
+first sentence gives), in the formulation; and "prāṇamaya" in the field
+notes, the vital sheath, a member of Pañca-kośa's family. Each is the term.
+
+Against the published site the diff had 369 lines before the rebase; the
+rest of the difference was site-review's link-once change, then merged on
+`main` and not yet published, which unmakes every later use of a term on a
+page. Main was published again at 7e005fa (18:49Z), with Diaphane and
+the colophon's last change, and against the site as published then the
+diff is the same 230 lines as against `main`, read above.
+
+Read once more after the rebase onto `main` at 8bbc8ba, published at once,
+which lets a fold link its own first uses apart from the page's open prose
+(the operator's decision of 2026-12-01): against the published site the
+diff has 242 lines, 207 made and 35 unmade. The twelve not read above are
+the fold's rule meeting the once-over's terms, and each was read in place
+and is the term: in the folds, Panthera's "clause" (each clause's letter
+count), Datum Zero's "earthing" (the earthing rods and bars), Meniscus's
+"meniscus" (its meniscus rim), Nadir's "laminar" and "nadir" (the laminar
+release at the nadir throat, the dial's lower nadir arc), and Unison's
+"five sheaths"; in the open prose, now linked since the fold no longer
+takes the page's first use, Panthera's "tourbillon" (reflections),
+Athanor's "chapter ring" and "date window" (field notes), and Thermal's
+"zenith" (reflections); and on Salt & Void, "sigil glyphs" in the field
+notes, now the Sigil node's, where the bare "sigil" inside it is unmade,
+as above.
 
