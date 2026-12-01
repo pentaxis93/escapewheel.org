@@ -90,6 +90,8 @@ pub fn sources(terms: &[Term], lineage: Option<&str>) -> Result<Vec<String>, Str
     let mut lines = Vec::new();
     for &family in LINEAGES.iter().filter(|l| lineage.is_none_or(|n| n == **l)) {
         // Each source, by its cite, url and rung, with the terms that rest on it.
+        // The terms are in byte order, as a listing for a session to read, not the
+        // glossary page's alphabetical order: it needs no locale and is stable.
         let mut by_source: BTreeMap<SourceKey, BTreeSet<(&str, &str)>> = BTreeMap::new();
         for term in terms
             .iter()

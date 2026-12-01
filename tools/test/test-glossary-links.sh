@@ -43,10 +43,15 @@ run() {
 	code=$?
 	set -e
 }
-# expect <what> <code> <output>: the last run exited with code, printing output.
+# expect <what> <code> <output> [<reason>]: the last run exited with code,
+# printing output, and, where a reason is given, saying it on stderr.
 expect() {
-	if [ "$code" != "$2" ] || [ "$out" != "$3" ]; then
+	ok=1
+	[ "$code" = "$2" ] && [ "$out" = "$3" ] || ok=0
+	[ $# -lt 4 ] || grep -F -q -- "$4" "$t/err" || ok=0
+	if [ "$ok" = 0 ]; then
 		echo "FAIL: $1: exit $code (wanted $2), printed: $out" >&2
+		sed 's/^/  stderr: /' "$t/err" >&2
 		failed=1
 	fi
 }
@@ -66,7 +71,7 @@ expect "diff, the page changed" 1 "-$alpha
 run diff --against HEAD~0
 expect "diff --against HEAD~0" 1 "-$alpha
 +$beta"
-run diff --against nosuch; expect "diff --against nosuch" 2 ""
+run diff --against nosuch; expect "diff --against nosuch" 2 "" "no commit nosuch"
 
 # A made rendering, compared with: one with the committed link, and one without.
 mkdir -p "$t/same/x" "$t/other/x"
@@ -80,7 +85,7 @@ expect "diff --rendering, another rendering" 1 "+$beta
 -/x/${tab}s${tab}gamma${tab}/glossary/#c"
 git checkout -q page.html
 run diff --rendering "$t/same"; expect "diff --rendering, the same" 0 ""
-run diff --rendering "$t/nowhere"; expect "diff --rendering, none there" 2 ""
+run diff --rendering "$t/nowhere"; expect "diff --rendering, none there" 2 "" "no rendering at"
 # A relative rendering is read from where the script was run.
 set +e
 out=$(cd "$t" && sh "$script" diff --rendering same 2> "$t/err")
@@ -90,14 +95,30 @@ expect "diff --rendering, relative" 0 ""
 
 # A tree the render refuses.
 : > refuse
-run list; expect "list, the render refused" 2 ""
-run diff; expect "diff, the render refused" 2 ""
+run list; expect "list, the render refused" 2 "" "was refused"
+run diff; expect "diff, the render refused" 2 "" "was refused"
 rm refuse
 
-run diff --published; expect "diff --published, no rad remote" 2 ""
+run diff --published; expect "diff --published, no rad remote" 2 "" "cannot be had from the seed"
+
+# The script cannot run, for a reason outside its own checks: exit 2, never 1,
+# which diff keeps for links that differ. Each is a place the script writes
+# made unwritable by a file or a directory standing where it wants the other.
+rm -rf target
+mkdir target
+: > target/glossary-links
+run list; expect "list, the work place is a file" 2 "" "cannot make"
+run diff; expect "diff, the work place is a file" 2 "" "cannot make"
+rm target/glossary-links
+mkdir -p target/glossary-links/archive.tar
+run diff --against HEAD; expect "diff, the archive cannot be written" 2 "" "cannot be unpacked"
+rm -r target/glossary-links/archive.tar
+mkdir target/glossary-links/links.out
+run diff --rendering "$t/same"; expect "diff, the links cannot be written" 2 "" "cannot be read"
+rm -rf target
 
 GLOSSARY_LINKS_SITE=$t/none
-run list; expect "list, no tool" 2 ""
+run list; expect "list, no tool" 2 "" "no tool at"
 
 [ "$failed" = 0 ] || exit 1
 echo "All of glossary-links's tests pass."

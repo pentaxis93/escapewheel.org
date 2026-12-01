@@ -382,9 +382,10 @@ that says so, and the form links.
 
 ## Where the step runs
 
-In `docs/new-entry.md`'s routine, after the facts of form are checked against
-the face's code, since that check may still rewrite a sentence, and before the
-checks and the look: run this skill on the entry. And in the once-over, which
+The step belongs in `docs/new-entry.md`'s routine, once the routine names it:
+after the facts of form are checked against the face's code, since that check
+may still rewrite a sentence, and before the checks and the look, run this skill
+on the entry. And in the once-over, which
 runs the steps over what is already published.
 
 The gathering and the research may begin as soon as the draft is taken from the
