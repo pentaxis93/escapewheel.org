@@ -3151,3 +3151,31 @@ fn a_feed_item_does_not_change_when_another_face_is_published() {
     assert!(after[0].contains("/entries/0-panthera/"), "{}", after[0]);
     assert_eq!(after[1], before[0]);
 }
+
+/// The entry the door's face leads to.
+fn door_leads_to(out: &Path) -> String {
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let door = &home[home.find("<div class=\"door\">").unwrap()..];
+    let at = door.find("href=\"").unwrap() + 6;
+    door[at..at + door[at..].find('"').unwrap()].to_owned()
+}
+
+#[test]
+fn the_doors_face_is_the_newest_by_day_then_station_then_casting() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    assert_eq!(door_leads_to(&out), "/entries/2-nadir/");
+    // With Nadir a day earlier, Panthera's is the latest day.
+    common::published(s.path(), "2-nadir", "2026-11-28");
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    assert_eq!(door_leads_to(&out), "/entries/0-panthera/");
+    // Four faces share the latest day: of them the highest station, and of
+    // that station the later casting.
+    common::published(s.path(), "0-panthera", "2026-11-28");
+    let out = s.path().join("out-3");
+    rendered(s.path(), &out, true);
+    assert_eq!(door_leads_to(&out), "/entries/2-nadir/");
+}

@@ -1146,8 +1146,9 @@ fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
 }
 
 /// The newest of `entries`: the one published on the latest day, and of
-/// several published that day the highest numbered, as the feed dates
-/// them.
+/// several published that day the highest station, and of one station the
+/// later casting. The entries stand in the Wheel's order, and of equal keys
+/// `max_by_key` takes the last, so the later casting is taken.
 fn newest(entries: &[(Entry, Option<Face>)]) -> Option<&(Entry, Option<Face>)> {
     entries
         .iter()
