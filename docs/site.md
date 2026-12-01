@@ -7,12 +7,21 @@ routes a person or a session follows. The design is
 
 ## An entry
 
-An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
+The Wheel is a sequence of stations. A station is one place in it, with its
+number and its archetype under its tradition's name, as No 9 Vyāna, and it
+holds the watch faces cast there: one, or after a return to the station,
+several. Each face is a working of its own, the whole act from its
+formulation to its publication, and is kept under `faces/<face>/`. Its
+entry is its page on the site, `entries/<number>-<face>/`, which bears its
+station's number. A station that holds more than one face holds a chord:
+its faces, taken together in the order they were cast, with no root and no
+rank among them. [The Wheel's domains](#the-wheels-domains) gives how a
+station lists its faces. An entry holds:
 
-- `entry.toml` holds the fixed facts:
+- `entry.toml`, the fixed facts:
 
   ```toml
-  number = 1                 # its working's seq in site/wheel/
+  number = 1                 # its station's seq in site/wheel/
   name = "Panthera"          # the face's name, as its manifest gives it
   face = "panthera"
   published = 2026-11-30     # the day the entry goes up
@@ -67,30 +76,34 @@ An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
   A section writes no link to the site's own pages: the render makes them,
   so that every entry links alike and its words stay the draft's. On the
   entry's page, the first use of a glossary term's form links to the term,
-  the first use of a working's name, as `site/wheel/` writes it, to the
-  working's place on its domain's page, and the first use of an entry's name
-  to the entry; a later use, in the same section or another, does not. The
+  the first use of a station's name, as `site/wheel/` writes it, to the
+  station's place on its domain's page, and the first use of an entry's name
+  to the entry, so that a face's notes that name another face of its chord
+  link to it; a later use, in the same section or another, does not. The
   Morphology's fold counts on its own: within it, the first use of each
   links, and a use there is no first use for the rest of the page. A name
   matches whole and as written, case and diacritics and all, so a draft
-  names a working as the Wheel does (`Samāna`, `Prāṇa`) and a face by its
-  name (`Athanor`). An entry links neither its own working nor itself, a
-  name two workings bear links to neither, and a name that is also a term's
+  names a station as the Wheel does (`Samāna`, `Prāṇa`) and a face by its
+  name (`Athanor`). An entry links neither its own station nor itself, a
+  name two stations bear links to neither, and a name that is also a term's
   form links to the term.
 
 `entry.toml` has those fields and no other, and `site check` refuses a
 field or a file outside these lists.
 
-An entry's `number` is its working's number in the Wheel's canonical
-sequence: the `seq` of the working in `site/wheel/` that names its face.
-Every working carries its `seq`; the Wheel's sequence is settled here, in
-`site/wheel/`, at the operator's word, and a domain's page orders a pass of
-two strands by those numbers alone.
-`site check` refuses a working with no `seq`, a number used twice or left
-out, and an entry whose number is not its working's.
+An entry's `number` is its station's number in the Wheel's canonical
+sequence: the `seq` of the station in `site/wheel/` that lists its face.
+Two entries share a number only by being faces of one station, and the
+pages that list faces from several stations, a tag's page and the
+Installation page, name the station beside a shared number so that it does
+not read as an error. Every station carries its `seq`; the Wheel's sequence
+is settled here, in `site/wheel/`, at the operator's word, and a domain's
+page orders a pass of two strands by those numbers alone.
+`site check` refuses a station with no `seq`, two stations of one number, a
+number left out, and an entry whose number is not its station's.
 
-A working stands on its domain's page under its name's anchor, as
-`#sunnata`. Where two workings of one page bear one name, the later carries
+A station stands on its domain's page under its name's anchor, as
+`#sunnata`. Where two stations of one page bear one name, the later carries
 an `anchor`
 of its own in the source: the Hub's fifth pass has a Viriya, at
 `#viriya-bala`, as its second has, at `#viriya`. `site check` refuses two
@@ -104,14 +117,17 @@ cp faces/panthera/face/watchface.xml "wheel/$h.xml"
 printf '%s  %s\n' "$h" "Panthera" >> wheel/manifest
 ```
 
-The manifest lists the prayers in the Wheel's order, one per entry, under
-the entry's name: by the station's number, and at one station in the order
-its faces were cast. The append above serves a face at a new station, the
-last; a face cast at a station that already holds one takes its line after
-that station's earlier faces, placed by hand, since Prayer Wheel's `add`
-appends and its README gives the edit by hand as the way to order a
-manifest. Every later prayer's number, its line's position, then moves by
-one, which nothing reads but Prayer Wheel's own log.
+The manifest lists the prayers in [the Wheel's order](#the-two-orders), one
+per entry, under the entry's name: by the station's number, and at one
+station in the order its faces were cast. A chord's prayers so stand on
+adjacent lines and turn on consecutive beats, each the bytes of its own
+face; nothing else in the manifest marks the chord. The append above serves
+a face at a new station, the last; a face cast at a station that already
+holds one takes its line after that station's earlier faces, placed by
+hand, since Prayer Wheel's `add` appends and its README gives the edit by
+hand as the way to order a manifest. Every later prayer's number, its
+line's position, then moves by one, which nothing reads but Prayer Wheel's
+own log.
 `target/bin/site check` proves all of this.
 
 ## The Wheel's domains
@@ -138,51 +154,109 @@ change to the renderer or the stylesheet.
   group = "Pass 1 · The breath"
   text = "The pass's own line, in Markdown."
   heading = "Clearing, by its tradition's term"
-  sign = "Lineage · {}"       # optional: what a card names under a working
+  sign = "Lineage · {}"       # optional: what a card names under a station
 
-  [[set.working]]
+  [[set.station]]
   name = "A clearing"
   seq = 58
   line = "One plain line on what it holds."
+  faces = ["first-cast", "cast-on-return"]   # its faces, first cast first
 
   [[set]]
   group = "Pass 1 · The breath"
   heading = "Charging, by its tradition's term"
 
-  [[set.working]]
+  [[set.station]]
   name = "A charging"
   seq = 59
   ```
 
   Exactly two sets, each headed, make a ledger. A group of any other shape
-  is set as plain lists, and `site check` then holds its workings to the
+  is set as plain lists, and `site check` then holds its stations to the
   order listed, which a pass's numbers, shared between its strands by
   turns, seldom keep: a pass that lacks a heading is most often refused for
-  its numbers, and otherwise set as lists. A pass's two strands share its numbers by their turns,
-  and the numbers go on from the last working before the pass. A working
-  gains `face` with its entry ([new-entry.md](new-entry.md)).
+  its numbers, and otherwise set as lists. A pass's two strands share its
+  numbers by their turns, and the numbers go on from the last station
+  before the pass.
 
   The Quarter's page then shows each pass as a ledger, and drops the
   `pending` line. The map shows the pass as a row under the Quarter. The
-  dial shows a tick for each of the Quarter's workings in place of its
-  lozenges, and the hand reaches it once one of them is made. Its seeds stay
-  on its page and the map until they are taken out of its file.
+  dial shows a tick for each of the Quarter's stations in place of its
+  lozenges. Its seeds stay on its page and the map until they are taken
+  out of its file.
 - **A telling** is `site/wheel/<n>-<name>.md`. A part may have none.
-
-`target/bin/site check` proves these files. Three things outside them
-follow a change to them, and nothing checks these:
-
-- A working added before the Wheel's last shifts the `seq` of every working
-  after it, and with it the `number`, and so the directory and address, of
-  every later entry, since an entry's number is its working's.
-- A domain added or taken away changes what the home copy says,
-  `site/copy/home.md`, which names the five domains and the four Quarters
-  in words.
-- The layers' `title` in `layers.toml` states how many there are.
 
 The design gives the forms:
 [The dial](superpowers/specs/2026-11-25-sigil-library-design.md#the-dial)
 and [The ledger](superpowers/specs/2026-11-25-sigil-library-design.md#the-ledger).
+
+### A station's faces
+
+A station's `faces` lists the faces cast there by their directories under
+`faces/`, first cast first; a station that holds none has no `faces`. A
+face joins the list in the change that publishes its entry, and never
+before ([new-entry.md](new-entry.md) gives the step), so no face's name
+reaches these public sources while it is still being worn. A face cast at
+a return goes after the faces of the station's earlier castings. The list
+is the one record of casting order here, settled at the operator's word as
+`seq` is: the site reads no order from a face's published day or from its
+working's folder, and a face's published day need not follow its casting.
+No source says how one face of a station stands to another.
+
+`site check` holds the lists and the entries one to one. It refuses a
+listed face with no entry in `entries/`, an entry whose face no station
+lists, and a face listed twice, by one station or by two.
+
+Wherever a station stands, its faces stand together, in casting order and
+at one size: as one turn of a ledger, holding the number once and each
+face's name, as `№ 9 Unison · Perfusion`; as one unit in a plain list and
+in the map's grid of faces; and, on the entry of each face of a chord, as
+the chord, under the face's data, where the page's own face is the one
+face that is no link. A station with one face is shown as before chords
+existed. The dial draws one tick for a station, made once it holds a
+face, and beside the tick of a station that holds a chord, a small mark
+of its own, which the key names while the figure holds one. The design
+is [Chords on the Wheel](superpowers/specs/2026-12-01-wheel-chords-design.md),
+and [ADR 0008](adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md)
+records the decision.
+
+### The two orders
+
+The site sets faces in two orders, and each serves its own pages.
+
+- **The Wheel's order** is the station's number, then casting order. It
+  orders the map and every ledger, a domain's page, a tag's page, the
+  Installation page, an entry's previous and next, the twins, `llms.txt`,
+  the sitemap, and the Escape Wheel's manifest. It is never sorted by name
+  or by day.
+- **Publication's order** is the published day, then the station's number,
+  then casting order. It orders the feed, the newest first, and picks the
+  door's face, the newest published.
+
+The dial's hand, the key's line on where the Wheel stands, and the map's
+one "Coming soon" follow neither: they stand at the frontier, the
+highest-numbered station that holds a face, and "Coming soon" at the first
+place after it. A face cast at an earlier station moves none of them.
+
+A feed item's instant is its face's published day with its station's
+number counted as seconds from midnight, so it never moves once
+syndicated; two faces of one station published on one day share it, and
+the feed sets the later casting first. A face published at a station that
+already held one opens its item with a line naming its chord, and the
+items of the faces before it are left as they went out.
+
+### What follows a change here
+
+`target/bin/site check` proves these files. Three things outside them
+follow a change to them, and nothing checks these:
+
+- A station added before the Wheel's last shifts the `seq` of every station
+  after it, and with it the `number`, and so the directory and address, of
+  every later entry, since an entry's number is its station's.
+- A domain added or taken away changes what the home copy says,
+  `site/copy/home.md`, which names the five domains and the four Quarters
+  in words.
+- The layers' `title` in `layers.toml` states how many there are.
 
 ## The Installation page
 
@@ -454,7 +528,7 @@ its own exits, given beside each of its two modes.
 
 A term link is an `a` element of class `term`, which is every link the render
 makes from a form or a name, so the lists show a glossary term's links, a
-working's and an entry's alike.
+station's and an entry's alike.
 
 ### The skill
 
@@ -565,7 +639,7 @@ serves it. It refuses anything else. Pages polls every five minutes.
 The cards are `/card-<hash>.png`, the home card, the mark over the home
 copy's first paragraph and the site's name, and
 `/entries/<n>-<face>/card-<hash>.png` for every entry, its face over its name
-and its sign, the working's lineage and operation, which a set of
+and its sign, the station's lineage and operation, which a set of
 `site/wheel/` may write as `sign`; each new entry's card follows from the
 entry with no step of its own. The spec gives their design under
 [The site's pages](superpowers/specs/2026-11-25-sigil-library-design.md#the-sites-pages).

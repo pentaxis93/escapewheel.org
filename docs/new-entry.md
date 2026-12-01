@@ -91,10 +91,20 @@ order of work. No 6 Cupel was the first entry carried this way.
 
 ## 1. The mail
 
-The liaison's mail names the working as the Wheel names it, and its
-number, the working's `seq` in `site/wheel/`. The face's name is `face` in the working's `working.toml`
-(section 2), and its directory is that name in kebab
-case: Cupel is `faces/cupel/` and `entries/6-cupel/`.
+The liaison's mail names the station as the Wheel names it, and its
+number, the station's `seq` in `site/wheel/`. Where the station already
+holds a face, the mail says that this is a later casting there, and which.
+The face's name is `face` in the working's `working.toml` (section 2), and
+its directory is that name in kebab case: Cupel is `faces/cupel/` and
+`entries/6-cupel/`.
+
+The working's folder in `sigil-workings` is named by the station's number
+and name, as `<number>-<name>`. A later casting's folder ends in its
+casting's number as well, as `<number>-<name>-2` for the second face cast
+at a station, and that whole name is the folder's name wherever this
+routine writes `<number>-<name>`. The entry's directory is still
+`entries/<number>-<face>/`, since a face bears its station's number and no
+mark of its casting.
 
 ## 2. Read the working's folder
 
@@ -312,7 +322,8 @@ on the watch and run `seal` again.
 Once the face is kept, write the manifest's `[person]` table by hand, as
 the other faces' are:
 
-- `name` and `number`, as the Wheel gives them;
+- `name`, the face's, and `number`, its station's, as the Wheel gives
+  them;
 - `copy = "original"`, for the package the watch held, or `"re-send"`;
 - `ambient_transition_ms = -1`;
 - `licence_fonts`, one line for each font the face carries, from what
@@ -348,7 +359,7 @@ working's `entry/` to the file of the same name in `entries/<n>-<face>/`.
 
 | The draft's file | The entry's file |
 |---|---|
-| none | none: `site/wheel/` gives the head; check that the working's `line` there is the one the liaison's mail names |
+| none | none: `site/wheel/` gives the head; check that the station's `line` there is the one the liaison's mail names |
 | `entry/function.md` | `function.md` |
 | `entry/synthesis.md` | `synthesis.md` |
 | `entry/formulation.md` | `formulation.md` |
@@ -375,12 +386,24 @@ phrase: zero copula, zero infinitive, pure present-state"). Either is
 reported under section 10.
 
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and
-`tags` from `working.toml`, in its order. In the same change:
+`tags` from `working.toml`, in its order. A word of a tag shown otherwise
+than written gains its line in `site/tags.toml`. Then, in the same change
+and in this order, the face joins its station and the Escape Wheel:
 
-- the working in `site/wheel/` gains `face = "<face>"`;
-- a word of a tag shown otherwise than written gains its line in
-  `site/tags.toml`;
-- the prayer joins the Escape Wheel, as [site.md](site.md#an-entry) gives.
+1. Place the face's name in its station's `faces` in `site/wheel/` by
+   casting order: after the faces of earlier castings, and before any face
+   of a later casting already listed. A station's first face makes the
+   list, as `faces = ["cupel"]`, and Perfusion, cast at Vyāna after
+   Unison, makes it `faces = ["unison", "perfusion"]`.
+2. Place its prayer's line in `wheel/manifest` where the Wheel's order puts
+   it, as [site.md](site.md#an-entry) gives the commands: a station's first
+   face at the end, and a later casting after the lines of its station's
+   earlier castings, not at the end.
+3. Run `target/bin/site check`, which refuses a list, an entry, or a
+   manifest that do not agree.
+
+At a return, the line numbers of the prayers after the one placed move by
+one. Nothing reads those numbers but Prayer Wheel's own log.
 
 ## 6. Check every fact of form against the code
 
@@ -445,11 +468,14 @@ Field notes about the notes themselves, and none that claims a cause or
 judges whether the working was helped or hindered; Reflections that name
 a shift from the published entries before them, read whole, with no
 design commentary and no earlier entry's formula; and nothing of the
-method page's rule restated in any section. Look at the rendered entry yourself, as a
-reader meets it: shoot the review pack ([site.md](site.md#the-preview))
-and read the entry's stills, wide and narrow, light and dark, with its
-place on its domain's page and its tags' pages. Commit, push the branch, and
-open the patch (the radicle skill).
+method page's rule restated in any section. Look at the rendered entry
+yourself, as a reader meets it: shoot the review pack
+([site.md](site.md#the-preview)) and read the entry's stills, wide and
+narrow, light and dark, with its station's turn on its domain's page and
+its tags' pages. Where its station holds a chord, read the chord on the
+entry's page and on the pages of its station's other faces: every face of
+the station there, in casting order, at one size, and the page's own face
+no link. Commit, push the branch, and open the patch (the radicle skill).
 
 ## 9. Merge and publish
 
@@ -491,6 +517,8 @@ unfinished, a file not in the site's form, a fact of form the code
 contradicts, a tag outside the ranges, a timing line in the Field notes,
 a claim of cause or a judgment of help or hindrance in the Field notes,
 Reflections that name no shift from the entries before them, or repeat one,
-the method's rule restated in any section), mail the liaison once, listing
+the method's rule restated in any section, a later casting's draft that
+calls itself a revision, correction, fix, or update of an earlier face of
+its station), mail the liaison once, listing
 each gap with what the site took instead, so that it is carried back into
 the skills that write the folder.
