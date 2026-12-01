@@ -8,8 +8,8 @@ Accepted
 
 Recorded on 2026-12-01, after the fact, from the sigil-library design
 ([2026-11-25-sigil-library-design.md](../superpowers/specs/2026-11-25-sigil-library-design.md)),
-the commit that applied the decision across the site, and the operator's own
-record, which the liaison checked.
+commit e2b60c7 of 2026-11-27, which applied the decision across the site, and
+the operator's own record, which the liaison checked.
 
 ## Context
 

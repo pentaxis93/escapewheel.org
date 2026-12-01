@@ -53,7 +53,9 @@ superseded, with a link to what replaced it.
 
 A decision made before this record that still shapes the site is recorded
 after the fact. Such a record is dated when the decision was made, and its
-Status says when and from what it was recorded. The opening set records the
+Status says when and from what it was recorded: the designs, the
+repository's history, and the operator's own record, as checked by the
+liaison, the session that speaks for the operator in WeForge's city. The opening set records the
 earliest of them (ADRs 0003 to 0007). The rest of the past is recorded on
 contact: a change that meets an unrecorded decision writes its record then.
 
@@ -73,11 +75,13 @@ the decisions it touches before its design is written.
 A design under `docs/superpowers/specs/` still states the operator's
 decisions with their dates and reasons, as the design's own record. Where a
 design makes a decision of architecture, it is recorded here as well, in the
-same change, and the design cites the record.
+same change.
 
-A decision that binds more than escapewheel.org, such as WeForge's choice
-of Rust or its American English, stays in weforge-commons, and a record
-here cites it rather than restating it as this repository's own.
+A decision that binds more than one WeForge repository is recorded in
+weforge-commons, by its own
+[ADR 0006](https://weforge.build/nodes/seed.weforge.build/rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY/tree/docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md),
+as WeForge's choice of Rust and its American English are. A record here
+cites such a decision where it bears on the site.
 
 Everything committed here is public, so a record holds what
 [AGENTS.md](../../AGENTS.md) allows any committed text to hold: a private

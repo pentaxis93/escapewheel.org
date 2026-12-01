@@ -27,8 +27,9 @@ definitions the operator's to change.
 On 2026-11-30 the operator decided that a definition's authority is its
 source in its lineage, not the operator: a definition is sourced in its own
 lineage and links back to it, so the definitions are not the operator's to
-change at will. No reason was recorded for this decision apart from the
-glossary's value above.
+change at will. The reason recorded is the one the decision carries: a
+definition's authority is its source, and the glossary's value rests on
+it.
 
 ## Decision
 

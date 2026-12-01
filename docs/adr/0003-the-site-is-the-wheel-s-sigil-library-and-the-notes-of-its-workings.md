@@ -4,7 +4,7 @@ Date: 2026-11-22, 2026-11-24
 
 ## Status
 
-Accepted
+Accepted, amended 2026-11-26 and 2026-11-30.
 
 Recorded on 2026-12-01, after the fact, from the sigil-library design
 ([2026-11-25-sigil-library-design.md](../superpowers/specs/2026-11-25-sigil-library-design.md)),
@@ -14,9 +14,9 @@ checked.
 Amended 2026-11-26 by the operator: the site is named "a horological
 grimoire", and no longer "lab notes".
 
-Amended 2026-11-30 by the crafting-circle design: a working is shaped, and
-its entry drafted, in `sigil-workings`, a private repository, before it is
-published, so "no second archive" holds of published work.
+Amended 2026-11-30 by the crafting-circle design: the shaping of a working
+before its publication moved into `sigil-workings`, a private repository, so
+"no second archive" holds of published work.
 
 ## Context
 
@@ -41,11 +41,11 @@ escapement" on the footer's last line. From then no string of the site says
 watchmaker's lab notebook, and the design names the lab-notes framing among
 the sources of its look.
 
-On 2026-11-30 the crafting-circle design, in `sigil-craft`
-(`docs/superpowers/specs/2026-11-29-crafting-circle-design.md`), gave each
-working a folder in `sigil-workings`, a private repository, where the
-working is shaped and its entry is drafted until it is published. That is
-a private repository of workings, which the decision of 2026-11-22 had
+On 2026-11-30 the crafting-circle design was decided. Its file is
+`sigil-craft`'s `docs/superpowers/specs/2026-11-29-crafting-circle-design.md`,
+named for the day it was begun. It moved the shaping of a working before
+its publication into `sigil-workings`, a private repository. That is a
+private repository of workings, which the decision of 2026-11-22 had
 excluded, and it holds what is not yet published. What is published is
 still kept in one place.
 
@@ -56,13 +56,11 @@ What holds now:
 escapewheel.org is a horological grimoire: the Wheel's sigil library, and
 the notes of its workings. Each published working and its face are kept
 here, in this repository and on the site, and there is no second archive of
-published work. The site is framed as a watchmaker's lab notes, in its look
-and in its entries' form, and named "a horological grimoire", the
-operator's phrase.
+published work. The site's look is framed as a watchmaker's lab notes, and
+the site is named "a horological grimoire", the operator's phrase.
 
 A working before its publication is not this repository's: it is shaped in
-its folder in `sigil-workings`, and its entry comes here when it is
-published.
+`sigil-workings`, and its entry comes here when it is published.
 
 ## Consequences
 
