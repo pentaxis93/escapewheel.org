@@ -24,6 +24,12 @@ these pages was read whole:
   workings' lines, and the four Quarters, with their seeds and lines and
   the four layers.
 
+The table was made again on 2026-12-01, after site-review's changes to the
+entries' text and its link-once change reached `main` (bb90f9b): the forms'
+counts and places, and the column of what links now, are read from a
+render of that commit, where a term links once on each page (503 links).
+The candidates and what became of each are unchanged by it.
+
 Each candidate's uses were then located on the rendered pages, section by
 section, by the same section ids the helper reports, so that the table
 names a section wherever the render would link in it. A section is the
@@ -71,14 +77,14 @@ step 3) decides its forms.
 
 | # | Candidate | Kind | Lineage | Forms as written (uses) | Pages and sections | Links now | Notes | What became of it |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Vāyu (the vāyus' members by their full names) | a tradition's word | yoga | "Samāna Vāyu" (1), "Udāna Vāyu" (1), "Vyāna Vāyu" (1) | Athanor: function; Thermal: function; Unison: function | no | Family member: "Samāna Vāyu", "Udāna Vāyu", "Vyāna Vāyu" and "Vāyu" become forms of the vāyus' term, whose definition gives each member a line. Today "Unison is Vyāna Vāyu" links only the bare name, to the Wheel. | A member of the family: "Samāna Vāyu", "Udāna Vāyu" and "Vyāna Vāyu" join the vāyus' term with "Vāyu", and its definition gives each member a line. |
+| 1 | Vāyu (the vāyus' members by their full names) | a tradition's word | yoga | "vāyu" (2), "Samāna Vāyu" (1), "Udāna Vāyu" (1), "Vyāna Vāyu" (1) | Tide Basin: synthesis, formulation; Athanor: function; Thermal: function; Unison: function | no | Family member: "Samāna Vāyu", "Udāna Vāyu", "Vyāna Vāyu" and "Vāyu" become forms of the vāyus' term, whose definition gives each member a line. Today "Unison is Vyāna Vāyu" links only the bare name, to the Wheel. | A member of the family: "Samāna Vāyu", "Udāna Vāyu" and "Vyāna Vāyu" join the vāyus' term with "Vāyu", and its definition gives each member a line. |
 | 2 | The vāyus as winds | a tradition's word | yoga | "wind" (4), "winds" (2) | Athanor: synthesis, reflections; Thermal: synthesis, field-notes; Unison: synthesis, reflections | no | The English of *vāyu*. "wind" is common English; by the guard it likely stays bare, the vāyus' definition saying 'winds'. | None: "wind" and "winds" stay bare. Every use is the vāyus' English, and the Vāyus' definition gives the word as these notes' rendering; on each page the same passage already links the vāyus' term or the working's name, and a term links once on a page. |
 | 3 | Prāṇamaya-kośa | a tradition's word | yoga | "prāṇamaya-kośa" (2), "vital layer" (1), "prāṇamaya" (1), "vital sheath" (1) | Unison: synthesis, formulation | no | Within the five sheaths' family; the place of the vāyus (the liaison, 2026-12-01 00:10Z) goes in the vāyus' definition too. | A new term, "Pañca-kośa", whose forms "prāṇamaya-kośa", "prāṇamaya" and "vital sheath" link here (with "pañca-kośa", "kośa", "kośas", "five sheaths", "annamaya", "manomaya", "vijñānamaya" and "ānandamaya"). "Vital layer" stays bare: "layer" is common English, and the Layer term names the Quarters' registers. The vāyus' place within the vital sheath goes into the Vāyus' definition as well. |
-| 4 | Pañca-kośa, the five sheaths | a tradition's word | yoga | "sheath" (7), "Sheath" (5), "five sheaths" (3), "Taittirīya" (2), "kośas" (2), "kośa" (2), "vijñānamaya" (1), "ānandamaya" (1), "manomaya" (1), "annamaya" (1), "pañca-kośa" (1), "sheaths" (1) | Unison: synthesis, formulation, crafting | no | A new family (the spec): pañca-kośa with a line for each sheath, from the Taittirīya Upaniṣad. "Sheath 1" to "Sheath 5" in Unison's crafting name the dial's rings; "sheath" bare is to be tested under the guard. | A new term, "Pañca-kośa", with forms "pañca-kośa", "kośa", "kośas", "five sheaths", "prāṇamaya-kośa", "prāṇamaya", "annamaya", "manomaya", "vijñānamaya", "ānandamaya" and "vital sheath". Bare "sheath", "Sheath" and "sheaths" stay bare under the operator's guard: Unison's crafting uses them for the dial's rings ("Sheath 1" to "Sheath 5", "the outermost sheath", "the outer sheath" and "the inner sheath" of its ambient mode), which are not the term. "Taittirīya" is the proper name of the Upaniṣad the definition cites. |
+| 4 | Pañca-kośa, the five sheaths | a tradition's word | yoga | "sheath" (7), "Sheath" (5), "five sheaths" (3), "Taittirīya" (2), "kośas" (2), "kośa" (2), "vijñānamaya" (1), "ānandamaya" (1), "annamaya" (1), "manomaya" (1), "pañca-kośa" (1), "sheaths" (1) | Unison: synthesis, formulation, crafting | no | A new family (the spec): pañca-kośa with a line for each sheath, from the Taittirīya Upaniṣad. "Sheath 1" to "Sheath 5" in Unison's crafting name the dial's rings; "sheath" bare is to be tested under the guard. | A new term, "Pañca-kośa", with forms "pañca-kośa", "kośa", "kośas", "five sheaths", "prāṇamaya-kośa", "prāṇamaya", "annamaya", "manomaya", "vijñānamaya", "ānandamaya" and "vital sheath". Bare "sheath", "Sheath" and "sheaths" stay bare under the operator's guard: Unison's crafting uses them for the dial's rings ("Sheath 1" to "Sheath 5", "the outermost sheath", "the outer sheath" and "the inner sheath" of its ambient mode), which are not the term. "Taittirīya" is the proper name of the Upaniṣad the definition cites. |
 | 5 | Jaṭharāgni | a tradition's word | yoga | "digestive fire" (1), "jaṭharāgni" (1) | Athanor: synthesis | no | New term, or a line within Samāna's. | A new term, "Jaṭharāgni" (sealed): its forms "jaṭharāgni" and "digestive fire" link, in Athanor's synthesis. |
 | 6 | Navel center | a tradition's word | yoga | "abdominal center" (2), "navel center" (1), "to the navel" (1) | Athanor: function, synthesis, reflections; Thermal: synthesis | no | Samāna's seat (*nābhi*); likely carried within the vāyus' definition, not a term. | None: carried within another term's definition. The navel is Samāna's seat, which the Vāyus' definition gives in Samāna's line; "abdominal center", "navel center" and "to the navel" stay bare. |
 | 7 | Separatio | a tradition's word | alchemy | "Separatio" (3) | Cupel: function, formulation, crafting | no | Latin form of Separation; a form of the solve's family or of Separation's line. | A form of a present term: "Separatio" joins Solve, whose definition names the Latin *separatio* beside Separation. |
-| 8 | Calcination, dissolution and separation as the solve's operations | a tradition's word | alchemy | "Dissolution" (19), "Calcination" (17), "Separation" (14), "solve triad" (2), "calcination" (1) | Datum Zero: function, synthesis, field-notes; Tide Basin: function, synthesis; Meniscus: function, synthesis, reflections, field-notes; Nadir: synthesis; Cupel: function, synthesis, reflections, field-notes; Athanor: function, synthesis, formulation, reflections; Home: main; The Hub: calcination, dissolution, separation | "Dissolution" to /wheel/hub/#dissolution; "Separation" to /wheel/hub/#separation; "Calcination" to /wheel/hub/#calcination | Family members: the capitalized names are workings' names, which the Wheel links (no form may be one). The solve's definition gives each a line. "calcination" lowercase (Datum Zero, field notes) and "solve triad" are the only uses the Wheel leaves bare. | A member of a family: the solve's. "calcination" (lowercase) joins Solve, as does "Separatio", and "solve triad" links through Solve's form "solve". "Calcination", "Dissolution" and "Separation" are the workings' names, which the Wheel links and no form may be; Solve's definition gives each a line. |
+| 8 | Calcination, dissolution and separation as the solve's operations | a tradition's word | alchemy | "Dissolution" (20), "Calcination" (18), "Separation" (14), "solve triad" (2), "calcination" (1) | Datum Zero: function, synthesis, field-notes; Tide Basin: function, synthesis; Meniscus: function, synthesis, reflections, field-notes; Nadir: synthesis; Cupel: function, synthesis, reflections, field-notes; Athanor: function, synthesis, formulation, reflections; Home: main; The Hub: calcination, dissolution, separation | "Dissolution" to /wheel/hub/#dissolution; "Separation" to /wheel/hub/#separation; "Calcination" to /wheel/hub/#calcination | Family members: the capitalized names are workings' names, which the Wheel links (no form may be one). The solve's definition gives each a line. "calcination" lowercase (Datum Zero, field notes) and "solve triad" are the only uses the Wheel leaves bare. | A member of a family: the solve's. "calcination" (lowercase) joins Solve, as does "Separatio", and "solve triad" links through Solve's form "solve". "Calcination", "Dissolution" and "Separation" are the workings' names, which the Wheel links and no form may be; Solve's definition gives each a line. |
 | 9 | Athanor | a tradition's word | alchemy | "the athanor" (1) | Athanor: crafting | no | "the athanor" (Athanor, crafting), the alchemists' furnace. The capitalized name is the face's. | A form of a present term: "the athanor" links through Athanor's form "athanor"; the capitalized name is the face's. |
 | 10 | Cupel and cupellation | a tradition's word | alchemy | "assay" (4), "cupellation" (2), "bone-ash cupel" (1), "the cupel" (1) | Cupel: synthesis, crafting, reflections; Thermal: field-notes | no | Metallurgy's assay, which the alchemists used; lineage to settle (alchemy, or a discipline to add). "assay" also in Thermal, field notes ("an assay vessel"). | A new term, "Cupel" (sealed; named Cupellation until the outside review): its forms "cupellation", "cupel" and "assay vessel" link, which takes "bone-ash cupel", "the cupel" and "assay vessel". Bare "assay" stays bare: it is ordinary English as the pages use it ("Separation is the assay that draws the two apart", "the vertical assay meridian"), not the term. |
 | 11 | Dross | a tradition's word | alchemy | "dross" (5) | Cupel: synthesis, crafting, field-notes; Athanor: synthesis | no | Common English; the guard likely keeps it bare, or within the cupellation term's definition. | None, by the operator's guard: "dross" is common English, and its uses on the pages are not the term ("lets dross settle beneath the line", "anything to part from the dross", the dial's "lower dross arc"). Cupellation's definition carries base metal. |
@@ -180,7 +186,7 @@ step 3) decides its forms.
 | 107 | Charging tail | the site's own | (own) | "charging tail" (4) | Athanor: function, synthesis; Thermal: function; Unison: function | no | The last three vāyus (Athanor, Thermal, Unison). | A form of Charging (2026-12-01, the audit): "charging tail" links to the Braid's second movement, whose three charges follow one another there. |
 | 108 | Strand (clearing, charging) | the site's own | (own) | "strand" (12), "strands" (1) | Tide Basin: function; Cupel: synthesis, reflections; Athanor: reflections; The Hub: main; East: sarasvati; South: mahakala; West: mudita; North: upekkha | no | A pass's clearing or charging strand. | None: carried within other terms' definitions. The Pass definition gives a pass's clearing and charging strands, and Clearing and Charging name the two; "strand" is common English and stays bare under the operator's guard. |
 | 109 | Somatic cue, somatic anchor | the site's own | (own) | "somatic cue" (2), "somatic anchor" (1) | Panthera: reflections; Datum Zero: reflections; Nadir: reflections | no | Panthera, Datum Zero and Nadir's reflections. | None: carried within another term's definition. The Kinetic Watch-Mounted Launch's definition carries "a quiet somatic cue"; "somatic anchor" (Panthera's reflections) is ordinary English as used. |
-| 110 | The Wheel | the site's own | (own) | "the Wheel" (21), "The Wheel" (4) | Salt & Void: function, synthesis; Panthera: function, formulation; Datum Zero: function; Tide Basin: function; Meniscus: function; Nadir: function; Cupel: function; Athanor: function; Thermal: function; Unison: function; Home: main; Method: main; Install: main; Colophon: main; The Hub: banishing; East: sarasvati; South: mahakala; West: mudita; North: upekkha | no | The site's own name for the sequence; whether to link it is for the sort. | None: the site's own name for itself, whose pages present it; the Domain, Quarter, and Pass definitions carry its parts. |
+| 110 | The Wheel | the site's own | (own) | "the Wheel" (24), "The Wheel" (4) | Salt & Void: function, synthesis; Panthera: function, formulation; Datum Zero: function, synthesis; Tide Basin: function; Meniscus: function, synthesis; Nadir: function; Cupel: function; Athanor: function; Thermal: function; Unison: function; Home: main; Method: main; Install: main; Colophon: main; The Hub: banishing; East: sarasvati; South: mahakala; West: mudita; North: upekkha | no | The site's own name for the sequence; whether to link it is for the sort. | None: the site's own name for itself, whose pages present it; the Domain, Quarter, and Pass definitions carry its parts. |
 | 111 | Face | the site's own | (own) | "face" (26), "faces" (7), "Face" (4) | Datum Zero: crafting; Meniscus: reflections; Cupel: reflections; Athanor: reflections; Thermal: formulation, reflections; Unison: reflections, field-notes; Home: main; Method: main; Install: main, every_package; Colophon: main | no | The site's watch face; whether a term at all is for the sort. | None: ordinary English as the pages use it (a watch's face); each face links by its own name to its place on the Wheel. |
 | 112 | Seed | the site's own | (own) | "seed" (1) | Home: main | no | "An anchor seed" (home's Wheel key) already has its term. | A form of a present term: the one use, "An anchor seed" in the home page's Wheel key, links through Anchor seed's form "anchor seed". Bare "seed" stays bare under the operator's guard: it is common English. |
 | 113 | Layer (of a Quarter) | the site's own | (own) | "layers" (6), "layer" (3) | Datum Zero: synthesis; Unison: synthesis, crafting; East: sarasvati; South: mahakala; West: mudita; North: upekkha | no | The four layers of a Quarter; Datum Zero's and Unison's "layer" are ordinary ("two layers of the same hardware", "the vital layer"). | A new term, "Layer" (the site's own): its form "four layers" links. Bare "layer" and "layers" stay bare under the operator's guard: Datum Zero's and Unison's uses are ordinary ("two layers of the same hardware", "the vital layer"). |
@@ -246,22 +252,22 @@ Pu (whose one use is the seed's own name), and the glossary's own heading.
 |---|---|
 | ambient-mode | Salt & Void ("ambient mode"); Panthera ("ambient mode"); Datum Zero ("ambient mode"); Tide Basin ("ambient mode"); Meniscus ("ambient mode"); Nadir ("ambient mode"); Cupel ("ambient mode"); Athanor ("ambient mode"); Thermal ("ambient mode"); Unison ("ambient mode"); Method ("ambient mode") |
 | apex | Salt & Void ("apex"); Panthera ("apex"); The Hub ("apex") |
-| archetype | Salt & Void ("archetype", "archetypes"); Panthera ("archetypal", "archetype"); Datum Zero ("archetypal", "archetype"); Tide Basin ("archetypal"); Meniscus ("archetypal", "archetype"); Nadir ("archetypal"); Cupel ("archetypal", "archetype"); Athanor ("archetypal"); Thermal ("archetypal"); Unison ("archetypal", "archetype"); Home ("archetype"); Method ("archetype") |
-| austin-osman-spare | Panthera ("Austin Osman Spare", "Spare"); Datum Zero ("Spare"); Method ("Austin Osman Spare") |
+| archetype | Salt & Void ("archetypes"); Panthera ("archetype"); Datum Zero ("archetypal"); Tide Basin ("archetypal"); Meniscus ("archetypal"); Nadir ("archetypal"); Cupel ("archetypal"); Athanor ("archetypal"); Thermal ("archetypal"); Unison ("archetypal"); Home ("archetype"); Method ("archetype") |
+| austin-osman-spare | Panthera ("Spare"); Datum Zero ("Spare"); Method ("Austin Osman Spare") |
 | bala | The Hub ("bala") |
 | banishing | Salt & Void ("banishing"); Datum Zero ("banishing") |
 | baseline-vacuity | Salt & Void ("baseline vacuity") |
 | carrier-seal | Salt & Void ("carrier seal"); Panthera ("carrier seal") |
-| charging | Panthera ("charging"); Datum Zero ("charging"); Athanor ("charging"); Thermal ("charging"); Unison ("charging"); Home ("charged"); East ("charging"); The Hub ("Charging", "charging"); North ("charging"); South ("charging"); West ("charging") |
+| charging | Panthera ("charging"); Datum Zero ("charging"); Athanor ("charging"); Thermal ("charging"); Unison ("charging"); Home ("charged"); East ("charging"); The Hub ("charging"); North ("charging"); South ("charging"); West ("charging") |
 | chora | Salt & Void ("Chora"); Home ("Chora"); The Hub ("Chora") |
-| clearing | Salt & Void ("cleared", "clearing"); Panthera ("cleared"); Tide Basin ("cleared"); Cupel ("clearing"); Athanor ("clearing"); Unison ("clearing"); Home ("cleared"); East ("cleared", "clearing"); The Hub ("Clearing", "cleared", "clearing"); North ("cleared", "clearing"); South ("cleared", "clearing"); West ("cleared", "clearing") |
+| clearing | Salt & Void ("clearing"); Panthera ("cleared"); Tide Basin ("cleared"); Cupel ("clearing"); Athanor ("clearing"); Unison ("clearing"); Home ("cleared"); East ("clearing"); The Hub ("cleared"); North ("clearing"); South ("clearing"); West ("clearing") |
 | core-payload | Salt & Void ("core payload"); Datum Zero ("core payload"); Tide Basin ("core payload"); Nadir ("core payload"); Cupel ("core payload"); Athanor ("core payload"); Thermal ("core payload"); Unison ("core payload") |
 | domain | Home ("five domains") |
 | engine | Salt & Void ("Engine"); Panthera ("Engine"); Datum Zero ("Engine"); Tide Basin ("Engine"); Meniscus ("Engine"); Nadir ("Engine"); Cupel ("Engine"); Athanor ("Engine"); Thermal ("Engine"); Unison ("Engine") |
 | escape-wheel | Colophon ("Escape Wheel"); Salt & Void ("Escape Wheel"); Panthera ("Escape Wheel"); Datum Zero ("Escape Wheel"); Tide Basin ("Escape Wheel"); Meniscus ("Escape Wheel"); Nadir ("Escape Wheel"); Cupel ("Escape Wheel"); Athanor ("Escape Wheel"); Thermal ("Escape Wheel"); Unison ("Escape Wheel") |
 | free-belief | Datum Zero ("free belief") |
 | glance-test | Panthera ("Glance Test"); Datum Zero ("Glance Test"); Method ("Glance Test") |
-| horological-transmutation | Salt & Void ("Horological Transmutation"); Panthera ("Horological Transmutation", "Transmutation Gate"); Datum Zero ("Horological Transmutation"); Tide Basin ("Horological Transmutation", "Transmutation Gate"); Meniscus ("Horological Transmutation"); Nadir ("Horological Transmutation"); Cupel ("Horological Transmutation"); Athanor ("Horological Transmutation"); Thermal ("Horological Transmutation"); Unison ("Horological Transmutation"); Method ("Horological transmutation") |
+| horological-transmutation | Salt & Void ("Horological Transmutation"); Panthera ("Horological Transmutation"); Datum Zero ("Horological Transmutation"); Tide Basin ("Horological Transmutation"); Meniscus ("Horological Transmutation"); Nadir ("Horological Transmutation"); Cupel ("Horological Transmutation"); Athanor ("Horological Transmutation"); Thermal ("Horological Transmutation"); Unison ("Horological Transmutation"); Method ("Horological transmutation") |
 | iddhipada | The Hub ("iddhipāda") |
 | jhana | The Hub ("jhāna") |
 | kia | Panthera ("Kia"); Datum Zero ("Kia"); Meniscus ("Kia"); Cupel ("Kia") |
@@ -281,17 +287,17 @@ Pu (whose one use is the seed's own name), and the glossary's own heading.
 | prayer | Colophon ("prayer"); Salt & Void ("Prayer"); Panthera ("Prayer"); Datum Zero ("Prayer"); Tide Basin ("Prayer"); Meniscus ("Prayer"); Nadir ("Prayer"); Cupel ("Prayer"); Athanor ("Prayer"); Thermal ("Prayer"); Unison ("Prayer") |
 | prayer-wheel | Colophon ("prayer wheel") |
 | psychic-censor | Datum Zero ("conscious censor") |
-| quarter | Panthera ("Quarters"); Home ("Quarters"); East ("Quarter"); The Hub ("Quarter", "Quarters"); North ("Quarter"); South ("Quarter"); West ("Quarter") |
+| quarter | Panthera ("Quarters"); Home ("Quarters"); East ("Quarter"); The Hub ("Quarters"); North ("Quarter"); South ("Quarter"); West ("Quarter") |
 | sanbao | The Hub ("sanbao") |
 | shoal | Salt & Void ("shoal") |
-| sigil | Salt & Void ("sigil"); Panthera ("sigil"); Datum Zero ("sigil"); Tide Basin ("sigil"); Meniscus ("sigil"); Nadir ("sigil"); Cupel ("sigil"); Athanor ("sigil"); Thermal ("sigil"); Unison ("sigil") |
+| sigil | Salt & Void ("sigil"); Panthera ("sigil"); Datum Zero ("sigil"); Tide Basin ("sigil"); Meniscus ("sigil"); Nadir ("sigil"); Cupel ("sigil"); Athanor ("sigil"); Thermal ("sigil"); Unison ("sigil"); Method ("sigil") |
 | silsila | Home ("silsila") |
 | solve | Datum Zero ("solve"); Tide Basin ("solve"); Meniscus ("solve"); Cupel ("solve"); Athanor ("solve"); The Hub ("solve") |
 | somatic-voltage | Salt & Void ("somatic voltage"); Panthera ("somatic voltage"); The Hub ("somatic voltage") |
 | spanda | The Hub ("spanda") |
 | spare-direct | Salt & Void ("Spare Direct"); Panthera ("Spare Direct"); Datum Zero ("Spare Direct"); Tide Basin ("Spare Direct"); Meniscus ("Spare Direct"); Nadir ("Spare Direct"); Cupel ("Spare Direct"); Athanor ("Spare Direct"); Thermal ("Spare Direct"); Unison ("Spare Direct") |
-| statement-of-intent | Salt & Void ("Statement of intent"); Panthera ("Statement of intent"); Datum Zero ("Statement of intent", "statement of intent"); Tide Basin ("Statement of intent", "statement of intent"); Meniscus ("Statement of intent", "statement of intent"); Nadir ("Statement of intent", "statement of intent"); Cupel ("Statement of intent"); Athanor ("Statement of intent"); Thermal ("Statement of intent"); Unison ("Statement of intent"); Method ("statement of intent") |
-| stealth | Salt & Void ("Stealth", "stealth"); Panthera ("Stealth", "stealth"); Datum Zero ("Stealth"); Tide Basin ("Stealth"); Meniscus ("Stealth"); Nadir ("Stealth"); Cupel ("Stealth"); Athanor ("Stealth"); Thermal ("Stealth"); Unison ("Stealth") |
+| statement-of-intent | Salt & Void ("Statement of intent"); Panthera ("Statement of intent"); Datum Zero ("statement of intent"); Tide Basin ("statement of intent"); Meniscus ("statement of intent"); Nadir ("statement of intent"); Cupel ("Statement of intent"); Athanor ("Statement of intent"); Thermal ("Statement of intent"); Unison ("Statement of intent"); Method ("statement of intent") |
+| stealth | Salt & Void ("Stealth"); Panthera ("Stealth"); Datum Zero ("Stealth"); Tide Basin ("Stealth"); Meniscus ("Stealth"); Nadir ("Stealth"); Cupel ("Stealth"); Athanor ("Stealth"); Thermal ("Stealth"); Unison ("Stealth") |
 | symbolic-reduction | Salt & Void ("Symbolic Reduction"); Panthera ("Symbolic Reduction"); Datum Zero ("Symbolic Reduction"); Tide Basin ("Symbolic Reduction"); Meniscus ("Symbolic Reduction"); Nadir ("Symbolic Reduction"); Cupel ("Symbolic Reduction"); Athanor ("Symbolic Reduction"); Thermal ("Symbolic Reduction"); Unison ("Symbolic Reduction"); Method ("Symbolic reduction") |
 | tahliya | The Hub ("taḥliya") |
 | takhliya | The Hub ("takhliya") |
@@ -301,7 +307,7 @@ Pu (whose one use is the seed's own name), and the glossary's own heading.
 | three-veils-of-negative-existence | The Hub ("three veils of negative existence") |
 | tonos | The Hub ("tonos") |
 | tzimtzum | The Hub ("tzimtzum and inflow") |
-| vayus | Datum Zero ("five vāyus"); Tide Basin ("five vāyus"); Nadir ("five vāyus"); Cupel ("five vāyus"); Athanor ("five vāyus"); Thermal ("five vāyus", "vāyus"); Unison ("five vāyus", "vāyus"); The Hub ("five vāyus") |
+| vayus | Datum Zero ("five vāyus"); Tide Basin ("five vāyus"); Nadir ("five vāyus"); Cupel ("five vāyus"); Athanor ("five vāyus"); Thermal ("five vāyus"); Unison ("five vāyus"); The Hub ("five vāyus") |
 | verbless | Salt & Void ("verbless"); Method ("verbless") |
 | vessel | Salt & Void ("the vessel"); Panthera ("the vessel"); Datum Zero ("ritual vessel"); Cupel ("the vessel"); The Hub ("the vessel") |
 | vimokkhamukha | The Hub ("vimokkhamukha") |
@@ -310,10 +316,10 @@ Pu (whose one use is the seed's own name), and the glossary's own heading.
 | wear-os | Home ("Wear OS"); Install ("Wear OS") |
 | wff-web | Colophon ("wff_web") |
 | widdershins | Salt & Void ("Widdershins") |
-| working | Salt & Void ("working", "workings"); Panthera ("working"); Datum Zero ("working"); Tide Basin ("working"); Meniscus ("working"); Nadir ("working"); Cupel ("working"); Athanor ("working"); Thermal ("working"); Unison ("working"); Home ("workings"); Method ("working"); The Hub ("workings") |
+| working | Salt & Void ("working"); Panthera ("working"); Datum Zero ("working"); Tide Basin ("working"); Meniscus ("working"); Nadir ("working"); Cupel ("working"); Athanor ("working"); Thermal ("working"); Unison ("working"); Home ("workings"); Method ("working"); The Hub ("workings") |
 | wu | The Hub ("wu") |
 | wu-wei | Home ("wu wei") |
-| zero-point | Salt & Void ("zero point", "zero-point"); Home ("zero point"); The Hub ("zero point") |
+| zero-point | Salt & Void ("zero point"); Home ("zero point"); The Hub ("zero point") |
 | zoe | Home ("Zoe"); The Hub ("Zoe") |
 | zos | Panthera ("Zos"); Tide Basin ("Zos"); Meniscus ("Zos"); Athanor ("Zos"); Thermal ("Zos"); Unison ("Zos") |
 
@@ -425,3 +431,33 @@ Kept, with the uses read:
 - The other forms are technical phrases or a tradition's words, and every
   use is the term. "Pu" and "Wu Wei" stand only as seeds' names in their
   own places, which do not link.
+
+## The links the once-over makes and unmakes
+
+Read on 2026-12-01, line by line: `sh tools/glossary-links.sh diff
+--rendering` against a render of `main` at bb90f9b, made by the site tool
+of the commit before the shape rule was switched on, since the present
+check refuses `main`'s shapeless glossary (225 lines).
+
+- **Made (191).** Each is a use of a term the once-over wrote or a form it
+  added, at the page's first use of it: the new terms of the table, the
+  vāyus' members by their full names, the forms of the site's own terms
+  ("Clauses", "Full unique set", "four layers", "a charging one", "charging
+  tail", "The zero point"), and, in the glossary's own definitions, the
+  terms each definition now uses. "Ground" in Datum Zero's formulation and
+  "referent" in the Hub's telling were read in place and are the terms.
+- **Unmade (34).** Each is made again on the same page by a longer form or
+  a member that now comes first ("Vyāna Vāyu" before "five vāyus",
+  "Upekkhā" before "Brahmavihāras", "The zero point" before "zero point",
+  "charging tail" and "a charging one" before "charging", "Separatio"
+  before "solve", "Austin Osman Spare" before "Spare"), or it is one the
+  once-over meant to unmake: the two uses of "charging" in Panthera's and
+  Datum Zero's reflections, which are a sigil's charge (the audit, above);
+  Salt & Void's bare "sigil", which stands only inside "sigil glyphs", now
+  the Sigil node's form; and five links in glossary definitions whose
+  words those definitions, rewritten, no longer use.
+
+Against the published site the diff has 369 lines; the rest of the
+difference is site-review's link-once change, merged on `main` and not
+yet published, which unmakes every later use of a term on a page.
+
