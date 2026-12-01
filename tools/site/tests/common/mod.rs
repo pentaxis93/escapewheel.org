@@ -154,6 +154,13 @@ pub fn glossary(root: &Path, toml: &str) {
 /// A made-up glossary of two terms.
 pub const TWO_TERMS: &str = "[[term]]\nname = \"Zero point\"\nforms = [\"zero point\", \"zero-point\"]\ndefinition = \"Where the Hub begins, and the Wheel returns.\"\n\n[[term]]\nname = \"Hub\"\nforms = [\"Hub\"]\ndefinition = \"The first part, the Hub, and its zero point.\"\n";
 
+/// The spec's example term, the seal's fixed vector: it seals as
+/// `92e4626f94fa`.
+pub const TONOS: &str = "[[term]]\nname = \"Tonos\"\nforms = [\"tonos\"]\ndefinition = \"Greek, 'tension': in Stoic physics, the tensile movement of *pneuma* ([Internet Encyclopedia of Philosophy, \\\"Stoic Philosophy of Mind\\\"](https://iep.utm.edu/stoicmind/)).\"\nlineage = \"stoicism\"\nsealed = \"92e4626f94fa\"\n\n[[term.source]]\ncite = \"Internet Encyclopedia of Philosophy, \\\"Stoic Philosophy of Mind\\\"\"\nurl = \"https://iep.utm.edu/stoicmind/\"\nat = \"2. The Stoic Theory of the Soul\"\nrung = 2\n";
+
+/// A term of the site's own.
+pub const CARRIER_SEAL: &str = "[[term]]\nname = \"Carrier seal\"\nforms = [\"carrier seal\", \"Carrier Seal\"]\ndefinition = \"The seal at the center of a dial that carries the working's compressed statement.\"\nown = true\n";
+
 /// An entry for a face whose code is not kept yet: its facts and one
 /// section, and no prayer.
 pub fn unkept_entry(root: &Path, n: u32, face: &str, name: &str) {

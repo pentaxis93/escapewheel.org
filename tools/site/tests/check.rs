@@ -813,6 +813,179 @@ fn the_glossarys_terms_are_unique_and_text() {
     has(s.path(), "site/glossary.toml: cannot be read");
 }
 
+/// The glossary problems' prefix.
+const GLOSSARY: &str = "site/glossary.toml: ";
+
+/// Writes `terms` as the site's glossary and asserts the problem `part`,
+/// which follows the file's prefix.
+fn glossary_has(root: &Path, terms: &str, part: &str) {
+    common::glossary(root, terms);
+    has(root, &format!("{GLOSSARY}{part}"));
+}
+
+#[test]
+fn a_term_with_no_shape_passes_until_the_once_over() {
+    let s = site();
+    common::glossary(s.path(), common::TWO_TERMS);
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    common::glossary(
+        s.path(),
+        &format!("{}\n{}", common::TWO_TERMS, common::CARRIER_SEAL),
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn a_term_is_its_own_or_of_a_lineage_and_never_both() {
+    let s = site();
+    common::glossary(s.path(), common::TONOS);
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    let both = format!("{}\nlineage = \"stoicism\"\n", common::CARRIER_SEAL);
+    glossary_has(
+        s.path(),
+        &both,
+        "Carrier seal is the site's own and also carries a lineage, a source or a seal",
+    );
+    let sealed =
+        common::CARRIER_SEAL.replace("own = true", "sealed = \"92e4626f94fa\"\nown = true");
+    glossary_has(
+        s.path(),
+        &sealed,
+        "Carrier seal is the site's own and also carries a lineage, a source or a seal",
+    );
+    let not_true = common::CARRIER_SEAL.replace("own = true", "own = false");
+    glossary_has(s.path(), &not_true, "Carrier seal: own is true or absent");
+    let seal_alone =
+        "[[term]]\nname = \"X\"\nforms = [\"x\"]\ndefinition = \"Y.\"\nsealed = \"92e4626f94fa\"\n";
+    glossary_has(s.path(), seal_alone, "X has no lineage");
+    glossary_has(s.path(), seal_alone, "X has no source");
+}
+
+#[test]
+fn a_lineage_is_one_of_the_list() {
+    let s = site();
+    let stoic = common::TONOS.replace("lineage = \"stoicism\"", "lineage = \"stoic\"");
+    glossary_has(
+        s.path(),
+        &stoic,
+        "Tonos's lineage stoic is not among the lineages",
+    );
+}
+
+#[test]
+fn a_source_is_whole() {
+    let s = site();
+    let cite = "cite = \"Internet Encyclopedia of Philosophy, \\\"Stoic Philosophy of Mind\\\"\"";
+    assert!(common::TONOS.contains(cite));
+    glossary_has(
+        s.path(),
+        &common::TONOS.replace(cite, "cite = \"\""),
+        "Tonos's source 1 has no cite",
+    );
+    glossary_has(
+        s.path(),
+        &common::TONOS.replace(
+            "url = \"https://iep.utm.edu/stoicmind/\"",
+            "url = \"http://iep.utm.edu/stoicmind/\"",
+        ),
+        "Tonos's source 1's url is not https",
+    );
+    glossary_has(
+        s.path(),
+        &common::TONOS.replace("at = \"2. The Stoic Theory of the Soul\"", "at = \"\""),
+        "Tonos's source 1 has no place",
+    );
+    glossary_has(
+        s.path(),
+        &common::TONOS.replace("rung = 2", "rung = 3"),
+        "Tonos's source 1's rung is 3, not 1 or 2",
+    );
+    // A source's field the file does not know is refused by the parser.
+    common::glossary(s.path(), &format!("{}extra = 1\n", common::TONOS));
+    has(s.path(), "unknown field `extra`");
+}
+
+#[test]
+fn names_forms_and_definitions_are_in_nfc() {
+    let s = site();
+    // A decomposed macron, written as the file writes it: an escape.
+    let term = |name: &str, form: &str, definition: &str| {
+        format!(
+            "[[term]]\nname = \"{name}\"\nforms = [\"{form}\"]\ndefinition = \"{definition}\"\n"
+        )
+    };
+    glossary_has(
+        s.path(),
+        &term("Vayu", "va\\u0304yu", "Wind."),
+        "Vayu's form \"va\\u{304}yu\" is not in Unicode's NFC",
+    );
+    glossary_has(
+        s.path(),
+        &term("Va\\u0304yu", "vayu", "Wind."),
+        "a term's name \"Va\\u{304}yu\" is not in Unicode's NFC",
+    );
+    glossary_has(
+        s.path(),
+        &term("Vayu", "vayu", "Wind: va\\u0304yu."),
+        "Vayu's definition is not in Unicode's NFC",
+    );
+    // A term that carries a shape is held to the rule as well.
+    glossary_has(
+        s.path(),
+        &common::TONOS.replace("forms = [\"tonos\"]", "forms = [\"to\\u0301nos\"]"),
+        "Tonos's form \"to\\u{301}nos\" is not in Unicode's NFC",
+    );
+    // The composed letter passes.
+    common::glossary(s.path(), &term("Vāyu", "vāyu", "Wind."));
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn the_page_and_the_file_show_the_same_sources() {
+    let s = site();
+    let link = "](https://iep.utm.edu/stoicmind/)";
+    let tail = "/stoicmind/)).";
+    assert!(common::TONOS.contains(link) && common::TONOS.contains(tail));
+    glossary_has(
+        s.path(),
+        &common::TONOS.replace(link, "]"),
+        "Tonos's source https://iep.utm.edu/stoicmind/ is not linked in its definition",
+    );
+    glossary_has(
+        s.path(),
+        &common::TONOS.replace(tail, "/stoicmind/)), and [x](https://example.org/)."),
+        "Tonos's definition links https://example.org/, which no source records",
+    );
+    // The host is compared in lowercase, and a root-relative link is free.
+    common::glossary(
+        s.path(),
+        &common::TONOS.replace("](https://iep.utm.edu/", "](https://IEP.utm.edu/"),
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    // So is the scheme: a link written in capitals is the same address.
+    common::glossary(
+        s.path(),
+        &common::TONOS.replace("](https://iep.utm.edu/", "](HTTPS://iep.utm.edu/"),
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    common::glossary(
+        s.path(),
+        &common::TONOS.replace(tail, "/stoicmind/)), see [the method](/method/)."),
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    glossary_has(
+        s.path(),
+        &common::TONOS.replace(tail, "/stoicmind/)), and [x](mailto:a@example.org)."),
+        "Tonos's definition links mailto:a@example.org, which is not https or within the site",
+    );
+    // A term of the site's own records no source, so it links none.
+    glossary_has(
+        s.path(),
+        &common::CARRIER_SEAL.replace("The seal at", "The seal [at](https://example.org/)"),
+        "Carrier seal's definition links https://example.org/, which no source records",
+    );
+}
+
 #[test]
 fn a_tag_is_a_facet_and_a_value_under_the_facets_rules() {
     let s = site();

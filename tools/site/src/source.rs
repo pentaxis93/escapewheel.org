@@ -863,6 +863,33 @@ pub struct Term {
     pub forms: Vec<String>,
     /// Its definition, in Markdown.
     pub definition: String,
+    /// `true` for a term of the site's own; absent otherwise.
+    #[serde(default)]
+    pub own: Option<bool>,
+    /// The tradition or discipline, one of `glossary::LINEAGES`.
+    #[serde(default)]
+    pub lineage: Option<String>,
+    /// The seal under which its reading was written.
+    #[serde(default)]
+    pub sealed: Option<String>,
+    /// The sources its definition rests on, in the file's order.
+    #[serde(default, rename = "source")]
+    pub sources: Vec<Source>,
+}
+
+/// A source a definition rests on.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Source {
+    /// What is cited, as a reader would cite it.
+    pub cite: String,
+    /// Where it can be opened at the passage.
+    pub url: String,
+    /// The place in it that the definition rests on.
+    pub at: String,
+    /// Its rung on the ladder: 1 or 2. An integer, so that a wrong rung
+    /// reaches the rule that names it.
+    pub rung: i64,
 }
 
 impl Term {

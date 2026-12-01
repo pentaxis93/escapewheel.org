@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
+use crate::glossary;
 use crate::markdown;
 use crate::source::{self, Entry, Face, Layers, Part, Prayer, Term, Words};
 
@@ -237,7 +238,7 @@ fn face_name(name: &str) -> bool {
 
 /// Whether `url` is an `https` address a page can link to: the scheme, a
 /// host, and no space, control character, quote or angle bracket.
-fn https(url: &str) -> bool {
+pub(crate) fn https(url: &str) -> bool {
     url.strip_prefix("https://").is_some_and(|rest| {
         let host = rest.split(['/', '?', '#']).next().unwrap_or("");
         !host.is_empty()
@@ -469,7 +470,7 @@ fn wheel(root: &Path, entries: &[(Entry, Option<Face>)]) -> Vec<String> {
 
 /// Whether `text` is a name or a line a page can hold: not empty, not
 /// beginning or ending with a space, and with no control character.
-fn plain(text: &str) -> bool {
+pub(crate) fn plain(text: &str) -> bool {
     !text.is_empty() && text == text.trim() && !text.chars().any(char::is_control)
 }
 
@@ -769,6 +770,19 @@ fn glossary(terms: &[Term]) -> Vec<String> {
         }
         if let Err(e) = markdown::render(&term.definition) {
             problems.push(format!("{at}: {}: {e}", term.name));
+        }
+        problems.extend(
+            glossary::normal(term)
+                .into_iter()
+                .map(|p| format!("{at}: {p}")),
+        );
+        // Until the once-over, a term that carries no shape passes as it did.
+        if glossary::shaped(term) {
+            problems.extend(
+                glossary::rules(term, &[])
+                    .into_iter()
+                    .map(|p| format!("{at}: {p}")),
+            );
         }
     }
     problems

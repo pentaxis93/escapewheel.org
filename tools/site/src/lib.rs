@@ -4,6 +4,7 @@
 pub mod check;
 pub mod dial;
 pub mod git;
+pub mod glossary;
 pub mod html;
 pub mod markdown;
 pub mod output;

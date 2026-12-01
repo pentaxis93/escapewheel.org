@@ -375,6 +375,18 @@ pub fn headings(text: &str) -> Vec<(u8, String)> {
     out
 }
 
+/// The destinations of `text`'s links, in order, read by the parser and
+/// options that render it.
+#[must_use]
+pub fn destinations(text: &str) -> Vec<String> {
+    Parser::new_ext(text, Options::empty())
+        .filter_map(|event| match event {
+            Event::Start(Tag::Link { dest_url, .. }) => Some(dest_url.into_string()),
+            _ => None,
+        })
+        .collect()
+}
+
 /// `text`'s events, once it is known to hold no raw HTML, no image and no
 /// unsafe link.
 fn checked(text: &str) -> Result<Vec<Event<'_>>, String> {
