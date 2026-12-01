@@ -242,6 +242,103 @@ pub fn render_linked(text: &str, links: &Links) -> Result<String, String> {
 ///
 /// What the text holds that a section may not: raw HTML or an image.
 pub fn render_linked_blocks(text: &str, links: &Links) -> Result<Vec<String>, String> {
+    render_events(text, links, None)
+}
+
+/// `text` as HTML, linked as [`render_linked`] links it, with the list
+/// under the item named `fold`, as an entry's `Horological Transmutation`,
+/// set in a fold: closed, under a line that names what each of its items
+/// is, so that a reader opens it at will and the record stays whole on the
+/// page.
+///
+/// # Errors
+///
+/// What the text holds that a section may not: raw HTML or an image.
+pub fn render_linked_folding(text: &str, links: &Links, fold: &str) -> Result<String, String> {
+    Ok(render_events(text, links, Some(fold))?.concat())
+}
+
+/// What the line over a fold says: each item's lead, the words before its
+/// colon, without a closing aside in brackets, as `Palette and material`.
+fn fold_summary(items: &[String]) -> String {
+    items
+        .iter()
+        .map(|item| {
+            let lead = item.split_once(':').map_or(item.as_str(), |(lead, _)| lead);
+            let lead = lead.trim();
+            match lead.strip_suffix(')').and_then(|l| l.rsplit_once(" (")) {
+                Some((bare, _)) => bare.trim(),
+                None => lead,
+            }
+        })
+        .map(escape)
+        .collect::<Vec<_>>()
+        .join(" · ")
+}
+
+/// `events` with the list under the top-level item whose text is `label`
+/// set in a `<details>`, its summary [`fold_summary`]'s line.
+fn fold<'a>(events: Vec<Event<'a>>, label: &str) -> Vec<Event<'a>> {
+    let mut out = Vec::with_capacity(events.len() + 2);
+    let mut lists = 0usize;
+    // Whether the item named `label` is open and its list not yet begun.
+    let mut armed = false;
+    // Once the fold's list is open: where in `out` its opening goes, and
+    // its items' leads.
+    let mut open: Option<(usize, Vec<String>)> = None;
+    // Whether the next text is the lead of one of the fold's items.
+    let mut lead = false;
+    for event in events {
+        match &event {
+            Event::Start(Tag::List(_)) => {
+                lists += 1;
+                if armed && lists == 2 {
+                    armed = false;
+                    open = Some((out.len(), Vec::new()));
+                }
+            }
+            Event::Start(Tag::Item) => {
+                if lists == 1 {
+                    armed = false;
+                }
+                lead = open.is_some() && lists == 2;
+            }
+            Event::Text(text) => {
+                if lists == 1 && open.is_none() && text.trim() == label {
+                    armed = true;
+                }
+                if lead && let Some((_, items)) = open.as_mut() {
+                    items.push(text.to_string());
+                }
+                lead = false;
+            }
+            Event::End(TagEnd::List(_)) => {
+                if lists == 2
+                    && let Some((at, items)) = open.take()
+                {
+                    let summary = format!(
+                        "\n<details class=\"fold\"><summary>{}</summary>\n",
+                        fold_summary(&items)
+                    );
+                    out.insert(at, Event::Html(CowStr::from(summary)));
+                    out.push(event);
+                    out.push(Event::Html(CowStr::from("</details>\n")));
+                    lists -= 1;
+                    continue;
+                }
+                lists = lists.saturating_sub(1);
+            }
+            Event::Start(Tag::Paragraph) | Event::End(TagEnd::Paragraph) => {}
+            _ => lead = false,
+        }
+        out.push(event);
+    }
+    out
+}
+
+/// `text` as HTML, one string to each of its top-level blocks, linked, with
+/// the list under the item named `fold_at` folded where it is given.
+fn render_events(text: &str, links: &Links, fold_at: Option<&str>) -> Result<Vec<String>, String> {
     let events = checked(text)?;
     let mut merged: Vec<Event> = Vec::new();
     for event in events {
@@ -250,6 +347,9 @@ pub fn render_linked_blocks(text: &str, links: &Links) -> Result<Vec<String>, St
             continue;
         }
         merged.push(event);
+    }
+    if let Some(label) = fold_at {
+        merged = fold(merged, label);
     }
     let mut bare = 0usize;
     let mut out = Vec::new();
@@ -578,6 +678,21 @@ mod tests {
         assert!(blocks[0].contains("href=\"/glossary/#hub\""));
         assert!(!blocks[1].contains("href="));
         assert_eq!(named(text), [true, false, false]);
+    }
+
+    #[test]
+    fn the_list_under_the_named_item_folds_under_a_line_of_its_leads() {
+        let text = "The name.\n\n- Engine: one.\n- Reduction\n  - Clauses: A B.\n- Transmutation\n  - Palette and material: a Hub & #000.\n  - Encoding (7 · 4): a zero.\n  - Stealth\n";
+        let html = render_linked_folding(text, &links(), "Transmutation").unwrap();
+        assert_eq!(
+            html,
+            "<p>The name.</p>\n<ul>\n<li>Engine: one.</li>\n<li>Reduction\n<ul>\n<li>Clauses: A B.</li>\n</ul>\n</li>\n<li>Transmutation\n<details class=\"fold\"><summary>Palette and material · Encoding · Stealth</summary>\n<ul>\n<li>Palette and material: a <a class=\"term\" href=\"/glossary/#hub\">Hub</a> &amp; #000.</li>\n<li>Encoding (7 · 4): a <a class=\"term\" href=\"/glossary/#zero\">zero</a>.</li>\n<li>Stealth</li>\n</ul>\n</details>\n</li>\n</ul>\n"
+        );
+        assert_eq!(
+            render_linked_folding(text, &links(), "Nothing").unwrap(),
+            render_linked(text, &links()).unwrap(),
+            "a text without the item is rendered as it is"
+        );
     }
 
     #[test]

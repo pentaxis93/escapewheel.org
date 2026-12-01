@@ -1022,7 +1022,13 @@ only be text, so nothing in an entry can stand in for its face.
    beside the face; on a narrow one it follows the face and its data.
 6. **The sections,** in their fixed order, each under a heading that is its
    own anchor, named by the section's file as `#crafting`, with a quiet link
-   to itself, so a section can be linked.
+   to itself, so a section can be linked. In the Morphology, the list under
+   "Horological Transmutation" is folded, closed, under one quiet line that
+   names its items by their leads, as "Palette and material · Kinetic
+   choreography"; the "Symbolic Reduction" stays open, and nothing is moved
+   or raised. (The operator's decision, 2026-12-01: prose comes closer on a
+   phone, the record stays whole on the page, and no field note becomes
+   testimony.)
 7. **The foot row:** the previous and the next entry by name, and the
    entry's place between them.
 

@@ -1119,6 +1119,32 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
 }
 
 #[test]
+fn the_morphologys_transmutation_folds_and_its_reduction_stays_open() {
+    let s = site();
+    common::two_parts(s.path());
+    common::glossary(s.path(), common::TWO_TERMS);
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/crafting.md",
+        "The name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n  - Kinetic choreography: a turn.\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    assert!(
+        page.contains("<li>Symbolic Reduction\n<ul>\n<li>Clauses: A B.</li>"),
+        "the reduction stays open: {page}"
+    );
+    assert!(
+        page.contains("<li>Horological Transmutation\n<details class=\"fold\"><summary>Palette and material · Kinetic choreography</summary>\n<ul>\n<li>Palette and material: black (#000000).</li>"),
+        "the transmutation folds under a line of its parts: {page}"
+    );
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    assert!(!feed.contains("details"), "the feed keeps the record open");
+}
+
+#[test]
 fn a_sections_label_links_to_its_term_where_the_glossary_has_one() {
     let s = site();
     common::two_parts(s.path());

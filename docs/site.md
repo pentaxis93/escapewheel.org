@@ -50,7 +50,9 @@ An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
 - one Markdown file for each section the entry holds, from this list, which
   is also the order on the page: `function.md`, `synthesis.md`,
   `formulation.md` (a block quote there is set as the statement of intent),
-  `crafting.md`, `reflections.md`, `field-notes.md`. An entry holds only the
+  `crafting.md` (the list under its item "Horological Transmutation" is
+  set in a fold, closed, under a line naming the list's items by the words
+  before each one's colon), `reflections.md`, `field-notes.md`. An entry holds only the
   sections the operator chooses to publish: a section it does not hold has
   no file, and the page leaves no gap. The Markdown is text alone: no raw
   HTML and no images.

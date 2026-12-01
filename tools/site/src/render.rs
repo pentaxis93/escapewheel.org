@@ -1859,6 +1859,10 @@ fn time(value: &toml::value::Datetime) -> String {
     format!("<time datetime=\"{day}\">{day}</time>")
 }
 
+/// The item of an entry's Morphology whose list is folded: the
+/// specification of the dial, by the operator's decision of 2026-12-01.
+const FOLD: &str = "Horological Transmutation";
+
 /// A section's anchor on its entry's page: its file's stem, as `crafting`.
 fn section_anchor(label: &str) -> &'static str {
     source::SECTIONS
@@ -1977,9 +1981,16 @@ fn entry_page(
         // defines, as Morphology, links to its term, unless the page has
         // already linked it.
         let named = links.named(&source::anchor(label), label);
-        let body = markdown::render_linked(text, links)
-            .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
         let anchor = section_anchor(label);
+        // The Morphology's specification, its color values and measures,
+        // is folded under a line naming its parts, so that on a phone the
+        // prose after it comes closer; the record stays whole on the page.
+        let body = if anchor == "crafting" {
+            markdown::render_linked_folding(text, links, FOLD)
+        } else {
+            markdown::render_linked(text, links)
+        }
+        .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
         let _ = write!(
             sections,
             "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{named} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {}\">#</a></h2>\n{body}</section>\n",
