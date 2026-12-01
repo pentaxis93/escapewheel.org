@@ -11,7 +11,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime};
 
-use crate::render::{self, Cards, Mode};
+use crate::render::{self, Cards, Mode, NoCards};
 
 /// The sources a preview watches: a change under any renders it again.
 pub const WATCHED: [&str; 6] = [
@@ -121,14 +121,6 @@ impl State {
             Err(p) => p,
         };
         self.rendered = Some(now);
-    }
-}
-
-struct NoCards;
-
-impl Cards for NoCards {
-    fn draw(&self, _: &Path, _: &[render::Card]) -> Result<(), String> {
-        Ok(())
     }
 }
 

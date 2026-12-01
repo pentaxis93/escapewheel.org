@@ -5,6 +5,10 @@
 //! site seal <name>                 the seal of the glossary term <name>
 //! site sources [<lineage>]         the glossary's sources, by lineage
 //! site render --out <dir>          the site for publishing, with its cards
+//! site render --preview --out <dir>
+//!                                  the site as the preview renders it, with no
+//!                                  cards
+//! site links <rendering> [<page>]  the term links of a rendering, by page
 //! site preview [--port <n>]        the working tree with the specimen, served
 //!                                  on the tailnet and loopback
 //! site publish                     canonical main's rendering, to pages
@@ -19,10 +23,10 @@ use std::process::ExitCode;
 
 use site::publish::{Options, publish};
 use site::radicle::Rad;
-use site::render::{Chromium, Mode, render};
-use site::{check, glossary, preview, source};
+use site::render::{Chromium, Mode, NoCards, render};
+use site::{check, glossary, links, preview, source};
 
-const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site render --out <dir> | site preview [--port <n>] | site publish";
+const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] | site publish";
 
 fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     let root = Path::new(".");
@@ -74,6 +78,23 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             )
             .map_err(|p| (1, p))?;
             Ok(vec![format!("site render: rendered into {out}")])
+        }
+        ["render", "--preview", "--out", out] => {
+            render(
+                root,
+                Path::new(out),
+                &Mode {
+                    preview: true,
+                    cards: &NoCards,
+                },
+            )
+            .map_err(|p| (1, p))?;
+            Ok(vec![format!("site render: rendered into {out}")])
+        }
+        ["links", rendering] | ["links", rendering, _] => {
+            let page = args.get(2).map(String::as_str);
+            links::list(Path::new(rendering), page)
+                .map_err(|why| (1, vec![format!("site links: {why}")]))
         }
         ["preview", rest @ ..] => {
             let port: u16 = match rest {

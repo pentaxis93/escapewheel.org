@@ -79,6 +79,15 @@ pub trait Cards {
     fn draw(&self, out: &Path, cards: &[Card]) -> Result<(), String>;
 }
 
+/// No cards: draws nothing, for a rendering that has none.
+pub struct NoCards;
+
+impl Cards for NoCards {
+    fn draw(&self, _: &Path, _: &[Card]) -> Result<(), String> {
+        Ok(())
+    }
+}
+
 /// The cards drawn by `node tools/frames/cards.mjs` in the pinned Chromium.
 pub struct Chromium {
     /// The repository's root, where `tools/frames/` is.
