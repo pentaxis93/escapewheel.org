@@ -711,3 +711,21 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 
 1. "The zenith is the point on the celestial sphere directly above the observer, and the nadir is the point directly below the observer, diametrically opposite the zenith.": supported. "The point on the Celestial Sphere directly above the observer. The zenith is diametrically opposite to the nadir."; "The point on the Celestial Sphere directly below the observer."
 2. "Here the two words name the top and the bottom of a dial: …": the site's own, marked so.
+
+## Jaṭharāgni (03e4e2f04e06)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+
+- *Caraka Saṃhitā*, Cikitsāsthāna 15, Charak Samhita Research, Training and Skill Development Centre (2020), at verses 38–39 and 56: opened at the passage; names the term; of its tradition; rung 1.
+
+1. "Sanskrit: in Āyurveda, the digestive fire, which the Charak Samhita Research Centre's online edition of the *Caraka Saṃhitā* names *jaṭharāgni* and calls \"the King among all the forms of agni\", …": supported. "Jatharagni is known as the King among all the forms of agni. The intensification and diminution of all other forms of agni is in fact dependent on jatharagni"; "Grahani is seat of agni".
+2. "Here Athanor's synthesis names it as the fire that Samāna steadies.": the site's own, marked so.
+
+## Paramparā (70bdb358d986)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+
+- *Bhagavad Gītā*, Chapter IV, trans. Swami Sivananda (Divine Life Society), at 4.1–4.2: opened at the passage; names the term ("Evam paramparaa praaptam"); of its tradition; rung 1.
+
+1. "Sanskrit, 'succession': in the *Bhagavad Gītā*, the line by which a teaching is handed from one teacher to the next. The Lord says he taught the imperishable Yoga to Vivasvat, …": supported. "I taught this imperishable Yoga to Vivasvan; he told it to Manu; Manu proclaimed it to Ikshvaku."; "This, handed down thus in regular succession, the royal sages knew. This Yoga, by a long lapse of time, has been lost here".
+2. "Here the term names a chain of transmission from master to successor, …": the site's own, marked so.

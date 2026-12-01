@@ -326,7 +326,7 @@ that say so in the site's voice ("Here the term names…").
 lineage of its own. The list is `LINEAGES` in `tools/site/src/glossary.rs`,
 and it is the code's, not this page's:
 
-- the traditions: `alchemy`, `buddhism`, `chaos-magic`, `daoism`,
+- the traditions: `alchemy`, `ayurveda`, `buddhism`, `chaos-magic`, `daoism`,
   `hermetic-qabalah`, `hermeticism`, `kabbalah`, `kashmir-shaivism`,
   `spare`, `stoicism`, `sufism`, `tantra`, `thelema` and `yoga`; and
 - the disciplines: `astronomy`, `computing`, `grammar`, `horology`,

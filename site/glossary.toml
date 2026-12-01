@@ -654,6 +654,20 @@ at = "I. The Seven Sets: the heading \"The Four Bases of Power (iddhipāda)\""
 rung = 1
 
 [[term]]
+name = "Jaṭharāgni"
+forms = ["jaṭharāgni", "Jaṭharāgni", "digestive fire"]
+definition = "Sanskrit: in Āyurveda, the digestive fire, which the [Charak Samhita Research Centre's online edition](https://www.carakasamhitaonline.com/index.php?title=Grahani_Chikitsa) of the *Caraka Saṃhitā* names *jaṭharāgni* and calls \"the King among all the forms of agni\", on whose intensification and diminution all the other forms depend (Cikitsāsthāna 15.39), with the *grahaṇī* for its seat (15.56). Here Athanor's synthesis names it as the fire that Samāna steadies."
+lineage = "ayurveda"
+sealed = "03e4e2f04e06"
+
+
+[[term.source]]
+cite = "Caraka Saṃhitā, Cikitsāsthāna 15 (Grahaṇī Cikitsā), Sanskrit and English, Charak Samhita Research, Training and Skill Development Centre (2020)"
+url = "https://www.carakasamhitaonline.com/index.php?title=Grahani_Chikitsa"
+at = "verses 38–39 (heading \"Significance of jatharagni\") and 56; the chapter's introduction"
+rung = 1
+
+[[term]]
 name = "Jhāna"
 forms = ["jhāna", "jhānas", "jhana", "jhanas"]
 definition = "Pāli (Sanskrit *dhyāna*), in Henepola Gunaratana's words 'total immersion in the object': each of the four *jhānas*, 'states of deep mental unification which result from the centering of the mind upon a single object', named by their place in the series, the first jhāna, the second, the third, and the fourth. The five hindrances alone are called the first jhāna's 'factors of abandoning'. Henepola Gunaratana's [*The Jhanas in Theravada Buddhist Meditation*](https://accesstoinsight.org/lib/authors/gunaratana/wheel351.html) sets them out from the Pāli Canon and its commentaries."
@@ -839,7 +853,15 @@ rung = 2
 [[term]]
 name = "Paramparā"
 forms = ["paramparā", "Paramparā", "parampara"]
-definition = "Sanskrit, 'succession': the unbroken chain of teacher and disciple, *guru–śiṣya paramparā*, by which a teaching is transmitted."
+definition = "Sanskrit, 'succession': in the *Bhagavad Gītā*, the line by which a teaching is handed from one teacher to the next. The Lord says he taught the imperishable Yoga to Vivasvat, who told it to Manu, who proclaimed it to Ikṣvāku, and that the royal sages knew it \"handed down thus in regular succession\" (*evaṃ paramparā-prāptam*), until by a long lapse of time it was lost ([*Bhagavad Gītā* 4.1–2, in the Divine Life Society's text of Swami Sivananda's translation](https://sivanandaonline.org/?cmd=displaysection&parent=358&section_id=616)). Here the term names a chain of transmission from master to successor, as the home page says of the paramparā and the silsila, and the Wheel claims no place in it."
+lineage = "yoga"
+sealed = "70bdb358d986"
+
+[[term.source]]
+cite = "Bhagavad Gītā, Chapter IV, \"The Yoga of Wisdom\", trans. Swami Sivananda (Divine Life Society)"
+url = "https://sivanandaonline.org/?cmd=displaysection&parent=358&section_id=616"
+at = "verses 4.1 and 4.2"
+rung = 1
 
 [[term]]
 name = "Parametric encoding"

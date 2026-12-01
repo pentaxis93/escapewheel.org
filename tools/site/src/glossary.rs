@@ -14,6 +14,7 @@ use crate::source::{self, Term};
 /// whose term needs another adds it here.
 pub const LINEAGES: &[&str] = &[
     "alchemy",
+    "ayurveda",
     "buddhism",
     "chaos-magic",
     "daoism",
