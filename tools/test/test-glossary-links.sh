@@ -114,7 +114,12 @@ mkdir -p target/glossary-links/archive.tar
 run diff --against HEAD; expect "diff, the archive cannot be written" 2 "" "cannot be unpacked"
 rm -r target/glossary-links/archive.tar
 mkdir target/glossary-links/links.out
-run diff --rendering "$t/same"; expect "diff, the links cannot be written" 2 "" "cannot be read"
+run diff --rendering "$t/same"; expect "diff, the links cannot be listed" 2 "" "cannot be read"
+rm -r target/glossary-links/links.out
+rm -f target/glossary-links/render.err
+mkdir target/glossary-links/render.err
+run list; expect "list, the render's errors cannot be written" 2 "" "was refused"
+run diff --rendering "$t/same"; expect "diff, the render's errors cannot be written" 2 "" "was refused"
 rm -rf target
 
 GLOSSARY_LINKS_SITE=$t/none

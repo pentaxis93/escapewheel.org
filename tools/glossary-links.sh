@@ -27,7 +27,7 @@ mkdir -p "$work" || fail "cannot make $work"
 render() {
 	rm -rf "$2" || fail "cannot clear $2"
 	(cd "$1" && "$site" render --preview --out "$2") > /dev/null 2> "$work/render.err" || {
-		cat "$work/render.err" >&2
+		cat "$work/render.err" >&2 || :
 		fail "the render of $1 was refused; a commit the present check refuses can be compared by --published or --rendering instead"
 	}
 }
@@ -41,7 +41,7 @@ unpack() {
 # links <rendering> [<page>]: its term links, sorted.
 links() {
 	"$site" links "$@" > "$work/links.out" 2> "$work/links.err" ||
-		{ cat "$work/links.err" >&2; fail "the links of $1 cannot be read"; }
+		{ cat "$work/links.err" >&2 || :; fail "the links of $1 cannot be read"; }
 	LC_ALL=C sort "$work/links.out" || fail "the links of $1 cannot be sorted"
 }
 [ $# -ge 1 ] || fail "$usage"
