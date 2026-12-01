@@ -30,8 +30,17 @@ pub struct Checked {
 /// Every problem found, one line each.
 pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     let mut problems = Vec::new();
-    if let Err(e) = source::settings(root) {
-        problems.push(e);
+    match source::settings(root) {
+        Ok(settings) => {
+            // A file's path is set after it with a slash, so it ends in none.
+            if !https(&settings.raw) || settings.raw.ends_with('/') {
+                problems.push(
+                    "site/site.toml: raw must be an https URL with no slash at its end, where the forge serves a file's bytes"
+                        .to_owned(),
+                );
+            }
+        }
+        Err(e) => problems.push(e),
     }
     // Each page sets its own title, so its copy holds neither a level-1
     // heading nor its title again.
@@ -39,6 +48,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         ("home", "The Wheel"),
         ("method", "The method"),
         ("colophon", "Colophon"),
+        ("install", "Installation"),
     ] {
         let rel = format!("site/copy/{page}.md");
         match fs::read_to_string(root.join(&rel)) {
@@ -136,7 +146,9 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 }
                 ready.push((entry, Some(face)));
             }
-            Err(e) => problems.push(e),
+            // One line to a problem: a face's package and its code may each
+            // give several.
+            Err(e) => problems.extend(e.lines().map(str::to_owned)),
         }
     }
     problems.extend(wheel(root, &ready));

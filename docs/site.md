@@ -45,7 +45,7 @@ An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
   line of its own, as `non-attachment = "non-attachment"`, so that it is not
   shown as two words.
   `library` is added once the face is published in its public library; the
-  entry then links to it beside the face's package.
+  entry and [the Installation page](#the-installation-page) then link to it.
 
 - one Markdown file for each section the entry holds, from this list, which
   is also the order on the page: `function.md`, `synthesis.md`,
@@ -165,6 +165,66 @@ follow a change to them, and nothing checks these:
 The design gives the forms:
 [The dial](superpowers/specs/2026-11-25-sigil-library-design.md#the-dial)
 and [The ledger](superpowers/specs/2026-11-25-sigil-library-design.md#the-ledger).
+
+## The Installation page
+
+`/install/` tells a reader how a face reaches a watch of their own: by the
+public library of the app the faces are made in. The page links the library
+and does not name the app, as no page of the site does. It also keeps each face's
+package as the record, linked where the forge serves the file's bytes, with
+its SHA-256. Its design, with the operator's decision behind it, is
+[docs/superpowers/specs/2026-12-01-install-page-design.md](superpowers/specs/2026-12-01-install-page-design.md).
+
+The page has three parts. Its copy is `site/copy/install.md`, the
+operator's to change, and holds no number and no name of a data source.
+Under it the render computes two lists from the packages and the faces'
+code, in `tools/site/src/package.rs`:
+
+- **Every package:** what the listed packages require of a watch and their
+  format, read from each package's manifest, and that a package holds no
+  code, declares no permission, and is signed by the app the faces are made
+  in. A line that two packages declare differently leaves this list and
+  stands with each face.
+- **The faces:** each entry whose face is kept, in number order, with what
+  its code reads, its page in the public library or "Not linked yet", its
+  package, and the package's hash.
+
+`target/bin/site check` refuses a face the page could not state truly, and
+its message names what to change:
+
+- **A data source with no word.** What a face reads is said in a family's
+  word: the clock, then heart rate, steps, battery and the rest, as
+  `FAMILIES` in `package.rs` lists them. A face whose code names a source
+  in no family is refused. Add the family and its word there, a word true
+  of every source the family holds, and bring the design's table into line.
+- **An element the page cannot vouch for.** Some elements read the watch
+  with no source named: a `Gyro` reads its tilt, and a complication slot
+  shows what another app supplies. `package.rs` lists the elements that
+  read nothing but the clock, and those whose reading has a word. A face
+  that holds an element in neither list is refused. Read what the element
+  does in Android's reference for the format, then add it to the list it
+  belongs in. Where the page has no word for what it reads, as with a
+  complication, the page's design changes before the face is published.
+- **A package that is not a face alone:** one whose manifest holds an
+  element Android does not allow a Watch Face Push package, that does not
+  declare `hasCode="false"`, that holds a file other than a face's XML,
+  images and fonts, or whose certificates bear another name than Pujie's.
+  Nothing here is fixed in the site: the package is not one the page
+  describes, and the question goes to the operator.
+
+A package's link is the settings' `raw` and its path, as
+`<raw>/faces/panthera/package.apk`. `raw` is where the forge serves a file
+of the canonical head as its bytes, written with no slash at its end. Nothing checks that the forge still
+answers there, so after a change to the forge's addresses, or to `raw`,
+fetch one package from the live page and compare its hash:
+
+```sh
+curl -s https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head/faces/panthera/package.apk | sha256sum
+```
+
+The page gives no steps for putting a package on a watch by hand. They are
+added only once the operator has tested them on a watch that never held
+the face.
 
 ## Drafting an entry
 

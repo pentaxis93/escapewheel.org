@@ -12,6 +12,7 @@ use crate::dial;
 use crate::html::{escape, fill};
 use crate::markdown::{self, Links};
 use crate::output;
+use crate::package;
 use crate::served;
 use crate::source::{
     self, Entry, Face, Facet, Layers, Part, Set, Settings, Term, Words, Working, json_escape,
@@ -372,6 +373,9 @@ const ICONS: [&str; 2] = ["favicon.ico", "apple-touch-icon.png"];
 /// The method's page.
 const METHOD: (&str, &str) = ("/method/", "The method");
 
+/// The Installation page.
+const INSTALL: (&str, &str) = ("/install/", "Installation");
+
 /// The main navigation's pages.
 const NAV: [(&str, &str); 4] = [
     ("/", "The Wheel"),
@@ -423,6 +427,7 @@ fn text_of(html: &str) -> String {
     for (open, close) in [
         ("<h1", "</h1>"),
         ("<h2 class=\"label\"", "</h2>"),
+        ("<section class=\"package\"", "</section>"),
         ("<div class=\"number\"", "</div>"),
         ("<div class=\"published\"", "</div>"),
         ("<div class=\"part-label\"", "</div>"),
@@ -969,12 +974,108 @@ fn tags_page(tags: &[Faceted], words: &Words) -> String {
     out
 }
 
-/// A face's package in the repository, which a watch can be given.
-fn package(settings: &Settings, face: &Face) -> String {
-    format!(
-        "{}/tree/faces/{}/package.apk",
-        settings.repository, face.name
+/// A face's package where the forge serves its bytes, so that the link
+/// delivers the file. It is the record of the face, and the words beside
+/// the link say so wherever it stands.
+fn package_link(settings: &Settings, face: &Face) -> String {
+    format!("{}/faces/{}/package.apk", settings.raw, face.name)
+}
+
+/// A face's place on the Installation page.
+fn installed(face: &Face) -> String {
+    format!("{}#{}", INSTALL.0, face.name)
+}
+
+/// The Installation page under its copy: what every package declares, then
+/// each kept face in the entries' order with what its code reads, its page
+/// in the public library where its entry names one, and its package with
+/// its hash. Every value is read from the packages and the faces' code
+/// (`package.rs`), so the page says nothing a check has not proven.
+fn install_page(copy: &str, entries: &[(Entry, Option<Face>)], settings: &Settings) -> String {
+    let kept: Vec<(&Entry, &Face)> = entries
+        .iter()
+        .filter_map(|(e, f)| f.as_ref().map(|f| (e, f)))
+        .collect();
+    let (requires, format) = common(&kept);
+    let mut out = format!(
+        "<article class=\"colophon install\">\n<h1>{}</h1>\n{copy}",
+        INSTALL.1
+    );
+    if kept.is_empty() {
+        out.push_str("</article>\n");
+        return out;
+    }
+    // The labels' ids hold an underscore, which no face's name can, so that
+    // none is ever a face's anchor.
+    out.push_str("<section aria-labelledby=\"every_package\"><h2 class=\"label\" id=\"every_package\">Every package</h2>\n<dl class=\"data\">\n");
+    if let Some(requires) = &requires {
+        let _ = writeln!(out, "<dt>Requires</dt><dd>{}</dd>", escape(requires));
+    }
+    if let Some(format) = &format {
+        let _ = writeln!(out, "<dt>Format</dt><dd>{}</dd>", escape(format));
+    }
+    let _ = write!(
+        out,
+        "<dt>Code</dt><dd>None</dd>\n<dt>Permissions</dt><dd>None declared</dd>\n<dt>Signed by</dt><dd>{}</dd>\n</dl>\n</section>\n<section aria-labelledby=\"the_faces\"><h2 class=\"label\" id=\"the_faces\">The faces</h2>\n",
+        package::SIGNED_BY
+    );
+    for (entry, face) in kept {
+        let _ = write!(
+            out,
+            "<section class=\"package\" id=\"{}\"><h3><a href=\"{}\">{}</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>{}</dd>\n",
+            escape(&face.name),
+            escape(&entry_path(entry)),
+            numbered(entry),
+            escape(&package::reads_line(&face.reads)),
+        );
+        if requires.is_none() {
+            let _ = writeln!(
+                out,
+                "<dt>Requires</dt><dd>{}</dd>",
+                escape(&package::requires(face.package.min_sdk))
+            );
+        }
+        if format.is_none() {
+            let _ = writeln!(
+                out,
+                "<dt>Format</dt><dd>{}</dd>",
+                escape(&format_words(&face.package.format))
+            );
+        }
+        let library = entry.facts.library.as_deref().map_or_else(
+            || "Not linked yet".to_owned(),
+            |url| format!("<a href=\"{}\">In the public library</a>", escape(url)),
+        );
+        let _ = write!(
+            out,
+            "<dt>Library</dt><dd>{library}</dd>\n<dt>Package</dt><dd><a href=\"{}\">package.apk</a>, the record</dd>\n<dt>SHA-256</dt><dd>{}</dd>\n</dl>\n</section>\n",
+            escape(&package_link(settings, face)),
+            escape(&face.package.sha256),
+        );
+    }
+    out.push_str("</section>\n</article>\n");
+    out
+}
+
+/// What the kept faces' packages all declare: what they require of a watch
+/// and their format, each in words, or none where two packages differ. A
+/// line that all share stands once for every package, and one that differs
+/// stands with each face.
+fn common(kept: &[(&Entry, &Face)]) -> (Option<String>, Option<String>) {
+    let shared = |of: &dyn Fn(&Face) -> String| {
+        let mut values = kept.iter().map(|(_, f)| of(f));
+        let first = values.next()?;
+        values.all(|v| v == first).then_some(first)
+    };
+    (
+        shared(&|f| package::requires(f.package.min_sdk)),
+        shared(&|f| format_words(&f.package.format)),
     )
+}
+
+/// A package's format, in words.
+fn format_words(version: &str) -> String {
+    format!("Watch Face Format, version {version}")
 }
 
 /// The share action, under an entry's data: one button, which
@@ -1839,9 +1940,11 @@ fn entry_page(
             let code = code(face);
             let repo_face = format!("{}/tree/faces/{}", settings.repository, face.name);
             let repo_prayer = format!("{}/tree/wheel/{}.xml", settings.repository, face.hash);
-            // A way to put the face on one's own watch: its page in its public
-            // library, where the entry names one, and its package. The
-            // library is not named: the address shows where it leads.
+            // The way to put the face on one's own watch is its page in its
+            // public library, where the entry names one; its package is the
+            // record. The library is not named here: the address shows where
+            // it leads, and the Installation page, which the label links,
+            // says the rest.
             let library = entry
                 .facts
                 .library
@@ -1849,7 +1952,7 @@ fn entry_page(
                 .map(|url| format!("<a href=\"{}\">In the public library</a> · ", escape(url)))
                 .unwrap_or_default();
             format!(
-                "{}<dl class=\"data\">\n<dt>Code</dt><dd><a href=\"{}\">{}</a> · <a href=\"{}\">faces/{}/</a> in the repository</dd>\n<dt>{}</dt><dd><a href=\"{}\">{}</a> in the {}</dd>\n<dt>Installation</dt><dd>{library}<a href=\"{}\">package.apk</a> in the repository</dd>\n</dl>\n{SHARE}",
+                "{}<dl class=\"data\">\n<dt>Code</dt><dd><a href=\"{}\">{}</a> · <a href=\"{}\">faces/{}/</a> in the repository</dd>\n<dt>{}</dt><dd><a href=\"{}\">{}</a> in the {}</dd>\n<dt><a href=\"{}\">{}</a></dt><dd>{library}<a href=\"{}\">package.apk</a>, kept as the record</dd>\n</dl>\n{SHARE}",
                 dial(face, true),
                 escape(&code),
                 escape(&face.watchface),
@@ -1859,7 +1962,9 @@ fn entry_page(
                 escape(&repo_prayer),
                 escape(&face.hash),
                 links.named("escape-wheel", "Escape Wheel"),
-                escape(&package(settings, face)),
+                escape(&installed(face)),
+                INSTALL.1,
+                escape(&package_link(settings, face)),
             )
         }
         // The note says it once; a data list would only say it again.
@@ -1884,11 +1989,12 @@ mod twin {
     use std::fmt::Write as _;
 
     use super::{
-        Entry, Face, Facet, Faceted, Kept, Layers, METHOD, Part, Settings, Soon, TAGS, Tagged,
-        Term, Use, Words, Working, code, count_word, day, describe, domains_heading, entry_of,
-        entry_path, facet_path, in_rows, number, package, part_path, place, published,
-        published_of, stands, tag_path, woven,
+        Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part, Settings, Soon, TAGS,
+        Tagged, Term, Use, Words, Working, code, common, count_word, day, describe,
+        domains_heading, entry_of, entry_path, facet_path, format_words, in_rows, number,
+        package_link, part_path, place, published, published_of, stands, tag_path, woven,
     };
+    use crate::package;
     use crate::source::braids;
 
     fn ensure_newline(text: &str) -> String {
@@ -2200,7 +2306,7 @@ mod twin {
             Some(face) => {
                 let _ = write!(
                     out,
-                    "- Code: [{}]({}) · [faces/{}/]({}/tree/faces/{}) in the repository\n- Prayer: [{}]({}/tree/wheel/{}.xml) in the Escape Wheel\n- Installation: {}[package.apk]({}) in the repository\n",
+                    "- Code: [{}]({}) · [faces/{}/]({}/tree/faces/{}) in the repository\n- Prayer: [{}]({}/tree/wheel/{}.xml) in the Escape Wheel\n- [{}]({}index.md): {}[package.apk]({}), kept as the record\n",
                     face.watchface,
                     code(face),
                     face.name,
@@ -2209,13 +2315,15 @@ mod twin {
                     face.hash,
                     settings.repository,
                     face.hash,
+                    INSTALL.1,
+                    INSTALL.0,
                     entry
                         .facts
                         .library
                         .as_deref()
                         .map(|url| format!("[In the public library]({url}) · "))
                         .unwrap_or_default(),
-                    package(settings, face),
+                    package_link(settings, face),
                 );
             }
             None => out.push_str("- Code: not kept yet\n"),
@@ -2314,6 +2422,63 @@ mod twin {
         format!("# {title}\n\n{}", ensure_newline(copy))
     }
 
+    /// The Installation page's twin: its copy, then its two lists as the
+    /// page has them, a label and its value to an item.
+    pub fn install(copy: &str, entries: &[(Entry, Option<Face>)], settings: &Settings) -> String {
+        let kept: Vec<(&Entry, &Face)> = entries
+            .iter()
+            .filter_map(|(e, f)| f.as_ref().map(|f| (e, f)))
+            .collect();
+        let mut out = page(INSTALL.1, copy);
+        if kept.is_empty() {
+            return out;
+        }
+        let (requires, format) = common(&kept);
+        out.push_str("\n## Every package\n\n");
+        if let Some(requires) = &requires {
+            let _ = writeln!(out, "- Requires: {requires}");
+        }
+        if let Some(format) = &format {
+            let _ = writeln!(out, "- Format: {format}");
+        }
+        let _ = write!(
+            out,
+            "- Code: None\n- Permissions: None declared\n- Signed by: {}\n\n## The faces\n",
+            package::SIGNED_BY
+        );
+        for (entry, face) in kept {
+            let _ = write!(
+                out,
+                "\n### [{} {}]({}index.md)\n\n- Reads: {}\n",
+                number(entry),
+                entry.facts.name,
+                entry_path(entry),
+                package::reads_line(&face.reads),
+            );
+            if requires.is_none() {
+                let _ = writeln!(
+                    out,
+                    "- Requires: {}",
+                    package::requires(face.package.min_sdk)
+                );
+            }
+            if format.is_none() {
+                let _ = writeln!(out, "- Format: {}", format_words(&face.package.format));
+            }
+            let library = entry.facts.library.as_deref().map_or_else(
+                || "Not linked yet".to_owned(),
+                |url| format!("[In the public library]({url})"),
+            );
+            let _ = write!(
+                out,
+                "- Library: {library}\n- Package: [package.apk]({}), the record\n- SHA-256: {}\n",
+                package_link(settings, face),
+                face.package.sha256,
+            );
+        }
+        out
+    }
+
     /// `/llms.txt`: the site's own line, then the twins, in the path's order.
     pub fn llms(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
         let origin = &settings.origin;
@@ -2351,7 +2516,7 @@ mod twin {
         }
         let _ = write!(
             out,
-            "\n## Optional\n\n- [Glossary]({origin}/glossary/index.md): the technical vocabulary, with its sources in the traditions\n- [Colophon]({origin}/colophon/index.md): how the faces are kept and drawn\n"
+            "\n## Optional\n\n- [Glossary]({origin}/glossary/index.md): the technical vocabulary, with its sources in the traditions\n- [Colophon]({origin}/colophon/index.md): how the faces are kept and drawn\n- [Installation]({origin}/install/index.md): how a face reaches a watch, and each face's package\n"
         );
         if entries.iter().any(|(e, _)| !e.facts.tags.is_empty()) {
             let _ = writeln!(
@@ -2508,6 +2673,7 @@ fn sitemap(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)
     }
     url("/glossary/", None);
     url("/colophon/", None);
+    url(INSTALL.0, None);
     out.push_str("</urlset>\n");
     out
 }
@@ -2757,7 +2923,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             .iter()
             .map(|p| (part_path(p), p.facts.label.clone()))
             .collect(),
-        twins: ["/", METHOD.0, "/colophon/", "/glossary/"]
+        twins: ["/", METHOD.0, "/colophon/", INSTALL.0, "/glossary/"]
             .into_iter()
             .map(str::to_owned)
             .chain(parts.iter().map(part_path))
@@ -2949,14 +3115,18 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
 
     let colophon_copy = read(root, "site/copy/colophon.md").map_err(one)?;
     let colophon = format!(
-        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n</dl>\n</article>\n",
+        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and each face's package</a></dd>\n</dl>\n</article>\n",
         markdown::render_linked(&colophon_copy, &links).map_err(one)?,
         escape(&renderer),
+        INSTALL.1,
+        INSTALL.0,
         repo = escape(&settings.repository),
     );
     let colophon_twin = format!(
-        "{}\n- Repository: [escapewheel.org on WeForge]({repo})\n- The Wheel: [site/wheel/ in the repository]({repo}/tree/site/wheel)\n- Drawn by: wff_web at {renderer}\n",
+        "{}\n- Repository: [escapewheel.org on WeForge]({repo})\n- The Wheel: [site/wheel/ in the repository]({repo}/tree/site/wheel)\n- Drawn by: wff_web at {renderer}\n- {}: [The public library, and each face's package]({}index.md)\n",
         twin::page("Colophon", &colophon_copy),
+        INSTALL.1,
+        INSTALL.0,
         repo = settings.repository,
     );
     emit(
@@ -2974,6 +3144,30 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let colophon_use = Use {
         path: "/colophon/".to_owned(),
         name: "Colophon".to_owned(),
+        terms: links.taken(),
+    };
+
+    let install_copy = read(root, "site/copy/install.md").map_err(one)?;
+    let install = install_page(
+        &markdown::render_linked(&install_copy, &links).map_err(one)?,
+        entries,
+        settings,
+    );
+    emit(
+        &Page {
+            path: INSTALL.0,
+            title: "Installation · escapewheel.org",
+            description: "How a face of the Wheel reaches a watch: the public library, and each face's package, with what it declares and what its code reads.",
+            card: home_card,
+            twin: true,
+            ..Page::default()
+        },
+        &install,
+        Some(&twin::install(&install_copy, entries, settings)),
+    )?;
+    let install_use = Use {
+        path: INSTALL.0.to_owned(),
+        name: INSTALL.1.to_owned(),
         terms: links.taken(),
     };
 
@@ -3047,6 +3241,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         });
     }
     uses.push(colophon_use);
+    uses.push(install_use);
 
     // A page for each facet in use and each of its tags, and their index;
     // with no tag, none of them.
@@ -3252,4 +3447,80 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         }
     }
     output::check(out, &settings.origin, !mode.preview)
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used)]
+
+    use super::*;
+    use crate::package::Package;
+
+    fn settings() -> Settings {
+        toml::from_str(
+            "origin = \"https://example.org\"\nrepository = \"https://example.org/repo\"\nraw = \"https://example.org/raw\"\ndescription = \"D\"\nsummary = \"S\"\nfounded = 2026-11-25\n",
+        )
+        .unwrap()
+    }
+
+    fn kept(n: u32, face: &str, min_sdk: u32, format: &str) -> (Entry, Option<Face>) {
+        (
+            Entry {
+                slug: format!("{n}-{face}"),
+                facts: toml::from_str(&format!(
+                    "number = {n}\nname = \"{face}\"\nface = \"{face}\"\npublished = 2026-11-26\n"
+                ))
+                .unwrap(),
+                sections: Vec::new(),
+            },
+            Some(Face {
+                name: face.to_owned(),
+                watchface: "watchface.xml".to_owned(),
+                size: (450, 450),
+                sample: "{}".to_owned(),
+                hash: String::new(),
+                xml: Vec::new(),
+                package: Package {
+                    sha256: "00".to_owned(),
+                    min_sdk,
+                    format: format.to_owned(),
+                },
+                reads: Vec::new(),
+            }),
+        )
+    }
+
+    /// What every package shares stands once; what two packages declare
+    /// differently stands with each face, so the page stays true of both.
+    #[test]
+    fn a_line_two_packages_differ_in_stands_with_each_face() {
+        let entries = [kept(0, "one", 36, "4"), kept(1, "two", 37, "4")];
+        let page = install_page("", &entries, &settings());
+        assert!(
+            page.contains("<dl class=\"data\">\n<dt>Format</dt><dd>Watch Face Format, version 4</dd>\n<dt>Code</dt>"),
+            "{page}"
+        );
+        assert!(
+            page.contains("<dt>Reads</dt><dd>The clock</dd>\n<dt>Requires</dt><dd>Wear OS 6 or later (API level 36)</dd>\n<dt>Library</dt>")
+                && page.contains("<dt>Reads</dt><dd>The clock</dd>\n<dt>Requires</dt><dd>API level 37 or later</dd>\n<dt>Library</dt>"),
+            "{page}"
+        );
+        let twin = twin::install("Copy.\n", &entries, &settings());
+        assert!(
+            twin.contains(
+                "## Every package\n\n- Format: Watch Face Format, version 4\n- Code: None\n"
+            ) && twin.contains(
+                "- Reads: The clock\n- Requires: API level 37 or later\n- Library: Not linked yet\n"
+            ),
+            "{twin}"
+        );
+
+        let entries = [kept(0, "one", 36, "4"), kept(1, "two", 36, "5")];
+        let page = install_page("", &entries, &settings());
+        assert!(
+            page.contains("<dl class=\"data\">\n<dt>Requires</dt><dd>Wear OS 6 or later (API level 36)</dd>\n<dt>Code</dt>")
+                && page.contains("<dt>Format</dt><dd>Watch Face Format, version 5</dd>\n<dt>Library</dt>"),
+            "{page}"
+        );
+    }
 }

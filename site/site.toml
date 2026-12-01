@@ -1,6 +1,10 @@
 # escapewheel.org's settings, read by tools/site.
 origin = "https://escapewheel.org"
 repository = "https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6"
+# Where the forge serves a file of the repository's canonical head as its
+# bytes. A face's package is linked beneath it, so that the link delivers the
+# file and not the forge's page about it.
+raw = "https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head"
 # What the site is, in the operator's words: the feed's subtitle, and the
 # line that opens llms.txt.
 description = "A horological grimoire"

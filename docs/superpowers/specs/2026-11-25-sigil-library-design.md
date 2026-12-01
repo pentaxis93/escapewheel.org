@@ -124,7 +124,8 @@ personal face outside the Wheel never enters the repository or the site.
   one.
 - **A face the operator made in Pujie's app is the operator's own** and
   clear to publish. Pujie is named nowhere on the site, and never with a
-  logo or mark, since Pujie's terms reserve its trademarks.
+  logo or mark, since Pujie's terms reserve its trademarks. Where a page
+  links Pujie's library, the address shows where the link leads.
 - **Two acts are the operator's own.** One is registering the repository
   with WeForge, which commits them publicly. The other is setting the
   domain's DNS records at its registrar.
@@ -154,9 +155,9 @@ design/                      the design system, apart from the site
   favicon.ico, apple-touch-icon.png   the small drawing as images, 32 and 180 px
   specimen/                  the specimen page's template
 site/                        the site's settings, template, copy, and face module
-  site.toml                  the origin, the repository's address, the description
+  site.toml                  the origin, the repository's address and where its files' bytes are served, the description
   templates/page.html        the one page template
-  copy/                      the home page's, the method's, and the colophon's copy
+  copy/                      the home page's, the method's, the colophon's, and the Installation page's copy
   tags.toml                  the words of the tags shown otherwise than written
   wheel/<n>-<part>.toml      a part of the architecture: its name, station, theme, seeds, and workings
   wheel/<n>-<part>.md        that part's telling, where it has one
@@ -177,8 +178,9 @@ The layout carries these rules:
   the operator's sitting has given their word (see
   [Drafting an entry](#drafting-an-entry)).
 - **The site serves a face's tree only when that face has an entry.**
-  `package.apk` and `evidence/` are never copied to the site; an entry links
-  to its face's package where it is kept, in the repository.
+  `package.apk` and `evidence/` are never copied to the site; an entry and
+  the Installation page link a face's package where the forge serves its
+  bytes from the repository.
 - **A prayer's file is its face's `watchface.xml`, byte for byte,** named by
   its SHA-256 with the extension `.xml`, as Prayer Wheel's `add` names a
   copy. The manifest lists the prayers in the Wheel's order, and each
@@ -309,7 +311,10 @@ The ink-on-ground pairs the contrast check reads are declared in
   small;
 - **the section:** a mono label over serif text, the label a heading with a
   quiet link to itself, and a block quote set as a statement;
-- **the data list:** the hash and the code's links, in mono;
+- **the data list:** the hash and the code's links, in mono. A label that
+  leads to a page, as an entry's Installation does, is marked as lightly
+  as a term. The Installation page sets one list for every package and
+  one for each face, under the face's number and name;
 - **the two marks:** a breath's mark, a small bead, open for a clearing and
   closed for a charging, which is the Braid's alone; and an anchor seed's
   mark, a lozenge, which is no breath's. One mark has one meaning;
@@ -447,8 +452,14 @@ each domain, each working's entry, and at the end, the method.
   [Search](#search)).
 - **`/colophon/`:** how a face is kept as its code and drawn by wff_web at
   its pinned commit; the Escape Wheel and how its prayers are named by hash;
-  the type and its licenses; the repository's address, and a link to
-  `site/wheel/` there, the Wheel's topology in the source.
+  the type and its licenses; the repository's address, a link to
+  `site/wheel/` there, the Wheel's topology in the source, and a link to
+  the Installation page.
+- **`/install/`:** the Installation page: how a face reaches a watch of
+  one's own, by the public library, and each face's package as its record,
+  with what every package declares, what each face's code reads, and each
+  package's hash. Its design is
+  [2026-12-01-install-page-design.md](2026-12-01-install-page-design.md).
 - **`/feed.xml`:** an Atom feed of the entries, titled with the site's name
   and subtitled with its description, the newest first, each with
   its sections in full, since even a fragment may be of use and the feed
@@ -466,8 +477,8 @@ each domain, each working's entry, and at the end, the method.
   and `/404.html`, says so in its own head, which a crawler must be let in
   to read.
 - **The Markdown twins:** beside the `index.html` of the home page, each
-  domain, the method, the glossary, the colophon, each entry, each tag's page,
-  each facet's page, and the tags' index, an `index.md`,
+  domain, the method, the glossary, the colophon, the Installation page, each
+  entry, each tag's page, each facet's page, and the tags' index, an `index.md`,
   named in the page's head as its `text/markdown` alternate, so that an
   agent reads the site as text. A twin holds the page's text from the same
   sources: the copy and sections as written, and the facts the page shows
@@ -486,8 +497,8 @@ each domain, each working's entry, and at the end, the method.
 - **`/llms.txt`:** the site for agents, in the llms.txt form: a title, one
   line, then the twins in the path's order: the home page, the domains, the
   method, then the entries in number order, then the glossary, the
-  colophon, the tags' index where there are tags, the feed, and the search
-  index.
+  colophon, the Installation page, the tags' index where there are tags, the
+  feed, and the search index.
 
 The main navigation names the Wheel (the home page), the glossary, the
 colophon, and search. The footer names the domains, each by its label, and the method and, on its last line,
@@ -753,11 +764,11 @@ leaves the browser. A site of this size needs no search engine: the index is
 one small file.
 
 - **The index** is `/assets/search.json`: one record for each page (the home
-  page, each domain, the method, the colophon, and each entry) and one for each
-  term of the glossary, under the term's own anchor. A record holds its
+  page, each domain, the method, the colophon, the Installation page, and each
+  entry) and one for each term of the glossary, under the term's own anchor. A record holds its
   path, its title and its text: the words of the page's body as rendered,
-  without markup, navigation, the control of a face's forms, or the data
-  list. The text leaves out what the record holds apart or what every page
+  without markup, navigation, the control of a face's forms, the data
+  list, or the Installation page's blocks of faces. The text leaves out what the record holds apart or what every page
   of its kind shares: the page's title, an entry's number, the day it was
   published, the labels over its sections, and its tags. An entry's record
   holds its tags apart, each as its facet's label, its value as shown, and
@@ -797,6 +808,8 @@ code:
 - `site/wheel/`: each domain's telling, its seeds' and workings' lines, and the layers;
 - `site/copy/method.md`: the method;
 - `site/copy/colophon.md`: the colophon;
+- `site/copy/install.md`: the Installation page's copy, above the lists the
+  render computes;
 - `site/glossary.toml`: the glossary's terms, their forms, and definitions.
 
 The copy is drafted for the operator in the site's register and is theirs to
@@ -826,8 +839,8 @@ library = "https://…"       # optional: the face's page in its public library
 These fields are the whole schema: four that every entry has, and `tags`
 and `library`, which an entry may leave out. `library` is set once the face is
 published in its public library, and is an `https` address. The link reads
-"In the public library": the library is not named, and the address shows
-where it leads. `published` is a date alone, and an entry
+"In the public library", on the entry and on the Installation page: an
+entry does not name the library, and the address shows where it leads. `published` is a date alone, and an entry
 carries one date.
 
 **Tags.** A tag names something a reader may come looking for, such as a
@@ -939,9 +952,11 @@ only be text, so nothing in an entry can stand in for its face.
    - the face's code: its `watchface.xml`, served beside the page, and its
      directory in the repository;
    - its prayer: the hash, linked to its file in the Escape Wheel;
-   - the way to put the face on one's own watch: its page in Pujie's public
-     library, where the entry names one, and its package,
-     `faces/<face>/package.apk`, in the repository.
+   - under the label Installation, which links the face's place on the
+     Installation page: the way to put the face on one's own watch, its
+     page in Pujie's public library, where the entry names one; and its
+     package, `faces/<face>/package.apk`, linked where the forge serves
+     its bytes and said to be kept as the record.
 
    The code's link carries the face's lineage. How the faces are drawn, and
    by which commit of wff_web, is the colophon's to say.
@@ -1060,7 +1075,14 @@ proves that:
   direction on a tagged entry, and no two tags across the entries sharing a page;
 - each key of `site/tags.toml` is one word of a tag's value in use, with a
   form to show that is not the word itself, or a whole value in use;
-- an entry's `library`, where it has one, is an `https` URL;
+- an entry's `library`, where it has one, is an `https` URL, and so is the
+  settings' `raw`, which ends in no slash;
+- each face that has an entry is one the Installation page can state truly:
+  its package holds no code, declares no permission, holds only a face's
+  files and bears Pujie's name in its certificates, and its code reads only
+  what the page has a word for and holds only elements the render knows
+  (the rules are in the
+  [Installation page's design](2026-12-01-install-page-design.md#what-site-check-proves));
 - the entry's face directory exists, the entry's name is the one its face's
   manifest gives, and the face's tree is faithful to its package, as
   `face-unpack check` proves;
@@ -1198,8 +1220,9 @@ service, since the tailnet also holds the city's servers.
   names, byte for byte the design system's, and `bin/check` proves those are
   what `icons.mjs` draws.
 - **Installation and share:** the render tests prove the package's link and,
-  with a made-up address, the library's; a `library` that is not an `https`
-  URL is refused. In the browser, on the rendered site, the share action
+  with a made-up address, the library's, on the entry and on the
+  Installation page, with that page's lists and its twin; a `library` that
+  is not an `https` URL is refused. In the browser, on the rendered site, the share action
   copies the page's canonical address and says so where there is no share
   sheet, hands a share sheet the address and title where there is one, and
   is hidden without script.

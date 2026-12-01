@@ -1055,3 +1055,69 @@ fn a_sign_is_plain_and_names_the_working_once_at_most() {
         assert!(found.iter().any(|p| p == problem), "{problem}\n{found:?}");
     }
 }
+
+#[test]
+fn the_forges_raw_address_is_an_https_url() {
+    let s = site();
+    let p = s.path().join("site/site.toml");
+    let settings = fs::read_to_string(&p).unwrap();
+    for bad in [
+        settings.replace("\nraw = \"https://", "\nraw = \"http://"),
+        settings.replace("/head\"\n", "/head/\"\n"),
+    ] {
+        assert_ne!(bad, settings);
+        fs::write(&p, bad).unwrap();
+        has(
+            s.path(),
+            "site/site.toml: raw must be an https URL with no slash at its end, where the forge serves a file's bytes",
+        );
+    }
+}
+
+#[test]
+fn the_installation_pages_copy_keeps_the_copys_rules() {
+    let s = site();
+    write(
+        s.path(),
+        "site/copy/install.md",
+        "## Installation\n\nText.\n",
+    );
+    has(
+        s.path(),
+        "site/copy/install.md: its heading Installation is the page's own title, which the page sets",
+    );
+    fs::remove_file(s.path().join("site/copy/install.md")).unwrap();
+    has(s.path(), "site/copy/install.md: cannot be read");
+}
+
+#[test]
+fn a_face_the_installation_page_cannot_state_truly_is_refused() {
+    // A package that is no package.
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    write(s.path(), "faces/salt-and-void/package.apk", "not a package");
+    has(
+        s.path(),
+        "faces/salt-and-void/package.apk: is not a package",
+    );
+
+    // Code that reads what the page has no word for.
+    let s = site();
+    entry(s.path(), 1, "panthera", "Panthera");
+    let p = s.path().join("faces/panthera/face/watchface.xml");
+    let xml = fs::read_to_string(&p).unwrap();
+    assert!(
+        xml.contains("[HEART_RATE]"),
+        "the face reads the heart rate"
+    );
+    fs::write(
+        &p,
+        xml.replace("[HEART_RATE]", "[BLOOD_OXYGEN]")
+            .replace("[STEP_COUNT]", "[COMPLICATION.TEXT]"),
+    )
+    .unwrap();
+    has(
+        s.path(),
+        "faces/panthera: its code reads [BLOOD_OXYGEN], and the Installation page has no word for it (tools/site/src/package.rs); its code reads [COMPLICATION.TEXT], and the Installation page has no word for it (tools/site/src/package.rs)",
+    );
+}

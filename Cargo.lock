@@ -499,7 +499,9 @@ checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
 name = "site"
 version = "0.1.0"
 dependencies = [
+ "face-check",
  "face-unpack",
+ "miniz_oxide 0.9.1",
  "oxipng",
  "png",
  "pulldown-cmark",

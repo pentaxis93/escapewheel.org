@@ -7,6 +7,7 @@ pub mod git;
 pub mod html;
 pub mod markdown;
 pub mod output;
+pub mod package;
 pub mod preview;
 pub mod publish;
 pub mod radicle;

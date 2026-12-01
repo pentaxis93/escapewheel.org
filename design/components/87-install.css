@@ -1,0 +1,16 @@
+/* The Installation page: under the colophon's measure, what every package
+   declares, then one short data list to a face, each under its entry's
+   number and name. A hash is one long word, which a data list breaks
+   anywhere, so the page keeps a phone's width. */
+.install section > .label { display: block; margin: var(--space-12) 0 var(--space-4); }
+.install .data { margin-top: 0; }
+.package { margin: 0 0 var(--space-8); scroll-margin-top: var(--space-8); }
+.package h3 { margin: 0 0 var(--space-2); font: var(--font-weight-medium) var(--type-data)/1.4 var(--font-data); }
+.package h3 a { text-decoration: none; }
+.package h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.package h3 .number { color: var(--color-ink-quiet); letter-spacing: .1em; }
+/* A data list's label that leads to a page, as an entry's Installation
+   does, is as quiet as a label that leads to its term. */
+.data dt a:not(.term) { color: inherit; text-decoration: underline dotted var(--color-ink-quiet); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.data dt a:not(.term):hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+.data dt a:not(.term):focus-visible { text-decoration-color: var(--color-accent); }

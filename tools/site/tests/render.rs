@@ -10,6 +10,11 @@ use common::{FakeCards, entry, hash, site};
 use site::render::{Mode, render};
 use site::source::sha256;
 
+/// The repository's id on the forge, and where the forge serves its files'
+/// bytes, as the site's settings give it.
+const RID: &str = "rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6";
+const RAW: &str = "https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head";
+
 fn rendered(root: &Path, out: &Path, preview: bool) {
     render(
         root,
@@ -158,9 +163,25 @@ fn an_empty_site_renders() {
         "/method/index.md): the rule, and the two operations of a working\n",
         "/glossary/index.md): the technical vocabulary, with its sources in the traditions\n",
         "/colophon/index.md): how the faces are kept and drawn\n",
+        "/install/index.md): how a face reaches a watch, and each face's package\n",
     ] {
         assert!(llms.contains(line), "{line:?} in {llms}");
     }
+    // With no entry the Installation page is its copy alone: it lists no
+    // package, and says nothing of every package.
+    let install = fs::read_to_string(out.join("install/index.html")).unwrap();
+    assert!(
+        install.contains("<article class=\"colophon install\">\n<h1>Installation</h1>\n<p>"),
+        "{install}"
+    );
+    assert!(!install.contains("Every package"), "{install}");
+    assert_eq!(
+        fs::read_to_string(out.join("install/index.md")).unwrap(),
+        format!(
+            "# Installation\n\n{}",
+            fs::read_to_string(s.path().join("site/copy/install.md")).unwrap()
+        )
+    );
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     assert!(feed.contains("<updated>2026-11-25T00:00:00Z</updated>"));
     assert!(!out.join("design").exists());
@@ -969,7 +990,7 @@ fn a_missing_page_leads_back_to_the_map_and_crawlers_have_a_sitemap() {
     let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
     assert_eq!(
         sitemap,
-        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://escapewheel.org/</loc></url>\n<url><loc>https://escapewheel.org/wheel/hub/</loc></url>\n<url><loc>https://escapewheel.org/wheel/far/</loc></url>\n<url><loc>https://escapewheel.org/method/</loc></url>\n<url><loc>https://escapewheel.org/entries/0-salt-and-void/</loc><lastmod>2026-11-26</lastmod></url>\n<url><loc>https://escapewheel.org/glossary/</loc></url>\n<url><loc>https://escapewheel.org/colophon/</loc></url>\n</urlset>\n"
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://escapewheel.org/</loc></url>\n<url><loc>https://escapewheel.org/wheel/hub/</loc></url>\n<url><loc>https://escapewheel.org/wheel/far/</loc></url>\n<url><loc>https://escapewheel.org/method/</loc></url>\n<url><loc>https://escapewheel.org/entries/0-salt-and-void/</loc><lastmod>2026-11-26</lastmod></url>\n<url><loc>https://escapewheel.org/glossary/</loc></url>\n<url><loc>https://escapewheel.org/colophon/</loc></url>\n<url><loc>https://escapewheel.org/install/</loc></url>\n</urlset>\n"
     );
 }
 
@@ -1178,6 +1199,12 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
         "{page}"
     );
     assert!(!page.contains("data-face="), "no face is drawn");
+    // It has no package to state, so the Installation page leaves it out.
+    let install = fs::read_to_string(out.join("install/index.html")).unwrap();
+    assert!(
+        install.contains("id=\"salt-and-void\"") && !install.contains("meniscus"),
+        "{install}"
+    );
     assert!(
         page.contains("<meta name=\"description\" content=\"A sequence of watch faces, each holding one innate and timeless state: the strength of a tiger, wu wei, the stillness of equanimity. Every face is drawn live from its own code.\">"),
         "{page}"
@@ -2421,6 +2448,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
             "/wheel/far/",
             "/method/",
             "/colophon/",
+            "/install/",
             "/entries/0-salt-and-void/",
             "/glossary/#hub",
             "/glossary/#zero-point",
@@ -2430,7 +2458,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         out.join("tags/condition/made-up/index.html").is_file() && !index.contains("/tags/"),
         "{index}"
     );
-    let entry = &records[5];
+    let entry = &records[6];
     assert_eq!(entry["title"], "№ 0 Salt & Void · Clearing");
     let text = entry["text"].as_str().unwrap();
     // An entry's text is its working's line and its sections' own words:
@@ -2479,7 +2507,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         "{index}"
     );
     for (i, r) in records.iter().enumerate() {
-        assert!(i == 5 || r.get("tags").is_none(), "{r}");
+        assert!(i == 6 || r.get("tags").is_none(), "{r}");
     }
     for noise in [
         "Active",
@@ -2500,9 +2528,9 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         assert!(!text.contains(noise), "{noise:?} in {text}");
     }
     assert_eq!(records[0]["title"], "The Wheel");
-    assert_eq!(records[7]["title"], "Zero point");
+    assert_eq!(records[8]["title"], "Zero point");
     assert_eq!(
-        records[7]["text"],
+        records[8]["text"],
         "Where the Hub begins, and the Wheel returns."
     );
     assert!(index.ends_with("]\n"), "{index}");
@@ -2540,12 +2568,15 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
     let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
     let repo = "https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6";
 
-    // Beside the code: the package, and the face's page in the public library
-    // only where the entry gives one.
+    // Beside the code: the face's page in the public library, only where
+    // the entry gives one, and the package as the record, linked where the
+    // forge serves its bytes. The label leads to the face's place on the
+    // Installation page.
+    assert!(repo.ends_with(RID));
     let plain = read("entries/0-salt-and-void/index.html");
     assert!(
         plain.contains(&format!(
-            "<dt>Installation</dt><dd><a href=\"{repo}/tree/faces/salt-and-void/package.apk\">package.apk</a> in the repository</dd>"
+            "<dt><a href=\"/install/#salt-and-void\">Installation</a></dt><dd><a href=\"{RAW}/faces/salt-and-void/package.apk\">package.apk</a>, kept as the record</dd>"
         )),
         "{plain}"
     );
@@ -2553,20 +2584,20 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
     let listed = read("entries/1-panthera/index.html");
     assert!(
         listed.contains(&format!(
-            "<dt>Installation</dt><dd><a href=\"https://example.org/library/made-up?a=1&amp;b=2\">In the public library</a> · <a href=\"{repo}/tree/faces/panthera/package.apk\">package.apk</a> in the repository</dd>"
+            "<dt><a href=\"/install/#panthera\">Installation</a></dt><dd><a href=\"https://example.org/library/made-up?a=1&amp;b=2\">In the public library</a> · <a href=\"{RAW}/faces/panthera/package.apk\">package.apk</a>, kept as the record</dd>"
         )),
         "{listed}"
     );
     assert!(
         read("entries/0-salt-and-void/index.md").contains(&format!(
-            "- Installation: [package.apk]({repo}/tree/faces/salt-and-void/package.apk) in the repository\n"
+            "- [Installation](/install/index.md): [package.apk]({RAW}/faces/salt-and-void/package.apk), kept as the record\n"
         )),
         "{}",
         read("entries/0-salt-and-void/index.md")
     );
     assert!(
         read("entries/1-panthera/index.md").contains(&format!(
-            "- Installation: [In the public library](https://example.org/library/made-up?a=1&b=2) · [package.apk]({repo}/tree/faces/panthera/package.apk) in the repository\n"
+            "- [Installation](/install/index.md): [In the public library](https://example.org/library/made-up?a=1&b=2) · [package.apk]({RAW}/faces/panthera/package.apk), kept as the record\n"
         ))
     );
 
@@ -2618,5 +2649,143 @@ fn with_no_sign_a_cards_sign_takes_the_tradition_its_sets_heading_names() {
     assert!(
         card.contains("sign: Some(\"Solve · Calcination\")"),
         "{card}"
+    );
+}
+
+#[test]
+fn the_installation_page_states_what_the_packages_and_the_code_hold() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    // A made-up address, for the test alone.
+    common::fact(
+        s.path(),
+        "1-panthera",
+        "library = \"https://example.org/library/made-up?a=1&b=2\"",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
+    let hash_of =
+        |face: &str| sha256(&fs::read(s.path().join(format!("faces/{face}/package.apk"))).unwrap());
+
+    // What every package declares, read from the two packages, which agree.
+    let page = read("install/index.html");
+    assert!(
+        page.contains(
+            "<section aria-labelledby=\"every_package\"><h2 class=\"label\" id=\"every_package\">Every package</h2>\n<dl class=\"data\">\n<dt>Requires</dt><dd>Wear OS 6 or later (API level 36)</dd>\n<dt>Format</dt><dd>Watch Face Format, version 4</dd>\n<dt>Code</dt><dd>None</dd>\n<dt>Permissions</dt><dd>None declared</dd>\n<dt>Signed by</dt><dd>The app the faces are made in</dd>\n</dl>\n</section>\n"
+        ),
+        "{page}"
+    );
+    // The page names the app nowhere: the library's address shows where it
+    // leads.
+    assert!(!page.contains("Pujie"), "{page}");
+    assert!(
+        page.contains("<a href=\"https://pujie.io/watch-face-library\">public library</a>"),
+        "{page}"
+    );
+    // Each kept face in the entries' order: what its code reads, its page
+    // in the library or the word that it has none yet, and its package with
+    // its hash.
+    assert!(
+        page.contains(&format!(
+            "<h2 class=\"label\" id=\"the_faces\">The faces</h2>\n<section class=\"package\" id=\"salt-and-void\"><h3><a href=\"/entries/0-salt-and-void/\"><span class=\"number\">№ 0</span> Salt &amp; Void</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock</dd>\n<dt>Library</dt><dd>Not linked yet</dd>\n<dt>Package</dt><dd><a href=\"{RAW}/faces/salt-and-void/package.apk\">package.apk</a>, the record</dd>\n<dt>SHA-256</dt><dd>{}</dd>\n</dl>\n</section>\n<section class=\"package\" id=\"panthera\"><h3><a href=\"/entries/1-panthera/\"><span class=\"number\">№ 1</span> Panthera</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock, heart rate, steps, and battery</dd>\n<dt>Library</dt><dd><a href=\"https://example.org/library/made-up?a=1&amp;b=2\">In the public library</a></dd>\n<dt>Package</dt><dd><a href=\"{RAW}/faces/panthera/package.apk\">package.apk</a>, the record</dd>\n<dt>SHA-256</dt><dd>{}</dd>\n</dl>\n</section>\n</section>\n</article>\n",
+            hash_of("salt-and-void"),
+            hash_of("panthera"),
+        )),
+        "{page}"
+    );
+    // Each hash is the one the face's manifest records.
+    for face in ["salt-and-void", "panthera"] {
+        let manifest =
+            fs::read_to_string(s.path().join(format!("faces/{face}/manifest.toml"))).unwrap();
+        assert!(
+            manifest.contains(&format!("sha256 = \"{}\"", hash_of(face))),
+            "{face}"
+        );
+    }
+    // The page draws no face, and is one of the site's pages: titled,
+    // described, and with a twin.
+    assert!(!page.contains("class=\"well"), "{page}");
+    assert!(
+        page.contains("<title>Installation · escapewheel.org</title>"),
+        "{page}"
+    );
+    assert!(
+        page.contains("<link rel=\"alternate\" type=\"text/markdown\" href=\"/install/index.md\">"),
+        "{page}"
+    );
+
+    // The twin says the same, a label and its value to an item.
+    let twin = read("install/index.md");
+    assert!(
+        twin.ends_with(&format!(
+            "\n## Every package\n\n- Requires: Wear OS 6 or later (API level 36)\n- Format: Watch Face Format, version 4\n- Code: None\n- Permissions: None declared\n- Signed by: The app the faces are made in\n\n## The faces\n\n### [№ 0 Salt & Void](/entries/0-salt-and-void/index.md)\n\n- Reads: The clock\n- Library: Not linked yet\n- Package: [package.apk]({RAW}/faces/salt-and-void/package.apk), the record\n- SHA-256: {}\n\n### [№ 1 Panthera](/entries/1-panthera/index.md)\n\n- Reads: The clock, heart rate, steps, and battery\n- Library: [In the public library](https://example.org/library/made-up?a=1&b=2)\n- Package: [package.apk]({RAW}/faces/panthera/package.apk), the record\n- SHA-256: {}\n",
+            hash_of("salt-and-void"),
+            hash_of("panthera"),
+        )),
+        "{twin}"
+    );
+
+    // Its record for search is its copy alone: a face's name is its entry's
+    // to answer, and a hash is no one's to search for.
+    let index: serde_json::Value = serde_json::from_str(&read("assets/search.json")).unwrap();
+    let record = index
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["path"] == "/install/")
+        .unwrap();
+    let text = record["text"].as_str().unwrap();
+    assert_eq!(record["title"], "Installation");
+    assert!(
+        text.starts_with("Each face of the Wheel is a watch face for Wear OS")
+            && text.ends_with("says what its code reads."),
+        "{text}"
+    );
+
+    // The colophon leads to the page, in its list and in its twin.
+    assert!(
+        read("colophon/index.html").contains(
+            "<dt>Installation</dt><dd><a href=\"/install/\">The public library, and each face's package</a></dd>\n</dl>"
+        ),
+        "{}",
+        read("colophon/index.html")
+    );
+    assert!(
+        read("colophon/index.md").ends_with(
+            "- Installation: [The public library, and each face's package](/install/index.md)\n"
+        ),
+        "{}",
+        read("colophon/index.md")
+    );
+}
+
+#[test]
+fn the_installation_pages_copy_links_the_glossary_and_is_listed_there() {
+    let s = site();
+    common::glossary(
+        s.path(),
+        "[[term]]\nname = \"Watch Face Format\"\nforms = [\"Watch Face Format\"]\ndefinition = \"A format.\"\n",
+    );
+    common::write(
+        s.path(),
+        "site/copy/install.md",
+        "A face is Watch Face Format code.\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("install/index.html")).unwrap();
+    assert!(
+        page.contains(
+            "A face is <a class=\"term\" href=\"/glossary/#watch-face-format\">Watch Face Format</a> code."
+        ),
+        "{page}"
+    );
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    assert!(
+        glossary.contains("<a href=\"/install/\">Installation</a>"),
+        "{glossary}"
     );
 }

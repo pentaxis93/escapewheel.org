@@ -6,8 +6,10 @@ Home: escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`).
 Status: written on 2026-12-01 by the hand install-page, working alone, from
 the operator's decision of that day on how a stranger gets a face, and
 revised the same day to an outside reading (a Claude session that wrote
-none of it), whose findings the hand checked against the files. One ruling
-is open and is marked where it bears: whether the page names Pujie.
+none of it), whose findings the hand checked against the files, and again
+to the review of the code. One question is put to the operator and is
+marked where it bears: whether the page may name Pujie. Until they rule,
+the page keeps the site's rule and does not.
 
 ## Intent
 
@@ -46,14 +48,20 @@ Two earlier decisions of the sigil-library design bear on it:
 - Pujie is named nowhere on the site, since Pujie's terms reserve its
   trademarks.
 
-The second collides with the decision above, which has the page say who
-built and signed each package and point to a library that a reader cannot
-reach without the app's name. This design names Pujie on the Installation
-page alone, in plain words and as fact, with no logo, mark or word of
-endorsement, and leaves every other page as it is. The collision is put to
-the operator, and the page is not published with the name before they rule.
-Should they rule against the name, the copy says "the app the faces are
-made in" and the list of facts drops its line on the signer; nothing else
+The second bears on the decision above, which has the page say who built
+and signed each package and point to a library. Both are Pujie. The page
+keeps the rule as the site already keeps it for an entry's link to the
+library: it does not name the app, and the address of its link shows where
+it leads. So the copy speaks of "an app that keeps a public library",
+links the library, and says that app built and signed the packages; the
+list of facts says the same of the signer.
+
+That is true and serves a reader who follows the link. It serves a reader
+less who wants the name on the page, or who would check a package's
+certificate against it. Whether the page may name Pujie, in plain words
+and as fact, is put to the operator. Should they rule that it may, the copy
+names the app in its first two paragraphs, the signer's line reads Pujie,
+and the rule in the sigil-library design gains the exception; nothing else
 changes.
 
 ## What was checked
@@ -116,18 +124,17 @@ is, with glossary terms linked; the block quote below is this document's
 way of showing it, and the file holds plain paragraphs. It carries no
 number and no name of a data source, since those are computed below it.
 
-> Each face of the Wheel is a watch face for Wear OS, made in Pujie Watch
-> Faces. That app keeps a
-> [public library](https://pujie.io/watch-face-library), and the library
-> is the way a face reaches a watch of one's own. Each face's place below
-> links its page there once it has one, as its entry does. How a face is
-> taken from the library to a watch is the library's own to say.
+> Each face of the Wheel is a watch face for Wear OS, made in an app that
+> keeps a [public library](https://pujie.io/watch-face-library). The
+> library is the way a face reaches a watch of one's own. Each face's place
+> below links its page there once it has one, as its entry does. How a face
+> is taken from the library to a watch is the library's own to say.
 >
 > The repository keeps each face's package as its record: the file copied
 > off the watch, byte for byte, named below by its SHA-256. It is a Watch
-> Face Push package, which Pujie built and signed, and which a watch
-> receives from Pujie's app. Whether one can be put on a watch by hand has
-> not been tested, and no steps for it are given here.
+> Face Push package, which that app built and signed, and which a watch
+> receives from it. Whether one can be put on a watch by hand has not been
+> tested, and no steps for it are given here.
 >
 > A package is a face and nothing else. It holds the face's Watch Face
 > Format code, its images, and any font it sets. It holds no program, and
@@ -142,11 +149,11 @@ address yet given, is told so of each face and is not sent looking for a
 link. The page says nothing of how a working closes or when a face is
 released, which the site does not write of.
 
-That Pujie built the packages is known from how a face is made
+That the app built the packages is known from how a face is made
 (`docs/face-code.md`), not from the package; the check below proves only
-whose name the certificates bear. Whether a watch asks its wearer before
-it gives a face the heart rate is not documented for the format, so the
-copy says only that it may.
+that the certificates bear its maker's name, Pujie. Whether a watch asks
+its wearer before it gives a face the heart rate is not documented for the
+format, so the copy says only that it may.
 
 ### Every package
 
@@ -158,7 +165,7 @@ A data list under the label "Every package", computed from the packages:
 | Format | Watch Face Format, version 4 | each package's format property |
 | Code | None | `hasCode="false"`, and the files a package holds |
 | Permissions | None declared | the package's manifest |
-| Signed by | Pujie | the package's certificates |
+| Signed by | The app the faces are made in | the package's certificates, which name Pujie |
 
 "Every package" means every package the page lists: each face that has an
 entry.
@@ -169,7 +176,7 @@ stands in each face's block, so that a face from a later version of the
 format or of Wear OS changes the page and breaks nothing. The words for an
 API level come from a small table in the render (33 is Wear OS 4, 34 is 5,
 35 is 5.1, 36 is 6); a level the table lacks is written as "API level 37
-or later", with no version named. "None", "None declared" and "Pujie" are
+or later", with no version named. "None", "None declared" and the signer's line are
 words in the render that `site check` proves of every package, since
 Android's own rule for a Watch Face Push package requires the first two.
 
@@ -178,8 +185,9 @@ Android's own rule for a Watch Face Push package requires the first two.
 Under the label "The faces", one block for each entry whose face is kept,
 in the order of the entries' numbers. An entry whose face is not kept yet
 has no block. A block's anchor is the face's directory name, as
-`#panthera`. Its heading is the entry's number and name, linked to the
-entry. Its data list:
+`#panthera`; the two labels' own ids hold an underscore, which no face's
+name can, so that neither is ever a face's anchor. Its heading is the
+entry's number and name, linked to the entry. Its data list:
 
 | Label | Value |
 |---|---|
@@ -220,10 +228,19 @@ than the code reads. The families' words follow the clock in the table's
 order. Every face reads the clock, since a watch face draws the time, and
 its line begins there. `CONFIGURATION.…` is the wearer's own setting of
 the face and is not a reading. The families are a closed list: a source in
-none of them, a `COMPLICATION` source among them, and a `ComplicationSlot`
-element are each refused by `site check`, with a message that names it.
-The table gains the family, or the page learns to say what a complication
-shows, before such a face is published.
+none of them, a `COMPLICATION` source among them, is refused by
+`site check`, with a message that names it. The table gains the family
+before such a face is published.
+
+Some elements of the format read the watch with no source named. A `Gyro`
+moves its part by the watch's tilt, so a face that holds one reads motion,
+and its line says so. A `ComplicationSlot` shows what another app supplies,
+and photos are the wearer's own. So the render also keeps a closed list of
+the elements that read nothing but the clock: the face's structure, its
+texts, images and drawing, its conditions, its clocks and hands, and the
+wearer's settings. An element in neither list is refused, by name: someone
+reads what it does, and either lists it or teaches the page to say what it
+reads.
 
 ## The link that delivers the file
 
@@ -250,7 +267,8 @@ stands, the words beside it say it is the record.
   entry has one, then `package.apk`, linked to the bytes, "kept as the
   record". The label "Installation" links to the face's place on the
   Installation page, as the label "Prayer" links to its term. The twin's
-  line does the same.
+  line links the page's twin whole, since a twin's headings carry no
+  anchors.
 - **The colophon.** Its data list gains a line, Installation, linked to the
   page. The colophon's copy is not touched: another change is revising it.
 - **`llms.txt`, the sitemap and the twins.** The page is listed in each,
@@ -260,8 +278,9 @@ stands, the words beside it say it is the record.
   page's does, and the glossary lists the page among those that use a
   term.
 - **Search.** The page's record holds its copy. The site's search leaves
-  every page's data lists out, so a face's name or a hash does not lead
-  to this page, and the face's own entry answers such a search.
+  every page's data lists out, and this page's blocks of faces whole, so a
+  face's name or a hash does not lead to this page, and the face's own
+  entry answers such a search.
 - **The home page** gains its link to the page in the change that owns the
   home page's opening, once this page is live.
 - **The navigation and the footer** stay as they are.
@@ -283,10 +302,11 @@ For every face that has an entry:
 4. Every common name its certificates bear, in its signing block and under
    `META-INF/`, is Pujie. The check reads the names; it does not verify
    the signature, which the watch did when it took the package.
-5. Every data source its code names is in a family, and it has no
-   complication.
+5. Every data source its code names is in a family, and every element it
+   holds is one the render knows: one that reads nothing but the clock, or
+   one whose reading has a word.
 
-And of the settings: `raw` is an `https` address.
+And of the settings: `raw` is an `https` address with no slash at its end.
 
 ## How it is proven
 
@@ -296,7 +316,8 @@ And of the settings: `raw` is an `https` address.
   entry's line and label; the colophon's line; the twin, `llms.txt` and the
   sitemap.
 - **The check's tests:** each refusal above, from a made-up package or face
-  that breaks it.
+  that breaks it. The packages are written by the writer face-unpack's
+  tests keep, so that each refusal is proven through a package's bytes.
 - **In the browser,** on the rendered site at a phone's width: the page
   does not scroll sideways.
 - **By hand, once live:** each of the ten package links delivers bytes

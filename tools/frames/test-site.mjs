@@ -494,7 +494,7 @@ window.ready = true;
   // the screen, the face on an entry included.
   const site = await serve(join(root, "target/check-a"));
   const p = await full.newPage({ viewport: { width: 390, height: 844 } });
-  const pages = ["/", "/glossary/", "/method/", "/colophon/", "/search/", "/search/?q=the", "/404.html"];
+  const pages = ["/", "/glossary/", "/method/", "/colophon/", "/install/", "/search/", "/search/?q=the", "/404.html"];
   for (const dir of ["wheel", "entries"]) {
     if (!existsSync(join(root, "target/check-a", dir))) continue;
     for (const name of await readdir(join(root, "target/check-a", dir))) pages.push(`/${dir}/${name}/`);

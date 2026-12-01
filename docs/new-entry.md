@@ -409,6 +409,11 @@ in `tools/site/src/served.rs`, as wff_web gives them; for anything else,
 the module's head says what it holds. Then run the checks again; the face
 is not published with a font that might lack a letter.
 
+The check also proves that [the Installation page](site.md#the-installation-page)
+can state the new face truly: what its package declares and what its code
+reads. Where it refuses the face, that section says what each refusal asks.
+The page lists the face from the entry alone, with no step of its own.
+
 Read the entry once more against the rules of
 [what holds for every entry](#what-holds-for-every-entry): no line in the
 Field notes about the notes themselves, and none that claims a cause or
@@ -428,6 +433,11 @@ seed's canonical `main` ([site.md](site.md#publishing)). The entry is live
 when `https://escapewheel.org/entries/<n>-<face>/` serves it; mail the
 liaison that it is live, with its address. A fix found afterward is a new
 patch, merged and published the same way.
+
+Until the entry has `library`, the Installation page says "Not linked yet"
+of the face's page in the public library, and the entry links none. The
+address is the operator's to give, once the face is listed there; it goes
+into `entry.toml` in a patch of its own.
 
 Where the change touched the sitting's files, pack the new kit from `main`
 (step 3) and mail its SHA-256 with the next sealing's mail.

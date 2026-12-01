@@ -8,6 +8,8 @@ use std::path::{Path, PathBuf};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 
+use crate::package::{self, Package};
+
 /// The kinds of section an entry may hold, in their fixed order, each
 /// with its file name and its label on the page.
 pub const SECTIONS: [(&str, &str); 6] = [
@@ -27,6 +29,9 @@ pub struct Settings {
     pub origin: String,
     /// The repository's page on WeForge's Explorer.
     pub repository: String,
+    /// The address under which the forge serves a file of the repository's
+    /// canonical head as its bytes: a face's package is linked beneath it.
+    pub raw: String,
     /// What the site is, in a line: the feed's subtitle and the line that
     /// opens `/llms.txt`.
     pub description: String,
@@ -227,6 +232,11 @@ pub struct Face {
     pub hash: String,
     /// The XML's bytes.
     pub xml: Vec<u8>,
+    /// The facts of its package, which the Installation page states.
+    pub package: Package,
+    /// What its code reads beyond the clock, in the Installation page's
+    /// words and order.
+    pub reads: Vec<&'static str>,
 }
 
 /// The lowercase hex SHA-256 of `bytes`.
@@ -381,6 +391,23 @@ pub fn face(root: &Path, name: &str) -> Result<(Face, String), String> {
     };
     let sample: BTreeMap<String, toml::Value> = manifest.person.sample_data.into_iter().collect();
     let sample = json_of(&sample);
+    // What the Installation page states of the face: every problem of its
+    // package and of its code together, so that one check names them all.
+    let package = fs::read(dir.join("package.apk"))
+        .map_err(|e| vec![format!("cannot be read: {e}")])
+        .and_then(|bytes| package::read(&bytes))
+        .map_err(|problems| format!("{at}/package.apk: {}", problems.join("; ")));
+    let reads = package::reads(&text).map_err(|problems| format!("{at}: {}", problems.join("; ")));
+    let (package, reads) = match (package, reads) {
+        (Ok(package), Ok(reads)) => (package, reads),
+        (package, reads) => {
+            return Err([package.err(), reads.err()]
+                .into_iter()
+                .flatten()
+                .collect::<Vec<_>>()
+                .join("\n"));
+        }
+    };
     Ok((
         Face {
             name: name.to_owned(),
@@ -389,6 +416,8 @@ pub fn face(root: &Path, name: &str) -> Result<(Face, String), String> {
             sample,
             hash: sha256(&xml),
             xml,
+            package,
+            reads,
         },
         manifest.person.name,
     ))
