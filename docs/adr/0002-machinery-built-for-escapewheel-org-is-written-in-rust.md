@@ -4,7 +4,11 @@ Date: 2026-12-01
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-01.
+
+Amended 2026-12-01 by the operator: the decision governs the machinery that
+runs on our side, and code that runs in a reader's browser stays JavaScript.
+As first written, this record left that question open.
 
 ## Context
 
@@ -44,6 +48,14 @@ that any other language is raised with the operator before its code is
 written, with the operator's decision, the language, and the reason
 recorded in the design that uses it.
 
+The rule governs the machinery that runs on our side, such as what builds,
+checks, renders, measures, tests, and publishes the site. Code that runs in a
+reader's browser is outside it and stays JavaScript. The operator decided
+this on 2026-12-01, the same day as the rule, and said it is what they had
+always meant. Their reason, put to them by the liaison and accepted:
+JavaScript is the browser's own language, and compiling these small scripts
+from Rust would add a build step and weight with no gain a reader would see.
+
 Code WeForge does not write is outside the rule, as ADR 0014 says: wff_web,
 the renderer kept in `vendor/wff_web/`, is TypeScript built by its own
 authors.
@@ -59,5 +71,6 @@ logic into Rust.
 
 The scripts the site serves to a reader's browser, `site/face.js`,
 `site/search.js`, and `site/share.js`, and the proof page's `proof/proof.js`,
-are JavaScript. Whether this decision reaches code that runs in a reader's
-browser was not decided, and this record does not settle it.
+stay JavaScript, and a new script for the reader's browser is written in
+JavaScript. The Node drivers under `tools/frames/` run on our side, though
+they drive a browser, so the rule reaches them.
