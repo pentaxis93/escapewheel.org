@@ -27,6 +27,7 @@ pub const LINEAGES: &[&str] = &[
     "sufism",
     "tantra",
     "thelema",
+    "vedanta",
     "yoga",
     "astronomy",
     "computing",

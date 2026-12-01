@@ -765,3 +765,16 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 4. "In Vedānta, Sadānanda's *Vedāntasāra*, in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath": supported. "The five, together with the organs of action, form the respiratory sheath."
 5. "which these notes call the vital sheath, the *prāṇamaya-kośa*": the site's own, marked so.
 6. "In the Wheel each is a working of Pass 1, the body.": the site's own, marked so.
+
+## Pañca-kośa (52365e7ccaa0)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+
+- Śaṅkara, *Vivekacūḍāmaṇi*, trans. Swami Madhavananda (1921), at verse 209 and its note, p. 94, and verses 165, 167, 184, and 208: opened at the passage; names the term ("the five Koshas"); of its tradition; rung 1.
+- Sadānanda, *Vedāntasāra*, in G. A. Jacob, *A Manual of Hindu Pantheism* (1888), at p. 60: opened at the passage; names the respiratory sheath, one of the five; of its tradition; rung 1.
+
+1. "Vedānta's five *kośas*, 'sheaths'.": supported. "the five Koshas are spoken of as being similar in shape"
+2. "Śaṅkara's *Vivekacūḍāmaṇi*, in Swami Madhavananda's translation, refers them to the second chapter of the *Taittirīya Upaniṣad*, where the five *kośas* are spoken of as similar in shape and one inside the other, the *annamaya* or material sheath the outermost and the *ānandamaya* the innermost; besides the material sheath, it names the vital sheath, the mental sheath, the *vijñānamaya-kośa* or knowledge sheath, and the blissful sheath.": supported. "The reference is again to the Taittiriya Upa., 2nd Chapter, where the five Koshas are spoken of as being similar in shape and one inside the other, the Annamaya or Material Sheath being the outermost and Anandamaya the innermost."; "forms the Vital Sheath"; "form the Mental Sheath"; "forms the Vijnanamaya Kosha or Knowledge Sheath"; "The Blissful Sheath has its fullest play during profound sleep"
+3. "These notes give the five by their Sanskrit names, *annamaya*, *prāṇamaya*, *manomaya*, *vijñānamaya*, and *ānandamaya*.": the site's own, marked so.
+4. "Sadānanda's *Vedāntasāra*, in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath.": supported. "The five, together with the organs of action, form the respiratory sheath."
+5. "Here Unison's five concentric rings are its five sheaths, and its statement FIVE SHEATHS ONE BELL joins them to the five vāyus; these notes call the respiratory sheath the vital sheath, the *prāṇamaya-kośa*.": the site's own, marked so.

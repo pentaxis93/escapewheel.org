@@ -102,9 +102,10 @@ names…").
 `lineage` is one of a closed list, which the check holds, so that a
 misspelling cannot make a lineage of its own.
 
-- **The traditions:** `alchemy`, `ayurveda`, `buddhism`, `chaos-magic`, `daoism`,
-  `hermetic-qabalah`, `hermeticism`, `kabbalah`, `kashmir-shaivism`,
-  `spare`, `stoicism`, `sufism`, `tantra`, `thelema`, `yoga`.
+- **The traditions:** `alchemy`, `ayurveda`, `buddhism`, `chaos-magic`,
+  `daoism`, `hermetic-qabalah`, `hermeticism`, `kabbalah`,
+  `kashmir-shaivism`, `spare`, `stoicism`, `sufism`, `tantra`, `thelema`,
+  `vedanta`, `yoga`.
 - **The disciplines:** `astronomy`, `computing`, `grammar`, `horology`,
   `mathematics`, `philosophy`, `physics`, `physiology`.
 

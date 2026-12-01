@@ -851,6 +851,25 @@ at = "the opening section, \"An OLED (organic light-emitting diode) is a light-e
 rung = 2
 
 [[term]]
+name = "Pañca-kośa"
+forms = ["pañca-kośa", "kośa", "kośas", "five sheaths", "prāṇamaya-kośa", "prāṇamaya", "annamaya", "manomaya", "vijñānamaya", "ānandamaya", "vital sheath"]
+definition = "Vedānta's five *kośas*, 'sheaths'. Śaṅkara's [*Vivekacūḍāmaṇi*](https://archive.org/stream/vivekachudamanio00sankrich/vivekachudamanio00sankrich_djvu.txt), in Swami Madhavananda's translation, refers them to the second chapter of the *Taittirīya Upaniṣad*, where the five *kośas* are spoken of as similar in shape and one inside the other, the *annamaya* or material sheath the outermost and the *ānandamaya* the innermost; besides the material sheath, it names the vital sheath, the mental sheath, the *vijñānamaya-kośa* or knowledge sheath, and the blissful sheath. These notes give the five by their Sanskrit names, *annamaya*, *prāṇamaya*, *manomaya*, *vijñānamaya*, and *ānandamaya*. Sadānanda's [*Vedāntasāra*](https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt), in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath. Here Unison's five concentric rings are its five sheaths, and its statement FIVE SHEATHS ONE BELL joins them to the five vāyus; these notes call the respiratory sheath the vital sheath, the *prāṇamaya-kośa*."
+lineage = "vedanta"
+sealed = "52365e7ccaa0"
+
+[[term.source]]
+cite = "Śaṅkara, *Vivekacūḍāmaṇi*, trans. Swami Madhavananda (Mayavati: Advaita Ashrama, 1921)"
+url = "https://archive.org/stream/vivekachudamanio00sankrich/vivekachudamanio00sankrich_djvu.txt"
+at = "verse 209 and its note (\"the five Koshas are spoken of\"), p. 94; verses 165, 167, 184, and 208 (the Vital, Mental, Knowledge, and Blissful Sheaths), pp. 73–93"
+rung = 1
+
+[[term.source]]
+cite = "Sadānanda, *Vedāntasāra*, in G. A. Jacob, *A Manual of Hindu Pantheism: The Vedântasâra*, 2nd ed. (London: Trübner, 1888)"
+url = "https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt"
+at = "p. 60, \"The five, together with the organs of action, form the respiratory sheath\""
+rung = 1
+
+[[term]]
 name = "Paramparā"
 forms = ["paramparā", "Paramparā", "parampara"]
 definition = "Sanskrit, 'succession': in the *Bhagavad Gītā*, the line by which a teaching is handed from one teacher to the next. The Lord says he taught the imperishable Yoga to Vivasvat, who told it to Manu, who proclaimed it to Ikṣvāku, and that the royal sages knew it \"handed down thus in regular succession\" (*evaṃ paramparā-prāptam*), until by a long lapse of time it was lost ([*Bhagavad Gītā* 4.1–2, in the Divine Life Society's text of Swami Sivananda's translation](https://sivanandaonline.org/?cmd=displaysection&parent=358&section_id=616)). Here the term names a chain of transmission from master to successor, as the home page says of the paramparā and the silsila, and the Wheel claims no place in it."
