@@ -1409,7 +1409,7 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     if all.iter().any(|t| *t != dial::Tick::Coming) {
         keys.push_str(&key(
             "<line class=\"tick made\" x1=\"10\" y1=\"1\" x2=\"10\" y2=\"13\"/>",
-            "A working whose face is made",
+            "A station with a face",
         ));
     }
     if all.contains(&dial::Tick::Chord) {
@@ -1421,7 +1421,7 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     if all.contains(&dial::Tick::Coming) {
         keys.push_str(&key(
             "<line class=\"tick\" x1=\"10\" y1=\"3\" x2=\"10\" y2=\"13\"/>",
-            "A working still to come",
+            "A station still to come",
         ));
     }
     if parts
@@ -1919,7 +1919,7 @@ fn part_page(
         }
         // A list with no heading over it at all is named as the stations.
         if group.is_none() && sets.iter().all(|s| s.heading.is_none()) {
-            out.push_str("<h2 class=\"label\">Workings</h2>\n");
+            out.push_str("<h2 class=\"label\">Stations</h2>\n");
         }
         // A group of two strands is set as a ledger: its stations stand in
         // one list, in their sequence, each in its strand's column. Nothing

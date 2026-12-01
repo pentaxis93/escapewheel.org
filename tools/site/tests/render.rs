@@ -226,12 +226,12 @@ fn the_wheel_is_five_domains_drawn_as_one_dial() {
         ">Air · Dawn</text>",
         ">Earth · Midnight</text>",
         // The key names the marks the figure holds, and no other.
-        "<span>A working still to come</span>",
+        "<span>A station still to come</span>",
         "<span>An anchor seed</span>",
     ] {
         assert!(figure.contains(part), "{part:?} in {figure}");
     }
-    assert!(!figure.contains("A working whose face is made"), "{figure}");
+    assert!(!figure.contains("A station with a face"), "{figure}");
     assert!(!figure.contains("Where the Wheel stands"), "{figure}");
     // The figure holds no color of its own: the stylesheet inks it.
     for ink in ["fill=", "stroke=", "style=", "=\"#"] {
@@ -761,7 +761,7 @@ fn the_path_runs_from_the_map_to_the_method() {
         "{far}"
     );
     assert!(
-        far.contains("<h2 class=\"label\">Workings</h2>\n<ol class=\"stations\">"),
+        far.contains("<h2 class=\"label\">Stations</h2>\n<ol class=\"stations\">"),
         "{far}"
     );
     let hub_twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
@@ -1438,7 +1438,7 @@ fn the_opening_sets_its_three_ideas_and_what_comes_of_them_as_one_figure() {
     let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
     assert!(!index.contains("mark-small"), "{index}");
     // Nor is the dial's key searched: the map under it names the domains.
-    assert!(!index.contains("A working still to come"), "{index}");
+    assert!(!index.contains("A station still to come"), "{index}");
     assert!(
         index.contains("Lucidity, craft, and discernment"),
         "{index}"
