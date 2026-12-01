@@ -1,8 +1,8 @@
 #!/bin/sh
 # Checks the repository, from its root: formatting, lints and tests; the
-# sitting script's tests; the tokens' contrast; the site's sources; the icons
-# kept, which are what the small mark draws; two renders alike, byte for byte,
-# cards included; and the browser tests.
+# sitting script's tests; the tokens' contrast; the site's sources; the link
+# helper's tests; the icons kept, which are what the small mark draws; two
+# renders alike, byte for byte, cards included; and the browser tests.
 set -eu
 cd "$(dirname "$0")/.."
 cargo fmt --check
@@ -13,6 +13,7 @@ sh tools/test/test-take-entry.sh
 (cd tools/frames && corepack pnpm install --frozen-lockfile > /dev/null)
 sh tools/build-tool.sh tokens > /dev/null
 sh tools/build-tool.sh site > /dev/null
+sh tools/test/test-glossary-links.sh
 target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json
 target/bin/site check
 node tools/frames/icons.mjs --check
