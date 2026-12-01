@@ -146,10 +146,21 @@ pub fn two_parts(root: &Path) {
     );
 }
 
-/// Replaces `site/glossary.toml` with `toml`.
+/// Replaces `site/glossary.toml` with `toml`, and removes the repository's
+/// readings' file, which a made-up glossary does not answer; a test that
+/// wants a readings' file writes one after.
 pub fn glossary(root: &Path, toml: &str) {
     write(root, "site/glossary.toml", toml);
+    let _ = fs::remove_file(root.join("site/glossary-readings.md"));
 }
+
+/// Writes `site/glossary-readings.md`.
+pub fn readings(root: &Path, text: &str) {
+    write(root, "site/glossary-readings.md", text);
+}
+
+/// A readings' file that answers `TONOS` as it stands.
+pub const TONOS_READING: &str = "# Readings\n\n## Tonos (92e4626f94fa)\n\nRead.\n";
 
 /// A made-up glossary of two terms.
 pub const TWO_TERMS: &str = "[[term]]\nname = \"Zero point\"\nforms = [\"zero point\", \"zero-point\"]\ndefinition = \"Where the Hub begins, and the Wheel returns.\"\n\n[[term]]\nname = \"Hub\"\nforms = [\"Hub\"]\ndefinition = \"The first part, the Hub, and its zero point.\"\n";

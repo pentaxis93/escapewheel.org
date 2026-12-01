@@ -16,6 +16,18 @@ fn problems(root: &Path) -> Vec<String> {
     }
 }
 
+/// Asserts that no problem contains any of `parts`: a changed `TONOS` is
+/// refused for its seal, and a test of another rule asserts that rule alone.
+fn lacks(root: &Path, parts: &[&str]) {
+    let found = problems(root);
+    for part in parts {
+        assert!(
+            !found.iter().any(|p| p.contains(part)),
+            "{part:?} in {found:#?}"
+        );
+    }
+}
+
 fn has(root: &Path, part: &str) {
     let found = problems(root);
     assert!(
@@ -839,6 +851,7 @@ fn a_term_with_no_shape_passes_until_the_once_over() {
 fn a_term_is_its_own_or_of_a_lineage_and_never_both() {
     let s = site();
     common::glossary(s.path(), common::TONOS);
+    common::readings(s.path(), common::TONOS_READING);
     assert_eq!(problems(s.path()), Vec::<String>::new());
     let both = format!("{}\nlineage = \"stoicism\"\n", common::CARRIER_SEAL);
     glossary_has(
@@ -940,6 +953,14 @@ fn names_forms_and_definitions_are_in_nfc() {
     assert_eq!(problems(s.path()), Vec::<String>::new());
 }
 
+/// What a rule about a definition's links says; none of it is said of a
+/// definition whose links and sources agree.
+const LINK_PROBLEMS: &[&str] = &[
+    "is not linked in its definition",
+    "which no source records",
+    "which is not https or within the site",
+];
+
 #[test]
 fn the_page_and_the_file_show_the_same_sources() {
     let s = site();
@@ -961,18 +982,18 @@ fn the_page_and_the_file_show_the_same_sources() {
         s.path(),
         &common::TONOS.replace("](https://iep.utm.edu/", "](https://IEP.utm.edu/"),
     );
-    assert_eq!(problems(s.path()), Vec::<String>::new());
+    lacks(s.path(), LINK_PROBLEMS);
     // So is the scheme: a link written in capitals is the same address.
     common::glossary(
         s.path(),
         &common::TONOS.replace("](https://iep.utm.edu/", "](HTTPS://iep.utm.edu/"),
     );
-    assert_eq!(problems(s.path()), Vec::<String>::new());
+    lacks(s.path(), LINK_PROBLEMS);
     common::glossary(
         s.path(),
         &common::TONOS.replace(tail, "/stoicmind/)), see [the method](/method/)."),
     );
-    assert_eq!(problems(s.path()), Vec::<String>::new());
+    lacks(s.path(), LINK_PROBLEMS);
     glossary_has(
         s.path(),
         &common::TONOS.replace(tail, "/stoicmind/)), and [x](mailto:a@example.org)."),
@@ -983,6 +1004,89 @@ fn the_page_and_the_file_show_the_same_sources() {
         s.path(),
         &common::CARRIER_SEAL.replace("The seal at", "The seal [at](https://example.org/)"),
         "Carrier seal's definition links https://example.org/, which no source records",
+    );
+}
+
+#[test]
+fn a_sealed_term_has_its_reading() {
+    let s = site();
+    common::glossary(s.path(), common::TONOS);
+    has(
+        s.path(),
+        "site/glossary.toml: Tonos has no reading under its seal in site/glossary-readings.md",
+    );
+    common::readings(s.path(), common::TONOS_READING);
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn a_term_changed_after_its_reading_is_refused() {
+    let s = site();
+    let changed = common::TONOS.replace("Greek,", "Latin,");
+    assert_ne!(changed, common::TONOS);
+    common::glossary(s.path(), &changed);
+    common::readings(s.path(), common::TONOS_READING);
+    // Exactly the one problem: the reading is still found under the field
+    // as written, so no second problem is made of the same change.
+    assert_eq!(
+        problems(s.path()),
+        vec![
+            "site/glossary.toml: Tonos was changed after its reading: read it again, as skills/glossary-pass/SKILL.md says"
+                .to_owned()
+        ]
+    );
+    // The problem does not name the term's new seal, which would hand a
+    // reader the value to write in place of reading.
+    let term = site::source::glossary(s.path()).unwrap().remove(0);
+    let new = site::glossary::seal(&term).unwrap();
+    assert_ne!(new, "92e4626f94fa");
+    assert!(problems(s.path()).iter().all(|p| !p.contains(&new)));
+}
+
+#[test]
+fn a_reading_answers_a_sealed_term_as_it_stands() {
+    let s = site();
+    let glossary = format!("{}\n{}", common::TONOS, common::TWO_TERMS);
+    let answers = |heading: &str| {
+        common::glossary(s.path(), &glossary);
+        common::readings(
+            s.path(),
+            &format!("{}\n## {heading}\n\nRead.\n", common::TONOS_READING),
+        );
+    };
+    answers("Tonos (000000000000)");
+    has(
+        s.path(),
+        "site/glossary-readings.md: the reading Tonos (000000000000) answers no sealed term as it stands",
+    );
+    // A term that carries no seal is answered by no reading.
+    answers("Hub (92e4626f94fa)");
+    has(
+        s.path(),
+        "site/glossary-readings.md: the reading Hub (92e4626f94fa) answers no sealed term as it stands",
+    );
+    // The right reading alone answers.
+    common::readings(s.path(), common::TONOS_READING);
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn a_lineage_term_is_sealed() {
+    let s = site();
+    let unsealed = common::TONOS.replace("sealed = \"92e4626f94fa\"\n", "");
+    assert_ne!(unsealed, common::TONOS);
+    glossary_has(s.path(), &unsealed, "Tonos is not sealed");
+}
+
+#[test]
+fn a_term_of_the_sites_own_takes_no_seal() {
+    let s = site();
+    let sealed =
+        common::CARRIER_SEAL.replace("own = true", "sealed = \"92e4626f94fa\"\nown = true");
+    glossary_has(
+        s.path(),
+        &sealed,
+        "Carrier seal is the site's own and also carries a lineage, a source or a seal",
     );
 }
 

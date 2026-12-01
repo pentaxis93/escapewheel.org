@@ -2,6 +2,7 @@
 //!
 //! ```text
 //! site check                       the sources, before anything renders
+//! site seal <name>                 the seal of the glossary term <name>
 //! site render --out <dir>          the site for publishing, with its cards
 //! site preview [--port <n>]        the working tree with the specimen, served
 //!                                  on the tailnet and loopback
@@ -18,10 +19,9 @@ use std::process::ExitCode;
 use site::publish::{Options, publish};
 use site::radicle::Rad;
 use site::render::{Chromium, Mode, render};
-use site::{check, preview};
+use site::{check, glossary, preview, source};
 
-const USAGE: &str =
-    "usage: site check | site render --out <dir> | site preview [--port <n>] | site publish";
+const USAGE: &str = "usage: site check | site seal <name> | site render --out <dir> | site preview [--port <n>] | site publish";
 
 fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     let root = Path::new(".");
@@ -38,6 +38,20 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
                 "site check: {} entries, every rule holds",
                 checked.entries.len()
             )])
+        }
+        ["seal", name] => {
+            let terms = source::glossary(root).map_err(|e| (1, vec![e]))?;
+            let fail = |why: String| (1, vec![format!("site seal: {why}")]);
+            let term = terms
+                .iter()
+                .find(|term| term.name == *name)
+                .ok_or_else(|| fail(format!("no term is named {name}")))?;
+            if term.own == Some(true) {
+                return Err(fail(format!("{name} is the site's own and takes no seal")));
+            }
+            let seal =
+                glossary::seal(term).ok_or_else(|| fail(format!("{name} has no lineage")))?;
+            Ok(vec![seal])
         }
         ["render", "--out", out] => {
             let cards = Chromium {

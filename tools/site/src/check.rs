@@ -194,9 +194,17 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             None
         }
     };
+    let readings = match source::readings(root) {
+        Ok(readings) => readings,
+        Err(e) => {
+            problems.push(e);
+            Vec::new()
+        }
+    };
     let terms = match source::glossary(root) {
         Ok(terms) => {
-            problems.extend(glossary(&terms));
+            problems.extend(glossary(&terms, &readings));
+            problems.extend(glossary::readings_answered(&terms, &readings));
             terms
         }
         Err(e) => {
@@ -741,7 +749,7 @@ fn order(parts: &[Part], taken: &BTreeMap<u32, &str>) -> Vec<String> {
 
 /// The glossary's terms, anchors and forms are each unique, every term has a
 /// form, and every definition is text alone.
-fn glossary(terms: &[Term]) -> Vec<String> {
+fn glossary(terms: &[Term], readings: &[String]) -> Vec<String> {
     let at = "site/glossary.toml";
     let mut problems = Vec::new();
     let (mut names, mut anchors, mut forms) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
@@ -779,7 +787,7 @@ fn glossary(terms: &[Term]) -> Vec<String> {
         // Until the once-over, a term that carries no shape passes as it did.
         if glossary::shaped(term) {
             problems.extend(
-                glossary::rules(term, &[])
+                glossary::rules(term, readings)
                     .into_iter()
                     .map(|p| format!("{at}: {p}")),
             );

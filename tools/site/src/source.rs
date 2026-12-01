@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 
+use crate::markdown;
 use crate::package::{self, Package};
 
 /// The kinds of section an entry may hold, in their fixed order, each
@@ -852,6 +853,26 @@ pub fn parts(root: &Path) -> (Vec<Part>, Vec<String>) {
 struct GlossaryFile {
     #[serde(default, rename = "term")]
     terms: Vec<Term>,
+}
+
+/// The text of each level-2 heading of `site/glossary-readings.md`, in
+/// order; none when the file is absent.
+///
+/// # Errors
+///
+/// Why it cannot be read.
+pub fn readings(root: &Path) -> Result<Vec<String>, String> {
+    let path = root.join("site/glossary-readings.md");
+    if !path.exists() {
+        return Ok(Vec::new());
+    }
+    let text = fs::read_to_string(&path)
+        .map_err(|e| format!("site/glossary-readings.md: cannot be read: {e}"))?;
+    Ok(markdown::headings(&text)
+        .into_iter()
+        .filter(|(level, _)| *level == 2)
+        .map(|(_, heading)| heading)
+        .collect())
 }
 
 /// One term of the technical glossary.
