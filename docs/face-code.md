@@ -92,6 +92,7 @@ own order:
 | 7 | `faces/athanor/` | original |
 | 8 | `faces/thermal/` | original |
 | 9 | `faces/unison/` | original |
+| 10 | `faces/diaphane/` | original |
 
 The manifest's `copy` field names the kind of copy. Pujie builds a face's
 package from the face's design each time it sends the face to a watch. An
@@ -190,12 +191,13 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
   in those names.
 - **Each face that draws text carries its font.** Datum Zero carries Roboto,
   Meniscus carries Montserrat, Nadir carries DM Mono, Cupel carries
-  Cormorant Garamond, Athanor carries Cinzel, Thermal carries Jost, and
-  Unison carries DM Serif Display and Albert Sans; the gap check finds no
-  font that a kept face names without carrying it. Babbie has no system
+  Cormorant Garamond, Athanor carries Cinzel, Thermal carries Jost,
+  Unison carries DM Serif Display and Albert Sans, and Diaphane carries
+  Manrope; the gap check finds no font that a kept face names without
+  carrying it. Babbie has no system
   fonts installed, so a face that named one would draw no text there.
 - **The licences are clear.** Roboto is under the Apache License 2.0, and
   Montserrat, DM Mono, Cormorant Garamond, Cinzel, Jost, DM Serif Display,
-  and Albert Sans are under the SIL Open Font License 1.1; each allows its font to be published with the
+  Albert Sans, and Manrope are under the SIL Open Font License 1.1; each allows its font to be published with the
   face. Pujie's terms leave users all rights to what they make, so a face
   the operator made in Pujie's app is their own and clear to publish.
