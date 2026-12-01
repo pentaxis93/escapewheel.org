@@ -72,18 +72,19 @@ fn the_directory_is_named_by_number_and_face() {
     );
 }
 
+/// Two entries share a number where one station lists both their faces.
 #[test]
-fn numbers_are_unique() {
+fn a_station_lists_its_faces_in_casting_order() {
     let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "panthera", "Panthera");
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    entry(s.path(), 1, "panthera", "Panthera");
-    let toml = fs::read_to_string(s.path().join("entries/1-panthera/entry.toml")).unwrap();
-    fs::write(
-        s.path().join("entries/1-panthera/entry.toml"),
-        toml.replace("number = 1", "number = 0"),
-    )
-    .unwrap();
-    has(s.path(), "another entry is number 0");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    let hub = fs::read_to_string(s.path().join("site/wheel/0-hub.toml")).unwrap();
+    assert!(
+        hub.contains("faces = [\"panthera\", \"salt-and-void\"]"),
+        "{hub}"
+    );
 }
 
 #[test]
@@ -155,7 +156,7 @@ fn an_entry_whose_code_is_not_kept_has_no_face_and_no_prayer() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nface = \"meniscus\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nfaces = [\"meniscus\"]\n",
             "Told.\n",
         )],
     );
@@ -406,25 +407,71 @@ fn every_entry_has_its_place_in_the_wheel() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     has(
         s.path(),
-        "entries/0-salt-and-void: no station in site/wheel/ names its face, salt-and-void",
+        "entries/0-salt-and-void: no station in site/wheel/ lists its face, salt-and-void",
     );
 }
 
 #[test]
-fn a_face_has_one_station() {
+fn a_face_is_cast_at_one_station_once() {
+    let s = site();
+    entry(s.path(), 0, "panthera", "Panthera");
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nfaces = [\"panthera\"]\n[[set.station]]\nname = \"B\"\nseq = 1\nfaces = [\"panthera\"]\n",
+            "Told.\n",
+        )],
+    );
+    assert_eq!(
+        problems(s.path()),
+        [
+            "site/wheel/0-hub.toml: B lists panthera, which is listed already; a face is cast at one station, once"
+        ]
+    );
+    // Nor twice by one station.
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nfaces = [\"panthera\", \"panthera\"]\n",
+            "Told.\n",
+        )],
+    );
+    assert_eq!(
+        problems(s.path()),
+        [
+            "site/wheel/0-hub.toml: A lists panthera, which is listed already; a face is cast at one station, once"
+        ]
+    );
+}
+
+#[test]
+fn a_listed_face_has_an_entry() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::cast(s.path(), 0, "panthera");
+    assert_eq!(
+        problems(s.path()),
+        [
+            "site/wheel/0-hub.toml: Clearing lists panthera, which has no entry in entries/; a station lists a face in the change that publishes its entry"
+        ]
+    );
+}
+
+#[test]
+fn a_station_lists_its_faces_and_names_no_face_alone() {
     let s = site();
     common::parts(
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nface = \"panthera\"\n[[set.station]]\nname = \"B\"\nseq = 1\nface = \"panthera\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nface = \"panthera\"\n",
             "Told.\n",
         )],
     );
-    has(
-        s.path(),
-        "site/wheel/0-hub.toml: B names panthera, which another station names",
-    );
+    has(s.path(), "unknown field `face`");
 }
 
 #[test]
@@ -487,11 +534,12 @@ fn a_working_takes_its_own_anchor_where_its_name_stands_twice() {
     );
 }
 
-/// A hub as the Hub is, each working with its number in the Wheel's
+/// A hub as the Hub is, each station with its number in the Wheel's
 /// canonical sequence: an apex of two, and a first pass of two strands whose
 /// numbers put it in the order Calcination, Prāṇa, Dissolution, Apāna,
-/// Separation, Samāna, Udāna, Vyāna; then a far part of two.
-const NUMBERED: &str = "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\nface = \"salt-and-void\"\n[[set.station]]\nname = \"Strength\"\nseq = 1\nface = \"panthera\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Calcination\"\nseq = 2\n[[set.station]]\nname = \"Dissolution\"\nseq = 4\n[[set.station]]\nname = \"Separation\"\nseq = 6\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Prāṇa\"\nseq = 3\n[[set.station]]\nname = \"Apāna\"\nseq = 5\nface = \"nadir\"\n[[set.station]]\nname = \"Samāna\"\nseq = 7\n[[set.station]]\nname = \"Udāna\"\nseq = 8\n[[set.station]]\nname = \"Vyāna\"\nseq = 9\n";
+/// Separation, Samāna, Udāna, Vyāna; then a far part of two. It lists no
+/// face: each test's entries list their own.
+const NUMBERED: &str = "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\n[[set.station]]\nname = \"Strength\"\nseq = 1\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Calcination\"\nseq = 2\n[[set.station]]\nname = \"Dissolution\"\nseq = 4\n[[set.station]]\nname = \"Separation\"\nseq = 6\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Prāṇa\"\nseq = 3\n[[set.station]]\nname = \"Apāna\"\nseq = 5\n[[set.station]]\nname = \"Samāna\"\nseq = 7\n[[set.station]]\nname = \"Udāna\"\nseq = 8\n[[set.station]]\nname = \"Vyāna\"\nseq = 9\n";
 const FAR: &str = "label = \"Quarter I\"\nname = \"Far\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Water\"\nseq = 10\n[[set.station]]\nname = \"Block\"\nseq = 11\n";
 
 /// The numbered site, with each `(from, to)` of `changes` made in the hub's
@@ -633,6 +681,8 @@ fn an_entrys_number_is_its_stations() {
     let s = site();
     numbered(s.path(), &[], &[]);
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    // Nadir is listed at Apāna, whose number is 5, and its entry says 3.
+    common::cast(s.path(), 5, "nadir");
     common::unkept_entry(s.path(), 3, "nadir", "Nadir");
     assert_eq!(
         problems(s.path()),
@@ -643,19 +693,19 @@ fn an_entrys_number_is_its_stations() {
 }
 
 #[test]
-fn a_working_names_a_face_plainly() {
+fn a_station_lists_a_face_plainly() {
     let s = site();
     common::parts(
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nface = \"No Such\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nfaces = [\"No Such\"]\n",
             "Told.\n",
         )],
     );
     has(
         s.path(),
-        "site/wheel/0-hub.toml: A names No Such, which is not a face's plain name",
+        "site/wheel/0-hub.toml: A lists No Such, which is not a face's plain name",
     );
 }
 

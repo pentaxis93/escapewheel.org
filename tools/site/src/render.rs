@@ -647,13 +647,13 @@ fn number(entry: &Entry) -> String {
     format!("№ {}", entry.facts.number)
 }
 
-/// The published entry, if any, of the face a station names.
+/// The entry of the first face a station lists, if it lists any.
 fn entry_of<'a>(
     station: &Station,
     entries: &'a [(Entry, Option<Face>)],
 ) -> Option<&'a (Entry, Option<Face>)> {
-    let face = station.face.as_deref()?;
-    entries.iter().find(|(e, _)| e.facts.face == face)
+    let face = station.faces.first()?;
+    entries.iter().find(|(e, _)| e.facts.face == *face)
 }
 
 /// Where a station stands in the Wheel.
@@ -690,7 +690,7 @@ fn place<'a>(parts: &'a [Part], face: &str) -> Option<Place<'a>> {
             sets.into_iter().find_map(|set| {
                 set.stations
                     .iter()
-                    .find(|w| w.face.as_deref() == Some(face))
+                    .find(|s| s.faces.iter().any(|f| f == face))
                     .map(|station| Place {
                         part,
                         group,

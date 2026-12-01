@@ -307,12 +307,12 @@ fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
         &[
             (
                 "0-hub",
-                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\nface = \"salt-and-void\"\n[[set]]\ngroup = \"The apex\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Strength\"\nseq = 1\nface = \"panthera\"\n",
+                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set]]\ngroup = \"The apex\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Strength\"\nseq = 1\nfaces = [\"panthera\"]\n",
                 "Told.\n",
             ),
             (
                 "1-east",
-                "label = \"Quarter I\"\nname = \"East\"\nelement = \"Air\"\nhour = \"Dawn\"\ntheme = \"T\"\n[[seed]]\nname = \"Raphael\"\n[[set]]\ngroup = \"Pass 1 · Breath\"\nheading = \"Clearing, by hush\"\n[[set.station]]\nname = \"Hush\"\nseq = 2\nface = \"meniscus\"\n[[set]]\ngroup = \"Pass 1 · Breath\"\nheading = \"Charging, by draw\"\n[[set.station]]\nname = \"Draw\"\nseq = 3\n",
+                "label = \"Quarter I\"\nname = \"East\"\nelement = \"Air\"\nhour = \"Dawn\"\ntheme = \"T\"\n[[seed]]\nname = \"Raphael\"\n[[set]]\ngroup = \"Pass 1 · Breath\"\nheading = \"Clearing, by hush\"\n[[set.station]]\nname = \"Hush\"\nseq = 2\nfaces = [\"meniscus\"]\n[[set]]\ngroup = \"Pass 1 · Breath\"\nheading = \"Charging, by draw\"\n[[set.station]]\nname = \"Draw\"\nseq = 3\n",
                 "",
             ),
         ],
@@ -1063,7 +1063,7 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\ngroup = \"The apex\"\n\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nline = \"Back to the Hub.\"\nface = \"salt-and-void\"\n",
+            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\ngroup = \"The apex\"\n\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nline = \"Back to the Hub.\"\nfaces = [\"salt-and-void\"]\n",
             "The Hub's telling, of the Hub.\n",
         )],
     );
@@ -1303,7 +1303,7 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nface = \"salt-and-void\"\n[[set.station]]\nname = \"Melting\"\nseq = 1\nface = \"meniscus\"\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set.station]]\nname = \"Melting\"\nseq = 1\nfaces = [\"meniscus\"]\n",
             "Told.\n",
         )],
     );
@@ -1704,7 +1704,7 @@ fn braided(root: &Path) {
         root,
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1 · The body\"\ntext = \"The pass's line.\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Burning\"\nseq = 0\nface = \"salt-and-void\"\n[[set.station]]\nname = \"Melting\"\nseq = 2\nface = \"meniscus\"\n[[set]]\ngroup = \"Pass 1 · The body\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Intake\"\nseq = 1\nface = \"panthera\"\n[[set.station]]\nname = \"Release\"\nseq = 3\nface = \"nadir\"\n[[set]]\ngroup = \"The return\"\n[[set.station]]\nname = \"Still\"\nseq = 4\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1 · The body\"\ntext = \"The pass's line.\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Burning\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set.station]]\nname = \"Melting\"\nseq = 2\nfaces = [\"meniscus\"]\n[[set]]\ngroup = \"Pass 1 · The body\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Intake\"\nseq = 1\nfaces = [\"panthera\"]\n[[set.station]]\nname = \"Release\"\nseq = 3\nfaces = [\"nadir\"]\n[[set]]\ngroup = \"The return\"\n[[set.station]]\nname = \"Still\"\nseq = 4\n",
             "Told.\n",
         )],
     );
@@ -1873,7 +1873,7 @@ fn a_working_stands_under_its_own_anchor() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\n[[set.station]]\nname = \"Viriya\"\nseq = 0\n[[set]]\ngroup = \"Pass 2\"\n[[set.station]]\nname = \"Viriya\"\nanchor = \"viriya-bala\"\nseq = 1\nface = \"panthera\"\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\n[[set.station]]\nname = \"Viriya\"\nseq = 0\n[[set]]\ngroup = \"Pass 2\"\n[[set.station]]\nname = \"Viriya\"\nanchor = \"viriya-bala\"\nseq = 1\nfaces = [\"panthera\"]\n",
             "Told.\n",
         )],
     );
@@ -1989,7 +1989,7 @@ fn first_pass(root: &Path) {
         root,
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\nface = \"salt-and-void\"\n[[set.station]]\nname = \"Strength\"\nseq = 1\nface = \"panthera\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing, by solve\"\n[[set.station]]\nname = \"Calcination\"\nseq = 2\nline = \"Burning off.\"\nface = \"datum-zero\"\n[[set.station]]\nname = \"Dissolution\"\nseq = 4\nface = \"meniscus\"\n[[set.station]]\nname = \"Separation\"\nseq = 6\nline = \"Signal from noise.\"\nface = \"cupel\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging, by the five winds\"\n[[set.station]]\nname = \"Prana\"\nseq = 3\nface = \"tide-basin\"\n[[set.station]]\nname = \"Apana\"\nseq = 5\nface = \"nadir\"\n[[set.station]]\nname = \"Samana\"\nseq = 7\n[[set.station]]\nname = \"Udana\"\nseq = 8\n[[set.station]]\nname = \"Vyana\"\nseq = 9\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Clearing, by the doors\"\n[[set.station]]\nname = \"Sunnata\"\nseq = 10\n[[set.station]]\nname = \"Animitta\"\nseq = 12\n[[set.station]]\nname = \"Appanihita\"\nseq = 14\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Charging, by the bases\"\n[[set.station]]\nname = \"Chanda\"\nseq = 11\n[[set.station]]\nname = \"Viriya\"\nseq = 13\n[[set.station]]\nname = \"Citta\"\nseq = 15\n[[set.station]]\nname = \"Vimamsa\"\nseq = 16\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\n[[set.station]]\nname = \"Strength\"\nseq = 1\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing, by solve\"\n[[set.station]]\nname = \"Calcination\"\nseq = 2\nline = \"Burning off.\"\n[[set.station]]\nname = \"Dissolution\"\nseq = 4\n[[set.station]]\nname = \"Separation\"\nseq = 6\nline = \"Signal from noise.\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging, by the five winds\"\n[[set.station]]\nname = \"Prana\"\nseq = 3\n[[set.station]]\nname = \"Apana\"\nseq = 5\n[[set.station]]\nname = \"Samana\"\nseq = 7\n[[set.station]]\nname = \"Udana\"\nseq = 8\n[[set.station]]\nname = \"Vyana\"\nseq = 9\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Clearing, by the doors\"\n[[set.station]]\nname = \"Sunnata\"\nseq = 10\n[[set.station]]\nname = \"Animitta\"\nseq = 12\n[[set.station]]\nname = \"Appanihita\"\nseq = 14\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Charging, by the bases\"\n[[set.station]]\nname = \"Chanda\"\nseq = 11\n[[set.station]]\nname = \"Viriya\"\nseq = 13\n[[set.station]]\nname = \"Citta\"\nseq = 15\n[[set.station]]\nname = \"Vimamsa\"\nseq = 16\n",
             "Told.\n",
         )],
     );
@@ -2143,7 +2143,7 @@ fn a_braids_order_is_its_numbers_whatever_a_rule_would_make_of_it() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Late\"\nseq = 4\nface = \"meniscus\"\n[[set.station]]\nname = \"Early\"\nseq = 0\nface = \"salt-and-void\"\n[[set.station]]\nname = \"Open\"\nseq = 5\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging\"\n[[set.station]]\nname = \"First\"\nseq = 2\n[[set.station]]\nname = \"Mid\"\nseq = 1\nface = \"panthera\"\n[[set.station]]\nname = \"Second\"\nseq = 3\n[[set.station]]\nname = \"Third\"\nseq = 6\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Still\"\nseq = 9\n[[set.station]]\nname = \"Made\"\nseq = 8\nface = \"nadir\"\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Wind\"\nseq = 7\n[[set]]\ngroup = \"Pass 3\"\nheading = \"One\"\n[[set.station]]\nname = \"Uno\"\nseq = 10\n[[set]]\ngroup = \"Pass 3\"\nheading = \"Two\"\n[[set.station]]\nname = \"Due\"\nseq = 11\n[[set]]\ngroup = \"Pass 3\"\nheading = \"Three\"\n[[set.station]]\nname = \"Tre\"\nseq = 12\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Late\"\nseq = 4\nfaces = [\"meniscus\"]\n[[set.station]]\nname = \"Early\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set.station]]\nname = \"Open\"\nseq = 5\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging\"\n[[set.station]]\nname = \"First\"\nseq = 2\n[[set.station]]\nname = \"Mid\"\nseq = 1\nfaces = [\"panthera\"]\n[[set.station]]\nname = \"Second\"\nseq = 3\n[[set.station]]\nname = \"Third\"\nseq = 6\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Still\"\nseq = 9\n[[set.station]]\nname = \"Made\"\nseq = 8\nfaces = [\"nadir\"]\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Wind\"\nseq = 7\n[[set]]\ngroup = \"Pass 3\"\nheading = \"One\"\n[[set.station]]\nname = \"Uno\"\nseq = 10\n[[set]]\ngroup = \"Pass 3\"\nheading = \"Two\"\n[[set.station]]\nname = \"Due\"\nseq = 11\n[[set]]\ngroup = \"Pass 3\"\nheading = \"Three\"\n[[set.station]]\nname = \"Tre\"\nseq = 12\n",
             "Told.\n",
         )],
     );
@@ -2880,7 +2880,7 @@ fn with_no_sign_a_cards_sign_takes_the_tradition_its_sets_heading_names() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\nheading = \"Clearing, by solve\"\n[[set.station]]\nname = \"Calcination\"\nseq = 0\nface = \"salt-and-void\"\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\nheading = \"Clearing, by solve\"\n[[set.station]]\nname = \"Calcination\"\nseq = 0\nfaces = [\"salt-and-void\"]\n",
             "Told.\n",
         )],
     );

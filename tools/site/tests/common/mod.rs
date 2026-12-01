@@ -52,6 +52,75 @@ pub fn site_in(dir: &Path) {
     fs::create_dir_all(dir.join("wheel")).unwrap();
     fs::write(dir.join("wheel/manifest"), "").unwrap();
     fs::write(dir.join("wheel/.gitattributes"), "* -text\n").unwrap();
+    // The repository's stations list its published faces; a site with no
+    // entries lists none, and each test's entries list their own.
+    for (name, path) in site::source::listing(&dir.join("site/wheel")).unwrap() {
+        if name.ends_with(".toml") {
+            let text = fs::read_to_string(&path).unwrap();
+            let kept: String = text
+                .lines()
+                .filter(|l| !l.starts_with("faces = "))
+                .map(|l| format!("{l}\n"))
+                .collect();
+            fs::write(&path, kept).unwrap();
+        }
+    }
+}
+
+/// Lists `face` at the end of the list of the station whose `seq` is `seq`,
+/// where the wheel holds such a station and no station lists the face yet:
+/// what the change that publishes an entry does.
+pub fn cast(root: &Path, seq: u32, face: &str) {
+    let quoted = format!("\"{face}\"");
+    let Ok(files) = site::source::listing(&root.join("site/wheel")) else {
+        return;
+    };
+    let tomls: Vec<_> = files
+        .into_iter()
+        .filter(|(name, _)| name.ends_with(".toml"))
+        .map(|(_, path)| (fs::read_to_string(&path).unwrap(), path))
+        .collect();
+    if tomls.iter().any(|(text, _)| {
+        text.lines()
+            .any(|l| l.starts_with("faces = ") && l.contains(&quoted))
+    }) {
+        return;
+    }
+    let at = format!("seq = {seq}");
+    for (text, path) in tomls {
+        let lines: Vec<&str> = text.lines().collect();
+        let Some(i) = lines.iter().position(|l| *l == at) else {
+            continue;
+        };
+        // The station's table runs from its header to the next header.
+        let end = (i + 1..lines.len())
+            .find(|&j| lines[j].starts_with('['))
+            .unwrap_or(lines.len());
+        let mut out: Vec<String> = lines.iter().map(|l| (*l).to_owned()).collect();
+        match (i + 1..end).find(|&j| lines[j].starts_with("faces = [")) {
+            Some(j) => {
+                let list = lines[j].trim_end_matches(']');
+                out[j] = if list.ends_with('[') {
+                    format!("{list}{quoted}]")
+                } else {
+                    format!("{list}, {quoted}]")
+                };
+            }
+            None => out.insert(i + 1, format!("faces = [{quoted}]")),
+        }
+        fs::write(&path, format!("{}\n", out.join("\n"))).unwrap();
+        return;
+    }
+}
+
+/// Keeps one more of the repository's faces in a made-up site, as
+/// `site_in` keeps Salt & Void and Panthera.
+pub fn keep(root: &Path, face: &str) {
+    let repo = repo();
+    for rel in ["package.apk", "manifest.toml", "face"] {
+        let rel = format!("faces/{face}/{rel}");
+        copy(&repo.join(&rel), &root.join(&rel));
+    }
 }
 
 pub fn site() -> tempfile::TempDir {
@@ -74,8 +143,10 @@ pub fn hash(root: &Path, face: &str) -> String {
 }
 
 /// Publishes an entry for `face` as number `n` under `name`, with a
-/// formulation, and adds its prayer to the wheel's manifest's end.
+/// formulation, lists the face at the station whose `seq` is `n`, and adds
+/// its prayer to the wheel's manifest's end.
 pub fn entry(root: &Path, n: u32, face: &str, name: &str) {
+    cast(root, n, face);
     let dir = format!("entries/{n}-{face}");
     write(
         root,
@@ -112,7 +183,9 @@ impl Cards for FakeCards {
 
 /// Replaces the parts of `site/wheel/` with these, each a file stem, its
 /// `.toml` and its `.md`; a part with an empty `.md` has none. The layers'
-/// file goes with the rest.
+/// file goes with the rest. Each entry already written is then listed at
+/// the station of its number, as `entry` lists it, unless a station lists
+/// its face already.
 pub fn parts(root: &Path, parts: &[(&str, &str, &str)]) {
     let dir = root.join("site/wheel");
     if dir.exists() {
@@ -124,17 +197,22 @@ pub fn parts(root: &Path, parts: &[(&str, &str, &str)]) {
             write(root, &format!("site/wheel/{stem}.md"), md);
         }
     }
+    let (entries, _) = site::source::entries(root);
+    for entry in entries {
+        cast(root, entry.facts.number, &entry.facts.face);
+    }
 }
 
-/// Two made-up parts: a hub whose apex names Salt & Void and Panthera, and a
-/// far part with one working named alone.
+/// Two made-up parts: a hub whose apex is Clearing (seq 0) and Strength
+/// (seq 1), and a far part with Water (seq 2). They list no face: each
+/// test's entries list their own.
 pub fn two_parts(root: &Path) {
     parts(
         root,
         &[
             (
                 "0-hub",
-                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\ngroup = \"The apex\"\n\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nline = \"A made-up line.\"\nface = \"salt-and-void\"\n\n[[set.station]]\nname = \"Strength\"\nseq = 1\nface = \"panthera\"\n",
+                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\ngroup = \"The apex\"\n\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nline = \"A made-up line.\"\n\n[[set.station]]\nname = \"Strength\"\nseq = 1\n",
                 "The hub's telling.\n",
             ),
             (
@@ -176,8 +254,9 @@ pub const TONOS: &str = "[[term]]\nname = \"Tonos\"\nforms = [\"tonos\"]\ndefini
 pub const CARRIER_SEAL: &str = "[[term]]\nname = \"Carrier seal\"\nforms = [\"carrier seal\", \"Carrier Seal\"]\ndefinition = \"The seal at the center of a dial that carries the working's compressed statement.\"\nown = true\n";
 
 /// An entry for a face whose code is not kept yet: its facts and one
-/// section, and no prayer.
+/// section, and no prayer. Its face is listed as `entry` lists one.
 pub fn unkept_entry(root: &Path, n: u32, face: &str, name: &str) {
+    cast(root, n, face);
     let dir = format!("entries/{n}-{face}");
     write(
         root,

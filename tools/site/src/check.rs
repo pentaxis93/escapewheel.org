@@ -96,7 +96,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     }
     let (entries, mut found) = source::entries(root);
     problems.append(&mut found);
-    let mut numbers = BTreeSet::new();
     // Each tag's page, with the tag that first took it.
     let mut pages: BTreeMap<String, String> = BTreeMap::new();
     let mut ready = Vec::new();
@@ -108,9 +107,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 "{at}: the directory must be named {}-{}, by its number and face",
                 f.number, f.face
             ));
-        }
-        if !numbers.insert(f.number) {
-            problems.push(format!("{at}: another entry is number {}", f.number));
         }
         if f.name.is_empty() || f.name != f.name.trim() || f.name.chars().any(char::is_control) {
             problems.push(format!(
@@ -483,9 +479,10 @@ pub(crate) fn plain(text: &str) -> bool {
     !text.is_empty() && text == text.trim() && !text.chars().any(char::is_control)
 }
 
-/// The parts' fields and text, and the Wheel's places: no face is named by
-/// two stations, a station names a face by its plain name, and every entry's
-/// face is named by exactly one station.
+/// The parts' fields and text, and the Wheel's places: a station lists each
+/// face by its plain name, no face is listed twice in the Wheel, and the
+/// lists and the entries agree one to one: every listed face has an entry,
+/// and every entry's face is listed by exactly one station.
 fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
     let mut problems = Vec::new();
     let mut slugs = BTreeSet::new();
@@ -582,18 +579,24 @@ fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
                 {
                     problems.push(format!("{at}: {}'s line is not plain", station.name));
                 }
-                let Some(face) = &station.face else { continue };
-                if !faces.insert(face.as_str()) {
-                    problems.push(format!(
-                        "{at}: {} names {face}, which another station names",
-                        station.name
-                    ));
-                }
-                if !face_name(face) {
-                    problems.push(format!(
-                        "{at}: {} names {face}, which is not a face's plain name",
-                        station.name
-                    ));
+                for face in &station.faces {
+                    if !faces.insert(face.as_str()) {
+                        problems.push(format!(
+                            "{at}: {} lists {face}, which is listed already; a face is cast at one station, once",
+                            station.name
+                        ));
+                    }
+                    if !face_name(face) {
+                        problems.push(format!(
+                            "{at}: {} lists {face}, which is not a face's plain name",
+                            station.name
+                        ));
+                    } else if !entries.iter().any(|(e, _)| e.facts.face == *face) {
+                        problems.push(format!(
+                            "{at}: {} lists {face}, which has no entry in entries/; a station lists a face in the change that publishes its entry",
+                            station.name
+                        ));
+                    }
                 }
             }
         }
@@ -601,7 +604,7 @@ fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
     for (entry, _) in entries {
         if !faces.contains(entry.facts.face.as_str()) {
             problems.push(format!(
-                "entries/{}: no station in site/wheel/ names its face, {}",
+                "entries/{}: no station in site/wheel/ lists its face, {}",
                 entry.slug, entry.facts.face
             ));
         }
@@ -678,8 +681,8 @@ fn sequence(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
                 .sets
                 .iter()
                 .flat_map(|s| &s.stations)
-                .find(|w| w.face.as_deref() == Some(face))
-                .map(|w| (part, w))
+                .find(|s| s.faces.iter().any(|f| f == face))
+                .map(|s| (part, s))
         });
         if let Some((part, station)) = found
             && let Some(seq) = station.seq

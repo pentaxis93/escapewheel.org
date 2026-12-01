@@ -660,14 +660,17 @@ pub struct Station {
     /// two stations of one page may bear one name, and the later takes an
     /// anchor of its own.
     pub anchor: Option<String>,
-    /// Its number in the Wheel's canonical sequence, from 0: its entry's
-    /// number, once it has one. The sequence is settled here, at the
+    /// Its number in the Wheel's canonical sequence, from 0: the number of
+    /// each entry of a face cast here. The sequence is settled here, at the
     /// operator's word; nothing derives it.
     pub seq: Option<u32>,
     /// One line on what it holds, as plain text.
     pub line: Option<String>,
-    /// Its kept face's directory under `faces/`, once one is kept.
-    pub face: Option<String>,
+    /// The faces cast here, by their directories under `faces/`, first
+    /// cast first. A station holds a chord where it lists more than one. A
+    /// face joins the list in the change that publishes its entry.
+    #[serde(default)]
+    pub faces: Vec<String>,
 }
 
 impl Station {

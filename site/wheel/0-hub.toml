@@ -12,7 +12,7 @@ sign = "Spare · {}"
 name = "Banishing"
 seq = 0
 line = "The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns."
-face = "salt-and-void"
+faces = ["salt-and-void"]
 
 [[set]]
 group = "The apex"
@@ -23,7 +23,7 @@ sign = "Spare · {}"
 name = "Strength"
 seq = 1
 line = "Embodied vitality and immediate presence. The fuel the four Quarters clarify, direct, flow, and ground."
-face = "panthera"
+faces = ["panthera"]
 
 [[set]]
 group = "Pass 1 · The body"
@@ -35,19 +35,19 @@ sign = "Solve · {}"
 name = "Calcination"
 seq = 2
 line = "Burning off excess heat, friction, and presiding obsession."
-face = "datum-zero"
+faces = ["datum-zero"]
 
 [[set.station]]
 name = "Dissolution"
 seq = 4
 line = "Melting chronic bracing, armor, and fixed structure."
-face = "meniscus"
+faces = ["meniscus"]
 
 [[set.station]]
 name = "Separation"
 seq = 6
 line = "Discriminating clean signal from residual noise and stagnation."
-face = "cupel"
+faces = ["cupel"]
 
 [[set]]
 group = "Pass 1 · The body"
@@ -58,31 +58,31 @@ sign = "{} vāyu"
 name = "Prāṇa"
 seq = 3
 line = "Clean intake: breath, and vitality restored."
-face = "tide-basin"
+faces = ["tide-basin"]
 
 [[set.station]]
 name = "Apāna"
 seq = 5
 line = "Grounding downward, and full release."
-face = "nadir"
+faces = ["nadir"]
 
 [[set.station]]
 name = "Samāna"
 seq = 7
 line = "Assimilation, equilibrium, and quiet internal repair."
-face = "athanor"
+faces = ["athanor"]
 
 [[set.station]]
 name = "Udāna"
 seq = 8
 line = "Effortless upward carriage, clear expression, and unforced projection."
-face = "thermal"
+faces = ["thermal"]
 
 [[set.station]]
 name = "Vyāna"
 seq = 9
 line = "Unobstructed pervasive circulation, whole-body coherence, and sustained homeostasis."
-face = "unison"
+faces = ["unison"]
 
 [[set]]
 group = "Pass 2 · The mind"
@@ -93,7 +93,7 @@ heading = "Clearing, by the vimokkhamukha"
 name = "Suññatā"
 seq = 10
 line = "Emptiness: dissolving fixed identity and the ownership of the vessel."
-face = "diaphane"
+faces = ["diaphane"]
 
 [[set.station]]
 name = "Animitta"
