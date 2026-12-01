@@ -4,13 +4,21 @@ Date: 2026-11-24
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-01.
 
 Recorded on 2026-12-01, after the fact, from the sigil-library design
 ([2026-11-25-sigil-library-design.md](../superpowers/specs/2026-11-25-sigil-library-design.md)),
 the face-code design
 ([2026-11-24-face-code-design.md](../superpowers/specs/2026-11-24-face-code-design.md)),
 and the operator's own record, which the liaison checked.
+
+Amended 2026-12-01 by the operator's decision that a station of the Wheel
+holds its faces as a chord
+([ADR 0008](0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md)):
+the number below belongs to the station, the place in the Wheel's sequence
+that this record calls a working, and the faces of one station share it.
+`site check` refuses two stations of one number, and two entries share one
+only by being faces of one station.
 
 ## Context
 
