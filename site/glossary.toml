@@ -431,6 +431,12 @@ at = "6. The Receptacle (and 5, for \"space\", chôra)"
 rung = 2
 
 [[term]]
+name = "Chord"
+forms = ["chord", "chords", "Chord"]
+definition = "The faces of a station that holds more than one, taken together in the order they were cast. They are harmonics of the station's one archetype: each reinforces the others, and none competes with another or replaces it. No face of a chord is its root, and none ranks above another."
+own = true
+
+[[term]]
 name = "Clause"
 forms = ["Clauses", "clause", "clauses"]
 definition = "In these notes, each of the parts into which [the method](/method/) divides a statement of intent, whose letters are counted on their own, as Unison's divides into THIS MY WISH, FIVE SHEATHS, and ONE BELL. The word is the method's own, used for these verbless parts and not in grammar's sense, and intended."
@@ -1222,6 +1228,12 @@ definition = "A working's one line: THIS MY WISH, then the state, verbless. The 
 own = true
 
 [[term]]
+name = "Station"
+forms = ["station", "Station"]
+definition = "One place in the Wheel's sequence. It holds one archetype, under its tradition's name, and the faces cast there."
+own = true
+
+[[term]]
 name = "Stealth"
 forms = ["stealth", "Stealth"]
 definition = "The discipline by which a face shows nothing of its sigil, and reads wholly as an ordinary watch."
@@ -1498,7 +1510,7 @@ rung = 2
 [[term]]
 name = "Working"
 forms = ["working", "workings", "Working"]
-definition = "One station of the Wheel: a single archetype, formulated as a verbless statement of intent and transmuted into the geometry of a watch dial by [the method](/method/)."
+definition = "The whole act of one face at a station of the Wheel: a single archetype, formulated as a verbless statement of intent and transmuted into the geometry of a watch dial by [the method](/method/)."
 own = true
 
 [[term]]

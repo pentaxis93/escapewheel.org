@@ -3375,7 +3375,7 @@ fn a_faces_page_shows_its_chord_after_its_face_and_before_its_tags() {
     let page = fs::read_to_string(out.join("entries/2-meniscus/index.html")).unwrap();
     let body = &page[page.find("<div class=\"entry-body\">\n").unwrap()..];
     assert!(
-        body.starts_with("<div class=\"entry-body\">\n<nav class=\"chord\" aria-label=\"Chord\"><h2 class=\"label\">"),
+        body.starts_with("<div class=\"entry-body\">\n<nav class=\"chord\" aria-label=\"Chord\"><h2 class=\"label\"><a class=\"term\" href=\"/glossary/#chord\">Chord</a></h2>"),
         "{body}"
     );
     let nav = &body[..body.find("</nav>").unwrap()];
