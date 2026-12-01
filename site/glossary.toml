@@ -1212,8 +1212,22 @@ rung = 1
 
 [[term]]
 name = "Vāyus"
-forms = ["five vāyus", "vāyus", "vāyu", "five vayus", "vayus", "vayu"]
-definition = "The five *vāyus* (Sanskrit, 'winds') of yogic physiology, also the five *prāṇas*: *prāṇa*, *apāna*, *samāna*, *udāna*, and *vyāna*, the functional currents of the one vital force. Swami Sivananda's [*The Science of Pranayama*](https://www.dlshq.org/download/the-science-of-pranayama/) is the Divine Life Society's account of them."
+forms = ["five vāyus", "vāyus", "vāyu", "five vayus", "vayus", "vayu", "Vāyu", "Prāṇa Vāyu", "Apāna Vāyu", "Samāna Vāyu", "Udāna Vāyu", "Vyāna Vāyu"]
+definition = "The five principal *vāyus* of yogic physiology, which these notes render in English as 'winds'. The [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt) (3.3–7) gives ten names to the modifications of the one *prāṇa*, holds the first five to be the leading ones, and gives each of them its seat. *Prāṇa* has its seat in the heart. *Apāna* has its seat in the anus. *Samāna* has its seat in the region about the navel. *Udāna* has its seat in the throat. *Vyāna* moves all over the body. In Vedānta, Sadānanda's [*Vedāntasāra*](https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt), in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath, which these notes call the vital sheath, the *prāṇamaya-kośa*. In the Wheel each is a working of Pass 1, the body."
+lineage = "yoga"
+sealed = "eafea45351da"
+
+[[term.source]]
+cite = "Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914)"
+url = "https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt"
+at = "Chapter III, \"On Yoga Practice. The Vayus.\", verses 3–7"
+rung = 1
+
+[[term.source]]
+cite = "Sadānanda, *Vedāntasāra*, in G. A. Jacob, *A Manual of Hindu Pantheism: The Vedântasâra*, 2nd ed. (London: Trübner, 1888)"
+url = "https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt"
+at = "pp. 59–60, from \"The 'vital airs' are respiration (prâna)\" to \"form the respiratory sheath\""
+rung = 1
 
 [[term]]
 name = "Verbless"

@@ -751,3 +751,17 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 3. "into that space its light extends through a single line, like a thin tube": supported. "וקו זה כעין צנור דק א' אשר בו מתפשט ונמשך מימי אור העליון של א"ס אל העולמות"
 4. "and the worlds receive from it the *shefa*, the influence or abundance of the Ein Sof": supported. "ודרך הקו הזה נמשך האור והשפע הצריך לכל א' וא' מהם"; "ימשיך להם שפע כדי צרכם". The English gloss is the site's.
 5. "The English is the site's own rendering of the Hebrew.": the site's own, marked so.
+
+## Vāyus (eafea45351da)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+
+- *Śiva Saṃhitā*, trans. Rai Bahadur Srisa Chandra Vasu (1914), at Chapter III, "On Yoga Practice. The Vayus.", verses 3–7: opened at the passage; names the term; of its tradition; rung 1.
+- Sadānanda, *Vedāntasāra*, in G. A. Jacob, *A Manual of Hindu Pantheism* (1888), at pp. 59–60: opened at the passage; names the term, as "vital airs" with *prāṇa*, *apāna*, *vyāna*, *udāna*, and *samāna*; of its tradition, Vedānta, which the definition names; rung 1.
+
+1. "The five principal *vāyus* of yogic physiology, which these notes render in English as 'winds'.": the site's own, marked so.
+2. "The *Śiva Saṃhitā* (3.3–7) gives ten names to the modifications of the one *prāṇa*, holds the first five to be the leading ones, and gives each of them its seat.": supported. "From the different modifications of the Prana, it receives various names"; "These are the ten principal names"; "out of these ten, the first five are the leading ones"
+3. "*Prāṇa* has its seat in the heart. *Apāna* has its seat in the anus. *Samāna* has its seat in the region about the navel. *Udāna* has its seat in the throat. *Vyāna* moves all over the body.": supported. "The seat of the Prana is the heart; of the apana, anus; of the samana, the region about the navel; of the udana, the throat; while the vyana moves all over the body."
+4. "In Vedānta, Sadānanda's *Vedāntasāra*, in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath": supported. "The five, together with the organs of action, form the respiratory sheath."
+5. "which these notes call the vital sheath, the *prāṇamaya-kośa*": the site's own, marked so.
+6. "In the Wheel each is a working of Pass 1, the body.": the site's own, marked so.
