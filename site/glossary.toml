@@ -110,16 +110,15 @@ rung = 2
 [[term]]
 name = "Austin Osman Spare"
 forms = ["Austin Osman Spare", "Spare"]
-definition = "British artist and occult writer (1886–1956), listed so by the [Victoria and Albert Museum](https://collections.vam.ac.uk/item/O79290/self-portrait-drawing-spare-austin-osman/). His *The Book of Pleasure* (1913) tells how a sentence of desire is made into a sigil by combining its letters, and the sigil sent into the subconsciousness ([*The Book of Pleasure*, \"Sigils. Belief with Protection\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). Here, the site's workings descend from it. Kia ([*The Book of Pleasure*, \"Definitions\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)) and Zos ([*The Anathema of Zos*](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Anathema_of_Zos.html)) are his terms."
+definition = "The artist of a self-portrait drawing that the [Victoria and Albert Museum](https://collections.vam.ac.uk/item/O79290/self-portrait-drawing-spare-austin-osman/) holds, whose gallery label calls him an occult writer. His *The Book of Pleasure* tells how a sentence of desire is made into a sigil by combining its letters, and the sigil sent into the subconsciousness ([*The Book of Pleasure*, \"Sigils. Belief with Protection\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). Here, the site's workings descend from it. Kia ([*The Book of Pleasure*, \"Definitions\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)) and Zos ([*The Anathema of Zos*](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Anathema_of_Zos.html)) are his terms."
 lineage = "spare"
-sealed = "abc08762a652"
+sealed = "678eec38bcdd"
 
 [[term.source]]
 cite = "Victoria and Albert Museum, Self portrait (drawing by Austin Osman Spare)"
 url = "https://collections.vam.ac.uk/item/O79290/self-portrait-drawing-spare-austin-osman/"
-at = "Brief description; Gallery label"
+at = "Brief description (\"Self portrait by Austin Osman Spare\"); Gallery label (\"Spare was an occult writer\")"
 rung = 2
-
 
 [[term.source]]
 cite = "Austin Osman Spare, The Book of Pleasure (Self-Love): The Psychology of Ecstasy (1913), Thelemagick Library transcription"
@@ -199,14 +198,14 @@ rung = 2
 [[term]]
 name = "Banishing"
 forms = ["banishing"]
-definition = "In Aleister Crowley's *Liber O vel Manus et Sagittae*, one of the \"Rituals of 'Banishing' and 'Invoking'\" to be mastered before the harder methods, the banishing rituals \"should be used at the commencement of any ceremony whatever,\" before a general invocation and a special one; success in banishing \"is known by a 'feeling of cleanliness' in the atmosphere\" ([Crowley, *Liber O*, *The Equinox* I:2, 1909](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). Here the term names the working Banishing and a banishing as the Wheel's faces use it: the clearing that establishes baseline vacuity."
+definition = "In Aleister Crowley's *Liber O vel Manus et Sagittae*, one of the \"Rituals of 'Banishing' and 'Invoking'\" to be mastered before the methods of its chapters V and VI, which he calls dangerous, the banishing rituals \"should be used at the commencement of any ceremony whatever,\" before a general invocation and a special one; success in banishing \"is known by a 'feeling of cleanliness' in the atmosphere\" ([Crowley, *Liber O*, *The Equinox* I:2, 1909](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). Here the term names the working Banishing and a banishing as the Wheel's faces use it: the clearing that establishes baseline vacuity."
 lineage = "thelema"
-sealed = "34f82756d800"
+sealed = "abfc364487e0"
 
 [[term.source]]
 cite = "Aleister Crowley, Liber O vel Manus et Sagittae sub figura VI, The Equinox vol. I no. 2 (September 1909)"
 url = "https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt"
-at = "Liber O, section II, paragraph 6, item (3) \"Rituals of 'Banishing' and 'Invoking'\"; section IV, paragraphs 3 and 4"
+at = "Liber O, section II, paragraph 6, item (3) \"Rituals of 'Banishing' and 'Invoking'\" and the sentence after the list (\"before the dangerous Methods of Chapters V. and VI.\"); section IV, paragraphs 3 and 4"
 rung = 1
 
 [[term]]
@@ -450,11 +449,11 @@ at = "entry \"counterpoise\" n. (French contrepoids, 831), the whole entry"
 rung = 2
 
 [[term]]
-name = "Cupellation"
+name = "Cupel"
 forms = ["cupellation", "cupel", "assay vessel"]
-definition = "The cupel, the alchemists' assay vessel, and the testing of metal in it. Ruland's *Lexicon of Alchemy* names 'a species of crucible which is vulgarly called a Cupel', and gives the *catillus cinereus*, 'A Coppel', as 'a Melting Vessel with two parts of moistened cinders of light wood' and 'one part of cinders properly ground out of bones'. In probatory liquefaction, he writes, 'the body is tested, and the imperfect part separated from the perfect, either by antimony or earth ashes', and he speaks of 'the Flowers of Cupellated Silver, in the cleansing thereof with lead' ([Ruland, *Lexicon of Alchemy*, trans. Waite, s.vv. Crucibulum, Catillus cinereus, Liquefactio, Fulmen](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Here the term names the parting of pure gold from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation."
+definition = "Ruland's *Lexicon of Alchemy* names 'a species of crucible which is vulgarly called a Cupel', and gives the *catillus cinereus*, 'A Coppel', as 'a Melting Vessel with two parts of moistened cinders of light wood' and 'one part of cinders properly ground out of bones'. In probatory liquefaction, he writes, 'the body is tested, and the imperfect part separated from the perfect, either by antimony or earth ashes', and he speaks of 'the Flowers of Cupellated Silver, in the cleansing thereof with lead' ([Ruland, *Lexicon of Alchemy*, trans. Waite, s.vv. Crucibulum, Catillus cinereus, Liquefactio, Fulmen](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Here the term names the parting of pure gold from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation."
 lineage = "alchemy"
-sealed = "b3210c62eb0e"
+sealed = "15b003cc814c"
 
 [[term.source]]
 cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
@@ -534,9 +533,9 @@ rung = 1
 [[term]]
 name = "Electric potential"
 forms = ["zero-potential", "Absolute potential"]
-definition = "The electric potential is the potential energy per unit charge, and the difference between its values at two points is the potential difference, which is the common name voltage; the point chosen as zero volts is arbitrary ([OpenStax, *University Physics Volume 2*, 7.2](https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference)). That difference is the work done by an external force in moving a unit charge between the two points ([Glossary of Meteorology, \"electric potential\"](https://glossary.ametsoc.org/wiki/Electric_potential)). Here Datum Zero's \"zero-potential\" names the chosen zero to which a node is tied, and \"absolute potential\" is the notes' word for a potential taken without any such reference, which they say does not exist."
+definition = "The electric potential is the potential energy per unit charge, and the difference between its values at two points is the potential difference, which is the common name voltage; the point chosen as zero volts is arbitrary ([OpenStax, *University Physics Volume 2*, 7.2](https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference)). That difference is the work done by an external force in moving a unit charge at constant velocity along any path between the two points ([Glossary of Meteorology, \"electric potential\"](https://glossary.ametsoc.org/wiki/Electric_potential)). Here Datum Zero's \"zero-potential\" names the chosen zero to which a node is tied, and \"absolute potential\" is the notes' word for a potential taken without any such reference, which they say does not exist."
 lineage = "physics"
-sealed = "53fad93bb365"
+sealed = "666c104db153"
 
 [[term.source]]
 cite = "OpenStax, University Physics Volume 2, \"7.2 Electric Potential and Potential Difference\""
@@ -750,14 +749,20 @@ own = true
 [[term]]
 name = "Lesser Banishing Ritual of the Pentagram"
 forms = ["Lesser Banishing Ritual of the Pentagram"]
-definition = "The ritual that Aleister Crowley gives in *Liber O vel Manus et Sagittae* as \"The Lesser Ritual of the Pentagram\": after the Qabalistic Cross, the practitioner turns to the East, the South, the West, and the North in turn, makes in each a pentagram, \"that of Earth,\" with the proper weapon, and vibrates *I H V H*, *A D N I*, *A H I H*, and *A G L A*; then, \"extending the arms in the form of a Cross,\" says, \"Before me Raphael; Behind me Gabriel; On my right hand Michael; On my left hand Auriel\" ([Crowley, *Liber O*, *The Equinox* I:2, 1909](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). The name with \"Banishing\" is the site's own, as are the Quarters' elements (Air in the East, Fire in the South, Water in the West, Earth in the North), their hours, and the placing of the archangels in them (Raphael in the East, Michael in the South, Gabriel in the West, Uriel in the North, as the ritual stands when faced to the East)."
+definition = "The ritual that Aleister Crowley gives in *Liber O vel Manus et Sagittae* as \"The Lesser Ritual of the Pentagram\": after the Qabalistic Cross, the practitioner turns to the East, the South, the West, and the North in turn, makes in each a pentagram, \"that of Earth,\" with the proper weapon, and vibrates *I H V H*, *A D N I*, *A H I H*, and *A G L A*; then, \"extending the arms in the form of a Cross,\" says, \"Before me Raphael; Behind me Gabriel; On my right hand Michael; On my left hand Auriel\" ([Crowley, *Liber O*, *The Equinox* I:2, 1909](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). In \"The Temple of Solomon the King\", in the same number of *The Equinox*, a vision is \"commenced by the 'Lesser Banishing Ritual'\" ([*The Equinox* I:2](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). The Quarters' elements (Air in the East, Fire in the South, Water in the West, Earth in the North), their hours, and the placing of the archangels in them are the site's own (Raphael in the East, Michael in the South, Gabriel in the West, Uriel in the North, as the ritual stands when faced to the East)."
 lineage = "thelema"
-sealed = "a5aea106083f"
+sealed = "22563230ed28"
 
 [[term.source]]
 cite = "Aleister Crowley, Liber O vel Manus et Sagittae sub figura VI, The Equinox vol. I no. 2 (September 1909)"
 url = "https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt"
 at = "Liber O, section IV, paragraph 1, \"The Lesser Ritual of the Pentagram\", items (i) to (xxi)"
+rung = 1
+
+[[term.source]]
+cite = "\"The Temple of Solomon the King (Book II)\", The Equinox vol. I no. 2 (September 1909)"
+url = "https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt"
+at = "the visions No. 14 (\"I draw the circle and recite the 'Lesser Banishing Ritual'\") and No. 15 (\"commenced by the 'Lesser Banishing Ritual.'\")"
 rung = 1
 
 [[term]]
@@ -788,7 +793,7 @@ rung = 1
 [[term]]
 name = "Madhya"
 forms = ["madhya"]
-definition = "Sanskrit, 'the middle', a word the site takes from the nondual Śaivism of Kashmir. In these notes it names the clearing of the Hub's sixth pass, the pulse: the interval rested in at the gap between breaths, between thoughts, and between actions, before stillness pulses into movement. The account is the site's own."
+definition = "In these notes, *madhya* names the clearing of the Hub's sixth pass, the pulse: the interval rested in at the gap between breaths, between thoughts, and between actions, before stillness pulses into movement. The account is the site's own."
 own = true
 
 [[term]]
@@ -839,9 +844,9 @@ rung = 1
 [[term]]
 name = "Nīvaraṇa"
 forms = ["pañca nīvaraṇa", "nīvaraṇa", "nīvaraṇas", "nivarana", "nivaranas", "five hindrances"]
-definition = "The five *nīvaraṇa* (Pāli, 'hindrances'): *kāmacchanda*, sensual desire; *byāpāda*, ill will; *thīna-middha*, sloth and torpor; *uddhacca-kukkucca*, restlessness and remorse; *vicikicchā*, doubt. Nyanaponika Thera writes that 'they hinder and envelop the mind in many ways, obstructing its development', and that the overcoming of the five 'at least temporarily, is a preliminary condition' of the meditative absorptions ([*The Five Mental Hindrances and Their Conquest*, Introduction](https://accesstoinsight.org/lib/authors/nyanaponika/wheel026.html)). In their presence one cannot reach concentration and is unable to discern the truth clearly, and on entering the first absorption they are for a time suspended (Nyanatiloka, [*Buddhist Dictionary*, s.v. *nīvaraṇa*](https://www.palikanon.com/english/wtb/n_r/niivarana.htm))."
+definition = "The five *nīvaraṇa* (Pāli, 'hindrances'): *kāmacchanda*, sensual desire; *byāpāda*, ill will; *thīna-middha*, sloth and torpor; *uddhacca-kukkucca*, restlessness and remorse; *vicikicchā*, doubt. Nyanaponika Thera writes that 'they hinder and envelop the mind in many ways, obstructing its development', and that the overcoming of the five 'at least temporarily, is a preliminary condition' of the meditative absorptions ([*The Five Mental Hindrances and Their Conquest*, Introduction](https://accesstoinsight.org/lib/authors/nyanaponika/wheel026.html)). In their presence one cannot reach neighbourhood-concentration (*upacāra-samādhi*) and full concentration (*appanā-samādhi*), and is unable to discern the truth clearly, and on entering the first absorption they are for a time suspended (Nyanatiloka, [*Buddhist Dictionary*, s.v. *nīvaraṇa*](https://www.palikanon.com/english/wtb/n_r/niivarana.htm))."
 lineage = "buddhism"
-sealed = "116f7aecfe9e"
+sealed = "7f539dae63fd"
 
 [[term.source]]
 cite = "Nyanaponika Thera, The Five Mental Hindrances and Their Conquest, Introduction"
@@ -858,22 +863,22 @@ rung = 2
 [[term]]
 name = "OLED"
 forms = ["OLED"]
-definition = "An organic light-emitting diode: a light-emitting diode whose emissive electroluminescent layer is a film of organic compound that emits light in response to an electric current ([European Commission Joint Research Centre, *2014 Status Report on Organic Light Emitting Diodes (OLED)*](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC92975/jrc92975%20online.pdf)). Its light's intensity is controlled by the current applied. Here a display of such diodes is meant, in which each pixel is its own source of light, so that a black pixel is unlit; the ambient forms are drawn on black for that reason."
+definition = "An organic light-emitting diode, whose key building blocks are organic, carbon-based materials: a solid-state device whose thin, carbon-based semiconductor layer emits light when electricity is applied by adjacent electrodes, the intensity of the light being controlled by the amount of electric current applied ([U.S. Department of Energy, \"OLED Basics\"](https://www.energy.gov/eere/ssl/oled-basics)). Here a watch's display of such diodes is meant, and the ambient forms are drawn on black."
 lineage = "physics"
-sealed = "8039005ef694"
+sealed = "956a1aee5e04"
 
 [[term.source]]
-cite = "European Commission Joint Research Centre, 2014 Status Report on Organic Light Emitting Diodes (OLED), EUR 26999 EN"
-url = "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC92975/jrc92975%20online.pdf"
-at = "the opening section, \"An OLED (organic light-emitting diode) is a light-emitting diode (LED) in which the...\", and the section \"Basics of the OLED technology\""
+cite = "U.S. Department of Energy, Office of Energy Efficiency and Renewable Energy, \"OLED Basics\""
+url = "https://www.energy.gov/eere/ssl/oled-basics"
+at = "the opening paragraph (\"OLEDs are organic LEDs\") and \"Structure of OLEDs\""
 rung = 2
 
 [[term]]
 name = "Pañca-kośa"
 forms = ["pañca-kośa", "kośa", "kośas", "five sheaths", "prāṇamaya-kośa", "prāṇamaya", "annamaya", "manomaya", "vijñānamaya", "ānandamaya", "vital sheath"]
-definition = "Vedānta's five *kośas*, 'sheaths'. Śaṅkara's [*Vivekacūḍāmaṇi*](https://archive.org/stream/vivekachudamanio00sankrich/vivekachudamanio00sankrich_djvu.txt), in Swami Madhavananda's translation, refers them to the second chapter of the *Taittirīya Upaniṣad*, where the five *kośas* are spoken of as similar in shape and one inside the other, the *annamaya* or material sheath the outermost and the *ānandamaya* the innermost; besides the material sheath, it names the vital sheath, the mental sheath, the *vijñānamaya-kośa* or knowledge sheath, and the blissful sheath. These notes give the five by their Sanskrit names, *annamaya*, *prāṇamaya*, *manomaya*, *vijñānamaya*, and *ānandamaya*. Sadānanda's [*Vedāntasāra*](https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt), in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath. Here Unison's five concentric rings are its five sheaths, and its statement FIVE SHEATHS ONE BELL joins them to the five vāyus; these notes call the respiratory sheath the vital sheath, the *prāṇamaya-kośa*."
+definition = "Vedānta's five *kośas*, 'sheaths'. Swami Madhavananda's note to verse 209 of Śaṅkara's [*Vivekacūḍāmaṇi*](https://archive.org/stream/vivekachudamanio00sankrich/vivekachudamanio00sankrich_djvu.txt), in his translation, refers them to the second chapter of the *Taittirīya Upaniṣad*, where the five *kośas* are spoken of as similar in shape and one inside the other, the *annamaya* or material sheath the outermost and the *ānandamaya* the innermost; besides the material sheath, the verses name the vital sheath, the mental sheath, the *vijñānamaya-kośa* or knowledge sheath, and the blissful sheath. These notes give the five by their Sanskrit names, *annamaya*, *prāṇamaya*, *manomaya*, *vijñānamaya*, and *ānandamaya*. Sadānanda's [*Vedāntasāra*](https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt), in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath. Here Unison's five concentric rings are its five sheaths, and its statement FIVE SHEATHS ONE BELL joins them to the five vāyus; these notes call the respiratory sheath the vital sheath, the *prāṇamaya-kośa*."
 lineage = "vedanta"
-sealed = "52365e7ccaa0"
+sealed = "e33bf528fb2f"
 
 [[term.source]]
 cite = "Śaṅkara, *Vivekacūḍāmaṇi*, trans. Swami Madhavananda (Mayavati: Advaita Ashrama, 1921)"
@@ -1023,9 +1028,9 @@ rung = 2
 [[term]]
 name = "Sanbao"
 forms = ["sanbao", "three treasures"]
-definition = "Chinese, 'three treasures': the three main components of the cosmos that the Dao gives birth to, and the primary components of the human being, *jing*, Essence, *qi*, Breath, and *shen*, Spirit ([Stanford Encyclopedia of Philosophy, \"Religious Daoism\"](https://plato.stanford.edu/entries/daoism-religion/), §4.2). *Jing* is 'the principle that presides over material entities'; in the human being its main materializations include the liquid components of the body. *Qi* is 'the principle that maintains the whole cosmos for its entire extent and duration and throughout its continuous changes'; in the human being it appears as breath. *Shen* is 'the principle that presides over non-material entities'; in the human being it emerges as the mind. In *neidan*, Internal Alchemy, the practice 'consists of three main stages', and leads 'through the gradual reintegration of each of the three main components… into the one that precedes it' (§10.3)."
+definition = "Chinese, 'three treasures': the three main components of the cosmos that the Dao gives birth to, and the primary components of the human being, *jing*, Essence, *qi*, Breath, and *shen*, Spirit ([Stanford Encyclopedia of Philosophy, \"Religious Daoism\"](https://plato.stanford.edu/entries/daoism-religion/), §4.2). *Jing* is 'the principle that presides over material entities'; in the human being its main materializations include the liquid components of the body. *Qi* is 'the principle that maintains the whole cosmos for its entire extent and duration and throughout its continuous changes'; in the human being it appears as breath. *Shen* is 'the principle that presides over non-material entities'; in the human being it emerges as the mind. In *neidan*, Internal Alchemy, in its most widespread codification, which originates in the Southern Lineage, the practice 'consists of three main stages', and leads 'through the gradual reintegration of each of the three main components… into the one that precedes it' (§10.3)."
 lineage = "daoism"
-sealed = "a0e67fa2694f"
+sealed = "e2353c32b406"
 
 [[term.source]]
 cite = "Stanford Encyclopedia of Philosophy, \"Religious Daoism\""
@@ -1106,9 +1111,9 @@ rung = 2
 [[term]]
 name = "Solve"
 forms = ["solve et coagula", "solve", "Separatio", "calcination"]
-definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, 'that chemistry consists in solution and coagulation', and defines solution as 'the first part of Practical Chemistry, whereby the bonds of coagulated substances are dissolved and attenuated', of two kinds, 'Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution' ([Ruland, *Lexicon of Alchemy*, trans. Waite](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Calcination is 'Combustion, which takes place in a strong heat; or ... the solution of coagulated matters into Calx'. Separation (*segregatio*, *separatio*) is the 'Separation of a Composite Substance into its Elements', whose portions 'remain intact one from another', an alteration 'which separates the pure from the impure'. Dissolution, the other of solution's kinds that Ruland names with Calcination, he shows in the bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'. Here the term names the Hub's clearing strand of Pass 1, whose three workings are Calcination, Dissolution, and Separation."
+definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, 'that chemistry consists in solution and coagulation', which, he adds, 'refers chiefly to the mystery of the stone', and defines solution as 'the first part of Practical Chemistry, whereby the bonds of coagulated substances are dissolved and attenuated', of two kinds, 'Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution' ([Ruland, *Lexicon of Alchemy*, trans. Waite](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Calcination is 'Combustion, which takes place in a strong heat; or ... the solution of coagulated matters into Calx'. Separation (*segregatio*, *separatio*) is the 'Separation of a Composite Substance into its Elements', whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'. For Dissolution, the other of solution's kinds that Ruland names with Calcination, the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'. Here the term names the Hub's clearing strand of Pass 1, whose three workings are Calcination, Dissolution, and Separation."
 lineage = "alchemy"
-sealed = "5dbfa32a20fd"
+sealed = "73078033a301"
 
 [[term.source]]
 cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
@@ -1125,7 +1130,7 @@ own = true
 [[term]]
 name = "Spanda"
 forms = ["spanda"]
-definition = "Sanskrit, 'vibration', a word the site takes from the nondual Śaivism of Kashmir. In these notes it names the charge of the Hub's sixth pass, the pulse: the instant at which stillness pulses into movement, as will (*icchā*), knowing (*jñāna*), and action (*kriyā*). The account is the site's own."
+definition = "In these notes, *spanda* names the charge of the Hub's sixth pass, the pulse: the instant at which stillness pulses into movement, as the pass's three workings give it, will (*icchā*), knowing (*jñāna*), and action (*kriyā*). The account is the site's own."
 own = true
 
 [[term]]
@@ -1207,9 +1212,9 @@ rung = 1
 [[term]]
 name = "Tonos"
 forms = ["tonos"]
-definition = "Greek, 'tension': in Stoic physics, the tensional motion (*tonikē kinēsis*) of *pneuma* in a body, which moves from the center to the surface and from the surface back to the center. By this tension a body holds together, and the soul has a high degree of it ([Internet Encyclopedia of Philosophy, \"Stoic Philosophy of Mind\"](https://iep.utm.edu/stoicmind/))."
+definition = "Greek, 'tension': in Stoic physics, the tension of *pneuma* in a body. Its tensional motion (*tonikē kinēsis*) 'seems to be the motion of the pneuma in a body that simultaneously moves from the center to the surface and from the surface back to the center'. By the degree of this tension bodies differ, and the soul has a high degree of it ([Internet Encyclopedia of Philosophy, \"Stoic Philosophy of Mind\"](https://iep.utm.edu/stoicmind/))."
 lineage = "stoicism"
-sealed = "b32536d4c41e"
+sealed = "d7b17a47ad9d"
 
 [[term.source]]
 cite = "Internet Encyclopedia of Philosophy, \"Stoic Philosophy of Mind\""
@@ -1271,7 +1276,7 @@ rung = 1
 [[term]]
 name = "Verbless"
 forms = ["verbless", "Verbless"]
-definition = "Without a verb, and so without process or duration: the state is named as already so."
+definition = "Without a verb. In these notes a statement of intent is verbless so that it names its state as already so, without process or duration."
 own = true
 
 [[term]]
@@ -1442,14 +1447,14 @@ rung = 1
 [[term]]
 name = "Zenith and nadir"
 forms = ["nadir", "zenith", "Zenith"]
-definition = "The zenith is the point on the celestial sphere directly above the observer, and the nadir is the point directly below the observer, diametrically opposite the zenith ([Department of Physics and Astronomy, University of Nevada, Las Vegas, \"Zenith & Nadir\"](https://www.physics.unlv.edu/~jeffery/astro/glossary/zenith.html)). Here the two words name the top and the bottom of a dial: Thermal's zenith ticks crown 12 o'clock, Unison's zenith ticks step clockwise from it, and Nadir's Zenith date aperture stands there, while Nadir's nadir arc and the throat of its sluice lie at 6 o'clock."
+definition = "The zenith is the point on the celestial sphere directly above the observer, opposite the nadir ([NASA, *Basics of Space Flight*, Glossary](https://science.nasa.gov/learn/basics-of-space-flight/glossary/)). Here the two words name the top and the bottom of a dial: Thermal's zenith ticks crown 12 o'clock, Unison's zenith ticks step clockwise from it, and Nadir's Zenith date aperture stands there, while Nadir's nadir arc and the throat of its sluice lie at 6 o'clock."
 lineage = "astronomy"
-sealed = "77ee8b253d19"
+sealed = "f0e678fd17a6"
 
 [[term.source]]
-cite = "Department of Physics and Astronomy, University of Nevada, Las Vegas, glossary entry \"Zenith & Nadir\""
-url = "https://www.physics.unlv.edu/~jeffery/astro/glossary/zenith.html"
-at = "the entries \"Zenith\" (\"The point on the Celestial Sphere directly above the observer\") and \"Nadir\" (\"The point on the Celestial Sphere directly below the observer\") on the one page"
+cite = "NASA Science, Basics of Space Flight, Glossary"
+url = "https://science.nasa.gov/learn/basics-of-space-flight/glossary/"
+at = "the entries \"Zenith\" (\"The point on the celestial sphere directly above the observer. Opposite the nadir.\") and \"Nadir\""
 rung = 2
 
 [[term]]

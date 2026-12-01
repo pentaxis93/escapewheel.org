@@ -162,17 +162,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "The alchemists' furnace: Ruland's *Lexicon of Alchemy* calls it, 'both philosophical and arcane', 'an oven adapted for composing the stone of the philosophers', in which 'the required heat is suitably and uniformly imparted'; Newman's glossary of Newton's chymistry has it, simply, as 'A chemical furnace'.": supported. "Called both philosophical and arcane, is an oven adapted for composing the stone of the philosophers. The fire does not touch the base, and the required heat is suitably and uniformly imparted."; "Athanor A chemical furnace."
 2. "Here the face Athanor takes its name from it.": the site's own, marked so.
 
-## Cupellation (b3210c62eb0e)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), at s.vv. Crucibulum, Catillus Cinereus, Liquefactio, Fulmen: opened at the passage; names the term ("Cupel", "Coppel", "Cupellated"); of its tradition; rung 1.
-
-1. "The cupel, the alchemists' assay vessel, and the testing of metal in it.": the site's own framing; partly supported. "Probatory Liquefaction is when the body is tested"
-2. "Ruland's *Lexicon of Alchemy* names 'a species of crucible which is vulgarly called a Cupel', …": supported. "There is also a species of crucible which is vulgarly called a Cupel, and is adapted for melting metals."; "CATILLUS CINEREUS --- A Coppel."; "is a Melting Vessel with two parts of moistened cinders of light wood ... and with one part of cinders properly ground out of bones that have no marrow."
-3. "In probatory liquefaction, he writes, 'the body is tested, …', and he speaks of 'the Flowers of Cupellated Silver, in the cleansing thereof with lead'": supported. "Probatory Liquefaction is when the body is tested, and the imperfect part separated from the perfect, either by antimony or earth ashes."; "the Flowers of Cupellated Silver, in the cleansing thereof with lead."
-4. "Here the term names the parting of pure gold from base metal in a bone-ash cupel, …": the site's own, marked so.
-
 ## Silsila (04da6b6f845c)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
@@ -240,19 +229,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "Giorgio Agamben's *nuda vita* (*Homo Sacer*, 1995): in his account, \"life exposed to death,\" especially in the form of sovereign violence, which is neither *bios* nor *zōē*.": supported. "Being neither bios nor zoe, then, bare life … can be defined as 'life exposed to death,' especially in the form of sovereign violence"; "Homo sacer: Il potere sovrano e la nuda vita, Giulio Einuadi, 1995."
 2. "These notes take the phrase affirmatively, for the life itself, prior to any qualification.": the site's own, marked so.
 
-## Solve (5dbfa32a20fd)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), at s.vv. Coadunatio, Solutio Diakrisis, Calcinatio, Segregatio, Separatio Elementorum, Balneum Maris: opened at the passage; names what the term stands for (solution and coagulation; the source never writes *solve*, which the definition marks as the site's name); of its tradition; rung 1.
-
-1. "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's.": the site's own, marked so.
-2. "Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, …, and defines solution as …, of two kinds, …": supported. "hence that dogma of the philosophers, that chemistry consists in solution and coagulation"; "The first part of Practical Chemistry, whereby the bonds of coagulated substances are dissolved and attenuated... Solution is of two kinds: Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution."
-3. "Calcination is 'Combustion, which takes place in a strong heat; or ... the solution of coagulated matters into Calx'.": supported. "Calcination of Bodies is Combustion, which takes place in a strong heat; or it is the solution of coagulated matters into Calx."
-4. "Separation (*segregatio*, *separatio*) is …": supported. "Separation of a Composite Substance into its Elements... the resolved or separated portions remain intact one from another"; "There is simply an alteration which separates the pure from the impure".
-5. "Dissolution, the other of solution's kinds that Ruland names with Calcination, he shows in the bath of Mary, …": supported. "BALNEUM MARIS or MARIAE --- is the dissolution of a substance in a suitable vessel of warm water". The link of the bath to the kind named Dissolution is a light inference of the site's.
-6. "Here the term names the Hub's clearing strand of Pass 1, …": the site's own, marked so.
-
 ## Earth (7e99c1dd1b0f)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
@@ -263,17 +239,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "In the law of electrical safety, a conductor is regarded as earthed when it is connected to the general mass of earth by conductors able to discharge electrical energy to earth.": supported. "a conductor shall be regarded as earthed when it is connected to the general mass of earth by conductors of sufficient strength and current-carrying capability to discharge electrical energy to earth."
 2. "The U.S. regulation calls the connection a ground: …": supported. "Ground. A conducting connection, whether intentional or accidental, between an electric circuit or equipment and the earth, or to some conducting body that serves in place of the earth."
 3. "In Datum Zero's notes, Ground names the planetary reference …": the site's own, marked so.
-
-## Electric potential (53fad93bb365)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- OpenStax, *University Physics Volume 2*, 7.2: opened at the passage; names the term; of its tradition; rung 2.
-- American Meteorological Society, Glossary of Meteorology, "electric potential": opened at the passage; names the term; of its tradition (atmospheric electricity); rung 2.
-
-1. "The electric potential is the potential energy per unit charge, and the difference between its values at two points is the potential difference, which is the common name voltage; the point chosen as zero volts is arbitrary.": supported. "the electric potential energy per unit charge is V = U/q"; "The familiar term voltage is the common name for electric potential difference"; "the point you choose to be zero volts is arbitrary."
-2. "That difference is the work done by an external force in moving a unit charge between the two points.": supported. "the difference between the electric potential at any two points is the amount of work done by an external force when moving a unit charge at constant velocity along any path connecting these two points."
-3. "Here Datum Zero's \"zero-potential\" names …": the site's own, marked so.
 
 ## Equipotential (70931fd3bdb4)
 
@@ -340,16 +305,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "The low-power state of a Wear OS device's display, in which the display dims to conserve power.": supported. "Ambient: A low-power state where the display dims to conserve power."
 2. "Android Developers asks that every watch face have an ambient mode as well as an interactive one, and that it light as few pixels as it can.": supported. "All watch faces should have not only an interactive mode, but also ambient mode."; "Well designed ambient displays contain only essential information, and they minimize the number of pixels that are illuminated."
 3. "Here each face has a reduced form for the state, …": the site's own, marked so.
-
-## OLED (8039005ef694)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- European Commission Joint Research Centre, *2014 Status Report on Organic Light Emitting Diodes (OLED)*, at the opening section and "Basics of the OLED technology": opened at the passage; names the term; of its tradition; rung 2.
-
-1. "An organic light-emitting diode: …": supported. "An OLED (organic light-emitting diode) is a light-emitting diode (LED) in which the emissive electroluminescent layer is a film of organic compound that emits light in response to an electric current."
-2. "Its light's intensity is controlled by the current applied.": supported. "The intensity of the light emitted is controlled by the amount of electric current applied by the electrodes."
-3. "Here a display of such diodes is meant, in which each pixel is its own source of light, …": the site's own, marked so.
 
 ## Wear OS (5700c13c54a3)
 
@@ -428,24 +383,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 3. "Behind the manifested Sephiroth, the limitless light \"concentrates a centre, which is the number one of the manifested Sephiroth, Kether.\"": supported. "the limitless ocean of negative light does not proceed from a centre for it is centreless, but it concentrates a centre, which is the number one of the manifested Sephiroth, Kether, the Crown"
 4. "Here the three are the workings of Pass 7, …": the site's own, marked so.
 
-## Banishing (34f82756d800)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Aleister Crowley, *Liber O vel Manus et Sagittae*, *The Equinox* I:2 (1909), at II.6(3) and IV.3–4: opened at the passage; names the term; of its tradition; rung 1.
-
-1. "In Aleister Crowley's *Liber O vel Manus et Sagittae*, one of the \"Rituals of 'Banishing' and 'Invoking'\" to be mastered before the harder methods, …": supported. "(3) Rituals of 'Banishing' and 'Invoking'. These, at least, should be completely mastered before the dangerous Methods of Chapters V. and VI. are attempted."; "The banishing rituals should be used at the commencement of any ceremony whatever. Next, the student should use a general invocation… as well as a special invocation"; "Success in 'banishing' is known by a 'feeling of cleanliness' in the atmosphere". The source says "dangerous" where the definition says "harder", a paraphrase.
-2. "Here the term names the working Banishing and a banishing as the Wheel's faces use it: …": the site's own, marked so.
-
-## Lesser Banishing Ritual of the Pentagram (a5aea106083f)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Aleister Crowley, *Liber O vel Manus et Sagittae*, *The Equinox* I:2 (1909), at IV.1, items (i) to (xxi): opened at the passage; names the ritual (as "The Lesser Ritual of the Pentagram"); of its tradition; rung 1.
-
-1. "The ritual that Aleister Crowley gives in *Liber O vel Manus et Sagittae* as \"The Lesser Ritual of the Pentagram\": after the Qabalistic Cross, …": supported. "Turning to the East make a pentagram (that of Earth) with the proper weapon… Say (i.e. vibrate) I H V H"; "Extending the arms in the form of a Cross say: Before me Raphael; Behind me Gabriel; On my right hand Michael. On my left hand Auriel"
-2. "The name with \"Banishing\" is the site's own, as are the Quarters' elements, their hours, and the placing of the archangels in them …": the site's own, marked so.
-
 ## Widdershins (9fca27b60aac)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
@@ -501,17 +438,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "They are the four bases of power, one of the seven sets of the wings to awakening": supported. "The Four Bases of Power (iddhipāda)", under "I. The Seven Sets".
 3. "Here the Wheel's workings in Pass 2 render …": the site's own, marked so.
 
-## Nīvaraṇa (116f7aecfe9e)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Nyanaponika Thera, *The Five Mental Hindrances and Their Conquest*, Introduction: opened at the passage; names the term; of its tradition; rung 1.
-- Nyanatiloka, *Buddhist Dictionary*, s.v. *nīvarana*: opened at the passage; names the term; of its tradition; rung 2.
-
-1. "The five *nīvaraṇa* (Pāli, 'hindrances'): …": supported. "Sensual desire (kamacchanda), Ill-will (byapada), Sloth and torpor (thina-middha), Restlessness and remorse (uddhacca-kukkucca), Sceptical doubt (vicikiccha)"
-2. "Nyanaponika Thera writes that 'they hinder and envelop the mind in many ways, obstructing its development', …": supported. "they hinder and envelop the mind in many ways, obstructing its development"; "the overcoming of the five hindrances, at least temporarily, is a preliminary condition"
-3. "In their presence one cannot reach concentration and is unable to discern the truth clearly, …": supported. "we cannot reach neighbourhood-concentration… and full concentration… and are unable to discern clearly the truth"; "the temporary suspension of the 5 hindrances on entering the first absorption"
-
 ## Prayer wheel (111d8861934c)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
@@ -530,16 +456,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "Pāli *dvāra*, 'door': the six, …, as the faculties through which …": supported. "indriyesu guttadvāro"; the six faculties, "protecting the faculty of sight … faculty of mind".
 2. "A mendicant who is *indriyesu guttadvāro* 'guards the sense doors': …": supported. "And how does a mendicant guard the sense doors?"; "they don't get caught up in the features and details"; "they practice restraint, protecting the faculty"
 3. "Here the Hub's line for *Sati* takes mindfulness as …": the site's own, marked so.
-
-## Sanbao (a0e67fa2694f)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Stanford Encyclopedia of Philosophy, "Religious Daoism", at 4.2 and 10.3: opened at the passage; names the term; of its tradition; rung 2.
-
-1. "Chinese, 'three treasures': the three main components of the cosmos that the Dao gives birth to, …": supported. "the Dao gives birth to the three main components of the cosmos. Collectively called the three treasures (sanbao)… jing, or Essence, qi, or Breath, and shen, or Spirit"; "the primary components of the human being".
-2. The lines for *jing*, *qi*, and *shen*: supported. "the principle that presides over material entities"; "the principle that maintains the whole cosmos for its entire extent and duration and throughout its continuous changes"; "the principle that presides over non-material entities"; "shen emerges as the mind; qi appears as breath".
-3. "In *neidan*, Internal Alchemy, the practice 'consists of three main stages', …": supported. "the Neidan practice consists of three main stages"; "through the gradual reintegration of each of the three main components… into the one that precedes it".
 
 ## Wu (5d03da3c9c4c)
 
@@ -602,19 +518,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 3. "belief, he writes, \"exhausts itself by confession and non-resistance,\" and he calls his formula and sigils \"an economy of energy\"": supported. "Belief exhausts itself by confession and non-resistance, i.e., consciousness."; "My formula and Sigils for sub-conscious activity are the means of inspiration… An economy of energy and method of learning by enjoyment."
 4. "Spare does not use the phrase \"belief economy\"; it is the notes' own.": the site's own, marked so.
 
-## Austin Osman Spare (abc08762a652)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Victoria and Albert Museum, Self portrait (drawing by Austin Osman Spare), at the Brief description and Gallery label: opened at the passage; names the person; a museum's record, which claims nothing of a tradition; rung 2.
-- Austin Osman Spare, *The Book of Pleasure* (Thelemagick Library transcription), at "Sigils. Belief with Protection" and "Definitions": opened at the passage; names the term; of its tradition; rung 1.
-- Austin Osman Spare, *Anathema of Zos* (Thelemagick Library transcription), at the opening speech: opened at the passage; names the term; of its tradition; rung 1.
-
-1. "British artist and occult writer (1886–1956), listed so by the Victoria and Albert Museum.": supported. "Self portrait by Austin Osman Spare (1886-1956). Great Britain, 1935."; "Spare was an occult writer". The record's gallery label reads 1888–1956; the definition follows its brief description.
-2. "His *The Book of Pleasure* (1913) tells how a sentence of desire is made into a sigil by combining its letters, and the sigil sent into the subconsciousness.": supported. "Sigils are made by combining the letters of the alphabet simplified"; "you would make a sentence such as:- 'This my wish to obtain the strength of a tiger.'"; "Now by virtue of this Sigil you are able to send your desire into the subconsciousness".
-3. "Here, the site's workings descend from it.": the site's own, marked so.
-4. "Kia and Zos are his terms.": supported. "Kia: The absolute freedom which being free is mighty enough to be 'reality'"; "Know me as Zos the Goatherd, saviour of myself".
-
 ## Zos (f7a26c2996fd)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
@@ -623,15 +526,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 
 1. "The name Austin Osman Spare takes for the speaker of his *Anathema of Zos*: \"Know me as Zos the Goatherd, saviour of myself\"": supported. "Know me as Zos the Goatherd, saviour of myself and of those things I have not yet regretted."
 2. "In these notes it is another name for Zoe: the body taken as a whole, with all its life.": the site's own, marked so.
-
-## Tonos (b32536d4c41e)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Internet Encyclopedia of Philosophy, "Stoic Philosophy of Mind", at 2.b and 2.d: opened at the passage; names the term ("a sensory tension [tonos]"); of its tradition; rung 2.
-
-1. "Greek, 'tension': in Stoic physics, the tensional motion (*tonikē kinēsis*) of *pneuma* in a body, …": supported. "Tensional motion [tonikê kinêsis] seems to be the motion of the pneuma in a body that simultaneously moves from the center to the surface and from the surface back to the center."
-2. "By this tension a body holds together, and the soul has a high degree of it.": supported. "Bodies hold together on account of an internal flow of pneuma … producing a tension from a two-way motion"; "the soul were seen to possess a high level of tensional motion."
 
 ## Fourier transform (a6c1902551be)
 
@@ -703,15 +597,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "Its canonical use is a marketplace app, …": supported. "The canonical use case for the Watch Face Push API is for creating a marketplace app…"; "Watch faces deployed using Watch Face Push are regular Watch Face Format watch faces"; "As a regular APK, you must sign all your watch faces."
 3. "Here a Watch Face Push package is …": the site's own, marked so.
 
-## Zenith and nadir (77ee8b253d19)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Department of Physics and Astronomy, University of Nevada, Las Vegas, glossary entry "Zenith & Nadir": opened at the passage; names the term; of its discipline; rung 2.
-
-1. "The zenith is the point on the celestial sphere directly above the observer, and the nadir is the point directly below the observer, diametrically opposite the zenith.": supported. "The point on the Celestial Sphere directly above the observer. The zenith is diametrically opposite to the nadir."; "The point on the Celestial Sphere directly below the observer."
-2. "Here the two words name the top and the bottom of a dial: …": the site's own, marked so.
-
 ## Jaṭharāgni (03e4e2f04e06)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
@@ -766,15 +651,138 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 5. "which these notes call the vital sheath, the *prāṇamaya-kośa*": the site's own, marked so.
 6. "In the Wheel each is a working of Pass 1, the body.": the site's own, marked so.
 
-## Pañca-kośa (52365e7ccaa0)
+## OLED (956a1aee5e04)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
 
-- Śaṅkara, *Vivekacūḍāmaṇi*, trans. Swami Madhavananda (1921), at verse 209 and its note, p. 94, and verses 165, 167, 184, and 208: opened at the passage; names the term ("the five Koshas"); of its tradition; rung 1.
-- Sadānanda, *Vedāntasāra*, in G. A. Jacob, *A Manual of Hindu Pantheism* (1888), at p. 60: opened at the passage; names the respiratory sheath, one of the five; of its tradition; rung 1.
+- U.S. Department of Energy, "OLED Basics", at the opening paragraph and "Structure of OLEDs": opened at the passage; names the term; of its discipline; rung 2.
 
-1. "Vedānta's five *kośas*, 'sheaths'.": supported. "the five Koshas are spoken of as being similar in shape"
-2. "Śaṅkara's *Vivekacūḍāmaṇi*, in Swami Madhavananda's translation, refers them to the second chapter of the *Taittirīya Upaniṣad*, where the five *kośas* are spoken of as similar in shape and one inside the other, the *annamaya* or material sheath the outermost and the *ānandamaya* the innermost; besides the material sheath, it names the vital sheath, the mental sheath, the *vijñānamaya-kośa* or knowledge sheath, and the blissful sheath.": supported. "The reference is again to the Taittiriya Upa., 2nd Chapter, where the five Koshas are spoken of as being similar in shape and one inside the other, the Annamaya or Material Sheath being the outermost and Anandamaya the innermost."; "forms the Vital Sheath"; "form the Mental Sheath"; "forms the Vijnanamaya Kosha or Knowledge Sheath"; "The Blissful Sheath has its fullest play during profound sleep"
-3. "These notes give the five by their Sanskrit names, *annamaya*, *prāṇamaya*, *manomaya*, *vijñānamaya*, and *ānandamaya*.": the site's own, marked so.
+1. "An organic light-emitting diode, whose key building blocks are organic, carbon-based materials: a solid-state device whose thin, carbon-based semiconductor layer emits light when electricity is applied by adjacent electrodes, the intensity of the light being controlled by the amount of electric current applied": supported. "OLEDs are organic LEDs, which means that their key building blocks are organic (i.e., carbon-based) materials."; "An OLED is a solid-state device consisting of a thin, carbon-based semiconductor layer that emits light when electricity is applied by adjacent electrodes"; "The intensity of the light emitted is controlled by the amount of electric current applied by the electrodes"
+2. "Here a watch's display of such diodes is meant, and the ambient forms are drawn on black.": the site's own, marked so.
+
+## Pañca-kośa (e33bf528fb2f)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+
+- Śaṅkara, *Vivekacūḍāmaṇi*, trans. Swami Madhavananda (1921), at the note to verse 209, p. 94, and verses 165, 167, 184, and 208: opened at the passage; names the term ("the five Koshas"); of its tradition; rung 1.
+- Sadānanda, *Vedāntasāra*, in G. A. Jacob, *A Manual of Hindu Pantheism* (1888), at p. 60: opened at the passage; names the respiratory sheath; of its tradition; rung 1.
+
+1. "Vedānta's five *kośas*, 'sheaths'.": supported. "the five Koshas are spoken of as being similar in shape and one inside the other"
+2. "Swami Madhavananda's note to verse 209 … refers them to the second chapter of the *Taittirīya Upaniṣad*, … the *annamaya* or material sheath the outermost and the *ānandamaya* the innermost; besides the material sheath, the verses name the vital sheath, the mental sheath, the *vijñānamaya-kośa* or knowledge sheath, and the blissful sheath.": supported. "The reference is again to the Taittiriya Upa., 2nd Chapter, where the five Koshas are spoken of as being similar in shape and one inside the other, the Annamaya or Material Sheath being the outermost and Anandamaya the innermost."; "forms the Vital Sheath"; "form the Mental Sheath"; "Vijnanamaya Kosha or Knowledge Sheath"; "The Blissful Sheath"
+3. "These notes give the five by their Sanskrit names …": the site's own, marked so.
 4. "Sadānanda's *Vedāntasāra*, in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath.": supported. "The five, together with the organs of action, form the respiratory sheath."
-5. "Here Unison's five concentric rings are its five sheaths, and its statement FIVE SHEATHS ONE BELL joins them to the five vāyus; these notes call the respiratory sheath the vital sheath, the *prāṇamaya-kośa*.": the site's own, marked so.
+5. "Here Unison's five concentric rings are its five sheaths, …": the site's own, marked so.
+
+## Sanbao (e2353c32b406)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+
+- Stanford Encyclopedia of Philosophy, "Religious Daoism", at §4.2 and §10.3: opened at the passage; names the term ("sanbao"); of its tradition's scholarship; rung 2.
+
+1. "Chinese, 'three treasures': the three main components of the cosmos that the Dao gives birth to, and the primary components of the human being, *jing*, Essence, *qi*, Breath, and *shen*, Spirit": supported. "the Dao gives birth to the three main components of the cosmos. Collectively called the 'three treasures' (sanbao), these components are jing, or Essence, qi, or Breath, and shen, or Spirit."; "The same three components are also seen as the primary components of the human being."
+2. "*Jing* is 'the principle that presides over material entities'; in the human being its main materializations include the liquid components of the body.": supported. "jing is the principle that presides over material entities"; "the main materializations of jing are—in addition to other liquid components of the body"
+3. "*Qi* is 'the principle that maintains the whole cosmos …'; in the human being it appears as breath.": supported. "qi appears as breath"
+4. "*Shen* is 'the principle that presides over non-material entities'; in the human being it emerges as the mind.": supported. "shen emerges as the mind"
+5. "In *neidan*, Internal Alchemy, in its most widespread codification, which originates in the Southern Lineage, the practice 'consists of three main stages', and leads 'through the gradual reintegration …'": supported. "In its most widespread codification, which originates in the Southern Lineage, the Neidan practice consists of three main stages"
+
+## Solve (73078033a301)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+
+- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), at s.vv. Coadunatio, Solutio Diakrisis, Calcinatio, Segregatio, Separatio Elementorum, and Balneum Maris: opened at the passage; names the solution the term stands for, as the definition says; of its tradition; rung 1.
+
+1. "In these notes *solve*, from the Latin phrase *solve et coagula*, … is the site's own name for the alchemists' solution, and the gloss is the site's.": the site's own, marked so.
+2. "Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, … which, he adds, 'refers chiefly to the mystery of the stone'": supported. "hence that dogma of the philosophers, that chemistry consists in solution and coagulation, which, nevertheless, refers chiefly to the mystery of the stone."
+3. "and defines solution as 'the first part of Practical Chemistry, …' of two kinds, …": supported. "Solution is of two kinds: Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution."
+4. "Calcination is 'Combustion, which takes place in a strong heat; …'": supported. "Calcination of Bodies is Combustion, which takes place in a strong heat; or it is the solution of coagulated matters into Calx."
+5. "Separation … whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'.": supported. "the resolved or separated portions remain intact one from another"; "yet no such thing takes place. There is simply an alteration which separates the pure from the impure"
+6. "For Dissolution, … the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'.": supported, the choice marked the site's. "is the dissolution of a substance in a suitable vessel of warm water"
+7. "Here the term names the Hub's clearing strand of Pass 1, …": the site's own, marked so.
+
+## Tonos (d7b17a47ad9d)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+
+- Internet Encyclopedia of Philosophy, "Stoic Philosophy of Mind", at §2.b and §2.d: opened at the passage; names the term ("tonos", "tonikê kinêsis"); of its tradition's scholarship; rung 2.
+
+1. "Greek, 'tension': in Stoic physics, the tension of *pneuma* in a body.": supported. "establishing a sensory tension [ tonos ]"
+2. "Its tensional motion (*tonikē kinēsis*) 'seems to be the motion of the pneuma in a body that simultaneously moves from the center to the surface and from the surface back to the center'.": supported, the quotation exact.
+3. "By the degree of this tension bodies differ, and the soul has a high degree of it.": supported. "Qualitative difference between individual substances … is determined by the degree of the tensional motion of the pneuma"; "the soul were seen to possess a high level of tensional motion"
+
+## Zenith and nadir (f0e678fd17a6)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+
+- NASA Science, *Basics of Space Flight*, Glossary, at the entries "Zenith" and "Nadir": opened at the passage; names the term; of its discipline; rung 2.
+
+1. "The zenith is the point on the celestial sphere directly above the observer, opposite the nadir.": supported. "Zenith -- The point on the celestial sphere directly above the observer. Opposite the nadir."
+2. "Here the two words name the top and the bottom of a dial: …": the site's own, marked so.
+
+## Banishing (abfc364487e0)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+
+- Aleister Crowley, *Liber O vel Manus et Sagittae*, *The Equinox* I:2 (1909), at section II, paragraph 6, item (3), and section IV, paragraphs 3 and 4: opened at the passage; names the term; of its tradition; rung 1.
+
+1. "In Aleister Crowley's *Liber O vel Manus et Sagittae*, one of the 'Rituals of Banishing and Invoking' to be mastered before the methods of its chapters V and VI, which he calls dangerous": supported. "(3) Rituals of 'Banishing' and 'Invoking'. These, at least, should be completely mastered before the dangerous Methods of Chapters V. and VI. are attempted."
+2. "the banishing rituals 'should be used at the commencement of any ceremony whatever,' before a general invocation and a special one": supported. "The banishing rituals should be used at the commencement of any ceremony whatever. Next, the student should use a general invocation… as well as a special invocation"
+3. "success in banishing 'is known by a 'feeling of cleanliness' in the atmosphere'": supported. "Success in 'banishing' is known by a 'feeling of cleanliness' in the atmosphere"
+4. "Here the term names the working Banishing and a banishing as the Wheel's faces use it …": the site's own, marked so.
+
+## Electric potential (666c104db153)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+
+- OpenStax, *University Physics Volume 2*, 7.2: opened at the passage; names the term; of its discipline; rung 2.
+- American Meteorological Society, *Glossary of Meteorology*, "electric potential", the sentence beginning "Physically": opened at the passage; names the term; of its discipline; rung 2.
+
+1. "The electric potential is the potential energy per unit charge, and the difference between its values at two points is the potential difference, which is the common name voltage; the point chosen as zero volts is arbitrary": supported. "electric potential V … to be the potential energy per unit charge"; "The familiar term voltage is the common name for electric potential difference."; "the point you choose to be zero volts is arbitrary"
+2. "That difference is the work done by an external force in moving a unit charge at constant velocity along any path between the two points": supported. "Physically, the difference between the electric potential at any two points is the amount of work done by an external force when moving a unit charge at constant velocity along any path connecting these two points."
+3. "Here Datum Zero's 'zero-potential' names …": the site's own, marked so.
+
+## Lesser Banishing Ritual of the Pentagram (22563230ed28)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+
+- Aleister Crowley, *Liber O*, *The Equinox* I:2 (1909), at section IV, paragraph 1, items (i) to (xxi): opened at the passage; names "The Lesser Ritual of the Pentagram"; of its tradition; rung 1.
+- "The Temple of Solomon the King (Book II)", *The Equinox* I:2 (1909), at visions No. 14 and No. 15: opened at the passage; names the "Lesser Banishing Ritual"; of its tradition; rung 1. Together the two give the full name.
+
+1. "The ritual that Aleister Crowley gives in *Liber O vel Manus et Sagittae* as 'The Lesser Ritual of the Pentagram': after the Qabalistic Cross, the practitioner turns to the East, the South, the West, and the North in turn, makes in each a pentagram, 'that of Earth,' with the proper weapon, and vibrates *I H V H*, *A D N I*, *A H I H*, and *A G L A*; then, 'extending the arms in the form of a Cross,' says, 'Before me Raphael; …'": supported. "(vi) Turning to the East make a pentagram (that of Earth) with the proper weapon"; "I H V H… A D N I… A H I H… A G L A"; "Extending the arms in the form of a Cross say: Before me Raphael; Behind me Gabriel; On my right hand Michael. On my left hand Auriel;"
+2. "In 'The Temple of Solomon the King', in the same number of *The Equinox*, a vision is 'commenced by the 'Lesser Banishing Ritual''": supported. "it was commenced by the 'Lesser Banishing Ritual.'"; "I draw the circle and recite the 'Lesser Banishing Ritual'"
+3. "The Quarters' elements …, their hours, and the placing of the archangels in them are the site's own …": the site's own, marked so; the placing agrees with the ritual's order faced to the East.
+
+## Nīvaraṇa (7f539dae63fd)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+
+- Nyanaponika Thera, *The Five Mental Hindrances and Their Conquest*, Introduction: opened at the passage; names the term; of its tradition; rung 1.
+- Nyanatiloka, *Buddhist Dictionary*, s.v. *nīvaraṇa*: opened at the passage; names the term; of its tradition; rung 2.
+
+1. "The five *nīvaraṇa* (Pāli, 'hindrances'): *kāmacchanda*, …; *vicikicchā*, doubt.": supported. "five in particular which, under the name of hindrances (nivarana)… Sensual desire (kamacchanda), Ill-will (byapada), Sloth and torpor (thina-middha), Restlessness and remorse (uddhacca-kukkucca), Sceptical doubt (vicikiccha)"
+2. "Nyanaponika Thera writes that 'they hinder and envelop the mind in many ways, obstructing its development', and that the overcoming of the five 'at least temporarily, is a preliminary condition' of the meditative absorptions": supported. "They are called 'hindrances' because they hinder and envelop the mind in many ways, obstructing its development (bhavana)."; "the overcoming of the five hindrances, at least temporarily, is a preliminary condition"
+3. "In their presence one cannot reach neighbourhood-concentration (*upacāra-samādhi*) and full concentration (*appanā-samādhi*), and is unable to discern the truth clearly, and on entering the first absorption they are for a time suspended": supported. "In the presence of them we cannot reach neighbourhood-concentration (upacāra-samādhi) and full concentration (appanā-samādhi), and are unable to discern clearly the truth."; "Regarding the temporary suspension of the 5 hindrances on entering the first absorption"
+
+## Austin Osman Spare (678eec38bcdd)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+
+- Victoria and Albert Museum, Self portrait (drawing by Austin Osman Spare), at the brief description and the gallery label: opened at the passage; names the term; a museum's record of his own drawing; rung 2.
+- Austin Osman Spare, *The Book of Pleasure*, Thelemagick Library transcription, at "Sigils. Belief with Protection" and "Definitions": opened at the passage; names the term; Spare's own text; rung 1, as a transcription of the primary text.
+- Austin Osman Spare, *Anathema of Zos*, Thelemagick Library transcription, at the sermon's opening speech: opened at the passage; names Zos; Spare's own text; rung 1, as above.
+
+1. "The artist of a self-portrait drawing that the Victoria and Albert Museum holds, whose gallery label calls him an occult writer.": supported. "Self portrait by Austin Osman Spare (1886-1956). Great Britain, 1935."; "Like his friend Aleister Crowley, Spare was an occult writer immersed in astrology and magic."
+2. "His *The Book of Pleasure* tells how a sentence of desire is made into a sigil by combining its letters, and the sigil sent into the subconsciousness.": supported. "Sigils are made by combining the letters of the alphabet simplified."; "by virtue of this Sigil you are able to send your desire into the subconsciousness"
+3. "Here, the site's workings descend from it.": the site's own, marked so.
+4. "Kia … and Zos … are his terms.": supported. "Kia: The absolute freedom which being free is mighty enough to be “reality”"; "Know me as Zos the Goatherd, saviour of myself"
+
+## Cupel (15b003cc814c)
+
+Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review, under the name Cupel, which the term took in place of Cupellation since Ruland names the cupel and not cupellation.
+
+- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), at s.vv. Crucibulum, Catillus cinereus, Liquefactio, and Fulmen: opened at the passage; names the term ("Cupel", "Coppel"); of its tradition; rung 1.
+
+1. "Ruland's *Lexicon of Alchemy* names 'a species of crucible which is vulgarly called a Cupel'": supported. "There is also a species of crucible which is vulgarly called a Cupel, and is adapted for melting metals."
+2. "and gives the *catillus cinereus*, 'A Coppel', as 'a Melting Vessel with two parts of moistened cinders of light wood' and 'one part of cinders properly ground out of bones'.": supported. "CATILLUS CINEREUS --- A Coppel."; "is a Melting Vessel with two parts of moistened cinders of light wood … and with one part of cinders properly ground out of bones that have no marrow"
+3. "In probatory liquefaction, he writes, 'the body is tested, and the imperfect part separated from the perfect, either by antimony or earth ashes'": supported, the quotation exact.
+4. "and he speaks of 'the Flowers of Cupellated Silver, in the cleansing thereof with lead'": supported, the quotation exact.
+5. "Here the term names the parting of pure gold from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation.": the site's own, marked so; it is not drawn from Ruland.
