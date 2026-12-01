@@ -169,10 +169,12 @@ and [The ledger](superpowers/specs/2026-11-25-sigil-library-design.md#the-ledger
 ## The Installation page
 
 `/install/` tells a reader how a face reaches a watch of their own: by the
-public library of the app the faces are made in. The page links the library
-and does not name the app, as no page of the site does. It also keeps each face's
-package as the record, linked where the forge serves the file's bytes, with
-its SHA-256. Its design, with the operator's decision behind it, is
+public library of Pujie, whose app the faces are made in. The page names
+Pujie, as the maker of that app, the keeper of the library and the signer of
+the packages, and it is the one page of the site that does. It also keeps
+each face's package as the record, linked where the forge serves the file's
+bytes, with its SHA-256. Its design, with the operator's decisions behind
+it, is
 [docs/superpowers/specs/2026-12-01-install-page-design.md](superpowers/specs/2026-12-01-install-page-design.md).
 
 The page has three parts. Its copy is `site/copy/install.md`, the
@@ -182,9 +184,8 @@ code, in `tools/site/src/package.rs`:
 
 - **Every package:** what the listed packages require of a watch and their
   format, read from each package's manifest, and that a package holds no
-  code, declares no permission, and is signed by the app the faces are made
-  in. A line that two packages declare differently leaves this list and
-  stands with each face.
+  code, declares no permission, and is signed by Pujie. A line that two
+  packages declare differently leaves this list and stands with each face.
 - **The faces:** each entry whose face is kept, in number order, with what
   its code reads, its page in the public library or "Not linked yet", its
   package, and the package's hash.

@@ -152,9 +152,7 @@ fn a_package_another_signed_is_refused() {
     let bytes = package(&manifest(SDK, NO_CODE, vec![]), "Someone", &[]);
     assert_eq!(
         refused(&bytes),
-        [
-            "its certificates name Someone, not Pujie, whose app the Installation page says signed it"
-        ]
+        ["its certificates name Someone, not Pujie, who the Installation page says signed it"]
     );
 }
 
@@ -170,7 +168,7 @@ fn every_problem_of_a_package_is_named_at_once() {
         [
             "holds classes.dex, which is not a face's XML, image or font",
             "its manifest does not declare hasCode=\"false\"",
-            "its certificates name Someone, not Pujie, whose app the Installation page says signed it"
+            "its certificates name Someone, not Pujie, who the Installation page says signed it"
         ]
     );
 }

@@ -24,12 +24,9 @@ pub struct Package {
 }
 
 /// Who signs the packages: the common name every package's certificates
-/// must bear. It is the app the faces are made in, which the page says
-/// signed them and does not name.
-const SIGNER: &str = "Pujie";
-
-/// Who signed the packages, as the page says it.
-pub const SIGNED_BY: &str = "The app the faces are made in";
+/// must bear, the maker of the app the faces are made in. The Installation
+/// page states it as the signer.
+pub const SIGNER: &str = "Pujie";
 
 /// The property that declares a package's Watch Face Format version.
 const FORMAT: &str = "com.google.wear.watchface.format.version";
@@ -194,7 +191,7 @@ fn signed(names: &BTreeSet<String>) -> Vec<String> {
         Vec::new()
     } else {
         vec![format!(
-            "its certificates name {}, not {SIGNER}, whose app the Installation page says signed it",
+            "its certificates name {}, not {SIGNER}, who the Installation page says signed it",
             if common.is_empty() {
                 "no one".to_owned()
             } else {
@@ -534,15 +531,11 @@ mod tests {
         assert_eq!(signed(&names(&["CN=Pujie", "O=PujieWatchFaces"])), [""; 0]);
         assert_eq!(
             signed(&names(&["CN=Someone", "O=PujieWatchFaces"])),
-            [
-                "its certificates name Someone, not Pujie, whose app the Installation page says signed it"
-            ]
+            ["its certificates name Someone, not Pujie, who the Installation page says signed it"]
         );
         assert_eq!(
             signed(&names(&["O=PujieWatchFaces"])),
-            [
-                "its certificates name no one, not Pujie, whose app the Installation page says signed it"
-            ]
+            ["its certificates name no one, not Pujie, who the Installation page says signed it"]
         );
     }
 

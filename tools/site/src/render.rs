@@ -1017,7 +1017,7 @@ fn install_page(copy: &str, entries: &[(Entry, Option<Face>)], settings: &Settin
     let _ = write!(
         out,
         "<dt>Code</dt><dd>None</dd>\n<dt>Permissions</dt><dd>None declared</dd>\n<dt>Signed by</dt><dd>{}</dd>\n</dl>\n</section>\n<section aria-labelledby=\"the_faces\"><h2 class=\"label\" id=\"the_faces\">The faces</h2>\n",
-        package::SIGNED_BY
+        package::SIGNER
     );
     for (entry, face) in kept {
         let _ = write!(
@@ -2444,7 +2444,7 @@ mod twin {
         let _ = write!(
             out,
             "- Code: None\n- Permissions: None declared\n- Signed by: {}\n\n## The faces\n",
-            package::SIGNED_BY
+            package::SIGNER
         );
         for (entry, face) in kept {
             let _ = write!(

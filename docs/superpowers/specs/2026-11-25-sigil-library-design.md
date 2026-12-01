@@ -123,9 +123,14 @@ personal face outside the Wheel never enters the repository or the site.
   that advice is for a private practitioner's wheel and does not bind this
   one.
 - **A face the operator made in Pujie's app is the operator's own** and
-  clear to publish. Pujie is named nowhere on the site, and never with a
-  logo or mark, since Pujie's terms reserve its trademarks. Where a page
-  links Pujie's library, the address shows where the link leads.
+  clear to publish. Pujie is named on one page of the site, the Installation
+  page, in plain words and as fact: whose app built and signed the packages,
+  and whose public library holds the faces. The operator decided so on
+  2026-12-01, since that library is the one route by which a stranger gets a
+  face today, and the page is of no use without the name. Pujie is named
+  nowhere else on the site, and nowhere with a logo or mark, since Pujie's
+  terms reserve its trademarks. Where another page links Pujie's library,
+  as an entry does, the address shows where the link leads.
 - **Two acts are the operator's own.** One is registering the repository
   with WeForge, which commits them publicly. The other is setting the
   domain's DNS records at its registrar.

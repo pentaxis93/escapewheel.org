@@ -2674,13 +2674,32 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
     let page = read("install/index.html");
     assert!(
         page.contains(
-            "<section aria-labelledby=\"every_package\"><h2 class=\"label\" id=\"every_package\">Every package</h2>\n<dl class=\"data\">\n<dt>Requires</dt><dd>Wear OS 6 or later (API level 36)</dd>\n<dt>Format</dt><dd>Watch Face Format, version 4</dd>\n<dt>Code</dt><dd>None</dd>\n<dt>Permissions</dt><dd>None declared</dd>\n<dt>Signed by</dt><dd>The app the faces are made in</dd>\n</dl>\n</section>\n"
+            "<section aria-labelledby=\"every_package\"><h2 class=\"label\" id=\"every_package\">Every package</h2>\n<dl class=\"data\">\n<dt>Requires</dt><dd>Wear OS 6 or later (API level 36)</dd>\n<dt>Format</dt><dd>Watch Face Format, version 4</dd>\n<dt>Code</dt><dd>None</dd>\n<dt>Permissions</dt><dd>None declared</dd>\n<dt>Signed by</dt><dd>Pujie</dd>\n</dl>\n</section>\n"
         ),
         "{page}"
     );
-    // The page names the app nowhere: the library's address shows where it
+    // The page names Pujie, in its copy and as the signer, and it is the one
+    // page that does: elsewhere the library's address shows where a link
     // leads.
-    assert!(!page.contains("Pujie"), "{page}");
+    assert!(
+        page[..page.find("id=\"every_package\"").unwrap()].contains("Pujie")
+            && page.contains("<dt>Signed by</dt><dd>Pujie</dd>"),
+        "{page}"
+    );
+    // Every other page, twin, feed and list the site writes is without the
+    // name. A face's own code, served beside the pages, is not the site's
+    // text, and the search index holds the Installation page's.
+    let mut written = Vec::new();
+    files(&out, &out, &mut written);
+    for (name, bytes) in written {
+        let text = [".html", ".md", ".txt", ".xml"]
+            .iter()
+            .any(|kind| name.ends_with(kind));
+        if text && !name.starts_with("install/") && !name.starts_with("faces/") {
+            let page = String::from_utf8(bytes).unwrap();
+            assert!(!page.contains("Pujie"), "{name}: {page}");
+        }
+    }
     assert!(
         page.contains("<a href=\"https://pujie.io/watch-face-library\">public library</a>"),
         "{page}"
@@ -2721,7 +2740,7 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
     let twin = read("install/index.md");
     assert!(
         twin.ends_with(&format!(
-            "\n## Every package\n\n- Requires: Wear OS 6 or later (API level 36)\n- Format: Watch Face Format, version 4\n- Code: None\n- Permissions: None declared\n- Signed by: The app the faces are made in\n\n## The faces\n\n### [№ 0 Salt & Void](/entries/0-salt-and-void/index.md)\n\n- Reads: The clock\n- Library: Not linked yet\n- Package: [package.apk]({RAW}/faces/salt-and-void/package.apk), the record\n- SHA-256: {}\n\n### [№ 1 Panthera](/entries/1-panthera/index.md)\n\n- Reads: The clock, heart rate, steps, and battery\n- Library: [In the public library](https://example.org/library/made-up?a=1&b=2)\n- Package: [package.apk]({RAW}/faces/panthera/package.apk), the record\n- SHA-256: {}\n",
+            "\n## Every package\n\n- Requires: Wear OS 6 or later (API level 36)\n- Format: Watch Face Format, version 4\n- Code: None\n- Permissions: None declared\n- Signed by: Pujie\n\n## The faces\n\n### [№ 0 Salt & Void](/entries/0-salt-and-void/index.md)\n\n- Reads: The clock\n- Library: Not linked yet\n- Package: [package.apk]({RAW}/faces/salt-and-void/package.apk), the record\n- SHA-256: {}\n\n### [№ 1 Panthera](/entries/1-panthera/index.md)\n\n- Reads: The clock, heart rate, steps, and battery\n- Library: [In the public library](https://example.org/library/made-up?a=1&b=2)\n- Package: [package.apk]({RAW}/faces/panthera/package.apk), the record\n- SHA-256: {}\n",
             hash_of("salt-and-void"),
             hash_of("panthera"),
         )),

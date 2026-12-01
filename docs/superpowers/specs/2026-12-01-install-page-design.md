@@ -7,9 +7,8 @@ Status: written on 2026-12-01 by the hand install-page, working alone, from
 the operator's decision of that day on how a stranger gets a face, and
 revised the same day to an outside reading (a Claude session that wrote
 none of it), whose findings the hand checked against the files, and again
-to the review of the code. One question is put to the operator and is
-marked where it bears: whether the page may name Pujie. Until they rule,
-the page keeps the site's rule and does not.
+to the review of the code. It was revised once more that day, by the hand
+site-door, to the operator's second decision: the page names Pujie.
 
 ## Intent
 
@@ -20,7 +19,8 @@ file. No page says which watches a face runs on, what a face reads from the
 watch, or what kind of file the package is.
 
 The Installation page answers those questions and sends the reader the one
-way the site offers: the public library of the app the faces are made in.
+way the site offers: the public library of Pujie, whose app the faces are
+made in.
 It keeps each face's package as the record, with its hash, and says plainly
 that putting a package on a watch by hand is untested.
 
@@ -29,9 +29,9 @@ the packages and the faces' code when the site is rendered, or proven
 against them by `site check`, so that a new face cannot make the page
 untrue without the check stopping.
 
-## The operator's decision
+## The operator's decisions
 
-It is the operator's, of 2026-12-01, with its reason.
+Both are the operator's, of 2026-12-01, each with its reason.
 
 **A stranger gets a face through the public library first; the package
 stays as the record.** The Installation page states the facts (Wear OS 6
@@ -41,28 +41,26 @@ are added only if a test on a clean watch passes. It is the route the site
 was designed for, it needs no new machinery, and it promises nothing
 untested.
 
-Two earlier decisions of the sigil-library design bear on it:
+**The page names Pujie.** It says in plain words, and as fact, whose app
+built and signed the packages and whose public library holds the faces.
+Today that library is the route by which a stranger gets a face; the
+routes without it are untested (putting a package on a watch by hand) or
+real work (building each face anew as a package of the operator's own), so
+the page cannot be of use without the name.
+
+Two earlier decisions of the sigil-library design bear on these:
 
 - A package is never copied to the site; an entry links its face's package
   where it is kept, in the repository.
-- Pujie is named nowhere on the site, since Pujie's terms reserve its
+- Pujie was named nowhere on the site, since Pujie's terms reserve its
   trademarks.
 
-The second bears on the decision above, which has the page say who built
-and signed each package and point to a library. Both are Pujie. The page
-keeps the rule as the site already keeps it for an entry's link to the
-library: it does not name the app, and the address of its link shows where
-it leads. So the copy speaks of "an app that keeps a public library",
-links the library, and says that app built and signed the packages; the
-list of facts says the same of the signer.
-
-That is true and serves a reader who follows the link. It serves a reader
-less who wants the name on the page, or who would check a package's
-certificate against it. Whether the page may name Pujie, in plain words
-and as fact, is put to the operator. Should they rule that it may, the copy
-names the app in its first two paragraphs, the signer's line reads Pujie,
-and the rule in the sigil-library design gains the exception; nothing else
-changes.
+The first stands. The second decision above replaces the second of these
+for the Installation page alone: the sigil-library design now states the
+rule with that exception. An entry's own link to the library is no part of
+it and stays as it was, "In the public library", with the address showing
+where it leads. The page names Pujie in words only, never with a logo or
+mark.
 
 ## What was checked
 
@@ -124,17 +122,18 @@ is, with glossary terms linked; the block quote below is this document's
 way of showing it, and the file holds plain paragraphs. It carries no
 number and no name of a data source, since those are computed below it.
 
-> Each face of the Wheel is a watch face for Wear OS, made in an app that
-> keeps a [public library](https://pujie.io/watch-face-library). The
-> library is the way a face reaches a watch of one's own. Each face's place
-> below links its page there once it has one, as its entry does. How a face
-> is taken from the library to a watch is the library's own to say.
+> Each face of the Wheel is a watch face for Wear OS, made in Pujie's app
+> for watch faces. Pujie keeps a
+> [public library](https://pujie.io/watch-face-library), and the library is
+> the way a face reaches a watch of one's own. Each face's place below
+> links its page there once it has one, as its entry does. How a face is
+> taken from the library to a watch is the library's own to say.
 >
 > The repository keeps each face's package as its record: the file copied
 > off the watch, byte for byte, named below by its SHA-256. It is a Watch
-> Face Push package, which that app built and signed, and which a watch
-> receives from it. Whether one can be put on a watch by hand has not been
-> tested, and no steps for it are given here.
+> Face Push package, which Pujie's app built and Pujie signed, and which a
+> watch receives from that app. Whether one can be put on a watch by hand
+> has not been tested, and no steps for it are given here.
 >
 > A package is a face and nothing else. It holds the face's Watch Face
 > Format code, its images, and any font it sets. It holds no program, and
@@ -149,9 +148,10 @@ address yet given, is told so of each face and is not sent looking for a
 link. The page says nothing of how a working closes or when a face is
 released, which the site does not write of.
 
-That the app built the packages is known from how a face is made
+That Pujie's app built the packages is known from how a face is made
 (`docs/face-code.md`), not from the package; the check below proves only
-that the certificates bear its maker's name, Pujie. Whether a watch asks
+that the certificates bear the name Pujie, which is what the copy and the
+signer's line state of the signing. Whether a watch asks
 its wearer before it gives a face the heart rate is not documented for the
 format, so the copy says only that it may.
 
@@ -165,7 +165,7 @@ A data list under the label "Every package", computed from the packages:
 | Format | Watch Face Format, version 4 | each package's format property |
 | Code | None | `hasCode="false"`, and the files a package holds |
 | Permissions | None declared | the package's manifest |
-| Signed by | The app the faces are made in | the package's certificates, which name Pujie |
+| Signed by | Pujie | the package's certificates, which bear that name |
 
 "Every package" means every package the page lists: each face that has an
 entry.
