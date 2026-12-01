@@ -56,16 +56,16 @@ An entry is `entries/<number>-<face>/`, for a face kept under `faces/<face>/`:
   HTML and no images.
 
   A section writes no link to the site's own pages: the render makes them,
-  so that every entry links alike and its words stay
-the draft's. In each
-  section, the first use of a glossary term's form links to the term, the
-  first use of a working's name, as `site/wheel/` writes it, to the
-  working's place on its domain's page, and the first use of an entry's
-  name to the entry. A name matches whole and as written, case and
-  diacritics and all, so a draft names a working as the Wheel does
-  (`Samāna`, `Prāṇa`) and a face by its name (`Athanor`). An entry links
-  neither its own working nor itself, a name two workings bear links to
-  neither, and a name that is also a term's form links to the term.
+  so that every entry links alike and its words stay the draft's. On the
+  entry's page, the first use of a glossary term's form links to the term,
+  the first use of a working's name, as `site/wheel/` writes it, to the
+  working's place on its domain's page, and the first use of an entry's name
+  to the entry; a later use, in the same section or another, does not. A
+  name matches whole and as written, case and diacritics and all, so a draft
+  names a working as the Wheel does (`Samāna`, `Prāṇa`) and a face by its
+  name (`Athanor`). An entry links neither its own working nor itself, a
+  name two workings bear links to neither, and a name that is also a term's
+  form links to the term.
 
 `entry.toml` has those fields and no other, and `site check` refuses a
 field or a file outside these lists.
@@ -231,11 +231,15 @@ the face.
 
 `site/glossary.toml` is the one home of every term of art the site uses, and
 the one record of every source its definitions rest on. The render links the
-first use of a term's form in each section of every page to the term's
-definition, and a definition of a lineage or a discipline links on to a
-source in that lineage's own tradition. A reader of an entry is so two steps
-from the passage that sets a term out: the exact term, glossed and linked,
-and then its source. The design is
+first use of a term's form on each page to the term's definition, and no
+later use on that page; each definition in the glossary links the terms it
+uses on its own, at the first use of each within it. This is the operator's
+decision of 2026-12-01, by their account of the cross-linking discipline,
+and it supersedes the rule of the first use in each section. A definition of
+a lineage or a discipline links on to a source in that lineage's own
+tradition. A reader of an entry is so two steps from the passage that sets a
+term out: the exact term, glossed and linked, and then its source. The
+design is
 [The glossary pass](superpowers/specs/2026-11-30-glossary-pass-design.md);
 this section is the reference that governs the file, and the skill,
 [skills/glossary-pass/SKILL.md](../skills/glossary-pass/SKILL.md), is the

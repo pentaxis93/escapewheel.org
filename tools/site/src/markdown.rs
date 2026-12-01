@@ -59,12 +59,18 @@ struct Target {
 /// The glossary's terms, as the forms that link to them, and the names of
 /// the Wheel's workings and faces where a text may name them: each form
 /// with what it links to, the longest form first.
+///
+/// A page links each term or name once, at its first use there: every text
+/// one `Links` renders until [`Links::taken`] is called stands on one page,
+/// in the order it is rendered.
 #[derive(Debug, Clone, Default)]
 pub struct Links {
     targets: Vec<Target>,
     except: BTreeSet<String>,
     /// The anchors linked since `taken` was last called.
     linked: RefCell<BTreeSet<String>>,
+    /// What the page has linked so far: terms' anchors and pages' addresses.
+    used: RefCell<BTreeSet<String>>,
 }
 
 impl Links {
@@ -104,11 +110,7 @@ impl Links {
     /// the term.
     #[must_use]
     pub fn with_names(&self, names: &[(String, String)]) -> Self {
-        let mut links = Self {
-            targets: self.targets.clone(),
-            except: self.except.clone(),
-            linked: RefCell::default(),
-        };
+        let mut links = self.page();
         links.targets.extend(
             names
                 .iter()
@@ -129,28 +131,40 @@ impl Links {
     /// page itself.
     #[must_use]
     pub fn except(&self, anchor: &str) -> Self {
-        let mut except = self.except.clone();
-        except.insert(anchor.to_owned());
+        let mut links = self.page();
+        links.except.insert(anchor.to_owned());
+        links
+    }
+
+    /// These links, for a page of their own, on which nothing is linked yet.
+    #[must_use]
+    pub fn page(&self) -> Self {
         Self {
             targets: self.targets.clone(),
-            except,
-            linked: RefCell::default(),
+            except: self.except.clone(),
+            ..Self::default()
         }
     }
 
     /// The anchors of the terms linked since this was last called: what a
-    /// page uses, when it is called once the page is rendered.
+    /// page uses, when it is called once the page is rendered. It ends the
+    /// page, so the next text these links render begins another, on which
+    /// each term links again at its first use.
     #[must_use]
     pub fn taken(&self) -> BTreeSet<String> {
+        self.used.take();
         self.linked.take()
     }
 
     /// `text` as escaped HTML, linked to the term whose anchor is `anchor`
-    /// when the glossary has it, and bare when it does not: for a label the
-    /// site itself sets, as an entry's `Prayer`.
+    /// when the glossary has it and the page has not linked it yet, and bare
+    /// otherwise: for a label the site itself sets, as an entry's `Prayer`.
     #[must_use]
     pub fn named(&self, anchor: &str, text: &str) -> String {
-        if self.targets.iter().any(|t| t.term && t.key == anchor) {
+        if self.targets.iter().any(|t| t.term && t.key == anchor)
+            && !self.except.contains(anchor)
+            && self.used.borrow_mut().insert(anchor.to_owned())
+        {
             self.linked.borrow_mut().insert(anchor.to_owned());
             format!(
                 "<a class=\"term\" href=\"/glossary/#{anchor}\">{}</a>",
@@ -161,10 +175,11 @@ impl Links {
         }
     }
 
-    /// `text` as escaped HTML, with the first use of each term or name not
-    /// yet in `used` linked to its target. A form matches as a whole word,
-    /// case and all.
-    fn link(&self, text: &str, used: &mut BTreeSet<String>) -> String {
+    /// `text` as escaped HTML, with the first use on the page of each term
+    /// or name linked to its target. A form matches as a whole word, case
+    /// and all.
+    fn link(&self, text: &str) -> String {
+        let mut used = self.used.borrow_mut();
         let mut out = String::new();
         let mut plain = 0;
         let mut i = 0;
@@ -203,23 +218,14 @@ impl Links {
     }
 }
 
-/// One plain line as HTML, with each term's first use linked.
+/// One plain line as HTML, with each term's first use on the page linked.
 #[must_use]
 pub fn link_plain(text: &str, links: &Links) -> String {
-    links.link(text, &mut BTreeSet::new())
+    links.link(text)
 }
 
-/// One plain line among several that share `used`, as HTML: the first use
-/// of each term not yet in `used` is linked, and joins it. For lines that
-/// stand together on a page, as a part's strand headings, so that a term
-/// they repeat is linked once.
-#[must_use]
-pub fn link_among(text: &str, links: &Links, used: &mut BTreeSet<String>) -> String {
-    links.link(text, used)
-}
-
-/// `text` as HTML, with each term's first use linked, except inside a link,
-/// a heading, code or a block quote.
+/// `text` as HTML, with each term's first use on the page linked, except
+/// inside a link, a heading, code or a block quote.
 ///
 /// # Errors
 ///
@@ -245,7 +251,6 @@ pub fn render_linked_blocks(text: &str, links: &Links) -> Result<Vec<String>, St
         }
         merged.push(event);
     }
-    let mut used = BTreeSet::new();
     let mut bare = 0usize;
     let mut out = Vec::new();
     for event in merged {
@@ -261,7 +266,7 @@ pub fn render_linked_blocks(text: &str, links: &Links) -> Result<Vec<String>, St
                 bare = bare.saturating_sub(1);
             }
             Event::Text(text) if bare == 0 => {
-                out.push(Event::InlineHtml(CowStr::from(links.link(text, &mut used))));
+                out.push(Event::InlineHtml(CowStr::from(links.link(text))));
                 continue;
             }
             _ => {}
@@ -521,15 +526,46 @@ mod tests {
     }
 
     #[test]
-    fn lines_that_stand_together_link_a_term_once() {
-        let mut used = BTreeSet::new();
+    fn a_page_links_a_term_once_across_its_texts() {
+        let page = links();
         assert_eq!(
-            link_among("Hub, by zero", &links(), &mut used),
+            link_plain("Hub, by zero", &page),
             "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>, by <a class=\"term\" href=\"/glossary/#zero\">zero</a>"
         );
         assert_eq!(
-            link_among("Hub, by zero point", &links(), &mut used),
-            "Hub, by <a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>"
+            render_linked("The Hub, by zero point.\n", &page).unwrap(),
+            "<p>The Hub, by <a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>.</p>\n"
+        );
+        assert_eq!(page.named("hub", "Hub"), "Hub");
+        assert_eq!(
+            page.taken(),
+            BTreeSet::from(["hub".to_owned(), "zero".to_owned(), "zero-point".to_owned()])
+        );
+    }
+
+    #[test]
+    fn taken_ends_the_page() {
+        let page = links();
+        let _ = link_plain("Hub", &page);
+        let _ = page.taken();
+        assert_eq!(
+            link_plain("Hub", &page),
+            "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>"
+        );
+        assert_eq!(
+            page.named("zero", "zero"),
+            "<a class=\"term\" href=\"/glossary/#zero\">zero</a>"
+        );
+        assert_eq!(page.named("zero", "zero"), "zero");
+    }
+
+    #[test]
+    fn a_definition_links_on_its_own() {
+        let page = links();
+        let _ = link_plain("Hub", &page);
+        assert_eq!(
+            link_plain("Hub", &page.except("zero")),
+            "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>"
         );
     }
 

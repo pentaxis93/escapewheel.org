@@ -7,12 +7,12 @@ description: Use when an entry of escapewheel.org has been written and its facts
 
 The site is written in exact terms: a tradition's own word for a thing, a
 watchmaker's, a physiologist's. Its glossary defines them, and the render
-links the first use of each, in every section of every page, to its
-definition, which leads on to a source in the term's own lineage. The
-glossary pass keeps that chain whole. For an entry it finds the terms of art
-the entry uses and the render leaves bare, gives each a definition that says
-what a source in its lineage says, has a second reader check the definition
-against that source, and confirms from the rendered site what now links.
+links the first use of each on every page to its definition, which leads on
+to a source in the term's own lineage. The glossary pass keeps that chain
+whole. For an entry it finds the terms of art the entry uses and the render
+leaves bare, gives each a definition that says what a source in its lineage
+says, has a second reader check the definition against that source, and
+confirms from the rendered site what now links.
 
 Two rules govern what goes up: no term of a lineage or a discipline without a
 source, and no definition before a second reader has checked it against that
@@ -27,11 +27,12 @@ them.
 
 ## What a candidate is
 
-A candidate is a term of art that the entry uses and the render leaves bare:
-a word or phrase with an exact sense in a tradition, in horology, in a science
-or in grammar, or in the site's own method. Each goes into a table with its
-lineage, the forms exactly as the entry writes them, and the sections that use
-it.
+A candidate is a term of art that the entry uses and the render leaves bare
+at every use on the page (a use after the page's first link of a term is bare
+by rule): a word or phrase with an exact sense in a tradition, in horology,
+in a science or in grammar, or in the site's own method. Each goes into a
+table with its lineage, the forms exactly as the entry writes them, and the
+sections that use it.
 
 Not candidates:
 

@@ -1474,10 +1474,7 @@ enum Ledger<'a> {
     /// On its part's page: each working under its anchor, with its line.
     /// The strands' headings are headings, and link their terms where each
     /// first stands on the page.
-    Page {
-        links: &'a Links,
-        named: &'a mut BTreeSet<String>,
-    },
+    Page { links: &'a Links },
 }
 
 /// A pass of two strands, as a ledger of its turns. Its first strand is its
@@ -1512,10 +1509,10 @@ fn ledger(sets: &[&Set], entries: &[(Entry, Option<Face>)], mut mode: Ledger) ->
                 "<div class=\"strand-head {side}\">{mark}{}</div>",
                 escape(heading)
             ),
-            Ledger::Page { links, named } => writeln!(
+            Ledger::Page { links } => writeln!(
                 out,
                 "<h3 class=\"strand-head {side}\">{mark}{}</h3>",
-                markdown::link_among(heading, links, named)
+                markdown::link_plain(heading, links)
             ),
         };
     }
@@ -1764,9 +1761,6 @@ fn part_page(
         }
         out.push_str("</ol></nav>\n");
     }
-    // The strands' headings name their terms, each linked to the glossary
-    // where it first stands on the page.
-    let mut named = BTreeSet::new();
     for (group, sets) in groups {
         match group {
             Some(g) => {
@@ -1805,7 +1799,7 @@ fn part_page(
                     let _ = writeln!(
                         out,
                         "<div class=\"strand\"><h3 class=\"label\">{}</h3>",
-                        markdown::link_among(h, links, &mut named)
+                        markdown::link_plain(h, links)
                     );
                     if !set.workings.is_empty() {
                         out.push_str(&workings(set, entries, links));
@@ -1819,14 +1813,7 @@ fn part_page(
             }
         }
         if braid {
-            out.push_str(&ledger(
-                &sets,
-                entries,
-                Ledger::Page {
-                    links,
-                    named: &mut named,
-                },
-            ));
+            out.push_str(&ledger(&sets, entries, Ledger::Page { links }));
         }
         out.push_str("</section>\n");
     }
@@ -1941,21 +1928,6 @@ fn entry_page(
         "<div class=\"published\">Published {}</div>",
         time(&entry.facts.published),
     );
-    let mut sections = String::new();
-    for (label, text) in &entry.sections {
-        let body = markdown::render_linked(text, links)
-            .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
-        // A section's heading is its anchor, and carries a quiet link to
-        // itself, so the section can be linked. A label the glossary
-        // defines, as Morphology, links to its term.
-        let anchor = section_anchor(label);
-        let _ = write!(
-            sections,
-            "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {}\">#</a></h2>\n{body}</section>\n",
-            links.named(&source::anchor(label), label),
-            escape(label),
-        );
-    }
     // The page's order is the spec's: the head, the face with its data, then
     // its tags and the sections. The stylesheet sets the face beside the text on a wide
     // screen.
@@ -1996,6 +1968,24 @@ fn entry_page(
             "<div class=\"well well-unkept\">\n{EMPTY}\n<p class=\"dial-note\">This face's code is not kept yet, so it is not drawn.</p>\n</div>\n"
         ),
     };
+    // The sections are rendered after the face's data, which stands above
+    // them, so that a term links at its first use on the page.
+    let mut sections = String::new();
+    for (label, text) in &entry.sections {
+        // A section's heading is its anchor, and carries a quiet link to
+        // itself, so the section can be linked. A label the glossary
+        // defines, as Morphology, links to its term, unless the page has
+        // already linked it.
+        let named = links.named(&source::anchor(label), label);
+        let body = markdown::render_linked(text, links)
+            .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
+        let anchor = section_anchor(label);
+        let _ = write!(
+            sections,
+            "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{named} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {}\">#</a></h2>\n{body}</section>\n",
+            escape(label),
+        );
+    }
     let up = place.as_ref().map(|p| Step {
         href: p.href(),
         name: escape(&p.name()),
@@ -2584,6 +2574,8 @@ fn instant(entry: &Entry) -> String {
 /// link within the page its entry's.
 fn feed_content(entry: &Entry, origin: &str, links: &Links) -> Result<String, String> {
     let page = format!("{origin}{}", entry_path(entry));
+    // An entry in the feed stands as on a page of its own.
+    let links = &links.page();
     let mut out = String::new();
     for (label, text) in &entry.sections {
         let body = markdown::render_linked(text, links)

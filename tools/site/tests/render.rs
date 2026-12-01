@@ -1057,6 +1057,68 @@ fn the_glossary_is_linked_from_each_terms_first_use() {
 }
 
 #[test]
+fn a_term_links_once_on_a_page_and_in_each_definition() {
+    let s = site();
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\ngroup = \"The apex\"\n\n[[set.working]]\nname = \"Clearing\"\nseq = 0\nline = \"Back to the Hub.\"\nface = \"salt-and-void\"\n",
+            "The Hub's telling, of the Hub.\n",
+        )],
+    );
+    common::glossary(
+        s.path(),
+        &format!(
+            "{}\n[[term]]\nname = \"Quarter\"\nforms = [\"Quarter\"]\ndefinition = \"A part beside the Hub.\"\n",
+            common::TWO_TERMS
+        ),
+    );
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/function.md",
+        "The Hub, and the Hub again.\n",
+    );
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/synthesis.md",
+        "The Hub, at its zero point.\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let hub = "<a class=\"term\" href=\"/glossary/#hub\">";
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    assert_eq!(page.matches(hub).count(), 1, "{page}");
+    assert!(
+        page.contains(&format!(
+            "<p class=\"standfirst\">Back to the {hub}Hub</a>.</p>"
+        )),
+        "the standfirst, above the sections, takes the link: {page}"
+    );
+    assert!(
+        page.contains("<p>The Hub, and the Hub again.</p>"),
+        "{page}"
+    );
+    assert!(
+        page.contains("<p>The Hub, at its <a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>.</p>"),
+        "a later section links only the terms the page has not: {page}"
+    );
+    let domain = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    assert_eq!(domain.matches(hub).count(), 1, "{domain}");
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    assert!(
+        glossary
+            .contains("<dd><p>Where the <a class=\"term\" href=\"/glossary/#hub\">Hub</a> begins"),
+        "a definition links on its own: {glossary}"
+    );
+    assert!(
+        glossary.contains(&format!("<dd><p>A part beside the {hub}Hub</a>.</p>")),
+        "and so does each other definition: {glossary}"
+    );
+}
+
+#[test]
 fn a_sections_label_links_to_its_term_where_the_glossary_has_one() {
     let s = site();
     common::two_parts(s.path());

@@ -1,7 +1,7 @@
 # The technical glossary: each term, the exact forms of it that link here
 # (case and all, as whole words), and its definition in Markdown. The first
-# use of a form in each section, telling, line, strand heading or definition
-# links to the term. It is the entries' vocabulary, so it defines the terms
+# use of a form on each page links to the term, and no later use on that
+# page; each definition links its own first uses. It is the entries' vocabulary, so it defines the terms
 # the entries lean on. Transliterations are the scholarly ones, with the
 # marks the site's own fonts can set (the macron, the dot below, the tilde
 # and the acute), written precomposed. A term keeps its plain form among its

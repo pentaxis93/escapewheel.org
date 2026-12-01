@@ -249,7 +249,9 @@ not settle. None of them is the operator's to make.
 20. **The glossary links itself.** `site/glossary.toml` holds `[[term]]`
     tables, each with `name`, `forms` and `definition`. The first use of a
     term in each section, telling, line or definition links to the term's
-    anchor on `/glossary/`. A form is matched exactly, as whole words, the
+    anchor on `/glossary/`. (Superseded on 2026-12-01 by the operator's
+    decision that a term links once on each page, at its first use there;
+    see the design's "The glossary's links".) A form is matched exactly, as whole words, the
     longest first. Nothing is linked inside a link, a heading, code or a
     block quote, nor within the term's own definition. A term's anchor is
     its name in lowercase with its marks dropped, and each run of other

@@ -12,10 +12,10 @@ disposed; awaiting the liaison's approval.
 
 escapewheel.org is written in exact terms: a tradition's own word for a
 thing, a watchmaker's, a physiologist's. Its glossary defines those terms,
-and the render links the first use of each, in every section of every page,
-to its definition, which leads on to a source in the term's own lineage. A
-reader who meets *iddhipāda* in an entry is two steps from the passage of
-*The Wings to Awakening* that sets the four out.
+and the render links the first use of each on every page to its definition,
+which leads on to a source in the term's own lineage. A reader who meets
+*iddhipāda* in an entry is two steps from the passage of *The Wings to
+Awakening* that sets the four out.
 
 That chain holds only where the glossary has the term, in the form the
 entry writes. The entries published most recently lean on terms it lacks:
@@ -59,6 +59,12 @@ Each is the operator's. The reasons are theirs unless marked.
    phrase as a form, "baton hands" and not "baton", so that it cannot link
    where it is not the term. The render's rule of the first use in each
    section bounds how densely a passage links.
+   *Corrected 2026-12-01, by the operator:* the rule of the first use in
+   each section was the design's, not their decision. Their decision of
+   2026-12-01 is that a term links at its first use on each page and not
+   again, and that each definition in the glossary keeps its own first-use
+   links; the reason is their own account of the cross-linking discipline.
+   That rule bounds how densely a page links.
 5. **An entry goes up with no preview: the operator's sealing is their
    word to publish, and a fix found afterward is a quick revision
    (2026-11-27).** The pass adds no gate to that word.
@@ -84,7 +90,8 @@ nothing because Vyāna is the entry's own working, which an entry never
 links, and because `Vāyu` with a capital is not among the forms of the
 vāyus' term, which are lowercase: a form matches case and all. A missing
 form leaves a word as bare as a missing term does, so the pass attends to
-both.
+both. A use of a term the page has already linked above is bare by rule,
+and is not a candidate.
 
 **A working's own lineage term leads to no source.** A working's name
 links to its place on its domain's page, which gives one line and no
@@ -717,9 +724,9 @@ In the second:
   - each finding of the outside review is mended or answered.
 - One look is taken at the result as a reader meets it: the review pack's
   stills of the entry with the most new links, wide and narrow. The
-  operator decided that the rule of first use bounds the density, so the
-  look changes nothing by itself. If a passage no longer reads as text,
-  that goes to the liaison.
+  operator decided that the rule of the first use on each page bounds the
+  density (2026-12-01), so the look changes nothing by itself. If a passage
+  no longer reads as text, that goes to the liaison.
 
 ## Non-goals
 

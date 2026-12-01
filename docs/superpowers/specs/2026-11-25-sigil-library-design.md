@@ -685,17 +685,20 @@ row's center whatever stands beside it; below 720 px the three stand one
 under another. It carries no words of time: every working is in the Wheel
 at all times.
 
-**The glossary's links.** In every section of an entry, in the copy, in each
-domain's telling and lines, and in the glossary's own definitions, the first
-use of a term in each section, telling, line, or definition links to the
-term's anchor on `/glossary/`. A term is matched by the exact forms the
-glossary lists for it, case and all, as whole words, the longest form first.
-A term is never linked inside a link, a heading, code, or a block quote, so a
-statement of intent stays bare; nor within its own definition. Linking adds
-markup and changes no word. A section's own label links to its term where
-the glossary defines one, as Morphology, and the headings of a pass's
-strands link their terms once on the page. A seed's line and the layers'
-lines and text are linked so too.
+**The glossary's links.** On every page, an entry's, a domain's, or one of
+the copy's, the first use of a term on the page links to the term's anchor
+on `/glossary/`, and no later use on that page does; in the glossary each
+definition links on its own, at the first use of each term within it. (The
+operator's decision, 2026-12-01, by their account of the cross-linking
+discipline; it supersedes this design's first rule, the first use in each
+section, telling, line, or definition.) A term is matched by the exact forms
+the glossary lists for it, case and all, as whole words, the longest form
+first. A term is never linked inside a link, a heading, code, or a block
+quote, so a statement of intent stays bare; nor within its own definition.
+Linking adds markup and changes no word. A section's own label links to its
+term where the glossary defines one, as Morphology, and the page has not
+linked it above; the headings of a pass's strands, a seed's line, and the
+layers' lines and text are linked by the same rule.
 
 The site sets no cookies, runs no analytics, and loads nothing from another
 host. Every page names its address under the apex, `https://escapewheel.org/`,
@@ -1329,8 +1332,9 @@ service, since the tailnet also holds the city's servers.
   dial, the entry's link up to its domain,
   the method in every footer and the sitemap and absent from the top
   navigation, a twin beside every page, and `llms.txt` listing them.
-- **The glossary:** a term's first use in a section links to its anchor, a
-  second use in the same section does not, a use in a block quote or a link
+- **The glossary:** a term's first use on a page links to its anchor, a
+  second use on the page does not, in the same section or another, a
+  definition links its own first uses, a use in a block quote or a link
   does not, and the words are unchanged.
 - **Tags:** made-up tags prove the mechanism: each rule on a tag has a tag
   that breaks it; an entry shows its tags by facet; a tag's page lists its
