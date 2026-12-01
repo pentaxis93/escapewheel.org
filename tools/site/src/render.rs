@@ -1233,14 +1233,27 @@ fn door(copy: &str, links: &Links, entries: &[(Entry, Option<Face>)]) -> Result<
 /// its entry.
 fn map_faces(published: &[&(Entry, Option<Face>)]) -> String {
     let mut out = String::from("<div class=\"map-faces\">\n");
-    for (entry, face) in published {
-        let _ = writeln!(
-            out,
-            "<figure class=\"map-face\">\n{}<figcaption><a href=\"{}\">{}</a></figcaption>\n</figure>",
-            small_linked(face.as_ref(), entry),
-            entry_path(entry),
-            numbered(entry),
-        );
+    // The entries come in the Wheel's order, so one station's stand
+    // together, and share its number: each station is one unit.
+    for of in published.chunk_by(|(a, _), (b, _)| a.facts.number == b.facts.number) {
+        match of {
+            [(entry, face)] => {
+                let _ = writeln!(
+                    out,
+                    "<figure class=\"map-face\">\n{}<figcaption><a href=\"{}\">{}</a></figcaption>\n</figure>",
+                    small_linked(face.as_ref(), entry),
+                    entry_path(entry),
+                    numbered(entry),
+                );
+            }
+            _ => {
+                let (faces, link, _) = unit(of);
+                let _ = writeln!(
+                    out,
+                    "<figure class=\"map-face chord\">\n{faces}<figcaption>{link}</figcaption>\n</figure>"
+                );
+            }
+        }
     }
     out.push_str("</div>\n");
     out
@@ -1491,7 +1504,7 @@ fn domains(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
                 .sets
                 .iter()
                 .flat_map(|s| &s.stations)
-                .filter(|w| entry_of(w, entries).is_none())
+                .filter(|w| entries_of(w, entries).is_empty())
                 .collect();
             if soon.here() {
                 let _ = writeln!(out, "<p class=\"soon-line\">{SOON}</p>");
@@ -1697,8 +1710,9 @@ fn published_of<'a>(
     let mut found: Vec<&(Entry, Option<Face>)> = sets
         .iter()
         .flat_map(|s| &s.stations)
-        .filter_map(|w| entry_of(w, entries))
+        .flat_map(|w| entries_of(w, entries))
         .collect();
+    // A stable sort: a station's faces keep their casting order.
     found.sort_by_key(|(e, _)| e.facts.number);
     found
 }
@@ -1717,7 +1731,14 @@ fn station_item(station: &Station, entries: &[(Entry, Option<Face>)], links: &Li
         .unwrap_or_default();
     let anchor = station.anchor();
     let name = escape(&station.name);
-    match entry_of(station, entries) {
+    let of = entries_of(station, entries);
+    if of.len() > 1 {
+        let (faces, link, class) = unit(&of);
+        return format!(
+            "<li class=\"station{class}\" id=\"{anchor}\">\n{faces}<div class=\"what\"><span class=\"name\">{name}</span>{line}{link}</div>\n</li>\n"
+        );
+    }
+    match of.first() {
         Some((entry, face)) => format!(
             "<li class=\"station made\" id=\"{anchor}\">\n{}<div class=\"what\"><span class=\"name\">{name}</span>{line}<a class=\"entry-link\" href=\"{}\">{}</a></div>\n</li>\n",
             small_linked(face.as_ref(), entry),

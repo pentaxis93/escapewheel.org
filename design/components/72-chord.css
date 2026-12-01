@@ -15,3 +15,7 @@
   .ledger.faced .turn.chord > .breath { grid-area: 2 / 1; }
   .ledger.faced .turn.chord > .what { grid-area: 2 / 3; }
 }
+/* In a plain list and in the map's grid of faces, a chord is one item: its
+   faces in their row, and under them the station's name and theirs. */
+.station.chord, .map-face.chord { grid-template-columns: minmax(0, 1fr); }
+.station.chord > .faces, .map-face.chord > .faces { width: 100%; }

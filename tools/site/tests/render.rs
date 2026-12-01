@@ -3293,3 +3293,72 @@ fn a_station_that_holds_a_chord_shows_its_faces_as_one_unit() {
         "{home}"
     );
 }
+
+#[test]
+fn a_list_and_a_grid_set_one_unit_to_a_station() {
+    let s = site();
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Clearing\"\nseq = 0\n[[set.station]]\nname = \"Strength\"\nseq = 1\n",
+            "Told.\n",
+        )],
+    );
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 0, "panthera", "Panthera");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let linked = "<span class=\"entry-link\"><span class=\"number\">№ 0</span> <a href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a> · <a href=\"/entries/0-panthera/\">Panthera</a></span>";
+    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    assert!(
+        hub.contains("<li class=\"station made chord\" id=\"clearing\">\n<div class=\"faces\">"),
+        "{hub}"
+    );
+    assert!(hub.contains(linked), "{hub}");
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert_eq!(
+        home.matches("<figure class=\"map-face").count(),
+        1,
+        "{home}"
+    );
+    assert!(
+        home.contains("<figure class=\"map-face chord\">\n<div class=\"faces\">"),
+        "{home}"
+    );
+    assert!(
+        home.contains(&format!("<figcaption>{linked}</figcaption>")),
+        "{home}"
+    );
+}
+
+#[test]
+fn a_tags_page_lists_faces_each_under_its_station() {
+    let s = site();
+    common::chords(s.path());
+    for entry in ["2-tide-basin", "2-nadir"] {
+        common::fact(s.path(), entry, "tags = [\"direction:clearing\"]");
+    }
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("tags/direction/clearing/index.html")).unwrap();
+    assert_eq!(entry_order(&page), ["2-tide-basin", "2-nadir"], "{page}");
+    assert_eq!(
+        page.matches("<li class=\"station made\">").count(),
+        2,
+        "{page}"
+    );
+    assert_eq!(
+        page.matches("<span class=\"name\">Calcination</span>")
+            .count(),
+        2,
+        "{page}"
+    );
+    for (slug, name) in [("2-tide-basin", "Tide Basin"), ("2-nadir", "Nadir")] {
+        assert!(
+            page.contains(&format!("<a class=\"entry-link\" href=\"/entries/{slug}/\"><span class=\"number\">№ 2</span> {name}</a>")),
+            "{page}"
+        );
+    }
+    assert!(!page.contains("class=\"faces\""), "{page}");
+}
