@@ -2,7 +2,9 @@
 # Checks the repository, from its root: formatting, lints and tests; the
 # sitting script's tests; the tokens' contrast; the site's sources; the link
 # helper's tests; the icons kept, which are what the small mark draws; two
-# renders alike, byte for byte, cards included; and the browser tests.
+# renders alike, byte for byte, cards included; two renders alike of a
+# made-up Wheel with chords, which the browser tests also read; and the
+# browser tests.
 set -eu
 cd "$(dirname "$0")/.."
 cargo fmt --check
@@ -21,6 +23,11 @@ rm -rf target/check-a target/check-b
 target/bin/site render --out target/check-a
 target/bin/site render --out target/check-b
 diff -r target/check-a target/check-b
+rm -rf target/chord-src target/check-chord target/check-chord-b
+sh tools/test/chord-site.sh target/chord-src
+(cd target/chord-src && ../../target/bin/site render --preview --out ../check-chord) > /dev/null
+(cd target/chord-src && ../../target/bin/site render --preview --out ../check-chord-b) > /dev/null
+diff -r target/check-chord target/check-chord-b
 node tools/frames/test-site.mjs
 node tools/frames/test-proof.mjs
 echo "bin/check: everything passes"

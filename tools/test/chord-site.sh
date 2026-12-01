@@ -1,0 +1,41 @@
+#!/bin/sh
+# Makes, in an empty directory, the source tree of the made-up Wheel with
+# chords that tools/test/chord/ describes, for the browser tests: the
+# repository's site, design system and renderer, its Hub replaced by the
+# made-up one, its seven entries with their faces and prayers, and a door.
+# The Rust tests build the same Wheel with tests/common's chords().
+# Usage: sh tools/test/chord-site.sh <empty directory>
+set -eu
+usage="usage: sh tools/test/chord-site.sh <empty directory>"
+[ $# -eq 1 ] || { echo "$usage" >&2; exit 2; }
+into=$1
+if [ -e "$into" ] && [ -n "$(ls -A "$into" 2>/dev/null)" ]; then
+  echo "chord-site: $into is not empty" >&2; exit 2
+fi
+repo=$(cd "$(dirname "$0")/../.." && pwd)
+chord="$repo/tools/test/chord"
+mkdir -p "$into/vendor/wff_web" "$into/wheel" "$into/entries" "$into/faces"
+into=$(cd "$into" && pwd)
+cp -R "$repo/site" "$repo/design" "$into/"
+cp "$repo/vendor/wff_web/COMMIT" "$into/vendor/wff_web/"
+cp -R "$repo/vendor/wff_web/dist" "$into/vendor/wff_web/"
+rm -f "$into/site/tags.toml"
+cp "$chord/0-hub.toml" "$into/site/wheel/0-hub.toml"
+rm -f "$into/site/wheel/0-hub.md"
+printf '* -text\n' > "$into/wheel/.gitattributes"
+: > "$into/wheel/manifest"
+printf 'The Wheel is a sequence of watch faces.\n\n[The first entry](/entries/0-salt-and-void/)\n' > "$into/site/copy/door.md"
+tab=$(printf '\t')
+while IFS="$tab" read -r n face name day; do
+  mkdir -p "$into/faces/$face"
+  for f in package.apk manifest.toml face; do
+    cp -R "$repo/faces/$face/$f" "$into/faces/$face/"
+  done
+  e="$into/entries/$n-$face"
+  mkdir -p "$e"
+  printf 'number = %s\nname = "%s"\nface = "%s"\npublished = %s\n' "$n" "$name" "$face" "$day" > "$e/entry.toml"
+  printf 'Made up for the tests.\n\n> A statement\n' > "$e/formulation.md"
+  h=$(sha256sum "$repo/faces/$face/face/watchface.xml" | cut -d' ' -f1)
+  cp "$repo/faces/$face/face/watchface.xml" "$into/wheel/$h.xml"
+  printf '%s  %s\n' "$h" "$name" >> "$into/wheel/manifest"
+done < "$chord/entries.tsv"
