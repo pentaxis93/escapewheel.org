@@ -4,6 +4,11 @@ here=$(cd "$(dirname "$0")/.." && pwd)
 t=$(mktemp -d)
 git init -q "$t/src" && cd "$t/src"
 mkdir -p workings/5-trial/entry workings/5-trial/notes workings/6-other
+# A later casting at the same station has a folder of its own.
+mkdir -p workings/5-trial-2/entry
+printf 'number = 5\n' > workings/5-trial-2/working.toml
+printf 'It clears again.\n' > workings/5-trial-2/entry/function.md
+printf 'SECRET-OPAL\n' > workings/5-trial-2/private-field-notes.md
 printf 'number = 5\n' > workings/5-trial/working.toml
 printf 'It clears.\n' > workings/5-trial/entry/function.md
 printf 'SECRET-OPAL\n' > workings/5-trial/private-field-notes.md
@@ -19,6 +24,14 @@ test -f "$t/out/workings/5-trial/entry/function.md"
 test ! -e "$t/out/workings/5-trial/private-field-notes.md"
 test ! -e "$t/out/workings/5-trial/notes"
 test ! -e "$t/out/workings/6-other"
+test ! -e "$t/out/workings/5-trial-2"
+# A later casting's folder is taken as any other, and the first casting's
+# is not taken with it.
+sh "$here/take-entry.sh" 5-trial-2 "$t/later" "file://$t/src"
+test -f "$t/later/workings/5-trial-2/working.toml"
+test -f "$t/later/workings/5-trial-2/entry/function.md"
+test ! -e "$t/later/workings/5-trial-2/private-field-notes.md"
+test ! -e "$t/later/workings/5-trial"
 # The private files' one blob is missing from the clone: listed as missing,
 # and so never fetched. rev-list with --missing=print fetches nothing.
 if ! git -C "$t/out" rev-list --objects --all --missing=print | grep -qx "?$secret"; then
