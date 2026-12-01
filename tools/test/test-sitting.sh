@@ -101,8 +101,24 @@ test_connect_fails() {
 	touch "$STANDIN/connect-fails"
 	run_sitting "$ADDRESS"
 	assert_status 1
-	assert_output "Nothing has been sent to it"
+	assert_output "The watch did not connect. Nothing has been sent to it."
+	assert_nothing_kept
 	assert_no_calls '^adb -s'
+	assert_not_sent
+	teardown
+}
+
+test_remembered_address_not_found() {
+	TEST=remembered_address_not_found
+	setup "$FIRST_PKG" first.apk
+	# The remembered address fails, mDNS finds nothing, and the operator
+	# stops at the question for the address.
+	remember_address "$ADDRESS"
+	touch "$STANDIN/dropped"
+	run_sitting s
+	assert_status 1
+	assert_output "The watch did not connect. Nothing has been sent to it."
+	assert_nothing_kept
 	assert_not_sent
 	teardown
 }
@@ -512,12 +528,30 @@ assert_says_how_to_pair_and_write() {
 	assert_no_step_pointed_at
 }
 
+# assert_nothing_kept: a sitting that never found the watch keeps nothing:
+# no sitting folder and no archive, and no word of a packing, a sum or step 7.
+assert_nothing_kept() {
+	[ -z "$(ls "$OUTD")" ] || fail "the directory holds: $(ls "$OUTD")"
+	assert_no_output "packed"
+	assert_no_output "SHA-256"
+	assert_no_output "Step 7"
+}
+
+# assert_stop_first LINE: LINE is the first thing printed after the sitting's
+# opening line, so that the stop is the first outcome on the screen.
+assert_stop_first() {
+	said=$(grep -v '^$' "$T/output.txt" | sed -n 2p)
+	[ "$said" = "$1" ] || fail "the first outcome printed is: $said"
+}
+
 test_unattended_no_address() {
 	TEST=unattended_no_address
 	setup "$FIRST_PKG" first.apk
 	run_unattended "Tide Basin"
 	assert_status 4
 	assert_no_stdout
+	assert_nothing_kept
+	assert_stop_first "No address of the watch is remembered."
 	assert_says_how_to_pair_and_write
 	assert_no_file "$STANDIN/calls.log"
 	assert_asked_nothing
@@ -532,7 +566,8 @@ test_unattended_watch_not_found() {
 	run_unattended "Tide Basin"
 	assert_status 4
 	assert_no_stdout
-	assert_output "The watch was not found"
+	assert_nothing_kept
+	assert_stop_first "The watch was not found."
 	assert_says_where_wireless_debugging_is
 	assert_calls '^adb mdns services$'
 	assert_no_calls '^adb -s'
@@ -612,7 +647,8 @@ EOF
 	run_unattended "Tide Basin"
 	assert_status 4
 	assert_no_stdout
-	assert_output "The watch was not found"
+	assert_nothing_kept
+	assert_output "The watch was not found."
 	assert_says_where_wireless_debugging_is
 	assert_no_calls ' pm path '
 	assert_asked_nothing
@@ -648,7 +684,7 @@ test_unattended_usage() {
 }
 
 TESTS=${*:-"whole_sitting interrupted_before_the_name \
-	pull_refused not_a_face connect_fails drop_and_new_port drop_asks_for_port \
+	pull_refused not_a_face connect_fails remembered_address_not_found drop_and_new_port drop_asks_for_port \
 	drop_in_a_command_substitution hold_not_deleted one_package_for_every_face one_face \
 	input_ends_at_step_4 remembered_address already_connected remembered_port_changed \
 	remembered_and_lookup_fail input_ends_at_the_name named_at_step_3_and_again \

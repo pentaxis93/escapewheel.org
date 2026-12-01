@@ -154,7 +154,8 @@ once the sealing has arrived whole they may go:
 **When `seal` stops**, it says why, and nothing is sent. Where the watch
 was not found, or no address was written, the kit prints the step itself
 last, above `seal`'s own line, so that nothing beyond the terminal is
-needed:
+needed. In those two stops the kit packs nothing and prints no sum, so
+the stop is all it says:
 
 - *the kit refused its arguments*: the kit installed has no unattended
   form. Install the new kit (step B), then seal again.

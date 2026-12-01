@@ -41,6 +41,10 @@
 # name; 3 not exactly one face listed (unattended); 4 the watch was not found,
 # or no address is remembered (unattended); 130 interrupted.
 #
+# A sitting that does not find the watch keeps nothing: it deletes its
+# folder, log and all, unpacked, and prints nothing of a packing, a sum or
+# step 7.
+#
 # ADB names the program to run (the tests point it at a stand-in), and scp
 # is the one on the PATH (the tests put a stand-in there).
 # SITTING_HOLD names the holding folder, for the tests only.
@@ -327,7 +331,7 @@ send() {
 # The sitting steps are not on the screen where seal runs, so a stop prints
 # the step the operator needs and points at none by number. A stop names its
 # words in STOP_SAYS, and finish prints them last, so that they are the last
-# thing on the screen above seal's own line.
+# thing on the screen above seal's own line; not_found prints them alone.
 
 # say_write_address: the one line that writes the address Wireless
 # debugging shows, to the file the next sealing reads it from.
@@ -422,6 +426,25 @@ finish() {
 	exit "$RESULT"
 }
 
+# not_found STATUS: ends a sitting that did not find the watch. Nothing was
+# copied, so nothing is kept: the sitting folder is deleted unpacked, with
+# the log the stop wrote in it, no sum is taken, and step 7 is not printed,
+# since the operator seals again. The
+# stop's words in STOP_SAYS are then the only outcome on the screen. It exits
+# with STATUS, as finish does a stop, so that seal names the stop; what could
+# not be deleted is said above the stop's words.
+not_found() {
+	disconnect
+	delete_hold || :
+	rm -rf "$STATE" "$F"
+	[ ! -e "$F" ] || say "The sitting folder $F could not be deleted. Delete it by hand now."
+	if [ -n "$STOP_SAYS" ]; then
+		say ""
+		"$STOP_SAYS"
+	fi
+	exit "$1"
+}
+
 on_interrupt() {
 	trap - INT TERM HUP
 	say ""
@@ -464,7 +487,7 @@ if [ "$UNATTENDED" = yes ]; then
 	if [ -z "$ADDR" ]; then
 		log "no address is remembered"
 		STOP_SAYS=say_no_address
-		finish 4
+		not_found 4
 	fi
 	if connect; then
 		log "connected at the remembered address"
@@ -473,7 +496,7 @@ if [ "$UNATTENDED" = yes ]; then
 	else
 		log "could not connect to the watch"
 		STOP_SAYS=say_watch_not_found
-		finish 4
+		not_found 4
 	fi
 elif [ -n "$ADDR" ]; then
 	say "Connecting to the watch at the address remembered from the last sitting."
@@ -484,7 +507,7 @@ elif [ -n "$ADDR" ]; then
 	else
 		log "could not connect to the watch"
 		say "The watch did not connect. Nothing has been sent to it."
-		finish 1
+		not_found 1
 	fi
 else
 	ask "Enter the address the watch shows under Wireless debugging (for example 192.168.1.20:41234):"
@@ -492,7 +515,7 @@ else
 	if ! connect; then
 		log "could not connect to the watch"
 		say "The watch did not connect. Nothing has been sent to it."
-		finish 1
+		not_found 1
 	fi
 fi
 make_hold
@@ -519,7 +542,7 @@ if [ "$UNATTENDED" = yes ]; then
 	if [ "$SLOTS" -eq 0 ] && ! w get-state > /dev/null 2>&1; then
 		log "unattended: the watch did not answer at the listing"
 		STOP_SAYS=say_watch_not_found
-		finish 4
+		not_found 4
 	fi
 	if [ "$SLOTS" -ne 1 ]; then
 		log "unattended: $SLOTS Watch Face Push face(s) listed; nothing is copied"
