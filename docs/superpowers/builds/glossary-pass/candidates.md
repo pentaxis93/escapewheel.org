@@ -74,7 +74,7 @@ step 3) decides its forms.
 | 1 | Vāyu (the vāyus' members by their full names) | a tradition's word | yoga | "Samāna Vāyu" (1), "Udāna Vāyu" (1), "Vyāna Vāyu" (1) | Athanor: function; Thermal: function; Unison: function | no | Family member: "Samāna Vāyu", "Udāna Vāyu", "Vyāna Vāyu" and "Vāyu" become forms of the vāyus' term, whose definition gives each member a line. Today "Unison is Vyāna Vāyu" links only the bare name, to the Wheel. | to sort |
 | 2 | The vāyus as winds | a tradition's word | yoga | "wind" (4), "winds" (2) | Athanor: synthesis, reflections; Thermal: synthesis, field-notes; Unison: synthesis, reflections | no | The English of *vāyu*. "wind" is common English; by the guard it likely stays bare, the vāyus' definition saying 'winds'. | to sort |
 | 3 | Prāṇamaya-kośa | a tradition's word | yoga | "prāṇamaya-kośa" (2), "vital layer" (1), "prāṇamaya" (1), "vital sheath" (1) | Unison: synthesis, formulation | no | Within the five sheaths' family; the place of the vāyus (the liaison, 2026-12-01 00:10Z) goes in the vāyus' definition too. | to sort |
-| 4 | Pañca-kośa, the five sheaths | a tradition's word | yoga | "sheath" (7), "Sheath" (5), "five sheaths" (3), "Taittirīya" (2), "kośas" (2), "kośa" (2), "vijñānamaya" (1), "ānandamaya" (1), "annamaya" (1), "manomaya" (1), "pañca-kośa" (1), "sheaths" (1) | Unison: synthesis, formulation, crafting | no | A new family (the spec): pañca-kośa with a line for each sheath, from the Taittirīya Upaniṣad. "Sheath 1" to "Sheath 5" in Unison's crafting name the dial's rings; "sheath" bare is to be tested under the guard. | to sort |
+| 4 | Pañca-kośa, the five sheaths | a tradition's word | yoga | "sheath" (7), "Sheath" (5), "five sheaths" (3), "Taittirīya" (2), "kośas" (2), "kośa" (2), "vijñānamaya" (1), "ānandamaya" (1), "manomaya" (1), "annamaya" (1), "pañca-kośa" (1), "sheaths" (1) | Unison: synthesis, formulation, crafting | no | A new family (the spec): pañca-kośa with a line for each sheath, from the Taittirīya Upaniṣad. "Sheath 1" to "Sheath 5" in Unison's crafting name the dial's rings; "sheath" bare is to be tested under the guard. | to sort |
 | 5 | Jaṭharāgni | a tradition's word | yoga | "digestive fire" (1), "jaṭharāgni" (1) | Athanor: synthesis | no | New term, or a line within Samāna's. | to sort |
 | 6 | Navel center | a tradition's word | yoga | "abdominal center" (2), "navel center" (1), "to the navel" (1) | Athanor: function, synthesis, reflections; Thermal: synthesis | no | Samāna's seat (*nābhi*); likely carried within the vāyus' definition, not a term. | to sort |
 | 7 | Separatio | a tradition's word | alchemy | "Separatio" (3) | Cupel: function, formulation, crafting | no | Latin form of Separation; a form of the solve's family or of Separation's line. | to sort |
@@ -177,7 +177,7 @@ step 3) decides its forms.
 | 104 | Sigil node | the site's own | (own) | "sigil nodes" (1), "sigil glyphs" (1) | Salt & Void: crafting, field-notes | no | Salt & Void's six; already named in the definitions of Shoal and the Kinetic Watch-Mounted Sweep. | to sort |
 | 105 | Full unique set | the site's own | (own) | "unique letters" (14), "Full unique set" (8) | Salt & Void: crafting; Tide Basin: crafting; Meniscus: crafting; Nadir: crafting; Cupel: crafting; Athanor: formulation, crafting; Thermal: crafting; Unison: formulation, crafting | no | The crafting sections' label. | to sort |
 | 106 | Letter-space | the site's own | (own) | "letter-space" (3) | Panthera: formulation; Athanor: formulation; Thermal: formulation | no | The letters a statement keeps, as a space. | to sort |
-| 107 | Charging tail | the site's own | (own) | "charging tail" (4) | Athanor: function, synthesis; Thermal: function; Unison: function | no | The last three vāyus (Athanor, Thermal, Unison). | to sort |
+| 107 | Charging tail | the site's own | (own) | "charging tail" (4) | Athanor: function, synthesis; Thermal: function; Unison: function | no | The last three vāyus (Athanor, Thermal, Unison). | A form of Charging (2026-12-01, the audit): "charging tail" links to the Braid's second movement, whose three charges follow one another there. |
 | 108 | Strand (clearing, charging) | the site's own | (own) | "strand" (12), "strands" (1) | Tide Basin: function; Cupel: synthesis, reflections; Athanor: reflections; The Hub: main; East: sarasvati; South: mahakala; West: mudita; North: upekkha | no | A pass's clearing or charging strand. | to sort |
 | 109 | Somatic cue, somatic anchor | the site's own | (own) | "somatic cue" (2), "somatic anchor" (1) | Panthera: reflections; Datum Zero: reflections; Nadir: reflections | no | Panthera, Datum Zero and Nadir's reflections. | to sort |
 | 110 | The Wheel | the site's own | (own) | "the Wheel" (21), "The Wheel" (4) | Salt & Void: function, synthesis; Panthera: function, formulation; Datum Zero: function; Tide Basin: function; Meniscus: function; Nadir: function; Cupel: function; Athanor: function; Thermal: function; Unison: function; Home: main; Method: main; Install: main; Colophon: main; The Hub: banishing; East: sarasvati; South: mahakala; West: mudita; North: upekkha | no | The site's own name for the sequence; whether to link it is for the sort. | to sort |
@@ -368,3 +368,50 @@ term, which its form links. The Hub's "in Spirit, or Aether" and Zero
 point's "full at the close" are the site's own glosses, which the Wheel's
 files do not state in those words. Quarter's definition now reads
 "traveled", in the repository's American spelling.
+
+## The audit of the present forms
+
+Every form of every present term was searched for as the render matches it
+(whole words, case and all, a phrase across any spacing) in `entries/`,
+`site/copy/`, `site/wheel/`, and the glossary's own definitions, and each
+use was read, on 2026-12-01. A form stays only where every use is the
+term. No form is a working's bare name.
+
+Narrowed:
+
+- **"charging"** (Charging). Two of its nine uses are not the Braid's
+  second movement but the charge of a sigil: Panthera's reflections ("an
+  automatic cue for charging") and Datum Zero's ("a passive charging
+  loop"), a clearing working's. The form becomes its technical phrases:
+  "charging tail" (Athanor's, Thermal's, and Unison's functions and
+  Athanor's synthesis), "for the charging" (the Hub's telling), and "a charging
+  one" (the four layers and the definition of Pass). "Charging" and
+  "charged" stay: every use is the term. The link helper's diff against
+  the commit before (22 lines) was read whole: each link unmade is one of
+  the two sigil uses or is made again by its phrase, on the same page and
+  in the same section.
+
+Kept, with the uses read:
+
+- **"working"** and "workings": all 100 uses name a station of the Wheel,
+  "three-working charging tail" among them.
+- **"clearing"**, "Clearing", and "cleared": every use is the Braid's first
+  movement, Tide Basin's "after Datum Zero has cleared the ground" and
+  Athanor's "The cleared vessel" among them.
+- **"the vessel"**: every use is the vessel the Braid clears and charges,
+  or alchemy's vessel of the work. Cupel's reflections ("the metal that
+  cupellation leaves in the vessel") is read as the second: the vessel
+  that holds the clearing strand's three operations, as the Vessel
+  definition's *vas Hermetis* holds the whole of the work.
+- **"solve"**, "transmutation", "braided", "domain" and "domains", "apex",
+  "prayer" and "prayers", "Launch", "a pass", "Pass", and "its passes":
+  every use is the term. "Transmute" and "braids" are used nowhere.
+- **"Hub"**, "Quarter" and "Quarters", "archetype", "archetypes" and
+  "archetypal", "sigil", "Spare", "Stealth" and "stealth", "Engine",
+  "banishing", "ambient mode", "Kia", "Zos", "Zoe", "Chora", "bala", "wu",
+  "vāyu", "zero point" and "zero-point": every use is the term.
+  "Zos" also links in the title *Anathema of Zos*, within Austin Osman
+  Spare's definition, where it is Spare's own word.
+- The other forms are technical phrases or a tradition's words, and every
+  use is the term. "Pu" and "Wu Wei" stand only as seeds' names in their
+  own places, which do not link.
