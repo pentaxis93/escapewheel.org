@@ -563,6 +563,105 @@ window.ready = true;
   site.close();
 }
 {
+  // A chord, in the made-up Wheel with chords bin/check rendered to
+  // target/check-chord (tools/test/chord/): a station's faces stand
+  // together, of one size and in casting order, wherever the station
+  // stands; a station of one face stands where it would without them; a
+  // face's page shows its chord after its face, its own face unlinked and
+  // fetched once; and the dial's mark for a chord stands clear of the rest.
+  const site = await serve(join(root, "target/check-chord"));
+  const settle = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 60000 });
+  // Each chord's wells on a page, as boxes, in the order of their links.
+  const chords = p => p.evaluate(() => [...document.querySelectorAll(".faces, .chord-faces")].map(row => [...row.querySelectorAll(".well")].map(w => { const r = w.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width }; })));
+  const even = row => row.every(w => Math.abs(w.width - row[0].width) < 1);
+  const ordered = row => row.every((w, i) => i === 0 || w.top > row[i - 1].top + 1 || (Math.abs(w.top - row[i - 1].top) < 1 && w.left > row[i - 1].left));
+  const sideways = p => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+  {
+    const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
+    await p.goto(`${site.origin}/wheel/hub/`);
+    await settle(p);
+    const rows = await chords(p);
+    check(rows.length === 2 && rows.every(even) && rows.every(ordered) && rows.every(row => row.every(w => Math.abs(w.top - row[0].top) < 1)), `wide, a station's faces stand in one row, of one size and in casting order (${rows.map(r => r.length).join(", ")})`);
+    const single = await p.evaluate(() => {
+      const one = document.querySelector("#prana .well").getBoundingClientRect().width;
+      const turn = document.querySelector("#calcination .faces .well").getBoundingClientRect().width;
+      return { one, turn };
+    });
+    check(Math.abs(single.one - single.turn) < 1, `wide, a chord's face is the size of a station's one face (${single.turn.toFixed(0)} and ${single.one.toFixed(0)} px)`);
+    // Each column's names, the strand's, begin on one line.
+    const lined = await p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => ["a", "b"].map(side => [...ledger.querySelectorAll(`.turn.${side} .what .name`)].map(n => n.getBoundingClientRect().left))));
+    check(lined.length > 0 && lined.every(ledger => ledger.every(col => col.every(left => Math.abs(left - col[0]) < 1))), "wide, the names of each column of a ledger with chords begin on one line");
+    await p.close();
+  }
+  for (const width of [390, 320]) {
+    const p = await full.newPage({ viewport: { width, height: 844 } });
+    for (const path of ["/wheel/hub/", "/", "/entries/2-meniscus/", "/entries/0-panthera/", "/install/"]) {
+      await p.goto(`${site.origin}${path}`);
+      await settle(p);
+      // At 320 px the site's frame is already a few pixels wider than the
+      // screen, apart from chords; there the chords alone are held to it.
+      if (width === 390) check(await sideways(p), `at ${width} px ${path} fits the screen`);
+      else check(await p.evaluate(() => [...document.querySelectorAll(".faces, .chord-faces")].every(row => row.getBoundingClientRect().right <= document.documentElement.clientWidth + 0.5)), `at ${width} px every chord on ${path} stands inside the screen`);
+      if (path === "/wheel/hub/") {
+        const rows = await chords(p);
+        check(rows.every(even) && rows.every(ordered) && rows.every(row => row.every(w => w.width >= 74)), `at ${width} px a chord's faces keep one size, at least the least, in casting order (${rows.map(r => r.map(w => w.width.toFixed(0)).join("/")).join(", ")})`);
+        if (width === 390) {
+          const [apex] = rows;
+          check(apex.length === 2 && Math.abs(apex[0].top - apex[1].top) < 1, "at a phone's width a chord of two stands in one row");
+        }
+      }
+    }
+    await p.close();
+  }
+  for (const width of [1280, 390]) {
+    const p = await full.newPage({ viewport: { width, height: 900 } });
+    let asked = 0;
+    p.on("request", r => { if (r.url().endsWith("/faces/meniscus/watchface.xml")) asked += 1; });
+    await p.goto(`${site.origin}/entries/2-meniscus/`);
+    await settle(p);
+    const found = await p.evaluate(() => {
+      const nav = document.querySelector("nav.chord");
+      const large = document.querySelector(".entry-face .well").getBoundingClientRect();
+      const section = document.querySelector(".section");
+      const after = nav.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING;
+      const before = document.querySelector(".entry-face").compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING;
+      const items = [...nav.querySelectorAll("li")];
+      return { after: !!after, before: !!before, below: nav.getBoundingClientRect().top >= large.top, current: items[1]?.getAttribute("aria-current"), unlinked: !items[1]?.querySelector("a"), linked: !!items[0]?.querySelector("a") && !!items[2]?.querySelector("a") };
+    });
+    const [row] = await chords(p);
+    check(found.after && found.before && found.below, `at ${width} px a face's chord stands after its face and before its notes`);
+    check(row.length === 3 && even(row) && ordered(row), `at ${width} px the chord's three faces are of one size, in casting order`);
+    check(found.current === "page" && found.unlinked && found.linked, "the page's own face in its chord is no link, and is the current page");
+    check(asked === 1, `the page asks for its own face's code once, though two wells draw it (${asked})`);
+    await p.close();
+  }
+  {
+    const p = await full.newPage({ viewport: { width: 390, height: 844 } });
+    await p.goto(`${site.origin}/`);
+    await p.evaluate(() => document.fonts.ready);
+    const marks = await p.evaluate(() => {
+      const svg = document.querySelector(".dial-figure");
+      const box = svg.getBoundingClientRect();
+      const boxes = sel => [...svg.querySelectorAll(sel)].map(e => e.getBoundingClientRect());
+      const meets = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+      const center = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+      const far = r => Math.hypot(r.left + r.width / 2 - center.x, r.top + r.height / 2 - center.y);
+      const mark = boxes(".chord-mark");
+      const ticks = boxes(".tick");
+      const others = [...boxes("text"), ...boxes(".handoff"), ...boxes(".head"), ...boxes(".hand")];
+      return mark.map(m => ({
+        inside: m.left >= box.left && m.right <= box.right && m.top >= box.top && m.bottom <= box.bottom,
+        clear: others.every(o => !meets(m, o)),
+        beyond: Math.min(...ticks.map(t => Math.abs(far(t) - far(m)) + Math.hypot(t.left - m.left, t.top - m.top))) > 0 && far(m) > Math.max(...ticks.filter(t => Math.hypot(t.left + t.width / 2 - m.left - m.width / 2, t.top + t.height / 2 - m.top - m.height / 2) < 12).map(far), 0),
+        ticks: ticks.filter(t => meets(m, t)).length,
+      }));
+    });
+    check(marks.length === 2 && marks.every(m => m.inside && m.clear && m.beyond && m.ticks === 0), `at a phone's width each chord's mark stands inside the dial, beyond its tick, clear of every tick, label, hand-off and the hand (${JSON.stringify(marks)})`);
+    await p.close();
+  }
+  site.close();
+}
+{
   // Every page of the rendered site, at a phone's width: none is wider than
   // the screen, the face on an entry included.
   const site = await serve(join(root, "target/check-a"));

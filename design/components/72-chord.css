@@ -4,8 +4,8 @@
    name, which keep their columns, so that no station of one face moves and
    a column's names stay in line. Where the row is narrow the faces shrink
    together, down to the least size, and then the row wraps. */
-.faces { display: flex; flex-wrap: wrap; gap: var(--space-2); min-width: 0; }
-.faces > .face-link { flex: 0 1 var(--well-size); min-width: calc(var(--geometry-face-least) + 2 * var(--dial-ring)); }
+.faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--geometry-face-least) + 2 * var(--dial-ring)), 1fr)); gap: var(--space-2); min-width: 0; }
+.faces > .face-link { width: auto; max-width: var(--well-size); }
 .faces .well { width: 100%; }
 .turn.chord > .faces { grid-area: 1 / 1 / 2 / -1; }
 .turn.chord > .breath { grid-area: 2 / 1; }
@@ -24,8 +24,8 @@
    the face's tags and notes. */
 nav.chord { --dial-size: 96px; --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); margin: var(--space-8) 0; max-width: calc(var(--measure-text) * 1ch); }
 nav.chord .label { display: block; margin: 0 0 var(--space-3); }
-.chord-faces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
-.chord-faces > li { flex: 0 1 var(--well-size); min-width: calc(var(--geometry-face-least) + 2 * var(--dial-ring)); display: grid; justify-items: start; gap: var(--space-2); }
+.chord-faces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--geometry-face-least) + 2 * var(--dial-ring)), 1fr)); gap: var(--space-4); }
+.chord-faces > li { max-width: var(--well-size); min-width: 0; display: grid; justify-items: start; gap: var(--space-2); }
 .chord-faces .face-link { width: 100%; }
 .chord-faces .well { width: 100%; padding: var(--dial-ring); }
 .chord-faces .ticks { display: none; }
