@@ -134,12 +134,12 @@ pub fn two_parts(root: &Path) {
         &[
             (
                 "0-hub",
-                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\ngroup = \"The apex\"\n\n[[set.working]]\nname = \"Clearing\"\nseq = 0\nline = \"A made-up line.\"\nface = \"salt-and-void\"\n\n[[set.working]]\nname = \"Strength\"\nseq = 1\nface = \"panthera\"\n",
+                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\ngroup = \"The apex\"\n\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nline = \"A made-up line.\"\nface = \"salt-and-void\"\n\n[[set.station]]\nname = \"Strength\"\nseq = 1\nface = \"panthera\"\n",
                 "The hub's telling.\n",
             ),
             (
                 "1-far",
-                "label = \"Quarter I\"\nname = \"Far currents\"\ntheme = \"Made up\"\n\n[[set]]\n\n[[set.working]]\nname = \"Water\"\nseq = 2\n",
+                "label = \"Quarter I\"\nname = \"Far currents\"\ntheme = \"Made up\"\n\n[[set]]\n\n[[set.station]]\nname = \"Water\"\nseq = 2\n",
                 "The far part's telling.\n",
             ),
         ],

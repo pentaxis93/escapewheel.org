@@ -3,7 +3,7 @@
 //! The Wheel is a center and the domains that stand round it, travelled
 //! clockwise. A compass with north at the top is also a dial of twenty-four
 //! hours with midnight at the top, so the figure is both: the center's
-//! workings are its inner track, as a minute track is, and the domains round
+//! stations are its inner track, as a minute track is, and the domains round
 //! it are the arcs of its outer ring, the first centered on three o'clock,
 //! which is east and dawn.
 //!
@@ -53,7 +53,7 @@ pub struct Domain<'a> {
     pub label: &'a str,
     pub name: &'a str,
     pub aspect: Option<String>,
-    /// Its passes, each the workings in it in the Wheel's order: whether
+    /// Its passes, each the stations in it in the Wheel's order: whether
     /// each is made.
     pub passes: Vec<Vec<bool>>,
     /// How many anchor seeds it has. They are drawn while it has no pass.
@@ -147,24 +147,24 @@ fn crossing(from_r: f64, from: f64, to_r: f64, to: f64) -> String {
     )
 }
 
-/// The hand's target: the angle of the last working made, and its track's
+/// The hand's target: the angle of the last station made, and its track's
 /// radius.
 struct Stand {
     deg: f64,
     r: f64,
 }
 
-/// A domain's workings as ticks inside the circle of radius `r`, from
+/// A domain's stations as ticks inside the circle of radius `r`, from
 /// `from` to `to`, a gap between its passes: inked where made. Returns the
 /// place of the last made, where there is one.
 fn track(out: &mut String, passes: &[Vec<bool>], r: f64, from: f64, to: f64) -> Option<Stand> {
-    let workings: usize = passes.iter().map(Vec::len).sum();
+    let stations: usize = passes.iter().map(Vec::len).sum();
     let gaps = passes.iter().filter(|p| !p.is_empty()).count().max(1) - 1;
-    if workings == 0 {
+    if stations == 0 {
         return None;
     }
     #[allow(clippy::cast_precision_loss)]
-    let step = (to - from) / (workings as f64 + gaps as f64 * GAP);
+    let step = (to - from) / (stations as f64 + gaps as f64 * GAP);
     let mut stand = None;
     let mut ticks = 0.0;
     for pass in passes.iter().filter(|p| !p.is_empty()) {
@@ -268,7 +268,7 @@ pub fn draw(dial: &Dial) -> String {
     let seam = 90.0 - width / 2.0;
     let (half, pad) = (SEAM.min(width / 4.0), PAD.min(width / 8.0));
     let ringed = !dial.ring.is_empty();
-    // The center: its rim, and its workings' track inside it, which begin
+    // The center: its rim, and its stations' track inside it, which begin
     // and end at the seam where there is a ring to cross to.
     let (from, to) = if ringed {
         (seam + half, seam - half + 360.0)
@@ -322,7 +322,7 @@ pub fn draw(dial: &Dial) -> String {
         let (x, y) = at(LABEL, begin + width / 2.0);
         labels.push_str(&label(domain, x, y, false));
     }
-    // The hand stands on the last working made.
+    // The hand stands on the last station made.
     let hand = stand.map_or_else(String::new, |s| {
         let (tip, tail) = (at(s.r - 18.0, s.deg), at(-11.0, s.deg));
         format!(

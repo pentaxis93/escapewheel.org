@@ -92,9 +92,9 @@
 .face-link:hover .dial-empty { box-shadow: inset 0 0 0 1px var(--color-hairline), 0 0 0 calc(var(--dial-ring, 8px) - 1px) var(--color-raised), 0 0 0 var(--dial-ring, 8px) var(--color-accent); }
 /* A small dial: its ring sits inside its well's own width, so the ring's
    edge, not the dial's, stands on the text's edge. It has no minute track. */
-.domains, .workings, .turns { --dial-size: 96px; --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); }
-.domains .well, .workings .well, .turns .well { width: var(--well-size); padding: var(--dial-ring); }
-.domains .ticks, .workings .ticks, .turns .ticks { display: none; }
+.domains, .stations, .turns { --dial-size: 96px; --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); }
+.domains .well, .stations .well, .turns .well { width: var(--well-size); padding: var(--dial-ring); }
+.domains .ticks, .stations .ticks, .turns .ticks { display: none; }
 
 /* The ledger: a pass of two strands, on the map and on its part's page. Its
    strands' headings stand first, each under its breath's mark, and then its
@@ -187,26 +187,26 @@
 .pass > .ledger { margin-top: var(--space-6); }
 .strand { margin-top: var(--space-8); min-width: 0; }
 /* One list alone is set at the measure, with its faces in the margin beside. */
-.pass > .workings { max-width: calc(var(--measure-text) * 1ch + var(--well-size) + var(--space-6)); }
-.workings { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--color-hairline); }
-.working { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: var(--space-3); border-bottom: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
-.working.made { grid-template-columns: var(--well-size) minmax(0, 1fr); align-items: center; column-gap: var(--space-4); padding-block: var(--space-4); }
-.working .what { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
-.working .name { font-weight: var(--font-weight-bold); }
-.working .line { color: var(--color-ink-quiet); }
-.working .entry-link { margin-top: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
-.working .entry-link .number { letter-spacing: .1em; }
+.pass > .stations { max-width: calc(var(--measure-text) * 1ch + var(--well-size) + var(--space-6)); }
+.stations { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--color-hairline); }
+.station { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: var(--space-3); border-bottom: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
+.station.made { grid-template-columns: var(--well-size) minmax(0, 1fr); align-items: center; column-gap: var(--space-4); padding-block: var(--space-4); }
+.station .what { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+.station .name { font-weight: var(--font-weight-bold); }
+.station .line { color: var(--color-ink-quiet); }
+.station .entry-link { margin-top: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
+.station .entry-link .number { letter-spacing: .1em; }
 /* A working arrived at from its entry or the map shows which it is. */
-.working:target { background: var(--color-raised); box-shadow: calc(var(--space-3) * -1) 0 0 var(--color-raised), var(--space-3) 0 0 var(--color-raised); }
+.station:target { background: var(--color-raised); box-shadow: calc(var(--space-3) * -1) 0 0 var(--color-raised), var(--space-3) 0 0 var(--color-raised); }
 @media (min-width: 721px) {
-  .working.made { grid-template-columns: minmax(0, 1fr) var(--well-size); column-gap: var(--space-6); }
-  .working.made > .face-link { order: 2; }
+  .station.made { grid-template-columns: minmax(0, 1fr) var(--well-size); column-gap: var(--space-6); }
+  .station.made > .face-link { order: 2; }
   /* In one list alone the names stand in a column of their own, and the
      lines in a second, across every row, made or not. */
-  .pass > .workings .what { grid-template-columns: 12.5em minmax(0, 1fr); grid-template-areas: "name line" "link line"; column-gap: var(--space-4); align-items: baseline; }
-  .pass > .workings .name { grid-area: name; }
-  .pass > .workings .line { grid-area: line; }
-  .pass > .workings .entry-link { grid-area: link; }
+  .pass > .stations .what { grid-template-columns: 12.5em minmax(0, 1fr); grid-template-areas: "name line" "link line"; column-gap: var(--space-4); align-items: baseline; }
+  .pass > .stations .name { grid-area: name; }
+  .pass > .stations .line { grid-area: line; }
+  .pass > .stations .entry-link { grid-area: link; }
 }
 
 /* Where the browser forces its own colors, the figure and the marks take
@@ -227,6 +227,6 @@
 @media (max-width: 720px) {
   .domains .part { grid-template-columns: 1fr; }
   .domains .theme, .domains .names, .domains .seeds, .map-faces, .domains .groups, .domains .soon-line { margin-left: 0; }
-  .domains, .workings, .turns { --dial-size: 80px; }
+  .domains, .stations, .turns { --dial-size: 80px; }
   .map-faces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); }
 }

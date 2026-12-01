@@ -155,7 +155,7 @@ fn an_entry_whose_code_is_not_kept_has_no_face_and_no_prayer() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.working]]\nname = \"A\"\nseq = 0\nface = \"meniscus\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nface = \"meniscus\"\n",
             "Told.\n",
         )],
     );
@@ -406,24 +406,24 @@ fn every_entry_has_its_place_in_the_wheel() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     has(
         s.path(),
-        "entries/0-salt-and-void: no working in site/wheel/ names its face, salt-and-void",
+        "entries/0-salt-and-void: no station in site/wheel/ names its face, salt-and-void",
     );
 }
 
 #[test]
-fn a_face_has_one_working() {
+fn a_face_has_one_station() {
     let s = site();
     common::parts(
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.working]]\nname = \"A\"\nseq = 0\nface = \"panthera\"\n[[set.working]]\nname = \"B\"\nseq = 1\nface = \"panthera\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nface = \"panthera\"\n[[set.station]]\nname = \"B\"\nseq = 1\nface = \"panthera\"\n",
             "Told.\n",
         )],
     );
     has(
         s.path(),
-        "site/wheel/0-hub.toml: B names panthera, which another working names",
+        "site/wheel/0-hub.toml: B names panthera, which another station names",
     );
 }
 
@@ -434,7 +434,7 @@ fn a_parts_anchors_are_unique() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The Gap\"\n[[set.working]]\nname = \"The gap\"\nseq = 0\n[[set.working]]\nname = \"Other\"\nseq = 1\n[[set]]\ngroup = \"Later\"\n[[set.working]]\nname = \"other!\"\nseq = 2\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The Gap\"\n[[set.station]]\nname = \"The gap\"\nseq = 0\n[[set.station]]\nname = \"Other\"\nseq = 1\n[[set]]\ngroup = \"Later\"\n[[set.station]]\nname = \"other!\"\nseq = 2\n",
             "Told.\n",
         )],
     );
@@ -455,7 +455,7 @@ fn a_parts_anchors_are_unique() {
 fn a_working_takes_its_own_anchor_where_its_name_stands_twice() {
     let twice = |anchor: &str| {
         format!(
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\n[[set.working]]\nname = \"Viriya\"\nseq = 0\n[[set]]\ngroup = \"Pass 2\"\n[[set.working]]\nname = \"Viriya\"\n{anchor}seq = 1\n"
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\n[[set.station]]\nname = \"Viriya\"\nseq = 0\n[[set]]\ngroup = \"Pass 2\"\n[[set.station]]\nname = \"Viriya\"\n{anchor}seq = 1\n"
         )
     };
     let s = site();
@@ -491,8 +491,8 @@ fn a_working_takes_its_own_anchor_where_its_name_stands_twice() {
 /// canonical sequence: an apex of two, and a first pass of two strands whose
 /// numbers put it in the order Calcination, Prāṇa, Dissolution, Apāna,
 /// Separation, Samāna, Udāna, Vyāna; then a far part of two.
-const NUMBERED: &str = "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\n[[set.working]]\nname = \"Banishing\"\nseq = 0\nface = \"salt-and-void\"\n[[set.working]]\nname = \"Strength\"\nseq = 1\nface = \"panthera\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing\"\n[[set.working]]\nname = \"Calcination\"\nseq = 2\n[[set.working]]\nname = \"Dissolution\"\nseq = 4\n[[set.working]]\nname = \"Separation\"\nseq = 6\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging\"\n[[set.working]]\nname = \"Prāṇa\"\nseq = 3\n[[set.working]]\nname = \"Apāna\"\nseq = 5\nface = \"nadir\"\n[[set.working]]\nname = \"Samāna\"\nseq = 7\n[[set.working]]\nname = \"Udāna\"\nseq = 8\n[[set.working]]\nname = \"Vyāna\"\nseq = 9\n";
-const FAR: &str = "label = \"Quarter I\"\nname = \"Far\"\ntheme = \"T\"\n[[set]]\n[[set.working]]\nname = \"Water\"\nseq = 10\n[[set.working]]\nname = \"Block\"\nseq = 11\n";
+const NUMBERED: &str = "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\nface = \"salt-and-void\"\n[[set.station]]\nname = \"Strength\"\nseq = 1\nface = \"panthera\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Calcination\"\nseq = 2\n[[set.station]]\nname = \"Dissolution\"\nseq = 4\n[[set.station]]\nname = \"Separation\"\nseq = 6\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Prāṇa\"\nseq = 3\n[[set.station]]\nname = \"Apāna\"\nseq = 5\nface = \"nadir\"\n[[set.station]]\nname = \"Samāna\"\nseq = 7\n[[set.station]]\nname = \"Udāna\"\nseq = 8\n[[set.station]]\nname = \"Vyāna\"\nseq = 9\n";
+const FAR: &str = "label = \"Quarter I\"\nname = \"Far\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Water\"\nseq = 10\n[[set.station]]\nname = \"Block\"\nseq = 11\n";
 
 /// The numbered site, with each `(from, to)` of `changes` made in the hub's
 /// source and each of `far` in the far part's.
@@ -535,7 +535,7 @@ fn the_wheels_numbers_run_whole_and_a_braid_holds_its_own() {
 }
 
 #[test]
-fn every_working_has_a_number() {
+fn every_station_has_a_number() {
     let s = site();
     numbered(
         s.path(),
@@ -545,24 +545,24 @@ fn every_working_has_a_number() {
     assert_eq!(
         problems(s.path()),
         [
-            "site/wheel/0-hub.toml: Samāna has no seq; every working carries its number in the Wheel's sequence"
+            "site/wheel/0-hub.toml: Samāna has no seq; every station carries its number in the Wheel's sequence"
         ]
     );
 }
 
 #[test]
-fn no_two_workings_share_a_number() {
+fn no_two_stations_share_a_number() {
     let s = site();
     numbered(s.path(), &[("seq = 8", "seq = 7")], &[]);
     assert_eq!(
         problems(s.path()),
-        ["site/wheel/0-hub.toml: Udāna's seq, 7, is Samāna's; no two workings share a number"]
+        ["site/wheel/0-hub.toml: Udāna's seq, 7, is Samāna's; no two stations share a number"]
     );
     // Nor two in different parts.
     numbered(s.path(), &[], &[("seq = 11", "seq = 0")]);
     assert_eq!(
         problems(s.path()),
-        ["site/wheel/1-far.toml: Block's seq, 0, is Banishing's; no two workings share a number"]
+        ["site/wheel/1-far.toml: Block's seq, 0, is Banishing's; no two stations share a number"]
     );
 }
 
@@ -572,12 +572,12 @@ fn the_numbers_run_from_zero_with_no_gap() {
     numbered(s.path(), &[], &[("seq = 11", "seq = 12")]);
     assert_eq!(
         problems(s.path()),
-        ["site/wheel: no working has seq 11; the numbers run from 0 to the last with no gap"]
+        ["site/wheel: no station has seq 11; the numbers run from 0 to the last with no gap"]
     );
     numbered(s.path(), &[("seq = 0", "seq = 12")], &[]);
     assert_eq!(
         problems(s.path()),
-        ["site/wheel: no working has seq 0; the numbers run from 0 to the last with no gap"]
+        ["site/wheel: no station has seq 0; the numbers run from 0 to the last with no gap"]
     );
 }
 
@@ -596,8 +596,8 @@ fn the_numbers_follow_the_parts_and_a_list_its_own_order() {
     assert_eq!(
         problems(s.path()),
         [
-            "site/wheel/1-far.toml: Water's seq is 11, and its place in the Wheel's order is 10; outside a braided pass the workings are numbered in the order listed",
-            "site/wheel/1-far.toml: Block's seq is 10, and its place in the Wheel's order is 11; outside a braided pass the workings are numbered in the order listed",
+            "site/wheel/1-far.toml: Water's seq is 11, and its place in the Wheel's order is 10; outside a braided pass the stations are numbered in the order listed",
+            "site/wheel/1-far.toml: Block's seq is 10, and its place in the Wheel's order is 11; outside a braided pass the stations are numbered in the order listed",
         ]
     );
     numbered(
@@ -622,14 +622,14 @@ fn the_numbers_follow_the_parts_and_a_list_its_own_order() {
     assert_eq!(
         problems(s.path()),
         [
-            "site/wheel/0-hub.toml: Pass 1's workings must hold seq 2 to 9 between its strands, as the Wheel's order has them",
-            "site/wheel/1-far.toml: Water's seq is 9, and its place in the Wheel's order is 10; outside a braided pass the workings are numbered in the order listed",
+            "site/wheel/0-hub.toml: Pass 1's stations must hold seq 2 to 9 between its strands, as the Wheel's order has them",
+            "site/wheel/1-far.toml: Water's seq is 9, and its place in the Wheel's order is 10; outside a braided pass the stations are numbered in the order listed",
         ]
     );
 }
 
 #[test]
-fn an_entrys_number_is_its_workings() {
+fn an_entrys_number_is_its_stations() {
     let s = site();
     numbered(s.path(), &[], &[]);
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
@@ -637,7 +637,7 @@ fn an_entrys_number_is_its_workings() {
     assert_eq!(
         problems(s.path()),
         [
-            "entries/3-nadir: its number is 3, and its working, Apāna, is seq 5 in site/wheel/0-hub.toml; an entry takes its working's number"
+            "entries/3-nadir: its number is 3, and its station, Apāna, is seq 5 in site/wheel/0-hub.toml; an entry takes its station's number"
         ]
     );
 }
@@ -649,7 +649,7 @@ fn a_working_names_a_face_plainly() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.working]]\nname = \"A\"\nseq = 0\nface = \"No Such\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nface = \"No Such\"\n",
             "Told.\n",
         )],
     );
@@ -1359,20 +1359,20 @@ fn the_faces_library_page_is_an_https_url() {
 }
 
 #[test]
-fn a_sign_is_plain_and_names_the_working_once_at_most() {
+fn a_sign_is_plain_and_names_the_station_once_at_most() {
     let s = site();
     common::parts(
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\nsign = \"Solve · {} {}\"\n[[set.working]]\nname = \"A\"\nseq = 0\n[[set]]\nsign = \" Alchemical\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\nsign = \"Solve · {} {}\"\n[[set.station]]\nname = \"A\"\nseq = 0\n[[set]]\nsign = \" Alchemical\"\n",
             "Told.\n",
         )],
     );
     let found = problems(s.path());
     for problem in [
-        "site/wheel/0-hub.toml: a sign \"Solve · {} {}\" is not plain, or names the working more than once",
-        "site/wheel/0-hub.toml: a sign \" Alchemical\" is not plain, or names the working more than once",
+        "site/wheel/0-hub.toml: a sign \"Solve · {} {}\" is not plain, or names the station more than once",
+        "site/wheel/0-hub.toml: a sign \" Alchemical\" is not plain, or names the station more than once",
     ] {
         assert!(found.iter().any(|p| p == problem), "{problem}\n{found:?}");
     }

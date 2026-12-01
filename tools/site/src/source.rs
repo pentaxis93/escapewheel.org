@@ -559,10 +559,10 @@ pub struct PartFacts {
     pub hour: Option<String>,
     pub theme: String,
     /// Its anchor seeds, in order: what stands in it before its passes are
-    /// worked out. A seed is not a working, and carries no number.
+    /// worked out. A seed is not a station, and carries no number.
     #[serde(default, rename = "seed")]
     pub seeds: Vec<Seed>,
-    /// Its workings, in sets, in order.
+    /// Its stations, in sets, in order.
     #[serde(default, rename = "set")]
     pub sets: Vec<Set>,
 }
@@ -632,7 +632,7 @@ pub fn layers(root: &Path) -> Result<Option<Layers>, String> {
         .map_err(|e| format!("site/wheel/{LAYERS}: {e}"))
 }
 
-/// One set of a part's workings.
+/// One set of a part's stations.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Set {
@@ -643,21 +643,21 @@ pub struct Set {
     /// Markdown set after the group's heading and before this set's own,
     /// as a group's opening line.
     pub text: Option<String>,
-    /// What a card names under a working's name: its lineage and its
+    /// What a card names under a station's name: its lineage and its
     /// operation, written once with the set, `{}` standing for the
-    /// working's name, as `Solve · {}` or `{} vāyu`.
+    /// station's name, as `Solve · {}` or `{} vāyu`.
     pub sign: Option<String>,
-    #[serde(default, rename = "working")]
-    pub workings: Vec<Working>,
+    #[serde(default, rename = "station")]
+    pub stations: Vec<Station>,
 }
 
-/// One working of the Wheel.
+/// One station of the Wheel: a place in its sequence.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Working {
+pub struct Station {
     pub name: String,
     /// Its anchor on its part's page, where its name alone would not serve:
-    /// two workings of one page may bear one name, and the later takes an
+    /// two stations of one page may bear one name, and the later takes an
     /// anchor of its own.
     pub anchor: Option<String>,
     /// Its number in the Wheel's canonical sequence, from 0: its entry's
@@ -670,7 +670,7 @@ pub struct Working {
     pub face: Option<String>,
 }
 
-impl Working {
+impl Station {
     /// Its anchor on its part's page: its own, or else its name's.
     #[must_use]
     pub fn anchor(&self) -> String {
@@ -706,10 +706,10 @@ impl Part {
         self.number == 0
     }
 
-    /// Whether any working is written out in it.
+    /// Whether any station is written out in it.
     #[must_use]
     pub fn worked(&self) -> bool {
-        self.facts.sets.iter().any(|s| !s.workings.is_empty())
+        self.facts.sets.iter().any(|s| !s.stations.is_empty())
     }
 
     /// Its sets gathered under their groups, in order: each group's name,

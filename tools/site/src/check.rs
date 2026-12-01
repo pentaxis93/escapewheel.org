@@ -484,8 +484,8 @@ pub(crate) fn plain(text: &str) -> bool {
 }
 
 /// The parts' fields and text, and the Wheel's places: no face is named by
-/// two workings, a working names a face by its plain name, and every entry's
-/// face is named by exactly one working.
+/// two stations, a station names a face by its plain name, and every entry's
+/// face is named by exactly one station.
 fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
     let mut problems = Vec::new();
     let mut slugs = BTreeSet::new();
@@ -512,7 +512,7 @@ fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
         if let Err(e) = markdown::render(&part.telling) {
             problems.push(format!("site/wheel/{}.md: {e}", part.stem));
         }
-        // A part's page anchors each group by its name and each working by
+        // A part's page anchors each group by its name and each station by
         // its own anchor or else its name, so that an entry and the map can
         // link to the exact place.
         let mut anchors = BTreeSet::from(["main".to_owned()]);
@@ -531,14 +531,14 @@ fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
                 group = Some(g);
                 anchored(g, source::anchor(g), &mut problems);
             }
-            for working in &set.workings {
-                match &working.anchor {
+            for station in &set.stations {
+                match &station.anchor {
                     Some(own) if source::anchor(own) != *own => problems.push(format!(
                         "{at}: {}'s anchor, {own}, is not an anchor's plain form, as {}",
-                        working.name,
+                        station.name,
                         source::anchor(own)
                     )),
-                    _ => anchored(&working.name, working.anchor(), &mut problems),
+                    _ => anchored(&station.name, station.anchor(), &mut problems),
                 }
             }
         }
@@ -567,32 +567,32 @@ fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
                 && (!plain(sign) || sign.matches("{}").count() > 1)
             {
                 problems.push(format!(
-                    "{at}: a sign {sign:?} is not plain, or names the working more than once"
+                    "{at}: a sign {sign:?} is not plain, or names the station more than once"
                 ));
             }
-            for working in &set.workings {
-                if !plain(&working.name) {
+            for station in &set.stations {
+                if !plain(&station.name) {
                     problems.push(format!(
-                        "{at}: a working's name {:?} is not plain",
-                        working.name
+                        "{at}: a station's name {:?} is not plain",
+                        station.name
                     ));
                 }
-                if let Some(line) = &working.line
+                if let Some(line) = &station.line
                     && !plain(line)
                 {
-                    problems.push(format!("{at}: {}'s line is not plain", working.name));
+                    problems.push(format!("{at}: {}'s line is not plain", station.name));
                 }
-                let Some(face) = &working.face else { continue };
+                let Some(face) = &station.face else { continue };
                 if !faces.insert(face.as_str()) {
                     problems.push(format!(
-                        "{at}: {} names {face}, which another working names",
-                        working.name
+                        "{at}: {} names {face}, which another station names",
+                        station.name
                     ));
                 }
                 if !face_name(face) {
                     problems.push(format!(
                         "{at}: {} names {face}, which is not a face's plain name",
-                        working.name
+                        station.name
                     ));
                 }
             }
@@ -601,7 +601,7 @@ fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
     for (entry, _) in entries {
         if !faces.contains(entry.facts.face.as_str()) {
             problems.push(format!(
-                "entries/{}: no working in site/wheel/ names its face, {}",
+                "entries/{}: no station in site/wheel/ names its face, {}",
                 entry.slug, entry.facts.face
             ));
         }
@@ -636,38 +636,38 @@ fn layered(layers: &Layers) -> Vec<String> {
     problems
 }
 
-/// The Wheel's canonical sequence, which each working carries as its `seq`:
-/// every working has a number; no two share one; the numbers run from 0 to
+/// The Wheel's canonical sequence, which each station carries as its `seq`:
+/// every station has a number; no two share one; the numbers run from 0 to
 /// the last with no gap, the parts in their order and each part's groups in
-/// theirs; a group's workings are numbered in the order listed, save in a
+/// theirs; a group's stations are numbered in the order listed, save in a
 /// braided pass, whose two strands share its numbers between them; and an
-/// entry's number is its working's. The sequence is settled in the
+/// entry's number is its station's. The sequence is settled in the
 /// sources, at the operator's word, and nothing derives it.
 fn sequence(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
     let mut problems = Vec::new();
-    // Each number, with the working that first took it.
+    // Each number, with the station that first took it.
     let mut taken: BTreeMap<u32, &str> = BTreeMap::new();
     for part in parts {
         let at = format!("site/wheel/{}.toml", part.stem);
-        for working in part.facts.sets.iter().flat_map(|s| &s.workings) {
-            let Some(seq) = working.seq else {
+        for station in part.facts.sets.iter().flat_map(|s| &s.stations) {
+            let Some(seq) = station.seq else {
                 problems.push(format!(
-                    "{at}: {} has no seq; every working carries its number in the Wheel's sequence",
-                    working.name
+                    "{at}: {} has no seq; every station carries its number in the Wheel's sequence",
+                    station.name
                 ));
                 continue;
             };
             if let Some(first) = taken.get(&seq) {
                 problems.push(format!(
-                    "{at}: {}'s seq, {seq}, is {first}'s; no two workings share a number",
-                    working.name
+                    "{at}: {}'s seq, {seq}, is {first}'s; no two stations share a number",
+                    station.name
                 ));
             } else {
-                taken.insert(seq, &working.name);
+                taken.insert(seq, &station.name);
             }
         }
     }
-    // The order is judged only once every working has a number of its own.
+    // The order is judged only once every station has a number of its own.
     if problems.is_empty() {
         problems.extend(order(parts, &taken));
     }
@@ -677,24 +677,24 @@ fn sequence(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
             part.facts
                 .sets
                 .iter()
-                .flat_map(|s| &s.workings)
+                .flat_map(|s| &s.stations)
                 .find(|w| w.face.as_deref() == Some(face))
                 .map(|w| (part, w))
         });
-        if let Some((part, working)) = found
-            && let Some(seq) = working.seq
+        if let Some((part, station)) = found
+            && let Some(seq) = station.seq
             && seq != entry.facts.number
         {
             problems.push(format!(
-                "entries/{}: its number is {}, and its working, {}, is seq {seq} in site/wheel/{}.toml; an entry takes its working's number",
-                entry.slug, entry.facts.number, working.name, part.stem
+                "entries/{}: its number is {}, and its station, {}, is seq {seq} in site/wheel/{}.toml; an entry takes its station's number",
+                entry.slug, entry.facts.number, station.name, part.stem
             ));
         }
     }
     problems
 }
 
-/// The numbers' order, given that every working has one of its own: from 0
+/// The numbers' order, given that every station has one of its own: from 0
 /// with no gap, the parts in their order and each part's groups in theirs,
 /// a list in the order it lists, and a braided pass holding the numbers of
 /// its place between its strands.
@@ -702,7 +702,7 @@ fn order(parts: &[Part], taken: &BTreeMap<u32, &str>) -> Vec<String> {
     let mut problems = Vec::new();
     if let Some(missing) = (0u32..).zip(taken.keys()).find(|(n, seq)| n != *seq) {
         problems.push(format!(
-            "site/wheel: no working has seq {}; the numbers run from 0 to the last with no gap",
+            "site/wheel: no station has seq {}; the numbers run from 0 to the last with no gap",
             missing.0
         ));
         return problems;
@@ -711,8 +711,8 @@ fn order(parts: &[Part], taken: &BTreeMap<u32, &str>) -> Vec<String> {
     for part in parts {
         let at = format!("site/wheel/{}.toml", part.stem);
         for (group, sets) in part.groups() {
-            let workings: Vec<&source::Working> = sets.iter().flat_map(|s| &s.workings).collect();
-            let Ok(count) = u32::try_from(workings.len()) else {
+            let stations: Vec<&source::Station> = sets.iter().flat_map(|s| &s.stations).collect();
+            let Ok(count) = u32::try_from(stations.len()) else {
                 continue;
             };
             if count == 0 {
@@ -722,22 +722,22 @@ fn order(parts: &[Part], taken: &BTreeMap<u32, &str>) -> Vec<String> {
             if source::braids(&sets) {
                 // A braid's order is the numbers' own, whatever its strands
                 // list: the pass holds its numbers, and no other's.
-                if workings
+                if stations
                     .iter()
                     .any(|w| !w.seq.is_some_and(|s| (first..=last).contains(&s)))
                 {
                     problems.push(format!(
-                        "{at}: {}'s workings must hold seq {first} to {last} between its strands, as the Wheel's order has them",
+                        "{at}: {}'s stations must hold seq {first} to {last} between its strands, as the Wheel's order has them",
                         group.unwrap_or("a pass")
                     ));
                 }
             } else {
-                for (want, working) in (first..).zip(&workings) {
-                    if working.seq != Some(want) {
+                for (want, station) in (first..).zip(&stations) {
+                    if station.seq != Some(want) {
                         problems.push(format!(
-                            "{at}: {}'s seq is {}, and its place in the Wheel's order is {want}; outside a braided pass the workings are numbered in the order listed",
-                            working.name,
-                            working.seq.unwrap_or_default()
+                            "{at}: {}'s seq is {}, and its place in the Wheel's order is {want}; outside a braided pass the stations are numbered in the order listed",
+                            station.name,
+                            station.seq.unwrap_or_default()
                         ));
                     }
                 }
