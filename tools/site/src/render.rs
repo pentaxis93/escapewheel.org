@@ -1308,7 +1308,7 @@ fn stands<'a>(parts: &'a [Part], entries: &'a [Kept]) -> Option<(Place<'a>, Vec<
 
 /// A part's stations by pass, each pass in the Wheel's order: whether each
 /// is made, which is to say has its entry.
-fn made(part: &Part, entries: &[(Entry, Option<Face>)]) -> Vec<Vec<bool>> {
+fn made(part: &Part, entries: &[(Entry, Option<Face>)]) -> Vec<Vec<dial::Tick>> {
     part.groups()
         .iter()
         .map(|(_, sets)| {
@@ -1316,7 +1316,11 @@ fn made(part: &Part, entries: &[(Entry, Option<Face>)]) -> Vec<Vec<bool>> {
             stations.sort_by_key(|w| w.seq);
             stations
                 .iter()
-                .map(|w| entry_of(w, entries).is_some())
+                .map(|w| match entries_of(w, entries).len() {
+                    0 => dial::Tick::Coming,
+                    1 => dial::Tick::Made,
+                    _ => dial::Tick::Chord,
+                })
                 .collect()
         })
         .collect()
@@ -1364,19 +1368,25 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
             "<li><svg class=\"key-mark\" viewBox=\"0 0 20 14\" aria-hidden=\"true\" focusable=\"false\">{mark}</svg><span>{what}</span></li>\n"
         )
     };
-    let all: Vec<bool> = parts
+    let all: Vec<dial::Tick> = parts
         .iter()
         .flat_map(|p| made(p, entries))
         .flatten()
         .collect();
     let mut keys = String::new();
-    if all.contains(&true) {
+    if all.iter().any(|t| *t != dial::Tick::Coming) {
         keys.push_str(&key(
             "<line class=\"tick made\" x1=\"10\" y1=\"1\" x2=\"10\" y2=\"13\"/>",
             "A working whose face is made",
         ));
     }
-    if all.contains(&false) {
+    if all.contains(&dial::Tick::Chord) {
+        keys.push_str(&key(
+            "<line class=\"tick made\" x1=\"10\" y1=\"5\" x2=\"10\" y2=\"13\"/><line class=\"chord-mark\" x1=\"10\" y1=\"0\" x2=\"10\" y2=\"3\"/>",
+            "A station holding a chord",
+        ));
+    }
+    if all.contains(&dial::Tick::Coming) {
         keys.push_str(&key(
             "<line class=\"tick\" x1=\"10\" y1=\"3\" x2=\"10\" y2=\"13\"/>",
             "A working still to come",

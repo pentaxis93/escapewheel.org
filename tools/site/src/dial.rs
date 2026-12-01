@@ -44,6 +44,17 @@ const PAD: f64 = 5.0;
 /// The space between two passes, in ticks.
 const GAP: f64 = 1.6;
 
+/// What a station's tick shows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Tick {
+    /// Still to come.
+    Coming,
+    /// Made: the station holds a face.
+    Made,
+    /// Made, and the station holds a chord: more than one face.
+    Chord,
+}
+
 /// One domain of the Wheel, as the figure draws it.
 pub struct Domain<'a> {
     /// Its page.
@@ -53,9 +64,9 @@ pub struct Domain<'a> {
     pub label: &'a str,
     pub name: &'a str,
     pub aspect: Option<String>,
-    /// Its passes, each the stations in it in the Wheel's order: whether
-    /// each is made.
-    pub passes: Vec<Vec<bool>>,
+    /// Its passes, each the stations in it in the Wheel's order: what each
+    /// one's tick shows.
+    pub passes: Vec<Vec<Tick>>,
     /// How many anchor seeds it has. They are drawn while it has no pass.
     pub seeds: usize,
 }
@@ -155,9 +166,11 @@ struct Stand {
 }
 
 /// A domain's stations as ticks inside the circle of radius `r`, from
-/// `from` to `to`, a gap between its passes: inked where made. Returns the
-/// place of the last made, where there is one.
-fn track(out: &mut String, passes: &[Vec<bool>], r: f64, from: f64, to: f64) -> Option<Stand> {
+/// `from` to `to`, a gap between its passes: inked where made. A station
+/// that holds a chord has a short mark of its own beyond its tick, outside
+/// the circle, on the side away from the hand, whose tip stands just inside
+/// the tick. Returns the place of the last made, where there is one.
+fn track(out: &mut String, passes: &[Vec<Tick>], r: f64, from: f64, to: f64) -> Option<Stand> {
     let stations: usize = passes.iter().map(Vec::len).sum();
     let gaps = passes.iter().filter(|p| !p.is_empty()).count().max(1) - 1;
     if stations == 0 {
@@ -168,7 +181,8 @@ fn track(out: &mut String, passes: &[Vec<bool>], r: f64, from: f64, to: f64) -> 
     let mut stand = None;
     let mut ticks = 0.0;
     for pass in passes.iter().filter(|p| !p.is_empty()) {
-        for &made in pass {
+        for &tick in pass {
+            let made = tick != Tick::Coming;
             let deg = from + (ticks + 0.5) * step;
             let (inner, class) = if made {
                 (r - 14.0, "tick made")
@@ -184,6 +198,17 @@ fn track(out: &mut String, passes: &[Vec<bool>], r: f64, from: f64, to: f64) -> 
                 n(b.0),
                 n(b.1)
             );
+            if tick == Tick::Chord {
+                let (a, b) = (at(r + 3.0, deg), at(r + 7.0, deg));
+                let _ = write!(
+                    out,
+                    "<line class=\"chord-mark\" x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\"/>",
+                    n(a.0),
+                    n(a.1),
+                    n(b.0),
+                    n(b.1)
+                );
+            }
             if made {
                 stand = Some(Stand { deg, r });
             }
@@ -348,6 +373,18 @@ mod tests {
     use super::*;
 
     fn domain(label: &'static str, passes: Vec<Vec<bool>>, seeds: usize) -> Domain<'static> {
+        let passes = passes
+            .into_iter()
+            .map(|pass| {
+                pass.into_iter()
+                    .map(|made| if made { Tick::Made } else { Tick::Coming })
+                    .collect()
+            })
+            .collect();
+        ticked(label, passes, seeds)
+    }
+
+    fn ticked(label: &'static str, passes: Vec<Vec<Tick>>, seeds: usize) -> Domain<'static> {
         Domain {
             href: format!("/wheel/{}/", label.to_lowercase()),
             label,
@@ -356,6 +393,39 @@ mod tests {
             passes,
             seeds,
         }
+    }
+
+    /// The two ends of each line of `class`, as `(x1, y1, x2, y2)`.
+    fn lines(svg: &str, class: &str) -> Vec<(f64, f64, f64, f64)> {
+        let attr = |line: &str, name: &str| -> f64 {
+            line.split(&format!(" {name}=\""))
+                .nth(1)
+                .and_then(|t| t.split('"').next())
+                .and_then(|t| t.parse().ok())
+                .unwrap_or_default()
+        };
+        svg.split(&format!("<line class=\"{class}\""))
+            .skip(1)
+            .map(|l| (attr(l, "x1"), attr(l, "y1"), attr(l, "x2"), attr(l, "y2")))
+            .collect()
+    }
+
+    #[test]
+    fn a_station_holding_a_chord_has_one_mark_outside_its_tick() {
+        let svg = draw(&Dial {
+            center: ticked("Hub", vec![vec![Tick::Chord, Tick::Made, Tick::Coming]], 0),
+            ring: vec![],
+            title: "The Wheel",
+        });
+        assert_eq!(count(&svg, "class=\"tick made\""), 2);
+        assert_eq!(count(&svg, "class=\"tick\""), 1);
+        let marks = lines(&svg, "chord-mark");
+        assert_eq!(marks.len(), 1);
+        let (x1, y1, x2, y2) = marks[0];
+        let tick = lines(&svg, "tick made")[0];
+        let far = tick.0.hypot(tick.1).max(tick.2.hypot(tick.3));
+        assert!(x1.hypot(y1) > RIM && x2.hypot(y2) > RIM, "{svg}");
+        assert!(x1.hypot(y1).min(x2.hypot(y2)) > far, "{svg}");
     }
 
     fn count(svg: &str, what: &str) -> usize {

@@ -3207,3 +3207,32 @@ fn a_face_cast_behind_the_frontier_moves_neither_the_hand_nor_coming_soon() {
         );
     }
 }
+
+#[test]
+fn the_dial_marks_a_chord_and_its_key_says_so_only_then() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let figure = &home[home.find("<svg class=\"dial-figure\"").unwrap()..];
+    let figure = &figure[..figure.find("</svg>").unwrap()];
+    // Banishing and Calcination hold chords; Strength and Prāṇa one face.
+    assert_eq!(
+        figure.matches("class=\"chord-mark\"").count(),
+        2,
+        "{figure}"
+    );
+    assert!(
+        home.contains("<span>A station holding a chord</span>"),
+        "{home}"
+    );
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(!home.contains("chord-mark"), "{home}");
+    assert!(!home.contains("A station holding a chord"), "{home}");
+}
