@@ -2291,14 +2291,14 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         "<title>Conditions · Tags · escapewheel.org</title>",
         "<a class=\"up\" href=\"/tags/\">Tags</a>",
         "<h1>Conditions</h1>",
-        "<p class=\"facet-note\">What a face meets: the condition it is set against.</p>",
+        "<p class=\"facet-note\">What a face meets: the condition its working is set against, by association in its tradition or in the Wheel&#39;s reading of it.</p>",
         "<ul class=\"tag-index\"><li><a href=\"/tags/condition/fixture/\">fixture</a></li><li><a href=\"/tags/condition/made-up/\">made up</a></li></ul>",
     ] {
         assert!(facet.contains(part), "{part:?} in {facet}");
     }
     assert_eq!(
         read("tags/condition/index.md"),
-        "# Conditions\n\n[Tags](/tags/index.md)\n\nWhat a face meets: the condition it is set against.\n\n- [fixture](/tags/condition/fixture/index.md)\n- [made up](/tags/condition/made-up/index.md)\n"
+        "# Conditions\n\n[Tags](/tags/index.md)\n\nWhat a face meets: the condition its working is set against, by association in its tradition or in the Wheel's reading of it.\n\n- [fixture](/tags/condition/fixture/index.md)\n- [made up](/tags/condition/made-up/index.md)\n"
     );
     for page in [
         "tags/index.html",
@@ -2350,7 +2350,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         concat!(
             "# Tags\n\n",
             "## Directions\n\nThe way a face works: clearing empties, grounds, dissolves, or eliminates; charging ignites, receives, energizes, or circulates.\n\n- [clearing](/tags/direction/clearing/index.md)\n- [charging](/tags/direction/charging/index.md)\n\n",
-            "## Conditions\n\nWhat a face meets: the condition it is set against.\n\n- [fixture](/tags/condition/fixture/index.md)\n- [made up](/tags/condition/made-up/index.md)\n\n",
+            "## Conditions\n\nWhat a face meets: the condition its working is set against, by association in its tradition or in the Wheel's reading of it.\n\n- [fixture](/tags/condition/fixture/index.md)\n- [made up](/tags/condition/made-up/index.md)\n\n",
             "## States\n\nWhat a face cultivates: the quality arrived at.\n\n- [made up](/tags/state/made-up/index.md)\n\n",
             "## Elements\n\nA face's element: void, earth, water, fire, or air.\n\n- [void](/tags/element/void/index.md)\n",
         )

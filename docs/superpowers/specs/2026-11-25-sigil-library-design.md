@@ -886,13 +886,24 @@ order:
   circulating). A tagged entry has exactly one. A direction is the face's
   own, and a strand is the braid's placement of a working: a working in a
   pass's charging strand may have an entry whose direction is clearing.
-- `condition`: what the face meets, the condition it is set against, as
-  `mental-noise`.
+- `condition`: what the face meets, the condition its working is set
+  against, by association in its tradition or in the Wheel's reading of it,
+  as `mental-noise`.
 - `state`: what the face cultivates, the quality arrived at, as `vacuity`.
 - `lineage`: the tradition or taxonomy the face is anchored in, as `spare`.
 - `element`: `void`, `earth`, `water`, `fire`, or `air`.
-- `body`: the body system or somatic locus the face works on, as
+- `body`: the body system or somatic locus the face's working is
+  associated with, in its tradition or in the Wheel's reading of it, as
   `nervous-system`.
+
+Condition and body are associations, not claims of effect, by the
+operator's decision of 2026-12-01: the tags page's note for each says a
+face's working is associated with its value, in its tradition or in the
+Wheel's reading of it, since the site's one notice that the faces are not
+medical devices stands in the colophon, and the facets keep their names.
+The Wheel's reading is named because the body is not the tradition's own
+ground for every working: the solve's operations are read in the body by
+the Wheel, not by alchemy.
 
 A value is lowercase words joined by hyphens: lowercase letters and digits,
 at most 40 characters. A page shows it with its hyphens as spaces, as

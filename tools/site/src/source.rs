@@ -88,7 +88,7 @@ pub const FACETS: [Facet; 6] = [
         key: "condition",
         label: "Condition",
         heading: "Conditions",
-        note: "What a face meets: the condition it is set against.",
+        note: "What a face meets: the condition its working is set against, by association in its tradition or in the Wheel's reading of it.",
         closed: None,
     },
     Facet {
@@ -116,7 +116,7 @@ pub const FACETS: [Facet; 6] = [
         key: "body",
         label: "Body",
         heading: "Body",
-        note: "The body system or somatic locus a face works on.",
+        note: "The body system or somatic locus a face's working is associated with, in its tradition or in the Wheel's reading of it.",
         closed: None,
     },
 ];

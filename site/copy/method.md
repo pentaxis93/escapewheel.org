@@ -31,4 +31,7 @@ Three consequences follow.
    horological design. Its form for ambient mode is a further reduction.
 
 Each entry is a worked example: the statement, its reduction, and the dial
-that encodes it.
+that encodes it. In *The Book of Pleasure* (1913), Spare asks that the
+sigil's form, whenever it comes to mind outside the magical act, be met
+with "a deliberate striving to forget it"; the Wheel publishes every
+encoding.
