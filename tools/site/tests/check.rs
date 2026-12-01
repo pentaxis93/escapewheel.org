@@ -1493,3 +1493,30 @@ fn a_face_the_installation_page_cannot_state_truly_is_refused() {
         "faces/panthera: its code reads [BLOOD_OXYGEN], and the Installation page has no word for it (tools/site/src/package.rs); its code reads [COMPLICATION.TEXT], and the Installation page has no word for it (tools/site/src/package.rs)",
     );
 }
+
+#[test]
+fn a_later_castings_prayer_stands_after_its_stations_earlier_faces() {
+    let s = site();
+    common::chords(s.path());
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    // Panthera's prayer appended at the end, as `add` would put it.
+    common::manifest(
+        s.path(),
+        &[
+            ("salt-and-void", "Salt & Void"),
+            ("datum-zero", "Datum Zero"),
+            ("tide-basin", "Tide Basin"),
+            ("meniscus", "Meniscus"),
+            ("nadir", "Nadir"),
+            ("cupel", "Cupel"),
+            ("panthera", "Panthera"),
+        ],
+    );
+    let found = problems(s.path());
+    assert_eq!(found.len(), 1, "{found:?}");
+    let want = found[0]
+        .strip_prefix("wheel/manifest: it must list each entry's prayer in the Wheel's order, under the entry's name: ")
+        .unwrap_or_else(|| panic!("{found:?}"));
+    let names: Vec<&str> = want.split(" | ").map(|l| &l[66..]).collect();
+    assert_eq!(names[..2], ["Salt & Void", "Panthera"], "{want}");
+}

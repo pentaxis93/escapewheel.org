@@ -105,7 +105,14 @@ printf '%s  %s\n' "$h" "Panthera" >> wheel/manifest
 ```
 
 The manifest lists the prayers in the Wheel's order, one per entry, under
-the entry's name. `target/bin/site check` proves all of this.
+the entry's name: by the station's number, and at one station in the order
+its faces were cast. The append above serves a face at a new station, the
+last; a face cast at a station that already holds one takes its line after
+that station's earlier faces, placed by hand, since Prayer Wheel's `add`
+appends and its README gives the edit by hand as the way to order a
+manifest. Every later prayer's number, its line's position, then moves by
+one, which nothing reads but Prayer Wheel's own log.
+`target/bin/site check` proves all of this.
 
 ## The Wheel's domains
 
