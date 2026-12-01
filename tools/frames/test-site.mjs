@@ -29,7 +29,7 @@
 // Usage: node tools/frames/test-site.mjs
 
 import { existsSync } from "node:fs";
-import { readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -75,6 +75,10 @@ const browser = await chromium.launch();
 // lay out a text field, and the search page has one.
 const full = await chromium.launch({ channel: "chromium" });
 let failed = 0;
+// How long a page may take to reach the state a check reads: a bound for a
+// page that never gets there, not a measure of the site's speed. A loaded
+// host can take minutes, and the waits it bounds judge nothing by how long.
+const SETTLE_MS = 180_000;
 const check = (ok, what) => { console.log(`${ok ? "ok" : "FAIL"} ${what}`); if (!ok) failed++; };
 const pixels = (p, id) => p.evaluate(i => document.querySelector(`#${i} canvas`).toDataURL(), id);
 // Shown: present and not hidden. Babbie has no system fonts, so text with no
@@ -87,7 +91,7 @@ const shown = (p, sel) => p.evaluate(s => {
 async function open(reducedMotion) {
   const p = await browser.newPage({ viewport: { width: 800, height: 900 }, reducedMotion });
   await p.goto(`${server.origin}/test.html`);
-  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: 30000 });
+  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: SETTLE_MS });
   return p;
 }
 
@@ -145,7 +149,7 @@ async function open(reducedMotion) {
   const asked = [];
   p.on("request", r => asked.push(new URL(r.url()).pathname));
   await p.goto(`${server.origin}/order.html`);
-  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: 30000 });
+  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: SETTLE_MS });
   const at = face => asked.indexOf(`/faces/${face}/resources.json`);
   check(at("12-analog-clock") >= 0 && at("15-ambient-mode") >= 0 && at("07-shape-primitives") > at("12-analog-clock") && at("07-shape-primitives") > at("15-ambient-mode"), "faces near the screen load before one far below, whatever the markup's order");
   check(await p.evaluate(() => document.getElementById("far").dataset.state) === "drawn", "and the far one is drawn too");
@@ -164,7 +168,7 @@ async function open(reducedMotion) {
   const held = new Promise(r => { release = r; });
   await p.route("**/faces/late-clock/resources.json", async route => { await held; await route.continue(); });
   await p.goto(`${server.origin}/held.html`);
-  await p.waitForFunction(() => document.getElementById("clock").dataset.state === "drawn", null, { timeout: 30000 });
+  await p.waitForFunction(() => document.getElementById("clock").dataset.state === "drawn", null, { timeout: SETTLE_MS });
   const frames = () => p.evaluate(() => window.__frames);
   const a = await pixels(p, "clock");
   const before = await frames();
@@ -175,7 +179,7 @@ async function open(reducedMotion) {
   const moved = await p.waitForFunction(n => window.__frames > n, before, { timeout: 25000, polling: 200 }).then(() => true, () => false);
   check(moved && await p.evaluate(() => document.documentElement.dataset.faces !== "settled"), "a face whose files stall holds the others still no longer than its turn");
   release();
-  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: 30000 });
+  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: SETTLE_MS });
   const late = await pixels(p, "late");
   await p.waitForTimeout(1500);
   check(await p.evaluate(() => document.getElementById("late").dataset.state) === "drawn" && late !== await pixels(p, "late"), "and the late face is drawn, and moves from the start");
@@ -186,7 +190,7 @@ async function open(reducedMotion) {
   const asked = [];
   p.on("request", r => asked.push(new URL(r.url()).pathname));
   await p.goto(`${server.origin}/twice.html`);
-  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: 30000 });
+  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: SETTLE_MS });
   const state = id => p.evaluate(i => document.getElementById(i).dataset.state, id);
   check(await state("clock") === "drawn" && await state("again") === "drawn", "one face draws in two wells");
   check(asked.filter(path => path === "/faces/12-analog-clock/resources.json").length === 1 && asked.filter(path => path === "/faces/12-analog-clock/watchface.xml").length === 1, "and its files are fetched once");
@@ -258,15 +262,32 @@ window.ready = true;
 }
 {
   // A kept face's files, in the rendered site, are asked for together: each
-  // is asked before the first of them has arrived.
+  // is asked before the first of them has arrived. Every file its map names
+  // is held unanswered until all of them are asked, so the verdict rests on
+  // what the module asks and not on how soon a loaded host answers: a module
+  // that waits for one file before it asks the next asks one, and no more.
   const site = await serve(join(root, "target/check-a"));
+  const tree = "/faces/salt-and-void/";
+  const map = JSON.parse(await readFile(join(root, "target/check-a", tree, "resources.json"), "utf8"));
+  const files = new Set([map.xml, ...map.assets.map(a => a.path), ...(map.strings ?? [])].map(f => tree + f));
+  const asked = new Set();
+  let release;
+  const answered = new Promise(r => { release = r; });
   const p = await full.newPage({ viewport: { width: 800, height: 900 } });
+  await p.route(url => files.has(url.pathname), async route => {
+    asked.add(new URL(route.request().url()).pathname);
+    if (asked.size === files.size) release();
+    await answered;
+    await route.continue();
+  });
   await p.goto(`${site.origin}/entries/0-salt-and-void/`);
-  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: 30000 });
-  const timing = await p.evaluate(() => performance.getEntriesByType("resource")
-    .filter(e => new URL(e.name).pathname.startsWith("/faces/salt-and-void/") && !e.name.endsWith("resources.json"))
-    .map(e => [e.startTime, e.responseEnd]));
-  check(timing.length > 1 && Math.max(...timing.map(t => t[0])) < Math.min(...timing.map(t => t[1])), `a face's files load together (${timing.length} files)`);
+  let bound;
+  await Promise.race([answered, new Promise(r => { bound = setTimeout(r, SETTLE_MS); })]);
+  clearTimeout(bound);
+  const together = asked.size;
+  release();
+  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: SETTLE_MS });
+  check(files.size > 1 && together === files.size, `a face's files load together (${together} of ${files.size} asked before any was answered)`);
   await p.close();
   await site.close();
 }
@@ -277,7 +298,7 @@ window.ready = true;
   const asked = [];
   p.on("request", r => asked.push(r.url()));
   await p.goto(`${site.origin}/search/`);
-  await p.waitForFunction(() => document.documentElement.dataset.search === "ready", null, { timeout: 30000 });
+  await p.waitForFunction(() => document.documentElement.dataset.search === "ready", null, { timeout: SETTLE_MS });
   const top = () => p.evaluate(() => document.getElementById("q").getBoundingClientRect().top);
   const found = () => p.evaluate(() => [...document.querySelectorAll(".search-results li a")].map(a => a.getAttribute("href")));
   const status = () => p.evaluate(() => document.querySelector(".search-status").textContent);
@@ -328,7 +349,7 @@ window.ready = true;
   const site = await serve(join(root, "target/check-a"));
   const entry = `/entries/${(await readdir(join(root, "target/check-a/entries")))[0]}/`;
   const address = `https://escapewheel.org${entry}`;
-  const ready = p => p.waitForFunction(() => document.documentElement.dataset.share === "ready", null, { timeout: 30000 });
+  const ready = p => p.waitForFunction(() => document.documentElement.dataset.share === "ready", null, { timeout: SETTLE_MS });
   const height = p => p.evaluate(() => document.querySelector(".share").getBoundingClientRect().height);
   {
     // A device with no share sheet, which can copy.
@@ -379,7 +400,7 @@ window.ready = true;
   const site = await serve(join(root, "target/check-a"));
   const entry = `/entries/${(await readdir(join(root, "target/check-a/entries")))[0]}/`;
   const box = (p, sel) => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height }; }, sel);
-  const settled = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 30000 });
+  const settled = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
   {
     // A phone, under a finger.
     const context = await full.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
@@ -483,7 +504,7 @@ window.ready = true;
     check(dial.links.length > 0 && dial.links.join() === dial.parts.join(), `each domain on the dial is a link to its page (${dial.links.length} of ${dial.parts.length})`);
     check(dial.focused, "and the keyboard reaches it");
     await p.goto(`${site.origin}${hub}`);
-    await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 30000 });
+    await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
     await p.evaluate(() => document.fonts.ready);
     const ledgers = await turns(p);
     // A phone keeps the two columns, so that the strands are seen as two
@@ -519,7 +540,7 @@ window.ready = true;
     const context = await full.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: scale });
     const p = await context.newPage();
     await p.goto(`${site.origin}${hub}`);
-    await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 30000 });
+    await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
     await p.evaluate(() => document.fonts.ready);
     const ledgers = await turns(p);
     check(ledgers.length > 0 && ledgers.every(columns), `wide at ${zoom}: each strand of a pass is one column, every name of it on one line (${ledgers.length} passes)`);
@@ -564,8 +585,8 @@ window.ready = true;
   }
   for (const path of pages) {
     await p.goto(`${site.origin}${path}`);
-    await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 30000 });
-    if (path.startsWith("/search/")) await p.waitForFunction(() => document.documentElement.dataset.search === "ready");
+    await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
+    if (path.startsWith("/search/")) await p.waitForFunction(() => document.documentElement.dataset.search === "ready", null, { timeout: SETTLE_MS });
     const [wide, screen] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     check(wide <= screen, `${path} fits a phone's width (${wide} of ${screen} px)`);
   }
