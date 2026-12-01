@@ -3092,3 +3092,62 @@ fn the_wheels_order_is_the_stations_number_then_casting_order() {
         assert!(page.contains(part), "{part:?} in {page}");
     }
 }
+
+/// Each `<entry>…</entry>` of a feed, in its order.
+fn feed_items(feed: &str) -> Vec<String> {
+    feed.split("<entry>")
+        .skip(1)
+        .map(|item| format!("<entry>{}", &item[..item.find("</entry>").unwrap() + 8]))
+        .collect()
+}
+
+#[test]
+fn the_feed_lists_its_items_by_publication_newest_first() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let items = feed_items(&feed);
+    let ids: Vec<Vec<String>> = items.iter().map(|i| entry_order(i)).collect();
+    assert_eq!(
+        ids.iter().map(|i| i[0].as_str()).collect::<Vec<_>>(),
+        [
+            "2-nadir",
+            "0-panthera",
+            "2-meniscus",
+            "2-tide-basin",
+            "3-cupel",
+            "1-datum-zero",
+            "0-salt-and-void"
+        ],
+        "{feed}"
+    );
+    assert!(items[0].contains("<published>2026-11-30T00:00:02Z</published>"));
+    for item in &items[2..4] {
+        assert!(item.contains("<published>2026-11-28T00:00:02Z</published>"));
+    }
+    let head = &feed[..feed.find("<entry>").unwrap()];
+    assert!(
+        head.contains("<updated>2026-11-30T00:00:02Z</updated>"),
+        "{head}"
+    );
+}
+
+#[test]
+fn a_feed_item_does_not_change_when_another_face_is_published() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let before = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
+    entry(s.path(), 0, "panthera", "Panthera");
+    common::published(s.path(), "0-panthera", "2026-12-02");
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let after = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
+    assert_eq!(after.len(), 2);
+    assert!(after[0].contains("/entries/0-panthera/"), "{}", after[0]);
+    assert_eq!(after[1], before[0]);
+}

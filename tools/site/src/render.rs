@@ -2634,7 +2634,11 @@ fn feed(
         origin = escape(&settings.origin)
     );
     let names = wheel_names(parts, entries);
-    for (entry, _) in entries.iter().rev() {
+    // Publication's order, the newest first: the day, then the Wheel's order,
+    // in which the entries already stand, so a stable sort by day is enough.
+    let mut by_day: Vec<&Kept> = entries.iter().collect();
+    by_day.sort_by_key(|(e, _)| day(&e.facts.published));
+    for (entry, _) in by_day.into_iter().rev() {
         let url = escape(&format!("{}/entries/{}/", settings.origin, entry.slug));
         let at = instant(entry);
         let _ = write!(
