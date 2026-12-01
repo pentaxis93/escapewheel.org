@@ -12,6 +12,11 @@
 // - the canvas is the dial's shown size in device pixels, so it is sharp at
 //   every size, and it follows the dial when the window or the phone turns;
 // - a face off-screen stops drawing;
+// - while any face of the page is still loading, a face that is drawn holds
+//   still but for a step each second: a face in motion takes the processor
+//   the others need, and on a slow phone doubles the time until the last of
+//   them is drawn. Once each is drawn or has given up its turn, all move
+//   freely, and one drawn later moves from the start;
 // - under reduced motion it draws the current instant once a minute;
 // - a face has two forms, the active and the ambient, and a large well's
 //   control names both and shows which is chosen. A face starts active.
@@ -48,6 +53,13 @@ async function loadTree(tree) {
   return { xml, assets: new Map([...assets, ...strings]) };
 }
 
+// A tree is fetched once, however many of the page's wells draw it.
+const trees = new Map();
+function tree(url) {
+  if (!trees.has(url)) trees.set(url, loadTree(url));
+  return trees.get(url);
+}
+
 function ticks(dial) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
@@ -76,15 +88,15 @@ async function draw(canvas) {
   const forms = well.querySelector(".forms");
   try {
     if (well.classList.contains("well-large")) ticks(dial);
-    const face = await loadTree(canvas.dataset.face);
+    const face = await tree(canvas.dataset.face);
     const side = Math.max(1, Math.round(dial.getBoundingClientRect().width * devicePixelRatio));
     let ambient = false;
     let visible = true;
     const options = () => ({
       ambient,
       visible,
-      animate: visible && !reduced.matches,
-      time: reduced.matches ? new Date() : undefined,
+      animate: visible && !reduced.matches && !loading,
+      time: reduced.matches || loading ? new Date() : undefined,
       ambientTransitionDurationMs: reduced.matches ? 0 : undefined,
     });
     const result = await renderWatchFace(canvas, {
@@ -98,6 +110,20 @@ async function draw(canvas) {
     });
     well.dataset.state = "drawn";
     well.dataset.visible = "true";
+    // A step waits for the one before it, so that a slow draw gathers no
+    // queue behind it.
+    let stepped = Promise.resolve();
+    let stepping = false;
+    const turn = {
+      step: () => {
+        if (stepping || !visible || reduced.matches) return;
+        stepping = true;
+        stepped = result.update({ time: new Date() }).catch(() => {}).finally(() => { stepping = false; });
+      },
+      free: () => stepped.then(() => result.update(options())),
+    };
+    drawn.push(turn);
+    if (!loading) turn.free();
     new ResizeObserver(() => {
       const now = Math.max(1, Math.round(dial.getBoundingClientRect().width * devicePixelRatio));
       if (now !== canvas.width) result.update({ width: now, height: now });
@@ -134,6 +160,12 @@ async function draw(canvas) {
 // A face holds its turn until it is drawn, or for SLOT_MS at most, so that a
 // face whose files stall does not hold back the rest; it goes on loading.
 // The page is settled once every face is drawn or has failed.
+// While any is still loading, those drawn step once a second. A face is
+// loading until it is drawn or has failed, or has given up its turn.
+let loading = true;
+const drawn = [];
+const turns = [];
+const stepper = setInterval(() => { for (const face of drawn) face.step(); }, 1000);
 const waiting = [...document.querySelectorAll("canvas[data-face]")];
 const near = new Set();
 const drawing = [];
@@ -157,7 +189,9 @@ function pump() {
     running++;
     const done = draw(canvas);
     drawing.push(done);
-    Promise.race([done, new Promise((r) => setTimeout(r, SLOT_MS))]).then(() => {
+    const turn = Promise.race([done, new Promise((r) => setTimeout(r, SLOT_MS))]);
+    turns.push(turn);
+    turn.then(() => {
       running--;
       pump();
     });
@@ -170,5 +204,9 @@ for (const canvas of waiting) seen.observe(canvas);
 setTimeout(pump, 1000);
 if (!waiting.length) allStarted();
 await started;
+await Promise.all(turns);
+loading = false;
+clearInterval(stepper);
+for (const face of drawn) face.free();
 await Promise.all(drawing);
 document.documentElement.dataset.faces = "settled";

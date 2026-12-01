@@ -1018,6 +1018,11 @@ specimen:
 - A data source a browser lacks (heart rate, steps, battery) reads the
   neutral sample data the face's manifest names. The colophon says so.
 - A face that is off-screen stops drawing.
+- While any face of the page is still loading, a face that is drawn holds
+  still but for a step each second, and all move freely once each is drawn
+  or has given up its turn. A
+  face in motion takes the processor the others need to load.
+- A face's tree is fetched once, however many wells of a page draw it.
 - Under reduced motion, a face draws the current instant once a minute and
   does not animate.
 - Without script, or when drawing fails, the dial well stands as an empty
@@ -1211,7 +1216,11 @@ service, since the tailnet also holds the city's servers.
   fixtures, as face-code's proof tests are. It draws; its canvas follows
   the dial's size; it stops when scrolled off-screen; it holds one instant
   under reduced motion; faces near the screen load before one far below,
-  and a face's files load together; every face as served draws as its kept
+  and a face's files load together; while one face is still loading, a face
+  already drawn takes no animation frame and steps with the clock, and
+  moves freely once the other is drawn or has given up its turn; a face in
+  two wells is fetched once;
+  every face as served draws as its kept
   face does, pixel for pixel, on days that set every weekday; the control
   of its two forms shows which is chosen, changes the form by pointer and
   by keyboard, and redraws at once; and a face that cannot be drawn leaves

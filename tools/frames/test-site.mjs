@@ -2,7 +2,9 @@
 // three of wff_web's own fixtures (proof/test/): it draws; its canvas
 // follows the dial's size; a face scrolled off-screen stops drawing; under
 // reduced motion a face holds its instant; faces near the screen load before
-// one far below, and a face's files load together; a face as served draws
+// one far below, and a face's files load together; while one is still
+// loading, a face already drawn steps once a second and takes no animation
+// frame; a face in two wells is fetched once; a face as served draws
 // as its kept face does; the control of a face's
 // two forms names Active and Ambient, shows which is chosen, changes the
 // form and redraws at once, under reduced motion too, answers the keyboard,
@@ -44,6 +46,8 @@ ${well("clock", "12-analog-clock", false)}${well("ambient", "15-ambient-mode", t
 const server = await serve(root, {
   mounts: {
     "/faces/": join(root, "proof/test"),
+    // The clock again at an address of its own: a second face that moves.
+    "/faces/late-clock/": join(root, "proof/test/12-analog-clock"),
     "/assets/face.js": join(root, "site/face.js"),
     "/assets/wff_web.js": join(root, "vendor/wff_web/dist/index.js"),
   },
@@ -55,6 +59,12 @@ const server = await serve(root, {
 <div style="position:absolute;top:6000px">${well("far", "07-shape-primitives", false)}</div>
 ${well("clock", "12-analog-clock", false)}${well("ambient", "15-ambient-mode", false)}
 <div style="height:7000px"></div><script type="module" src="/assets/face.js"></script>`],
+    // Two faces that move, one of which the test holds back.
+    "/held.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><body style="margin:0">
+${well("clock", "12-analog-clock", false)}${well("late", "late-clock", false)}<script type="module" src="/assets/face.js"></script>`],
+    // One face in two wells.
+    "/twice.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><body style="margin:0">
+${well("clock", "12-analog-clock", false)}${well("again", "12-analog-clock", false)}<script type="module" src="/assets/face.js"></script>`],
   },
 });
 
@@ -138,6 +148,47 @@ async function open(reducedMotion) {
   const at = face => asked.indexOf(`/faces/${face}/resources.json`);
   check(at("12-analog-clock") >= 0 && at("15-ambient-mode") >= 0 && at("07-shape-primitives") > at("12-analog-clock") && at("07-shape-primitives") > at("15-ambient-mode"), "faces near the screen load before one far below, whatever the markup's order");
   check(await p.evaluate(() => document.getElementById("far").dataset.state) === "drawn", "and the far one is drawn too");
+  await p.close();
+}
+{
+  // While one face's files are held back, the one already drawn takes no
+  // animation frame, and steps with the clock.
+  const p = await browser.newPage({ viewport: { width: 800, height: 900 } });
+  await p.addInitScript(() => {
+    window.__frames = 0;
+    const raf = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = f => { window.__frames++; return raf(f); };
+  });
+  let release;
+  const held = new Promise(r => { release = r; });
+  await p.route("**/faces/late-clock/resources.json", async route => { await held; await route.continue(); });
+  await p.goto(`${server.origin}/held.html`);
+  await p.waitForFunction(() => document.getElementById("clock").dataset.state === "drawn", null, { timeout: 30000 });
+  const frames = () => p.evaluate(() => window.__frames);
+  const a = await pixels(p, "clock");
+  const before = await frames();
+  await p.waitForTimeout(2500);
+  check(await p.evaluate(() => document.documentElement.dataset.faces !== "settled") && await frames() === before, "while another face is loading, a drawn face takes no animation frame");
+  check(a !== await pixels(p, "clock"), "and steps with the clock all the same");
+  // The held face gives up its turn after a while, and the drawn one moves.
+  const moved = await p.waitForFunction(n => window.__frames > n, before, { timeout: 25000, polling: 200 }).then(() => true, () => false);
+  check(moved && await p.evaluate(() => document.documentElement.dataset.faces !== "settled"), "a face whose files stall holds the others still no longer than its turn");
+  release();
+  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: 30000 });
+  const late = await pixels(p, "late");
+  await p.waitForTimeout(1500);
+  check(await p.evaluate(() => document.getElementById("late").dataset.state) === "drawn" && late !== await pixels(p, "late"), "and the late face is drawn, and moves from the start");
+  await p.close();
+}
+{
+  const p = await browser.newPage({ viewport: { width: 800, height: 900 } });
+  const asked = [];
+  p.on("request", r => asked.push(new URL(r.url()).pathname));
+  await p.goto(`${server.origin}/twice.html`);
+  await p.waitForFunction(() => document.documentElement.dataset.faces === "settled", null, { timeout: 30000 });
+  const state = id => p.evaluate(i => document.getElementById(i).dataset.state, id);
+  check(await state("clock") === "drawn" && await state("again") === "drawn", "one face draws in two wells");
+  check(asked.filter(path => path === "/faces/12-analog-clock/resources.json").length === 1 && asked.filter(path => path === "/faces/12-analog-clock/watchface.xml").length === 1, "and its files are fetched once");
   await p.close();
 }
 {
