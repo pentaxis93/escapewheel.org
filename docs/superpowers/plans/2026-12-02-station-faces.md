@@ -934,3 +934,729 @@ Verify: `bin/check` passes, with the new checks printed `ok` by
   chord's checks unchanged.
 - **Step 3: Commit.**
   `git commit -am "Prove the section under the map and its entry in a browser"`
+
+---
+
+### Part 3: escapewheel.org, the feed
+
+**Built by:** a hand. **Depends on:** Part 2.
+
+An item follows its own entry, and nothing else moves it: a correction
+moves its `<updated>`, and the item of a face with no station is named and
+ordered as the spec gives. Proven on made-up entries; no entry of the
+Wheel's own has `corrected` until the deploy, so `feed.xml` is byte for
+byte the base's.
+
+**Requirements**
+
+1. An item's `<id>` and `<published>` are as now. Its `<updated>` is its
+   published instant, or, where its entry has `corrected`, that day's
+   instant, made as every instant is: the day, with the entry's number
+   counted as seconds from midnight.
+2. The feed's own `<updated>` is the latest instant any item bears,
+   published or updated.
+3. The feed's order is publication's: the published day, then the
+   entry's number, then the Wheel's order, the newest first. It never
+   reads `<updated>`.
+4. The item of a face with no station has the face's name alone as its
+   title, its tags as its categories with no domain among them, and its
+   own line as its summary.
+5. The chord's line is as it was: only in the item of a face published at
+   a station that already held one.
+6. The sitemap's `<lastmod>` for an entry is its `corrected` day where it
+   has one.
+7. Three cases are proven apart: an item with no `corrected` is byte for
+   byte the base's; a corrected item of a stationed face differs only in
+   `<updated>` and its content; the item of a face with no station
+   differs also in its title, its categories, and its summary.
+8. Two items may bear one `<updated>`, and the feed renders them in
+   publication's order all the same.
+
+#### Task 3.1: a correction moves an item's updated date
+
+**Covers:** 1, 2, 6, 8
+
+Verify: `cargo test -p site --test render` passes with Step 1's tests;
+`bin/check` passes; `cmp target/base/feed.xml target/after/feed.xml` and
+the same for `sitemap.xml` report no difference after
+`target/bin/site render --preview --out target/after`.
+
+**Files:**
+- Modify: `tools/site/src/render.rs` (`instant`, `feed`, `sitemap`)
+- Test: `tools/site/tests/render.rs`
+
+- **Step 1: Write the failing tests,** on `chords`:
+  - `a_correction_moves_an_items_updated_and_nothing_else_of_its_dates`:
+    render once; set `corrected = 2026-12-05` on Cupel's entry (number
+    3); render again. Cupel's item has
+    `<published>2026-11-27T00:00:03Z</published>` in both and
+    `<updated>2026-12-05T00:00:03Z</updated>` in the second; its `<id>` is
+    the same; every other item is byte for byte the same; and the feed's
+    own `<updated>` is `2026-12-05T00:00:03Z`.
+  - `two_corrected_items_may_bear_one_instant`: with the same `corrected`
+    day on Tide Basin's and Meniscus's entries (both number 2), both
+    items bear `<updated>2026-12-05T00:00:02Z</updated>`, and the feed's
+    order of items is what it was.
+  - `the_sitemap_dates_a_corrected_entry_by_its_correction`: Cupel's
+    `<lastmod>` is `2026-12-05`, and every other entry's is its published
+    day.
+- **Step 2: Run them.** Expected: FAIL.
+- **Step 3: Implement.**
+
+  ```rust
+  /// An instant of `day` for the entry numbered `n`: the day, with the
+  /// number counted as seconds from midnight, so that it is a valid date
+  /// for every number the Wheel can reach and never comes from the time
+  /// of the build.
+  fn instant_of(day: &str, n: u32) -> String;
+
+  /// The instant an entry was published.
+  fn instant(entry: &Entry) -> String;
+
+  /// The instant an entry's item was last changed: the day it was
+  /// corrected, where it has been, and else the instant it was published.
+  /// A correction is meant to be seen, so it moves this and nothing else
+  /// (the operator's decisions of 2 December 2026).
+  fn updated(entry: &Entry) -> String;
+  ```
+
+  `feed` writes `<published>` from `instant` and `<updated>` from
+  `updated`, and takes its own `<updated>` as the maximum of `updated`
+  over the entries. `sitemap` gives
+  `entry.facts.corrected.as_ref().map_or_else(|| day(&published), day)`.
+  Then search the tests bridges-structure added for one that holds an
+  item's `<updated>` equal to its `<published>`
+  (`grep -n 'updated' tools/site/tests/render.rs`): where one does, it
+  holds for an entry with no `corrected`, and says so in its name or its
+  comment; change no assertion on an uncorrected entry.
+- **Step 4: Check.** `cargo test -p site`, `bin/check`, and the two
+  comparisons in Verify.
+- **Step 5: Commit.**
+  `git commit -am "Move a feed item's updated date when its entry is corrected"`
+
+#### Task 3.2: the item of a face with no station, and the feed's own order
+
+**Covers:** 3, 4, 5, 7
+
+Verify: `cargo test -p site --test render` passes with Step 1's tests;
+`bin/check` passes; `cmp target/base/feed.xml target/after/feed.xml`
+reports no difference.
+
+**Files:**
+- Modify: `tools/site/src/render.rs` (`feed`)
+- Test: `tools/site/tests/render.rs`
+
+- **Step 1: Write the failing tests,** on `chords`:
+  - `the_item_of_a_face_with_no_station_is_named_and_filed_by_itself`:
+    Athanor's item has `<title>Athanor</title>`, no `<category>` whose
+    term is a part's label, and
+    `<summary>A made-up line of its own.</summary>`; given a tag, it has
+    that tag's category. Its content opens with no "Chord at" line.
+  - `the_feed_keeps_publications_order_with_a_face_at_no_station`:
+    Athanor (number 2, 2026-11-29) and Panthera (number 0, 2026-11-29)
+    share a day; the feed sets Athanor's item before Panthera's, the
+    higher number first, though Athanor stands last in the Wheel's order.
+    With Athanor's day set to Nadir's (number 2, 2026-11-30) they are
+    alike in day and number, and Athanor's item comes first: of two alike
+    it is second in publication's order, and the feed runs newest first.
+  - `the_three_cases_of_a_changed_item`: against a first rendering, (a)
+    an entry untouched gives the same bytes; (b) Cupel with `corrected`
+    and one changed sentence differs only in `<updated>` and `<content>`;
+    (c) Tide Basin moved from its station's list to `apart.toml`, with
+    `corrected`, differs in `<title>`, `<category>`, `<summary>`,
+    `<updated>`, and `<content>`, and in nothing else; and Meniscus's
+    item, published into that chord, keeps its "Chord at" line only while
+    an earlier face is still listed there.
+- **Step 2: Run them.** Expected: FAIL.
+- **Step 3: Implement.** The title is `titled(entry)`. The sort becomes
+
+  ```rust
+  // Publication's order, the newest first: the day, then the number, and
+  // of entries alike in both the Wheel's order, in which they already
+  // stand, so a stable sort is enough. A face with no station keeps the
+  // number it was cast at and stands last in the Wheel's order.
+  by_day.sort_by_key(|(e, _)| (day(&e.facts.published), e.facts.number));
+  ```
+
+  The summary is `describe`, which Task 2.4 gave the line; the category
+  of the part is already written only where `place` finds one.
+  `chord_line` is not changed. `newest` is not changed: its key is the
+  same, and of equal keys it takes the last, which is the face with no
+  station.
+- **Step 4: Check.** `cargo test -p site`, `bin/check`, and the
+  comparison in Verify.
+- **Step 5: Commit.**
+  `git commit -am "Name the feed's item of a face with no station by the face alone, and sort the feed on its own key"`
+
+---
+
+### Part 4: escapewheel.org, the Wheel's own sources
+
+**Built by:** a hand. **Depends on:** Part 3.
+
+The Wheel's own sources take the shape: № 9 lists Perfusion alone, Unison
+is the one face of `apart.toml`, and the Escape Wheel's manifest sets its
+prayer last. From here the rendered site differs from the base: this part
+ends with a reading of what changed.
+
+**Requirements**
+
+1. In `site/wheel/0-hub.toml` Vyāna's `faces` is `["perfusion"]`.
+2. `site/wheel/apart.toml` is the spec's, word for word: the heading, and
+   Unison with `at = 9`, its line, its sentence, and its note.
+3. `wheel/manifest` holds the same twelve lines, Unison's last, and no
+   file under `wheel/` but the manifest changes.
+4. `wheel/docs/README.md` says where the line of a face with no station
+   goes.
+5. `bin/check` passes, and the rendered site differs from the base only
+   as the spec gives.
+
+#### Task 4.1: № 9, the file, and the manifest
+
+**Covers:** 1, 2, 3, 5
+
+Verify: `bin/check` passes; `git diff --stat HEAD~1 -- wheel` names
+`wheel/manifest` alone; and each point of Step 3 is read true in
+`target/after`.
+
+**Files:**
+- Modify: `site/wheel/0-hub.toml`, `wheel/manifest`
+- Create: `site/wheel/apart.toml`
+
+- **Step 1: Turn the sources,** in one commit, since the check holds
+  them together. In `0-hub.toml`, under Vyāna:
+  `faces = ["perfusion"]`. Create `site/wheel/apart.toml` from the spec's
+  [The sources](../specs/2026-12-02-station-faces-design.md#the-sources),
+  copying the block there exactly:
+
+  ```toml
+  heading = "Station not yet known"
+
+  [[face]]
+  face = "unison"
+  at = 9
+  line = "The five sheaths ringing as one bell."
+  text = "Unison was cast at № 9 and proved to work something other than its station. It is of the Wheel, and where it stands in the Wheel is still open."
+  note = "Cast on 29 November 2026 at № 9, for Vyāna. What it works is not Vyāna: its statement rings all five *kośas*, where Vyāna moves within one. Its station in the Wheel is not yet known."
+  ```
+
+  In `wheel/manifest`, move Unison's line, whole, from its place after
+  Thermal's to the end of the file, keeping the final line feed.
+- **Step 2: Check.** `target/bin/site check`, then `bin/check`.
+  Expected: pass. A refusal that names the manifest prints the order it
+  wants; set the lines so.
+- **Step 3: Read what changed.**
+  `target/bin/site render --preview --out target/after`, and read, in
+  `target/after`:
+  - `/index.html`: the section under the map, with Unison's sentence and
+    its face; the key holds no line "A station holding a chord"; the hand
+    stands on № 10.
+  - `/wheel/hub/index.html`: Vyāna's turn shows Perfusion alone, as
+    `№ 9 Perfusion`.
+  - `/entries/9-unison/index.html`: the head links up to the section,
+    bears no number, and holds the line and the note, with *kośas* and
+    Vyāna linked in the note; no chord; the foot row leads to the Wheel
+    alone.
+  - `/entries/9-perfusion/index.html`: no chord; its foot row reads
+    Thermal before it and Diaphane after.
+  - `/entries/8-thermal/` leads on to Perfusion, and `/entries/10-diaphane/`
+    back to it.
+  - `/install/`: Unison last, headed by its name alone.
+  - `feed.xml`: Perfusion's item opens with no "Chord at" line; Unison's
+    title is `Unison`, and it has no category `The Hub`; every item's
+    `<id>`, `<published>`, and `<updated>` are the base's.
+  - `diff <(grep -c 'chord-mark' target/base/index.html) <(grep -c 'chord-mark' target/after/index.html)`
+    shows the dial lost its one chord mark.
+
+  Any other difference in `diff -r target/base target/after`, outside
+  these pages, their twins, the search index, `llms.txt`, and the
+  sitemap's order, is read and explained in the commit's body, or is a
+  fault to mend.
+- **Step 4: Commit.**
+  `git commit -am "Set Unison apart from the stations, and leave № 9 to Perfusion"`,
+  with the body naming the operator's decisions of 2 December 2026
+  (16:15Z and 16:29Z) and what the reading of Step 3 found.
+
+#### Task 4.2: the Escape Wheel's own document
+
+**Covers:** 4
+
+Verify: `wheel/docs/README.md` says the three things of Step 1, and
+`bin/check` passes.
+
+**Files:**
+- Modify: `wheel/docs/README.md`
+
+- **Step 1: Say the order whole.** Where the document gives the
+  manifest's order (the station's number, and at one station the order
+  its faces were cast), add: that the prayers of the faces with no
+  station come after all of those, in the order `site/wheel/apart.toml`
+  lists them, so that such a prayer is the last of a circuit; that
+  `site check` holds the manifest to this; and that every prayer turns,
+  an earlier sibling's as well as a later one's, so a station that holds
+  more faces sounds more often in a circuit, which the operator holds
+  true to the work (2 December 2026). Write it in the document's own
+  words and tense, and name no state.
+- **Step 2: Commit.**
+  `git commit -am "Say where the prayer of a face with no station turns"`
+
+---
+
+### Part 5: escapewheel.org, the corrections
+
+**Built by:** a hand. **Depends on:** Part 4.
+
+The operator's rule of 2 December 2026 (16:34Z): the site keeps nothing
+that is no longer true. Every text the spec's
+[The corrections](../specs/2026-12-02-station-faces-design.md#the-corrections)
+names is replaced by the wording given there, which the operator approved
+at 16:48Z and 17:23Z. This part writes no sentence of its own.
+
+**Requirements**
+
+1. Unison's `function.md`, `synthesis.md`, `reflections.md`, the
+   paragraph of its `formulation.md` under the statement, and the
+   statement's line of its `crafting.md` are the spec's, byte for byte.
+   Its `field-notes.md` and the statement itself are untouched.
+2. Unison's tags are the spec's ten, in the spec's order, and
+   `site/tags.toml` shows `vedanta` as "Vedānta".
+3. The second paragraph of Perfusion's `field-notes.md`, the phrase in
+   Diaphane's `function.md`, and the phrase in Diaphane's
+   `field-notes.md` are the spec's.
+4. The glossary's Chord ends with the spec's sentence. The term for the
+   five sheaths holds the spec's clause, with a second reading recorded
+   and a new seal.
+5. No other sentence of any entry, and no other definition, changes.
+6. Every fact of form Unison's entry states is still true of its kept
+   code.
+7. The patch lists every term link the corrections make or unmake.
+8. No entry has `corrected` yet: the deploy sets it.
+
+#### Task 5.1: Unison's sections and tags
+
+**Covers:** 1, 2, 5, 6
+
+Verify: for each of the five files, the text between its markers in the
+spec, with the block quote's `> ` taken off each line, is the file,
+compared by `diff`; `git diff --stat` names those five files,
+`entries/9-unison/entry.toml`, and `site/tags.toml` alone; and
+`bin/check` passes.
+
+**Files:**
+- Modify: `entries/9-unison/function.md`, `synthesis.md`, `formulation.md`, `crafting.md`, `reflections.md`, `entry.toml`
+- Modify: `site/tags.toml`
+
+- **Step 1: Replace the texts.** For `function.md`, `synthesis.md`, and
+  `reflections.md` the file is the spec's block for it, whole: each
+  paragraph on one line, a blank line between paragraphs, one line feed
+  at the end. In `formulation.md` the first block, the statement
+  `> THIS MY WISH FIVE SHEATHS ONE BELL`, stays exactly, and the
+  paragraph under it is replaced by the spec's. In `crafting.md` one line
+  changes: `  - Statement of intent: THIS MY WISH FIVE SHEATHS ONE BELL, Vyāna.`
+  becomes `  - Statement of intent: THIS MY WISH FIVE SHEATHS ONE BELL.`,
+  with its indentation kept. Unison's entry writes its Sanskrit terms
+  without emphasis, and the spec's texts keep that.
+- **Step 2: Prove each is the spec's.** For each file, cut its block
+  from the spec and compare:
+
+  ```sh
+  spec=docs/superpowers/specs/2026-12-02-station-faces-design.md
+  awk '/^\*\*`function.md`,\*\*/{on=1;next} on&&/^\*\*`/{exit} on&&/^>/{sub(/^> ?/,"");print}' "$spec" \
+    | diff - entries/9-unison/function.md
+  ```
+
+  and the same with `synthesis.md` and `reflections.md` in the pattern
+  and the path. Expected: no difference. For `formulation.md` compare the
+  spec's paragraph with the file's third line onward; for `crafting.md`
+  read the one line.
+- **Step 3: Set the tags,** in `entry.toml`, as the spec's line:
+
+  ```toml
+  tags = ["direction:charging", "condition:bracing", "condition:fragmentation", "state:coherence", "state:diffused-awareness", "lineage:vedanta", "lineage:spare", "lineage:chaos-magic", "element:void", "body:nervous-system"]
+  ```
+
+  and in `site/tags.toml`, under `[shown]`: `vedanta = "Vedānta"`.
+  `site check` refuses a shown word no tag holds, and a tag whose word
+  needs one is not refused for lacking it, so read `/tags/lineage/vedanta/`
+  in a rendering and see the page's heading read `Vedānta`.
+- **Step 4: Check the facts of form.** The corrected texts state no new
+  fact of form: Reflections keeps its hands, numerals, bead, and rings,
+  and Morphology changes one line that states none. Read
+  `docs/new-entry.md`'s section 6 and confirm against
+  `faces/unison/face/watchface.xml` the facts Reflections still states:
+  the time as numerals at the center, a seconds bead on the outermost
+  ring, and five rings that expand outward.
+- **Step 5: Check.** `target/bin/site check`, then `bin/check`.
+  `site check` may refuse a glossary term whose only use the corrections
+  removed, or report nothing: read what it says, and where a term's last
+  use on the site is gone, name the term in the commit's body and on the
+  part's bead for the liaison, and change no definition for it here.
+- **Step 6: Commit.**
+  `git commit -am "Correct Unison's entry: it is not Vyāna, and its station is not yet known"`,
+  with the body naming the operator's rule of 16:34Z and approval of
+  16:48Z and 17:23Z on 2 December 2026.
+
+#### Task 5.2: the lines in Perfusion's and Diaphane's entries
+
+**Covers:** 3, 5
+
+Verify: `git diff --stat HEAD~1` names the three files alone, with one
+paragraph changed in the first and one phrase in each of the others, and
+`bin/check` passes.
+
+**Files:**
+- Modify: `entries/9-perfusion/field-notes.md`, `entries/10-diaphane/function.md`, `entries/10-diaphane/field-notes.md`
+
+- **Step 1: Replace.** In Perfusion's `field-notes.md` the second
+  paragraph, which opens "Standing beside Unison at the same station",
+  becomes the spec's, whole:
+
+  > Coming after Unison, Perfusion first registered as a descent, and then as a return: the turn resembled going back to the opening chapters of a textbook after realizing that a whole foundational dimension had been passed over on the first read.
+
+  In Diaphane's `function.md`, "following Unison (Vyāna) across the
+  Braid" becomes "following Vyāna across the Braid". In Diaphane's
+  `field-notes.md`, "allowing Unison to remain as an alternate form"
+  becomes "allowing Unison to stand as a working of its own". Nothing
+  else in either file changes: every other sentence of the notes says
+  what was seen, felt, or done, and stands.
+- **Step 2: Check.** `git diff` shows exactly those changes; `bin/check`.
+- **Step 3: Commit.**
+  `git commit -am "Take out of two entries the claims that Unison is Vyāna and that № 9 holds a chord"`
+
+#### Task 5.3: the glossary's two changes
+
+**Covers:** 4, 5
+
+Verify: `target/bin/site check` passes; `site/glossary-readings.md`
+holds a reading under the sheaths' term with its new seal; `git diff`
+of `site/glossary.toml` shows two definitions and one seal changed.
+
+**Files:**
+- Modify: `site/glossary.toml`, `site/glossary-readings.md`
+
+- **Step 1: Chord.** It is a term of the site's own (`own = true`) and
+  takes no seal. Its definition gains, at its end, after "and none ranks
+  above another.", the spec's sentence:
+
+  > All of them hold that one archetype, so that to wear any one is to wear the station.
+
+- **Step 2: The five sheaths.** Find the term whose definition holds
+  "joins them to the five vāyus" (`grep -n 'joins them to the five' site/glossary.toml`).
+  In it, "Here Unison's five concentric rings are its five sheaths, and
+  its statement FIVE SHEATHS ONE BELL joins them to the five vāyus;"
+  becomes "Here Unison's five concentric rings are its five sheaths,
+  which its statement FIVE SHEATHS ONE BELL has ring as one;". No other
+  word of it changes.
+- **Step 3: The second reading.** The term is sealed, and
+  `target/bin/site check` now refuses it as changed after its reading.
+  Run `skills/glossary-pass/SKILL.md` for this one term, as the skill
+  gives for a term changed: a second reader, which did not write the
+  change, reads the definition as it now stands against its cited
+  sources; its verdict on each sentence, with the words it quotes,
+  replaces the term's reading in `site/glossary-readings.md` under the
+  new seal; and the term's `sealed` takes `target/bin/site seal <name>`.
+  The changed clause speaks of Unison's face and statement and cites no
+  source of a lineage; the reading says so of that sentence. If the
+  second reader finds any other sentence at fault, stop and mail the
+  liaison: that is outside this change.
+- **Step 4: Check.** `target/bin/site check`, then `bin/check`.
+- **Step 5: Commit.**
+  `git commit -am "Give Chord its test, and say truly what Unison's statement does with the five sheaths"`
+
+#### Task 5.4: the links made and unmade
+
+**Covers:** 7, 8
+
+Verify: the file of Step 1 exists in the scratch directory, its lines
+are accounted for in the part's note, and
+`grep -rn '^corrected' entries/` finds nothing.
+
+**Files:** none in the repository.
+
+- **Step 1: List them.** From the branch's head:
+
+  ```sh
+  sh tools/glossary-links.sh diff --against rad/main > "$scratch/links.txt"; echo "exit $?"
+  ```
+
+  where `$scratch` is the change's scratch directory, by
+  `gc weforge-method close --help`. Expected: exit 1, links differ. Read
+  every line. A `-` for a link from Unison's entry to Vyāna's term, to a
+  word the corrected text no longer uses, or to Chord from Perfusion's
+  notes is the corrections' doing; a `+` for *kośas* or Vyāna in Unison's
+  note, or for a station's name Unison's entry may now link, is too. A
+  line none of the corrections explains is a fault to find before going
+  on.
+- **Step 2: Note them** on the part's bead, in a few lines by kind, and
+  keep the file for Task 6.3, whose patch description carries the list.
+- **Step 3: See that no entry is dated corrected.** The grep in Verify.
+  The deploy sets the day.
+
+---
+
+### Part 6: escapewheel.org, the documents and records
+
+**Built by:** a hand. **Depends on:** Part 5.
+
+The documents say what the sources and the program now do, the two
+decisions of architecture are recorded, and the later decisions stand
+beside the rules they replace. Then the patch is opened and held.
+
+**Requirements**
+
+1. `docs/site.md` gives the faces with no station and their file, the
+   Wheel's order with them last, the path, the feed's rule with
+   `corrected`, and the sitemap's date; and no longer gives № 9 as its
+   example of a chord.
+2. `docs/new-entry.md` gives, among what holds for every entry, the rule
+   that the site keeps nothing no longer true, with the operator's reason,
+   its limit, and its date; and how a published entry is corrected. Its
+   example of a later casting no longer names Unison and Perfusion.
+3. `docs/face-code.md` and `README.md` say nothing untrue of № 9.
+4. Two records are in `docs/adr/`, indexed in the README.
+5. ADR 0008, the spec of Chords on the Wheel, and the site's design of
+   25 November keep their text, with the later decision beside each rule
+   this change replaces.
+6. A patch holds the whole change, open and unmerged, with `bin/check`
+   passing on its head.
+
+#### Task 6.1: the reference and the routine
+
+**Covers:** 1, 2, 3
+
+Verify: `grep -n 'Unison · Perfusion\|"unison", "perfusion"' docs/site.md docs/new-entry.md README.md`
+finds nothing; each point of Step 1 and Step 2 is in its document; and
+`bin/check` passes.
+
+**Files:**
+- Modify: `docs/site.md`, `docs/new-entry.md`, `docs/face-code.md`, `README.md`
+
+- **Step 1: `docs/site.md`.**
+  - Under "The Wheel's domains", after "A station's faces", a new
+    section, "A face with no station": the file `site/wheel/apart.toml`
+    and its fields, as the spec's
+    [The sources](../specs/2026-12-02-station-faces-design.md#the-sources)
+    gives them; what the site states of such a face and what it does not;
+    that the state has no name on the site; where it stands on each page,
+    in a paragraph; and that finding it a station later is a change of
+    its own, under which its address stays.
+  - In "A station's faces": the rule that the lists and the entries
+    agree becomes that every entry's face is named exactly once, by a
+    station or by that file; the example `№ 9 Unison · Perfusion` becomes
+    one that names no real face, as `№ 3 First · Second`; and a sentence
+    gives the test: a face belongs at a station when to wear it is to
+    wear the station.
+  - In "The two orders": the Wheel's order ends with the faces with no
+    station; the path of previous and next runs through the stationed
+    faces alone; publication's order is the day, then the number, then
+    the Wheel's order; the frontier is found among the stationed faces.
+  - The paragraph on a feed item's instant becomes the feed's rule of the
+    spec's [The feed](../specs/2026-12-02-station-faces-design.md#the-feed):
+    an item follows its own entry, `corrected` moves its `<updated>`, two
+    items may bear one instant, and the sitemap dates a corrected entry
+    by its correction.
+  - Under "An entry", `corrected` joins the fields of `entry.toml`, with
+    what it is and that no page shows it.
+- **Step 2: `docs/new-entry.md`.**
+  - Among "What holds for every entry", a new item, in the list's form:
+    **Nothing no longer true stays.** The site keeps no note or line that
+    is no longer true, even one that was true when it was written; the
+    operator's decision of 2 December 2026, and their reason: it
+    confuses, and it serves no purpose to propagate something that was
+    never correct. Its limit, of the same day: a correction removes or
+    rewords a claim about the Wheel's structure (a station, a place, a
+    relation between faces) and never alters what was seen, felt, or done
+    in a wear; and a correction is made only at the operator's word.
+  - A short section, "Correcting a published entry": the operator's word
+    names the text; the change edits `entries/<n>-<face>/` and nothing in
+    `sigil-workings`, whose drafts are not the published text; it sets
+    `corrected` to the day the correction goes live; it runs the link
+    helper's diff and lists the links made and unmade; and a change to a
+    sealed glossary term takes its second reading.
+  - In step 5's list, the example "Perfusion, cast at Vyāna after Unison,
+    makes it `faces = ["unison", "perfusion"]`" becomes one with made-up
+    names, as "a second face, cast there later, makes it
+    `faces = ["first", "second"]`".
+  - Where the routine places a prayer's line in the manifest: a face with
+    no station, should the operator ever say a new face is one, takes its
+    line at the end, and its record in `apart.toml`, at the operator's
+    word alone; the routine never puts a face there by its own judgment.
+- **Step 3: `docs/face-code.md` and `README.md`.** In `face-code.md`'s
+  table of kept faces, Unison's row keeps its `9` under a column that is
+  the number in the face's address; read the column's heading and the
+  sentence over the table, and where they call it the station's number,
+  say "the number in its entry's address, which for a face at a station
+  is the station's". In `README.md`, read every sentence that names a
+  chord or № 9 and make it true; change nothing else.
+- **Step 4: Check.** The grep in Verify, then `bin/check`.
+- **Step 5: Commit.**
+  `git commit -am "Document a face with no station, the corrected date, and the rule on what is no longer true"`
+
+#### Task 6.2: the records
+
+**Covers:** 4, 5
+
+Verify: `ls docs/adr/` shows the two new records under the next two
+numbers free on `rad/main`; the README's index holds a row for each;
+`git diff` of ADR 0008 and of the two older specs shows additions alone;
+and `bin/check` passes.
+
+**Files:**
+- Create: `docs/adr/NNNN-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md`
+- Create: `docs/adr/NNNN-the-site-keeps-nothing-that-is-no-longer-true.md`
+- Modify: `docs/adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md`, `README.md`
+- Modify: `docs/superpowers/specs/2026-12-01-wheel-chords-design.md`, `docs/superpowers/specs/2026-11-25-sigil-library-design.md`
+
+- **Step 1: Write the two records,** in the form of ADR 0008 (Date,
+  Status, Context, Decision, Consequences), each from the spec and
+  linking to it, each decision with the operator's reason and its time on
+  2 December 2026.
+  - *A face of the Wheel is a sibling at its station, or has no station
+    yet.* Context: № 9, and that the chord's first instance was not one.
+    Decision: the two states, with nothing between; the test (to wear the
+    face is to wear the station); that no face is superseded and an
+    earlier sibling loses nothing; that a face with no station is of the
+    Wheel, is placed in no domain, is given no home and no name, and is
+    shown apart; that its address and the number in it say where it was
+    cast. Consequences: № 9 holds Perfusion alone and no station holds a
+    chord yet; `apart.toml`; the orders; that finding a home later is a
+    change of its own under which the address stays; amends ADR 0005 and
+    ADR 0008, each named.
+  - *The site keeps nothing that is no longer true.* Context: the texts
+    that called Unison Vyāna and the two faces a chord. Decision: the
+    rule, with the operator's reason; its limit, that a correction touches
+    a claim about the Wheel's structure and never what a wear observed,
+    and is made only at the operator's word; and the feed's rule that
+    follows, an item follows its own entry and a correction moves its
+    `<updated>`. Consequences: `corrected`; that the repository's records
+    of decisions are not the site and keep an earlier decision beside the
+    later; that Chords on the Wheel's rule that an item once syndicated
+    does not change is replaced.
+- **Step 2: The later decisions, beside the earlier.** Each is an
+  addition in parentheses or a dated note, in the form the site's design
+  already uses for Chords on the Wheel, and removes no word:
+  - ADR 0008: under Status, "Amended by" the first new record; and a
+    dated note after its Decision that its first instance, № 9, proved
+    not to be a chord (2 December 2026), that the decision stands for
+    siblings, and that the test is in the later record.
+  - Chords on the Wheel's spec, beside each of: "No 9 is the first
+    chord"; the rule that every entry's face is listed by exactly one
+    station; "An item, once syndicated, does not change"; and the rule
+    that the feed is ordered by the day and then the Wheel's order.
+  - The site's design of 25 November, beside its parenthesis on the
+    feed's order and the item's instant.
+- **Step 3: The index.** A row for each new record in `README.md`'s
+  table, newest first, as its neighbors.
+- **Step 4: Check.** `bin/check`.
+- **Step 5: Commit.**
+  `git commit -am "Record the two states of a face and the rule on what is no longer true"`
+
+#### Task 6.3: open the patch, and hold it
+
+**Covers:** 6
+
+Verify: `rad patch show <patch> -v` shows the patch open on the branch's
+head, and `bin/check` passed on that head.
+
+**Files:** none.
+
+- **Step 1: Rebase and check.** `git fetch rad && git rebase rad/main`,
+  renumber the two records if another change took their numbers
+  (Decision 11), and run `bin/check`. Expected:
+  `bin/check: everything passes`.
+- **Step 2: Push the branch and open the patch,** by the radicle skill,
+  with every variable braced: the base is `rad/main`'s commit and the
+  head the branch's.
+
+  ```sh
+  BASE=$(git rev-parse rad/main)
+  HEAD_ID=$(git rev-parse station-faces)
+  git push -o no-sync --force-with-lease rad "${HEAD_ID}:refs/heads/station-faces"
+  git push -o no-sync -o "patch.base=${BASE}" \
+    -o "patch.message=Hold a station's faces as siblings, and set Unison apart with no station yet" \
+    -o "patch.message=${PARAGRAPH}" \
+    rad "${HEAD_ID}:refs/patches"
+  ```
+
+  `PARAGRAPH` is one line of printable ASCII with no double quote and no
+  backslash: what the change does, that it is held unmerged until its
+  deploy, and that its description's next paragraphs list the links made
+  and unmade. Add those as further `patch.message` options, one line
+  each, from Task 5.4's file, written in ASCII (name a term by its anchor
+  where its name has a diacritic).
+- **Step 3: Read back.** `rad patch show <patch> -v`. Note the patch's
+  id and head on the part's bead. Do not merge it.
+
+---
+
+## The deploy
+
+The deploy is the hand's, after Part 6, and it is these steps in this
+order. Until step 4 nothing here touches `main`.
+
+1. **Ready.** The patch of Task 6.3 is open on the branch's head, with
+   `bin/check` passing there. The review of the patch happens now.
+2. **The last look.** On the branch's head,
+   `target/bin/site render --preview --out target/last`, and read again
+   every point of Task 4.1's Step 3, and in addition: Unison's page reads
+   as the spec's corrected texts, with its ten tags; Perfusion's Field
+   notes and Diaphane's Function and Field notes hold the corrected
+   lines; `/glossary/#chord` ends with the new sentence; and
+   `grep -rl 'chord at Vyāna\|Unison is Vyāna\|following Unison (Vyāna)' target/last`
+   finds nothing.
+3. **The day.** At the liaison's word that the day has come, set
+   `corrected` to that day, in UTC, in three files, after `published`:
+   `entries/9-unison/entry.toml`, `entries/9-perfusion/entry.toml`, and
+   `entries/10-diaphane/entry.toml`. Run `bin/check`, commit
+   (`git commit -am "Date the three corrected entries"`), and read in a
+   fresh rendering's `feed.xml` that those three items, and no other,
+   bear the day in `<updated>`, each with its own `<published>` as it
+   was; compare every item's `<id>` and `<published>` with the live
+   feed's (`curl -s https://escapewheel.org/feed.xml`). A difference
+   there stops the deploy: tell the liaison what differs and wait.
+4. **`main` advances once.** First `git fetch rad`: if `rad/main` has
+   moved, rebase the branch onto it, run `bin/check`, and take step 2
+   again. Publish the head to the patch (`weforge-forge propose --id`, by
+   the radicle skill). Then merge by fast-forwarding `main` to the
+   patch's head, with the commit set and proven set first:
+
+   ```sh
+   HEAD_ID=$(git rev-parse station-faces)
+   test -n "${HEAD_ID}" && git merge-base --is-ancestor rad/main "${HEAD_ID}"
+   git push -o no-sync rad "${HEAD_ID}:refs/heads/main"
+   rad sync --announce --replicas 1
+   ```
+
+   Never write that refspec with a variable that may be empty: a push of
+   `:refs/heads/main` deletes `main`. Confirm with
+   `rad patch show <patch> -v` that the patch is merged.
+5. **One publish.** From a clean checkout of the seed's canonical
+   `main`, as `docs/site.md` gives it:
+   `sh tools/build-tool.sh site && target/bin/site publish`.
+6. **Live.** Confirm on `https://escapewheel.org/` what step 2 read, and
+   mail the liaison and the Mayor (`--notify`) what is live, with the
+   merged commit.
+
+If a step fails, none of the later steps is taken, and the live site
+keeps its chord display, as the operator decided.
+
+## Notes for the Mayor
+
+- **The build waits for bridges-structure's build to be closed,** and
+  Task 1.1 holds that stop itself, by five signs on `main`.
+- **One hand builds all six parts,** in the worktree and on the branch
+  that hold this plan, in order; no part is slung to a convoy. `derive`'s
+  dry run on each part is recorded on the plan's bead.
+- **Between Part 6 and the deploy, `main` may move:** the daily entry,
+  or a later change. The deploy's step 4 rebases. A new entry published
+  in between needs no step of this change's, since a new face joins its
+  station as before.
+- **The glossary's second reading** (Task 5.3) needs a reader that did
+  not write the change, by the glossary-pass skill.
+- **From the operator, through the liaison, the build needs one thing:**
+  the word that the day has come (the deploy's step 3). Every text is
+  already approved.
+- **After it is live:** the three new tags (`condition:fragmentation`,
+  `state:coherence`, `lineage:vedanta`) are to be carried into the
+  operator's canonical vocabulary, which is not in this repository; the
+  liaison has the question.
