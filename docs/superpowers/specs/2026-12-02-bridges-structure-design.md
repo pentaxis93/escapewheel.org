@@ -10,7 +10,9 @@ question to the operator. Revised the same day to the outside review
 (Gemini), whose eight findings the liaison triaged and the hand checked
 against the files: five were taken, one was taken in part and sent on to
 the operator, who then named the page of the ways in, one was met another
-way, and one was declined. Not yet approved.
+way, and one was declined. Approved that day at `15b02e7` by the liaison, as
+the operator's envoy, under the operator's standing decision on envoy
+design.
 
 ## Intent
 
