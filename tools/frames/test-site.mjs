@@ -23,8 +23,9 @@
 // each turn, read across in the workings' order, with every name of a column
 // on one line, and keeps the two columns on a phone, where a working's face
 // stands whole above its name; a ledger places a working by its strand
-// alone, whichever strand a pass opens or closes on; and no
-// page scrolls sideways at a phone's width.
+// alone, whichever strand a pass opens or closes on; the type scale and the
+// sizes of a small face and of the figure are the design's, wide and at a
+// phone's width; and no page scrolls sideways at a phone's width.
 //
 // Usage: node tools/frames/test-site.mjs
 
@@ -756,6 +757,26 @@ window.ready = true;
       }));
     });
     check(marks.length === 2 && marks.every(m => m.inside && m.clear && m.beyond && m.ticks === 0), `at a phone's width each chord's mark stands inside the dial, beyond its tick, clear of every tick, label, hand-off and the hand (${JSON.stringify(marks)})`);
+    await p.close();
+  }
+  site.close();
+}
+{
+  // The type scale and the geometry tokens that follow it, as the rendered
+  // site gives them to the page: every size the bridges-structure design
+  // raised, wide and under 720 px, and the sizes of a small face and of the
+  // Five Domains figure.
+  const site = await serve(join(root, "target/check-a"));
+  const sizes = {
+    wide: { width: 1280, height: 900, want: { "type-label": 14, "type-note": 15, "type-data": 16, "type-number": 17, "type-body": 21, "type-lead": 26, "type-part": 32, "type-opening": 34, "type-title": 46, "geometry-face-small": 112, "geometry-face-least": 75, "geometry-figure": 560 } },
+    phone: { width: 390, height: 844, want: { "type-label": 13, "type-note": 14, "type-data": 15, "type-number": 16, "type-body": 19, "type-lead": 22, "type-part": 27, "type-opening": 28, "type-title": 38, "geometry-face-small": 88, "geometry-face-least": 64, "geometry-figure": 560 } },
+  };
+  for (const [name, { width, height, want }] of Object.entries(sizes)) {
+    const p = await full.newPage({ viewport: { width, height } });
+    await p.goto(`${site.origin}/`);
+    const got = await p.evaluate(names => Object.fromEntries(names.map(n => [n, parseFloat(getComputedStyle(document.body).getPropertyValue(`--${n}`))])), Object.keys(want));
+    const off = Object.keys(want).filter(n => got[n] !== want[n]).map(n => `${n} ${got[n]} for ${want[n]}`);
+    check(off.length === 0, `at ${name}'s width the type scale and the small faces' and the figure's sizes are the design's${off.length ? ` (${off.join("; ")})` : ""}`);
     await p.close();
   }
   site.close();
