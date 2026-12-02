@@ -1110,9 +1110,9 @@ own = true
 [[term]]
 name = "Referent"
 forms = ["referent"]
-definition = "The person, thing, or idea that a word, phrase, or object refers to ([Cambridge Dictionary, \"referent\"](https://dictionary.cambridge.org/dictionary/english/referent)). Here the term names what every pass of the Hub points to in its own vocabulary: the pair of workings that the passes elaborate."
+definition = "The person, thing, or idea that a word, phrase, or object refers to ([Cambridge Dictionary, \"referent\"](https://dictionary.cambridge.org/dictionary/english/referent)). Here the term names what every pass of the Hub points to in its own vocabulary: the pair of stations that the passes elaborate."
 lineage = "grammar"
-sealed = "c98b34b30416"
+sealed = "6a74b6292845"
 
 [[term.source]]
 cite = "Cambridge Dictionary, \"referent\""

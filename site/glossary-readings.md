@@ -107,14 +107,14 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "Relating to a vowel or vowels": supported. "relating to a vowel or vowels"
 2. "Here the term names what the vowels A, E, I, O, and U, held in a face's core payload, are said to encode in the Athanor and Thermal formulations.": the site's own, marked so.
 
-## Referent (c98b34b30416)
+## Referent (6a74b6292845)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-02 by a fresh subagent, Claude Sonnet 5.5.
 
 - Cambridge Dictionary, "referent", at the entry's one definition: opened at the passage; names the term; of its tradition; rung 2.
 
 1. "The person, thing, or idea that a word, phrase, or object refers to": supported. "the person, thing, or idea that a word, phrase, or object refers to"
-2. "Here the term names what every pass of the Hub points to in its own vocabulary: the pair of workings that the passes elaborate.": the site's own, marked so.
+2. "Here the term names what every pass of the Hub points to in its own vocabulary: the pair of stations that the passes elaborate.": the site's own, marked so.
 
 ## Cap height (6355c8741920)
 
