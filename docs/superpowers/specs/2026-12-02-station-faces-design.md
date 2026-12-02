@@ -4,8 +4,10 @@ Slug: station-faces
 Home: escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`), all of it.
 
 Status: written on 2026-12-02 by the hand station-faces, from a brainstorm
-with the operator. It awaits the operator's reading and the outside review
-(Gemini).
+with the operator. Revised the same day to the outside review (Gemini),
+which the operator carried: its technical findings were checked against
+the files and taken where they held, and its findings on the operator's
+own words were put to the operator.
 
 ## Intent
 
@@ -237,7 +239,13 @@ about what it is, and the site says it as one.
 **When a home is found.** A face with no station may later be found to
 belong at one, which may be a station the Wheel has not yet reached. That
 change is designed when it happens. One constraint is set now: the face's
-published address stays.
+published address stays. Such a face would then stand at a station whose
+number is not the number in its address, so that change must also relax,
+for that face, the rule that an entry's number is its station's. This
+design does not build that, and builds nothing that makes it harder: the
+program holds a face's placement as one of two kinds, at a station or cast
+at one and at none, and no page decides what to show from an entry's bare
+number.
 
 ## The sources
 
@@ -273,6 +281,13 @@ note = "Cast on 29 November 2026 at № 9, for Vyāna. What it works is not Vyā
 The heading and the three texts are copy, in Markdown, and the operator's
 to change. The heading, `text`, and `note` are the operator's approved
 words; `line` is a draft of the hand's that they have not yet read.
+
+They are set as the rest of the Wheel's copy is. `text` and `note` take
+the Markdown and the links a pass's own text takes: a glossary term's
+first use on the page links to the term, and a station's or an entry's
+name to its place. `line` is set as a station's line is. So in Unison's
+note the *kośas* and Vyāna are links, as they are in the sections under
+it, by the page's one rule of first use.
 
 A Wheel with no such face has no such file, or one with no `[[face]]`,
 and then no page shows the section.
@@ -352,6 +367,11 @@ shown, and says nothing of Unison.
 **Perfusion's entry** shows no chord, since its station holds one face.
 Its foot row reads Thermal before it and Diaphane after.
 
+**The door** shows one face, drawn small and leading to its entry, with
+no number, station, or line beside it, as now. Where the newest published
+face has no station, the link is named for the face alone, with no
+number.
+
 **A tag's page, the Installation page, `llms.txt`, and the sitemap** set
 a face with no station after the others. A tag's page lists it under its
 own name and line, where another face stands under its station's. The
@@ -384,6 +404,15 @@ that keeps the old text goes on propagating it. So the rule becomes:
   purpose.
 - Nothing published after an item moves it, as before.
 - The feed's own `<updated>` is the latest instant any item bears.
+
+**Two items may bear one instant.** Unison and Perfusion share the number
+9 and are corrected on one day, so their `<updated>` is the same, as two
+siblings published on one day already share theirs. The feed's form
+allows it, and the feed's order never reads `<updated>`: it is
+publication's order, which is settled without it. The instant's form is
+not changed to part them, since any other form would move the instants
+already syndicated. `corrected` is a day, so a second correction on the
+same day does not move `<updated>` again; that is accepted.
 
 [Bridges into the site](2026-12-02-bridges-structure-design.md) reorders
 every item's content once, and leaves each `<updated>` as it went out so
@@ -479,7 +508,9 @@ Gone are the tags that came from Vyāna's circulation: `condition:stagnation`,
 new to the site: `condition:fragmentation`, `state:coherence`, and
 `lineage:vedanta`, which is shown as "Vedānta" by a line in
 `site/tags.toml`. Two conditions is one under the vocabulary's range of
-three to five; it is a special case, by the operator's word.
+three to five; it is a special case, by the operator's word. The
+direction stays: a direction is the face's own way of working, and says
+nothing of a strand of the Braid, which this face has not.
 
 ### Perfusion (`entries/9-perfusion/`)
 
@@ -527,7 +558,8 @@ faces. These change or are new:
   station's, as now;
 - `at` is the number of a station of the Wheel;
 - each face in `apart.toml` has a `line`, a `text`, and a `note`, and the
-  file a `heading` whenever it lists a face;
+  file a `heading` whenever it lists a face, each holding at least one
+  word and not merely present;
 - an entry's `corrected`, where it has one, is a day no earlier than its
   `published`;
 - the Escape Wheel's manifest is in the Wheel's order as
@@ -536,6 +568,10 @@ faces. These change or are new:
 `site check` cannot tell whether a text is true. The rule on untrue lines
 is kept by the people and sessions who correct an entry, and
 `docs/new-entry.md` gives it.
+
+Of an entry's tags, `site check` holds only that it has exactly one
+direction; the other ranges are kept by review. So Unison's two
+conditions pass the check, and need no exemption built for them.
 
 ## The documents and records
 
@@ -581,6 +617,10 @@ as written. They need to know three things.
 - With № 9 holding one face, no live entry shows a chord. The made-up
   Wheel of the tests still holds chords, and the chord's tests stand.
 - Whatever that change asks of every entry, Unison's entry is asked too.
+- That change rewrites every item's content once and leaves each
+  `<updated>` as it stands. If this change has landed first, "as it
+  stands" includes a corrected item's later `<updated>`: it is not set
+  back to the published instant.
 
 The order in which the two changes reach `main` is the Mayor's to set.
 This one is built on `main` as it stands when its build begins.
@@ -601,14 +641,19 @@ This one is built on `main` as it stands when its build begins.
   without it; its entry's head, note, and foot row; the previous and next
   of the entries on either side of where it was cast; its place on a
   tag's page and on the Installation page, in `llms.txt`, and in the
-  sitemap; the twins; and its feed item's title and categories. An item
-  with no `corrected` is byte for byte as before; one with it differs
-  only in `<updated>` and in its content. Two renders of one commit are
-  byte for byte the same.
+  sitemap; the twins; the door, where such a face is the newest; and its
+  feed item's title and categories. For the feed, three cases are proven
+  apart: an item with no `corrected` is byte for byte as before; a
+  corrected item of a face at a station differs only in `<updated>` and
+  in its content; and the item of a face that has left a station for
+  none differs also in its title and its categories. Two renders of one
+  commit are byte for byte the same.
 - **The browser tests:** at a wide screen and at a phone's width the
   section stands under the map, its face at the size of the map's small
   faces, and no page scrolls sideways; and the dial holds no mark beyond
-  the stations'.
+  the stations'. The chord's tests go on running on the made-up Wheel,
+  which `bin/check` renders for them, so that the chord's layout and the
+  dial's mark stay proven while the live Wheel holds no chord.
 - **The corrected texts:** each is compared with this document, and every
   fact of form in Unison's entry is checked against its kept code, as for
   any entry. The link helper's diff shows every link the corrections make
