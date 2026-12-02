@@ -457,6 +457,16 @@ pub fn named(text: &str) -> Vec<bool> {
         .collect()
 }
 
+/// The block quote that opens `text`, as its Markdown source, where
+/// `text`'s first block is one: an entry's statement of intent.
+#[must_use]
+pub fn opening_quote(text: &str) -> Option<&str> {
+    match Parser::new(text).into_offset_iter().next() {
+        Some((Event::Start(Tag::BlockQuote(_)), range)) => Some(&text[range]),
+        _ => None,
+    }
+}
+
 /// `text` as HTML.
 ///
 /// # Errors
@@ -827,5 +837,17 @@ mod tests {
     #[test]
     fn markup_in_text_is_escaped() {
         assert_eq!(render("a & b < c\n").unwrap(), "<p>a &amp; b &lt; c</p>\n");
+    }
+
+    #[test]
+    fn the_quote_that_opens_a_text_is_its_first_block() {
+        // Whether the range holds the quote's last newline is
+        // pulldown-cmark's, so the two sides are compared trimmed.
+        assert_eq!(
+            opening_quote("> THIS MY WISH\n> ONE BELL\n\nThe prose.\n").map(str::trim_end),
+            Some("> THIS MY WISH\n> ONE BELL")
+        );
+        assert_eq!(opening_quote("The prose.\n\n> A later quote\n"), None);
+        assert_eq!(opening_quote(""), None);
     }
 }
