@@ -1,0 +1,275 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="426" width="426">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="368" name="Ambient Vascular Manifold" pivotX="0.5" pivotY="0.5" width="368" x="29" y="29">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="13" name="Ambient Vascular Manifold - 0" width="35" x="113" y="6">
+            <Image resource="4d81af11a2ff49abacf01d231e22cdb1_d"/>
+         </PartImage>
+         <PartImage height="13" name="Ambient Vascular Manifold - 1" width="35" x="220" y="6">
+            <Image resource="9ccacb61ee2a4a4aac690968fde5e83b_d"/>
+         </PartImage>
+         <PartImage height="347" name="Ambient Vascular Manifold - 2" width="365" x="2" y="20">
+            <Image resource="3db753ca150746b2b520fb11203273bc_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="426" name="Ambient Twelve Crown Index" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="11" name="Ambient Twelve Crown Index - 0" width="12" x="207" y="14">
+            <Image resource="1750fa8982e14d8fa3a0f2d70fcda951_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="426" name="Ambient Cardinal Indices" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="6" name="Ambient Cardinal Indices - 0" width="11" x="14" y="210">
+            <Image resource="8b34b5cc242841c5ac9b2a46c40c1f9f_d"/>
+         </PartImage>
+         <PartImage height="6" name="Ambient Cardinal Indices - 1" width="11" x="401" y="210">
+            <Image resource="49fca28910a94be08b05257503d6fa37_d"/>
+         </PartImage>
+         <PartImage height="11" name="Ambient Cardinal Indices - 2" width="6" x="210" y="401">
+            <Image resource="44fb3918cfb747eda28ae77fb6569de3_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="426" name="Ambient Intermediate Indices" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="7" name="Ambient Intermediate Indices - 0" width="7" x="112" y="40">
+            <Image resource="487b12ba2a754644967051c274cfccee_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Intermediate Indices - 1" width="7" x="307" y="40">
+            <Image resource="8fa4c2c036054a97bc2c850071ff6418_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Intermediate Indices - 2" width="7" x="40" y="112">
+            <Image resource="905b2e9252074e6c8f9c1ab9fadf3547_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Intermediate Indices - 3" width="8" x="378" y="112">
+            <Image resource="3a0be710b2cd4ec395ebc250d7674207_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Intermediate Indices - 4" width="7" x="40" y="307">
+            <Image resource="64fd3aa261784c73baba1768a0d85033_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Intermediate Indices - 5" width="8" x="378" y="307">
+            <Image resource="61cdc5460d5d4bdba9df02fd9e8b9818_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Intermediate Indices - 6" width="7" x="112" y="379">
+            <Image resource="dc2acaea1fca4c799b0788e406638e61_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Intermediate Indices - 7" width="7" x="307" y="379">
+            <Image resource="9e6ce5d5ed354b39b32b2adea0e22ffd_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="60" name="Ambient Hour Orbital" pivotX="0.5" pivotY="2.2166667" width="42" x="192" y="80">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="56" name="Ambient Hour Orbital - 0" width="38" x="2" y="2">
+            <Image resource="1bd01608f40a4d86acbea2380e9329a9_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="52" name="Ambient Minute Orbital" pivotX="0.5" pivotY="3.5769231" width="26" x="200" y="27">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="49" name="Ambient Minute Orbital - 0" width="22" x="2" y="2">
+            <Image resource="2e90b8ee11ba476f8bca3df819fbcc3b_d"/>
+         </PartImage>
+      </Group>
+      <Group height="430" name="Urushi Lacquer Ground" pivotX="0.5" pivotY="0.5" width="430" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="426" name="Urushi Lacquer Ground - 0" width="426" x="2" y="2">
+            <Image resource="e8d7c8680420482faf688e912559cc65_d"/>
+         </PartImage>
+      </Group>
+      <Group height="370" name="Vascular Manifold" pivotX="0.5" pivotY="0.5" width="370" x="28" y="28">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="13" name="Vascular Manifold - 0" width="36" x="113" y="6">
+            <Image resource="64d6d379c14a4c4a849efd449fcec464_d"/>
+         </PartImage>
+         <PartImage height="13" name="Vascular Manifold - 1" width="36" x="220" y="6">
+            <Image resource="27f151eef9104eba920e79b7a6d9015f_d"/>
+         </PartImage>
+         <PartImage height="347" name="Vascular Manifold - 2" width="365" x="2" y="20">
+            <Image resource="3434d88b9ddb42d69375f696c424289d_d"/>
+         </PartImage>
+      </Group>
+      <Group height="426" name="Twelve Crown Index" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="11" name="Twelve Crown Index - 0" width="12" x="207" y="14">
+            <Image resource="6d4c6c94c0df4c089fa44b8243fae63a_d"/>
+         </PartImage>
+      </Group>
+      <Group height="426" name="Cardinal Indices" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="6" name="Cardinal Indices - 0" width="11" x="14" y="210">
+            <Image resource="6a0e69ffa25945589424b3515e1e909f_d"/>
+         </PartImage>
+         <PartImage height="6" name="Cardinal Indices - 1" width="11" x="401" y="210">
+            <Image resource="e33a29ecbc0f4416a162fd7493c3dc95_d"/>
+         </PartImage>
+         <PartImage height="11" name="Cardinal Indices - 2" width="6" x="210" y="401">
+            <Image resource="83fd9a94dcc640828eec62a7eec09292_d"/>
+         </PartImage>
+      </Group>
+      <Group height="426" name="Intermediate Indices" width="426" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="7" name="Intermediate Indices - 0" width="7" x="112" y="40">
+            <Image resource="7cfd566db7464783a529a57206c6a6cd_d"/>
+         </PartImage>
+         <PartImage height="7" name="Intermediate Indices - 1" width="7" x="307" y="40">
+            <Image resource="2c88facde0314dc4a54ccf38ab0b2c53_d"/>
+         </PartImage>
+         <PartImage height="7" name="Intermediate Indices - 2" width="7" x="40" y="112">
+            <Image resource="ca790d28dda741af82c1809bc8ac0ce0_d"/>
+         </PartImage>
+         <PartImage height="7" name="Intermediate Indices - 3" width="8" x="378" y="112">
+            <Image resource="b5ae8b903eb845f8b5fadc0a3261f42c_d"/>
+         </PartImage>
+         <PartImage height="7" name="Intermediate Indices - 4" width="7" x="40" y="307">
+            <Image resource="d8985cf081a7472da64a750910d10334_d"/>
+         </PartImage>
+         <PartImage height="7" name="Intermediate Indices - 5" width="8" x="378" y="307">
+            <Image resource="c6868660d4ab432d92bceb5b7a412f9e_d"/>
+         </PartImage>
+         <PartImage height="7" name="Intermediate Indices - 6" width="7" x="112" y="379">
+            <Image resource="4ae0a0260f434b98932a676b56dadbac_d"/>
+         </PartImage>
+         <PartImage height="7" name="Intermediate Indices - 7" width="7" x="307" y="379">
+            <Image resource="0d3177b3b6e84d94927485a3516b1d1b_d"/>
+         </PartImage>
+      </Group>
+      <Group height="20" name="Circulatory Pulse" width="20" x="203" y="203">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="20" name="Core Pulse Glow - automation" pivotX="0.5" pivotY="0.5" width="20" x="0" y="0">
+            <Group height="20" name="Core Pulse Glow" pivotX="0.5" pivotY="0.5" width="20" x="0" y="0">
+               <PartDraw alpha="222" height="20" width="20" x="0" y="0">
+                  <Transform target="alpha" value="((0.56 + (0.36 * ((0.5 + (0.5 * cos((6.0 * ((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))))))) * 255"/>
+                  <Ellipse height="20.0" width="20.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-10.0) * ((0.84 + (0.22 * ((0.5 + (0.5 * cos((6.0 * ((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))))))) + 10.0"/>
+                     <Transform target="width" value="((10.0) * ((0.84 + (0.22 * ((0.5 + (0.5 * cos((6.0 * ((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))))))) + 10.0) - ((-10.0) * ((0.84 + (0.22 * ((0.5 + (0.5 * cos((6.0 * ((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))))))) + 10.0)"/>
+                     <Transform target="y" value="(-10.0) * ((0.84 + (0.22 * ((0.5 + (0.5 * cos((6.0 * ((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))))))) + 10.0"/>
+                     <Transform target="height" value="((10.0) * ((0.84 + (0.22 * ((0.5 + (0.5 * cos((6.0 * ((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))))))) + 10.0) - ((-10.0) * ((0.84 + (0.22 * ((0.5 + (0.5 * cos((6.0 * ((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))))))) + 10.0)"/>
+                     <Fill color="#FFF26A52"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="14" name="Pulse Bead 1 - automation" pivotX="0.5" pivotY="0.5" width="14" x="3" y="3">
+            <Transform mode="TO" target="x" value="206 + (((0.185 * sin(((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793)))) / 2.0) * 426 + -203.0"/>
+            <Transform mode="TO" target="y" value="206 + (((-0.4 + (0.32 * cos(((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))) / 2.0) * 426 + -203.0"/>
+            <Group height="14" name="Pulse Bead 1" pivotX="0.5" pivotY="0.5" width="14" x="0" y="0">
+               <PartDraw alpha="122" height="14" width="14" x="0" y="0">
+                  <Transform target="alpha" value="((0.72 + (0.26 * sin(((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))) * 255"/>
+                  <Ellipse height="14.0" width="14.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-7.0) * ((0.95 + (0.22 * sin(((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))) + 7.0"/>
+                     <Transform target="width" value="((7.0) * ((0.95 + (0.22 * sin(((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin(((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))) + 7.0)"/>
+                     <Transform target="y" value="(-7.0) * ((0.95 + (0.22 * sin(((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))) + 7.0"/>
+                     <Transform target="height" value="((7.0) * ((0.95 + (0.22 * sin(((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin(((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793))))) + 7.0)"/>
+                     <Fill color="#FFFF8466"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="14" name="Pulse Bead 2 - automation" pivotX="0.5" pivotY="0.5" width="14" x="3" y="3">
+            <Transform mode="TO" target="x" value="206 + ((((0.866025 * ((0.4 - (0.32 * cos((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 1.047198)))))) + (0.5 * ((0.185 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 1.047198))))))) / 2.0) * 426 + -203.0"/>
+            <Transform mode="TO" target="y" value="206 + ((((-0.5 * ((0.4 - (0.32 * cos((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 1.047198)))))) + (0.866025 * ((0.185 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 1.047198))))))) / 2.0) * 426 + -203.0"/>
+            <Group height="14" name="Pulse Bead 2" pivotX="0.5" pivotY="0.5" width="14" x="0" y="0">
+               <PartDraw alpha="175" height="14" width="14" x="0" y="0">
+                  <Transform target="alpha" value="((0.72 + (0.26 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 1.047198))))) * 255"/>
+                  <Ellipse height="14.0" width="14.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 1.047198))))) + 7.0"/>
+                     <Transform target="width" value="((7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 1.047198))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 1.047198))))) + 7.0)"/>
+                     <Transform target="y" value="(-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 1.047198))))) + 7.0"/>
+                     <Transform target="height" value="((7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 1.047198))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 1.047198))))) + 7.0)"/>
+                     <Fill color="#FFFF8466"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="14" name="Pulse Bead 3 - automation" pivotX="0.5" pivotY="0.5" width="14" x="3" y="3">
+            <Transform mode="TO" target="x" value="206 + ((((0.866025 * ((0.4 - (0.32 * cos((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 2.094395)))))) - (0.5 * ((0.185 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 2.094395))))))) / 2.0) * 426 + -203.0"/>
+            <Transform mode="TO" target="y" value="206 + ((((0.5 * ((0.4 - (0.32 * cos((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 2.094395)))))) + (0.866025 * ((0.185 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 2.094395))))))) / 2.0) * 426 + -203.0"/>
+            <Group height="14" name="Pulse Bead 3" pivotX="0.5" pivotY="0.5" width="14" x="0" y="0">
+               <PartDraw alpha="236" height="14" width="14" x="0" y="0">
+                  <Transform target="alpha" value="((0.72 + (0.26 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 2.094395))))) * 255"/>
+                  <Ellipse height="14.0" width="14.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 2.094395))))) + 7.0"/>
+                     <Transform target="width" value="((7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 2.094395))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 2.094395))))) + 7.0)"/>
+                     <Transform target="y" value="(-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 2.094395))))) + 7.0"/>
+                     <Transform target="height" value="((7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 2.094395))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 2.094395))))) + 7.0)"/>
+                     <Fill color="#FFFF8466"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="14" name="Pulse Bead 4 - automation" pivotX="0.5" pivotY="0.5" width="14" x="3" y="3">
+            <Transform mode="TO" target="x" value="206 + (((-0.185 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 3.141593)))) / 2.0) * 426 + -203.0"/>
+            <Transform mode="TO" target="y" value="206 + (((0.4 - (0.32 * cos((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 3.141593))))) / 2.0) * 426 + -203.0"/>
+            <Group height="14" name="Pulse Bead 4" pivotX="0.5" pivotY="0.5" width="14" x="0" y="0">
+               <PartDraw alpha="244" height="14" width="14" x="0" y="0">
+                  <Transform target="alpha" value="((0.72 + (0.26 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 3.141593))))) * 255"/>
+                  <Ellipse height="14.0" width="14.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 3.141593))))) + 7.0"/>
+                     <Transform target="width" value="((7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 3.141593))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 3.141593))))) + 7.0)"/>
+                     <Transform target="y" value="(-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 3.141593))))) + 7.0"/>
+                     <Transform target="height" value="((7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 3.141593))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 3.141593))))) + 7.0)"/>
+                     <Fill color="#FFFF8466"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="14" name="Pulse Bead 5 - automation" pivotX="0.5" pivotY="0.5" width="14" x="3" y="3">
+            <Transform mode="TO" target="x" value="206 + ((((-0.866025 * ((0.4 - (0.32 * cos((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 4.18879)))))) - (0.5 * ((0.185 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 4.18879))))))) / 2.0) * 426 + -203.0"/>
+            <Transform mode="TO" target="y" value="206 + ((((0.5 * ((0.4 - (0.32 * cos((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 4.18879)))))) - (0.866025 * ((0.185 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 4.18879))))))) / 2.0) * 426 + -203.0"/>
+            <Group height="14" name="Pulse Bead 5" pivotX="0.5" pivotY="0.5" width="14" x="0" y="0">
+               <PartDraw alpha="191" height="14" width="14" x="0" y="0">
+                  <Transform target="alpha" value="((0.72 + (0.26 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 4.18879))))) * 255"/>
+                  <Ellipse height="14.0" width="14.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 4.18879))))) + 7.0"/>
+                     <Transform target="width" value="((7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 4.18879))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 4.18879))))) + 7.0)"/>
+                     <Transform target="y" value="(-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 4.18879))))) + 7.0"/>
+                     <Transform target="height" value="((7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 4.18879))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 4.18879))))) + 7.0)"/>
+                     <Fill color="#FFFF8466"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="14" name="Pulse Bead 6 - automation" pivotX="0.5" pivotY="0.5" width="14" x="3" y="3">
+            <Transform mode="TO" target="x" value="206 + ((((-0.866025 * ((0.4 - (0.32 * cos((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 5.235988)))))) + (0.5 * ((0.185 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 5.235988))))))) / 2.0) * 426 + -203.0"/>
+            <Transform mode="TO" target="y" value="206 + ((((-0.5 * ((0.4 - (0.32 * cos((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 5.235988)))))) - (0.866025 * ((0.185 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 5.235988))))))) / 2.0) * 426 + -203.0"/>
+            <Group height="14" name="Pulse Bead 6" pivotX="0.5" pivotY="0.5" width="14" x="0" y="0">
+               <PartDraw alpha="130" height="14" width="14" x="0" y="0">
+                  <Transform target="alpha" value="((0.72 + (0.26 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 5.235988))))) * 255"/>
+                  <Ellipse height="14.0" width="14.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 5.235988))))) + 7.0"/>
+                     <Transform target="width" value="((7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 5.235988))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 5.235988))))) + 7.0)"/>
+                     <Transform target="y" value="(-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 5.235988))))) + 7.0"/>
+                     <Transform target="height" value="((7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 5.235988))))) + 7.0) - ((-7.0) * ((0.95 + (0.22 * sin((((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 2.0) * 3.141592653589793) - 5.235988))))) + 7.0)"/>
+                     <Fill color="#FFFF8466"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="69" name="Hour Orbital" pivotX="0.5" pivotY="1.9275362" width="54" x="186" y="80">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="66" name="Hour Orbital - 0" width="53" x="0" y="2">
+            <Image resource="84eafbe208f643eaa61bc47bb8ddd1b2_d"/>
+         </PartImage>
+      </Group>
+      <Group height="62" name="Minute Orbital" pivotX="0.5" pivotY="3.032258" width="34" x="196" y="25">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="57" name="Minute Orbital - 0" width="35" x="0" y="3">
+            <Image resource="833c1f8082c049c8a85afb5e92c30f33_d"/>
+         </PartImage>
+      </Group>
+      <Group height="17" name="Seconds Orbital" pivotX="0.5" pivotY="11.176471" width="16" x="205" y="23">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="13" name="Seconds Orbital - 0" width="13" x="2" y="2">
+            <Image resource="eaa7be30d2b74ff4b173f0f8a90194bd_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>

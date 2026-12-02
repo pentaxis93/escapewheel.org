@@ -92,6 +92,7 @@ zero in the Wheel's own order, so two faces of one station bear one number:
 | 7 | `faces/athanor/` | original |
 | 8 | `faces/thermal/` | original |
 | 9 | `faces/unison/` | original |
+| 9 | `faces/perfusion/` | original |
 | 10 | `faces/diaphane/` | original |
 
 The manifest's `copy` field names the kind of copy. Pujie builds a face's
