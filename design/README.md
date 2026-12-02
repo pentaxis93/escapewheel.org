@@ -12,7 +12,7 @@ gives the reasons behind each value.
 |---|---|
 | `tokens.json` | Every token in the W3C Design Tokens format: color, type, space, the dial's geometry, and the beat |
 | `tokens.dark.json` | The colors that change when the viewer prefers dark; it overrides only tokens of `tokens.json` |
-| `contrast.json` | The ink-on-ground pairs the components use, each with its WCAG 2.x minimum |
+| `contrast.json` | The ink-on-ground pairs the components use, each with its WCAG 2.x minimum, and, where it holds in one theme alone, that theme's name |
 | `fonts/` | The self-hosted fonts, with their licenses and hashes ([fonts/README.md](fonts/README.md)) |
 | `components/` | The components' CSS, built on the tokens' custom properties alone |
 | `mark.svg` | The mark, a fifteen-tooth escape wheel drawn in `currentColor` |
@@ -31,11 +31,15 @@ target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pair
 ```
 
 `css` writes the base tokens under `:root` and the dark theme under
-`@media (prefers-color-scheme: dark)`; without `--out` it prints the CSS.
+`@media (prefers-color-scheme: dark)`, and again under the class `.theme-dark`,
+so that a page can take the dark theme by its class whatever the reader's
+setting; without `--out` it prints the CSS.
 An alias such as `{color.ink}` becomes `var(--color-ink)`, so the dark theme's
 value reaches every token that aliases it. `check` exits 0 when every pair
-meets its minimum in both themes and 1, naming each pair that falls short,
-when one does not.
+meets its minimum and 1, naming each pair that falls short, when one does not.
+A pair holds in both themes unless it names one, as `"theme": "dark"`, in
+which case it is read in that theme alone, for an ink that only a page of that
+theme uses; a pair that names a theme the check was not given is refused.
 
 ## Adding a component
 

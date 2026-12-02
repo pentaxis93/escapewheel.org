@@ -268,6 +268,9 @@ pub fn css(base: &Tokens, themes: &[Theme]) -> Result<String, Vec<String>> {
         let _ = write!(out, "@media {} {{\n  :root {{\n", theme.media);
         out.push_str(&declarations(theme.tokens, "    "));
         out.push_str("  }\n}\n");
+        let _ = writeln!(out, ".theme-{} {{", theme.name);
+        out.push_str(&declarations(theme.tokens, "  "));
+        out.push_str("}\n");
     }
     Ok(out)
 }
@@ -321,9 +324,13 @@ pub struct Pair {
     pub ground: String,
     /// The least ratio allowed: 4.5 for text, 3 for large text and marks.
     pub minimum: f64,
+    /// The one theme the pair holds in, by name; none when it holds in the
+    /// base and in every theme.
+    pub theme: Option<String>,
 }
 
-/// Reads a pairs file: `{"pairs": [{"ink": …, "ground": …, "minimum": 4.5}]}`.
+/// Reads a pairs file: `{"pairs": [{"ink": …, "ground": …, "minimum": 4.5}]}`,
+/// each pair with an optional `"theme": "<name>"`.
 ///
 /// # Errors
 ///
@@ -338,6 +345,11 @@ pub fn parse_pairs(text: &str) -> Result<Vec<Pair>, String> {
         .enumerate()
         .map(|(i, p)| {
             let field = |k: &str| p.get(k).and_then(Value::as_str).map(str::to_owned);
+            let theme = match p.get("theme") {
+                None => None,
+                Some(Value::String(name)) => Some(name.clone()),
+                Some(_) => return Err(format!("pair {}: a theme is a name, a string", i + 1)),
+            };
             match (
                 field("ink"),
                 field("ground"),
@@ -347,6 +359,7 @@ pub fn parse_pairs(text: &str) -> Result<Vec<Pair>, String> {
                     ink,
                     ground,
                     minimum,
+                    theme,
                 }),
                 _ => Err(format!(
                     "pair {}: an ink, a ground and a minimum are needed",
@@ -358,14 +371,30 @@ pub fn parse_pairs(text: &str) -> Result<Vec<Pair>, String> {
 }
 
 /// Every pair, in the base and in each theme, that falls short of its
-/// minimum or names no colour.
+/// minimum or names no colour. A pair with a theme is read in that theme
+/// alone, and is refused where the check was given no theme of that name.
 #[must_use]
 pub fn contrast(base: &Tokens, themes: &[Theme], pairs: &[Pair]) -> Vec<String> {
     let mut findings = Vec::new();
+    for (i, pair) in pairs.iter().enumerate() {
+        if let Some(name) = &pair.theme
+            && !themes.iter().any(|t| t.name == name)
+        {
+            findings.push(format!(
+                "pair {}: theme {name} is not a theme of this check",
+                i + 1
+            ));
+        }
+    }
     let mut each = vec![("base", None)];
     each.extend(themes.iter().map(|t| (t.name, Some(t.tokens))));
     for (name, theme) in each {
-        for pair in pairs {
+        let held = |pair: &&Pair| match (&pair.theme, theme) {
+            (None, _) => true,
+            (Some(only), Some(_)) => only == name,
+            (Some(_), None) => false,
+        };
+        for pair in pairs.iter().filter(held) {
             let ink = resolve(&pair.ink, base, theme);
             let ground = resolve(&pair.ground, base, theme);
             match (ink, ground) {
@@ -546,6 +575,114 @@ mod tests {
         assert_eq!(
             parse_pairs(r#"{"pairs": [{"ink": "a", "ground": "b"}]}"#).unwrap_err(),
             "pair 1: an ink, a ground and a minimum are needed"
+        );
+    }
+
+    #[test]
+    fn a_theme_is_also_written_under_its_class() {
+        let base = parse(BASE).unwrap();
+        let dark =
+            parse(r##"{"color": {"$type": "color", "ground": {"$value": "#0e0f11"}}}"##).unwrap();
+        let out = css(
+            &base,
+            &[Theme {
+                name: "dark",
+                media: "(prefers-color-scheme: dark)",
+                tokens: &dark,
+            }],
+        )
+        .unwrap();
+        assert!(
+            out.ends_with(
+                "@media (prefers-color-scheme: dark) {\n  :root {\n    --color-ground: #0e0f11;\n  }\n}\n.theme-dark {\n  --color-ground: #0e0f11;\n}\n"
+            ),
+            "{out}"
+        );
+    }
+
+    /// A base whose ink is lost on its ground, and a dark theme where it reads.
+    fn lost_in_the_base() -> (Tokens, Tokens) {
+        let base = parse(
+            r##"{"color": {"$type": "color",
+                "ground": {"$value": "#777777"}, "ink": {"$value": "#7a7a7a"}}}"##,
+        )
+        .unwrap();
+        let dark = parse(
+            r##"{"color": {"$type": "color",
+                "ground": {"$value": "#000000"}, "ink": {"$value": "#ffffff"}}}"##,
+        )
+        .unwrap();
+        (base, dark)
+    }
+
+    #[test]
+    fn a_pair_with_no_theme_holds_in_the_base_and_each_theme() {
+        let (base, dark) = lost_in_the_base();
+        let pairs = parse_pairs(
+            r#"{"pairs": [{"ink": "color.ink", "ground": "color.ground", "minimum": 4.5}]}"#,
+        )
+        .unwrap();
+        let themes = [Theme {
+            name: "dark",
+            media: "(x)",
+            tokens: &dark,
+        }];
+        let found = contrast(&base, &themes, &pairs);
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert!(found[0].starts_with("base: color.ink on color.ground is "));
+    }
+
+    #[test]
+    fn a_pair_with_a_theme_is_checked_in_that_theme_alone() {
+        let (base, dark) = lost_in_the_base();
+        let pairs = parse_pairs(
+            r#"{"pairs": [{"ink": "color.ink", "ground": "color.ground", "minimum": 4.5, "theme": "dark"}]}"#,
+        )
+        .unwrap();
+        let themes = [Theme {
+            name: "dark",
+            media: "(x)",
+            tokens: &dark,
+        }];
+        assert_eq!(contrast(&base, &themes, &pairs), Vec::<String>::new());
+        // The theme's own shortfall is still found there.
+        let dim =
+            parse(r##"{"color": {"$type": "color", "ink": {"$value": "#777777"}}}"##).unwrap();
+        let themes = [Theme {
+            name: "dark",
+            media: "(x)",
+            tokens: &dim,
+        }];
+        let found = contrast(&base, &themes, &pairs);
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert!(found[0].starts_with("dark: color.ink on color.ground is "));
+    }
+
+    #[test]
+    fn a_pair_names_a_theme_the_check_was_given() {
+        let (base, dark) = lost_in_the_base();
+        let pairs = parse_pairs(
+            r#"{"pairs": [{"ink": "color.ink", "ground": "color.ground", "minimum": 4.5, "theme": "dark"},
+                          {"ink": "color.ink", "ground": "color.ground", "minimum": 4.5, "theme": "night"}]}"#,
+        )
+        .unwrap();
+        let themes = [Theme {
+            name: "dark",
+            media: "(x)",
+            tokens: &dark,
+        }];
+        assert_eq!(
+            contrast(&base, &themes, &pairs),
+            ["pair 2: theme night is not a theme of this check"]
+        );
+    }
+
+    #[test]
+    fn a_pairs_theme_is_a_string_or_absent() {
+        assert_eq!(
+            parse_pairs(r#"{"pairs": [{"ink": "a", "ground": "b", "minimum": 3, "theme": 7}]}"#)
+                .unwrap_err(),
+            "pair 1: a theme is a name, a string"
         );
     }
 }

@@ -35,6 +35,12 @@
       "ink": "color.ground",
       "ground": "color.ink",
       "minimum": 4.5
+    },
+    {
+      "ink": "color.ink-quiet",
+      "ground": "color.dial",
+      "minimum": 4.5,
+      "theme": "dark"
     }
   ]
 }
