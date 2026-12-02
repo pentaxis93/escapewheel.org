@@ -16,6 +16,13 @@ each part carries the base of Task 0.1 in its first and last tasks. What the
 plan builds is unchanged; the one addition is the constraint on a reference
 to E.J. Gold, the operator's decision of 05:00Z that day.
 
+Revised again on 2026-12-02, for the operator's decision of 05:39Z that an
+entry with a song says how the song was made: its Morphology holds three
+groups, the Symbolic Reduction, the Horological Transmutation (the face),
+and a new Sonic Transmutation (the song). Part 6 carries it
+([Decision 17](#decisions-this-plan-makes)); its Requirement 12 and Tasks
+6.2, 6.3, and 6.6 are what changed, and no other part's text did.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use
 > superpowers:subagent-driven-development (recommended) or
 > superpowers:executing-plans to implement this plan task-by-task. Steps
@@ -118,7 +125,9 @@ The look changes in the tokens, and every component follows.
   recorded. Whether the rule holds for every later reference is still to be
   asked of the operator. **No part of this plan adds such a reference:**
   the spec leaves the lineage reference to another change, and Part 6
-  places no song, so no credit line is written.
+  places no song, so no credit line is written, and no Sonic
+  Transmutation but one made up for the tests, the chord's fixture, and
+  the specimen, in words of their own.
 - **No bare `git stash`.** The stash is shared with other worktrees; set
   work aside as a commit.
 - **The site's English** is American, with the serial comma, in the
@@ -205,6 +214,51 @@ The look changes in the tokens, and every component follows.
     description and its links (Part 5); the face's page's title and
     description (Part 4); and the Song's label "The audio, as MP3" in the
     twin (Part 6). Each is marked where it is written.
+17. **The Sonic Transmutation folds as the Horological does, and Part 6
+    carries it.** By the operator's decision of 05:39Z on 2 December 2026,
+    an entry with a song holds in its Morphology three groups: the
+    Symbolic Reduction, which the face and the song share; the Horological
+    Transmutation, the face's making; and the Sonic Transmutation, the
+    song's. The operator's reason: the face and the song are two sigils from
+    one reduction, so the record shows both makings side by side, and later
+    songs read the earlier songs' sound from the published entries. An
+    entry without a song is unchanged, and the Song section stays as the
+    spec has it.
+    - **It folds.** The two makings are siblings, so they are set alike:
+      the list under "Sonic Transmutation" is closed under a line of its
+      items' leads, as the list under "Horological Transmutation" is. The
+      reason for the first fold, of 1 December 2026, holds for the second
+      as it does for the first: the prose after it comes closer on a phone,
+      and the record stays whole on the page. Left open, the song's making
+      would stand forward of the face's, which is the opposite of side by
+      side.
+    - **Each fold links on its own.** `render_events` begins a region of
+      links at each fold, so each of the two links a term at its first use
+      within it, as Part 3 has every fold do within Provenance. Part 3's
+      text needs no change for a second fold.
+    - **`markdown::FOLD` becomes `markdown::FOLDS`,** the two labels, and
+      `render_linked_folding` takes a list of labels. What a fold sets is
+      named by its label alone; what the Sonic Transmutation lists is
+      `suno-sigils`' to define, and its line names whatever items it has.
+    - **`site check` pairs the group with the song.** An entry with a
+      `[song]` holds a Sonic Transmutation with its list, once, and an
+      entry without one holds none, so that every published song says how
+      it was made, as the operator's reason needs. This is new: an entry
+      may otherwise leave its Morphology out, and one with a song may not.
+      The group's place among the three is the text's, and the check does
+      not hold it.
+    - **The spec stands as approved.** Its account of the site as it
+      stood says "One fold exists", and its design speaks of the
+      Morphology's inner fold, in the singular. For an entry with a song
+      there are two, by the later decision; each is set, linked, and
+      searched as the spec sets the one, and each is a region within
+      Provenance as the spec has the one be. So the spec is read fold by
+      fold, and is not edited.
+    - **Part 6, not Part 3.** The group exists only beside a song, and
+      Part 6 is where a song first can be; Part 6 follows Part 3, whose
+      regions take a second fold as they take the first. So the rule, the
+      check, and the rendering land together, and only Part 6 is derived
+      again.
 
 ## How each part is built
 
@@ -244,7 +298,7 @@ entry goes up between parts as it does now.
 | `design/README.md`, `design/specimen/specimen.html` | 2–6 | the scale (2); each new component in the part that adds it |
 | `tools/frames/test-site.mjs` | 2–6 | the browser tests of each part |
 | `tools/site/src/source.rs` | 3, 6 | `OPEN`, `PROVENANCE`, `Entry::open`, `Entry::provenance`, `Entry::statement` (3); `Song`, `Entry::lyrics`, `Settings::audio` (6) |
-| `tools/site/src/markdown.rs` | 3, 5 | `opening_quote`, `Links::region`, `Links::close` (3); `quotes` (5) |
+| `tools/site/src/markdown.rs` | 3, 5, 6 | `opening_quote`, `Links::region`, `Links::close` (3); `quotes` (5); `FOLDS` in place of `FOLD`, `SONIC`, `folded` (6) |
 | `tools/site/src/render.rs` | 3–6 | the entry's page, twin, feed, and search text (3); the face's page and the entry's row (4); Approaches (5); the song and the weight (6) |
 | `site/unfold.js` | 3 | create |
 | `docs/adr/NNNN-an-entry-leads-with-the-experience-and-folds-its-provenance.md` | 3 | create |
@@ -253,13 +307,13 @@ entry goes up between parts as it does now.
 | `docs/adr/0004-…` | 4 | amended in place |
 | `site/copy/approaches.md`, `design/components/88-approaches.css` | 5 | create |
 | `site/copy/door.md` | 5 | the line of links repointed |
-| `tools/site/src/check.rs` | 5, 6 | the copy's page and its quotation (5); the song's rules and audio under `entries/` (6) |
+| `tools/site/src/check.rs` | 5, 6 | the copy's page and its quotation (5); the song's rules, the Sonic Transmutation beside a song alone, and audio under `entries/` (6) |
 | `tools/site/src/song.rs` | 6 | create: what `site song` examines, the trait `Served`, and its live form |
 | `tools/site/src/main.rs`, `publish.rs`, `preview.rs` | 6 | `site song`; the publish's proof; the preview's `--audio` |
 | `site/site.toml` | 6 | `audio = "/audio"` |
 | `design/components/42-song.css` | 6 | create |
 | `tools/test/song/silence.mp3` | 6 | create: the silent fixture |
-| `tools/test/chord-site.sh`, `tools/frames/serve.mjs` | 6 | a song in the made-up Wheel; `.mp3`'s type |
+| `tools/test/chord-site.sh`, `tools/frames/serve.mjs` | 6 | a song in the made-up Wheel, with its Morphology's three groups; `.mp3`'s type |
 | `docs/adr/NNNN-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md`, `docs/adr/NNNN-the-site-loads-nothing-from-another-host-sets-no-cookies-and-keeps-nothing-about-any-person.md` | 6 | create |
 | `docs/site.md`, `docs/new-entry.md`, `README.md`, `docs/superpowers/specs/2026-11-25-sigil-library-design.md` | 2–6 | each in the part that changes what it describes |
 
@@ -1650,7 +1704,9 @@ written on the part's bead.
 **Built by:** convoy. **Depends on:** Part 3 merged (Decision 2).
 
 The site's side of a song, built and proven with a silent fixture; no
-entry gains a song.
+entry gains a song. An entry with a song holds how it was made in its
+Morphology, as a Sonic Transmutation, which folds as the Horological does
+(Decision 17).
 
 **Requirements**
 
@@ -1706,6 +1762,17 @@ entry gains a song.
 10. **The weight.** `site render`, not as a preview, refuses a site whose
     files come to more than 112 MiB, naming its five heaviest files.
 11. **Two records,** by the spec's items 4 and 5, and the documents.
+12. **The song's making** (Decision 17). An entry's Morphology may hold, as
+    a top-level item of its list, "Sonic Transmutation" with a list under
+    it, beside "Horological Transmutation"; `site check` refuses an entry
+    with a `[song]` whose Morphology holds none, and an entry without a
+    `[song]` whose Morphology holds one. On the page the list under each
+    of the two is closed in its own `<details class="fold">`, under a line
+    of its own items' leads, each in the text's order and each a region of
+    links within Provenance. The twin and the feed carry it whole and
+    open, and the search text keeps its words and leaves its line out, as
+    for the Horological's. An entry without a song renders byte for byte
+    as before.
 
 #### Task 6.1: the silent fixture, and what `site song` examines
 
@@ -1792,28 +1859,62 @@ bytes are `ff fb` or `ff f3`.
 - **Step 5: Commit.**
   `git commit -am "Examine a song's file before it is placed: an MP3 by its bytes, untagged, and within 20 MiB"`
 
-#### Task 6.2: the format and the check
+#### Task 6.2: the format, the song's making, and the check
 
-**Covers:** 1, 2, 5
+**Covers:** 1, 2, 5, 12
 
-Verify: `cargo test -p site` and `target/bin/site check` pass, and
+Verify: `cargo test -p site` and `target/bin/site check` pass, with Step 1's
+tests of the two folds and of the check, and
 `target/bin/site song tools/test/song/silence.mp3` prints the three lines of
 Requirement 3 for the fixture.
 
 **Files:**
-- Modify: `tools/site/src/source.rs` (`Facts`, `Song`, `Entry`, `Settings`, the listing), `tools/site/src/check.rs`, `tools/site/src/main.rs`, `site/site.toml`
-- Test: `tools/site/tests/check.rs`, `tools/site/tests/common/mod.rs`
+- Modify: `tools/site/src/source.rs` (`Facts`, `Song`, `Entry`, `Settings`, the listing), `tools/site/src/markdown.rs` (`FOLDS`, `SONIC`, `fold`, `render_events`, `render_linked_folding`, `folded`), `tools/site/src/render.rs` (the Morphology's call), `tools/site/src/check.rs`, `tools/site/src/main.rs`, `site/site.toml`
+- Test: `tools/site/tests/check.rs`, `tools/site/tests/common/mod.rs`, `markdown.rs`'s tests
 
 - **Step 1: Write the failing tests,** with a helper in `common`:
 
   ```rust
   /// Gives an entry the silent fixture as its song, with these lyrics
-  /// where given: its `[song]` table and its `song.md`.
+  /// where given: its `[song]` table and its `song.md`, and its
+  /// Morphology's Sonic Transmutation, made up, after its other groups.
   pub fn song(root: &Path, entry: &str, lyrics: Option<&str>);
   ```
 
+  The helper appends to the entry's `crafting.md`, or writes it where the
+  entry has none as
+  `"- Symbolic Reduction\n  - Clauses: made up.\n- Horological Transmutation\n  - Palette: made up.\n"`,
+  the group
+  `"- Sonic Transmutation\n  - Made up: for the tests.\n"`. Its words are
+  the tests' own; what the group lists is `suno-sigils`' to define.
+
+  - In `markdown.rs`'s tests,
+    `two_sibling_makings_fold_each_under_its_own_line`: a text of
+    "Reduction", "Transmutation" and "Sonic", each with a list of two
+    items, rendered with `&["Transmutation", "Sonic"]`, holds two
+    `<details class="fold">`, the first after `<li>Transmutation` and the
+    second after `<li>Sonic`, each with a summary of its own items' leads;
+    the Reduction's list stands open; a term used in the first fold and
+    again in the second links in both, and a use in either is no first use
+    for the open prose after them; and `folded` of the text gives
+    `["Transmutation", "Sonic"]`, of a text whose "Sonic" item has no list
+    `["Transmutation"]`, and of a text with neither `[]`.
+  - The existing fold tests pass `&["Transmutation"]` where they passed
+    `"Transmutation"`, and `every_entrys_morphology_folds_its_transmutation`
+    passes `&FOLDS` and asserts, for each entry of the repository, that
+    `folded(&text, &FOLDS)` holds `FOLDS[0]`; whether it holds `SONIC` is
+    the check's to hold, since it follows the entry's `[song]`.
   - `an_entry_may_have_a_song`: `song(…, Some("One line\nand another\n\nA second stanza\n"))`
     passes `site check`; an entry with no song still passes.
+  - `a_songs_making_stands_beside_its_song_alone`: each case gives the
+    entry its song with `common::song` and then breaks what it tests by
+    rewriting or removing `crafting.md`. An entry whose `crafting.md`
+    holds no Sonic Transmutation, or holds the item with no list under it,
+    or holds it twice, or which has no `crafting.md`, is refused with
+    `entries/0-salt-and-void/crafting.md: an entry with a song says how it was made, once, in its Morphology's Sonic Transmutation with its list`;
+    an entry with no `[song]` whose `crafting.md` (written by the test)
+    holds the group is refused with
+    `entries/0-salt-and-void/crafting.md: a Sonic Transmutation stands beside a [song] in entry.toml, and this entry has none`.
   - one test for each refusal of Requirement 5, each by a made-up source
     that breaks it, asserting its message:
     `entries/0-salt-and-void: a song's title is not empty`;
@@ -1851,10 +1952,47 @@ Requirement 3 for the fixture.
       pub audio: String,
   ```
 
+  ```rust
+  // markdown.rs, in place of FOLD
+  /// The items of an entry's Morphology whose lists are folded, each a
+  /// making's specification: the face's, by the operator's decision of
+  /// 2026-12-01, and the song's, its sibling from the same reduction, set
+  /// alike beside it by the operator's decision of 2026-12-02.
+  pub const FOLDS: [&str; 2] = ["Horological Transmutation", "Sonic Transmutation"];
+
+  /// The song's making, which an entry's Morphology holds exactly when the
+  /// entry has a song.
+  pub const SONIC: &str = FOLDS[1];
+
+  /// `text` as HTML, linked, with the list under each top-level item named
+  /// by one of `folds` set in a fold of its own.
+  pub fn render_linked_folding(text: &str, links: &Links, folds: &[&str]) -> Result<String, String>;
+
+  /// The labels of `folds` whose lists `text` folds, in the text's order:
+  /// each a top-level item so named with a list under it.
+  #[must_use]
+  pub fn folded<'a>(text: &str, folds: &[&'a str]) -> Vec<&'a str>;
+  ```
+
+  `fold` takes the list of labels, keeps which label is armed
+  (`armed: Option<&str>`, where it keeps a bool today), and returns with
+  its events the label of each fold it opened, in order
+  (`(Vec<Event>, Vec<&str>)`). Since it arms afresh at each top-level
+  item once a fold is closed, a second label folds as the first does.
+  `render_events` takes `fold_at: &[&str]` in place of `Option<&str>`
+  (`render_linked_blocks` passes `&[]`), and, as it begins a region at
+  each fold, links each on its own. `folded` runs `checked` and `fold` on
+  the text and returns the labels `fold` opened, `[]` where `checked`
+  refuses the text, whose error the render reports; so the check and the
+  page never disagree on what is folded. `render.rs`'s Morphology passes
+  `&markdown::FOLDS`, and its comment there names both makings.
+
   `source::entries` reads `song.md` into `lyrics` and accepts it in the
   listing. `check` walks `entries/` whole for audio, holds each song's
-  table, the lyrics' place, and `markdown::render` of the lyrics, and the
-  setting, where "names no path the render writes" is that its first
+  table, the lyrics' place, and `markdown::render` of the lyrics, holds
+  that `folded(crafting, &FOLDS)` holds `SONIC` once where the entry has
+  a `[song]` and not at all where it has none (an absent `crafting.md`
+  read as empty), and holds the setting, where "names no path the render writes" is that its first
   segment is none of `entries`, `faces`, `wheel`, `assets`, `glossary`,
   `colophon`, `install`, `approaches`, `method`, `tags`, `search`,
   `design`. `site/site.toml` gains, with its comment:
@@ -1873,11 +2011,11 @@ Requirement 3 for the fixture.
   `sh tools/build-tool.sh site && target/bin/site song tools/test/song/silence.mp3`.
   Expected: pass, and the three lines of Requirement 3 for the fixture.
 - **Step 5: Commit.**
-  `git commit -am "Let an entry name a song by its bytes, and hold the table and the audio's path"`
+  `git commit -am "Let an entry name a song by its bytes and fold its making beside the face's, and hold the table and the audio's path"`
 
 #### Task 6.3: the song on the page, in the twin, and in the feed
 
-**Covers:** 7, 8
+**Covers:** 7, 8, 12
 
 Verify: `cargo test -p site` and `bin/check` pass, with Step 1's tests, the
 browser's among them.
@@ -1897,7 +2035,20 @@ browser's among them.
     `class="provenance"`; a term in the lyrics is not linked; the
     record in `search.json` holds the title and a lyric.
   - `an_entry_without_a_song_is_unchanged`: the page of an entry with no
-    song is byte for byte what it was before this task.
+    song, its Morphology with the Horological's fold among it, is byte for
+    byte what it was before this task.
+  - `a_songs_making_folds_beside_the_faces`: with `common::song`, the
+    Morphology's section, inside `class="provenance"`, holds two
+    `<details class="fold">`, the Horological Transmutation's and then the
+    Sonic Transmutation's, the second's summary `Made up`; the Symbolic
+    Reduction's list stands open; and the entry's record in `search.json`
+    holds the Sonic group's words. Then, with `TWO_TERMS`, the test
+    rewrites `crafting.md` as the three groups with a term in the
+    Reduction's list, in the Horological's, and in the Sonic's: it links
+    in all three, once in each.
+  - `a_songs_making_is_whole_in_the_twin_and_the_feed`: the twin holds
+    `- Sonic Transmutation` with its item under it, and no `details`; the
+    feed's item holds the group's list, open.
   - `a_songs_twin_and_feed_item_carry_it`: the twin holds `## Song`, the
     title, `[The audio, as MP3](/audio/<hash>.mp3)`, and the lyrics as
     written; the feed's item holds the enclosure of Requirement 8 and the
@@ -1914,7 +2065,11 @@ browser's among them.
     `node:crypto`); the song's `audio`, muted, plays (its `play()` resolves
     and its `currentTime` passes 0.1 within two seconds); the Lyrics
     disclosure opens by the keyboard; and nothing scrolls sideways at
-    360 px.
+    360 px. On that entry, with script, the Morphology holds two closed
+    folds; the test gives the Sonic fold's first item the `id` `probe` by
+    `evaluate` and sets `location.hash` to `#probe`, and then Provenance
+    and the Sonic fold are open, the item is in view, and the Horological
+    fold is still closed.
 - **Step 2: Run them.** Expected: FAIL.
 - **Step 3: Implement.**
 
@@ -1940,7 +2095,12 @@ browser's among them.
   every caller passes `settings.audio`. `serve.mjs` gains
   `".mp3": "audio/mpeg"`. `chord-site.sh` writes, for the made-up Wheel's
   first entry, a `[song]` with the fixture's hash and size, the title
-  "Silence", and a `song.md` of two short stanzas. `42-song.css` sets the
+  "Silence", a `song.md` of two short stanzas, and, since its entries have
+  no `crafting.md`, a `crafting.md` of the three groups as `common::song`
+  writes them, so that `site check` passes it (Task 6.2). The Morphology's two folds
+  need nothing of the page's code beyond Task 6.2's `FOLDS`, nor of
+  `unfold.js`, which opens every closed `<details>` that holds its
+  target. `42-song.css` sets the
   title as the lead, the control at the measure's width, and the lyrics
   as the fold is set.
 - **Step 4: Check.** `cargo test -p site`, `bin/check`. Expected: pass.
@@ -2046,7 +2206,7 @@ the preview and of `weigh`.
 
 #### Task 6.6: the records and the documents
 
-**Covers:** 11
+**Covers:** 11, 12
 
 Verify: `bin/check` passes, and both records' rows are in the README's
 index.
@@ -2059,7 +2219,10 @@ index.
   decision of 02:58Z on 2 December 2026, with its reason as the spec gives
   it, and the site's half: the entry's hash and size, the derived address
   under the site's own origin, placing before publishing, and the three
-  proofs. Serving and backing up are weforge-infra's.
+  proofs. Serving and backing up are weforge-infra's. Its consequences
+  name the operator's decision of 05:39Z that day, that an entry with a
+  song holds its making in its Morphology as a Sonic Transmutation, with
+  its reason (Decision 17), and that `site check` holds the two together.
 - **Step 2: The other hosts' record,** by the spec's item 5: recorded
   after the fact, since this change rests on it and no record states it;
   set in the site's design of 25 November 2026, which the operator
@@ -2073,15 +2236,26 @@ index.
   and `site preview [--audio <dir>]`.
 - **Step 4: `docs/site.md`:** the `[song]` table and `song.md`,
   `site song` and its two forms, the audio setting, the preview's folder,
-  the publish's proof and the weight's guard. `docs/new-entry.md`: one
-  sentence, that where a working's folder supplies a song it joins the
-  entry by the format in `docs/site.md` and is placed before the entry is
-  published, and that how the folder carries it is set with the craft's
-  rule for a song when that rule is written. The site's design of
+  the publish's proof and the weight's guard; and, beside the Morphology's
+  fold, the Sonic Transmutation: the three groups of an entry with a song,
+  the second fold, the paragraph on term links, where "A fold, as the
+  Morphology's Horological Transmutation" gains the Sonic Transmutation
+  beside it, and the check that pairs the group with the song and so
+  requires the Morphology of an entry with a song, with the operator's
+  decision of 05:39Z on 2 December 2026 and its reason, as Decision 17
+  gives them. `docs/new-entry.md`: one sentence, that where a working's
+  folder supplies a song it joins the entry by the format in
+  `docs/site.md`, its making as the Morphology's Sonic Transmutation, and
+  is placed before the entry is published, and that how the folder
+  carries it is set with the craft's rule for a song when that rule is
+  written; and the form of `crafting.md` it gives, "a list whose groups
+  are named Symbolic Reduction and Horological Transmutation", gains
+  "and, where the draft has a song, Sonic Transmutation". The site's design of
   25 November: beside `entry.toml`'s closed list of fields, the later
   decision.
 - **Step 5: The specimen** shows the Song's section with the fixture's
-  title and no audio file; `design/README.md` names the component.
+  title and no audio file, and a Morphology with its two folds, closed;
+  `design/README.md` names the component.
 - **Step 6: Check and commit.** `bin/check`, then
   `git commit -am "Record that a song's audio is kept outside the repository, and that the site loads nothing from another host"`
 
@@ -2139,6 +2313,7 @@ hand has noted on its bead that the standard agrees with `docs/site.md`.
 | the search text | 3.3, 6.3 |
 | the twin and the feed in the new order, ids and dates as before | 3.5 |
 | the song's section, twin, enclosure, and address | 6.3 |
+| the song's making: two folds, each its own region, and its check (Decision 17) | 6.2, 6.3 |
 | the full-screen page and its head | 4.2 |
 | the Approaches page with its list; the door's line | 5.2, 5.3 |
 | the publish guard on a made-up site above it | 6.5 |
