@@ -852,3 +852,14 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside revie
 3. "In probatory liquefaction, he writes, 'the body is tested, and the imperfect part separated from the perfect, either by antimony or earth ashes'": supported, the quotation exact.
 4. "and he speaks of 'the Flowers of Cupellated Silver, in the cleansing thereof with lead'": supported, the quotation exact.
 5. "Here the term names the parting of pure gold from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation.": the site's own, marked so; it is not drawn from Ruland.
+
+## Nāḍī (dc7b07d7ae70)
+
+Read on 2026-12-02 by a fresh subagent, Claude Opus 5.5.
+
+- *Śiva Saṃhitā*, trans. Rai Bahadur Srisa Chandra Vasu (1914), at Chapter II, "(3). The Nerves.", verses 13–17, and verses 29–31: opened at the passage; names the term; of its tradition; rung 1.
+
+1. "The vessels of the body in yogic physiology: Rai Bahadur Srisa Chandra Vasu's translation of the *Śiva Saṃhitā* renders *nāḍīs* as 'vessels' and gives them under the head 'The Nerves'.": supported. "(3). The Nerves."; "All these principal nadis (vessels)"
+2. "The text counts 350,000 *nāḍīs* in the human body, of which fourteen are principal, and among these *Iḍā*, *Piṅgalā*, and *Suṣumṇā* are the chief (2.13–15).": supported. "In the body of man there are 3, 50,000 nadis; of them, the principal are fourteen"; "Among these Ida, Pingala and Sushumna are the chief."
+3. "The other *nāḍīs* rise from the *mūlādhāra* and go to the various parts of the body, and from the fourteen arise branches and sub-branches that supply their respective places (2.29–30).": supported. "The other nadis, rising from Muladhar, go to the various parts of the body"; "From all these (fourteen) nadis, there arise gradually other branches and sub-branches"; "and supply their respective places."
+4. "They are spread through the body crosswise and lengthwise, and are vehicles of sensation that keep watch over the movements of the air (2.31).": supported. "These nadis are spread through the body cross-wise and length-wise; they are vehicles of sensation and keep watch over the movements of the air"

@@ -267,7 +267,7 @@ own = true
 
 [[term]]
 name = "Baton"
-forms = ["baton indices", "hour batons"]
+forms = ["baton indices", "hour batons", "rounded batons"]
 definition = "In watchmaking, a thick shape: [Berner's dictionary](https://dictionary.fhs.swiss/xhr/definition.php?id=325&lang=en&i=0) gives baton hands, baton indices, and baton numerals as \"of a shape that is quite thick\", and lists the baton among the dial's indexes ([Berner, *dial*](https://dictionary.fhs.swiss/xhr/definition.php?id=511&lang=en&i=0)), while the [Fondation de la Haute Horlogerie](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/hand) lists it among the most common forms of hand. Here the term names the hour indices of Tide Basin, Athanor, and Thermal."
 lineage = "horology"
 sealed = "e6abe6c60511"
@@ -890,6 +890,19 @@ cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Mysterious (clock or w
 url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/mysterious-clock-or-watch"
 at = "the entry's definition, opening \"A system patented by Armand Schwob et Frères\""
 rung = 2
+
+[[term]]
+name = "Nāḍī"
+forms = ["nāḍī", "nāḍīs"]
+definition = "The vessels of the body in yogic physiology: Rai Bahadur Srisa Chandra Vasu's translation of the [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt) renders *nāḍīs* as 'vessels' and gives them under the head 'The Nerves'. The text counts 350,000 *nāḍīs* in the human body, of which fourteen are principal, and among these *Iḍā*, *Piṅgalā*, and *Suṣumṇā* are the chief (2.13–15). The other *nāḍīs* rise from the *mūlādhāra* and go to the various parts of the body, and from the fourteen arise branches and sub-branches that supply their respective places (2.29–30). They are spread through the body crosswise and lengthwise, and are vehicles of sensation that keep watch over the movements of the air (2.31)."
+lineage = "yoga"
+sealed = "dc7b07d7ae70"
+
+[[term.source]]
+cite = "Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914)"
+url = "https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt"
+at = "Chapter II, \"(3). The Nerves.\", verses 13–17, and verses 29–31"
+rung = 1
 
 [[term]]
 name = "Neither-Neither"
