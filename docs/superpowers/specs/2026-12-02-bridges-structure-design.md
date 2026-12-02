@@ -8,8 +8,9 @@ Status: written on 2026-12-02 by the hand bridges-structure, from a
 brainstorm in which the liaison sat as the operator's envoy and carried one
 question to the operator. Revised the same day to the outside review
 (Gemini), whose eight findings the liaison triaged and the hand checked
-against the files: five were taken, one was taken in part, one was met
-another way, and one was declined. Not yet approved.
+against the files: five were taken, one was taken in part and sent on to
+the operator, who then named the page of the ways in, one was met another
+way, and one was declined. Not yet approved.
 
 ## Intent
 
@@ -30,8 +31,8 @@ change.
   The sections on how the working came to its form follow, in one closed
   disclosure.
 - A face has an address of its own where it stands alone and live on the
-  whole screen, and a page of the ways in gathers that, the prayer wheel, and
-  the route to a watch.
+  whole screen, and one page gathers that, the prayer wheel, and the route
+  to a watch.
 - An entry can carry a song.
 - The home page's face is larger, and the whole site reads larger.
 - Five decisions of architecture are recorded as ADRs.
@@ -74,6 +75,13 @@ reason, this says so.
   word for word against its source; and the route for the owner of a Wear OS
   watch. No still image of a face stands anywhere but on an entry's share
   card, where a still is right. The site offers no physical keepsake.
+- **The page that gathers the ways in is named Approaches, at
+  `/approaches/` (03:31Z).** The line of links under the home page's door
+  reads "The first entry · Approaches". The outside review asked that the
+  page's name and address not be left to a draft, since a name is what a
+  reader meets and an address is costly to change once it is linked, so the
+  liaison put them to the operator. The operator gave no reason of their
+  own.
 - **An entry may have a Song section,** shown only where the entry has a
   song: the song's title, its audio served by the site in an `<audio>`
   element, its lyrics in a closed disclosure, and a credit line. The section
@@ -127,8 +135,8 @@ Five earlier decisions bear on these.
   rewrites the content of the items already out, once. [The twins and the
   feed](#the-twins-and-the-feed) says how that stands with the rule.
 - **The page that names the maker of the faces' app is the Installation
-  page, and no other (1 December 2026).** It stands, and the new page of the
-  ways in does not name it.
+  page, and no other (1 December 2026).** It stands, and the Approaches page
+  does not name it.
 - **The face beside the home page's door is the newest published face
   (1 December 2026).** It stands.
 - **The site's statistics (1 December 2026, 19:07Z).** The operator is
@@ -158,7 +166,8 @@ under [Answered from silence](#answered-from-silence).
      every section is set, with nothing enlarged.
   2. No sentence of them is lifted into anything this change makes: an
      entry's head, its share card, its description for a shared link, a
-     tag's page, or the ways in. The twin and the feed carry them as a
+     tag's page, or the Approaches page. The twin and the feed carry them
+     as a
      section among the sections.
   3. Nothing the site writes round them says what a face does for its
      wearer.
@@ -347,10 +356,11 @@ It asks search engines not to list it, and it is in neither the sitemap nor
 the search index. A face whose entry is not published has no such page,
 since the site serves a face's tree only once it has an entry.
 
-## The ways in
+## Approaches
 
-A short page, **Ways in**, at `/ways/`, gathers the ways to have a face.
-Its words are `site/copy/ways.md`, a file of the operator's copy like the
+A short page, **Approaches**, at `/approaches/`, gathers the ways to have a
+face. Its words are `site/copy/approaches.md`, a file of the operator's copy
+like the
 others, and the render computes one list after them. The draft, which is
 copy and the operator's to change:
 
@@ -412,13 +422,13 @@ Four things hold of the draft, whatever the operator makes of its words.
   message that names the source to read again.
 
 **How the page is reached.** The line of links under the home page's door
-reads "The first entry · Ways in", in place of Installation, so that the
-first thing offered is every way and not the one that needs a watch; the
-page itself leads on to Installation. The door's sentence is untouched. The
-colophon's list gains a line for the page. It has a Markdown twin, a line
-in `llms.txt` beside Installation's, a place in
-the sitemap, and a record in the search index. It does not join the top
-navigation, as Installation does not.
+reads "The first entry · Approaches", in place of Installation, so that
+the first thing offered is every way and not the one that needs a watch;
+the page itself leads on to Installation. The door's sentence is untouched.
+The colophon's list gains a line for the page. It has a Markdown twin, a
+line in `llms.txt` beside Installation's, a place in the sitemap, and a
+record in the search index. It does not join the top navigation, as
+Installation does not.
 
 ## A song
 
@@ -573,9 +583,10 @@ the Full screen key) grow with their label.
 the measure's 66, the beat, and the dial's 426.
 
 **The new components** are the disclosure and its line, the head's
-statement, the song, the full-screen page with its line, and the ways'
-page. Each is built on the tokens alone and adds no color. The full-screen
-page takes the dark theme's inks whatever the viewer's setting, since its
+statement, the song, the full-screen page with its line, and the
+Approaches page. Each is built on the tokens alone and adds no color. The
+full-screen page takes the dark theme's inks whatever the viewer's setting,
+since its
 ground is the dial's black in both themes, and the pair of its line's ink on
 that black joins the contrast check.
 
@@ -666,7 +677,7 @@ Each changes in the part that changes what it describes.
 - **`docs/site.md`:** an entry's page order, given apart from the list of
   its files; the statement's place in the head; Provenance; the `[song]`
   table, `site song`, and the audio setting; the page at `/faces/<face>/`;
-  the ways' page and its copy; and the publish guard.
+  the Approaches page and its copy; and the publish guard.
 - **`docs/new-entry.md`:** the routine's checks gain one, that the
   Formulation opens with the statement as a block quote, since the head now
   rests on it; a draft without one is reported among the gaps, and the
@@ -698,8 +709,9 @@ sentence are untouched.
   a `[song]` with no title, a credit of two lines, a hash that is not 64
   hex digits, a size above the ceiling, a `song.md` with no `[song]`, an
   audio file under `entries/`, an audio setting that is not a path under
-  the site's origin, and a ways' copy whose block quote is not the sentence
-  checked. An entry with no song and no statement passes, as today's does.
+  the site's origin, and an Approaches copy whose block quote is not the
+  sentence checked. An entry with no song and no statement passes, as
+  today's does.
 - **`site song`:** each refusal from a made-up file: a file that is not an
   MP3, one with an ID3 tag, one with an APE tag, and one above the ceiling;
   and the lines it prints for a file it accepts.
@@ -710,8 +722,8 @@ sentence are untouched.
   and the disclosures' lines left out and every folded word kept; the twin
   and the feed in the new order, with every id, `<published>`, and
   `<updated>` as before; the song's section, its twin, its enclosure, and
-  its derived address; the full-screen page and its head; the ways' page
-  with its computed list; the door's line; the publish guard, on a made-up
+  its derived address; the full-screen page and its head; the Approaches
+  page with its computed list; the door's line; the publish guard, on a made-up
   site above it; and two renders of one commit byte for byte the same.
 - **`site publish`:** on a stand-in for the live site, a song whose address
   answers 200 with its size passes; one that is missing, or answers with
@@ -727,7 +739,7 @@ sentence are untouched.
   one row; and a chord of two still stands in one row on a phone.
 - **The look:** the contrast check; and the review stills, wide and
   narrow, light and dark, of the home page, an entry, a domain's page, the
-  glossary, the Installation page, and the ways' page.
+  glossary, the Installation page, and the Approaches page.
 - **The faces' load:** `tools/frames/measure-faces.mjs` on the home page
   and an entry, both profiles, before and after, since the door's face is
   drawn larger at the head of the home page.
@@ -748,8 +760,9 @@ operator judges it there; no part waits for another's approval. The daily
 entry goes up between the parts as it does now, and a part's branch is
 brought onto `main` again before it lands.
 
-Two parts are ordered: the ways in follow the full-screen page, which they
-link; and the change to the craft's standard follows the entry's part.
+Two parts are ordered: the Approaches page follows the full-screen page,
+which it links; and the change to the craft's standard follows the entry's
+part.
 
 The first real song waits on two things outside this change: the craft's
 rule for a song, and weforge-infra's change that serves the audio. The
@@ -806,7 +819,7 @@ In escapewheel.org, each a patch that lands and goes live on its own:
 4. **The face at its own address:** the page, its line, the full-screen
    key and the hold on sleep, the entry's new row, and ADR 0004's
    amendment.
-5. **The ways in,** after part 4: the copy, the computed list, the guard on
+5. **Approaches,** after part 4: the copy, the computed list, the guard on
    the quotation, the door's line, the colophon's line, `llms.txt`, the
    sitemap, the twin, and the search record.
 6. **The song:** the `[song]` table and `song.md`; `site song`; the three
@@ -840,8 +853,6 @@ The liaison's answers:
   Set aside: Genesis, which is a term of art with another meaning beside
   the home page's first idea, Plato's receptacle of coming-to-be; and "The
   making", which names a maker.
-- **The page of the ways in is named Ways in, at `/ways/`.** It is a name
-  readers meet, and copy.
 - **The degree of the type scale.** That every size rises, the smallest
   most, answers what the operator named; how far is taste. Each number is
   one token to turn afterward. Set aside: one factor for every size, which
@@ -888,4 +899,4 @@ The design's own choices:
 - **The quotation's citation names the archive and the archive's date,**
   and `site check` guards the sentence.
 - **The data list and the tags stay where they are on a phone.**
-- **The draft of the ways' page,** which is copy.
+- **The draft of the Approaches page,** which is copy.
