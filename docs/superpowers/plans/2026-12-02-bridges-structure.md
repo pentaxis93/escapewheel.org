@@ -119,7 +119,9 @@ The look changes in the tokens, and every component follows.
    Part 3.** Both rewrite the entry's section loop, its twin, and its feed
    item, and the song's place is "after Function and role and before
    Provenance", which Part 3 builds; building Part 6 on Part 3's structure
-   writes that place once. Parts 1, 2, 3, and 4 may be built at once;
+   writes that place once. The spec lets the rest land in any order;
+   this narrows that permission for Part 6 alone, and the plan's mail to
+   the Mayor names it. Parts 1, 2, 3, and 4 may be built at once;
    whichever lands second rebases onto the first (Task 0.1, Step 3).
 3. **Convoy or hand, per part** (see [How each part is built](#how-each-part-is-built)):
    Parts 1 to 6 by convoy, Part 7 by a hand.
@@ -472,17 +474,22 @@ small faces and the figure follow, all in the design system's tokens.
   .frame-head nav a { letter-spacing: .1em; }
   ```
 
-  In `00-base.css`'s phone block, `.label { letter-spacing: .12em; }`
-  where the label's rule sets .16em (find it with
-  `grep -n 'letter-spacing: .16em' design/components/*.css`; the foot's
-  path and the feed's sign are labels too). In `40-entry.css`, every
+  The labels' tracking on a phone: each rule that sets `.16em` on a
+  label's mono sets `.12em` in its own component's `@media (max-width: 720px)`
+  block, since a rule in `00-base.css` cannot reach a selector that sets
+  its own. They are `.label` (`00-base.css`), `.foot-path`, `.foot-line .feed`,
+  and `.skip` (`10-frame.css`), `.tags dt` (`40-entry.css`), `.forms button`
+  (`30-well.css`), and `.method h2` where it sets one;
+  `grep -n 'letter-spacing: .16em' design/components/*.css` finds any
+  other, and each found takes the same. In `40-entry.css`, every
   `961px` becomes `1025px` and `max-width: 960px` becomes
   `max-width: 1024px`; the comment over it becomes "Below 1025px the text
   column beside a 460px face would fall under about 45 characters of the
   body's size, so the entry stacks (Decision 7 of the bridges-structure
   plan)." Search the other components for the old point:
   `grep -rn '96[01]px' design/components`, and move each that belongs to
-  the entry's stacking.
+  the entry's stacking, among them `72-chord.css`'s
+  `@media (max-width: 960px)`.
 - [ ] **Step 4: Check.** `bin/check`. Expected: pass.
 - [ ] **Step 5: Commit.**
   `git commit -am "Widen the frame to 1280 and stack an entry where its text would fall under 45 characters"`
@@ -539,9 +546,14 @@ small faces and the figure follow, all in the design system's tokens.
   `.share`'s `min-height: 30px` becomes
   `min-height: calc(var(--type-data) * 2.25)`, and its button's padding
   follows the same rule.
-- [ ] **Step 2: Check.** `bin/check`; the forms' existing test ("the forms'
-  keys under a finger") still passes.
-- [ ] **Step 3: Commit.** `git commit -am "Let the keys grow with their label"`
+- [ ] **Step 2: Update the forms' test.** `test-site.mjs` asserts that
+  under a fine pointer the forms' keys are exactly 28 px
+  (`keys.every(h => h === 28)`); the keys are now the label's size times
+  2.5, 35 px at the wide label's 14 px, so the assertion reads the
+  label's size from `getComputedStyle` and expects that times 2.5, within
+  half a pixel. The coarse pointer's test (`>= 40`) stands.
+- [ ] **Step 3: Check.** `bin/check`. Expected: pass.
+- [ ] **Step 4: Commit.** `git commit -am "Let the keys grow with their label"`
 
 #### Task 2.5: the specimen, the documents, the stills, and the load
 
@@ -721,7 +733,10 @@ same order, whole and open.
 
   `opening_quote` walks `Parser::new(text).into_offset_iter()`: where the
   first event is `Start(Tag::BlockQuote(_))`, it returns `&text[range]`
-  of that event's range; otherwise `None`.
+  of that event's range; otherwise `None`. Whether the range holds the
+  quote's last newline is pulldown-cmark's; the test compares with
+  `trim_end()` on both sides, and the twin writes the statement with
+  `ensure_newline`.
 - [ ] **Step 4: Check.** `cargo test -p site --lib`. Expected: PASS.
 - [ ] **Step 5: Commit.**
   `git commit -am "Give an entry's page its own order beside its files' list, and find its statement"`
@@ -848,6 +863,8 @@ same order, whole and open.
   is a `<summary>`, which it leaves out already. In `40-entry.css`: the
   rule `.section blockquote` becomes `.section blockquote, .entry-head .statement`
   (the statement's margin taken from the head's rhythm: `margin: 0 0 var(--space-6)`),
+  and the phone's `.section blockquote { letter-spacing: .14em; }` becomes
+  `.section blockquote, .entry-head .statement { letter-spacing: .14em; }`,
   and `.provenance` is set as a section's top is set (its
   `margin-top: var(--space-12)`, its hairline), with its `summary` in the
   label's mono and ink-quiet, the browser's own marker, a focus ring as
@@ -891,7 +908,8 @@ same order, whole and open.
   // has the browser do this itself, and not every browser does yet. A
   // page works without it: the disclosure is one press away.
   function unfold() {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const target = id && document.getElementById(id);
     if (!target) return;
     for (let d = target.closest("details:not([open])"); d; d = d.parentElement?.closest("details:not([open])")) d.open = true;
@@ -986,7 +1004,11 @@ same order, whole and open.
   supersedes; the first words are kept.
 - [ ] **Step 5: The specimen and `design/README.md`** show the head's
   statement and the Provenance disclosure, closed and open.
-- [ ] **Step 6: Check and commit.** `bin/check`, then
+- [ ] **Step 6: The stills.** `node tools/frames/pack.mjs target/check-a <a folder outside the repository>`;
+  read an entry's stills, wide and narrow, light and dark, with
+  Provenance closed as rendered, and fix in the component what reads
+  badly. The review reads them too.
+- [ ] **Step 7: Check and commit.** `bin/check`, then
   `git commit -am "Record that an entry leads with the experience, and bring the reference, the routine, and the site's design into line"`
 
 **Part 3 is complete when** its patch is merged after its review, with
@@ -1013,8 +1035,12 @@ screen's sleep. The entry's data list gains the row Full screen.
    dial's black to the window's edges; one well, not `well-large`, so that
    no minute track is drawn, with no bezel, its `--dial-size`
    `min(100vw, 100dvh - <the line's height>)`, and `min(100vw, 100dvh)` in
-   full-screen; under it `.alone-line`: the entry's number and name as a
-   link to its entry, the forms' control, and
+   full-screen. Inside the well, after `.dial`, stands `.alone-line`, since
+   `face.js` finds the forms' control within the well
+   (`well.querySelector(".forms")`): the page's one `<h1 class="alone-name">`,
+   which holds the entry's number and name as a link to its entry, since
+   the render's output check refuses a page without exactly one `<h1>`;
+   the forms' control, `FORMS`; and
    `<button type="button" class="full" hidden>Full screen</button>`. No
    header, footer, or frame.
 3. Its head: the title `<№> <Name> · escapewheel.org`; a description
@@ -1061,8 +1087,15 @@ screen's sleep. The entry's data list gains the row Full screen.
   out.push_str("}\n");
   ```
 
-  `Pair` gains `#[serde(default)] pub theme: Option<String>`, and the check
-  skips the base where `theme` is `Some`, and any theme not named. Add to
+  `writeln!` writes the class's line, since `write!` with a trailing
+  `\n` fails clippy's `write_with_newline`. `Pair` is parsed by hand in
+  `parse_pairs` from a `serde_json::Value`: it gains
+  `pub theme: Option<String>`, read there with `p.get("theme")` (a
+  string or absent; any other value refused), and the tests' `Pair`
+  literals gain `theme: None`. The contrast check, which is given the
+  themes, skips the base where `theme` is `Some`, skips every theme but
+  the one named, and refuses a pair whose theme is none of those it was
+  given, as `pair 9: theme night is not a theme of this check`. Add to
   `design/contrast.json`:
   `{ "ink": "color.ink-quiet", "ground": "color.dial", "minimum": 4.5, "theme": "dark" }`.
   Update `design/README.md`'s words on `contrast.json` and on themes.
@@ -1085,8 +1118,10 @@ screen's sleep. The entry's data list gains the row Full screen.
   - `a_kept_face_has_a_page_of_its_own`: with an entry for Salt & Void,
     `out/faces/salt-and-void/index.html` exists; it holds
     `class="theme-dark alone"`, one `<canvas data-face="/faces/salt-and-void/"`,
-    no `well-large`, a link `href="/entries/0-salt-and-void/"`, the forms'
-    control, the `Full screen` key `hidden`,
+    no `well-large`, exactly one `<h1`, which holds the link
+    `href="/entries/0-salt-and-void/"`, and inside the `.well` after
+    `.dial` the `.alone-line` with the forms' control and the `Full screen`
+    key `hidden`,
     `<link rel="canonical" href="https://escapewheel.org/entries/0-salt-and-void/">`,
     `<link rel="alternate" type="text/markdown" href="/entries/0-salt-and-void/index.md">`,
     `content="noindex"`, the entry's card as `og:image`, and no
@@ -1121,6 +1156,11 @@ screen's sleep. The entry's data list gains the row Full screen.
   ) -> Result<String, String>;
   ```
 
+  `alone_page` builds the well as `dial(face, false)` does, so that no
+  track is drawn, and writes `.alone-line` inside it after `.dial`:
+  `<div class="alone-line"><h1 class="alone-name"><a href="…">№ n Name</a></h1>{FORMS}<button type="button" class="full" hidden>Full screen</button></div>`.
+  A helper shared with `dial` keeps the canvas's markup in one place.
+
   `render` reads `site/templates/face.html` beside the page template, and
   for each kept entry writes `faces/<face>/index.html` after `copy_face`,
   once the entry's card is named. The template is the page template's head,
@@ -1144,13 +1184,18 @@ screen's sleep. The entry's data list gains the row Full screen.
   .alone .dial { box-shadow: none; }
   .alone-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3) var(--space-6); min-height: var(--line); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-quiet); }
   .alone-line a { color: inherit; text-decoration: none; }
+  .alone-line .alone-name { font: inherit; margin: 0; letter-spacing: inherit; }
   .alone-line .forms { margin: 0; }
   :root:fullscreen .alone-line { display: none; }
   :root:fullscreen .well { --dial-size: min(100vw, 100dvh); }
   @media (display-mode: fullscreen) { .alone-line { display: none; } .alone .well { --dial-size: min(100vw, 100dvh); } }
   ```
 
-  The Full screen key takes `.forms button`'s look, as one key alone.
+  The Full screen key takes the forms' keys' look and size: in
+  `30-well.css` the rules on `.forms button` (its font, its ink, its
+  height by its label from Task 2.4, its hover) become
+  `.forms button, .alone-line .full`, and `.alone-line .full` alone
+  gains the control's frame, `border: 1px solid var(--color-ink-quiet); border-radius: 999px;`.
 - [ ] **Step 4: Check.** `cargo test -p site`, then `bin/check`. Expected:
   pass.
 - [ ] **Step 5: Commit.**
@@ -1175,6 +1220,8 @@ screen's sleep. The entry's data list gains the row Full screen.
     the root; then `.alone-line` is not shown, and the dial's width is
     `min(innerWidth, innerHeight)`; `document.exitFullscreen()` brings the
     line back;
+  - once drawn, the forms' control is shown inside the well, and a press
+    on Ambient sets its `aria-pressed` to `true` and Active's to `false`;
   - with `navigator.wakeLock` stubbed by an init script that records each
     request, the page asks once on load, and once more after the test
     dispatches `visibilitychange` with `document.visibilityState`
@@ -1224,7 +1271,11 @@ screen's sleep. The entry's data list gains the row Full screen.
   what it holds, its head, and the entry's row.
 - [ ] **Step 3: The specimen** shows the alone line on black, and
   `design/README.md` names the component.
-- [ ] **Step 4: Check and commit.** `bin/check`, then
+- [ ] **Step 4: The stills.** `pack.mjs` shoots every page of the
+  rendering; read a face's own page, wide and narrow, in the light and the
+  dark theme, where it must be the same: black, the face, and the line in
+  the dark theme's quiet ink.
+- [ ] **Step 5: Check and commit.** `bin/check`, then
   `git commit -am "Amend ADR 0004: a face is shown live wherever it is shown to be looked at"`
 
 **Part 4 is complete when** its patch is merged after its review;
@@ -1340,10 +1391,10 @@ links is repointed to it.
     Installation's line; `sitemap.xml` holds `/approaches/`; the search
     index holds a record with path `/approaches/`; the colophon holds
     `href="/approaches/"`; the top navigation does not.
-  - The test that the page names no maker:
-    `!page.contains(<the Installation copy's name for the app's maker>)`,
-    the name read from `site/copy/install.md` by the test, so the test
-    itself holds no name.
+  - The test that the page names no maker: `!page.contains("Pujie")`
+    in the page and in its twin; the name is the one
+    `site/copy/install.md` gives the app's maker, and is in the
+    repository already.
 - [ ] **Step 2: Run them.** Expected: FAIL.
 - [ ] **Step 3: Implement.**
 
@@ -1362,7 +1413,10 @@ links is repointed to it.
   on a watch."; `Frame::twins` gains its path; `sitemap` lists it after
   `INSTALL`; `twin::llms` gains, after Installation's line,
   `- [Approaches]({origin}/approaches/index.md): each face's own address, the prayer wheel, and the route to a watch`;
-  the colophon's list gains, after Installation's row,
+  `uses` gains the page's `Use` as `install_use` is made, so that its
+  terms reach the glossary's locators; the search index takes its record
+  from `emit`, as every page's; the colophon's list gains, after
+  Installation's row,
   `<dt>Approaches</dt><dd><a href="/approaches/">Each face on any screen, as a prayer wheel, and on a watch</a></dd>`
   and its twin the same line. `88-approaches.css` sets the article as
   `.method`'s and the list as the Installation page's computed list.
@@ -1391,7 +1445,9 @@ links is repointed to it.
   it stands the operator's decision of 03:31Z on 2 December 2026, with the
   reason they took and that they gave none of their own, as the spec gives
   it. The specimen shows the list.
-- [ ] **Step 4: Check and commit.** `bin/check`, then
+- [ ] **Step 4: The stills.** `pack.mjs` as in Task 2.5; read the
+  Approaches page and the home page, wide and narrow, light and dark.
+- [ ] **Step 5: Check and commit.** `bin/check`, then
   `git commit -am "Repoint the door's line of links to Approaches"`
 
 **Part 5 is complete when** its patch is merged after its review;
@@ -1449,7 +1505,8 @@ entry gains a song.
    `<audio controls preload="none" src="<audio>/<sha256>.mp3"></audio>`;
    the credit in `<p class="song-credit">`, set in the note's type, where given; and the lyrics in
    `<details class="lyrics"><summary>Lyrics</summary>…</details>`, each
-   stanza a `<p>` and each line of a stanza ended by `<br>`. The lyrics
+   stanza a `<p>` and each line of a stanza but its last ended by
+   pulldown-cmark's hard break, `<br />`. The lyrics
    link no term; the title and the lyrics are in the search text.
 8. **The twin** carries `## Song`, the title, the credit, a link
    `[The audio, as MP3](/audio/<sha256>.mp3)` (Decision 16's draft), and
@@ -1616,8 +1673,8 @@ entry gains a song.
 
 **Files:**
 - Create: `design/components/42-song.css`
-- Modify: `tools/site/src/render.rs`, `tools/frames/serve.mjs`, `tools/test/chord-site.sh`
-- Test: `tools/site/tests/render.rs`, `tools/frames/test-site.mjs`
+- Modify: `tools/site/src/render.rs`, `tools/site/src/output.rs`, `tools/frames/serve.mjs`, `tools/test/chord-site.sh`
+- Test: `tools/site/tests/render.rs`, `output.rs`'s tests, `tools/frames/test-site.mjs`
 
 - [ ] **Step 1: Write the failing tests.**
   - `a_song_stands_after_the_function_and_before_provenance`: with
@@ -1625,7 +1682,7 @@ entry gains a song.
     `id="function"`, `<section class="section song" aria-labelledby="song">`,
     `id="song"`, the title, `<audio controls preload="none" src="/audio/<hash>.mp3"></audio>`,
     the credit where given, `<details class="lyrics"><summary>Lyrics</summary>`,
-    `<p>One line<br>\nand another</p>`, the second stanza, then
+    `<p>One line<br />\nand another</p>`, the second stanza, then
     `class="provenance"`; a term in the lyrics is not linked; the
     record in `search.json` holds the title and a lyric.
   - `an_entry_without_a_song_is_unchanged`: the page of an entry with no
@@ -1636,6 +1693,10 @@ entry gains a song.
     `<audio controls` with the whole address.
   - `the_render_writes_nothing_under_the_audio_path`: no file of the
     render's `out` is under `audio/`.
+  - `the_output_check_leaves_the_audio_path_to_the_host`: the render's
+    output check passes a page whose `<audio src>` and a twin whose link
+    are under the audio path, though no such file is in `out`, and still
+    refuses any other internal address that does not resolve.
   - In `test-site.mjs`, on `target/check-chord`, whose first entry
     `chord-site.sh` now gives the fixture as its song: `/audio/<hash>.mp3`
     is mounted to `tools/test/song/silence.mp3` (the hash computed with
@@ -1660,7 +1721,12 @@ entry gains a song.
   after `entry.open()` and before Provenance; `twin::entry` and
   `feed_content` set the song in the same place; `feed` writes the
   enclosure after the item's `alternate` links. `render`, after writing,
-  refuses an `out` that holds `settings.audio`'s path. `serve.mjs` gains
+  refuses an `out` that holds `settings.audio`'s path. The render's
+  output check (`output::check`, which requires every internal `src`,
+  `href`, and twin link to resolve to a file of `out`) is given the
+  audio path, `pub fn check(out: &Path, origin: &str, cards: bool, audio: &str)`,
+  and leaves an address under it unresolved, since the host serves it;
+  every caller passes `settings.audio`. `serve.mjs` gains
   `".mp3": "audio/mpeg"`. `chord-site.sh` writes, for the made-up Wheel's
   first entry, a `[song]` with the fixture's hash and size, the title
   "Silence", and a `song.md` of two short stanzas. `42-song.css` sets the
@@ -1858,7 +1924,7 @@ hand has noted on its bead that the standard agrees with `docs/site.md`.
 | browser: the song's control plays the fixture | 6.3 |
 | browser: no sideways scroll at 360 and 390; the navigation in one row; a chord of two in one row on a phone | 2.2, 2.3 |
 | the contrast check | 2.1, 4.1 |
-| the review stills | 2.5, and each later part's review |
+| the review stills | 2.5, 3.6, 4.4, 5.3 |
 | the faces' load | 2.5 |
 | by hand, once live: the quotation's and Prayer Wheel's links | Part 5's completion |
 | by hand, once live: a face's address on a phone and a tablet, left standing | Part 4's completion |
