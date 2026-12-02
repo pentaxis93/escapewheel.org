@@ -9,10 +9,18 @@ repository and a rig of the city, default branch `main`; and `sigil-craft`
 cited as "the spec". Where this plan and the spec differ, the spec governs,
 and the difference is a fault of this plan to be raised on the part's bead.
 
+Revised on 2026-12-02 to the form `gc weforge-method derive` reads, so that
+the Mayor derives Parts 1 to 6 into the rig's beads and convoys: each part
+is headed with its repository, each task names its `Verify:` paragraph, and
+each part carries the base of Task 0.1 in its first and last tasks. What the
+plan builds is unchanged; the one addition is the constraint on a reference
+to E.J. Gold, the operator's decision of 05:00Z that day.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use
 > superpowers:subagent-driven-development (recommended) or
-> superpowers:executing-plans to implement this plan task-by-task. Steps use
-> checkbox (`- [ ]`) syntax for tracking.
+> superpowers:executing-plans to implement this plan task-by-task. Steps
+> are plain list items, since derive leaves a checkbox's line out of a
+> task's bead; a convoy tracks a task by its bead.
 >
 > **Each part is a patch of its own that lands on `main` and goes live by
 > the next `site publish`.** That is the operator's decision of 2 December
@@ -100,6 +108,16 @@ The look changes in the tokens, and every component follows.
   its files hold.** Nothing of the operator's own record, no work-store
   identifier, no credential, and no private host's address in a file, a
   commit message, or a patch.
+- **A reference to E.J. Gold waits for the operator's approval of its
+  list.** The operator decided at 05:00Z on 2 December 2026 that a part
+  that adds a reference to E.J. Gold to the site names its list of those
+  references, page by page, and that its deploy waits until the operator
+  has approved that list, through the liaison; unlike the site's other
+  changes, such a part does not go live as it lands. No reason was
+  recorded. Whether the rule holds for every later reference is still to be
+  asked of the operator. **No part of this plan adds such a reference:**
+  the spec leaves the lineage reference to another change, and Part 6
+  places no song, so no credit line is written.
 - **No bare `git stash`.** The stash is shared with other worktrees; set
   work aside as a commit.
 - **The site's English** is American, with the serial comma, in the
@@ -246,11 +264,14 @@ entry goes up between parts as it does now.
 
 ## Before every part
 
+Each part's first task carries Steps 1 and 2 below, and its last task
+Step 3, so that a convoy's first step holds the stop.
+
 #### Task 0.1: the base
 
 **Files:** none.
 
-- [ ] **Step 1: See that `wheel-chords` is live.**
+- **Step 1: See that `wheel-chords` is live.**
 
   ```sh
   git fetch rad
@@ -259,18 +280,18 @@ entry goes up between parts as it does now.
 
   Expected: `chords-landed`. Without it, stop: the part waits, and its
   bead says so.
-- [ ] **Step 2: Branch from `main`** as `bridges-<n>-<word>` (as
+- **Step 2: Branch from `main`** as `bridges-<n>-<word>` (as
   `bridges-3-entry`), and run `bin/check`. Expected:
   `bin/check: everything passes`. Then keep the base's rendering, which
   later steps compare with: `target/bin/site render --preview --out target/base`.
-- [ ] **Step 3: Before the patch lands,** rebase onto `rad/main` again and
+- **Step 3: Before the patch lands,** rebase onto `rad/main` again and
   run `bin/check`. Where another part of this change landed first,
   resolve with both kept, renumber an ADR by Decision 4, and run
   `bin/check` once more.
 
 ---
 
-## Part 1: the agents' record
+### Part 1: escapewheel.org, the agents' record
 
 **Built by:** convoy. **Depends on:** `wheel-chords` live.
 
@@ -292,10 +313,27 @@ page changes.
 
 **Covers:** 3
 
+Verify:
+`cargo test -p site --test render an_entrys_twin_holds_every_section_it_holds`
+passes, and `bin/check` passes.
+
 **Files:**
 - Test: `tools/site/tests/render.rs`
 
-- [ ] **Step 1: Write the test.**
+- **Before Step 1, the base (Task 0.1, Steps 1 and 2).** See that
+  `wheel-chords` is live:
+
+  ```sh
+  git fetch rad
+  git grep -q 'fn chord_nav' rad/main -- tools/site/src/render.rs && echo chords-landed
+  ```
+
+  Expected: `chords-landed`. Without it, stop: the part waits, and its
+  bead says so. Then branch from `main` as `bridges-1-record`, and run
+  `bin/check`. Expected: `bin/check: everything passes`. Then keep the
+  base's rendering, which later steps compare with:
+  `target/bin/site render --preview --out target/base`.
+- **Step 1: Write the test.**
 
   ```rust
   /// Agents are first-class visitors (the operator's decision of
@@ -328,21 +366,24 @@ page changes.
   }
   ```
 
-- [ ] **Step 2: Run it.** `cargo test -p site --test render an_entrys_twin_holds_every_section_it_holds`.
+- **Step 2: Run it.** `cargo test -p site --test render an_entrys_twin_holds_every_section_it_holds`.
   Expected: PASS, since the twin carries every section today. The test
   holds the rule from here on; Parts 3 and 6 keep it passing.
-- [ ] **Step 3: Commit.**
+- **Step 3: Commit.**
   `git commit -am "Hold an entry's twin to every section the entry holds"`
 
 #### Task 1.2: the record
 
 **Covers:** 1, 2
 
+Verify: `bin/check` passes, and the record's row stands at the top of the
+README's index.
+
 **Files:**
 - Create: `docs/adr/NNNN-agents-are-first-class-visitors-served-at-full-depth.md`
 - Modify: `README.md` (the index)
 
-- [ ] **Step 1: Write the record,** in the form of `docs/adr/0008-…`:
+- **Step 1: Write the record,** in the form of `docs/adr/0008-…`:
   the title "Agents are first-class visitors, and the site serves them at
   full depth"; Date 2026-12-02; Status Accepted, recorded from the spec;
   **Context:** the site already serves a Markdown twin of every page of
@@ -362,17 +403,23 @@ page changes.
   same change; the test of Task 1.1 holds every section of an entry to be
   in its twin. The record names no audience but agents, which the
   decision itself names.
-- [ ] **Step 2: Add its row** at the top of the README's table, with the
+- **Step 2: Add its row** at the top of the README's table, with the
   date 2026-12-02 and status Accepted.
-- [ ] **Step 3: Check and commit.** `bin/check`, then
+- **Step 3: Check and commit.** `bin/check`, then
   `git add docs/adr README.md && git commit -m "Record that agents are first-class visitors, served at full depth"`
+
+- **Before the patch lands (Task 0.1, Step 3),** rebase onto `rad/main`
+  again and run `bin/check`. Where another part of this change landed
+  first, resolve with both kept, renumber a record of `docs/adr/` whose
+  number that part took, its file, title line, and README row (Decision 4),
+  and run `bin/check` once more.
 
 **Part 1 is complete when** its patch is merged to `main`, `site publish`
 has run from canonical `main`, and the record is in the README's index.
 
 ---
 
-## Part 2: the look
+### Part 2: escapewheel.org, the look
 
 **Built by:** convoy. **Depends on:** `wheel-chords` live.
 
@@ -406,11 +453,28 @@ small faces and the figure follow, all in the design system's tokens.
 
 **Covers:** 1, 5, 8
 
+Verify:
+`sh tools/build-tool.sh tokens && target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json`
+exits 0, and `bin/check` passes.
+
 **Files:**
 - Modify: `design/tokens.json`
 - Modify: `design/components/00-base.css` (the block `@media (max-width: 720px)`)
 
-- [ ] **Step 1: Set the type tokens** to the wide values of Requirement 1,
+- **Before Step 1, the base (Task 0.1, Steps 1 and 2).** See that
+  `wheel-chords` is live:
+
+  ```sh
+  git fetch rad
+  git grep -q 'fn chord_nav' rad/main -- tools/site/src/render.rs && echo chords-landed
+  ```
+
+  Expected: `chords-landed`. Without it, stop: the part waits, and its
+  bead says so. Then branch from `main` as `bridges-2-look`, and run
+  `bin/check`. Expected: `bin/check: everything passes`. Then keep the
+  base's rendering, which later steps compare with:
+  `target/bin/site render --preview --out target/base`.
+- **Step 1: Set the type tokens** to the wide values of Requirement 1,
   each `$value.value`, in `design/tokens.json`. Add, under `geometry`:
 
   ```json
@@ -427,13 +491,13 @@ small faces and the figure follow, all in the design system's tokens.
   ```
 
   and set `face-least` to 75.
-- [ ] **Step 2: Set the phone's sizes** in `00-base.css`'s block, every one
+- **Step 2: Set the phone's sizes** in `00-base.css`'s block, every one
   of Requirement 1's narrow values, and `--geometry-face-small: 88px`:
 
   ```css
   body { padding-inline: var(--space-4); --type-label: 13px; --type-note: 14px; --type-data: 15px; --type-number: 16px; --type-body: 19px; --type-lead: 22px; --type-part: 27px; --type-opening: 28px; --type-title: 38px; --geometry-face-small: 88px; }
   ```
-- [ ] **Step 3: Check.**
+- **Step 3: Check.**
 
   ```sh
   sh tools/build-tool.sh tokens
@@ -441,18 +505,21 @@ small faces and the figure follow, all in the design system's tokens.
   ```
 
   Expected: exit 0.
-- [ ] **Step 4: Commit.**
+- **Step 4: Commit.**
   `git commit -am "Raise every type size, the smallest most, and give the small faces and the figure tokens"`
 
 #### Task 2.2: the frame, the navigation, and the entry's stacking
 
 **Covers:** 2, 3, 7
 
+Verify: `bin/check` passes, with Step 1's browser tests of the navigation's
+row, the frame's width, and the stacking point among its tests.
+
 **Files:**
 - Modify: `design/components/10-frame.css`, `00-base.css`, `40-entry.css`
 - Test: `tools/frames/test-site.mjs`
 
-- [ ] **Step 1: Write the browser tests,** in `test-site.mjs`, on
+- **Step 1: Write the browser tests,** in `test-site.mjs`, on
   `target/check-a`, after the frame's existing tests:
   - at 360 × 740 and at 390 × 844, on `/`, an entry, `/glossary/`, and
     `/install/`: the four links of `.frame-head nav` share one
@@ -464,9 +531,9 @@ small faces and the figure follow, all in the design system's tokens.
   - on `/entries/9-unison/` at 1025 × 900 the `.entry-face` and the
     `.entry-body` share a row (the face's right edge is left of the body's
     left edge), and at 1024 × 900 the body stands below the face.
-- [ ] **Step 2: Run them.** `bin/check` (the browser tests read its
+- **Step 2: Run them.** `bin/check` (the browser tests read its
   rendering). Expected: FAIL at the frame's width and the stacking point.
-- [ ] **Step 3: Implement.** `.frame { max-width: 1280px; }`. In
+- **Step 3: Implement.** `.frame { max-width: 1280px; }`. In
   `10-frame.css`'s `@media (max-width: 720px)`:
 
   ```css
@@ -490,19 +557,23 @@ small faces and the figure follow, all in the design system's tokens.
   `grep -rn '96[01]px' design/components`, and move each that belongs to
   the entry's stacking, among them `72-chord.css`'s
   `@media (max-width: 960px)`.
-- [ ] **Step 4: Check.** `bin/check`. Expected: pass.
-- [ ] **Step 5: Commit.**
+- **Step 4: Check.** `bin/check`. Expected: pass.
+- **Step 5: Commit.**
   `git commit -am "Widen the frame to 1280 and stack an entry where its text would fall under 45 characters"`
 
 #### Task 2.3: the door's face, the small faces, and the figure
 
 **Covers:** 4, 5
 
+Verify: `bin/check` passes, with Step 1's browser tests of the door's face,
+the small faces, and the figure, and the chord's existing test on
+`target/check-chord`.
+
 **Files:**
 - Modify: `design/components/60-home.css`, `70-wheel.css`, `72-chord.css`, `85-tags.css`
 - Test: `tools/frames/test-site.mjs`
 
-- [ ] **Step 1: Write the browser tests,** on `target/check-a`:
+- **Step 1: Write the browser tests,** on `target/check-a`:
   - at 1280 × 900 on `/`, `.door .dial` is 213 × 213 and stands left of
     `.door-copy`, whose top is within the dial's height; at 390 × 844 the
     dial is 213 wide and stands above `.door-copy`;
@@ -513,8 +584,8 @@ small faces and the figure follow, all in the design system's tokens.
   - at 1280 × 900 `.wheel-figure .dial-figure` is 560 wide;
   - the chord's existing test, a chord of two in one row on a phone, still
     passes on `target/check-chord`.
-- [ ] **Step 2: Run them.** Expected: FAIL at each size.
-- [ ] **Step 3: Implement.** In `60-home.css`:
+- **Step 2: Run them.** Expected: FAIL at each size.
+- **Step 3: Implement.** In `60-home.css`:
 
   ```css
   .door { --dial-size: calc(var(--geometry-dial) / 2); --dial-ring: 8px; display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-6); }
@@ -529,46 +600,55 @@ small faces and the figure follow, all in the design system's tokens.
   `00-base.css`. `.dial-figure`'s `max-width: 460px` and
   `.wheel-figure`'s `minmax(0, 460px)` become `var(--geometry-figure)`.
   `85-tags.css` follows where it sets a small face's size.
-- [ ] **Step 4: Check.** `bin/check`. Expected: pass.
-- [ ] **Step 5: Commit.**
+- **Step 4: Check.** `bin/check`. Expected: pass.
+- **Step 5: Commit.**
   `git commit -am "Draw the door's face at half the dial, and the small faces and the figure by their tokens"`
 
 #### Task 2.4: the keys
 
 **Covers:** 6
 
+Verify: `bin/check` passes, with the forms' test reading the keys' height
+from the label's size.
+
 **Files:**
 - Modify: `design/components/30-well.css` (`.forms button`), `50-data.css` (`.share`)
 
-- [ ] **Step 1: Size each key by its label:** `.forms button` takes
+- **Step 1: Size each key by its label:** `.forms button` takes
   `min-height: calc(var(--type-label) * 2.5); padding: 0 calc(var(--type-label) * 1.25);`
   and under a coarse pointer `min-height: max(40px, calc(var(--type-label) * 3));`;
   `.share`'s `min-height: 30px` becomes
   `min-height: calc(var(--type-data) * 2.25)`, and its button's padding
   follows the same rule.
-- [ ] **Step 2: Update the forms' test.** `test-site.mjs` asserts that
+- **Step 2: Update the forms' test.** `test-site.mjs` asserts that
   under a fine pointer the forms' keys are exactly 28 px
   (`keys.every(h => h === 28)`); the keys are now the label's size times
   2.5, 35 px at the wide label's 14 px, so the assertion reads the
   label's size from `getComputedStyle` and expects that times 2.5, within
   half a pixel. The coarse pointer's test (`>= 40`) stands.
-- [ ] **Step 3: Check.** `bin/check`. Expected: pass.
-- [ ] **Step 4: Commit.** `git commit -am "Let the keys grow with their label"`
+- **Step 3: Check.** `bin/check`. Expected: pass.
+- **Step 4: Commit.** `git commit -am "Let the keys grow with their label"`
 
 #### Task 2.5: the specimen, the documents, the stills, and the load
 
-**Covers:** 9, and the spec's proofs of the look
+**Covers:** 9
+
+It carries the spec's proofs of the look as well.
+
+Verify: `bin/check` passes; Step 3's stills have been read and what they
+showed fixed; and Step 4's eight tables of the faces' load stand in the
+patch's description.
 
 **Files:**
 - Modify: `design/README.md`, `design/specimen/specimen.html`
 - Modify: `docs/superpowers/specs/2026-11-25-sigil-library-design.md`
 - Modify: `docs/site.md` where it gives a size
 
-- [ ] **Step 1: The specimen** shows the type scale at its new values and
+- **Step 1: The specimen** shows the type scale at its new values and
   the door's face at its size; `design/README.md` names the two new
   geometry tokens in its table's words, and says the phone's sizes stand
   in `00-base.css`.
-- [ ] **Step 2: The site's design of 25 November** keeps its sizes; beside
+- **Step 2: The site's design of 25 November** keeps its sizes; beside
   them stands the later decision: "Superseded on 1 December 2026 by the
   operator's decision that the home page's face is clearly larger than
   then, and smaller than on its own entry page, and that the whole site
@@ -577,13 +657,13 @@ small faces and the figure follow, all in the design system's tokens.
   [bridges-structure](2026-12-02-bridges-structure-design.md#the-look)."
   The same note stands beside the door's 96 px. Find them with
   `grep -n '96 *px\|1120\|11 *px\|18 *px' docs/superpowers/specs/2026-11-25-sigil-library-design.md`.
-- [ ] **Step 3: The stills.** `bin/check`, then
+- **Step 3: The stills.** `bin/check`, then
   `node tools/frames/pack.mjs target/check-a <a folder outside the repository>`.
   Read the stills of the home page, an entry, a domain's page, the
   glossary, and the Installation page, wide and narrow, light and dark;
   note any text that wraps badly, a label that collides, or a page that
   scrolls sideways, and fix it in the component before going on.
-- [ ] **Step 4: The faces' load,** before and after:
+- **Step 4: The faces' load,** before and after:
 
   ```sh
   target/bin/site preview --port 8461 &   # once on the base branch, once on this
@@ -596,8 +676,14 @@ small faces and the figure follow, all in the design system's tokens.
   Put the eight tables in the patch's description. A face drawn later
   after than before by more than the spread of its own loads is named
   there, for the review.
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
   `git commit -am "Show the new scale in the specimen, and record beside the site's design the decision that supersedes its sizes"`
+
+- **Before the patch lands (Task 0.1, Step 3),** rebase onto `rad/main`
+  again and run `bin/check`. Where another part of this change landed
+  first, resolve with both kept, renumber a record of `docs/adr/` whose
+  number that part took, its file, title line, and README row (Decision 4),
+  and run `bin/check` once more.
 
 **Part 2 is complete when** its patch is merged after its review, which
 has read the stills and the load; `site publish` has run; and the live
@@ -605,7 +691,7 @@ home page's door shows its face at 213 px.
 
 ---
 
-## Part 3: the entry
+### Part 3: escapewheel.org, the entry
 
 **Built by:** convoy. **Depends on:** `wheel-chords` live.
 
@@ -657,13 +743,31 @@ same order, whole and open.
 
 #### Task 3.1: the page's order and the statement, in the sources
 
-**Covers:** 1, 2, 3 (the model)
+**Covers:** 1, 2, 3
+
+Of these, it gives the model.
+
+Verify: `cargo test -p site --lib` passes, with Step 1's tests, and
+`bin/check` passes.
 
 **Files:**
 - Modify: `tools/site/src/source.rs`, `tools/site/src/markdown.rs`
 - Test: `tools/site/src/markdown.rs` (its `tests` module), `tools/site/src/source.rs` (its `tests` module, or `tools/site/tests/check.rs` where the module has none)
 
-- [ ] **Step 1: Write the failing tests.**
+- **Before Step 1, the base (Task 0.1, Steps 1 and 2).** See that
+  `wheel-chords` is live:
+
+  ```sh
+  git fetch rad
+  git grep -q 'fn chord_nav' rad/main -- tools/site/src/render.rs && echo chords-landed
+  ```
+
+  Expected: `chords-landed`. Without it, stop: the part waits, and its
+  bead says so. Then branch from `main` as `bridges-3-entry`, and run
+  `bin/check`. Expected: `bin/check: everything passes`. Then keep the
+  base's rendering, which later steps compare with:
+  `target/bin/site render --preview --out target/base`.
+- **Step 1: Write the failing tests.**
 
   ```rust
   // markdown.rs
@@ -696,9 +800,9 @@ same order, whole and open.
   `[("Field notes", …), ("Function and role", …)]`, `provenance()` gives
   `[("Formulation", …)]`, and `statement()` gives the quote's Markdown
   where the formulation opens with one and `None` where it does not.
-- [ ] **Step 2: Run them.** `cargo test -p site --lib`. Expected: FAIL, the
+- **Step 2: Run them.** `cargo test -p site --lib`. Expected: FAIL, the
   items are not defined.
-- [ ] **Step 3: Implement.**
+- **Step 3: Implement.**
 
   ```rust
   // source.rs, after SECTIONS
@@ -737,25 +841,30 @@ same order, whole and open.
   quote's last newline is pulldown-cmark's; the test compares with
   `trim_end()` on both sides, and the twin writes the statement with
   `ensure_newline`.
-- [ ] **Step 4: Check.** `cargo test -p site --lib`. Expected: PASS.
-- [ ] **Step 5: Commit.**
+- **Step 4: Check.** `cargo test -p site --lib`. Expected: PASS.
+- **Step 5: Commit.**
   `git commit -am "Give an entry's page its own order beside its files' list, and find its statement"`
 
 #### Task 3.2: regions of links
 
-**Covers:** 5 (the means)
+**Covers:** 5
+
+Of this, it gives the means.
+
+Verify: `cargo test -p site` passes, every fold test as before, and
+`bin/check` passes.
 
 **Files:**
 - Modify: `tools/site/src/markdown.rs` (`Links`, `render_events`)
 
-- [ ] **Step 1: Write the failing test,** in markdown.rs's tests: with a
+- **Step 1: Write the failing test,** in markdown.rs's tests: with a
   `Links` of one term, render "the term" through `links`, then open
   `let r = links.region()`, render "the term" through `r`, and
   `links.close(r)`; then render "the term" through `links` again. The
   first and the second rendering link it; the third does not; and
   `links.taken()` holds its anchor once.
-- [ ] **Step 2: Run it.** Expected: FAIL, `region` is not defined.
-- [ ] **Step 3: Implement.**
+- **Step 2: Run it.** Expected: FAIL, `region` is not defined.
+- **Step 3: Implement.**
 
   ```rust
   impl Links {
@@ -776,20 +885,24 @@ same order, whole and open.
 
   In `render_events`, the fold's own region becomes `links.region()` and
   its end `links.close(fold)`, with no change of behavior.
-- [ ] **Step 4: Check.** `cargo test -p site`. Expected: PASS, every fold
+- **Step 4: Check.** `cargo test -p site`. Expected: PASS, every fold
   test as before.
-- [ ] **Step 5: Commit.** `git commit -am "Make a region of links callable, as a fold's"`
+- **Step 5: Commit.** `git commit -am "Make a region of links callable, as a fold's"`
 
 #### Task 3.3: the entry's page
 
 **Covers:** 1, 2, 3, 5, 6
+
+Verify: `cargo test -p site` and `bin/check` pass, with Step 1's six tests,
+and each existing test updated to the new order is named in the commit's
+body.
 
 **Files:**
 - Modify: `tools/site/src/render.rs` (`entry_page`, `text_of`)
 - Modify: `design/components/40-entry.css`
 - Test: `tools/site/tests/render.rs`
 
-- [ ] **Step 1: Write the failing tests,** each on a made-up site as the
+- **Step 1: Write the failing tests,** each on a made-up site as the
   neighbors are:
   - `the_head_sets_the_statement_beside_the_stations_line`: `entry` writes
     `formulation.md` as "Made up for the tests.\n\n> A statement\n", which
@@ -824,11 +937,11 @@ same order, whole and open.
     "Provenance" nor the statement's words where only the head and the
     Formulation hold them, and holds the statement's words once, from the
     Formulation.
-- [ ] **Step 2: Run them.** `cargo test -p site --test render`. Expected:
+- **Step 2: Run them.** `cargo test -p site --test render`. Expected:
   the new tests FAIL; the existing ones that read the order of sections
   fail too, and are updated in Step 3 to the new order, each named in the
   commit's body.
-- [ ] **Step 3: Implement.** In `entry_page`:
+- **Step 3: Implement.** In `entry_page`:
 
   ```rust
   /// The disclosure's label, and its line: the label, then the labels of
@@ -869,21 +982,24 @@ same order, whole and open.
   `margin-top: var(--space-12)`, its hairline), with its `summary` in the
   label's mono and ink-quiet, the browser's own marker, a focus ring as
   `.fold`'s, and its sections' first `margin-top` as within the page.
-- [ ] **Step 4: Check.** `cargo test -p site`, then `bin/check`. Expected:
+- **Step 4: Check.** `cargo test -p site`, then `bin/check`. Expected:
   pass.
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
   `git commit -am "Lead an entry with the experience and fold its provenance"`
 
 #### Task 3.4: links into Provenance
 
 **Covers:** 4
 
+Verify: `bin/check` passes, with Step 1's browser tests, with script and
+without.
+
 **Files:**
 - Create: `site/unfold.js`
 - Modify: `tools/site/src/render.rs` (the entry's page loads it; `render` writes it to `assets/`)
 - Test: `tools/frames/test-site.mjs`
 
-- [ ] **Step 1: Write the browser tests,** on `target/check-a`, at 1280 ×
+- **Step 1: Write the browser tests,** on `target/check-a`, at 1280 ×
   900 and 390 × 844, each in a context with script and in one with
   `javaScriptEnabled: false`:
   - opening `/entries/9-unison/#crafting` leaves
@@ -898,9 +1014,9 @@ same order, whole and open.
     item an `id`;
   - by the keyboard alone, Tab reaches the disclosure's `summary`, Enter
     opens it and Enter again closes it.
-- [ ] **Step 2: Run them.** `bin/check`. Expected: FAIL until the script
+- **Step 2: Run them.** `bin/check`. Expected: FAIL until the script
   and its load are in.
-- [ ] **Step 3: Implement.**
+- **Step 3: Implement.**
 
   ```js
   // Opens Provenance, and any fold within it, for a link to what it
@@ -923,18 +1039,21 @@ same order, whole and open.
   others; `entry_page` ends with
   `<script type="module" src="/assets/unfold.js"></script>` after the
   article, and `text_of` already leaves a `<script>` out.
-- [ ] **Step 4: Check.** `bin/check`. Expected: pass.
-- [ ] **Step 5: Commit.** `git commit -am "Open Provenance for a link to what it holds"`
+- **Step 4: Check.** `bin/check`. Expected: pass.
+- **Step 5: Commit.** `git commit -am "Open Provenance for a link to what it holds"`
 
 #### Task 3.5: the twin and the feed
 
 **Covers:** 7, 8
 
+Verify: `cargo test -p site` and `bin/check` pass, with Step 1's tests, and
+Step 4's comparison of the feed with the base prints `dates-unchanged`.
+
 **Files:**
 - Modify: `tools/site/src/render.rs` (`twin::entry`, `feed_content`)
 - Test: `tools/site/tests/render.rs`
 
-- [ ] **Step 1: Write the failing tests.**
+- **Step 1: Write the failing tests.**
   - `the_twin_takes_the_pages_order_whole`: for an entry with all six
     sections and a statement, the twin holds, in order, the facts' last
     line, the statement's `> THIS MY WISH…`, `## Field notes`,
@@ -950,14 +1069,14 @@ same order, whole and open.
     `<published>`, and `<updated>` are those the same source gives on the
     base (the test writes them out: `https://escapewheel.org/entries/0-salt-and-void/`,
     `2026-11-26T00:00:00Z`, `2026-11-26T00:00:00Z`).
-- [ ] **Step 2: Run them.** Expected: FAIL on the order.
-- [ ] **Step 3: Implement.** `twin::entry` writes, after the facts, the
+- **Step 2: Run them.** Expected: FAIL on the order.
+- **Step 3: Implement.** `twin::entry` writes, after the facts, the
   statement where there is one (`entry.statement()`, as written), then
   `entry.open()`, then `provenance_line` as its own paragraph and
   `entry.provenance()`, each section as now. `feed_content` takes the same
   order, the statement rendered by `markdown::render`, the line as
   `<p>…</p>`, in one region as today.
-- [ ] **Step 4: Prove the feed's ids and dates against the base,** on the
+- **Step 4: Prove the feed's ids and dates against the base,** on the
   repository's own entries:
 
   ```sh
@@ -969,18 +1088,21 @@ same order, whole and open.
   ```
 
   Expected: `dates-unchanged`. Keep the output for the patch's description.
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
   `git commit -am "Give the twin and the feed the page's order, whole and open, with every item's id and dates as they went out"`
 
 #### Task 3.6: the record and the documents
 
 **Covers:** 9
 
+Verify: `bin/check` passes; the record's row is in the README's index; and
+an entry's stills have been read.
+
 **Files:**
 - Create: `docs/adr/NNNN-an-entry-leads-with-the-experience-and-folds-its-provenance.md`
 - Modify: `README.md`, `docs/site.md`, `docs/new-entry.md`, `docs/superpowers/specs/2026-11-25-sigil-library-design.md`, `design/README.md`, `design/specimen/specimen.html`
 
-- [ ] **Step 1: The record,** by the spec's
+- **Step 1: The record,** by the spec's
   [The records](../specs/2026-12-02-bridges-structure-design.md#the-records),
   item 3: the operator's decision (approved before 00:02Z and confirmed at
   02:07Z on 2 December 2026) with their reason, that the site is dense and
@@ -990,26 +1112,32 @@ same order, whole and open.
   links and search reach every section; and, beside it, the words of
   1 December 2026 it supersedes ("and nothing is moved or raised"), with
   the fold itself and the reason's last clause standing. Its README row.
-- [ ] **Step 2: `docs/site.md`:** under "An entry", the page's order given
+- **Step 2: `docs/site.md`:** under "An entry", the page's order given
   apart from the list of its files; the statement's place in the head and
   its source, the block quote that opens `formulation.md`; Provenance and
   its line; the script for links; the regions of term links.
-- [ ] **Step 3: `docs/new-entry.md`:** the routine's checks gain one, that
+- **Step 3: `docs/new-entry.md`:** the routine's checks gain one, that
   the Formulation opens with the statement as a block quote, since the
   head now rests on it; a draft without one is reported among the gaps,
   and the entry is not held.
-- [ ] **Step 4: The site's design of 25 November:** beside "the sections'
+- **Step 4: The site's design of 25 November:** beside "the sections'
   one order" (`grep -n 'fixed order' …`) and beside "nothing is moved or
   raised", the later decision with its date and reason, saying which it
   supersedes; the first words are kept.
-- [ ] **Step 5: The specimen and `design/README.md`** show the head's
+- **Step 5: The specimen and `design/README.md`** show the head's
   statement and the Provenance disclosure, closed and open.
-- [ ] **Step 6: The stills.** `node tools/frames/pack.mjs target/check-a <a folder outside the repository>`;
+- **Step 6: The stills.** `node tools/frames/pack.mjs target/check-a <a folder outside the repository>`;
   read an entry's stills, wide and narrow, light and dark, with
   Provenance closed as rendered, and fix in the component what reads
   badly. The review reads them too.
-- [ ] **Step 7: Check and commit.** `bin/check`, then
+- **Step 7: Check and commit.** `bin/check`, then
   `git commit -am "Record that an entry leads with the experience, and bring the reference, the routine, and the site's design into line"`
+
+- **Before the patch lands (Task 0.1, Step 3),** rebase onto `rad/main`
+  again and run `bin/check`. Where another part of this change landed
+  first, resolve with both kept, renumber a record of `docs/adr/` whose
+  number that part took, its file, title line, and README row (Decision 4),
+  and run `bin/check` once more.
 
 **Part 3 is complete when** its patch is merged after its review, with
 Task 3.5's `dates-unchanged` in its description; `site publish` has run;
@@ -1018,7 +1146,7 @@ with Provenance open.
 
 ---
 
-## Part 4: the face at its own address
+### Part 4: escapewheel.org, the face at its own address
 
 **Built by:** convoy. **Depends on:** `wheel-chords` live.
 
@@ -1068,18 +1196,35 @@ screen's sleep. The entry's data list gains the row Full screen.
 
 **Covers:** 7
 
+Verify: `cargo test -p tokens` passes, and
+`sh tools/build-tool.sh tokens && target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json`
+exits 0, the dark quiet ink on black meeting 4.5.
+
 **Files:**
 - Modify: `tools/tokens/src/lib.rs` (`css`, `Pair`, the check)
 - Modify: `design/contrast.json`
 - Test: `tools/tokens/src/lib.rs` (its tests)
 
-- [ ] **Step 1: Write the failing tests:** `css` of a base and a theme
+- **Before Step 1, the base (Task 0.1, Steps 1 and 2).** See that
+  `wheel-chords` is live:
+
+  ```sh
+  git fetch rad
+  git grep -q 'fn chord_nav' rad/main -- tools/site/src/render.rs && echo chords-landed
+  ```
+
+  Expected: `chords-landed`. Without it, stop: the part waits, and its
+  bead says so. Then branch from `main` as `bridges-4-face`, and run
+  `bin/check`. Expected: `bin/check: everything passes`. Then keep the
+  base's rendering, which later steps compare with:
+  `target/bin/site render --preview --out target/base`.
+- **Step 1: Write the failing tests:** `css` of a base and a theme
   `dark` holds, after the `@media` block, `.theme-dark {` with the same
   declarations; a pair with `"theme": "dark"` is checked in the dark theme
   alone, and a pair with no theme in both, as today; an unknown theme's
   name is refused by `parse_pairs`'s caller with a message naming it.
-- [ ] **Step 2: Run them.** `cargo test -p tokens`. Expected: FAIL.
-- [ ] **Step 3: Implement.** In `css`, after each theme's media block:
+- **Step 2: Run them.** `cargo test -p tokens`. Expected: FAIL.
+- **Step 3: Implement.** In `css`, after each theme's media block:
 
   ```rust
   let _ = write!(out, ".theme-{} {{\n", theme.name);
@@ -1099,22 +1244,24 @@ screen's sleep. The entry's data list gains the row Full screen.
   `design/contrast.json`:
   `{ "ink": "color.ink-quiet", "ground": "color.dial", "minimum": 4.5, "theme": "dark" }`.
   Update `design/README.md`'s words on `contrast.json` and on themes.
-- [ ] **Step 4: Check.** `cargo test -p tokens`, then
+- **Step 4: Check.** `cargo test -p tokens`, then
   `sh tools/build-tool.sh tokens && target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json`.
   Expected: pass; the dark quiet ink on black meets 4.5.
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
   `git commit -am "Let a theme apply by its class, and a contrast pair hold in one theme"`
 
 #### Task 4.2: the face's page
 
 **Covers:** 1, 2, 3, 6
 
+Verify: `cargo test -p site` and `bin/check` pass, with Step 1's four tests.
+
 **Files:**
 - Create: `site/templates/face.html`, `design/components/89-alone.css`
 - Modify: `tools/site/src/render.rs`
 - Test: `tools/site/tests/render.rs`
 
-- [ ] **Step 1: Write the failing tests.**
+- **Step 1: Write the failing tests.**
   - `a_kept_face_has_a_page_of_its_own`: with an entry for Salt & Void,
     `out/faces/salt-and-void/index.html` exists; it holds
     `class="theme-dark alone"`, one `<canvas data-face="/faces/salt-and-void/"`,
@@ -1134,8 +1281,8 @@ screen's sleep. The entry's data list gains the row Full screen.
   - `an_entry_names_its_faces_address_as_typed`: the entry's data list
     holds `<dt>Full screen</dt><dd><a href="/faces/salt-and-void/">escapewheel.org/faces/salt-and-void/</a></dd>`,
     and its twin `- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)`.
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement.**
+- **Step 2: Run them.** Expected: FAIL.
+- **Step 3: Implement.**
 
   ```rust
   /// The address under which a face's code is served, and its page.
@@ -1196,21 +1343,24 @@ screen's sleep. The entry's data list gains the row Full screen.
   height by its label from Task 2.4, its hover) become
   `.forms button, .alone-line .full`, and `.alone-line .full` alone
   gains the control's frame, `border: 1px solid var(--color-ink-quiet); border-radius: 999px;`.
-- [ ] **Step 4: Check.** `cargo test -p site`, then `bin/check`. Expected:
+- **Step 4: Check.** `cargo test -p site`, then `bin/check`. Expected:
   pass.
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
   `git commit -am "Give each face a page of its own, where it stands alone and live"`
 
 #### Task 4.3: the Full screen key and the hold on sleep
 
 **Covers:** 4, 5
 
+Verify: `bin/check` passes, with Step 1's browser tests on
+`/faces/salt-and-void/`.
+
 **Files:**
 - Create: `site/alone.js`
 - Modify: `tools/site/src/render.rs` (the script's copy to `assets/`)
 - Test: `tools/frames/test-site.mjs`
 
-- [ ] **Step 1: Write the browser tests,** on `target/check-a`'s
+- **Step 1: Write the browser tests,** on `target/check-a`'s
   `/faces/salt-and-void/`:
   - at 1280 × 800 and 390 × 844, once drawn, the dial's width equals
     `min(innerWidth, innerHeight - line)` within a pixel, where `line` is
@@ -1229,8 +1379,8 @@ screen's sleep. The entry's data list gains the row Full screen.
   - with `document.fullscreenEnabled` stubbed to `false` and
     `navigator.wakeLock` deleted, the key stays hidden and no error is
     thrown (the page's `pageerror` list is empty).
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement.**
+- **Step 2: Run them.** Expected: FAIL.
+- **Step 3: Implement.**
 
   ```js
   // A face's own page: the browser's full-screen at a press, and the
@@ -1249,34 +1399,44 @@ screen's sleep. The entry's data list gains the row Full screen.
   hold();
   document.addEventListener("visibilitychange", hold);
   ```
-- [ ] **Step 4: Check.** `bin/check`. Expected: pass.
-- [ ] **Step 5: Commit.**
+- **Step 4: Check.** `bin/check`. Expected: pass.
+- **Step 5: Commit.**
   `git commit -am "Offer the browser's full-screen on a face's page, and keep its screen awake"`
 
 #### Task 4.4: ADR 0004, the documents, and the specimen
 
 **Covers:** 8
 
+Verify: `bin/check` passes; ADR 0004's row in the README reads "Accepted,
+amended" with its date; and a face's own page's stills have been read, the
+same in both themes.
+
 **Files:**
 - Modify: `docs/adr/0004-a-face-is-kept-as-its-code-and-an-entry-draws-it-live-from-that-code.md`, `README.md` (its row's status), `docs/site.md`, `design/specimen/specimen.html`, `design/README.md`
 
-- [ ] **Step 1: Amend ADR 0004 in place:** its Status notes "Amended on
+- **Step 1: Amend ADR 0004 in place:** its Status notes "Amended on
   2026-12-02"; its Decision gains the spec's words: a face is shown live
   wherever it is shown to be looked at (an entry, the door, the map, a
   chord, and the face's own address); a share card is a still, and that is
   right there, since an app that shows a shared link runs no script; its
   Consequences gain the page at `/faces/<face>/`. The README's row reads
   "Accepted, amended" with the date added.
-- [ ] **Step 2: `docs/site.md`** describes the page at `/faces/<face>/`,
+- **Step 2: `docs/site.md`** describes the page at `/faces/<face>/`,
   what it holds, its head, and the entry's row.
-- [ ] **Step 3: The specimen** shows the alone line on black, and
+- **Step 3: The specimen** shows the alone line on black, and
   `design/README.md` names the component.
-- [ ] **Step 4: The stills.** `pack.mjs` shoots every page of the
+- **Step 4: The stills.** `pack.mjs` shoots every page of the
   rendering; read a face's own page, wide and narrow, in the light and the
   dark theme, where it must be the same: black, the face, and the line in
   the dark theme's quiet ink.
-- [ ] **Step 5: Check and commit.** `bin/check`, then
+- **Step 5: Check and commit.** `bin/check`, then
   `git commit -am "Amend ADR 0004: a face is shown live wherever it is shown to be looked at"`
+
+- **Before the patch lands (Task 0.1, Step 3),** rebase onto `rad/main`
+  again and run `bin/check`. Where another part of this change landed
+  first, resolve with both kept, renumber a record of `docs/adr/` whose
+  number that part took, its file, title line, and README row (Decision 4),
+  and run `bin/check` once more.
 
 **Part 4 is complete when** its patch is merged after its review;
 `site publish` has run; and, by hand, a face's own address has been opened
@@ -1285,7 +1445,7 @@ the device's sleep, with what was seen written on the part's bead.
 
 ---
 
-## Part 5: Approaches
+### Part 5: escapewheel.org, Approaches
 
 **Built by:** convoy. **Depends on:** Part 4 merged.
 
@@ -1322,12 +1482,28 @@ links is repointed to it.
 
 **Covers:** 1, 2
 
+Verify: `cargo test -p site` passes, with Step 1's tests, and
+`target/bin/site check` passes on the repository's copy.
+
 **Files:**
 - Create: `site/copy/approaches.md`
 - Modify: `tools/site/src/check.rs`, `tools/site/src/markdown.rs` (`quotes`)
 - Test: `tools/site/tests/check.rs`, `markdown.rs`'s tests
 
-- [ ] **Step 1: Write the failing tests.**
+- **Before Step 1, the base (Task 0.1, Steps 1 and 2).** See that
+  `wheel-chords` is live:
+
+  ```sh
+  git fetch rad
+  git grep -q 'fn chord_nav' rad/main -- tools/site/src/render.rs && echo chords-landed
+  ```
+
+  Expected: `chords-landed`. Without it, stop: the part waits, and its
+  bead says so. Then branch from `main` as `bridges-5-approaches`, and run
+  `bin/check`. Expected: `bin/check: everything passes`. Then keep the
+  base's rendering, which later steps compare with:
+  `target/bin/site render --preview --out target/base`.
+- **Step 1: Write the failing tests.**
   - markdown: `quotes("Intro.\n\n> One line\n> and the next.\n\nAfter.\n")`
     is `["One line and the next."]`.
   - check: `the_approaches_copy_holds_the_sentence_checked`: the
@@ -1336,8 +1512,8 @@ links is repointed to it.
     one with two quotes, or none, gives the same message; a level-1
     heading, or the heading "Approaches", is refused as the others' copy
     is.
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement.** Write `site/copy/approaches.md` from the
+- **Step 2: Run them.** Expected: FAIL.
+- **Step 3: Implement.** Write `site/copy/approaches.md` from the
   spec's draft, word for word, with the three links of Requirement 1 and
   the quotation as one block quote:
 
@@ -1363,21 +1539,23 @@ links is repointed to it.
   #[must_use]
   pub fn quotes(text: &str) -> Vec<String>;
   ```
-- [ ] **Step 4: Check.** `cargo test -p site`, `target/bin/site check`.
+- **Step 4: Check.** `cargo test -p site`, `target/bin/site check`.
   Expected: pass.
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
   `git commit -am "Write the Approaches page's copy, and guard its quotation word for word"`
 
 #### Task 5.2: the page, its twin, and where it is listed
 
 **Covers:** 3, 4, 5
 
+Verify: `cargo test -p site` and `bin/check` pass, with Step 1's tests.
+
 **Files:**
 - Create: `design/components/88-approaches.css`
 - Modify: `tools/site/src/render.rs`
 - Test: `tools/site/tests/render.rs`
 
-- [ ] **Step 1: Write the failing tests.**
+- **Step 1: Write the failing tests.**
   - `approaches_lists_every_face_by_its_own_address`: with entries for
     Salt & Void and Panthera, `/approaches/index.html` holds the copy's
     first sentence, then `<h2 class="label">The faces</h2>`, then two
@@ -1395,8 +1573,8 @@ links is repointed to it.
     in the page and in its twin; the name is the one
     `site/copy/install.md` gives the app's maker, and is in the
     repository already.
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement.**
+- **Step 2: Run them.** Expected: FAIL.
+- **Step 3: Implement.**
 
   ```rust
   /// The page that gathers the ways to have a face.
@@ -1420,35 +1598,44 @@ links is repointed to it.
   `<dt>Approaches</dt><dd><a href="/approaches/">Each face on any screen, as a prayer wheel, and on a watch</a></dd>`
   and its twin the same line. `88-approaches.css` sets the article as
   `.method`'s and the list as the Installation page's computed list.
-- [ ] **Step 4: Check.** `cargo test -p site`, `bin/check`. Expected: pass.
-- [ ] **Step 5: Commit.**
+- **Step 4: Check.** `cargo test -p site`, `bin/check`. Expected: pass.
+- **Step 5: Commit.**
   `git commit -am "Gather the ways to have a face on one page, Approaches"`
 
 #### Task 5.3: the door's line, the documents, and the specimen
 
 **Covers:** 6
 
+Verify: `bin/check` passes, with Step 2's browser test, and the Approaches
+page's and the home page's stills have been read.
+
 **Files:**
 - Modify: `site/copy/door.md`, `docs/site.md`, `docs/superpowers/specs/2026-11-25-sigil-library-design.md`, `design/specimen/specimen.html`
 - Test: `tools/frames/test-site.mjs`
 
-- [ ] **Step 1: The door's line** reads
+- **Step 1: The door's line** reads
   `[The first entry](/entries/0-salt-and-void/) · [Approaches](/approaches/)`.
   `site check`'s rule that it links the first entry still holds.
-- [ ] **Step 2: The browser test:** on `/`, the door's second line's links
+- **Step 2: The browser test:** on `/`, the door's second line's links
   are, in order, `/entries/0-salt-and-void/` and `/approaches/`; on
   `/approaches/` at 360 px nothing scrolls sideways, and every face's link
   is a `/faces/…/` address that answers 200.
-- [ ] **Step 3: The documents:** `docs/site.md` describes the page and its
+- **Step 3: The documents:** `docs/site.md` describes the page and its
   copy, the guard, and where it is listed; the site's design of
   25 November keeps the door's "The first entry · Installation", and beside
   it stands the operator's decision of 03:31Z on 2 December 2026, with the
   reason they took and that they gave none of their own, as the spec gives
   it. The specimen shows the list.
-- [ ] **Step 4: The stills.** `pack.mjs` as in Task 2.5; read the
+- **Step 4: The stills.** `pack.mjs` as in Task 2.5; read the
   Approaches page and the home page, wide and narrow, light and dark.
-- [ ] **Step 5: Check and commit.** `bin/check`, then
+- **Step 5: Check and commit.** `bin/check`, then
   `git commit -am "Repoint the door's line of links to Approaches"`
+
+- **Before the patch lands (Task 0.1, Step 3),** rebase onto `rad/main`
+  again and run `bin/check`. Where another part of this change landed
+  first, resolve with both kept, renumber a record of `docs/adr/` whose
+  number that part took, its file, title line, and README row (Decision 4),
+  and run `bin/check` once more.
 
 **Part 5 is complete when** its patch is merged after its review;
 `site publish` has run; and, by hand, the quotation's link and Prayer
@@ -1457,7 +1644,7 @@ written on the part's bead.
 
 ---
 
-## Part 6: the song
+### Part 6: escapewheel.org, the song
 
 **Built by:** convoy. **Depends on:** Part 3 merged (Decision 2).
 
@@ -1523,11 +1710,27 @@ entry gains a song.
 
 **Covers:** 3
 
+Verify: `cargo test -p site --lib song` passes, and the fixture's first
+bytes are `ff fb` or `ff f3`.
+
 **Files:**
 - Create: `tools/test/song/silence.mp3`, `tools/site/src/song.rs`
 - Modify: `tools/site/src/lib.rs`
 
-- [ ] **Step 1: Make the fixture, once,** with the pinned ffmpeg, and
+- **Before Step 1, the base (Task 0.1, Steps 1 and 2).** See that
+  `wheel-chords` is live:
+
+  ```sh
+  git fetch rad
+  git grep -q 'fn chord_nav' rad/main -- tools/site/src/render.rs && echo chords-landed
+  ```
+
+  Expected: `chords-landed`. Without it, stop: the part waits, and its
+  bead says so. Then branch from `main` as `bridges-6-song`, and run
+  `bin/check`. Expected: `bin/check: everything passes`. Then keep the
+  base's rendering, which later steps compare with:
+  `target/bin/site render --preview --out target/base`.
+- **Step 1: Make the fixture, once,** with the pinned ffmpeg, and
   commit it:
 
   ```sh
@@ -1540,7 +1743,7 @@ entry gains a song.
 
   Expected: a file of about 8 KB whose first bytes are `ff fb` or `ff f3`
   (`head -c 4 tools/test/song/silence.mp3 | od -An -tx1`).
-- [ ] **Step 2: Write the failing tests,** in `song.rs`'s tests, reading
+- **Step 2: Write the failing tests,** in `song.rs`'s tests, reading
   the fixture from the repository:
   - `examine(&silence)` is `Ok(())`;
   - the fixture with `b"ID3\x04\x00\x00\x00\x00\x00\x00"` before it, with
@@ -1552,7 +1755,7 @@ entry gains a song.
     before anything else is read;
   - `lines(&silence, "/audio")` is the three lines of Requirement 3, with
     the fixture's own hash and size.
-- [ ] **Step 3: Implement.**
+- **Step 3: Implement.**
 
   ```rust
   //! A song's audio, as the site names and proves it: what `site song`
@@ -1584,19 +1787,23 @@ entry gains a song.
   `72 × bitrate / rate + padding` for MPEG 2 and 2.5, from the standard's
   tables. The command that runs it is wired in Task 6.2, once the
   settings hold the audio path.
-- [ ] **Step 4: Check.** `cargo test -p site --lib song`. Expected: PASS.
-- [ ] **Step 5: Commit.**
+- **Step 4: Check.** `cargo test -p site --lib song`. Expected: PASS.
+- **Step 5: Commit.**
   `git commit -am "Examine a song's file before it is placed: an MP3 by its bytes, untagged, and within 20 MiB"`
 
 #### Task 6.2: the format and the check
 
 **Covers:** 1, 2, 5
 
+Verify: `cargo test -p site` and `target/bin/site check` pass, and
+`target/bin/site song tools/test/song/silence.mp3` prints the three lines of
+Requirement 3 for the fixture.
+
 **Files:**
 - Modify: `tools/site/src/source.rs` (`Facts`, `Song`, `Entry`, `Settings`, the listing), `tools/site/src/check.rs`, `tools/site/src/main.rs`, `site/site.toml`
 - Test: `tools/site/tests/check.rs`, `tools/site/tests/common/mod.rs`
 
-- [ ] **Step 1: Write the failing tests,** with a helper in `common`:
+- **Step 1: Write the failing tests,** with a helper in `common`:
 
   ```rust
   /// Gives an entry the silent fixture as its song, with these lyrics
@@ -1617,8 +1824,8 @@ entry gains a song.
     (and the same for a `.wav`, and for an `.bin` that starts `ID3`);
     `site/site.toml: audio is a path under the site's origin, as /audio, which the site writes nothing under`
     (for `https://x/audio`, `audio/`, `/audio/`, `/a/../b`, and `/entries`).
-- [ ] **Step 2: Run them.** Expected: FAIL; `[song]` is an unknown field.
-- [ ] **Step 3: Implement.**
+- **Step 2: Run them.** Expected: FAIL; `[song]` is an unknown field.
+- **Step 3: Implement.**
 
   ```rust
   /// An entry's song: its title and credit as shown, and its audio named by
@@ -1661,22 +1868,25 @@ entry gains a song.
   `main.rs` gains `["song", file]`, which reads the file, runs
   `song::examine`, reads the settings' `audio`, and prints `song::lines`;
   `USAGE` and the module comment gain `site song <file>`.
-- [ ] **Step 4: Check.** `cargo test -p site`, `target/bin/site check`, then
+- **Step 4: Check.** `cargo test -p site`, `target/bin/site check`, then
   `sh tools/build-tool.sh site && target/bin/site song tools/test/song/silence.mp3`.
   Expected: pass, and the three lines of Requirement 3 for the fixture.
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
   `git commit -am "Let an entry name a song by its bytes, and hold the table and the audio's path"`
 
 #### Task 6.3: the song on the page, in the twin, and in the feed
 
 **Covers:** 7, 8
 
+Verify: `cargo test -p site` and `bin/check` pass, with Step 1's tests, the
+browser's among them.
+
 **Files:**
 - Create: `design/components/42-song.css`
 - Modify: `tools/site/src/render.rs`, `tools/site/src/output.rs`, `tools/frames/serve.mjs`, `tools/test/chord-site.sh`
 - Test: `tools/site/tests/render.rs`, `output.rs`'s tests, `tools/frames/test-site.mjs`
 
-- [ ] **Step 1: Write the failing tests.**
+- **Step 1: Write the failing tests.**
   - `a_song_stands_after_the_function_and_before_provenance`: with
     `common::song` and lyrics of two stanzas, the page holds, in order,
     `id="function"`, `<section class="section song" aria-labelledby="song">`,
@@ -1704,8 +1914,8 @@ entry gains a song.
     and its `currentTime` passes 0.1 within two seconds); the Lyrics
     disclosure opens by the keyboard; and nothing scrolls sideways at
     360 px.
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement.**
+- **Step 2: Run them.** Expected: FAIL.
+- **Step 3: Implement.**
 
   ```rust
   /// A song's address under the origin: the audio path, its hash, `.mp3`.
@@ -1732,19 +1942,22 @@ entry gains a song.
   "Silence", and a `song.md` of two short stanzas. `42-song.css` sets the
   title as the lead, the control at the measure's width, and the lyrics
   as the fold is set.
-- [ ] **Step 4: Check.** `cargo test -p site`, `bin/check`. Expected: pass.
-- [ ] **Step 5: Commit.**
+- **Step 4: Check.** `cargo test -p site`, `bin/check`. Expected: pass.
+- **Step 5: Commit.**
   `git commit -am "Set a song after the function, with its audio, its credit, and its lyrics folded, and carry it in the twin and the feed"`
 
 #### Task 6.4: the live site asked, at publish and when placing
 
 **Covers:** 4, 6
 
+Verify: `cargo test -p site` and `bin/check` pass, with Step 1's tests on
+the stand-in.
+
 **Files:**
 - Modify: `tools/site/src/song.rs` (`Served`, `Curl`, `proven`), `tools/site/src/publish.rs` (`Options`, `publish`), `tools/site/src/main.rs`
 - Test: `tools/site/tests/publish.rs`, `song.rs`'s tests
 
-- [ ] **Step 1: Write the failing tests.**
+- **Step 1: Write the failing tests.**
   - In `publish.rs`'s tests, with a stand-in `Served` that answers from a
     map and records each URL: a song whose address answers 200 with its
     size publishes; one that answers 404, or 200 with another size, stops
@@ -1755,8 +1968,8 @@ entry gains a song.
   - In `song.rs`: `served(entry, settings, &stand_in)` with the stand-in
     serving the fixture's bytes says the hash and size match; with other
     bytes, it says which differs.
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement.**
+- **Step 2: Run them.** Expected: FAIL.
+- **Step 3: Implement.**
 
   ```rust
   /// The live site, asked for a song's address.
@@ -1785,19 +1998,22 @@ entry gains a song.
   `live`); `publish` calls `proven` on the exported commit's entries and
   settings (`dir/source`) after the render and before anything is
   pushed. `main.rs` gains `["song", "--served", entry]`.
-- [ ] **Step 4: Check.** `cargo test -p site`, `bin/check`. Expected: pass.
-- [ ] **Step 5: Commit.**
+- **Step 4: Check.** `cargo test -p site`, `bin/check`. Expected: pass.
+- **Step 5: Commit.**
   `git commit -am "Refuse to publish a page whose song is not served as its entry says"`
 
 #### Task 6.5: the preview's audio, and the site's weight
 
 **Covers:** 9, 10
 
+Verify: `cargo test -p site` and `bin/check` pass, with Step 1's tests of
+the preview and of `weigh`.
+
 **Files:**
 - Modify: `tools/site/src/preview.rs`, `tools/site/src/main.rs`, `tools/site/src/render.rs` (`CEILING`, `weigh`)
 - Test: `preview.rs`'s tests, `tools/site/tests/render.rs`
 
-- [ ] **Step 1: Write the failing tests.**
+- **Step 1: Write the failing tests.**
   - preview: with `--audio` given a folder holding `x.mp3`, `GET /audio/x.mp3`
     answers 200, `audio/mpeg`, and its bytes; `/audio/../site.toml`
     answers 404; without `--audio` `/audio/x.mp3` answers the site's 404.
@@ -1805,8 +2021,8 @@ entry gains a song.
     200 bytes with a ceiling of 800 refuses with
     `the site comes to 900 bytes, above its ceiling of 800; its heaviest files: a (400), b (300), c (200)`;
     with a ceiling of 900 it passes.
-- [ ] **Step 2: Run them.** Expected: FAIL.
-- [ ] **Step 3: Implement.**
+- **Step 2: Run them.** Expected: FAIL.
+- **Step 3: Implement.**
 
   ```rust
   /// The most the published site may weigh: WeForge Pages refuses a site
@@ -1823,24 +2039,27 @@ entry gains a song.
   `respond` serves a file by name from it, refusing a name with `/` or
   `..`; `content_type` gains `mp3`. `main.rs`'s `preview` takes
   `[--port <n>] [--audio <dir>]`.
-- [ ] **Step 4: Check.** `cargo test -p site`, `bin/check`. Expected: pass.
-- [ ] **Step 5: Commit.**
+- **Step 4: Check.** `cargo test -p site`, `bin/check`. Expected: pass.
+- **Step 5: Commit.**
   `git commit -am "Serve a draft's song in the preview, and refuse a site above 112 MiB"`
 
 #### Task 6.6: the records and the documents
 
 **Covers:** 11
 
+Verify: `bin/check` passes, and both records' rows are in the README's
+index.
+
 **Files:**
 - Create: `docs/adr/NNNN-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md`, `docs/adr/NNNN-the-site-loads-nothing-from-another-host-sets-no-cookies-and-keeps-nothing-about-any-person.md`
 - Modify: `README.md`, `docs/site.md`, `docs/new-entry.md`, `docs/superpowers/specs/2026-11-25-sigil-library-design.md`, `design/specimen/specimen.html`, `design/README.md`
 
-- [ ] **Step 1: The song's record,** by the spec's item 4: the operator's
+- **Step 1: The song's record,** by the spec's item 4: the operator's
   decision of 02:58Z on 2 December 2026, with its reason as the spec gives
   it, and the site's half: the entry's hash and size, the derived address
   under the site's own origin, placing before publishing, and the three
   proofs. Serving and backing up are weforge-infra's.
-- [ ] **Step 2: The other hosts' record,** by the spec's item 5: recorded
+- **Step 2: The other hosts' record,** by the spec's item 5: recorded
   after the fact, since this change rests on it and no record states it;
   set in the site's design of 25 November 2026, which the operator
   approved; no reason of theirs is recorded, and the record supplies
@@ -1848,10 +2067,10 @@ entry gains a song.
   analytics" are the operator's to revisit when the site's statistics
   come, under their decision of 1 December 2026, and the record rules on
   nothing more of them.
-- [ ] **Step 3: The README:** both rows, and the commands' block gains
+- **Step 3: The README:** both rows, and the commands' block gains
   `target/bin/site song <file>`, `target/bin/site song --served <entry>`,
   and `site preview [--audio <dir>]`.
-- [ ] **Step 4: `docs/site.md`:** the `[song]` table and `song.md`,
+- **Step 4: `docs/site.md`:** the `[song]` table and `song.md`,
   `site song` and its two forms, the audio setting, the preview's folder,
   the publish's proof and the weight's guard. `docs/new-entry.md`: one
   sentence, that where a working's folder supplies a song it joins the
@@ -1860,10 +2079,16 @@ entry gains a song.
   rule for a song when that rule is written. The site's design of
   25 November: beside `entry.toml`'s closed list of fields, the later
   decision.
-- [ ] **Step 5: The specimen** shows the Song's section with the fixture's
+- **Step 5: The specimen** shows the Song's section with the fixture's
   title and no audio file; `design/README.md` names the component.
-- [ ] **Step 6: Check and commit.** `bin/check`, then
+- **Step 6: Check and commit.** `bin/check`, then
   `git commit -am "Record that a song's audio is kept outside the repository, and that the site loads nothing from another host"`
+
+- **Before the patch lands (Task 0.1, Step 3),** rebase onto `rad/main`
+  again and run `bin/check`. Where another part of this change landed
+  first, resolve with both kept, renumber a record of `docs/adr/` whose
+  number that part took, its file, title line, and README row (Decision 4),
+  and run `bin/check` once more.
 
 **Part 6 is complete when** its patch is merged after its review;
 `site publish` has run and, with no song in any entry, asked the live site
@@ -1871,7 +2096,7 @@ nothing; and the live site shows no change, since no entry has a song.
 
 ---
 
-## Part 7: the entry standard, in `sigil-craft`
+### Part 7: sigil-craft, the entry standard
 
 **Built by:** a hand from the escapewheel.org rig. **Depends on:** Part 3
 live.
