@@ -81,7 +81,10 @@ reason, this says so.
   page's name and address not be left to a draft, since a name is what a
   reader meets and an address is costly to change once it is linked, so the
   liaison put them to the operator. The operator gave no reason of their
-  own.
+  own; they took the name as the liaison put it, with this reason:
+  Approaches stands in the site's register beside Glossary, Colophon,
+  Method, and Installation; it names the ways of approaching a face; and it
+  implies no maker.
 - **An entry may have a Song section,** shown only where the entry has a
   song: the song's title, its audio served by the site in an `<audio>`
   element, its lyrics in a closed disclosure, and a credit line. The section
