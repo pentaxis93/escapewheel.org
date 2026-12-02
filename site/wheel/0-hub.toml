@@ -82,7 +82,7 @@ faces = ["thermal"]
 name = "Vyāna"
 seq = 9
 line = "Unobstructed pervasive circulation, whole-body coherence, and sustained homeostasis."
-faces = ["unison"]
+faces = ["unison", "perfusion"]
 
 [[set]]
 group = "Pass 2 · The mind"
