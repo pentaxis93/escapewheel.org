@@ -14,6 +14,17 @@ way, and one was declined. Approved that day at `15b02e7` by the liaison, as
 the operator's envoy, under the operator's standing decision on envoy
 design.
 
+Revised later that day so that `site song` holds the rule for a bare MP3
+exactly as WeForge's server holds it at its own door: clause 3 of the
+contract between this change and weforge-infra's song-hosting, whose design
+(`docs/superpowers/specs/2026-12-02-song-hosting-design.md` in weforge-infra)
+holds the contract's text. Its outside review found that a rule holding only
+the first frame to lead to a second would let two silent frames carry
+megabytes of anything behind them, and the liaison accepted the stricter rule
+for both sides. The lines on the rule, in [How the tie is
+proven](#how-the-tie-is-proven) and [How it is proven](#how-it-is-proven), are
+what changed.
+
 ## Intent
 
 escapewheel.org is dense and hard to enter, because it leads with mechanism.
@@ -474,8 +485,16 @@ invented or kept unique.
 The bytes are outside the repository, so the proof is in three places.
 
 1. **Before a file is placed,** `site song <file>` reads an MP3 that is in
-   no repository. It refuses the file unless it is an MP3 by its bytes,
-   carries no ID3 or APE tag, and is no larger than 20 MiB. It then prints
+   no repository. It refuses the file unless it is a bare MP3, carries no
+   ID3 or APE tag, and is no larger than 20 MiB (20,971,520 bytes). A bare
+   MP3 is MPEG audio Layer III frames from its first byte to its last, and
+   nothing else: each frame's header is read and its length followed to
+   where the next must begin, by the standard's formula for MPEG 1 and for
+   MPEG 2 and 2.5, and a frame that is not valid, a last frame cut short,
+   or any byte after the last frame is refused. This is the rule the host
+   holds at its own door, clause 3 of song-hosting's contract, held here to
+   the letter, so that a file the site passes is one the host takes. It
+   then prints
    the `sha256` and `bytes` lines for the entry and the name to place the
    file under. A tag is where an encoder or a service writes a name, an
    account, or a comment; the file is public once it is served, and its
@@ -717,9 +736,15 @@ sentence are untouched.
   the site's origin, and an Approaches copy whose block quote is not the
   sentence checked. An entry with no song and no statement passes, as
   today's does.
-- **`site song`:** each refusal from a made-up file: a file that is not an
-  MP3, one with an ID3 tag, one with an APE tag, and one above the ceiling;
-  and the lines it prints for a file it accepts.
+- **`site song`:** the contract's eight cases, which the host's tests
+  hold too: a silent MP3, which passes; that file with an ID3v2 header
+  before it, with `TAG` and 125 bytes after it, with `3DI` and seven bytes
+  after it, and with `APETAGEX` and 24 bytes after it, each refused by its
+  tag's name; a RIFF file and a text file, each refused as no MP3; and two
+  valid frames followed by other bytes, refused as no MP3. Beside them,
+  frames of MPEG 2 and 2.5, which pass by their own frame length; a frame
+  that is not valid and a last frame cut short, each refused; a file above
+  the ceiling; and the lines it prints for a file it accepts.
 - **`site render`,** on made-up sources: the head's statement, and its
   absence; the sections' order; the disclosure's contents and its line for
   an entry with four, with some, and with none of the folded sections; the
@@ -889,7 +914,8 @@ The design's own choices:
 - **The lyrics link no glossary term,** and each line of their file is a
   line on the page.
 - **The audio is MP3 alone,** which every browser plays, **and carries no
-  tag.**
+  tag:** a bare MP3, frames from its first byte to its last, as the host
+  requires.
 - **The ceiling is 20 MiB for a song,** which holds eight minutes at an
   MP3's highest rate, **and the guard 112 MiB for the site.**
 - **The audio address is `/audio`,** a proposal for weforge-infra's change

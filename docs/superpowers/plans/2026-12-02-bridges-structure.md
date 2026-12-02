@@ -23,6 +23,12 @@ and a new Sonic Transmutation (the song). Part 6 carries it
 ([Decision 17](#decisions-this-plan-makes)); its Requirement 12 and Tasks
 6.2, 6.3, and 6.6 are what changed, and no other part's text did.
 
+Revised a third time on 2026-12-02, so that `site song` holds the rule for
+a bare MP3 exactly as WeForge's server holds it: clause 3 of the contract
+between this change and weforge-infra's song-hosting, every frame walked to
+the file's end. The spec's lines on the rule changed with it. Part 6's
+Requirement 3 and Task 6.1 are what changed, and no other part's text did.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use
 > superpowers:subagent-driven-development (recommended) or
 > superpowers:executing-plans to implement this plan task-by-task. Steps
@@ -1717,12 +1723,35 @@ Morphology, as a Sonic Transmutation, which folds as the Horological does
    under the site's origin: it begins with one `/`, has no `/` at its end,
    holds no `..`, `?`, `#`, or `:`, and names no path the render writes.
    The render writes nothing under it.
-3. **`site song <file>`** refuses a file that is not an MP3 by its bytes,
-   that carries an ID3 tag (an ID3v2 header at its start, a `TAG` block in
-   its last 128 bytes, or an ID3v2 footer `3DI` in its last 10), that
-   carries an APE tag (`APETAGEX` anywhere), or that is larger than 20 MiB,
-   each with its reason; a tag's refusal names how it is stripped:
-   `ffmpeg -i <in> -map_metadata -1 -id3v2_version 0 -write_id3v1 0 -c:a copy <out>`.
+3. **`site song <file>`** holds the rule for a bare MP3 that the host
+   holds at its own door, clause 3 of song-hosting's contract (the spec's
+   How the tie is proven), to the letter, so that a file the site passes
+   is one the host takes. It refuses, each with its reason:
+   - a file larger than 20 MiB, 20,971,520 bytes, before anything else is
+     read;
+   - a file that carries an ID3 tag (`ID3` at its start, an ID3v2 header;
+     `TAG` at the start of its last 128 bytes, an ID3v1 tag; or `3DI` at
+     the start of its last 10 bytes, an ID3v2 footer) or an APE tag
+     (`APETAGEX` anywhere), naming the tag and how it is stripped:
+     `ffmpeg -i <in> -map_metadata -1 -id3v2_version 0 -write_id3v1 0 -c:a copy <out>`;
+   - any other file that is not a bare MP3, as not an MP3. A bare MP3 is
+     MPEG audio Layer III frames from its first byte to its last, and
+     nothing else:
+     - Each frame begins with a four-byte header: eleven set sync bits; a
+       version of MPEG 1, 2, or 2.5, the reserved value refused; layer
+       III; a bitrate index of 1 to 14; and a sample-rate index of 0 to 2.
+       The header's other bits are not examined, as the contract examines
+       none of them.
+     - A frame's length in bytes is `floor(144 × bitrate / rate) + padding`
+       for MPEG 1 and `floor(72 × bitrate / rate) + padding` for MPEG 2 and
+       2.5, with the bitrate in bits a second and the sample rate in hertz,
+       both from the standard's tables, and the padding the header's bit.
+     - The first frame begins at the file's first byte. Each later frame
+       begins where the last ended, and its header meets the same rule.
+       The last frame ends at the file's last byte. So a frame that is not
+       valid, a last frame cut short, any byte after the last frame, and an
+       empty file are each refused.
+
    It accepts any other, and prints:
 
    ```text
@@ -1819,6 +1848,21 @@ bytes are `ff fb` or `ff f3`.
     and with `APETAGEX` and 24 bytes after it, are each refused with a
     message that names the tag and holds `-map_metadata -1`;
   - `b"RIFF…"` and a text file are refused as "not an MP3";
+  - two valid frames followed by other bytes are refused as "not an MP3".
+    These and the cases before them are the contract's eight, which the
+    host's tests hold too;
+  - with a helper of the tests that makes one frame, its header and then
+    zero bytes to its length: a file of three frames of MPEG 1 at 44,100
+    Hz and 128 kbit/s, unpadded (417 bytes each) and padded (418), of MPEG
+    2 at 22,050 Hz and 64 kbit/s (208 bytes), and of MPEG 2.5 at 8,000 Hz
+    and 8 kbit/s (72 bytes), each passes; the MPEG 2 file with each frame
+    made as long as MPEG 1's formula would make it (417 bytes) is refused
+    as "not an MP3";
+  - a file of two frames whose second header has the reserved version
+    `01`, a layer other than III, a bitrate index of 0 or of 15, or a
+    sample-rate index of 3, each refused as "not an MP3"; and the fixture
+    with its last byte cut, and an empty file, each refused as "not an
+    MP3";
   - a buffer of `CEILING + 1` bytes is refused as "larger than 20 MiB",
     before anything else is read;
   - `lines(&silence, "/audio")` is the three lines of Requirement 3, with
@@ -1829,13 +1873,14 @@ bytes are `ff fb` or `ff f3`.
   //! A song's audio, as the site names and proves it: what `site song`
   //! examines, and the live site asked for a song's address.
 
-  /// The largest a song's file may be: eight minutes at an MP3's highest
-  /// rate, 320 kbit/s, is about 18.3 MiB.
+  /// The largest a song's file may be, 20 MiB, 20,971,520 bytes: eight
+  /// minutes at an MP3's highest rate, 320 kbit/s, is about 18.3 MiB.
   pub const CEILING: u64 = 20 * 1024 * 1024;
 
-  /// Whether `bytes` are an MP3 the site may serve: within the ceiling,
-  /// with no ID3 or APE tag, and an MPEG audio frame at its start whose
-  /// length leads to the next frame's header, or to the file's end.
+  /// Whether `bytes` are an MP3 the site may serve, by clause 3 of
+  /// song-hosting's contract as the host holds it: within the ceiling,
+  /// with no ID3 or APE tag, and MPEG audio Layer III frames from its first
+  /// byte to its last, each frame's length leading to the next.
   ///
   /// # Errors
   ///
@@ -1848,16 +1893,30 @@ bytes are `ff fb` or `ff f3`.
   pub fn lines(bytes: &[u8], audio: &str) -> Vec<String>;
   ```
 
+  `examine` refuses in Requirement 3's order: the ceiling, then the four
+  tags' marks, then the walk. The walk starts at offset 0 and, while bytes
+  remain, reads a header there, refuses unless it is valid and its whole
+  frame lies within the file, and moves to the frame's end; it passes
+  where a frame ends exactly at the file's end, and refuses an empty file.
   A frame's header is four bytes: 11 sync bits set; the version
   (`00` MPEG 2.5, `10` MPEG 2, `11` MPEG 1; `01` refused); layer III
-  (`01`); a bitrate index of 1 to 14; a sample-rate index of 0 to 2. Its
-  length is `144 × bitrate / rate + padding` for MPEG 1 and
-  `72 × bitrate / rate + padding` for MPEG 2 and 2.5, from the standard's
-  tables. The command that runs it is wired in Task 6.2, once the
-  settings hold the audio path.
+  (`01`); a bitrate index of 1 to 14; a sample-rate index of 0 to 2; the
+  padding bit; and the rest unexamined. Its length is
+  `floor(144 × bitrate / rate) + padding` for MPEG 1 and
+  `floor(72 × bitrate / rate) + padding` for MPEG 2 and 2.5, in integer
+  arithmetic, with the standard's tables for Layer III:
+
+  | | Bitrates by index 1 to 14, kbit/s | Sample rates by index 0 to 2, Hz |
+  |---|---|---|
+  | MPEG 1 | 32 40 48 56 64 80 96 112 128 160 192 224 256 320 | 44,100 48,000 32,000 |
+  | MPEG 2 | 8 16 24 32 40 48 56 64 80 96 112 128 144 160 | 22,050 24,000 16,000 |
+  | MPEG 2.5 | as MPEG 2 | 11,025 12,000 8,000 |
+
+  The command that runs it is wired in Task 6.2, once the settings hold
+  the audio path.
 - **Step 4: Check.** `cargo test -p site --lib song`. Expected: PASS.
 - **Step 5: Commit.**
-  `git commit -am "Examine a song's file before it is placed: an MP3 by its bytes, untagged, and within 20 MiB"`
+  `git commit -am "Examine a song's file before it is placed: a bare MP3 frame by frame, untagged, and within 20 MiB"`
 
 #### Task 6.2: the format, the song's making, and the check
 
