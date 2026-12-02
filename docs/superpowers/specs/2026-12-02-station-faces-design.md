@@ -7,7 +7,8 @@ Status: written on 2026-12-02 by the hand station-faces, from a brainstorm
 with the operator. Revised the same day to the outside review (Gemini),
 which the operator carried: its technical findings were checked against
 the files and taken where they held, and its four findings on the
-operator's own words were put to the operator, who took them.
+operator's own words were put to the operator, who took them. Approved
+that day at 17:26Z by the operator.
 
 ## Intent
 
@@ -299,8 +300,8 @@ note = "Cast on 29 November 2026 at № 9, for Vyāna. What it works is not Vyā
 - `note` is the dated note under the entry's head.
 
 The heading and the three texts are copy, in Markdown, and the operator's
-to change. The heading, `text`, and `note` are the operator's approved
-words; `line` is a draft of the hand's that they have not yet read.
+to change. All four are the operator's approved words, the `line` by
+their word of 17:26Z.
 
 They are set as the rest of the Wheel's copy is. `text` and `note` take
 the Markdown and the links a pass's own text takes: a glossary term's
@@ -756,8 +757,6 @@ gives what was chosen, what it rests on, and what was set aside.
   of the Wheel's shape in an entry's own record.
 - **The casting day is said in the note and held in no field.** No
   program reads it. Set aside: a `cast` field that nothing uses.
-- **Unison's own line,** "The five sheaths ringing as one bell.", is a
-  draft from its statement, and the operator's to change.
 - **The entry keeps `number = 9`.** It is the number its address was
   given, and `site check` holds it to where the face was cast. Set aside:
   an entry with no number, which would move its directory and address.
