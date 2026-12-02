@@ -152,7 +152,11 @@ the map. `entry.toml` gains `corrected`, which moves a feed item's
    one.** The spec has `corrected` read by the feed; the sitemap's date is
    "an entry's last change", and leaving it at the published day after a
    correction would say otherwise. It is one line, and it is this plan's
-   addition.
+   addition, put to the operator with the plan. Two more choices go past
+   the spec's letter and are put with it: the note's place (Decision 6),
+   and that the feed's summary of a face with no station is its own line,
+   where the spec names its title and categories alone; the summary is
+   written from the face's place and would otherwise read "№ 9 Unison.".
 10. **The feed's order is sorted on its own key:** the published day, then
     the entry's number, stable over the Wheel's order. Today it is a
     stable sort by day over the Wheel's order, which was the same thing
@@ -208,7 +212,7 @@ worktree that holds this plan.
 | `site/glossary.toml`, `site/glossary-readings.md` | 5 | Chord's sentence; the sheaths' clause, its reading, and its seal |
 | `docs/site.md`, `docs/new-entry.md`, `docs/face-code.md`, `README.md` | 6 | what each describes |
 | `docs/adr/NNNN-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md`, `docs/adr/NNNN-the-site-keeps-nothing-that-is-no-longer-true.md` | 6 | create |
-| `docs/adr/0008-…`, `docs/superpowers/specs/2026-12-01-wheel-chords-design.md`, `docs/superpowers/specs/2026-11-25-sigil-library-design.md` | 6 | the later decisions, beside the rules they replace |
+| `docs/adr/0005-…`, `docs/adr/0008-…`, `docs/superpowers/specs/2026-12-01-wheel-chords-design.md`, `docs/superpowers/specs/2026-11-25-sigil-library-design.md` | 6 | the later decisions, beside the rules they replace |
 
 ---
 
@@ -239,8 +243,9 @@ rendered site is byte for byte what it was.
    `apart.toml`. Where a station names it, the entry's `number` is the
    station's, as now.
 5. Each face in `apart.toml` has a `line` that is plain, and a `text` and
-   a `note` that are Markdown a page can hold, each with at least one
-   word; and the file has a plain `heading` whenever it lists a face.
+   a `note` that are Markdown a page can hold; the file has a plain
+   `heading` whenever it lists a face; and each of the four holds at
+   least one word.
 6. `check` hands the entries in the Wheel's order: the station's number,
    then casting order, and after every stationed face, the faces of
    `apart.toml` in its order. Each entry of such a face carries its record
@@ -416,8 +421,10 @@ passes, and the rendered site is byte for byte the base's.
   entry's line is last in the manifest:
   - `a_face_with_no_station_is_named_by_the_apart_file`: no problem.
   - `a_face_is_named_once_in_the_whole_wheel`: the face also listed by a
-    station gives "which is listed already"; the `[[face]]` written twice
-    gives the same, naming `site/wheel/apart.toml`.
+    station gives "which is listed already" (write the station's
+    `faces = ["tide-basin"]` into its file by hand, since `cast` leaves a
+    face the file names alone); the `[[face]]` written twice gives the
+    same, naming `site/wheel/apart.toml`.
   - `an_apart_face_has_an_entry_of_its_number`: `face = "nadir"`, which
     has no entry, gives "has no entry in entries/"; `at = 0` with the
     entry's number 1 gives a problem that names `entries/1-tide-basin`,
@@ -427,9 +434,12 @@ passes, and the rendered site is byte for byte the base's.
   - `an_entrys_face_is_named_by_a_station_or_the_apart_file`: without the
     file, the third entry gives today's "no station in site/wheel/ lists
     its face", reworded to name both: "neither a station nor apart.toml
-    in site/wheel/ names its face".
-  - `an_apart_faces_words_are_there`: `line = " "`, `text = ""`, and
-    `note = "\n"` each give a problem naming the field; `text = "<b>x</b>"`
+    in site/wheel/ names its face". The existing test
+    `every_entry_has_its_place_in_the_wheel` asserts the old words and
+    takes the new ones in this commit.
+  - `an_apart_faces_words_are_there`: `line = " "`, `line = "!!!"`,
+    `text = ""`, `note = "\n"`, and `heading = "…"` each give a problem
+    naming the field; `text = "<b>x</b>"`
     gives the Markdown's problem; a file with a `[[face]]` and no
     `heading` gives "a heading whenever it lists a face".
   - `the_entries_go_in_the_wheels_order_with_the_apart_faces_last`:
@@ -480,8 +490,8 @@ passes, and the rendered site is byte for byte the base's.
   `[[face]]` goes through the same `faces` set (so a second naming is
   refused wherever the first was), the plain-name rule, and the rule that
   it has an entry; its `line` through `plain`; its `text` and `note`
-  through `markdown::render` and `worded`, below; and the `heading`
-  through `plain` where a face is listed. The last loop refuses an entry
+  through `markdown::render`; the `heading` through `plain` where a face
+  is listed; and all four through `worded`, below. The last loop refuses an entry
   whose face is in neither.
 
   ```rust
@@ -552,8 +562,8 @@ Verify: `cargo test -p site --test check` passes with Step 1's test, and
 Everything a reader sees of a face with no station, proven on the made-up
 Wheel: its section under the map, its entry's head, note, and foot, and
 its place in every list. The Wheel's own sources still do not change, so
-the rendered site is byte for byte what it was and only the made-up
-Wheel's differs.
+the rendered site is byte for byte what it was, but for `assets/site.css`
+once a task adds to the stylesheet, and only the made-up Wheel's differs.
 
 **Requirements**
 
@@ -601,17 +611,19 @@ rendering is byte for byte `target/base`; and in the made-up Wheel's,
 - Create: `tools/test/chord/apart.toml`
 - Modify: `tools/test/chord/entries.tsv`, `tools/test/chord-site.sh`, `tools/site/tests/common/mod.rs` (`chords`)
 - Modify: `tools/site/src/render.rs` (`number`, `numbered`, `numbered_at`, `faces_linked_md`, `door`, the entry's title, and each other caller of `number`)
-- Test: `tools/site/tests/render.rs`
+- Test: `tools/site/tests/render.rs` (the new tests; and `CHORD_ORDER` and the feed's test, which count the made-up Wheel's entries)
 
 - **Step 1: Give the made-up Wheel the face.** Athanor is kept in
   `faces/` and the made-up Wheel does not use it. Add the row, last, to
   `entries.tsv` (tabs between fields):
 
   ```text
-  2	athanor	Athanor	2026-11-29
+  2	athanor	Athanor	2026-11-25
   ```
 
-  and create `tools/test/chord/apart.toml`:
+  Its day is earlier than every other row's, so that it is the newest
+  of nothing and the door's and the feed's existing tests keep their
+  faces. Create `tools/test/chord/apart.toml`:
 
   ```toml
   heading = "Station not yet known"
@@ -631,6 +643,17 @@ rendering is byte for byte `target/base`; and in the made-up Wheel's,
   `chords`, write the same file with `apart` after `parts` and before the
   loop over the rows, so that `entry` leaves Athanor at no station. The
   row is last, so both write the manifest with its line last.
+  Three existing tests count the made-up Wheel's entries, and take the
+  eighth in this step, which is the one change this plan makes to a test
+  of the chord's: `CHORD_ORDER` gains `"2-athanor"`, last, and its
+  length; `the_feed_lists_its_items_by_publication_newest_first` expects
+  eight ids, Athanor's last, as the oldest; and
+  `the_doors_face_is_the_newest_by_day_then_station_then_casting` is read
+  to see that it still holds, as it does with Athanor the oldest. Where
+  bridges-structure has changed `chord-site.sh` or the rows' form (its
+  Part 6 gives the made-up Wheel a song), keep its changes and add the
+  row and the copy beside them; `chords` reads the day as the row's
+  fourth field, and must still.
 - **Step 2: Write the failing tests,** on `chords`:
   - `a_face_with_no_station_bears_no_number`: no page of the rendering,
     its twins, `feed.xml`, or `llms.txt` holds `№ 2 Athanor` or
@@ -662,8 +685,10 @@ rendering is byte for byte `target/base`; and in the made-up Wheel's,
 
   `numbered` writes the `<span class="number">` only where there is a
   number; `numbered_at` and `faces_linked_md` go through `titled`. Then
-  `grep -n 'number(' tools/site/src/render.rs`: every caller takes the
-  `Option` or `titled`, the entry's head, its title, the twin's first
+  `grep -n 'number(\|facts\.number\|№' tools/site/src/render.rs`: every
+  caller of `number` takes the `Option` or `titled`, and every other line
+  that prints a number or reads `facts.number` for what a page shows is
+  brought to them, the entry's head, its title, the twin's first
   line, and the door's label among them. Where bridges-structure has
   added a caller, it is treated the same: the face's own page (its title
   `<№> <Name> · escapewheel.org` and its `alone-name` link, by that
@@ -677,13 +702,88 @@ rendering is byte for byte `target/base`; and in the made-up Wheel's,
 - **Step 6: Commit.**
   `git commit -am "Show an entry's number only where its face has a station"`
 
-#### Task 2.2: the path and the frontier
+#### Task 2.2: the section under the map
+
+**Covers:** 5
+
+Verify: `cargo test -p site --test render` passes with Step 1's tests;
+`bin/check` passes; the Wheel's own rendering is byte for byte
+`target/base` but for `assets/site.css`, which gains the component.
+
+**Files:**
+- Create: `design/components/73-apart.css`
+- Modify: `tools/site/src/render.rs` (`apart_section`, `render`)
+- Modify: `design/README.md`, `design/specimen/specimen.html`
+- Test: `tools/site/tests/render.rs`
+
+- **Step 1: Write the failing tests:**
+  - `the_faces_with_no_station_stand_apart_under_the_map`: on `chords`,
+    the home page holds, after `</ol>` of `class="domains"` and before
+    the page's foot, one
+    `<section class="apart" aria-labelledby="station-not-yet-known">`
+    with `<h2 class="label" id="station-not-yet-known">Station not yet known</h2>`,
+    then Athanor's sentence as a paragraph, then a
+    `<figure class="map-face">` whose link leads to `/entries/2-athanor/`
+    and whose caption is `Athanor`, with no `class="number"`. The section
+    is no child of `class="domains"`.
+  - `a_wheel_with_every_face_at_a_station_has_no_such_section`: the home
+    page of `two_parts`'s site holds no `class="apart"`.
+  - `the_apart_sentence_links_as_the_wheels_copy_does`: with a glossary
+    term and a station's name in the sentence, each is a link; and the
+    glossary's locators for the home page hold that term.
+  - `two_faces_cast_at_one_station_stand_each_alone`: with a second
+    file-listed face, Thermal (`keep` it), also `at = 2`, the section
+    holds two `<figure class="map-face">`, each with one face and its own
+    name, no `class="map-face chord"`, and no `class="number"`.
+- **Step 2: Run them.** Expected: FAIL, no section.
+- **Step 3: Implement.**
+
+  ```rust
+  /// The Wheel's faces that have no station, under the home page's map
+  /// and outside its count of the domains: the heading, and for each
+  /// face its sentence and its small face over its name, leading to its
+  /// entry. No number stands with the name, and nothing here says where
+  /// such a face belongs (the operator's decisions of 2 December 2026).
+  /// With no such face there is no section.
+  fn apart_section(apart: Option<&Apart>, parts: &[Part], entries: &[Kept], links: &Links) -> Result<String, String>;
+  ```
+
+  The heading's `id` is `source::anchor(heading)`. The section links as
+  a region of its own that also knows the Wheel's names, which the home
+  page's own links do not:
+  `let named = links.with_names(&wheel_names(parts, entries));`, each
+  sentence through `markdown::render_linked(&face.text, &named)`, and
+  then `links.close(named)`, bridges-structure's `Links::close`, so that
+  the glossary's locators count what it linked. A term the page linked
+  above the map may so link once more here, as it does in a fold. Each
+  face's figure is written here, one to a face,
+  `<figure class="map-face">` with `small_linked` and a caption that
+  links `titled(entry)`: never through `map_faces`, which gathers faces
+  of one number into a station's unit. `render` appends the section to
+  `home` after `domains(parts, entries)`, and gives the function the
+  parts for the names.
+
+  `73-apart.css`, on the tokens alone and adding no color: the section
+  takes a section's top margin and hairline, as the map's rows do; the
+  sentence is set in the body's measure; the figure is the map's, at
+  `--dial-size` of the map's small faces. Read `70-wheel.css` for the
+  map's own rules and reuse its custom properties; write no size that a
+  token already names. In `design/README.md` add the component to its
+  list, in the words the neighbors use, and in the specimen one instance
+  with a kept face, as the chord's is shown.
+- **Step 4: Check.** `cargo test -p site`, `bin/check`, and
+  `diff -r target/base target/after`, which names `assets/site.css`
+  alone.
+- **Step 5: Commit.**
+  `git commit -am "Set the faces that have no station apart, under the map"`
+
+#### Task 2.3: the path and the frontier
 
 **Covers:** 3, 4
 
 Verify: `cargo test -p site --test render` passes with Step 1's tests;
 `bin/check` passes; the Wheel's own rendering is byte for byte
-`target/base`.
+`target/base` but for `assets/site.css`.
 
 **Files:**
 - Modify: `tools/site/src/render.rs` (`stationed`, `Soon::new`, `stands`, `render`'s loop over the entries)
@@ -704,9 +804,13 @@ Verify: `cargo test -p site --test render` passes with Step 1's tests;
     line names Calcination (seq 2): a face cast at № 3 with no station
     does not make № 3 the frontier.
   - `the_dial_draws_nothing_for_a_face_with_no_station`: the figure's SVG
-    of `chords` with and without Athanor is the same string.
-- **Step 2: Run them.** Expected: FAIL: the path runs through Athanor,
-  and the frontier follows the highest entry number.
+    of `chords` with and without Athanor is the same string. This one is
+    a guard and passes today, since the dial reads a station's list; it
+    holds the behavior against a later change.
+- **Step 2: Run them.** Expected: the first two FAIL: the path runs
+  through Athanor, and the frontier follows the highest entry number.
+  The second test edits the manifest by hand where it removes Cupel, as
+  its neighbors do with `manifest`.
 - **Step 3: Implement.**
 
   ```rust
@@ -733,69 +837,9 @@ Verify: `cargo test -p site --test render` passes with Step 1's tests;
   carries the parts and the chord. The home page's own foot row is
   unchanged.
 - **Step 4: Check.** `cargo test -p site`, `bin/check`, and the
-  comparison with `target/base`.
+  comparison with `target/base`, which names `assets/site.css` alone.
 - **Step 5: Commit.**
   `git commit -am "Run the path and find the frontier among the faces that have stations"`
-
-#### Task 2.3: the section under the map
-
-**Covers:** 5
-
-Verify: `cargo test -p site --test render` passes with Step 1's tests;
-`bin/check` passes; the Wheel's own home page is byte for byte the
-base's.
-
-**Files:**
-- Create: `design/components/73-apart.css`
-- Modify: `tools/site/src/render.rs` (`apart_section`, `render`)
-- Modify: `design/README.md`, `design/specimen/specimen.html`
-- Test: `tools/site/tests/render.rs`
-
-- **Step 1: Write the failing tests:**
-  - `the_faces_with_no_station_stand_apart_under_the_map`: on `chords`,
-    the home page holds, after `</ol>` of `class="domains"` and before
-    the page's foot, one
-    `<section class="apart" aria-labelledby="station-not-yet-known">`
-    with `<h2 class="label" id="station-not-yet-known">Station not yet known</h2>`,
-    then Athanor's sentence as a paragraph, then a
-    `<figure class="map-face">` whose link leads to `/entries/2-athanor/`
-    and whose caption is `Athanor`, with no `class="number"`. The section
-    is no child of `class="domains"`.
-  - `a_wheel_with_every_face_at_a_station_has_no_such_section`: the home
-    page of `two_parts`'s site holds no `class="apart"`.
-  - `the_apart_sentence_links_as_the_wheels_copy_does`: with a glossary
-    term and a station's name in the sentence, each is a link, the term
-    by its first use on the page.
-- **Step 2: Run them.** Expected: FAIL, no section.
-- **Step 3: Implement.**
-
-  ```rust
-  /// The Wheel's faces that have no station, under the home page's map
-  /// and outside its count of the domains: the heading, and for each
-  /// face its sentence and its small face over its name, leading to its
-  /// entry. No number stands with the name, and nothing here says where
-  /// such a face belongs (the operator's decisions of 2 December 2026).
-  /// With no such face there is no section.
-  fn apart_section(apart: Option<&Apart>, entries: &[Kept], links: &Links) -> Result<String, String>;
-  ```
-
-  The heading's `id` is `source::anchor(heading)`. A face's sentence is
-  `markdown::render_linked(&face.text, links)`; its figure is
-  `map_faces`'s single-face form with `titled(entry)` as the caption's
-  text. `render` appends it to `home` after `domains(parts, entries)`.
-
-  `73-apart.css`, on the tokens alone and adding no color: the section
-  takes a section's top margin and hairline, as the map's rows do; the
-  sentence is set in the body's measure; the figure is the map's, at
-  `--dial-size` of the map's small faces. Read `70-wheel.css` for the
-  map's own rules and reuse its custom properties; write no size that a
-  token already names. In `design/README.md` add the component to its
-  list, in the words the neighbors use, and in the specimen one instance
-  with a kept face, as the chord's is shown.
-- **Step 4: Check.** `cargo test -p site`, `bin/check`, and the
-  comparison of the Wheel's own home page with the base's.
-- **Step 5: Commit.**
-  `git commit -am "Set the faces that have no station apart, under the map"`
 
 #### Task 2.4: the entry of a face with no station
 
@@ -803,7 +847,7 @@ base's.
 
 Verify: `cargo test -p site --test render` passes with Step 1's tests;
 `bin/check` passes; the Wheel's own rendering is byte for byte
-`target/base`.
+`target/base` but for `assets/site.css`.
 
 **Files:**
 - Modify: `tools/site/src/render.rs` (`entry_page`, `introduce`, `describe`, `render`)
@@ -830,11 +874,13 @@ Verify: `cargo test -p site --test render` passes with Step 1's tests;
   - `its_description_is_its_own_line`: the page's
     `<meta name="description">` is the line; the feed's `<summary>` for
     it is the line.
-  - `its_card_bears_no_sign`: `Card::Entry` for it has `sign: None`.
-  - `a_stationed_entrys_page_is_what_it_was`: Cupel's page in `chords` is
-    byte for byte its page in `target/base-chord`, but for links that
-    Athanor's presence makes or unmakes; assert the head and the foot row
-    by string.
+  - `its_card_bears_no_sign`: `Card::Entry` for it has `sign: None`. This
+    one is a guard and passes today, since the sign is taken from the
+    face's place; it holds the behavior against a later change.
+  - `a_stationed_entrys_head_and_foot_are_what_they_were`: Cupel's page
+    in `chords` holds its head as today's, by string (its `place` nav to
+    the Hub, the pass, and Prāṇa, its `<div class="number">№ 3</div>`, and
+    its line), and no `class="apart-note"`.
 - **Step 2: Run them.** Expected: FAIL.
 - **Step 3: Implement.** In `entry_page`, an entry with `apart` takes
   the head from its record: the `place` nav with the one link, by the
@@ -906,7 +952,7 @@ and `bin/check` passes.
 
 - **Step 1: Write the failing tests,** on `chords`:
   - `the_home_twin_gives_the_section_after_the_domains`: `/index.md`
-    holds, after the last domain and before the path's line,
+    holds, last, after the last domain,
     `## Station not yet known`, Athanor's sentence, and
     `- [Athanor](/entries/2-athanor/index.md)`.
   - `the_entrys_twin_says_what_the_page_says`:
@@ -934,8 +980,8 @@ Verify: `bin/check` passes, with the new checks printed `ok` by
 - Modify: `tools/frames/test-site.mjs`
 
 - **Step 1: Write the checks,** in the block that serves
-  `target/check-chord`, at the wide viewport and at the phone's, as its
-  neighbors do:
+  `target/check-chord`, at 1280 px and at 390 px, the widths the chord's
+  checks there use:
   - the section `.apart` exists on `/`, stands below `.domains`'s bottom
     edge, and lies within the page's width;
   - its face's well has the width of a `.map-face` well of the map on the
@@ -1081,8 +1127,10 @@ reports no difference.
   - `the_three_cases_of_a_changed_item`: against a first rendering, (a)
     an entry untouched gives the same bytes; (b) Cupel with `corrected`
     and one changed sentence differs only in `<updated>` and `<content>`;
-    (c) Tide Basin moved from its station's list to `apart.toml`, with
-    `corrected`, differs in `<title>`, `<category>`, `<summary>`,
+    (c) Tide Basin moved from its station's list to `apart.toml` (a
+    second `[[face]]`, `at = 2`, and the manifest written again with its
+    line among the last, as the check then wants), with `corrected`,
+    differs in `<title>`, `<category>`, `<summary>`,
     `<updated>`, and `<content>`, and in nothing else; and Nadir's item,
     published into that chord on a later day, then differs in its "Chord
     at" line alone, which names Meniscus and Nadir and no longer Tide
@@ -1435,8 +1483,8 @@ beside the rules they replace. Then the patch is opened and held.
    example of a later casting no longer names Unison and Perfusion.
 3. `docs/face-code.md` and `README.md` say nothing untrue of № 9.
 4. Two records are in `docs/adr/`, indexed in the README.
-5. ADR 0008, the spec of Chords on the Wheel, and the site's design of
-   25 November keep their text, with the later decision beside each rule
+5. ADRs 0005 and 0008, the spec of Chords on the Wheel, and the site's
+   design of 25 November keep their text, with the later decision beside each rule
    this change replaces.
 6. A patch holds the whole change, open and unmerged, with `bin/check`
    passing on its head.
@@ -1521,13 +1569,14 @@ finds nothing; each point of Step 1 and Step 2 is in its document; and
 
 Verify: `ls docs/adr/` shows the two new records under the next two
 numbers free on `rad/main`; the README's index holds a row for each;
-`git diff` of ADR 0008 and of the two older specs shows additions alone;
+`git diff` of ADRs 0005 and 0008 and of the two older specs shows
+additions alone;
 and `bin/check` passes.
 
 **Files:**
 - Create: `docs/adr/NNNN-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md`
 - Create: `docs/adr/NNNN-the-site-keeps-nothing-that-is-no-longer-true.md`
-- Modify: `docs/adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md`, `README.md`
+- Modify: `docs/adr/0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md`, `docs/adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md`, `README.md`
 - Modify: `docs/superpowers/specs/2026-12-01-wheel-chords-design.md`, `docs/superpowers/specs/2026-11-25-sigil-library-design.md`
 
 - **Step 1: Write the two records,** in the form of ADR 0008 (Date,
@@ -1558,6 +1607,10 @@ and `bin/check` passes.
 - **Step 2: The later decisions, beside the earlier.** Each is an
   addition in parentheses or a dated note, in the form the site's design
   already uses for Chords on the Wheel, and removes no word:
+  - ADR 0005: under Status, "Amended by" the first new record; and a
+    dated note that the entry of a face with no station keeps the number
+    of the station it was cast at, in its address alone, and that no page
+    shows it as the face's place.
   - ADR 0008: under Status, "Amended by" the first new record; and a
     dated note after its Decision that its first instance, № 9, proved
     not to be a chord (2 December 2026), that the decision stands for
@@ -1679,7 +1732,6 @@ keeps its chord display, as the operator decided.
 - **From the operator, through the liaison, the build needs one thing:**
   the word that the day has come (the deploy's step 3). Every text is
   already approved.
-- **After it is live:** the three new tags (`condition:fragmentation`,
-  `state:coherence`, `lineage:vedanta`) are to be carried into the
-  operator's canonical vocabulary, which is not in this repository; the
-  liaison has the question.
+- **The three new tags need no carrying elsewhere:** the liaison's
+  answer of 2 December 2026 is that the routine rule already allows a
+  new tag and the operator decided these.
