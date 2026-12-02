@@ -1,6 +1,6 @@
 Before anything subtle is invoked, the vessel is cleared of whatever
 presides in it, and the body is given somatic voltage. The apex of the Hub
-is the pair of workings on which every other turns: Banishing and Strength,
+is the pair of stations on which every other turns: Banishing and Strength,
 Chora and Zoe unelaborated.
 
 Its passes then elaborate the pair, each in a different register, from the
