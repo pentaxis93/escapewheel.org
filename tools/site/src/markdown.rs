@@ -149,6 +149,21 @@ impl Links {
         }
     }
 
+    /// A region of this page that links on its own, as a fold does: at the
+    /// first use of each term within it, counting for no first use outside
+    /// it, since a reader who leaves it closed never meets what it holds
+    /// (the operator's decision of 2026-12-01).
+    #[must_use]
+    pub fn region(&self) -> Self {
+        self.page()
+    }
+
+    /// Ends `region`: what it linked is still the page's use, for the
+    /// glossary's locators.
+    pub fn close(&self, region: Self) {
+        self.linked.borrow_mut().extend(region.linked.take());
+    }
+
     /// The anchors of the terms linked since this was last called: what a
     /// page uses, when it is called once the page is rendered. It ends the
     /// page, so the next text these links render begins another, on which
@@ -385,10 +400,10 @@ fn render_events(text: &str, links: &Links, fold_at: Option<&str>) -> Result<Vec
     let mut out = Vec::new();
     for event in merged {
         match &event {
-            Event::Html(html) if html.starts_with(FOLD_OPENS) => folded = Some(links.page()),
+            Event::Html(html) if html.starts_with(FOLD_OPENS) => folded = Some(links.region()),
             Event::Html(html) if html.as_ref() == FOLD_CLOSES => {
                 if let Some(fold) = folded.take() {
-                    links.linked.borrow_mut().extend(fold.linked.take());
+                    links.close(fold);
                 }
             }
             Event::Start(
@@ -786,6 +801,32 @@ mod tests {
         assert!(
             html.contains(&format!("<li>Palette: {samana}, Athanor.</li>")),
             "{html}"
+        );
+    }
+
+    #[test]
+    fn a_region_links_on_its_own_and_counts_for_no_first_use_outside_it() {
+        let page = Links::new(&[("Hub".to_owned(), "hub".to_owned())]);
+        let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
+        assert_eq!(link_plain("the Hub", &page), format!("the {hub}"));
+
+        let region = page.region();
+        assert_eq!(
+            link_plain("the Hub", &region),
+            format!("the {hub}"),
+            "a region links a term at its own first use, whatever the page linked before it"
+        );
+        page.close(region);
+
+        assert_eq!(
+            link_plain("the Hub", &page),
+            "the Hub",
+            "the page's first use stands, whatever its regions linked"
+        );
+        assert_eq!(
+            page.taken(),
+            BTreeSet::from(["hub".to_owned()]),
+            "what a region linked is the page's use, once"
         );
     }
 
