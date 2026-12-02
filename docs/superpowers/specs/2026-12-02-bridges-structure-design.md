@@ -6,8 +6,10 @@ Home: escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`), and `sigil-craft`
 
 Status: written on 2026-12-02 by the hand bridges-structure, from a
 brainstorm in which the liaison sat as the operator's envoy and carried one
-question to the operator. Not yet reviewed from outside, and not yet
-approved.
+question to the operator. Revised the same day to the outside review
+(Gemini), whose eight findings the liaison triaged and the hand checked
+against the files: five were taken, one was taken in part, one was met
+another way, and one was declined. Not yet approved.
 
 ## Intent
 
@@ -254,10 +256,12 @@ site.
 Top to bottom, an entry reads so.
 
 **The head.** The place, the number, the name, and the station's line, as
-now. Then the working's statement of intent, verbatim and whole: the first
-block quote of the entry's `formulation.md`, set as the Formulation sets it,
-between two fine rules. Then the day published. An entry with no
-`formulation.md`, or whose Formulation holds no block quote, has no such
+now. Then the working's statement of intent, verbatim and whole, set as the
+Formulation sets it, between two fine rules. The statement is the block
+quote that opens the entry's `formulation.md`: where the file's first block
+is a block quote, that is the statement, and a block quote later in the file
+is never taken for it. Then the day published. An entry with no
+`formulation.md`, or whose Formulation opens with anything else, has no such
 line, and its head is today's. The statement in the head links no glossary
 term and is left out of the entry's search text, since the Formulation
 below it carries both.
@@ -347,27 +351,28 @@ since the site serves a face's tree only once it has an entry.
 
 A short page, **Ways in**, at `/ways/`, gathers the ways to have a face.
 Its words are `site/copy/ways.md`, a file of the operator's copy like the
-others, and the render computes one list under them. The draft, which is
+others, and the render computes one list after them. The draft, which is
 copy and the operator's to change:
 
 > A face of the Wheel is its Watch Face Format code, and it is the same
 > face wherever that code is drawn. A watch is one place for it among
 > several.
 >
-> **On any screen.** Each face has an address of its own, where it stands
-> alone on a black ground, drawn from its code to the screen's own clock. A
-> tablet, a retired phone, or a spare monitor left at that address shows
-> the face for as long as it is left there. The browser's full-screen
-> clears what remains of the browser, and the page keeps the screen awake
-> where the browser allows it.
+> **On any screen.** Each face has an address of its own, at which it
+> stands alone on a black ground, drawn from its code to the clock of the
+> screen that holds it. A screen left at that address shows the face for as
+> long as it is left there, whether a tablet's, a retired phone's, or a
+> spare monitor's. In the browser's full-screen nothing of the browser
+> remains, and the page holds the screen from sleep where the browser
+> permits. The faces' addresses stand below.
 >
 > **As a prayer wheel.** The repository keeps the Escape Wheel, a prayer
 > wheel in which each face's code is a prayer. Prayer Wheel is the program
 > that turns it; its own pages say what it runs on and how it is
 > installed.
 >
-> The form is borrowed from the Tibetan tradition, which says of its own
-> wheels:
+> The prayer wheel is a form of the Tibetan tradition, which says of its
+> own wheels:
 >
 > > A prayer wheel blesses all the insects on the ground and in the area,
 > > besides all the people who turn it.
@@ -379,11 +384,15 @@ copy and the operator's to change:
 > the route to a watch of one's own, and keeps each face's package as its
 > record.
 
-Under "On any screen" the render lists every published face by its number
-and name, in the Wheel's order, each a link to its address under `/faces/`.
-A face of a chord is headed with its station's name as well, as the
-Installation page heads it. The list is computed and never written, so a
-new entry joins it with no step of its own.
+The list stands after the copy, under a label of its own, The faces, as the
+Installation page sets its computed lists after its copy. It names every
+published face by its number and name, in the Wheel's order, each a link to
+its address under `/faces/`. A face of a chord is headed with its station's
+name as well, as the Installation page heads it. The list is computed and
+never written, so a new entry joins it with no step of its own, and the
+copy needs no mark to say where the list goes. The page's twin has the same
+shape: the copy, then the label as a heading, then the list as Markdown
+items.
 
 "Prayer Wheel" links to Prayer Wheel's repository on the forge, whose
 README carries its install; the citation links to the letter; and
@@ -393,8 +402,9 @@ Four things hold of the draft, whatever the operator makes of its words.
 
 - The page does not name the maker of the faces' app. That stays the
   Installation page's alone.
-- The frame of the quotation says what the tradition says of its own
-  wheels, and claims nothing of the Escape Wheel.
+- The frame of the quotation says whose form the prayer wheel is and what
+  that tradition says of its own wheels. It names no borrower, and claims
+  nothing of the Escape Wheel.
 - The citation gives the archive and the date the archive gives, and does
   not say that the letter was written in that month.
 - `site check` holds the page's one block quote to the sentence as it was
@@ -405,8 +415,8 @@ Four things hold of the draft, whatever the operator makes of its words.
 reads "The first entry · Ways in", in place of Installation, so that the
 first thing offered is every way and not the one that needs a watch; the
 page itself leads on to Installation. The door's sentence is untouched. The
-colophon's list gains a line for the page. It has a Markdown twin, its copy
-and then its list, a line in `llms.txt` beside Installation's, a place in
+colophon's list gains a line for the page. It has a Markdown twin, a line
+in `llms.txt` beside Installation's, a place in
 the sitemap, and a record in the search index. It does not join the top
 navigation, as Installation does not.
 
@@ -450,22 +460,27 @@ The bytes are outside the repository, so the proof is in three places.
 
 1. **Before a file is placed,** `site song <file>` reads an MP3 that is in
    no repository. It refuses the file unless it is an MP3 by its bytes,
-   carries no ID3 or APE tag, and is no larger than 8 MiB. It then prints
+   carries no ID3 or APE tag, and is no larger than 20 MiB. It then prints
    the `sha256` and `bytes` lines for the entry and the name to place the
    file under. A tag is where an encoder or a service writes a name, an
    account, or a comment; the file is public once it is served, and its
    title and credit are the entry's own, so the file carries none. The
-   refusal says how a tag is stripped. The ceiling holds eight minutes at
-   128 kbit/s, and stands for a listener's sake.
+   refusal says how a tag is stripped. The ceiling stands for a listener's
+   sake, and is set so that the longest song planned fits at the highest
+   rate an MP3 carries: eight minutes at 320 kbit/s is about 18.3 MiB.
 2. **`site check`** proves the table's form: a title that is not empty; a
    credit, where given, of one line; a hash of 64 lowercase hex digits; a
    size above nothing and within the ceiling; a `song.md` only beside a
    `[song]`; and no audio file anywhere under `entries/`.
 3. **`site publish`** asks the live site for every song's address, and
-   refuses to publish while one does not answer with its size. A second
-   form of the command, `site song --served <entry>`, fetches one served
-   song and compares its hash with its entry's, for the day the song is
-   placed.
+   refuses to publish while one does not answer rightly. The contract is
+   narrow: for each entry that has a song, one `HEAD` request to its
+   address, which passes when the answer's status is 200 and its
+   `Content-Length` is the entry's `bytes`. Where no entry has a song,
+   `site publish` makes no such request and behaves as it does today. A
+   second form of the command, `site song --served <entry>`, fetches one
+   served song and compares its hash with its entry's, for the day the song
+   is placed.
 
 So a song is placed first and its entry published after, and a page never
 names audio that is not there.
@@ -589,6 +604,13 @@ change of the template, made once and recorded here beside the rule. The
 alternatives were a feed that leads with mechanism for as long as it
 exists, and a date written into the renderer with two orders in one feed.
 
+The outside review named the cost truly: some feed readers hash an item's
+content, and those will mark every item changed, or unread, once. The
+liaison weighed it by the operator's decision of 2 December that each part
+is judged on the live site, which is effectively private until the operator
+releases it: the cost is as small now as it will ever be, and it grows with
+every reader the feed gains, so the one rewrite is made now.
+
 ## The records
 
 Five records, by ADR 0001: a change that makes a decision of architecture,
@@ -608,12 +630,15 @@ gains each.
    `llms.txt` lists them; the twins link one another; and the search index
    can be read whole. Nothing built for a human reader comes at an agent's
    cost: a fold, a control, or a script on a page never takes text or a
-   link out of its twin, and a page that holds no text names where its text
-   is. Its reason is the operator's: agents read the site, and it serves
-   every reader fully. Its consequence: a change that adds a page or a
-   section adds its twin and its lines in `llms.txt` and the sitemap in the
-   same change, and a test holds every section of an entry to be in its
-   twin.
+   link out of its twin. The rule is of pages of text. A view that holds no
+   text of the site's has no twin: a face's own address names its entry as
+   canonical and the entry's twin as its text alternate, and the search
+   page and the page for a missing address have none, as today. Its
+   reason is the operator's: agents read the site, and it serves every
+   reader fully. Its consequence: a change that adds a page of text, or a
+   section to one, adds its twin and its lines in `llms.txt` and the
+   sitemap in the same change, and a test holds every section of an entry
+   to be in its twin.
 3. **An entry leads with the experience, and its provenance is folded.**
    The operator's decision, with their reason; the order; the one
    disclosure; that nothing is removed; and that links and search reach
@@ -688,9 +713,10 @@ sentence are untouched.
   its derived address; the full-screen page and its head; the ways' page
   with its computed list; the door's line; the publish guard, on a made-up
   site above it; and two renders of one commit byte for byte the same.
-- **`site publish`:** on a stand-in for the live site, a song that answers
-  with its size passes, and one that is missing or answers with another
-  size stops the publish.
+- **`site publish`:** on a stand-in for the live site, a song whose address
+  answers 200 with its size passes; one that is missing, or answers with
+  another size, stops the publish; and with no song in any entry the
+  stand-in receives no request.
 - **The browser tests,** on the rendered site, wide and at a phone's
   width: a link to a folded section opens the disclosure and arrives, with
   the script and with it turned off; a link to something in the
@@ -831,7 +857,10 @@ The liaison's answers:
   question still before the operator, and the format leaves it open.
 - **The feed's items are rewritten once, in the new order.** It departs
   from the letter of the rule of 1 December 2026 and keeps its reason, as
-  [The twins and the feed](#the-twins-and-the-feed) gives it.
+  [The twins and the feed](#the-twins-and-the-feed) gives it. A reader
+  that hashes an item's content will mark every item changed once; the
+  site is effectively private until its release, so that cost is least
+  now.
 
 The design's own choices:
 
@@ -845,7 +874,8 @@ The design's own choices:
   line on the page.
 - **The audio is MP3 alone,** which every browser plays, **and carries no
   tag.**
-- **The ceiling is 8 MiB for a song, and the guard 112 MiB for the site.**
+- **The ceiling is 20 MiB for a song,** which holds eight minutes at an
+  MP3's highest rate, **and the guard 112 MiB for the site.**
 - **The audio address is `/audio`,** a proposal for weforge-infra's change
   to meet.
 - **The entry's new row shows the face's address as it is typed.**
