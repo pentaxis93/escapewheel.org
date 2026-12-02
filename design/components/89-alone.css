@@ -1,0 +1,15 @@
+/* A face alone: the dial's black to the window's edges, the face as
+   large as the shorter side allows, and one quiet line under it, which
+   full-screen hides. It takes the dark theme's inks by its class. */
+.alone, .alone body { background: var(--color-dial); }
+.alone body { padding: 0; }
+.alone main { min-height: 100dvh; display: grid; place-items: center; }
+.alone .well { --line: calc(var(--type-label) * 2.5 + var(--space-6)); --dial-size: min(100vw, 100dvh - var(--line)); gap: 0; }
+.alone .dial { box-shadow: none; }
+.alone-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3) var(--space-6); min-height: var(--line); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-quiet); }
+.alone-line a { color: inherit; text-decoration: none; }
+.alone-line .alone-name { font: inherit; margin: 0; letter-spacing: inherit; }
+.alone-line .forms { margin: 0; }
+:root:fullscreen .alone-line { display: none; }
+:root:fullscreen .well { --dial-size: min(100vw, 100dvh); }
+@media (display-mode: fullscreen) { .alone-line { display: none; } .alone .well { --dial-size: min(100vw, 100dvh); } }

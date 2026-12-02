@@ -633,6 +633,131 @@ fn a_face_serves_only_what_drawing_it_needs() {
 }
 
 #[test]
+fn a_kept_face_has_a_page_of_its_own() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("faces/salt-and-void/index.html")).unwrap();
+    for part in [
+        "<html lang=\"en\" class=\"theme-dark alone\">",
+        "<title>№ 0 Salt &amp; Void · escapewheel.org</title>",
+        "<meta name=\"description\" content=\"Salt &amp; Void, alone and live, drawn from its code.\">",
+        "<link rel=\"canonical\" href=\"https://escapewheel.org/entries/0-salt-and-void/\">",
+        "<link rel=\"alternate\" type=\"text/markdown\" href=\"/entries/0-salt-and-void/index.md\">",
+        "<meta name=\"robots\" content=\"noindex\">",
+        "<meta name=\"theme-color\" content=\"#000000\">",
+        "<main class=\"alone\">",
+        "</main>",
+    ] {
+        assert!(page.contains(part), "{part:?} in {page}");
+    }
+    assert_eq!(
+        page.matches("<canvas data-face=\"/faces/salt-and-void/\"")
+            .count(),
+        1
+    );
+    assert!(!page.contains("well-large"), "{page}");
+    // The one <h1> holds the entry's number and name, as a link to it.
+    assert_eq!(page.matches("<h1").count(), 1, "{page}");
+    let h1 = &page[page.find("<h1").unwrap()..page.find("</h1>").unwrap()];
+    assert!(
+        h1.contains("<a href=\"/entries/0-salt-and-void/\">№ 0 Salt &amp; Void</a>"),
+        "{h1}"
+    );
+    // Inside the well, after the dial, stands the line: the name, the forms'
+    // control, and the Full screen key, hidden until the script shows it.
+    let at = |part: &str| {
+        page.find(part)
+            .unwrap_or_else(|| panic!("{part:?} in {page}"))
+    };
+    assert!(
+        at("<div class=\"well\">") < at("<div class=\"dial\">")
+            && at("<div class=\"dial\">") < at("<div class=\"alone-line\">")
+            && at("<div class=\"alone-line\">") < at("<h1 class=\"alone-name\">")
+            && at("<h1 class=\"alone-name\">") < at("<div class=\"forms\"")
+            && at("<div class=\"forms\"")
+                < at("<button type=\"button\" class=\"full\" hidden>Full screen</button>")
+            && at("<button type=\"button\" class=\"full\" hidden>Full screen</button>")
+                < at("</main>")
+    );
+    // It is shared under its entry's title, and with its entry's card.
+    let entry_page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let og_title = |html: &str| {
+        let at = html.find("<meta property=\"og:title\"").unwrap();
+        html[at..at + html[at..].find('>').unwrap()].to_string()
+    };
+    assert_eq!(og_title(&page), og_title(&entry_page));
+    assert!(og_title(&page).contains("a horological sigil"), "{page}");
+    let (card, _) = card_of(&out, "faces/salt-and-void/index.html");
+    assert_eq!(card, card_of(&out, "entries/0-salt-and-void/index.html").0);
+    // It has no frame.
+    for part in ["<header", "<footer", "<nav"] {
+        assert!(!page.contains(part), "{part:?} in {page}");
+    }
+    // The face's own files are as before.
+    let served = out.join("faces/salt-and-void");
+    assert!(served.join("watchface.xml").is_file());
+    assert!(served.join("resources.json").is_file());
+}
+
+#[test]
+fn a_face_without_a_kept_code_has_no_page() {
+    let s = site();
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set.station]]\nname = \"Melting\"\nseq = 1\nfaces = [\"meniscus\"]\n",
+            "Told.\n",
+        )],
+    );
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::unkept_entry(s.path(), 1, "meniscus", "Meniscus");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    assert!(out.join("faces/salt-and-void/index.html").is_file());
+    assert!(!out.join("faces/meniscus").exists());
+}
+
+#[test]
+fn the_faces_page_is_in_no_index() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    assert!(out.join("faces/salt-and-void/index.html").is_file());
+    for file in ["sitemap.xml", "llms.txt", "assets/search.json"] {
+        let text = fs::read_to_string(out.join(file)).unwrap();
+        assert!(!text.contains("/faces/"), "{file}: {text}");
+    }
+    assert!(!out.join("faces/salt-and-void/index.md").exists());
+}
+
+#[test]
+fn an_entry_names_its_faces_address_as_typed() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    // The row stands after Code, the origin as a reader types it.
+    assert!(
+        page.contains(
+            " in the repository</dd>\n<dt>Full screen</dt><dd><a href=\"/faces/salt-and-void/\">escapewheel.org/faces/salt-and-void/</a></dd>\n<dt>"
+        ),
+        "{page}"
+    );
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    assert!(
+        twin.contains(
+            " in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: "
+        ),
+        "{twin}"
+    );
+}
+
+#[test]
 fn the_preview_adds_the_specimen_and_draws_no_cards() {
     let s = site();
     let out = s.path().join("out");

@@ -616,24 +616,106 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     )
 }
 
+/// The address under which a face's code is served, and its page.
+const FACES: &str = "/faces/";
+
+/// A face's address, as `/faces/<name>/`.
+fn face_path(face: &Face) -> String {
+    format!("{FACES}{}/", face.name)
+}
+
+/// An address as a reader types it: the origin's host, then the path, as
+/// `escapewheel.org/faces/x/`.
+fn as_typed(settings: &Settings, path: &str) -> String {
+    let host = settings
+        .origin
+        .split_once("://")
+        .map_or(settings.origin.as_str(), |(_, host)| host);
+    format!("{host}{path}")
+}
+
+/// A face's dial, with the canvas the face is drawn on, as every page that
+/// draws a face sets it.
+fn canvas(face: &Face) -> String {
+    let (w, h) = face.size;
+    format!(
+        "<div class=\"dial\"><canvas data-face=\"{}\" data-width=\"{w}\" data-height=\"{h}\" data-sample=\"{}\"></canvas></div>\n",
+        escape(&face_path(face)),
+        escape(&face.sample),
+    )
+}
+
 /// A face's well: its dial, with the canvas the face is drawn on. A large
 /// well also holds the control of the face's two forms, the active and the
 /// ambient, which names both and shows which is chosen; it is hidden until
 /// the face is drawn. The well holds no caption: a face that is not drawn
 /// leaves it an empty instrument.
 fn dial(face: &Face, large: bool) -> String {
-    let (w, h) = face.size;
     let mut out = format!(
-        "<div class=\"well{}\">\n<div class=\"dial\"><canvas data-face=\"/faces/{}/\" data-width=\"{w}\" data-height=\"{h}\" data-sample=\"{}\"></canvas></div>\n",
+        "<div class=\"well{}\">\n{}",
         if large { " well-large" } else { "" },
-        escape(&face.name),
-        escape(&face.sample),
+        canvas(face),
     );
     if large {
         out.push_str(FORMS);
     }
     out.push_str("</div>\n");
     out
+}
+
+/// What a face's card shows, for a reader who cannot see it.
+fn face_alt(entry: &Entry) -> String {
+    format!(
+        "The watch face {} on a dark ground, over its name",
+        entry.facts.name
+    )
+}
+
+/// A face's own page: the face alone and live, its line, and a head that
+/// points to its entry, where its text is. Its well has no `well-large`, so
+/// that no track is drawn, and holds the line after the dial, since the
+/// script finds the control of the forms within the well. `card` is the
+/// entry's card's address under the origin, and `shared` its entry's title
+/// where it is shared, which the page shares as its own.
+fn alone_page(
+    template: &str,
+    entry: &Entry,
+    face: &Face,
+    settings: &Settings,
+    (card, shared): (&str, &str),
+) -> Result<String, String> {
+    let path = entry_path(entry);
+    let title = format!("{} {} · escapewheel.org", number(entry), entry.facts.name);
+    let description = format!("{}, alone and live, drawn from its code.", entry.facts.name);
+    let content = format!(
+        "<div class=\"well\">\n{}<div class=\"alone-line\"><h1 class=\"alone-name\"><a href=\"{}\">{} {}</a></h1>{FORMS}<button type=\"button\" class=\"full\" hidden>Full screen</button></div>\n</div>\n",
+        canvas(face),
+        escape(&path),
+        escape(&number(entry)),
+        escape(&entry.facts.name),
+    );
+    let twin = format!(
+        "<link rel=\"alternate\" type=\"text/markdown\" href=\"{}index.md\">\n",
+        escape(&path)
+    );
+    let og = format!(
+        "<meta property=\"og:type\" content=\"article\">\n<meta property=\"article:published_time\" content=\"{}\">\n",
+        day(&entry.facts.published)
+    );
+    fill(
+        template,
+        &[
+            ("title", &escape(&title)),
+            ("shared", &escape(shared)),
+            ("description", &escape(&description)),
+            ("canonical", &escape(&format!("{}{path}", settings.origin))),
+            ("card", &escape(&format!("{}{card}", settings.origin))),
+            ("card_alt", &escape(&face_alt(entry))),
+            ("twin", &twin),
+            ("og", &og),
+            ("content", &content),
+        ],
+    )
 }
 
 /// The control of a face's two forms. A face starts in its active form.
@@ -2127,12 +2209,14 @@ fn entry_page(
                 .map(|url| format!("<a href=\"{}\">In the public library</a> · ", escape(url)))
                 .unwrap_or_default();
             format!(
-                "{}<dl class=\"data\">\n<dt>Code</dt><dd><a href=\"{}\">{}</a> · <a href=\"{}\">faces/{}/</a> in the repository</dd>\n<dt>{}</dt><dd><a href=\"{}\">{}</a> in the {}</dd>\n<dt><a href=\"{}\">{}</a></dt><dd>{library}<a href=\"{}\">package.apk</a>, kept as the record</dd>\n</dl>\n{SHARE}",
+                "{}<dl class=\"data\">\n<dt>Code</dt><dd><a href=\"{}\">{}</a> · <a href=\"{}\">faces/{}/</a> in the repository</dd>\n<dt>Full screen</dt><dd><a href=\"{}\">{}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{}</a> in the {}</dd>\n<dt><a href=\"{}\">{}</a></dt><dd>{library}<a href=\"{}\">package.apk</a>, kept as the record</dd>\n</dl>\n{SHARE}",
                 dial(face, true),
                 escape(&code),
                 escape(&face.watchface),
                 escape(&repo_face),
                 escape(&face.name),
+                escape(&face_path(face)),
+                escape(&as_typed(settings, &face_path(face))),
                 links.named("prayer", "Prayer"),
                 escape(&repo_prayer),
                 escape(&face.hash),
@@ -2194,10 +2278,10 @@ mod twin {
 
     use super::{
         Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part, Settings, Soon, Station,
-        TAGS, Tagged, Term, Use, Words, code, common, count_word, day, describe, domains_heading,
-        entries_of, entry_path, faces_linked_md, facet_path, format_words, in_rows, number,
-        numbered_at, package_link, part_path, place, published, published_of, stands, tag_path,
-        woven,
+        TAGS, Tagged, Term, Use, Words, as_typed, code, common, count_word, day, describe,
+        domains_heading, entries_of, entry_path, face_path, faces_linked_md, facet_path,
+        format_words, in_rows, number, numbered_at, package_link, part_path, place, published,
+        published_of, stands, tag_path, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -2523,12 +2607,14 @@ mod twin {
             Some(face) => {
                 let _ = write!(
                     out,
-                    "- Code: [{}]({}) · [faces/{}/]({}/tree/faces/{}) in the repository\n- Prayer: [{}]({}/tree/wheel/{}.xml) in the Escape Wheel\n- [{}]({}index.md): {}[package.apk]({}), kept as the record\n",
+                    "- Code: [{}]({}) · [faces/{}/]({}/tree/faces/{}) in the repository\n- Full screen: [{}]({})\n- Prayer: [{}]({}/tree/wheel/{}.xml) in the Escape Wheel\n- [{}]({}index.md): {}[package.apk]({}), kept as the record\n",
                     face.watchface,
                     code(face),
                     face.name,
                     settings.repository,
                     face.name,
+                    as_typed(settings, &face_path(face)),
+                    face_path(face),
                     face.hash,
                     settings.repository,
                     face.hash,
@@ -3127,6 +3213,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .take(7)
         .collect();
     let template = read(root, "site/templates/page.html").map_err(one)?;
+    let face_template = read(root, "site/templates/face.html").map_err(one)?;
     let mark = read(root, "design/mark.svg").map_err(one)?;
     // The page's head and the browser's tab take the mark's small drawing.
     let small_mark = read(root, "design/mark-small.svg").map_err(one)?;
@@ -3485,10 +3572,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         };
         let description = introduce(entry, parts, settings);
         let shared = share_title(entry, words);
-        let alt = format!(
-            "The watch face {} on a dark ground, over its name",
-            entry.facts.name
-        );
+        let alt = face_alt(entry);
         let part = place.as_ref().map(|p| part_path(p.part));
         let published = day(&entry.facts.published);
         emit(
@@ -3515,6 +3599,19 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 words,
             )),
         )?;
+        // A face kept has a page of its own, beside its tree: the face alone,
+        // which names its entry and its card. It is no entry's text, so it is
+        // in no index and has no twin.
+        if let Some(face) = face {
+            let page =
+                alone_page(&face_template, entry, face, settings, (card, &shared)).map_err(one)?;
+            write(
+                out,
+                &format!("faces/{}/index.html", face.name),
+                page.as_bytes(),
+            )
+            .map_err(one)?;
+        }
         uses.push(Use {
             path,
             name: entry.facts.name.clone(),
