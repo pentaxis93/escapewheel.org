@@ -900,6 +900,38 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     );
 }
 
+/// Agents are first-class visitors (the operator's decision of
+/// 2026-12-02): an entry's twin carries every section it holds, each
+/// under its label, whole, whatever the page folds.
+#[test]
+fn an_entrys_twin_holds_every_section_it_holds() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    for (file, _) in site::source::SECTIONS {
+        common::write(
+            s.path(),
+            &format!("entries/0-salt-and-void/{file}"),
+            &format!("The {file} section's first line.\n\nIts second paragraph, of {file}.\n"),
+        );
+    }
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    for (file, label) in site::source::SECTIONS {
+        assert!(
+            twin.contains(&format!("\n## {label}\n")),
+            "{label} is a heading: {twin}"
+        );
+        for line in [
+            format!("The {file} section's first line."),
+            format!("Its second paragraph, of {file}."),
+        ] {
+            assert!(twin.contains(&line), "{line} is in the twin: {twin}");
+        }
+    }
+}
+
 #[test]
 fn the_feed_says_what_each_entry_is_and_keeps_one_days_entries_in_order() {
     let s = site();
