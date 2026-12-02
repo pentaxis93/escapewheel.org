@@ -6,8 +6,8 @@ Home: escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`), all of it.
 Status: written on 2026-12-02 by the hand station-faces, from a brainstorm
 with the operator. Revised the same day to the outside review (Gemini),
 which the operator carried: its technical findings were checked against
-the files and taken where they held, and its findings on the operator's
-own words were put to the operator.
+the files and taken where they held, and its four findings on the
+operator's own words were put to the operator, who took them.
 
 ## Intent
 
@@ -121,6 +121,26 @@ them, and the rest in it. Where they gave no reason, this says so.
   settlements as put to them: the sources, the feed, no change to the
   private repository, the records, and going live by one advance of
   `main`.
+- **Four findings of the outside review are taken (17:23Z).** The
+  operator took the hand's recommendation on each and gave no reason of
+  their own.
+  - The Chord's new sentence ends "to wear any one is to wear the
+    station". The recommendation's reason: it says what the operator's
+    image of pointers says, and does not imply that a new sibling adds
+    nothing.
+  - The rule on untrue lines has a limit. A correction removes or rewords
+    a claim about the Wheel's structure: a station, a place, a relation
+    between faces. It never alters what was seen, felt, or done in a
+    wear. And a correction is made only at the operator's word. The
+    recommendation's reason: without the limit, a later session could
+    rewrite what was observed whenever the reading of it shifts, and the
+    notes would stop being a record.
+  - Unison's Synthesis loses its last sentence, which said a third time
+    that its station is not known. Its Function keeps its second
+    paragraph, since every entry's Function says where its working
+    stands.
+  - Unison's Reflections say "cast before it" in two places, so that
+    neither reads as a position on the Wheel.
 
 Earlier decisions that bear on these:
 
@@ -456,8 +476,11 @@ line of a face with no station goes.
 ## The corrections
 
 By the operator's rule of 16:34Z, every text below is corrected in this
-change. Each corrected text is the operator's approved wording of 16:48Z
-and is applied as written here. A section not named takes no change.
+change. Each corrected text is the operator's approved wording of 16:48Z,
+with their two changes of 17:23Z, and is applied as written here. A
+section not named takes no change. Each correction keeps to the rule's
+limit: what the Field notes say was seen and felt stands, and only a
+claim about the Wheel's structure is taken out.
 
 ### Unison (`entries/9-unison/`)
 
@@ -474,7 +497,7 @@ the close of Pass 1, and the Erratum go:
 >
 > The working was formulated for Vyāna, the pervasive wind that distributes what the other four vāyus take in, gather, and lift. In classical yogic anatomy the five vāyus move within a single sheath, the prāṇamaya-kośa—the vital layer—rather than across the full Taittirīya hierarchy. Unison's statement, FIVE SHEATHS ONE BELL, reaches past that sheath: it has all five kośas—annamaya, prāṇamaya, manomaya, vijñānamaya, and ānandamaya (the physical, vital, mental, discerning, and blissful strata)—ring at once, as one continuous field. That is a wider coherence than Vyāna holds.
 >
-> In the working's image of the five sheaths ringing as a single coherent vessel, attention is no longer dragged downward by physical friction or localized bracing. Which archetype the image belongs to, and where it stands among the Wheel's stations, is not yet known.
+> In the working's image of the five sheaths ringing as a single coherent vessel, attention is no longer dragged downward by physical friction or localized bracing.
 
 **`formulation.md`,** the paragraph under the statement, which itself
 stays as it is:
@@ -488,9 +511,9 @@ goes:
 
 **`reflections.md`,** whole:
 
-> Unison is the first face without hands. From Salt & Void to Thermal the time is told by hands turning on the center of the dial. Here the time stands at the center as numerals, and the seconds are a bead stepping around the outermost ring. A hand points, and each of the four vāyus before this face has a way to point: Prāṇa in, Apāna down, Samāna to the center, Udāna up. A bell rings every way at once. The dial has a center and a rim, and the motion runs outward from the one toward the other on all sides.
+> Unison is the first face without hands. From Salt & Void to Thermal the time is told by hands turning on the center of the dial. Here the time stands at the center as numerals, and the seconds are a bead stepping around the outermost ring. A hand points, and each of the four vāyus cast before it has a way to point: Prāṇa in, Apāna down, Samāna to the center, Udāna up. A bell rings every way at once. The dial has a center and a rim, and the motion runs outward from the one toward the other on all sides.
 >
-> The plan is Athanor's, rings about one center, with the motion reversed: Athanor's single ring contracts to the core, and Unison's five expand from the innermost ring to the perimeter. The five rings in even succession are Thermal's, as is the flat color without shadow or bevel. The face holds the forms of the two before it.
+> The plan is Athanor's, rings about one center, with the motion reversed: Athanor's single ring contracts to the core, and Unison's five expand from the innermost ring to the perimeter. The five rings in even succession are Thermal's, as is the flat color without shadow or bevel. The face holds the forms of the two cast before it.
 
 **`field-notes.md`** takes no change: nothing in it names Vyāna or a
 place in the Wheel.
@@ -533,13 +556,17 @@ BELL joins them to the five vāyus" becomes ", which its statement FIVE
 SHEATHS ONE BELL has ring as one". The term is sealed, so the change
 takes the glossary's second reading and a new seal, by its own routine.
 
-**Chord** gains one sentence, at its end. The operator approved a draft
-that read "the one referent their station holds". The glossary's Referent
-already names something else, the pair of stations at the Hub's apex, and
-the render would link the word to that term. So the sentence uses the
-definition's own word, and is put to the operator again:
+**Chord** gains one sentence, at its end, by the operator's decision of
+17:23Z:
 
-> All of them hold that one archetype, so that to wear any one is to wear them all.
+> All of them hold that one archetype, so that to wear any one is to wear the station.
+
+It says archetype, the definition's own word, where a first draft said
+referent: the glossary's Referent already names something else, the pair
+of stations at the Hub's apex, and the render would link the word to that
+term. It ends on the station, where a first draft ended "to wear them
+all": the siblings share their station, and each remains its own
+harmonic of it, which is why another is worth casting.
 
 No other definition changes. The terms that cite Unison's notes for a
 word still do.
@@ -583,7 +610,10 @@ conditions pass the check, and need no exemption built for them.
     and that a face with no station is placed in no domain and given no
     name.
   - *The site keeps nothing that is no longer true.* It holds the rule
-    with the operator's reason, and the feed's rule that follows from it.
+    with the operator's reason, its limit (a correction touches a claim
+    about the Wheel's structure, never what a wear observed, and is made
+    only at the operator's word), and the feed's rule that follows from
+    it.
 - **ADR 0008** keeps its text. A dated note beside its decision says that
   its first instance, № 9, proved not to be a chord, that the decision
   stands for siblings, and where the later record is.
@@ -594,8 +624,9 @@ conditions pass the check, and need no exemption built for them.
 - **`docs/site.md`:** the faces with no station and their file, the
   orders, the feed's rule, and `corrected`.
 - **`docs/new-entry.md`:** the rule on untrue lines among what holds for
-  every entry, with the operator's reason and its date; and how a
-  published entry is corrected, with `corrected` set.
+  every entry, with the operator's reason, its limit, and its date; and
+  how a published entry is corrected, at the operator's word, with
+  `corrected` set.
 - **`wheel/docs/README.md`:** the manifest's order.
 - **`README.md` and `docs/face-code.md`:** wherever they name № 9's two
   faces as a chord.
@@ -748,9 +779,6 @@ gives what was chosen, what it rests on, and what was set aside.
 - **In publication's order a stationless face takes the number it was
   cast at,** and comes second of two alike. It keeps Unison's instant as
   it went out.
-- **The Chord's new sentence says archetype, not referent,** because the
-  glossary's Referent names the Hub's apex pair. It is put to the
-  operator again.
 - **The sealed term takes its second reading,** by the glossary's own
   routine, since any change to a sealed definition breaks its seal.
 - **Diaphane's Function names the station and no face,** as approved. A
