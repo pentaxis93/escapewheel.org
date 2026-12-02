@@ -362,11 +362,24 @@ passes, and `diff -r target/base target/after` is empty after
   `tests/common/mod.rs`:
 
   ```rust
-  /// Writes `site/wheel/apart.toml`.
+  /// Writes `site/wheel/apart.toml`. Call it after `parts`, which
+  /// replaces the whole of `site/wheel/`, and before the `entry` of a
+  /// face it names, which `cast` then leaves at no station.
   pub fn apart(root: &Path, toml: &str) {
       write(root, "site/wheel/apart.toml", toml);
   }
   ```
+
+  Two more changes there keep every made-up site sound once the
+  repository has an `apart.toml` of its own (Part 4). `site_in` copies
+  the repository's `site/`, so it removes the copied file, as it removes
+  `tags.toml` and the door:
+  `let _ = fs::remove_file(dir.join("site/wheel/apart.toml"));`, with a
+  comment that the repository's file names a face a made-up site lacks.
+  And `cast` returns early for a face that `apart.toml` names (a line
+  `face = "<face>"` in that file), as it does for a face a station
+  already lists; without that, `entry` would list the face at the station
+  of its number.
 
   `check` calls `source::apart(root)` and pushes its problem; Task 1.2
   uses what it returns.
@@ -390,15 +403,17 @@ passes, and the rendered site is byte for byte the base's.
 - Test: `tools/site/tests/check.rs`
 
 - **Step 1: Write the failing tests,** each on `two_entries_pass`'s
-  site with a third entry, `common::entry(root, 1, "tide-basin", "Tide Basin")`,
-  whose face no station lists, and with
-  `common::apart(root, APART)` where
+  site with a third entry whose face no station lists. Build it in this
+  order, so that `cast` leaves the face at no station:
+  `keep(root, "tide-basin")`, then `apart(root, APART)`, then
+  `entry(root, 1, "tide-basin", "Tide Basin")`, where
 
   ```rust
   const APART: &str = "heading = \"Station not yet known\"\n\n[[face]]\nface = \"tide-basin\"\nat = 1\nline = \"A line.\"\ntext = \"A sentence.\"\nnote = \"A note.\"\n";
   ```
 
-  and its prayer's line last in the manifest:
+  `entry` appends each prayer's line as it is called, so the third
+  entry's line is last in the manifest:
   - `a_face_with_no_station_is_named_by_the_apart_file`: no problem.
   - `a_face_is_named_once_in_the_whole_wheel`: the face also listed by a
     station gives "which is listed already"; the `[[face]]` written twice
@@ -465,14 +480,15 @@ passes, and the rendered site is byte for byte the base's.
   `[[face]]` goes through the same `faces` set (so a second naming is
   refused wherever the first was), the plain-name rule, and the rule that
   it has an entry; its `line` through `plain`; its `text` and `note`
-  through `markdown::render` and a test that the rendered text holds a
-  word (`text_has_words`, below); and the `heading` through `plain` where
-  a face is listed. The last loop refuses an entry whose face is in
-  neither.
+  through `markdown::render` and `worded`, below; and the `heading`
+  through `plain` where a face is listed. The last loop refuses an entry
+  whose face is in neither.
 
   ```rust
-  /// Whether Markdown `text` renders to at least one word.
-  fn text_has_words(text: &str) -> bool;
+  /// Whether `text` holds a word: at least one letter or digit.
+  fn worded(text: &str) -> bool {
+      text.chars().any(char::is_alphanumeric)
+  }
   ```
 
   `sequence` takes `apart` too: for each `[[face]]`, `at` is a key of
@@ -612,8 +628,9 @@ rendering is byte for byte `target/base`; and in the made-up Wheel's,
   `cp "$chord/apart.toml" "$into/site/wheel/apart.toml"` (the script
   copies the repository's `site/`, which from Part 4 holds the Wheel's
   own `apart.toml`; the made-up Wheel takes its own in its place). In
-  `chords`, write the same file with `apart`. The row is last, so both
-  write the manifest with its line last.
+  `chords`, write the same file with `apart` after `parts` and before the
+  loop over the rows, so that `entry` leaves Athanor at no station. The
+  row is last, so both write the manifest with its line last.
 - **Step 2: Write the failing tests,** on `chords`:
   - `a_face_with_no_station_bears_no_number`: no page of the rendering,
     its twins, `feed.xml`, or `llms.txt` holds `№ 2 Athanor` or
@@ -679,7 +696,8 @@ Verify: `cargo test -p site --test render` passes with Step 1's tests;
     `/#station-not-yet-known` and whose text is `The Wheel`; no page's
     `rel="next"` or `rel="prev"` leads to `/entries/2-athanor/`.
   - `a_face_with_no_station_moves_no_frontier`: with a second file-listed
-    face, `at = 3`, of an entry numbered 3 published last, the key's line
+    face, Thermal (`keep` it), `at = 3`, of an entry numbered 3 published
+    last, the key's line
     still reads "Where the Wheel stands" at Prāṇa (seq 3) with Cupel
     alone, and "Coming soon" stands where it stands without the face.
     Then with Cupel's entry and listing removed and that face kept, the
@@ -742,8 +760,7 @@ base's.
     then Athanor's sentence as a paragraph, then a
     `<figure class="map-face">` whose link leads to `/entries/2-athanor/`
     and whose caption is `Athanor`, with no `class="number"`. The section
-    stands after the heading "The one domains" block and is no child of
-    `class="domains"`.
+    is no child of `class="domains"`.
   - `a_wheel_with_every_face_at_a_station_has_no_such_section`: the home
     page of `two_parts`'s site holds no `class="apart"`.
   - `the_apart_sentence_links_as_the_wheels_copy_does`: with a glossary
@@ -807,8 +824,9 @@ Verify: `cargo test -p site --test render` passes with Step 1's tests;
     stands where that plan puts it, after the line and before the day
     published, and the note still stands last.
   - `its_note_links_its_first_uses`: `Calcination` in the note is a link
-    to `/wheel/hub/#calcination`, and a section below that names
-    Calcination does not link it again in the open page's region.
+    to `/wheel/hub/#calcination`, and an open section below it that names
+    Calcination (give the entry a `function.md` that does) does not link
+    it again.
   - `its_description_is_its_own_line`: the page's
     `<meta name="description">` is the line; the feed's `<summary>` for
     it is the line.
@@ -1052,21 +1070,23 @@ reports no difference.
     term is a part's label, and
     `<summary>A made-up line of its own.</summary>`; given a tag, it has
     that tag's category. Its content opens with no "Chord at" line.
-  - `the_feed_keeps_publications_order_with_a_face_at_no_station`:
-    Athanor (number 2, 2026-11-29) and Panthera (number 0, 2026-11-29)
-    share a day; the feed sets Athanor's item before Panthera's, the
-    higher number first, though Athanor stands last in the Wheel's order.
-    With Athanor's day set to Nadir's (number 2, 2026-11-30) they are
-    alike in day and number, and Athanor's item comes first: of two alike
-    it is second in publication's order, and the feed runs newest first.
+  - `the_feed_keeps_publications_order_with_a_face_at_no_station`: with
+    Athanor's day set to 2026-11-27, the day of Datum Zero (number 1) and
+    Cupel (number 3), the feed sets Cupel's item, then Athanor's (number
+    2), then Datum Zero's: by number within the day, though Athanor
+    stands last in the Wheel's order. With Athanor's day set to Nadir's
+    (number 2, 2026-11-30) the two are alike in day and number, and
+    Athanor's item comes first: of two alike it is second in
+    publication's order, and the feed runs newest first.
   - `the_three_cases_of_a_changed_item`: against a first rendering, (a)
     an entry untouched gives the same bytes; (b) Cupel with `corrected`
     and one changed sentence differs only in `<updated>` and `<content>`;
     (c) Tide Basin moved from its station's list to `apart.toml`, with
     `corrected`, differs in `<title>`, `<category>`, `<summary>`,
-    `<updated>`, and `<content>`, and in nothing else; and Meniscus's
-    item, published into that chord, keeps its "Chord at" line only while
-    an earlier face is still listed there.
+    `<updated>`, and `<content>`, and in nothing else; and Nadir's item,
+    published into that chord on a later day, then differs in its "Chord
+    at" line alone, which names Meniscus and Nadir and no longer Tide
+    Basin.
 - **Step 2: Run them.** Expected: FAIL.
 - **Step 3: Implement.** The title is `titled(entry)`. The sort becomes
 
@@ -1165,8 +1185,9 @@ Verify: `bin/check` passes; `git diff --stat HEAD~1 -- wheel` names
   - `feed.xml`: Perfusion's item opens with no "Chord at" line; Unison's
     title is `Unison`, and it has no category `The Hub`; every item's
     `<id>`, `<published>`, and `<updated>` are the base's.
-  - `diff <(grep -c 'chord-mark' target/base/index.html) <(grep -c 'chord-mark' target/after/index.html)`
-    shows the dial lost its one chord mark.
+  - `grep -c 'chord-mark' target/base/index.html` and the same of
+    `target/after/index.html` show that the dial lost its one chord mark
+    and its line in the key.
 
   Any other difference in `diff -r target/base target/after`, outside
   these pages, their twins, the search index, `llms.txt`, and the
@@ -1471,8 +1492,10 @@ finds nothing; each point of Step 1 and Step 2 is in its document; and
     names the text; the change edits `entries/<n>-<face>/` and nothing in
     `sigil-workings`, whose drafts are not the published text; it sets
     `corrected` to the day the correction goes live; it runs the link
-    helper's diff and lists the links made and unmade; and a change to a
-    sealed glossary term takes its second reading.
+    helper's diff and lists the links made and unmade; a change to a
+    sealed glossary term takes its second reading; and where a face
+    leaves a station, each entry whose feed item named it in its chord's
+    line takes `corrected` too, since its item changes with it.
   - In step 5's list, the example "Perfusion, cast at Vyāna after Unison,
     makes it `faces = ["unison", "perfusion"]`" becomes one with made-up
     names, as "a second face, cast there later, makes it
