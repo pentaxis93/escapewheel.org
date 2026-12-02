@@ -27,7 +27,8 @@ to E.J. Gold, the operator's decision of 05:00Z that day.
 > 2026 (02:14Z): each part goes live as it lands, with no separate
 > approval, and the operator judges it on the live site. A part's patch is
 > merged only after its review passes, and nothing of this change lands
-> before `wheel-chords` is live.
+> before `wheel-chords` is live. The one exception to going live as it
+> lands is the constraint below on a reference to E.J. Gold.
 >
 > The code is the authority on what is built. Each task names its intent,
 > its files, the code that fixes its interfaces, and its checks; the files
