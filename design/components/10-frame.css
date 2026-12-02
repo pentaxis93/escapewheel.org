@@ -1,5 +1,5 @@
 /* The page frame: the mark, the site's name and the navigation. */
-.frame { max-width: 1120px; margin: 0 auto; padding-block: var(--space-6) var(--space-24); }
+.frame { max-width: 1280px; margin: 0 auto; padding-block: var(--space-6) var(--space-24); }
 .frame-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-block: var(--space-4); }
 /* The mark's small drawing: a solid wheel, since the full mark's fine lines
    fall under a third of a pixel at this size. Its rim, not its teeth' tips,
@@ -39,5 +39,7 @@
   .frame-head .site { flex: 1; min-width: 0; line-height: 1.5; }
   .frame-head .site .what { display: block; }
   .frame-head .site .sep { display: none; }
-  .frame-head nav { margin-left: 0; width: 100%; padding-top: var(--space-3); }
+  .frame-head nav { margin-left: 0; width: 100%; padding-top: var(--space-3); justify-content: space-between; gap: var(--space-2); }
+  .frame-head nav a { letter-spacing: .1em; }
+  .foot-path, .foot-line .feed, .skip { letter-spacing: .12em; }
 }

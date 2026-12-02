@@ -41,7 +41,7 @@ nav.chord .label { display: block; margin: 0 0 var(--space-3); }
 .chord-faces .ticks { display: none; }
 .chord-faces .name { font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-decoration: none; }
 .chord-faces a.name:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   nav.chord { margin-top: 0; }
 }
 @media (max-width: 720px) {

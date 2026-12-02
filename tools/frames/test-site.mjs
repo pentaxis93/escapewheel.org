@@ -546,6 +546,53 @@ window.ready = true;
     }
     await p.close();
   }
+  {
+    // On a phone the navigation's four words hold one row, and no page
+    // scrolls sideways.
+    const stands = ["/", entry, "/glossary/", "/install/"];
+    for (const [width, height] of [[360, 740], [390, 844]]) {
+      const p = await full.newPage({ viewport: { width, height } });
+      for (const path of stands) {
+        await p.goto(`${site.origin}${path}`);
+        await settled(p);
+        await p.evaluate(() => document.fonts.ready);
+        const row = await p.evaluate(() => ({
+          tops: [...document.querySelectorAll(".frame-head nav a")].map(a => a.getBoundingClientRect().top),
+          scroll: document.documentElement.scrollWidth,
+          inner: innerWidth,
+        }));
+        check(row.tops.length === 4 && row.tops.every(t => t === row.tops[0]), `${path} at ${width} px: the navigation's four links share one row (${row.tops})`);
+        check(row.scroll <= row.inner, `${path} at ${width} px: the page does not scroll sideways (${row.scroll} in ${row.inner})`);
+      }
+      await p.close();
+    }
+  }
+  {
+    // The frame is 1280 px at most, and centered.
+    const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
+    await p.goto(`${site.origin}/`);
+    await settled(p);
+    const wide = await p.evaluate(() => document.querySelector(".frame").getBoundingClientRect().width);
+    check(wide === 1232, `at 1280 px the frame is the window less the body's margins, 1232 (${wide})`);
+    await p.setViewportSize({ width: 1600, height: 900 });
+    const frame = await p.evaluate(() => { const r = document.querySelector(".frame").getBoundingClientRect(); return { width: r.width, left: r.left, right: innerWidth - r.right }; });
+    check(frame.width === 1280 && Math.abs(frame.left - frame.right) <= 1, `at 1600 px the frame is 1280 and centered (${frame.width}, ${frame.left} and ${frame.right} to the sides)`);
+    await p.close();
+  }
+  {
+    // An entry stands its face beside its text from 1025 px and stacks below,
+    // where the text column beside the face would fall under 45 characters.
+    const unison = "/entries/9-unison/";
+    const p = await full.newPage({ viewport: { width: 1025, height: 900 } });
+    await p.goto(`${site.origin}${unison}`);
+    await settled(p);
+    const [face, body] = [await box(p, ".entry-face"), await box(p, ".entry-body")];
+    check(face.right <= body.left, `at 1025 px the face stands beside the text (face to ${face.right}, text from ${body.left})`);
+    await p.setViewportSize({ width: 1024, height: 900 });
+    const [face2, body2] = [await box(p, ".entry-face"), await box(p, ".entry-body")];
+    check(body2.top >= face2.bottom, `at 1024 px the text stands below the face (face to ${face2.bottom}, text from ${body2.top})`);
+    await p.close();
+  }
   site.close();
 }
 {

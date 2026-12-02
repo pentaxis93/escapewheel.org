@@ -19,3 +19,6 @@
 .facet .label a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .facet-note { margin: 0 0 var(--space-4); max-width: calc(var(--measure-text) * 1ch); color: var(--color-ink-quiet); text-wrap: pretty; }
 .tag-page > .facet-note { margin-top: var(--space-3); }
+@media (max-width: 720px) {
+  .tag-page .up { letter-spacing: .12em; }
+}

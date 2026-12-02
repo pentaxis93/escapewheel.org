@@ -89,18 +89,20 @@
 .well-unkept { --dial-size: 192px; }
 /* Beside a long entry the face stays in view, with its forms' control and its data,
    while the notes on its making scroll past. A short window lets it go. */
-@media (min-width: 961px) {
+@media (min-width: 1025px) {
   .well-unkept { --dial-size: var(--geometry-dial); }
 }
-@media (min-width: 961px) and (min-height: 760px) {
+@media (min-width: 1025px) and (min-height: 760px) {
   .entry-face { position: sticky; top: var(--space-8); }
 }
-/* Below 960px the text column beside a 460px face would fall under 400px, so the entry stacks. */
-@media (max-width: 960px) {
+/* Below 1025px the text column beside a 460px face would fall under about 45 characters of
+   the body's size, so the entry stacks (Decision 7 of the bridges-structure plan). */
+@media (max-width: 1024px) {
   .entry { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "head" "face" "body"; row-gap: var(--space-8); }
   .tags { margin-top: 0; }
 }
 @media (max-width: 720px) {
+  .tags dt { letter-spacing: .12em; }
   .section blockquote { letter-spacing: .14em; }
   .path-nav { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
   .path-nav > [rel="up"], .path-nav > :last-child { grid-column: 1; text-align: left; }

@@ -13,3 +13,6 @@
 }
 .share button[hidden] { display: none; }
 .share button:hover { border-color: var(--color-accent); color: var(--color-accent); }
+@media (max-width: 720px) {
+  .data dt, .share button { letter-spacing: .12em; }
+}

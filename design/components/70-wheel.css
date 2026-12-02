@@ -226,6 +226,7 @@
 .method p { margin: 0 0 var(--space-4); }
 
 @media (max-width: 720px) {
+  .part-label, .soon, .strand-head, .method h2 { letter-spacing: .12em; }
   .domains .part { grid-template-columns: 1fr; }
   .domains .theme, .domains .names, .domains .seeds, .map-faces, .domains .groups, .domains .soon-line { margin-left: 0; }
   .domains, .stations, .turns { --dial-size: 80px; }

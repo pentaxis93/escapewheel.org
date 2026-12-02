@@ -39,3 +39,6 @@
   background: none;
   box-shadow: inset 0 0 0 1px var(--color-hairline), 0 0 0 calc(var(--dial-ring, 8px) - 1px) var(--color-raised), 0 0 0 var(--dial-ring, 8px) var(--color-hairline);
 }
+@media (max-width: 720px) {
+  .forms button { letter-spacing: .12em; }
+}
