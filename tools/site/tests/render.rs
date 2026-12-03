@@ -3973,6 +3973,128 @@ fn the_dial_draws_nothing_for_a_face_with_no_station() {
     assert_eq!(wheel_figure(&with), wheel_figure(&without));
 }
 
+/// An entry page's head, whole.
+fn entry_head(page: &str) -> &str {
+    let at = page.find("<header class=\"entry-head\">").expect(page);
+    &page[at..at + page[at..].find("</header>").unwrap() + 9]
+}
+
+#[test]
+fn its_head_links_up_to_the_section_and_holds_its_line_and_note() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    let head = entry_head(&page);
+    assert!(
+        head.starts_with("<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/#station-not-yet-known\">Station not yet known</a></nav><h1>Athanor</h1>\n<p class=\"standfirst\">A made-up line of its own.</p>\n<div class=\"published\">"),
+        "{head}"
+    );
+    assert!(!head.contains("class=\"number\""), "{head}");
+    let note = &head[head.find("<div class=\"apart-note\">").expect(head)..];
+    assert!(
+        note.starts_with("<div class=\"apart-note\">\n<p>Cast at № 2, for "),
+        "{note}"
+    );
+    assert!(note.ends_with("</p>\n</div></header>"), "{note}");
+    assert!(head.find("class=\"published\"") < head.find("class=\"apart-note\""));
+    // With a statement, it stands after the line and before the day, and
+    // the note still stands last.
+    common::write(
+        s.path(),
+        "entries/2-athanor/formulation.md",
+        "> A STATEMENT OF ITS OWN\n\nThe derivation.\n",
+    );
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    let head = entry_head(&page);
+    let at = |part: &str| {
+        head.find(part)
+            .unwrap_or_else(|| panic!("{part} in {head}"))
+    };
+    assert!(at("class=\"standfirst\"") < at("<blockquote class=\"statement\">"));
+    assert!(at("<blockquote class=\"statement\">") < at("class=\"published\""));
+    assert!(at("class=\"published\"") < at("class=\"apart-note\""));
+    assert!(head.ends_with("</p>\n</div></header>"), "{head}");
+}
+
+#[test]
+fn its_note_links_its_first_uses() {
+    let s = site();
+    common::chords(s.path());
+    common::write(
+        s.path(),
+        "entries/2-athanor/function.md",
+        "Calcination burns it.\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    let link = "<a class=\"term\" href=\"/wheel/hub/#calcination\">Calcination</a>";
+    let note = &page[page.find("<div class=\"apart-note\">").expect(&page)..];
+    let note = &note[..note.find("</div>").unwrap()];
+    assert!(note.contains(link), "{note}");
+    assert_eq!(
+        page.matches("href=\"/wheel/hub/#calcination\"").count(),
+        1,
+        "{page}"
+    );
+    assert!(page.contains("<p>Calcination burns it.</p>"), "{page}");
+}
+
+#[test]
+fn its_description_is_its_own_line() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    assert!(
+        page.contains("<meta name=\"description\" content=\"A made-up line of its own.\">"),
+        "{page}"
+    );
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let item = feed_items(&feed)
+        .into_iter()
+        .find(|i| i.contains("/entries/2-athanor/"))
+        .unwrap();
+    assert!(
+        item.contains("<summary>A made-up line of its own.</summary>"),
+        "{item}"
+    );
+}
+
+/// A guard: the card's sign is taken from the face's place.
+#[test]
+fn its_card_bears_no_sign() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let (_, card) = card_of(&out, "entries/2-athanor/index.html");
+    assert!(card.contains("sign: None"), "{card}");
+}
+
+#[test]
+fn a_stationed_entrys_head_and_foot_are_what_they_were() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("entries/3-cupel/index.html")).unwrap();
+    assert_eq!(
+        entry_head(&page),
+        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a> / <a href=\"/wheel/hub/#prana\">Prāṇa</a></nav><div class=\"number\">№ 3</div><h1>Cupel</h1>\n<div class=\"published\">Published <time datetime=\"2026-11-27\">2026-11-27</time></div></header>"
+    );
+    assert!(!page.contains("class=\"apart-note\""), "{page}");
+    assert!(
+        page.contains("<a rel=\"prev\" href=\"/entries/2-nadir/\"><span class=\"dir\">←</span> Nadir</a><a rel=\"up\" href=\"/wheel/hub/#prana\">"),
+        "{page}"
+    );
+}
+
 #[test]
 fn a_face_cast_behind_the_frontier_moves_neither_the_hand_nor_coming_soon() {
     let s = site();

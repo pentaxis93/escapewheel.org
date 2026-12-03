@@ -2375,8 +2375,19 @@ fn entry_page(
     words: &Words,
 ) -> Result<String, String> {
     let place = place(parts, &entry.facts.face);
-    // The head says where the station stands, and links to that exact place.
+    // The head says where the station stands, and links to that exact place;
+    // a face with no station's says it has none, and links to the Wheel's
+    // section of such faces.
     let mut head = String::new();
+    let heading = apart.and_then(|a| a.heading.as_deref());
+    if let (Some(heading), Some(_)) = (heading, &entry.apart) {
+        let _ = write!(
+            head,
+            "<nav class=\"place\" aria-label=\"Place\"><a href=\"/#{}\">{}</a></nav>",
+            source::anchor(heading),
+            escape(heading)
+        );
+    }
     if let Some(p) = &place {
         let path = part_path(p.part);
         let _ = write!(
@@ -2403,8 +2414,13 @@ fn entry_page(
         let _ = write!(head, "<div class=\"number\">{}</div>", escape(&n));
     }
     let _ = writeln!(head, "<h1>{}</h1>", escape(&entry.facts.name));
-    // What the station is: its line, from the site's own telling of its part.
-    if let Some(line) = place.as_ref().and_then(|p| p.station.line.as_deref()) {
+    // What the station is: its line, from the site's own telling of its part;
+    // or, for a face with no station, its own line.
+    let line = match &entry.apart {
+        Some(a) => Some(a.line.as_str()),
+        None => place.as_ref().and_then(|p| p.station.line.as_deref()),
+    };
+    if let Some(line) = line {
         let _ = writeln!(
             head,
             "<p class=\"standfirst\">{}</p>",
@@ -2421,6 +2437,17 @@ fn entry_page(
         "<div class=\"published\">Published {}</div>",
         time(&entry.facts.published),
     );
+    // A face with no station's note: where it was cast, and that its station
+    // is not known. It is rendered before the face's data and the sections,
+    // so that its terms and names are the page's first uses.
+    if let Some(a) = &entry.apart {
+        let _ = write!(
+            head,
+            "<div class=\"apart-note\">\n{}</div>",
+            markdown::render_linked(&a.note, links)
+                .map_err(|e| format!("entries/{}: apart note: {e}", entry.slug))?
+        );
+    }
     // The page's order is the spec's: the head, the face with its data, then
     // its tags and the sections. The stylesheet sets the face beside the text on a wide
     // screen.
@@ -3432,8 +3459,12 @@ fn emit(
 }
 
 /// What an entry is, in a line: its place in the Wheel, its station, and
-/// the station's line, when it has one. The check gives every entry a place.
+/// the station's line, when it has one; or, for a face with no station,
+/// its own line.
 fn describe(entry: &Entry, parts: &[Part]) -> String {
+    if let Some(a) = &entry.apart {
+        return a.line.clone();
+    }
     let Some(p) = place(parts, &entry.facts.face) else {
         return format!("{}.", titled(entry));
     };
@@ -3451,7 +3482,11 @@ fn describe(entry: &Entry, parts: &[Part]) -> String {
 /// An entry's page's description, for a search result or a shared link:
 /// its station's own line, as the page gives it under its title, or, for a
 /// station with no line, what the site holds, so as not to repeat its title.
+/// A face with no station is described by its own line.
 fn introduce(entry: &Entry, parts: &[Part], settings: &Settings) -> String {
+    if let Some(a) = &entry.apart {
+        return a.line.clone();
+    }
     place(parts, &entry.facts.face)
         .and_then(|p| p.station.line.clone())
         .unwrap_or_else(|| settings.summary.clone())

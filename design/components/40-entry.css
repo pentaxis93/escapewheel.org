@@ -16,6 +16,10 @@
 /* What the working is: its line from its part's telling. */
 .standfirst { font: var(--type-lead)/1.4 var(--font-text); margin: 0 0 var(--space-6); text-wrap: pretty; }
 .entry-head .published { font: var(--type-note)/1.4 var(--font-data); color: var(--color-ink-quiet); }
+/* A face with no station's note, last in its head: the body's size in the
+   quiet ink of the day published, with no rule. */
+.entry-head .apart-note { font-size: var(--type-body); color: var(--color-ink-quiet); margin-top: var(--space-4); }
+.entry-head .apart-note p { margin: 0; }
 
 /* An entry's tags, at the head of its body: a quiet list in the data's own
    mono, one row to a facet, its label hanging beside its values, each value
