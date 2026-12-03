@@ -25,7 +25,9 @@
 // stands whole above its name; a ledger places a working by its strand
 // alone, whichever strand a pass opens or closes on; a link to what an
 // entry's Provenance holds, or the Morphology's fold within it, opens them
-// (site/unfold.js), with script and without; the type scale and the
+// (site/unfold.js), with script and without; a song's page plays its audio,
+// opens its lyrics by the keyboard, and opens the Sonic fold for a link to it
+// (the host serves the audio; the test mounts the fixture); the type scale and the
 // sizes of a small face and of the figure are the design's, wide and at a
 // phone's width; a tag's comma stays on its tag's line, and a tag of two words stays whole, at a phone's width;
 // the specimen shows the nine type sizes, each captioned as it is set, and the door's face at 213 px;
@@ -34,6 +36,7 @@
 //
 // Usage: node tools/frames/test-site.mjs
 
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -886,6 +889,63 @@ window.ready = true;
     });
     check(marks.length === 2 && marks.every(m => m.inside && m.clear && m.beyond && m.ticks === 0), `at a phone's width each chord's mark stands inside the dial, beyond its tick, clear of every tick, label, hand-off and the hand (${JSON.stringify(marks)})`);
     await p.close();
+  }
+  // A song, on the first entry of that Wheel, whose audio the host serves and
+  // the render does not: the fixture is mounted at its hash. The control
+  // plays, the lyrics open by the keyboard, nothing scrolls sideways, and
+  // the Morphology's two folds open for a link to an item of the second.
+  {
+    const audio = join(root, "tools/test/song/silence.mp3");
+    const hash = createHash("sha256").update(await readFile(audio)).digest("hex");
+    const heard = await serve(join(root, "target/check-chord"), { mounts: { [`/audio/${hash}.mp3`]: audio } });
+    const inView = (p, sel) => p.evaluate(s => {
+      const r = document.querySelector(s).getBoundingClientRect();
+      return r.top > -1 && r.top < innerHeight;
+    }, sel);
+    const entry = `${heard.origin}/entries/0-salt-and-void/`;
+    for (const width of [1280, 360]) {
+      const p = await full.newPage({ viewport: { width, height: 900 } });
+      await p.goto(entry);
+      check(await p.evaluate(() => !!document.querySelector("section.song audio[controls]")), `at ${width} px the song's page has its audio control`);
+      const played = await p.evaluate(async () => {
+        const a = document.querySelector("section.song audio");
+        a.muted = true;
+        await a.play();
+        for (let i = 0; i < 40 && a.currentTime <= 0.1; i++) await new Promise(ok => setTimeout(ok, 50));
+        return a.currentTime;
+      });
+      check(played > 0.1, `at ${width} px the song's audio plays, muted (${played.toFixed(2)} s)`);
+      await p.evaluate(() => document.activeElement?.blur());
+      let reached = false;
+      for (let i = 0; i < 200 && !reached; i++) {
+        await p.keyboard.press("Tab");
+        reached = await p.evaluate(() => document.activeElement?.matches(".song .lyrics > summary"));
+      }
+      check(reached, `at ${width} px Tab reaches the lyrics' summary`);
+      await p.keyboard.press("Enter");
+      check(await p.evaluate(() => document.querySelector(".song .lyrics").open), `at ${width} px Enter opens the lyrics`);
+      check(await sideways(p), `at ${width} px the song's page does not scroll sideways`);
+      await p.close();
+    }
+    {
+      const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
+      await p.goto(entry);
+      const folds = await p.evaluate(() => [...document.querySelectorAll("details.provenance details.fold")].map(f => f.open));
+      check(folds.length === 2 && folds.every(open => !open), `the Morphology holds two closed folds (${folds})`);
+      await p.evaluate(() => {
+        document.querySelectorAll("details.fold")[1].querySelector("li").id = "probe";
+        location.hash = "#probe";
+      });
+      await p.waitForTimeout(300);
+      const open = await p.evaluate(() => ({
+        provenance: document.querySelector("details.provenance").open,
+        folds: [...document.querySelectorAll("details.fold")].map(f => f.open),
+      }));
+      check(open.provenance && open.folds[1] && !open.folds[0], `a link into the Sonic fold opens Provenance and it alone, the Horological fold still closed (${open.provenance}, ${open.folds})`);
+      check(await inView(p, "#probe"), "and brings the item into view");
+      await p.close();
+    }
+    heard.close();
   }
   site.close();
 }

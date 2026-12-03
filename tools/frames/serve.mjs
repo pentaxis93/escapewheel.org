@@ -7,7 +7,7 @@ import { extname, join, normalize, resolve, sep } from "node:path";
 const types = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript",
   ".json": "application/json", ".xml": "application/xml", ".svg": "image/svg+xml", ".png": "image/png",
-  ".webp": "image/webp", ".jpg": "image/jpeg", ".gif": "image/gif", ".woff2": "font/woff2", ".ttf": "font/ttf",
+  ".webp": "image/webp", ".jpg": "image/jpeg", ".gif": "image/gif", ".woff2": "font/woff2", ".ttf": "font/ttf", ".mp3": "audio/mpeg",
 };
 
 // Serves `dir`. `mounts` maps a URL prefix ending in / to another directory,

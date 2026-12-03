@@ -4200,3 +4200,259 @@ fn the_feed_takes_the_same_order_and_keeps_each_items_id_and_dates() {
     assert_eq!(atom("published").text().unwrap(), "2026-11-26T00:00:00Z");
     assert_eq!(atom("updated").text().unwrap(), "2026-11-26T00:00:00Z");
 }
+
+/// The silent fixture's address under the audio path, as a song's entry
+/// names it by its bytes.
+fn song_address() -> (String, usize) {
+    let audio = fs::read(common::repo().join("tools/test/song/silence.mp3")).unwrap();
+    (format!("/audio/{}.mp3", sha256(&audio)), audio.len())
+}
+
+const LYRICS: &str = "One line\nand another\n\nA second stanza\n";
+
+/// The salt-and-void entry with a function section, the fixture as its
+/// song and these lyrics, rendered to `out`.
+fn songful(lyrics: Option<&str>) -> (tempfile::TempDir, std::path::PathBuf) {
+    let s = site();
+    common::two_parts(s.path());
+    common::glossary(s.path(), common::TWO_TERMS);
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/function.md",
+        "What it does.\n",
+    );
+    common::song(s.path(), "0-salt-and-void", lyrics);
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    (s, out)
+}
+
+#[test]
+fn a_song_stands_after_the_function_and_before_provenance() {
+    let s = site();
+    common::two_parts(s.path());
+    common::glossary(s.path(), common::TWO_TERMS);
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/function.md",
+        "What it does.\n",
+    );
+    common::song(
+        s.path(),
+        "0-salt-and-void",
+        Some("One line\nand another\n\nA second stanza in the Hub\n"),
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let (address, _) = song_address();
+    let at = |needle: &str, from: usize| -> usize {
+        from + page[from..]
+            .find(needle)
+            .unwrap_or_else(|| panic!("{needle} is missing after {from}: {page}"))
+    };
+    let function = at("id=\"function\"", 0);
+    let section = at(
+        "<section class=\"section song\" aria-labelledby=\"song\">",
+        function,
+    );
+    let heading = at("id=\"song\"", section);
+    let title = at("A made-up song", heading);
+    let audio = at(
+        &format!("<audio controls preload=\"none\" src=\"{address}\"></audio>"),
+        title,
+    );
+    let credit = at("Made up for the tests", audio);
+    let lyrics = at(
+        "<details class=\"lyrics\"><summary>Lyrics</summary>",
+        credit,
+    );
+    let first = at("<p>One line<br />\nand another</p>", lyrics);
+    let second = at("<p>A second stanza in the Hub</p>", first);
+    at("class=\"provenance\"", second);
+    assert!(
+        page.contains("<p class=\"song-title\">A made-up song</p>"),
+        "{page}"
+    );
+    assert!(
+        page.contains("<p class=\"song-credit\">Made up for the tests</p>"),
+        "{page}"
+    );
+    let song = &page[section..second];
+    assert!(
+        !song.contains("class=\"term\""),
+        "the lyrics link no term: {song}"
+    );
+    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    assert!(index.contains("A made-up song"), "{index}");
+    assert!(index.contains("A second stanza"), "{index}");
+}
+
+#[test]
+fn an_entry_without_a_song_is_unchanged() {
+    let s = site();
+    common::two_parts(s.path());
+    common::glossary(s.path(), common::TWO_TERMS);
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/function.md",
+        "What it does.\n",
+    );
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/crafting.md",
+        "The name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    assert!(
+        page.contains("</section>\n<details class=\"provenance\"><summary>Provenance"),
+        "Provenance follows the open sections as it did: {page}"
+    );
+    assert!(
+        page.contains("<li>Horological Transmutation\n<details class=\"fold\"><summary>Palette and material</summary>\n<ul>\n<li>Palette and material: black (#000000).</li>"),
+        "{page}"
+    );
+    for marker in ["song", "<audio", "Lyrics"] {
+        assert!(!page.contains(marker), "{marker} is on the page: {page}");
+    }
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    assert!(!twin.contains("Song"), "{twin}");
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    for marker in ["enclosure", "audio", "Song"] {
+        assert!(!feed.contains(marker), "{marker} is in the feed: {feed}");
+    }
+    assert!(!out.join("audio").exists());
+}
+
+#[test]
+fn a_songs_making_folds_beside_the_faces() {
+    let (s, out) = songful(Some(LYRICS));
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let provenance = &page[page.find("class=\"provenance\"").unwrap()..];
+    assert_eq!(
+        provenance.matches("<details class=\"fold\">").count(),
+        2,
+        "{provenance}"
+    );
+    let horological = provenance
+        .find("<li>Horological Transmutation\n<details class=\"fold\"><summary>Palette</summary>")
+        .unwrap();
+    let sonic = provenance
+        .find("<li>Sonic Transmutation\n<details class=\"fold\"><summary>Made up</summary>\n<ul>\n<li>Made up: for the tests.</li>")
+        .unwrap();
+    assert!(horological < sonic, "{provenance}");
+    assert!(
+        provenance.contains("<li>Symbolic Reduction\n<ul>\n<li>Clauses: made up.</li>"),
+        "the reduction stands open: {provenance}"
+    );
+    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    assert!(
+        index.contains("for the tests"),
+        "the search text keeps the Sonic group's words: {index}"
+    );
+    // A term used in all three groups links once in each.
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/crafting.md",
+        "- Symbolic Reduction\n  - Clauses: the Hub.\n- Horological Transmutation\n  - Palette: the Hub.\n- Sonic Transmutation\n  - Made up: the Hub.\n",
+    );
+    let again = s.path().join("again");
+    rendered(s.path(), &again, false);
+    let page = fs::read_to_string(again.join("entries/0-salt-and-void/index.html")).unwrap();
+    let provenance = &page[page.find("class=\"provenance\"").unwrap()..];
+    let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
+    for (group, at) in [
+        ("Reduction", "<li>Clauses: the "),
+        ("Horological", "<li>Palette: the "),
+        ("Sonic", "<li>Made up: the "),
+    ] {
+        assert!(
+            provenance.contains(&format!("{at}{hub}.</li>")),
+            "the {group} group links its own use: {provenance}"
+        );
+    }
+    assert_eq!(provenance.matches(hub).count(), 3, "{provenance}");
+}
+
+#[test]
+fn a_songs_making_is_whole_in_the_twin_and_the_feed() {
+    let (_s, out) = songful(Some(LYRICS));
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    assert!(
+        twin.contains("- Sonic Transmutation\n  - Made up: for the tests.\n"),
+        "{twin}"
+    );
+    assert!(!twin.contains("details"), "{twin}");
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let item = feed_items(&feed)
+        .into_iter()
+        .find(|i| i.contains("<id>https://escapewheel.org/entries/0-salt-and-void/</id>"))
+        .unwrap();
+    assert!(
+        item.contains("Sonic Transmutation\n&lt;ul&gt;\n&lt;li&gt;Made up: for the tests."),
+        "the feed's item holds the group's list, open: {item}"
+    );
+    assert!(!item.contains("details"), "{item}");
+}
+
+#[test]
+fn a_songs_twin_and_feed_item_carry_it() {
+    let (_s, out) = songful(Some(LYRICS));
+    let (address, bytes) = song_address();
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let function = twin.find("## Function").unwrap();
+    let song = function
+        + twin[function..]
+            .find("## Song")
+            .unwrap_or_else(|| panic!("the twin has no Song after Function: {twin}"));
+    let provenance = twin.find("Provenance").unwrap();
+    assert!(song < provenance, "{twin}");
+    let held = &twin[song..provenance];
+    assert!(held.contains("A made-up song"), "{held}");
+    assert!(
+        held.contains(&format!("[The audio, as MP3]({address})")),
+        "{held}"
+    );
+    assert!(held.contains("Made up for the tests"), "{held}");
+    assert!(
+        held.contains("One line\nand another\n\nA second stanza\n"),
+        "the lyrics as written: {held}"
+    );
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let item = feed_items(&feed)
+        .into_iter()
+        .find(|i| i.contains("<id>https://escapewheel.org/entries/0-salt-and-void/</id>"))
+        .unwrap();
+    let enclosure = format!(
+        "<link rel=\"enclosure\" type=\"audio/mpeg\" length=\"{bytes}\" href=\"https://escapewheel.org{address}\"/>"
+    );
+    assert!(item.contains(&enclosure), "{item}");
+    let alternate = item.rfind("<link rel=\"alternate\"").unwrap();
+    assert!(
+        item.find(&enclosure).unwrap() > alternate,
+        "the enclosure follows the alternate links: {item}"
+    );
+    assert!(item.contains("&lt;audio controls"), "{item}");
+    assert!(
+        item.contains(&format!("https://escapewheel.org{address}")),
+        "{item}"
+    );
+    assert!(
+        item.contains("&lt;audio controls") && !item.contains("src=&quot;/audio"),
+        "the feed's audio has its whole address: {item}"
+    );
+}
+
+#[test]
+fn the_render_writes_nothing_under_the_audio_path() {
+    let (_s, out) = songful(Some(LYRICS));
+    assert!(
+        !out.join("audio").exists(),
+        "the host serves the audio; the render writes none"
+    );
+}

@@ -15,7 +15,7 @@ use crate::output;
 use crate::package;
 use crate::served;
 use crate::source::{
-    self, Entry, Face, Facet, Layers, Part, Set, Settings, Station, Term, Words, json_escape,
+    self, Entry, Face, Facet, Layers, Part, Set, Settings, Song, Station, Term, Words, json_escape,
 };
 
 /// The file that marks a directory as one `site render` made.
@@ -2224,6 +2224,52 @@ fn statement(entry: &Entry) -> Result<Option<String>, String> {
     )))
 }
 
+/// A song's address under the origin: the audio path, its hash, `.mp3`.
+fn song_path(settings: &Settings, song: &Song) -> String {
+    format!("{}/{}.mp3", settings.audio, song.sha256)
+}
+
+/// A song's lyrics as HTML, stanza by stanza: each stanza's lines joined
+/// with two spaces and a newline, a hard break, and each stanza rendered by
+/// `markdown::render`, which links nothing.
+fn lyrics_html(lyrics: &str) -> Result<String, String> {
+    let mut out = String::new();
+    let mut stanza: Vec<&str> = Vec::new();
+    for line in lyrics.lines().map(str::trim_end).chain(std::iter::once("")) {
+        if line.is_empty() {
+            if !stanza.is_empty() {
+                out.push_str(&markdown::render(&stanza.join("  \n"))?);
+                stanza.clear();
+            }
+        } else {
+            stanza.push(line);
+        }
+    }
+    Ok(out)
+}
+
+/// The Song's section: its title, the audio's plain control, the credit,
+/// and the lyrics folded, each line a line and each blank line a stanza.
+fn song_section(settings: &Settings, song: &Song, lyrics: Option<&str>) -> Result<String, String> {
+    let mut out = format!(
+        "<section class=\"section song\" aria-labelledby=\"song\"><h2 class=\"label\" id=\"song\">Song <a class=\"anchor\" href=\"#song\" aria-label=\"Link to Song\">#</a></h2>\n<p class=\"song-title\">{}</p>\n<audio controls preload=\"none\" src=\"{}\"></audio>\n",
+        escape(&song.title),
+        escape(&song_path(settings, song)),
+    );
+    if let Some(credit) = &song.credit {
+        let _ = writeln!(out, "<p class=\"song-credit\">{}</p>", escape(credit));
+    }
+    if let Some(lyrics) = lyrics {
+        let _ = write!(
+            out,
+            "<details class=\"lyrics\"><summary>Lyrics</summary>\n{}</details>\n",
+            lyrics_html(lyrics)?
+        );
+    }
+    out.push_str("</section>\n");
+    Ok(out)
+}
+
 fn entry_page(
     entry: &Entry,
     face: Option<&Face>,
@@ -2337,6 +2383,14 @@ fn entry_page(
     for (label, text) in entry.open() {
         sections.push_str(&section(entry, label, text, links)?);
     }
+    // The song stands after the open sections, before Provenance, and links
+    // no term.
+    if let Some(song) = &entry.facts.song {
+        sections.push_str(
+            &song_section(settings, song, entry.lyrics.as_deref())
+                .map_err(|e| format!("entries/{}: song: {e}", entry.slug))?,
+        );
+    }
     let held = entry.provenance();
     if !held.is_empty() {
         let region = links.region();
@@ -2373,7 +2427,7 @@ mod twin {
         Soon, Station, TAGS, Tagged, Term, Use, Words, as_typed, code, common, count_word, day,
         describe, domains_heading, entries_of, entry_path, face_path, faces_linked_md, facet_path,
         format_words, in_rows, number, numbered_at, package_link, part_path, place,
-        provenance_line, published, published_of, stands, tag_path, woven,
+        provenance_line, published, published_of, song_path, stands, tag_path, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -2734,6 +2788,22 @@ mod twin {
         for (label, text) in entry.open() {
             section(&mut out, label, text);
         }
+        // The song, where the entry has one: its title, credit, a link to the
+        // audio, and the lyrics as written.
+        if let Some(song) = &entry.facts.song {
+            let _ = write!(out, "\n## Song\n\n{}\n", song.title);
+            if let Some(credit) = &song.credit {
+                let _ = write!(out, "\n{credit}\n");
+            }
+            let _ = write!(
+                out,
+                "\n[The audio, as MP3]({})\n",
+                song_path(settings, song)
+            );
+            if let Some(lyrics) = &entry.lyrics {
+                let _ = write!(out, "\n{}", ensure_newline(lyrics));
+            }
+        }
         let held = entry.provenance();
         if !held.is_empty() {
             let labels: Vec<&str> = held.iter().map(|(label, _)| *label).collect();
@@ -2988,7 +3058,8 @@ fn instant(entry: &Entry) -> String {
 /// sections it folds, as HTML, the terms linked as on its page. A feed is read
 /// away from the site, so every link within the site is given its whole
 /// address, and a link within the page its entry's.
-fn feed_content(entry: &Entry, origin: &str, links: &Links) -> Result<String, String> {
+fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<String, String> {
+    let origin = settings.origin.as_str();
     let page = format!("{origin}{}", entry_path(entry));
     // An entry in the feed stands as on a page of its own.
     let links = &links.page();
@@ -3009,6 +3080,25 @@ fn feed_content(entry: &Entry, origin: &str, links: &Links) -> Result<String, St
     };
     for (label, text) in entry.open() {
         section(&mut out, label, text)?;
+    }
+    // The song, whole and open, its audio at its whole address, since a feed
+    // is read away from the site.
+    if let Some(song) = &entry.facts.song {
+        let _ = write!(
+            out,
+            "<h2>Song</h2>\n<p>{}</p>\n<audio controls preload=\"none\" src=\"{}{}\"></audio>\n",
+            escape(&song.title),
+            escape(origin),
+            escape(&song_path(settings, song)),
+        );
+        if let Some(credit) = &song.credit {
+            let _ = writeln!(out, "<p>{}</p>", escape(credit));
+        }
+        if let Some(lyrics) = &entry.lyrics {
+            out.push_str(
+                &lyrics_html(lyrics).map_err(|e| format!("entries/{}: song: {e}", entry.slug))?,
+            );
+        }
     }
     let held = entry.provenance();
     if !held.is_empty() {
@@ -3089,9 +3179,17 @@ fn feed(
     for (entry, _) in by_day.into_iter().rev() {
         let url = escape(&format!("{}/entries/{}/", settings.origin, entry.slug));
         let at = instant(entry);
+        // A song's audio is the item's enclosure, at its whole address.
+        let enclosure = entry.facts.song.as_ref().map_or_else(String::new, |song| {
+            format!(
+                "<link rel=\"enclosure\" type=\"audio/mpeg\" length=\"{}\" href=\"{}\"/>\n",
+                song.bytes,
+                escape(&format!("{}{}", settings.origin, song_path(settings, song)))
+            )
+        });
         let _ = write!(
             out,
-            "<entry>\n<title>{} {}</title>\n<id>{url}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n<published>{at}</published>\n<updated>{at}</updated>\n",
+            "<entry>\n<title>{} {}</title>\n<id>{url}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n{enclosure}<published>{at}</published>\n<updated>{at}</updated>\n",
             escape(&number(entry)),
             escape(&entry.facts.name),
         );
@@ -3120,11 +3218,7 @@ fn feed(
         let content = format!(
             "{}{}",
             chord_line(entry, parts, entries, &settings.origin),
-            feed_content(
-                entry,
-                &settings.origin,
-                &section_links(links, &names, parts, entry),
-            )?
+            feed_content(entry, settings, &section_links(links, &names, parts, entry),)?
         );
         if !content.is_empty() {
             let _ = writeln!(out, "<content type=\"html\">{}</content>", escape(&content));
@@ -4013,7 +4107,14 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             }
         }
     }
-    output::check(out, &settings.origin, !mode.preview)
+    // The host serves the audio; the render writes nothing under its path.
+    if out.join(settings.audio.trim_start_matches('/')).exists() {
+        return Err(vec![format!(
+            "{}: the render writes nothing under the audio path, which the host serves",
+            settings.audio
+        )]);
+    }
+    output::check(out, &settings.origin, !mode.preview, &settings.audio)
 }
 
 #[cfg(test)]
