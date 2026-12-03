@@ -1505,6 +1505,14 @@ functions and tests as `main` has them there: `song_section`,
 `markdown::folded`, `markdown::SONIC`, and the tests' `common::song` and
 `songful`.
 
+Each task of this part removes something that kept tests still hold. A
+task names each such test this plan found, and the list may not be
+whole: before a task's commit, `cargo test -p site` and the browser tests
+are run, and a kept test that fails because it holds what the task
+removes is brought to what is so, with every assertion kept that does
+not rest on the thing removed. A test that fails for any other reason is
+a fault to mend in the code, or to raise on the bead.
+
 A task's brief is read with this plan's Global constraints and its
 Decisions, in `docs/superpowers/plans/2026-12-03-bridges-voice.md`.
 
@@ -1603,11 +1611,20 @@ Verify: `cargo test -p site --test render` passes, with Step 1's tests, and
     `Gammasynthesis.`, `Deltaderivation.`, `Epsilonmorphology.`,
     `zetafold.`, `Etareflections.`, `Alphanotes.`. Its other assertions
     stand until Task 2.3.
+  - `a_term_links_once_on_a_page_and_in_each_definition` holds
+    Provenance's second count of a term: it expects the Hub linked twice
+    on the entry's page, once at the standfirst and once more in the
+    Operational synthesis. It becomes one link, at the standfirst; the
+    Synthesis's sentence stands with `Hub` unlinked and `zero point`
+    linked; and its assertions on the domain's page and the glossary
+    stand.
   - Each other kept test that places a section inside
     `class="provenance"` loses that placing and keeps the rest of what it
-    asserts: the Song part's `a_songs_making_folds_beside_the_faces`, which
-    has its Morphology stand inside Provenance, is one. Find them with
-    `grep -n 'provenance' tools/site/tests/render.rs`.
+    asserts: `a_songs_making_folds_beside_the_faces`, which has its
+    Morphology stand inside Provenance, and
+    `an_entry_without_a_song_is_unchanged` are two. Find them with
+    `grep -n -i 'provenance' tools/site/tests/render.rs`; those that hold
+    the twin's or the feed's line of Provenance are Task 2.3's.
   - In `tools/frames/test-site.mjs`, the block that drives Provenance is
     removed in this commit, since the disclosure goes in it: the links
     that leave it open or closed, its summary reached by Tab and opened
@@ -1656,6 +1673,12 @@ Verify: `cargo test -p site` and `bin/check` pass, with Step 1's tests,
   - `a_fold_links_its_own_first_uses_and_the_open_prose_its_own` is
     removed; Task 2.1's `a_term_links_once_on_an_entrys_page` holds what
     replaces it.
+  - `an_entry_without_a_song_is_unchanged` asserts the Morphology's
+    `<details class="fold">` with its summary. In its place it asserts
+    the Horological Transmutation's list open, its item "Palette and
+    material: black (#000000)." in a plain `<ul>`; its checks that the
+    page, the twin, the feed, and the output hold nothing of a song
+    stand.
   - The Song part's `a_songs_making_folds_beside_the_faces` becomes
     `a_songs_making_stands_open_beside_the_faces`: the Morphology holds
     the three groups' lists open; with a term in each group's list, the
@@ -1672,8 +1695,15 @@ Verify: `cargo test -p site` and `bin/check` pass, with Step 1's tests,
     no file under `out` whose name ends `.html` holds `<details` or
     `<summary`.
   - In `markdown.rs`: the tests of `render_linked_folding` and of the
-    fold's summary are removed. The test that holds every published
-    entry's `crafting.md` to its fold becomes
+    fold's summary are removed:
+    `the_list_under_the_named_item_folds_under_a_line_of_its_leads`,
+    `a_leads_markup_and_a_loose_list_keep_it_whole_in_the_summary`,
+    `a_fold_links_its_own_first_uses_and_counts_for_none_outside_it`,
+    `a_fold_links_a_name_at_its_own_first_use_but_never_the_page_itself`,
+    `a_term_only_a_fold_links_is_the_pages_use`, and
+    `two_sibling_makings_fold_each_under_its_own_line`. The test that holds every published
+    entry's `crafting.md` to its fold,
+    `every_entrys_morphology_folds_its_transmutation`, becomes
     `every_published_morphology_names_its_horological_transmutation`:
     `grouped(&text, &GROUPS)` holds `GROUPS[0]` for each entry's
     `crafting.md`. A new test holds `grouped` itself: a group is a
@@ -1750,10 +1780,21 @@ comparison prints `ids-and-dates-unchanged`.
     `an_entry_has_a_statement_only_where_its_formulation_opens_with_a_quote`
     keeps every assertion on `statement()` and loses its one on
     `provenance()`.
-  - The Song part's test of a song's twin and feed item asserts `## Song`
+  - `a_songs_twin_and_feed_item_carry_it` finds the Song in the twin
+    between its heading and the word Provenance. It asserts `## Song`
     after `## Function and role` and before `## Operational synthesis`,
-    and the feed's Song after the Function's heading and before the
+    with what the Song holds between `## Song` and that next heading, and
+    the feed's Song after the Function's heading and before the
     Synthesis's.
+  - `the_feed_says_what_each_entry_is_and_keeps_one_days_entries_in_order`
+    and `the_feed_carries_each_entrys_sections_in_full` each hold the
+    paragraph of Provenance's line in an item's expected content. The
+    paragraph leaves both expectations, and the sections stand in the
+    page's order; their checks of the item's facts, its order among the
+    items, its whole content, and its links' whole addresses stand.
+  - Any other kept test that holds the twin's or the feed's line of
+    Provenance loses it:
+    `grep -n -i 'provenance' tools/site/tests/render.rs` finds them.
   - `an_entrys_twin_holds_every_section_it_holds` stands unchanged, and
     passes.
 - **Step 2: Run them.** Expected: FAIL.
