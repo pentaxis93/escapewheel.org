@@ -726,18 +726,18 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside revie
 1. "An organic light-emitting diode, whose key building blocks are organic, carbon-based materials: a solid-state device whose thin, carbon-based semiconductor layer emits light when electricity is applied by adjacent electrodes, the intensity of the light being controlled by the amount of electric current applied": supported. "OLEDs are organic LEDs, which means that their key building blocks are organic (i.e., carbon-based) materials."; "An OLED is a solid-state device consisting of a thin, carbon-based semiconductor layer that emits light when electricity is applied by adjacent electrodes"; "The intensity of the light emitted is controlled by the amount of electric current applied by the electrodes"
 2. "Here a watch's display of such diodes is meant, and the ambient forms are drawn on black.": the site's own, marked so.
 
-## Pañca-kośa (e33bf528fb2f)
+## Pañca-kośa (47d3c080f530)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+Read on 2026-12-03 by a fresh subagent, Claude Sonnet 5.5, a second reader that wrote none of the change. The change is the last sentence's clause on Unison's statement; the whole definition was read again.
 
 - Śaṅkara, *Vivekacūḍāmaṇi*, trans. Swami Madhavananda (1921), at the note to verse 209, p. 94, and verses 165, 167, 184, and 208: opened at the passage; names the term ("the five Koshas"); of its tradition; rung 1.
 - Sadānanda, *Vedāntasāra*, in G. A. Jacob, *A Manual of Hindu Pantheism* (1888), at p. 60: opened at the passage; names the respiratory sheath; of its tradition; rung 1.
 
 1. "Vedānta's five *kośas*, 'sheaths'.": supported. "the five Koshas are spoken of as being similar in shape and one inside the other"
-2. "Swami Madhavananda's note to verse 209 … refers them to the second chapter of the *Taittirīya Upaniṣad*, … the *annamaya* or material sheath the outermost and the *ānandamaya* the innermost; besides the material sheath, the verses name the vital sheath, the mental sheath, the *vijñānamaya-kośa* or knowledge sheath, and the blissful sheath.": supported. "The reference is again to the Taittiriya Upa., 2nd Chapter, where the five Koshas are spoken of as being similar in shape and one inside the other, the Annamaya or Material Sheath being the outermost and Anandamaya the innermost."; "forms the Vital Sheath"; "form the Mental Sheath"; "Vijnanamaya Kosha or Knowledge Sheath"; "The Blissful Sheath"
+2. "Swami Madhavananda's note to verse 209 … refers them to the second chapter of the *Taittirīya Upaniṣad*, … the *annamaya* or material sheath the outermost and the *ānandamaya* the innermost; besides the material sheath, the verses name the vital sheath, the mental sheath, the *vijñānamaya-kośa* or knowledge sheath, and the blissful sheath.": supported. "The reference is again to the Taittiriya Upa., 2nd Chapter, where the five Koshas are spoken of as being similar in shape and one inside the other, the Annamaya or Material Sheath being the outermost and Anandamaya the innermost."; "forms the Vital Sheath"; "form the Mental Sheath"; "Vijnanamaya Kosha or Knowledge Sheath"; "The Blissful Sheath (Anandamaya)"
 3. "These notes give the five by their Sanskrit names …": the site's own, marked so.
 4. "Sadānanda's *Vedāntasāra*, in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath.": supported. "The five, together with the organs of action, form the respiratory sheath."
-5. "Here Unison's five concentric rings are its five sheaths, …": the site's own, marked so.
+5. "Here Unison's five concentric rings are its five sheaths, which its statement FIVE SHEATHS ONE BELL has ring as one; these notes call the respiratory sheath the vital sheath, the *prāṇamaya-kośa*.": the site's own, marked so ("Here Unison's …", "these notes call …"). The changed clause speaks of Unison's face and statement and cites no source of a lineage; the sentence claims nothing of what a source holds. The reader found the sources' own words for the sheath, "Vital Sheath" (*Vivekacūḍāmaṇi*, verse 165) and "respiratory sheath" (*Vedāntasāra*, p. 60), and neither prints the compound *prāṇamaya-kośa*, which is the site's own naming.
 
 ## Sanbao (e2353c32b406)
 
