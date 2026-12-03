@@ -60,7 +60,7 @@ numbers.
 | [0007](docs/adr/0007-a-glossary-definition-of-a-lineage-s-term-rests-on-a-source-in-its-own-lineage.md) | A glossary definition of a lineage's term rests on a source in its own lineage | 2026-11-30 | Accepted |
 | [0006](docs/adr/0006-the-site-s-prose-is-american-english-in-an-erudite-register-with-the-serial-comma.md) | The site's prose is American English in an erudite register, with the serial comma | 2026-11-27 | Accepted |
 | [0005](docs/adr/0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md) | Entries are numbered in the Wheel's order from zero | 2026-11-24 | Accepted, amended |
-| [0004](docs/adr/0004-a-face-is-kept-as-its-code-and-an-entry-draws-it-live-from-that-code.md) | A face is kept as its code, and an entry draws it live from that code | 2026-11-24, 2026-11-25 | Accepted |
+| [0004](docs/adr/0004-a-face-is-kept-as-its-code-and-an-entry-draws-it-live-from-that-code.md) | A face is kept as its code, and an entry draws it live from that code | 2026-11-24, 2026-11-25 | Accepted, amended |
 | [0003](docs/adr/0003-the-site-is-the-wheel-s-sigil-library-and-the-notes-of-its-workings.md) | The site is the Wheel's sigil library and the notes of its workings | 2026-11-22, 2026-11-24 | Accepted, amended |
 | [0002](docs/adr/0002-machinery-built-for-escapewheel-org-is-written-in-rust.md) | Machinery built for escapewheel.org is written in Rust | 2026-12-01 | Accepted, amended |
 | [0001](docs/adr/0001-escapewheel-org-records-the-decisions-of-its-public-face-here.md) | escapewheel.org records the decisions of its public face here | 2026-12-01 | Accepted |

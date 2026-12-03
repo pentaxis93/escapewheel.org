@@ -130,6 +130,42 @@ line's position, then moves by one, which nothing reads but Prayer Wheel's
 own log.
 `target/bin/site check` proves all of this.
 
+### A face's own page
+
+Each entry whose face is kept has a page at `/faces/<face>/`, the address
+under which the face's tree is already served; the render writes its
+`index.html` beside the tree, and no other file of the tree changes. The
+page holds the face and almost nothing else: the face alone and live, drawn
+by `face.js` as it is on every page, on the dial's black to the window's
+edges, as large as the window allows: the lesser of its width and its
+height less the line's (`min(100vw, 100dvh - var(--line))`, where `--line`
+is the line's height), and the lesser of its width and its whole height in
+full-screen (`min(100vw, 100dvh)`), with no
+bezel, no minute track, no header, no footer, and no frame. Under the dial
+stands one quiet line in the site's mono: the face's number and name, as a
+link to its entry and the page's one `<h1>`; the control of its two forms;
+and a Full screen key, which `site/alone.js` shows only where the browser
+has full-screen, and which asks the browser for it. In full-screen the line
+is not shown, by the stylesheet alone (`design/components/89-alone.css`),
+and leaving full-screen brings it back. The script also asks the browser to
+keep the screen awake while the page is shown, and asks again each time it
+is shown again, since a browser drops the hold when the page is hidden;
+where the browser cannot hold the screen, nothing is said and nothing else
+changes. A tablet left standing would otherwise go dark in a minute.
+
+The page holds no text of its own, so its head points to where the text is.
+Its title is `<№> <Name> · escapewheel.org` and its description
+`<Name>, alone and live, drawn from its code.`; it names its entry as
+canonical and the entry's Markdown twin as its text alternate; its `og:*`
+and `twitter:card` are the entry's, its share card the entry's card; and
+`<meta name="robots" content="noindex">` asks search engines not to list
+it. It is in neither the sitemap nor the search index and has no twin, since
+a view that holds none of the site's text has none to give an agent.
+
+The entry's data list carries the page as a row, `Full screen`, whose value
+links `escapewheel.org/faces/<face>/`, the origin shown as typed without its
+scheme; the entry's twin carries the same row.
+
 ## The Wheel's domains
 
 The Wheel is five domains: the Hub at the center, and the Quarters East,

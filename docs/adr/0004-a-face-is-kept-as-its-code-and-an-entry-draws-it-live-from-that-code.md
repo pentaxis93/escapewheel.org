@@ -4,13 +4,19 @@ Date: 2026-11-24, 2026-11-25
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-02.
 
 Recorded on 2026-12-01, after the fact, from the face-code design
 ([2026-11-24-face-code-design.md](../superpowers/specs/2026-11-24-face-code-design.md)),
 the sigil-library design
 ([2026-11-25-sigil-library-design.md](../superpowers/specs/2026-11-25-sigil-library-design.md)),
 and the operator's own record, which the liaison checked.
+
+Amended 2026-12-02 by the bridges-structure design
+([2026-12-02-bridges-structure-design.md](../superpowers/specs/2026-12-02-bridges-structure-design.md)):
+the decision said where a still does not stand, and now says where a face is
+shown and where a still does stand. The first wording below is kept, and the
+Decision and the Consequences gain what the design adds.
 
 ## Context
 
@@ -43,6 +49,11 @@ A face is kept as its Watch Face Format code, and an entry draws the live
 face from that code in the browser. No still image stands in for a face
 anywhere on the site.
 
+Amended 2026-12-02: a face is shown live wherever it is shown to be looked
+at: on an entry, the door, the map, a chord, and the face's own address. A
+share card is a still, and that is right there, since an app that shows a
+shared link runs no script; it is never what a reader looks at on a page.
+
 A working's identity is its code. The face's WFF XML is what is kept, what
 the site draws, and what is turned in the Escape Wheel. A face must render
 well on every surface; small differences between surfaces do not matter
@@ -68,6 +79,13 @@ The Escape Wheel's prayers are the faces' `watchface.xml` files, byte for
 byte, named by their SHA-256; the repository's `.gitattributes` holds
 `* -text`, so that no tool rewrites those bytes and changes a face's
 identity.
+
+A kept face also has a page of its own at `/faces/<face>/`, the address that
+already serves its tree: the face alone and live on the dial's black, as large
+as the window's shorter side allows, with one quiet line under it, a Full
+screen key, and a hold on the screen's sleep. It is drawn by the same module
+as every other face, never as a still, and it names its entry as canonical and
+asks search engines not to list it.
 
 The share cards are stored images, since an app that shows a shared link
 runs no script. Each is drawn from the face's kept code at build time and
