@@ -249,12 +249,13 @@ line of a stanza is kept as written, with no break of its own to add.
 **The address.** `site/site.toml` holds `audio`, a path under the site's own
 origin, as `audio = "/audio"`. A song is served at the audio path, its
 `sha256`, and `.mp3`, as `/audio/<sha256>.mp3`; the address is derived and
-never written in an entry. The path begins with one `/`, does not end in
-one, holds no `..`, `?`, `#`, or `:`, and begins with no directory or file
-the render writes at the top of the site (`/feed.xml` and `/index.html`
-among them), and the render writes nothing under it. WeForge's own server places, serves, and
-backs up the files; those are weforge-infra's and not this repository's. A
-file at an address never changes, so a corrected song is a new address.
+never written in an entry. The path begins with one `/`, does not end in one,
+holds no `..`, `?`, `#`, or `:`, and begins with no directory or file the
+render writes at the top of the site (`/feed.xml` and `/index.html` among
+them), and the render writes nothing under it. WeForge's own server places,
+serves, and backs up the files; those are weforge-infra's and not this
+repository's. A file at an address never changes, so a corrected song is a new
+address.
 
 **The page.** A section, Song, stands after Function and role and before
 Provenance, open, under the anchor `#song`. It holds the title, an

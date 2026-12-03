@@ -21,7 +21,6 @@ const BITRATES_V1: [u64; 14] = [
 /// Layer III's bitrates by index 1 to 14, in kbit/s, for MPEG 2 and 2.5.
 const BITRATES_V2: [u64; 14] = [8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
 
-/// Whether `bytes` are an MP3 the site may serve, by clause 3 of
 /// Whether a file of `len` bytes is within the host's ceiling, so that a
 /// caller may refuse an oversize file by its size before reading any of it.
 ///
@@ -37,6 +36,7 @@ pub fn within_ceiling(len: u64) -> Result<(), String> {
     Ok(())
 }
 
+/// Whether `bytes` are an MP3 the site may serve, by clause 3 of
 /// song-hosting's contract as the host holds it: within the ceiling,
 /// with no ID3 or APE tag, and MPEG audio Layer III frames from its first
 /// byte to its last, each frame's length leading to the next.
