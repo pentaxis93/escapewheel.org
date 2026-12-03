@@ -18,6 +18,14 @@ number, its line's position, then moves by one, which nothing reads but
 Prayer Wheel's own log. Each face keeps its own prayer, whole: a chord's
 faces turn side by side, and none stands in for another.
 
+The prayers of the faces with no station come after all of those, in the
+order `site/wheel/apart.toml` lists them, so that such a face's prayer is
+the last of a circuit. Every prayer turns, an earlier face's at a station
+as well as a later one's, so a station that holds more faces sounds more
+often in a circuit. The operator holds that true to the work (2 December
+2026), since, carried to infinity, the stations are all the same, of one
+order of the infinite.
+
 `site check` proves that each published entry's prayer is here, byte for
-byte its face's XML, in the Wheel's order, and that the wheel holds nothing
-else. `prayer-wheel check --wheel wheel` reads it as Prayer Wheel does.
+byte its face's XML, in the Wheel's order, the faces with no station last,
+and that the wheel holds nothing else. `prayer-wheel check --wheel wheel` reads it as Prayer Wheel does.
