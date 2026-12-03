@@ -333,7 +333,14 @@ The ink-on-ground pairs the contrast check reads are declared in
 - **the dial well:** a black round dial with a thin bezel ring, the face's
   canvas inside, a minute track round a large well, and beneath it the
   control of the face's two forms, Active and Ambient, whose keys are 28 px
-  tall, and 40 px under a coarse pointer;
+  tall, and 40 px under a coarse pointer (Superseded on 1 December 2026 by
+  the operator's decision that the home page's face is clearly larger than
+  then, and smaller than on its own entry page, and that the whole site
+  reads larger, since at 100% zoom it looked small, the header and the links
+  most of all; the sizes are those of
+  [bridges-structure](2026-12-02-bridges-structure-design.md#the-look). A
+  key is now 2.5 times its label tall, and 40 px at least under a coarse
+  pointer);
 - **the entry head:** the working's place in the Wheel, the number in mono
   (`№ 0`), the name in serif, the working's line, and the day published
   small;
@@ -575,6 +582,14 @@ twin opens with the same words. The door says what the Wheel is and nothing
 of how a face is worn. The home card's words stay the home copy's first
 line. A site with no `door.md`, or with no word in it, has no door, and one
 with no entry shows the words alone.
+
+(Superseded on 1 December 2026 by the operator's decision that the home
+page's face is clearly larger than then, and smaller than on its own entry
+page, and that the whole site reads larger, since at 100% zoom it looked
+small, the header and the links most of all; the sizes are those of
+[bridges-structure](2026-12-02-bridges-structure-design.md#the-look). The
+door's face, drawn here small as the map draws it, is drawn there at half
+the dial, 213 px.)
 
 **The opening.** The home copy's first line stands alone, and then its
 three ideas and what comes of them stand as one figure: Chora and Zoe, the

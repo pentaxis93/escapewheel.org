@@ -25,7 +25,8 @@
 // stands whole above its name; a ledger places a working by its strand
 // alone, whichever strand a pass opens or closes on; the type scale and the
 // sizes of a small face and of the figure are the design's, wide and at a
-// phone's width; and no page scrolls sideways at a phone's width.
+// phone's width; the specimen shows the nine type sizes, each captioned as
+// it is set, and the door's face at 213 px; and no page scrolls sideways at a phone's width.
 //
 // Usage: node tools/frames/test-site.mjs
 
@@ -870,6 +871,32 @@ window.ready = true;
     check(off.length === 0, `at ${name}'s width the type scale and the small faces' and the figure's sizes are the design's${off.length ? ` (${off.join("; ")})` : ""}`);
     await p.close();
   }
+  site.close();
+}
+{
+  // The specimen, which only the preview serves, shows the scale as the
+  // design now has it: each of the nine type sizes under a caption that
+  // names the size the sample is set in, and the door's face at its own
+  // size. target/check-chord is a preview render, so it carries the specimen.
+  const site = await serve(join(root, "target/check-chord"));
+  const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
+  await p.goto(`${site.origin}/design/`);
+  const shown = await p.evaluate(() => {
+    const sizes = {};
+    for (const t of document.querySelectorAll(".types .t")) {
+      const name = t.textContent.split(" \u00b7 ")[0].trim();
+      const stated = parseInt(t.textContent.split(" \u00b7 ").pop(), 10);
+      sizes[name] = { stated, set: parseFloat(getComputedStyle(t.parentElement).fontSize) };
+    }
+    const door = document.querySelector(".spec-door .dial")?.getBoundingClientRect();
+    return { sizes, door: door ? [door.width, door.height] : null };
+  });
+  const wide = { label: 14, note: 15, data: 16, number: 17, body: 21, lead: 26, part: 32, opening: 34, title: 46 };
+  const off = Object.entries(wide).filter(([n, px]) => shown.sizes[n]?.stated !== px || shown.sizes[n]?.set !== px)
+    .map(([n, px]) => `${n} is captioned ${shown.sizes[n]?.stated ?? "absent"} and set in ${shown.sizes[n]?.set ?? "absent"} for ${px}`);
+  check(off.length === 0, `the specimen shows each of the nine type sizes, captioned as it is set${off.length ? ` (${off.join("; ")})` : ""}`);
+  check(shown.door?.[0] === 213 && shown.door?.[1] === 213, `the specimen shows the door's face at 213 px (${shown.door ? shown.door.join(" x ") : "absent"})`);
+  await p.close();
   site.close();
 }
 {
