@@ -7,8 +7,9 @@ Home: escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`), and `sigil-craft`
 Status: written on 2026-12-03 by the hand bridges-voice, from a brainstorm
 the operator sat in. Revised the same day to the outside review (Gemini),
 whose twelve findings the liaison triaged and checked against the
-repository: ten were taken, one in part, and one declined as the plan's;
-and to the operator's decisions on that review, given to the liaison at
+repository: eight were taken, one in part, two went to the operator, and
+one was declined as the plan's; and to the operator's decisions on that
+review, given to the liaison at
 15:22Z and recorded on the change's epic. Not yet approved.
 
 ## Intent
@@ -396,30 +397,64 @@ passing or failing is not testimony.
 
 ### The check
 
-`site check` gains one check of prose. It reads the copy, the door, the
-Wheel's tellings and lines, the facets' notes, the glossary's definitions,
-and every section of every entry, and it refuses:
+`site check` gains one check of prose.
 
-- a second-person pronoun, anywhere (clause 1);
-- a first-person plural pronoun, anywhere (clause 2);
-- a first-person singular pronoun in any source but an entry's Field notes
-  and Reflections (clause 3);
-- an exclamation mark, anywhere (clause 12).
+**What it reads.** Every text a page shows, where it is written:
 
-It passes over what is quoted: a block quote, and words between quotation
-marks, double or single. It passes over code. It takes the letters of a
-statement for letters: a word in capitals in a statement of intent, and a
-single letter in a list of letters, are not pronouns.
+- each page of copy in `site/copy/`, the door among them;
+- the Wheel's tellings, `site/wheel/*.md`, and each field of text in a
+  domain's file and in `layers.toml`: `label`, `heading`, `theme`, `text`,
+  `line`, `title`, and `pending`;
+- `site/site.toml`'s `description` and `summary`;
+- the facets' notes, in the renderer's source;
+- each glossary term's `definition`, and not its sources' `cite` and `at`,
+  which hold titles and a source's own words;
+- each section's file in each entry.
 
-The reference's examples for these clauses are the check's own cases. Each
-example stands in the reference in one fixed form, which the plan sets, so
-that the check reads them from the file: it must refuse every failing
-example of a checked clause and pass every passing one. A reference and a
-check that are tested apart drift apart.
+A Song's title and credit are read. Its lyrics are verse, and pass
+unchecked as they pass unlinked.
 
-Whether an "I" in a Reflection is a witness's or a maker's, and every
-clause not listed here, are held by the examples and by a reader. The check
-does not judge tone.
+**How it reads.** It reads text as the Markdown parser gives it: a link's
+label and never its address, and neither code nor a block quote. Words
+between double quotation marks, straight or curly, are quoted and passed
+over. A single mark opens a quotation only where no letter or digit stands
+before it, and closes one only where none stands after it, so that a
+possessive, singular or plural, neither opens a quotation nor closes one.
+
+**What it refuses.**
+
+- A second-person pronoun or its contraction, anywhere (clause 1).
+- A first-person plural pronoun or its contraction, anywhere (clause 2).
+- A first-person singular pronoun or its contraction, in any source but an
+  entry's Field notes and Reflections (clause 3). "I" is the capital
+  alone.
+- An exclamation mark, anywhere (clause 12).
+
+**What it takes for something else.** THIS MY WISH, and the words of a
+statement set in capitals; a capital standing among letters set apart by
+spaces or commas, as a reduction lists them and as a name is spelled out;
+a Roman numeral in a citation and after "Quarter"; and "(i)".
+
+The site as it stands passes. Each thing named under
+[What the site holds today](#what-the-site-holds-today) is one of the
+check's cases, and so are the glossary's definition of Wu, which holds a
+transliterated syllable spelled as a pronoun inside a quoted gloss and an
+apostrophe inside another, and a sentence with a pronoun between two
+possessives. How the check tells them apart is the plan's; that it does,
+and that it is not weakened to pass, is this design's.
+
+**Its cases and the reference.** The reference's last section, on what the
+check holds, carries one block of cases: each a line of text, marked to
+pass or to be refused, with the section it stands in where clause 3 needs
+one. The check reads that block and no other part of the file, and must
+judge every case as it is marked. The reference and the check are so
+tested together, since two that are tested apart drift apart; and an
+editor of a clause's prose or of its examples cannot break the check.
+
+Clauses 1, 3, and 12 are checked in part, and the reference says so beside
+each. An instruction with no pronoun, a maker's "I" in a Reflection, a
+superlative, and every clause not listed here are held by the examples and
+by a reader. The check does not judge tone.
 
 ### How it is served
 
@@ -482,14 +517,20 @@ bridges-structure put it, and sets its lyrics open under it, by the
 operator's reason against any fold.
 
 **The twin, the feed, and the search record.** Each takes the page's order,
-whole, as now, and the line that named Provenance's sections is removed from
-the twin and the feed. For the feed this rewrites the content of every item
-already out, a second time. bridges-structure's design read the rule that a
-syndicated item does not change by its reason, that nothing already sent
-comes back as new, and this design reads it the same way: every item's id,
-its `<published>`, and its `<updated>` stay exactly as they went out. The
-site is pre-release, so the cost to a reader that hashes an item's content
-is as small now as it will be.
+whole, as now, and the line that named Provenance's sections is removed
+from the twin and the feed.
+
+**The feed's rule, as the site keeps it.** An item's id, its `<published>`,
+and its `<updated>` never change, and its content follows its entry. The
+design of 1 December 2026 held an item's content, too, "as they went out";
+bridges-structure's design departed from that once, by the rule's reason.
+The departure is the standing case and not an exception: the feed is
+rendered from the entries as they stand, so this change's order, its four
+Functions, and every entry the re-pass touches change an item's content.
+The reason the rule was made for holds, since nothing already sent comes
+back as new to a reader that keys on an item's id and dates. Whether
+`<updated>` should move when an entry is revised in substance after the
+site's release is not decided here, and is named as left.
 
 ## The door
 
@@ -518,7 +559,17 @@ is shown.
 
 **The text beneath.** Its first line having moved to the door, the home
 page's text opens on Chora, Zoe, and the Braid, the three ideas the door
-has just counted. The shape `site check` holds for it changes to match:
+has just counted.
+
+The paragraph that follows them drops its repeat of the
+door's second paragraph and keeps one of its three examples, with its link
+to the glossary, which the door's text does not carry:
+
+> Out of these three turns the Wheel, a sequence of workings. Each holds
+> one archetype, of which wu wei is one. Each masks itself as a watch
+> dial.
+
+The shape `site check` holds for it changes to match:
 three paragraphs that each open in bold, and a paragraph after them. The
 home page's share card keeps its text, now read from the door's first
 paragraph.
@@ -582,7 +633,7 @@ point.
 
 ## Text reworded by this change
 
-**Four Functions,** each put to the operator for approval word by word:
+**Four Functions,** approved by the operator as proposed (15:22Z):
 
 | Entry | As it stands | As proposed |
 |---|---|---|
@@ -596,14 +647,29 @@ state. Each sentence's remainder is untouched. Each entry's feed item takes
 the new sentence with its id and dates unchanged, by the reading
 [An entry's page](#an-entrys-page) gives.
 
-**Nothing else of a published entry is reworded here.** The two
-Reflections that hold a first person keep it, as a witness's.
+**One sentence of the Method page.** "The conscious mind sees a watch. The
+subconscious receives the signal." is attributed to Spare, whose theory of
+the sigil it states. The attribution rests on a passage of his own text,
+found and cited as the glossary pass finds a term's source, and the
+sentence says no more than the passage does. The plan finds the passage
+before it sets the words.
 
-**An audit, returned as a list.** The build reads every page of copy and
-every section of every entry against the clauses the check does not hold,
-and returns the sentences that fail, each with its place and its clause.
-It rewords none of them. Those in the entries go to the re-pass; those in
-the site's copy go to the operator.
+**Nothing else is reworded here.** The two Reflections that hold a first
+person keep it, as a witness's. The Method's procedural imperatives, such
+as "Formulate the statement of intent", stand as they are.
+
+**An audit, returned as a list.** Once the parts that change copy have
+landed, the build reads every page of copy and every section of every
+entry against the clauses the check does not hold, and lists the sentences
+that fail, each with its place and its clause. It rewords none of them.
+The list is no patch and is never committed: it goes to the liaison, by
+mail or on the change's bead. Those of its findings in the entries are the
+re-pass's; those in the site's copy are the operator's to decide.
+
+Its list opens with what is already known: the Method's imperatives; the
+second paragraphs of Datum Zero's and Meniscus's Functions; the facets'
+notes; and the name in Tide Basin's Field notes, which is spelled
+otherwise than the dedication spells it.
 
 ## The craft's matching change
 
@@ -691,11 +757,13 @@ Each changes in the part that changes what it describes.
 
 - **`site check`,** on made-up sources: each of the check's four refusals
   has a source that breaks it, in each kind of source the check reads; a
-  quotation, a block quote, code, a statement in capitals, and a list of
-  letters each pass; a first person passes in an entry's Field notes and
-  Reflections and is refused in each other section. The reference's own
-  examples are read from the file and judged as it marks them. The site as
-  it stands passes.
+  quotation in double marks and in single, a block quote, code, a link's
+  address, a statement in capitals, a list of letters, a Roman numeral,
+  "(i)", and a possessive before and after a pronoun each behave as
+  [The check](#the-check) says; a first person passes in an entry's Field
+  notes and Reflections and is refused in each other section; and lyrics
+  pass. The reference's block of cases is read from the file and judged as
+  it marks them. The site as it stands passes.
 - **`site render`,** on made-up sources: the sections' order; that no
   rendered page holds a `<details>` element; the Morphology's list open; a
   term linked once on a page; the search text with every section's words;
@@ -734,9 +802,9 @@ The re-pass follows the craft's change.
 - A section on lineage in the colophon.
 - Any statement outside the glossary that the site is a prayer wheel.
 - The operator's training as an observer.
-- The rewording of any published sentence but the four Functions. The
-  Field notes, the audit's findings, and Tide Basin's page number are the
-  re-pass's.
+- The rewording of any published sentence but the four Functions and the
+  Method page's one. The Field notes, the audit's findings, and Tide
+  Basin's page number are the re-pass's.
 - A check of tone. The check holds four enumerable rules.
 - A page for the voice reference, or a link to it from any page.
 - The Song section itself, any song, and any face.
@@ -763,28 +831,28 @@ The re-pass follows the craft's change.
 
 In escapewheel.org, each a patch that lands and goes live on its own:
 
-1. **The voice:** `site/voice.md`; the check, with the reference's examples
-   as its cases; the served file and its line in `llms.txt`; the four
-   Functions; the first record; and `docs/new-entry.md`, `AGENTS.md`, and
-   `docs/site.md` brought into line.
+1. **The voice:** `site/voice.md`; the check, with the reference's block of
+   cases; the served file and its line in `llms.txt`; the four Functions
+   and the Method's sentence; the first record; and `docs/new-entry.md`,
+   `AGENTS.md`, and `docs/site.md` brought into line.
 2. **The entry:** the order; the removal of Provenance, the fold,
    `unfold.js`, and the regions; the search text, the twin, and the feed;
    the Song section's place and its open lyrics; the second record and
    ADR 0010's status; and the documents and the two earlier designs brought
    into line.
 3. **The door:** its text, its three links, and no term linked in it; the
-   home page's text and its shape; the block of lines; the share card.
+   home page's text, its shape, and the paragraph that no longer repeats
+   the door; the block of lines; the share card.
 4. **The colophon:** the dedication and its component.
 5. **The glossary:** Escape Wheel.
-6. **The audit,** returned as a list.
-
 In `sigil-craft`:
 
-7. **The matching change,** specified there, after part 1 is live.
+6. **The matching change,** specified there, after part 1 is live.
 
-Then the re-pass, which is no part of the build.
+Then two things that are no patch: the audit, once parts 1 to 5 have
+landed, and the re-pass, once part 6 is merged.
 
-Only 7 on 1 is ordered. The rest may land in any order.
+Among the patches, only 6 on 1 is ordered. The rest may land in any order.
 
 ## Library
 
@@ -836,21 +904,6 @@ operator's reading of their own published notes, and on no book.
 The reading found corrections to the library's catalogue. They name books,
 so they are kept with the citations and not here.
 
-## Put to the operator with this spec
-
-Three things the brainstorm did not settle, for the operator's review.
-
-- **The Method page's "The conscious mind sees a watch. The subconscious
-  receives the signal."** It is the one sentence of the site's copy that
-  states a mechanism as fact, against clauses 4 and 5. It may stand, as the
-  Method's own rule in the Method's own terms, or be attributed to its
-  source by the glossary pass's standard. This design leaves it as it is
-  and lists it first in the audit.
-- **The spelling of the name in the dedication.** The dedication is
-  recorded as "E.J. Gold"; Tide Basin's Field notes print "E. J. Gold". One
-  form should hold across the site.
-- **The four Functions' new sentences,** in the table above.
-
 ## Answered from silence
 
 Choices the design made that no decision of the operator's covers. The
@@ -861,7 +914,10 @@ operator judges each on the live site, as its part lands.
   promotion a machine can hold.
 - **The check passes over quoted words,** so a source's own "we" or "you"
   stands in a glossary definition.
-- **The reference's examples are the check's cases,** read from the file.
+- **The check's cases stand in one block of the reference,** read from the
+  file.
+- **The home page's paragraph keeps wu wei as its one example,** in the
+  words [The door](#the-door) gives.
 - **The reference may quote a field note as a specimen,** as
   [The Field notes](#the-field-notes) says.
 - **The served file is at `/voice.md`,** listed in `llms.txt` and nowhere
@@ -871,8 +927,5 @@ operator judges each on the live site, as its part lands.
   change.
 - **The Quarters' sentence stays among the lines,** and three small changes
   of wording set the paragraph as lines.
-- **The feed's items are rewritten a second time,** with every id and date
-  unchanged.
 - **`unfold.js` is removed,** there being no disclosure for it to open.
-- **Panthera's verb is "holds",** the door's own.
 - **The audit rewords nothing.**
