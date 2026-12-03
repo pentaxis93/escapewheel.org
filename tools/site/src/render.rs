@@ -430,8 +430,10 @@ fn without(html: &str, open: &str, close: &str) -> String {
 /// page's sections, which every entry shares. The page's navigation, the
 /// control of a face's forms, the data list and each heading's link to
 /// itself are left out too, since none is what a reader searches for; so
-/// is the home page's figure, whose words the map under it holds, and the
-/// line over a fold, whose words the fold holds.
+/// is the home page's figure, whose words the map under it holds, the
+/// line over a fold or an entry's Provenance, whose words the fold or the
+/// disclosure holds, and an entry's statement in its head, whose words its
+/// Formulation holds.
 fn text_of(html: &str) -> String {
     let mut html = html.to_owned();
     for (open, close) in [
@@ -453,6 +455,7 @@ fn text_of(html: &str) -> String {
         ("<a class=\"up\"", "</a>"),
         ("<span class=\"strand-of\"", "</span>"),
         ("<figure class=\"wheel-figure\"", "</figure>"),
+        ("<blockquote class=\"statement\"", "</blockquote>"),
     ] {
         html = without(&html, open, close);
     }
@@ -2136,6 +2139,57 @@ fn chord_nav(entry: &Entry, of: &[&Kept], links: &Links) -> String {
     out
 }
 
+/// The disclosure's label, and its line: the label, then the labels of the
+/// sections it holds, as the Morphology's fold names its items.
+const PROVENANCE: &str = "Provenance";
+
+fn provenance_line(labels: &[&str]) -> String {
+    let mut line = PROVENANCE.to_owned();
+    for label in labels {
+        line.push_str(" · ");
+        line.push_str(label);
+    }
+    line
+}
+
+/// One section of an entry, under its heading and anchor.
+fn section(entry: &Entry, label: &str, text: &str, links: &Links) -> Result<String, String> {
+    // A section's heading is its anchor, and carries a quiet link to
+    // itself, so the section can be linked. A label the glossary
+    // defines, as Morphology, links to its term, unless its region has
+    // already linked it.
+    let named = links.named(&source::anchor(label), label);
+    let anchor = section_anchor(label);
+    // The Morphology's specification, its color values and measures,
+    // is folded under a line naming its parts, so that on a phone the
+    // prose after it comes closer; the record stays whole on the page.
+    let body = if anchor == "crafting" {
+        markdown::render_linked_folding(text, links, markdown::FOLD)
+    } else {
+        markdown::render_linked(text, links)
+    }
+    .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
+    Ok(format!(
+        "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{named} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {}\">#</a></h2>\n{body}</section>\n",
+        escape(label),
+    ))
+}
+
+/// The statement in the head, where the entry has one: its quote, set as
+/// the Formulation sets it, with no term linked.
+fn statement(entry: &Entry) -> Result<Option<String>, String> {
+    let Some(quote) = entry.statement() else {
+        return Ok(None);
+    };
+    let html =
+        markdown::render(quote).map_err(|e| format!("entries/{}: statement: {e}", entry.slug))?;
+    Ok(Some(html.replacen(
+        "<blockquote>",
+        "<blockquote class=\"statement\">",
+        1,
+    )))
+}
+
 fn entry_page(
     entry: &Entry,
     face: Option<&Face>,
@@ -2183,6 +2237,11 @@ fn entry_page(
             "<p class=\"standfirst\">{}</p>",
             markdown::link_plain(line, links)
         );
+    }
+    // What the working says of its state: its statement, where its
+    // Formulation opens with one, before the day it was published.
+    if let Some(quote) = statement(entry)? {
+        head.push_str(&quote);
     }
     let _ = write!(
         head,
@@ -2236,28 +2295,27 @@ fn entry_page(
     // sections, which link a term only where the chord's label has not.
     let chord = chord_nav(entry, chord, links);
     // The sections are rendered after the face's data, which stands above
-    // them, so that a term links at its first use on the page.
+    // them, so that a term links at its first use on the page. The open
+    // page is one region of links; Provenance is a region of its own, and
+    // the Morphology's fold a region within it, so that a reader who leaves
+    // the disclosure closed never misses a link it holds.
     let mut sections = String::new();
-    for (label, text) in &entry.sections {
-        // A section's heading is its anchor, and carries a quiet link to
-        // itself, so the section can be linked. A label the glossary
-        // defines, as Morphology, links to its term, unless the page has
-        // already linked it.
-        let named = links.named(&source::anchor(label), label);
-        let anchor = section_anchor(label);
-        // The Morphology's specification, its color values and measures,
-        // is folded under a line naming its parts, so that on a phone the
-        // prose after it comes closer; the record stays whole on the page.
-        let body = if anchor == "crafting" {
-            markdown::render_linked_folding(text, links, markdown::FOLD)
-        } else {
-            markdown::render_linked(text, links)
+    for (label, text) in entry.open() {
+        sections.push_str(&section(entry, label, text, links)?);
+    }
+    let held = entry.provenance();
+    if !held.is_empty() {
+        let region = links.region();
+        let mut inner = String::new();
+        for (label, text) in &held {
+            inner.push_str(&section(entry, label, text, &region)?);
         }
-        .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
+        links.close(region);
+        let labels: Vec<&str> = held.iter().map(|(label, _)| *label).collect();
         let _ = write!(
             sections,
-            "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{named} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {}\">#</a></h2>\n{body}</section>\n",
-            escape(label),
+            "<details class=\"provenance\"><summary>{}</summary>\n{inner}</details>\n",
+            escape(&provenance_line(&labels)),
         );
     }
     let up = place.as_ref().map(|p| Step {

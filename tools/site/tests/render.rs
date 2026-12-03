@@ -1248,7 +1248,9 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
     rendered(s.path(), &out, false);
     let hub = "<a class=\"term\" href=\"/glossary/#hub\">";
     let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    assert_eq!(page.matches(hub).count(), 1, "{page}");
+    // The open page takes the Hub once, at the standfirst; Provenance, a
+    // region of its own, takes it once more at its first use.
+    assert_eq!(page.matches(hub).count(), 2, "{page}");
     assert!(
         page.contains(&format!(
             "<p class=\"standfirst\">Back to the {hub}Hub</a>.</p>"
@@ -1260,8 +1262,8 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
         "{page}"
     );
     assert!(
-        page.contains("<p>The Hub, at its <a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>.</p>"),
-        "a later section links only the terms the page has not: {page}"
+        page.contains(&format!("<p>The {hub}Hub</a>, at its <a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>.</p>")),
+        "Provenance links each term at its first use within it: {page}"
     );
     let domain = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     assert_eq!(domain.matches(hub).count(), 1, "{domain}");
@@ -3630,4 +3632,282 @@ fn a_shared_number_stands_with_its_stations_name() {
         home.contains(&format!("Calcination (Clearing, by solve){calcination}\n")),
         "{home}"
     );
+}
+
+/// The entry the entry's-page tests share: the made-up site, its parts, and
+/// an entry for `salt-and-void` at number 0, with the sections given, by file,
+/// each written under `entries/0-salt-and-void/`.
+fn entry_with(glossary: Option<&str>, sections: &[(&str, &str)]) -> tempfile::TempDir {
+    let s = site();
+    common::two_parts(s.path());
+    if let Some(toml) = glossary {
+        common::glossary(s.path(), toml);
+    }
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    for (file, text) in sections {
+        common::write(s.path(), &format!("entries/0-salt-and-void/{file}"), text);
+    }
+    s
+}
+
+/// The entry's page, rendered.
+fn entry_page_of(s: &tempfile::TempDir) -> String {
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap()
+}
+
+/// The section the page has under `anchor`, whole.
+fn section_of<'a>(page: &'a str, anchor: &str) -> &'a str {
+    let at = page
+        .find(&format!(
+            "<section class=\"section\" aria-labelledby=\"{anchor}\">"
+        ))
+        .unwrap_or_else(|| panic!("no {anchor} in {page}"));
+    let end = at + page[at..].find("</section>").unwrap();
+    &page[at..end]
+}
+
+#[test]
+fn the_head_sets_the_statement_beside_the_stations_line() {
+    // A Formulation whose block quote is not its first block has no
+    // statement, and the head is as it was.
+    let s = entry_with(None, &[]);
+    let page = entry_page_of(&s);
+    assert!(!page.contains("class=\"statement\""), "{page}");
+
+    // One that opens with a quote has it set in the head, after the
+    // standfirst and before the day published.
+    let s = entry_with(
+        None,
+        &[(
+            "formulation.md",
+            "> THIS MY WISH ONE BELL\n\nThe derivation.\n",
+        )],
+    );
+    let page = entry_page_of(&s);
+    let statement = "<blockquote class=\"statement\">\n<p>THIS MY WISH ONE BELL</p>\n</blockquote>";
+    let at = page
+        .find(statement)
+        .unwrap_or_else(|| panic!("no statement in {page}"));
+    let standfirst = page.find("class=\"standfirst\"").unwrap();
+    let published = page.find("class=\"published\"").unwrap();
+    assert!(
+        standfirst < at && at < published,
+        "the statement stands between the station's line and the day: {page}"
+    );
+    assert_eq!(page.matches("class=\"statement\"").count(), 1, "{page}");
+}
+
+#[test]
+fn the_experience_comes_first_and_provenance_is_folded() {
+    let s = entry_with(
+        None,
+        &[
+            ("field-notes.md", "The notes.\n"),
+            ("function.md", "The function.\n"),
+            ("synthesis.md", "The synthesis.\n"),
+            ("formulation.md", "The derivation.\n"),
+            ("crafting.md", "The morphology.\n"),
+            ("reflections.md", "The reflections.\n"),
+        ],
+    );
+    let page = entry_page_of(&s);
+    let order = [
+        "id=\"field-notes\"",
+        "id=\"function\"",
+        "<details class=\"provenance\"><summary>Provenance · Operational synthesis · Formulation · Morphology · Reflections</summary>",
+        "id=\"synthesis\"",
+        "id=\"formulation\"",
+        "id=\"crafting\"",
+        "id=\"reflections\"",
+        "</details>",
+    ];
+    let mut from = 0;
+    for part in order {
+        let at = page[from..]
+            .find(part)
+            .unwrap_or_else(|| panic!("{part:?} after byte {from} in {page}"));
+        from += at + part.len();
+    }
+    assert_eq!(page.matches("<details").count(), 1, "{page}");
+    // Each section's markup is as it was: the site's glossary defines
+    // Morphology, so its label links to the term, as it always has.
+    for (anchor, label, body) in [
+        ("field-notes", "Field notes", "The notes."),
+        ("function", "Function and role", "The function."),
+        ("synthesis", "Operational synthesis", "The synthesis."),
+        ("formulation", "Formulation", "The derivation."),
+        ("crafting", "Morphology", "The morphology."),
+        ("reflections", "Reflections", "The reflections."),
+    ] {
+        let named = if anchor == "crafting" {
+            format!("<a class=\"term\" href=\"/glossary/#morphology\">{label}</a>")
+        } else {
+            label.to_owned()
+        };
+        let whole = format!(
+            "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{named} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {label}\">#</a></h2>\n<p>{body}</p>\n</section>\n"
+        );
+        assert!(page.contains(&whole), "{whole:?} in {page}");
+    }
+}
+
+#[test]
+fn provenance_names_only_what_it_holds() {
+    // The default entry has a Formulation; with Field notes and Function
+    // the disclosure holds that alone.
+    let s = entry_with(
+        None,
+        &[
+            ("field-notes.md", "The notes.\n"),
+            ("function.md", "The function.\n"),
+        ],
+    );
+    let page = entry_page_of(&s);
+    assert!(
+        page.contains("<details class=\"provenance\"><summary>Provenance · Formulation</summary>"),
+        "{page}"
+    );
+
+    // With none of the four, there is no disclosure.
+    let s = entry_with(
+        None,
+        &[
+            ("field-notes.md", "The notes.\n"),
+            ("function.md", "The function.\n"),
+        ],
+    );
+    fs::remove_file(s.path().join("entries/0-salt-and-void/formulation.md")).unwrap();
+    let page = entry_page_of(&s);
+    assert!(!page.contains("class=\"provenance\""), "{page}");
+    assert!(!page.contains("<details"), "{page}");
+}
+
+#[test]
+fn the_morphologys_fold_stays_within_provenance() {
+    let s = entry_with(
+        Some(common::TWO_TERMS),
+        &[(
+            "crafting.md",
+            "The name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n  - Kinetic choreography: a turn.\n",
+        )],
+    );
+    let page = entry_page_of(&s);
+    let provenance = page.find("<details class=\"provenance\">").unwrap();
+    let fold = page.find("<details class=\"fold\">").unwrap();
+    let closes: Vec<usize> = page.match_indices("</details>").map(|(at, _)| at).collect();
+    assert_eq!(closes.len(), 2, "{page}");
+    assert!(
+        provenance < fold && fold < closes[0] && closes[0] < closes[1],
+        "the fold opens and closes inside the disclosure: {page}"
+    );
+}
+
+#[test]
+fn provenance_links_its_own_first_uses() {
+    let terms = format!("{}\n{}", common::TWO_TERMS, common::CARRIER_SEAL);
+    let s = entry_with(
+        Some(&terms),
+        &[
+            // The zero point is used in the open page, in Morphology's open
+            // prose, and in its fold; the carrier seal in the open page and
+            // in Operational synthesis; the Hub in Operational synthesis
+            // and again in Reflections.
+            ("field-notes.md", "The zero point, and the carrier seal.\n"),
+            ("function.md", "The function.\n"),
+            ("synthesis.md", "The carrier seal, and the Hub.\n"),
+            ("formulation.md", "The derivation.\n"),
+            (
+                "crafting.md",
+                "The zero point.\n\n- Horological Transmutation\n  - Palette and material: the zero point.\n",
+            ),
+            ("reflections.md", "The Hub again.\n"),
+        ],
+    );
+    let page = entry_page_of(&s);
+    let zero = "<a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>";
+    let seal = "<a class=\"term\" href=\"/glossary/#carrier-seal\">carrier seal</a>";
+    let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
+    // Used in the open page, in Morphology's prose, and in its fold: a link
+    // in each region.
+    assert_eq!(page.matches(zero).count(), 3, "{page}");
+    assert!(section_of(&page, "field-notes").contains(zero));
+    assert_eq!(section_of(&page, "crafting").matches(zero).count(), 2);
+    // Used in the open page and again in Provenance: a link in both.
+    assert_eq!(page.matches(seal).count(), 2, "{page}");
+    assert!(section_of(&page, "field-notes").contains(seal));
+    assert!(section_of(&page, "synthesis").contains(seal));
+    // Used in Provenance twice: a link at the first use.
+    assert_eq!(page.matches(hub).count(), 1, "{page}");
+    assert!(section_of(&page, "synthesis").contains(hub));
+    assert!(!section_of(&page, "reflections").contains(hub));
+    // The glossary holds the entry once among each term's locators.
+    let out = s.path().join("out");
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    for term in ["zero-point", "carrier-seal", "hub"] {
+        let at = glossary
+            .find(&format!("<dt id=\"{term}\">"))
+            .unwrap_or_else(|| panic!("no {term} in {glossary}"));
+        let end = at + glossary[at..].find("</dd>").unwrap();
+        assert_eq!(
+            glossary[at..end]
+                .matches("href=\"/entries/0-salt-and-void/\"")
+                .count(),
+            1,
+            "{term}: {glossary}"
+        );
+    }
+}
+
+#[test]
+fn an_entrys_search_text_keeps_every_word_but_the_lines_and_the_statement() {
+    let s = entry_with(
+        None,
+        &[
+            ("field-notes.md", "Alphanotes.\n"),
+            ("function.md", "Betafunction.\n"),
+            ("synthesis.md", "Gammasynthesis.\n"),
+            (
+                "formulation.md",
+                "> THIS MY WISH ONE BELL\n\nDeltaderivation.\n",
+            ),
+            (
+                "crafting.md",
+                "Epsilonmorphology.\n\n- Horological Transmutation\n  - Palette and material: zetafold.\n  - Kinetic choreography: a turn.\n",
+            ),
+            ("reflections.md", "Etareflections.\n"),
+        ],
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let records: serde_json::Value = serde_json::from_str(&index).unwrap();
+    let record = records
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["path"] == "/entries/0-salt-and-void/")
+        .unwrap();
+    let text = record["text"].as_str().unwrap();
+    // Every section's words are there, in the page's order, the fold's too.
+    let mut from = 0;
+    for word in [
+        "Alphanotes.",
+        "Betafunction.",
+        "Gammasynthesis.",
+        "Deltaderivation.",
+        "Epsilonmorphology.",
+        "zetafold.",
+        "Etareflections.",
+    ] {
+        let at = text[from..]
+            .find(word)
+            .unwrap_or_else(|| panic!("{word:?} after byte {from} in {text:?}"));
+        from += at + word.len();
+    }
+    // The disclosure's line is left out; so is the head's statement, which
+    // the Formulation holds, so its words are there once.
+    assert!(!text.contains("Provenance"), "{text:?}");
+    assert_eq!(text.matches("THIS MY WISH ONE BELL").count(), 1, "{text:?}");
 }
