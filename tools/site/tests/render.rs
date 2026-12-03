@@ -808,6 +808,59 @@ fn the_specimen_shows_the_heads_statement_and_provenance_closed_and_open() {
 }
 
 #[test]
+fn the_specimen_shows_the_song_and_the_morphologys_two_folds_closed() {
+    let s = site();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let specimen = fs::read_to_string(out.join("design/index.html")).unwrap();
+    // The Song's section stands as an entry's page sets it, with the fixture's
+    // title and no audio file: the player's control, with no address to play.
+    let section = specimen
+        .find("<section class=\"section song\" aria-labelledby=\"song\">")
+        .unwrap_or_else(|| panic!("the specimen lacks the Song's section: {specimen}"));
+    let song = &specimen[section..];
+    let song = &song[..song.find("</section>").expect("the Song's section ends")];
+    assert!(
+        song.contains("<p class=\"song-title\">A made-up song</p>"),
+        "{song}"
+    );
+    assert!(
+        song.contains("<audio controls preload=\"none\"></audio>"),
+        "the specimen names no audio file: {song}"
+    );
+    assert!(
+        song.contains("<details class=\"lyrics\"><summary>Lyrics</summary>"),
+        "{song}"
+    );
+    // The Morphology shows both makings folded, closed, each under a line of
+    // its own items' leads. The folds are judged inside the Morphology's
+    // section alone: the specimen shows other disclosures, some open.
+    let at = specimen
+        .find("<h2 class=\"label\">Morphology</h2>")
+        .unwrap_or_else(|| panic!("the specimen lacks the Morphology: {specimen}"));
+    let morphology = &specimen[at..];
+    let morphology = &morphology[..morphology
+        .find("</section>")
+        .expect("the Morphology's section ends")];
+    assert_eq!(
+        morphology.matches("<details").count(),
+        2,
+        "two folds: {morphology}"
+    );
+    for making in ["Horological Transmutation", "Sonic Transmutation"] {
+        let fold = morphology
+            .find(&format!("<li>{making}\n<details class=\"fold\"><summary>"))
+            .unwrap_or_else(|| panic!("the {making}'s fold is not closed: {morphology}"));
+        // The fold ends with its own item, before any other fold begins.
+        let item = &morphology[fold..];
+        let end = item
+            .find("</details>\n</li>")
+            .unwrap_or_else(|| panic!("the {making}'s fold does not end: {morphology}"));
+        assert_eq!(item[..end].matches("<details").count(), 1, "{morphology}");
+    }
+}
+
+#[test]
 fn refuses_a_directory_it_did_not_make() {
     let s = site();
     let out = s.path().join("out");

@@ -73,3 +73,23 @@ label and then the labels of the sections inside, which holds the sections
 that follow the experience. The specimen shows the disclosure closed and
 open. Both take their color and type from the tokens, and neither needs
 a script to show or to open.
+
+## An entry's song
+
+An entry that has a song sets one more component, `components/42-song.css`,
+which the specimen shows beside the Morphology's two folds. The Song's
+section is a `<section class="section song">` that stands after the Function
+and role and before Provenance: the song's title in `<p class="song-title">`,
+set as the standfirst is, as the lead; the browser's own `<audio controls>`
+at the measure's width and no wider, so that nothing scrolls sideways on a
+phone; the credit in `<p class="song-credit">`, set in the note's type and
+quiet; and the lyrics in a closed `<details class="lyrics">`, one quiet line
+with the browser's own marker, and open, one stanza to a paragraph with its
+lines kept. The specimen shows the section with the fixture's title and no
+audio file.
+
+The Morphology of an entry with a song holds two folds, each a
+`<details class="fold">` under one quiet line of its items' leads, closed:
+the Horological Transmutation's and the Sonic Transmutation's. They are set
+alike by `components/40-entry.css`, and the specimen shows both closed. None
+of this needs a script, and it takes its color and type from the tokens.

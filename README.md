@@ -32,7 +32,9 @@ target/bin/site seal <name>            # a glossary term's seal
 target/bin/site sources [<lineage>]    # the glossary's sources, by lineage
 sh tools/glossary-links.sh list [<page>]  # the rendered site's term links
 sh tools/glossary-links.sh diff [...]     # those a change makes or unmakes
-target/bin/site preview                # the preview, on the tailnet and loopback
+target/bin/site preview [--audio <dir>] # the preview, on the tailnet and loopback
+target/bin/site song <file>            # whether a song may be placed, and its hash and size
+target/bin/site song --served <entry>  # whether the live site serves an entry's song
 target/bin/site render --out <dir>     # the site, with its cards
 target/bin/site publish                # canonical main's rendering, to pages
 bin/check                              # every check and test
@@ -55,6 +57,8 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0012](docs/adr/0012-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md) | The site loads nothing from another host and sets no cookies | 2026-11-25, 2026-12-03 | Accepted |
+| [0011](docs/adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md) | A song's audio is kept outside the repository and named by its bytes | 2026-12-02 | Accepted |
 | [0010](docs/adr/0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md) | An entry leads with the experience, and its provenance is folded | 2026-12-02 | Accepted |
 | [0009](docs/adr/0009-agents-are-first-class-visitors-and-the-site-serves-them-at-full-depth.md) | Agents are first-class visitors, and the site serves them at full depth | 2026-12-02 | Accepted |
 | [0008](docs/adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md) | A station of the Wheel holds its faces as a chord | 2026-12-01 | Accepted |

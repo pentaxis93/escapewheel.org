@@ -71,7 +71,8 @@ station lists its faces. An entry holds:
   the bridges are built by its architecture, never by simplifying its
   language). After the face and its data, the chord, and the tags, it sets
   Field notes and then Function and role, each open under its heading and
-  anchor, and then one closed disclosure, Provenance, which holds those of
+  anchor, then, where the entry has one, the Song, and then one closed
+  disclosure, Provenance, which holds those of
   Operational synthesis, Formulation, Morphology, and Reflections that the
   entry has, in that order, each set as it would be elsewhere, the
   Morphology with its fold. The order is set in `OPEN` and `PROVENANCE` in
@@ -98,18 +99,19 @@ station lists its faces. An entry holds:
   script is an enhancement; the disclosure never needs it.
 
   Terms and names link by region, as the Morphology's fold does: the open
-  page is one region, Provenance is a region of its own, and the fold within
+  page is one region, Provenance is a region of its own, and each fold within
   it a region of its own, so a term or a name links at its first use in each.
   A reader who never opens Provenance meets every term and name linked where
   they first read it.
 
   The twin and the feed take the page's order, whole and open: the facts, the
-  statement as the block quote it is, Field notes and Function and role, a
-  line of Provenance's labels, and then the four, each under its heading,
-  with nothing folded. A feed item's content opens with the chord's line where
-  it has one. An item's `id`, `published`, and `updated` do not change with
-  the order. Search is one record for the entry, holding every word of every
-  section; the disclosure's line and the head's statement are left out.
+  statement as the block quote it is, Field notes and Function and role, the
+  Song where the entry has one, a line of Provenance's labels, and then the
+  four, each under its heading, with nothing folded. A feed item's content
+  opens with the chord's line where it has one. An item's `id`, `published`,
+  and `updated` do not change with the order. Search is one record for the
+  entry, holding every word of every section; the disclosure's line and the
+  head's statement are left out.
 
   On the page, the list under the Morphology's item "Horological
   Transmutation" is set in a fold, closed, under one line that names the
@@ -118,7 +120,9 @@ station lists its faces. An entry holds:
   operator's decision of 2026-12-01: prose comes closer on a phone, the
   record stays whole, and no field note becomes testimony. The unit tests
   refuse a `crafting.md` whose list does not fold, so an entry names that
-  item exactly so.
+  item exactly so. An entry with a song has a second such fold, the Sonic
+  Transmutation's, set as this one is ([The song's making](#the-songs-making)
+  gives it).
 
   A section writes no link to the site's own pages: the render makes them,
   so that every entry links alike and its words stay the draft's. On the
@@ -127,17 +131,22 @@ station lists its faces. An entry holds:
   station's place on its domain's page, and the first use of an entry's name
   to the entry, so that a face's notes that name another face of its chord
   link to it; a later use, in the same section or another, does not. Each
-  region counts on its own: the open page, Provenance, and the Morphology's
-  fold within Provenance. Within each, the first use of each links, and a use
-  in one is no first use for another. A name
-  matches whole and as written, case and diacritics and all, so a draft
-  names a station as the Wheel does (`Samāna`, `Prāṇa`) and a face by its
+  region counts on its own: the open page, Provenance, and each of the
+  Morphology's folds within Provenance. Within each, the first use of each
+  links, and a use in one is no first use for another. A name matches whole
+  and as written, case and diacritics and all, so a draft names a station as
+  the Wheel does (`Samāna`, `Prāṇa`) and a face by its
   name (`Athanor`). An entry links neither its own station nor itself, a
   name two stations bear links to neither, and a name that is also a term's
   form links to the term.
 
-`entry.toml` has those fields and no other, and `site check` refuses a
-field or a file outside these lists.
+- `song.md`, only where the entry has a song with words: the lyrics, as
+  Markdown text. It stands beside a `[song]` table in `entry.toml`, and
+  [A song](#a-song) gives both.
+
+`entry.toml` has those fields, and the `[song]` table of
+[A song](#a-song), and no other, and `site check` refuses a field or a file
+outside these lists.
 
 An entry's `number` is its station's number in the Wheel's canonical
 sequence: the `seq` of the station in `site/wheel/` that lists its face.
@@ -213,6 +222,117 @@ a view that holds none of the site's text has none to give an agent.
 The entry's data list carries the page as a row, `Full screen`, whose value
 links `escapewheel.org/faces/<face>/`, the origin shown as typed without its
 scheme; the entry's twin carries the same row.
+
+### A song
+
+An entry may carry a song, and an entry without one is as it always was. A
+song is an MP3 kept outside this repository and named by its own bytes
+([ADR 0011](adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md)),
+so the entry holds its title, its credit, and the file's hash and size, and
+the site derives where the file is served.
+
+**The format.** `entry.toml` holds a `[song]` table, and `song.md` beside it
+holds the lyrics where the song has words:
+
+```toml
+[song]
+title = "…"        # the song's title, as shown
+credit = "…"       # optional: the credit line, one line of text
+sha256 = "…"       # the SHA-256 of the audio file, 64 lowercase hex digits
+bytes = 5812345    # the audio file's size
+```
+
+A song without words has no `song.md`, and a `song.md` with no `[song]` is
+refused. The lyrics are Markdown text: a blank line ends a stanza, and each
+line of a stanza is kept as written, with no break of its own to add.
+
+**The address.** `site/site.toml` holds `audio`, a path under the site's own
+origin, as `audio = "/audio"`. A song is served at the audio path, its
+`sha256`, and `.mp3`, as `/audio/<sha256>.mp3`; the address is derived and
+never written in an entry. The path begins with one `/`, does not end in
+one, holds no `..`, `?`, `#`, or `:`, and is none the render writes, and the
+render writes nothing under it. WeForge's own server places, serves, and
+backs up the files; those are weforge-infra's and not this repository's. A
+file at an address never changes, so a corrected song is a new address.
+
+**The page.** A section, Song, stands after Function and role and before
+Provenance, open, under the anchor `#song`. It holds the title, an
+`<audio controls preload="none">` that fetches nothing until it is played,
+the credit set as a note where the entry gives one, and the lyrics in a
+closed `<details class="lyrics">` labeled Lyrics. The lyrics link no term,
+since verse is not prose, and the title and the lyrics are in the entry's
+search text. The twin carries `## Song`, the title, the credit, the link
+"The audio, as MP3" (a draft of the words, the operator's to change on the
+live site), and the lyrics, open; the feed's item carries the same with the
+audio control and an enclosure of type `audio/mpeg` and the file's size.
+
+#### The song's making
+
+An entry with a song holds, in its Morphology, three groups: the Symbolic
+Reduction, which the face and the song share; the Horological
+Transmutation, the face's making; and the Sonic Transmutation, the song's.
+This is the operator's decision of 2026-12-02 (05:39Z), with their reason:
+the face and the song are two sigils from one reduction, so the record shows
+both makings side by side, and later songs read the earlier songs' sound
+from the published entries. The group is a top-level item of the
+Morphology's list named "Sonic Transmutation", with a list under it, beside
+"Horological Transmutation"; its place among the three is the text's.
+
+On the page the list under each of the two Transmutations is set in a fold
+of its own, closed, under one line that names its items by the words before
+each one's colon, as the Horological Transmutation's has been set since
+2026-12-01, and for the same reason: prose after it comes closer on a phone,
+and the record stays whole. Left open, the song's making would stand forward
+of the face's, which is the opposite of side by side. Each fold is a region
+of links within Provenance, so a term links at its first use within each.
+The twin and the feed carry both whole and open, and the search text keeps
+their words and leaves the lines out. An entry without a song renders byte for
+byte as it did before.
+
+#### What `site check` and the commands prove
+
+`target/bin/site check` refuses:
+
+- a `[song]` with an empty title, a credit of more than one line, a hash that
+  is not 64 lowercase hex digits, or a size of 0 or above 20 MiB;
+- a `song.md` with no `[song]`;
+- an entry with a `[song]` whose Morphology does not hold a Sonic
+  Transmutation with its list, once, and an entry with no `[song]` whose
+  Morphology holds one, so that every published song says how it was made,
+  and an entry with a song may not leave its Morphology out;
+- an audio file anywhere under `entries/`, by its extension (`.mp3`, `.m4a`,
+  `.aac`, `.ogg`, `.oga`, `.opus`, `.flac`, `.wav`, `.aif`, `.aiff`) or by
+  an MP3 or ID3 start; and
+- an audio setting that is not a path of the form above.
+
+Before a file is placed, `target/bin/site song <file>` reads an MP3 that is
+in no repository, by the rule the host holds at its own door, so that a file
+the site passes is one the host takes. It refuses a file larger than 20 MiB
+(20,971,520 bytes: eight minutes at an MP3's highest rate, 320 kbit/s, is
+about 18.3 MiB); a file that carries an ID3 tag or an APE tag, naming the
+tag and how it is stripped
+(`ffmpeg -i <in> -map_metadata -1 -id3v2_version 0 -write_id3v1 0 -c:a copy <out>`);
+and any file that is not a bare MP3, which is MPEG audio Layer III frames
+from its first byte to its last and nothing else, each frame's header read
+and its length followed to where the next begins. A file it accepts, it
+describes in three lines, the first two for `entry.toml` and the third for
+the placing:
+
+```text
+sha256 = "<64 hex digits>"
+bytes = <n>
+place it at /audio/<sha256>.mp3, under the site's origin
+```
+
+`target/bin/site song --served <entry>` fetches the entry's song from the
+live site and compares its hash and size with the entry's, saying which
+differs, for the day the file is placed. Both forms exit 1 with a reason
+when they refuse.
+
+A song is placed first and its entry published after. `site publish` asks
+the live site, for each entry with a song, one `HEAD` of its address, and
+refuses to publish unless each answers 200 with a `Content-Length` equal to
+the entry's `bytes`; where no entry has a song it asks nothing.
 
 ## The Wheel's domains
 
@@ -443,16 +563,16 @@ later use on that page; each definition in the glossary links the terms it
 uses on its own, at the first use of each within it. This is the operator's
 decision of 2026-12-01, by their account of the cross-linking discipline,
 and it supersedes the rule of the first use in each section. A fold, as the
-Morphology's "Horological Transmutation", links as a definition does: at
-the first use of each term within it, and counting for no first use outside
-it, so a term may link twice on a page. This is the operator's decision of
-2026-12-01, which keeps the rule above for the page's open prose: a term
-links where a reader first meets it, and a reader who never opens a fold
-never meets what is inside it. An entry's Provenance is such a region on
-its own, by the same rule, with the Morphology's fold a region within it
-([An entry](#an-entry) gives the page). A definition of
-a lineage or a discipline links on to a source in that lineage's own
-tradition. A reader of an entry is so two steps from the passage that sets a
+Morphology's "Horological Transmutation" or "Sonic Transmutation", links as
+a definition does: at the first use of each term within it, and counting for
+no first use outside it, so a term may link twice on a page. This is the
+operator's decision of 2026-12-01, which keeps the rule above for the page's
+open prose: a term links where a reader first meets it, and a reader who never
+opens a fold never meets what is inside it. An entry's Provenance is such a
+region on its own, by the same rule, with each of the Morphology's folds a
+region within it ([An entry](#an-entry) gives the page). A definition of a
+lineage or a discipline links on to a source in that lineage's own tradition. A
+reader of an entry is so two steps from the passage that sets a
 term out: the exact term, glossed and linked, and then its source. The
 design is
 [The glossary pass](superpowers/specs/2026-11-30-glossary-pass-design.md);
@@ -684,6 +804,12 @@ sh tools/build-tool.sh site
 target/bin/site preview                # or --port <n>; the default is 8460
 ```
 
+A draft's song is heard before it is placed: `site preview --audio <dir>`
+serves `<dir>/<name>.mp3` at the audio path, as `audio/mpeg`. The folder
+holds the MP3s outside the repository; a name with a `/`, a `\`, or `..`, a
+name that is not `.mp3`, a file the folder lacks, and every address when no
+folder is given take the site's own 404.
+
 It renders the working tree with the specimen (`/design/`) and any drafted
 entry into `target/preview/`, and serves it on Babbie's tailnet address and
 on 127.0.0.1, never on a public interface. It renders again when a page is
@@ -768,6 +894,17 @@ bytes, so a card that changes takes a new address while its page keeps its
 own. An app that keeps a shared page's image by the image's address, as
 WhatsApp does, then fetches the changed card instead of showing the old one.
 The card's former address is no longer served.
+
+**The proof of songs.** After it renders, and before it commits anything,
+`site publish` asks the live site for each entry's song, as [what `site
+check` and the commands prove](#what-site-check-and-the-commands-prove)
+gives, and refuses to publish while one is not served as its entry says.
+
+**The weight.** `site render`, not as a preview, refuses a site whose files
+come to more than 112 MiB, naming its five heaviest files. WeForge Pages
+refuses a site above 128 MiB, and the guard meets that limit at home, with a
+message, in place of a failed publish. A song's audio is served apart from
+the rendering and is not counted.
 
 **A missing address.** WeForge Pages serves the file `404.html` at the
 root of `pages`, with status 404, for any address the site does not hold.

@@ -371,9 +371,16 @@ The draft is written in this site's own form, so the copy converts
 nothing: the Formulation opens with the statement of intent as a block
 quote (`> …`), and `crafting.md` is the name's line as a paragraph, then a
 list whose groups are named "Symbolic Reduction" and "Horological
-Transmutation". Where a file is not in that form, put it in the form the
-other entries keep, and report it under section 10. A file the draft does
-not hold has no file here.
+Transmutation" and, where the draft has a song, "Sonic Transmutation".
+Where a file is not in that form, put it in the form the other entries keep,
+and report it under section 10. A file the draft does not hold has no file
+here.
+
+Where a working's folder supplies a song, it joins the entry by the format
+in [docs/site.md](site.md#a-song), its making as the Morphology's Sonic
+Transmutation, and is placed before the entry is published; how the folder
+carries it is set with the craft's rule for a song, when that rule is
+written.
 
 Two things are still checked, both from
 [what holds for every entry](#what-holds-for-every-entry). In the Field

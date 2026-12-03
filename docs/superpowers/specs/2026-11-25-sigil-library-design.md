@@ -964,6 +964,19 @@ published in its public library, and is an `https` address. The link reads
 entry does not name the library, and the address shows where it leads. `published` is a date alone, and an entry
 carries one date.
 
+(Superseded on 2026-12-02 as to the closed list of fields and of files, by
+[the bridges design](2026-12-02-bridges-structure-design.md) and
+[ADR 0011](../../adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md),
+by the operator's decision of 02:58Z that a song's audio is kept outside the
+repository and served from WeForge's own server: an entry may hold a `[song]`
+table in `entry.toml`, with a `title`, an optional `credit`, and the audio
+file's `sha256` and `bytes`, and a `song.md` of its lyrics beside it. The
+decision's reason, as the operator was given it: a year of daily songs is
+small for WeForge's own disk; WeForge Pages' limit is a setting for each site
+and not a lack of storage; and another provider would add an account, a bill,
+and another host. ADR 0011 holds the whole. The other fields and files
+stand.)
+
 **Tags.** A tag names something a reader may come looking for, such as a
 failure mode in her own life, so that she is led straight to the entries
 that bear on it. The tags come from the operator's canonical vocabulary,
