@@ -664,8 +664,6 @@ window.ready = true;
     check(dial2.bottom <= copy2.top, `at 390 px the door's face stands above its text (face to ${dial2.bottom}, text from ${copy2.top})`);
     const narrow = await dials(phone, false);
     check(narrow.length > 0 && narrow.every(w => w === 88), `at 390 px every small face on the home page, a chord's apart, is 88 wide (${[...new Set(narrow)]})`);
-    const chorded = await dials(phone, true);
-    check(chorded.length > 0 && chorded.every(w => w >= 64 && w <= 88), `at 390 px a chord's faces stay between face-least and 88 (${[...new Set(chorded)]})`);
     await phone.close();
   }
   {
@@ -832,6 +830,12 @@ window.ready = true;
       // screen, apart from chords; there the chords alone are held to it.
       if (width === 390) check(await sideways(p), `at ${width} px ${path} fits the screen`);
       else check(await p.evaluate(() => [...document.querySelectorAll(".faces, .chord-faces")].every(row => row.getBoundingClientRect().right <= document.documentElement.clientWidth + 0.5)), `at ${width} px every chord on ${path} stands inside the screen`);
+      if (path === "/" && width === 390) {
+        // The home page's 88 holds for every small face but a chord's,
+        // which shrink to share their row, down to geometry.face-least.
+        const chorded = await p.evaluate(() => [...document.querySelectorAll(".domains .turn.chord .dial")].map(d => d.getBoundingClientRect().width));
+        check(chorded.length > 0 && chorded.every(w => w >= 64 && w <= 88), `at 390 px a chord's faces on the home page stay between face-least and 88 (${[...new Set(chorded)]})`);
+      }
       if (path === "/wheel/hub/") {
         const rows = await chords(p);
         check(rows.every(even) && rows.every(ordered) && rows.every(row => row.every(w => w.width >= 74)), `at ${width} px a chord's faces keep one size, at least the least, in casting order (${rows.map(r => r.map(w => w.width.toFixed(0)).join("/")).join(", ")})`);
