@@ -43,7 +43,10 @@ order of work. No 6 Cupel was the first entry carried this way.
   else in the folder is private: its notes and its private field notes
   hold people and places that do not go public. The session never has
   them, and nothing of them is copied into an entry. This is the
-  operator's constraint.
+  operator's constraint. The keepers' store of songs, a directory on Babbie
+  outside every repository, is read the same way: it holds one file of the
+  song's, named by the hash `working.toml` gives, and the routine reads
+  that file and nothing else there ([The song's audio](#the-songs-audio)).
 - **Field notes are the observations.** They read as an anthropologist's
   notes: what was seen, felt, and done, with no line about the notes
   themselves. No sentence says whether an observation is contemporaneous
@@ -120,15 +123,19 @@ disk. Do not read `sigil-workings` any other way: not its checkout on
 Babbie, and not its repository on GitHub.
 
 - `working.toml`: `number`, `working`, `stage`, `face`, `tags`, and
-  `wear_closed`.
+  `wear_closed`; and, where the working has a song, its `[song]` table.
 - `entry/`: one Markdown file for each section the operator publishes, named
   as this repository names them, and in this site's own form. `crafting.md`
-  is the section the operator's craft calls Morphology.
+  is the section the operator's craft calls Morphology. Where the working
+  has a song, `entry/` also holds `song.md`, the lyric, where the song has
+  words, and `song-crafting.md`, the song's making, which is not a section
+  of its own: section 5 joins it into `crafting.md`.
 
 Without `wear_closed`, or without `entry/field-notes.md`, the entry waits;
-tell the liaison which is missing. The operator may still be revising the
-draft: take it again, into a new empty directory, before publishing, and
-take any change.
+tell the liaison which is missing. So it does for a song whose audio is not
+kept, as [The song's audio](#the-songs-audio) says. The operator may still
+be revising the draft: take it again, into a new empty directory, before
+publishing, and take any change.
 
 ## 3. The face's code: the sealing
 
@@ -366,6 +373,8 @@ working's `entry/` to the file of the same name in `entries/<n>-<face>/`.
 | `entry/crafting.md` | `crafting.md` |
 | `entry/reflections.md` | `reflections.md` |
 | `entry/field-notes.md` | `field-notes.md` |
+| `entry/song.md`, where `working.toml` has `[song]` and the song has words | `song.md` |
+| `entry/song-crafting.md`, where `working.toml` has `[song]` | none: joined into `crafting.md`, as below |
 
 The draft is written in this site's own form, so the copy converts
 nothing: the Formulation opens with the statement of intent as a block
@@ -377,10 +386,28 @@ and report it under section 10. A file the draft does not hold has no file
 here.
 
 Where a working's folder supplies a song, it joins the entry by the format
-in [docs/site.md](site.md#a-song), its making as the Morphology's Sonic
-Transmutation, and is placed before the entry is published; how the folder
-carries it is set with the craft's rule for a song, when that rule is
-written.
+in [docs/site.md](site.md#a-song). The entry's `entry.toml` takes the
+`[song]` table of `working.toml`, field for field, after `tags`; the
+entry's `song.md` is the folder's `entry/song.md`, where there is one, and
+a song without words has none. The song's making is the Morphology's Sonic
+Transmutation, and is joined into `crafting.md` by the entry's routine and
+not by the draft, since the face's and the song's makings are written apart
+and the face's may be rewritten until the entry is published. The joined
+`crafting.md` holds:
+
+- the face's paragraph or paragraphs, as the draft's `entry/crafting.md`
+  gives them, then the paragraph of `entry/song-crafting.md`, before the
+  list;
+- the list as `entry/crafting.md` gives it, ending with its last top-level
+  item, then the `Sonic Transmutation` item of `entry/song-crafting.md`,
+  with the list under it, as the list's last top-level item.
+
+Both are copied word for word, and nothing between them is written or
+reworded here. A `song-crafting.md` that is not a paragraph and that one
+item, or a `crafting.md` that has no list to set the item after, is a gap
+(section 10); the entry waits for it. `site check` holds the join to the
+format: an entry with a `[song]` holds the Sonic Transmutation once, and an
+entry without one holds none.
 
 Two things are still checked, both from
 [what holds for every entry](#what-holds-for-every-entry). In the Field
@@ -393,9 +420,11 @@ phrase: zero copula, zero infinitive, pure present-state"). Either is
 reported under section 10.
 
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and
-`tags` from `working.toml`, in its order. A word of a tag shown otherwise
-than written gains its line in `site/tags.toml`. Then, in the same change
-and in this order, the face joins its station and the Escape Wheel:
+`tags` from `working.toml`, in its order, and `[song]` as above, which
+stands last, after every top-level key, `library` included. A word of
+a tag shown otherwise than written gains its line in `site/tags.toml`.
+Then, in the same change and in this order, the face joins its station and
+the Escape Wheel:
 
 1. Place the face's name in its station's `faces` in `site/wheel/` by
    casting order: after the faces of earlier castings, and before any face
@@ -411,6 +440,84 @@ and in this order, the face joins its station and the Escape Wheel:
 
 At a return, the line numbers of the prayers after the one placed move by
 one. Nothing reads those numbers but Prayer Wheel's own log.
+
+### The song's audio
+
+The audio of a song is in no repository. The keepers' store holds it on
+Babbie, outside every checkout, as one file for each song, named by the
+SHA-256 of its bytes, which is the `sha256` of the working's `[song]`:
+
+```sh
+song=~/.local/share/sigil-songs/<sha256>.mp3
+```
+
+The routine reads that one file and no other there. Where `working.toml`
+has `[song]` and the store holds no file of that name, the entry waits,
+and the liaison hears that the audio is lacking, with the hash.
+
+Prove the file against the table, and read what it shows:
+
+```sh
+target/bin/site song "$song"
+"$(node tools/frames/ffmpeg-path.mjs)" -hide_banner -i "$song" 2>&1 | grep Duration
+grep -c '^\[' entries/<n>-<face>/song.md
+```
+
+- `site song` accepts the file as [docs/site.md](site.md#what-site-check-and-the-commands-prove)
+  gives, and the `sha256` and `bytes` it prints are the table's own. A
+  difference is not mended here: the entry waits, and the liaison hears
+  which differs.
+- The duration is read without an error and is above zero. The entry's
+  patch gives it in its description, as `ffmpeg` prints it (`hh:mm:ss.cc`).
+- The lyric holds no tag, which is a line that begins with a square
+  bracket, as `[Verse]`: a direction for the singing and no word of it. The
+  last command prints 0 (it also exits 1, as `grep` does with no match).
+  A song without words has no `song.md`, and nothing to count.
+
+Of the song, the routine checks what the file itself shows, its duration
+and its size, and that the lyric holds no tag. The check of form against
+the face's code stays the face's.
+
+The audio stays out of the repository and is served at the site's own
+address, `/audio/<sha256>.mp3`. This is the operator's decision of
+2 December 2026, with its reason (that WeForge hosts a song itself, with
+no new service, and no other provider's account, bill, or host), recorded
+with its date in
+[ADR 0011](adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md).
+It sets the order: the file is placed before the entry is published, and
+`site publish` refuses to publish an entry whose song the live site does
+not serve with the entry's size.
+
+**Placing.** The way is weforge-infra's: its `bin/place-song`, run from a
+checkout of that repository on Babbie, and its `docs/operations.md`,
+section "A site's audio", which gives the placing, its key, its lines, and
+its bounds. Run it on the file `song`:
+
+```sh
+(cd ~/src/weforge-infra && bin/place-song "$song")
+```
+
+It ends in one of its lines. `done:` and `unchanged:` leave the song
+placed. `refused:` and `failed:` leave it not placed: the entry waits, and
+the line is passed on to the Mayor, who coordinates the city's work, and
+the liaison hears what it lacks. A `warning:` line, which a placing prints after
+`done:` or `unchanged:` once the store is at or past eight tenths of
+either of its bounds, is passed on to the Mayor as a refusal would be: the
+warning has no check of its own, so the Mayor hears it from here. A
+warning does not stop the entry.
+
+Place the file once the patch has passed its review and is merged, and
+just before publishing (section 9), not as the draft is taken: the draft
+may be revised until then, a revised song is a new address, and only
+weforge-infra's written procedure takes a placed song out. The placing
+does not prove the song served: `target/bin/site song --served
+<n>-<face>` fetches it whole from the live site and compares its
+hash and size with the entry's, and `site publish` asks for it again.
+
+To hear a draft's song before it is placed, `site preview --audio
+~/.local/share/sigil-songs` serves the store's files at the audio path
+([docs/site.md](site.md#the-preview)); the store holds the file by the
+same name.
 
 ## 6. Check every fact of form against the code
 
@@ -491,8 +598,11 @@ no link. Commit, push the branch, and open the patch (the radicle skill).
 ## 9. Merge and publish
 
 Merge the patch into `main`, then publish from a clean checkout of the
-seed's canonical `main` ([site.md](site.md#publishing)). The entry is live
-when `https://escapewheel.org/entries/<n>-<face>/` serves it; mail the
+seed's canonical `main` ([site.md](site.md#publishing)). Where the entry
+has a song, place it between the two
+([The song's audio](#the-songs-audio)): `site publish` stops at a song the
+live site does not serve. The entry is live when
+`https://escapewheel.org/entries/<n>-<face>/` serves it; mail the
 liaison that it is live, with its address and the glossary pass's report,
 naming any term still unread (step 7). A fix found afterward is a new
 patch, merged and published the same way.
@@ -500,7 +610,8 @@ patch, merged and published the same way.
 Until the entry has `library`, the Installation page says "Not linked yet"
 of the face's page in the public library, and the entry links none. The
 address is the operator's to give, once the face is listed there; it goes
-into `entry.toml` in a patch of its own.
+into `entry.toml` in a patch of its own, among the top-level keys and
+above any `[song]`.
 
 Where the change touched the sitting's files, pack the new kit from `main`
 (step 3) and mail its SHA-256 with the next sealing's mail.
@@ -513,12 +624,14 @@ two paths and no other:
     git pull --ff-only
     git rm -r -q "$w/entry"
     sed -i 's/^stage = .*/stage = "published"/' "$w/working.toml"
-    printf 'entry = "https://escapewheel.org/entries/<n>-<face>/"\n' >> "$w/working.toml"
+    { printf 'entry = "https://escapewheel.org/entries/<n>-<face>/"\n'; cat "$w/working.toml"; } > "$w/working.toml.new"
+    mv "$w/working.toml.new" "$w/working.toml"
     git add "$w/working.toml"
     git commit -m "Retire a published entry's draft; the site holds it"
     git push
 
-Then delete that scratch directory. This is the only thing a session of
+The line goes first, since a line appended to a file that ends in a
+`[song]` table would belong to the table. Then delete that scratch directory. This is the only thing a session of
 this routine writes in `sigil-workings`.
 
 ## 10. The gaps
@@ -527,7 +640,8 @@ Where the draft did not give what the site needs (a section missing or
 unfinished, a file not in the site's form, a fact of form the code
 contradicts, a tag outside the ranges, a timing line in the Field notes,
 a claim of cause or a judgment of help or hindrance in the Field notes,
-Reflections that name no shift from the entries before them, or repeat one,
+a `song-crafting.md` or a `crafting.md` that the join of section 5 cannot
+take, a lyric that holds a tag, Reflections that name no shift from the entries before them, or repeat one,
 the method's rule restated in any section, a Formulation that does not open
 with the statement of intent as a block quote, a later casting's draft that
 calls itself a revision, correction, fix, or update of an earlier face of
