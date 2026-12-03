@@ -239,6 +239,16 @@ them.
      stands after it. Inside a double quotation a single mark is nothing,
      and inside a single quotation a double mark is nothing. A quotation
      left open runs to its block's end and no further.
+   - **A plural possessive inside a single quotation** does not close it.
+     A single mark that could close the quotation is taken for a plural
+     possessive, and passed, where the letter before it is `s`, a space
+     and a lowercase letter follow it, and a further mark that could close
+     the quotation stands later in the block with no mark between that
+     could open one. So `'the faces' code is yours'` is one quotation, and
+     in `'the gods' and your 'wheels'` the first closes at `gods'`.
+   - **A stretch** is the text of one block between its quotations. A
+     word's neighbors are the words next before it and next after it in
+     its stretch, whatever punctuation stands between.
    - **A word** is a run of letters; an apostrophe with a letter on each
      side joins them, so `you're` and `one's` are each one word. A word's
      head is what stands before its first apostrophe.
@@ -250,13 +260,13 @@ them.
      first letter capital, or all in capitals; `I` is the capital alone.
      Clause 12: an exclamation mark.
    - **A statement's words.** A refused word of two or more letters that
-     is all in capitals passes where the word before it or the word after
-     it, in the same stretch of text, is also all in capitals and of two
-     or more letters: it is a word of a statement, as `MY` in THIS MY
-     WISH. An `I` passes so only where every neighbor it has is such a
-     word.
-   - **A letter among letters.** An `I` passes where the nearest word
-     before it or after it is a single capital letter, with nothing
+     is all in capitals passes where one of its neighbors is also all in
+     capitals and of two or more letters: it is a word of a statement, as
+     `MY` in THIS MY WISH. An `I` passes so only where it has a neighbor
+     and every neighbor it has is such a word; an `I` alone in its
+     stretch is refused.
+   - **A letter among letters.** An `I` passes where one of its
+     neighbors is a single capital letter, with nothing
      between them but spaces and commas, or but spaces, commas, and one
      `and` or `or`: as in `T H I S M Y W`, in `(I, A, E, U)`, and in
      `(A, E, O, and I)`.
@@ -268,18 +278,27 @@ them.
    - **`(i)`** is no pronoun, the capital alone being one.
 
    What these rules cannot tell is in the spec's Limits, and two more
-   limits are theirs: an inch mark written `"` opens a quotation, and a
-   plural possessive inside a single quotation closes it early, so that a
-   pronoun after it in that quotation is refused. Each errs toward a
-   refusal a writer can see and mend with double marks.
+   limits are theirs. An inch mark written `"` opens a quotation, which
+   hides a pronoun after it in its block: that one errs toward a pass. And
+   inside a single quotation a plural possessive is told from a closing
+   mark only by what follows it. One that stands before a capital, a
+   digit, or a mark of punctuation still closes its quotation early, and a
+   pronoun after it there is refused, which a writer can see and mend with
+   double marks; and a quotation that ends on a word in `s`, with a
+   lowercase word after it and a plural possessive later in the block,
+   runs on to that possessive, and a pronoun between them passes.
 8. **Where the tests of the check stand** (library record, 1 and 2). The
    check's edge cases are many and belong to one function with no file
    behind it, so they are tested at that function: the reference's block
    of cases, read from the file and judged case by case, and a few unit
-   tests of `prose`. Each kind of source the check reads then has one test
-   through `site check` on a made-up site, which proves that the source is
-   read, with the right place, and reported; the cases are not repeated
-   there. The repository's own text is one test of its own. The order of
+   tests of `prose`. Each kind of source the check reads is then tested
+   through `site check` on a made-up site, with each of the four refusals,
+   as the spec asks: that proves the source is read, with the right place,
+   and reported, and the edge cases are not repeated there. The facets'
+   notes are written in the program and no made-up site can change them,
+   so the check's reading is in two functions a test can call, one that
+   gathers every text and one that judges a text, and the notes are proven
+   through them. The repository's own text is one test of its own. The order of
    an entry's page is tested through `site render` on made-up sources and
    never on the list that sets it.
 9. **The Method page's sentence, as this plan sets it.** The spec has the
@@ -416,8 +435,8 @@ closes with the third, so that a convoy's first step holds the stop.
 The site's voice is written down as one reference, `site/voice.md`, and
 `site check` gains its one check of prose, which holds the four rules a
 machine can enumerate and is tested against the reference's own block of
-cases. The render serves the reference as written at `/voice.md`, for the
-agents and the skills that write for the site. Four Functions and one
+cases. The render serves the reference as written at `/voice.md`, and
+`llms.txt` lists it. Four Functions and one
 sentence of the Method page are reworded to the reference, the decision is
 recorded, and the documents that held rules of voice point to the
 reference in their place.
@@ -529,6 +548,8 @@ Verify: `cargo test -p site --lib voice` passes, with Step 1's tests, and
           ("It reads 'being (you) is born' there.", vec![]),
           ("It reads 'the cauldron's space, yours to hold' there.", vec![]),
           ("The faces' code is your code, and the entries' text.", vec![1]),
+          ("It reads 'the faces' code is yours' there.", vec![]),
+          ("They read 'the gods' and your 'wheels' there.", vec![1]),
           ("An open \"quotation runs to the block's end, you see", vec![]),
       ] {
           assert_eq!(clauses(line, Place::Elsewhere), want, "{line}");
@@ -549,7 +570,7 @@ Verify: `cargo test -p site --lib voice` passes, with Step 1's tests, and
       ] {
           assert_eq!(clauses(line, Place::Elsewhere), Vec::<u8>::new(), "{line}");
       }
-      for line in ["It is MY wish.", "The LBRP I performed.", "Then I, alone, turned it."] {
+      for line in ["It is MY wish.", "The LBRP I performed.", "Then I, alone, turned it.", "I"] {
           assert_eq!(clauses(line, Place::Elsewhere), [3], "{line}");
       }
   }
@@ -561,8 +582,9 @@ Verify: `cargo test -p site --lib voice` passes, with Step 1's tests, and
   Decisions 6 and 7, and add `pub mod voice;` to `lib.rs`. `prose` reads
   with `Parser::new_ext(text, Options::empty())`, the parser and options
   that render the text. `refusals` gives its refusals in the text's order,
-  each word as the text writes it, and `!` as the word of clause 12.
-  `Case` and `cases` are Task 1.2's.
+  each word as the text writes it, and `!` as the word of clause 12. A
+  block with no word in it gives no string. `Case` and `cases` are
+  Task 1.2's.
 - **Step 4: Check.** `cargo test -p site --lib voice`, then `bin/check`.
   Expected: pass.
 - **Step 5: Commit.**
@@ -590,14 +612,14 @@ reference's own block, and `bin/check` passes.
 
   #[test]
   fn the_references_cases_are_read_from_its_one_block() {
-      let cases = cases(&reference()).unwrap();
-      assert!(cases.len() >= 30, "{}", cases.len());
-      assert!(cases.contains(&Case {
+      let found = cases(&reference()).unwrap();
+      assert!(found.len() >= 40, "{}", found.len());
+      assert!(found.contains(&Case {
           refused_by: Some(3),
           place: Place::Elsewhere,
           text: "I chose copper for the hands.".to_owned(),
       }));
-      assert!(cases.contains(&Case {
+      assert!(found.contains(&Case {
           refused_by: None,
           place: Place::Witness,
           text: "I chose copper for the hands.".to_owned(),
@@ -627,8 +649,10 @@ reference's own block, and `bin/check` passes.
   plan's, drawn from the site's text as `main` holds it or made up and
   marked so; a clause's reason is the spec's where the spec gives one and
   otherwise says which decision it follows from. It links no page of the
-  site, since the render's own check reads every `.md` it serves as a twin
-  and holds its links to twins. Check each quoted sentence against its
+  site, since the render's own check reads every `.md` it serves as a twin,
+  takes whatever follows `](` in it for a link, a case of the block
+  included, and holds an address within the site to resolve and to lead to
+  a twin; so the one case of a link's address names another host. Check each quoted sentence against its
   place on `main` before the commit, and where a sentence there differs,
   stop and say so on the bead.
 
@@ -786,8 +810,9 @@ record.
   record.
 - Passes: the Hub's page, of its first station: "The clearing of the
   vessel and the dissolving of its residue."
-- Fails, made up: "The face is worn for three days, and each sitting opens
-  at noon."
+- Fails, described and not written out, since a specimen of it would be
+  what the clause keeps off the site: a sentence that gives how long a
+  face is worn, or when a sitting begins.
 
 ### 11. No field note leaves its frame
 
@@ -837,9 +862,23 @@ Each surface has its cadence, and some have clauses of their own.
 Short declaratives that state what is, as a working's own statement does.
 The door's text links no term.
 
+- Reason: the door shows the live face, says what the Wheel is, and gives
+  the routes in, and its links are only those routes (the operator's
+  decision of 3 December 2026).
+- Passes: where the home page opens: "Three ancient ideas. One escape
+  wheel."
+- Fails, made up: "Welcome to a site that sets out, at some length, to
+  explain what the Wheel is and why it was made."
+
 ### The pages of copy: expository
 
-The Method, the colophon, Approaches, and Installation.
+The Method, the colophon, Approaches, and Installation. A page of copy
+says what is so, in full sentences, and gives its reasons.
+
+- Passes: the colophon: "Where a face's code reads a heart rate, a step
+  count, or a battery level, fixed and neutral values are supplied, since
+  a browser has none."
+- Fails, made up: "Heart rate? Steps? Battery? All simulated."
 
 ### An entry
 
@@ -862,6 +901,10 @@ against. It says nothing there, either, of what the working does to anyone.
 **Operational synthesis.** The tradition's account. Where the working
 reaches past its tradition, the sentence says so.
 
+- Passes: Tide Basin: "Its attention is diffused, a reach that is the
+  working's and not the vāyu's."
+- Fails, made up: "Prāṇa diffuses the attention across the whole field."
+
 **Formulation.** An entry holds its own working. What every working shares
 is stated once, on the Method page: the verbless statement, the opening
 formula, and the state named without negative or avoidant framing. No
@@ -869,8 +912,18 @@ section of an entry restates it; each holds only what is unique to its
 working. This is the operator's decision of 27 November 2026: the shared
 method belongs where the method is taught.
 
+- Passes: Salt & Void: "The qualifiers are postpositive."
+- Fails, made up: "The statement is verbless, as every statement of the
+  Wheel is."
+
 **Morphology.** A specification, true to the face's code in every fact of
 form.
+
+- Reason: a fact of form rests on the face's code, by clause 8.
+- Passes: Datum Zero: "Full unique consonants (10): T, H, S, M, Y, W, N,
+  D, G, R."
+- Fails, made up: "The hands are of brushed steel", of a face whose code
+  draws no such finish.
 
 **Reflections.** A Reflection names a real change in the craft from the
 workings before it, in material, motion, polarity, layout, or the craft's
@@ -884,6 +937,9 @@ added what no other section does, the transitions that make the Wheel one
 movement, and the later ones had decayed into commentary on design. The
 form is the subject of a sentence. An "I" is a witness's, never a maker's.
 
+- Passes: Meniscus: "Meniscus exposed the hardening of a house style."
+- Fails, made up: "The dial is handsome, and its palette is warm."
+
 **Field notes** have a section of their own, below.
 
 ### The glossary: lexicographic
@@ -891,6 +947,10 @@ form is the subject of a sentence. An "I" is a witness's, never a maker's.
 A definition says only what its source says, and a sentence of the site's
 own says that it is the site's. The rule is recorded in the repository,
 under `docs/adr/`, in the record on the glossary's sources.
+
+- Passes: Psychic censor: "The account is the site's own."
+- Fails, made up: "The psychic censor screens what reaches the
+  subconscious.", with no word on whose account it is.
 
 ## The Field notes
 
@@ -1015,7 +1075,9 @@ pass              | The gloss reads “you yourself are seated” in its source.
 pass              | Its chapter 40 says 'being (*you*) is born of *wu*' of the term.
 pass              | Here the Hub takes it as 'the cauldron's space that holds the current'.
 refuse 1          | The faces' code is your code, and the entries' text.
-pass              | [The first entry](/entries/you-and-me/) opens the Wheel.
+pass              | The gloss reads 'the faces' code is yours' in its source.
+refuse 1          | The glosses read 'the gods' and your 'wheels' there.
+pass              | [The first entry](https://example.org/your-own/) opens the Wheel.
 pass              | The field is named `your_name` in the face's code.
 pass              | > You are the wheel.
 refuse 2          | We keep each face as its code.
@@ -1023,9 +1085,11 @@ refuse 2          | The faces are our record.
 refuse 2          | Let's turn to the dial.
 pass              | A working names one state in a single verbless line: *THIS MY WISH*, then the state.
 pass              | Statement of intent: THIS MY WISH A BANISHING DEEP AND TRUE.
+pass              | Its clauses are THIS MY WISH, FIVE SHEATHS, and ONE BELL.
 refuse 3          | It is MY wish.
 refuse 3          | I chose copper for the hands.
 pass witness      | I chose copper for the hands.
+refuse 3          | I
 refuse 3          | The coincidence stood out to me as a synchronicity.
 pass witness      | The coincidence stood out to me as a synchronicity.
 refuse 3          | The palette carries my own habit.
@@ -1040,7 +1104,7 @@ pass              | The four are named there ([*The Sublime Attitudes*](https://
 pass              | The transform is defined in §1.14(i) of its source.
 refuse 12         | The face is live!
 pass              | The source's own line reads "Behold!" and no more.
-refuse 2 witness  | We wore the face for a day.
+refuse 2 witness  | We watched the second hand turn.
 refuse 1 witness  | You would have seen the glow.
 refuse 12 witness | The glow came back!
 ```
@@ -1087,40 +1151,52 @@ stands.
 - **Step 1: Write the failing tests,** each on `common::site()` with one
   entry (`entry(s.path(), 0, "salt-and-void", "Salt & Void")`), in the
   file's own manner (`has`, `lacks`, `problems`).
-  - `the_voice_is_held_in_every_kind_of_source`: for each row, the test
-    writes the source, asserts with `has` that a problem holds the row's
-    place and `clause 1 of site/voice.md`, and restores the source.
+  - `each_refusal_is_held_in_every_kind_of_source`: for each row of the
+    table, and for each of the four refusals, the test writes the row's
+    source with a made-up sentence that holds the refusal's word, asserts
+    with `has` that a problem holds the row's place and the refusal's
+    clause, as `clause 1 of site/voice.md`, and restores the source. The
+    four words are `yours` (clause 1), `ours` (clause 2), `mine` (clause
+    3), and an exclamation mark (clause 12), each in a sentence of its
+    own, as "The face is yours.", "The face is ours.", "The face is
+    mine.", and "The face is live!".
 
     | The source written | The problem's place |
     |---|---|
-    | `site/copy/install.md`, with a paragraph "The face is yours." added | `site/copy/install.md` |
-    | `site/copy/door.md`, "Your Wheel.\n\n[The first entry](/entries/0-salt-and-void/)\n" | `site/copy/door.md` |
-    | `site/wheel/0-hub.md`, with a paragraph "It waits for you." added | `site/wheel/0-hub.md` |
-    | `site/wheel/0-hub.toml`, its `theme` set to "Clearing, for you" | `site/wheel/0-hub.toml: its theme` |
-    | `site/wheel/0-hub.toml`, its first station's `line` set to "Your vessel, cleared." | `site/wheel/0-hub.toml:` and that station's name |
-    | `site/wheel/layers.toml`, its `title` set to "Your layers" | `site/wheel/layers.toml: its title` |
-    | `site/site.toml`, its `summary` set to "Faces for your watch." | `site/site.toml: its summary` |
-    | `site/glossary.toml`, by `common::glossary`, one term of the site's own whose definition is "A face of yours." | `site/glossary.toml:` and the term's name |
-    | `entries/0-salt-and-void/function.md`, "It clears your vessel.\n" | `entries/0-salt-and-void/function.md` |
-  - `the_other_refusals_name_their_clause`: in
-    `entries/0-salt-and-void/synthesis.md`, "We braid the two." draws
-    `clause 2`; "The braid holds!" draws `clause 12`; and "I braided the
-    two." draws `clause 3`.
+    | `site/copy/install.md`, with the sentence added as a paragraph | `site/copy/install.md` |
+    | `site/copy/door.md`, the sentence, then "[The first entry](/entries/0-salt-and-void/)" | `site/copy/door.md` |
+    | `site/wheel/0-hub.md`, with the sentence added as a paragraph | `site/wheel/0-hub.md` |
+    | `site/wheel/0-hub.toml`, its `theme` set to the sentence | `site/wheel/0-hub.toml: its theme` |
+    | `site/wheel/0-hub.toml`, its first station's `line` set to the sentence | `site/wheel/0-hub.toml:` and that station's name |
+    | `site/wheel/layers.toml`, its `title` set to the sentence | `site/wheel/layers.toml: its title` |
+    | `site/site.toml`, its `summary` set to the sentence | `site/site.toml: its summary` |
+    | `site/glossary.toml`, by `common::glossary`, one term of the site's own whose definition is the sentence | `site/glossary.toml:` and the term's name |
+    | `entries/0-salt-and-void/function.md`, the sentence | `entries/0-salt-and-void/function.md` |
+  - `the_facets_notes_are_read_and_judged_as_any_text`: the facets'
+    notes are written in the program, so they are proven through the two
+    functions of Step 3. `texts(root)` holds one text for each of
+    `source::FACETS`, at `tools/site/src/source.rs: the note of <key>`,
+    whose words are that facet's note; and `voiced` of a text at that
+    place whose words are each of the four sentences above gives one
+    problem, with that place and the sentence's clause.
   - `a_first_person_stands_in_the_notes_and_the_reflections_alone`: "I
     watched the second hand.\n" passes as `field-notes.md` and as
     `reflections.md` (`lacks(…, &["site/voice.md"])`), and is refused, with
     `clause 3`, as each of `function.md`, `synthesis.md`, `formulation.md`,
-    and `crafting.md`.
+    and `crafting.md`; "The face is yours.", "The face is ours.", and "The
+    face is live!" are each refused in `field-notes.md` and in
+    `reflections.md` as well.
   - `what_a_page_does_not_show_as_prose_is_not_read`: in `synthesis.md`,
     each of a block quote ("> You turn it.\n"), a code span, a link whose
     address holds `/your-own/`, a double quotation, and a single quotation
     passes; a glossary term's source whose `cite` and `at` hold "you"
     passes.
   - `the_references_cases_are_held_by_the_check`: with one case of
-    `site/voice.md` remarked (the line `refuse 3          | I chose copper
-    for the hands.` rewritten as `pass | I chose copper for the hands.`),
-    `has` finds `site/voice.md: its case`; with the block removed, `has`
-    finds `site/voice.md:`; and with the file removed, `has` finds
+    `site/voice.md` remarked (the line that begins `refuse 3` and ends
+    `| I chose copper for the hands.` rewritten as
+    `pass | I chose copper for the hands.`), `has` finds
+    `site/voice.md: its case`; with the block removed, `has` finds
+    `site/voice.md:`; and with the file removed, `has` finds
     `site/voice.md: cannot be read`.
   - `the_repositorys_own_text_keeps_the_voice`:
     `assert_eq!(site::check::voice(&common::repo()), Vec::<String>::new());`
@@ -1128,17 +1204,35 @@ stands.
 - **Step 3: Implement.**
 
   ```rust
-  /// The site's voice (`site/voice.md`), where a machine can hold it: every
-  /// text a page shows, read as prose, with each word the reference's check
-  /// refuses, and each of the reference's own cases that is judged otherwise
-  /// than it is marked. A source that cannot be read is another rule's to
-  /// report, and is passed over here.
+  /// One text a page shows, as the voice's check reads it.
+  #[derive(Debug, Clone, PartialEq, Eq)]
+  pub struct Text {
+      /// Where it is written, as a problem names it.
+      pub at: String,
+      pub words: String,
+      /// Whether its words are Markdown, or one plain line.
+      pub markdown: bool,
+      pub place: voice::Place,
+  }
+
+  /// Every text a page shows, where it is written. A source that cannot be
+  /// read is another rule's to report, and is passed over here.
+  #[must_use]
+  pub fn texts(root: &Path) -> Vec<Text>;
+
+  /// What the voice refuses in `text`, one problem's line to each word.
+  #[must_use]
+  pub fn voiced(text: &Text) -> Vec<String>;
+
+  /// The site's voice (`site/voice.md`), where a machine can hold it: what
+  /// `voiced` finds in each of `texts`, and each of the reference's own
+  /// cases that is judged otherwise than it is marked.
   #[must_use]
   pub fn voice(root: &Path) -> Vec<String>;
   ```
 
-  `check` adds what it returns to its problems. It reads, each with the
-  place the test's table gives:
+  `check` adds what `voice` returns to its problems. `texts` gathers, each
+  with the place the tests give:
   - every `.md` in `site/copy/`, by `source::listing`, as Markdown;
   - from `source::parts`: each part's telling, as Markdown, at
     `site/wheel/<stem>.md`; and at `site/wheel/<stem>.toml`, its `label`
@@ -1155,8 +1249,8 @@ stands.
     `entries/<slug>/<file>`, in `Place::Witness` for `field-notes.md` and
     `reflections.md` and `Place::Elsewhere` for the rest.
 
-  A field named here as Markdown is read through `voice::prose`; the
-  others are one block each, as written. A problem's line is
+  `voiced` reads a text that is Markdown through `voice::prose`, and any
+  other as one block, as written. A problem's line is
 
   ```text
   <place>: "<word>" breaks clause <n> of site/voice.md: <rule>
@@ -1182,7 +1276,7 @@ stands.
 
 **Covers:** 5
 
-Verify: `cargo test -p site --test render the_voice_reference_is_served_as_written_and_listed_for_agents`
+Verify: `cargo test -p site --test render the_voice_reference_is_served_as_written_and_listed_in_llms_txt`
 passes, and `bin/check` passes.
 
 **Files:**
@@ -1197,7 +1291,7 @@ takes any body the site's own host answers with status 200. So the
 reference's address is `/voice.md`, as the spec has it.
 
 - **Step 1: Write the failing test,**
-  `the_voice_reference_is_served_as_written_and_listed_for_agents`, on
+  `the_voice_reference_is_served_as_written_and_listed_in_llms_txt`, on
   `site()` with two entries, rendered not as a preview:
   - `out/voice.md` is byte for byte `site/voice.md`
     (`fs::read` of each, compared);
@@ -1221,7 +1315,7 @@ reference's address is `/voice.md`, as the spec has it.
   `target/bin/site render --preview --out target/voice && cmp site/voice.md target/voice/voice.md`.
   Expected: no output.
 - **Step 5: Check and commit.** `bin/check`, then
-  `git commit -am "Serve the voice reference as written, and list it for agents"`
+  `git commit -am "Serve the voice reference as written, and list it in llms.txt"`
 
 #### Task 1.5: the four Functions, and the Method's sentence
 
@@ -1480,6 +1574,18 @@ Verify: `cargo test -p site --test render` passes, with Step 1's tests, and
     `id="function"`, `id="song"`, then `id="synthesis"`. And new,
     `a_song_opens_an_entry_that_has_no_function`: with no `function.md`,
     `id="song"` stands before the first section's `id`.
+  - The search record takes its text from the page as it is rendered, so
+    its order moves in this commit.
+    `an_entrys_search_text_keeps_every_word_but_the_lines_and_the_statement`
+    asserts the words in the page's new order: `Betafunction.`,
+    `Gammasynthesis.`, `Deltaderivation.`, `Epsilonmorphology.`,
+    `zetafold.`, `Etareflections.`, `Alphanotes.`. Its other assertions
+    stand until Task 2.3.
+  - Each other kept test that places a section inside
+    `class="provenance"` loses that placing and keeps the rest of what it
+    asserts: the Song part's `a_songs_making_folds_beside_the_faces`, which
+    has its Morphology stand inside Provenance, is one. Find them with
+    `grep -n 'provenance' tools/site/tests/render.rs`.
   - In `tools/frames/test-site.mjs`, the block that drives Provenance is
     removed in this commit, since the disclosure goes in it: the links
     that leave it open or closed, its summary reached by Tab and opened
@@ -1548,7 +1654,9 @@ Verify: `cargo test -p site` and `bin/check` pass, with Step 1's tests,
     `crafting.md`. A new test holds `grouped` itself: a group is a
     top-level item of the Morphology's list, named exactly, with a list
     under it; a name in a paragraph, or an item with no list under it, is
-    none.
+    none. `a_region_links_on_its_own_and_counts_for_no_first_use_outside_it`
+    is removed with `Links::region` and `Links::close`, and so is any
+    other test of the file that calls either.
   - In `tools/frames/test-site.mjs`, the Song part's tests of what this
     commit removes go with it: the Lyrics disclosure opened by the
     keyboard, the Morphology's two closed folds, and the link into the
@@ -1607,10 +1715,17 @@ comparison prints `ids-and-dates-unchanged`.
     constant `PROVENANCE_LINE` is removed.
   - `an_entrys_search_text_keeps_every_word_but_the_lines_and_the_statement`
     becomes `an_entrys_search_text_keeps_every_word_but_the_statement`:
-    the words stand in the order `Betafunction.`, `Gammasynthesis.`,
-    `Deltaderivation.`, `Epsilonmorphology.`, `zetafold.`,
-    `Etareflections.`, `Alphanotes.`; "Palette and material" stands once,
-    as its item's lead; and the statement's words stand once.
+    the words stand in the order Task 2.1 gave them; "Palette and
+    material" stands once, as its item's lead; and the statement's words
+    stand once.
+  - In `source.rs`'s own tests, `the_page_order_is_open_then_provenance`
+    is removed;
+    `an_entrys_page_takes_its_sections_in_the_pages_order_not_the_files`
+    becomes `an_entry_holds_its_sections_in_their_files_order`, asserting
+    the order of `entry.sections` and, as today, its statement; and
+    `an_entry_has_a_statement_only_where_its_formulation_opens_with_a_quote`
+    keeps every assertion on `statement()` and loses its one on
+    `provenance()`.
   - The Song part's test of a song's twin and feed item asserts `## Song`
     after `## Function and role` and before `## Operational synthesis`,
     and the feed's Song after the Function's heading and before the
@@ -1729,6 +1844,7 @@ Step 7 have been read and what they showed fixed.
 **Files:**
 - Create: `docs/adr/NNNN-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md`
 - Modify: `docs/adr/0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md`, `README.md`, `docs/site.md`, `docs/new-entry.md`, `design/README.md`, `design/specimen/specimen.html`, `site/glossary.toml`, `docs/superpowers/specs/2026-11-25-sigil-library-design.md`, `docs/superpowers/specs/2026-12-02-bridges-structure-design.md`
+- Test: `tools/site/tests/render.rs`
 
 - **Step 1: Write the record,** in the form of `docs/adr/0010-…`, with the
   next number free (Decision 4): the title "An entry proceeds from what
@@ -1786,7 +1902,12 @@ Step 7 have been read and what they showed fixed.
   Lyrics disclosure are gone, with the date and the decision. In
   `design/specimen/specimen.html`, the two examples of Provenance, closed
   and open, and any example of a fold or of closed lyrics are removed; the
-  section's example shows a Morphology's list open.
+  section's example shows a Morphology's list open. In
+  `tools/site/tests/render.rs`,
+  `the_specimen_shows_the_heads_statement_and_provenance_closed_and_open`
+  becomes `the_specimen_shows_the_heads_statement_and_no_disclosure`: its
+  assertions on the statement stand, and in place of those on Provenance
+  it asserts that the specimen holds no `<details`.
 - **Step 6: The glossary's comment, and the two earlier designs.** In
   `site/glossary.toml`, the opening comment's words on "each fold of a
   page" go: each definition links its own first uses, and a page links a
@@ -1812,7 +1933,7 @@ Step 7 have been read and what they showed fixed.
   the component before going on. The folder is named in the patch's
   description, for the review.
 - **Step 8: Commit.** `bin/check`, then
-  `git add -A docs design site/glossary.toml README.md && git commit -m "Record that an entry proceeds from what can be checked to what was observed, and bring the reference, the routine, and the designs into line"`
+  `git add -A docs design site/glossary.toml README.md tools/site/tests && git commit -m "Record that an entry proceeds from what can be checked to what was observed, and bring the reference, the routine, and the designs into line"`
 
 - **Before the patch lands,** rebase onto `rad/main` again and run
   `bin/check`. Where another change landed first, resolve with both kept,
@@ -1878,7 +1999,7 @@ Verify: `cargo test -p site` passes, with Step 1's tests, and
 
 **Files:**
 - Modify: `site/copy/door.md`, `site/copy/home.md`, `tools/site/src/source.rs`, `tools/site/src/render.rs`, `design/components/60-home.css`, `tools/test/chord-site.sh` where its door needs it
-- Test: `tools/site/tests/check.rs`, `tools/site/tests/render.rs`
+- Test: `tools/site/tests/check.rs`, `tools/site/tests/render.rs`, `tools/frames/test-site.mjs`
 
 - **Before Step 1, the base.** `git fetch rad`, then branch from
   `rad/main` as `voice-3-door`. See that this plan is there:
@@ -1927,6 +2048,12 @@ Verify: `cargo test -p site` passes, with Step 1's tests, and
     what is so on a site with no door: the lead opens
     `<section class="lead">\n<div class="genesis">`, and the twin's copy
     opens `**Chora** is the receptacle`.
+  - In `tools/frames/test-site.mjs`, the assertion that the door's last
+    paragraph leads to the first entry and then to Approaches holds the
+    three routes, in this commit, since the door changes in it:
+    `["/entries/0-salt-and-void/", "/method/", "/approaches/"]`, with its
+    message and the comment above it brought into line. Its other checks
+    of Approaches stand. Task 3.3 adds the proofs of the line's layout.
 - **Step 2: Run them.** Expected: FAIL.
 - **Step 3: The copy.** `site/copy/door.md`, whole:
 
@@ -2098,8 +2225,8 @@ have been read and what they showed fixed.
 
 - **Step 1: Write the browser test,** in `tools/frames/test-site.mjs`, on
   the rendered repository (`target/check-a`), at 1280, 390, and 360 px:
-  the door's copy holds three links, to the first entry, `/method/`, and
-  `/approaches/`; each link is whole on one row
+  the door's line holds its three links, as Task 3.1's assertion has
+  them; each link is whole on one row
   (`link.getClientRects().length === 1`), so that the line holds its row
   or breaks between links; the door holds no `a.term`; the lead's block of
   lines holds eight lines, each beginning at the block's own left edge and
@@ -2392,10 +2519,9 @@ reference, read from the site as served. That change is specified and
 planned inside `sigil-craft`, since the repository is private:
 
 - its spec, `docs/superpowers/specs/2026-12-03-bridges-voice-craft-design.md`;
-- its plan, `docs/superpowers/plans/2026-12-03-bridges-voice-craft.md`,
-  which holds Part 6 in the form derive reads.
+- its plan, `docs/superpowers/plans/2026-12-03-bridges-voice-craft.md`.
 
-`gc weforge-method derive` is run on that plan for Part 6, from that
+`gc weforge-method derive` is run on that plan with `--part 6`, from that
 repository. This plan holds none of its text, and no public text of the
 change names more of it than those two paths and the files the spec's
 [The craft's matching change](../specs/2026-12-03-bridges-voice-design.md#the-crafts-matching-change)
@@ -2448,7 +2574,7 @@ builds nothing for it.
 
 | The spec's proof | Where |
 |---|---|
-| `site check`: each of the four refusals, in each kind of source the check reads | 1.1, 1.3 |
+| `site check`: each of the four refusals, in each kind of source the check reads | 1.3 |
 | a quotation in double marks and in single, a block quote, code, a link's address, a statement in capitals, a list of letters, a Roman numeral, "(i)", and a possessive before and after a pronoun | 1.1, 1.2 (the reference's cases) |
 | a first person passes in the Field notes and Reflections and is refused in each other section | 1.3 |
 | lyrics pass | 2.5 |
