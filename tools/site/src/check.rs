@@ -169,6 +169,15 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         if date(&f.published).is_none() {
             problems.push(format!("{at}: published must be a date alone"));
         }
+        if let Some(corrected) = &f.corrected {
+            match (date(corrected), date(&f.published)) {
+                (None, _) => problems.push(format!("{at}: corrected must be a date alone")),
+                (Some(c), Some(p)) if c < p => {
+                    problems.push(format!("{at}: corrected is before published"));
+                }
+                _ => {}
+            }
+        }
         for (label, text) in &entry.sections {
             if let Err(e) = markdown::render(text) {
                 problems.push(format!("{at}: {label}: {e}"));

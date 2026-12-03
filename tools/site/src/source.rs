@@ -69,6 +69,11 @@ pub struct Facts {
     pub name: String,
     pub face: String,
     pub published: toml::value::Datetime,
+    /// The day its text or tags were last corrected, where they have been:
+    /// a date alone. The feed's item takes it as its `<updated>`; the
+    /// entry's page shows one date, the day published (the operator's
+    /// decisions of 2 December 2026).
+    pub corrected: Option<toml::value::Datetime>,
     /// Its tags, as it lists them: each a facet and a value, as
     /// `condition:rumination`. An entry need have none.
     #[serde(default)]

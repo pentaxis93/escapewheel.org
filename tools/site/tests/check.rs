@@ -323,6 +323,26 @@ fn a_second_date_is_a_field_the_schema_does_not_have() {
 }
 
 #[test]
+fn the_day_corrected_is_a_date_alone_no_earlier_than_the_day_published() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::fact(s.path(), "0-salt-and-void", "corrected = 2026-12-03");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::fact(
+        s.path(),
+        "0-salt-and-void",
+        "corrected = 2026-12-03T10:00:00Z",
+    );
+    has(s.path(), "corrected must be a date alone");
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::fact(s.path(), "0-salt-and-void", "corrected = 2026-11-25");
+    has(s.path(), "corrected is before published");
+}
+
+#[test]
 fn the_day_published_is_a_date_alone() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
