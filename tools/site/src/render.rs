@@ -4205,6 +4205,7 @@ mod tests {
                 .unwrap(),
                 sections: Vec::new(),
                 lyrics: None,
+                apart: None,
             },
             Some(Face {
                 name: face.to_owned(),

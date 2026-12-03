@@ -6,7 +6,7 @@ mod common;
 use std::fs;
 use std::path::Path;
 
-use common::{apart, entry, hash, site, write};
+use common::{apart, entry, hash, keep, site, write};
 use site::check::check;
 
 fn problems(root: &Path) -> Vec<String> {
@@ -101,6 +101,160 @@ fn the_apart_file_holds_only_its_fields() {
             .iter()
             .any(|p| p.contains("site/wheel/apart.toml") && p.contains("note")),
         "{found:#?}"
+    );
+}
+
+/// The file that names Tide Basin, a face with no station, cast at 1.
+const APART: &str = "heading = \"Station not yet known\"\n\n[[face]]\nface = \"tide-basin\"\nat = 1\nline = \"A line.\"\ntext = \"A sentence.\"\nnote = \"A note.\"\n";
+
+/// Two entries and a third whose face no station lists, named by
+/// `apart.toml`; `cast` leaves it at no station.
+fn with_apart(toml: &str) -> tempfile::TempDir {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    keep(s.path(), "tide-basin");
+    apart(s.path(), toml);
+    entry(s.path(), 1, "tide-basin", "Tide Basin");
+    s
+}
+
+#[test]
+fn a_face_with_no_station_is_named_by_the_apart_file() {
+    let s = with_apart(APART);
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn a_face_is_named_once_in_the_whole_wheel() {
+    let s = with_apart(APART);
+    let hub = s.path().join("site/wheel/0-hub.toml");
+    let text = fs::read_to_string(&hub).unwrap();
+    fs::write(
+        &hub,
+        text.replacen(
+            "faces = [\"panthera\"]",
+            "faces = [\"panthera\", \"tide-basin\"]",
+            1,
+        ),
+    )
+    .unwrap();
+    let found = problems(s.path());
+    assert!(
+        found
+            .iter()
+            .any(|p| p.contains("site/wheel/apart.toml") && p.contains("which is listed already")),
+        "{found:#?}"
+    );
+    let s = with_apart(&format!("{APART}\n{}", APART.split_once("\n\n").unwrap().1));
+    let found = problems(s.path());
+    assert!(
+        found
+            .iter()
+            .any(|p| p.contains("site/wheel/apart.toml") && p.contains("which is listed already")),
+        "{found:#?}"
+    );
+}
+
+#[test]
+fn an_apart_face_has_an_entry_of_its_number() {
+    let s = with_apart(&APART.replace("tide-basin", "nadir"));
+    has(s.path(), "has no entry in entries/");
+    let s = with_apart(&APART.replace("at = 1", "at = 0"));
+    let found = problems(s.path());
+    assert!(
+        found.iter().any(|p| p.contains("entries/1-tide-basin")
+            && p.contains("its number is 1")
+            && p.contains("as 0")),
+        "{found:#?}"
+    );
+}
+
+#[test]
+fn an_apart_face_was_cast_at_a_station() {
+    let s = with_apart(&APART.replace("at = 1", "at = 4000"));
+    has(s.path(), "no station has seq 4000");
+}
+
+#[test]
+fn an_entrys_face_is_named_by_a_station_or_the_apart_file() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    keep(s.path(), "tide-basin");
+    entry(s.path(), 1, "tide-basin", "Tide Basin");
+    let hub = s.path().join("site/wheel/0-hub.toml");
+    let text = fs::read_to_string(&hub).unwrap();
+    fs::write(&hub, text.replace("\"tide-basin\"", "")).unwrap();
+    has(
+        s.path(),
+        "neither a station nor apart.toml in site/wheel/ names its face, tide-basin",
+    );
+}
+
+#[test]
+fn an_apart_faces_words_are_there() {
+    for (from, to, field) in [
+        ("line = \"A line.\"", "line = \" \"", "line"),
+        ("line = \"A line.\"", "line = \"!!!\"", "line"),
+        ("text = \"A sentence.\"", "text = \"\"", "text"),
+        ("note = \"A note.\"", "note = \"\\n\"", "note"),
+        (
+            "heading = \"Station not yet known\"",
+            "heading = \"…\"",
+            "heading",
+        ),
+        ("text = \"A sentence.\"", "text = \"<b>x</b>\"", "text"),
+    ] {
+        let s = with_apart(&APART.replace(from, to));
+        let found = problems(s.path());
+        assert!(
+            found
+                .iter()
+                .any(|p| p.contains("site/wheel/apart.toml") && p.contains(field)),
+            "{to}: {found:#?}"
+        );
+    }
+    let s = with_apart(&APART.replace("heading = \"Station not yet known\"\n", ""));
+    has(s.path(), "a heading whenever it lists a face");
+}
+
+#[test]
+fn the_entries_go_in_the_wheels_order_with_the_apart_faces_last() {
+    let s = with_apart(APART);
+    let checked = check(s.path()).unwrap();
+    let faces: Vec<&str> = checked
+        .entries
+        .iter()
+        .map(|(e, _)| e.facts.face.as_str())
+        .collect();
+    assert_eq!(faces, ["salt-and-void", "panthera", "tide-basin"]);
+    let apart: Vec<Option<u32>> = checked
+        .entries
+        .iter()
+        .map(|(e, _)| e.apart.as_ref().map(|a| a.at))
+        .collect();
+    assert_eq!(apart, [None, None, Some(1)]);
+    assert_eq!(checked.apart.unwrap().faces.len(), 1);
+}
+
+#[test]
+fn the_manifest_ends_with_the_apart_faces() {
+    let s = with_apart(APART);
+    let h = |f| hash(s.path(), f);
+    fs::write(
+        s.path().join("wheel/manifest"),
+        format!(
+            "{}  Salt & Void\n{}  Tide Basin\n{}  Panthera\n",
+            h("salt-and-void"),
+            h("tide-basin"),
+            h("panthera")
+        ),
+    )
+    .unwrap();
+    has(
+        s.path(),
+        "it must list each entry's prayer in the Wheel's order",
     );
 }
 
@@ -454,7 +608,7 @@ fn every_entry_has_its_place_in_the_wheel() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     has(
         s.path(),
-        "entries/0-salt-and-void: no station in site/wheel/ lists its face, salt-and-void",
+        "entries/0-salt-and-void: neither a station nor apart.toml in site/wheel/ names its face, salt-and-void",
     );
 }
 

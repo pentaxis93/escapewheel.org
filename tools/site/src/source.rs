@@ -286,6 +286,9 @@ pub struct Entry {
     pub sections: Vec<(&'static str, String)>,
     /// Its song's lyrics, `song.md`, where it has them.
     pub lyrics: Option<String>,
+    /// Its face's record in `apart.toml`, where the face has no station;
+    /// `check` sets it. An entry read alone has none.
+    pub apart: Option<ApartFace>,
 }
 
 impl Entry {
@@ -461,6 +464,7 @@ pub fn entries(root: &Path) -> (Vec<Entry>, Vec<String>) {
             facts,
             sections,
             lyrics,
+            apart: None,
         });
     }
     found.sort_by_key(|e| e.facts.number);
@@ -839,12 +843,16 @@ impl Station {
     }
 }
 
-/// Where each listed face stands in the Wheel's order: its station's number,
-/// then its place in the station's list, which is the order of casting. A
-/// station with no number gives its faces none.
+/// Where each named face stands in the Wheel's order: its station's
+/// number, then its place in the station's list, which is the order of
+/// casting; and after every such face, the faces with no station, in the
+/// order `apart` lists them. A station with no number gives its faces none.
 #[must_use]
-pub fn wheel_order(parts: &[Part]) -> BTreeMap<&str, (u32, usize)> {
-    parts
+pub fn wheel_order<'a>(
+    parts: &'a [Part],
+    apart: Option<&'a Apart>,
+) -> BTreeMap<&'a str, (u32, usize)> {
+    let mut order: BTreeMap<&str, (u32, usize)> = parts
         .iter()
         .flat_map(|part| part.facts.sets.iter().flat_map(|s| &s.stations))
         .filter_map(|station| station.seq.map(|seq| (station, seq)))
@@ -855,7 +863,11 @@ pub fn wheel_order(parts: &[Part]) -> BTreeMap<&str, (u32, usize)> {
                 .enumerate()
                 .map(move |(i, face)| (face.as_str(), (seq, i)))
         })
-        .collect()
+        .collect();
+    for (i, face) in apart.iter().flat_map(|a| &a.faces).enumerate() {
+        order.entry(face.face.as_str()).or_insert((u32::MAX, i));
+    }
+    order
 }
 
 /// Whether a group's sets are a braid: exactly two, each under its own
@@ -1198,6 +1210,7 @@ mod tests {
                 .map(|(label, text)| (label, text.to_string()))
                 .collect(),
             lyrics: None,
+            apart: None,
         }
     }
 

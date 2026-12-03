@@ -9,7 +9,7 @@ use pulldown_cmark::{Event, Parser, Tag, TagEnd};
 use crate::glossary;
 use crate::markdown;
 use crate::song::CEILING;
-use crate::source::{self, Entry, Face, Layers, Part, Prayer, Term, Words};
+use crate::source::{self, Apart, Entry, Face, Layers, Part, Prayer, Term, Words};
 
 /// What a check found: the entries and their faces, ready to render, or every
 /// problem.
@@ -25,6 +25,8 @@ pub struct Checked {
     pub terms: Vec<Term>,
     /// The words of the tags' values shown otherwise than written.
     pub words: Words,
+    /// The Wheel's faces that have no station, as written.
+    pub apart: Option<Apart>,
 }
 
 /// Every rule on the sources.
@@ -217,24 +219,30 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         }
     }
     // The entries go on in the Wheel's order: the station's number, then the
-    // order in which its faces were cast, as its list gives it. A face no
-    // station lists keeps its number, after the faces listed there; the
-    // check below refuses it.
+    // order in which its faces were cast, as its list gives it; and after
+    // every stationed face, the faces with no station, in the order
+    // `apart.toml` lists them. A face neither names keeps its number, after
+    // the faces listed there; the check below refuses it.
     let (parts, mut found) = source::parts(root);
     problems.append(&mut found);
-    // The faces with no station are read here and held to their rules once
-    // the entries are ready to be named by them (Task 1.2).
-    let _apart = source::apart(root).unwrap_or_else(|e| {
+    let apart = source::apart(root).unwrap_or_else(|e| {
         problems.push(e);
         None
     });
-    let order = source::wheel_order(&parts);
+    let order = source::wheel_order(&parts, apart.as_ref());
     ready.sort_by_key(|(e, _)| {
         order
             .get(e.facts.face.as_str())
             .copied()
             .unwrap_or((e.facts.number, usize::MAX))
     });
+    for (entry, _) in &mut ready {
+        entry.apart = apart
+            .iter()
+            .flat_map(|a| &a.faces)
+            .find(|f| f.face == entry.facts.face)
+            .cloned();
+    }
     // The door's copy leads a reader to where the Wheel begins, its first
     // entry, while the face beside it, which the render chooses, is the
     // newest and is a link of its own (the operator's decision of
@@ -248,8 +256,8 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         }
     }
     problems.extend(wheel(root, &ready));
-    problems.extend(places(&parts, &ready));
-    problems.extend(sequence(&parts, &ready));
+    problems.extend(places(&parts, apart.as_ref(), &ready));
+    problems.extend(sequence(&parts, apart.as_ref(), &ready));
     let layers = match source::layers(root) {
         Ok(layers) => {
             problems.extend(layers.iter().flat_map(layered));
@@ -295,6 +303,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             layers,
             terms,
             words,
+            apart,
         })
     } else {
         Err(problems)
@@ -708,7 +717,7 @@ pub(crate) fn plain(text: &str) -> bool {
 /// face by its plain name, no face is listed twice in the Wheel, and the
 /// lists and the entries agree one to one: every listed face has an entry,
 /// and every entry's face is listed by exactly one station.
-fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
+fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>)]) -> Vec<String> {
     let mut problems = Vec::new();
     let mut slugs = BTreeSet::new();
     let mut faces = BTreeSet::new();
@@ -826,12 +835,73 @@ fn places(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
             }
         }
     }
+    problems.extend(
+        apart
+            .iter()
+            .flat_map(|a| apart_named(a, entries, &mut faces)),
+    );
     for (entry, _) in entries {
         if !faces.contains(entry.facts.face.as_str()) {
             problems.push(format!(
-                "entries/{}: no station in site/wheel/ lists its face, {}",
+                "entries/{}: neither a station nor apart.toml in site/wheel/ names its face, {}",
                 entry.slug, entry.facts.face
             ));
+        }
+    }
+    problems
+}
+
+/// Whether `text` holds a word: at least one letter or digit.
+fn worded(text: &str) -> bool {
+    text.chars().any(char::is_alphanumeric)
+}
+
+/// The faces of `apart.toml`: each named once in the whole Wheel, by a
+/// plain name that has an entry, with its line plain and its heading, line,
+/// text, and note each holding a word, the text and the note Markdown a page
+/// can hold.
+fn apart_named<'a>(
+    apart: &'a Apart,
+    entries: &[(Entry, Option<Face>)],
+    faces: &mut BTreeSet<&'a str>,
+) -> Vec<String> {
+    let at = format!("site/wheel/{}", source::APART);
+    let mut problems = Vec::new();
+    if apart.faces.is_empty() {
+        return problems;
+    }
+    match apart.heading.as_deref() {
+        None => problems.push(format!("{at}: it holds a heading whenever it lists a face")),
+        Some(h) if !plain(h) || !worded(h) => {
+            problems.push(format!("{at}: its heading is not plain, or holds no word"))
+        }
+        Some(_) => {}
+    }
+    for face in &apart.faces {
+        let name = &face.face;
+        if !faces.insert(name.as_str()) {
+            problems.push(format!(
+                "{at}: {name}, which is listed already, is named again; a face is named once in the whole Wheel"
+            ));
+        }
+        if !face_name(name) {
+            problems.push(format!("{at}: {name} is not a face's plain name"));
+        } else if !entries.iter().any(|(e, _)| e.facts.face == *name) {
+            problems.push(format!(
+                "{at}: {name} has no entry in entries/; the file names a face in the change that publishes its entry"
+            ));
+        }
+        if !plain(&face.line) || !worded(&face.line) {
+            problems.push(format!(
+                "{at}: {name}'s line is not plain, or holds no word"
+            ));
+        }
+        for (field, text) in [("text", &face.text), ("note", &face.note)] {
+            if !worded(text) {
+                problems.push(format!("{at}: {name}'s {field} holds no word"));
+            } else if let Err(e) = markdown::render(text) {
+                problems.push(format!("{at}: {name}'s {field}: {e}"));
+            }
         }
     }
     problems
@@ -871,7 +941,11 @@ fn layered(layers: &Layers) -> Vec<String> {
 /// braided pass, whose two strands share its numbers between them; and an
 /// entry's number is its station's. The sequence is settled in the
 /// sources, at the operator's word, and nothing derives it.
-fn sequence(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
+fn sequence(
+    parts: &[Part],
+    apart: Option<&Apart>,
+    entries: &[(Entry, Option<Face>)],
+) -> Vec<String> {
     let mut problems = Vec::new();
     // Each number, with the station that first took it.
     let mut taken: BTreeMap<u32, &str> = BTreeMap::new();
@@ -898,6 +972,25 @@ fn sequence(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<String> {
     // The order is judged only once every station has a number of its own.
     if problems.is_empty() {
         problems.extend(order(parts, &taken));
+    }
+    // A face with no station was cast at a station of the Wheel, and its
+    // entry's number, which its address carries, is that station's.
+    for face in apart.iter().flat_map(|a| &a.faces) {
+        let at = format!("site/wheel/{}", source::APART);
+        if !taken.contains_key(&face.at) {
+            problems.push(format!(
+                "{at}: {} was cast at {}, and no station has seq {}",
+                face.face, face.at, face.at
+            ));
+        }
+        if let Some((entry, _)) = entries.iter().find(|(e, _)| e.facts.face == face.face)
+            && entry.facts.number != face.at
+        {
+            problems.push(format!(
+                "entries/{}: its number is {}, and apart.toml gives the station it was cast at as {}",
+                entry.slug, entry.facts.number, face.at
+            ));
+        }
     }
     for (entry, _) in entries {
         let face = entry.facts.face.as_str();
