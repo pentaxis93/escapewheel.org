@@ -28,7 +28,9 @@
 // (site/unfold.js), with script and without; the type scale and the
 // sizes of a small face and of the figure are the design's, wide and at a
 // phone's width; a tag's comma stays on its tag's line, and a tag of two words stays whole, at a phone's width;
-// the specimen shows the nine type sizes, each captioned as it is set, and the door's face at 213 px; and no page scrolls sideways at a phone's width.
+// the specimen shows the nine type sizes, each captioned as it is set, and the door's face at 213 px;
+// the door's line of links leads to the first entry, then to Approaches, whose
+// every face's link answers; and no page scrolls sideways at a phone's width.
 //
 // Usage: node tools/frames/test-site.mjs
 
@@ -1028,6 +1030,33 @@ window.ready = true;
       await context.close();
     }
   }
+  site.close();
+}
+{
+  // The door's line of links and the Approaches page, in the site bin/check
+  // rendered to target/check-a: on the home page the door's second line leads
+  // to the first entry and then to Approaches; on Approaches, at 360 px,
+  // nothing scrolls sideways, and every face's link is a /faces/…/ address
+  // that answers 200.
+  const site = await serve(join(root, "target/check-a"));
+  const settle = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
+  const p = await full.newPage({ viewport: { width: 360, height: 800 } });
+  await p.goto(`${site.origin}/`);
+  await settle(p);
+  const door = await p.evaluate(() => {
+    // The door's sentence may link a term; its line of links is the last paragraph.
+    const line = [...document.querySelectorAll(".door-copy p")].at(-1);
+    return line ? [...line.querySelectorAll("a")].map(a => a.getAttribute("href")) : [];
+  });
+  check(JSON.stringify(door) === JSON.stringify(["/entries/0-salt-and-void/", "/approaches/"]), `the door's second line leads to the first entry, then to Approaches (${door.join(", ") || "no links"})`);
+  await p.goto(`${site.origin}/approaches/`);
+  await settle(p);
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "at 360 px /approaches/ fits the screen");
+  const faces = await p.evaluate(() => [...document.querySelectorAll(".approaches .approach-faces a")].map(a => a.getAttribute("href")));
+  check(faces.length > 0 && faces.every(href => /^\/faces\/[^/]+\/$/.test(href)), `every face on /approaches/ links its own /faces/…/ address (${faces.length} faces)`);
+  const answers = await Promise.all(faces.map(async href => (await fetch(`${site.origin}${href}`)).status));
+  check(answers.length > 0 && answers.every(status => status === 200), `every face's link on /approaches/ answers 200 (${[...new Set(answers)].join(", ")})`);
+  await p.close();
   site.close();
 }
 {

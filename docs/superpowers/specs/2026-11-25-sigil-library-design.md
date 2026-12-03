@@ -573,7 +573,17 @@ and a screen reader met.) (On 2026-12-01
 one step on, by publication's order, since two faces of one station share
 a number: of several published on one day, the highest station, then the
 later casting. The operator's decision above stands, and the door shows
-one face.) Nothing beside the face names its entry, so the
+one face.) (The operator's decision, 2026-12-02 at 03:31Z: the line of links
+reads "The first entry · Approaches", and its second link leads to the page
+that gathers the ways to have a face, at `/approaches/`, where this design's
+"The first entry · Installation" had it lead to the Installation page. It
+supersedes that second link; the first is kept above, and the Installation
+page stays linked from the colophon and from Approaches. The operator gave no
+reason of their own; they took the name as the liaison put it, with this
+reason: Approaches stands in the site's register beside Glossary, Colophon,
+Method, and Installation; it names the ways of approaching a face; and it
+implies no maker. The
+[bridges design](2026-12-02-bridges-structure-design.md) records it.) Nothing beside the face names its entry, so the
 face is a link a keyboard and a screen reader meet too, named for its entry.
 The copy's link to the first entry leads where the Wheel begins, and
 `site check` refuses a door whose copy holds none. The sentence's terms are

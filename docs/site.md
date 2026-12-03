@@ -310,7 +310,8 @@ The site sets faces in two orders, and each serves its own pages.
 
 - **The Wheel's order** is the station's number, then casting order. It
   orders the map and every ledger, a domain's page, a tag's page, the
-  Installation page, an entry's previous and next, the twins, `llms.txt`,
+  Installation page, the Approaches page, an entry's previous and next, the
+  twins, `llms.txt`,
   the sitemap, and the Escape Wheel's manifest. It is never sorted by name
   or by day.
 - **Publication's order** is the published day, then the station's number,
@@ -402,6 +403,36 @@ curl -s https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head/fa
 The page gives no steps for putting a package on a watch by hand. They are
 added only once the operator has tested them on a watch that never held
 the face.
+
+## The Approaches page
+
+`/approaches/` gathers the ways to have a face of the Wheel: on any screen,
+as a prayer wheel, and on a watch. It is the page the door's line of links
+leads to, beside the first entry (the operator's decision of 03:31Z on
+2 December 2026, which the site's design of 25 November records beside the
+door's first line). The page names no maker of the faces' app: that is the
+Installation page's alone.
+
+The page has two parts. Its copy is `site/copy/approaches.md`, the
+operator's to change: the faces' own addresses, the prayer wheel, and the
+route to a watch, which links the Installation page. Under it the render
+computes the list of faces, in `tools/site/src/render.rs`: each entry whose
+face is kept, in the Wheel's order, headed as the Installation page heads it
+and linked to the face's own address, `/faces/<face>/`. A new entry joins the
+list with no other change.
+
+`target/bin/site check` guards the copy's one quotation, the sentence of Lama
+Zopa Rinpoche on prayer wheels, word for word against the sentence read at its
+source on 2 December 2026. A change to the quotation changes `QUOTATION` in
+`tools/site/src/check.rs` with it, after reading the source again. The
+quotation's link and Prayer Wheel's link are not checked by the site: after
+`site publish`, open both on the live page and see that they answer.
+
+The page is listed as a page of text is: it has a twin at
+`/approaches/index.md`, a line in `llms.txt` and in the sitemap after
+Installation's, a record in the search index, and a row in the colophon's list
+and its twin. It is not in the top navigation, which is the Wheel, the glossary,
+the colophon, and search.
 
 ## The glossary
 
