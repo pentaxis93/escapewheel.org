@@ -9,8 +9,11 @@ the operator sat in. Revised the same day to the outside review (Gemini),
 whose twelve findings the liaison triaged and checked against the
 repository: eight were taken, one in part, two went to the operator, and
 one was declined as the plan's; and to the operator's decisions on that
-review, given to the liaison at
-15:22Z and recorded on the change's epic. Not yet approved.
+review, given to the liaison at 15:22Z and recorded on the change's epic.
+Approved that day at `97b4588` by the liaison, under the operator's
+standing decision of the same day that the liaison approves the spec of a
+brainstorm the operator sat in once it matches the review's triage and
+the operator's decisions.
 
 ## Intent
 
