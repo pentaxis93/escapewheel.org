@@ -15,6 +15,7 @@ pub mod publish;
 pub mod radicle;
 pub mod render;
 pub mod served;
+pub mod song;
 pub mod source;
 
 /// Problems found, one line each.
