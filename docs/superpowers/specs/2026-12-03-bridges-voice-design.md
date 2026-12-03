@@ -135,9 +135,9 @@ option the liaison recommended.
 - **The dedication spells the name "E.J. Gold",** as his own books print
   it.
 - **The four reworded Functions are approved as proposed.**
-- **No public text names a book of the operator's library.** Reason: the
-  library's code and its tool may be public, but which books are on the
-  operator's shelves is private. It is a standing decision.
+- **This spec's Library section names no book of the operator's library,**
+  by the library skill and the operator's decision of that hour. Reason:
+  which books are on the operator's shelves is private.
 
 These supersede earlier decisions, each of which is kept where it stands
 with this one recorded beside it.
@@ -867,48 +867,41 @@ that it holds, how a text is checked against it, and how the material a
 person supplies to a model is raised, as trade-offs across books, to settle
 the reference's form and its check.
 
-The operator's reference library was consulted on 2026-12-03, by a
-delegated reading. Which books it holds is private, by the operator's
-standing decision, so this section names no book and no file. The
-citations, each with its place and the depth read, are kept in the craft's
-half of this change, in `sigil-craft`, which is private.
+**Citations.** The library was read on 2026-12-03, by a delegated reading,
+and the record holds the passages cited:
+`pentaxis93-library: citations/escapewheel.org/2026-12-03-bridges-voice-design.md`.
 
-**What the books advise,** in substance. A written specification serves as
-the single source of truth, versioned, and grows by a clause for each
-failure seen in use, with its tests as the specification made executable.
-A specification alone leaves gaps where nothing was written and drifts
-where a principle is ambiguous. Demonstrations alone teach the surface and
-miss the intent; rules whose reasons are given generalize better than bare
-rules. A checklist suits failures that can be enumerated, each item binary
-and traceable to a real failure, and suits tone poorly. A model that judges
-style favors its own, so where style matters, what good style is must be
-defined exactly; and a deterministic check is used where one suffices. A
-model overweights the commonest and the last of its examples. A prompt that
-is too directive is echoed back in part. A person who supplies a model's
-material does better when told how it is used, and guidelines for them are
-refined over several rounds.
+The design's own judgment, and the passages of the record it rests on:
 
-**The design's own judgment,** apart from the authors'. It takes the single
-versioned source, the clause added for each observed failure, the reasons
-beside the rules, and the examples as the check's cases. It takes the
-division: enumerable rules to a deterministic check, and tone to examples
-and a reader, with no judging model. The warning against a too-directive
-prompt and the warning against gaps pull opposite ways and no book read
-resolves them; the design answers with few clauses, each with a reason. No
-book read tests one reference shared by many writing agents for a prose
-voice; that arrangement is the design's inference.
+- One versioned source for the voice, a clause added for each failure
+  observed, and the check's cases kept with the reference so that the two
+  are tested together (library record, 1).
+- Each clause with its reason, and with examples beside it, since rules
+  alone leave gaps and examples alone teach the surface (library record, 2
+  and 3).
+- One passing and one failing example to a clause, so that no one kind of
+  example outweighs the other (library record, 9).
+- The rules that can be enumerated go to a deterministic check, as binary
+  refusals before any judgment of quality, and tone goes to examples and a
+  reader, with no judging model (library record, 4, 5, 6, 7, and 8).
+- Few clauses. The warning against a specification that directs too much
+  and the warning against one that leaves gaps pull opposite ways, and
+  nothing read resolves them (library record, 2 and 10).
 
-**No coverage.** Nothing in the library covers the method of field notes,
-ethnography, or the interviewing of first-person experience. Searched,
-across every card, table of contents, and original: `ethnograph`,
-`field notes`, `participant observation`, `semi-structured interview`,
-`interview guide`, `interview protocol`, `phenomenolog`, `elicitation`,
-`qualitative`, `voice and tone`, `style guide`, `persona`, `content design`.
-The hits were incidental. The four clauses for the Field notes rest on the
-operator's reading of their own published notes, and on no book.
+One arrangement rests on no passage: one reference shared by many writing
+agents for a prose voice. Nothing read tests it, and it is the design's
+inference.
 
-The reading found corrections to the library's catalogue. They name books,
-so they are kept with the citations and not here.
+The library holds nothing on the method of field notes, on ethnography, or
+on the interviewing of first-person experience. Searched, across every
+card, table of contents, and original: `ethnograph`, `field notes`,
+`participant observation`, `semi-structured interview`, `interview guide`,
+`interview protocol`, `phenomenolog`, `elicitation`, `qualitative`,
+`voice and tone`, `style guide`, `persona`, `content design`. The four
+clauses for the Field notes rest on the operator's reading of their own
+published notes, and on no book.
+
+The record lists three corrections to the catalogue.
 
 ## Answered from silence
 
