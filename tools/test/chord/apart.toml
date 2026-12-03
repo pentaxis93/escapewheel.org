@@ -1,0 +1,8 @@
+heading = "Station not yet known"
+
+[[face]]
+face = "athanor"
+at = 2
+line = "A made-up line of its own."
+text = "Athanor was cast at № 2 and proved to work something other than its station."
+note = "Cast at № 2, for Calcination. Its station in the Wheel is not yet known."

@@ -3358,7 +3358,7 @@ fn approaches_takes_a_new_entry_unasked_and_heads_a_chords_face_as_installation_
     ] {
         assert!(page.contains(part), "{part:?} in {page}");
     }
-    assert_eq!(page.matches("<li>").count(), 7, "{page}");
+    assert_eq!(page.matches("<li>").count(), 8, "{page}");
     let twin = fs::read_to_string(out.join("approaches/index.md")).unwrap();
     assert!(
         twin.contains("- [№ 0 Banishing · Panthera](/faces/panthera/)\n"),
@@ -3470,7 +3470,7 @@ fn entry_order(text: &str) -> Vec<String> {
 }
 
 /// The made-up Wheel with chords, in the Wheel's order.
-const CHORD_ORDER: [&str; 7] = [
+const CHORD_ORDER: [&str; 8] = [
     "0-salt-and-void",
     "0-panthera",
     "1-datum-zero",
@@ -3478,6 +3478,7 @@ const CHORD_ORDER: [&str; 7] = [
     "2-meniscus",
     "2-nadir",
     "3-cupel",
+    "2-athanor",
 ];
 
 #[test]
@@ -3525,7 +3526,8 @@ fn the_feed_lists_its_items_by_publication_newest_first() {
             "2-tide-basin",
             "3-cupel",
             "1-datum-zero",
-            "0-salt-and-void"
+            "0-salt-and-void",
+            "2-athanor"
         ],
         "{feed}"
     );
@@ -3584,6 +3586,120 @@ fn the_doors_face_is_the_newest_by_day_then_station_then_casting() {
     let out = s.path().join("out-3");
     rendered(s.path(), &out, true);
     assert_eq!(door_leads_to(&out), "/entries/2-nadir/");
+}
+
+/// Each `<div class="…">…</div>` of a page whose class begins with
+/// `class`, whole, to its own closing tag.
+fn divs<'a>(page: &'a str, class: &str) -> Vec<&'a str> {
+    let open = format!("<div class=\"{class}");
+    let mut out = Vec::new();
+    let mut from = 0;
+    while let Some(at) = page[from..].find(&open) {
+        let start = from + at;
+        let (mut depth, mut i) = (0, start);
+        loop {
+            let next_open = page[i..].find("<div").map(|j| i + j);
+            let next_close = page[i..].find("</div>").map(|j| i + j).unwrap();
+            match next_open {
+                Some(o) if o < next_close => {
+                    depth += 1;
+                    i = o + 4;
+                }
+                _ => {
+                    depth -= 1;
+                    i = next_close + 6;
+                    if depth == 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        out.push(&page[start..i]);
+        from = i;
+    }
+    out
+}
+
+/// Athanor, in the made-up Wheel, was cast at № 2 and has no station: no
+/// page reads that number as its place.
+#[test]
+fn a_face_with_no_station_bears_no_number() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let mut found = Vec::new();
+    files(&out, &out, &mut found);
+    let mut read = 0;
+    for (rel, bytes) in &found {
+        let Ok(text) = std::str::from_utf8(bytes) else {
+            continue;
+        };
+        read += 1;
+        for number in [
+            "№ 2 Athanor",
+            "№ 2 Calcination · Athanor",
+            "№ 2</span> Athanor",
+            "№ 2</span> Calcination · Athanor",
+        ] {
+            assert!(!text.contains(number), "{number:?} in {rel}: {text}");
+        }
+    }
+    for rel in ["feed.xml", "llms.txt", "entries/2-athanor/index.md"] {
+        assert!(found.iter().any(|(r, _)| r == rel), "{rel} not rendered");
+    }
+    assert!(read > 0);
+    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    assert!(page.contains("<h1>Athanor</h1>"), "{page}");
+    let head = &page[..page.find("<h1>").unwrap()];
+    assert!(!head.contains("class=\"number\""), "{head}");
+    assert!(
+        page.contains("<title>Athanor · escapewheel.org</title>"),
+        "{page}"
+    );
+    let face = fs::read_to_string(out.join("faces/athanor/index.html")).unwrap();
+    assert!(!face.contains('№'), "{face}");
+    let approaches = fs::read_to_string(out.join("approaches/index.html")).unwrap();
+    assert!(
+        approaches.contains("<li><a href=\"/faces/athanor/\">Athanor</a></li>"),
+        "{approaches}"
+    );
+}
+
+#[test]
+fn the_station_it_was_cast_at_shows_nothing_of_it() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    let turn = &hub[hub.find("id=\"calcination\"").unwrap()..];
+    let turn = &turn[..turn.find("</li>").unwrap()];
+    for name in ["Tide Basin", "Meniscus", "Nadir"] {
+        assert!(turn.contains(name), "{name} in {turn}");
+    }
+    assert!(!turn.contains("Athanor"), "{turn}");
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let ledgers = divs(&home, "ledger");
+    assert!(!ledgers.is_empty(), "{home}");
+    for ledger in ledgers {
+        assert!(!ledger.contains("Athanor"), "{ledger}");
+    }
+}
+
+#[test]
+fn the_door_names_a_face_with_no_station_by_its_name_alone() {
+    let s = site();
+    common::chords(s.path());
+    common::published(s.path(), "2-athanor", "2026-12-05");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    assert_eq!(door_leads_to(&out), "/entries/2-athanor/");
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(
+        home.contains("aria-label=\"Athanor, the newest entry\""),
+        "{home}"
+    );
 }
 
 #[test]

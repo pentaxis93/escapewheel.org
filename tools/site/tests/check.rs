@@ -1775,6 +1775,7 @@ fn a_later_castings_prayer_stands_after_its_stations_earlier_faces() {
             ("meniscus", "Meniscus"),
             ("nadir", "Nadir"),
             ("cupel", "Cupel"),
+            ("athanor", "Athanor"),
             ("panthera", "Panthera"),
         ],
     );

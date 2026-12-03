@@ -694,14 +694,13 @@ fn alone_page(
     (card, shared): (&str, &str),
 ) -> Result<String, String> {
     let path = entry_path(entry);
-    let title = format!("{} {} · escapewheel.org", number(entry), entry.facts.name);
+    let title = format!("{} · escapewheel.org", titled(entry));
     let description = format!("{}, alone and live, drawn from its code.", entry.facts.name);
     let content = format!(
-        "<div class=\"well\">\n{}<div class=\"alone-line\"><h1 class=\"alone-name\"><a href=\"{}\">{} {}</a></h1>{FORMS}<button type=\"button\" class=\"full\" hidden>Full screen</button></div>\n</div>\n",
+        "<div class=\"well\">\n{}<div class=\"alone-line\"><h1 class=\"alone-name\"><a href=\"{}\">{}</a></h1>{FORMS}<button type=\"button\" class=\"full\" hidden>Full screen</button></div>\n</div>\n",
         canvas(face),
         escape(&path),
-        escape(&number(entry)),
-        escape(&entry.facts.name),
+        escape(&titled(entry)),
     );
     let twin = format!(
         "<link rel=\"alternate\" type=\"text/markdown\" href=\"{}index.md\">\n",
@@ -734,8 +733,24 @@ fn day(value: &toml::value::Datetime) -> String {
     date(value).unwrap_or_default()
 }
 
-fn number(entry: &Entry) -> String {
-    format!("№ {}", entry.facts.number)
+/// An entry's number as a page shows it: its station's, where its face
+/// has a station. A face with none bears no number (the operator's
+/// decision of 2 December 2026): the number in its address says where it
+/// was cast, and no page reads it as its place.
+fn number(entry: &Entry) -> Option<String> {
+    entry
+        .apart
+        .is_none()
+        .then(|| format!("№ {}", entry.facts.number))
+}
+
+/// An entry by its number and name, or by its name alone where it has no
+/// number: `№ 9 Perfusion`, `Unison`.
+fn titled(entry: &Entry) -> String {
+    match number(entry) {
+        Some(n) => format!("{n} {}", entry.facts.name),
+        None => entry.facts.name.clone(),
+    }
 }
 
 /// The entries of the faces a station lists, in casting order. The check
@@ -767,7 +782,7 @@ fn faces_linked(of: &[&Kept]) -> String {
         .collect();
     format!(
         "<span class=\"entry-link\"><span class=\"number\">{}</span> {}</span>",
-        escape(&number(first)),
+        escape(&number(first).unwrap_or_default()),
         names.join(" · ")
     )
 }
@@ -779,7 +794,7 @@ fn faces_linked_md(of: &[&Kept]) -> String {
         .enumerate()
         .map(|(i, (e, _))| {
             let name = if i == 0 {
-                format!("{} {}", number(e), e.facts.name)
+                titled(e)
             } else {
                 e.facts.name.clone()
             };
@@ -1266,11 +1281,14 @@ fn code(face: &Face) -> String {
 
 /// An entry's number and name, as a link's text.
 fn numbered(entry: &Entry) -> String {
-    format!(
-        "<span class=\"number\">{}</span> {}",
-        escape(&number(entry)),
-        escape(&entry.facts.name)
-    )
+    match number(entry) {
+        Some(n) => format!(
+            "<span class=\"number\">{}</span> {}",
+            escape(&n),
+            escape(&entry.facts.name)
+        ),
+        None => escape(&entry.facts.name),
+    }
 }
 
 /// An entry's number and name, with its station's name between them where
@@ -1284,16 +1302,17 @@ fn numbered_at(entry: &Entry, parts: &[Part], entries: &[Kept]) -> (String, Stri
         Some(station) => (
             format!(
                 "<span class=\"number\">{}</span> {} · {}",
-                escape(&number(entry)),
+                escape(&number(entry).unwrap_or_default()),
                 escape(&station),
                 escape(&entry.facts.name)
             ),
-            format!("{} {station} · {}", number(entry), entry.facts.name),
+            format!(
+                "{} {station} · {}",
+                number(entry).unwrap_or_default(),
+                entry.facts.name
+            ),
         ),
-        None => (
-            numbered(entry),
-            format!("{} {}", number(entry), entry.facts.name),
-        ),
+        None => (numbered(entry), titled(entry)),
     }
 }
 
@@ -1356,7 +1375,7 @@ fn door(copy: &str, links: &Links, entries: &[(Entry, Option<Face>)]) -> Result<
         format!(
             "<a class=\"face-link\" href=\"{}\" aria-label=\"{}, the newest entry\">{}</a>\n",
             entry_path(entry),
-            escape(&format!("{} {}", number(entry), entry.facts.name)),
+            escape(&titled(entry)),
             small(face.as_ref()).trim_end()
         )
     });
@@ -2304,12 +2323,10 @@ fn entry_page(
             escape(&p.station.name)
         );
     }
-    let _ = writeln!(
-        head,
-        "<div class=\"number\">{}</div><h1>{}</h1>",
-        escape(&number(entry)),
-        escape(&entry.facts.name),
-    );
+    if let Some(n) = number(entry) {
+        let _ = write!(head, "<div class=\"number\">{}</div>", escape(&n));
+    }
+    let _ = writeln!(head, "<h1>{}</h1>", escape(&entry.facts.name));
     // What the station is: its line, from the site's own telling of its part.
     if let Some(line) = place.as_ref().and_then(|p| p.station.line.as_deref()) {
         let _ = writeln!(
@@ -2426,8 +2443,8 @@ mod twin {
         APPROACHES, Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part, Settings,
         Soon, Station, TAGS, Tagged, Term, Use, Words, as_typed, code, common, count_word, day,
         describe, domains_heading, entries_of, entry_path, face_path, faces_linked_md, facet_path,
-        format_words, in_rows, number, numbered_at, package_link, part_path, place,
-        provenance_line, published, published_of, song_path, stands, tag_path, woven,
+        format_words, in_rows, numbered_at, package_link, part_path, place, provenance_line,
+        published, published_of, song_path, stands, tag_path, titled, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -2563,9 +2580,8 @@ mod twin {
                     for (entry, _) in &published {
                         let _ = writeln!(
                             out,
-                            "{indent}- [{} {}]({}index.md)",
-                            number(entry),
-                            entry.facts.name,
+                            "{indent}- [{}]({}index.md)",
+                            titled(entry),
                             entry_path(entry)
                         );
                     }
@@ -2589,9 +2605,8 @@ mod twin {
             for (entry, _) in &published {
                 let _ = writeln!(
                     out,
-                    "  - [{} {}]({}index.md)",
-                    number(entry),
-                    entry.facts.name,
+                    "  - [{}]({}index.md)",
+                    titled(entry),
                     entry_path(entry)
                 );
             }
@@ -2709,7 +2724,7 @@ mod twin {
         words: &Words,
     ) -> String {
         let place = place(parts, &entry.facts.face);
-        let mut out = format!("# {} {}\n", number(entry), entry.facts.name);
+        let mut out = format!("# {}\n", titled(entry));
         if let Some(line) = place.as_ref().and_then(|p| p.station.line.as_deref()) {
             let _ = write!(out, "\n{line}\n");
         }
@@ -2857,9 +2872,8 @@ mod twin {
         for (entry, _) in of {
             let _ = writeln!(
                 out,
-                "- [{} {}]({}index.md): {}",
-                number(entry),
-                entry.facts.name,
+                "- [{}]({}index.md): {}",
+                titled(entry),
                 entry_path(entry),
                 describe(entry, parts)
             );
@@ -3013,9 +3027,8 @@ mod twin {
             for (entry, _) in entries {
                 let _ = writeln!(
                     out,
-                    "- [{} {}]({origin}{}index.md): {}",
-                    number(entry),
-                    entry.facts.name,
+                    "- [{}]({origin}{}index.md): {}",
+                    titled(entry),
                     entry_path(entry),
                     describe(entry, parts)
                 );
@@ -3189,9 +3202,8 @@ fn feed(
         });
         let _ = write!(
             out,
-            "<entry>\n<title>{} {}</title>\n<id>{url}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n{enclosure}<published>{at}</published>\n<updated>{at}</updated>\n",
-            escape(&number(entry)),
-            escape(&entry.facts.name),
+            "<entry>\n<title>{}</title>\n<id>{url}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n{enclosure}<published>{at}</published>\n<updated>{at}</updated>\n",
+            escape(&titled(entry)),
         );
         if let Some(p) = place(parts, &entry.facts.face) {
             let _ = writeln!(out, "<category term=\"{}\"/>", escape(&p.part.facts.label));
@@ -3343,7 +3355,7 @@ fn emit(
 /// the station's line, when it has one. The check gives every entry a place.
 fn describe(entry: &Entry, parts: &[Part]) -> String {
     let Some(p) = place(parts, &entry.facts.face) else {
-        return format!("{} {}.", number(entry), entry.facts.name);
+        return format!("{}.", titled(entry));
     };
     let mut out = p.part.facts.label.clone();
     if let Some(g) = p.group {
@@ -3904,13 +3916,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             .unwrap_or(home_card);
         let place = place(parts, &entry.facts.face);
         let title = match &place {
-            Some(p) => format!(
-                "{} {} · {} · escapewheel.org",
-                number(entry),
-                entry.facts.name,
-                p.station.name
-            ),
-            None => format!("{} {} · escapewheel.org", number(entry), entry.facts.name),
+            Some(p) => format!("{} · {} · escapewheel.org", titled(entry), p.station.name),
+            None => format!("{} · escapewheel.org", titled(entry)),
         };
         let description = introduce(entry, parts, settings);
         let shared = share_title(entry, words);

@@ -362,13 +362,15 @@ pub fn manifest(root: &Path, faces: &[(&str, &str)]) {
     fs::write(root.join("wheel/manifest"), text).unwrap();
 }
 
-/// The made-up Wheel with chords, `tools/test/chord/`: its hub, its seven
+/// The made-up Wheel with chords, `tools/test/chord/`: its hub, its eight
 /// entries with their days, their faces kept, its manifest in the Wheel's
 /// order, and a door, whose copy leads to the first entry.
 pub fn chords(root: &Path) {
     let dir = repo().join("tools/test/chord");
     let hub = fs::read_to_string(dir.join("0-hub.toml")).unwrap();
     parts(root, &[("0-hub", &hub, "")]);
+    // Athanor, cast at № 2, is at no station: its entry leaves it there.
+    apart(root, &fs::read_to_string(dir.join("apart.toml")).unwrap());
     let tsv = fs::read_to_string(dir.join("entries.tsv")).unwrap();
     let rows: Vec<Vec<&str>> = tsv.lines().map(|l| l.split('\t').collect()).collect();
     for row in &rows {
