@@ -2627,6 +2627,7 @@ mod twin {
         copy: &str,
         parts: &[Part],
         entries: &[(Entry, Option<Face>)],
+        apart: Option<&Apart>,
     ) -> String {
         let mut out = format!(
             "# The Wheel\n\n{}{}\n## {}\n\n",
@@ -2732,7 +2733,34 @@ mod twin {
             }
             soon.after(published.iter().map(|(e, _)| e));
         }
+        out.push_str(&apart_section(apart, entries));
         out
+    }
+
+    /// The faces with no station, after the domains, as the page gives
+    /// them under its map: the heading, and for each face its sentence and
+    /// its entry, by name alone. With no such face there is none.
+    fn apart_section(apart: Option<&Apart>, entries: &[(Entry, Option<Face>)]) -> String {
+        let Some(apart) = apart else {
+            return String::new();
+        };
+        let mut out = String::new();
+        for face in &apart.faces {
+            let Some((entry, _)) = entries.iter().find(|(e, _)| e.facts.face == face.face) else {
+                continue;
+            };
+            let _ = write!(
+                out,
+                "\n{}\n- [{}]({}index.md)\n",
+                ensure_newline(&face.text),
+                titled(entry),
+                entry_path(entry)
+            );
+        }
+        match (&apart.heading, out.is_empty()) {
+            (Some(heading), false) => format!("\n## {heading}\n{out}"),
+            _ => String::new(),
+        }
     }
 
     pub fn part(
@@ -2845,10 +2873,18 @@ mod twin {
     ) -> String {
         let place = place(parts, &entry.facts.face);
         let mut out = format!("# {}\n", titled(entry));
+        // A face with no station's own line and note, as its page's head
+        // gives them, and its place: the Wheel's section of such faces.
+        if let Some(a) = &entry.apart {
+            let _ = write!(out, "\n{}\n\n{}", a.line, ensure_newline(&a.note));
+        }
         if let Some(line) = place.as_ref().and_then(|p| p.station.line.as_deref()) {
             let _ = write!(out, "\n{line}\n");
         }
         out.push('\n');
+        if let (Some(heading), Some(_)) = (apart.and_then(|a| a.heading.as_deref()), &entry.apart) {
+            let _ = writeln!(out, "- Place: [{heading}](/index.md)");
+        }
         if let Some(p) = &place {
             let _ = write!(
                 out,
@@ -3841,6 +3877,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             &home_copy,
             parts,
             entries,
+            checked.apart.as_ref(),
         )),
     )?;
     uses.push(Use {

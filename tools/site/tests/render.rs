@@ -4167,6 +4167,39 @@ fn llms_txt_and_the_sitemap_set_it_last_among_the_entries() {
 }
 
 #[test]
+fn the_home_twin_gives_the_section_after_the_domains() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let twin = fs::read_to_string(out.join("index.md")).unwrap();
+    let section = "\n## Station not yet known\n\nAthanor was cast at № 2 and proved to work something other than its station.\n\n- [Athanor](/entries/2-athanor/index.md)\n";
+    assert!(twin.ends_with(section), "{twin}");
+    // The made-up Wheel's one domain is the Hub.
+    let domain = twin.find("- [The Hub · ").expect(&twin);
+    assert!(domain < twin.find(section).unwrap(), "{twin}");
+}
+
+#[test]
+fn the_entrys_twin_says_what_the_page_says() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let twin = fs::read_to_string(out.join("entries/2-athanor/index.md")).unwrap();
+    assert!(
+        twin.starts_with("# Athanor\n\nA made-up line of its own.\n\nCast at № 2, for Calcination. Its station in the Wheel is not yet known.\n\n- Place: [Station not yet known](/index.md)\n"),
+        "{twin}"
+    );
+    // No number but the one the note itself gives, of where it was cast.
+    let note = "Cast at № 2, for Calcination. Its station in the Wheel is not yet known.";
+    assert!(!twin.replace(note, "").contains('№'), "{twin}");
+    assert!(!twin.contains("- Chord:"), "{twin}");
+    assert!(twin.ends_with("\n[The Wheel](/index.md)\n"), "{twin}");
+    assert!(!twin.contains(" →") && !twin.contains("← "), "{twin}");
+}
+
+#[test]
 fn a_face_cast_behind_the_frontier_moves_neither_the_hand_nor_coming_soon() {
     let s = site();
     common::chords(s.path());
