@@ -593,6 +593,47 @@ window.ready = true;
     check(body2.top >= face2.bottom, `at 1024 px the text stands below the face (face to ${face2.bottom}, text from ${body2.top})`);
     await p.close();
   }
+  {
+    // The door's face is half the dial, 213 px, in its own bezel, with no
+    // minute track: beside the door's text on a wide screen, above it on a
+    // phone.
+    // A chord's faces share one row and shrink to fit it, down to
+    // geometry.face-least, so a phone's 88 holds for every small face but
+    // those; the chord's own test holds their row.
+    const dials = (p, chord) => p.evaluate(chord => [...document.querySelectorAll(".domains .dial")].filter(d => !!d.closest(".turn.chord") === chord).map(d => d.getBoundingClientRect().width), chord);
+    const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
+    await p.goto(`${site.origin}/`);
+    await settled(p);
+    await p.waitForFunction(() => document.querySelector(".door .well")?.dataset.state === "drawn", null, { timeout: SETTLE_MS });
+    const [dial, copy] = [await box(p, ".door .dial"), await box(p, ".door-copy")];
+    check(dial.right - dial.left === 213 && dial.height === 213, `at 1280 px the door's face is 213 by 213 (${dial.right - dial.left} by ${dial.height})`);
+    check(dial.right <= copy.left && copy.top < dial.bottom, `at 1280 px the door's face stands left of its text (face to ${dial.right}, text from ${copy.left}, its top ${copy.top} within ${dial.bottom})`);
+    check(await p.evaluate(() => document.querySelector(".door .dial .ticks") === null), "the door's face, once drawn, has no minute track");
+    const wide = [...await dials(p, false), ...await dials(p, true)];
+    check(wide.length > 0 && wide.every(w => w === 112), `at 1280 px every small face on the home page is 112 wide (${[...new Set(wide)]})`);
+    await p.close();
+    const phone = await full.newPage({ viewport: { width: 390, height: 844 } });
+    await phone.goto(`${site.origin}/`);
+    await settled(phone);
+    await phone.waitForFunction(() => document.querySelector(".door .well")?.dataset.state === "drawn", null, { timeout: SETTLE_MS });
+    const [dial2, copy2] = [await box(phone, ".door .dial"), await box(phone, ".door-copy")];
+    check(dial2.right - dial2.left === 213, `at 390 px the door's face is 213 wide (${dial2.right - dial2.left})`);
+    check(dial2.bottom <= copy2.top, `at 390 px the door's face stands above its text (face to ${dial2.bottom}, text from ${copy2.top})`);
+    const narrow = await dials(phone, false);
+    check(narrow.length > 0 && narrow.every(w => w === 88), `at 390 px every small face on the home page, a chord's apart, is 88 wide (${[...new Set(narrow)]})`);
+    const chorded = await dials(phone, true);
+    check(chorded.length > 0 && chorded.every(w => w >= 64 && w <= 88), `at 390 px a chord's faces stay between face-least and 88 (${[...new Set(chorded)]})`);
+    await phone.close();
+  }
+  {
+    // The Five Domains figure is geometry.figure wide.
+    const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
+    await p.goto(`${site.origin}/`);
+    await settled(p);
+    const figure = await box(p, ".wheel-figure .dial-figure");
+    check(figure.right - figure.left === 560, `at 1280 px the Five Domains figure is 560 wide (${figure.right - figure.left})`);
+    await p.close();
+  }
   site.close();
 }
 {

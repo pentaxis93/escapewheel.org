@@ -32,7 +32,7 @@
 /* The chord on a face's page: every face of its station, the page's own
    among them and marked only by not being a link, under one label, before
    the face's tags and notes. */
-nav.chord { --dial-size: 96px; --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); margin: var(--space-8) 0; max-width: calc(var(--measure-text) * 1ch); }
+nav.chord { --dial-size: var(--geometry-face-small); --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); margin: var(--space-8) 0; max-width: calc(var(--measure-text) * 1ch); }
 nav.chord .label { display: block; margin: 0 0 var(--space-3); }
 .chord-faces { --chord-gap: var(--space-4); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--geometry-face-least) + 2 * var(--dial-ring)), 1fr)); gap: var(--chord-gap); }
 .chord-faces > li { max-width: var(--well-size); min-width: 0; display: grid; justify-items: start; gap: var(--space-2); }
@@ -43,9 +43,6 @@ nav.chord .label { display: block; margin: 0 0 var(--space-3); }
 .chord-faces a.name:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 1024px) {
   nav.chord { margin-top: 0; }
-}
-@media (max-width: 720px) {
-  nav.chord { --dial-size: 80px; }
 }
 /* A chord's names after its number are each a link, set as the one link of
    a station with one face is. */
