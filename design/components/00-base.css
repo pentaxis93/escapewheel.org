@@ -35,6 +35,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); 
 .entry-head h1, .part-head h1, .method h1, .glossary h1, .colophon h1, .tag-page h1 { font: var(--font-weight-bold) var(--type-title)/1.1 var(--font-text); letter-spacing: -.01em; text-wrap: balance; }
 .empty { color: var(--color-ink-quiet); font-style: italic; }
 @media (max-width: 720px) {
+  /* The least face of a chord stays 64px here rather than rising with the rest: at 390px a chord's row is 166px, and two faces of any larger size would wrap it. */
   .label { letter-spacing: .12em; }
   body { padding-inline: var(--space-4); --type-label: 13px; --type-note: 14px; --type-data: 15px; --type-number: 16px; --type-body: 19px; --type-lead: 22px; --type-part: 27px; --type-opening: 28px; --type-title: 38px; --geometry-face-small: 88px; --geometry-face-least: 64px; }
 }

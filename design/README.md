@@ -50,8 +50,10 @@ takes every color from the tokens' custom properties, and its type and space
 from them wherever the scale has the size. A few one-off sizes, such as the
 40px least height of a key in the forms' control under a coarse pointer, are
 written in the component itself; a key's height otherwise follows its label's
-size. The sizes that change below 720px, the type scale and
-`geometry.face-small`, stand in `00-base.css`, in its block for that width.
+size. The sizes that change below 720px, the type scale,
+`geometry.face-small` and `geometry.face-least`, stand in `00-base.css`, in its
+block for that width; the least face is held at 64px there, since a chord of two
+must stand in one row of a phone's 390px.
 When a component sets a new ink on a new ground, add that pair to
 `contrast.json`, so the check holds it
 to its minimum.
