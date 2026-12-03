@@ -91,6 +91,17 @@ order of work. No 6 Cupel was the first entry carried this way.
 - **`sigil-workings` stays private.** Public text (this repository's
   pages, a commit, a patch, a bead, a mail) names the repository and a
   file's name or path, and nothing of what a file holds.
+- **Nothing no longer true stays.** The site keeps no note or line that is
+  no longer true, even one that was true when it was written. This is the
+  operator's decision of 2 December 2026. Their reason: it confuses, and
+  it serves no purpose to propagate something that was never correct. Its
+  limit, set by the operator the same day: a correction removes or rewords
+  a claim about the Wheel's structure (a station, a place, a relation
+  between faces), and never alters what was seen, felt, or done in a wear;
+  and a correction is made only at the operator's word.
+  [Correcting a published entry](#correcting-a-published-entry) gives the
+  routine. `site check` cannot tell whether a text is true, so this rule is
+  kept by whoever corrects an entry.
 
 ## 1. The mail
 
@@ -429,17 +440,26 @@ the Escape Wheel:
 1. Place the face's name in its station's `faces` in `site/wheel/` by
    casting order: after the faces of earlier castings, and before any face
    of a later casting already listed. A station's first face makes the
-   list, as `faces = ["cupel"]`, and Perfusion, cast at Vyāna after
-   Unison, makes it `faces = ["unison", "perfusion"]`.
+   list, as `faces = ["first"]`, and a second face, cast there later,
+   makes it `faces = ["first", "second"]`.
 2. Place its prayer's line in `wheel/manifest` where the Wheel's order puts
    it, as [site.md](site.md#an-entry) gives the commands: a station's first
-   face at the end, and a later casting after the lines of its station's
-   earlier castings, not at the end.
+   face after the lines of every station before it, and a later casting
+   after the lines of its station's earlier castings; either goes before
+   the lines of the faces with no station, which stand last.
 3. Run `target/bin/site check`, which refuses a list, an entry, or a
    manifest that do not agree.
 
 At a return, the line numbers of the prayers after the one placed move by
 one. Nothing reads those numbers but Prayer Wheel's own log.
+
+A new face has a station unless the operator says otherwise. Should the
+operator ever say that a new face is of the Wheel with no station yet, its
+record goes in `site/wheel/apart.toml` in place of a station's `faces`
+([site.md](site.md#a-face-with-no-station)), with its `at`, `line`,
+`text`, and `note` in the operator's words, and its prayer's line at the
+end of the manifest. That is done at the operator's word alone: the
+routine never puts a face there by its own judgment.
 
 ### The song's audio
 
@@ -648,3 +668,34 @@ calls itself a revision, correction, fix, or update of an earlier face of
 its station), mail the liaison once, listing
 each gap with what the site took instead, so that it is carried back into
 the skills that write the folder.
+
+## Correcting a published entry
+
+A published entry is corrected by the rule that
+[nothing no longer true stays](#what-holds-for-every-entry), and within its
+limit.
+
+- **The operator's word names the text.** A correction is made only at the
+  operator's word, and that word names what is corrected and how it reads
+  after. It rewords or removes a claim about the Wheel's structure, and
+  never what was seen, felt, or done in a wear.
+- **The entry alone is edited.** The change edits `entries/<n>-<face>/`,
+  and the Wheel's sources where the correction is of a station's faces,
+  and nothing in `sigil-workings`: a working's drafts are not the
+  published text, and are not brought level with it.
+- **`corrected` is set** in the entry's `entry.toml` to the day the
+  correction goes live, which moves its feed item's `<updated>`
+  ([site.md](site.md#the-two-orders)). Where the change reaches `main` on a
+  later day than planned, the day is moved with it.
+- **The links are listed.** Run `sh tools/glossary-links.sh diff`
+  ([site.md](site.md#the-commands)) and list in the patch's description
+  each term link the correction made or unmade.
+- **A sealed term is read again.** A change to the definition of a sealed
+  glossary term takes its second reading by
+  [the glossary-pass skill](../skills/glossary-pass/SKILL.md) before it is
+  sealed again.
+- **A face that leaves a station takes others with it.** Where a face
+  leaves a station, each entry whose feed item named it in its chord's line
+  takes `corrected` too, since its item changes with it.
+
+Then check, patch, merge, and publish as steps 8 and 9 give them.

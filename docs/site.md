@@ -13,7 +13,10 @@ holds the watch faces cast there: one, or after a return to the station,
 several. Each face is a working of its own, the whole act from its
 formulation to its publication, and is kept under `faces/<face>/`. Its
 entry is its page on the site, `entries/<number>-<face>/`, which bears its
-station's number. A station that holds more than one face holds a chord:
+station's number, or, for a face of the Wheel with no station yet, the
+number of the station it was cast at
+([A face with no station](#a-face-with-no-station)). A station that holds
+more than one face holds a chord:
 its faces, taken together in the order they were cast, with no root and no
 rank among them. [The Wheel's domains](#the-wheels-domains) gives how a
 station lists its faces. An entry holds:
@@ -27,7 +30,16 @@ station lists its faces. An entry holds:
   published = 2026-11-30     # the day the entry goes up
   tags = ["direction:charging", "condition:bracing"]  # optional: the operator's tags
   library = "https://…"      # optional: the face's page in its public library
+  corrected = 2026-12-03     # optional: the day its text or tags were last corrected
   ```
+
+  `corrected` is set when a published entry's text or tags are corrected,
+  to the day the correction goes live, by
+  [Correcting a published entry](new-entry.md#correcting-a-published-entry);
+  an entry never corrected has none. No page shows it. The feed reads it
+  for the item's `<updated>`, and the sitemap for the entry's `<lastmod>`
+  ([The two orders](#the-two-orders)). `site check` refuses one that is not
+  a day alone or is earlier than `published`.
 
   A tag is a facet and a value, `facet:value`. The facets are six:
   `direction` (how the face works, `clearing` or `charging`, exactly one on
@@ -129,9 +141,9 @@ station lists its faces. An entry holds:
   entry's page, the first use of a glossary term's form links to the term,
   the first use of a station's name, as `site/wheel/` writes it, to the
   station's place on its domain's page, and the first use of an entry's name
-  to the entry, so that a face's notes that name another face of its chord
-  link to it; a later use, in the same section or another, does not. Each
-  region counts on its own: the open page, Provenance, and each of the
+  to the entry, so that a face's notes that name another face link to it; a
+  later use, in the same section or another, does not. Each region counts on
+  its own: the open page, Provenance, and each of the
   Morphology's folds within Provenance. Within each, the first use of each
   links, and a use in one is no first use for another. A name matches whole
   and as written, case and diacritics and all, so a draft names a station as
@@ -150,14 +162,19 @@ outside these lists.
 
 An entry's `number` is its station's number in the Wheel's canonical
 sequence: the `seq` of the station in `site/wheel/` that lists its face.
-Two entries share a number only by being faces of one station, and the
-pages that list faces from several stations, a tag's page and the
-Installation page, name the station beside a shared number so that it does
-not read as an error. Every station carries its `seq`; the Wheel's sequence
+The entry of a face with no station takes the number of the station it was
+cast at, the `at` of its record in `site/wheel/apart.toml`, and shows no
+number. Two entries share a number only by being faces of one station, or
+where one of them was cast at the station and has none; the pages that list
+faces from several stations, a tag's page and the Installation page, name
+the station beside a shared number so that it does not read as an error,
+and list a face with no station under its own name. Every station carries
+its `seq`; the Wheel's sequence
 is settled here, in `site/wheel/`, at the operator's word, and a domain's
 page orders a pass of two strands by those numbers alone.
 `site check` refuses a station with no `seq`, two stations of one number, a
-number left out, and an entry whose number is not its station's.
+number left out, an entry whose number is not its station's, and an entry
+of a face with no station whose number is not its `at`.
 
 A station stands on its domain's page under its name's anchor, as
 `#sunnata`. Where two stations of one page bear one name, the later carries
@@ -182,7 +199,10 @@ face; nothing else in the manifest marks the chord. The append above serves
 a face at a new station, the last; a face cast at a station that already
 holds one takes its line after that station's earlier faces, placed by
 hand, since Prayer Wheel's `add` appends and its README gives the edit by
-hand as the way to order a manifest. Every later prayer's number, its
+hand as the way to order a manifest. The prayers of the faces with no
+station stand last, after every station's, in the order `apart.toml` lists
+them, so a face published at a station takes its line before theirs, also
+by hand. Every later prayer's number, its
 line's position, then moves by one, which nothing reads but Prayer Wheel's
 own log.
 `target/bin/site check` proves all of this.
@@ -409,13 +429,20 @@ is the one record of casting order here, settled at the operator's word as
 working's folder, and a face's published day need not follow its casting.
 No source says how one face of a station stands to another.
 
-`site check` holds the lists and the entries one to one. It refuses a
-listed face with no entry in `entries/`, an entry whose face no station
-lists, and a face listed twice, by one station or by two.
+A face belongs at a station when to wear it is to wear the station: it
+holds the station's one archetype. All the faces of a station pass that
+test, which is why they are siblings, none ranks above another, and any one
+stands for all.
+
+`site check` holds every entry's face to exactly one naming, by a station
+or by `apart.toml` ([A face with no station](#a-face-with-no-station)). It
+refuses a named face with no entry in `entries/`, an entry whose face
+neither names, and a face named twice: by one station, by two, by a
+station and `apart.toml`, or twice in `apart.toml`.
 
 Wherever a station stands, its faces stand together, in casting order and
 at one size: as one turn of a ledger, holding the number once and each
-face's name, as `№ 9 Unison · Perfusion`; as one unit in a plain list and
+face's name, as `№ 3 First · Second`; as one unit in a plain list and
 in the map's grid of faces; and, on the entry of each face of a chord, as
 the chord, under the face's data, where the page's own face is the one
 face that is no link. A station with one face is shown as before chords
@@ -426,31 +453,123 @@ is [Chords on the Wheel](superpowers/specs/2026-12-01-wheel-chords-design.md),
 and [ADR 0008](adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md)
 records the decision.
 
+### A face with no station
+
+A face of the Wheel is at a station, or it is of the Wheel with no station
+yet: it was made as part of the Wheel, and where it stands in the Wheel is
+not known. There is no third state, and no face is superseded, set back, or
+kept as an earlier version of another. Unison is the first such face. The
+design is
+[A station's siblings, and a face with no station yet](superpowers/specs/2026-12-02-station-faces-design.md).
+
+`site/wheel/apart.toml` lists the faces with no station, beside the
+domains' files, and stays one of the Wheel's sources:
+
+```toml
+heading = "Station not yet known"
+
+[[face]]
+face = "unison"
+at = 9
+line = "The five sheaths ringing as one bell."
+text = "Unison was cast at № 9 and proved to work something other than its station. …"
+note = "Cast on 29 November 2026 at № 9, for Vyāna. … Its station in the Wheel is not yet known."
+```
+
+- `heading` heads the section under the map, and is the place the entry of
+  such a face links up to.
+- `face` is the face's directory under `faces/`, as in a station's list.
+- `at` is the number of the station it was cast at. Its entry's `number` is
+  this number, which keeps the entry's directory and address.
+- `line` stands where a station's line would: in the entry's head and as
+  the description a shared link shows.
+- `text` is the face's sentence in the section under the map.
+- `note` is the dated note directly under the entry's head.
+
+The heading and the three texts are copy, in Markdown, and the operator's to
+change. `text` and `note` take the Markdown and the links a pass's own text
+takes, by the page's one rule of first use, and `line` is set as a
+station's line is. A Wheel with no such face has no such file, or one with
+no `[[face]]`, and then no page shows the section. `site check` holds that
+`at` is the number of a station, that the face's entry bears it, and that
+the file has a `heading` and each face a `line`, a `text`, and a `note`,
+each of at least one word, whenever it lists a face.
+
+The site states three things of such a face and nothing more: that it is of
+the Wheel, where it was cast, and that its station is not yet known. It has
+what every face has: its name, statement, code, release, prayer, published
+day, entry, and tags. It has no number of its own, no domain, no pass, and
+no strand, takes no beat of the Braid, and no source says how it stands to
+any other face. The state has no name, on the site or in the glossary,
+since a name would say more than is known.
+
+On the home page it stands under the map, after the last domain and outside
+the heading that counts the domains, in a section with an anchor of its
+own: the heading, and then each face's sentence and its face, drawn live at
+the size of the map's small faces over its name, with no number, leading to
+its entry. The dial draws nothing for it, since any mark on the figure is a
+position. The station it was cast at shows only its own faces and says
+nothing of it. Its entry's head links up to the section by its heading,
+shows the face's name with no number and the face's `line`, and has the
+`note` directly under it; its foot row leads back to the Wheel and names no
+previous or next; and its title, card, and shared description name the face
+alone. Everything else on the entry is as on any. The door, where it shows
+such a face, names it alone. A tag's page, the Installation page, the
+Approaches page, `llms.txt`, and the sitemap set it after the faces with
+stations, under its own name; the home page's twin gives the section after
+the domains, and the entry's twin gives the heading and the note. Its feed
+item is titled by its name alone, and its categories hold no domain.
+
+A face with no station may later be found to belong at a station, which may
+be one the Wheel has not yet reached. That is a change of its own, designed
+when it comes, and under it the face's published address stays: the face
+would stand at a station whose number is not the number in its address, and
+that change relaxes, for that face, the rule that an entry's number is its
+station's.
+
 ### The two orders
 
 The site sets faces in two orders, and each serves its own pages.
 
-- **The Wheel's order** is the station's number, then casting order. It
-  orders the map and every ledger, a domain's page, a tag's page, the
-  Installation page, the Approaches page, an entry's previous and next, the
-  twins, `llms.txt`,
-  the sitemap, and the Escape Wheel's manifest. It is never sorted by name
-  or by day.
-- **Publication's order** is the published day, then the station's number,
-  then casting order. It orders the feed, the newest first, and picks the
-  door's face, the newest published.
+- **The Wheel's order** is the station's number, then casting order, and
+  after every face that has a station, the faces with none, in the order
+  `apart.toml` lists them. It orders the map and every ledger, a domain's
+  page, a tag's page, the Installation page, the Approaches page, the
+  twins, `llms.txt`, the sitemap, and the Escape Wheel's manifest. It is
+  never sorted by name or by day.
+- **The path of previous and next** runs through the faces that have
+  stations alone, in the Wheel's order. A face with no station is off it:
+  its entry names no previous or next, and no entry names it as either.
+- **Publication's order** is the published day, then the number, then the
+  Wheel's order. A face with no station takes the number it was cast at,
+  and of two faces alike in day and number it comes second. It orders the
+  feed, the newest first, and picks the door's face, the newest published,
+  which may be a face with no station.
 
 The dial's hand, the key's line on where the Wheel stands, and the map's
 one "Coming soon" follow neither: they stand at the frontier, the
-highest-numbered station that holds a face, and "Coming soon" at the first
-place after it. A face cast at an earlier station moves none of them.
+highest-numbered station that holds a face, found among the faces that have
+stations, and "Coming soon" at the first place after it. A face cast at an
+earlier station moves none of them, and a face with no station, which is at
+no station, moves none of them either.
 
-A feed item's instant is its face's published day with its station's
-number counted as seconds from midnight, so it never moves once
-syndicated; two faces of one station published on one day share it, and
-the feed sets the later casting first. A face published at a station that
-already held one opens its item with a line naming its chord, and the
-items of the faces before it are left as they went out.
+A feed item follows its own entry, and nothing else moves it. Its `id` and
+its `<published>` never change: `<published>` is the face's published day
+with the entry's number counted as seconds from midnight. Its content is its
+entry's sections as they stand. Its `<updated>` is its published instant
+until the entry is corrected, and from then the instant of its `corrected`
+day, made the same way, so that a feed reader shows a corrected item as
+changed. Nothing published after an item moves it, and the feed's own
+`<updated>` is the latest instant any item bears. Two items may bear one
+instant, as two faces of one number published or corrected on one day do;
+the feed's order never reads `<updated>`, and the instant's form is not
+changed to part them, since any other form would move the instants already
+syndicated. A second correction on the day of the first does not move
+`<updated>` again. The sitemap dates a corrected entry by its correction.
+
+A face published at a station that already held one opens its item with a
+line naming its chord. A change of arrangement, as a new order of an
+entry's sections, is not a correction and moves no `<updated>`.
 
 ### What follows a change here
 
