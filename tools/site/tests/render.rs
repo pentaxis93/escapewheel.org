@@ -1067,7 +1067,7 @@ fn the_feed_says_what_each_entry_is_and_keeps_one_days_entries_in_order() {
     for part in [
         "<title>escapewheel.org</title>\n<subtitle>A horological grimoire</subtitle>",
         "<updated>2026-11-26T00:00:03Z</updated>\n<author>",
-        "<entry>\n<title>№ 1 Panthera</title>\n<id>https://escapewheel.org/entries/1-panthera/</id>\n<link rel=\"alternate\" href=\"https://escapewheel.org/entries/1-panthera/\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"https://escapewheel.org/entries/1-panthera/index.md\"/>\n<published>2026-11-26T00:00:01Z</published>\n<updated>2026-11-26T00:00:01Z</updated>\n<category term=\"The Hub\"/>\n<summary>The Hub, Pass 1 · The body: Intake.</summary>\n<content type=\"html\">&lt;h2&gt;Formulation&lt;/h2&gt;\n&lt;p&gt;Made up for the tests.&lt;/p&gt;\n&lt;blockquote&gt;\n&lt;p&gt;A statement&lt;/p&gt;\n&lt;/blockquote&gt;\n</content>\n</entry>",
+        "<entry>\n<title>№ 1 Panthera</title>\n<id>https://escapewheel.org/entries/1-panthera/</id>\n<link rel=\"alternate\" href=\"https://escapewheel.org/entries/1-panthera/\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"https://escapewheel.org/entries/1-panthera/index.md\"/>\n<published>2026-11-26T00:00:01Z</published>\n<updated>2026-11-26T00:00:01Z</updated>\n<category term=\"The Hub\"/>\n<summary>The Hub, Pass 1 · The body: Intake.</summary>\n<content type=\"html\">&lt;p&gt;Provenance · Formulation&lt;/p&gt;\n&lt;h2&gt;Formulation&lt;/h2&gt;\n&lt;p&gt;Made up for the tests.&lt;/p&gt;\n&lt;blockquote&gt;\n&lt;p&gt;A statement&lt;/p&gt;\n&lt;/blockquote&gt;\n</content>\n</entry>",
     ] {
         assert!(feed.contains(part), "{part:?} in {feed}");
     }
@@ -1105,7 +1105,7 @@ fn the_feed_carries_each_entrys_sections_in_full() {
     assert_eq!(
         content,
         [
-            "<h2>Function and role</h2>\n<p>The <a href=\"https://escapewheel.org/glossary/#zero-point\">zero point</a> &amp; <a href=\"https://escapewheel.org/wheel/hub/#clearing\">its place</a>, <a href=\"https://escapewheel.org/entries/0-salt-and-void/#formulation\">here</a>.</p>\n<h2>Formulation</h2>\n<p>Made up for the tests.</p>\n<blockquote>\n<p>A statement</p>\n</blockquote>\n"
+            "<h2>Function and role</h2>\n<p>The <a href=\"https://escapewheel.org/glossary/#zero-point\">zero point</a> &amp; <a href=\"https://escapewheel.org/wheel/hub/#clearing\">its place</a>, <a href=\"https://escapewheel.org/entries/0-salt-and-void/#formulation\">here</a>.</p>\n<p>Provenance · Formulation</p>\n<h2>Formulation</h2>\n<p>Made up for the tests.</p>\n<blockquote>\n<p>A statement</p>\n</blockquote>\n"
         ]
     );
     // The glossary's locators are the pages' own, not the feed's.
@@ -3910,4 +3910,101 @@ fn an_entrys_search_text_keeps_every_word_but_the_lines_and_the_statement() {
     // the Formulation holds, so its words are there once.
     assert!(!text.contains("Provenance"), "{text:?}");
     assert_eq!(text.matches("THIS MY WISH ONE BELL").count(), 1, "{text:?}");
+}
+
+/// An entry with all six sections and a statement that opens its Formulation,
+/// as the twin and the feed tests share it.
+fn whole_entry() -> tempfile::TempDir {
+    entry_with(
+        None,
+        &[
+            ("field-notes.md", "The notes.\n"),
+            ("function.md", "The function.\n"),
+            ("synthesis.md", "The synthesis.\n"),
+            (
+                "formulation.md",
+                "> THIS MY WISH ONE BELL\n\nThe derivation.\n",
+            ),
+            ("crafting.md", "The morphology.\n"),
+            ("reflections.md", "The reflections.\n"),
+        ],
+    )
+}
+
+const PROVENANCE_LINE: &str =
+    "Provenance · Operational synthesis · Formulation · Morphology · Reflections";
+
+/// Each of `parts` in `text`, one after another, each found after the last.
+fn assert_in_order(text: &str, parts: &[&str]) {
+    let mut from = 0;
+    for part in parts {
+        let at = text[from..]
+            .find(part)
+            .unwrap_or_else(|| panic!("{part:?} after byte {from} in {text}"));
+        from += at + part.len();
+    }
+}
+
+#[test]
+fn the_twin_takes_the_pages_order_whole() {
+    let s = whole_entry();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    assert_in_order(
+        &twin,
+        &[
+            "- Code: ",
+            "\n> THIS MY WISH ONE BELL\n",
+            "\n## Field notes\n",
+            "\n## Function and role\n",
+            &format!("\n\n{PROVENANCE_LINE}\n"),
+            "\n## Operational synthesis\n",
+            "\n## Formulation\n",
+            "\n## Morphology\n",
+            "\n## Reflections\n",
+        ],
+    );
+    // The line is one paragraph of its own, and nothing is folded.
+    assert_eq!(twin.matches(PROVENANCE_LINE).count(), 1, "{twin}");
+    assert!(!twin.contains("details"), "{twin}");
+}
+
+#[test]
+fn the_feed_takes_the_same_order_and_keeps_each_items_id_and_dates() {
+    let s = whole_entry();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let doc = roxmltree::Document::parse(&feed).unwrap();
+    let atom = |name| {
+        doc.descendants()
+            .find(|n| {
+                n.has_tag_name(("http://www.w3.org/2005/Atom", name))
+                    && n.parent().is_some_and(|p| p.has_tag_name("entry"))
+            })
+            .unwrap()
+    };
+    let content = atom("content").text().unwrap();
+    assert_in_order(
+        content,
+        &[
+            "<blockquote>",
+            "<h2>Field notes</h2>",
+            "<h2>Function and role</h2>",
+            &format!("<p>{PROVENANCE_LINE}</p>"),
+            "<h2>Operational synthesis</h2>",
+            "<h2>Formulation</h2>",
+            "<h2>Morphology</h2>",
+            "<h2>Reflections</h2>",
+        ],
+    );
+    assert!(content.starts_with("<blockquote>"), "{content}");
+    // The item is as it went out: its id and its dates are the base's.
+    assert_eq!(
+        atom("id").text().unwrap(),
+        "https://escapewheel.org/entries/0-salt-and-void/"
+    );
+    assert_eq!(atom("published").text().unwrap(), "2026-11-26T00:00:00Z");
+    assert_eq!(atom("updated").text().unwrap(), "2026-11-26T00:00:00Z");
 }

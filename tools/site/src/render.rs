@@ -2338,8 +2338,8 @@ mod twin {
         Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part, Settings, Soon, Station,
         TAGS, Tagged, Term, Use, Words, as_typed, code, common, count_word, day, describe,
         domains_heading, entries_of, entry_path, face_path, faces_linked_md, facet_path,
-        format_words, in_rows, number, numbered_at, package_link, part_path, place, published,
-        published_of, stands, tag_path, woven,
+        format_words, in_rows, number, numbered_at, package_link, part_path, place,
+        provenance_line, published, published_of, stands, tag_path, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -2689,8 +2689,24 @@ mod twin {
             }
             None => out.push_str("- Code: not kept yet\n"),
         }
-        for (label, text) in &entry.sections {
+        // The page's order, whole and open: the statement, the two open
+        // sections, the line Provenance's disclosure carries, then the four.
+        if let Some(quote) = entry.statement() {
+            let _ = write!(out, "\n{}", ensure_newline(quote));
+        }
+        let section = |out: &mut String, label: &str, text: &str| {
             let _ = write!(out, "\n## {label}\n\n{}", ensure_newline(text));
+        };
+        for (label, text) in entry.open() {
+            section(&mut out, label, text);
+        }
+        let held = entry.provenance();
+        if !held.is_empty() {
+            let labels: Vec<&str> = held.iter().map(|(label, _)| *label).collect();
+            let _ = write!(out, "\n{}\n", provenance_line(&labels));
+        }
+        for (label, text) in held {
+            section(&mut out, label, text);
         }
         let link = |e: &Entry| format!("[{}]({}index.md)", e.facts.name, entry_path(e));
         out.push_str(&path_line(
@@ -2910,19 +2926,40 @@ fn instant(entry: &Entry) -> String {
     )
 }
 
-/// An entry's sections as the feed carries them: each under its
-/// label, as HTML, the terms linked as on its page. A feed is read away from
-/// the site, so every link within the site is given its whole address, and a
-/// link within the page its entry's.
+/// An entry as the feed carries it: its statement, then its sections in the
+/// page's order, each under its label, with Provenance's line before the
+/// sections it folds, as HTML, the terms linked as on its page. A feed is read
+/// away from the site, so every link within the site is given its whole
+/// address, and a link within the page its entry's.
 fn feed_content(entry: &Entry, origin: &str, links: &Links) -> Result<String, String> {
     let page = format!("{origin}{}", entry_path(entry));
     // An entry in the feed stands as on a page of its own.
     let links = &links.page();
     let mut out = String::new();
-    for (label, text) in &entry.sections {
+    // The page's order, whole and open: the statement, the two open
+    // sections, the line Provenance's disclosure carries, then the four.
+    if let Some(quote) = entry.statement() {
+        out.push_str(
+            &markdown::render(quote)
+                .map_err(|e| format!("entries/{}: statement: {e}", entry.slug))?,
+        );
+    }
+    let section = |out: &mut String, label: &str, text: &str| -> Result<(), String> {
         let body = markdown::render_linked(text, links)
             .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
         let _ = write!(out, "<h2>{}</h2>\n{body}", escape(label));
+        Ok(())
+    };
+    for (label, text) in entry.open() {
+        section(&mut out, label, text)?;
+    }
+    let held = entry.provenance();
+    if !held.is_empty() {
+        let labels: Vec<&str> = held.iter().map(|(label, _)| *label).collect();
+        let _ = writeln!(out, "<p>{}</p>", escape(&provenance_line(&labels)));
+    }
+    for (label, text) in held {
+        section(&mut out, label, text)?;
     }
     Ok(out
         .replace("<a class=\"term\" href=\"/", "<a href=\"/")
