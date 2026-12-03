@@ -520,8 +520,11 @@ window.ready = true;
     await p.goto(`${site.origin}${entry}`);
     await settled(p);
     await p.evaluate(() => document.fonts.ready);
-    const keys = await p.evaluate(() => [...document.querySelectorAll(".forms button")].map(b => b.getBoundingClientRect().height));
-    check(keys.every(h => h === 28), `under a fine pointer the forms' keys keep their height (${keys})`);
+    const { keys, label } = await p.evaluate(() => ({
+      keys: [...document.querySelectorAll(".forms button")].map(b => b.getBoundingClientRect().height),
+      label: parseFloat(getComputedStyle(document.querySelector(".forms button")).fontSize),
+    }));
+    check(keys.length === 2 && keys.every(h => Math.abs(h - label * 2.5) <= 0.5), `under a fine pointer the forms' keys are 2.5 times their label tall (${keys} for a ${label} px label)`);
     for (const path of ["/", entry]) {
       await p.goto(`${site.origin}${path}`);
       await settled(p);
