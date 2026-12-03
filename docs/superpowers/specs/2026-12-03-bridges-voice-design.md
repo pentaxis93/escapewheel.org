@@ -5,7 +5,11 @@ Home: escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`), and `sigil-craft`
 (private) for one matching change to the craft's skills.
 
 Status: written on 2026-12-03 by the hand bridges-voice, from a brainstorm
-the operator sat in. Not yet reviewed from outside, and not yet approved.
+the operator sat in. Revised the same day to the outside review (Gemini),
+whose twelve findings the liaison triaged and checked against the
+repository: ten were taken, one in part, and one declined as the plan's;
+and to the operator's decisions on that review, given to the liaison at
+15:22Z and recorded on the change's epic. Not yet approved.
 
 ## Intent
 
@@ -114,6 +118,26 @@ reason of their own and took the hand's, this says so.
 - **The shape of the craft's matching change (14:48Z),** which is specified
   in `sigil-craft`.
 
+Six more are the operator's decisions on the outside review, given to the
+liaison at 15:22Z, who recorded them with their reasons. Each took the
+option the liaison recommended.
+
+- **The Method page's sentence on the conscious and the subconscious mind
+  is attributed to Spare,** whose theory of the sigil it states. Reason:
+  what a tradition says is the tradition's, by clause 5. The Method's
+  procedural imperatives go to the audit's list, and none is reworded here.
+- **Clause 10 reads: nothing of the wear's protocol or duration, the
+  sittings, or their timing.** Reason: its ground was always the ceremony,
+  never the wearing, which the Field notes exist to record.
+- **The home page's text drops its repeat of the door's second paragraph,**
+  and keeps the glossary's link for wu wei. The door's text is untouched.
+- **The dedication spells the name "E.J. Gold",** as his own books print
+  it.
+- **The four reworded Functions are approved as proposed.**
+- **No public text names a book of the operator's library.** Reason: the
+  library's code and its tool may be public, but which books are on the
+  operator's shelves is private. It is a standing decision.
+
 These supersede earlier decisions, each of which is kept where it stands
 with this one recorded beside it.
 
@@ -146,15 +170,25 @@ Checked on 2026-12-03 against this branch at `4c7101d` and the live site.
   `docs/new-entry.md`, under "What holds for every entry", and the craft's
   skills in `sigil-craft`.
 - **`site check` holds no rule of prose.** It proves that copy is valid
-  Markdown, plain where it must be, and in Unicode's normal form, and it
-  guards one quotation. No check reads a word.
+  Markdown and plain where it must be, and that the glossary is in
+  Unicode's normal form, and it guards one quotation. No check reads a
+  word.
 - **No text of the site addresses its reader or says "we".** A search of
   the copy, the Wheel's tellings and lines, the glossary's definitions, and
   every entry finds no second person and no first person
   plural outside a quotation.
 - **First person stands in the Field notes and in two Reflections,** Datum
-  Zero's and Meniscus's, and elsewhere only inside quotations and as the
-  letters of a statement.
+  Zero's and Meniscus's, and elsewhere only inside quotations. The same
+  letters stand elsewhere as other things: in every statement's THIS MY
+  WISH; as the letter in a reduction's list of letters and in a divine name
+  spelled out letter by letter in the glossary; as the Roman numeral in
+  citations and in "Quarter I"; in "(i)" in a section's number; and inside
+  the addresses of links. A transliterated syllable in the glossary is
+  spelled as an English pronoun.
+- **Two Functions hold an effect in their second paragraph,** Datum Zero's
+  ("It clears the inner physiological container") and Meniscus's ("it turns
+  calcified clumps into clear solution"), and the facets' notes say how a
+  face works and what it cultivates.
 - **Eight of the twelve Functions say what a working names; four say what
   it does.** Salt & Void's "clears the vessel, dissolves stale mental
   residue, and establishes baseline vacuity", Cupel's "discriminates",
@@ -236,15 +270,18 @@ These hold on every surface. The examples named here are the ones the
 reference carries.
 
 1. **No address.** The text never speaks to its reader: no "you", no
-   instruction, no invitation, and no question put to them. *Checked.*
+   instruction, no invitation, and no question put to them. *Checked in
+   part: the pronoun.*
    Passes: Approaches' "the route to a watch of one's own".
 2. **No collective maker.** No "we" and no "our". The subject of a sentence
    is the Wheel, a working, a face, or a tradition. *Checked.* Passes: the
    home page's "The Wheel claims no place in either chain".
 3. **First person only where the observer witnesses.** "I" stands in the
    Field notes, where it acts in the life around a working, and in a
-   Reflection as a witness. It never makes the face. *Checked by section.*
+   Reflection as a witness. It never makes the face: a choice of form is
+   told with the form as its subject. *Checked in part: by section.*
    Passes: Meniscus's Reflection, "I caught the urge to re-forge the face".
+   Fails, made up: "I chose copper for the hands".
 4. **No claim of effect.** The site never says what a face does for its
    wearer, never claims a cause, and never judges whether a working helped.
    An impression is told as felt. Passes: the colophon's "The faces are not
@@ -259,17 +296,22 @@ reference carries.
    nil result is recorded as one. Passes: Installation's "Whether one can
    be put on a watch by hand has not been tested"; Datum Zero's "The
    working produced no single dramatic peak."
-8. **Everything rests on something.** A term rests on its source, a fact of
-   form on the face's code, and a quotation on its text, word for word.
+8. **Everything rests on something.** A term of a lineage rests on its
+   source, a fact of form on the face's code, and a quotation on its text,
+   word for word. A coinage of the site's own rests on nothing outside it,
+   and is marked as the site's.
 9. **Borrowing is declared.** The tradition is named, a crossing between
    traditions is named where it is made, and no belonging is claimed.
    Passes: Tide Basin's "a reach that is the working's and not the vāyu's".
 10. **The topology of the Wheel, never the dynamics of ceremony.** Nothing
-    of the wear, the sittings, or their timing.
+    of the wear's protocol or duration, the sittings, or their timing. That
+    a face was worn, and what was observed then, is the Field notes' to
+    record.
 11. **No field note leaves its frame.** No sentence of the Field notes is
     set on any other page or part of a page.
 12. **No promotion.** No superlative, no urgency, no promise, and no
-    exclamation. Warmth comes from what is shown.
+    exclamation. Warmth comes from what is shown. *Checked in part: the
+    exclamation mark.*
 13. **Cadence varies by surface, and the stance does not.**
 
 ADR 0006's register stands beside these: the exact term, glossed and
@@ -289,8 +331,10 @@ Each surface has its cadence, and some have clauses of their own.
   only observed ([An entry's page](#an-entrys-page)):
   - *Function and role.* **A working names a state, and does not perform
     one.** A Function says what the working names in its tradition, and
-    what its place is in the Wheel's scheme. The second paragraph's "In the
-    Wheel it…" describes the scheme and stands. Passes: "Datum Zero names
+    what its place is in the Wheel's scheme. The second paragraph says
+    where the working stands in the scheme: what it opens, follows,
+    completes, or is braided against. It says nothing there, either, of
+    what the working does to anyone. Passes: "Datum Zero names
     the discharge of excess inflammatory heat". Fails: Salt & Void's "It
     clears the vessel", before this change.
   - *Operational synthesis.* The tradition's account. Where the working
@@ -324,7 +368,8 @@ Four clauses are new, each for a failing the operator named.
   was noticed, and what it was noticed against: a baseline, an expectation,
   or an earlier working. A summary of how the wear felt is not a note.
   Fails: Salt & Void's opening sentence. Passes: Perfusion's opening
-  sentence, which gives the expectation and then what the face did to it.
+  sentence, which gives the expectation and then how the impression
+  reversed.
 - **B. A feeling is reported as an event.** It is not withheld. It is told
   as something that arose, on its occasion, and was watched. Passes:
   Diaphane's account of upset rising and being watched from a distance.
