@@ -4095,6 +4095,77 @@ fn a_stationed_entrys_head_and_foot_are_what_they_were() {
     );
 }
 
+/// The made-up Wheel with chords, Cupel and Athanor tagged `state:vitality`
+/// and, as every tagged entry is, with one direction.
+fn chords_tagged() -> tempfile::TempDir {
+    let s = site();
+    common::chords(s.path());
+    for entry in ["3-cupel", "2-athanor"] {
+        common::fact(
+            s.path(),
+            entry,
+            "tags = [\"direction:charging\", \"state:vitality\"]",
+        );
+    }
+    s
+}
+
+#[test]
+fn a_tags_page_sets_a_face_with_no_station_last_under_its_name_and_line() {
+    let s = chords_tagged();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("tags/state/vitality/index.html")).unwrap();
+    let items = elements(&page, "<li class=\"station", "li");
+    assert_eq!(items.len(), 2, "{page}");
+    assert!(
+        items[0].contains("<div class=\"what\"><span class=\"name\">Prāṇa</span><a class=\"entry-link\" href=\"/entries/3-cupel/\"><span class=\"number\">№ 3</span> Cupel</a></div>"),
+        "{}",
+        items[0]
+    );
+    assert!(
+        items[1].contains("<div class=\"what\"><a class=\"entry-link name\" href=\"/entries/2-athanor/\">Athanor</a><span class=\"line\">A made-up line of its own.</span></div>"),
+        "{}",
+        items[1]
+    );
+    assert!(!items[1].contains("<span class=\"name\">"), "{}", items[1]);
+    assert!(!items[1].contains("class=\"number\""), "{}", items[1]);
+    let twin = fs::read_to_string(out.join("tags/state/vitality/index.md")).unwrap();
+    assert!(
+        twin.ends_with("- [Athanor](/entries/2-athanor/index.md): A made-up line of its own.\n"),
+        "{twin}"
+    );
+}
+
+#[test]
+fn the_installation_page_heads_it_with_its_name_alone_and_last() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("install/index.html")).unwrap();
+    let last = page.rfind("<h3>").unwrap();
+    let head = &page[last..last + page[last..].find("</h3>").unwrap() + 5];
+    assert_eq!(head, "<h3><a href=\"/entries/2-athanor/\">Athanor</a></h3>");
+}
+
+#[test]
+fn llms_txt_and_the_sitemap_set_it_last_among_the_entries() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    for rel in ["llms.txt", "sitemap.xml"] {
+        let text = fs::read_to_string(out.join(rel)).unwrap();
+        let order = entry_order(&text);
+        assert_eq!(
+            &order[order.len() - 2..],
+            ["3-cupel", "2-athanor"],
+            "{rel}: {text}"
+        );
+    }
+}
+
 #[test]
 fn a_face_cast_behind_the_frontier_moves_neither_the_hand_nor_coming_soon() {
     let s = site();

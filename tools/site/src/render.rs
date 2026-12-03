@@ -1077,6 +1077,19 @@ fn tag_page(facet: &Facet, value: &str, of: &[&Kept], parts: &[Part], words: &Wo
         escape(&words.shown(value))
     );
     for (entry, face) in of {
+        // A face with no station stands under its own name and line, where
+        // another stands under its station's; the check hands it last.
+        if let Some(a) = &entry.apart {
+            let _ = writeln!(
+                out,
+                "<li class=\"station made\">\n{}<div class=\"what\"><a class=\"entry-link name\" href=\"{}\">{}</a><span class=\"line\">{}</span></div>\n</li>",
+                small_linked(face.as_ref(), entry),
+                entry_path(entry),
+                escape(&entry.facts.name),
+                escape(&a.line),
+            );
+            continue;
+        }
         let place = place(parts, &entry.facts.face);
         let name = place
             .as_ref()
