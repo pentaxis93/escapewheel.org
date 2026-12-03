@@ -465,6 +465,31 @@ follow a change to them, and nothing checks these:
   in words.
 - The layers' `title` in `layers.toml` states how many there are.
 
+## The colophon
+
+`/colophon/` opens, under its title, with the dedication in
+`site/copy/dedication.md`, set apart from the copy in `site/copy/colophon.md`
+as a book's dedication stands on a page of its own. The dedication is one
+paragraph that links nothing, including glossary terms, and stands on no
+other page. Its component, `design/components/62-dedication.css`, sets it
+centered and italic, with space above and below and balanced line breaks;
+the specimen shows it. The colophon's Markdown twin carries the dedication
+first, under its title, followed by a blank line and the copy. A site with
+no dedication file, or with an empty one, has none. `site check` holds a
+dedication to one paragraph with no heading, link, or raw HTML.
+
+The operator's decision of 3 December 2026 (14:34Z) is that the homage to
+E.J. Gold is one line of gratitude, in the manner of a book's dedication,
+neither specific nor detailed: nothing on the Wheel comes specifically or
+directly from him; what is his is its spirit. At 14:40Z, the operator
+decided that the dedication stands alone, superseding the homage in four
+places of 2 December 2026: no correspondences with his teaching, no line on
+the home page, and no glossary entry for him. The rest of the colophon
+stands as it is. The
+[approved design](superpowers/specs/2026-12-03-bridges-voice-design.md#the-colophon)
+gives the line and its place, and keeps both decisions beside those they
+supersede.
+
 ## The Installation page
 
 `/install/` tells a reader how a face reaches a watch of their own: by the

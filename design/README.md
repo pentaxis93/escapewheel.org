@@ -61,6 +61,10 @@ to its minimum.
 `00-base.css` loads the fonts from `/assets/fonts/`, so a site that uses the
 system serves `fonts/` at that path.
 
+The colophon's dedication is set apart from its text by
+`components/62-dedication.css`, centered and italic, with balanced line breaks;
+the specimen shows it above a paragraph of text.
+
 ## An entry's head and its disclosure
 
 The entry's components are shown in `specimen/specimen.html`, which only

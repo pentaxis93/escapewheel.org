@@ -1,0 +1,3 @@
+/* The colophon's dedication: set apart from the text beneath it, as a
+   book's dedication stands on a page of its own. */
+.colophon .dedication { margin: var(--space-12) 0; font-style: italic; text-align: center; text-wrap: balance; }
