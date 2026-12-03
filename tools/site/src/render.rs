@@ -3225,7 +3225,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         stylesheet(root).map_err(one)?.as_bytes(),
     )
     .map_err(one)?;
-    for script in ["face.js", "search.js", "share.js"] {
+    for script in ["face.js", "alone.js", "search.js", "share.js"] {
         write(
             out,
             &format!("assets/{script}"),

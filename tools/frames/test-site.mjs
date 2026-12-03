@@ -292,6 +292,100 @@ window.ready = true;
   await site.close();
 }
 {
+  // A face's own page, /faces/<face>/, in the rendered site: the dial fills
+  // the window less the line, the Full screen key goes full-screen and hides
+  // the line, the forms' control works inside the well, the screen is held
+  // awake while the page is shown, and a browser with neither full-screen
+  // nor a wake lock is left as it is, with no error.
+  const site = await serve(join(root, "target/check-a"));
+  const alone = `${site.origin}/faces/salt-and-void/`;
+  const drawn = p => p.waitForFunction(() => document.querySelector(".well")?.dataset.state === "drawn", null, { timeout: SETTLE_MS });
+  const near = (a, b) => Math.abs(a - b) <= 1;
+  const dialWidth = p => p.evaluate(() => document.querySelector(".dial").getBoundingClientRect().width);
+  const lineHeight = p => p.evaluate(() => { const l = document.querySelector(".alone-line"); const c = getComputedStyle(l); return l.getBoundingClientRect().height + parseFloat(c.marginTop) + parseFloat(c.marginBottom); });
+  for (const [width, height] of [[1280, 800], [390, 844]]) {
+    // The dial is the window less the line, whichever side is the least, and
+    // the page does not scroll either way.
+    const p = await full.newPage({ viewport: { width, height } });
+    await p.goto(alone);
+    await drawn(p);
+    const [dial, line, scroll] = [await dialWidth(p), await lineHeight(p), await p.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight])];
+    check(near(dial, Math.min(width, height - line)), `at ${width} x ${height} the dial is the window less the line (${dial} of ${Math.min(width, height - line)})`);
+    check(scroll[0] <= 0 && scroll[1] <= 0, `at ${width} x ${height} the face's page does not scroll (${scroll})`);
+    await p.close();
+  }
+  {
+    // The key, and the full-screen it asks for.
+    const p = await full.newPage({ viewport: { width: 1280, height: 800 } });
+    await p.goto(alone);
+    await drawn(p);
+    const key = await shown(p, ".alone-line .full");
+    check(key, "the Full screen key is shown where the browser offers full-screen");
+    // Without the key there is nothing to press: the steps after it are failed,
+    // not waited for.
+    const within = wait => wait.then(() => true, () => false);
+    if (key) await p.click(".alone-line .full");
+    check(key && await within(p.waitForFunction(() => document.fullscreenElement === document.documentElement, null, { timeout: 5000 })), "a press puts the page's root in full-screen");
+    check(key && await within(p.waitForFunction(() => getComputedStyle(document.querySelector(".alone-line")).display === "none", null, { timeout: 5000 })) && !await shown(p, ".alone-line"), "in full-screen the line is not shown");
+    const [dial, inner] = [await dialWidth(p), await p.evaluate(() => [innerWidth, innerHeight])];
+    check(key && near(dial, Math.min(...inner)), `in full-screen the dial is the window's least side (${dial} of ${Math.min(...inner)})`);
+    if (key) await p.evaluate(() => document.exitFullscreen());
+    check(key && await within(p.waitForFunction(() => !document.fullscreenElement, null, { timeout: 5000 })) && await shown(p, ".alone-line"), "leaving full-screen brings the line back");
+    await p.close();
+  }
+  {
+    // The forms' control, inside the well, once drawn.
+    const p = await full.newPage({ viewport: { width: 1280, height: 800 } });
+    await p.goto(alone);
+    await drawn(p);
+    const control = await p.evaluate(() => { const forms = document.querySelector(".well .forms"); return !!forms && !forms.hidden && getComputedStyle(forms).display !== "none"; });
+    check(control, "once drawn, the forms' control is shown inside the well");
+    await p.click(".well .forms button:has-text('Ambient')");
+    const pressed = await p.evaluate(() => [...document.querySelectorAll(".well .forms button")].map(b => [b.textContent.trim(), b.getAttribute("aria-pressed")]));
+    check(JSON.stringify(pressed) === JSON.stringify([["Active", "false"], ["Ambient", "true"]]), `a press on Ambient chooses it (${JSON.stringify(pressed)})`);
+    await p.close();
+  }
+  {
+    // The screen is held while the page is shown, and asked for again each
+    // time it is shown again.
+    const context = await full.newContext({ viewport: { width: 1280, height: 800 } });
+    await context.addInitScript(() => {
+      window.__holds = [];
+      Object.defineProperty(navigator, "wakeLock", { configurable: true, value: { request: async kind => { window.__holds.push(kind); return { release: async () => {} }; } } });
+    });
+    const p = await context.newPage();
+    await p.goto(alone);
+    await drawn(p);
+    const holds = () => p.evaluate(() => window.__holds.length);
+    check(await holds() === 1 && await p.evaluate(() => window.__holds[0]) === "screen", `the page asks for the screen's hold once on load (${await holds()})`);
+    const visibility = state => p.evaluate(v => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => v }); document.dispatchEvent(new Event("visibilitychange")); }, state);
+    await visibility("hidden");
+    check(await holds() === 1, "hidden, it asks for nothing more");
+    await visibility("visible");
+    await p.waitForFunction(() => window.__holds.length === 2, null, { timeout: 5000 }).catch(() => {});
+    check(await holds() === 2, "shown again, it asks once more");
+    await context.close();
+  }
+  {
+    // A browser with neither is left as it is.
+    const context = await full.newContext({ viewport: { width: 1280, height: 800 } });
+    await context.addInitScript(() => {
+      Object.defineProperty(document, "fullscreenEnabled", { configurable: true, value: false });
+      delete Navigator.prototype.wakeLock;
+      delete navigator.wakeLock;
+    });
+    const p = await context.newPage();
+    const errors = [];
+    p.on("pageerror", e => errors.push(String(e)));
+    await p.goto(alone);
+    await drawn(p);
+    check(!await shown(p, ".alone-line .full"), "with no full-screen the key stays hidden");
+    check(errors.length === 0, `with neither full-screen nor a wake lock the page throws nothing (${errors})`);
+    await context.close();
+  }
+  await site.close();
+}
+{
   // The search page, in the rendered site.
   const site = await serve(join(root, "target/check-a"));
   const p = await full.newPage({ viewport: { width: 390, height: 844 } });
