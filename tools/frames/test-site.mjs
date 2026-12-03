@@ -607,7 +607,7 @@ window.ready = true;
     await p.waitForFunction(() => document.querySelector(".door .well")?.dataset.state === "drawn", null, { timeout: SETTLE_MS });
     const [dial, copy] = [await box(p, ".door .dial"), await box(p, ".door-copy")];
     check(dial.right - dial.left === 213 && dial.height === 213, `at 1280 px the door's face is 213 by 213 (${dial.right - dial.left} by ${dial.height})`);
-    check(dial.right <= copy.left && copy.top < dial.bottom, `at 1280 px the door's face stands left of its text (face to ${dial.right}, text from ${copy.left}, its top ${copy.top} within ${dial.bottom})`);
+    check(dial.right <= copy.left && copy.top >= dial.top && copy.top < dial.bottom, `at 1280 px the door's face stands left of its text (face to ${dial.right}, text from ${copy.left}, its top ${copy.top} within ${dial.bottom})`);
     check(await p.evaluate(() => document.querySelector(".door .dial .ticks") === null), "the door's face, once drawn, has no minute track");
     const wide = [...await dials(p, false), ...await dials(p, true)];
     check(wide.length > 0 && wide.every(w => w === 112), `at 1280 px every small face on the home page is 112 wide (${[...new Set(wide)]})`);

@@ -1,7 +1,7 @@
 /* The home page's opening, and the colophon. */
 h1.label { margin-top: var(--space-12); }
 /* The door, under the title: what the Wheel is, said once and plainly,
-   beside the first entry's face, a small dial as the map's are. */
+   beside the first entry's face, drawn at half the dial in its own bezel. */
 .door { --dial-size: calc(var(--geometry-dial) / 2); --dial-ring: 8px; display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-6); }
 .door .well { width: calc(var(--dial-size) + 2 * var(--dial-ring)); padding: var(--dial-ring); }
 /* The door's face is a link a keyboard meets, so its focus ring is round. */
