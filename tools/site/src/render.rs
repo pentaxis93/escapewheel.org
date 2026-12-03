@@ -1415,6 +1415,61 @@ fn map_faces(published: &[&(Entry, Option<Face>)]) -> String {
     out
 }
 
+/// The Wheel's faces that have no station, under the home page's map and
+/// outside its count of the domains: the heading, and for each face its
+/// sentence and its small face over its name, leading to its entry. No
+/// number stands with the name, and nothing here says where such a face
+/// belongs (the operator's decisions of 2 December 2026). With no such face
+/// there is no section.
+///
+/// Each sentence links as a region of the page that also knows the Wheel's
+/// names, which the page's own copy does not, but not the face's own name,
+/// which its figure links: a term the page linked above may link once more
+/// here, as it does in a fold, and the glossary's locators count it. Each
+/// face stands in a figure of its own, never gathered with another cast at
+/// its number into a station's unit.
+fn apart_section(
+    apart: Option<&source::Apart>,
+    parts: &[Part],
+    entries: &[Kept],
+    links: &Links,
+) -> Result<String, String> {
+    let faces: Vec<(&source::ApartFace, &Kept)> = apart
+        .iter()
+        .flat_map(|a| &a.faces)
+        .filter_map(|f| {
+            entries
+                .iter()
+                .find(|(e, _)| e.facts.face == f.face)
+                .map(|kept| (f, kept))
+        })
+        .collect();
+    let (Some(apart), false) = (apart, faces.is_empty()) else {
+        return Ok(String::new());
+    };
+    let heading = apart.heading.as_deref().unwrap_or_default();
+    let id = source::anchor(heading);
+    let mut out = format!(
+        "<section class=\"apart\" aria-labelledby=\"{id}\">\n<h2 class=\"label\" id=\"{id}\">{}</h2>\n",
+        escape(heading)
+    );
+    let names = wheel_names(parts, entries);
+    for (face, (entry, kept)) in faces {
+        let region = links.with_names(&names).except(&entry_path(entry));
+        out.push_str(&markdown::render_linked(&face.text, &region)?);
+        links.close(region);
+        let _ = writeln!(
+            out,
+            "<figure class=\"map-face\">\n{}<figcaption><a href=\"{}\">{}</a></figcaption>\n</figure>",
+            small_linked(kept.as_ref(), entry),
+            entry_path(entry),
+            escape(&titled(entry)),
+        );
+    }
+    out.push_str("</section>\n");
+    Ok(out)
+}
+
 /// The marker that stands where the faces that exist end.
 const SOON: &str = "<span class=\"soon\">Coming soon</span>";
 
@@ -3687,7 +3742,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
 
     let door_copy = source::door(root).map_err(one)?;
     let home = format!(
-        "<h1 class=\"label\">The Wheel</h1>\n{}<section class=\"lead\">\n{}</section>\n<h2 class=\"label\">{}</h2>\n{}{}",
+        "<h1 class=\"label\">The Wheel</h1>\n{}<section class=\"lead\">\n{}</section>\n<h2 class=\"label\">{}</h2>\n{}{}{}",
         match &door_copy {
             Some(copy) => door(copy, &links, entries).map_err(one)?,
             None => String::new(),
@@ -3696,6 +3751,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         escape(&domains_heading(parts)),
         figure(parts, entries),
         domains(parts, entries),
+        apart_section(checked.apart.as_ref(), parts, entries, &links).map_err(one)?,
     );
     emit(
         &Page {

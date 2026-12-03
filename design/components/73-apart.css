@@ -1,0 +1,8 @@
+/* The faces with no station: a section under the map, outside its count of
+   the domains, set as one of the map's rows with its hairline under it. Its
+   heading is a label; each face's sentence stands in the body's measure,
+   and under it the face as the map sets one, small, over its name. The
+   small dial's size is the map's (see 70-wheel.css). */
+.apart { padding-block: var(--space-8); border-bottom: 1px solid var(--color-hairline); }
+.apart > p { max-width: calc(var(--measure-text) * 1ch); margin: var(--space-4) 0 0; text-wrap: pretty; }
+.apart > .map-face { margin-top: var(--space-4); }

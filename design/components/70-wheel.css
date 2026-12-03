@@ -93,9 +93,9 @@
 .face-link:hover .dial-empty { box-shadow: inset 0 0 0 1px var(--color-hairline), 0 0 0 calc(var(--dial-ring, 8px) - 1px) var(--color-raised), 0 0 0 var(--dial-ring, 8px) var(--color-accent); }
 /* A small dial: its ring sits inside its well's own width, so the ring's
    edge, not the dial's, stands on the text's edge. It has no minute track. */
-.domains, .stations, .turns { --dial-size: var(--geometry-face-small); --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); }
-.domains .well, .stations .well, .turns .well { width: var(--well-size); padding: var(--dial-ring); }
-.domains .ticks, .stations .ticks, .turns .ticks { display: none; }
+.domains, .stations, .turns, .apart { --dial-size: var(--geometry-face-small); --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); }
+.domains .well, .stations .well, .turns .well, .apart .well { width: var(--well-size); padding: var(--dial-ring); }
+.domains .ticks, .stations .ticks, .turns .ticks, .apart .ticks { display: none; }
 
 /* The ledger: a pass of two strands, on the map and on its part's page. Its
    strands' headings stand first, each under its breath's mark, and then its

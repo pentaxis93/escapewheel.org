@@ -3588,26 +3588,27 @@ fn the_doors_face_is_the_newest_by_day_then_station_then_casting() {
     assert_eq!(door_leads_to(&out), "/entries/2-nadir/");
 }
 
-/// Each `<div class="…">…</div>` of a page whose class begins with
-/// `class`, whole, to its own closing tag.
-fn divs<'a>(page: &'a str, class: &str) -> Vec<&'a str> {
-    let open = format!("<div class=\"{class}");
+/// Each element of a page whose opening tag begins with `open`, whole, to
+/// its own closing tag: `tag` names it, so that one of the same name
+/// within it is passed over.
+fn elements<'a>(page: &'a str, open: &str, tag: &str) -> Vec<&'a str> {
+    let (opening, closing) = (format!("<{tag}"), format!("</{tag}>"));
     let mut out = Vec::new();
     let mut from = 0;
-    while let Some(at) = page[from..].find(&open) {
+    while let Some(at) = page[from..].find(open) {
         let start = from + at;
         let (mut depth, mut i) = (0, start);
         loop {
-            let next_open = page[i..].find("<div").map(|j| i + j);
-            let next_close = page[i..].find("</div>").map(|j| i + j).unwrap();
+            let next_open = page[i..].find(&opening).map(|j| i + j);
+            let next_close = page[i..].find(&closing).map(|j| i + j).unwrap();
             match next_open {
                 Some(o) if o < next_close => {
                     depth += 1;
-                    i = o + 4;
+                    i = o + opening.len();
                 }
                 _ => {
                     depth -= 1;
-                    i = next_close + 6;
+                    i = next_close + closing.len();
                     if depth == 0 {
                         break;
                     }
@@ -3680,7 +3681,7 @@ fn the_station_it_was_cast_at_shows_nothing_of_it() {
     }
     assert!(!turn.contains("Athanor"), "{turn}");
     let home = fs::read_to_string(out.join("index.html")).unwrap();
-    let ledgers = divs(&home, "ledger");
+    let ledgers = elements(&home, "<div class=\"ledger", "div");
     assert!(!ledgers.is_empty(), "{home}");
     for ledger in ledgers {
         assert!(!ledger.contains("Athanor"), "{ledger}");
@@ -3700,6 +3701,142 @@ fn the_door_names_a_face_with_no_station_by_its_name_alone() {
         home.contains("aria-label=\"Athanor, the newest entry\""),
         "{home}"
     );
+}
+
+/// The home page's section of the faces with no station, whole.
+fn apart_of(home: &str) -> &str {
+    let found = elements(home, "<section class=\"apart\"", "section");
+    assert_eq!(found.len(), 1, "{home}");
+    found[0]
+}
+
+#[test]
+fn the_faces_with_no_station_stand_apart_under_the_map() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let section = apart_of(&home);
+    assert!(
+        section.starts_with("<section class=\"apart\" aria-labelledby=\"station-not-yet-known\">\n<h2 class=\"label\" id=\"station-not-yet-known\">Station not yet known</h2>\n<p>Athanor was cast at № 2 and proved to work something other than its <a class=\"term\" href=\"/glossary/#station\">station</a>.</p>\n<figure class=\"map-face\">\n<a class=\"face-link\" href=\"/entries/2-athanor/\""),
+        "{section}"
+    );
+    assert!(
+        section.contains(
+            "<figcaption><a href=\"/entries/2-athanor/\">Athanor</a></figcaption>\n</figure>"
+        ),
+        "{section}"
+    );
+    assert!(!section.contains("class=\"number\""), "{section}");
+    // Under the map, outside it, and before the page's foot.
+    let domains = elements(&home, "<ol class=\"domains\">", "ol");
+    assert_eq!(domains.len(), 1);
+    assert!(!domains[0].contains("class=\"apart\""));
+    let after = home.find(domains[0]).unwrap() + domains[0].len();
+    let at = home.find(section).unwrap();
+    assert!(after <= at, "{home}");
+    assert!(at < home.find("<footer").unwrap(), "{home}");
+}
+
+#[test]
+fn a_wheel_with_every_face_at_a_station_has_no_such_section() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(!home.contains("class=\"apart\""), "{home}");
+}
+
+#[test]
+fn the_apart_sentence_links_as_the_wheels_copy_does() {
+    let s = site();
+    common::chords(s.path());
+    // A term of its own, which no other text of the page uses.
+    common::glossary(
+        s.path(),
+        "[[term]]\nname = \"Retort\"\nforms = [\"retort\"]\ndefinition = \"A made-up vessel.\"\nown = true\n",
+    );
+    let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
+        .unwrap()
+        .replace(
+            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
+            "text = \"Athanor was cast at Calcination and proved to work in another retort.\"",
+        );
+    common::apart(s.path(), &apart);
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let section = apart_of(&home);
+    assert!(
+        section.contains("<p>Athanor was cast at <a class=\"term\" href=\"/wheel/hub/#calcination\">Calcination</a> and proved to work in another <a class=\"term\" href=\"/glossary/#retort\">retort</a>.</p>"),
+        "{section}"
+    );
+    // The term is linked nowhere else on the page, so its locator for the
+    // home page is the section's.
+    let rest = home.replace(section, "");
+    assert!(!rest.contains("/glossary/#retort"), "{rest}");
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    let term = &glossary[glossary.find("<dt id=\"retort\">").unwrap()..];
+    let term = &term[..term.find("</dd>").unwrap()];
+    let locators = &term[term.find("<p class=\"locators\">").expect(term)..];
+    assert!(locators.contains("<a href=\"/\">"), "{locators}");
+}
+
+#[test]
+fn two_faces_cast_at_one_station_stand_each_alone() {
+    let s = site();
+    common::chords(s.path());
+    let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml")).unwrap();
+    common::apart(
+        s.path(),
+        &format!(
+            "{apart}\n[[face]]\nface = \"thermal\"\nat = 2\nline = \"Another made-up line.\"\ntext = \"Thermal was cast at № 2 as well.\"\nnote = \"Cast at № 2. Its station is not yet known.\"\n"
+        ),
+    );
+    common::keep(s.path(), "thermal");
+    entry(s.path(), 2, "thermal", "Thermal");
+    common::published(s.path(), "2-thermal", "2026-11-24");
+    common::manifest(
+        s.path(),
+        &[
+            ("salt-and-void", "Salt & Void"),
+            ("panthera", "Panthera"),
+            ("datum-zero", "Datum Zero"),
+            ("tide-basin", "Tide Basin"),
+            ("meniscus", "Meniscus"),
+            ("nadir", "Nadir"),
+            ("cupel", "Cupel"),
+            ("athanor", "Athanor"),
+            ("thermal", "Thermal"),
+        ],
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let section = apart_of(&home);
+    let figures = elements(section, "<figure", "figure");
+    assert_eq!(figures.len(), 2, "{section}");
+    for (figure, (slug, name)) in figures
+        .iter()
+        .zip([("2-athanor", "Athanor"), ("2-thermal", "Thermal")])
+    {
+        assert!(
+            figure.starts_with("<figure class=\"map-face\">"),
+            "{figure}"
+        );
+        assert_eq!(figure.matches("class=\"face-link\"").count(), 1, "{figure}");
+        assert!(
+            figure.contains(&format!(
+                "<figcaption><a href=\"/entries/{slug}/\">{name}</a></figcaption>"
+            )),
+            "{figure}"
+        );
+    }
+    assert!(!section.contains("chord"), "{section}");
+    assert!(!section.contains("class=\"number\""), "{section}");
 }
 
 #[test]
