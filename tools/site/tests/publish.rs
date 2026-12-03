@@ -5,14 +5,17 @@
 mod common;
 
 use std::cell::RefCell;
+use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::rc::Rc;
 use std::time::Duration;
 
 use common::FakeCards;
 use site::publish::{Options, publish};
 use site::radicle::{Identity, Radicle};
+use site::song::Served;
 use tempfile::TempDir;
 
 /// The home page's copy, which the tests change to move main.
@@ -103,6 +106,26 @@ impl Radicle for FakeRad {
     }
 }
 
+/// The live site, made up: each address answers from a map, or 404; each
+/// address asked is kept where the test can see it.
+#[derive(Default)]
+struct Live {
+    heads: HashMap<String, (u16, Option<u64>)>,
+    asked: Rc<RefCell<Vec<String>>>,
+}
+
+impl Served for Live {
+    fn head(&self, url: &str) -> Result<(u16, Option<u64>), String> {
+        self.asked.borrow_mut().push(format!("HEAD {url}"));
+        Ok(self.heads.get(url).copied().unwrap_or((404, None)))
+    }
+
+    fn get(&self, url: &str) -> Result<Vec<u8>, String> {
+        self.asked.borrow_mut().push(format!("GET {url}"));
+        Err("answered 404".to_owned())
+    }
+}
+
 /// A checkout, its node and the seed, all serving one commit of `main`.
 struct Fixture {
     tmp: TempDir,
@@ -132,6 +155,15 @@ impl Fixture {
             pause: Duration::ZERO,
             git_env: ENV.map(|(k, v)| (k.to_owned(), v.to_owned())).to_vec(),
             cards: Box::new(FakeCards),
+            served: Box::new(Live::default()),
+        }
+    }
+
+    /// The options, with the live site as `live`.
+    fn options_with(&self, live: Live) -> Options {
+        Options {
+            served: Box::new(live),
+            ..self.options()
         }
     }
 
@@ -170,9 +202,15 @@ impl Fixture {
 }
 
 fn fixture() -> Fixture {
+    fixture_with(|_| {})
+}
+
+/// A fixture whose first commit holds the site as `setup` leaves it.
+fn fixture_with(setup: impl FnOnce(&Path)) -> Fixture {
     let tmp = TempDir::new().unwrap();
     let work = tmp.path().join("work");
     common::site_in(&work);
+    setup(&work);
     fs::write(work.join(".gitignore"), "public/\n").unwrap();
     git(&work, &["init", "-q", "-b", "main"]);
     git(&work, &["config", "user.name", "Publisher"]);
@@ -625,4 +663,72 @@ fn refuses_a_worktree_on_the_pages_branch() {
     assert_eq!(git(&live, &["status", "--porcelain"]), "");
     assert_eq!(pages(&f.node), None);
     assert_eq!(pages(&f.seed), None);
+}
+
+/// The first entry's song, as the fixture's silent file: the address the
+/// live site would serve it at, and its size.
+fn silence() -> (String, u64) {
+    let audio = fs::read(common::repo().join("tools/test/song/silence.mp3")).unwrap();
+    (
+        format!(
+            "https://escapewheel.org/audio/{}.mp3",
+            site::source::sha256(&audio)
+        ),
+        audio.len() as u64,
+    )
+}
+
+/// A site whose one entry has the silent song.
+fn fixture_with_a_song() -> Fixture {
+    fixture_with(|work| {
+        common::entry(work, 0, "salt-and-void", "Salt & Void");
+        common::song(work, "0-salt-and-void", None);
+    })
+}
+
+#[test]
+fn a_song_served_as_its_entry_says_publishes() {
+    let f = fixture_with_a_song();
+    let (url, bytes) = silence();
+    let live = Live {
+        heads: HashMap::from([(url.clone(), (200, Some(bytes)))]),
+        ..Live::default()
+    };
+    let asked = live.asked.clone();
+    publish(&f.work, &f.rad(), &f.options_with(live)).unwrap();
+    assert!(pages(&f.seed).is_some());
+    assert_eq!(*asked.borrow(), [format!("HEAD {url}")]);
+}
+
+#[test]
+fn a_song_not_served_stops_the_publish_before_anything_is_pushed() {
+    let (url, bytes) = silence();
+    for (answer, what) in [
+        (None, "answered 404"),
+        (Some((404, None)), "answered 404"),
+        (Some((200, Some(bytes + 1))), "answered 200 with"),
+    ] {
+        let f = fixture_with_a_song();
+        let live = Live {
+            heads: answer.map(|a| (url.clone(), a)).into_iter().collect(),
+            ..Live::default()
+        };
+        let line = refused(&f, &f.rad(), &f.options_with(live));
+        assert_eq!(
+            line.split(" (").next().unwrap(),
+            format!("entries/0-salt-and-void: its song is not served at {url} as {bytes} bytes")
+        );
+        assert_has(&line, &[what, "); place it, then publish"]);
+        assert_eq!(pages(&f.node), None);
+    }
+}
+
+#[test]
+fn with_no_song_in_any_entry_the_live_site_is_asked_nothing() {
+    let f = fixture();
+    let live = Live::default();
+    let asked = live.asked.clone();
+    publish(&f.work, &f.rad(), &f.options_with(live)).unwrap();
+    assert!(pages(&f.seed).is_some());
+    assert!(asked.borrow().is_empty(), "{:?}", asked.borrow());
 }

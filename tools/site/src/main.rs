@@ -14,6 +14,8 @@
 //! site publish                     canonical main's rendering, to pages
 //! site song <file>                 whether a song's file is one the site may
 //!                                  serve, and what its entry names it by
+//! site song --served <entry>       whether the live site serves the entry's
+//!                                  song as the entry says, by its hash and size
 //! ```
 //!
 //! Run from the repository's root. Exit 0 when done, 1 when the sources or
@@ -28,7 +30,7 @@ use site::radicle::Rad;
 use site::render::{Chromium, Mode, NoCards, render};
 use site::{check, glossary, links, preview, song, source};
 
-const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] | site publish | site song <file>";
+const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] | site publish | site song <file> | site song --served <entry>";
 
 fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     let root = Path::new(".");
@@ -111,6 +113,17 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             ];
             preview::serve(root, Path::new("target/preview"), &listen).map_err(|e| (2, vec![e]))?;
             Ok(Vec::new())
+        }
+        ["song", "--served", slug] => {
+            let fail = |why: String| (1, vec![format!("site song: {why}")]);
+            let settings = source::settings(root).map_err(|e| (1, vec![e]))?;
+            let (entries, _) = source::entries(root);
+            let entry = entries
+                .iter()
+                .find(|entry| entry.slug == *slug)
+                .ok_or_else(|| fail(format!("entries/{slug}: no such entry")))?;
+            let line = song::served(entry, &settings, &song::Curl).map_err(fail)?;
+            Ok(vec![line])
         }
         ["song", file] => {
             let fail = |why: String| (1, vec![format!("site song: {why}")]);

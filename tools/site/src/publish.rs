@@ -11,6 +11,8 @@ use crate::Problems;
 use crate::git::Git;
 use crate::radicle::Radicle;
 use crate::render::{self, Cards, Mode};
+use crate::song::{self, Curl, Served};
+use crate::source;
 
 /// Where and how to publish.
 pub struct Options {
@@ -24,6 +26,8 @@ pub struct Options {
     pub git_env: Vec<(String, String)>,
     /// What draws the cards.
     pub cards: Box<dyn Cards>,
+    /// What asks the live site for a song's address.
+    pub served: Box<dyn Served>,
 }
 
 impl Options {
@@ -39,6 +43,7 @@ impl Options {
             cards: Box::new(render::Chromium {
                 root: root.to_owned(),
             }),
+            served: Box::new(Curl),
         }
     }
 }
@@ -99,6 +104,15 @@ fn checkout(git: &Git) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// Refuse a commit, exported at `source`, whose every song is not served by
+/// the live site as its entry says. The live site is asked nothing where no
+/// entry has a song.
+fn proven(source: &Path, served: &dyn Served) -> Result<(), Problems> {
+    let settings = source::settings(source).map_err(|why| Problems(vec![why]))?;
+    let (entries, _) = source::entries(source);
+    song::proven(&entries, &settings, served).map_err(Problems)
 }
 
 /// Refuse anything but a clean checkout of the seed's `main`, with the
@@ -325,6 +339,7 @@ pub fn publish(
     let dir =
         TempDir::new().map_err(|err| one(format!("cannot make a temporary directory: {err}")))?;
     let tree = render(&git, &checked.head, dir.path(), options.cards.as_ref())?;
+    proven(&dir.path().join("source"), options.served.as_ref())?;
     let parent = parent(&git, &checked).map_err(one)?;
     let unchanged = match &parent {
         Some(parent) => {

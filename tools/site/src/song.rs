@@ -1,7 +1,9 @@
 //! A song's audio, as the site names and proves it: what `site song`
 //! examines, and the live site asked for a song's address.
 
-use crate::source::sha256;
+use std::process::Command;
+
+use crate::source::{Entry, Settings, sha256};
 
 /// The largest a song's file may be, 20 MiB, 20,971,520 bytes: eight
 /// minutes at an MP3's highest rate, 320 kbit/s, is about 18.3 MiB.
@@ -128,6 +130,176 @@ pub fn lines(bytes: &[u8], audio: &str) -> Vec<String> {
         format!("bytes = {}", bytes.len()),
         format!("place it at {audio}/{hash}.mp3, under the site's origin"),
     ]
+}
+
+/// The live site, asked for a song's address.
+pub trait Served {
+    /// A `HEAD` of `url`: its status and its `Content-Length`.
+    ///
+    /// # Errors
+    ///
+    /// Why the live site could not be asked.
+    fn head(&self, url: &str) -> Result<(u16, Option<u64>), String>;
+
+    /// A `GET` of `url`: its body.
+    ///
+    /// # Errors
+    ///
+    /// Why the live site could not be asked, or answered other than 200.
+    fn get(&self, url: &str) -> Result<Vec<u8>, String>;
+}
+
+/// The live site, by `curl`.
+pub struct Curl;
+
+impl Curl {
+    /// Runs `curl` with `args` and the address, its standard output.
+    fn run(args: &[&str], url: &str) -> Result<Vec<u8>, String> {
+        let out = Command::new("curl")
+            .args(args)
+            .arg(url)
+            .output()
+            .map_err(|err| format!("cannot run curl: {err}"))?;
+        if out.status.success() {
+            Ok(out.stdout)
+        } else {
+            let said = String::from_utf8_lossy(&out.stderr);
+            Err(format!("curl failed: {}", crate::source::one_line(&said)))
+        }
+    }
+}
+
+impl Served for Curl {
+    fn head(&self, url: &str) -> Result<(u16, Option<u64>), String> {
+        let out = Self::run(
+            &[
+                "--silent",
+                "--show-error",
+                "--head",
+                "--max-time",
+                "30",
+                "--output",
+                "/dev/null",
+                "--write-out",
+                "%{http_code} %header{content-length}",
+            ],
+            url,
+        )?;
+        head_line(&String::from_utf8_lossy(&out))
+    }
+
+    fn get(&self, url: &str) -> Result<Vec<u8>, String> {
+        Self::run(
+            &["--silent", "--show-error", "--fail", "--max-time", "300"],
+            url,
+        )
+    }
+}
+
+/// The status and the `Content-Length` of what `curl --write-out
+/// '%{http_code} %header{content-length}'` printed: the length is absent
+/// where the answer had none.
+fn head_line(line: &str) -> Result<(u16, Option<u64>), String> {
+    let mut words = line.split_whitespace();
+    let status = words
+        .next()
+        .and_then(|word| word.parse().ok())
+        .ok_or_else(|| format!("curl printed no status: {line:?}"))?;
+    let length = match words.next() {
+        None => None,
+        Some(word) => Some(
+            word.parse()
+                .map_err(|_| format!("curl printed no length: {line:?}"))?,
+        ),
+    };
+    Ok((status, length))
+}
+
+/// The address under the origin at which `entry`'s song is served, and the
+/// song, where it has one.
+fn address<'a>(entry: &'a Entry, settings: &Settings) -> Option<(String, &'a crate::source::Song)> {
+    let song = entry.facts.song.as_ref()?;
+    let url = format!("{}{}/{}.mp3", settings.origin, settings.audio, song.sha256);
+    Some((url, song))
+}
+
+/// Every song of `entries` served as its entry says, by one `HEAD` each:
+/// answering 200 with a `Content-Length` of the entry's `bytes`. None is
+/// asked where no entry has a song.
+///
+/// # Errors
+///
+/// One line for each song not so served.
+pub fn proven(
+    entries: &[Entry],
+    settings: &Settings,
+    served: &dyn Served,
+) -> Result<(), Vec<String>> {
+    let mut problems = Vec::new();
+    for entry in entries {
+        let Some((url, song)) = address(entry, settings) else {
+            continue;
+        };
+        let answered = match served.head(&url) {
+            Ok((200, Some(length))) if length == song.bytes => continue,
+            Ok((200, Some(length))) => format!("answered 200 with {length} bytes"),
+            Ok((200, None)) => "answered 200 with no Content-Length".to_owned(),
+            Ok((status, _)) => format!("answered {status}"),
+            Err(why) => why,
+        };
+        problems.push(format!(
+            "entries/{}: its song is not served at {url} as {} bytes ({answered}); \
+             place it, then publish",
+            entry.slug, song.bytes
+        ));
+    }
+    if problems.is_empty() {
+        Ok(())
+    } else {
+        Err(problems)
+    }
+}
+
+/// One entry's song fetched whole from the live site and compared with its
+/// entry: a line saying both match.
+///
+/// # Errors
+///
+/// That the entry has no song, that it could not be fetched, or which of
+/// its hash and size differs.
+pub fn served(entry: &Entry, settings: &Settings, served: &dyn Served) -> Result<String, String> {
+    let (url, song) = address(entry, settings)
+        .ok_or_else(|| format!("entries/{}: this entry has no song", entry.slug))?;
+    let bytes = served
+        .get(&url)
+        .map_err(|why| format!("entries/{}: {url} could not be fetched: {why}", entry.slug))?;
+    let mut differs = Vec::new();
+    if bytes.len() as u64 != song.bytes {
+        differs.push(format!(
+            "size differs: the entry says {} bytes, the site serves {}",
+            song.bytes,
+            bytes.len()
+        ));
+    }
+    let hash = sha256(&bytes);
+    if hash != song.sha256 {
+        differs.push(format!(
+            "sha256 differs: the entry says {}, the site serves {hash}",
+            song.sha256
+        ));
+    }
+    if differs.is_empty() {
+        Ok(format!(
+            "entries/{}: {url} serves the entry's song, its sha256 and size match",
+            entry.slug
+        ))
+    } else {
+        Err(format!(
+            "entries/{}: {url}: {}",
+            entry.slug,
+            differs.join("; ")
+        ))
+    }
 }
 
 #[cfg(test)]
@@ -338,5 +510,174 @@ mod tests {
                 format!("place it at /audio/{hash}.mp3, under the site's origin"),
             ]
         );
+    }
+
+    use crate::source::{Entry, Facts, Settings};
+    use std::cell::RefCell;
+    use std::collections::HashMap;
+
+    /// The live site, made up: each address answers from a map, and each
+    /// address asked is kept, in the order asked.
+    #[derive(Default)]
+    struct StandIn {
+        heads: HashMap<String, Result<(u16, Option<u64>), String>>,
+        bodies: HashMap<String, Result<Vec<u8>, String>>,
+        asked: RefCell<Vec<String>>,
+    }
+
+    impl Served for StandIn {
+        fn head(&self, url: &str) -> Result<(u16, Option<u64>), String> {
+            self.asked.borrow_mut().push(format!("HEAD {url}"));
+            self.heads.get(url).cloned().unwrap_or(Ok((404, None)))
+        }
+
+        fn get(&self, url: &str) -> Result<Vec<u8>, String> {
+            self.asked.borrow_mut().push(format!("GET {url}"));
+            self.bodies
+                .get(url)
+                .cloned()
+                .unwrap_or_else(|| Err("answered 404".to_owned()))
+        }
+    }
+
+    fn settings() -> Settings {
+        toml::from_str(
+            "origin = \"https://x.example\"\nrepository = \"https://r.example\"\n\
+             raw = \"https://raw.example\"\ndescription = \"d\"\nsummary = \"s\"\n\
+             founded = 2026-11-25\naudio = \"/audio\"\n",
+        )
+        .expect("made-up settings")
+    }
+
+    /// An entry whose song is `bytes`, as `site song` would name it.
+    fn entry_with(bytes: &[u8]) -> Entry {
+        let facts: Facts = toml::from_str(&format!(
+            "number = 0\nname = \"Salt\"\nface = \"salt\"\npublished = 2026-11-25\n\
+             [song]\ntitle = \"Silence\"\nsha256 = \"{}\"\nbytes = {}\n",
+            sha256(bytes),
+            bytes.len()
+        ))
+        .expect("made-up facts");
+        Entry {
+            slug: "0-salt".to_owned(),
+            facts,
+            sections: Vec::new(),
+            lyrics: None,
+        }
+    }
+
+    fn entry_without_a_song() -> Entry {
+        let mut entry = entry_with(b"x");
+        entry.facts.song = None;
+        entry
+    }
+
+    fn address(bytes: &[u8]) -> String {
+        format!("https://x.example/audio/{}.mp3", sha256(bytes))
+    }
+
+    #[test]
+    fn a_song_served_whole_matches_its_entry() {
+        let silence = silence();
+        let mut live = StandIn::default();
+        live.bodies.insert(address(&silence), Ok(silence.clone()));
+        let said = served(&entry_with(&silence), &settings(), &live).expect("it matches");
+        assert!(said.contains("match"), "{said}");
+        assert_eq!(*live.asked.borrow(), [format!("GET {}", address(&silence))]);
+    }
+
+    #[test]
+    fn a_song_served_with_other_bytes_says_which_differs() {
+        let silence = silence();
+        let url = address(&silence);
+
+        // The same size, other bytes: the hash differs, the size does not.
+        let mut same_size = silence.clone();
+        same_size[100] ^= 0xff;
+        let mut live = StandIn::default();
+        live.bodies.insert(url.clone(), Ok(same_size));
+        let why = served(&entry_with(&silence), &settings(), &live).expect_err("hash differs");
+        assert!(why.contains("sha256 differs"), "{why}");
+        assert!(!why.contains("size differs"), "{why}");
+
+        // Fewer bytes: the size differs, and so does the hash.
+        let mut live = StandIn::default();
+        live.bodies
+            .insert(url.clone(), Ok(silence[..silence.len() - 1].to_vec()));
+        let why = served(&entry_with(&silence), &settings(), &live).expect_err("size differs");
+        assert!(why.contains("size differs"), "{why}");
+
+        // A request that fails is said as it failed.
+        let mut live = StandIn::default();
+        live.bodies
+            .insert(url, Err("connection refused".to_owned()));
+        let why = served(&entry_with(&silence), &settings(), &live).expect_err("refused");
+        assert!(why.contains("connection refused"), "{why}");
+    }
+
+    #[test]
+    fn an_entry_without_a_song_has_none_to_be_served() {
+        let live = StandIn::default();
+        let why = served(&entry_without_a_song(), &settings(), &live).expect_err("no song");
+        assert!(why.contains("no song"), "{why}");
+        assert!(live.asked.borrow().is_empty());
+    }
+
+    #[test]
+    fn a_song_is_proven_by_one_head_answering_200_with_its_size() {
+        let silence = silence();
+        let mut live = StandIn::default();
+        live.heads
+            .insert(address(&silence), Ok((200, Some(silence.len() as u64))));
+        proven(&[entry_with(&silence)], &settings(), &live).expect("proven");
+        assert_eq!(
+            *live.asked.borrow(),
+            [format!("HEAD {}", address(&silence))]
+        );
+    }
+
+    #[test]
+    fn a_song_not_served_as_its_entry_says_stops_the_proof_with_the_reason() {
+        let silence = silence();
+        let url = address(&silence);
+        let size = silence.len();
+        let refusal = |answer: Result<(u16, Option<u64>), String>, said: &str| {
+            let mut live = StandIn::default();
+            live.heads.insert(url.clone(), answer);
+            let problems = proven(&[entry_with(&silence)], &settings(), &live).expect_err(said);
+            let want_start =
+                format!("entries/0-salt: its song is not served at {url} as {size} bytes (");
+            assert_eq!(problems.len(), 1, "{problems:?}");
+            assert!(problems[0].starts_with(&want_start), "{problems:?}");
+            assert!(
+                problems[0].ends_with("); place it, then publish"),
+                "{problems:?}"
+            );
+            assert!(problems[0].contains(said), "{problems:?}");
+        };
+        refusal(Ok((404, None)), "404");
+        refusal(Ok((200, Some(size as u64 + 1))), &format!("{}", size + 1));
+        refusal(Ok((200, None)), "no Content-Length");
+        refusal(
+            Err("could not resolve host".to_owned()),
+            "could not resolve host",
+        );
+    }
+
+    #[test]
+    fn with_no_song_in_any_entry_nothing_is_asked() {
+        let live = StandIn::default();
+        proven(&[entry_without_a_song()], &settings(), &live).expect("nothing to prove");
+        proven(&[], &settings(), &live).expect("no entries");
+        assert!(live.asked.borrow().is_empty());
+    }
+
+    #[test]
+    fn curls_head_line_is_a_status_and_where_given_a_length() {
+        assert_eq!(head_line("200 8123"), Ok((200, Some(8123))));
+        assert_eq!(head_line("404 "), Ok((404, None)));
+        assert_eq!(head_line("200"), Ok((200, None)));
+        assert!(head_line("").is_err());
+        assert!(head_line("200 many").is_err());
     }
 }
