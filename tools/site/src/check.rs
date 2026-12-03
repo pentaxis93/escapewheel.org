@@ -4,6 +4,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
+use pulldown_cmark::{Event, Parser, Tag, TagEnd};
+
 use crate::glossary;
 use crate::markdown;
 use crate::song::CEILING;
@@ -32,6 +34,34 @@ pub struct Checked {
 /// Every problem found, one line each.
 pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     let mut problems = Vec::new();
+    match source::dedication(root) {
+        Ok(Some(text)) => {
+            let events: Vec<_> = Parser::new(&text).collect();
+            let paragraphs = events
+                .iter()
+                .filter(|event| matches!(event, Event::Start(Tag::Paragraph)))
+                .count();
+            let text_alone = events.iter().all(|event| {
+                matches!(
+                    event,
+                    Event::Start(Tag::Paragraph | Tag::Emphasis | Tag::Strong)
+                        | Event::End(TagEnd::Paragraph | TagEnd::Emphasis | TagEnd::Strong)
+                        | Event::Text(_)
+                        | Event::Code(_)
+                        | Event::SoftBreak
+                        | Event::HardBreak
+                )
+            });
+            if paragraphs != 1 || !text_alone {
+                problems.push(
+                    "site/copy/dedication.md: a dedication is one paragraph, with no heading and no link"
+                        .to_owned(),
+                );
+            }
+        }
+        Ok(None) => {}
+        Err(e) => problems.push(e),
+    }
     match source::settings(root) {
         Ok(settings) => {
             // A file's path is set after it with a slash, so it ends in none.

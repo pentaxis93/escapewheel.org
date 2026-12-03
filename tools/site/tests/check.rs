@@ -1778,3 +1778,41 @@ fn the_audio_setting_is_a_path_the_site_writes_nothing_under() {
     let s = site();
     assert_eq!(problems(s.path()), Vec::<String>::new());
 }
+
+#[test]
+fn the_dedication_is_one_paragraph_that_links_nothing() {
+    let s = site();
+    let path = "site/copy/dedication.md";
+    let refused =
+        "site/copy/dedication.md: a dedication is one paragraph, with no heading and no link";
+    assert_eq!(problems(&common::repo()), Vec::<String>::new());
+    write(
+        s.path(),
+        path,
+        "For E.J. Gold, who planted the seeds that grew into this work.\n",
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+
+    for text in [
+        "For E.J. Gold.\n\nA second paragraph.\n",
+        "# For E.J. Gold\n",
+        "[For E.J. Gold](https://example.org/)\n",
+        "For <em>E.J. Gold</em>.\n",
+        "<p>For E.J. Gold.</p>\n",
+        "> For E.J. Gold.\n",
+        "- For E.J. Gold.\n",
+        "    For E.J. Gold.\n",
+        "![E.J. Gold](/portrait.png)\n",
+        "For <https://example.org/>.\n",
+    ] {
+        write(s.path(), path, text);
+        has(s.path(), refused);
+    }
+
+    for text in ["", " \n\t\n"] {
+        write(s.path(), path, text);
+        assert_eq!(problems(s.path()), Vec::<String>::new());
+    }
+    fs::remove_file(s.path().join(path)).unwrap();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}

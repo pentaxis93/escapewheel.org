@@ -235,6 +235,25 @@ pub fn door(root: &Path) -> Result<Option<String>, String> {
     Ok(Some(text).filter(|text| !text.trim().is_empty()))
 }
 
+/// Reads `site/copy/dedication.md`, the colophon's dedication: one line,
+/// set apart at the colophon's head as a book's dedication page is. A
+/// site with no such file, or with no word in it, has none.
+///
+/// The text is the operator's (December 3, 2026, 14:38Z), and spells the
+/// name as his own books print it (15:22Z that day).
+///
+/// # Errors
+///
+/// Why it cannot be read.
+pub fn dedication(root: &Path) -> Result<Option<String>, String> {
+    let path = root.join("site/copy/dedication.md");
+    if !path.exists() {
+        return Ok(None);
+    }
+    let text = fs::read_to_string(&path).map_err(|e| format!("site/copy/dedication.md: {e}"))?;
+    Ok(Some(text).filter(|text| !text.trim().is_empty()))
+}
+
 impl Facts {
     /// Its tags by facet, in the facets' order, each facet with its values
     /// in the order the entry lists them. A facet it does not use is left

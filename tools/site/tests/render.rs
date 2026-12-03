@@ -4565,3 +4565,74 @@ fn the_ceiling_is_what_the_host_would_refuse_less_a_margin() {
     // WeForge Pages refuses a site above 128 MiB.
     assert_eq!(site::render::CEILING, 112 * 1024 * 1024);
 }
+
+#[test]
+fn the_colophon_opens_with_its_dedication() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    common::glossary(
+        s.path(),
+        "[[term]]\nname = \"Work\"\nforms = [\"work\"]\ndefinition = \"A made-up term.\"\nown = true\n",
+    );
+    let dedication = "For E.J. Gold, who planted the seeds that grew into this work.";
+    common::write(
+        s.path(),
+        "site/copy/dedication.md",
+        &format!("{dedication}\n"),
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+
+    let page = fs::read_to_string(out.join("colophon/index.html")).unwrap();
+    assert!(
+        page.contains(&format!(
+            "<h1>Colophon</h1>\n<p class=\"dedication\">{dedication}</p>\n<p>Each face is kept"
+        )),
+        "{page}"
+    );
+    let paragraph = page
+        .split("<p class=\"dedication\">")
+        .nth(1)
+        .unwrap()
+        .split("</p>")
+        .next()
+        .unwrap();
+    assert!(!paragraph.contains("<a"), "{paragraph}");
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    assert!(glossary.contains("id=\"work\""), "{glossary}");
+    let twin = fs::read_to_string(out.join("colophon/index.md")).unwrap();
+    assert!(
+        twin.starts_with(&format!("# Colophon\n\n{dedication}\n\nEach face is kept")),
+        "{twin}"
+    );
+
+    let mut pages = Vec::new();
+    files(&out, &out, &mut pages);
+    let occurrences: Vec<_> = pages
+        .iter()
+        .filter(|(path, _)| path.ends_with(".html"))
+        .filter_map(|(path, bytes)| {
+            let count = String::from_utf8_lossy(bytes)
+                .matches("who planted the seeds")
+                .count();
+            (count > 0).then_some((path.as_str(), count))
+        })
+        .collect();
+    assert_eq!(occurrences, [("colophon/index.html", 1)]);
+
+    fs::remove_file(s.path().join("site/copy/dedication.md")).unwrap();
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("colophon/index.html")).unwrap();
+    assert!(
+        page.contains("<h1>Colophon</h1>\n<p>Each face is kept"),
+        "{page}"
+    );
+    let twin = fs::read_to_string(out.join("colophon/index.md")).unwrap();
+    assert!(
+        twin.starts_with("# Colophon\n\nEach face is kept"),
+        "{twin}"
+    );
+    assert!(!page.contains("who planted the seeds"), "{page}");
+    assert!(!twin.contains("who planted the seeds"), "{twin}");
+}

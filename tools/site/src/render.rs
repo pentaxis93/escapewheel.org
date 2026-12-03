@@ -3780,8 +3780,17 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     });
 
     let colophon_copy = read(root, "site/copy/colophon.md").map_err(one)?;
+    let dedication = source::dedication(root).map_err(one)?;
+    let dedication_html = match dedication.as_deref() {
+        Some(text) => {
+            markdown::render(text)
+                .map_err(one)?
+                .replacen("<p>", "<p class=\"dedication\">", 1)
+        }
+        None => String::new(),
+    };
     let colophon = format!(
-        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and each face's package</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{APPROACHES_LEADS}</a></dd>\n</dl>\n</article>\n",
+        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{dedication_html}{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and each face's package</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{APPROACHES_LEADS}</a></dd>\n</dl>\n</article>\n",
         markdown::render_linked(&colophon_copy, &links).map_err(one)?,
         escape(&renderer),
         INSTALL.1,
@@ -3790,9 +3799,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         APPROACHES.0,
         repo = escape(&settings.repository),
     );
+    let colophon_twin_copy = match dedication {
+        Some(text) => format!("{}\n\n{colophon_copy}", text.trim_end()),
+        None => colophon_copy,
+    };
     let colophon_twin = format!(
         "{}\n- Repository: [escapewheel.org on WeForge]({repo})\n- The Wheel: [site/wheel/ in the repository]({repo}/tree/site/wheel)\n- Drawn by: wff_web at {renderer}\n- {}: [The public library, and each face's package]({}index.md)\n- {}: [{APPROACHES_LEADS}]({}index.md)\n",
-        twin::page("Colophon", &colophon_copy),
+        twin::page("Colophon", &colophon_twin_copy),
         INSTALL.1,
         INSTALL.0,
         APPROACHES.1,
