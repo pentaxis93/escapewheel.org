@@ -467,10 +467,14 @@ Read the entry once more against the rules of
 Field notes about the notes themselves, and none that claims a cause or
 judges whether the working was helped or hindered; Reflections that name
 a shift from the published entries before them, read whole, with no
-design commentary and no earlier entry's formula; and nothing of the
-method page's rule restated in any section. Look at the rendered entry
-yourself, as a reader meets it: shoot the review pack
-([site.md](site.md#the-preview)) and read the entry's stills, wide and
+design commentary and no earlier entry's formula; nothing of the
+method page's rule restated in any section; and the Formulation opening with
+the statement of intent as a block quote, since the entry's head sets that
+quote and rests on it. A draft whose Formulation opens otherwise is reported
+among [the gaps](#10-the-gaps), and the entry is not held back for it: the
+head has no statement, as the site renders it, and no words of the draft are
+made into one. Look at the rendered entry yourself, as a reader meets it:
+shoot the review pack ([site.md](site.md#the-preview)) and read the entry's stills, wide and
 narrow, light and dark, with its station's turn on its domain's page and
 its tags' pages. Where its station holds a chord, read the chord on the
 entry's page and on the pages of its station's other faces: every face of
@@ -517,7 +521,8 @@ unfinished, a file not in the site's form, a fact of form the code
 contradicts, a tag outside the ranges, a timing line in the Field notes,
 a claim of cause or a judgment of help or hindrance in the Field notes,
 Reflections that name no shift from the entries before them, or repeat one,
-the method's rule restated in any section, a later casting's draft that
+the method's rule restated in any section, a Formulation that does not open
+with the statement of intent as a block quote, a later casting's draft that
 calls itself a revision, correction, fix, or update of an earlier face of
 its station), mail the liaison once, listing
 each gap with what the site took instead, so that it is carried back into

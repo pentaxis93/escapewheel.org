@@ -777,6 +777,37 @@ fn the_preview_adds_the_specimen_and_draws_no_cards() {
 }
 
 #[test]
+fn the_specimen_shows_the_heads_statement_and_provenance_closed_and_open() {
+    let s = site();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let specimen = fs::read_to_string(out.join("design/index.html")).unwrap();
+    // The statement stands in the head, after the standfirst and before the
+    // day published, as an entry's page sets it.
+    let at = |needle: &str| {
+        specimen
+            .find(needle)
+            .unwrap_or_else(|| panic!("the specimen lacks {needle:?}: {specimen}"))
+    };
+    let standfirst = at("class=\"standfirst\"");
+    let statement = at("<blockquote class=\"statement\">");
+    let published = at("class=\"published\"");
+    assert!(
+        standfirst < statement && statement < published,
+        "the statement is not between the standfirst and the day published"
+    );
+    // Provenance is shown both ways: closed with its line, and open.
+    assert!(
+        specimen.contains("<details class=\"provenance\"><summary>Provenance · "),
+        "{specimen}"
+    );
+    assert!(
+        specimen.contains("<details class=\"provenance\" open><summary>Provenance · "),
+        "{specimen}"
+    );
+}
+
+#[test]
 fn refuses_a_directory_it_did_not_make() {
     let s = site();
     let out = s.path().join("out");

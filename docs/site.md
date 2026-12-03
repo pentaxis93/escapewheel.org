@@ -56,13 +56,60 @@ station lists its faces. An entry holds:
   `library` is added once the face is published in its public library; the
   entry and [the Installation page](#the-installation-page) then link to it.
 
-- one Markdown file for each section the entry holds, from this list, which
-  is also the order on the page: `function.md`, `synthesis.md`,
-  `formulation.md` (a block quote there is set as the statement of intent),
-  `crafting.md`, `reflections.md`, `field-notes.md`. An entry holds only the
-  sections the operator chooses to publish: a section it does not hold has
-  no file, and the page leaves no gap. The Markdown is text alone: no raw
-  HTML and no images.
+- one Markdown file for each section the entry holds, from this list, in
+  this order: `function.md`, `synthesis.md`, `formulation.md` (a
+  block quote that opens it is the working's statement, set in the page's
+  head), `crafting.md`, `reflections.md`, `field-notes.md`. An entry holds
+  only the sections the operator chooses to publish: a section it does not
+  hold has no file, and the page leaves no gap. The Markdown is text alone:
+  no raw HTML and no images.
+
+  The page's order is not the files'. It leads with the experience (the
+  operator's decision of 2026-12-02, recorded in
+  [ADR 0010](adr/0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md):
+  the site is dense and hard to enter because it leads with mechanism, and
+  the bridges are built by its architecture, never by simplifying its
+  language). After the face and its data, the chord, and the tags, it sets
+  Field notes and then Function and role, each open under its heading and
+  anchor, and then one closed disclosure, Provenance, which holds those of
+  Operational synthesis, Formulation, Morphology, and Reflections that the
+  entry has, in that order, each set as it would be elsewhere, the
+  Morphology with its fold. The order is set in `OPEN` and `PROVENANCE` in
+  `tools/site/src/source.rs`, apart from the list of files, so a section is
+  placed by the page and named by its file.
+
+  The statement. Where `formulation.md` opens with a block quote, the head
+  sets that quote, verbatim and whole, between two fine rules, after the
+  station's line and before the day published; a block quote later in the
+  file is never taken, and with no `formulation.md`, or one that opens
+  otherwise, the head has none. It links no term, is left out of the search
+  text, and is set once more, where it stands, in the Formulation.
+
+  Provenance. The disclosure is the browser's own `<details>`, closed, and
+  opens by a press or a key with no script. Its line reads "Provenance · "
+  and then the labels of the sections it holds, as "Provenance · Operational
+  synthesis · Formulation · Morphology · Reflections"; an entry that holds
+  none of the four has no disclosure. A link to a section inside it, as
+  `/entries/9-unison/#crafting`, opens it: the browser does so where it
+  follows the HTML standard, and `site/unfold.js`, served as
+  `/assets/unfold.js` and loaded by an entry's page, does so where it does
+  not, on arrival and on each `hashchange`, opening every closed `<details>`
+  that holds the element, from the outside in, and bringing it into view. The
+  script is an enhancement; the disclosure never needs it.
+
+  Terms and names link by region, as the Morphology's fold does: the open
+  page is one region, Provenance is a region of its own, and the fold within
+  it a region of its own, so a term or a name links at its first use in each.
+  A reader who never opens Provenance meets every term and name linked where
+  they first read it.
+
+  The twin and the feed take the page's order, whole and open: the facts, the
+  statement as the block quote it is, Field notes and Function and role, a
+  line of Provenance's labels, and then the four, each under its heading,
+  with nothing folded. A feed item's content opens with the chord's line where
+  it has one. An item's `id`, `published`, and `updated` do not change with
+  the order. Search is one record for the entry, holding every word of every
+  section; the disclosure's line and the head's statement are left out.
 
   On the page, the list under the Morphology's item "Horological
   Transmutation" is set in a fold, closed, under one line that names the
@@ -79,9 +126,10 @@ station lists its faces. An entry holds:
   the first use of a station's name, as `site/wheel/` writes it, to the
   station's place on its domain's page, and the first use of an entry's name
   to the entry, so that a face's notes that name another face of its chord
-  link to it; a later use, in the same section or another, does not. The
-  Morphology's fold counts on its own: within it, the first use of each
-  links, and a use there is no first use for the rest of the page. A name
+  link to it; a later use, in the same section or another, does not. Each
+  region counts on its own: the open page, Provenance, and the Morphology's
+  fold within Provenance. Within each, the first use of each links, and a use
+  in one is no first use for another. A name
   matches whole and as written, case and diacritics and all, so a draft
   names a station as the Wheel does (`Samāna`, `Prāṇa`) and a face by its
   name (`Athanor`). An entry links neither its own station nor itself, a
@@ -369,7 +417,9 @@ the first use of each term within it, and counting for no first use outside
 it, so a term may link twice on a page. This is the operator's decision of
 2026-12-01, which keeps the rule above for the page's open prose: a term
 links where a reader first meets it, and a reader who never opens a fold
-never meets what is inside it. A definition of
+never meets what is inside it. An entry's Provenance is such a region on
+its own, by the same rule, with the Morphology's fold a region within it
+([An entry](#an-entry) gives the page). A definition of
 a lineage or a discipline links on to a source in that lineage's own
 tradition. A reader of an entry is so two steps from the passage that sets a
 term out: the exact term, glossed and linked, and then its source. The

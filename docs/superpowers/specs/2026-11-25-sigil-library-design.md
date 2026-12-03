@@ -1103,7 +1103,20 @@ only be text, so nothing in an entry can stand in for its face.
    choreography"; the "Symbolic Reduction" stays open, and nothing is moved
    or raised. (The operator's decision, 2026-12-01: prose comes closer on a
    phone, the record stays whole on the page, and no field note becomes
-   testimony.)
+   testimony.) (Superseded on 2026-12-02, in the sections' one order and in
+   "nothing is moved or raised" as they bear on the order, by
+   [the bridges design](2026-12-02-bridges-structure-design.md) and
+   [ADR 0010](../../adr/0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md),
+   by the operator's decision that an entry leads with the experience: the
+   site is dense and hard to enter because it leads with mechanism, and the
+   bridges are built by its architecture, never by simplifying its language.
+   The page sets the Field notes and then the Function and role, open, and
+   then one closed disclosure, Provenance, holding the Operational
+   synthesis, the Formulation, the Morphology, and the Reflections, with the
+   Formulation's opening block quote also set in the head. What stands: each
+   section's heading and anchor, the fold in the Morphology, closed, with the
+   "Symbolic Reduction" open, and the reason of 2026-12-01, that no field note
+   becomes testimony.)
 7. **The foot row:** the previous and the next entry by name, and the
    entry's place between them.
 

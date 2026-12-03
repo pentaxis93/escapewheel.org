@@ -60,3 +60,16 @@ to its minimum.
 
 `00-base.css` loads the fonts from `/assets/fonts/`, so a site that uses the
 system serves `fonts/` at that path.
+
+## An entry's head and its disclosure
+
+The entry's components are shown in `specimen/specimen.html`, which only
+`site preview` serves. Two of them lead an entry with the experience (the
+operator's decision of 2026-12-02): the head's statement, a block quote with
+the class `statement`, set between two fine rules in the Formulation's
+manner and standing after the standfirst and before the day published; and
+Provenance, a closed `<details class="provenance">` whose `<summary>` is the
+label and then the labels of the sections inside, which holds the sections
+that follow the experience. The specimen shows the disclosure closed and
+open. Both take their color and type from the tokens, and neither needs
+a script to show or to open.

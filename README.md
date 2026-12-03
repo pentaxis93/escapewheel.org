@@ -55,6 +55,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0010](docs/adr/0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md) | An entry leads with the experience, and its provenance is folded | 2026-12-02 | Accepted |
 | [0009](docs/adr/0009-agents-are-first-class-visitors-and-the-site-serves-them-at-full-depth.md) | Agents are first-class visitors, and the site serves them at full depth | 2026-12-02 | Accepted |
 | [0008](docs/adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md) | A station of the Wheel holds its faces as a chord | 2026-12-01 | Accepted |
 | [0007](docs/adr/0007-a-glossary-definition-of-a-lineage-s-term-rests-on-a-source-in-its-own-lineage.md) | A glossary definition of a lineage's term rests on a source in its own lineage | 2026-11-30 | Accepted |
