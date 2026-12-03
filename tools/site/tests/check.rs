@@ -6,7 +6,7 @@ mod common;
 use std::fs;
 use std::path::Path;
 
-use common::{entry, hash, site, write};
+use common::{apart, entry, hash, site, write};
 use site::check::check;
 
 fn problems(root: &Path) -> Vec<String> {
@@ -55,6 +55,53 @@ fn two_entries_pass() {
         .map(|(e, _)| e.facts.name.as_str())
         .collect();
     assert_eq!(names, ["Salt & Void", "Panthera"]);
+}
+
+#[test]
+fn a_wheel_with_no_apart_file_passes() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    apart(s.path(), "heading = \"Apart\"\n");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn the_apart_file_is_no_part_of_the_wheel() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    apart(s.path(), "heading = \"Apart\"\n");
+    lacks(s.path(), &["site/wheel/apart: a part is named"]);
+    lacks(s.path(), &["not a part's .toml or .md"]);
+}
+
+#[test]
+fn the_apart_file_holds_only_its_fields() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    apart(
+        s.path(),
+        "heading = \"Apart\"\n\n[[face]]\nface = \"panthera\"\nat = 1\nline = \"A line.\"\ntext = \"A sentence.\"\nnote = \"A note.\"\ncast = 2026-11-29\n",
+    );
+    let found = problems(s.path());
+    assert!(
+        found
+            .iter()
+            .any(|p| p.contains("site/wheel/apart.toml") && p.contains("cast")),
+        "{found:#?}"
+    );
+    apart(
+        s.path(),
+        "heading = \"Apart\"\n\n[[face]]\nface = \"panthera\"\nat = 1\nline = \"A line.\"\ntext = \"A sentence.\"\n",
+    );
+    let found = problems(s.path());
+    assert!(
+        found
+            .iter()
+            .any(|p| p.contains("site/wheel/apart.toml") && p.contains("note")),
+        "{found:#?}"
+    );
 }
 
 #[test]

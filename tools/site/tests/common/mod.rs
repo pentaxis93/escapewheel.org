@@ -49,6 +49,9 @@ pub fn site_in(dir: &Path) {
     // The repository's door leads to its first entry, which a site with no
     // entries does not have. A site with no door's copy has no door.
     let _ = fs::remove_file(dir.join("site/copy/door.md"));
+    // The repository's file of the faces with no station names a face a
+    // made-up site lacks.
+    let _ = fs::remove_file(dir.join("site/wheel/apart.toml"));
     fs::create_dir_all(dir.join("wheel")).unwrap();
     fs::write(dir.join("wheel/manifest"), "").unwrap();
     fs::write(dir.join("wheel/.gitattributes"), "* -text\n").unwrap();
@@ -72,6 +75,12 @@ pub fn site_in(dir: &Path) {
 /// what the change that publishes an entry does.
 pub fn cast(root: &Path, seq: u32, face: &str) {
     let quoted = format!("\"{face}\"");
+    // A face that `apart.toml` names has no station to be listed at.
+    if fs::read_to_string(root.join("site/wheel/apart.toml"))
+        .is_ok_and(|t| t.lines().any(|l| l == format!("face = {quoted}")))
+    {
+        return;
+    }
     let Ok(files) = site::source::listing(&root.join("site/wheel")) else {
         return;
     };
@@ -201,6 +210,13 @@ pub fn parts(root: &Path, parts: &[(&str, &str, &str)]) {
     for entry in entries {
         cast(root, entry.facts.number, &entry.facts.face);
     }
+}
+
+/// Writes `site/wheel/apart.toml`. Call it after `parts`, which
+/// replaces the whole of `site/wheel/`, and before the `entry` of a
+/// face it names, which `cast` then leaves at no station.
+pub fn apart(root: &Path, toml: &str) {
+    write(root, "site/wheel/apart.toml", toml);
 }
 
 /// Two made-up parts: a hub whose apex is Clearing (seq 0) and Strength

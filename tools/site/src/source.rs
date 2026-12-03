@@ -739,6 +739,57 @@ pub fn layers(root: &Path) -> Result<Option<Layers>, String> {
         .map_err(|e| format!("site/wheel/{LAYERS}: {e}"))
 }
 
+/// The file of the Wheel's faces that have no station, in `site/wheel/`.
+pub const APART: &str = "apart.toml";
+
+/// `site/wheel/apart.toml`: the faces of the Wheel that have no station
+/// yet, in the order they are set down (the operator's decision of
+/// 2 December 2026). The site says of each that it is of the Wheel,
+/// where it was cast, and that its station is not known, and no more.
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Apart {
+    /// The heading over them on the home page, and the place an entry
+    /// of one links up to.
+    pub heading: Option<String>,
+    #[serde(default, rename = "face")]
+    pub faces: Vec<ApartFace>,
+}
+
+/// One face of the Wheel with no station.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ApartFace {
+    /// Its directory under `faces/`.
+    pub face: String,
+    /// The number of the station it was cast at: its entry's number,
+    /// which its address carries. It says nothing of where it stands.
+    pub at: u32,
+    /// Its own line, as plain text, where a station's line would stand.
+    pub line: String,
+    /// Its sentence under the home page's map, in Markdown.
+    pub text: String,
+    /// The note under its entry's head, in Markdown.
+    pub note: String,
+}
+
+/// Reads `site/wheel/apart.toml`, where the Wheel has one.
+///
+/// # Errors
+///
+/// Why it cannot be read.
+pub fn apart(root: &Path) -> Result<Option<Apart>, String> {
+    let path = root.join("site/wheel").join(APART);
+    if !path.is_file() {
+        return Ok(None);
+    }
+    fs::read_to_string(&path)
+        .map_err(|e| e.to_string())
+        .and_then(|t| toml::from_str(&t).map_err(|e| one_line(&e.to_string())))
+        .map(Some)
+        .map_err(|e| format!("site/wheel/{APART}: {e}"))
+}
+
 /// One set of a part's stations.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -894,7 +945,7 @@ pub fn parts(root: &Path) -> (Vec<Part>, Vec<String>) {
     };
     let mut stems: Vec<String> = Vec::new();
     for (name, _) in &files {
-        if name == LAYERS {
+        if name == LAYERS || name == APART {
             continue;
         }
         let stem = name

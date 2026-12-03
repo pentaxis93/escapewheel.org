@@ -222,6 +222,12 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     // check below refuses it.
     let (parts, mut found) = source::parts(root);
     problems.append(&mut found);
+    // The faces with no station are read here and held to their rules once
+    // the entries are ready to be named by them (Task 1.2).
+    let _apart = source::apart(root).unwrap_or_else(|e| {
+        problems.push(e);
+        None
+    });
     let order = source::wheel_order(&parts);
     ready.sort_by_key(|(e, _)| {
         order
