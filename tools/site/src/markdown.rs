@@ -522,6 +522,31 @@ pub fn first_paragraph(text: &str) -> String {
     out
 }
 
+/// The words of each block quote in `text`, a soft break as a space.
+#[must_use]
+pub fn quotes(text: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut depth = 0_usize;
+    let mut words = String::new();
+    for event in Parser::new_ext(text, Options::empty()) {
+        match event {
+            Event::Start(Tag::BlockQuote(_)) => depth += 1,
+            Event::End(TagEnd::BlockQuote(_)) => {
+                depth = depth.saturating_sub(1);
+                if depth == 0 {
+                    out.push(std::mem::take(&mut words));
+                }
+            }
+            // A new paragraph of the same quote follows a space.
+            Event::Start(Tag::Paragraph) if depth > 0 && !words.is_empty() => words.push(' '),
+            Event::Text(t) | Event::Code(t) if depth > 0 => words.push_str(&t),
+            Event::SoftBreak | Event::HardBreak if depth > 0 => words.push(' '),
+            _ => {}
+        }
+    }
+    out
+}
+
 /// `text`'s headings: each one's level and its text.
 #[must_use]
 pub fn headings(text: &str) -> Vec<(u8, String)> {
@@ -588,6 +613,16 @@ mod tests {
             render("A *plain* line.\n\n> A statement\n").unwrap(),
             "<p>A <em>plain</em> line.</p>\n<blockquote>\n<p>A statement</p>\n</blockquote>\n"
         );
+    }
+
+    #[test]
+    fn a_block_quotes_words_are_read_with_a_soft_break_as_a_space() {
+        assert_eq!(
+            quotes("Intro.\n\n> One line\n> and the next.\n\nAfter.\n"),
+            ["One line and the next."]
+        );
+        assert_eq!(quotes("Intro.\n\nAfter.\n"), Vec::<String>::new());
+        assert_eq!(quotes("> One\n\nBetween.\n\n> Two\n"), ["One", "Two"]);
     }
 
     #[test]

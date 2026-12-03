@@ -50,6 +50,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         ("method", "The method"),
         ("colophon", "Colophon"),
         ("install", "Installation"),
+        ("approaches", "Approaches"),
     ] {
         let rel = format!("site/copy/{page}.md");
         match fs::read_to_string(root.join(&rel)) {
@@ -77,6 +78,18 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             }
             Err(e) => problems.push(format!("{rel}: cannot be read: {e}")),
         }
+    }
+    /// The sentence the Approaches page quotes, as it was checked against
+    /// its source on 2026-12-02, and that source.
+    const QUOTATION: &str = "A prayer wheel blesses all the insects on the ground and in the area, besides all the people who turn it.";
+    const QUOTED: &str = "https://www.lamayeshe.com/advice/benefits-prayer-wheels";
+    // A copy that cannot be read is already refused above.
+    if let Ok(copy) = fs::read_to_string(root.join("site/copy/approaches.md"))
+        && markdown::quotes(&copy) != [QUOTATION]
+    {
+        problems.push(format!(
+            "site/copy/approaches.md: its quotation is not the sentence checked against its source on 2026-12-02; read {QUOTED} again, and change the check with the copy"
+        ));
     }
     // The door stands under the home page's title, so it sets no heading.
     let door = source::door(root).unwrap_or_else(|e| {

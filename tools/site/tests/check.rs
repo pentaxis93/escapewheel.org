@@ -1463,6 +1463,51 @@ fn the_installation_pages_copy_keeps_the_copys_rules() {
 }
 
 #[test]
+fn the_approaches_copy_holds_the_sentence_checked() {
+    let refused = "site/copy/approaches.md: its quotation is not the sentence checked against its source on 2026-12-02; read https://www.lamayeshe.com/advice/benefits-prayer-wheels again, and change the check with the copy";
+    let s = site();
+    // The repository's own copy passes.
+    assert!(s.path().join("site/copy/approaches.md").exists());
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    let copy = |quotes: &str| format!("Text.\n\n{quotes}\n");
+    let sentence = "> A prayer wheel blesses all the insects on the ground and in the area,\n> besides all the people who turn it.\n";
+    // The sentence checked, set across two lines, passes.
+    write(s.path(), "site/copy/approaches.md", &copy(sentence));
+    lacks(s.path(), &[refused]);
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    // Another sentence, two quotations, or none, is refused alike.
+    for quotes in [
+        "> A prayer wheel blesses all the insects on the ground.\n",
+        &format!("{sentence}\nBetween.\n\n{sentence}"),
+        "",
+    ] {
+        write(s.path(), "site/copy/approaches.md", &copy(quotes));
+        has(s.path(), refused);
+    }
+    // Its headings are held as the others' copy's are.
+    write(
+        s.path(),
+        "site/copy/approaches.md",
+        &format!("# How\n\n{}", copy(sentence)),
+    );
+    has(
+        s.path(),
+        "site/copy/approaches.md: a level-1 heading, How; the page sets its own title, and its copy's headings begin at level 2",
+    );
+    write(
+        s.path(),
+        "site/copy/approaches.md",
+        &format!("## Approaches\n\n{}", copy(sentence)),
+    );
+    has(
+        s.path(),
+        "site/copy/approaches.md: its heading Approaches is the page's own title, which the page sets",
+    );
+    fs::remove_file(s.path().join("site/copy/approaches.md")).unwrap();
+    has(s.path(), "site/copy/approaches.md: cannot be read");
+}
+
+#[test]
 fn a_face_the_installation_page_cannot_state_truly_is_refused() {
     // A package that is no package.
     let s = site();
