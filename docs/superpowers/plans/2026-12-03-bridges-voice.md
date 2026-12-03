@@ -16,7 +16,10 @@ headed with its repository, each task names its `Verify:` paragraph, and
 each part carries its base in its first and last tasks. Reviewed that day
 by an outside reviewer, a model of another family (Codex), three times:
 eleven findings, then four, each taken, and then none. Approved by that
-review at `a3249e0`.
+review at `a3249e0`. Brought onto `main` at `79fc829` the same day, where
+bridges-structure's Song part had landed meanwhile: what this plan says
+of that part, in Decision 2 and in Part 2, was changed to what `main`
+holds, and Part 2 was read again against it by the same reviewer.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use
 > superpowers:subagent-driven-development (recommended) or
@@ -78,7 +81,8 @@ them.
 
 - **Every part starts from `main` as it stands** when the part is begun,
   with this plan and its spec merged there. This plan was written against
-  `main` at `4c7101d`. Other changes are landing on `main` beside it, so a
+  `main` at `4c7101d`, and brought onto it at `79fc829`. Other changes
+  are landing on `main` beside it, so a
   task applies its change to the text it finds, and a conflict at a rebase
   is resolved with both changes kept.
 - **Every commit passes `bin/check`.** A task's own commands are its quick
@@ -146,11 +150,10 @@ them.
    Part 1's going live. This plan adds two, both for Part 2 alone.
    - **Part 2 follows the merge of bridges-structure's Song part.** The
      spec leaves the choice to this plan, "by what `main` holds then".
-     `main` does not hold the Song section today, and its part is building
-     on its branch, with two of its six tasks done. So Part 2 is one patch
-     on top of it, and sets the section's place and opens its lyrics as it
-     rewrites the page's order, in place of a patch that lands first and a
-     second that follows it.
+     The Song part landed on `main` on 2026-12-03, at `79fc829`, while
+     this plan was written. So Part 2 is one patch on top of it, and sets
+     the section's place and opens its lyrics as it rewrites the page's
+     order; no second patch follows it.
    - **Part 2 follows the merge of Part 1.** Its check of a Song's title
      and credit is built on Part 1's check (Decision 5), and both rewrite
      the same passages of `docs/site.md` and `docs/new-entry.md`.
@@ -224,7 +227,7 @@ them.
 7. **How the check tells one thing from another.** The spec leaves this to
    the plan. The rules below were tried on 2026-12-03, in a prototype kept
    outside the repository, on every text the check reads as `main` holds
-   it at `4c7101d`: nothing in the second person or the first person
+   it at `4c7101d` and again at `79fc829`: nothing in the second person or the first person
    plural stands outside a quotation, every first person outside an
    entry's Field notes and Reflections is one of the cases the spec names,
    and no exclamation mark stands outside a quotation. The site passes
@@ -379,7 +382,7 @@ with the pool's implement route on Sonnet and its review on Opus.
 | Part | Built by | Why |
 |---|---|---|
 | 1. The voice | convoy | The rules, the cases, the reference's text, and every reworded sentence are fixed here, and the check's proofs are tests the review reads. It goes live as it lands. |
-| 2. The entry | convoy, after Part 1 and bridges-structure's Song part are merged | A removal with its tests named: the order, the folds, the script, and the regions. Each step keeps `bin/check` passing, and the feed's ids and dates are proven unchanged. |
+| 2. The entry | convoy, after Part 1 is merged; bridges-structure's Song part is on `main` | A removal with its tests named: the order, the folds, the script, and the regions. Each step keeps `bin/check` passing, and the feed's ids and dates are proven unchanged. |
 | 3. The door | convoy | Its words are the spec's, and the shape the check holds is fixed here. The look is judged on the live site. |
 | 4. The colophon | convoy | One line of the operator's own, one component, and its twin. |
 | 5. The glossary | convoy | One definition, word for word. A convoy of one task costs less than a hand's start, and needs no person. |
@@ -1482,8 +1485,8 @@ with the reference, and the record is in the README's index.
 
 ### Part 2: escapewheel.org, the entry
 
-**Built by:** convoy. **Depends on:** Part 1 merged, and
-bridges-structure's Song part merged (Decision 2).
+**Built by:** convoy. **Depends on:** Part 1 merged (Decision 2).
+bridges-structure's Song part, which it also follows, is on `main`.
 
 An entry's page takes its order from the list of its files again, and
 proceeds from what can be checked to what was only observed: Function and
@@ -1496,13 +1499,11 @@ a disclosure for a link are removed, so that no page of the site renders a
 page, with every feed item's id and dates as before. The decision is
 recorded, and ADR 0010 is marked superseded in part.
 
-This part was written before the Song part landed, from its plan
-(`docs/superpowers/plans/2026-12-02-bridges-structure.md`, Part 6) and
-from its branch after its second task. It names that part's functions as
-its plan names them: `song_section`, `song_path`, `Entry::lyrics`,
-`Facts::song`, `markdown::FOLDS`, `markdown::folded`, `markdown::SONIC`,
-and the tests' `common::song`. Where `main` names one otherwise, the task
-takes the name `main` has.
+The Song part landed on `main` at `79fc829`, and this part names its
+functions and tests as `main` has them there: `song_section`,
+`song_path`, `Entry::lyrics`, `Facts::song`, `markdown::FOLDS`,
+`markdown::folded`, `markdown::SONIC`, and the tests' `common::song` and
+`songful`.
 
 A task's brief is read with this plan's Global constraints and its
 Decisions, in `docs/superpowers/plans/2026-12-03-bridges-voice.md`.
@@ -1611,8 +1612,11 @@ Verify: `cargo test -p site --test render` passes, with Step 1's tests, and
     removed in this commit, since the disclosure goes in it: the links
     that leave it open or closed, its summary reached by Tab and opened
     by Enter, and the script's opening of it and of the inner fold for a
-    link and for a `hashchange`. The file's opening comment loses the
-    words that name it. What replaces the block is Task 2.4's.
+    link and for a `hashchange`. Of the Song's tests there, the two that
+    read Provenance go with it: that the Morphology holds two closed
+    folds, which the test finds inside it, and that a link into the Sonic
+    fold opens it. The file's opening comment loses the words that name
+    them. What replaces the block is Task 2.4's.
 - **Step 2: Run them.** Expected: FAIL, the page still leads with the
   Field notes.
 - **Step 3: Implement,** in `entry_page`. The sections are rendered in the
@@ -1678,11 +1682,10 @@ Verify: `cargo test -p site` and `bin/check` pass, with Step 1's tests,
     none. `a_region_links_on_its_own_and_counts_for_no_first_use_outside_it`
     is removed with `Links::region` and `Links::close`, and so is any
     other test of the file that calls either.
-  - In `tools/frames/test-site.mjs`, the Song part's tests of what this
-    commit removes go with it: the Lyrics disclosure opened by the
-    keyboard, the Morphology's two closed folds, and the link into the
-    Sonic fold. Its test that the song's audio plays, and that nothing
-    scrolls sideways at 360 px, stands.
+  - In `tools/frames/test-site.mjs`, the Song's test of what this commit
+    removes goes with it: the Lyrics disclosure reached by Tab and opened
+    by Enter. Its tests that the song's audio plays, and that nothing
+    scrolls sideways at 360 px, stand.
 - **Step 2: Run them.** Expected: FAIL.
 - **Step 3: Implement,** by Decision 16.
   - `markdown.rs`: `fold`, `fold_summary`, `FOLD_OPENS`, `FOLD_CLOSES`,
@@ -1930,7 +1933,12 @@ Step 7 have been read and what they showed fixed.
   `the_specimen_shows_the_heads_statement_and_provenance_closed_and_open`
   becomes `the_specimen_shows_the_heads_statement_and_no_disclosure`: its
   assertions on the statement stand, and in place of those on Provenance
-  it asserts that the specimen holds no `<details`.
+  it asserts that the specimen holds no `<details`. And
+  `the_specimen_shows_the_song_and_the_morphologys_two_folds_closed`
+  becomes `the_specimen_shows_the_song_and_the_morphologys_lists_open`:
+  its assertions on the Song's title and its control stand, the lyrics
+  are asserted open in `<div class="lyrics">`, and both makings' lists
+  are asserted open, with no `<details` and no `<summary`.
 - **Step 6: The glossary's comment, and the two earlier designs.** In
   `site/glossary.toml`, the opening comment's words on "each fold of a
   page" go: each definition links its own first uses, and a page links a
@@ -2638,11 +2646,6 @@ builds nothing for it.
   They go live with Part 1, and the operator judges them in the served
   file. So do the Method page's sentence and the reference's line in
   `llms.txt` (Decisions 9 and 10).
-- **Part 2 is written ahead of the Song part's last four tasks.** It names
-  that part's functions as its plan names them. If the Song part lands
-  with other names or another shape, the builder takes what `main` holds;
-  if it is withdrawn, Part 2's Song requirements fall away and Task 2.5 is
-  removed, at the Mayor's word.
 - **Another change is planned on the same files.** The plan of
   station-faces is written against `main` as it stood before this change,
   and its base step tests for bridges-structure's entry part by a constant,
