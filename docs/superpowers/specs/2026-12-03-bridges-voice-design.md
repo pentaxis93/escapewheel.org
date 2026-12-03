@@ -684,7 +684,8 @@ word of 3 December 2026 (14:51Z).
 The files it touches, by name:
 `skills/archetypal-invocation/references/site_entry_standard.md`,
 `skills/archetypal-correspondences/SKILL.md`, `skills/field-notes/SKILL.md`,
-and `skills/wear-interview/SKILL.md`.
+`skills/wear-interview/SKILL.md`, `skills/circle-opening/SKILL.md`,
+`skills/circle-closing/SKILL.md`, `docs/workflows.md`, and `AGENTS.md`.
 
 ## The re-pass
 
@@ -778,6 +779,11 @@ Each changes in the part that changes what it describes.
   a link to each section of an entry arrives at it with script turned off;
   no page scrolls sideways at 360 or 390 px with the Morphology's list
   open; and the door's line of three links holds its row or breaks cleanly.
+- **The served file, before the first part lands:** the site's preview
+  serves a file ending `.md` at its root so that the tool the craft's
+  circle reads the site with returns its text. If it does not, the file is
+  served where that tool reaches it, and both halves take the new address
+  before either is built.
 - **The look:** the review stills, wide and narrow, light and dark, of the
   home page, an entry, and the colophon.
 - **`bin/check`** passes at every commit.
