@@ -4510,6 +4510,18 @@ fn the_render_writes_nothing_under_the_audio_path() {
     );
 }
 
+#[test]
+fn the_audio_path_may_begin_with_no_name_the_render_writes_at_the_top() {
+    let (_s, out) = songful(Some(LYRICS));
+    for item in fs::read_dir(&out).unwrap() {
+        let name = item.unwrap().file_name().into_string().unwrap();
+        assert!(
+            site::check::written_at_top(&name),
+            "{name}: the render writes it at the top, so check::written_at_top must hold it"
+        );
+    }
+}
+
 /// A made-up rendering of files of the given sizes, named by their words.
 fn weighing(files: &[(&str, usize)]) -> tempfile::TempDir {
     let dir = tempfile::tempdir().unwrap();

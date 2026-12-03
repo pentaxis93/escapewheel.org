@@ -274,9 +274,11 @@ fn face_name(name: &str) -> bool {
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
 }
 
-/// The first segments of a path under the origin that the render writes
-/// under, which the audio path may not begin with.
-const WRITTEN: [&str; 12] = [
+/// The first segments of a path under the origin that the render writes,
+/// directories and top-level files alike, which the audio path may not begin
+/// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
+/// holds it to every top-level name of a rendering.
+const WRITTEN_FIRST: [&str; 21] = [
     "entries",
     "faces",
     "wheel",
@@ -289,11 +291,29 @@ const WRITTEN: [&str; 12] = [
     "tags",
     "search",
     "design",
+    "404.html",
+    "apple-touch-icon.png",
+    "favicon.ico",
+    "feed.xml",
+    "index.html",
+    "index.md",
+    "llms.txt",
+    "robots.txt",
+    "sitemap.xml",
 ];
+
+/// Whether the render writes `segment` at the top of its output: a directory
+/// or file of `WRITTEN_FIRST`, a card, or the render's own mark.
+#[must_use]
+pub fn written_at_top(segment: &str) -> bool {
+    WRITTEN_FIRST.contains(&segment)
+        || segment.starts_with("card-")
+        || segment == crate::render::MARK
+}
 
 /// Whether `path` is where a song's audio may be served: under the origin,
 /// beginning with one `/`, ending in none, holding no `..`, `?`, `#`, or `:`,
-/// and beginning with no path the render writes.
+/// and beginning with no directory or file the render writes at the top.
 fn audio_path(path: &str) -> bool {
     let Some(rest) = path.strip_prefix('/') else {
         return false;
@@ -303,7 +323,7 @@ fn audio_path(path: &str) -> bool {
         && !path.ends_with('/')
         && !path.contains("..")
         && !path.contains(['?', '#', ':'])
-        && !WRITTEN.contains(&rest.split('/').next().unwrap_or(""))
+        && !written_at_top(rest.split('/').next().unwrap_or(""))
 }
 
 /// What an entry's song, its lyrics, and its making must hold: the table's

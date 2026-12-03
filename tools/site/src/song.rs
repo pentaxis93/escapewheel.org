@@ -22,6 +22,21 @@ const BITRATES_V1: [u64; 14] = [
 const BITRATES_V2: [u64; 14] = [8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
 
 /// Whether `bytes` are an MP3 the site may serve, by clause 3 of
+/// Whether a file of `len` bytes is within the host's ceiling, so that a
+/// caller may refuse an oversize file by its size before reading any of it.
+///
+/// # Errors
+///
+/// Why the file is refused: it is larger than 20 MiB.
+pub fn within_ceiling(len: u64) -> Result<(), String> {
+    if len > CEILING {
+        return Err(format!(
+            "the file is larger than 20 MiB ({CEILING} bytes): eight minutes at an MP3's highest rate, 320 kbit/s, is about 18.3 MiB"
+        ));
+    }
+    Ok(())
+}
+
 /// song-hosting's contract as the host holds it: within the ceiling,
 /// with no ID3 or APE tag, and MPEG audio Layer III frames from its first
 /// byte to its last, each frame's length leading to the next.
@@ -30,11 +45,7 @@ const BITRATES_V2: [u64; 14] = [8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128,
 ///
 /// Why the file is refused, with how to strip a tag.
 pub fn examine(bytes: &[u8]) -> Result<(), String> {
-    if bytes.len() as u64 > CEILING {
-        return Err(format!(
-            "the file is larger than 20 MiB ({CEILING} bytes): eight minutes at an MP3's highest rate, 320 kbit/s, is about 18.3 MiB"
-        ));
-    }
+    within_ceiling(bytes.len() as u64)?;
     if let Some(tag) = tag(bytes) {
         return Err(format!("the file carries {tag}; strip it with `{STRIP}`"));
     }
@@ -496,6 +507,17 @@ mod tests {
         let over = vec![0; usize::try_from(CEILING).unwrap() + 1];
         let why = refused(&over);
         assert!(why.contains("larger than 20 MiB"), "{why}");
+    }
+
+    #[test]
+    fn a_length_alone_is_held_to_the_ceiling() {
+        assert_eq!(within_ceiling(CEILING), Ok(()));
+        let why = within_ceiling(CEILING + 1).unwrap_err();
+        assert!(why.contains("larger than 20 MiB"), "{why}");
+        assert_eq!(
+            refused(&vec![0; usize::try_from(CEILING).unwrap() + 1]),
+            why
+        );
     }
 
     #[test]

@@ -141,6 +141,10 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
         }
         ["song", file] => {
             let fail = |why: String| (1, vec![format!("site song: {why}")]);
+            let len = std::fs::metadata(file)
+                .map_err(|e| fail(format!("{file}: {e}")))?
+                .len();
+            song::within_ceiling(len).map_err(|why| fail(format!("{file}: {why}")))?;
             let bytes = std::fs::read(file).map_err(|e| fail(format!("{file}: {e}")))?;
             song::examine(&bytes).map_err(|why| fail(format!("{file}: {why}")))?;
             let settings = source::settings(root).map_err(|e| (1, vec![e]))?;
