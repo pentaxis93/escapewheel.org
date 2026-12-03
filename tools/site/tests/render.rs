@@ -3,6 +3,7 @@
 
 mod common;
 
+use std::collections::BTreeSet;
 use std::fs;
 use std::path::Path;
 
@@ -3647,6 +3648,206 @@ fn the_sitemap_dates_a_corrected_entry_by_its_correction() {
             assert_eq!(lastmod(&slug), row[3], "{slug}");
         }
     }
+}
+
+#[test]
+fn the_item_of_a_face_with_no_station_is_named_and_filed_by_itself() {
+    let s = site();
+    common::chords(s.path());
+    common::fact(s.path(), "2-athanor", "tags = [\"direction:clearing\"]");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let items = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
+    let item = item_of(&items, "2-athanor");
+    for part in [
+        "<title>Athanor</title>",
+        "<summary>A made-up line of its own.</summary>",
+        "<category term=\"direction:clearing\" label=\"Direction: clearing\"/>",
+    ] {
+        assert!(item.contains(part), "{part} in {item}");
+    }
+    assert!(!item.contains("<category term=\"The Hub\"/>"), "{item}");
+    let content = &item[item.find("<content type=\"html\">").unwrap()..];
+    assert!(!content.contains("Chord at"), "{item}");
+}
+
+/// The entries' slugs of a feed's items, in its order.
+fn feed_order(out: &Path) -> Vec<String> {
+    feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap())
+        .iter()
+        .map(|i| entry_order(i)[0].clone())
+        .collect()
+}
+
+#[test]
+fn the_feed_keeps_publications_order_with_a_face_at_no_station() {
+    let s = site();
+    common::chords(s.path());
+    // Athanor on the day of Datum Zero (№ 1) and Cupel (№ 3): by number
+    // within the day, though it stands last in the Wheel's order.
+    common::published(s.path(), "2-athanor", "2026-11-27");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    assert_eq!(
+        feed_order(&out),
+        [
+            "2-nadir",
+            "0-panthera",
+            "2-meniscus",
+            "2-tide-basin",
+            "3-cupel",
+            "2-athanor",
+            "1-datum-zero",
+            "0-salt-and-void",
+        ]
+    );
+    // Athanor on Nadir's day: alike in day and number, it is second in
+    // publication's order, so first in a feed that runs newest first.
+    common::published(s.path(), "2-athanor", "2026-11-30");
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    assert_eq!(
+        feed_order(&out),
+        [
+            "2-athanor",
+            "2-nadir",
+            "0-panthera",
+            "2-meniscus",
+            "2-tide-basin",
+            "3-cupel",
+            "1-datum-zero",
+            "0-salt-and-void",
+        ]
+    );
+}
+
+/// The names of the elements in which two of a feed's items differ. Each
+/// element of an item starts a line, and its content's markup is escaped,
+/// so an item splits into its elements at every line that opens a tag.
+fn differing(was: &str, is: &str) -> BTreeSet<String> {
+    let elements = |item: &str| -> Vec<(String, String)> {
+        item.split("\n<")
+            .map(|e| {
+                let name = e.trim_start_matches('<');
+                let name = name.split([' ', '>', '/']).next().unwrap();
+                (name.to_owned(), e.to_owned())
+            })
+            .collect()
+    };
+    let (a, b) = (elements(was), elements(is));
+    let of = |all: &[(String, String)], name: &str| -> Vec<String> {
+        all.iter()
+            .filter(|(n, _)| n == name)
+            .map(|(_, e)| e.clone())
+            .collect()
+    };
+    a.iter()
+        .chain(&b)
+        .map(|(n, _)| n.clone())
+        .filter(|n| of(&a, n) != of(&b, n))
+        .collect()
+}
+
+/// An item with its content's "Chord at" line taken out, where it has one.
+fn without_chord_line(item: &str) -> String {
+    let Some(from) = item.find("&lt;p&gt;Chord at") else {
+        return item.to_owned();
+    };
+    let end = "&lt;/p&gt;\n";
+    let to = from + item[from..].find(end).unwrap() + end.len();
+    format!("{}{}", &item[..from], &item[to..])
+}
+
+#[test]
+fn the_three_cases_of_a_changed_item() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let before = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
+    // (b) Cupel, corrected, with one sentence changed.
+    common::fact(s.path(), "3-cupel", "corrected = 2026-12-05");
+    common::write(
+        s.path(),
+        "entries/3-cupel/formulation.md",
+        "Made up again for the tests.\n\n> A statement\n",
+    );
+    // (c) Tide Basin, corrected, moved from Calcination's list to the
+    // faces with no station, and the manifest written again with its line
+    // among the last.
+    let dir = common::repo().join("tools/test/chord");
+    let hub = fs::read_to_string(dir.join("0-hub.toml"))
+        .unwrap()
+        .replace("faces = [\"tide-basin\", ", "faces = [");
+    common::write(s.path(), "site/wheel/0-hub.toml", &hub);
+    common::apart(
+        s.path(),
+        &format!(
+            "{}\n[[face]]\nface = \"tide-basin\"\nat = 2\nline = \"Another made-up line.\"\ntext = \"Tide Basin was cast at № 2.\"\nnote = \"Cast at № 2, for Calcination.\"\n",
+            fs::read_to_string(dir.join("apart.toml")).unwrap()
+        ),
+    );
+    common::manifest(
+        s.path(),
+        &[
+            ("salt-and-void", "Salt & Void"),
+            ("panthera", "Panthera"),
+            ("datum-zero", "Datum Zero"),
+            ("meniscus", "Meniscus"),
+            ("nadir", "Nadir"),
+            ("cupel", "Cupel"),
+            ("athanor", "Athanor"),
+            ("tide-basin", "Tide Basin"),
+        ],
+    );
+    // Its item opened with no "Chord at" line, since it was its station's
+    // first face, so its correction changes a sentence too, as one of a
+    // face that leaves its station does.
+    common::fact(s.path(), "2-tide-basin", "corrected = 2026-12-05");
+    common::write(
+        s.path(),
+        "entries/2-tide-basin/formulation.md",
+        "Made up again for the tests.\n\n> A statement\n",
+    );
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let after = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
+    let pair = |slug: &str| (item_of(&before, slug), item_of(&after, slug));
+    // (a) An entry untouched gives the same bytes.
+    for slug in ["0-salt-and-void", "0-panthera", "1-datum-zero", "2-athanor"] {
+        let (was, is) = pair(slug);
+        assert_eq!(was, is, "{slug}");
+    }
+    let (was, is) = pair("3-cupel");
+    assert_eq!(
+        differing(was, is),
+        BTreeSet::from(["updated".to_owned(), "content".to_owned()]),
+        "{was}\n{is}"
+    );
+    let (was, is) = pair("2-tide-basin");
+    assert_eq!(
+        differing(was, is),
+        ["title", "category", "summary", "updated", "content"]
+            .map(str::to_owned)
+            .into(),
+        "{was}\n{is}"
+    );
+    // Nadir, published into that chord on a later day, differs in its
+    // "Chord at" line alone.
+    let (was, is) = pair("2-nadir");
+    assert_eq!(
+        differing(was, is),
+        BTreeSet::from(["content".to_owned()]),
+        "{was}\n{is}"
+    );
+    assert_eq!(without_chord_line(was), without_chord_line(is));
+    let line = &is[is.find("&lt;p&gt;Chord at").expect(is)..];
+    let line = &line[..line.find("&lt;/p&gt;").unwrap()];
+    assert!(
+        line.contains("/entries/2-meniscus/") && line.contains("/entries/2-nadir/"),
+        "{line}"
+    );
+    assert!(!line.contains("/entries/2-tide-basin/"), "{line}");
 }
 
 #[test]

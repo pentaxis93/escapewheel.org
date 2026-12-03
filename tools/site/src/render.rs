@@ -3356,10 +3356,12 @@ fn feed(
         origin = escape(&settings.origin)
     );
     let names = wheel_names(parts, entries);
-    // Publication's order, the newest first: the day, then the Wheel's order,
-    // in which the entries already stand, so a stable sort by day is enough.
+    // Publication's order, the newest first: the day, then the number, and
+    // of entries alike in both the Wheel's order, in which they already
+    // stand, so a stable sort is enough. A face with no station keeps the
+    // number it was cast at and stands last in the Wheel's order.
     let mut by_day: Vec<&Kept> = entries.iter().collect();
-    by_day.sort_by_key(|(e, _)| day(&e.facts.published));
+    by_day.sort_by_key(|(e, _)| (day(&e.facts.published), e.facts.number));
     for (entry, _) in by_day.into_iter().rev() {
         let url = escape(&format!("{}/entries/{}/", settings.origin, entry.slug));
         let (at, changed) = (instant(entry), updated(entry));
