@@ -3427,7 +3427,54 @@ fn hook(copy: &str) -> Result<String, String> {
     Ok(hook)
 }
 
-/// Renders the site from `root` into `out`, then checks the output.
+/// The most the published site may weigh: WeForge Pages refuses a site
+/// above 128 MiB, and this meets that at home, with a message.
+pub const CEILING: u64 = 112 * 1024 * 1024;
+
+/// Refuses a rendering at `out` above `ceiling` bytes, naming its five
+/// heaviest files.
+///
+/// # Errors
+///
+/// The weight and the five heaviest files, by size and then by path, when
+/// the files of `out` come to more than `ceiling` bytes; or why `out` could
+/// not be read.
+pub fn weigh(out: &Path, ceiling: u64) -> Result<(), String> {
+    fn walk(dir: &Path, out: &Path, files: &mut Vec<(u64, String)>) -> Result<(), String> {
+        let read = |why: std::io::Error| format!("{}: {why}", dir.display());
+        for item in fs::read_dir(dir).map_err(read)? {
+            let path = item.map_err(read)?.path();
+            let meta =
+                fs::symlink_metadata(&path).map_err(|why| format!("{}: {why}", path.display()))?;
+            if meta.is_dir() {
+                walk(&path, out, files)?;
+            } else if meta.is_file() {
+                let name = path.strip_prefix(out).unwrap_or(&path);
+                files.push((meta.len(), name.to_string_lossy().into_owned()));
+            }
+        }
+        Ok(())
+    }
+    let mut files = Vec::new();
+    walk(out, out, &mut files)?;
+    let total: u64 = files.iter().map(|(bytes, _)| bytes).sum();
+    if total <= ceiling {
+        return Ok(());
+    }
+    files.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+    let heaviest: Vec<String> = files
+        .iter()
+        .take(5)
+        .map(|(bytes, name)| format!("{name} ({bytes})"))
+        .collect();
+    Err(format!(
+        "the site comes to {total} bytes, above its ceiling of {ceiling}; its heaviest files: {}",
+        heaviest.join(", ")
+    ))
+}
+
+/// Renders the site from `root` into `out`, then checks the output, and
+/// weighs it unless it is a preview.
 ///
 /// # Errors
 ///
@@ -4114,7 +4161,11 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             settings.audio
         )]);
     }
-    output::check(out, &settings.origin, !mode.preview, &settings.audio)
+    output::check(out, &settings.origin, !mode.preview, &settings.audio)?;
+    if !mode.preview {
+        weigh(out, CEILING).map_err(one)?;
+    }
+    Ok(())
 }
 
 #[cfg(test)]

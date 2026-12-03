@@ -89,6 +89,7 @@ pub fn content_type(path: &Path) -> &'static str {
         Some("xml") => "application/xml",
         Some("svg") => "image/svg+xml",
         Some("png") => "image/png",
+        Some("mp3") => "audio/mpeg",
         Some("woff2") => "font/woff2",
         Some("md") => "text/markdown; charset=utf-8",
         Some("txt") => "text/plain; charset=utf-8",
@@ -99,6 +100,9 @@ pub fn content_type(path: &Path) -> &'static str {
 struct State {
     root: PathBuf,
     out: PathBuf,
+    /// A draft's songs, as the folder they are in and the path they are
+    /// served under, which the site's settings give.
+    audio: Option<(PathBuf, String)>,
     rendered: Option<SystemTime>,
     problems: Vec<String>,
 }
@@ -168,6 +172,16 @@ fn request_line(stream: &mut TcpStream) -> std::io::Result<Option<String>> {
     }
 }
 
+/// The file in `dir` that `path` names, where `path` is under `at` and
+/// names one `.mp3` by a name of its own: none with a `/` or `..` in it.
+fn song_file(dir: &Path, at: &str, path: &str) -> Option<PathBuf> {
+    let name = path.strip_prefix(at)?.strip_prefix('/')?;
+    if name.contains(['/', '\\']) || name.contains("..") || !name.ends_with(".mp3") {
+        return None;
+    }
+    Some(dir.join(name))
+}
+
 fn respond(stream: &mut TcpStream, state: &Mutex<State>) -> std::io::Result<()> {
     // A connection that sends no request line within five seconds, or one
     // past 8 KiB, gets no answer. Each has a thread of its own.
@@ -188,14 +202,18 @@ fn respond(stream: &mut TcpStream, state: &Mutex<State>) -> std::io::Result<()> 
         .next()
         .unwrap_or("/")
         .replace("%20", " ");
-    let (out, problems) = {
+    let (out, audio, problems) = {
         let mut state = state
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         if path.ends_with('/') || path.ends_with(".html") {
             state.refresh(&NoCards);
         }
-        (state.out.clone(), state.problems.clone())
+        (
+            state.out.clone(),
+            state.audio.clone(),
+            state.problems.clone(),
+        )
     };
     if !problems.is_empty() {
         let body = format!(
@@ -215,7 +233,12 @@ fn respond(stream: &mut TcpStream, state: &Mutex<State>) -> std::io::Result<()> 
     }
     let rel = path.trim_start_matches('/');
     let mut file = out.join(rel);
-    if rel.contains("..") {
+    if let Some(song) = audio
+        .as_ref()
+        .and_then(|(dir, at)| song_file(dir, at, &path))
+    {
+        file = song;
+    } else if rel.contains("..") {
         file = out.join("does-not-exist");
     } else if path.ends_with('/') {
         file = file.join("index.html");
@@ -257,12 +280,18 @@ fn respond(stream: &mut TcpStream, state: &Mutex<State>) -> std::io::Result<()> 
 
 /// Serves the preview of `root`, rendered into `out`, on every address in
 /// `listen` until the process is stopped. Each address must be loopback or
-/// on the tailnet.
+/// on the tailnet. With `audio`, a folder and the path under which the
+/// site serves a song, a `.mp3` of the folder is served there.
 ///
 /// # Errors
 ///
 /// An address it may not or cannot listen on.
-pub fn serve(root: &Path, out: &Path, listen: &[SocketAddr]) -> Result<(), String> {
+pub fn serve(
+    root: &Path,
+    out: &Path,
+    listen: &[SocketAddr],
+    audio: Option<(PathBuf, String)>,
+) -> Result<(), String> {
     for addr in listen {
         let ip = addr.ip();
         let tailnet = matches!(ip, IpAddr::V4(v4) if v4.octets()[0] == 100 && (64..128).contains(&v4.octets()[1]));
@@ -275,6 +304,7 @@ pub fn serve(root: &Path, out: &Path, listen: &[SocketAddr]) -> Result<(), Strin
     let state = Arc::new(Mutex::new(State {
         root: root.to_owned(),
         out: out.to_owned(),
+        audio,
         rendered: None,
         problems: Vec::new(),
     }));
@@ -312,9 +342,16 @@ mod tests {
     /// A preview of an already rendered `out`, for an empty `root`, served on
     /// a loopback port of its own; its address.
     fn served(root: &Path, out: &Path) -> SocketAddr {
+        served_with(root, out, None)
+    }
+
+    /// The same, with the draft's audio folder and the setting's path, as
+    /// `--audio <dir>` gives them.
+    fn served_with(root: &Path, out: &Path, audio: Option<(PathBuf, String)>) -> SocketAddr {
         let state = Arc::new(Mutex::new(State {
             root: root.to_owned(),
             out: out.to_owned(),
+            audio,
             // Newer than any source of an empty root, so nothing renders.
             rendered: Some(SystemTime::now()),
             problems: Vec::new(),
@@ -450,5 +487,55 @@ mod tests {
         let _ = stream.read_to_end(&mut answer);
         assert!(answer.is_empty(), "{}", String::from_utf8_lossy(&answer));
         assert!(start.elapsed() < WAIT + Duration::from_secs(4));
+    }
+
+    /// A site with a folder of audio beside it, holding `x.mp3`; the
+    /// preview's address with `--audio` given, and without.
+    fn songful() -> (tempfile::TempDir, SocketAddr, SocketAddr) {
+        let (dir, without) = site();
+        let audio = dir.path().join("songs");
+        fs::create_dir(&audio).unwrap();
+        fs::write(audio.join("x.mp3"), b"song bytes").unwrap();
+        fs::write(dir.path().join("site.toml"), "secret").unwrap();
+        let with = served_with(
+            &dir.path().join("root"),
+            &dir.path().join("out"),
+            Some((audio, "/audio".to_owned())),
+        );
+        (dir, with, without)
+    }
+
+    #[test]
+    fn a_drafts_song_is_served_from_the_audio_folder() {
+        let (_dir, with, _without) = songful();
+        let answer = ask(with, b"GET /audio/x.mp3 HTTP/1.1\r\n\r\n");
+        assert!(answer.starts_with("HTTP/1.1 200"), "{answer}");
+        assert!(answer.contains("Content-Type: audio/mpeg\r\n"), "{answer}");
+        assert!(answer.ends_with("\r\n\r\nsong bytes"), "{answer:?}");
+        assert_eq!(content_type(Path::new("x.mp3")), "audio/mpeg");
+    }
+
+    #[test]
+    fn the_audio_folder_serves_no_name_that_leaves_it() {
+        let (_dir, with, _without) = songful();
+        for target in [
+            "/audio/../site.toml",
+            "/audio/..%2fsite.toml",
+            "/audio/%2e%2e/site.toml",
+            "/audio/sub/x.mp3",
+            "/audio/x.txt",
+            "/audio/missing.mp3",
+        ] {
+            let answer = ask(with, format!("GET {target} HTTP/1.1\r\n\r\n").as_bytes());
+            assert!(answer.starts_with("HTTP/1.1 404"), "{target}: {answer}");
+            assert!(!answer.contains("secret"), "{target}: {answer}");
+        }
+    }
+
+    #[test]
+    fn without_an_audio_folder_the_audio_path_is_the_sites_404() {
+        let (_dir, _with, without) = songful();
+        let answer = ask(without, b"GET /audio/x.mp3 HTTP/1.1\r\n\r\n");
+        assert!(answer.starts_with("HTTP/1.1 404"), "{answer}");
     }
 }

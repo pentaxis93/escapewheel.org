@@ -9,8 +9,10 @@
 //!                                  the site as the preview renders it, with no
 //!                                  cards
 //! site links <rendering> [<page>]  the term links of a rendering, by page
-//! site preview [--port <n>]        the working tree with the specimen, served
-//!                                  on the tailnet and loopback
+//! site preview [--port <n>] [--audio <dir>]
+//!                                  the working tree with the specimen, served
+//!                                  on the tailnet and loopback, and a draft's
+//!                                  songs from <dir> where the site serves them
 //! site publish                     canonical main's rendering, to pages
 //! site song <file>                 whether a song's file is one the site may
 //!                                  serve, and what its entry names it by
@@ -30,7 +32,7 @@ use site::radicle::Rad;
 use site::render::{Chromium, Mode, NoCards, render};
 use site::{check, glossary, links, preview, song, source};
 
-const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] | site publish | site song <file> | site song --served <entry>";
+const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] [--audio <dir>] | site publish | site song <file> | site song --served <entry>";
 
 fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     let root = Path::new(".");
@@ -101,17 +103,29 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
                 .map_err(|why| (1, vec![format!("site links: {why}")]))
         }
         ["preview", rest @ ..] => {
-            let port: u16 = match rest {
-                [] => 8460,
-                ["--port", n] => n.parse().map_err(|_| usage())?,
+            let (port, audio) = match rest {
+                [] => (8460, None),
+                ["--port", n] => (n.parse().map_err(|_| usage())?, None),
+                ["--audio", dir] => (8460, Some(dir)),
+                ["--port", n, "--audio", dir] | ["--audio", dir, "--port", n] => {
+                    (n.parse().map_err(|_| usage())?, Some(dir))
+                }
                 _ => return Err(usage()),
+            };
+            let audio = match audio {
+                Some(dir) => {
+                    let settings = source::settings(root).map_err(|e| (1, vec![e]))?;
+                    Some((Path::new(dir).to_owned(), settings.audio))
+                }
+                None => None,
             };
             let tailnet = preview::tailnet().map_err(|e| (2, vec![e]))?;
             let listen = [
                 SocketAddr::new(tailnet, port),
                 SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), port),
             ];
-            preview::serve(root, Path::new("target/preview"), &listen).map_err(|e| (2, vec![e]))?;
+            preview::serve(root, Path::new("target/preview"), &listen, audio)
+                .map_err(|e| (2, vec![e]))?;
             Ok(Vec::new())
         }
         ["song", "--served", slug] => {

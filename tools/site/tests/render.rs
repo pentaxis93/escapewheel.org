@@ -7,7 +7,7 @@ use std::fs;
 use std::path::Path;
 
 use common::{FakeCards, entry, hash, site};
-use site::render::{Mode, render};
+use site::render::{Mode, render, weigh};
 use site::source::sha256;
 
 /// The repository's id on the forge, and where the forge serves its files'
@@ -4455,4 +4455,48 @@ fn the_render_writes_nothing_under_the_audio_path() {
         !out.join("audio").exists(),
         "the host serves the audio; the render writes none"
     );
+}
+
+/// A made-up rendering of files of the given sizes, named by their words.
+fn weighing(files: &[(&str, usize)]) -> tempfile::TempDir {
+    let dir = tempfile::tempdir().unwrap();
+    for (name, bytes) in files {
+        let path = dir.path().join(name);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, vec![b'x'; *bytes]).unwrap();
+    }
+    dir
+}
+
+#[test]
+fn a_site_above_its_ceiling_is_refused_naming_its_heaviest_files() {
+    let out = weighing(&[("c", 200), ("a", 400), ("b", 300)]);
+    assert_eq!(
+        weigh(out.path(), 800),
+        Err("the site comes to 900 bytes, above its ceiling of 800; its heaviest files: a (400), b (300), c (200)".to_owned())
+    );
+    assert_eq!(weigh(out.path(), 900), Ok(()));
+}
+
+#[test]
+fn the_weight_names_five_files_by_their_path_under_the_rendering() {
+    let out = weighing(&[
+        ("f1/big", 70),
+        ("a", 10),
+        ("b", 20),
+        ("c", 30),
+        ("d", 40),
+        ("e", 50),
+        ("f", 60),
+    ]);
+    assert_eq!(
+        weigh(out.path(), 100),
+        Err("the site comes to 280 bytes, above its ceiling of 100; its heaviest files: f1/big (70), f (60), e (50), d (40), c (30)".to_owned())
+    );
+}
+
+#[test]
+fn the_ceiling_is_what_the_host_would_refuse_less_a_margin() {
+    // WeForge Pages refuses a site above 128 MiB.
+    assert_eq!(site::render::CEILING, 112 * 1024 * 1024);
 }
