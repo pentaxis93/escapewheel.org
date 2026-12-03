@@ -1863,6 +1863,13 @@ bytes are `ff fb` or `ff f3`.
     sample-rate index of 3, each refused as "not an MP3"; and the fixture
     with its last byte cut, and an empty file, each refused as "not an
     MP3";
+  - at the edges, so that the site is no stricter than the host: a single
+    valid frame passes, as do frames with the protection bit clear (a CRC,
+    which is not checked) and frames with the reserved emphasis `10`;
+    inputs of one, two, and three bytes, `TAG` with fewer than 125 bytes
+    after it alone, and `3DI` with fewer than seven bytes after it alone,
+    each shorter than the tag it would mark, are refused as "not an MP3",
+    with no tag named;
   - a buffer of `CEILING + 1` bytes is refused as "larger than 20 MiB",
     before anything else is read;
   - `lines(&silence, "/audio")` is the three lines of Requirement 3, with
