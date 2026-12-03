@@ -3208,17 +3208,32 @@ mod twin {
     }
 }
 
-/// The instant an entry went up, for the feed: the day it was published,
-/// and its number as seconds past midnight, so that one day's entries keep
-/// their order and nothing depends on the time of the build.
-fn instant(entry: &Entry) -> String {
-    let n = entry.facts.number;
+/// An instant of `day` for the entry numbered `n`: the day, with the
+/// number counted as seconds from midnight, so that it is a valid date
+/// for every number the Wheel can reach and never comes from the time
+/// of the build.
+fn instant_of(day: &str, n: u32) -> String {
     format!(
-        "{}T{:02}:{:02}:{:02}Z",
-        day(&entry.facts.published),
+        "{day}T{:02}:{:02}:{:02}Z",
         (n / 3600) % 24,
         (n / 60) % 60,
         n % 60
+    )
+}
+
+/// The instant an entry was published.
+fn instant(entry: &Entry) -> String {
+    instant_of(&day(&entry.facts.published), entry.facts.number)
+}
+
+/// The instant an entry's item was last changed: the day it was
+/// corrected, where it has been, and else the instant it was published.
+/// A correction is meant to be seen, so it moves this and nothing else
+/// (the operator's decisions of 2 December 2026).
+fn updated(entry: &Entry) -> String {
+    entry.facts.corrected.as_ref().map_or_else(
+        || instant(entry),
+        |c| instant_of(&day(c), entry.facts.number),
     )
 }
 
@@ -3330,13 +3345,13 @@ fn feed(
     links: &Links,
     words: &Words,
 ) -> Result<String, String> {
-    let updated = entries
+    let latest = entries
         .iter()
-        .map(|(e, _)| instant(e))
+        .map(|(e, _)| updated(e))
         .max()
         .unwrap_or_else(|| format!("{}T00:00:00Z", day(&settings.founded)));
     let mut out = format!(
-        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">\n<title>escapewheel.org</title>\n<subtitle>{}</subtitle>\n<id>{origin}/</id>\n<link rel=\"alternate\" href=\"{origin}/\"/>\n<link rel=\"self\" href=\"{origin}/feed.xml\"/>\n<updated>{updated}</updated>\n<author><name>escapewheel.org</name></author>\n",
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">\n<title>escapewheel.org</title>\n<subtitle>{}</subtitle>\n<id>{origin}/</id>\n<link rel=\"alternate\" href=\"{origin}/\"/>\n<link rel=\"self\" href=\"{origin}/feed.xml\"/>\n<updated>{latest}</updated>\n<author><name>escapewheel.org</name></author>\n",
         escape(&settings.description),
         origin = escape(&settings.origin)
     );
@@ -3347,7 +3362,7 @@ fn feed(
     by_day.sort_by_key(|(e, _)| day(&e.facts.published));
     for (entry, _) in by_day.into_iter().rev() {
         let url = escape(&format!("{}/entries/{}/", settings.origin, entry.slug));
-        let at = instant(entry);
+        let (at, changed) = (instant(entry), updated(entry));
         // A song's audio is the item's enclosure, at its whole address.
         let enclosure = entry.facts.song.as_ref().map_or_else(String::new, |song| {
             format!(
@@ -3358,7 +3373,7 @@ fn feed(
         });
         let _ = write!(
             out,
-            "<entry>\n<title>{}</title>\n<id>{url}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n{enclosure}<published>{at}</published>\n<updated>{at}</updated>\n",
+            "<entry>\n<title>{}</title>\n<id>{url}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n{enclosure}<published>{at}</published>\n<updated>{changed}</updated>\n",
             escape(&titled(entry)),
         );
         if let Some(p) = place(parts, &entry.facts.face) {
@@ -3407,7 +3422,7 @@ fn robots(settings: &Settings) -> String {
 }
 
 /// `/sitemap.xml`: every page's address, in the path's order, with an
-/// entry's day published as its last change. Nothing in it comes from the
+/// entry's day corrected, or else its day published, as its last change. Nothing in it comes from the
 /// time of the build.
 fn sitemap(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     let origin = escape(&settings.origin);
@@ -3427,7 +3442,12 @@ fn sitemap(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)
     }
     url(METHOD.0, None);
     for (entry, _) in entries {
-        url(&entry_path(entry), Some(day(&entry.facts.published)));
+        let changed = entry
+            .facts
+            .corrected
+            .as_ref()
+            .map_or_else(|| day(&entry.facts.published), day);
+        url(&entry_path(entry), Some(changed));
     }
     let tags = tags(entries);
     if !tags.is_empty() {

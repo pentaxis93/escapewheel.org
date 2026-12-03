@@ -3542,6 +3542,113 @@ fn the_feed_lists_its_items_by_publication_newest_first() {
     );
 }
 
+/// The item whose id is the entry `slug`'s address, of a feed's items. An
+/// item's chord line links its siblings too, so the id alone names it.
+fn item_of<'a>(items: &'a [String], slug: &str) -> &'a str {
+    let at = format!("<id>https://escapewheel.org/entries/{slug}/</id>");
+    items.iter().find(|i| i.contains(&at)).expect(slug)
+}
+
+#[test]
+fn a_correction_moves_an_items_updated_and_nothing_else_of_its_dates() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let before = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
+    common::fact(s.path(), "3-cupel", "corrected = 2026-12-05");
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let after = feed_items(&feed);
+    let (was, is) = (item_of(&before, "3-cupel"), item_of(&after, "3-cupel"));
+    for item in [was, is] {
+        assert!(
+            item.contains("<published>2026-11-27T00:00:03Z</published>"),
+            "{item}"
+        );
+        assert!(
+            item.contains("<id>https://escapewheel.org/entries/3-cupel/</id>"),
+            "{item}"
+        );
+    }
+    assert!(
+        was.contains("<updated>2026-11-27T00:00:03Z</updated>"),
+        "{was}"
+    );
+    assert!(
+        is.contains("<updated>2026-12-05T00:00:03Z</updated>"),
+        "{is}"
+    );
+    assert_eq!(before.len(), after.len());
+    for (b, a) in before.iter().zip(&after) {
+        if !b.contains("<id>https://escapewheel.org/entries/3-cupel/</id>") {
+            assert_eq!(b, a);
+        }
+    }
+    let head = &feed[..feed.find("<entry>").unwrap()];
+    assert!(
+        head.contains("<updated>2026-12-05T00:00:03Z</updated>"),
+        "{head}"
+    );
+}
+
+#[test]
+fn two_corrected_items_may_bear_one_instant() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let order = |out: &Path| {
+        feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap())
+            .iter()
+            .map(|i| entry_order(i)[0].clone())
+            .collect::<Vec<_>>()
+    };
+    let was = order(&out);
+    for entry in ["2-tide-basin", "2-meniscus"] {
+        common::fact(s.path(), entry, "corrected = 2026-12-05");
+    }
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let items = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
+    for slug in ["2-tide-basin", "2-meniscus"] {
+        let item = item_of(&items, slug);
+        assert!(
+            item.contains("<updated>2026-12-05T00:00:02Z</updated>"),
+            "{item}"
+        );
+    }
+    assert_eq!(order(&out), was);
+}
+
+#[test]
+fn the_sitemap_dates_a_corrected_entry_by_its_correction() {
+    let s = site();
+    common::chords(s.path());
+    common::fact(s.path(), "3-cupel", "corrected = 2026-12-05");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
+    let lastmod = |slug: &str| {
+        let at = sitemap
+            .find(&format!("/entries/{slug}/</loc>"))
+            .expect(slug);
+        let rest = &sitemap[at..];
+        let from = rest.find("<lastmod>").unwrap() + 9;
+        rest[from..from + 10].to_owned()
+    };
+    assert_eq!(lastmod("3-cupel"), "2026-12-05");
+    let tsv = fs::read_to_string(common::repo().join("tools/test/chord/entries.tsv")).unwrap();
+    for row in tsv.lines() {
+        let row: Vec<&str> = row.split('\t').collect();
+        let slug = format!("{}-{}", row[0], row[1]);
+        if slug != "3-cupel" {
+            assert_eq!(lastmod(&slug), row[3], "{slug}");
+        }
+    }
+}
+
 #[test]
 fn a_feed_item_does_not_change_when_another_face_is_published() {
     let s = site();
@@ -4859,6 +4966,7 @@ fn the_feed_takes_the_same_order_and_keeps_each_items_id_and_dates() {
     );
     assert!(content.starts_with("<blockquote>"), "{content}");
     // The item is as it went out: its id and its dates are the base's.
+    // Its entry was never corrected, so its updated is its published.
     assert_eq!(
         atom("id").text().unwrap(),
         "https://escapewheel.org/entries/0-salt-and-void/"
