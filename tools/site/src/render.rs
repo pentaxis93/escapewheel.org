@@ -2323,7 +2323,7 @@ fn entry_page(
         name: escape(&p.name()),
     });
     Ok(format!(
-        "<article class=\"entry\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{face}</div>\n<div class=\"entry-body\">\n{chord}{}{sections}{}</div>\n</article>\n",
+        "<article class=\"entry\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{face}</div>\n<div class=\"entry-body\">\n{chord}{}{sections}{}</div>\n</article>\n<script type=\"module\" src=\"/assets/unfold.js\"></script>\n",
         tag_list(entry, words),
         path_nav(before.map(entry_step), up, after.map(entry_step)),
     ))
@@ -3283,7 +3283,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         stylesheet(root).map_err(one)?.as_bytes(),
     )
     .map_err(one)?;
-    for script in ["face.js", "alone.js", "search.js", "share.js"] {
+    for script in ["face.js", "alone.js", "search.js", "share.js", "unfold.js"] {
         write(
             out,
             &format!("assets/{script}"),
