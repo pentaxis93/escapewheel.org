@@ -13,7 +13,10 @@ and the difference is a fault of this plan to be raised on the part's bead.
 Written on 2026-12-03 by the hand bridges-voice, from the spec as approved
 at `97b4588`, in the form `gc weforge-method derive` reads: each part is
 headed with its repository, each task names its `Verify:` paragraph, and
-each part carries its base in its first and last tasks.
+each part carries its base in its first and last tasks. Reviewed that day
+by an outside reviewer, a model of another family (Codex), three times:
+eleven findings, then four, each taken, and then none. Approved by that
+review at `a3249e0`.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use
 > superpowers:subagent-driven-development (recommended) or
