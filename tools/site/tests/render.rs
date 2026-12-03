@@ -3840,6 +3840,140 @@ fn two_faces_cast_at_one_station_stand_each_alone() {
 }
 
 #[test]
+fn the_path_runs_through_the_stationed_faces_alone() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let cupel = fs::read_to_string(out.join("entries/3-cupel/index.html")).unwrap();
+    assert!(!cupel.contains("rel=\"next\""), "{cupel}");
+    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    assert!(!page.contains("rel=\"prev\""), "{page}");
+    assert!(!page.contains("rel=\"next\""), "{page}");
+    assert_eq!(page.matches("rel=\"up\"").count(), 1, "{page}");
+    assert!(
+        page.contains("<a rel=\"up\" href=\"/#station-not-yet-known\">The Wheel</a>"),
+        "{page}"
+    );
+    let mut found = Vec::new();
+    files(&out, &out, &mut found);
+    for (rel, bytes) in &found {
+        let Ok(text) = std::str::from_utf8(bytes) else {
+            continue;
+        };
+        for step in ["prev", "next"] {
+            let to = format!("rel=\"{step}\" href=\"/entries/2-athanor/\"");
+            assert!(!text.contains(&to), "{to} in {rel}");
+        }
+    }
+}
+
+/// The line of the key that says where the Wheel stands.
+fn stands_line(home: &str) -> &str {
+    let at = home.find("Where the Wheel stands: ").expect(home);
+    &home[at..at + home[at..].find('\n').unwrap()]
+}
+
+#[test]
+fn a_face_with_no_station_moves_no_frontier() {
+    let s = site();
+    common::chords(s.path());
+    let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml")).unwrap();
+    common::apart(
+        s.path(),
+        &format!(
+            "{apart}\n[[face]]\nface = \"thermal\"\nat = 3\nline = \"Another made-up line.\"\ntext = \"Thermal was cast at № 3.\"\nnote = \"Cast at № 3. Its station is not yet known.\"\n"
+        ),
+    );
+    common::keep(s.path(), "thermal");
+    entry(s.path(), 3, "thermal", "Thermal");
+    common::published(s.path(), "3-thermal", "2026-12-05");
+    let mut faces = vec![
+        ("salt-and-void", "Salt & Void"),
+        ("panthera", "Panthera"),
+        ("datum-zero", "Datum Zero"),
+        ("tide-basin", "Tide Basin"),
+        ("meniscus", "Meniscus"),
+        ("nadir", "Nadir"),
+        ("cupel", "Cupel"),
+        ("athanor", "Athanor"),
+        ("thermal", "Thermal"),
+    ];
+    common::manifest(s.path(), &faces);
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(
+        stands_line(&home).starts_with("Where the Wheel stands: <a href=\"/wheel/hub/#prana\">Prāṇa</a>, in The Hub · Pass 1 · <span class=\"entry-link\"><span class=\"number\">№ 3</span> <a href=\"/entries/3-cupel/\">Cupel</a></span>"),
+        "{}",
+        stands_line(&home)
+    );
+    assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
+    assert!(
+        home.contains("<a class=\"name\" href=\"/wheel/hub/#dissolution\">Dissolution</a><span class=\"soon\">Coming soon</span>"),
+        "{home}"
+    );
+    // With Cupel gone, the frontier is Calcination's, though a face cast at
+    // № 3 is kept.
+    fs::remove_dir_all(s.path().join("entries/3-cupel")).unwrap();
+    let prayer = format!("wheel/{}.xml", hash(s.path(), "cupel"));
+    fs::remove_file(s.path().join(prayer)).unwrap();
+    let hub = s.path().join("site/wheel/0-hub.toml");
+    let text = fs::read_to_string(&hub).unwrap();
+    assert!(text.contains("faces = [\"cupel\"]\n"));
+    fs::write(&hub, text.replace("faces = [\"cupel\"]\n", "")).unwrap();
+    faces.retain(|(face, _)| *face != "cupel");
+    common::manifest(s.path(), &faces);
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(
+        stands_line(&home).starts_with(
+            "Where the Wheel stands: <a href=\"/wheel/hub/#calcination\">Calcination</a>"
+        ),
+        "{}",
+        stands_line(&home)
+    );
+}
+
+/// The home page's figure of the Wheel, whole.
+fn wheel_figure(home: &str) -> &str {
+    let at = home.find("<figure class=\"wheel-figure\">").expect(home);
+    &home[at..at + home[at..].find("</figure>").unwrap()]
+}
+
+/// A guard: the dial reads a station's list, so a face with no station
+/// draws nothing on it.
+#[test]
+fn the_dial_draws_nothing_for_a_face_with_no_station() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let with = fs::read_to_string(out.join("index.html")).unwrap();
+    fs::remove_file(s.path().join("site/wheel/apart.toml")).unwrap();
+    fs::remove_dir_all(s.path().join("entries/2-athanor")).unwrap();
+    let prayer = format!("wheel/{}.xml", hash(s.path(), "athanor"));
+    fs::remove_file(s.path().join(prayer)).unwrap();
+    common::manifest(
+        s.path(),
+        &[
+            ("salt-and-void", "Salt & Void"),
+            ("panthera", "Panthera"),
+            ("datum-zero", "Datum Zero"),
+            ("tide-basin", "Tide Basin"),
+            ("meniscus", "Meniscus"),
+            ("nadir", "Nadir"),
+            ("cupel", "Cupel"),
+        ],
+    );
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let without = fs::read_to_string(out.join("index.html")).unwrap();
+    assert_eq!(wheel_figure(&with), wheel_figure(&without));
+}
+
+#[test]
 fn a_face_cast_behind_the_frontier_moves_neither_the_hand_nor_coming_soon() {
     let s = site();
     common::chords(s.path());

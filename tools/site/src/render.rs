@@ -15,7 +15,8 @@ use crate::output;
 use crate::package;
 use crate::served;
 use crate::source::{
-    self, Entry, Face, Facet, Layers, Part, Set, Settings, Song, Station, Term, Words, json_escape,
+    self, Apart, Entry, Face, Facet, Layers, Part, Set, Settings, Song, Station, Term, Words,
+    json_escape,
 };
 
 /// The file that marks a directory as one `site render` made.
@@ -904,6 +905,16 @@ fn part_step(part: &Part) -> Step {
     }
 }
 
+/// The home page's section of the faces with no station, as the step up
+/// from the entry of one: the Wheel, at that section.
+fn apart_step(entry: &Entry, apart: Option<&Apart>) -> Option<Step> {
+    let heading = apart.and_then(|a| a.heading.as_deref())?;
+    entry.apart.is_some().then(|| Step {
+        href: format!("/#{}", source::anchor(heading)),
+        name: "The Wheel".to_owned(),
+    })
+}
+
 /// The home page as a step on the path.
 fn home_step() -> Step {
     Step {
@@ -1429,7 +1440,7 @@ fn map_faces(published: &[&(Entry, Option<Face>)]) -> String {
 /// face stands in a figure of its own, never gathered with another cast at
 /// its number into a station's unit.
 fn apart_section(
-    apart: Option<&source::Apart>,
+    apart: Option<&Apart>,
     parts: &[Part],
     entries: &[Kept],
     links: &Links,
@@ -1485,7 +1496,7 @@ struct Soon {
 impl Soon {
     fn new(entries: &[(Entry, Option<Face>)]) -> Self {
         Self {
-            last: entries.iter().map(|(e, _)| e.facts.number).max(),
+            last: stationed(entries).iter().map(|(e, _)| e.facts.number).max(),
             due: false,
         }
     }
@@ -1520,11 +1531,21 @@ fn domains_heading(parts: &[Part]) -> String {
     format!("The {} domains", count_word(parts.len()))
 }
 
+/// The entries whose faces have stations: those before the first face with
+/// none, since the check hands the entries in the Wheel's order with those
+/// faces last. The path, the frontier, and "Coming soon" read these alone:
+/// a face with no station is at no place.
+fn stationed(entries: &[Kept]) -> &[Kept] {
+    &entries[..entries.partition_point(|(e, _)| e.apart.is_none())]
+}
+
 /// Where the Wheel stands: the frontier, the highest-numbered station that
 /// holds a face, with its place and its faces' entries. A face cast at an
 /// earlier station moves it not at all.
 fn stands<'a>(parts: &'a [Part], entries: &'a [Kept]) -> Option<(Place<'a>, Vec<&'a Kept>)> {
-    let (entry, _) = entries.iter().max_by_key(|(e, _)| e.facts.number)?;
+    let (entry, _) = stationed(entries)
+        .iter()
+        .max_by_key(|(e, _)| e.facts.number)?;
     let place = place(parts, &entry.facts.face)?;
     let of = entries_of(place.station, entries);
     Some((place, of))
@@ -2348,7 +2369,7 @@ fn entry_page(
     entry: &Entry,
     face: Option<&Face>,
     settings: &Settings,
-    (parts, chord): (&[Part], &[&Kept]),
+    (parts, chord, apart): (&[Part], &[&Kept], Option<&Apart>),
     (before, after): (Option<&Entry>, Option<&Entry>),
     links: &Links,
     words: &Words,
@@ -2478,10 +2499,13 @@ fn entry_page(
             escape(&provenance_line(&labels)),
         );
     }
-    let up = place.as_ref().map(|p| Step {
-        href: p.href(),
-        name: escape(&p.name()),
-    });
+    let up = match &place {
+        Some(p) => Some(Step {
+            href: p.href(),
+            name: escape(&p.name()),
+        }),
+        None => apart_step(entry, apart),
+    };
     Ok(format!(
         "<article class=\"entry\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{face}</div>\n<div class=\"entry-body\">\n{chord}{}{sections}{}</div>\n</article>\n<script type=\"module\" src=\"/assets/unfold.js\"></script>\n",
         tag_list(entry, words),
@@ -2495,11 +2519,12 @@ mod twin {
     use std::fmt::Write as _;
 
     use super::{
-        APPROACHES, Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part, Settings,
-        Soon, Station, TAGS, Tagged, Term, Use, Words, as_typed, code, common, count_word, day,
-        describe, domains_heading, entries_of, entry_path, face_path, faces_linked_md, facet_path,
-        format_words, in_rows, numbered_at, package_link, part_path, place, provenance_line,
-        published, published_of, song_path, stands, tag_path, titled, woven,
+        APPROACHES, Apart, Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part,
+        Settings, Soon, Station, TAGS, Tagged, Term, Use, Words, apart_step, as_typed, code,
+        common, count_word, day, describe, domains_heading, entries_of, entry_path, face_path,
+        faces_linked_md, facet_path, format_words, in_rows, numbered_at, package_link, part_path,
+        place, provenance_line, published, published_of, song_path, stands, tag_path, titled,
+        woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -2774,7 +2799,7 @@ mod twin {
         entry: &Entry,
         face: Option<&Face>,
         settings: &Settings,
-        (parts, chord): (&[Part], &[&Kept]),
+        (parts, chord, apart): (&[Part], &[&Kept], Option<&Apart>),
         (before, after): (Option<&Entry>, Option<&Entry>),
         words: &Words,
     ) -> String {
@@ -2883,13 +2908,13 @@ mod twin {
             section(&mut out, label, text);
         }
         let link = |e: &Entry| format!("[{}]({}index.md)", e.facts.name, entry_path(e));
-        out.push_str(&path_line(
-            before.map(link),
-            place
-                .as_ref()
-                .map(|p| format!("[{}]({}index.md)", p.name(), part_path(p.part))),
-            after.map(link),
-        ));
+        // A face with no station goes up to the Wheel, whose twin gives the
+        // faces with none.
+        let up = match &place {
+            Some(p) => Some(format!("[{}]({}index.md)", p.name(), part_path(p.part))),
+            None => apart_step(entry, apart).map(|_| "[The Wheel](/index.md)".to_owned()),
+        };
+        out.push_str(&path_line(before.map(link), up, after.map(link)));
         out
     }
 
@@ -3947,9 +3972,18 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     };
 
     let names = wheel_names(parts, entries);
+    // The path runs through the stationed faces alone; a face with none has
+    // no neighbor on it.
+    let walk = stationed(entries);
     for (i, (entry, face)) in entries.iter().enumerate() {
-        let before = i.checked_sub(1).map(|j| &entries[j].0);
-        let after = entries.get(i + 1).map(|(e, _)| e);
+        let (before, after) = if i < walk.len() {
+            (
+                i.checked_sub(1).map(|j| &walk[j].0),
+                walk.get(i + 1).map(|(e, _)| e),
+            )
+        } else {
+            (None, None)
+        };
         let face = face.as_ref();
         let entry_links = section_links(&links, &names, parts, entry);
         let chord: Vec<&Kept> = place(parts, &entry.facts.face)
@@ -3959,7 +3993,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             entry,
             face,
             settings,
-            (parts, &chord),
+            (parts, &chord, checked.apart.as_ref()),
             (before, after),
             &entry_links,
             words,
@@ -3999,7 +4033,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 entry,
                 face,
                 settings,
-                (parts, &chord),
+                (parts, &chord, checked.apart.as_ref()),
                 (before, after),
                 words,
             )),
