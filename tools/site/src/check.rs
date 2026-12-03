@@ -6,6 +6,7 @@ use std::path::Path;
 
 use crate::glossary;
 use crate::markdown;
+use crate::song::CEILING;
 use crate::source::{self, Entry, Face, Layers, Part, Prayer, Term, Words};
 
 /// What a check found: the entries and their faces, ready to render, or every
@@ -37,6 +38,12 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             if !https(&settings.raw) || settings.raw.ends_with('/') {
                 problems.push(
                     "site/site.toml: raw must be an https URL with no slash at its end, where the forge serves a file's bytes"
+                        .to_owned(),
+                );
+            }
+            if !audio_path(&settings.audio) {
+                problems.push(
+                    "site/site.toml: audio is a path under the site's origin, as /audio, which the site writes nothing under"
                         .to_owned(),
                 );
             }
@@ -109,6 +116,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     }
     let (entries, mut found) = source::entries(root);
     problems.append(&mut found);
+    problems.extend(audio_kept(root));
     // Each tag's page, with the tag that first took it.
     let mut pages: BTreeMap<String, String> = BTreeMap::new();
     let mut ready = Vec::new();
@@ -134,6 +142,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 problems.push(format!("{at}: {label}: {e}"));
             }
         }
+        problems.extend(song(&at, &entry));
         problems.extend(tags(&at, &f.tags, &mut pages));
         if let Some(url) = &f.library
             && !https(url)
@@ -263,6 +272,142 @@ fn face_name(name: &str) -> bool {
         && name
             .bytes()
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+}
+
+/// The first segments of a path under the origin that the render writes
+/// under, which the audio path may not begin with.
+const WRITTEN: [&str; 12] = [
+    "entries",
+    "faces",
+    "wheel",
+    "assets",
+    "glossary",
+    "colophon",
+    "install",
+    "approaches",
+    "method",
+    "tags",
+    "search",
+    "design",
+];
+
+/// Whether `path` is where a song's audio may be served: under the origin,
+/// beginning with one `/`, ending in none, holding no `..`, `?`, `#`, or `:`,
+/// and beginning with no path the render writes.
+fn audio_path(path: &str) -> bool {
+    let Some(rest) = path.strip_prefix('/') else {
+        return false;
+    };
+    !rest.is_empty()
+        && !rest.starts_with('/')
+        && !path.ends_with('/')
+        && !path.contains("..")
+        && !path.contains(['?', '#', ':'])
+        && !WRITTEN.contains(&rest.split('/').next().unwrap_or(""))
+}
+
+/// What an entry's song, its lyrics, and its making must hold: the table's
+/// fields, the lyrics beside a `[song]` alone, and a Sonic Transmutation in
+/// its Morphology exactly when it has a song.
+fn song(at: &str, entry: &Entry) -> Vec<String> {
+    let mut out = Vec::new();
+    if let Some(lyrics) = &entry.lyrics {
+        if entry.facts.song.is_none() {
+            out.push(format!(
+                "{at}/{}: lyrics stand beside a [song] in entry.toml, and this entry has none",
+                source::LYRICS
+            ));
+        }
+        if let Err(e) = markdown::render(lyrics) {
+            out.push(format!("{at}/{}: {e}", source::LYRICS));
+        }
+    }
+    if let Some(song) = &entry.facts.song {
+        if song.title.trim().is_empty() {
+            out.push(format!("{at}: a song's title is not empty"));
+        }
+        if song
+            .credit
+            .as_ref()
+            .is_some_and(|c| c.contains(['\n', '\r']))
+        {
+            out.push(format!("{at}: a song's credit is one line"));
+        }
+        let hex = |c: char| c.is_ascii_digit() || ('a'..='f').contains(&c);
+        if song.sha256.len() != 64 || !song.sha256.chars().all(hex) {
+            out.push(format!(
+                "{at}: a song's sha256 is 64 lowercase hex digits, the SHA-256 of its file"
+            ));
+        }
+        if song.bytes == 0 || song.bytes > CEILING {
+            out.push(format!(
+                "{at}: a song's bytes are its file's size, above nothing and at most 20 MiB"
+            ));
+        }
+    }
+    let crafting = entry
+        .sections
+        .iter()
+        .find(|(label, _)| *label == "Morphology")
+        .map_or("", |(_, text)| text.as_str());
+    let sonic = markdown::folded(crafting, &markdown::FOLDS)
+        .into_iter()
+        .filter(|label| *label == markdown::SONIC)
+        .count();
+    match (&entry.facts.song, sonic) {
+        (Some(_), 1) | (None, 0) => {}
+        (Some(_), _) => out.push(format!(
+            "{at}/crafting.md: an entry with a song says how it was made, once, in its Morphology's Sonic Transmutation with its list"
+        )),
+        (None, _) => out.push(format!(
+            "{at}/crafting.md: a Sonic Transmutation stands beside a [song] in entry.toml, and this entry has none"
+        )),
+    }
+    out
+}
+
+/// Every audio file under `entries/`, by its extension or by its start,
+/// that the repository must not keep.
+fn audio_kept(root: &Path) -> Vec<String> {
+    const EXTENSIONS: [&str; 10] = [
+        "mp3", "m4a", "aac", "ogg", "oga", "opus", "flac", "wav", "aif", "aiff",
+    ];
+    fn walk(dir: &Path, rel: &str, out: &mut Vec<String>) {
+        let Ok(items) = fs::read_dir(dir) else {
+            return;
+        };
+        let mut items: Vec<_> = items.flatten().collect();
+        items.sort_by_key(fs::DirEntry::file_name);
+        for item in items {
+            let name = item.file_name().to_string_lossy().into_owned();
+            let rel = format!("{rel}/{name}");
+            let Ok(kind) = item.file_type() else {
+                continue;
+            };
+            if kind.is_dir() {
+                walk(&item.path(), &rel, out);
+            } else if kind.is_file() && is_audio(&item.path(), &name) {
+                out.push(format!(
+                    "{rel}: audio is never kept in the repository; a song's file is placed on WeForge's own server and named in entry.toml by its hash"
+                ));
+            }
+        }
+    }
+    fn is_audio(path: &Path, name: &str) -> bool {
+        let extension = name.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase());
+        if extension.is_some_and(|e| EXTENSIONS.contains(&e.as_str())) {
+            return true;
+        }
+        let mut start = [0u8; 3];
+        let read = fs::File::open(path).and_then(|mut f| std::io::Read::read(&mut f, &mut start));
+        // An ID3 tag, or an MPEG audio frame's eleven set sync bits.
+        read.is_ok_and(|n| {
+            (n == 3 && &start == b"ID3") || (n >= 2 && start[0] == 0xff && start[1] & 0xe0 == 0xe0)
+        })
+    }
+    let mut out = Vec::new();
+    walk(&root.join("entries"), "entries", &mut out);
+    out
 }
 
 /// Whether `url` is an `https` address a page can link to: the scheme, a

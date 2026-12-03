@@ -13,3 +13,7 @@ description = "A horological grimoire"
 summary = "A sequence of watch faces, each holding one innate and timeless state: the strength of a tiger, wu wei, the stillness of equanimity. Every face is drawn live from its own code."
 # The feed's date while no entry is published.
 founded = 2026-11-25
+# Where a song's audio is served, under the origin: an entry's song is
+# <audio>/<its sha256>.mp3. WeForge's own server places, serves, and
+# backs up the files; the repository never holds one.
+audio = "/audio"

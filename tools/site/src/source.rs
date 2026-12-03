@@ -22,6 +22,9 @@ pub const SECTIONS: [(&str, &str); 6] = [
     ("field-notes.md", "Field notes"),
 ];
 
+/// The file beside an entry's `entry.toml` that holds its song's lyrics.
+pub const LYRICS: &str = "song.md";
+
 /// An entry's page, in its order (the operator's decision of 2 December
 /// 2026): the sections that stand open, by file, the experience first.
 pub const OPEN: [&str; 2] = ["field-notes.md", "function.md"];
@@ -53,6 +56,9 @@ pub struct Settings {
     pub summary: String,
     /// The feed's date while no entry is published.
     pub founded: toml::value::Datetime,
+    /// The path under the origin at which a song's audio is served, as
+    /// `/audio`; a song's address is this, its hash, and `.mp3`.
+    pub audio: String,
 }
 
 /// An entry's `entry.toml`.
@@ -70,6 +76,21 @@ pub struct Facts {
     /// The face's page in Pujie's public library, once it is published
     /// there: an `https` address.
     pub library: Option<String>,
+    /// Its song, where it has one.
+    pub song: Option<Song>,
+}
+
+/// An entry's song: its title and credit as shown, and its audio named by
+/// its bytes. The file is never in the repository.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Song {
+    pub title: String,
+    /// Shown as given, one line, where present.
+    pub credit: Option<String>,
+    pub sha256: String,
+    /// The audio file's size, in bytes.
+    pub bytes: u64,
 }
 
 /// One of the six facets a tag is under.
@@ -244,6 +265,8 @@ pub struct Entry {
     pub facts: Facts,
     /// The sections it holds, in their fixed order: label and Markdown.
     pub sections: Vec<(&'static str, String)>,
+    /// Its song's lyrics, `song.md`, where it has them.
+    pub lyrics: Option<String>,
 }
 
 impl Entry {
@@ -390,10 +413,24 @@ pub fn entries(root: &Path) -> (Vec<Entry>, Vec<String>) {
                 }
             }
         }
+        let lyrics = if path.join(LYRICS).exists() {
+            match fs::read_to_string(path.join(LYRICS)) {
+                Ok(text) => Some(text),
+                Err(e) => {
+                    problems.push(format!("{at}/{LYRICS}: {e}"));
+                    None
+                }
+            }
+        } else {
+            None
+        };
         match listing(&path) {
             Ok(files) => {
                 for (name, _) in files {
-                    if name != "entry.toml" && !SECTIONS.iter().any(|(f, _)| *f == name) {
+                    if name != "entry.toml"
+                        && name != LYRICS
+                        && !SECTIONS.iter().any(|(f, _)| *f == name)
+                    {
                         problems.push(format!("{at}/{name}: not a section an entry can hold"));
                     }
                 }
@@ -404,6 +441,7 @@ pub fn entries(root: &Path) -> (Vec<Entry>, Vec<String>) {
             slug,
             facts,
             sections,
+            lyrics,
         });
     }
     found.sort_by_key(|e| e.facts.number);
@@ -1089,6 +1127,7 @@ mod tests {
                 .into_iter()
                 .map(|(label, text)| (label, text.to_string()))
                 .collect(),
+            lyrics: None,
         }
     }
 

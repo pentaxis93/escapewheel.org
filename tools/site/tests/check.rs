@@ -1565,3 +1565,212 @@ fn a_later_castings_prayer_stands_after_its_stations_earlier_faces() {
     let names: Vec<&str> = want.split(" | ").map(|l| &l[66..]).collect();
     assert_eq!(names[..2], ["Salt & Void", "Panthera"], "{want}");
 }
+
+const SALT: &str = "0-salt-and-void";
+
+/// A made-up site with Salt & Void and its song, whose lyrics are given.
+fn sung() -> tempfile::TempDir {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::song(
+        s.path(),
+        SALT,
+        Some("One line\nand another\n\nA second stanza\n"),
+    );
+    s
+}
+
+/// Replaces `from` with `to` in the entry's `entry.toml`.
+fn amend(root: &Path, from: &str, to: &str) {
+    let p = root.join(format!("entries/{SALT}/entry.toml"));
+    let text = fs::read_to_string(&p).unwrap();
+    assert!(text.contains(from), "{from:?} not in {text}");
+    fs::write(p, text.replace(from, to)).unwrap();
+}
+
+#[test]
+fn an_entry_may_have_a_song() {
+    let s = sung();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    let silent = site();
+    entry(silent.path(), 0, "salt-and-void", "Salt & Void");
+    assert_eq!(problems(silent.path()), Vec::<String>::new());
+}
+
+#[test]
+fn a_songs_making_stands_beside_its_song_alone() {
+    let said = format!(
+        "entries/{SALT}/crafting.md: an entry with a song says how it was made, once, in its Morphology's Sonic Transmutation with its list"
+    );
+    let group = "- Sonic Transmutation\n  - Made up: for the tests.\n";
+    let base = "- Symbolic Reduction\n  - Clauses: made up.\n- Horological Transmutation\n  - Palette: made up.\n";
+    for (case, crafting) in [
+        ("no Sonic Transmutation", Some(base.to_owned())),
+        (
+            "a Sonic Transmutation with no list",
+            Some(format!("{base}- Sonic Transmutation\n")),
+        ),
+        (
+            "a Sonic Transmutation twice",
+            Some(format!("{base}{group}{group}")),
+        ),
+        ("no crafting.md", None),
+    ] {
+        let s = sung();
+        match crafting {
+            Some(text) => write(s.path(), &format!("entries/{SALT}/crafting.md"), &text),
+            None => fs::remove_file(s.path().join(format!("entries/{SALT}/crafting.md"))).unwrap(),
+        }
+        let found = problems(s.path());
+        assert!(
+            found.iter().any(|p| p.contains(&said)),
+            "{case}: {found:#?}"
+        );
+    }
+
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    write(
+        s.path(),
+        &format!("entries/{SALT}/crafting.md"),
+        &format!("{base}{group}"),
+    );
+    has(
+        s.path(),
+        &format!(
+            "entries/{SALT}/crafting.md: a Sonic Transmutation stands beside a [song] in entry.toml, and this entry has none"
+        ),
+    );
+}
+
+#[test]
+fn a_songs_table_is_held() {
+    let at = format!("entries/{SALT}");
+    let zeros = "0".repeat(64);
+    let cases = [
+        (
+            "title = \"A made-up song\"",
+            "title = \"\"".to_owned(),
+            format!("{at}: a song's title is not empty"),
+        ),
+        (
+            "credit = \"Made up for the tests\"",
+            "credit = \"one\\ntwo\"".to_owned(),
+            format!("{at}: a song's credit is one line"),
+        ),
+        (
+            "credit = \"Made up for the tests\"",
+            "credit = \"one\\rtwo\"".to_owned(),
+            format!("{at}: a song's credit is one line"),
+        ),
+        (
+            "sha256 = \"",
+            "sha256 = \"ABC".to_owned(),
+            format!("{at}: a song's sha256 is 64 lowercase hex digits, the SHA-256 of its file"),
+        ),
+        (
+            "sha256 = \"",
+            format!("sha256 = \"{zeros}0"),
+            format!("{at}: a song's sha256 is 64 lowercase hex digits, the SHA-256 of its file"),
+        ),
+        (
+            "bytes = 8332",
+            "bytes = 0".to_owned(),
+            format!("{at}: a song's bytes are its file's size, above nothing and at most 20 MiB"),
+        ),
+        (
+            "bytes = 8332",
+            "bytes = 20971521".to_owned(),
+            format!("{at}: a song's bytes are its file's size, above nothing and at most 20 MiB"),
+        ),
+    ];
+    for (from, to, said) in cases {
+        let s = sung();
+        amend(s.path(), from, &to);
+        has(s.path(), &said);
+    }
+    // Sixty-four characters, none lowercase hex: only the digits' kind is wrong.
+    let real = site::source::sha256(
+        &fs::read(common::repo().join("tools/test/song/silence.mp3")).unwrap(),
+    );
+    for wrong in ["A".repeat(64), "g".repeat(64)] {
+        let s = sung();
+        amend(s.path(), &real, &wrong);
+        has(
+            s.path(),
+            &format!("{at}: a song's sha256 is 64 lowercase hex digits, the SHA-256 of its file"),
+        );
+    }
+}
+
+#[test]
+fn a_songs_table_names_no_other_field() {
+    let s = sung();
+    amend(s.path(), "bytes = 8332", "bytes = 8332\nlength = 1");
+    has(s.path(), "unknown field `length`");
+}
+
+#[test]
+fn lyrics_stand_beside_a_song_alone() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    write(s.path(), &format!("entries/{SALT}/song.md"), "A line\n");
+    has(
+        s.path(),
+        &format!(
+            "entries/{SALT}/song.md: lyrics stand beside a [song] in entry.toml, and this entry has none"
+        ),
+    );
+}
+
+#[test]
+fn audio_is_never_kept_in_the_repository() {
+    let said = |file: &str| {
+        format!(
+            "entries/{SALT}/{file}: audio is never kept in the repository; a song's file is placed on WeForge's own server and named in entry.toml by its hash"
+        )
+    };
+    for (file, bytes) in [
+        ("song.mp3", &b"not really"[..]),
+        ("song.wav", &b"RIFF"[..]),
+        ("song.ogg", &b"x"[..]),
+        ("sound.bin", &b"ID3\x04\x00\x00\x00\x00\x00\x00"[..]),
+        ("frame.bin", &b"\xff\xfb\x90"[..]),
+        ("deeper/song.flac", &b"x"[..]),
+    ] {
+        let s = sung();
+        let p = s.path().join(format!("entries/{SALT}/{file}"));
+        fs::create_dir_all(p.parent().unwrap()).unwrap();
+        fs::write(p, bytes).unwrap();
+        has(s.path(), &said(file));
+    }
+}
+
+#[test]
+fn the_audio_setting_is_a_path_the_site_writes_nothing_under() {
+    let said = "site/site.toml: audio is a path under the site's origin, as /audio, which the site writes nothing under";
+    for bad in [
+        "https://x/audio",
+        "audio/",
+        "/audio/",
+        "/a/../b",
+        "/entries",
+        "/a?b",
+        "/a#b",
+        "/a:b",
+    ] {
+        let s = site();
+        let p = s.path().join("site/site.toml");
+        let kept: String = fs::read_to_string(&p)
+            .unwrap()
+            .lines()
+            .filter(|l| !l.starts_with("audio = "))
+            .map(|l| format!("{l}\n"))
+            .collect();
+        fs::write(&p, format!("{kept}audio = \"{bad}\"\n")).unwrap();
+        let found = problems(s.path());
+        assert!(found.iter().any(|p| p.contains(said)), "{bad}: {found:#?}");
+    }
+    let s = site();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}

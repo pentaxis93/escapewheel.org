@@ -12,6 +12,8 @@
 //! site preview [--port <n>]        the working tree with the specimen, served
 //!                                  on the tailnet and loopback
 //! site publish                     canonical main's rendering, to pages
+//! site song <file>                 whether a song's file is one the site may
+//!                                  serve, and what its entry names it by
 //! ```
 //!
 //! Run from the repository's root. Exit 0 when done, 1 when the sources or
@@ -24,9 +26,9 @@ use std::process::ExitCode;
 use site::publish::{Options, publish};
 use site::radicle::Rad;
 use site::render::{Chromium, Mode, NoCards, render};
-use site::{check, glossary, links, preview, source};
+use site::{check, glossary, links, preview, song, source};
 
-const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] | site publish";
+const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] | site publish | site song <file>";
 
 fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     let root = Path::new(".");
@@ -109,6 +111,13 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             ];
             preview::serve(root, Path::new("target/preview"), &listen).map_err(|e| (2, vec![e]))?;
             Ok(Vec::new())
+        }
+        ["song", file] => {
+            let fail = |why: String| (1, vec![format!("site song: {why}")]);
+            let bytes = std::fs::read(file).map_err(|e| fail(format!("{file}: {e}")))?;
+            song::examine(&bytes).map_err(|why| fail(format!("{file}: {why}")))?;
+            let settings = source::settings(root).map_err(|e| (1, vec![e]))?;
+            Ok(song::lines(&bytes, &settings.audio))
         }
         ["publish"] => {
             let lines = publish(root, &Rad::new(), &Options::live(root)).map_err(|p| (1, p.0))?;

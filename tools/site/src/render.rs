@@ -2193,11 +2193,12 @@ fn section(entry: &Entry, label: &str, text: &str, links: &Links) -> Result<Stri
     // already linked it.
     let named = links.named(&source::anchor(label), label);
     let anchor = section_anchor(label);
-    // The Morphology's specification, its color values and measures,
-    // is folded under a line naming its parts, so that on a phone the
-    // prose after it comes closer; the record stays whole on the page.
+    // The Morphology's two makings, the face's specification, its color
+    // values and measures, and the song's, are each folded under a line
+    // naming its parts, so that on a phone the prose after them comes
+    // closer; the record stays whole on the page.
     let body = if anchor == "crafting" {
-        markdown::render_linked_folding(text, links, markdown::FOLD)
+        markdown::render_linked_folding(text, links, &markdown::FOLDS)
     } else {
         markdown::render_linked(text, links)
     }
@@ -4024,7 +4025,7 @@ mod tests {
 
     fn settings() -> Settings {
         toml::from_str(
-            "origin = \"https://example.org\"\nrepository = \"https://example.org/repo\"\nraw = \"https://example.org/raw\"\ndescription = \"D\"\nsummary = \"S\"\nfounded = 2026-11-25\n",
+            "origin = \"https://example.org\"\nrepository = \"https://example.org/repo\"\nraw = \"https://example.org/raw\"\ndescription = \"D\"\nsummary = \"S\"\nfounded = 2026-11-25\naudio = \"/audio\"\n",
         )
         .unwrap()
     }
@@ -4038,6 +4039,7 @@ mod tests {
                 ))
                 .unwrap(),
                 sections: Vec::new(),
+                lyrics: None,
             },
             Some(Face {
                 name: face.to_owned(),
