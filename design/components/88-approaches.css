@@ -1,0 +1,14 @@
+/* The Approaches page: set as the method's article, under its measure, with
+   the faces' own addresses after the copy, one to a line, each headed as the
+   Installation page heads it. */
+.approaches { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
+.approaches h1 { margin: 0 0 var(--space-8); }
+.approaches p { margin: 0 0 var(--space-4); }
+.approaches blockquote { margin: 0 0 var(--space-4); padding-left: var(--space-4); border-left: 1px solid var(--color-ink-quiet); }
+.approaches blockquote p { margin: 0; }
+.approaches > .label { display: block; margin: var(--space-12) 0 var(--space-4); }
+.approach-faces { list-style: none; margin: 0; padding: 0; }
+.approach-faces li { margin: 0 0 var(--space-2); font: var(--font-weight-medium) var(--type-data)/1.4 var(--font-data); }
+.approach-faces a { text-decoration: none; }
+.approach-faces a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.approach-faces .number { color: var(--color-ink-quiet); letter-spacing: .1em; }

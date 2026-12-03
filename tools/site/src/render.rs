@@ -385,6 +385,12 @@ const METHOD: (&str, &str) = ("/method/", "The method");
 /// The Installation page.
 const INSTALL: (&str, &str) = ("/install/", "Installation");
 
+/// The page that gathers the ways to have a face.
+const APPROACHES: (&str, &str) = ("/approaches/", "Approaches");
+
+/// What the colophon says of the Approaches page, where it leads to it.
+const APPROACHES_LEADS: &str = "Each face on any screen, as a prayer wheel, and on a watch";
+
 /// The main navigation's pages.
 const NAV: [(&str, &str); 4] = [
     ("/", "The Wheel"),
@@ -1196,6 +1202,33 @@ fn install_page(
         );
     }
     out.push_str("</section>\n</article>\n");
+    out
+}
+
+/// Approaches: its copy, then every published face's own address, in the
+/// Wheel's order, computed so that a new entry joins it unasked.
+fn approaches_page(copy: &str, parts: &[Part], entries: &[Kept]) -> String {
+    let mut out = format!(
+        "<article class=\"approaches\">\n<h1>{}</h1>\n{copy}",
+        APPROACHES.1
+    );
+    let kept: Vec<(&Entry, &Face)> = entries
+        .iter()
+        .filter_map(|(e, f)| f.as_ref().map(|f| (e, f)))
+        .collect();
+    if !kept.is_empty() {
+        out.push_str("<h2 class=\"label\">The faces</h2>\n<ul class=\"approach-faces\">\n");
+        for (entry, face) in kept {
+            let _ = writeln!(
+                out,
+                "<li><a href=\"{}\">{}</a></li>",
+                escape(&face_path(face)),
+                numbered_at(entry, parts, entries).0
+            );
+        }
+        out.push_str("</ul>\n");
+    }
+    out.push_str("</article>\n");
     out
 }
 
@@ -2335,9 +2368,9 @@ mod twin {
     use std::fmt::Write as _;
 
     use super::{
-        Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part, Settings, Soon, Station,
-        TAGS, Tagged, Term, Use, Words, as_typed, code, common, count_word, day, describe,
-        domains_heading, entries_of, entry_path, face_path, faces_linked_md, facet_path,
+        APPROACHES, Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part, Settings,
+        Soon, Station, TAGS, Tagged, Term, Use, Words, as_typed, code, common, count_word, day,
+        describe, domains_heading, entries_of, entry_path, face_path, faces_linked_md, facet_path,
         format_words, in_rows, number, numbered_at, package_link, part_path, place,
         provenance_line, published, published_of, stands, tag_path, woven,
     };
@@ -2859,6 +2892,29 @@ mod twin {
         out
     }
 
+    /// The Approaches page's twin: its copy, then each face as an item
+    /// linked to its own address.
+    pub fn approaches(copy: &str, parts: &[Part], entries: &[Kept]) -> String {
+        let mut out = page(APPROACHES.1, copy);
+        let kept: Vec<(&Entry, &Face)> = entries
+            .iter()
+            .filter_map(|(e, f)| f.as_ref().map(|f| (e, f)))
+            .collect();
+        if kept.is_empty() {
+            return out;
+        }
+        out.push_str("\n## The faces\n\n");
+        for (entry, face) in kept {
+            let _ = writeln!(
+                out,
+                "- [{}]({})",
+                numbered_at(entry, parts, entries).1,
+                face_path(face)
+            );
+        }
+        out
+    }
+
     /// `/llms.txt`: the site's own line, then the twins, in the path's order.
     pub fn llms(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
         let origin = &settings.origin;
@@ -2896,7 +2952,7 @@ mod twin {
         }
         let _ = write!(
             out,
-            "\n## Optional\n\n- [Glossary]({origin}/glossary/index.md): the technical vocabulary, with its sources in the traditions\n- [Colophon]({origin}/colophon/index.md): how the faces are kept and drawn\n- [Installation]({origin}/install/index.md): how a face reaches a watch, and each face's package\n"
+            "\n## Optional\n\n- [Glossary]({origin}/glossary/index.md): the technical vocabulary, with its sources in the traditions\n- [Colophon]({origin}/colophon/index.md): how the faces are kept and drawn\n- [Installation]({origin}/install/index.md): how a face reaches a watch, and each face's package\n- [Approaches]({origin}/approaches/index.md): each face's own address, the prayer wheel, and the route to a watch\n"
         );
         if entries.iter().any(|(e, _)| !e.facts.tags.is_empty()) {
             let _ = writeln!(
@@ -3123,6 +3179,7 @@ fn sitemap(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)
     url("/glossary/", None);
     url("/colophon/", None);
     url(INSTALL.0, None);
+    url(APPROACHES.0, None);
     out.push_str("</urlset>\n");
     out
 }
@@ -3373,18 +3430,25 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             .iter()
             .map(|p| (part_path(p), p.facts.label.clone()))
             .collect(),
-        twins: ["/", METHOD.0, "/colophon/", INSTALL.0, "/glossary/"]
-            .into_iter()
-            .map(str::to_owned)
-            .chain(parts.iter().map(part_path))
-            .chain(entries.iter().map(|(e, _)| entry_path(e)))
-            .chain(tags(entries).iter().flat_map(|(facet, values)| {
-                std::iter::once(facet_path(facet))
-                    .chain(values.iter().map(|(v, _)| tag_path(facet, v)))
-                    .collect::<Vec<_>>()
-            }))
-            .chain((!tags(entries).is_empty()).then(|| TAGS.to_owned()))
-            .collect(),
+        twins: [
+            "/",
+            METHOD.0,
+            "/colophon/",
+            INSTALL.0,
+            APPROACHES.0,
+            "/glossary/",
+        ]
+        .into_iter()
+        .map(str::to_owned)
+        .chain(parts.iter().map(part_path))
+        .chain(entries.iter().map(|(e, _)| entry_path(e)))
+        .chain(tags(entries).iter().flat_map(|(facet, values)| {
+            std::iter::once(facet_path(facet))
+                .chain(values.iter().map(|(v, _)| tag_path(facet, v)))
+                .collect::<Vec<_>>()
+        }))
+        .chain((!tags(entries).is_empty()).then(|| TAGS.to_owned()))
+        .collect(),
     };
     let settings = &frame.settings;
     // The search index gathers each page as it is written: its path, its
@@ -3575,18 +3639,22 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
 
     let colophon_copy = read(root, "site/copy/colophon.md").map_err(one)?;
     let colophon = format!(
-        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and each face's package</a></dd>\n</dl>\n</article>\n",
+        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and each face's package</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{APPROACHES_LEADS}</a></dd>\n</dl>\n</article>\n",
         markdown::render_linked(&colophon_copy, &links).map_err(one)?,
         escape(&renderer),
         INSTALL.1,
         INSTALL.0,
+        APPROACHES.1,
+        APPROACHES.0,
         repo = escape(&settings.repository),
     );
     let colophon_twin = format!(
-        "{}\n- Repository: [escapewheel.org on WeForge]({repo})\n- The Wheel: [site/wheel/ in the repository]({repo}/tree/site/wheel)\n- Drawn by: wff_web at {renderer}\n- {}: [The public library, and each face's package]({}index.md)\n",
+        "{}\n- Repository: [escapewheel.org on WeForge]({repo})\n- The Wheel: [site/wheel/ in the repository]({repo}/tree/site/wheel)\n- Drawn by: wff_web at {renderer}\n- {}: [The public library, and each face's package]({}index.md)\n- {}: [{APPROACHES_LEADS}]({}index.md)\n",
         twin::page("Colophon", &colophon_copy),
         INSTALL.1,
         INSTALL.0,
+        APPROACHES.1,
+        APPROACHES.0,
         repo = settings.repository,
     );
     emit(
@@ -3628,6 +3696,30 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let install_use = Use {
         path: INSTALL.0.to_owned(),
         name: INSTALL.1.to_owned(),
+        terms: links.taken(),
+    };
+
+    let approaches_copy = read(root, "site/copy/approaches.md").map_err(one)?;
+    let approaches = approaches_page(
+        &markdown::render_linked(&approaches_copy, &links).map_err(one)?,
+        parts,
+        entries,
+    );
+    emit(
+        &Page {
+            path: APPROACHES.0,
+            title: "Approaches · escapewheel.org",
+            description: "The ways to have a face of the Wheel: on any screen, as a prayer wheel, and on a watch.",
+            card: home_card,
+            twin: true,
+            ..Page::default()
+        },
+        &approaches,
+        Some(&twin::approaches(&approaches_copy, parts, entries)),
+    )?;
+    let approaches_use = Use {
+        path: APPROACHES.0.to_owned(),
+        name: APPROACHES.1.to_owned(),
         terms: links.taken(),
     };
 
@@ -3715,6 +3807,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     }
     uses.push(colophon_use);
     uses.push(install_use);
+    uses.push(approaches_use);
 
     // A page for each facet in use and each of its tags, and their index;
     // with no tag, none of them.

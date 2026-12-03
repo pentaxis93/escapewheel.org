@@ -1180,7 +1180,7 @@ fn a_missing_page_leads_back_to_the_map_and_crawlers_have_a_sitemap() {
     let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
     assert_eq!(
         sitemap,
-        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://escapewheel.org/</loc></url>\n<url><loc>https://escapewheel.org/wheel/hub/</loc></url>\n<url><loc>https://escapewheel.org/wheel/far/</loc></url>\n<url><loc>https://escapewheel.org/method/</loc></url>\n<url><loc>https://escapewheel.org/entries/0-salt-and-void/</loc><lastmod>2026-11-26</lastmod></url>\n<url><loc>https://escapewheel.org/glossary/</loc></url>\n<url><loc>https://escapewheel.org/colophon/</loc></url>\n<url><loc>https://escapewheel.org/install/</loc></url>\n</urlset>\n"
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://escapewheel.org/</loc></url>\n<url><loc>https://escapewheel.org/wheel/hub/</loc></url>\n<url><loc>https://escapewheel.org/wheel/far/</loc></url>\n<url><loc>https://escapewheel.org/method/</loc></url>\n<url><loc>https://escapewheel.org/entries/0-salt-and-void/</loc><lastmod>2026-11-26</lastmod></url>\n<url><loc>https://escapewheel.org/glossary/</loc></url>\n<url><loc>https://escapewheel.org/colophon/</loc></url>\n<url><loc>https://escapewheel.org/install/</loc></url>\n<url><loc>https://escapewheel.org/approaches/</loc></url>\n</urlset>\n"
     );
 }
 
@@ -2883,6 +2883,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
             "/method/",
             "/colophon/",
             "/install/",
+            "/approaches/",
             "/entries/0-salt-and-void/",
             "/glossary/#hub",
             "/glossary/#zero-point",
@@ -2892,7 +2893,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         out.join("tags/condition/made-up/index.html").is_file() && !index.contains("/tags/"),
         "{index}"
     );
-    let entry = &records[6];
+    let entry = &records[7];
     assert_eq!(entry["title"], "№ 0 Salt & Void · Clearing");
     let text = entry["text"].as_str().unwrap();
     // An entry's text is its working's line and its sections' own words:
@@ -2941,7 +2942,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         "{index}"
     );
     for (i, r) in records.iter().enumerate() {
-        assert!(i == 6 || r.get("tags").is_none(), "{r}");
+        assert!(i == 7 || r.get("tags").is_none(), "{r}");
     }
     for noise in [
         "Active",
@@ -2962,9 +2963,9 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         assert!(!text.contains(noise), "{noise:?} in {text}");
     }
     assert_eq!(records[0]["title"], "The Wheel");
-    assert_eq!(records[8]["title"], "Zero point");
+    assert_eq!(records[9]["title"], "Zero point");
     assert_eq!(
-        records[8]["text"],
+        records[9]["text"],
         "Where the Hub begins, and the Wheel returns."
     );
     assert!(index.ends_with("]\n"), "{index}");
@@ -3201,14 +3202,14 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
     // The colophon leads to the page, in its list and in its twin.
     assert!(
         read("colophon/index.html").contains(
-            "<dt>Installation</dt><dd><a href=\"/install/\">The public library, and each face's package</a></dd>\n</dl>"
+            "<dt>Installation</dt><dd><a href=\"/install/\">The public library, and each face's package</a></dd>\n<dt>Approaches</dt><dd>"
         ),
         "{}",
         read("colophon/index.html")
     );
     assert!(
-        read("colophon/index.md").ends_with(
-            "- Installation: [The public library, and each face's package](/install/index.md)\n"
+        read("colophon/index.md").contains(
+            "- Installation: [The public library, and each face's package](/install/index.md)\n- Approaches: "
         ),
         "{}",
         read("colophon/index.md")
@@ -3241,6 +3242,166 @@ fn the_installation_pages_copy_links_the_glossary_and_is_listed_there() {
         glossary.contains("<a href=\"/install/\">Installation</a>"),
         "{glossary}"
     );
+}
+
+/// The page that gathers the ways to have a face, under its copy: each
+/// published face's own address, in the Wheel's order.
+#[test]
+fn approaches_lists_every_face_by_its_own_address() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("approaches/index.html")).unwrap();
+    // The copy first, then the faces' label, then one item to a face.
+    let copy = page
+        .find("<article class=\"approaches\">\n<h1>Approaches</h1>\n<p>A face of the Wheel is its ")
+        .unwrap_or_else(|| panic!("the copy's first sentence in {page}"));
+    let label = page
+        .find("<h2 class=\"label\">The faces</h2>")
+        .unwrap_or_else(|| panic!("the faces' label in {page}"));
+    let first = page
+        .find("<a href=\"/faces/salt-and-void/\"><span class=\"number\">№ 0</span> Salt &amp; Void</a>")
+        .unwrap_or_else(|| panic!("Salt & Void's address in {page}"));
+    let second = page
+        .find("<a href=\"/faces/panthera/\"><span class=\"number\">№ 1</span> Panthera</a>")
+        .unwrap_or_else(|| panic!("Panthera's address in {page}"));
+    assert!(copy < label && label < first && first < second, "{page}");
+    assert_eq!(page.matches("<li>").count(), 2, "{page}");
+    // The page is one of the site's: titled, described, and with a twin;
+    // it draws no face, and names no maker of the faces' app.
+    assert!(
+        page.contains("<title>Approaches · escapewheel.org</title>"),
+        "{page}"
+    );
+    assert!(
+        page.contains("<meta name=\"description\" content=\"The ways to have a face of the Wheel: on any screen, as a prayer wheel, and on a watch.\">"),
+        "{page}"
+    );
+    assert!(
+        page.contains(
+            "<link rel=\"alternate\" type=\"text/markdown\" href=\"/approaches/index.md\">"
+        ),
+        "{page}"
+    );
+    assert!(!page.contains("class=\"well"), "{page}");
+    assert!(!page.contains("Pujie"), "{page}");
+}
+
+/// A new entry joins the page with no other change, and a face of a chord
+/// is headed as it is on the Installation page.
+#[test]
+fn approaches_takes_a_new_entry_unasked_and_heads_a_chords_face_as_installation_does() {
+    let s = site();
+    common::chords(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("approaches/index.html")).unwrap();
+    for part in [
+        "<a href=\"/faces/panthera/\"><span class=\"number\">№ 0</span> Banishing · Panthera</a>",
+        "<a href=\"/faces/cupel/\"><span class=\"number\">№ 3</span> Cupel</a>",
+    ] {
+        assert!(page.contains(part), "{part:?} in {page}");
+    }
+    assert_eq!(page.matches("<li>").count(), 7, "{page}");
+    let twin = fs::read_to_string(out.join("approaches/index.md")).unwrap();
+    assert!(
+        twin.contains("- [№ 0 Banishing · Panthera](/faces/panthera/)\n"),
+        "{twin}"
+    );
+    assert!(twin.contains("- [№ 3 Cupel](/faces/cupel/)\n"), "{twin}");
+}
+
+#[test]
+fn approaches_has_a_twin_and_is_listed() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
+
+    // The twin: the copy, the faces' heading, and the items.
+    // A link to another page with a twin leads to the twin.
+    let copy = fs::read_to_string(s.path().join("site/copy/approaches.md"))
+        .unwrap()
+        .replace("](/install/)", "](/install/index.md)");
+    let twin = read("approaches/index.md");
+    assert_eq!(
+        twin,
+        format!(
+            "# Approaches\n\n{copy}\n## The faces\n\n- [№ 0 Salt & Void](/faces/salt-and-void/)\n- [№ 1 Panthera](/faces/panthera/)\n"
+        )
+    );
+    assert!(!twin.contains("Pujie"), "{twin}");
+
+    // llms.txt, after Installation's line.
+    let llms = read("llms.txt");
+    let install = llms.find("- [Installation](https://escapewheel.org/install/index.md): ");
+    let approaches = llms.find("- [Approaches](https://escapewheel.org/approaches/index.md): each face's own address, the prayer wheel, and the route to a watch\n");
+    assert!(
+        install.is_some() && approaches.is_some() && install < approaches,
+        "{llms}"
+    );
+
+    // The sitemap, after Installation.
+    let sitemap = read("sitemap.xml");
+    let install = sitemap.find("<loc>https://escapewheel.org/install/</loc>");
+    let approaches = sitemap.find("<url><loc>https://escapewheel.org/approaches/</loc></url>");
+    assert!(
+        install.is_some() && approaches.is_some() && install < approaches,
+        "{sitemap}"
+    );
+
+    // The search index holds a record of its own.
+    let index: serde_json::Value = serde_json::from_str(&read("assets/search.json")).unwrap();
+    let record = index
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["path"] == "/approaches/")
+        .unwrap_or_else(|| panic!("a record for /approaches/ in {index}"));
+    assert_eq!(record["title"], "Approaches");
+
+    // The colophon lists it after Installation, in the page and in its twin.
+    let colophon = read("colophon/index.html");
+    assert!(
+        colophon.contains("<dt>Approaches</dt><dd><a href=\"/approaches/\">Each face on any screen, as a prayer wheel, and on a watch</a></dd>"),
+        "{colophon}"
+    );
+    assert!(
+        colophon.find("<dt>Installation</dt>") < colophon.find("<dt>Approaches</dt>"),
+        "{colophon}"
+    );
+    let colophon_twin = read("colophon/index.md");
+    assert!(
+        colophon_twin.contains("- Approaches: [Each face on any screen, as a prayer wheel, and on a watch](/approaches/index.md)\n"),
+        "{colophon_twin}"
+    );
+
+    // The top navigation does not lead to it.
+    let home = read("index.html");
+    let nav = &home[home.find("<nav aria-label=\"Site\">").unwrap()..];
+    let nav = &nav[..nav.find("</nav>").unwrap()];
+    assert!(!nav.contains("/approaches/"), "{nav}");
+}
+
+/// The page names no maker of the faces' app: the Installation page is the
+/// one that does.
+#[test]
+fn approaches_names_no_maker() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    for rel in ["approaches/index.html", "approaches/index.md"] {
+        let text = fs::read_to_string(out.join(rel)).unwrap();
+        assert!(!text.contains("Pujie"), "{rel}: {text}");
+    }
 }
 
 /// The entries' addresses as a text lists them, in its order, each once.

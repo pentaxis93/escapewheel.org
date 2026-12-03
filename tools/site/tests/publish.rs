@@ -413,7 +413,7 @@ fn published(head: &str, pages: &str) -> String {
     format!("published main at {head} as pages {pages}")
 }
 
-const NAMES: &str = "404.html\napple-touch-icon.png\nassets\ncard-<hash>.png\ncolophon\nfavicon.ico\nfeed.xml\nglossary\nindex.html\nindex.md\ninstall\nllms.txt\nmethod\nrobots.txt\nsearch\nsitemap.xml\nwheel";
+const NAMES: &str = "404.html\napple-touch-icon.png\napproaches\nassets\ncard-<hash>.png\ncolophon\nfavicon.ico\nfeed.xml\nglossary\nindex.html\nindex.md\ninstall\nllms.txt\nmethod\nrobots.txt\nsearch\nsitemap.xml\nwheel";
 
 #[test]
 fn first_publish_is_an_orphan() {
