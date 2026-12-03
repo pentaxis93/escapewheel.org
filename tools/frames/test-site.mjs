@@ -890,6 +890,55 @@ window.ready = true;
     check(marks.length === 2 && marks.every(m => m.inside && m.clear && m.beyond && m.ticks === 0), `at a phone's width each chord's mark stands inside the dial, beyond its tick, clear of every tick, label, hand-off and the hand (${JSON.stringify(marks)})`);
     await p.close();
   }
+  // The faces with no station, in that Wheel: Athanor's section stands under
+  // the map, within the page, its face the map's small size; the entry
+  // shows its note in its head; neither page scrolls sideways; and the
+  // figure's dial is drawn as before, with the two chords' marks it held in
+  // target/base-chord and no element the stylesheet does not name. The
+  // made-up map sets its faces in its ledger's turns, so a turn's one face
+  // is the map's size to match.
+  for (const width of [1280, 390]) {
+    const p = await full.newPage({ viewport: { width, height: 900 } });
+    await p.goto(`${site.origin}/`);
+    await settle(p);
+    const home = await p.evaluate(() => {
+      const section = document.querySelector(".apart");
+      if (!section) return null;
+      const box = section.getBoundingClientRect();
+      const domains = document.querySelector(".domains").getBoundingClientRect();
+      const width = sel => document.querySelector(sel)?.getBoundingClientRect().width;
+      const named = new Set();
+      const gather = rules => { for (const r of rules) { if (r.selectorText) for (const c of r.selectorText.matchAll(/\.([\w-]+)/g)) named.add(c[1]); if (r.cssRules) gather(r.cssRules); } };
+      for (const sheet of document.styleSheets) gather(sheet.cssRules);
+      const svg = document.querySelector(".wheel-figure svg.dial-figure");
+      const classes = [...svg.querySelectorAll("[class]")].flatMap(e => [...e.classList]);
+      return {
+        below: box.top >= domains.bottom - 0.5,
+        within: box.left >= 0 && box.right <= document.documentElement.clientWidth + 0.5,
+        well: width(".apart .map-face .well"),
+        map: width(".domains .turn:not(.chord) .well"),
+        marks: svg.querySelectorAll(".chord-mark").length,
+        unnamed: [...new Set(classes)].filter(c => !named.has(c)),
+      };
+    });
+    check(home && home.below && home.within, `at ${width} px the faces with no station stand under the map, within the page`);
+    check(home && home.well > 0 && Math.abs(home.well - home.map) < 1, `at ${width} px a face with no station is the size of the map's faces (${home?.well} and ${home?.map})`);
+    check(await sideways(p), `at ${width} px / fits the screen with the faces with no station`);
+    check(home && home.marks === 2 && home.unnamed.length === 0, `at ${width} px the figure's dial holds its two chords' marks, as before, and nothing the stylesheet does not name (${home?.marks}, ${home?.unnamed})`);
+    await p.goto(`${site.origin}/entries/2-athanor/`);
+    await settle(p);
+    const note = await p.evaluate(() => {
+      const note = document.querySelector(".apart-note");
+      const head = document.querySelector(".entry-head");
+      if (!note || !head) return null;
+      const n = note.getBoundingClientRect();
+      const h = head.getBoundingClientRect();
+      return { shown: n.width > 0 && n.height > 0 && getComputedStyle(note).visibility === "visible", inside: head.contains(note) && n.left >= h.left - 0.5 && n.right <= h.right + 0.5 && n.top >= h.top - 0.5 && n.bottom <= h.bottom + 0.5 };
+    });
+    check(note && note.shown && note.inside, `at ${width} px the entry of a face with no station shows its note inside its head`);
+    check(await sideways(p), `at ${width} px /entries/2-athanor/ fits the screen`);
+    await p.close();
+  }
   // A song, on the first entry of that Wheel, whose audio the host serves and
   // the render does not: the fixture is mounted at its hash. The control
   // plays, the lyrics open by the keyboard, nothing scrolls sideways, and
