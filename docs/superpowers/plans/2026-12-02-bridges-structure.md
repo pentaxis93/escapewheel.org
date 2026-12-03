@@ -14,7 +14,8 @@ the Mayor derives Parts 1 to 6 into the rig's beads and convoys: each part
 is headed with its repository, each task names its `Verify:` paragraph, and
 each part carries the base of Task 0.1 in its first and last tasks. What the
 plan builds is unchanged; the one addition is the constraint on a reference
-to E.J. Gold, the operator's decision of 05:00Z that day.
+to E.J. Gold, the operator's decision of 05:00Z that day, which the fifth
+revision withdraws.
 
 Revised again on 2026-12-02, for the operator's decision of 05:39Z that an
 entry with a song says how the song was made: its Morphology holds three
@@ -36,6 +37,15 @@ and this plan follows it: the Global Constraint on other hosts, the record's
 file name, and Task 6.6's Step 2 are what changed, and no other part's text
 did.
 
+Revised a fifth time on 2026-12-03, for the liaison's correction of 23:19Z
+to 23:25Z on 2 December that withdrew the constraint on a reference to E.J.
+Gold, which the first revision added: no part names a list of such
+references or holds its deploy for the operator's approval of one, and the
+operator reads the E.J. Gold links on the live pages instead. The note
+below on going live and the Global Constraints are what changed, the
+withdrawn constraint kept beside the one that supersedes it, and no part's
+text did. The spec never held the constraint and is unchanged.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use
 > superpowers:subagent-driven-development (recommended) or
 > superpowers:executing-plans to implement this plan task-by-task. Steps
@@ -47,8 +57,9 @@ did.
 > 2026 (02:14Z): each part goes live as it lands, with no separate
 > approval, and the operator judges it on the live site. A part's patch is
 > merged only after its review passes, and nothing of this change lands
-> before `wheel-chords` is live. The one exception to going live as it
-> lands is the constraint below on a reference to E.J. Gold.
+> before `wheel-chords` is live. A part that adds a reference to E.J. Gold
+> goes live as it lands like any other, by the constraint below that
+> supersedes the exception this note first named.
 >
 > The code is the authority on what is built. Each task names its intent,
 > its files, the code that fixes its interfaces, and its checks; the files
@@ -132,18 +143,34 @@ The look changes in the tokens, and every component follows.
   its files hold.** Nothing of the operator's own record, no work-store
   identifier, no credential, and no private host's address in a file, a
   commit message, or a patch.
-- **A reference to E.J. Gold waits for the operator's approval of its
-  list.** The operator decided at 05:00Z on 2 December 2026 that a part
-  that adds a reference to E.J. Gold to the site names its list of those
-  references, page by page, and that its deploy waits until the operator
-  has approved that list, through the liaison; unlike the site's other
-  changes, such a part does not go live as it lands. No reason was
+- **Withdrawn: a reference to E.J. Gold waits for the operator's approval
+  of its list.** The operator decided at 05:00Z on 2 December 2026 that a
+  part that adds a reference to E.J. Gold to the site names its list of
+  those references, page by page, and that its deploy waits until the
+  operator has approved that list, through the liaison; unlike the site's
+  other changes, such a part does not go live as it lands. No reason was
   recorded. Whether the rule holds for every later reference is still to be
   asked of the operator. **No part of this plan adds such a reference:**
   the spec leaves the lineage reference to another change, and Part 6
   places no song, so no credit line is written, and no Sonic
   Transmutation but one made up for the tests, the chord's fixture, and
   the specimen, in words of their own.
+
+  **Withdrawn, and superseded by the constraint that follows:** the
+  liaison's correction of 23:19Z to 23:25Z on 2 December 2026 found that
+  the decision of 05:00Z misstated the operator. It is kept here as it
+  was first written.
+- **A reference to E.J. Gold goes live as the rest of the site does.** No
+  part names a list of its references to E.J. Gold, and no part's merge or
+  deploy waits on one or on the operator's approval of it. The operator's
+  purpose in asking for such a list was to check that the auto-linking
+  glossary is calibrated, not to approve references, and the cheapest way
+  to serve that is the live site: nothing is prepared, nothing waits, the
+  work publishes as it would, and the operator reads the E.J. Gold links
+  on the live pages. That reading is done once and is no process for later
+  references. This is the liaison's correction of 23:19Z to 23:25Z on 2
+  December 2026; the operator had asked the liaison to choose the cheaper
+  way.
 - **No bare `git stash`.** The stash is shared with other worktrees; set
   work aside as a commit.
 - **The site's English** is American, with the serial comma, in the
