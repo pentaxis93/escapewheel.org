@@ -615,7 +615,7 @@ rung = 2
 [[term]]
 name = "Escape Wheel"
 forms = ["Escape Wheel"]
-definition = "The Wheel's own prayer wheel, kept in this site's repository. Its prayers are the faces' code, one for each face."
+definition = "The Wheel's own prayer wheel, kept in this site's repository. Its prayers are the faces' code, one for each face. The site is that wheel as well: a page that draws a face passes its prayer through the reader's browser once, as a visitor to a temple turns a wheel once in passing."
 own = true
 
 [[term]]
