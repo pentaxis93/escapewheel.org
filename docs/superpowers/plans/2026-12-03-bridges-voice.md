@@ -19,7 +19,8 @@ eleven findings, then four, each taken, and then none. Approved by that
 review at `a3249e0`. Brought onto `main` at `79fc829` the same day, where
 bridges-structure's Song part had landed meanwhile: what this plan says
 of that part, in Decision 2 and in Part 2, was changed to what `main`
-holds, and Part 2 was read again against it by the same reviewer.
+holds, and Part 2 was read again against it by the same reviewer, who
+found three kept tests to name and then approved it at `9b4045f`.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use
 > superpowers:subagent-driven-development (recommended) or
