@@ -25,7 +25,7 @@
 // stands whole above its name; a ledger places a working by its strand
 // alone, whichever strand a pass opens or closes on; the type scale and the
 // sizes of a small face and of the figure are the design's, wide and at a
-// phone's width; a tag's comma stays on its tag's line at a phone's width;
+// phone's width; a tag's comma stays on its tag's line, and a tag of two words stays whole, at a phone's width;
 // the specimen shows the nine type sizes, each captioned as it is set, and the door's face at 213 px; and no page scrolls sideways at a phone's width.
 //
 // Usage: node tools/frames/test-site.mjs
@@ -597,11 +597,13 @@ window.ready = true;
     check(body2.top >= face2.bottom, `at 1024 px the text stands below the face (face to ${face2.bottom}, text from ${body2.top})`);
     await p.close();
   }
-  {
-    // A tag's comma stays on the line of the tag it follows: on a phone a
-    // row of tags wraps, and a line must not open on a separator.
+  for (const entry of ["/entries/9-unison/", "/entries/9-perfusion/"]) {
+    // A tag stays whole, and its comma stays on its line: on a phone a row of
+    // tags wraps, and a line must not open on a separator, nor break a tag
+    // of two words in two.
+    const name = entry.includes("unison") ? "Unison" : "Perfusion";
     const p = await full.newPage({ viewport: { width: 390, height: 844 } });
-    await p.goto(`${site.origin}/entries/9-unison/`);
+    await p.goto(`${site.origin}${entry}`);
     await settled(p);
     await p.evaluate(() => document.fonts.ready);
     const commas = await p.evaluate(() => [...document.querySelectorAll(".tags dd")].flatMap(dd => [...dd.childNodes].flatMap((node, i, all) => {
@@ -614,9 +616,17 @@ window.ready = true;
       const rects = [...tag.getClientRects()].filter(r => r.width > 0);
       return [{ tag: before.textContent, comma: comma.getBoundingClientRect().top, tagTop: rects[rects.length - 1].top }];
     })));
-    check(commas.length > 0, `Unison's tag rows hold commas to read (${commas.length})`);
+    check(commas.length > 0, `${name}'s tag rows hold commas to read (${commas.length})`);
     const strays = commas.filter(c => Math.abs(c.comma - c.tagTop) > 1);
-    check(strays.length === 0, `at 390 px no comma of Unison's tags opens a line (${strays.map(c => `after ${c.tag}`).join("; ") || "all"})`);
+    check(strays.length === 0, `at 390 px no comma of ${name}'s tags opens a line (${strays.map(c => `after ${c.tag}`).join("; ") || "all"})`);
+    const tags = await p.evaluate(() => [...document.querySelectorAll(".tags dd a")].map(a => {
+      const range = document.createRange();
+      range.selectNodeContents(a);
+      return { tag: a.textContent, lines: new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top))).size };
+    }));
+    check(tags.length > 0 && tags.some(t => t.tag.includes(" ")), `${name}'s tag rows hold a tag of two words to read (${tags.length} tags)`);
+    const broken = tags.filter(t => t.lines !== 1);
+    check(broken.length === 0, `at 390 px no tag of ${name}'s breaks inside itself (${broken.map(t => t.tag).join("; ") || "all"})`);
     await p.close();
   }
   {

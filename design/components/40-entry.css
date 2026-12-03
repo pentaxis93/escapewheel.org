@@ -25,9 +25,10 @@
 .tags dt { font: var(--font-weight-medium) var(--type-label)/1.6 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
 .tags dd { margin: 0; color: var(--color-ink-quiet); }
 /* Inline, so that a comma stays on the line of the tag it follows: an
-   inline-block anchor lets a line break before it. Its padding still widens
-   the link's hit area. */
-.tags a { padding-block: var(--space-1); text-decoration: none; }
+   inline-block anchor lets a line break before it. No wrap, so that a tag of
+   two words stays whole: a break falls between tags, after their commas.
+   Its padding still widens the link's hit area. */
+.tags a { padding-block: var(--space-1); text-decoration: none; white-space: nowrap; }
 .tags a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* A section opens on a rule with its label hanging from it, as a ruled
