@@ -239,13 +239,15 @@ them.
      stands after it. Inside a double quotation a single mark is nothing,
      and inside a single quotation a double mark is nothing. A quotation
      left open runs to its block's end and no further.
-   - **A plural possessive inside a single quotation** does not close it.
-     A single mark that could close the quotation is taken for a plural
-     possessive, and passed, where the letter before it is `s`, a space
-     and a lowercase letter follow it, and a further mark that could close
-     the quotation stands later in the block with no mark between that
-     could open one. So `'the faces' code is yours'` is one quotation, and
-     in `'the gods' and your 'wheels'` the first closes at `gods'`.
+   - **A possessive.** By that rule a possessive's mark never opens a
+     quotation, a letter standing before it, and outside a single
+     quotation it closes none, none being open. Inside a single quotation
+     a singular possessive closes nothing, a letter standing after its
+     mark; a plural possessive there has no letter after its mark, and
+     closes the quotation. This is the spec's rule taken to the letter,
+     and it is the one place where the rule gives less than the spec's
+     sentence on possessives says of it; the limit is named below and in
+     the reference, and reported with the plan.
    - **A stretch** is the text of one block between its quotations. A
      word's neighbors are the words next before it and next after it in
      its stretch, whatever punctuation stands between.
@@ -265,11 +267,14 @@ them.
      `MY` in THIS MY WISH. An `I` passes so only where it has a neighbor
      and every neighbor it has is such a word; an `I` alone in its
      stretch is refused.
-   - **A letter among letters.** An `I` passes where one of its
-     neighbors is a single capital letter, with nothing
-     between them but spaces and commas, or but spaces, commas, and one
-     `and` or `or`: as in `T H I S M Y W`, in `(I, A, E, U)`, and in
-     `(A, E, O, and I)`.
+   - **A letter among letters.** An `I` passes where the word next
+     before it or next after it is a single capital letter, with nothing
+     between the two but spaces and commas, as in `T H I S M Y W` and
+     `(I, A, E, U)`; and where that word is `and` or `or` and the word
+     beyond it, on the same side, is a single capital letter, with
+     nothing between the `I` and that letter but spaces, commas, and that
+     one word, as in `(A, E, O, and I)`. This rule looks past one word;
+     the rule for a statement's words does not.
    - **A Roman numeral.** An `I` passes after the word `Quarter` and one
      space; where a colon and a digit follow it at once, as `I:2`; and
      where a comma and a space stand before it and a closing parenthesis
@@ -280,13 +285,14 @@ them.
    What these rules cannot tell is in the spec's Limits, and two more
    limits are theirs. An inch mark written `"` opens a quotation, which
    hides a pronoun after it in its block: that one errs toward a pass. And
-   inside a single quotation a plural possessive is told from a closing
-   mark only by what follows it. One that stands before a capital, a
-   digit, or a mark of punctuation still closes its quotation early, and a
-   pronoun after it there is refused, which a writer can see and mend with
-   double marks; and a quotation that ends on a word in `s`, with a
-   lowercase word after it and a plural possessive later in the block,
-   runs on to that possessive, and a pronoun between them passes.
+   a plural possessive inside a single quotation closes it early, so that
+   a pronoun after it in that quotation is refused: that one errs toward
+   a refusal a writer can see, and mend by setting the quotation in
+   double marks. No rule of marks alone can tell that possessive from a
+   closing mark, and one that guesses, by the letter before it or the
+   word after, passes an unquoted pronoun in other sentences, which is
+   the worse error for a tripwire. A prototype of such a guess was tried
+   and set aside for that reason.
 8. **Where the tests of the check stand** (library record, 1 and 2). The
    check's edge cases are many and belong to one function with no file
    behind it, so they are tested at that function: the reference's block
@@ -519,6 +525,8 @@ Verify: `cargo test -p site --lib voice` passes, with Step 1's tests, and
       );
       // Emphasis adds nothing, so a word in it keeps the marks beside it.
       assert_eq!(prose("Being (*you*) is born of *wu*.\n"), ["Being (you) is born of wu."]);
+      // A block of marks alone is still a block; one of nothing is none.
+      assert_eq!(prose("!\n\n`code`\n"), ["!"]);
   }
 
   #[test]
@@ -548,7 +556,10 @@ Verify: `cargo test -p site --lib voice` passes, with Step 1's tests, and
           ("It reads 'being (you) is born' there.", vec![]),
           ("It reads 'the cauldron's space, yours to hold' there.", vec![]),
           ("The faces' code is your code, and the entries' text.", vec![1]),
-          ("It reads 'the faces' code is yours' there.", vec![]),
+          // A plural possessive inside a single quotation closes it, by the
+          // rule taken to the letter; double marks hold such a quotation.
+          ("It reads 'the faces' code is yours' there.", vec![1]),
+          ("It reads \"the faces' code is yours\" there.", vec![]),
           ("They read 'the gods' and your 'wheels' there.", vec![1]),
           ("An open \"quotation runs to the block's end, you see", vec![]),
       ] {
@@ -583,7 +594,9 @@ Verify: `cargo test -p site --lib voice` passes, with Step 1's tests, and
   with `Parser::new_ext(text, Options::empty())`, the parser and options
   that render the text. `refusals` gives its refusals in the text's order,
   each word as the text writes it, and `!` as the word of clause 12. A
-  block with no word in it gives no string. `Case` and `cases` are
+  block whose text is empty, or spaces alone, gives no string; a block of
+  marks alone, as a paragraph that is one exclamation mark, gives its
+  marks. `Case` and `cases` are
   Task 1.2's.
 - **Step 4: Check.** `cargo test -p site --lib voice`, then `bin/check`.
   Expected: pass.
@@ -1038,7 +1051,9 @@ It reads text as the page shows it: a link's label and never its address,
 and neither code nor a block quote. Words between double quotation marks
 are quoted and passed over. A single mark opens a quotation only where no
 letter or digit stands before it, and closes one only where none stands
-after it, so that a possessive is no quotation.
+after it, so that a possessive is no quotation. One limit follows: inside
+a single quotation a plural possessive closes it, so a quotation that
+holds one is set in double marks.
 
 It refuses four things:
 
@@ -1075,7 +1090,8 @@ pass              | The gloss reads “you yourself are seated” in its source.
 pass              | Its chapter 40 says 'being (*you*) is born of *wu*' of the term.
 pass              | Here the Hub takes it as 'the cauldron's space that holds the current'.
 refuse 1          | The faces' code is your code, and the entries' text.
-pass              | The gloss reads 'the faces' code is yours' in its source.
+refuse 1          | The gloss reads 'the faces' code is yours' in its source.
+pass              | The gloss reads "the faces' code is yours" in its source.
 refuse 1          | The glosses read 'the gods' and your 'wheels' there.
 pass              | [The first entry](https://example.org/your-own/) opens the Wheel.
 pass              | The field is named `your_name` in the face's code.
@@ -1097,12 +1113,14 @@ refuse 3          | I'm drawn to the ivory chapter ring.
 pass              | Clauses: THIS MY WISH (T H I S M Y W, 7) · A BANISHING (A B N I S H G, 7).
 pass              | The set holds 4 vowels (I, A, E, U).
 pass              | It holds all five English vowels (A, E, O, and I).
+pass              | The core payload spans ten consonants and four vowels (A, E, O, and I).
 pass              | The magician vibrates I H V H, A D N I, A H I H, and A G L A.
 pass              | Quarter I
 pass              | The ritual is given in *Liber O* (*The Equinox* I:2, 1909).
 pass              | The four are named there ([*The Sublime Attitudes*](https://example.org/), Introduction, I).
 pass              | The transform is defined in §1.14(i) of its source.
 refuse 12         | The face is live!
+refuse 12         | !
 pass              | The source's own line reads "Behold!" and no more.
 refuse 2 witness  | We watched the second hand turn.
 refuse 1 witness  | You would have seen the glow.
@@ -1817,12 +1835,14 @@ passes, and `bin/check` passes.
   `common::site()` with one entry and `common::song(root, entry, Some(…))`:
   - with the lyrics "You are the wheel!\nI turn you\n\nWe turn\n", the
     check finds no problem that names `site/voice.md`;
-  - with the song's `title` rewritten in `entry.toml` as "Your song",
-    `has` finds `entries/0-salt-and-void/entry.toml: its song's title` and
-    `clause 1 of site/voice.md`;
-  - with its `credit` rewritten as "Sung by us", `has` finds
-    `entries/0-salt-and-void/entry.toml: its song's credit` and
-    `clause 2 of site/voice.md`.
+  - for the song's `title` and then for its `credit`, and for each of
+    the four sentences of Task 1.3's table ("The face is yours.", "The
+    face is ours.", "The face is mine.", and "The face is live!"), the
+    field is rewritten in `entry.toml` as the sentence, `has` finds its
+    place, `entries/0-salt-and-void/entry.toml: its song's title` or
+    `entries/0-salt-and-void/entry.toml: its song's credit`, with the
+    sentence's clause, as `clause 1 of site/voice.md`, and the field is
+    restored.
 - **Step 2: Run it.** Expected: FAIL, the title and the credit are not
   read.
 - **Step 3: Implement.** `check::voice` reads, for each entry with a song,
@@ -2601,6 +2621,14 @@ builds nothing for it.
 - **Whether a feed item's `<updated>` should move** when an entry is
   revised in substance after the site's release. The spec names it as
   left, and no part decides it.
+- **A plural possessive inside a single quotation.** The spec's rule for
+  a single mark, taken to the letter, has such a possessive close its
+  quotation, while the spec's sentence says that a possessive, singular
+  or plural, never closes one. The plan follows the rule, names the limit
+  in Decision 7 and in the reference, and marks a case of it in the
+  reference's block as refused. No text of the site holds such a
+  quotation today. Whether the spec's sentence is to be narrowed, or a
+  better rule found, is the liaison's to say.
 - **The reference's words where the spec is silent.** A clause's reason
   where the spec gives none, each made-up failing example, and the
   passing examples for clauses 6, 8, 10, 11, 12, and 13 are this plan's.
