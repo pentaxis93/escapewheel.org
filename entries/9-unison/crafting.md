@@ -2,7 +2,7 @@ The name honors acoustic unison, the condition in which distinct vibrating layer
 
 - Engine: Spare Direct, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.
 - Symbolic Reduction
-  - Statement of intent: THIS MY WISH FIVE SHEATHS ONE BELL, Vyāna.
+  - Statement of intent: THIS MY WISH FIVE SHEATHS ONE BELL.
   - Clauses: THIS MY WISH (T H I S M Y W, 7) · FIVE SHEATHS (F I V E S H A T, 8) · ONE BELL (O N E B L, 5).
   - The core payload, FIVE SHEATHS ONE BELL, has 12 unique letters: 8 consonants (F, V, S, H, T, N, B, L) and 4 vowels (I, E, A, O).
   - Full unique set (15): T, H, I, S, M, Y, W, F, V, E, A, O, N, B, L. That is 11 consonants (T, H, S, M, Y, W, F, V, N, B, L) and 4 vowels (I, E, A, O).
