@@ -25,6 +25,20 @@ for both sides. The lines on the rule, in [How the tie is
 proven](#how-the-tie-is-proven) and [How it is proven](#how-it-is-proven), are
 what changed.
 
+Revised on 3 December 2026 to the operator's correction of 03:32Z, carried
+by the liaison: logging has not been designed, and that does not mean
+nothing will ever be collected. The fifth record, and the account here of
+the site's statistics, had said that the site keeps nothing about any
+person, which over-read what is settled. They now state only what is: the
+promise of the site's design of 25 November 2026, in that design's words,
+and the operator's decision of that hour that the site never shows a
+consent or privacy banner. What the site keeps about a visitor is left to
+the design of its statistics and of its logging. The record's title drops
+"no trackers" as well, since the design of 25 November does not say it.
+The lines on these, in [The operator's
+decisions](#the-operators-decisions), [The records](#the-records), and
+[Non-goals](#non-goals), are what changed.
+
 ## Intent
 
 escapewheel.org is dense and hard to enter, because it leads with mechanism.
@@ -136,7 +150,7 @@ reason, this says so.
   HTML and CSS before script; no health claims; and the design system in the
   repository is the source of every new page and component.
 
-Five earlier decisions bear on these.
+Four earlier decisions bear on these.
 
 - **The Morphology's specification is folded (1 December 2026).** The list
   under "Horological Transmutation" is closed under one line that names its
@@ -155,12 +169,18 @@ Five earlier decisions bear on these.
   does not name it.
 - **The face beside the home page's door is the newest published face
   (1 December 2026).** It stands.
-- **The site's statistics (1 December 2026, 19:07Z).** The operator is
-  shaping first-party statistics for the site in work of its own, under
-  their decision that statistics know only what each request tells, and
-  that nothing is kept about any person, no identifier of any kind, even
-  for a day, with no cookies and no trackers. It bounds what
-  [the fifth record](#the-records) may say.
+
+One later decision, of 3 December 2026, bears on them, and one question is
+left open beside it.
+
+- **The site never shows a consent or privacy banner (03:32Z).** The
+  operator's reason: it should not put off the people who come to it.
+- **What the site keeps about a visitor is not settled.** The operator
+  said at the same hour that logging has not been designed, and that this
+  does not mean nothing will ever be collected. The site's statistics are
+  the operator's working, wheel-statistics, which is not yet designed. This
+  design decides neither, and [the fifth record](#the-records) states only
+  what is settled.
 
 ## The envoy's answers
 
@@ -683,15 +703,20 @@ gains each.
    bytes.** The operator's decision of 02:58Z with its reason, and the
    site's half of it: the entry's hash and size, the derived address under
    the site's own origin, and placing before publishing.
-5. **The site loads nothing from another host, sets no cookies and no
-   trackers, and keeps nothing about any person.** Recorded after the fact,
-   because this change rests on it and no record states it. The promise was
-   set in the site's design of 25 November 2026, which the operator
-   approved; no reason of theirs is recorded for it, and the record
-   supplies none. The record does not rule on the colophon's words "runs no
-   analytics": its consequences say that those words are the operator's to
-   revisit when the site's statistics come, under their decision of
-   1 December 2026.
+5. **The site loads nothing from another host and sets no cookies.**
+   Recorded after the fact, because this change rests on it and no record
+   states it. The promise was set in the site's design of 25 November 2026,
+   which the operator approved, in the words "The site sets no cookies,
+   runs no analytics, and loads nothing from another host"; no reason of
+   theirs is recorded for it, and the record supplies none. Beside it
+   stands the operator's decision of 3 December 2026 (03:32Z) that the site
+   never shows a consent or privacy banner, with their reason, that it
+   should not put off the people who come to it. The record decides nothing
+   about what the site, or the server that serves it, keeps about a
+   visitor: that belongs to the design of the site's statistics and of its
+   logging, and neither is yet designed. Nor does it rule on the colophon's
+   words "runs no analytics": its consequences say that those words are the
+   operator's to revisit when the site's statistics are designed.
 
 ## The documents that change
 
@@ -806,7 +831,8 @@ song's part needs neither to land, since it builds only the site's side.
 - The lineage reference, which is another change's.
 - The craft's rule for a song, and any song.
 - Placing, serving, and backing up audio, which are weforge-infra's.
-- The site's statistics.
+- The site's statistics, and what the site or its server keeps about a
+  visitor.
 - An installer for Prayer Wheel, or any step of its install on this site.
 - A still of a face anywhere but an entry's share card.
 - A physical keepsake.

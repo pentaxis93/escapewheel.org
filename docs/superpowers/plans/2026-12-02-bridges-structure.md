@@ -29,6 +29,13 @@ between this change and weforge-infra's song-hosting, every frame walked to
 the file's end. The spec's lines on the rule changed with it. Part 6's
 Requirement 3 and Task 6.1 are what changed, and no other part's text did.
 
+Revised a fourth time on 2026-12-03, to the operator's correction of 03:32Z
+that logging has not been designed and that this does not mean nothing will
+ever be collected. The spec's fifth record now states only what is settled,
+and this plan follows it: the Global Constraint on other hosts, the record's
+file name, and Task 6.6's Step 2 are what changed, and no other part's text
+did.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use
 > superpowers:subagent-driven-development (recommended) or
 > superpowers:executing-plans to implement this plan task-by-task. Steps
@@ -104,9 +111,12 @@ The look changes in the tokens, and every component follows.
   the colophon's copy, the door's sentence, and `/install/`'s address. The
   page that names the maker of the faces' app stays the Installation page
   alone.
-- **Nothing loads from another host,** no cookie is set, and nothing is
-  kept about any person, as the colophon promises. No new script fetches
-  anything but the site's own files.
+- **Nothing loads from another host, and no cookie is set,** as the
+  colophon promises. No new script fetches anything but the site's own
+  files, and no part adds a consent or privacy banner (the operator's
+  decision of 03:32Z on 3 December 2026). This change decides nothing
+  about what the site keeps about a visitor, which belongs to the design
+  of the site's statistics and of its logging.
 - **No still of a face** anywhere but an entry's share card.
 - **No field note is lifted** into anything this change makes: an entry's
   head, its share card, its description, a tag's page, or the Approaches
@@ -320,7 +330,7 @@ entry goes up between parts as it does now.
 | `design/components/42-song.css` | 6 | create |
 | `tools/test/song/silence.mp3` | 6 | create: the silent fixture |
 | `tools/test/chord-site.sh`, `tools/frames/serve.mjs` | 6 | a song in the made-up Wheel, with its Morphology's three groups; `.mp3`'s type |
-| `docs/adr/NNNN-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md`, `docs/adr/NNNN-the-site-loads-nothing-from-another-host-sets-no-cookies-and-keeps-nothing-about-any-person.md` | 6 | create |
+| `docs/adr/NNNN-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md`, `docs/adr/NNNN-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md` | 6 | create |
 | `docs/site.md`, `docs/new-entry.md`, `README.md`, `docs/superpowers/specs/2026-11-25-sigil-library-design.md` | 2–6 | each in the part that changes what it describes |
 
 ## Before every part
@@ -2278,7 +2288,7 @@ Verify: `bin/check` passes, and both records' rows are in the README's
 index.
 
 **Files:**
-- Create: `docs/adr/NNNN-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md`, `docs/adr/NNNN-the-site-loads-nothing-from-another-host-sets-no-cookies-and-keeps-nothing-about-any-person.md`
+- Create: `docs/adr/NNNN-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md`, `docs/adr/NNNN-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md`
 - Modify: `README.md`, `docs/site.md`, `docs/new-entry.md`, `docs/superpowers/specs/2026-11-25-sigil-library-design.md`, `design/specimen/specimen.html`, `design/README.md`
 
 - **Step 1: The song's record,** by the spec's item 4: the operator's
@@ -2292,11 +2302,16 @@ index.
 - **Step 2: The other hosts' record,** by the spec's item 5: recorded
   after the fact, since this change rests on it and no record states it;
   set in the site's design of 25 November 2026, which the operator
-  approved; no reason of theirs is recorded, and the record supplies
-  none. Its consequences say that the colophon's words "runs no
-  analytics" are the operator's to revisit when the site's statistics
-  come, under their decision of 1 December 2026, and the record rules on
-  nothing more of them.
+  approved, and quoted in that design's words; no reason of theirs is
+  recorded, and the record supplies none. Beside it, the operator's
+  decision of 03:32Z on 3 December 2026 that the site never shows a
+  consent or privacy banner, with its reason as the spec gives it. The
+  record decides nothing about what the site, or the server that serves
+  it, keeps about a visitor, and says that this belongs to the design of
+  the site's statistics and of its logging, neither yet designed. Its
+  consequences say that the colophon's words "runs no analytics" are the
+  operator's to revisit when the site's statistics are designed, and the
+  record rules on nothing more of them.
 - **Step 3: The README:** both rows, and the commands' block gains
   `target/bin/site song <file>`, `target/bin/site song --served <entry>`,
   and `site preview [--audio <dir>]`.
