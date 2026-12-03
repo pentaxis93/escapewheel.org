@@ -20,6 +20,11 @@ that this record calls a working, and the faces of one station share it.
 `site check` refuses two stations of one number, and two entries share one
 only by being faces of one station.
 
+Amended 2026-12-02 by
+[ADR 0013](0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md):
+a face may be of the Wheel with no station yet, and its
+entry keeps the number of the station it was cast at.
+
 ## Context
 
 The site gives each published working an entry, and an entry needs a
@@ -36,6 +41,13 @@ by the Wheel's own architecture, in which Salt & Void is the zero point.
 
 Entries are numbered in the Wheel's own order, from zero. Salt & Void is
 No 0, the Wheel's zero point.
+
+(On 2 December 2026, by
+[ADR 0013](0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md):
+the entry of a face with no station keeps the number of the station it was
+cast at, in its address alone, as Unison keeps `entries/9-unison/`. The
+number says where the face was cast, and no page shows it as the face's
+place.)
 
 ## Consequences
 

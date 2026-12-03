@@ -57,11 +57,13 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0014](docs/adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md) | The site keeps nothing that is no longer true | 2026-12-02 | Accepted |
+| [0013](docs/adr/0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md) | A face of the Wheel is a sibling at its station, or has no station yet | 2026-12-02 | Accepted |
 | [0012](docs/adr/0012-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md) | The site loads nothing from another host and sets no cookies | 2026-11-25, 2026-12-03 | Accepted |
 | [0011](docs/adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md) | A song's audio is kept outside the repository and named by its bytes | 2026-12-02 | Accepted |
 | [0010](docs/adr/0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md) | An entry leads with the experience, and its provenance is folded | 2026-12-02 | Accepted |
 | [0009](docs/adr/0009-agents-are-first-class-visitors-and-the-site-serves-them-at-full-depth.md) | Agents are first-class visitors, and the site serves them at full depth | 2026-12-02 | Accepted |
-| [0008](docs/adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md) | A station of the Wheel holds its faces as a chord | 2026-12-01 | Accepted |
+| [0008](docs/adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md) | A station of the Wheel holds its faces as a chord | 2026-12-01 | Accepted, amended |
 | [0007](docs/adr/0007-a-glossary-definition-of-a-lineage-s-term-rests-on-a-source-in-its-own-lineage.md) | A glossary definition of a lineage's term rests on a source in its own lineage | 2026-11-30 | Accepted |
 | [0006](docs/adr/0006-the-site-s-prose-is-american-english-in-an-erudite-register-with-the-serial-comma.md) | The site's prose is American English in an erudite register, with the serial comma | 2026-11-27 | Accepted |
 | [0005](docs/adr/0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md) | Entries are numbered in the Wheel's order from zero | 2026-11-24 | Accepted, amended |

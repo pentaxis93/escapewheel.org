@@ -516,6 +516,13 @@ each domain, each working's entry, and at the end, the method.
   casting at an earlier station is newer than a higher number. An item's
   instant is its own day and its station's number, so no item already
   syndicated moves.)
+  (On 2 December 2026
+  [A station's siblings, and a face with no station yet](2026-12-02-station-faces-design.md) set publication's order as the published day, then the
+  number, then the Wheel's order, where a face with no station takes the
+  number it was cast at and comes after the faces that have one. By the
+  operator's decision of that day that the site keeps nothing that is no
+  longer true, an item follows its own entry: its `<published>` never
+  moves, and its `<updated>` moves to the day its entry is corrected.)
 - **`/sitemap.xml`** and **`/404.html`:** every page's address in the path's
   order, the tags' index, each facet's page and its tags' pages after the entries, and a page for an address that is not kept, leading back to the
   map. Pages serves `/404.html`, with status 404, for any address the site

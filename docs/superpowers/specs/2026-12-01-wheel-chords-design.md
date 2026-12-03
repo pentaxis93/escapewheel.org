@@ -29,6 +29,12 @@ this repository's sources, the Escape Wheel, and the site, which shows it.
 No 9 is the first chord: Unison, then Perfusion. A reader who comes to No 9
 sees both faces together wherever the station stands, and reads each on its
 own page.
+(Superseded on 2 December 2026 by
+[A station's siblings, and a face with no station yet](2026-12-02-station-faces-design.md): No 9 proved not to be a chord, since Unison and Perfusion
+do not hold the same archetype, and Unison is not a casting of Vyāna. By
+the operator's decisions of that day, No 9 holds Perfusion alone, Unison
+is of the Wheel with no station yet, and the chord stands for siblings and
+waits for its first true case.)
 
 ## The operator's decisions
 
@@ -289,10 +295,19 @@ Installation page, an entry's previous and next, the twins, `llms.txt`,
 the sitemap, and the Escape Wheel's manifest. The path through No 9 runs
 Thermal, Unison, Perfusion, Diaphane. Casting order is never sorted away
 by name or by day.
+(Superseded on 2 December 2026 by
+[A station's siblings, and a face with no station yet](2026-12-02-station-faces-design.md): the faces with no station follow every face that has one,
+and the path of previous and next runs through the faces that have
+stations alone, so that it runs Thermal, Perfusion, Diaphane.)
 
 **Publication's order** is the published day, then the station's number,
 then casting order. It orders the feed, newest first, and picks the
 door's face.
+(Superseded on 2 December 2026 by
+[A station's siblings, and a face with no station yet](2026-12-02-station-faces-design.md): the published day, then the number, then the Wheel's
+order, since a face with no station has no station's number and takes the
+number it was cast at, and of two faces alike in day and number it comes
+second.)
 
 ## What each page shows
 
@@ -384,6 +399,14 @@ Perfusion, Diaphane, Unison.
 **An item, once syndicated, does not change.** Its id, its `<published>`,
 its `<updated>`, and its content stay as they went out, whatever is
 published after it. Two rules keep that.
+(Superseded on 2 December 2026 by
+[A station's siblings, and a face with no station yet](2026-12-02-station-faces-design.md), which follows from the operator's decision of 16:34Z that
+the site keeps no note or line that is no longer true. Their reason: it
+confuses, and it serves no purpose to propagate something that was never
+correct. An item now follows its own entry, and nothing else moves it: its
+id and its `<published>` never change, its content is its entry's sections
+as they stand, and its `<updated>` moves to the day its entry is
+corrected. Nothing published after an item moves it, as before.)
 
 The instant comes from the face's own `published` day and its station's
 number, and from nothing else: the day, and the number counted as seconds
@@ -486,6 +509,10 @@ The rules on faces become:
 - every name in a station's `faces` is the face of an entry;
 - every entry's face is named by exactly one station, and the entry's
   `number` is that station's `seq`;
+  (superseded on 2 December 2026 by
+  [A station's siblings, and a face with no station yet](2026-12-02-station-faces-design.md): every entry's face is named exactly once, by a station or
+  by the file of the faces with no station, and the entry of a face with
+  no station bears the number of the station it was cast at)
 - an entry's directory is its `number` and `face`, as now.
 
 The third is new, and with the fourth it holds the lists and the entries
@@ -797,6 +824,10 @@ gives what was chosen, what it rests on, and what was set aside.
   number. Two faces of one station published on one day share an instant,
   and the feed sets them in casting order. Set aside: a fraction of a
   second for a later casting, which a later publication could shift.
+  (Superseded on 2 December 2026 by
+  [A station's siblings, and a face with no station yet](2026-12-02-station-faces-design.md), as to the item's change: an item follows its own entry,
+  and a correction of the entry moves its `<updated>`. The instant's form
+  stands.)
 - **The chord is left out of an entry's search text,** so that a search
   for one face's name does not find the other's page by it.
 - **Every listed face has an entry, and `site check` holds it.** It

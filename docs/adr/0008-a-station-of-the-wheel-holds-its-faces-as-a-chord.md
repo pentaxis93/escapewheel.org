@@ -4,10 +4,15 @@ Date: 2026-12-01
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-02.
 
 Amends [ADR 0005](0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md):
 an entry's number is its station's, and the faces of one station share it.
+
+Amended 2026-12-02 by
+[ADR 0013](0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md):
+the chord's first instance, No 9, was not a chord, and the
+decision stands for siblings.
 
 ## Context
 
@@ -86,6 +91,14 @@ answered as envoy and the design settled:
   hand and the map's "Coming soon" stand at the frontier, the
   highest-numbered station that holds a face, which a return does not
   move.
+
+(On 2 December 2026 the decision's first instance, No 9, proved not to be
+a chord: Unison and Perfusion do not hold the same archetype, and Unison
+is not a casting of Vyāna. The decision stands for siblings, the faces of
+a station that all hold its one archetype, and the test of a face's
+belonging at a station is in
+[ADR 0013](0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md).
+No 9 holds Perfusion alone, and the chord waits for its first true case.)
 
 ## Consequences
 
