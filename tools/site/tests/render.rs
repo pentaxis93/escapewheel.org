@@ -425,6 +425,21 @@ fn renders_byte_for_byte_alike() {
 }
 
 #[test]
+fn an_entrys_page_loads_no_script_to_open_a_disclosure() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::write(s.path(), "entries/0-salt-and-void/function.md", "First.\n");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    assert!(!page.contains("unfold.js"), "{page}");
+    assert!(
+        !out.join("assets/unfold.js").exists(),
+        "no page loads it, so the render writes none"
+    );
+}
+
+#[test]
 fn an_entry_page_carries_its_facts_links_and_sections() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");

@@ -29,8 +29,9 @@ printf '* -text\n' > "$into/wheel/.gitattributes"
 : > "$into/wheel/manifest"
 printf 'The Wheel is a sequence of watch faces.\n\n[The first entry](/entries/0-salt-and-void/)\n' > "$into/site/copy/door.md"
 tab=$(printf '\t')
-# The first entry has a song: the silent fixture, named by its bytes, with
-# two stanzas of lyrics and the Morphology a song's entry holds.
+# The first entry has all six sections, each a line made up for the tests, and
+# a song: the silent fixture, named by its bytes, with two stanzas of lyrics,
+# and the Morphology a song's entry holds.
 audio="$repo/tools/test/song/silence.mp3"
 song_sha=$(sha256sum "$audio" | cut -d' ' -f1)
 song_bytes=$(wc -c < "$audio" | tr -d ' ')
@@ -48,6 +49,9 @@ while IFS="$tab" read -r n face name day; do
     first=no
     printf '\n[song]\ntitle = "Silence"\nsha256 = "%s"\nbytes = %s\n' "$song_sha" "$song_bytes" >> "$e/entry.toml"
     printf 'A line of silence\nand another\n\nA second stanza\n' > "$e/song.md"
+    for section in function synthesis reflections field-notes; do
+      printf 'A line made up for the tests: %s.\n' "$section" > "$e/$section.md"
+    done
     printf -- '- Symbolic Reduction\n  - Clauses: made up.\n- Horological Transmutation\n  - Palette: made up.\n- Sonic Transmutation\n  - Made up: for the tests.\n' > "$e/crafting.md"
   fi
   h=$(sha256sum "$repo/faces/$face/face/watchface.xml" | cut -d' ' -f1)

@@ -32,8 +32,10 @@
 // the door's line leads to the first entry, the method, and Approaches, each
 // link whole on one row, and its text links no term; the lead's eight lines
 // start at their block's left edge and do not overlap, wide and at a phone's
-// width; every face's link on Approaches answers; and no page scrolls sideways
-// at a phone's width.
+// width; every face's link on Approaches answers; a link to each section of
+// an entry arrives at it, wide and at a phone's width, with script off and on,
+// and no page holds a disclosure; and no page scrolls sideways at a phone's
+// width.
 //
 // Usage: node tools/frames/test-site.mjs
 
@@ -968,6 +970,49 @@ window.ready = true;
       await p.close();
     }
     heard.close();
+  }
+  // A link to a section of an entry arrives by the browser alone: on the
+  // first entry, which holds all six sections and a song, each section's
+  // address opens the page with the section's heading in view, wide and at a
+  // phone's width, with script off and on; no page holds a disclosure; and
+  // the entry does not scroll sideways at 360 or 390 px, the Morphology's
+  // lists open.
+  {
+    const entry = `${site.origin}/entries/0-salt-and-void/`;
+    const ids = ["function", "song", "synthesis", "formulation", "crafting", "reflections", "field-notes"];
+    for (const javaScriptEnabled of [false, true]) {
+      for (const width of [1280, 390]) {
+        const context = await full.newContext({ viewport: { width, height: 800 }, javaScriptEnabled });
+        const script = javaScriptEnabled ? "on" : "off";
+        for (const id of ids) {
+          const p = await context.newPage();
+          await p.goto(`${entry}#${id}`);
+          await p.waitForTimeout(250);
+          const at = await p.evaluate(i => {
+            const el = document.getElementById(i);
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            return { top: r.top, bottom: r.bottom, height: innerHeight };
+          }, id);
+          check(at && at.top >= -1 && at.bottom <= at.height + 1, `at ${width} px, script ${script}, /entries/0-salt-and-void/#${id} arrives with its section in view${at ? ` (${Math.round(at.top)} to ${Math.round(at.bottom)} of ${at.height})` : " (no such element)"}`);
+          if (id === "function") check(await p.evaluate(() => document.querySelector("details") === null), `at ${width} px, script ${script}, the entry's page holds no details element`);
+          await p.close();
+        }
+        await context.close();
+      }
+    }
+    for (const width of [360, 390]) {
+      const p = await full.newPage({ viewport: { width, height: 800 } });
+      await p.goto(entry);
+      check(await sideways(p), `at ${width} px the entry, its sections and the Morphology's lists open, does not scroll sideways`);
+      await p.close();
+    }
+    for (const path of ["/", "/colophon/", "/wheel/hub/", "/glossary/"]) {
+      const p = await full.newPage({ viewport: { width: 1280, height: 800 } });
+      await p.goto(`${site.origin}${path}`);
+      check(await p.evaluate(() => document.querySelector("details") === null), `${path} holds no details element`);
+      await p.close();
+    }
   }
   site.close();
 }
