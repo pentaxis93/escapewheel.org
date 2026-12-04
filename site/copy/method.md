@@ -16,8 +16,10 @@ Three consequences follow.
 - **Workings stack.** Each names a pure principle, not a demand on a
   circumstance, so workings reinforce one another and never contend.
 - **A common intent, a private cipher.** The state is universal, and its
-  compression into the geometry of one dial is singular. The conscious mind
-  sees a watch. The subconscious receives the signal.
+  compression into the geometry of one dial is singular. By Spare's
+  account in *The Book of Pleasure*, a sigil's form escapes
+  "the detection of the Ego" and so allows the desire "free passage to
+  the sub-consciousness"; here that form is a watch dial.
 
 ## The two operations
 
