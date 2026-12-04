@@ -1,0 +1,5 @@
+/* A block of lines: a paragraph whose lines each stand as a line of
+   their own, as verse is set. A line too long for its measure turns
+   under itself, indented, so that a turn is never read as a new line. */
+.lines .line { display: block; padding-left: var(--space-6); text-indent: calc(-1 * var(--space-6)); }
+.lines br { display: none; }

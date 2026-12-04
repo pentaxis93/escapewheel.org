@@ -69,6 +69,35 @@ fn files(dir: &Path, base: &Path, found: &mut Vec<(String, Vec<u8>)>) {
 }
 
 #[test]
+fn the_home_pages_block_of_lines_is_set_line_by_line() {
+    let s = site();
+    let out = s.path().join("out");
+    common::write(
+        s.path(),
+        "site/copy/home.md",
+        "**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n\nFirst line.\\\nSecond line.\n\nLast.\n",
+    );
+    rendered(s.path(), &out, false);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert!(
+        home.contains("<p class=\"lines\"><span class=\"line\">First line.</span><br />\n<span class=\"line\">Second line.</span></p>"),
+        "{home}"
+    );
+    assert!(home.contains("<p>Last.</p>"), "{home}");
+    let twin = fs::read_to_string(out.join("index.md")).unwrap();
+    assert!(twin.contains("First line.\\\nSecond line."), "{twin}");
+
+    common::write(
+        s.path(),
+        "site/copy/home.md",
+        &fs::read_to_string(common::repo().join("site/copy/home.md")).unwrap(),
+    );
+    rendered(s.path(), &out, false);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    assert_eq!(home.matches("<span class=\"line\">").count(), 8, "{home}");
+}
+
+#[test]
 fn an_empty_site_renders() {
     let s = site();
     let out = s.path().join("out");

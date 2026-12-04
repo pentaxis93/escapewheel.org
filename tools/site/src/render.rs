@@ -1371,7 +1371,10 @@ fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
         blocks[2],
         mark.trim(),
         blocks[3],
-        blocks[4..].concat(),
+        blocks[4..]
+            .iter()
+            .map(|block| markdown::lines(block))
+            .collect::<String>(),
     ))
 }
 

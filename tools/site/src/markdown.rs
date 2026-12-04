@@ -263,6 +263,29 @@ pub fn render_linked_blocks(text: &str, links: &Links) -> Result<Vec<String>, St
     render_events(text, links, &[])
 }
 
+/// A rendered block set as a block of lines, where it is a paragraph
+/// whose lines end in a hard break: `<p class="lines">`, each line in a
+/// `<span class="line">`, with the breaks kept for a reader that has no
+/// stylesheet. Any other block is returned as it is. A line holds its own
+/// markup whole: emphasis or a link that runs across a break is not
+/// written in a block of lines.
+#[must_use]
+pub fn lines(block: &str) -> String {
+    let Some(text) = block
+        .strip_prefix("<p>")
+        .and_then(|text| text.strip_suffix("</p>\n"))
+    else {
+        return block.to_owned();
+    };
+    if !text.contains("<br />\n") {
+        return block.to_owned();
+    }
+    format!(
+        "<p class=\"lines\"><span class=\"line\">{}</span></p>\n",
+        text.replace("<br />\n", "</span><br />\n<span class=\"line\">")
+    )
+}
+
 /// The items of an entry's Morphology whose lists are folded, each a
 /// making's specification: the face's, by the operator's decision of
 /// 2026-12-01, and the song's, its sibling from the same reduction, set
@@ -632,6 +655,23 @@ fn checked(text: &str) -> Result<Vec<Event<'_>>, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_paragraph_of_hard_breaks_is_set_as_lines() {
+        let html = render("First line.\\\nSecond *line*.\\\nThird line.\n").unwrap();
+        assert_eq!(
+            lines(&html),
+            "<p class=\"lines\"><span class=\"line\">First line.</span><br />\n<span class=\"line\">Second <em>line</em>.</span><br />\n<span class=\"line\">Third line.</span></p>\n"
+        );
+        // A paragraph with no hard break, and a block that is no paragraph,
+        // are returned as they are.
+        for plain in [
+            "<p>One line\nand its turn.</p>\n",
+            "<ul>\n<li>An item<br />\nof two</li>\n</ul>\n",
+        ] {
+            assert_eq!(lines(plain), plain);
+        }
+    }
 
     #[test]
     fn text_renders() {
