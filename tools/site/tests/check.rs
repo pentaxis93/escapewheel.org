@@ -2039,3 +2039,201 @@ fn the_dedication_is_one_paragraph_that_links_nothing() {
     fs::remove_file(s.path().join(path)).unwrap();
     assert_eq!(problems(s.path()), Vec::<String>::new());
 }
+
+const VOICE_REFUSALS: [(&str, &str, u8); 4] = [
+    ("The face is yours.", "yours", 1),
+    ("The face is ours.", "ours", 2),
+    ("The face is mine.", "mine", 3),
+    ("The face is live!", "!", 12),
+];
+
+#[test]
+fn each_refusal_is_held_in_every_kind_of_source() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    for (file, field, place) in [
+        ("site/copy/install.md", "paragraph", "site/copy/install.md"),
+        ("site/copy/door.md", "door", "site/copy/door.md"),
+        ("site/wheel/0-hub.md", "paragraph", "site/wheel/0-hub.md"),
+        (
+            "site/wheel/0-hub.toml",
+            "theme",
+            "site/wheel/0-hub.toml: its theme",
+        ),
+        ("site/wheel/0-hub.toml", "station", "site/wheel/0-hub.toml:"),
+        (
+            "site/wheel/layers.toml",
+            "title",
+            "site/wheel/layers.toml: its title",
+        ),
+        ("site/site.toml", "summary", "site/site.toml: its summary"),
+        ("site/glossary.toml", "definition", "site/glossary.toml:"),
+        (
+            "entries/0-salt-and-void/function.md",
+            "entry",
+            "entries/0-salt-and-void/function.md",
+        ),
+    ] {
+        let path = s.path().join(file);
+        let original = fs::read_to_string(&path).ok();
+        for (sentence, word, clause) in VOICE_REFUSALS {
+            match field {
+                "paragraph" => write(
+                    s.path(),
+                    file,
+                    &format!("{}\n\n{sentence}\n", original.as_deref().unwrap()),
+                ),
+                "door" => write(
+                    s.path(),
+                    file,
+                    &format!("{sentence}\n\n[The first entry](/entries/0-salt-and-void/)\n"),
+                ),
+                "entry" => write(s.path(), file, sentence),
+                "definition" => common::glossary(
+                    s.path(),
+                    &format!(
+                        "[[term]]\nname = \"A made-up term\"\nforms = [\"made-up term\"]\ndefinition = {sentence:?}\nown = true\n"
+                    ),
+                ),
+                _ => {
+                    let mut data: toml::Value =
+                        toml::from_str(original.as_deref().unwrap()).unwrap();
+                    if field == "station" {
+                        data["set"][0]["station"][0]["line"] = sentence.into();
+                    } else {
+                        data[field] = sentence.into();
+                    }
+                    write(s.path(), file, &toml::to_string(&data).unwrap());
+                }
+            }
+            let refusal = format!("\"{word}\" breaks clause {clause} of site/voice.md");
+            has(s.path(), &refusal);
+            let found = problems(s.path());
+            assert!(
+                found.iter().any(|p| p.contains(place)
+                    && p.contains(&refusal)
+                    && (field != "station" || p.contains("Banishing"))
+                    && (field != "definition" || p.contains("A made-up term"))),
+                "{file}, {field}, {sentence:?}: {found:#?}"
+            );
+            if let Some(text) = &original {
+                write(s.path(), file, text);
+            } else {
+                fs::remove_file(&path).unwrap();
+            }
+        }
+    }
+}
+
+#[test]
+fn the_facets_notes_are_read_and_judged_as_any_text() {
+    use site::check::{Text, texts, voiced};
+    use site::voice::Place;
+
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let gathered = texts(s.path());
+    for facet in site::source::FACETS {
+        let at = format!("tools/site/src/source.rs: the note of {}", facet.key);
+        let notes: Vec<_> = gathered.iter().filter(|t| t.at == at).collect();
+        assert_eq!(notes.len(), 1, "{at}: {notes:#?}");
+        assert_eq!(notes[0].words, facet.note);
+        assert!(!notes[0].markdown);
+        assert_eq!(notes[0].place, Place::Elsewhere);
+        for (sentence, word, clause) in VOICE_REFUSALS {
+            let found = voiced(&Text {
+                at: at.clone(),
+                words: sentence.to_owned(),
+                markdown: false,
+                place: Place::Elsewhere,
+            });
+            assert_eq!(found.len(), 1, "{found:#?}");
+            assert!(found[0].starts_with(&at), "{found:#?}");
+            assert!(
+                found[0].contains(&format!(
+                    "\"{word}\" breaks clause {clause} of site/voice.md"
+                )),
+                "{found:#?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn a_first_person_stands_in_the_notes_and_the_reflections_alone() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    for (file, _) in site::source::SECTIONS {
+        let rel = format!("entries/0-salt-and-void/{file}");
+        let witness = matches!(file, "field-notes.md" | "reflections.md");
+        write(s.path(), &rel, "I watched the second hand.\n");
+        if witness {
+            lacks(s.path(), &["site/voice.md"]);
+            for (sentence, word, clause) in VOICE_REFUSALS.into_iter().filter(|(_, _, n)| *n != 3) {
+                write(s.path(), &rel, sentence);
+                has(
+                    s.path(),
+                    &format!("{rel}: \"{word}\" breaks clause {clause} of site/voice.md"),
+                );
+            }
+        } else {
+            has(
+                s.path(),
+                &format!("{rel}: \"I\" breaks clause 3 of site/voice.md"),
+            );
+        }
+        write(s.path(), &rel, "The second hand turns.\n");
+    }
+}
+
+#[test]
+fn what_a_page_does_not_show_as_prose_is_not_read() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    for text in [
+        "> You turn it.\n",
+        "The code is `you turn it`.\n",
+        "[The face](/your-own/) turns.\n",
+        "The source says \"you turn it\".\n",
+        "The source says 'you turn it'.\n",
+    ] {
+        write(s.path(), "entries/0-salt-and-void/synthesis.md", text);
+        lacks(s.path(), &["site/voice.md"]);
+    }
+    let mut glossary: toml::Value = toml::from_str(common::TONOS).unwrap();
+    glossary["term"][0]["source"][0]["cite"] = "The source says you turn it".into();
+    glossary["term"][0]["source"][0]["at"] = "Where you turn it".into();
+    common::glossary(s.path(), &toml::to_string(&glossary).unwrap());
+    lacks(s.path(), &["site/voice.md"]);
+}
+
+#[test]
+fn the_references_cases_are_held_by_the_check() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let path = s.path().join("site/voice.md");
+    let original = fs::read_to_string(&path).unwrap();
+    let line = original
+        .lines()
+        .find(|line| {
+            line.starts_with("refuse 3") && line.ends_with("| I chose copper for the hands.")
+        })
+        .unwrap();
+    fs::write(
+        &path,
+        original.replacen(line, "pass | I chose copper for the hands.", 1),
+    )
+    .unwrap();
+    has(s.path(), "site/voice.md: its case");
+    let (before, block) = original.split_once("```cases\n").unwrap();
+    let (_, after) = block.split_once("```").unwrap();
+    fs::write(&path, format!("{before}{after}")).unwrap();
+    has(s.path(), "site/voice.md:");
+    fs::remove_file(&path).unwrap();
+    has(s.path(), "site/voice.md: cannot be read");
+}
+
+#[test]
+fn the_repositorys_own_text_keeps_the_voice() {
+    assert_eq!(site::check::voice(&common::repo()), Vec::<String>::new());
+}

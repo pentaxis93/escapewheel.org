@@ -10,6 +10,208 @@ use crate::glossary;
 use crate::markdown;
 use crate::song::CEILING;
 use crate::source::{self, Apart, Entry, Face, Layers, Part, Prayer, Term, Words};
+use crate::voice;
+
+/// One text a page shows, as the voice's check reads it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Text {
+    /// Where it is written, as a problem names it.
+    pub at: String,
+    pub words: String,
+    /// Whether its words are Markdown, or one plain line.
+    pub markdown: bool,
+    pub place: voice::Place,
+}
+
+/// Every text a page shows, where it is written. A source that cannot be
+/// read is another rule's to report, and is passed over here.
+#[must_use]
+pub fn texts(root: &Path) -> Vec<Text> {
+    use voice::Place::{Elsewhere, Witness};
+
+    let mut out = Vec::new();
+    let mut add = |at: String, words: &str, markdown, place| {
+        out.push(Text {
+            at,
+            words: words.to_owned(),
+            markdown,
+            place,
+        });
+    };
+    if let Ok(files) = source::listing(&root.join("site/copy")) {
+        for (name, path) in files {
+            if name.ends_with(".md")
+                && let Ok(words) = fs::read_to_string(path)
+            {
+                add(format!("site/copy/{name}"), &words, true, Elsewhere);
+            }
+        }
+    }
+    for part in source::parts(root).0 {
+        let at = format!("site/wheel/{}", part.stem);
+        add(format!("{at}.md"), &part.telling, true, Elsewhere);
+        let at = format!("{at}.toml");
+        add(
+            format!("{at}: its label"),
+            &part.facts.label,
+            false,
+            Elsewhere,
+        );
+        add(
+            format!("{at}: its theme"),
+            &part.facts.theme,
+            false,
+            Elsewhere,
+        );
+        for (i, set) in part.facts.sets.iter().enumerate() {
+            if let Some(words) = &set.heading {
+                add(
+                    format!("{at}: set {}'s heading", i + 1),
+                    words,
+                    false,
+                    Elsewhere,
+                );
+            }
+            if let Some(words) = &set.text {
+                add(
+                    format!("{at}: set {}'s text", i + 1),
+                    words,
+                    true,
+                    Elsewhere,
+                );
+            }
+            for station in &set.stations {
+                if let Some(words) = &station.line {
+                    add(
+                        format!("{at}: the line of {}", station.name),
+                        words,
+                        false,
+                        Elsewhere,
+                    );
+                }
+            }
+        }
+        for seed in &part.facts.seeds {
+            if let Some(words) = &seed.line {
+                add(
+                    format!("{at}: the line of {}", seed.name),
+                    words,
+                    false,
+                    Elsewhere,
+                );
+            }
+        }
+    }
+    if let Ok(Some(layers)) = source::layers(root) {
+        let at = "site/wheel/layers.toml";
+        add(format!("{at}: its title"), &layers.title, false, Elsewhere);
+        if let Some(words) = &layers.pending {
+            add(format!("{at}: its pending"), words, false, Elsewhere);
+        }
+        if let Some(words) = &layers.text {
+            add(format!("{at}: its text"), words, true, Elsewhere);
+        }
+        for layer in &layers.layers {
+            add(
+                format!("{at}: the line of {}", layer.name),
+                &layer.line,
+                false,
+                Elsewhere,
+            );
+        }
+    }
+    if let Ok(settings) = source::settings(root) {
+        add(
+            "site/site.toml: its description".to_owned(),
+            &settings.description,
+            false,
+            Elsewhere,
+        );
+        add(
+            "site/site.toml: its summary".to_owned(),
+            &settings.summary,
+            false,
+            Elsewhere,
+        );
+    }
+    for facet in source::FACETS {
+        add(
+            format!("tools/site/src/source.rs: the note of {}", facet.key),
+            facet.note,
+            false,
+            Elsewhere,
+        );
+    }
+    if let Ok(terms) = source::glossary(root) {
+        for term in terms {
+            add(
+                format!("site/glossary.toml: {}", term.name),
+                &term.definition,
+                true,
+                Elsewhere,
+            );
+        }
+    }
+    for entry in source::entries(root).0 {
+        for (file, label) in source::SECTIONS {
+            if let Some((_, words)) = entry.sections.iter().find(|(name, _)| *name == label) {
+                let place = if matches!(file, "field-notes.md" | "reflections.md") {
+                    Witness
+                } else {
+                    Elsewhere
+                };
+                add(format!("entries/{}/{file}", entry.slug), words, true, place);
+            }
+        }
+    }
+    out
+}
+
+/// What the voice refuses in `text`, one problem's line to each word.
+#[must_use]
+pub fn voiced(text: &Text) -> Vec<String> {
+    let blocks = if text.markdown {
+        voice::prose(&text.words)
+    } else {
+        vec![text.words.clone()]
+    };
+    blocks
+        .iter()
+        .flat_map(|block| voice::refusals(block, text.place))
+        .map(|refusal| {
+            let rule = match refusal.clause {
+                1 => "the text never speaks to its reader",
+                2 => "no \"we\" and no \"our\"",
+                3 => "a first person stands only in an entry's Field notes and Reflections",
+                _ => "no exclamation mark",
+            };
+            format!(
+                "{}: \"{}\" breaks clause {} of site/voice.md: {rule}",
+                text.at, refusal.word, refusal.clause
+            )
+        })
+        .collect()
+}
+
+/// The site's voice (`site/voice.md`), where a machine can hold it: what
+/// `voiced` finds in each of `texts`, and each of the reference's own
+/// cases that is judged otherwise than it is marked.
+#[must_use]
+pub fn voice(root: &Path) -> Vec<String> {
+    let mut problems: Vec<_> = texts(root).iter().flat_map(voiced).collect();
+    match fs::read_to_string(root.join("site/voice.md")) {
+        Ok(reference) => match voice::misjudged(&reference) {
+            Ok(cases) => problems.extend(
+                cases
+                    .into_iter()
+                    .map(|line| format!("site/voice.md: its case {line}")),
+            ),
+            Err(error) => problems.push(format!("site/voice.md: {error}")),
+        },
+        Err(error) => problems.push(format!("site/voice.md: cannot be read: {error}")),
+    }
+    problems
+}
 
 /// What a check found: the entries and their faces, ready to render, or every
 /// problem.
@@ -305,6 +507,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             Words::default()
         }
     };
+    problems.extend(voice(root));
     if problems.is_empty() {
         Ok(Checked {
             entries: ready,
