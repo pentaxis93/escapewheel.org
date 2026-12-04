@@ -1,20 +1,23 @@
 /* The home page's opening, and the colophon. */
 h1.label { margin-top: var(--space-12); }
 /* The door, under the title: what the Wheel is, said once and plainly,
-   beside the first entry's face, drawn at half the dial in its own bezel. */
-.door { --dial-size: calc(var(--geometry-dial) / 2); --dial-ring: 8px; display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-6); }
+   beside the newest entry's face, drawn at half the dial in its own bezel. */
+.door { --dial-size: calc(var(--geometry-dial) / 2); --dial-ring: 8px; display: flex; align-items: flex-start; gap: var(--space-8); margin-top: var(--space-6); }
 .door .well { width: calc(var(--dial-size) + 2 * var(--dial-ring)); padding: var(--dial-ring); }
 /* The door's face is a link a keyboard meets, so its focus ring is round. */
 .door .face-link:focus-visible { border-radius: 50%; }
 .door-copy { font: var(--type-lead)/1.5 var(--font-text); max-width: calc(var(--measure-text) * 1ch); text-wrap: pretty; }
+/* The copy starts beside the dial inside its bezel, even when it is taller. */
+.door > .face-link + .door-copy { margin-top: var(--dial-ring); }
 .door-copy p { margin: 0; }
+.door-copy p:first-child { font-size: var(--type-opening); line-height: 1.35; }
+.door-copy p + p { margin-top: var(--space-4); }
 /* Where a reader goes next is set as a face's caption is on the map. */
-.door-copy p + p { margin-top: var(--space-2); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
-.door-copy p + p a { text-decoration: none; }
-.door-copy p + p a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.door-copy p:last-child:not(:first-child) { margin-top: var(--space-2); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
+.door-copy p:last-child:not(:first-child) a { text-decoration: none; }
+.door-copy p:last-child:not(:first-child) a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .lead { font: var(--type-lead)/1.5 var(--font-text); max-width: calc(var(--measure-text) * 1ch); margin: var(--space-6) 0 var(--space-16); text-wrap: pretty; }
 .lead p { margin: 0 0 var(--space-4); }
-.lead > p:first-child { font-size: var(--type-opening); line-height: 1.35; }
 /* The opening's figure: the three ideas and what comes of them, drawn in a
    pass's own grammar. One rule runs down the gutter, as between a pass's two
    columns. Chora's paragraph stands beside an open mark on one side of it,
@@ -50,6 +53,7 @@ h1.label { margin-top: var(--space-12); }
 .colophon .data { margin-top: var(--space-8); }
 @media (max-width: 720px) {
   .door { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+  .door > .face-link + .door-copy { margin-top: 0; }
   h1.label { margin-top: var(--space-8); }
   .lead { margin-bottom: var(--space-12); }
 }

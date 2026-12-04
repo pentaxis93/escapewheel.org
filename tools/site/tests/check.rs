@@ -565,22 +565,23 @@ fn the_door_leads_to_the_first_entry() {
 
 #[test]
 fn the_home_copy_names_its_ideas_in_the_figures_form() {
-    let refused = "site/copy/home.md: its ideas are three paragraphs after its first";
+    let refused = "site/copy/home.md: its ideas are its first three paragraphs, each opening with its name in bold, and a paragraph follows them on what comes of them; no other paragraph opens in bold";
     let s = site();
     for copy in [
-        // Two ideas, or four, or none after them, or one named later.
-        "First.\n\n**A** one.\n\n**B** two.\n\nAfter.\n",
-        "First.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n\n**D** four.\n\nAfter.\n",
-        "First.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n",
-        "First.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n\n**E** again.\n",
-        "**First** in bold.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n",
+        // Two ideas, four, no paragraph after them, another named later,
+        // or a plain paragraph before the three.
+        "**A** one.\n\n**B** two.\n\nAfter.\n",
+        "**A** one.\n\n**B** two.\n\n**C** three.\n\n**D** four.\n\nAfter.\n",
+        "**A** one.\n\n**B** two.\n\n**C** three.\n",
+        "**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n\n**E** again.\n",
+        "First.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n",
     ] {
         write(s.path(), "site/copy/home.md", copy);
         has(s.path(), refused);
     }
     // Three ideas and what comes of them, or none at all, pass.
     for copy in [
-        "First.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n\nMore.\n",
+        "**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n\nMore.\n",
         "First.\n\nAfter.\n",
     ] {
         write(s.path(), "site/copy/home.md", copy);

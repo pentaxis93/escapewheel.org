@@ -42,8 +42,8 @@ pub struct Drawn {
 pub enum Card {
     /// The home card, drawn at `card.png`: the mark in a dial, over the hook.
     Home {
-        /// The home copy's first paragraph, as `Three ancient ideas. One
-        /// escape wheel.`
+        /// The door's first paragraph, as `Three ancient ideas. One escape
+        /// wheel.`, or the home copy's where the site has no door.
         hook: String,
     },
     /// An entry's card: its face in a dial, over its name and its sign.
@@ -1365,14 +1365,13 @@ fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
     let mark = without(mark, "<style>", "</style>");
     let (a, b) = (breath(SIDES[0]), breath(SIDES[1]));
     Ok(format!(
-        "{}<div class=\"genesis\">\n<div class=\"pole a\">\n{a}{}</div>\n<div class=\"pole b\">\n{b}{}</div>\n<div class=\"alternation\">\n<span class=\"breaths\">{a}{b}{a}{b}</span>\n{}</div>\n<div class=\"issue\">\n<span class=\"issue-mark\" aria-hidden=\"true\">{}</span>\n{}</div>\n</div>\n{}",
+        "<div class=\"genesis\">\n<div class=\"pole a\">\n{a}{}</div>\n<div class=\"pole b\">\n{b}{}</div>\n<div class=\"alternation\">\n<span class=\"breaths\">{a}{b}{a}{b}</span>\n{}</div>\n<div class=\"issue\">\n<span class=\"issue-mark\" aria-hidden=\"true\">{}</span>\n{}</div>\n</div>\n{}",
         blocks[0],
         blocks[1],
         blocks[2],
-        blocks[3],
         mark.trim(),
-        blocks[4],
-        blocks[5..].concat(),
+        blocks[3],
+        blocks[4..].concat(),
     ))
 }
 
@@ -1391,10 +1390,10 @@ fn newest(entries: &[(Entry, Option<Face>)]) -> Option<&(Entry, Option<Face>)> {
 /// the Wheel is and where a reader goes next. The face follows the Wheel as
 /// entries go up, with no hand at each (the operator's decision of
 /// 2026-12-01). Nothing beside it names that entry, so the face is a link a
-/// keyboard and a screen reader meet too, named for its entry. The copy's
-/// terms are linked, and its own links stand as written. A site with no
-/// entry yet shows the copy alone.
-fn door(copy: &str, links: &Links, entries: &[(Entry, Option<Face>)]) -> Result<String, String> {
+/// keyboard and a screen reader meet too, named for its entry. No term in
+/// the copy is linked: the door's links are only the routes in. A site with
+/// no entry yet shows the copy alone.
+fn door(copy: &str, entries: &[(Entry, Option<Face>)]) -> Result<String, String> {
     let face = newest(entries).map_or_else(String::new, |(entry, face)| {
         format!(
             "<a class=\"face-link\" href=\"{}\" aria-label=\"{}, the newest entry\">{}</a>\n",
@@ -1405,7 +1404,7 @@ fn door(copy: &str, links: &Links, entries: &[(Entry, Option<Face>)]) -> Result<
     });
     Ok(format!(
         "<div class=\"door\">\n{face}<div class=\"door-copy\">\n{}</div>\n</div>\n",
-        markdown::render_linked(copy, links)?
+        markdown::render(copy)?
     ))
 }
 
@@ -3613,14 +3612,14 @@ fn sign(entry: &Entry, place: &Place, words: &Words) -> String {
     }
 }
 
-/// The home card's hook: the text of the home copy's first paragraph.
-fn hook(copy: &str) -> Result<String, String> {
+/// The home card's hook: the door's first paragraph, or the home copy's
+/// where the site has no door. `file` names the copy selected.
+fn hook(copy: &str, file: &str) -> Result<String, String> {
     let hook = markdown::first_paragraph(copy);
     if hook.trim().is_empty() {
-        return Err(
-            "site/copy/home.md: its first paragraph is the home card's words, and it has none"
-                .to_owned(),
-        );
+        return Err(format!(
+            "{file}: its first paragraph is the home card's words, and it has none"
+        ));
     }
     Ok(hook)
 }
@@ -3758,7 +3757,12 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .collect();
     let links = Links::new(&forms);
     let home_copy = read(root, "site/copy/home.md").map_err(one)?;
-    let hook = hook(&home_copy).map_err(one)?;
+    let door_copy = source::door(root).map_err(one)?;
+    let (hook_copy, hook_file) = match door_copy.as_deref() {
+        Some(copy) => (copy, "site/copy/door.md"),
+        None => (home_copy.as_str(), "site/copy/home.md"),
+    };
+    let hook = hook(hook_copy, hook_file).map_err(one)?;
     let frame = Frame {
         template,
         settings,
@@ -3871,11 +3875,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .zip(addresses[1..].iter().map(String::as_str))
         .collect();
 
-    let door_copy = source::door(root).map_err(one)?;
     let home = format!(
         "<h1 class=\"label\">The Wheel</h1>\n{}<section class=\"lead\">\n{}</section>\n<h2 class=\"label\">{}</h2>\n{}{}{}",
         match &door_copy {
-            Some(copy) => door(copy, &links, entries).map_err(one)?,
+            Some(copy) => door(copy, entries).map_err(one)?,
             None => String::new(),
         },
         lead(&home_copy, &links, &frame.mark).map_err(one)?,

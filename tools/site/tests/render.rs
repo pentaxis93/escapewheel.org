@@ -104,7 +104,7 @@ fn an_empty_site_renders() {
         // reads no SVG, and as a home screen's icon.
         "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\n<link rel=\"icon\" href=\"/assets/mark-small.svg\" type=\"image/svg+xml\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">",
         "<p>Notes from the escapement</p>",
-        "<p>Three ancient ideas. One escape wheel.</p>",
+        "<section class=\"lead\">\n<div class=\"genesis\">",
         // The copy says that more are coming.
         "few of its faces exist. More are on their way, and\n<a href=\"/feed.xml\">the feed</a> follows the unfolding.</p>\n</section>\n<h2 class=\"label\">The five domains</h2>",
     ] {
@@ -543,8 +543,15 @@ fn a_card_that_changes_takes_a_new_address_and_its_page_keeps_its_own() {
 }
 
 #[test]
-fn the_home_card_carries_the_home_copys_hook_and_says_what_it_shows() {
+fn the_home_card_carries_the_doors_first_paragraph() {
     let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::write(
+        s.path(),
+        "site/copy/door.md",
+        &fs::read_to_string(common::repo().join("site/copy/door.md")).unwrap(),
+    );
+    common::write(s.path(), "site/copy/home.md", "Home opening.\n\nMore.\n");
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let (_, card) = card_of(&out, "index.html");
@@ -557,6 +564,41 @@ fn the_home_card_carries_the_home_copys_hook_and_says_what_it_shows() {
         home.contains("<meta property=\"og:image:alt\" content=\"The mark of escapewheel.org, an escape wheel, in a watch dial on a dark ground, over the words “Three ancient ideas. One escape wheel.” and the site&#39;s name\">"),
         "{home}"
     );
+
+    // With no door the home copy supplies the hook.
+    fs::remove_file(s.path().join("site/copy/door.md")).unwrap();
+    common::write(s.path(), "site/copy/home.md", "Another opening.\n\nMore.\n");
+    rendered(s.path(), &out, false);
+    let (_, card) = card_of(&out, "index.html");
+    assert!(
+        card.contains("Home { hook: \"Another opening.\" }"),
+        "{card}"
+    );
+}
+
+#[test]
+fn the_home_card_names_the_copy_that_has_no_first_paragraph() {
+    for file in ["site/copy/home.md", "site/copy/door.md"] {
+        let s = site();
+        common::write(s.path(), "site/copy/home.md", "Home.\n");
+        common::write(s.path(), file, "---\n");
+        let problems = render(
+            s.path(),
+            &s.path().join("out"),
+            &Mode {
+                preview: false,
+                cards: &FakeCards,
+            },
+        )
+        .unwrap_err();
+        assert_eq!(
+            problems,
+            vec![format!(
+                "{file}: its first paragraph is the home card's words, and it has none"
+            )],
+            "{file}"
+        );
+    }
 }
 
 #[test]
@@ -1643,9 +1685,9 @@ fn the_opening_sets_its_three_ideas_and_what_comes_of_them_as_one_figure() {
         lead.find(part)
             .unwrap_or_else(|| panic!("{part:?} in {lead}"))
     };
-    // The first line stands before the figure, and the rest after it.
+    // The figure opens the lead, and the remaining copy follows it.
     let order = [
-        at("<p>Three ancient ideas. One escape wheel.</p>\n<div class=\"genesis\">"),
+        at("<section class=\"lead\">\n<div class=\"genesis\">"),
         // Chora stands beside the open mark, and Zoe beside the closed one,
         // as a clearing and a charging are marked.
         at(
@@ -1698,18 +1740,21 @@ fn the_door_says_what_the_wheel_is_beside_its_newest_entrys_face() {
     common::write(
         s.path(),
         "site/copy/door.md",
-        "The Wheel is a sequence of watch faces for Wear OS.\n\n[The first entry](/entries/0-salt-and-void/)\n",
+        &fs::read_to_string(common::repo().join("site/copy/door.md")).unwrap(),
+    );
+    common::glossary(
+        s.path(),
+        "[[term]]\nname = \"Wu wei\"\nforms = [\"wu wei\"]\ndefinition = \"A made-up definition.\"\nown = true\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let home = fs::read_to_string(out.join("index.html")).unwrap();
-    // It stands under the heading and before the opening, which it leaves
-    // as it was.
+    // It stands under the heading and before the figure that opens the lead.
     let from = home
         .find("<h1 class=\"label\">The Wheel</h1>\n<div class=\"door\">\n")
         .unwrap_or_else(|| panic!("{home}"));
     let to = home
-        .find("</div>\n<section class=\"lead\">\n<p>Three ancient ideas. One escape wheel.</p>")
+        .find("</div>\n<section class=\"lead\">\n<div class=\"genesis\">")
         .unwrap_or_else(|| panic!("{home}"));
     let door = &home[from..to];
     // The newest entry's face, and no other, leads to its entry, named for
@@ -1721,22 +1766,33 @@ fn the_door_says_what_the_wheel_is_beside_its_newest_entrys_face() {
         "{door}"
     );
     assert_eq!(door.matches("data-face=").count(), 1, "{door}");
-    // The copy stands as written: its term linked, and its own link kept.
+    // The copy has only its three routes in; terms first link beneath it.
+    let copy = &door[door.find("<div class=\"door-copy\">").unwrap()..];
+    let paragraphs = [
+        "<p>Three ancient ideas. One escape wheel.</p>",
+        "<p>A sequence of watch faces. Each holds one state, innate and timeless: the\nstrength of a tiger, wu wei, the stillness of equanimity.</p>",
+        "<p>No image stands in for a face. The one shown here is its own code, drawn\nlive, keeping this screen's time.</p>",
+        "<p><a href=\"/entries/0-salt-and-void/\">The first entry</a> · <a href=\"/method/\">The method</a> · <a href=\"/approaches/\">Approaches</a></p>",
+    ].join("\n");
+    assert!(copy.contains(&paragraphs), "{copy}");
+    assert_eq!(copy.matches("<p>").count(), 4, "{copy}");
+    assert_eq!(copy.matches("<a ").count(), 3, "{copy}");
+    assert!(!copy.contains("class=\"term\""), "{copy}");
     assert!(
-        door.contains(
-            "<div class=\"door-copy\">\n<p>The Wheel is a sequence of watch faces for <a class=\"term\" href=\"/glossary/#wear-os\">Wear OS</a>.</p>\n<p><a href=\"/entries/0-salt-and-void/\">The first entry</a></p>\n</div>"
-        ),
-        "{door}"
+        home[to..]
+            .contains("of which <a class=\"term\" href=\"/glossary/#wu-wei\">wu wei</a> is one"),
+        "{home}"
     );
     // The twin opens with it, its link led to the entry's twin.
     let twin = fs::read_to_string(out.join("index.md")).unwrap();
     assert!(
         twin.starts_with(
-            "# The Wheel\n\nThe Wheel is a sequence of watch faces for Wear OS.\n\n[The first entry](/entries/0-salt-and-void/index.md)\n\nThree ancient ideas. One escape wheel.\n"
+            "# The Wheel\n\nThree ancient ideas. One escape wheel.\n\nA sequence of watch faces."
         ),
         "{twin}"
     );
-    // The card's words are still the home copy's first line, and the door
+    assert!(twin.contains("[The method](/method/index.md)"), "{twin}");
+    // The card keeps the hook that now stands at the door, and the door
     // is searched with the page.
     let (_, card) = card_of(&out, "index.html");
     assert!(
@@ -1745,14 +1801,14 @@ fn the_door_says_what_the_wheel_is_beside_its_newest_entrys_face() {
     );
     let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
     assert!(
-        index.contains("The Wheel is a sequence of watch faces for Wear OS."),
+        index.contains("A sequence of watch faces. Each holds one state, innate and timeless:"),
         "{index}"
     );
-    // The glossary counts the door's use of its term.
+    // The glossary counts the home page's use of wu wei beneath the door.
     let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
-    let wear = &glossary[glossary.find("<dt id=\"wear-os\">").unwrap()..];
-    let wear = &wear[..wear.find("</dd>").unwrap()];
-    assert!(wear.contains("<a href=\"/\">The Wheel</a>"), "{wear}");
+    let wu = &glossary[glossary.find("<dt id=\"wu-wei\">").unwrap()..];
+    let wu = &wu[..wu.find("</dd>").unwrap()];
+    assert!(wu.contains("<a href=\"/\">The Wheel</a>"), "{wu}");
     // An entry published on a later day is the newest, whatever its number.
     let toml = s.path().join("entries/0-salt-and-void/entry.toml");
     let later = fs::read_to_string(&toml)
@@ -1793,7 +1849,7 @@ fn a_site_with_no_door_copy_has_no_door_and_one_with_no_entry_no_face() {
     assert!(!home.contains("class=\"door\""), "{home}");
     let twin = fs::read_to_string(out.join("index.md")).unwrap();
     assert!(
-        twin.starts_with("# The Wheel\n\nThree ancient ideas."),
+        twin.starts_with("# The Wheel\n\n**Chora** is the receptacle"),
         "{twin}"
     );
 }
@@ -2976,7 +3032,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         records[0]["text"]
             .as_str()
             .unwrap()
-            .starts_with("Three ancient ideas."),
+            .starts_with("Chora is the receptacle"),
         "{}",
         records[0]["text"]
     );

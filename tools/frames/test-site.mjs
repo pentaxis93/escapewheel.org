@@ -31,7 +31,7 @@
 // sizes of a small face and of the figure are the design's, wide and at a
 // phone's width; a tag's comma stays on its tag's line, and a tag of two words stays whole, at a phone's width;
 // the specimen shows the nine type sizes, each captioned as it is set, and the door's face at 213 px;
-// the door's line of links leads to the first entry, then to Approaches, whose
+// the door's line of links leads to the first entry, the method, and Approaches, whose
 // every face's link answers; and no page scrolls sideways at a phone's width.
 //
 // Usage: node tools/frames/test-site.mjs
@@ -1147,8 +1147,8 @@ window.ready = true;
 }
 {
   // The door's line of links and the Approaches page, in the site bin/check
-  // rendered to target/check-a: on the home page the door's second line leads
-  // to the first entry and then to Approaches; on Approaches, at 360 px,
+  // rendered to target/check-a: the door's last paragraph leads to the first
+  // entry, the method, and Approaches; on Approaches, at 360 px,
   // nothing scrolls sideways, and every face's link is a /faces/…/ address
   // that answers 200.
   const site = await serve(join(root, "target/check-a"));
@@ -1157,11 +1157,11 @@ window.ready = true;
   await p.goto(`${site.origin}/`);
   await settle(p);
   const door = await p.evaluate(() => {
-    // The door's sentence may link a term; its line of links is the last paragraph.
+    // The door's only copy links are the routes in, in its last paragraph.
     const line = [...document.querySelectorAll(".door-copy p")].at(-1);
     return line ? [...line.querySelectorAll("a")].map(a => a.getAttribute("href")) : [];
   });
-  check(JSON.stringify(door) === JSON.stringify(["/entries/0-salt-and-void/", "/approaches/"]), `the door's second line leads to the first entry, then to Approaches (${door.join(", ") || "no links"})`);
+  check(JSON.stringify(door) === JSON.stringify(["/entries/0-salt-and-void/", "/method/", "/approaches/"]), `the door's last paragraph leads to the first entry, the method, and Approaches (${door.join(", ") || "no links"})`);
   await p.goto(`${site.origin}/approaches/`);
   await settle(p);
   check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "at 360 px /approaches/ fits the screen");
