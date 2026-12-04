@@ -1,6 +1,6 @@
 //! The voice's four enumerable rules, applied to the words a text shows.
 
-use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
+use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 
 /// Where a text stands, for the one rule that depends on it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -16,6 +16,102 @@ pub enum Place {
 pub struct Refusal {
     pub clause: u8,
     pub word: String,
+}
+
+/// One of the reference's cases: a text, where it stands, and how it is
+/// marked, as passing or as refused by one clause.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Case {
+    pub refused_by: Option<u8>,
+    pub place: Place,
+    pub text: String,
+}
+
+/// The cases of the reference's one block of cases.
+///
+/// # Errors
+///
+/// A reference with no such block, or more than one, or a line of the
+/// block that is not a case.
+pub fn cases(reference: &str) -> Result<Vec<Case>, String> {
+    let mut block = None::<String>;
+    let mut reading = false;
+    for event in Parser::new_ext(reference, Options::empty()) {
+        match event {
+            Event::Start(Tag::CodeBlock(CodeBlockKind::Fenced(info)))
+                if info.as_ref() == "cases" =>
+            {
+                if block.replace(String::new()).is_some() {
+                    return Err("more than one cases block".to_owned());
+                }
+                reading = true;
+            }
+            Event::Text(text) if reading => block.as_mut().unwrap().push_str(&text),
+            Event::End(TagEnd::CodeBlock) => reading = false,
+            _ => {}
+        }
+    }
+    let block = block.ok_or_else(|| "no cases block".to_owned())?;
+    block
+        .lines()
+        .enumerate()
+        .filter(|(_, line)| !line.trim().is_empty())
+        .map(|(index, line)| {
+            let invalid = || format!("cases block line {} is not a case: {line}", index + 1);
+            let (mark, text) = line.split_once('|').ok_or_else(invalid)?;
+            let words: Vec<_> = mark.split_whitespace().collect();
+            let refused_by = match words.as_slice() {
+                ["pass"] | ["pass", "witness"] => None,
+                ["refuse", clause] | ["refuse", clause, "witness"] => Some(match *clause {
+                    "1" => 1,
+                    "2" => 2,
+                    "3" => 3,
+                    "12" => 12,
+                    _ => return Err(invalid()),
+                }),
+                _ => return Err(invalid()),
+            };
+            Ok(Case {
+                refused_by,
+                place: if words.last() == Some(&"witness") {
+                    Place::Witness
+                } else {
+                    Place::Elsewhere
+                },
+                text: text.trim().to_owned(),
+            })
+        })
+        .collect()
+}
+
+/// Each of the reference's cases that is judged otherwise than it is
+/// marked, one line to a case: its text, its mark, and what it drew.
+///
+/// # Errors
+///
+/// What `cases` refuses.
+pub fn misjudged(reference: &str) -> Result<Vec<String>, String> {
+    let mut out = Vec::new();
+    for case in cases(reference)? {
+        let found: Vec<_> = prose(&case.text)
+            .iter()
+            .flat_map(|block| refusals(block, case.place))
+            .collect();
+        let agrees = match case.refused_by {
+            None => found.is_empty(),
+            Some(clause) => !found.is_empty() && found.iter().all(|r| r.clause == clause),
+        };
+        if !agrees {
+            let mut mark = case
+                .refused_by
+                .map_or_else(|| "pass".to_owned(), |clause| format!("refuse {clause}"));
+            if case.place == Place::Witness {
+                mark.push_str(" witness");
+            }
+            out.push(format!("{:?}, marked {mark}: drew {found:?}", case.text));
+        }
+    }
+    Ok(out)
 }
 
 /// The words `markdown` shows, one string to each block of its text: a
@@ -360,5 +456,51 @@ mod tests {
         ] {
             assert_eq!(clauses(line, Place::Elsewhere), [3], "{line}");
         }
+    }
+
+    /// The repository's own reference.
+    fn reference() -> String {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../site/voice.md");
+        std::fs::read_to_string(path).unwrap()
+    }
+
+    #[test]
+    fn the_references_cases_are_read_from_its_one_block() {
+        let found = cases(&reference()).unwrap();
+        assert!(found.len() >= 40, "{}", found.len());
+        assert!(found.contains(&Case {
+            refused_by: Some(3),
+            place: Place::Elsewhere,
+            text: "I chose copper for the hands.".to_owned(),
+        }));
+        assert!(found.contains(&Case {
+            refused_by: None,
+            place: Place::Witness,
+            text: "I chose copper for the hands.".to_owned(),
+        }));
+        // No block, two blocks, and a line that is no case are each refused.
+        assert!(cases("# A reference\n\nNo block.\n").is_err());
+        let block = "```cases\npass | A line.\n```\n";
+        assert!(cases(&format!("{block}\n{block}")).is_err());
+        for line in [
+            "A line with no mark.",
+            "maybe | A line.",
+            "refuse | A line.",
+            "refuse 4 | A line.",
+            "pass 3 | A line.",
+        ] {
+            assert!(
+                cases(&format!("```cases\n{line}\n```\n")).is_err(),
+                "{line}"
+            );
+        }
+    }
+
+    #[test]
+    fn the_references_cases_are_judged_as_they_are_marked() {
+        assert_eq!(misjudged(&reference()), Ok(Vec::<String>::new()));
+        // A case marked wrongly is named, with what it drew.
+        let wrong = "```cases\npass | It is your watch.\nrefuse 2 | A watch of one's own.\nrefuse 1 | We turn it for you.\n```\n";
+        assert_eq!(misjudged(wrong).unwrap().len(), 3);
     }
 }

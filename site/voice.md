@@ -1,0 +1,456 @@
+# The site's voice
+
+This file is the reference for the voice of escapewheel.org. Every text of
+the site is held to it: the pages' copy, the Wheel's own tellings, the
+glossary's definitions, and each section of each entry. So is every session
+and every skill that writes for the site, which reads it here, in the
+repository, or as the site serves it, at `/voice.md`. The decision that the
+voice has one reference is recorded in the repository, under `docs/adr/`.
+
+A clause gives its rule, its reason with the date of the decision behind
+it, one example that passes, and one that fails. An example is drawn from
+the site's own text wherever the site has one, and its place is named. A
+failing example that the site has since mended keeps its place and says
+that it was mended. Where the site has no failing example, one is made up
+and marked as made up.
+
+The reference grows by observed failure. A drift that is caught becomes a
+clause, with the sentence that showed it as its failing example. A clause
+is never added in anticipation of a failure nobody has seen.
+
+## The stance
+
+The site speaks as an observer, one step back from the work. That distance
+is respect: the work is real, it affects people, it is complex and
+sometimes dangerous, and it needs method and objectivity. The observer's
+own experience is a risk, which procedure corrects. This is the operator's
+decision of 3 December 2026.
+
+## The general clauses
+
+These hold on every surface. All thirteen are the operator's decision of
+3 December 2026; where a clause rests on an earlier decision as well, its
+reason names it.
+
+### 1. No address
+
+The text never speaks to its reader: no "you", no instruction, no
+invitation, and no question put to them. *Checked in part: the pronoun.*
+
+- Reason: an observer reports what is, and directs no one.
+- Passes: Approaches, "On a watch": "Installation gives the route to a
+  watch of one's own".
+- Fails, made up: "Install the face on your watch."
+
+### 2. No collective maker
+
+No "we" and no "our". The subject of a sentence is the Wheel, a working, a
+face, or a tradition. *Checked.*
+
+- Reason: the stance stands one step back from the work, and a maker's
+  "we" stands inside it.
+- Passes: the home page: "The Wheel claims no place in either chain".
+- Fails, made up: "We keep each face as its code."
+
+### 3. First person only where the observer witnesses
+
+"I" stands in the Field notes, where it acts in the life around a working,
+and in a Reflection as a witness. It never makes the face: a choice of form
+is told with the form as its subject. *Checked in part: by section.*
+
+- Reason: the observer's own experience is recorded where it is the
+  record, and nowhere else; a Reflection keeps the witness's "I" and never
+  the maker's.
+- Passes: Meniscus, Reflections: "I caught the urge to re-forge the face".
+- Fails, made up: "I chose copper for the hands."
+
+### 4. No claim of effect
+
+The site never says what a face does for its wearer, never claims a cause,
+and never judges whether a working helped. An impression is told as felt.
+
+- Reason: there is no data for a cause or for an effect (the operator's
+  decision of 30 November 2026, on the Field notes, which this clause
+  carries to every surface).
+- Passes: the colophon: "The faces are not medical devices."
+- Fails: Salt & Void, Function and role, as it stood before this
+  reference: "It clears the vessel, dissolves stale mental residue, and
+  establishes baseline vacuity." It was mended in the change that wrote
+  the reference.
+
+### 5. What a tradition says is the tradition's
+
+A claim about a practice is attributed, in its source's words where
+possible.
+
+- Reason: the site has no standing to assert what a tradition teaches; it
+  can say that the tradition teaches it, and where.
+- Passes: Approaches, "As a prayer wheel": "The prayer wheel is a form of
+  the Tibetan tradition, which says of its own wheels:", and then the
+  tradition's sentence, with its source.
+- Fails: the Method page, as it stood before this reference: "The
+  conscious mind sees a watch. The subconscious receives the signal." It
+  was mended in the change that wrote the reference, by attribution to the
+  text whose account it is.
+
+### 6. Neither advocate nor skeptic
+
+The subject is named in its own terms, such as grimoire, sigil, and
+working, without apology and without persuasion.
+
+- Reason: method and objectivity ask for the subject's own names, and for
+  no verdict on it.
+- Passes: the site's description of itself: "A horological grimoire".
+- Fails, made up: "The faces are only a playful design exercise, whatever
+  the old books say."
+
+### 7. What is not known is said
+
+The untested is called untested, and a nil result is recorded as one.
+
+- Reason: a record that hides what it does not know cannot be corrected by
+  procedure.
+- Passes: Installation: "Whether one can be put on a watch by hand has not
+  been tested". Datum Zero, Field notes: "The working produced no single
+  dramatic peak."
+- Fails, made up: "A package installs by hand without trouble."
+
+### 8. Everything rests on something
+
+A term of a lineage rests on its source, a fact of form on the face's code,
+and a quotation on its text, word for word. A coinage of the site's own
+rests on nothing outside it, and is marked as the site's.
+
+- Reason: a reader can check what rests on something (for a lineage's
+  term, the repository's record of 30 November 2026 on the glossary's
+  sources).
+- Passes: the glossary, Sigil: the term is given in the words of its
+  source, with the passage's place.
+- Fails, made up: "A sigil is a charged symbol, as is well known."
+
+### 9. Borrowing is declared
+
+The tradition is named, a crossing between traditions is named where it is
+made, and no belonging is claimed.
+
+- Reason: the Wheel borrows from traditions without belonging to them, as
+  the colophon says.
+- Passes: Tide Basin, Operational synthesis: "a reach that is the
+  working's and not the vāyu's".
+- Fails, made up: "The Wheel stands in the lineage of the five vāyus."
+
+### 10. The topology of the Wheel, never the dynamics of ceremony
+
+Nothing of the wear's protocol or duration, the sittings, or their timing.
+That a face was worn, and what was observed then, is the Field notes' to
+record.
+
+- Reason: the dynamics of ceremony stay off the site (the operator's
+  decisions of 26 November and 2 December 2026). The clause's ground is
+  the ceremony and never the wearing, which the Field notes exist to
+  record.
+- Passes: the Hub's page, of its first station: "The clearing of the
+  vessel and the dissolving of its residue."
+- Fails, described and not written out, since a specimen of it would be
+  what the clause keeps off the site: a sentence that gives how long a
+  face is worn, or when a sitting begins.
+
+### 11. No field note leaves its frame
+
+No sentence of the Field notes is set on any other page or part of a page.
+This reference is the one exception: it quotes notes as specimens of form.
+It is no page of the site, and a specimen marked passing or failing is not
+testimony.
+
+- Reason: a field note set outside its frame reads as testimony.
+- Passes: Tide Basin's description, where its page is shared: "Clean
+  intake: breath, and vitality restored.", its station's line and no
+  sentence of its notes.
+- Fails, made up: the home page setting a sentence of Salt & Void's Field
+  notes beside that entry's face.
+
+### 12. No promotion
+
+No superlative, no urgency, no promise, and no exclamation. Warmth comes
+from what is shown. *Checked in part: the exclamation mark.*
+
+- Reason: promotion speaks to a reader and claims an effect, which
+  clauses 1 and 4 already refuse; a face shown live needs none.
+- Passes: the colophon: "No image stands in for a face."
+- Fails, made up: "The most beautiful watch faces ever made. Get yours
+  today!"
+
+### 13. Cadence varies by surface, and the stance does not
+
+- Reason: a first page may be brief and a record may be long, and each is
+  still an observer's.
+- Passes: "Three ancient ideas. One escape wheel." where the home page
+  opens, beside the colophon's "Each face is kept in this site's
+  repository as Watch Face Format code.": two cadences, one stance.
+- Fails, made up: "Three ancient ideas. One escape wheel. Yours."
+
+The site's register stands beside these clauses: the exact term, glossed
+and linked, in American English with the serial comma. It is recorded in
+the repository, under `docs/adr/`, in the record on the site's prose, and
+is not restated here.
+
+## The surfaces
+
+Each surface has its cadence, and some have clauses of their own.
+
+### The door and the home page: aphoristic
+
+Short declaratives that state what is, as a working's own statement does.
+The door's text links no term.
+
+- Reason: the door shows the live face, says what the Wheel is, and gives
+  the routes in, and its links are only those routes (the operator's
+  decision of 3 December 2026).
+- Passes: where the home page opens: "Three ancient ideas. One escape
+  wheel."
+- Fails, made up: "Welcome to a site that sets out, at some length, to
+  explain what the Wheel is and why it was made."
+
+### The pages of copy: expository
+
+The Method, the colophon, Approaches, and Installation. A page of copy
+says what is so, in full sentences, and gives its reasons.
+
+- Passes: the colophon: "Where a face's code reads a heart rate, a step
+  count, or a battery level, fixed and neutral values are supplied, since
+  a browser has none."
+- Fails, made up: "Heart rate? Steps? Battery? All simulated."
+
+### An entry
+
+An entry's sections, in the order of their files, proceed from what can be
+checked to what was only observed.
+
+**Function and role.** A working names a state, and does not perform one.
+A Function says what the working names in its tradition, and what its place
+is in the Wheel's scheme. The second paragraph says where the working
+stands in the scheme: what it opens, follows, completes, or is braided
+against. It says nothing there, either, of what the working does to anyone.
+
+- Reason: the site never says what a face does for its wearer (the
+  operator's decision of 3 December 2026).
+- Passes: Datum Zero: "Datum Zero names the discharge of excess
+  inflammatory heat".
+- Fails: Salt & Void, as it stood before this reference: "It clears the
+  vessel". It was mended in the change that wrote the reference.
+
+**Operational synthesis.** The tradition's account. Where the working
+reaches past its tradition, the sentence says so.
+
+- Passes: Tide Basin: "Its attention is diffused, a reach that is the
+  working's and not the vāyu's."
+- Fails, made up: "Prāṇa diffuses the attention across the whole field."
+
+**Formulation.** An entry holds its own working. What every working shares
+is stated once, on the Method page: the verbless statement, the opening
+formula, and the state named without negative or avoidant framing. No
+section of an entry restates it; each holds only what is unique to its
+working. This is the operator's decision of 27 November 2026: the shared
+method belongs where the method is taught.
+
+- Passes: Salt & Void: "The qualifiers are postpositive."
+- Fails, made up: "The statement is verbless, as every statement of the
+  Wheel is."
+
+**Morphology.** A specification, true to the face's code in every fact of
+form.
+
+- Reason: a fact of form rests on the face's code, by clause 8.
+- Passes: Datum Zero: "Full unique consonants (10): T, H, S, M, Y, W, N,
+  D, G, R."
+- Fails, made up: "The hands are of brushed steel", of a face whose code
+  draws no such finish.
+
+**Reflections.** A Reflection names a real change in the craft from the
+workings before it, in material, motion, polarity, layout, or the craft's
+own habits, and reads it as the archetypal movement that asked for it;
+continuity carried forward is movement too. It does not describe the face
+alone, which is the Morphology's place, nor the wear, which is the Field
+notes'. A Reflection with no real shift to name is left out, and a formula
+repeated across entries is the decay to avoid. This is the operator's
+decision of 30 November 2026: the early Reflections did exactly this and
+added what no other section does, the transitions that make the Wheel one
+movement, and the later ones had decayed into commentary on design. The
+form is the subject of a sentence. An "I" is a witness's, never a maker's.
+
+- Passes: Meniscus: "Meniscus exposed the hardening of a house style."
+- Fails, made up: "The dial is handsome, and its palette is warm."
+
+**Field notes** have a section of their own, below.
+
+### The glossary: lexicographic
+
+A definition says only what its source says, and a sentence of the site's
+own says that it is the site's. The rule is recorded in the repository,
+under `docs/adr/`, in the record on the glossary's sources.
+
+- Passes: Psychic censor: "The account is the site's own."
+- Fails, made up: "The psychic censor screens what reaches the
+  subconscious.", with no word on whose account it is.
+
+## The Field notes
+
+The notes are a participant-observer's, in the first person: what was
+seen, felt, and done.
+
+- **An episode opens on its occasion.**
+- **No line is about the notes themselves.** No sentence says whether an
+  observation is contemporaneous or retrospective; where the time of an
+  observation matters, the prose carries it, as Cupel's "Going in" does.
+  This is the operator's decision of 27 November 2026: the marking was
+  meant for the first few notes, which were made in retrospect, and
+  repeated on every paragraph it ruins the notes.
+- **No cause is claimed.** The notes record impressions and the events of
+  a wear, and never claim a cause or judge whether a working was helped or
+  hindered, since there is no data for that. This is the operator's
+  decision of 30 November 2026.
+- **No private detail, ceremony, or timing enters them.**
+
+Four clauses more, each for a failing found in published notes (the
+operator's decision of 3 December 2026).
+
+### A. An observation, never a verdict
+
+A note gives the occasion, what was noticed, and what it was noticed
+against: a baseline, an expectation, or an earlier working. A summary of
+how the wear felt is not a note.
+
+- Fails: Salt & Void: "I felt noticeably lighter, more energized, and in
+  less pain."
+- Passes: Perfusion: "My first impression of Perfusion's deep carmine
+  palette was guarded—expecting blood-red shades to feel
+  unattractive—before the face reversed that judgment altogether."
+
+### B. A feeling is reported as an event
+
+It is not withheld. It is told as something that arose, on its occasion,
+and was watched.
+
+- Passes: Diaphane: "As the mismatch dawned, upset rose alongside an
+  impulse to defend the original plan and a sense that the working was
+  broken for departing from it. At the same time, I watched myself feeling
+  upset from a distance".
+- Fails, made up: "The wear was upsetting."
+
+### C. Each note bears on its station
+
+A note says what of the working it was observed against: its archetype,
+its statement, its face, or its place in the Wheel. The link is the
+observer's, told as noticed and never as cause. An episode with no such
+link is left out, and none is made for it.
+
+- Fails: Perfusion's last paragraph, which opens: "In an unrelated stretch
+  of work".
+- Passes: Cupel: "I found myself performing the exact operation of the
+  archetype". Nadir: "The coincidence of that opening with this working
+  stood out to me as a synchronicity."
+
+This clause stands beside the rule against claiming a cause. The line
+between them: the observer may say that a thing stood out against the
+working, and may not say that the working produced it.
+
+### D. Substance over count
+
+A note that says only that the face pleased, or repeats what the Morphology
+holds, is left out. A wear with little to observe gets a short section, and
+a nil result is recorded as one.
+
+- Fails: Athanor's second paragraph: "I found myself pausing to admire
+  Athanor more as wear went on, drawn to the light-mode ivory chapter ring
+  and the cloisonné dial work".
+- Passes: Datum Zero: "The working produced no single dramatic peak."
+
+## What the check holds
+
+`site check` holds what a machine can enumerate, and nothing else.
+
+It reads every text a page shows, where it is written: the pages' copy,
+the Wheel's tellings and the lines of its domains and layers, the site's
+description and summary, the facets' notes, each glossary term's
+definition, and each section of each entry. A song's title and credit are
+read; its lyrics are verse, and pass unread.
+
+It reads text as the page shows it: a link's label and never its address,
+and neither code nor a block quote. Words between double quotation marks
+are quoted and passed over. A single mark opens a quotation only where no
+letter or digit stands before it, and closes one only where none stands
+after it, so that a possessive is no quotation. One limit follows: inside
+a single quotation a plural possessive closes it, so a quotation that
+holds one is set in double marks.
+
+It refuses four things:
+
+- a second-person pronoun or its contraction, anywhere (clause 1);
+- a first-person plural pronoun or its contraction, anywhere (clause 2);
+- a first-person singular pronoun or its contraction, in any text but an
+  entry's Field notes and Reflections (clause 3);
+- an exclamation mark, anywhere (clause 12).
+
+It takes for something else the words of a statement set in capitals, as
+THIS MY WISH; a capital standing among letters set apart by spaces or
+commas, as a reduction lists them and as a name is spelled out; a Roman
+numeral in a citation and after "Quarter"; and "(i)".
+
+Clauses 1, 3, and 12 are checked in part. An instruction with no pronoun,
+a maker's "I" in a Reflection, a superlative, and every clause not listed
+here are held by the examples and by a reader. The check does not judge
+tone, and it cannot tell a witness's "I" from a maker's.
+
+The cases below are the check's own test: it reads this block and no other
+part of this file, and must judge every case as it is marked. A case is a
+mark, a bar, and a line of text. The mark is `pass`, or `refuse` with the
+clause's number; `witness` after it sets the case in an entry's Field notes
+or Reflections. A rule of the check is changed here and in the check
+together.
+
+```cases
+pass              | Installation gives the route to a watch of one's own.
+refuse 1          | Installation gives the route to your own watch.
+refuse 1          | You're shown the face at once.
+refuse 1          | The dial is for YOU alone.
+pass              | The tradition says of its wheels: "you turn the wheel, and it blesses you."
+pass              | The gloss reads “you yourself are seated” in its source.
+pass              | Its chapter 40 says 'being (*you*) is born of *wu*' of the term.
+pass              | Here the Hub takes it as 'the cauldron's space that holds the current'.
+refuse 1          | The faces' code is your code, and the entries' text.
+refuse 1          | The gloss reads 'the faces' code is yours' in its source.
+pass              | The gloss reads "the faces' code is yours" in its source.
+refuse 1          | The glosses read 'the gods' and your 'wheels' there.
+pass              | [The first entry](https://example.org/your-own/) opens the Wheel.
+pass              | The field is named `your_name` in the face's code.
+pass              | > You are the wheel.
+refuse 2          | We keep each face as its code.
+refuse 2          | The faces are our record.
+refuse 2          | Let's turn to the dial.
+pass              | A working names one state in a single verbless line: *THIS MY WISH*, then the state.
+pass              | Statement of intent: THIS MY WISH A BANISHING DEEP AND TRUE.
+pass              | Its clauses are THIS MY WISH, FIVE SHEATHS, and ONE BELL.
+refuse 3          | It is MY wish.
+refuse 3          | I chose copper for the hands.
+pass witness      | I chose copper for the hands.
+refuse 3          | I
+refuse 3          | The coincidence stood out to me as a synchronicity.
+pass witness      | The coincidence stood out to me as a synchronicity.
+refuse 3          | The palette carries my own habit.
+refuse 3          | I'm drawn to the ivory chapter ring.
+pass              | Clauses: THIS MY WISH (T H I S M Y W, 7) · A BANISHING (A B N I S H G, 7).
+pass              | The set holds 4 vowels (I, A, E, U).
+pass              | It holds all five English vowels (A, E, O, and I).
+pass              | The core payload spans ten consonants and four vowels (A, E, O, and I).
+pass              | The magician vibrates I H V H, A D N I, A H I H, and A G L A.
+pass              | Quarter I
+pass              | The ritual is given in *Liber O* (*The Equinox* I:2, 1909).
+pass              | The four are named there ([*The Sublime Attitudes*](https://example.org/), Introduction, I).
+pass              | The transform is defined in §1.14(i) of its source.
+refuse 12         | The face is live!
+refuse 12         | !
+pass              | The source's own line reads "Behold!" and no more.
+refuse 2 witness  | We watched the second hand turn.
+refuse 1 witness  | You would have seen the glow.
+refuse 12 witness | The glow came back!
+```
