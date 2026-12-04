@@ -3196,6 +3196,10 @@ mod twin {
             out,
             "\n## Optional\n\n- [Glossary]({origin}/glossary/index.md): the technical vocabulary, with its sources in the traditions\n- [Colophon]({origin}/colophon/index.md): how the faces are kept and drawn\n- [Installation]({origin}/install/index.md): how a face reaches a watch, and each face's package\n- [Approaches]({origin}/approaches/index.md): each face's own address, the prayer wheel, and the route to a watch\n"
         );
+        let _ = writeln!(
+            out,
+            "- [Voice]({origin}/voice.md): the reference the site's text is held to: its stance, its clauses, and what its check holds"
+        );
         if entries.iter().any(|(e, _)| !e.facts.tags.is_empty()) {
             let _ = writeln!(
                 out,
@@ -4353,6 +4357,9 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         twin::llms(settings, parts, entries).as_bytes(),
     )
     .map_err(one)?;
+    let voice =
+        fs::read(root.join("site/voice.md")).map_err(|e| one(format!("site/voice.md: {e}")))?;
+    write(out, "voice.md", &voice).map_err(one)?;
 
     if mode.preview {
         let specimen = read(root, "design/specimen/specimen.html").map_err(one)?;

@@ -1098,6 +1098,58 @@ fn the_path_runs_from_the_map_to_the_method() {
 }
 
 #[test]
+fn the_voice_reference_is_served_as_written_and_listed_in_llms_txt() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    common::fact(
+        s.path(),
+        "0-salt-and-void",
+        "tags = [\"direction:clearing\"]",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+
+    assert_eq!(
+        fs::read(out.join("voice.md")).unwrap(),
+        fs::read(s.path().join("site/voice.md")).unwrap()
+    );
+    let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
+    let optional = llms.split_once("\n## Optional\n").unwrap().1;
+    let line = "- [Voice](https://escapewheel.org/voice.md): the reference the site's text is held to: its stance, its clauses, and what its check holds";
+    assert!(optional.lines().any(|l| l == line), "{llms}");
+    let voice = optional.find(line).unwrap();
+    assert!(optional.find("- [Approaches](").unwrap() < voice, "{llms}");
+    assert!(voice < optional.find("- [Tags](").unwrap(), "{llms}");
+
+    let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
+    assert!(!sitemap.contains("voice"), "{sitemap}");
+    let index: serde_json::Value =
+        serde_json::from_slice(&fs::read(out.join("assets/search.json")).unwrap()).unwrap();
+    for record in index.as_array().unwrap() {
+        assert!(
+            !record["path"].as_str().unwrap().contains("voice"),
+            "{record}"
+        );
+    }
+    assert!(!out.join("voice").exists());
+    let mut output = Vec::new();
+    files(&out, &out, &mut output);
+    for (path, bytes) in output {
+        if path.ends_with(".html") {
+            assert!(
+                !String::from_utf8(bytes).unwrap().contains("voice.md"),
+                "{path}"
+            );
+        }
+    }
+    assert_eq!(
+        site::preview::content_type(Path::new("voice.md")),
+        "text/markdown; charset=utf-8"
+    );
+}
+
+#[test]
 fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     let s = site();
     common::two_parts(s.path());
