@@ -24,7 +24,7 @@
 // on one line, and keeps the two columns on a phone, where a working's face
 // stands whole above its name; a ledger places a working by its strand
 // alone, whichever strand a pass opens or closes on; a song's page plays its
-// audio and opens its lyrics by the keyboard
+// audio
 // (the host serves the audio; the test mounts the fixture); the type scale and the
 // sizes of a small face and of the figure are the design's, wide and at a
 // phone's width; a tag's comma stays on its tag's line, and a tag of two words stays whole, at a phone's width;
@@ -946,7 +946,7 @@ window.ready = true;
   }
   // A song, on the first entry of that Wheel, whose audio the host serves and
   // the render does not: the fixture is mounted at its hash. The control
-  // plays, the lyrics open by the keyboard, and nothing scrolls sideways.
+  // plays, and nothing scrolls sideways.
   {
     const audio = join(root, "tools/test/song/silence.mp3");
     const hash = createHash("sha256").update(await readFile(audio)).digest("hex");
@@ -964,15 +964,6 @@ window.ready = true;
         return a.currentTime;
       });
       check(played > 0.1, `at ${width} px the song's audio plays, muted (${played.toFixed(2)} s)`);
-      await p.evaluate(() => document.activeElement?.blur());
-      let reached = false;
-      for (let i = 0; i < 200 && !reached; i++) {
-        await p.keyboard.press("Tab");
-        reached = await p.evaluate(() => document.activeElement?.matches(".song .lyrics > summary"));
-      }
-      check(reached, `at ${width} px Tab reaches the lyrics' summary`);
-      await p.keyboard.press("Enter");
-      check(await p.evaluate(() => document.querySelector(".song .lyrics").open), `at ${width} px Enter opens the lyrics`);
       check(await sideways(p), `at ${width} px the song's page does not scroll sideways`);
       await p.close();
     }

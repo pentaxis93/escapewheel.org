@@ -648,7 +648,7 @@ fn song(at: &str, entry: &Entry) -> Vec<String> {
         .iter()
         .find(|(label, _)| *label == "Morphology")
         .map_or("", |(_, text)| text.as_str());
-    let sonic = markdown::folded(crafting, &markdown::FOLDS)
+    let sonic = markdown::grouped(crafting, &markdown::GROUPS)
         .into_iter()
         .filter(|label| *label == markdown::SONIC)
         .count();

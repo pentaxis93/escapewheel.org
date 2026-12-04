@@ -62,10 +62,7 @@ struct Target {
 ///
 /// A page links each term or name once, at its first use there: every text
 /// one `Links` renders until [`Links::taken`] is called stands on one page,
-/// in the order it is rendered. A fold links on its own, as a glossary
-/// definition does: at the first use of each within it, and counting for
-/// no first use outside it, since a reader who leaves it closed never meets
-/// what it holds (the operator's decision of 2026-12-01).
+/// in the order it is rendered. A glossary definition links on its own.
 #[derive(Debug, Clone, Default)]
 pub struct Links {
     targets: Vec<Target>,
@@ -149,19 +146,23 @@ impl Links {
         }
     }
 
-    /// A region of this page that links on its own, as a fold does: at the
-    /// first use of each term within it, counting for no first use outside
-    /// it, since a reader who leaves it closed never meets what it holds
-    /// (the operator's decision of 2026-12-01).
+    /// `part`, one of these links made for a part of this page, as
+    /// [`Links::with_names`] makes one, but one that knows what this page has
+    /// linked so far, so that a term or name linked above links no more in
+    /// the part. The part's links stand on this page: end it with
+    /// [`Links::close`], which gives back what it linked.
     #[must_use]
-    pub fn region(&self) -> Self {
-        self.page()
+    pub fn within(&self, part: Self) -> Self {
+        *part.used.borrow_mut() = self.used.borrow().clone();
+        part
     }
 
-    /// Ends `region`: what it linked is still the page's use, for the
-    /// glossary's locators.
-    pub fn close(&self, region: Self) {
-        self.linked.borrow_mut().extend(region.linked.take());
+    /// Ends `part`, one of these links made for a part of this page by
+    /// [`Links::within`]: what it linked is this page's, for the glossary's
+    /// locators and for the first use of what follows.
+    pub fn close(&self, part: Self) {
+        self.linked.borrow_mut().extend(part.linked.take());
+        self.used.borrow_mut().extend(part.used.take());
     }
 
     /// The anchors of the terms linked since this was last called: what a
@@ -260,7 +261,37 @@ pub fn render_linked(text: &str, links: &Links) -> Result<String, String> {
 ///
 /// What the text holds that a section may not: raw HTML or an image.
 pub fn render_linked_blocks(text: &str, links: &Links) -> Result<Vec<String>, String> {
-    render_events(text, links, &[])
+    let merged = merged(checked(text)?);
+    let mut bare = 0usize;
+    let mut out = Vec::new();
+    for event in merged {
+        match &event {
+            Event::Start(
+                Tag::Link { .. } | Tag::Heading { .. } | Tag::CodeBlock(_) | Tag::BlockQuote(_),
+            ) => {
+                bare += 1;
+            }
+            Event::End(
+                TagEnd::Link | TagEnd::Heading(_) | TagEnd::CodeBlock | TagEnd::BlockQuote(_),
+            ) => {
+                bare = bare.saturating_sub(1);
+            }
+            Event::Text(text) if bare == 0 => {
+                out.push(Event::InlineHtml(CowStr::from(links.link(text))));
+                continue;
+            }
+            _ => {}
+        }
+        out.push(event);
+    }
+    Ok(blocks(out)
+        .into_iter()
+        .map(|block| {
+            let mut html_out = String::new();
+            html::push_html(&mut html_out, block.into_iter());
+            html_out
+        })
+        .collect())
 }
 
 /// A rendered block set as a block of lines, where it is a paragraph
@@ -286,141 +317,49 @@ pub fn lines(block: &str) -> String {
     )
 }
 
-/// The items of an entry's Morphology whose lists are folded, each a
-/// making's specification: the face's, by the operator's decision of
-/// 2026-12-01, and the song's, its sibling from the same reduction, set
-/// alike beside it by the operator's decision of 2026-12-02.
-pub const FOLDS: [&str; 2] = ["Horological Transmutation", "Sonic Transmutation"];
+/// The items of an entry's Morphology that name a making, each with the
+/// list of its specification under it: the face's, and the song's, its
+/// sibling from the same reduction. They stand open, as the Symbolic
+/// Reduction does (the operator's decision of 2026-12-03).
+pub const GROUPS: [&str; 2] = ["Horological Transmutation", "Sonic Transmutation"];
 
 /// The song's making, which an entry's Morphology holds exactly when the
 /// entry has a song.
-pub const SONIC: &str = FOLDS[1];
+pub const SONIC: &str = GROUPS[1];
 
-/// `text` as HTML, linked as [`render_linked`] links it, with the list
-/// under each top-level item named by one of `folds`, as an entry's
-/// `Horological Transmutation`, set in a fold: closed, under a line that
-/// names what each of its items is, so that a reader opens it at will and
-/// the record stays whole on the page. Each fold links its own first uses,
-/// which count for none of the page's uses outside it; what it links is
-/// still the page's use.
-///
-/// # Errors
-///
-/// What the text holds that a section may not: raw HTML or an image.
-pub fn render_linked_folding(text: &str, links: &Links, folds: &[&str]) -> Result<String, String> {
-    Ok(render_events(text, links, folds)?.concat())
-}
-
-/// The labels of `folds` whose lists `text` folds, in the text's order:
-/// each a top-level item so named with a list under it.
+/// The names of `groups` that `text` holds, in the text's order: each a
+/// top-level item so named with a list under it.
 #[must_use]
-pub fn folded<'a>(text: &str, folds: &[&'a str]) -> Vec<&'a str> {
-    checked(text).map_or_else(|_| Vec::new(), |events| fold(merged(events), folds).1)
-}
-
-/// What the line over a fold says: each item's lead, the words before its
-/// first colon, without a closing aside in brackets, as `Palette and
-/// material`.
-fn fold_summary(items: &[String]) -> String {
-    items
-        .iter()
-        .map(|item| {
-            let lead = item
-                .split_once(": ")
-                .map_or(item.as_str(), |(lead, _)| lead);
-            let lead = lead.trim();
-            match lead.strip_suffix(')').and_then(|l| l.rsplit_once(" (")) {
-                Some((bare, _)) => bare.trim(),
-                None => lead,
-            }
-        })
-        .map(escape)
-        .collect::<Vec<_>>()
-        .join(" · ")
-}
-
-/// How a fold opens, before its summary, and how it closes: the only raw
-/// HTML a rendered text holds, since [`checked`] refuses the text's own.
-const FOLD_OPENS: &str = "\n<details class=\"fold\">";
-const FOLD_CLOSES: &str = "</details>\n";
-
-/// `events` with the list under each top-level item whose text is one of
-/// `labels` set in a `<details>`, its summary [`fold_summary`]'s line, and
-/// the label of each fold so opened, in order.
-fn fold<'a, 'l>(events: Vec<Event<'a>>, labels: &[&'l str]) -> (Vec<Event<'a>>, Vec<&'l str>) {
-    let mut out = Vec::with_capacity(events.len() + 2);
+pub fn grouped<'a>(text: &str, groups: &[&'a str]) -> Vec<&'a str> {
+    let Ok(events) = checked(text) else {
+        return Vec::new();
+    };
     let mut lists = 0usize;
-    let mut opened = Vec::new();
-    // The label of the item that is open and whose list is not yet begun.
-    let mut armed: Option<&'l str> = None;
-    // Once the fold's list is open: where in `out` its opening goes, and
-    // its items' leads.
-    let mut open: Option<(usize, Vec<String>)> = None;
-    // The words of one of the fold's items read so far, until its first
-    // paragraph or its own list ends them.
-    let mut lead: Option<String> = None;
-    for event in events {
+    let mut found = Vec::new();
+    // The name of the top-level item that is open and whose list is not yet
+    // begun.
+    let mut armed: Option<&'a str> = None;
+    for event in merged(events) {
         match &event {
             Event::Start(Tag::List(_)) => {
                 lists += 1;
                 if lists == 2
-                    && let Some(label) = armed.take()
+                    && let Some(name) = armed.take()
                 {
-                    opened.push(label);
-                    open = Some((out.len(), Vec::new()));
+                    found.push(name);
                 }
             }
-            Event::Start(Tag::Item) => {
-                if lists == 1 {
-                    armed = None;
-                }
-                if open.is_some() && lists == 2 {
-                    lead = Some(String::new());
-                }
-            }
-            Event::Text(text) | Event::Code(text) => {
-                if lists == 1
-                    && open.is_none()
-                    && let Some(label) = labels.iter().find(|label| text.trim() == **label)
-                {
-                    armed = Some(label);
-                }
-                if let Some(words) = lead.as_mut() {
-                    words.push_str(text);
-                }
-            }
-            Event::SoftBreak | Event::HardBreak => {
-                if let Some(words) = lead.as_mut() {
-                    words.push(' ');
+            Event::End(TagEnd::List(_)) => lists = lists.saturating_sub(1),
+            Event::Start(Tag::Item) if lists == 1 => armed = None,
+            Event::Text(text) | Event::Code(text) if lists == 1 => {
+                if let Some(name) = groups.iter().find(|name| text.trim() == **name) {
+                    armed = Some(name);
                 }
             }
             _ => {}
         }
-        // An item's lead ends with its first paragraph, its own list, or
-        // the item.
-        if matches!(
-            &event,
-            Event::End(TagEnd::Paragraph | TagEnd::Item) | Event::Start(Tag::List(_))
-        ) && let (Some(words), Some((_, items))) = (lead.take(), open.as_mut())
-        {
-            items.push(words);
-        }
-        if let Event::End(TagEnd::List(_)) = &event {
-            if lists == 2
-                && let Some((at, items)) = open.take()
-            {
-                let summary = format!("{FOLD_OPENS}<summary>{}</summary>\n", fold_summary(&items));
-                out.insert(at, Event::Html(CowStr::from(summary)));
-                out.push(event);
-                out.push(Event::Html(CowStr::from(FOLD_CLOSES)));
-                lists -= 1;
-                continue;
-            }
-            lists = lists.saturating_sub(1);
-        }
-        out.push(event);
     }
-    (out, opened)
+    found
 }
 
 /// `events` with each run of text events made one.
@@ -434,54 +373,6 @@ fn merged(events: Vec<Event<'_>>) -> Vec<Event<'_>> {
         merged.push(event);
     }
     merged
-}
-
-/// `text` as HTML, one string to each of its top-level blocks, linked, with
-/// the list under each item named by `fold_at` folded.
-fn render_events(text: &str, links: &Links, fold_at: &[&str]) -> Result<Vec<String>, String> {
-    let mut merged = merged(checked(text)?);
-    if !fold_at.is_empty() {
-        merged = fold(merged, fold_at).0;
-    }
-    let mut bare = 0usize;
-    // The links of the fold the events are inside, which begin afresh.
-    let mut folded: Option<Links> = None;
-    let mut out = Vec::new();
-    for event in merged {
-        match &event {
-            Event::Html(html) if html.starts_with(FOLD_OPENS) => folded = Some(links.region()),
-            Event::Html(html) if html.as_ref() == FOLD_CLOSES => {
-                if let Some(fold) = folded.take() {
-                    links.close(fold);
-                }
-            }
-            Event::Start(
-                Tag::Link { .. } | Tag::Heading { .. } | Tag::CodeBlock(_) | Tag::BlockQuote(_),
-            ) => {
-                bare += 1;
-            }
-            Event::End(
-                TagEnd::Link | TagEnd::Heading(_) | TagEnd::CodeBlock | TagEnd::BlockQuote(_),
-            ) => {
-                bare = bare.saturating_sub(1);
-            }
-            Event::Text(text) if bare == 0 => {
-                let links = folded.as_ref().unwrap_or(links);
-                out.push(Event::InlineHtml(CowStr::from(links.link(text))));
-                continue;
-            }
-            _ => {}
-        }
-        out.push(event);
-    }
-    Ok(blocks(out)
-        .into_iter()
-        .map(|block| {
-            let mut html_out = String::new();
-            html::push_html(&mut html_out, block.into_iter());
-            html_out
-        })
-        .collect())
 }
 
 /// `events` cut into their top-level blocks, each block's events in order.
@@ -807,6 +698,25 @@ mod tests {
     }
 
     #[test]
+    fn a_part_of_the_page_links_what_the_page_has_not_and_gives_back_what_it_did() {
+        let names = [("Athanor".to_owned(), "/entries/7-athanor/".to_owned())];
+        let page = links();
+        let _ = link_plain("Hub", &page);
+        let part = page.within(page.with_names(&names));
+        assert_eq!(
+            link_plain("Hub, zero, Athanor", &part),
+            "Hub, <a class=\"term\" href=\"/glossary/#zero\">zero</a>, <a class=\"term\" href=\"/entries/7-athanor/\">Athanor</a>"
+        );
+        page.close(part);
+        // The page links none of it again, and counts the term the part linked.
+        assert_eq!(link_plain("Hub, zero", &page), "Hub, zero");
+        assert_eq!(
+            page.taken(),
+            BTreeSet::from(["hub".to_owned(), "zero".to_owned()])
+        );
+    }
+
+    #[test]
     fn taken_ends_the_page() {
         let page = links();
         let _ = link_plain("Hub", &page);
@@ -844,196 +754,55 @@ mod tests {
     }
 
     #[test]
-    fn the_list_under_the_named_item_folds_under_a_line_of_its_leads() {
-        let text = "The name.\n\n- Engine: one.\n- Reduction\n  - Clauses: A B.\n- Transmutation\n  - Palette and material: a Hub & #000.\n  - Encoding (7 · 4): a zero.\n  - Stealth\n";
-        let html = render_linked_folding(text, &links(), &["Transmutation"]).unwrap();
+    fn a_group_is_a_top_level_item_named_exactly_with_a_list_under_it() {
+        let groups = ["Transmutation", "Sonic"];
         assert_eq!(
-            html,
-            "<p>The name.</p>\n<ul>\n<li>Engine: one.</li>\n<li>Reduction\n<ul>\n<li>Clauses: A B.</li>\n</ul>\n</li>\n<li>Transmutation\n<details class=\"fold\"><summary>Palette and material · Encoding · Stealth</summary>\n<ul>\n<li>Palette and material: a <a class=\"term\" href=\"/glossary/#hub\">Hub</a> &amp; #000.</li>\n<li>Encoding (7 · 4): a <a class=\"term\" href=\"/glossary/#zero\">zero</a>.</li>\n<li>Stealth</li>\n</ul>\n</details>\n</li>\n</ul>\n"
-        );
-        assert_eq!(
-            render_linked_folding(text, &links(), &["Nothing"]).unwrap(),
-            render_linked(text, &links()).unwrap(),
-            "a text without the item is rendered as it is"
-        );
-    }
-
-    #[test]
-    fn a_fold_links_its_own_first_uses_and_counts_for_none_outside_it() {
-        let page = links();
-        let text = "The Hub.\n\n- Transmutation\n  - Palette: a Hub, a zero.\n  - Encoding: zero, Hub.\n\nThen zero, and the Hub.\n";
-        let html = render_linked_folding(text, &page, &["Transmutation"]).unwrap();
-        let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
-        let zero = "<a class=\"term\" href=\"/glossary/#zero\">zero</a>";
-        assert!(html.contains(&format!("<p>The {hub}.</p>")), "{html}");
-        assert!(
-            html.contains(&format!(
-                "<li>Palette: a {hub}, a {zero}.</li>\n<li>Encoding: zero, Hub.</li>"
-            )),
-            "a fold links a term at its own first use, whatever the page linked before it: {html}"
-        );
-        assert!(
-            html.contains(&format!("<p>Then {zero}, and the Hub.</p>")),
-            "a use in a fold is no first use for the open prose after it: {html}"
-        );
-        assert_eq!(
-            link_plain("zero, Hub", &page),
-            "zero, Hub",
-            "the open prose's links hold for the page's next text"
-        );
-        assert_eq!(
-            page.taken(),
-            BTreeSet::from(["hub".to_owned(), "zero".to_owned()]),
-            "what a fold links is the page's use"
-        );
-    }
-
-    #[test]
-    fn a_fold_links_a_name_at_its_own_first_use_but_never_the_page_itself() {
-        let names = [
-            ("Samāna".to_owned(), "/wheel/hub/#samana".to_owned()),
-            ("Athanor".to_owned(), "/entries/7-athanor/".to_owned()),
-        ];
-        let page = links().with_names(&names).except("/entries/7-athanor/");
-        let text = "Samāna.\n\n- Transmutation\n  - Palette: Samāna, Athanor.\n";
-        let html = render_linked_folding(text, &page, &["Transmutation"]).unwrap();
-        let samana = "<a class=\"term\" href=\"/wheel/hub/#samana\">Samāna</a>";
-        assert!(html.contains(&format!("<p>{samana}.</p>")), "{html}");
-        assert!(
-            html.contains(&format!("<li>Palette: {samana}, Athanor.</li>")),
-            "{html}"
-        );
-    }
-
-    #[test]
-    fn a_region_links_on_its_own_and_counts_for_no_first_use_outside_it() {
-        let page = Links::new(&[("Hub".to_owned(), "hub".to_owned())]);
-        let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
-        assert_eq!(link_plain("the Hub", &page), format!("the {hub}"));
-
-        let region = page.region();
-        assert_eq!(
-            link_plain("the Hub", &region),
-            format!("the {hub}"),
-            "a region links a term at its own first use, whatever the page linked before it"
-        );
-        page.close(region);
-
-        assert_eq!(
-            link_plain("the Hub", &page),
-            "the Hub",
-            "the page's first use stands, whatever its regions linked"
-        );
-        assert_eq!(
-            page.taken(),
-            BTreeSet::from(["hub".to_owned()]),
-            "what a region linked is the page's use, once"
-        );
-    }
-
-    #[test]
-    fn a_term_only_a_fold_links_is_the_pages_use() {
-        let page = links();
-        let text = "- Transmutation\n  - Palette: a zero point.\n";
-        let html = render_linked_folding(text, &page, &["Transmutation"]).unwrap();
-        assert!(html.contains("href=\"/glossary/#zero-point\""), "{html}");
-        assert_eq!(
-            link_plain("zero point", &page),
-            "<a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>"
-        );
-        assert_eq!(page.taken(), BTreeSet::from(["zero-point".to_owned()]));
-    }
-
-    #[test]
-    fn two_sibling_makings_fold_each_under_its_own_line() {
-        let page = links();
-        let text = "- Reduction\n  - Clauses: one.\n  - Syntax: two.\n- Transmutation\n  - Palette: a Hub, a zero.\n  - Pulse: three.\n- Sonic\n  - Voice: a zero, a Hub.\n  - Tempo: four.\n\nThen zero, and the Hub.\n";
-        let html = render_linked_folding(text, &page, &["Transmutation", "Sonic"]).unwrap();
-        assert_eq!(
-            html.matches("<details class=\"fold\">").count(),
-            2,
-            "{html}"
-        );
-        assert!(
-            html.contains(
-                "<li>Transmutation\n<details class=\"fold\"><summary>Palette · Pulse</summary>"
+            grouped(
+                "- Reduction\n  - Clauses: one.\n- Transmutation\n  - Palette: two.\n- Sonic\n  - Voice: three.\n",
+                &groups
             ),
-            "the first fold is under its own line, with its own items' leads: {html}"
-        );
-        assert!(
-            html.contains("<li>Sonic\n<details class=\"fold\"><summary>Voice · Tempo</summary>"),
-            "the second fold is under its own line, with its own items' leads: {html}"
-        );
-        assert!(
-            html.contains("<li>Reduction\n<ul>\n<li>Clauses: one.</li>"),
-            "a list not named stands open: {html}"
-        );
-        let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
-        let zero = "<a class=\"term\" href=\"/glossary/#zero\">zero</a>";
-        assert!(
-            html.contains(&format!("<li>Palette: a {hub}, a {zero}.</li>")),
-            "the first fold links its own first uses: {html}"
-        );
-        assert!(
-            html.contains(&format!("<li>Voice: a {zero}, a {hub}.</li>")),
-            "a term used in the first fold links again in the second: {html}"
-        );
-        assert!(
-            html.contains(&format!("<p>Then {zero}, and the {hub}.</p>")),
-            "a use in either fold is no first use for the open prose after them: {html}"
-        );
-
-        assert_eq!(
-            folded(text, &["Transmutation", "Sonic"]),
             ["Transmutation", "Sonic"]
         );
         assert_eq!(
-            folded(
-                "- Transmutation\n  - Palette: one.\n- Sonic\n",
-                &["Transmutation", "Sonic"]
-            ),
+            grouped("- Transmutation\n  - Palette: one.\n- Sonic\n", &groups),
             ["Transmutation"],
-            "an item with no list folds nothing"
+            "an item with no list is none"
         );
         assert_eq!(
-            folded(
-                "- Reduction\n  - Clauses: one.\n",
-                &["Transmutation", "Sonic"]
-            ),
+            grouped("- Reduction\n  - Clauses: one.\n", &groups),
             Vec::<&str>::new()
         );
-    }
-
-    #[test]
-    fn a_leads_markup_and_a_loose_list_keep_it_whole_in_the_summary() {
-        let text = "- Transmutation\n\n  - **Palette** and `material`: black.\n\n  - Living pulse *core*\n    and choreography (1:2): a turn.\n\n    - deeper: not a lead.\n";
-        let html = render_linked_folding(text, &links(), &["Transmutation"]).unwrap();
-        assert!(
-            html.contains(
-                "<details class=\"fold\"><summary>Palette and material · Living pulse core and choreography</summary>"
-            ),
-            "{html}"
+        assert_eq!(
+            grouped("Transmutation\n\n  - Palette: one.\n", &groups),
+            Vec::<&str>::new(),
+            "a name in a paragraph is none"
         );
-        assert_eq!(html.matches("<details").count(), 1, "{html}");
+        assert_eq!(
+            grouped(
+                "- Reduction\n  - Transmutation\n    - Palette: one.\n",
+                &groups
+            ),
+            Vec::<&str>::new(),
+            "a name below the top level is none"
+        );
+        assert_eq!(
+            grouped("- Transmutation and more\n  - Palette: one.\n", &groups),
+            Vec::<&str>::new(),
+            "a name is named exactly"
+        );
     }
 
     #[test]
-    fn every_entrys_morphology_folds_its_transmutation() {
+    fn every_published_morphology_names_its_horological_transmutation() {
         let entries = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../entries");
         let mut count = 0;
         for dir in std::fs::read_dir(&entries).unwrap() {
             let path = dir.unwrap().path().join("crafting.md");
             if let Ok(text) = std::fs::read_to_string(&path) {
-                let html = render_linked_folding(&text, &Links::default(), &FOLDS).unwrap();
-                assert!(
-                    html.contains("<details class=\"fold\">"),
-                    "{}",
-                    path.display()
-                );
                 // Whether it holds `SONIC` follows the entry's `[song]`,
                 // which the check holds; the Horological stands in each.
                 assert!(
-                    folded(&text, &FOLDS).contains(&FOLDS[0]),
+                    grouped(&text, &GROUPS).contains(&GROUPS[0]),
                     "{}",
                     path.display()
                 );

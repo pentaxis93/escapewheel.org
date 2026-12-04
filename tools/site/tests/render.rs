@@ -1487,7 +1487,7 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
 }
 
 #[test]
-fn the_morphologys_transmutation_folds_and_its_reduction_stays_open() {
+fn the_morphologys_lists_stand_open() {
     let s = site();
     common::two_parts(s.path());
     common::glossary(s.path(), common::TWO_TERMS);
@@ -1500,61 +1500,23 @@ fn the_morphologys_transmutation_folds_and_its_reduction_stays_open() {
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let crafting = section_of(&page, "crafting");
     assert!(
-        page.contains("<li>Symbolic Reduction\n<ul>\n<li>Clauses: A B.</li>"),
-        "the reduction stays open: {page}"
+        crafting.contains("<li>Symbolic Reduction\n<ul>\n<li>Clauses: A B.</li>"),
+        "the reduction stands open in a plain list: {crafting}"
     );
     assert!(
-        page.contains("<li>Horological Transmutation\n<details class=\"fold\"><summary>Palette and material · Kinetic choreography</summary>\n<ul>\n<li>Palette and material: black (#000000).</li>"),
-        "the transmutation folds under a line of its parts: {page}"
+        crafting.contains("<li>Horological Transmutation\n<ul>\n<li>Palette and material: black (#000000).</li>\n<li>Kinetic choreography: a turn.</li>"),
+        "the transmutation stands open in a plain list: {crafting}"
     );
+    for marker in ["<details", "<summary"] {
+        assert!(
+            !crafting.contains(marker),
+            "{marker} is in the Morphology: {crafting}"
+        );
+    }
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     assert!(!feed.contains("details"), "the feed keeps the record open");
-}
-
-#[test]
-fn a_fold_links_its_own_first_uses_and_the_open_prose_its_own() {
-    let s = site();
-    common::two_parts(s.path());
-    common::glossary(s.path(), common::TWO_TERMS);
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    common::write(
-        s.path(),
-        "entries/0-salt-and-void/function.md",
-        "The name.\n",
-    );
-    common::write(
-        s.path(),
-        "entries/0-salt-and-void/crafting.md",
-        "The name.\n\n- Horological Transmutation\n  - Palette and material: the Hub, at its zero point.\n",
-    );
-    common::write(
-        s.path(),
-        "entries/0-salt-and-void/reflections.md",
-        "Back to the Hub, and the Hub.\n",
-    );
-    let out = s.path().join("out");
-    rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
-    let zero = "<a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>";
-    assert!(
-        page.contains(&format!(
-            "<li>Palette and material: the {hub}, at its {zero}.</li>"
-        )),
-        "the fold links each term at its own first use: {page}"
-    );
-    assert!(
-        page.contains(&format!("<p>Back to the {hub}, and the Hub.</p>")),
-        "the open prose links a term the fold linked, at its own first use: {page}"
-    );
-    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
-    let at = glossary.find("<dt id=\"zero-point\">").unwrap();
-    let end = at + glossary[at..].find("</dd>").unwrap();
-    assert!(
-        glossary[at..end].contains("<a href=\"/entries/0-salt-and-void/\">"),
-        "a term only the fold uses has the entry among its locators: {glossary}"
-    );
 }
 
 #[test]
@@ -4230,6 +4192,77 @@ fn the_apart_sentence_links_as_the_wheels_copy_does() {
 }
 
 #[test]
+fn a_term_links_once_across_the_lead_and_the_apart_sentences() {
+    let s = site();
+    common::chords(s.path());
+    common::glossary(
+        s.path(),
+        "[[term]]\nname = \"Retort\"\nforms = [\"retort\"]\ndefinition = \"A made-up vessel.\"\nown = true\n\n[[term]]\nname = \"Crucible\"\nforms = [\"crucible\"]\ndefinition = \"Another made-up vessel.\"\nown = true\n",
+    );
+    common::write(
+        s.path(),
+        "site/copy/home.md",
+        &format!(
+            "{}\nA retort stands here.\n",
+            fs::read_to_string(common::repo().join("site/copy/home.md")).unwrap()
+        ),
+    );
+    let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
+        .unwrap()
+        .replace(
+            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
+            "text = \"Athanor was cast at Calcination and proved to work in another retort and a crucible.\"",
+        );
+    common::apart(
+        s.path(),
+        &format!(
+            "{apart}\n[[face]]\nface = \"thermal\"\nat = 2\nline = \"Another made-up line.\"\ntext = \"Thermal was cast at Calcination and also holds a crucible.\"\nnote = \"Cast at № 2. Its station is not yet known.\"\n"
+        ),
+    );
+    common::keep(s.path(), "thermal");
+    entry(s.path(), 2, "thermal", "Thermal");
+    common::published(s.path(), "2-thermal", "2026-11-24");
+    common::manifest(
+        s.path(),
+        &[
+            ("salt-and-void", "Salt & Void"),
+            ("panthera", "Panthera"),
+            ("datum-zero", "Datum Zero"),
+            ("tide-basin", "Tide Basin"),
+            ("meniscus", "Meniscus"),
+            ("nadir", "Nadir"),
+            ("cupel", "Cupel"),
+            ("athanor", "Athanor"),
+            ("thermal", "Thermal"),
+        ],
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    // The lead links `retort`; the apart sentence, a term the page has
+    // linked, does not link it again.
+    assert_eq!(home.matches("/glossary/#retort").count(), 1, "{home}");
+    let section = apart_of(&home);
+    assert!(!section.contains("/glossary/#retort"), "{section}");
+    // Two apart sentences share `crucible`: the first links it, the second
+    // does not.
+    assert_eq!(
+        section.matches("/glossary/#crucible").count(),
+        1,
+        "{section}"
+    );
+    let figures: Vec<&str> = section.split("<figure").collect();
+    assert!(figures[0].contains("/glossary/#crucible"), "{section}");
+    // The glossary's locators still count both terms for the home page.
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    for id in ["retort", "crucible"] {
+        let term = &glossary[glossary.find(&format!("<dt id=\"{id}\">")).unwrap()..];
+        let term = &term[..term.find("</dd>").unwrap()];
+        assert!(term.contains("<a href=\"/\">"), "{term}");
+    }
+}
+
+#[test]
 fn two_faces_cast_at_one_station_stand_each_alone() {
     let s = site();
     common::chords(s.path());
@@ -5321,13 +5354,11 @@ fn a_song_stands_after_the_function() {
         title,
     );
     let credit = at("Made up for the tests", audio);
-    let lyrics = at(
-        "<details class=\"lyrics\"><summary>Lyrics</summary>",
-        credit,
-    );
+    let lyrics = at("<div class=\"lyrics\">", credit);
     let first = at("<p>One line<br />\nand another</p>", lyrics);
     let second = at("<p>A second stanza in the Hub</p>", first);
-    at("id=\"synthesis\"", second);
+    let end = at("</div>", second);
+    at("id=\"synthesis\"", end);
     assert!(
         page.contains("<p class=\"song-title\">A made-up song</p>"),
         "{page}"
@@ -5336,11 +5367,14 @@ fn a_song_stands_after_the_function() {
         page.contains("<p class=\"song-credit\">Made up for the tests</p>"),
         "{page}"
     );
-    let song = &page[section..second];
+    let song = &page[section..end];
     assert!(
         !song.contains("class=\"term\""),
         "the lyrics link no term: {song}"
     );
+    for marker in ["<details", "<summary>Lyrics</summary>"] {
+        assert!(!page.contains(marker), "{marker} is on the page: {page}");
+    }
     let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
     assert!(index.contains("A made-up song"), "{index}");
     assert!(index.contains("A second stanza"), "{index}");
@@ -5383,9 +5417,12 @@ fn an_entry_without_a_song_is_unchanged() {
     let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
     assert!(!page.contains("class=\"provenance\""), "{page}");
     assert!(
-        page.contains("<li>Horological Transmutation\n<details class=\"fold\"><summary>Palette and material</summary>\n<ul>\n<li>Palette and material: black (#000000).</li>"),
-        "{page}"
+        page.contains(
+            "<li>Horological Transmutation\n<ul>\n<li>Palette and material: black (#000000).</li>"
+        ),
+        "the transmutation's list stands open: {page}"
     );
+    assert!(!page.contains("<details"), "{page}");
     for marker in ["song", "<audio", "Lyrics"] {
         assert!(!page.contains(marker), "{marker} is on the page: {page}");
     }
@@ -5399,32 +5436,33 @@ fn an_entry_without_a_song_is_unchanged() {
 }
 
 #[test]
-fn a_songs_making_folds_beside_the_faces() {
+fn a_songs_making_stands_open_beside_the_faces() {
     let (s, out) = songful(Some(LYRICS));
     let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
     let crafting = section_of(&page, "crafting");
-    assert_eq!(
-        crafting.matches("<details class=\"fold\">").count(),
-        2,
-        "{crafting}"
-    );
+    for marker in ["<details", "<summary"] {
+        assert!(
+            !crafting.contains(marker),
+            "{marker} is in the Morphology: {crafting}"
+        );
+    }
+    let reduction = crafting
+        .find("<li>Symbolic Reduction\n<ul>\n<li>Clauses: made up.</li>")
+        .unwrap_or_else(|| panic!("the reduction does not stand open: {crafting}"));
     let horological = crafting
-        .find("<li>Horological Transmutation\n<details class=\"fold\"><summary>Palette</summary>")
-        .unwrap();
+        .find("<li>Horological Transmutation\n<ul>\n<li>Palette: made up.</li>")
+        .unwrap_or_else(|| panic!("the Horological group does not stand open: {crafting}"));
     let sonic = crafting
-        .find("<li>Sonic Transmutation\n<details class=\"fold\"><summary>Made up</summary>\n<ul>\n<li>Made up: for the tests.</li>")
-        .unwrap();
-    assert!(horological < sonic, "{crafting}");
-    assert!(
-        crafting.contains("<li>Symbolic Reduction\n<ul>\n<li>Clauses: made up.</li>"),
-        "the reduction stands open: {crafting}"
-    );
+        .find("<li>Sonic Transmutation\n<ul>\n<li>Made up: for the tests.</li>")
+        .unwrap_or_else(|| panic!("the Sonic group does not stand open: {crafting}"));
+    assert!(reduction < horological && horological < sonic, "{crafting}");
     let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
     assert!(
         index.contains("for the tests"),
         "the search text keeps the Sonic group's words: {index}"
     );
-    // A term used in all three groups links once in each.
+    // A term used in all three groups links in the first and in neither of
+    // the others: the page is one region.
     common::write(
         s.path(),
         "entries/0-salt-and-void/crafting.md",
@@ -5435,17 +5473,62 @@ fn a_songs_making_folds_beside_the_faces() {
     let page = fs::read_to_string(again.join("entries/0-salt-and-void/index.html")).unwrap();
     let crafting = section_of(&page, "crafting");
     let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
-    for (group, at) in [
-        ("Reduction", "<li>Clauses: the "),
-        ("Horological", "<li>Palette: the "),
-        ("Sonic", "<li>Made up: the "),
-    ] {
+    assert!(
+        crafting.contains(&format!("<li>Clauses: the {hub}.</li>")),
+        "the first group links the term: {crafting}"
+    );
+    for at in ["<li>Palette: the Hub.</li>", "<li>Made up: the Hub.</li>"] {
         assert!(
-            crafting.contains(&format!("{at}{hub}.</li>")),
-            "the {group} group links its own use: {crafting}"
+            crafting.contains(at),
+            "a later group leaves the term bare: {crafting}"
         );
     }
-    assert_eq!(crafting.matches(hub).count(), 3, "{crafting}");
+    assert_eq!(crafting.matches(hub).count(), 1, "{crafting}");
+}
+
+#[test]
+fn no_page_of_the_site_renders_a_details_element() {
+    let s = site();
+    common::two_parts(s.path());
+    common::glossary(s.path(), common::TWO_TERMS);
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    for (file, text) in [
+        ("function.md", "What it does.\n"),
+        ("synthesis.md", "The synthesis.\n"),
+        ("formulation.md", "The derivation.\n\n> A statement\n"),
+        (
+            "crafting.md",
+            "The name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n",
+        ),
+        ("reflections.md", "The reflections.\n"),
+        ("field-notes.md", "The notes.\n"),
+    ] {
+        common::write(s.path(), &format!("entries/0-salt-and-void/{file}"), text);
+    }
+    // The song adds the Sonic group to the crafting, so the page holds the
+    // three groups.
+    common::song(s.path(), "0-salt-and-void", Some(LYRICS));
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let mut found = Vec::new();
+    files(&out, &out, &mut found);
+    let pages: Vec<_> = found
+        .iter()
+        .filter(|(name, _)| name.ends_with(".html"))
+        .collect();
+    assert!(
+        pages
+            .iter()
+            .any(|(name, _)| name == "entries/0-salt-and-void/index.html"),
+        "the entry's page is among them"
+    );
+    for (name, bytes) in pages {
+        let text = String::from_utf8_lossy(bytes);
+        for marker in ["<details", "<summary"] {
+            assert!(!text.contains(marker), "{marker} is in {name}");
+        }
+    }
 }
 
 #[test]

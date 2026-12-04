@@ -2,14 +2,10 @@
    Provenance. Its title is set as the standfirst is, as the lead; the
    audio's own plain control stands at the measure's width and no wider,
    so nothing scrolls sideways on a phone; its credit is set in the note's
-   type, quiet; and its lyrics fold as the Morphology's specification
-   does, one quiet line with the browser's own marker, and open, one
-   stanza to a paragraph with its lines kept. */
+   type, quiet; and its lyrics stand open, one stanza to a paragraph with
+   its lines kept. */
 .song .song-title { font: var(--type-lead)/1.4 var(--font-text); margin: 0 0 var(--space-4); text-wrap: pretty; }
 .song audio { display: block; width: 100%; max-width: calc(var(--measure-text) * 1ch); margin: 0 0 var(--space-4); }
 .song .song-credit { font: var(--type-note)/1.4 var(--font-data); color: var(--color-ink-quiet); }
 .song .lyrics { margin: var(--space-2) 0 var(--space-3); }
-.song .lyrics > summary { cursor: pointer; color: var(--color-ink-quiet); }
-.song .lyrics > summary:hover, .song .lyrics[open] > summary { color: inherit; }
-.song .lyrics > summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
 .song .lyrics > p { margin: var(--space-3) 0 0; }

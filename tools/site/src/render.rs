@@ -1448,10 +1448,11 @@ fn map_faces(published: &[&(Entry, Option<Face>)]) -> String {
 /// belongs (the operator's decisions of 2 December 2026). With no such face
 /// there is no section.
 ///
-/// Each sentence links as a region of the page that also knows the Wheel's
-/// names, which the page's own copy does not, but not the face's own name,
-/// which its figure links: a term the page linked above may link once more
-/// here, as it does in a fold, and the glossary's locators count it. Each
+/// Each sentence links as the page's own copy does, once at a term's or a
+/// name's first use on the page, but it also knows the Wheel's names, which
+/// the page's own copy does not, and not the face's own name, which its
+/// figure links: what the page linked above, or in a sentence before, it does
+/// not link again, and what it links the glossary's locators count. Each
 /// face stands in a figure of its own, never gathered with another cast at
 /// its number into a station's unit.
 fn apart_section(
@@ -1481,9 +1482,9 @@ fn apart_section(
     );
     let names = wheel_names(parts, entries);
     for (face, (entry, kept)) in faces {
-        let region = links.with_names(&names).except(&entry_path(entry));
-        out.push_str(&markdown::render_linked(&face.text, &region)?);
-        links.close(region);
+        let part = links.within(links.with_names(&names).except(&entry_path(entry)));
+        out.push_str(&markdown::render_linked(&face.text, &part)?);
+        links.close(part);
         let _ = writeln!(
             out,
             "<figure class=\"map-face\">\n{}<figcaption><a href=\"{}\">{}</a></figcaption>\n</figure>",
@@ -2303,16 +2304,8 @@ fn section(entry: &Entry, label: &str, text: &str, links: &Links) -> Result<Stri
     // already linked it.
     let named = links.named(&source::anchor(label), label);
     let anchor = section_anchor(label);
-    // The Morphology's two makings, the face's specification, its color
-    // values and measures, and the song's, are each folded under a line
-    // naming its parts, so that on a phone the prose after them comes
-    // closer; the record stays whole on the page.
-    let body = if anchor == "crafting" {
-        markdown::render_linked_folding(text, links, &markdown::FOLDS)
-    } else {
-        markdown::render_linked(text, links)
-    }
-    .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
+    let body = markdown::render_linked(text, links)
+        .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
     Ok(format!(
         "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{named} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {}\">#</a></h2>\n{body}</section>\n",
         escape(label),
@@ -2359,7 +2352,7 @@ fn lyrics_html(lyrics: &str) -> Result<String, String> {
 }
 
 /// The Song's section: its title, the audio's plain control, the credit,
-/// and the lyrics folded, each line a line and each blank line a stanza.
+/// and the lyrics, each line a line and each blank line a stanza.
 fn song_section(settings: &Settings, song: &Song, lyrics: Option<&str>) -> Result<String, String> {
     let mut out = format!(
         "<section class=\"section song\" aria-labelledby=\"song\"><h2 class=\"label\" id=\"song\">Song <a class=\"anchor\" href=\"#song\" aria-label=\"Link to Song\">#</a></h2>\n<p class=\"song-title\">{}</p>\n<audio controls preload=\"none\" src=\"{}\"></audio>\n",
@@ -2372,7 +2365,7 @@ fn song_section(settings: &Settings, song: &Song, lyrics: Option<&str>) -> Resul
     if let Some(lyrics) = lyrics {
         let _ = write!(
             out,
-            "<details class=\"lyrics\"><summary>Lyrics</summary>\n{}</details>\n",
+            "<div class=\"lyrics\">\n{}</div>\n",
             lyrics_html(lyrics)?
         );
     }
