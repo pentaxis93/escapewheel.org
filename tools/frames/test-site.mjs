@@ -974,32 +974,54 @@ window.ready = true;
   // A link to a section of an entry arrives by the browser alone: on the
   // first entry, which holds all six sections and a song, each section's
   // address opens the page with the section's heading in view, wide and at a
-  // phone's width, with script off and on; no page holds a disclosure; and
-  // the entry does not scroll sideways at 360 or 390 px, the Morphology's
-  // lists open.
+  // phone's width, with script off and on, and at a phone's width again with
+  // every font answering late; no page holds a disclosure; and the entry does
+  // not scroll sideways at 360 or 390 px, the Morphology's lists open. The
+  // heading is measured once the fonts have settled and its place has held
+  // for a quarter second, with no scroll of the test's own, so a font that
+  // arrives after the browser has scrolled would show as a heading out of view.
   {
     const entry = `${site.origin}/entries/0-salt-and-void/`;
     const ids = ["function", "song", "synthesis", "formulation", "crafting", "reflections", "field-notes"];
+    const arrivals = [];
     for (const javaScriptEnabled of [false, true]) {
-      for (const width of [1280, 390]) {
-        const context = await full.newContext({ viewport: { width, height: 800 }, javaScriptEnabled });
-        const script = javaScriptEnabled ? "on" : "off";
-        for (const id of ids) {
-          const p = await context.newPage();
-          await p.goto(`${entry}#${id}`);
-          await p.waitForTimeout(250);
-          const at = await p.evaluate(i => {
-            const el = document.getElementById(i);
-            if (!el) return null;
-            const r = el.getBoundingClientRect();
-            return { top: r.top, bottom: r.bottom, height: innerHeight };
-          }, id);
-          check(at && at.top >= -1 && at.bottom <= at.height + 1, `at ${width} px, script ${script}, /entries/0-salt-and-void/#${id} arrives with its section in view${at ? ` (${Math.round(at.top)} to ${Math.round(at.bottom)} of ${at.height})` : " (no such element)"}`);
-          if (id === "function") check(await p.evaluate(() => document.querySelector("details") === null), `at ${width} px, script ${script}, the entry's page holds no details element`);
-          await p.close();
-        }
-        await context.close();
+      for (const [width, fontDelay] of [[1280, 0], [390, 0], [390, 600]]) {
+        arrivals.push({ javaScriptEnabled, width, fontDelay });
       }
+    }
+    for (const { javaScriptEnabled, width, fontDelay } of arrivals) {
+      const context = await full.newContext({ viewport: { width, height: 800 }, javaScriptEnabled });
+      if (fontDelay) {
+        await context.route("**/assets/fonts/*", async route => {
+          await new Promise(ok => setTimeout(ok, fontDelay));
+          await route.continue();
+        });
+      }
+      const script = javaScriptEnabled ? "on" : "off";
+      const late = fontDelay ? ", fonts late" : "";
+      for (const id of ids) {
+        const p = await context.newPage();
+        await p.goto(`${entry}#${id}`);
+        // The timers are the test's, not the page's, which has none with script off.
+        const measure = () => p.evaluate(i => {
+          const el = document.getElementById(i);
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { top: r.top, bottom: r.bottom, height: innerHeight, fonts: document.fonts.status };
+        }, id);
+        let at = await measure(), held = 0;
+        for (let n = 0; at && n < 100 && held < 5; n++) {
+          await p.waitForTimeout(50);
+          const now = await measure();
+          held = now.top === at.top && now.fonts === "loaded" ? held + 1 : 0;
+          at = now;
+        }
+        if (at) at.held = held >= 5;
+        check(at && at.held && at.top >= -1 && at.bottom <= at.height + 1, `at ${width} px, script ${script}${late}, /entries/0-salt-and-void/#${id} arrives with its section in view${at ? ` (${Math.round(at.top)} to ${Math.round(at.bottom)} of ${at.height}${at.held ? "" : ", not settled"})` : " (no such element)"}`);
+        if (id === "function" && !fontDelay) check(await p.evaluate(() => document.querySelector("details") === null), `at ${width} px, script ${script}, the entry's page holds no details element`);
+        await p.close();
+      }
+      await context.close();
     }
     for (const width of [360, 390]) {
       const p = await full.newPage({ viewport: { width, height: 800 } });

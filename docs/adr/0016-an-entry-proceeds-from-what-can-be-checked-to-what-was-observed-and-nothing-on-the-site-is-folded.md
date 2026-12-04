@@ -90,7 +90,13 @@ as the list under "Symbolic Reduction" does, and the Song's lyrics stand
 open under it.
 
 `site/unfold.js` has nothing to open, so it is removed, with the line that
-loads it. A link to a section arrives by the browser alone.
+loads it. A link to a section arrives by the browser alone, and the browser
+scrolls to a target once, as the page first lays out. A font that arrived
+afterward and set the text above it in other widths would move the heading
+out of view (at 390 px by as much as 59 px, measured on the first entry). So
+the stylesheet sets every face `font-display: optional`, which keeps a font
+that has not arrived by the first paint out of that page, and the head
+preloads the five Latin files so they arrive in time.
 
 There being no region to count apart, a term or a name links at its first
 use on a page.

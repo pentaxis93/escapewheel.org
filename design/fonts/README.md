@@ -19,7 +19,11 @@ recorded here; the site serves them itself and loads no font from elsewhere.
 Each file is a subset Fontsource cuts from its family's release: Latin, and
 for IBM Plex Mono also the Cyrillic subset, which carries the numero sign
 (№) the site sets before each entry's number. The stylesheet loads each by
-its unicode range.
+its unicode range, and sets it `font-display: optional`: a font that
+has not arrived by the page's first paint is not used on that page, so a
+late font never reflows the text above a link's target and a section's
+address keeps its heading in view. The site's head preloads the five Latin
+files, which a page uses the most, so they arrive in time.
 
 Neither Latin subset holds a precomposed letter of scholarly transliteration
 (ā, ṇ, ḥ, ś and the like). Each holds the combining macron, acute, tilde and
