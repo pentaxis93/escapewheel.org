@@ -4,7 +4,16 @@ Date: 2026-12-02
 
 ## Status
 
-Accepted
+Superseded in part
+
+[ADR 0016](0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md)
+supersedes this record as to the order of an entry's sections and the
+disclosure, on 3 December 2026: an entry proceeds from what can be checked to
+what was only observed, and nothing on the site is folded. What stands of it is
+the statement in the head, which links no term and is left out of the search
+text; that nothing is removed; that links and search reach every section; and
+that the twin and the feed take the page's order whole. The text below is kept
+as it was decided.
 
 Recorded on 2026-12-02 from the bridges design
 ([2026-12-02-bridges-structure-design.md](../superpowers/specs/2026-12-02-bridges-structure-design.md)),

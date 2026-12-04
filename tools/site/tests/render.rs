@@ -864,7 +864,7 @@ fn the_preview_adds_the_specimen_and_draws_no_cards() {
 }
 
 #[test]
-fn the_specimen_shows_the_heads_statement_and_provenance_closed_and_open() {
+fn the_specimen_shows_the_heads_statement_and_no_disclosure() {
     let s = site();
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
@@ -883,19 +883,15 @@ fn the_specimen_shows_the_heads_statement_and_provenance_closed_and_open() {
         standfirst < statement && statement < published,
         "the statement is not between the standfirst and the day published"
     );
-    // Provenance is shown both ways: closed with its line, and open.
+    // Nothing on the site is folded, so the specimen shows no disclosure.
     assert!(
-        specimen.contains("<details class=\"provenance\"><summary>Provenance · "),
-        "{specimen}"
-    );
-    assert!(
-        specimen.contains("<details class=\"provenance\" open><summary>Provenance · "),
-        "{specimen}"
+        !specimen.contains("<details"),
+        "the specimen shows a disclosure: {specimen}"
     );
 }
 
 #[test]
-fn the_specimen_shows_the_song_and_the_morphologys_two_folds_closed() {
+fn the_specimen_shows_the_song_and_the_morphologys_lists_open() {
     let s = site();
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
@@ -915,13 +911,15 @@ fn the_specimen_shows_the_song_and_the_morphologys_two_folds_closed() {
         song.contains("<audio controls preload=\"none\"></audio>"),
         "the specimen names no audio file: {song}"
     );
+    // Its lyrics stand open in their own block, with no disclosure.
+    assert!(song.contains("<div class=\"lyrics\">"), "{song}");
     assert!(
-        song.contains("<details class=\"lyrics\"><summary>Lyrics</summary>"),
+        !song.contains("<details") && !song.contains("<summary"),
         "{song}"
     );
-    // The Morphology shows both makings folded, closed, each under a line of
-    // its own items' leads. The folds are judged inside the Morphology's
-    // section alone: the specimen shows other disclosures, some open.
+    // The Morphology shows both makings' lists open, as the list under
+    // "Symbolic Reduction" is. The lists are judged inside the Morphology's
+    // section alone.
     let at = specimen
         .find("<h2 class=\"label\">Morphology</h2>")
         .unwrap_or_else(|| panic!("the specimen lacks the Morphology: {specimen}"));
@@ -929,21 +927,15 @@ fn the_specimen_shows_the_song_and_the_morphologys_two_folds_closed() {
     let morphology = &morphology[..morphology
         .find("</section>")
         .expect("the Morphology's section ends")];
-    assert_eq!(
-        morphology.matches("<details").count(),
-        2,
-        "two folds: {morphology}"
+    assert!(
+        !morphology.contains("<details") && !morphology.contains("<summary"),
+        "{morphology}"
     );
     for making in ["Horological Transmutation", "Sonic Transmutation"] {
-        let fold = morphology
-            .find(&format!("<li>{making}\n<details class=\"fold\"><summary>"))
-            .unwrap_or_else(|| panic!("the {making}'s fold is not closed: {morphology}"));
-        // The fold ends with its own item, before any other fold begins.
-        let item = &morphology[fold..];
-        let end = item
-            .find("</details>\n</li>")
-            .unwrap_or_else(|| panic!("the {making}'s fold does not end: {morphology}"));
-        assert_eq!(item[..end].matches("<details").count(), 1, "{morphology}");
+        assert!(
+            morphology.contains(&format!("<li>{making}\n<ul>\n<li>")),
+            "the {making}'s list is not open: {morphology}"
+        );
     }
 }
 

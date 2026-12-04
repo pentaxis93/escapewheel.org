@@ -364,7 +364,9 @@ The draft is written in this site's own form, so the copy converts
 nothing: the Formulation opens with the statement of intent as a block
 quote (`> …`), and `crafting.md` is the name's line as a paragraph, then a
 list whose groups are named "Symbolic Reduction" and "Horological
-Transmutation" and, where the draft has a song, "Sonic Transmutation".
+Transmutation" and, where the draft has a song, "Sonic Transmutation". The
+lists under the groups stand open on the page, and `site check` and the unit
+tests hold the two names.
 Where a file is not in that form, put it in the form the other entries keep,
 and report it under section 10. A file the draft does not hold has no file
 here.

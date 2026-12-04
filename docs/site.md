@@ -102,20 +102,20 @@ station lists its faces. An entry holds:
   hold has no file, and the page leaves no gap. The Markdown is text alone:
   no raw HTML and no images.
 
-  The page's order is not the files'. It leads with the experience (the
-  operator's decision of 2026-12-02, recorded in
-  [ADR 0010](adr/0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md):
-  the site is dense and hard to enter because it leads with mechanism, and
-  the bridges are built by its architecture, never by simplifying its
-  language). After the face and its data, the chord, and the tags, it sets
-  Field notes and then Function and role, each open under its heading and
-  anchor, then, where the entry has one, the Song, and then one closed
-  disclosure, Provenance, which holds those of
-  Operational synthesis, Formulation, Morphology, and Reflections that the
-  entry has, in that order, each set as it would be elsewhere, the
-  Morphology with its fold. The order is set in `OPEN` and `PROVENANCE` in
-  `tools/site/src/source.rs`, apart from the list of files, so a section is
-  placed by the page and named by its file.
+  The page's order is the files'. After the face and its data, the chord, and
+  the tags, it sets the sections in the order of the list above, from what can
+  be checked to what was only observed, each open under its heading and
+  anchor: Function and role, the Song where the entry has one, Operational
+  synthesis, Formulation, Morphology, Reflections, and Field notes. This is
+  the operator's decision of 2026-12-03 (14:12Z), recorded in
+  [ADR 0016](adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+  a field study is ordered so, the object identified and placed, described,
+  and compared with its neighbors, and the observer's own account last, as the
+  most qualified layer of the record, and the order is the one most fitting to
+  an anthropologist and to the stance. It supersedes the operator's decision of 2026-12-02, that an
+  entry leads with the experience. `SECTIONS` in `tools/site/src/source.rs`
+  alone sets the order, of the page, the twin, and the feed, so a section is
+  placed and named by its file.
 
   The statement. Where `formulation.md` opens with a block quote, the head
   sets that quote, verbatim and whole, between two fine rules, after the
@@ -124,43 +124,39 @@ station lists its faces. An entry holds:
   otherwise, the head has none. It links no term, is left out of the search
   text, and is set once more, where it stands, in the Formulation.
 
-  Provenance. The disclosure is the browser's own `<details>`, closed, and
-  opens by a press or a key with no script. Its line reads "Provenance · "
-  and then the labels of the sections it holds, as "Provenance · Operational
-  synthesis · Formulation · Morphology · Reflections"; an entry that holds
-  none of the four has no disclosure. A link to a section inside it, as
-  `/entries/9-unison/#crafting`, opens it: the browser does so where it
-  follows the HTML standard, and `site/unfold.js`, served as
-  `/assets/unfold.js` and loaded by an entry's page, does so where it does
-  not, on arrival and on each `hashchange`, opening every closed `<details>`
-  that holds the element, from the outside in, and bringing it into view. The
-  script is an enhancement; the disclosure never needs it.
+  Nothing is folded. No page of the site renders a `<details>` element: every
+  section stands open, in full, as a page of a book holds all of its text.
+  This is the operator's decision of 2026-12-03 (14:12Z, reasons at 14:21Z):
+  the folds were easy to miss altogether, a grimoire and an anthropological
+  field report can be complex and detailed, so the site may be as complex and
+  detailed as it has to be, and content is edited until it is fit to show,
+  never folded away. It supersedes two decisions, the operator's of
+  2026-12-02, that four of the sections stand under one closed disclosure,
+  Provenance, and the operator's of 2026-12-01, that the list under the
+  Morphology's item "Horological Transmutation" is folded; the last clause of
+  the reason of the second, that no field note becomes testimony, stands. A
+  list that reads badly on a small screen is mended by editing it.
 
-  Terms and names link by region, as the Morphology's fold does: the open
-  page is one region, Provenance is a region of its own, and each fold within
-  it a region of its own, so a term or a name links at its first use in each.
-  A reader who never opens Provenance meets every term and name linked where
-  they first read it.
+  The Morphology's lists stand open: under "Symbolic Reduction", under
+  "Horological Transmutation", and, for an entry with a song, under "Sonic
+  Transmutation" ([The song's making](#the-songs-making) gives it). The two
+  groups' names are written exactly so, and `site check` and the unit tests
+  hold them.
 
-  The twin and the feed take the page's order, whole and open: the facts, the
-  statement as the block quote it is, Field notes and Function and role, the
-  Song where the entry has one, a line of Provenance's labels, and then the
-  four, each under its heading, with nothing folded. A feed item's content
-  opens with the chord's line where it has one. An item's `id`, `published`,
-  and `updated` do not change with the order. Search is one record for the
-  entry, holding every word of every section; the disclosure's line and the
-  head's statement are left out.
+  A link to a section, as `/entries/9-unison/#crafting`, arrives by the
+  browser alone. `site/unfold.js`, the script that opened a closed disclosure
+  for a link, was the operator's decision of 2026-12-02, and the decision of
+  2026-12-03 supersedes it: the script is removed with the disclosures.
 
-  On the page, the list under the Morphology's item "Horological
-  Transmutation" is set in a fold, closed, under one line that names the
-  list's items by the words before each one's colon; the "Symbolic
-  Reduction" stays open, and the feed carries the list open. This is the
-  operator's decision of 2026-12-01: prose comes closer on a phone, the
-  record stays whole, and no field note becomes testimony. The unit tests
-  refuse a `crafting.md` whose list does not fold, so an entry names that
-  item exactly so. An entry with a song has a second such fold, the Sonic
-  Transmutation's, set as this one is ([The song's making](#the-songs-making)
-  gives it).
+  The twin and the feed take the page's order, whole: the facts, the
+  statement as the block quote it is, and each section the entry holds in the
+  order of the list, the Song after Function and role, each under its
+  heading. The line that named the sections of the closed disclosure, the
+  operator's decision of 2026-12-02, is removed from both, by the decision of
+  2026-12-03. A feed item's content opens with the chord's line where it has
+  one. An item's `id`, `published`, and `updated` never change, and its content
+  follows its entry. Search is one record for the entry, holding every word of
+  every section, in the page's order; the head's statement is left out.
 
   A section writes no link to the site's own pages: the render makes them,
   so that every entry links alike and its words stay the draft's. On the
@@ -168,13 +164,14 @@ station lists its faces. An entry holds:
   the first use of a station's name, as `site/wheel/` writes it, to the
   station's place on its domain's page, and the first use of an entry's name
   to the entry, so that a face's notes that name another face link to it; a
-  later use, in the same section or another, does not. Each region counts on
-  its own: the open page, Provenance, and each of the
-  Morphology's folds within Provenance. Within each, the first use of each
-  links, and a use in one is no first use for another. A name matches whole
-  and as written, case and diacritics and all, so a draft names a station as
-  the Wheel does (`Samāna`, `Prāṇa`) and a face by its
-  name (`Athanor`). An entry links neither its own station nor itself, a
+  later use, in the same section or another, does not. With nothing folded
+  there is no region to count apart, so each links at its first use on the
+  page. The operator's rule of 2026-12-01 and 2026-12-02, that the open page,
+  the closed disclosure, and each fold within it count on their own, so that
+  a use in one is no first use for another, is superseded by the decision of
+  2026-12-03. A name matches whole and as written, case and diacritics and
+  all, so a draft names a station as the Wheel does (`Samāna`, `Prāṇa`) and a
+  face by its name (`Athanor`). An entry links neither its own station nor itself, a
   name two stations bear links to neither, and a name that is also a term's
   form links to the term.
 
@@ -304,12 +301,16 @@ repository's. A file at an address never changes, so a corrected song is a new
 address.
 
 **The page.** A section, Song, stands after Function and role and before
-Provenance, open, under the anchor `#song`. It holds the title, an
+Operational synthesis, open, under the anchor `#song`. It holds the title, an
 `<audio controls preload="none">` that fetches nothing until it is played,
-the credit set as a note where the entry gives one, and the lyrics in a
-closed `<details class="lyrics">` labeled Lyrics. The lyrics link no term,
-since verse is not prose, and the title and the lyrics are in the entry's
-search text. The twin carries `## Song`, the title, the credit, the link
+the credit set as a note where the entry gives one, and the lyrics, open, in
+a `<div class="lyrics">`. The lyrics link no term, since verse is not prose,
+and the title and the lyrics are in the entry's search text. The lyrics were
+set in a closed disclosure, labeled Lyrics, and before the closed disclosure
+that held the sections after it, by the design of 2026-12-02; the operator's
+decision of 2026-12-03, that nothing on the site is folded, supersedes both.
+
+The twin carries `## Song`, the title, the credit, the link
 "The audio, as MP3" (a draft of the words, the operator's to change on the
 live site), and the lyrics, open; the feed's item carries the same with the
 audio control and an enclosure of type `audio/mpeg` and the file's size.
@@ -326,16 +327,14 @@ from the published entries. The group is a top-level item of the
 Morphology's list named "Sonic Transmutation", with a list under it, beside
 "Horological Transmutation"; its place among the three is the text's.
 
-On the page the list under each of the two Transmutations is set in a fold
-of its own, closed, under one line that names its items by the words before
-each one's colon, as the Horological Transmutation's has been set since
-2026-12-01, and for the same reason: prose after it comes closer on a phone,
-and the record stays whole. Left open, the song's making would stand forward
-of the face's, which is the opposite of side by side. Each fold is a region
-of links within Provenance, so a term links at its first use within each.
-The twin and the feed carry both whole and open, and the search text keeps
-their words and leaves the lines out. An entry without a song renders byte for
-byte as it did before.
+On the page the list under each of the two Transmutations stands open, under
+its group's name, as the list under the Symbolic Reduction does, and the
+search text keeps the words of all three. The lists were each set in a fold of
+their own, closed, under one line that named its items, the Horological
+Transmutation's since 2026-12-01 and the Sonic Transmutation's by the design
+of 2026-12-02; the operator's decision of 2026-12-03, that nothing on the
+site is folded, supersedes both. The twin and the feed carry them as the page
+does. An entry without a song renders as it did before.
 
 #### What `site check` and the commands prove
 
@@ -737,15 +736,13 @@ first use of a term's form on each page to the term's definition, and no
 later use on that page; each definition in the glossary links the terms it
 uses on its own, at the first use of each within it. This is the operator's
 decision of 2026-12-01, by their account of the cross-linking discipline,
-and it supersedes the rule of the first use in each section. A fold, as the
-Morphology's "Horological Transmutation" or "Sonic Transmutation", links as
-a definition does: at the first use of each term within it, and counting for
-no first use outside it, so a term may link twice on a page. This is the
-operator's decision of 2026-12-01, which keeps the rule above for the page's
-open prose: a term links where a reader first meets it, and a reader who never
-opens a fold never meets what is inside it. An entry's Provenance is such a
-region on its own, by the same rule, with each of the Morphology's folds a
-region within it ([An entry](#an-entry) gives the page). A definition of a
+and it supersedes the rule of the first use in each section. A page has no
+fold, so it counts no region apart: a term links at its first use on the
+page. The operator's decision of 2026-12-01, that a fold links its terms as a
+definition does, within it and counting for no first use outside it, and
+the extension of it to a closed disclosure and its folds of 2026-12-02, are
+superseded by the decision of 2026-12-03 that nothing on the site is folded
+([An entry](#an-entry) gives the page). A definition of a
 lineage or a discipline links on to a source in that lineage's own tradition. A
 reader of an entry is so two steps from the passage that sets a
 term out: the exact term, glossed and linked, and then its source. The

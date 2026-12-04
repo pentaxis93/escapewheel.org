@@ -79,35 +79,37 @@ long line turn under itself, indented by `space.6`. The component hides the
 `<br>` elements. The specimen shows three lines, one long enough to turn
 at a phone's width.
 
-## An entry's head and its disclosure
+## An entry's head
 
 The entry's components are shown in `specimen/specimen.html`, which only
-`site preview` serves. Two of them lead an entry with the experience (the
-operator's decision of 2026-12-02): the head's statement, a block quote with
-the class `statement`, set between two fine rules in the Formulation's
-manner and standing after the standfirst and before the day published; and
-Provenance, a closed `<details class="provenance">` whose `<summary>` is the
-label and then the labels of the sections inside, which holds the sections
-that follow the experience. The specimen shows the disclosure closed and
-open. Both take their color and type from the tokens, and neither needs
-a script to show or to open.
+`site preview` serves. The head sets the working's statement, a block quote
+with the class `statement`, between two fine rules in the Formulation's
+manner, standing after the standfirst and before the day published. It takes
+its color and type from the tokens and needs no script.
+
+The head once had a companion, Provenance, a closed `<details>` that held
+four of an entry's sections. It was the operator's decision of 2026-12-02,
+and the decision of 2026-12-03, that nothing on the site is folded
+([ADR 0016](../docs/adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md)),
+supersedes it: the disclosure is removed, and the specimen shows no
+`<details>` element.
 
 ## An entry's song
 
 An entry that has a song sets one more component, `components/42-song.css`,
-which the specimen shows beside the Morphology's two folds. The Song's
-section is a `<section class="section song">` that stands after the Function
-and role and before Provenance: the song's title in `<p class="song-title">`,
-set as the standfirst is, as the lead; the browser's own `<audio controls>`
-at the measure's width and no wider, so that nothing scrolls sideways on a
-phone; the credit in `<p class="song-credit">`, set in the note's type and
-quiet; and the lyrics in a closed `<details class="lyrics">`, one quiet line
-with the browser's own marker, and open, one stanza to a paragraph with its
-lines kept. The specimen shows the section with the fixture's title and no
-audio file.
+which the specimen shows beside the Morphology's lists. The Song's section is
+a `<section class="section song">` that stands after the Function and role:
+the song's title in `<p class="song-title">`, set as the standfirst is, as the
+lead; the browser's own `<audio controls>` at the measure's width and no wider,
+so that nothing scrolls sideways on a phone; the credit in
+`<p class="song-credit">`, set in the note's type and quiet; and the lyrics
+open in a `<div class="lyrics">`, one stanza to a paragraph with its lines
+kept. The specimen shows the section with the fixture's title and no audio
+file. The lyrics were set in a closed `<details>`, and each of the Morphology's two
+lists in a fold of its own; the decision of 2026-12-03, that nothing on the
+site is folded, supersedes both.
 
-The Morphology of an entry with a song holds two folds, each a
-`<details class="fold">` under one quiet line of its items' leads, closed:
-the Horological Transmutation's and the Sonic Transmutation's. They are set
-alike by `components/40-entry.css`, and the specimen shows both closed. None
-of this needs a script, and it takes its color and type from the tokens.
+The Morphology of an entry with a song holds two lists, the Horological
+Transmutation's and the Sonic Transmutation's, open beside the list under the
+Symbolic Reduction, set alike, and the specimen shows both. None of this needs a script, and it takes its color and
+type from the tokens.

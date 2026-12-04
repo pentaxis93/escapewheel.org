@@ -88,6 +88,16 @@ reason, this says so.
   order is set in the template, so every later entry follows it. Existing
   links to an entry's sections, and the site's search, still reach every
   section, the folded ones included.
+  (Superseded on 3 December 2026, as to the order and the folded disclosure,
+  by [the voice design](2026-12-03-bridges-voice-design.md#an-entrys-page) and
+  [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md),
+  by the operator's decisions at 13:44Z and 14:12Z: an entry proceeds from
+  what can be checked to what was only observed, and nothing on the site is
+  folded. The operator's reason: with the Field notes at the top and the
+  technical sections compressed, an entry reads softer and more subjective
+  than before, and the folds were easy to miss altogether. What stands:
+  nothing is removed, and links and search reach every section.)
 - **The line at an entry's head is the working's own statement of intent
   (02:39Z).** It stands verbatim and whole, set as the Formulation sets it,
   beside the station's line, which stays. It needs no new field and no new
@@ -123,6 +133,13 @@ reason, this says so.
   element, its lyrics in a closed disclosure, and a credit line. The section
   is strictly optional, and an entry without a song is unchanged. This
   change is done without any song.
+  (Its lyrics in a closed disclosure are superseded on 3 December 2026 by [the
+  voice design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+  nothing on the site is folded, so the lyrics stand open under the Song. The
+  operator's reason: with the Field notes at the top and the technical
+  sections compressed, an entry reads softer and more subjective than before,
+  and the folds were easy to miss altogether.)
 - **A song's audio is hosted by WeForge itself, with no new service
   (02:58Z).** The audio stays out of this repository, so that no clone
   carries the songs; it is served from WeForge's own server at
@@ -166,6 +183,13 @@ Four earlier decisions bear on these.
   moved or raised", since it moves the Field notes from last to first. The
   fold itself stands, and so does the reason's last clause, as
   [the envoy's answers](#the-envoys-answers) give it.
+  (Superseded on 3 December 2026, as to the fold itself, by [the voice
+  design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md),
+  by the operator's decision that no section of the site is folded (14:12Z,
+  reasons at 14:21Z): content that belongs on the site stands in full display,
+  and content is edited until it is fit to show, never folded away. The
+  reason's last clause, that no field note becomes testimony, stands.)
 - **A feed item, once syndicated, does not change (1 December 2026, in
   [Chords on the Wheel](2026-12-01-wheel-chords-design.md)).** This design
   rewrites the content of the items already out, once. [The twins and the
@@ -201,6 +225,13 @@ under [Answered from silence](#answered-from-silence).
   what the working is for. Set aside: Reflections left open after the
   Function, and four disclosures in place of one, which the decision's own
   words exclude.
+  (Superseded on 3 December 2026 by [the voice
+  design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+  the four sections stand open, in the order of their files, with no
+  disclosure. The operator's reason: with the Field notes at the top and the
+  technical sections compressed, an entry reads softer and more subjective
+  than before, and the folds were easy to miss altogether.)
 - **No field note becomes testimony.** The reason of 1 December still
   binds, together with the rules of no health claims and the field-observer
   voice, and it governs how the notes stand at the head of an entry:
@@ -261,9 +292,17 @@ site.
 - **One fold exists.** The Morphology's "Horological Transmutation" is a
   closed `<details>`, and its line names its items. A fold counts first
   uses of a term on its own.
+  (Superseded on 3 December 2026 by [the voice
+  design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+  no fold exists, and a term links at its first use on a page.)
 - **Search holds an entry as one record:** its whole text, with the line
   over a fold left out and the folded words kept. A result links to the
   entry's page, not to a section.
+  (The line over a fold, which this left out, is gone with the folds, by [the
+  voice design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md);
+  the search text keeps every word of every section.)
 - **An entry's twin and its feed item carry its sections in the page's
   order,** whole, with nothing folded.
 - **`/faces/<face>/` serves a published face's tree** (its
@@ -301,6 +340,11 @@ site.
   a disclosure within a disclosure as well, with script turned off as with
   it on; this was tried on 2026-12-02. Browsers took the rule up at
   different times, so a page cannot rest on it.
+  (The script this led to is superseded on 3 December 2026 by [the voice
+  design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+  with no disclosure there is nothing for a link to open, and a link to a
+  section arrives by the browser alone.)
 
 ## An entry's page
 
@@ -327,6 +371,12 @@ that it can be read off one screen and typed on another.
 **The open sections.** Field notes, then Function and role, then Song where
 the entry has one ([A song](#a-song)). Each stands under its heading and
 anchor as today.
+(Their order, the Field notes then the Function and role, is superseded on 3
+December 2026 by [the voice
+design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+the page proceeds from what can be checked to what was only observed, and the
+Song stands after Function and role.)
 
 **Provenance.** Then one closed disclosure, the browser's own `<details>`,
 which opens by a press or a key with no script. It holds Operational
@@ -338,6 +388,14 @@ Provenance, then the labels of the sections inside, taken from the entry
 itself, as "Provenance · Operational synthesis · Formulation · Morphology ·
 Reflections". An entry that lacks some of the four folds those it has, and
 one that holds none has no disclosure.
+(Superseded on 3 December 2026 by [the voice
+design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md),
+the operator's decision that nothing on the site is folded: Provenance is
+removed with its line, and the four sections stand open in the order of their
+files. The operator's reason: with the Field notes at the top and the
+technical sections compressed, an entry reads softer and more subjective than
+before, and the folds were easy to miss altogether.)
 
 **The foot row** is unchanged.
 
@@ -350,6 +408,11 @@ changes, the script opens the disclosure, and the Morphology's inner fold
 too where the element is within it, and brings the element into view. With
 neither, the link opens the entry with its disclosure one press away. The
 script is an enhancement, and the disclosure never needs it to open.
+(Superseded on 3 December 2026 by [the voice
+design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+`site/unfold.js` is removed with the disclosure it opened, and a link to a
+section arrives by the browser alone.)
 
 **Search** needs no change of kind. An entry stays one record whose text
 holds every word of every section, folded or not; the lines over the
@@ -361,6 +424,11 @@ and its first uses now begin in the Field notes. Provenance is a region of
 its own, and the Morphology's inner fold a region within it. So a reader
 who never opens the disclosure meets every term linked where they first
 read it, and so does a reader who opens only the disclosure.
+(Superseded on 3 December 2026 by [the voice
+design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+with nothing folded there is no region to count apart, and a term links at its
+first use on a page.)
 
 **On a phone** the order is the same. The face's data list and the tags
 still stand between the face and the Field notes, as three short lines and
@@ -572,6 +640,12 @@ and role and before Provenance. It holds:
 - the lyrics, where the entry has them, in a closed disclosure labeled
   Lyrics, each line of the file a line on the page and each blank line a
   stanza's break.
+  (The Song's place "before Provenance" and its lyrics "in a closed
+  disclosure" are superseded on 3 December 2026 by [the voice
+  design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+  the Song stands after Function and role, with its lyrics open under it,
+  since nothing on the site is folded.)
 
 The lyrics link no glossary term, since verse is not prose and a dotted
 rule under a sung word serves no reader. The title and the lyrics are in
@@ -659,10 +733,18 @@ Nothing is folded in a twin, since a twin has no controls, so an agent
 reads the full depth in the order the page gives it. The label Provenance
 stands in the twin as a line before the four, so that the twin says what
 the page says.
+(The line naming Provenance, and the place of the Field notes before the four
+sections, are superseded on 3 December 2026 by [the voice
+design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+the twin takes the page's order, whole, with no such line.)
 
 The feed takes the same order, whole and open, with the label Provenance
 before the four as in the twin; it already carries the Morphology's fold
 open.
+(Superseded on 3 December 2026, as to the label and the order, by [the voice
+design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md).)
 
 For the feed this rewrites the content of every item already out, once.
 [Chords on the Wheel](2026-12-01-wheel-chords-design.md) holds that an item
@@ -674,6 +756,11 @@ item as new, and the reason holds. The content takes the new order as one
 change of the template, made once and recorded here beside the rule. The
 alternatives were a feed that leads with mechanism for as long as it
 exists, and a date written into the renderer with two orders in one feed.
+(Beside the rule that an item's id, dates, and content "stay exactly as they
+went out": the later design reads it so, that an item's id and dates never
+change and its content follows its entry, by [the voice
+design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md).)
 
 The outside review named the cost truly: some feed readers hash an item's
 content, and those will mark every item changed, or unread, once. The
@@ -715,6 +802,11 @@ gains each.
    disclosure; that nothing is removed; and that links and search reach
    every section. It records beside it the words of 1 December 2026 that it
    supersedes.
+   (Superseded in part on 3 December 2026 by [ADR
+   0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md),
+   which records that an entry proceeds from what can be checked to what was
+   observed and that nothing on the site is folded; ADR 0010's status is
+   "Superseded in part".)
 4. **A song's audio is kept outside the repository and named by its
    bytes.** The operator's decision of 02:58Z with its reason, and the
    site's half of it: the entry's hash and size, the derived address under
@@ -949,10 +1041,18 @@ The design's own choices:
 
 - **The disclosure's line names the sections it holds,** after its label,
   as the Morphology's fold names its items.
+  (Superseded on 3 December 2026 by [the voice
+  design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+  the disclosure and its line are removed.)
 - **The statement in the head links no term and is left out of the search
   text,** since the Formulation carries both.
 - **The Song stands after Function and role and before Provenance,** among
   the open sections, since it is to be heard and not read about.
+  ("Before Provenance" is superseded on 3 December 2026 by [the voice
+  design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+  Provenance is removed, and the Song stands after Function and role.)
 - **The lyrics link no glossary term,** and each line of their file is a
   line on the page.
 - **The audio is MP3 alone,** which every browser plays, **and carries no

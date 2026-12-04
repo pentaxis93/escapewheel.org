@@ -530,6 +530,14 @@ each domain, each working's entry, and at the end, the method.
   operator's decision of that day that the site keeps nothing that is no
   longer true, an item follows its own entry: its `<published>` never
   moves, and its `<updated>` moves to the day its entry is corrected.)
+  (On 3 December 2026 [the voice
+  design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md)
+  read the feed's rule so, beside the words of 2026-12-01 that an item's
+  content stays as it went out: an item's `<id>`, `<published>`, and
+  `<updated>` never change with the order, and its content follows its entry,
+  since the feed is rendered from the entries as they stand, so the order of 3
+  December 2026 changes an item's content once and moves none.)
 - **`/sitemap.xml`** and **`/404.html`:** every page's address in the path's
   order, the tags' index, each facet's page and its tags' pages after the entries, and a page for an address that is not kept, leading back to the
   map. Pages serves `/404.html`, with status 404, for any address the site
@@ -819,7 +827,13 @@ the first use of each term within it, and counting for no first use outside
 it, so a term may link twice on a page. (The operator's decision,
 2026-12-01, which keeps the rule of the first use on each page for the
 page's open prose: a term links where a reader first meets it, and a reader
-who never opens a fold never meets what is inside it.) A term is matched
+who never opens a fold never meets what is inside it.)
+(Superseded on 3 December 2026 by [the voice
+design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+nothing on the site is folded, so no fold counts apart and a term links at its
+first use on a page.)
+A term is matched
 by the exact forms the glossary lists for it, case and all, as whole words,
 the longest form first. A term is never linked inside a link, a heading, code, or a block
 quote, so a statement of intent stays bare; nor within its own definition.
@@ -1186,6 +1200,20 @@ only be text, so nothing in an entry can stand in for its face.
    section's heading and anchor, the fold in the Morphology, closed, with the
    "Symbolic Reduction" open, and the reason of 2026-12-01, that no field note
    becomes testimony.)
+   (Superseded on 3 December 2026, as to the fold and the disclosure of
+   2026-12-02, by [the voice
+   design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+   0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md),
+   by the operator's decisions that an entry proceeds from what can be checked
+   to what was only observed (14:12Z) and that no section of the site is
+   folded (14:12Z, reasons at 14:21Z). The page returns to this design's
+   order, the order of the files, with every section open, the Song after
+   Function and role, and no Provenance, no fold in the Morphology, and no
+   script to open one. The operator's reason: with the Field notes at the top
+   and the technical sections compressed, an entry reads softer and more
+   subjective than before, and the folds were easy to miss altogether. What
+   stands: each section's heading and anchor, and the reason of 2026-12-01's
+   last clause, that no field note becomes testimony.)
 7. **The foot row:** the previous and the next entry by name, and the
    entry's place between them.
 
@@ -1506,6 +1534,11 @@ service, since the tailnet also holds the city's servers.
   second use on the page does not, in the same section or another, a
   definition and a fold each link their own first uses, a use in a block
   quote or a link does not, and the words are unchanged.
+  (A fold is superseded on 3 December 2026 by [the voice
+  design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
+  nothing is folded, and a definition alone links its own first uses besides
+  the page.)
 - **Tags:** made-up tags prove the mechanism: each rule on a tag has a tag
   that breaks it; an entry shows its tags by facet; a tag's page lists its
   entries, a facet's page its values, and the index the facets, none with a
