@@ -64,6 +64,14 @@ pub fn texts(root: &Path) -> Vec<Text> {
             Elsewhere,
         );
         for (i, set) in part.facts.sets.iter().enumerate() {
+            if let Some(words) = &set.group {
+                add(
+                    format!("{at}: set {}'s group", i + 1),
+                    words,
+                    false,
+                    Elsewhere,
+                );
+            }
             if let Some(words) = &set.heading {
                 add(
                     format!("{at}: set {}'s heading", i + 1),
@@ -118,6 +126,18 @@ pub fn texts(root: &Path) -> Vec<Text> {
                 false,
                 Elsewhere,
             );
+        }
+    }
+    if let Ok(Some(apart)) = source::apart(root) {
+        let at = "site/wheel/apart.toml";
+        if let Some(words) = &apart.heading {
+            add(format!("{at}: its heading"), words, false, Elsewhere);
+        }
+        for face in &apart.faces {
+            let at = format!("{at}: face {}", face.face);
+            add(format!("{at}: its line"), &face.line, false, Elsewhere);
+            add(format!("{at}: its text"), &face.text, true, Elsewhere);
+            add(format!("{at}: its note"), &face.note, true, Elsewhere);
         }
     }
     if let Ok(settings) = source::settings(root) {

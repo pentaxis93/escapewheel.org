@@ -370,10 +370,10 @@ a nil result is recorded as one.
 `site check` holds what a machine can enumerate, and nothing else.
 
 It reads every text a page shows, where it is written: the pages' copy,
-the Wheel's tellings and the lines of its domains and layers, the site's
-description and summary, the facets' notes, each glossary term's
-definition, and each section of each entry. A song's title and credit are
-read; its lyrics are verse, and pass unread.
+the Wheel's tellings, its domains' lines and groups, its layers, the
+faces set apart, the site's description and summary, the facets' notes,
+each glossary term's definition, and each section of each entry. A song's
+title and credit are read; its lyrics are verse, and pass unread.
 
 It reads text as the page shows it: a link's label and never its address,
 and neither code nor a block quote. Words between double quotation marks

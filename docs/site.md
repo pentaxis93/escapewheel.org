@@ -962,10 +962,11 @@ skill that writes for the site. [The decision](adr/0015-the-site-speaks-as-an-ob
 records the operator's stance and the reason for one reference.
 
 `site check` reads every text a page shows, where it is written: the pages'
-copy, the Wheel's tellings and the text of its domains and layers, the
-site's description and summary, the facets' notes in the program, the
-glossary's definitions, and each entry's section files. A glossary source's
-`cite` and `at` are the source's own words and are not read by this check.
+copy, the Wheel's tellings, its domains' text and groups, its layers, the
+faces set apart, the site's description and summary, the facets' notes in
+the program, the glossary's definitions, and each entry's section files.
+A glossary source's `cite` and `at` are the source's own words and are not
+read by this check.
 It refuses four things:
 
 - a second-person pronoun or its contraction, anywhere (clause 1);

@@ -2126,6 +2126,71 @@ fn each_refusal_is_held_in_every_kind_of_source() {
 }
 
 #[test]
+fn each_refusal_is_held_in_the_apart_faces() {
+    use site::check::{texts, voiced};
+    use site::voice::Place;
+
+    let s = site();
+    for (field, at, markdown) in [
+        ("heading", "its heading", false),
+        ("line", "face tide-basin: its line", false),
+        ("text", "face tide-basin: its text", true),
+        ("note", "face tide-basin: its note", true),
+    ] {
+        let at = format!("site/wheel/apart.toml: {at}");
+        for (sentence, word, clause) in VOICE_REFUSALS {
+            let mut data: toml::Value = toml::from_str(APART).unwrap();
+            if field == "heading" {
+                data[field] = sentence.into();
+            } else {
+                data["face"][0][field] = sentence.into();
+            }
+            apart(s.path(), &toml::to_string(&data).unwrap());
+            let gathered = texts(s.path());
+            let found: Vec<_> = gathered.iter().filter(|t| t.at == at).collect();
+            assert_eq!(found.len(), 1, "{at}: {gathered:#?}");
+            let text = found[0];
+            assert_eq!(text.words, sentence);
+            assert_eq!(text.markdown, markdown);
+            assert_eq!(text.place, Place::Elsewhere);
+            let judged = voiced(text);
+            assert_eq!(judged.len(), 1, "{at}: {judged:#?}");
+            assert!(judged[0].starts_with(&format!(
+                "{at}: \"{word}\" breaks clause {clause} of site/voice.md:"
+            )));
+        }
+    }
+}
+
+#[test]
+fn each_refusal_is_held_in_a_sets_group() {
+    use site::check::{texts, voiced};
+    use site::voice::Place;
+
+    let s = site();
+    let file = "site/wheel/0-hub.toml";
+    let original = fs::read_to_string(s.path().join(file)).unwrap();
+    let at = "site/wheel/0-hub.toml: set 1's group";
+    for (sentence, word, clause) in VOICE_REFUSALS {
+        let mut data: toml::Value = toml::from_str(&original).unwrap();
+        data["set"][0]["group"] = sentence.into();
+        write(s.path(), file, &toml::to_string(&data).unwrap());
+        let gathered = texts(s.path());
+        let found: Vec<_> = gathered.iter().filter(|t| t.at == at).collect();
+        assert_eq!(found.len(), 1, "{at}: {gathered:#?}");
+        let text = found[0];
+        assert_eq!(text.words, sentence);
+        assert!(!text.markdown);
+        assert_eq!(text.place, Place::Elsewhere);
+        let judged = voiced(text);
+        assert_eq!(judged.len(), 1, "{at}: {judged:#?}");
+        assert!(judged[0].starts_with(&format!(
+            "{at}: \"{word}\" breaks clause {clause} of site/voice.md:"
+        )));
+    }
+}
+
+#[test]
 fn the_facets_notes_are_read_and_judged_as_any_text() {
     use site::check::{Text, texts, voiced};
     use site::voice::Place;
