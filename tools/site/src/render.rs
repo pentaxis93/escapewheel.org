@@ -2509,37 +2509,27 @@ fn entry_page(
     // reader opened is the first they see, and before the tags and the
     // sections, which link a term only where the chord's label has not.
     let chord = chord_nav(entry, chord, links);
-    // The sections are rendered after the face's data, which stands above
-    // them, so that a term links at its first use on the page. The open
-    // page is one region of links; Provenance is a region of its own, and
-    // the Morphology's fold a region within it, so that a reader who leaves
-    // the disclosure closed never misses a link it holds.
+    // The sections follow their files' order on the page's own links.
+    // The Song follows Function, or leads where no Function is held.
+    let song = if let Some(song) = &entry.facts.song {
+        song_section(settings, song, entry.lyrics.as_deref())
+            .map_err(|e| format!("entries/{}: song: {e}", entry.slug))?
+    } else {
+        String::new()
+    };
     let mut sections = String::new();
-    for (label, text) in entry.open() {
+    if !entry
+        .sections
+        .iter()
+        .any(|(label, _)| *label == "Function and role")
+    {
+        sections.push_str(&song);
+    }
+    for (label, text) in &entry.sections {
         sections.push_str(&section(entry, label, text, links)?);
-    }
-    // The song stands after the open sections, before Provenance, and links
-    // no term.
-    if let Some(song) = &entry.facts.song {
-        sections.push_str(
-            &song_section(settings, song, entry.lyrics.as_deref())
-                .map_err(|e| format!("entries/{}: song: {e}", entry.slug))?,
-        );
-    }
-    let held = entry.provenance();
-    if !held.is_empty() {
-        let region = links.region();
-        let mut inner = String::new();
-        for (label, text) in &held {
-            inner.push_str(&section(entry, label, text, &region)?);
+        if *label == "Function and role" {
+            sections.push_str(&song);
         }
-        links.close(region);
-        let labels: Vec<&str> = held.iter().map(|(label, _)| *label).collect();
-        let _ = write!(
-            sections,
-            "<details class=\"provenance\"><summary>{}</summary>\n{inner}</details>\n",
-            escape(&provenance_line(&labels)),
-        );
     }
     let up = match &place {
         Some(p) => Some(Step {

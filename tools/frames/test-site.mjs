@@ -23,10 +23,8 @@
 // each turn, read across in the workings' order, with every name of a column
 // on one line, and keeps the two columns on a phone, where a working's face
 // stands whole above its name; a ledger places a working by its strand
-// alone, whichever strand a pass opens or closes on; a link to what an
-// entry's Provenance holds, or the Morphology's fold within it, opens them
-// (site/unfold.js), with script and without; a song's page plays its audio,
-// opens its lyrics by the keyboard, and opens the Sonic fold for a link to it
+// alone, whichever strand a pass opens or closes on; a song's page plays its
+// audio and opens its lyrics by the keyboard
 // (the host serves the audio; the test mounts the fixture); the type scale and the
 // sizes of a small face and of the figure are the design's, wide and at a
 // phone's width; a tag's comma stays on its tag's line, and a tag of two words stays whole, at a phone's width;
@@ -948,16 +946,11 @@ window.ready = true;
   }
   // A song, on the first entry of that Wheel, whose audio the host serves and
   // the render does not: the fixture is mounted at its hash. The control
-  // plays, the lyrics open by the keyboard, nothing scrolls sideways, and
-  // the Morphology's two folds open for a link to an item of the second.
+  // plays, the lyrics open by the keyboard, and nothing scrolls sideways.
   {
     const audio = join(root, "tools/test/song/silence.mp3");
     const hash = createHash("sha256").update(await readFile(audio)).digest("hex");
     const heard = await serve(join(root, "target/check-chord"), { mounts: { [`/audio/${hash}.mp3`]: audio } });
-    const inView = (p, sel) => p.evaluate(s => {
-      const r = document.querySelector(s).getBoundingClientRect();
-      return r.top > -1 && r.top < innerHeight;
-    }, sel);
     const entry = `${heard.origin}/entries/0-salt-and-void/`;
     for (const width of [1280, 360]) {
       const p = await full.newPage({ viewport: { width, height: 900 } });
@@ -981,24 +974,6 @@ window.ready = true;
       await p.keyboard.press("Enter");
       check(await p.evaluate(() => document.querySelector(".song .lyrics").open), `at ${width} px Enter opens the lyrics`);
       check(await sideways(p), `at ${width} px the song's page does not scroll sideways`);
-      await p.close();
-    }
-    {
-      const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
-      await p.goto(entry);
-      const folds = await p.evaluate(() => [...document.querySelectorAll("details.provenance details.fold")].map(f => f.open));
-      check(folds.length === 2 && folds.every(open => !open), `the Morphology holds two closed folds (${folds})`);
-      await p.evaluate(() => {
-        document.querySelectorAll("details.fold")[1].querySelector("li").id = "probe";
-        location.hash = "#probe";
-      });
-      await p.waitForTimeout(300);
-      const open = await p.evaluate(() => ({
-        provenance: document.querySelector("details.provenance").open,
-        folds: [...document.querySelectorAll("details.fold")].map(f => f.open),
-      }));
-      check(open.provenance && open.folds[1] && !open.folds[0], `a link into the Sonic fold opens Provenance and it alone, the Horological fold still closed (${open.provenance}, ${open.folds})`);
-      check(await inView(p, "#probe"), "and brings the item into view");
       await p.close();
     }
     heard.close();
@@ -1049,103 +1024,6 @@ window.ready = true;
   check(off.length === 0, `the specimen shows each of the nine type sizes, captioned as it is set${off.length ? ` (${off.join("; ")})` : ""}`);
   check(shown.door?.[0] === 213 && shown.door?.[1] === 213, `the specimen shows the door's face at 213 px (${shown.door ? shown.door.join(" x ") : "absent"})`);
   await p.close();
-  site.close();
-}
-{
-  // An entry's Provenance and the Morphology's fold within it, opened for a
-  // link to what they hold (site/unfold.js), in the rendered site, with script
-  // and without. Chromium opens a disclosure for a fragment of its own, so
-  // the cases that arrive at a fragment may pass without the script; those of
-  // its own effect (that the page loads it, that it is served, and that it
-  // answers a hashchange the browser did not act on) are what fail first.
-  const site = await serve(join(root, "target/check-a"));
-  const entry = "/entries/9-unison/";
-  const url = `${site.origin}${entry}`;
-  const isOpen = (p, sel) => p.evaluate(s => document.querySelector(s).open, sel);
-  // The element's top is in the window, to within a pixel: the browser
-  // scrolls by whole pixels, so an element brought to the top of the window
-  // can stand a fraction of one above it.
-  const inView = (p, sel) => p.evaluate(s => {
-    const r = document.querySelector(s).getBoundingClientRect();
-    return r.top > -1 && r.top < innerHeight;
-  }, sel);
-  // The section the element stands in meets the window: without script a late
-  // font can set the heading itself a little above its top, and the browser's
-  // own scrolling is not the script's to change.
-  const meets = (p, sel) => p.evaluate(s => {
-    const el = document.querySelector(s);
-    const r = (el.closest("section") ?? el).getBoundingClientRect();
-    return r.bottom > 0 && r.top < innerHeight;
-  }, sel);
-  for (const [width, height] of [[1280, 900], [390, 844]]) {
-    const size = `${width}×${height}`;
-    for (const script of [true, false]) {
-      const how = script ? "with script" : "without script";
-      const context = await full.newContext({ viewport: { width, height }, javaScriptEnabled: script });
-      const p = await context.newPage();
-      await p.goto(`${url}#crafting`);
-      await p.waitForSelector("details.provenance", { state: "attached" });
-      check(await isOpen(p, "details.provenance"), `a link to the Morphology leaves Provenance open (${size}, ${how})`);
-      check(script ? await inView(p, "#crafting") : await meets(p, "#crafting"), `and brings the Morphology into view (${size}, ${how})`);
-      await p.goto("about:blank"); // a fresh arrival, not a move within the page
-      await p.goto(`${url}#function`);
-      check(!(await isOpen(p, "details.provenance")), `a link to the Function leaves Provenance closed (${size}, ${how})`);
-      // By the keyboard alone: Tab reaches the summary, Enter opens it, and again closes it.
-      await p.goto("about:blank");
-      await p.goto(url);
-      await p.evaluate(() => document.activeElement?.blur());
-      let reached = false;
-      for (let i = 0; i < 200 && !reached; i++) {
-        await p.keyboard.press("Tab");
-        reached = await p.evaluate(() => document.activeElement?.matches("details.provenance > summary"));
-      }
-      check(reached, `Tab reaches Provenance's summary (${size}, ${how})`);
-      await p.keyboard.press("Enter");
-      check(await isOpen(p, "details.provenance"), `Enter opens Provenance (${size}, ${how})`);
-      await p.keyboard.press("Enter");
-      check(!(await isOpen(p, "details.provenance")), `and Enter again closes it (${size}, ${how})`);
-      if (script) {
-        // The script's own effect.
-        check(await p.evaluate(() => !!document.querySelector('script[type=module][src="/assets/unfold.js"]')), `the page loads the unfold script (${size})`);
-        check(await p.evaluate(async () => (await fetch("/assets/unfold.js")).ok), `and the script is served (${size})`);
-        // A link to something inside the inner fold, which has no id of its own.
-        await p.goto("about:blank");
-        await p.goto(url);
-        await p.evaluate(() => {
-          document.querySelector("details.fold li").id = "probe";
-          document.querySelector("details.provenance").open = false;
-          document.querySelector("details.fold").open = false;
-        });
-        await p.evaluate(() => { location.hash = "#probe"; });
-        await p.waitForTimeout(300);
-        check(await isOpen(p, "details.provenance") && await isOpen(p, "details.fold"), `a link to an item of the inner fold opens both (${size})`);
-        check(await inView(p, "#probe"), `and brings the item into view (${size})`);
-        // An address the browser did not act on: the script answers the hashchange.
-        await p.evaluate(() => {
-          document.querySelector("details.provenance").open = false;
-          document.querySelector("details.fold").open = false;
-          history.replaceState(null, "", "#crafting");
-          dispatchEvent(new HashChangeEvent("hashchange"));
-        });
-        await p.waitForTimeout(300);
-        check(await isOpen(p, "details.provenance"), `the script opens Provenance for a hashchange the browser did not act on (${size})`);
-        check(await inView(p, "#crafting"), `and brings the section into view (${size})`);
-        // The same, for a target inside both disclosures: the script alone must
-        // open every closed one around it, not the nearest only (#probe is
-        // still the inner fold's first item).
-        await p.evaluate(() => {
-          document.querySelector("details.provenance").open = false;
-          document.querySelector("details.fold").open = false;
-          history.replaceState(null, "", "#probe");
-          dispatchEvent(new HashChangeEvent("hashchange"));
-        });
-        await p.waitForTimeout(300);
-        check(await isOpen(p, "details.provenance") && await isOpen(p, "details.fold"), `the script opens both disclosures for a hashchange to an item of the inner fold (${size})`);
-        check(await inView(p, "#probe"), `and brings the item into view (${size}, hashchange)`);
-      }
-      await context.close();
-    }
-  }
   site.close();
 }
 {

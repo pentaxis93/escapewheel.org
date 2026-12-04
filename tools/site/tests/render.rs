@@ -1456,9 +1456,8 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
     rendered(s.path(), &out, false);
     let hub = "<a class=\"term\" href=\"/glossary/#hub\">";
     let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    // The open page takes the Hub once, at the standfirst; Provenance, a
-    // region of its own, takes it once more at its first use.
-    assert_eq!(page.matches(hub).count(), 2, "{page}");
+    // The page takes the Hub once, at the standfirst above the sections.
+    assert_eq!(page.matches(hub).count(), 1, "{page}");
     assert!(
         page.contains(&format!(
             "<p class=\"standfirst\">Back to the {hub}Hub</a>.</p>"
@@ -1470,8 +1469,8 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
         "{page}"
     );
     assert!(
-        page.contains(&format!("<p>The {hub}Hub</a>, at its <a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>.</p>")),
-        "Provenance links each term at its first use within it: {page}"
+        page.contains("<p>The Hub, at its <a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>.</p>"),
+        "the synthesis links only the term not used above: {page}"
     );
     let domain = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     assert_eq!(domain.matches(hub).count(), 1, "{domain}");
@@ -5003,7 +5002,7 @@ fn the_head_sets_the_statement_beside_the_stations_line() {
 }
 
 #[test]
-fn the_experience_comes_first_and_provenance_is_folded() {
+fn an_entrys_sections_stand_in_their_files_order_each_open() {
     let s = entry_with(
         None,
         &[
@@ -5017,14 +5016,12 @@ fn the_experience_comes_first_and_provenance_is_folded() {
     );
     let page = entry_page_of(&s);
     let order = [
-        "id=\"field-notes\"",
         "id=\"function\"",
-        "<details class=\"provenance\"><summary>Provenance · Operational synthesis · Formulation · Morphology · Reflections</summary>",
         "id=\"synthesis\"",
         "id=\"formulation\"",
         "id=\"crafting\"",
         "id=\"reflections\"",
-        "</details>",
+        "id=\"field-notes\"",
     ];
     let mut from = 0;
     for part in order {
@@ -5033,7 +5030,8 @@ fn the_experience_comes_first_and_provenance_is_folded() {
             .unwrap_or_else(|| panic!("{part:?} after byte {from} in {page}"));
         from += at + part.len();
     }
-    assert_eq!(page.matches("<details").count(), 1, "{page}");
+    assert!(!page.contains("class=\"provenance\""), "{page}");
+    assert!(!page.contains("<details"), "{page}");
     // Each section's markup is as it was: the site's glossary defines
     // Morphology, so its label links to the term, as it always has.
     for (anchor, label, body) in [
@@ -5057,109 +5055,50 @@ fn the_experience_comes_first_and_provenance_is_folded() {
 }
 
 #[test]
-fn provenance_names_only_what_it_holds() {
-    // The default entry has a Formulation; with Field notes and Function
-    // the disclosure holds that alone.
+fn an_entry_leaves_no_gap_for_a_section_it_does_not_hold() {
     let s = entry_with(
         None,
         &[
-            ("field-notes.md", "The notes.\n"),
             ("function.md", "The function.\n"),
+            ("field-notes.md", "The notes.\n"),
         ],
     );
     let page = entry_page_of(&s);
-    assert!(
-        page.contains("<details class=\"provenance\"><summary>Provenance · Formulation</summary>"),
+    assert_in_order(
+        &page,
+        &[
+            "id=\"function\"",
+            "id=\"formulation\"",
+            "id=\"field-notes\"",
+        ],
+    );
+    assert_eq!(
+        page.matches("<section class=\"section\"").count(),
+        3,
         "{page}"
     );
-
-    // With none of the four, there is no disclosure.
-    let s = entry_with(
-        None,
-        &[
-            ("field-notes.md", "The notes.\n"),
-            ("function.md", "The function.\n"),
-        ],
-    );
-    fs::remove_file(s.path().join("entries/0-salt-and-void/formulation.md")).unwrap();
-    let page = entry_page_of(&s);
     assert!(!page.contains("class=\"provenance\""), "{page}");
-    assert!(!page.contains("<details"), "{page}");
 }
 
 #[test]
-fn the_morphologys_fold_stays_within_provenance() {
+fn a_term_links_once_on_an_entrys_page() {
     let s = entry_with(
-        Some(common::TWO_TERMS),
-        &[(
-            "crafting.md",
-            "The name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n  - Kinetic choreography: a turn.\n",
-        )],
-    );
-    let page = entry_page_of(&s);
-    let provenance = page.find("<details class=\"provenance\">").unwrap();
-    let fold = page.find("<details class=\"fold\">").unwrap();
-    let closes: Vec<usize> = page.match_indices("</details>").map(|(at, _)| at).collect();
-    assert_eq!(closes.len(), 2, "{page}");
-    assert!(
-        provenance < fold && fold < closes[0] && closes[0] < closes[1],
-        "the fold opens and closes inside the disclosure: {page}"
-    );
-}
-
-#[test]
-fn provenance_links_its_own_first_uses() {
-    let terms = format!("{}\n{}", common::TWO_TERMS, common::CARRIER_SEAL);
-    let s = entry_with(
-        Some(&terms),
+        Some(common::CARRIER_SEAL),
         &[
-            // The zero point is used in the open page, in Morphology's open
-            // prose, and in its fold; the carrier seal in the open page and
-            // in Operational synthesis; the Hub in Operational synthesis
-            // and again in Reflections.
-            ("field-notes.md", "The zero point, and the carrier seal.\n"),
-            ("function.md", "The function.\n"),
-            ("synthesis.md", "The carrier seal, and the Hub.\n"),
-            ("formulation.md", "The derivation.\n"),
-            (
-                "crafting.md",
-                "The zero point.\n\n- Horological Transmutation\n  - Palette and material: the zero point.\n",
-            ),
-            ("reflections.md", "The Hub again.\n"),
+            ("function.md", "The carrier seal.\n"),
+            ("crafting.md", "The carrier seal.\n"),
+            ("field-notes.md", "The carrier seal.\n"),
         ],
     );
     let page = entry_page_of(&s);
-    let zero = "<a class=\"term\" href=\"/glossary/#zero-point\">zero point</a>";
-    let seal = "<a class=\"term\" href=\"/glossary/#carrier-seal\">carrier seal</a>";
-    let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
-    // Used in the open page, in Morphology's prose, and in its fold: a link
-    // in each region.
-    assert_eq!(page.matches(zero).count(), 3, "{page}");
-    assert!(section_of(&page, "field-notes").contains(zero));
-    assert_eq!(section_of(&page, "crafting").matches(zero).count(), 2);
-    // Used in the open page and again in Provenance: a link in both.
-    assert_eq!(page.matches(seal).count(), 2, "{page}");
-    assert!(section_of(&page, "field-notes").contains(seal));
-    assert!(section_of(&page, "synthesis").contains(seal));
-    // Used in Provenance twice: a link at the first use.
-    assert_eq!(page.matches(hub).count(), 1, "{page}");
-    assert!(section_of(&page, "synthesis").contains(hub));
-    assert!(!section_of(&page, "reflections").contains(hub));
-    // The glossary holds the entry once among each term's locators.
-    let out = s.path().join("out");
-    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
-    for term in ["zero-point", "carrier-seal", "hub"] {
-        let at = glossary
-            .find(&format!("<dt id=\"{term}\">"))
-            .unwrap_or_else(|| panic!("no {term} in {glossary}"));
-        let end = at + glossary[at..].find("</dd>").unwrap();
-        assert_eq!(
-            glossary[at..end]
-                .matches("href=\"/entries/0-salt-and-void/\"")
-                .count(),
-            1,
-            "{term}: {glossary}"
-        );
+    let href = "href=\"/glossary/#carrier-seal\"";
+    let body = &page[page.find("<div class=\"entry-body\">").unwrap()..];
+    assert_eq!(body.matches(href).count(), 1, "{body}");
+    assert!(section_of(&page, "function").contains(href), "{page}");
+    for anchor in ["crafting", "field-notes"] {
+        let section = section_of(&page, anchor);
+        assert!(!section.contains(href), "{section}");
+        assert!(section.contains("<p>The carrier seal.</p>"), "{section}");
     }
 }
 
@@ -5196,13 +5135,13 @@ fn an_entrys_search_text_keeps_every_word_but_the_lines_and_the_statement() {
     // Every section's words are there, in the page's order, the fold's too.
     let mut from = 0;
     for word in [
-        "Alphanotes.",
         "Betafunction.",
         "Gammasynthesis.",
         "Deltaderivation.",
         "Epsilonmorphology.",
         "zetafold.",
         "Etareflections.",
+        "Alphanotes.",
     ] {
         let at = text[from..]
             .find(word)
@@ -5341,7 +5280,7 @@ fn songful(lyrics: Option<&str>) -> (tempfile::TempDir, std::path::PathBuf) {
 }
 
 #[test]
-fn a_song_stands_after_the_function_and_before_provenance() {
+fn a_song_stands_after_the_function() {
     let s = site();
     common::two_parts(s.path());
     common::glossary(s.path(), common::TWO_TERMS);
@@ -5350,6 +5289,11 @@ fn a_song_stands_after_the_function_and_before_provenance() {
         s.path(),
         "entries/0-salt-and-void/function.md",
         "What it does.\n",
+    );
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/synthesis.md",
+        "The synthesis.\n",
     );
     common::song(
         s.path(),
@@ -5383,7 +5327,7 @@ fn a_song_stands_after_the_function_and_before_provenance() {
     );
     let first = at("<p>One line<br />\nand another</p>", lyrics);
     let second = at("<p>A second stanza in the Hub</p>", first);
-    at("class=\"provenance\"", second);
+    at("id=\"synthesis\"", second);
     assert!(
         page.contains("<p class=\"song-title\">A made-up song</p>"),
         "{page}"
@@ -5400,6 +5344,22 @@ fn a_song_stands_after_the_function_and_before_provenance() {
     let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
     assert!(index.contains("A made-up song"), "{index}");
     assert!(index.contains("A second stanza"), "{index}");
+}
+
+#[test]
+fn a_song_opens_an_entry_that_has_no_function() {
+    let s = entry_with(Some(common::TWO_TERMS), &[]);
+    common::song(s.path(), "0-salt-and-void", Some(LYRICS));
+    let page = entry_page_of(&s);
+    assert!(!page.contains("id=\"function\""), "{page}");
+    assert_in_order(&page, &["id=\"song\"", "id=\"formulation\""]);
+    let body = &page[page.find("<div class=\"entry-body\">").unwrap()..];
+    let first_section = &body[body.find("<section ").unwrap()..];
+    assert!(
+        first_section.starts_with("<section class=\"section song\" aria-labelledby=\"song\">"),
+        "{first_section}"
+    );
+    assert_eq!(body.matches("id=\"song\"").count(), 1, "{body}");
 }
 
 #[test]
@@ -5421,10 +5381,7 @@ fn an_entry_without_a_song_is_unchanged() {
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    assert!(
-        page.contains("</section>\n<details class=\"provenance\"><summary>Provenance"),
-        "Provenance follows the open sections as it did: {page}"
-    );
+    assert!(!page.contains("class=\"provenance\""), "{page}");
     assert!(
         page.contains("<li>Horological Transmutation\n<details class=\"fold\"><summary>Palette and material</summary>\n<ul>\n<li>Palette and material: black (#000000).</li>"),
         "{page}"
@@ -5445,22 +5402,22 @@ fn an_entry_without_a_song_is_unchanged() {
 fn a_songs_making_folds_beside_the_faces() {
     let (s, out) = songful(Some(LYRICS));
     let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    let provenance = &page[page.find("class=\"provenance\"").unwrap()..];
+    let crafting = section_of(&page, "crafting");
     assert_eq!(
-        provenance.matches("<details class=\"fold\">").count(),
+        crafting.matches("<details class=\"fold\">").count(),
         2,
-        "{provenance}"
+        "{crafting}"
     );
-    let horological = provenance
+    let horological = crafting
         .find("<li>Horological Transmutation\n<details class=\"fold\"><summary>Palette</summary>")
         .unwrap();
-    let sonic = provenance
+    let sonic = crafting
         .find("<li>Sonic Transmutation\n<details class=\"fold\"><summary>Made up</summary>\n<ul>\n<li>Made up: for the tests.</li>")
         .unwrap();
-    assert!(horological < sonic, "{provenance}");
+    assert!(horological < sonic, "{crafting}");
     assert!(
-        provenance.contains("<li>Symbolic Reduction\n<ul>\n<li>Clauses: made up.</li>"),
-        "the reduction stands open: {provenance}"
+        crafting.contains("<li>Symbolic Reduction\n<ul>\n<li>Clauses: made up.</li>"),
+        "the reduction stands open: {crafting}"
     );
     let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
     assert!(
@@ -5476,7 +5433,7 @@ fn a_songs_making_folds_beside_the_faces() {
     let again = s.path().join("again");
     rendered(s.path(), &again, false);
     let page = fs::read_to_string(again.join("entries/0-salt-and-void/index.html")).unwrap();
-    let provenance = &page[page.find("class=\"provenance\"").unwrap()..];
+    let crafting = section_of(&page, "crafting");
     let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
     for (group, at) in [
         ("Reduction", "<li>Clauses: the "),
@@ -5484,11 +5441,11 @@ fn a_songs_making_folds_beside_the_faces() {
         ("Sonic", "<li>Made up: the "),
     ] {
         assert!(
-            provenance.contains(&format!("{at}{hub}.</li>")),
-            "the {group} group links its own use: {provenance}"
+            crafting.contains(&format!("{at}{hub}.</li>")),
+            "the {group} group links its own use: {crafting}"
         );
     }
-    assert_eq!(provenance.matches(hub).count(), 3, "{provenance}");
+    assert_eq!(crafting.matches(hub).count(), 3, "{crafting}");
 }
 
 #[test]
