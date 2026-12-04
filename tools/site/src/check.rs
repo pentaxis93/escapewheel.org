@@ -183,6 +183,20 @@ pub fn texts(root: &Path) -> Vec<Text> {
                 add(format!("entries/{}/{file}", entry.slug), words, true, place);
             }
         }
+        // A song's lyrics are verse, and are not read: only the words the
+        // page sets about the song are.
+        if let Some(song) = &entry.facts.song {
+            let at = format!("entries/{}/entry.toml", entry.slug);
+            add(
+                format!("{at}: its song's title"),
+                &song.title,
+                false,
+                Elsewhere,
+            );
+            if let Some(credit) = &song.credit {
+                add(format!("{at}: its song's credit"), credit, false, Elsewhere);
+            }
+        }
     }
     out
 }

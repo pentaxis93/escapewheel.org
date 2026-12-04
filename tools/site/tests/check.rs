@@ -2302,3 +2302,41 @@ fn the_references_cases_are_held_by_the_check() {
 fn the_repositorys_own_text_keeps_the_voice() {
     assert_eq!(site::check::voice(&common::repo()), Vec::<String>::new());
 }
+
+#[test]
+fn a_songs_title_and_credit_keep_the_voice_and_its_lyrics_pass() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::song(
+        s.path(),
+        SALT,
+        Some("You are the wheel!\nI turn you\n\nWe turn\n"),
+    );
+    // The lyrics are verse, and break clauses 1, 2, and 12 on purpose.
+    lacks(s.path(), &["site/voice.md"]);
+
+    for (field, made_up) in [
+        ("title", "A made-up song"),
+        ("credit", "Made up for the tests"),
+    ] {
+        let place = format!("entries/{SALT}/entry.toml: its song's {field}");
+        let written = format!("{field} = {made_up:?}");
+        for (sentence, word, clause) in VOICE_REFUSALS {
+            amend(s.path(), &written, &format!("{field} = {sentence:?}"));
+            has(
+                s.path(),
+                &format!("\"{word}\" breaks clause {clause} of site/voice.md"),
+            );
+            let found = problems(s.path());
+            assert!(
+                found.iter().any(|p| p.contains(&place)
+                    && p.contains(&format!(
+                        "\"{word}\" breaks clause {clause} of site/voice.md"
+                    ))),
+                "{field}, {sentence:?}: {found:#?}"
+            );
+            amend(s.path(), &format!("{field} = {sentence:?}"), &written);
+        }
+    }
+    lacks(s.path(), &["site/voice.md"]);
+}
