@@ -410,8 +410,15 @@ each domain, each working's entry, and at the end, the method.
 - **`/`:** the home page. Under its title stands the door (see
   [The door](#the-door)): one plain sentence on what the Wheel is, beside
   the newest entry's face, and where a reader goes next. The opening follows.
+  (Superseded by the operator's door text of 3 December 2026, 14:26Z:
+  three paragraphs and three routes. Behind it stands the wish of 13:44Z
+  for more of a copywriter's cadence on the first page, provided the
+  anthropological tone holds; [the later design](2026-12-03-bridges-voice-design.md#the-door)
+  gives the text.)
   Its first line is the operator's: "Three ancient
-  ideas. One escape wheel." It opens with the three concepts the Wheel rests
+  ideas. One escape wheel." (The same decision supersedes this first
+  line's place: it now opens the door, and the text beneath opens on the
+  three ideas.) It opens with the three concepts the Wheel rests
   on (Chora, Zoe, and the Braid), the Wheel that comes of them, and the
   Wheel's order: a mandala of five domains, the Hub at the center and the
   four Quarters round it. The three and the Wheel stand as one figure (see
@@ -600,6 +607,18 @@ of how a face is worn. The home card's words stay the home copy's first
 line. A site with no `door.md`, or with no word in it, has no door, and one
 with no entry shows the words alone.
 
+(Superseded by the operator's decisions of 3 December 2026: the text of
+14:26Z replaces the one-sentence door with three paragraphs and the line
+"The first entry · The method · Approaches", adding the page that explains
+a working. Behind it stands the wish of 13:44Z for more of a copywriter's
+cadence on the first page, provided the anthropological tone holds.
+The 13:44Z decision also supersedes the linking of terms in the door: it
+shows the live face, says what the Wheel is, and gives the routes in, so
+its only links are those routes. A term first links in the text beneath.
+The home card keeps its words, now read from the door's first paragraph.
+[The later design](2026-12-03-bridges-voice-design.md#the-door) gives the
+text and the text beneath it.)
+
 (Superseded on 1 December 2026 by the operator's decision that the home
 page's face is clearly larger than then, and smaller than on its own entry
 page, and that the whole site reads larger, since at 100% zoom it looked
@@ -628,12 +647,26 @@ Two threads that cross need the page to draw each crossing and the
 stylesheet the straight runs between, and those are two drawings, which a
 browser may ink apart, as the operator's phone did.
 
+(The operator's door text of 3 December 2026, 14:26Z, supersedes the
+opening's first line standing alone: "Three ancient ideas. One escape
+wheel." opens the door, and the home copy opens on Chora, Zoe, and the
+Braid. The reason is the wish of 13:44Z for more of a copywriter's cadence
+on the first page, provided the anthropological tone holds. The figure's
+three ideas and what comes of them stand; they are now the copy's first
+four paragraphs, the first three opening in bold and no later paragraph
+doing so. [The later design](2026-12-03-bridges-voice-design.md#the-door)
+gives the new opening.)
+
 The figure is found in `site/copy/home.md` by its form, so the copy stays
 Markdown text: after the first paragraph, three paragraphs that each open
 with the idea's name in bold, as `**Chora** is…`, then the paragraph on what
 comes of them. `site check` refuses a home copy that names ideas so in any
 other form, and a copy with no such paragraph is set plainly, with no
 figure.
+
+(The same decision supersedes "after the first paragraph" in this form:
+the three ideas are the first three paragraphs, followed by the paragraph
+on what comes of them.)
 
 **The dial.** The home page shows the Wheel's domains as one figure, a
 dial. A compass with north at the top is also a dial of twenty-four hours
@@ -839,6 +872,12 @@ words stand within that middle 630 px.
   frame alone, over the first paragraph of the home page's copy ("Three
   ancient ideas. One escape wheel."), and under that "escapewheel.org" on
   one line, centered.
+
+(The operator's door text of 3 December 2026, 14:26Z, supersedes the source
+of the home card's words: the same words now come from the door's first
+paragraph. It follows the wish of 13:44Z for more of a copywriter's cadence
+on the first page, provided the anthropological tone holds; the home
+copy's first line has moved to the door.)
 
 No card carries an entry's statement of intent, whole or in part, and no
 alt text does. A feed is a glance medium, the state in which a sigil fires,

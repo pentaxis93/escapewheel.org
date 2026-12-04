@@ -112,6 +112,12 @@ reason, this says so.
   Approaches stands in the site's register beside Glossary, Colophon,
   Method, and Installation; it names the ways of approaching a face; and it
   implies no maker.
+  (The operator's door text of 3 December 2026, 14:26Z, supersedes the
+  two-link line with "The first entry · The method · Approaches", adding
+  the page that explains a working. Behind it stands the wish of 13:44Z
+  for more of a copywriter's cadence on the first page, provided the
+  anthropological tone holds; [the later design](2026-12-03-bridges-voice-design.md#the-door)
+  gives the three paragraphs and the routes.)
 - **An entry may have a Song section,** shown only where the entry has a
   song: the song's title, its audio served by the site in an `<audio>`
   element, its lyrics in a closed disclosure, and a credit line. The section
@@ -465,6 +471,16 @@ The colophon's list gains a line for the page. It has a Markdown twin, a
 line in `llms.txt` beside Installation's, a place in the sitemap, and a
 record in the search index. It does not join the top navigation, as
 Installation does not.
+
+(Superseded by the operator's door text of 3 December 2026, 14:26Z:
+the line reads "The first entry · The method · Approaches", adding the
+page that explains a working, and the door's one sentence becomes three
+paragraphs. Behind it stands the wish of 13:44Z for more of a copywriter's
+cadence on the first page, provided the anthropological tone holds.
+The 13:44Z decision keeps the door's links to the routes in: it shows the
+live face, says what the Wheel is, and gives those routes. The earlier
+rule above is kept; [the later design](2026-12-03-bridges-voice-design.md#the-door)
+gives its replacement.)
 
 ## A song
 

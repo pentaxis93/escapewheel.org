@@ -31,8 +31,11 @@
 // sizes of a small face and of the figure are the design's, wide and at a
 // phone's width; a tag's comma stays on its tag's line, and a tag of two words stays whole, at a phone's width;
 // the specimen shows the nine type sizes, each captioned as it is set, and the door's face at 213 px;
-// the door's line of links leads to the first entry, the method, and Approaches, whose
-// every face's link answers; and no page scrolls sideways at a phone's width.
+// the door's line leads to the first entry, the method, and Approaches, each
+// link whole on one row, and its text links no term; the lead's eight lines
+// start at their block's left edge and do not overlap, wide and at a phone's
+// width; every face's link on Approaches answers; and no page scrolls sideways
+// at a phone's width.
 //
 // Usage: node tools/frames/test-site.mjs
 
@@ -1147,21 +1150,49 @@ window.ready = true;
 }
 {
   // The door's line of links and the Approaches page, in the site bin/check
-  // rendered to target/check-a: the door's last paragraph leads to the first
-  // entry, the method, and Approaches; on Approaches, at 360 px,
-  // nothing scrolls sideways, and every face's link is a /faces/…/ address
-  // that answers 200.
+  // rendered to target/check-a: the three routes stay whole, and the lead's
+  // eight lines start at the block's left edge without overlapping. On
+  // Approaches, at 360 px, nothing scrolls sideways, and every face's link
+  // is a /faces/…/ address that answers 200.
   const site = await serve(join(root, "target/check-a"));
   const settle = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
   const p = await full.newPage({ viewport: { width: 360, height: 800 } });
-  await p.goto(`${site.origin}/`);
-  await settle(p);
-  const door = await p.evaluate(() => {
-    // The door's only copy links are the routes in, in its last paragraph.
-    const line = [...document.querySelectorAll(".door-copy p")].at(-1);
-    return line ? [...line.querySelectorAll("a")].map(a => a.getAttribute("href")) : [];
-  });
-  check(JSON.stringify(door) === JSON.stringify(["/entries/0-salt-and-void/", "/method/", "/approaches/"]), `the door's last paragraph leads to the first entry, the method, and Approaches (${door.join(", ") || "no links"})`);
+  for (const width of [1280, 390, 360]) {
+    await p.setViewportSize({ width, height: 900 });
+    await p.goto(`${site.origin}/`);
+    await settle(p);
+    await p.evaluate(() => document.fonts.ready);
+    const door = await p.evaluate(() => {
+      // The door's only copy links are the routes in, in its last paragraph.
+      const line = [...document.querySelectorAll(".door-copy p")].at(-1);
+      return {
+        links: [...(line?.querySelectorAll("a") ?? [])].map(a => ({ href: a.getAttribute("href"), rows: a.getClientRects().length })),
+        terms: document.querySelectorAll(".door a.term").length,
+      };
+    });
+    const routes = door.links.map(a => a.href);
+    check(JSON.stringify(routes) === JSON.stringify(["/entries/0-salt-and-void/", "/method/", "/approaches/"]), `at ${width} px the door's last paragraph leads to the first entry, the method, and Approaches (${routes.join(", ") || "no links"})`);
+    check(door.links.length === 3 && door.links.every(a => a.rows === 1), `at ${width} px each door route stays whole on one row (${door.links.map(a => a.rows).join(", ")})`);
+    check(door.terms === 0, `at ${width} px the door links no glossary term (${door.terms})`);
+    const lines = await p.evaluate(() => [...document.querySelectorAll(".lead .lines")].map(block => {
+      const left = block.getBoundingClientRect().left;
+      return [...block.querySelectorAll(".line")].map(line => {
+        // The text starts before the span's padding, which indents only a
+        // long line's turn. Measure its first text row, not its border.
+        const range = document.createRange();
+        range.selectNodeContents(line);
+        const first = range.getClientRects()[0];
+        const box = line.getBoundingClientRect();
+        return { start: first ? first.left - left : null, top: box.top, bottom: box.bottom };
+      });
+    }));
+    check(lines.length === 1 && lines[0].length === 8, `at ${width} px the lead holds one block of eight lines (${lines.map(block => block.length).join(", ") || "no block"})`);
+    check(lines.length === 1 && lines[0].length === 8 && lines[0].every(line => line.start !== null && Math.abs(line.start) < 1), `at ${width} px each line begins at its block's left edge (${lines.flat().map(line => line.start).join(", ")})`);
+    check(lines.length === 1 && lines[0].length === 8 && lines[0].every((line, i, block) => line.bottom > line.top && (i === 0 || line.top >= block[i - 1].bottom)), `at ${width} px the lead's lines do not overlap`);
+    if (width < 720) {
+      check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `at ${width} px the home page fits the screen`);
+    }
+  }
   await p.goto(`${site.origin}/approaches/`);
   await settle(p);
   check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "at 360 px /approaches/ fits the screen");

@@ -65,6 +65,20 @@ The colophon's dedication is set apart from its text by
 `components/62-dedication.css`, centered and italic, with balanced line breaks;
 the specimen shows it above a paragraph of text.
 
+## A block of lines
+
+A paragraph with a backslash at the end of each line but the last uses
+CommonMark's hard breaks. The home page sets it as `<p class="lines">`,
+each line in a `<span class="line">`, with `<br>` between them. The breaks
+keep the lines separate without a stylesheet, and the Markdown twin keeps
+the copy as written.
+
+`components/25-lines.css` sets each span as a block. Its padding and
+negative text indent let each line start at the block's left edge and a
+long line turn under itself, indented by `space.6`. The component hides the
+`<br>` elements. The specimen shows three lines, one long enough to turn
+at a phone's width.
+
 ## An entry's head and its disclosure
 
 The entry's components are shown in `specimen/specimen.html`, which only

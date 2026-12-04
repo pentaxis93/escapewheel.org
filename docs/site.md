@@ -5,6 +5,32 @@ by WeForge Pages from the repository's `pages` branch. This page gives the
 routes a person or a session follows. The design is
 [docs/superpowers/specs/2026-11-25-sigil-library-design.md](superpowers/specs/2026-11-25-sigil-library-design.md).
 
+## The home page and its door
+
+Under the home page's title, the door sets `site/copy/door.md` beside the
+newest published entry's live face, which links to its entry. The copy is
+three paragraphs followed by a line of three routes: "The first entry ·
+The method · Approaches". Its text links no glossary term; its links are
+only the routes in. This is the operator's decision of 3 December 2026
+(13:44Z): the door shows the live face, says what the Wheel is, and gives
+the routes in. A term in the door is linked at its first use in the text
+beneath it. The home card's words come from the door's first paragraph.
+
+The text beneath is `site/copy/home.md`. It opens with three paragraphs,
+each beginning with an idea's name in bold: Chora, Zoe, and the Braid. They
+and the paragraph after them, on what comes of them, stand as one figure.
+`site check` holds this shape: the ideas are the first three paragraphs,
+a paragraph follows them, and no later paragraph opens in bold. A copy
+with no paragraph opening in bold is set plainly, with no figure.
+
+A paragraph whose lines end in a backslash, CommonMark's hard break, is
+set as a block of lines. Each line starts at the block's left edge; a line
+too long for the measure turns under itself, indented. The home page's
+five domains are set this way, in eight lines. The
+[design system](../design/README.md#a-block-of-lines) gives the markup and
+the component that sets it. The home page's Markdown twin carries the door
+and the text beneath as written, with the backslashes kept.
+
 ## An entry
 
 The Wheel is a sequence of stations. A station is one place in it, with its
@@ -674,10 +700,13 @@ the face.
 
 `/approaches/` gathers the ways to have a face of the Wheel: on any screen,
 as a prayer wheel, and on a watch. It is the page the door's line of links
-leads to, beside the first entry (the operator's decision of 03:31Z on
-2 December 2026, which the site's design of 25 November records beside the
-door's first line). The page names no maker of the faces' app: that is the
-Installation page's alone.
+leads to, beside the first entry and the method: "The first entry · The
+method · Approaches". Approaches joined that line by the operator's
+decision of 03:31Z on 2 December 2026, which the site's design of
+25 November records beside the door's first line; the method joined it
+with the door's text of 3 December 2026 (14:26Z), so the routes include the
+page that explains a working. The page names no maker of the faces' app:
+that is the Installation page's alone.
 
 The page has two parts. Its copy is `site/copy/approaches.md`, the
 operator's to change: the faces' own addresses, the prayer wheel, and the
