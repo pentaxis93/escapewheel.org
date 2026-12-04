@@ -17,6 +17,7 @@ pub mod render;
 pub mod served;
 pub mod song;
 pub mod source;
+pub mod voice;
 
 /// Problems found, one line each.
 #[derive(Debug)]
