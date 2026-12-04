@@ -1054,8 +1054,8 @@ It renders that commit, draws the cards, commits the rendering to
 `pages` as `Publish main at <commit>`, pushes it, and confirms that the seed
 serves it. It refuses anything else. Pages polls every five minutes.
 
-The cards are `/card-<hash>.png`, the home card, the mark over the home
-copy's first paragraph and the site's name, and
+The cards are `/card-<hash>.png`, the home card, the mark over the door's
+first paragraph (the home copy's where the site has no door) and the site's name, and
 `/entries/<n>-<face>/card-<hash>.png` for every entry, its face over its name
 and its sign, the station's lineage and operation, which a set of
 `site/wheel/` may write as `sign`; each new entry's card follows from the
