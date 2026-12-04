@@ -58,7 +58,7 @@ numbers.
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
 | [0016](docs/adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md) | An entry proceeds from what can be checked to what was observed, and nothing on the site is folded | 2026-12-03 | Accepted |
-| [0015](docs/adr/0015-the-site-speaks-as-an-observer-and-its-voice-is-held-to-one-reference.md) | The site speaks as an observer, and its voice is held to one reference | 2026-12-03 | Accepted |
+| [0015](docs/adr/0015-the-site-speaks-as-an-observer-and-its-voice-is-held-to-one-reference.md) | The site speaks as an observer, and its voice is held to one reference | 2026-12-03 | Accepted, amended |
 | [0014](docs/adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md) | The site keeps nothing that is no longer true | 2026-12-02 | Accepted |
 | [0013](docs/adr/0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md) | A face of the Wheel is a sibling at its station, or has no station yet | 2026-12-02 | Accepted |
 | [0012](docs/adr/0012-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md) | The site loads nothing from another host and sets no cookies | 2026-11-25, 2026-12-03 | Accepted |

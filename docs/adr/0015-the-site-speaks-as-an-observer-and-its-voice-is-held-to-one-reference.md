@@ -4,7 +4,7 @@ Date: 2026-12-03
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-04.
 
 Recorded on 2026-12-04 from the voice design
 ([2026-12-03-bridges-voice-design.md](../superpowers/specs/2026-12-03-bridges-voice-design.md)),
@@ -14,6 +14,16 @@ Amends
 [ADR 0006](0006-the-site-s-prose-is-american-english-in-an-erudite-register-with-the-serial-comma.md):
 the voice reference holds the further rules of prose, and `site check`
 holds their enumerable part. Its decision on register stands.
+
+Amended 2026-12-04: the operator decided (14:46Z) that the reference gains
+a clause for an entry's Song section, and that clause C of the Field notes
+names the song among what a note may bear on. The reason: a song is crafted
+together with its working, so the song belongs to the same voice as the
+rest of the entry, and an observation that bears on it is a real one and is
+not set aside. The Song's clause was written before the site held a song,
+so it is the one clause added since the reference was written that did not
+come by an observed failure. The rule below, that the reference grows by
+observed failure, stands for every other addition.
 
 ## Context
 

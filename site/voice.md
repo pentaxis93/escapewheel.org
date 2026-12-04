@@ -11,12 +11,14 @@ A clause gives its rule, its reason with the date of the decision behind
 it, one example that passes, and one that fails. An example is drawn from
 the site's own text wherever the site has one, and its place is named. A
 failing example that the site has since mended keeps its place and says
-that it was mended. Where the site has no failing example, one is made up
-and marked as made up.
+that it was mended. Where the site has no example, one is made up and
+marked as made up.
 
 The reference grows by observed failure. A drift that is caught becomes a
 clause, with the sentence that showed it as its failing example. A clause
-is never added in anticipation of a failure nobody has seen.
+is never added in anticipation of a failure nobody has seen. The Song's
+clause is the one exception: the operator's decision of 4 December 2026
+added it before the site held a song, for the reason the clause gives.
 
 ## The stance
 
@@ -223,8 +225,8 @@ says what is so, in full sentences, and gives its reasons.
 
 ### An entry
 
-An entry's sections, in the order of their files, proceed from what can be
-checked to what was only observed.
+An entry's sections, in the order the page sets them, proceed from what
+can be checked to what was only observed.
 
 **Function and role.** A working names a state, and does not perform one.
 A Function says what the working names in its tradition, and what its place
@@ -238,6 +240,25 @@ against. It says nothing there, either, of what the working does to anyone.
   inflammatory heat".
 - Fails: Salt & Void, as it stood before this reference: "It clears the
   vessel". It was mended in the change that wrote the reference.
+
+**Song.** A song is made from the same reduction as its working's face.
+Beside the audio, the section holds the song's title, its credit where the
+entry gives one, and its lyrics where the song has words, and nothing
+else: how the song was made is the Morphology's to tell, and what was
+observed of it is the Field notes'. The title and the credit are the
+site's own words and are held to this reference as every other text of the
+site is: neither says what the song does for anyone who hears it, as
+clause 4 holds of a face and its wearer. The lyrics are the song's words,
+with no direction for the singing among them. They are verse and not the
+site's prose: an "I" or a "you" in them is the song's, as the "MY" of a
+working's statement is the working's.
+
+- Reason: a song is crafted together with its working, so the song belongs
+  to the same voice as the rest of the entry (the operator's decision of
+  4 December 2026).
+- Passes, made up, since no entry yet holds a song: a title, "Low Water",
+  and a credit, "A waltz for one voice and a reed organ."
+- Fails, made up: a credit, "A soothing waltz that settles the nerves."
 
 **Operational synthesis.** The tradition's account. Where the working
 reaches past its tradition, the sentence says so.
@@ -258,9 +279,14 @@ method belongs where the method is taught.
   Wheel is."
 
 **Morphology.** A specification, true to the face's code in every fact of
-form.
+form. Where the entry has a song, the Morphology tells the song's making as
+well, true to the recording in every fact of sound.
 
-- Reason: a fact of form rests on the face's code, by clause 8.
+- Reason: a fact of form rests on the face's code, by clause 8, and a fact
+  of sound on the song's recording. The Morphology holds the song's making
+  beside the face's because the two are sigils from one reduction, and
+  later songs read the earlier songs' sound from the published entries (the
+  operator's decision of 2 December 2026).
 - Passes: Datum Zero: "Full unique consonants (10): T, H, S, M, Y, W, N,
   D, G, R."
 - Fails, made up: "The hands are of brushed steel", of a face whose code
@@ -340,9 +366,14 @@ and was watched.
 ### C. Each note bears on its station
 
 A note says what of the working it was observed against: its archetype,
-its statement, its face, or its place in the Wheel. The link is the
-observer's, told as noticed and never as cause. An episode with no such
-link is left out, and none is made for it.
+its statement, its face, its song, or its place in the Wheel. The link is
+the observer's, told as noticed and never as cause. An episode with no
+such link is left out, and none is made for it.
+
+The song stands in that list by the operator's decision of 4 December
+2026, which adds it to the four that the decision of 3 December named: a
+song is crafted together with its working, so an observation that bears on
+the song is a real one and is not set aside.
 
 - Fails: Perfusion's last paragraph, which opens: "In an unrelated stretch
   of work".
