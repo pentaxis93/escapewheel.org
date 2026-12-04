@@ -953,6 +953,68 @@ check` refuses a term changed after its reading.
 leads and refusals of the outside review, by lineage; it lists no cited
 source, since `site sources` prints those.
 
+## The voice
+
+[site/voice.md](../site/voice.md) is the site's one voice reference: its
+stance, its general clauses, each surface's own clauses, and what the
+check holds. Every text of the site is held to it, as is every session and
+skill that writes for the site. [The decision](adr/0015-the-site-speaks-as-an-observer-and-its-voice-is-held-to-one-reference.md)
+records the operator's stance and the reason for one reference.
+
+`site check` reads every text a page shows, where it is written: the pages'
+copy, the Wheel's tellings and the text of its domains and layers, the
+site's description and summary, the facets' notes in the program, the
+glossary's definitions, and each entry's section files. A glossary source's
+`cite` and `at` are the source's own words and are not read by this check.
+It refuses four things:
+
+- a second-person pronoun or its contraction, anywhere (clause 1);
+- a first-person plural pronoun or its contraction, anywhere (clause 2);
+- a first-person singular pronoun or its contraction, outside an entry's
+  Field notes and Reflections (clause 3); `I` is the capital alone;
+- an exclamation mark, anywhere (clause 12).
+
+The check reads a link's label, never its address, and neither code nor a
+block quote. It passes over words in double or single quotation marks.
+A single mark opens a quotation only where no letter or digit precedes
+it, and closes one only where none follows it. A possessive outside a
+quotation opens none; inside a single quotation a plural possessive
+closes it, so a quotation holding one is set in double marks. A quotation
+left open runs to its block's end.
+
+It takes for something else a statement's words in capitals, as THIS MY
+WISH; a capital among letters set apart by spaces or commas, as a
+reduction lists them or a name is spelled out; a Roman numeral in a
+citation or after "Quarter"; and "(i)". The reference gives the cases that
+distinguish these from pronouns. A problem names the source, the word,
+and the clause:
+
+```text
+<place>: "<word>" breaks clause <n> of site/voice.md: <rule>
+```
+
+The reference's last section holds one fenced block marked `cases`. The
+check reads that block and no other part of the reference. Each nonempty
+line is a mark, a bar, and a text; the mark is `pass`, or `refuse` with one
+of the clause numbers 1, 2, 3, or 12. `witness` after the mark sets the text
+in an entry's Field notes or Reflections; without it the text stands
+elsewhere. For example:
+
+```cases
+refuse 3     | I watched the second hand.
+pass witness | I watched the second hand.
+```
+
+A missing or malformed block, or a case judged otherwise than it is
+marked, is a problem reported against `site/voice.md`. A rule of the
+check and its cases change together. The check is a tripwire, not a
+judgment of tone: an instruction with no pronoun, a maker's "I" in a
+Reflection, a superlative, and the other clauses remain a reading's work.
+
+The render serves the reference byte for byte at `/voice.md` and lists it
+in `llms.txt`. It gives the file no HTML page, no link from a page, no
+place in the sitemap, and no record in search.
+
 ## Drafting an entry
 
 An entry is drafted as any content site's is:

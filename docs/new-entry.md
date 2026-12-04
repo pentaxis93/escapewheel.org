@@ -47,47 +47,20 @@ order of work. No 6 Cupel was the first entry carried this way.
   outside every repository, is read the same way: it holds one file of the
   song's, named by the hash `working.toml` gives, and the routine reads
   that file and nothing else there ([The song's audio](#the-songs-audio)).
-- **Field notes are the observations.** They read as an anthropologist's
-  notes: what was seen, felt, and done, with no line about the notes
-  themselves. No sentence says whether an observation is contemporaneous
-  or retrospective; where the time of an observation matters, the prose
-  carries it, as Cupel's "going in" does. This is the operator's decision
-  of 27 November 2026: the marking was meant for the first few notes,
-  which were made retrospectively; repeated on every paragraph, it ruins
-  the notes. They record the operator's impressions and the events of the
-  wear, and never claim a cause or judge whether the working was helped
-  or hindered, since there is no data for that. This is the operator's
-  decision of 30 November 2026, made on reading Unison's entry.
-- **Reflections are the shift in the craft.** A Reflection names a real
-  change in the craft from the workings before it (material, motion,
-  polarity, layout, or the craft's own habits, as Meniscus caught a house
-  style hardening and Nadir dissolved it) and reads it as the archetypal
-  movement that asked for it; continuity carried forward is movement too.
-  It does not describe the face alone, which is Morphology's place, nor
-  the wear, which is the Field notes'. A Reflection with no real shift to
-  name is left out rather than forced, and a formula repeated across
-  entries is the decay to avoid (Athanor's and Thermal's "breaking the
-  dark-dial gravity of earlier Pass 1 faces"). This is the operator's
-  decision of 30 November 2026. Their reason: the early Reflections,
-  Panthera to Nadir, did exactly this and added what no other section
-  does, the transitions that make the Wheel one flowing movement; from
-  Cupel on, the section decayed into design commentary.
-- **An entry holds its own working.** What every working shares is
-  stated once, on the method page
-  ([site/copy/method.md](../site/copy/method.md), "The rule"): the
-  verbless statement, Spare's opening formula, the Wheel's verblessness,
-  and the state named without negative or avoidant framing. No section
-  of an entry restates it, whether Formulation, Morphology, or any
-  other; each holds only what is unique to its working, such as Datum
-  Zero's physics of ground, Tide Basin's three registers, or Cupel's
-  polarity of essence and dross. This is the operator's decision of
-  27 November 2026: the shared method belongs where the method is taught.
+- **The voice is the site's.** Every section is written and read against
+  [the voice reference](../site/voice.md): the stance, the general
+  clauses, and the section's own clauses, the Field notes' among them
+  (the operator's decision of 3 December 2026: the voice has one
+  reference, and every text of the site is held to it). `site check`
+  holds the part of it a machine can; the rest is held by a reading of
+  the draft against the reference, clause by clause.
 - **Every term is defined.** Every term of art the entry uses is defined
   in the glossary, sourced in its own lineage and read by a second reader,
   or reported (step 7).
 - **The site's English.** American spelling and the serial comma, as the
   rest of the site; the tags by the vocabulary's ranges
-  ([site.md](site.md#an-entry)).
+  ([site.md](site.md#an-entry)). [The voice reference](../site/voice.md)
+  gives the register.
 - **`sigil-workings` stays private.** Public text (this repository's
   pages, a commit, a patch, a bead, a mail) names the repository and a
   file's name or path, and nothing of what a file holds.
@@ -420,14 +393,10 @@ item, or a `crafting.md` that has no list to set the item after, is a gap
 format: an entry with a `[song]` holds the Sonic Transmutation once, and an
 entry without one holds none.
 
-Two things are still checked, both from
-[what holds for every entry](#what-holds-for-every-entry). In the Field
-notes, a sentence or a word that marks an observation contemporaneous or
-retrospective is left out ("I recalled" becomes "I felt"). In any section,
-a sentence that restates the method page's rule is left out, or rewritten
-without the restatement where it also carries the working's own content
-(Cupel's Statement of intent keeps "Separatio" and loses "a verbless noun
-phrase: zero copula, zero infinitive, pure present-state"). Either is
+Read the copied draft against [the voice reference](../site/voice.md),
+clause by clause: the stance, the general clauses, and each section's own
+clauses. A sentence that fails that reading is left out, or rewritten
+without the failure where it also carries the working's own content, and
 reported under section 10.
 
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and
@@ -596,13 +565,9 @@ can state the new face truly: what its package declares and what its code
 reads. Where it refuses the face, that section says what each refusal asks.
 The page lists the face from the entry alone, with no step of its own.
 
-Read the entry once more against the rules of
-[what holds for every entry](#what-holds-for-every-entry): no line in the
-Field notes about the notes themselves, and none that claims a cause or
-judges whether the working was helped or hindered; Reflections that name
-a shift from the published entries before them, read whole, with no
-design commentary and no earlier entry's formula; nothing of the
-method page's rule restated in any section; and the Formulation opening with
+Read the entry once more against [the voice reference](../site/voice.md):
+the stance, the general clauses, and each section's own clauses, clause
+by clause. Check the routine's form as well: the Formulation opens with
 the statement of intent as a block quote, since the entry's head sets that
 quote and rests on it. A draft whose Formulation opens otherwise is reported
 among [the gaps](#10-the-gaps), and the entry is not held back for it: the
@@ -658,11 +623,10 @@ this routine writes in `sigil-workings`.
 
 Where the draft did not give what the site needs (a section missing or
 unfinished, a file not in the site's form, a fact of form the code
-contradicts, a tag outside the ranges, a timing line in the Field notes,
-a claim of cause or a judgment of help or hindrance in the Field notes,
+contradicts, a tag outside the ranges, a section that fails its reading
+against [the voice reference](../site/voice.md),
 a `song-crafting.md` or a `crafting.md` that the join of section 5 cannot
-take, a lyric that holds a tag, Reflections that name no shift from the entries before them, or repeat one,
-the method's rule restated in any section, a Formulation that does not open
+take, a lyric that holds a tag, a Formulation that does not open
 with the statement of intent as a block quote, a later casting's draft that
 calls itself a revision, correction, fix, or update of an earlier face of
 its station), mail the liaison once, listing

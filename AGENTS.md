@@ -49,7 +49,8 @@ cannot be taken back by a later change, so it is kept out from the start.
 ## Writing here
 
 - The repository's text is in American English with the serial comma. The
-  site's prose follows the further rules of
+  site's prose follows
+  [the voice reference](site/voice.md), and the further rules of
   [docs/new-entry.md](docs/new-entry.md#what-holds-for-every-entry).
 - A document that holds a decision of the operator's gives its date and
   reason beside the rule it sets. A later decision is recorded beside it,

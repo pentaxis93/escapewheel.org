@@ -1,0 +1,76 @@
+# 15. The site speaks as an observer, and its voice is held to one reference
+
+Date: 2026-12-03
+
+## Status
+
+Accepted
+
+Recorded on 2026-12-04 from the voice design
+([2026-12-03-bridges-voice-design.md](../superpowers/specs/2026-12-03-bridges-voice-design.md)),
+which gives the operator's decisions with their times and reasons.
+
+Amends
+[ADR 0006](0006-the-site-s-prose-is-american-english-in-an-erudite-register-with-the-serial-comma.md):
+the voice reference holds the further rules of prose, and `site check`
+holds their enumerable part. Its decision on register stands.
+
+## Context
+
+No document said what the site's voice is. The "field-observer voice" was
+cited and nowhere written; the rules that existed stood partly in
+[the entry routine](../new-entry.md) and partly in the skills that wrote
+the site's sections. `site check` held no rule of prose. The stance was
+hard to calibrate, and the published Field notes showed drift: some were
+too subjective, too superficial, or unconnected with their station.
+
+## Decision
+
+The operator decided on 3 December 2026 that the site speaks as an
+observer, one step back from the work (13:19Z). That distance is respect:
+the work is real, it affects people, it is complex and sometimes
+dangerous, and it needs method and objectivity. The observer's own
+experience is a risk, which procedure corrects.
+
+The voice has one reference, [site/voice.md](../../site/voice.md), kept
+apart from this record as configuration (13:44Z). The operator's reason:
+the voice is hard to calibrate, and the sessions that generate the site's
+text need guidelines. Every text of the site, and every session and skill
+that writes it, is held to that reference.
+
+Its form is numbered clauses, each with its rule, its reason and the date
+of the decision behind it, and examples that pass and fail (14:01Z). The
+operator took the design's reasons: a prose guide tends toward an essay
+and is held by review alone; a structured file suits tone badly; clauses
+give each rule its reason and examples, and let a machine hold what can be
+enumerated while examples and a reading hold the rest. `site check` holds
+that enumerable part, and a draft is read against the rest, clause by
+clause.
+
+The site serves the reference as written at `/voice.md`, and `llms.txt`
+lists it. The craft's skills read the served file, so both repositories
+have one source and no copy: the craft reads the site as published. This
+also follows [ADR 0009](0009-agents-are-first-class-visitors-and-the-site-serves-them-at-full-depth.md).
+
+The reference grows by observed failure. A drift that is caught becomes a
+clause, with the sentence that showed it as its failing example; no
+clause is added in anticipation of a failure nobody has seen. The register
+of [ADR 0006](0006-the-site-s-prose-is-american-english-in-an-erudite-register-with-the-serial-comma.md)
+stands beside the reference: American English in an erudite register,
+with the serial comma.
+
+## Consequences
+
+A rule of voice is changed in `site/voice.md` and nowhere else. The entry
+routine and the agent guidance point to it; the routine's own rules stay
+in the routine. This record holds the decision and its reason, while the
+reference holds the clauses and their examples.
+
+A rule of the check and the reference's cases change together. The check
+reads the reference's one block of cases and must judge each as it is
+marked, so that the rule and its executable examples cannot drift apart.
+
+The check is a tripwire. It reads words, not meaning: it cannot tell a
+witness's "I" from a maker's, a claim of effect from a report of one, or an
+invitation phrased without "you". The reference's examples and a reading
+of the draft hold what the check cannot.

@@ -4,12 +4,21 @@ Date: 2026-11-27
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-03.
 
 Recorded on 2026-12-01, after the fact, from the sigil-library design
 ([2026-11-25-sigil-library-design.md](../superpowers/specs/2026-11-25-sigil-library-design.md)),
 commit e2b60c7 of 2026-11-27, which applied the decision across the site, and
 the operator's own record, which the liaison checked.
+
+Amended 2026-12-03 by
+[ADR 0015](0015-the-site-speaks-as-an-observer-and-its-voice-is-held-to-one-reference.md):
+the rules of voice for the site's prose are in `site/voice.md`, and
+`site check` holds their enumerable part. These replace the statements
+below that the entry routine holds the further rules of prose and that
+the check proves only form; the register stands. The voice has one
+reference so the sessions that generate the site's text have guidelines,
+and the check holds what can be enumerated while a reading holds the rest.
 
 ## Context
 
