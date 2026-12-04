@@ -437,10 +437,8 @@ fn without(html: &str, open: &str, close: &str) -> String {
 /// page's sections, which every entry shares. The page's navigation, the
 /// control of a face's forms, the data list and each heading's link to
 /// itself are left out too, since none is what a reader searches for; so
-/// is the home page's figure, whose words the map under it holds, the
-/// line over a fold or an entry's Provenance, whose words the fold or the
-/// disclosure holds, and an entry's statement in its head, whose words its
-/// Formulation holds.
+/// is the home page's figure, whose words the map under it holds, and an
+/// entry's statement in its head, whose words its Formulation holds.
 fn text_of(html: &str) -> String {
     let mut html = html.to_owned();
     for (open, close) in [
@@ -458,7 +456,6 @@ fn text_of(html: &str) -> String {
         ("<dl class=\"tags\"", "</dl>"),
         ("<p class=\"share\"", "</p>"),
         ("<a class=\"anchor\"", "</a>"),
-        ("<summary", "</summary>"),
         ("<a class=\"up\"", "</a>"),
         ("<span class=\"strand-of\"", "</span>"),
         ("<figure class=\"wheel-figure\"", "</figure>"),
@@ -2283,19 +2280,6 @@ fn chord_nav(entry: &Entry, of: &[&Kept], links: &Links) -> String {
     out
 }
 
-/// The disclosure's label, and its line: the label, then the labels of the
-/// sections it holds, as the Morphology's fold names its items.
-const PROVENANCE: &str = "Provenance";
-
-fn provenance_line(labels: &[&str]) -> String {
-    let mut line = PROVENANCE.to_owned();
-    for label in labels {
-        line.push_str(" · ");
-        line.push_str(label);
-    }
-    line
-}
-
 /// One section of an entry, under its heading and anchor.
 fn section(entry: &Entry, label: &str, text: &str, links: &Links) -> Result<String, String> {
     // A section's heading is its anchor, and carries a quiet link to
@@ -2548,8 +2532,7 @@ mod twin {
         Settings, Soon, Station, TAGS, Tagged, Term, Use, Words, apart_step, as_typed, code,
         common, count_word, day, describe, domains_heading, entries_of, entry_path, face_path,
         faces_linked_md, facet_path, format_words, in_rows, numbered_at, package_link, part_path,
-        place, provenance_line, published, published_of, song_path, stands, tag_path, titled,
-        woven,
+        place, published, published_of, song_path, stands, tag_path, titled, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -2933,40 +2916,41 @@ mod twin {
             }
             None => out.push_str("- Code: not kept yet\n"),
         }
-        // The page's order, whole and open: the statement, the two open
-        // sections, the line Provenance's disclosure carries, then the four.
+        // The page's order, whole and open: the statement, then the sections
+        // as the entry holds them, the song after the Function.
         if let Some(quote) = entry.statement() {
             let _ = write!(out, "\n{}", ensure_newline(quote));
         }
-        let section = |out: &mut String, label: &str, text: &str| {
-            let _ = write!(out, "\n## {label}\n\n{}", ensure_newline(text));
+        let song = |out: &mut String| {
+            if let Some(song) = &entry.facts.song {
+                // Its title, credit, a link to the audio, and the lyrics as
+                // written.
+                let _ = write!(out, "\n## Song\n\n{}\n", song.title);
+                if let Some(credit) = &song.credit {
+                    let _ = write!(out, "\n{credit}\n");
+                }
+                let _ = write!(
+                    out,
+                    "\n[The audio, as MP3]({})\n",
+                    song_path(settings, song)
+                );
+                if let Some(lyrics) = &entry.lyrics {
+                    let _ = write!(out, "\n{}", ensure_newline(lyrics));
+                }
+            }
         };
-        for (label, text) in entry.open() {
-            section(&mut out, label, text);
+        if !entry
+            .sections
+            .iter()
+            .any(|(label, _)| *label == "Function and role")
+        {
+            song(&mut out);
         }
-        // The song, where the entry has one: its title, credit, a link to the
-        // audio, and the lyrics as written.
-        if let Some(song) = &entry.facts.song {
-            let _ = write!(out, "\n## Song\n\n{}\n", song.title);
-            if let Some(credit) = &song.credit {
-                let _ = write!(out, "\n{credit}\n");
+        for (label, text) in &entry.sections {
+            let _ = write!(out, "\n## {label}\n\n{}", ensure_newline(text));
+            if *label == "Function and role" {
+                song(&mut out);
             }
-            let _ = write!(
-                out,
-                "\n[The audio, as MP3]({})\n",
-                song_path(settings, song)
-            );
-            if let Some(lyrics) = &entry.lyrics {
-                let _ = write!(out, "\n{}", ensure_newline(lyrics));
-            }
-        }
-        let held = entry.provenance();
-        if !held.is_empty() {
-            let labels: Vec<&str> = held.iter().map(|(label, _)| *label).collect();
-            let _ = write!(out, "\n{}\n", provenance_line(&labels));
-        }
-        for (label, text) in held {
-            section(&mut out, label, text);
         }
         let link = |e: &Entry| format!("[{}]({}index.md)", e.facts.name, entry_path(e));
         // A face with no station goes up to the Wheel, whose twin gives the
@@ -3227,8 +3211,8 @@ fn updated(entry: &Entry) -> String {
 }
 
 /// An entry as the feed carries it: its statement, then its sections in the
-/// page's order, each under its label, with Provenance's line before the
-/// sections it folds, as HTML, the terms linked as on its page. A feed is read
+/// page's order, each under its label, as HTML, the terms linked as on its
+/// page. A feed is read
 /// away from the site, so every link within the site is given its whole
 /// address, and a link within the page its entry's.
 fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<String, String> {
@@ -3237,8 +3221,8 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
     // An entry in the feed stands as on a page of its own.
     let links = &links.page();
     let mut out = String::new();
-    // The page's order, whole and open: the statement, the two open
-    // sections, the line Provenance's disclosure carries, then the four.
+    // The page's order, whole and open: the statement, then the sections as
+    // the entry holds them, the song after the Function.
     if let Some(quote) = entry.statement() {
         out.push_str(
             &markdown::render(quote)
@@ -3251,12 +3235,12 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
         let _ = write!(out, "<h2>{}</h2>\n{body}", escape(label));
         Ok(())
     };
-    for (label, text) in entry.open() {
-        section(&mut out, label, text)?;
-    }
     // The song, whole and open, its audio at its whole address, since a feed
     // is read away from the site.
-    if let Some(song) = &entry.facts.song {
+    let song = |out: &mut String| -> Result<(), String> {
+        let Some(song) = &entry.facts.song else {
+            return Ok(());
+        };
         let _ = write!(
             out,
             "<h2>Song</h2>\n<p>{}</p>\n<audio controls preload=\"none\" src=\"{}{}\"></audio>\n",
@@ -3272,14 +3256,20 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
                 &lyrics_html(lyrics).map_err(|e| format!("entries/{}: song: {e}", entry.slug))?,
             );
         }
+        Ok(())
+    };
+    if !entry
+        .sections
+        .iter()
+        .any(|(label, _)| *label == "Function and role")
+    {
+        song(&mut out)?;
     }
-    let held = entry.provenance();
-    if !held.is_empty() {
-        let labels: Vec<&str> = held.iter().map(|(label, _)| *label).collect();
-        let _ = writeln!(out, "<p>{}</p>", escape(&provenance_line(&labels)));
-    }
-    for (label, text) in held {
+    for (label, text) in &entry.sections {
         section(&mut out, label, text)?;
+        if *label == "Function and role" {
+            song(&mut out)?;
+        }
     }
     Ok(out
         .replace("<a class=\"term\" href=\"/", "<a href=\"/")

@@ -1275,7 +1275,7 @@ fn the_feed_says_what_each_entry_is_and_keeps_one_days_entries_in_order() {
     for part in [
         "<title>escapewheel.org</title>\n<subtitle>A horological grimoire</subtitle>",
         "<updated>2026-11-26T00:00:03Z</updated>\n<author>",
-        "<entry>\n<title>№ 1 Panthera</title>\n<id>https://escapewheel.org/entries/1-panthera/</id>\n<link rel=\"alternate\" href=\"https://escapewheel.org/entries/1-panthera/\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"https://escapewheel.org/entries/1-panthera/index.md\"/>\n<published>2026-11-26T00:00:01Z</published>\n<updated>2026-11-26T00:00:01Z</updated>\n<category term=\"The Hub\"/>\n<summary>The Hub, Pass 1 · The body: Intake.</summary>\n<content type=\"html\">&lt;p&gt;Provenance · Formulation&lt;/p&gt;\n&lt;h2&gt;Formulation&lt;/h2&gt;\n&lt;p&gt;Made up for the tests.&lt;/p&gt;\n&lt;blockquote&gt;\n&lt;p&gt;A statement&lt;/p&gt;\n&lt;/blockquote&gt;\n</content>\n</entry>",
+        "<entry>\n<title>№ 1 Panthera</title>\n<id>https://escapewheel.org/entries/1-panthera/</id>\n<link rel=\"alternate\" href=\"https://escapewheel.org/entries/1-panthera/\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"https://escapewheel.org/entries/1-panthera/index.md\"/>\n<published>2026-11-26T00:00:01Z</published>\n<updated>2026-11-26T00:00:01Z</updated>\n<category term=\"The Hub\"/>\n<summary>The Hub, Pass 1 · The body: Intake.</summary>\n<content type=\"html\">&lt;h2&gt;Formulation&lt;/h2&gt;\n&lt;p&gt;Made up for the tests.&lt;/p&gt;\n&lt;blockquote&gt;\n&lt;p&gt;A statement&lt;/p&gt;\n&lt;/blockquote&gt;\n</content>\n</entry>",
     ] {
         assert!(feed.contains(part), "{part:?} in {feed}");
     }
@@ -1313,7 +1313,7 @@ fn the_feed_carries_each_entrys_sections_in_full() {
     assert_eq!(
         content,
         [
-            "<h2>Function and role</h2>\n<p>The <a href=\"https://escapewheel.org/glossary/#zero-point\">zero point</a> &amp; <a href=\"https://escapewheel.org/wheel/hub/#clearing\">its place</a>, <a href=\"https://escapewheel.org/entries/0-salt-and-void/#formulation\">here</a>.</p>\n<p>Provenance · Formulation</p>\n<h2>Formulation</h2>\n<p>Made up for the tests.</p>\n<blockquote>\n<p>A statement</p>\n</blockquote>\n"
+            "<h2>Function and role</h2>\n<p>The <a href=\"https://escapewheel.org/glossary/#zero-point\">zero point</a> &amp; <a href=\"https://escapewheel.org/wheel/hub/#clearing\">its place</a>, <a href=\"https://escapewheel.org/entries/0-salt-and-void/#formulation\">here</a>.</p>\n<h2>Formulation</h2>\n<p>Made up for the tests.</p>\n<blockquote>\n<p>A statement</p>\n</blockquote>\n"
         ]
     );
     // The glossary's locators are the pages' own, not the feed's.
@@ -5136,7 +5136,7 @@ fn a_term_links_once_on_an_entrys_page() {
 }
 
 #[test]
-fn an_entrys_search_text_keeps_every_word_but_the_lines_and_the_statement() {
+fn an_entrys_search_text_keeps_every_word_but_the_statement() {
     let s = entry_with(
         None,
         &[
@@ -5165,7 +5165,7 @@ fn an_entrys_search_text_keeps_every_word_but_the_lines_and_the_statement() {
         .find(|r| r["path"] == "/entries/0-salt-and-void/")
         .unwrap();
     let text = record["text"].as_str().unwrap();
-    // Every section's words are there, in the page's order, the fold's too.
+    // Every section's words are there, in the page's order.
     let mut from = 0;
     for word in [
         "Betafunction.",
@@ -5181,8 +5181,9 @@ fn an_entrys_search_text_keeps_every_word_but_the_lines_and_the_statement() {
             .unwrap_or_else(|| panic!("{word:?} after byte {from} in {text:?}"));
         from += at + word.len();
     }
-    // The disclosure's line is left out; so is the head's statement, which
-    // the Formulation holds, so its words are there once.
+    // The item's lead stands once; so does the head's statement, which the
+    // Formulation holds, its words being there once.
+    assert_eq!(text.matches("Palette and material").count(), 1, "{text:?}");
     assert!(!text.contains("Provenance"), "{text:?}");
     assert_eq!(text.matches("THIS MY WISH ONE BELL").count(), 1, "{text:?}");
 }
@@ -5206,9 +5207,6 @@ fn whole_entry() -> tempfile::TempDir {
     )
 }
 
-const PROVENANCE_LINE: &str =
-    "Provenance · Operational synthesis · Formulation · Morphology · Reflections";
-
 /// Each of `parts` in `text`, one after another, each found after the last.
 fn assert_in_order(text: &str, parts: &[&str]) {
     let mut from = 0;
@@ -5231,17 +5229,16 @@ fn the_twin_takes_the_pages_order_whole() {
         &[
             "- Code: ",
             "\n> THIS MY WISH ONE BELL\n",
-            "\n## Field notes\n",
             "\n## Function and role\n",
-            &format!("\n\n{PROVENANCE_LINE}\n"),
             "\n## Operational synthesis\n",
             "\n## Formulation\n",
             "\n## Morphology\n",
             "\n## Reflections\n",
+            "\n## Field notes\n",
         ],
     );
-    // The line is one paragraph of its own, and nothing is folded.
-    assert_eq!(twin.matches(PROVENANCE_LINE).count(), 1, "{twin}");
+    // Nothing is folded, and no line names a fold's sections.
+    assert!(!twin.contains("Provenance"), "{twin}");
     assert!(!twin.contains("details"), "{twin}");
 }
 
@@ -5265,15 +5262,15 @@ fn the_feed_takes_the_same_order_and_keeps_each_items_id_and_dates() {
         content,
         &[
             "<blockquote>",
-            "<h2>Field notes</h2>",
             "<h2>Function and role</h2>",
-            &format!("<p>{PROVENANCE_LINE}</p>"),
             "<h2>Operational synthesis</h2>",
             "<h2>Formulation</h2>",
             "<h2>Morphology</h2>",
             "<h2>Reflections</h2>",
+            "<h2>Field notes</h2>",
         ],
     );
+    assert!(!content.contains("Provenance"), "{content}");
     assert!(content.starts_with("<blockquote>"), "{content}");
     // The item is as it went out: its id and its dates are the base's.
     // Its entry was never corrected, so its updated is its published.
@@ -5305,6 +5302,11 @@ fn songful(lyrics: Option<&str>) -> (tempfile::TempDir, std::path::PathBuf) {
         s.path(),
         "entries/0-salt-and-void/function.md",
         "What it does.\n",
+    );
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/synthesis.md",
+        "The synthesis.\n",
     );
     common::song(s.path(), "0-salt-and-void", lyrics);
     let out = s.path().join("out");
@@ -5557,14 +5559,15 @@ fn a_songs_twin_and_feed_item_carry_it() {
     let (_s, out) = songful(Some(LYRICS));
     let (address, bytes) = song_address();
     let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
-    let function = twin.find("## Function").unwrap();
+    let function = twin.find("## Function and role").unwrap();
     let song = function
         + twin[function..]
             .find("## Song")
             .unwrap_or_else(|| panic!("the twin has no Song after Function: {twin}"));
-    let provenance = twin.find("Provenance").unwrap();
-    assert!(song < provenance, "{twin}");
-    let held = &twin[song..provenance];
+    let synthesis = twin.find("## Operational synthesis").unwrap();
+    assert!(song < synthesis, "{twin}");
+    let held = &twin[song..synthesis];
+    assert!(held.starts_with("## Song\n"), "{held}");
     assert!(held.contains("A made-up song"), "{held}");
     assert!(
         held.contains(&format!("[The audio, as MP3]({address})")),
@@ -5590,6 +5593,15 @@ fn a_songs_twin_and_feed_item_carry_it() {
         "the enclosure follows the alternate links: {item}"
     );
     assert!(item.contains("&lt;audio controls"), "{item}");
+    assert_in_order(
+        &item,
+        &[
+            "&lt;h2&gt;Function and role&lt;/h2&gt;",
+            "&lt;h2&gt;Song&lt;/h2&gt;",
+            "&lt;audio controls",
+            "&lt;h2&gt;Operational synthesis&lt;/h2&gt;",
+        ],
+    );
     assert!(
         item.contains(&format!("https://escapewheel.org{address}")),
         "{item}"

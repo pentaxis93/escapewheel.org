@@ -12,7 +12,8 @@ use crate::markdown;
 use crate::package::{self, Package};
 
 /// The kinds of section an entry may hold, in their fixed order, each
-/// with its file name and its label on the page.
+/// with its file name and its label. The order is the page's, the twin's,
+/// and the feed's.
 pub const SECTIONS: [(&str, &str); 6] = [
     ("function.md", "Function and role"),
     ("synthesis.md", "Operational synthesis"),
@@ -24,18 +25,6 @@ pub const SECTIONS: [(&str, &str); 6] = [
 
 /// The file beside an entry's `entry.toml` that holds its song's lyrics.
 pub const LYRICS: &str = "song.md";
-
-/// An entry's page, in its order (the operator's decision of 2 December
-/// 2026): the sections that stand open, by file, the experience first.
-pub const OPEN: [&str; 2] = ["field-notes.md", "function.md"];
-
-/// The sections its Provenance holds, folded, by file, in their order.
-pub const PROVENANCE: [&str; 4] = [
-    "synthesis.md",
-    "formulation.md",
-    "crafting.md",
-    "reflections.md",
-];
 
 /// `site/site.toml`.
 #[derive(Debug, Deserialize)]
@@ -297,32 +286,6 @@ pub struct Entry {
 }
 
 impl Entry {
-    /// The sections it holds of `files`, in that order: label and text.
-    fn of(&self, files: &[&str]) -> Vec<(&'static str, &str)> {
-        files
-            .iter()
-            .filter_map(|file| SECTIONS.iter().find(|(f, _)| f == file))
-            .filter_map(|(_, label)| {
-                self.sections
-                    .iter()
-                    .find(|(l, _)| l == label)
-                    .map(|(l, text)| (*l, text.as_str()))
-            })
-            .collect()
-    }
-
-    /// Those that stand open on its page, in the page's order.
-    #[must_use]
-    pub fn open(&self) -> Vec<(&'static str, &str)> {
-        self.of(&OPEN)
-    }
-
-    /// Those its Provenance folds, in the page's order.
-    #[must_use]
-    pub fn provenance(&self) -> Vec<(&'static str, &str)> {
-        self.of(&PROVENANCE)
-    }
-
     /// The working's statement of intent: the block quote that opens its
     /// Formulation, as Markdown, where the Formulation opens with one.
     #[must_use]
@@ -1177,28 +1140,6 @@ pub fn glossary(root: &Path) -> Result<Vec<Term>, String> {
 mod tests {
     use super::*;
 
-    #[test]
-    fn the_page_order_is_open_then_provenance() {
-        assert_eq!(OPEN, ["field-notes.md", "function.md"]);
-        assert_eq!(
-            PROVENANCE,
-            [
-                "synthesis.md",
-                "formulation.md",
-                "crafting.md",
-                "reflections.md"
-            ]
-        );
-        // every file of SECTIONS is in exactly one of the two
-        for (file, _) in SECTIONS {
-            assert_eq!(
-                u8::from(OPEN.contains(&file)) + u8::from(PROVENANCE.contains(&file)),
-                1,
-                "{file}"
-            );
-        }
-    }
-
     /// An entry holding `sections`, in the order given.
     fn entry_of(sections: Vec<(&'static str, &str)>) -> Entry {
         Entry {
@@ -1217,24 +1158,14 @@ mod tests {
     }
 
     #[test]
-    fn an_entrys_page_takes_its_sections_in_the_pages_order_not_the_files() {
-        // The files' order: Function, Formulation, Field notes.
+    fn an_entry_holds_its_sections_in_their_files_order() {
         let entry = entry_of(vec![
             ("Function and role", "The function.\n"),
             ("Formulation", "> THIS MY WISH\n\nThe derivation.\n"),
             ("Field notes", "The notes.\n"),
         ]);
-        assert_eq!(
-            entry.open(),
-            [
-                ("Field notes", "The notes.\n"),
-                ("Function and role", "The function.\n")
-            ]
-        );
-        assert_eq!(
-            entry.provenance(),
-            [("Formulation", "> THIS MY WISH\n\nThe derivation.\n")]
-        );
+        let labels: Vec<&str> = entry.sections.iter().map(|(label, _)| *label).collect();
+        assert_eq!(labels, ["Function and role", "Formulation", "Field notes"]);
         assert_eq!(entry.statement().map(str::trim_end), Some("> THIS MY WISH"));
     }
 
@@ -1247,6 +1178,5 @@ mod tests {
         assert_eq!(later.statement(), None);
         let none = entry_of(vec![("Function and role", "> Not a formulation\n")]);
         assert_eq!(none.statement(), None);
-        assert!(none.provenance().is_empty());
     }
 }
