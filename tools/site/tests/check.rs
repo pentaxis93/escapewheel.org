@@ -2299,6 +2299,61 @@ fn the_references_cases_are_held_by_the_check() {
 }
 
 #[test]
+fn the_companions_passages_are_held_by_the_check() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    lacks(s.path(), &["site/voice-passages.md"]);
+    let path = s.path().join("site/voice-passages.md");
+    let original = fs::read_to_string(&path).unwrap();
+
+    // A word the voice refuses in a passage is a problem that names the
+    // passage and its line.
+    let note = "At first sight on the wrist, Gnomon read as a fault.";
+    assert!(original.contains(note));
+    fs::write(
+        &path,
+        original.replacen(
+            note,
+            "At first sight on your wrist, Gnomon read as a fault.",
+            1,
+        ),
+    )
+    .unwrap();
+    let found = problems(s.path());
+    assert!(
+        found.iter().any(|p| p
+            .starts_with("site/voice-passages.md: its field-notes passage at line ")
+            && p.ends_with(
+                ": \"your\" breaks clause 1 of site/voice.md: the text never speaks to its reader"
+            )),
+        "{found:#?}"
+    );
+
+    // The same word in a recording passes.
+    let recording = "First look at it on the wrist,";
+    assert!(original.contains(recording));
+    fs::write(
+        &path,
+        original.replacen(recording, "First look at it on your wrist,", 1),
+    )
+    .unwrap();
+    lacks(s.path(), &["site/voice-passages.md"]);
+
+    // A section with no passage, and a companion that cannot be read.
+    fs::write(
+        &path,
+        original.replacen("```reflections\n", "```fails\n", 1),
+    )
+    .unwrap();
+    has(
+        s.path(),
+        "site/voice-passages.md: it has no reflections passage",
+    );
+    fs::remove_file(&path).unwrap();
+    has(s.path(), "site/voice-passages.md: cannot be read");
+}
+
+#[test]
 fn the_repositorys_own_text_keeps_the_voice() {
     assert_eq!(site::check::voice(&common::repo()), Vec::<String>::new());
 }

@@ -213,23 +213,21 @@ pub fn voiced(text: &Text) -> Vec<String> {
         .iter()
         .flat_map(|block| voice::refusals(block, text.place))
         .map(|refusal| {
-            let rule = match refusal.clause {
-                1 => "the text never speaks to its reader",
-                2 => "no \"we\" and no \"our\"",
-                3 => "a first person stands only in an entry's Field notes and Reflections",
-                _ => "no exclamation mark",
-            };
             format!(
-                "{}: \"{}\" breaks clause {} of site/voice.md: {rule}",
-                text.at, refusal.word, refusal.clause
+                "{}: \"{}\" breaks clause {} of site/voice.md: {}",
+                text.at,
+                refusal.word,
+                refusal.clause,
+                voice::rule(refusal.clause)
             )
         })
         .collect()
 }
 
 /// The site's voice (`site/voice.md`), where a machine can hold it: what
-/// `voiced` finds in each of `texts`, and each of the reference's own
-/// cases that is judged otherwise than it is marked.
+/// `voiced` finds in each of `texts`, each of the reference's own cases
+/// that is judged otherwise than it is marked, and what the reference's
+/// companion (`site/voice-passages.md`) holds that `voice::unkept` refuses.
 #[must_use]
 pub fn voice(root: &Path) -> Vec<String> {
     let mut problems: Vec<_> = texts(root).iter().flat_map(voiced).collect();
@@ -243,6 +241,14 @@ pub fn voice(root: &Path) -> Vec<String> {
             Err(error) => problems.push(format!("site/voice.md: {error}")),
         },
         Err(error) => problems.push(format!("site/voice.md: cannot be read: {error}")),
+    }
+    match fs::read_to_string(root.join("site/voice-passages.md")) {
+        Ok(companion) => problems.extend(
+            voice::unkept(&companion)
+                .into_iter()
+                .map(|line| format!("site/voice-passages.md: {line}")),
+        ),
+        Err(error) => problems.push(format!("site/voice-passages.md: cannot be read: {error}")),
     }
     problems
 }

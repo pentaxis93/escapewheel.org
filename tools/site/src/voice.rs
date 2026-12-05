@@ -114,6 +114,141 @@ pub fn misjudged(reference: &str) -> Result<Vec<String>, String> {
     Ok(out)
 }
 
+/// The sections the reference's companion models, as it labels a passage:
+/// each as the section's file is named.
+pub const MODELED: [&str; 5] = [
+    "function",
+    "synthesis",
+    "formulation",
+    "reflections",
+    "field-notes",
+];
+
+/// A passage of the companion: the label of its block, the line of the
+/// companion at which the block opens, and its Markdown.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Passage {
+    pub label: &'static str,
+    pub line: usize,
+    pub text: String,
+}
+
+impl Passage {
+    /// Where the passage stands: a Reflection and a Field note where a
+    /// first person may, and any other section elsewhere.
+    #[must_use]
+    pub fn place(&self) -> Place {
+        match self.label {
+            "reflections" | "field-notes" => Place::Witness,
+            _ => Place::Elsewhere,
+        }
+    }
+}
+
+/// The companion's passages, in its order, and what is wrong with the form
+/// of its blocks. A block labeled `fails` or `recording` is passed over.
+/// By CommonMark a fence left open closes at the text's end, so it is not
+/// refused as such; it swallows what follows, and a section left with no
+/// passage is refused.
+#[must_use]
+pub fn passages(companion: &str) -> (Vec<Passage>, Vec<String>) {
+    let mut found = Vec::new();
+    let mut problems = Vec::new();
+    let mut open = None::<Passage>;
+    for (event, range) in Parser::new_ext(companion, Options::empty()).into_offset_iter() {
+        match event {
+            Event::Start(Tag::CodeBlock(kind)) => {
+                let line = companion[..range.start].matches('\n').count() + 1;
+                match kind {
+                    CodeBlockKind::Indented => problems.push(format!(
+                        "its code block at line {line} is indented, and has no label"
+                    )),
+                    CodeBlockKind::Fenced(info) => {
+                        match info.split_whitespace().next() {
+                            Some("fails" | "recording") => {}
+                            Some(label) => {
+                                match MODELED.iter().copied().find(|known| *known == label) {
+                                Some(label) => {
+                                    open = Some(Passage {
+                                        label,
+                                        line,
+                                        text: String::new(),
+                                    });
+                                }
+                                None => problems.push(format!(
+                                    "its block at line {line} is labeled {label:?}, which is no label of the companion's"
+                                )),
+                            }
+                            }
+                            None => problems.push(format!("its block at line {line} has no label")),
+                        }
+                    }
+                }
+            }
+            Event::Text(text) => {
+                if let Some(passage) = open.as_mut() {
+                    passage.text.push_str(&text);
+                }
+            }
+            Event::End(TagEnd::CodeBlock) => {
+                if let Some(passage) = open.take() {
+                    if !prose(&passage.text)
+                        .iter()
+                        .any(|block| block.chars().any(char::is_alphanumeric))
+                    {
+                        problems.push(format!(
+                            "its {} passage at line {} holds no word",
+                            passage.label, passage.line
+                        ));
+                    }
+                    found.push(passage);
+                }
+            }
+            _ => {}
+        }
+    }
+    for label in MODELED {
+        if !found.iter().any(|passage| passage.label == label) {
+            problems.push(format!("it has no {label} passage"));
+        }
+    }
+    (found, problems)
+}
+
+/// What the companion holds that the check refuses, one line to each: the
+/// problems of its blocks' form, and each word the voice refuses in a
+/// passage, read as its section's text in an entry.
+#[must_use]
+pub fn unkept(companion: &str) -> Vec<String> {
+    let (found, mut problems) = passages(companion);
+    for passage in &found {
+        for block in prose(&passage.text) {
+            for refusal in refusals(&block, passage.place()) {
+                problems.push(format!(
+                    "its {} passage at line {}: \"{}\" breaks clause {} of site/voice.md: {}",
+                    passage.label,
+                    passage.line,
+                    refusal.word,
+                    refusal.clause,
+                    rule(refusal.clause)
+                ));
+            }
+        }
+    }
+    problems
+}
+
+/// A clause's rule, as a problem states it.
+#[must_use]
+pub fn rule(clause: u8) -> &'static str {
+    match clause {
+        1 => "the text never speaks to its reader",
+        2 => "no \"we\" and no \"our\"",
+        3 => "a first person stands only in an entry's Field notes and Reflections",
+        _ => "no exclamation mark",
+    }
+}
+
 /// The words `markdown` shows, one string to each block of its text: a
 /// link's label and never its address, and neither code nor a block quote.
 #[must_use]
@@ -502,5 +637,149 @@ mod tests {
         // A case marked wrongly is named, with what it drew.
         let wrong = "```cases\npass | It is your watch.\nrefuse 2 | A watch of one's own.\nrefuse 1 | We turn it for you.\n```\n";
         assert_eq!(misjudged(wrong).unwrap().len(), 3);
+    }
+
+    /// A companion with one passage for each section, each with a word.
+    fn companion() -> String {
+        MODELED
+            .iter()
+            .map(|label| format!("```{label}\nThe dial is still.\n```\n\n"))
+            .collect()
+    }
+
+    #[test]
+    fn the_companions_passages_are_its_blocks_labeled_with_a_section() {
+        let text = format!(
+            "# A companion\n\n```fails\nIt steadies you.\n```\n\n```recording\nI love it!\n```\n\n{}",
+            companion()
+        );
+        let (found, problems) = passages(&text);
+        assert_eq!(problems, Vec::<String>::new());
+        let labels: Vec<_> = found.iter().map(|p| p.label).collect();
+        assert_eq!(labels, MODELED);
+        assert_eq!(found[0].line, 11);
+        assert_eq!(found[0].text, "The dial is still.\n");
+        assert_eq!(found[0].place(), Place::Elsewhere);
+        assert_eq!(found[3].place(), Place::Witness);
+        assert_eq!(found[4].place(), Place::Witness);
+        // The failing telling and the recording are passed over, whatever
+        // they hold.
+        assert_eq!(unkept(&text), Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_passage_is_held_to_the_four_refusals_as_its_section() {
+        let text = companion().replacen(
+            "```synthesis\nThe dial is still.",
+            "```synthesis\nI turn the dial for you.",
+            1,
+        );
+        assert_eq!(
+            unkept(&text),
+            [
+                "its synthesis passage at line 5: \"I\" breaks clause 3 of site/voice.md: a first person stands only in an entry's Field notes and Reflections",
+                "its synthesis passage at line 5: \"you\" breaks clause 1 of site/voice.md: the text never speaks to its reader",
+            ]
+        );
+        // A first person stands in a Field note, and a second never does.
+        let text = companion().replacen(
+            "```field-notes\nThe dial is still.",
+            "```field-notes\nI turn the dial for you.",
+            1,
+        );
+        assert_eq!(
+            unkept(&text),
+            [
+                "its field-notes passage at line 17: \"you\" breaks clause 1 of site/voice.md: the text never speaks to its reader"
+            ]
+        );
+        // A block quote in a passage is passed over, as in an entry.
+        let text = companion().replacen(
+            "```formulation\nThe dial is still.",
+            "```formulation\n> THIS MY WISH\n\nThe dial is still.",
+            1,
+        );
+        assert_eq!(unkept(&text), Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_block_of_another_form_and_a_section_with_no_passage_are_refused() {
+        for (block, problem) in [
+            (
+                "```notes\nA line.\n```\n",
+                "its block at line 1 is labeled \"notes\", which is no label of the companion's",
+            ),
+            ("```\nA line.\n```\n", "its block at line 1 has no label"),
+            (
+                "    A line.\n",
+                "its code block at line 1 is indented, and has no label",
+            ),
+        ] {
+            assert_eq!(unkept(&format!("{block}\n{}", companion())), [problem]);
+        }
+        let text = companion().replacen(
+            "```reflections\nThe dial is still.",
+            "```reflections\n> A quotation alone.",
+            1,
+        );
+        assert_eq!(
+            unkept(&text),
+            ["its reflections passage at line 13 holds no word"]
+        );
+        let text = companion().replacen("```reflections\n", "```fails\n", 1);
+        assert_eq!(unkept(&text), ["it has no reflections passage"]);
+        assert_eq!(unkept("").len(), 5);
+    }
+
+    #[test]
+    fn a_block_is_known_wherever_and_however_it_is_fenced() {
+        // A tilde fence, an info string with further words, and a block in
+        // a list or a block quote are each a passage; a line is counted
+        // through a carriage return; and a passage of punctuation alone,
+        // or of a heading alone, is judged as it would be in an entry.
+        let text = companion()
+            .replacen(
+                "```function\nThe dial is still.\n```",
+                "~~~function\nThe dial is yours.\n~~~",
+                1,
+            )
+            .replacen("```synthesis\n", "```synthesis as dialing gives it\n", 1)
+            .replacen(
+                "```formulation\nThe dial is still.\n```",
+                "- An item.\n\n  ```formulation\n  The dial is ours.\n  ```",
+                1,
+            )
+            .replacen(
+                "```reflections\nThe dial is still.\n```",
+                "> ```reflections\n> # The dial is still!\n> ```",
+                1,
+            )
+            .replace('\n', "\r\n");
+        assert_eq!(
+            unkept(&text),
+            [
+                "its function passage at line 1: \"yours\" breaks clause 1 of site/voice.md: the text never speaks to its reader",
+                "its formulation passage at line 11: \"ours\" breaks clause 2 of site/voice.md: no \"we\" and no \"our\"",
+                "its reflections passage at line 15: \"!\" breaks clause 12 of site/voice.md: no exclamation mark",
+            ]
+        );
+        let text = companion().replacen(
+            "```field-notes\nThe dial is still.",
+            "```field-notes\n...",
+            1,
+        );
+        assert_eq!(
+            unkept(&text),
+            ["its field-notes passage at line 17 holds no word"]
+        );
+    }
+
+    #[test]
+    fn the_repositorys_own_companion_is_kept() {
+        let path =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../site/voice-passages.md");
+        let text = std::fs::read_to_string(path).unwrap();
+        assert_eq!(unkept(&text), Vec::<String>::new());
+        assert_eq!(passages(&text).0.len(), 9);
     }
 }
