@@ -28,9 +28,12 @@ order of work. No 6 Cupel was the first entry carried this way.
   in its `working.toml`.
 - **The sealing is the word.** An entry goes up once its face is kept
   from the operator's sealing and its entry is finished: `wear_closed` is
-  set, `entry/` holds its sections, `field-notes.md` among them, and no
-  placeholder is anywhere in it. An unfinished entry waits, and the
-  liaison hears what it lacks.
+  set, `entry/` holds its sections, and no placeholder is anywhere in it.
+  Field notes are among the sections unless the liaison's mail says that
+  the working is published without them (the operator's decision of
+  5 December 2026: an entry need not have Field notes, and none is better
+  than notes that are forced). An unfinished entry waits, and the liaison
+  hears what it lacks.
 - **The history is public.** What is committed stays in the repository's
   history, so a private detail cannot be revised away after publishing.
   The Field notes come only from `entry/field-notes.md`, and the
@@ -78,7 +81,9 @@ order of work. No 6 Cupel was the first entry carried this way.
   between faces), and never alters what was seen, felt, or done in a wear;
   and a correction is made only at the operator's word.
   [Correcting a published entry](#correcting-a-published-entry) gives the
-  routine. `site check` cannot tell whether a text is true, so this rule is
+  routine. A published entry is also changed by a re-pass of voice, which
+  [Passing a published entry again against the voice](#passing-a-published-entry-again-against-the-voice)
+  gives. `site check` cannot tell whether a text is true, so this rule is
   kept by whoever corrects an entry.
 
 ## 1. The mail
@@ -86,6 +91,7 @@ order of work. No 6 Cupel was the first entry carried this way.
 The liaison's mail names the station as the Wheel names it, and its
 number, the station's `seq` in `site/wheel/`. Where the station already
 holds a face, the mail says that this is a later casting there, and which.
+Where the working is published without Field notes, the mail says so.
 The face's name is `face` in the working's `working.toml` (section 2), and
 its directory is that name in kebab case: Cupel is `faces/cupel/` and
 `entries/6-cupel/`.
@@ -120,8 +126,9 @@ Babbie, and not its repository on GitHub.
   words, and `song-crafting.md`, the song's making, which is not a section
   of its own: section 5 joins it into `crafting.md`.
 
-Without `wear_closed`, or without `entry/field-notes.md`, the entry waits;
-tell the liaison which is missing. So it does for a song whose audio is not
+Without `wear_closed`, or without `entry/field-notes.md` (unless the
+liaison's mail says that the working is published without Field notes),
+the entry waits; tell the liaison which is missing. So it does for a song whose audio is not
 kept, as [The song's audio](#the-songs-audio) says. The operator may still
 be revising the draft: take it again, into a new empty directory, before
 publishing, and take any change.
@@ -673,5 +680,41 @@ limit.
 - **A face that leaves a station takes others with it.** Where a face
   leaves a station, each entry whose feed item named it in its chord's line
   takes `corrected` too, since its item changes with it.
+
+Then check, patch, merge, and publish as steps 8 and 9 give them.
+
+## Passing a published entry again against the voice
+
+A published entry may be read again against
+[the voice reference](../site/voice.md) and brought within it. This is a
+re-pass of voice, the operator's decision of 5 December 2026, recorded in
+[ADR 0014](adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md).
+
+- **It runs under a design the operator approved,** which names the
+  entries it covers and gives its reason. No session passes an entry
+  again on its own judgment, and a design is not called on again, or for
+  other entries.
+- **It cuts, recasts, or fixes a fact.** A sentence the reference refuses
+  is removed, or rewritten without the failure where it carries the
+  working's own content. In the Field notes a sentence is reworded only
+  where the observation it reports stays the same. A fact of form is
+  brought to the face's code, and a citation to its source; no fact of a
+  wear is touched.
+- **It supplies nothing.** No occasion, baseline, feeling, doubt,
+  reading, or event of a wear enters that the published entry does not
+  hold. An addition to a published note is no part of a re-pass, and
+  enters only at the operator's word naming the text.
+- **A section that empties is left out,** and its file removed.
+- **The reference's examples stay true.** A failing example the pass
+  mends keeps its place in `site/voice.md` and says that it was mended;
+  words quoted there as passing stay as quoted.
+- **The glossary stays true.** A sentence of a definition that the pass
+  makes untrue is reworded or removed, and a sealed term so changed is
+  read again.
+- **`corrected` is set,** the links are listed, and nothing in
+  `sigil-workings` is edited, as for a correction.
+- **A second reader reads it before it lands:** a reader other than the
+  session that passed it, the published text beside the new, for
+  anything added and for any observation changed.
 
 Then check, patch, merge, and publish as steps 8 and 9 give them.

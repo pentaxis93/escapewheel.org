@@ -400,11 +400,18 @@ working, and may not say that the working produced it.
 
 A note that says only that the face or the song pleased, or repeats what
 the Morphology holds, is left out. A wear with little to observe gets a
-short section, and a nil result is recorded as one.
+short section, and a nil result is recorded as one. A nil result is an
+observation: an absence noticed against an expectation or a baseline.
+Where a wear leaves no observation that these clauses admit, the entry
+has no Field notes: the section is left out, and none is made for it.
 
 The song stands beside the face by the operator's decision of 5 December
 2026: the face and the song are both the sigil, so what holds of the face
 holds of the song.
+
+The section may be left out by the operator's decision of 5 December
+2026: the notes are best when they hold only real insights, and a
+station's notes may grow at a later casting.
 
 - Fails: Athanor's second paragraph: "I found myself pausing to admire
   Athanor more as wear went on, drawn to the light-mode ivory chapter ring

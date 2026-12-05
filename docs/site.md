@@ -56,13 +56,16 @@ station lists its faces. An entry holds:
   published = 2026-11-30     # the day the entry goes up
   tags = ["condition:bracing", "state:vitality"]  # optional: the operator's tags
   library = "https://…"      # optional: the face's page in its public library
-  corrected = 2026-12-03     # optional: the day its text or tags were last corrected
+  corrected = 2026-12-03     # optional: the day it was last corrected or passed again
   ```
 
   `corrected` is set when a published entry's text or tags are corrected,
-  to the day the correction goes live, by
-  [Correcting a published entry](new-entry.md#correcting-a-published-entry);
-  an entry never corrected has none. No page shows it. The feed reads it
+  or when the entry is passed again against the voice, to the day the
+  change goes live, by
+  [Correcting a published entry](new-entry.md#correcting-a-published-entry)
+  or
+  [Passing a published entry again against the voice](new-entry.md#passing-a-published-entry-again-against-the-voice);
+  an entry neither corrected nor passed again has none. No page shows it. The feed reads it
   for the item's `<updated>`, and the sitemap for the entry's `<lastmod>`
   ([The two orders](#the-two-orders)). `site check` refuses one that is not
   a day alone or is earlier than `published`.
@@ -470,6 +473,15 @@ holds the station's one archetype. All the faces of a station pass that
 test, which is why they are siblings, none ranks above another, and any one
 stands for all.
 
+Each face keeps its own entry, and its Field notes with it. The notes are
+the station's in meaning: what is observed while wearing any face of a
+station is observed of the station, and it stands in the entry of the
+face worn when it was observed. Nothing is put back into an earlier
+casting's entry, and an entry without Field notes is no gap where a
+sibling holds them. This is the operator's decision of 5 December 2026,
+recorded in
+[ADR 0013](adr/0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md).
+
 `site check` holds every entry's face to exactly one naming, by a station
 or by `apart.toml` ([A face with no station](#a-face-with-no-station)). It
 refuses a named face with no entry in `entries/`, an entry whose face
@@ -593,15 +605,15 @@ A feed item follows its own entry, and nothing else moves it. Its `id` and
 its `<published>` never change: `<published>` is the face's published day
 with the entry's number counted as seconds from midnight. Its content is its
 entry's sections as they stand. Its `<updated>` is its published instant
-until the entry is corrected, and from then the instant of its `corrected`
-day, made the same way, so that a feed reader shows a corrected item as
+until the entry is corrected or passed again against the voice, and from
+then the instant of its `corrected` day, made the same way, so that a feed reader shows a corrected item as
 changed. Nothing published after an item moves it, and the feed's own
 `<updated>` is the latest instant any item bears. Two items may bear one
 instant, as two faces of one number published or corrected on one day do;
 the feed's order never reads `<updated>`, and the instant's form is not
 changed to part them, since any other form would move the instants already
 syndicated. A second correction on the day of the first does not move
-`<updated>` again. The sitemap dates a corrected entry by its correction.
+`<updated>` again. The sitemap dates an entry that has `corrected` by that day.
 
 A face published at a station that already held one opens its item with a
 line naming its chord. A change of arrangement, as a new order of an

@@ -4,7 +4,7 @@ Date: 2026-12-02
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-05.
 
 Amends [ADR 0005](0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md):
 the entry of a face with no station keeps the number of the station it was
@@ -13,6 +13,20 @@ cast at, in its address alone.
 Amends [ADR 0008](0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md):
 its first instance, No 9, was not a chord, and the chord stands for
 siblings.
+
+Amended 2026-12-05: the operator decided (17:10Z) that each face keeps
+its own entry, and that the Field notes are the station's in meaning and
+not in where they are kept. An observation made while wearing any face of
+a station is an observation of the station, since to wear any one is to
+wear the station. It stands in the entry of the face worn when it was
+made. Nothing is put back into an earlier casting's entry, an entry
+without Field notes is no gap where a sibling holds them, and no page
+gathers a station's analysis. The operator took the liaison's advice,
+whose reasons were that siblings share an archetype and little else on
+their pages, and that one page for a station would tend to make the
+first casting the root. Chosen over one page of analysis for a station.
+[The design](../superpowers/specs/2026-12-05-entries-voice-design.md)
+gives the decision with the others of that day.
 
 ## Context
 

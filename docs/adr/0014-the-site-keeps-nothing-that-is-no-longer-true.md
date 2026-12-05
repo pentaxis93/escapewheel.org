@@ -4,7 +4,46 @@ Date: 2026-12-02
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-05.
+
+Amended 2026-12-05: the operator decided (17:12Z, and 17:41Z on the
+design) that a published entry may change in a second way beside the
+correction below: a re-pass of voice, which reads the entry against
+[the voice reference](../../site/voice.md) and brings it within it. The
+limit of 2 December has two guards, one on what may change and one on
+whose word changes it. A re-pass relaxes the first for the voice alone.
+In place of the operator's word naming each text, it sets a design the
+operator approved and a second reader. It keeps the limit's reason, that
+no later session rewrites what was observed whenever the reading of it
+shifts.
+
+- It may reword a sentence of any section so that the sentence keeps the
+  reference, and remove a sentence that the reference refuses, a sentence
+  of the Field notes among them. In the Field notes it rewords only where
+  the observation reported stays the same.
+- It adds nothing of a wear. An addition to a published note is no part
+  of a re-pass: it is the rare case, by the operator's guidance of the
+  same day, and it enters only at their word naming the text.
+- It runs only under a design the operator approved, which names the
+  entries it covers and gives its reason. A later session cannot call on
+  an earlier design again, or for other entries. The operator does not
+  name each sentence.
+- Before it lands, each entry is read by a reader other than the session
+  that passed it, the published text beside the new, for anything added
+  and for any observation changed.
+- It sets `corrected`, as a correction does, and the rest of the
+  correction's routine holds.
+
+The operator took the hand's recommendation. Its reason: a re-pass runs
+only under a design the operator approved, so no session rewrites an
+entry on its own judgment, and a record that the history contradicts
+would mislead the next session. Chosen over treating each entry as a
+correction, which would have the operator read every entry before it
+lands, and over changing no record.
+[The design](../superpowers/specs/2026-12-05-entries-voice-design.md)
+gives the decisions with their times, and
+[the routine](../new-entry.md#passing-a-published-entry-again-against-the-voice)
+the steps.
 
 ## Context
 
