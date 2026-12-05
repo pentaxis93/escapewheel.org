@@ -57,24 +57,29 @@ face, or a tradition. *Checked.*
 ### 3. First person only where the observer witnesses
 
 "I" stands in the Field notes, where it acts in the life around a working,
-and in a Reflection as a witness. It never makes the face: a choice of form
-is told with the form as its subject. *Checked in part: by section.*
+and in a Reflection as a witness. It never makes the sigil: a choice of
+form, in the face or the song, is told with the form as its subject.
+*Checked in part: by section.*
 
 - Reason: the observer's own experience is recorded where it is the
   record, and nowhere else; a Reflection keeps the witness's "I" and never
-  the maker's.
+  the maker's. The song is held as the face is, since both are the sigil
+  (the operator's decision of 5 December 2026).
 - Passes: Meniscus, Reflections: "I caught the urge to re-forge the face".
 - Fails, made up: "I chose copper for the hands."
 
 ### 4. No claim of effect
 
-The site never says what a face does for its wearer, never claims a cause,
-and never judges whether a working helped. An impression is told as felt.
+The site never says what a face or a song does for its wearer or hearer,
+never claims a cause, and never judges whether a working helped. An
+impression is told as felt.
 
 - Reason: there is no data for a cause or for an effect (the operator's
   decision of 30 November 2026, on the Field notes, which this clause
-  carries to every surface).
-- Passes: the colophon: "The faces are not medical devices."
+  carries to every surface, and that of 5 December 2026, that the face and
+  the song are both the sigil, which carries it to the song).
+- Passes: the colophon: "The faces and their songs are not medical
+  devices."
 - Fails: Salt & Void, Function and role, as it stood before this
   reference: "It clears the vessel, dissolves stale mental residue, and
   establishes baseline vacuity." It was mended in the change that wrote
@@ -387,9 +392,13 @@ working, and may not say that the working produced it.
 
 ### D. Substance over count
 
-A note that says only that the face pleased, or repeats what the Morphology
-holds, is left out. A wear with little to observe gets a short section, and
-a nil result is recorded as one.
+A note that says only that the face or the song pleased, or repeats what
+the Morphology holds, is left out. A wear with little to observe gets a
+short section, and a nil result is recorded as one.
+
+The song stands beside the face by the operator's decision of 5 December
+2026: the face and the song are both the sigil, so what holds of the face
+holds of the song.
 
 - Fails: Athanor's second paragraph: "I found myself pausing to admire
   Athanor more as wear went on, drawn to the light-mode ivory chapter ring

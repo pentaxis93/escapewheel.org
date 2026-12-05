@@ -13,7 +13,7 @@ is drawn from one tradition, and its statement keeps to that tradition's own
 terms. Where a statement crosses into another tradition's scheme, its entry
 names the crossing where it is made.
 
-The faces are not medical devices.
+The faces and their songs are not medical devices.
 
 The text is set in Source Serif 4 and IBM Plex Mono, both under the SIL Open
 Font License and served from this site. The site loads nothing from another
