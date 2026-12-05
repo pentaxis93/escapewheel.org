@@ -896,26 +896,48 @@ fn the_specimen_shows_the_song_and_the_morphologys_lists_open() {
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let specimen = fs::read_to_string(out.join("design/index.html")).unwrap();
-    // The Song's section stands as an entry's page sets it, with the fixture's
-    // title and no audio file: the player's control, with no address to play.
-    let section = specimen
-        .find("<section class=\"section song\" aria-labelledby=\"song\">")
-        .unwrap_or_else(|| panic!("the specimen lacks the Song's section: {specimen}"));
-    let song = &specimen[section..];
-    let song = &song[..song.find("</section>").expect("the Song's section ends")];
+    // The art stands as an entry's page sets it: a dial with the song's
+    // block under it, with the fixture's title and no audio file.
+    let block = specimen
+        .find("<section class=\"song\" aria-label=\"Song\">")
+        .unwrap_or_else(|| panic!("the specimen lacks the song's block: {specimen}"));
+    let art = &specimen[..block];
+    let art = &art[art
+        .rfind("<div class=\"entry-face\"")
+        .expect("the art's container")..];
+    assert!(art.contains("<div class=\"well well-large\">"), "{art}");
+    let song = &specimen[block..];
+    let song = &song[..song.find("</section>").expect("the song's block ends")];
     assert!(
-        song.contains("<p class=\"song-title\">A made-up song</p>"),
+        song.contains("<h2 class=\"song-title\" id=\"song\">A made-up song <a class=\"anchor\" href=\"#song\" aria-label=\"Link to the song\">#</a></h2>"),
         "{song}"
     );
     assert!(
-        song.contains("<audio controls preload=\"none\"></audio>"),
+        song.contains("<audio controls preload=\"none\" aria-label=\"A made-up song\"></audio>"),
         "the specimen names no audio file: {song}"
     );
-    // Its lyrics stand open in their own block, with no disclosure.
-    assert!(song.contains("<div class=\"lyrics\">"), "{song}");
+    assert!(!song.contains("class=\"lyrics\""), "{song}");
+    // In an entry's order: the art, then the lyrics open in a section of
+    // their own, then the facts in theirs: the chord, whose label is no
+    // heading, the data, the tags and the key.
+    assert_in_order(
+        &specimen,
+        &[
+            "<div class=\"entry-face\"",
+            "<section class=\"song\" aria-label=\"Song\">",
+            "<section class=\"section\" aria-labelledby=\"lyrics\"",
+            "<h2 class=\"label\" id=\"lyrics\">Lyrics ",
+            "<div class=\"lyrics\">",
+            "<section class=\"facts\" aria-labelledby=\"facts\"><h2 class=\"facts-label\" id=\"facts\">Facts</h2>",
+            "<nav class=\"chord\" aria-label=\"Chord\"><p class=\"label\">Chord</p>",
+            "<dl class=\"data\">",
+            "<dl class=\"tags\" aria-label=\"Tags\">",
+            "<p class=\"share\">",
+        ],
+    );
     assert!(
-        !song.contains("<details") && !song.contains("<summary"),
-        "{song}"
+        !specimen.contains("<details") && !specimen.contains("<summary"),
+        "{specimen}"
     );
     // The Morphology shows both makings' lists open, as the list under
     // "Symbolic Reduction" is. The lists are judged inside the Morphology's
