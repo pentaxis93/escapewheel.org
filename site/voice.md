@@ -326,7 +326,7 @@ A definition says only what its source says, and a sentence of the site's
 own says that it is the site's. The rule is recorded in the repository,
 under `docs/adr/`, in the record on the glossary's sources.
 
-- Passes: Psychic censor: "The account is the site's own."
+- Passes: Madhya: "The account is the site's own."
 - Fails, made up: "The psychic censor screens what reaches the
   subconscious.", with no word on whose account it is.
 

@@ -763,7 +763,7 @@ own = true
 [[term]]
 name = "Kinetic Watch-Mounted Launch"
 forms = ["Kinetic Watch-Mounted Launch", "Launch"]
-definition = "A launch carried on the wrist, in which the dial's own motion cues the working in ordinary glances: Datum Zero's second needle crosses its ground spine once a minute, and turns a routine reading of the time into a quiet somatic cue. Panthera's, a biometric one, binds its cue to the wearer's heart rate."
+definition = "A launch carried on the wrist, in which the dial's own motion cues the working in ordinary glances: Datum Zero's second needle crosses its ground spine once a minute. Panthera's, a biometric one, binds its cue to the wearer's heart rate."
 own = true
 
 [[term]]
@@ -1076,12 +1076,6 @@ cite = "Cambridge Dictionary, \"preposition\""
 url = "https://dictionary.cambridge.org/dictionary/english/preposition"
 at = "the first definition, \"in grammar, a word that is used before a noun\", and its examples"
 rung = 2
-
-[[term]]
-name = "Psychic censor"
-forms = ["psychic censor", "conscious censor"]
-definition = "In these notes, the faculty of the conscious mind that screens what reaches the subconscious. A sigil is built to pass it unrecognized, and so is a dial that passes the Glance Test. The account is the site's own."
-own = true
 
 [[term]]
 name = "Pu"
