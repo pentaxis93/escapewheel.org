@@ -417,9 +417,10 @@ The section may be left out by the operator's decision of 5 December
 2026: the notes are best when they hold only real insights, and a
 station's notes may grow at a later casting.
 
-- Fails: Athanor's second paragraph: "I found myself pausing to admire
-  Athanor more as wear went on, drawn to the light-mode ivory chapter ring
-  and the cloisonné dial work".
+- Fails: Athanor's second paragraph, as it stood before its re-pass of
+  voice: "I found myself pausing to admire Athanor more as wear went on,
+  drawn to the light-mode ivory chapter ring and the cloisonné dial work".
+  It was cut in that re-pass, and the entry holds no Field notes.
 - Passes: Datum Zero: "The working produced no single dramatic peak."
 
 ## What the check holds

@@ -190,16 +190,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "The date is the number, in order, of each day in the month.": supported. "The number, in order, of each day in the month."
 3. "Here the term names the framed readout of the day of the month that a dial draws …": the site's own, marked so. No source prints the compound "date aperture"; the definition builds it from its parts and says so.
 
-## Cloisonné (446b913b72bc)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Fondation de la Haute Horlogerie, "Cloisonné", at the definition: opened at the passage; names the term; of its tradition; rung 2.
-- Berner, "cloisonné", at entry 711, sense II: opened at the passage; names the term; of its tradition; rung 2.
-
-1. "An enameling technique in which the outline of the subject is formed by thin flat metal wires …": supported. "An enamelling technique in which the outline of the subject is formed by thin flat metal wires set on the surface to be enamelled to form cells. These cells are filled with enamel and fired. After polishing, the wires bring out the subject or pattern that is set in the enamel."
-2. "Here the term names a look drawn on a screen, not enamel: …": the site's own, marked so.
-
 ## Counterpoise (cddcf25e71dd)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.

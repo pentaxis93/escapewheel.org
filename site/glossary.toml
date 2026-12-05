@@ -437,25 +437,6 @@ definition = "The Braid's first movement, which is Chora's: the vessel cleared o
 own = true
 
 [[term]]
-name = "Cloisonné"
-forms = ["cloisonné"]
-definition = "An enameling technique in which the outline of the subject is formed by thin flat metal wires set on the surface to be enameled, forming cells that are filled with enamel and fired, after which polishing brings out the pattern set in the enamel ([Fondation de la Haute Horlogerie, \"Cloisonné\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/cloisonne); [Berner, *cloisonné*](https://dictionary.fhs.swiss/xhr/definition.php?id=711&lang=en&i=0)). Here the term names a look drawn on a screen, not enamel: Athanor's field notes call its dial work cloisonné."
-lineage = "horology"
-sealed = "446b913b72bc"
-
-[[term.source]]
-cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Cloisonné\""
-url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/cloisonne"
-at = "the entry's definition, opening \"An enamelling technique\""
-rung = 2
-
-[[term.source]]
-cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"cloisonné\""
-url = "https://dictionary.fhs.swiss/xhr/definition.php?id=711&lang=en&i=0"
-at = "entry \"cloisonné\" n. and adj. (711), sense II, \"cloisonné enamels\""
-rung = 2
-
-[[term]]
 name = "Consonant matrix"
 forms = ["Consonant matrix", "consonant matrix"]
 definition = "The consonants of a statement of intent, each kept once, taken as one set: Panthera's ten, which its tourbillon ring carries as ten segments."
