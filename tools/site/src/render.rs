@@ -434,7 +434,8 @@ fn without(html: &str, open: &str, close: &str) -> String {
 /// alone, with one space between them. The page's title is left out, since
 /// its record carries it apart, as it carries an entry's tags; so are an
 /// entry's number and the day it was published, and the labels over a
-/// page's sections, which every entry shares. The page's navigation, the
+/// page's sections, which every entry shares, and the heading over an
+/// entry's facts, which no page shows. The page's navigation, the
 /// control of a face's forms, the data list and each heading's link to
 /// itself are left out too, since none is what a reader searches for; so
 /// is the home page's figure, whose words the map under it holds, and an
@@ -444,6 +445,7 @@ fn text_of(html: &str) -> String {
     for (open, close) in [
         ("<h1", "</h1>"),
         ("<h2 class=\"label\"", "</h2>"),
+        ("<h2 class=\"facts-label\"", "</h2>"),
         ("<section class=\"package\"", "</section>"),
         ("<div class=\"number\"", "</div>"),
         ("<div class=\"published\"", "</div>"),
@@ -2254,13 +2256,16 @@ fn entry_step(entry: &Entry) -> Step {
 /// casting order, each over its name. The page's own face stands in its
 /// place among them, drawn as the others are; it alone is no link, and a
 /// screen reader hears that it is the current page. The others lead to
-/// their entries. A station's only face has no chord.
+/// their entries. A station's only face has no chord. Its label is no
+/// heading: on an entry's page the chord stands among the facts, under
+/// their heading, and a heading of its own would set the lists that follow
+/// it under the chord.
 fn chord_nav(entry: &Entry, of: &[&Kept], links: &Links) -> String {
     if of.len() < 2 {
         return String::new();
     }
     let mut out = format!(
-        "<nav class=\"chord\" aria-label=\"Chord\"><h2 class=\"label\">{}</h2>\n<ol class=\"chord-faces\">\n",
+        "<nav class=\"chord\" aria-label=\"Chord\"><p class=\"label\">{}</p>\n<ol class=\"chord-faces\">\n",
         links.named("chord", "Chord")
     );
     for (e, face) in of {
@@ -2340,26 +2345,62 @@ fn lyrics_html(lyrics: &str) -> Result<String, String> {
     Ok(out)
 }
 
-/// The Song's section: its title, the audio's plain control, the credit,
-/// and the lyrics, each line a line and each blank line a stanza.
-fn song_section(settings: &Settings, song: &Song, lyrics: Option<&str>) -> Result<String, String> {
+/// The song's block, under the dial: a region named Song, headed by the
+/// song's title at `#song`, with the audio's plain control, named by the
+/// title, and the credit. The heading is no section's label, which the
+/// search text leaves out: a song's title is searched for.
+fn song_block(settings: &Settings, song: &Song) -> String {
+    let title = escape(&song.title);
     let mut out = format!(
-        "<section class=\"section song\" aria-labelledby=\"song\"><h2 class=\"label\" id=\"song\">Song <a class=\"anchor\" href=\"#song\" aria-label=\"Link to Song\">#</a></h2>\n<p class=\"song-title\">{}</p>\n<audio controls preload=\"none\" src=\"{}\"></audio>\n",
-        escape(&song.title),
+        "<section class=\"song\" aria-label=\"Song\">\n<h2 class=\"song-title\" id=\"song\">{title} <a class=\"anchor\" href=\"#song\" aria-label=\"Link to the song\">#</a></h2>\n<audio controls preload=\"none\" src=\"{}\" aria-label=\"{title}\"></audio>\n",
         escape(&song_path(settings, song)),
     );
     if let Some(credit) = &song.credit {
         let _ = writeln!(out, "<p class=\"song-credit\">{}</p>", escape(credit));
     }
-    if let Some(lyrics) = lyrics {
-        let _ = write!(
-            out,
-            "<div class=\"lyrics\">\n{}</div>\n",
-            lyrics_html(lyrics)?
-        );
-    }
     out.push_str("</section>\n");
-    Ok(out)
+    out
+}
+
+/// The Lyrics section, which opens an entry's text: the verse, each line a
+/// line and each blank line a stanza, linking no term.
+fn lyrics_section(lyrics: &str) -> Result<String, String> {
+    Ok(format!(
+        "<section class=\"section\" aria-labelledby=\"lyrics\"><h2 class=\"label\" id=\"lyrics\">Lyrics <a class=\"anchor\" href=\"#lyrics\" aria-label=\"Link to Lyrics\">#</a></h2>\n<div class=\"lyrics\">\n{}</div>\n</section>\n",
+        lyrics_html(lyrics)?
+    ))
+}
+
+/// The face's data list: its code, its own page, its prayer, and the way to
+/// a watch. The way to put the face on one's own watch is its page in its
+/// public library, where the entry names one; its package is the record.
+/// The library is not named here: the address shows where it leads, and the
+/// Installation page, which the label links, says the rest.
+fn data_list(entry: &Entry, face: &Face, settings: &Settings, links: &Links) -> String {
+    let repo_face = format!("{}/tree/faces/{}", settings.repository, face.name);
+    let repo_prayer = format!("{}/tree/wheel/{}.xml", settings.repository, face.hash);
+    let library = entry
+        .facts
+        .library
+        .as_deref()
+        .map(|url| format!("<a href=\"{}\">In the public library</a> · ", escape(url)))
+        .unwrap_or_default();
+    format!(
+        "<dl class=\"data\">\n<dt>Code</dt><dd><a href=\"{}\">{}</a> · <a href=\"{}\">faces/{}/</a> in the repository</dd>\n<dt>Full screen</dt><dd><a href=\"{}\">{}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{}</a> in the {}</dd>\n<dt><a href=\"{}\">{}</a></dt><dd>{library}<a href=\"{}\">package.apk</a>, kept as the record</dd>\n</dl>\n",
+        escape(&code(face)),
+        escape(&face.watchface),
+        escape(&repo_face),
+        escape(&face.name),
+        escape(&face_path(face)),
+        escape(&as_typed(settings, &face_path(face))),
+        links.named("prayer", "Prayer"),
+        escape(&repo_prayer),
+        escape(&face.hash),
+        links.named("escape-wheel", "Escape Wheel"),
+        escape(&installed(face)),
+        INSTALL.1,
+        escape(&package_link(settings, face)),
+    )
 }
 
 fn entry_page(
@@ -2452,73 +2493,43 @@ fn entry_page(
                 .map_err(|e| format!("entries/{}: apart note: {e}", entry.slug))?
         );
     }
-    // The page's order is the spec's: the head, the face with its data, then
-    // its tags and the sections. The stylesheet sets the face beside the text on a wide
-    // screen.
-    let face = match face {
-        Some(face) => {
-            let code = code(face);
-            let repo_face = format!("{}/tree/faces/{}", settings.repository, face.name);
-            let repo_prayer = format!("{}/tree/wheel/{}.xml", settings.repository, face.hash);
-            // The way to put the face on one's own watch is its page in its
-            // public library, where the entry names one; its package is the
-            // record. The library is not named here: the address shows where
-            // it leads, and the Installation page, which the label links,
-            // says the rest.
-            let library = entry
-                .facts
-                .library
-                .as_deref()
-                .map(|url| format!("<a href=\"{}\">In the public library</a> · ", escape(url)))
-                .unwrap_or_default();
-            format!(
-                "{}<dl class=\"data\">\n<dt>Code</dt><dd><a href=\"{}\">{}</a> · <a href=\"{}\">faces/{}/</a> in the repository</dd>\n<dt>Full screen</dt><dd><a href=\"{}\">{}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{}</a> in the {}</dd>\n<dt><a href=\"{}\">{}</a></dt><dd>{library}<a href=\"{}\">package.apk</a>, kept as the record</dd>\n</dl>\n{SHARE}",
-                dial(face, true),
-                escape(&code),
-                escape(&face.watchface),
-                escape(&repo_face),
-                escape(&face.name),
-                escape(&face_path(face)),
-                escape(&as_typed(settings, &face_path(face))),
-                links.named("prayer", "Prayer"),
-                escape(&repo_prayer),
-                escape(&face.hash),
-                links.named("escape-wheel", "Escape Wheel"),
-                escape(&installed(face)),
-                INSTALL.1,
-                escape(&package_link(settings, face)),
-            )
-        }
+    // The page's order, in its source and on one column: the head, the art,
+    // the text. The art is the dial and, under it, the song's block.
+    let mut art = match face {
+        Some(face) => dial(face, true),
         // The note says it once; a data list would only say it again.
         None => format!(
             "<div class=\"well well-unkept\">\n{EMPTY}\n<p class=\"dial-note\">This face's code is not kept yet, so it is not drawn.</p>\n</div>\n"
         ),
     };
-    // The chord stands after the face and its data, so that the face the
-    // reader opened is the first they see, and before the tags and the
-    // sections, which link a term only where the chord's label has not.
-    let chord = chord_nav(entry, chord, links);
-    // The sections follow their files' order on the page's own links.
-    // The Song follows Function, or leads where no Function is held.
-    let song = if let Some(song) = &entry.facts.song {
-        song_section(settings, song, entry.lyrics.as_deref())
-            .map_err(|e| format!("entries/{}: song: {e}", entry.slug))?
-    } else {
-        String::new()
-    };
-    let mut sections = String::new();
-    if !entry
-        .sections
-        .iter()
-        .any(|(label, _)| *label == "Function and role")
-    {
-        sections.push_str(&song);
+    if let Some(song) = &entry.facts.song {
+        art.push_str(&song_block(settings, song));
     }
+    // The text opens with the lyrics, which link nothing.
+    let lyrics = match (&entry.facts.song, &entry.lyrics) {
+        (Some(_), Some(lyrics)) => {
+            lyrics_section(lyrics).map_err(|e| format!("entries/{}: song: {e}", entry.slug))?
+        }
+        _ => String::new(),
+    };
+    // Then the facts, rendered in the order they stand, so that a term
+    // links at its first use on the page: the chord, the face's data, the
+    // tags, the key.
+    let chord = chord_nav(entry, chord, links);
+    let data = face.map_or_else(String::new, |face| data_list(entry, face, settings, links));
+    let tags = tag_list(entry, words);
+    let facts = if chord.is_empty() && data.is_empty() && tags.is_empty() {
+        String::new()
+    } else {
+        format!(
+            "<section class=\"facts\" aria-labelledby=\"facts\"><h2 class=\"facts-label\" id=\"facts\">Facts</h2>\n{chord}{data}{tags}{}</section>\n",
+            if face.is_some() { SHARE } else { "" },
+        )
+    };
+    // Then the sections, in their files' order.
+    let mut sections = String::new();
     for (label, text) in &entry.sections {
         sections.push_str(&section(entry, label, text, links)?);
-        if *label == "Function and role" {
-            sections.push_str(&song);
-        }
     }
     let up = match &place {
         Some(p) => Some(Step {
@@ -2528,8 +2539,7 @@ fn entry_page(
         None => apart_step(entry, apart),
     };
     Ok(format!(
-        "<article class=\"entry\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{face}</div>\n<div class=\"entry-body\">\n{chord}{}{sections}{}</div>\n</article>\n",
-        tag_list(entry, words),
+        "<article class=\"entry\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{art}</div>\n<div class=\"entry-body\">\n{lyrics}{facts}{sections}{}</div>\n</article>\n",
         path_nav(before.map(entry_step), up, after.map(entry_step)),
     ))
 }

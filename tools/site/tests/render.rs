@@ -2746,11 +2746,19 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
 
     // The entry groups its tags by facet, in the facets' order, each facet
     // labelled and each value a link, its hyphens shown as spaces. The
-    // block opens the entry's body, after the face.
+    // list stands in the entry's facts, after the face's data and before
+    // the key.
     let page = read("entries/0-salt-and-void/index.html");
+    assert_in_order(
+        &page,
+        &[
+            "<div class=\"entry-body\">\n<section class=\"facts\"",
+            "</dl>\n<dl class=\"tags\" aria-label=\"Tags\">",
+            "</dl>\n<p class=\"share\">",
+        ],
+    );
     assert!(
         page.contains(concat!(
-            "<div class=\"entry-body\">\n",
             "<dl class=\"tags\" aria-label=\"Tags\">\n",
             "<div><dt>Condition</dt><dd><a rel=\"tag\" href=\"/tags/condition/made-up/\">made up</a>, <a rel=\"tag\" href=\"/tags/condition/fixture/\">fixture</a></dd></div>\n",
             "<div><dt>State</dt><dd><a rel=\"tag\" href=\"/tags/state/made-up/\">made up</a></dd></div>\n",
@@ -4877,7 +4885,7 @@ fn a_tags_page_lists_faces_each_under_its_station() {
 }
 
 #[test]
-fn a_faces_page_shows_its_chord_after_its_face_and_before_its_tags() {
+fn a_faces_page_shows_its_chord_at_the_head_of_its_facts() {
     let s = site();
     common::chords(s.path());
     common::fact(s.path(), "2-meniscus", "tags = [\"element:water\"]");
@@ -4885,8 +4893,11 @@ fn a_faces_page_shows_its_chord_after_its_face_and_before_its_tags() {
     rendered(s.path(), &out, true);
     let page = fs::read_to_string(out.join("entries/2-meniscus/index.html")).unwrap();
     let body = &page[page.find("<div class=\"entry-body\">\n").unwrap()..];
+    // The chord leads the facts, which here open the text; its label is a
+    // label and no heading, so that the lists after it stand under the
+    // facts' own.
     assert!(
-        body.starts_with("<div class=\"entry-body\">\n<nav class=\"chord\" aria-label=\"Chord\"><h2 class=\"label\"><a class=\"term\" href=\"/glossary/#chord\">Chord</a></h2>"),
+        body.starts_with("<div class=\"entry-body\">\n<section class=\"facts\" aria-labelledby=\"facts\"><h2 class=\"facts-label\" id=\"facts\">Facts</h2>\n<nav class=\"chord\" aria-label=\"Chord\"><p class=\"label\"><a class=\"term\" href=\"/glossary/#chord\">Chord</a></p>"),
         "{body}"
     );
     let nav = &body[..body.find("</nav>").unwrap()];
@@ -4905,8 +4916,17 @@ fn a_faces_page_shows_its_chord_after_its_face_and_before_its_tags() {
         nav.contains("<a class=\"name\" href=\"/entries/2-tide-basin/\">Tide Basin</a>"),
         "{nav}"
     );
-    // The tags and the sections follow it.
-    assert!(body.find("</nav>").unwrap() < body.find("<dl class=\"tags\"").unwrap());
+    // The face's data, the tags and the key follow it, in the facts.
+    assert_in_order(
+        body,
+        &[
+            "</nav>",
+            "<dl class=\"data\">",
+            "<dl class=\"tags\"",
+            "class=\"share\"",
+            "</section>",
+        ],
+    );
     // A station's only face has no chord.
     let cupel = fs::read_to_string(out.join("entries/3-cupel/index.html")).unwrap();
     assert!(!cupel.contains("class=\"chord\""), "{cupel}");
@@ -5331,88 +5351,248 @@ fn songful(lyrics: Option<&str>) -> (tempfile::TempDir, std::path::PathBuf) {
     (s, out)
 }
 
+/// The page of the songful entry, and its parts: the art's container and
+/// the body.
+fn song_page(lyrics: Option<&str>) -> (String, String, String) {
+    let (_s, out) = songful(lyrics);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let face = page.find("<div class=\"entry-face\">").unwrap();
+    let body = page.find("<div class=\"entry-body\">").unwrap();
+    assert!(face < body, "{page}");
+    let (art, text) = (page[face..body].to_owned(), page[body..].to_owned());
+    (page, art, text)
+}
+
 #[test]
-fn a_song_stands_after_the_function() {
-    let s = site();
-    common::two_parts(s.path());
-    common::glossary(s.path(), common::TWO_TERMS);
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    common::write(
-        s.path(),
-        "entries/0-salt-and-void/function.md",
-        "What it does.\n",
+fn a_song_stands_with_the_face_and_its_lyrics_open_the_text() {
+    let (page, art, body) = song_page(Some(LYRICS));
+    let (address, _) = song_address();
+    // The song's block stands under the dial, in the art's container.
+    assert_in_order(
+        &art,
+        &[
+            "<div class=\"well well-large\">",
+            "<section class=\"song\" aria-label=\"Song\">\n<h2 class=\"song-title\" id=\"song\">A made-up song <a class=\"anchor\" href=\"#song\" aria-label=\"Link to the song\">#</a></h2>\n",
+            &format!(
+                "<audio controls preload=\"none\" src=\"{address}\" aria-label=\"A made-up song\"></audio>\n"
+            ),
+            "<p class=\"song-credit\">Made up for the tests</p>\n</section>\n",
+        ],
     );
-    common::write(
-        s.path(),
-        "entries/0-salt-and-void/synthesis.md",
-        "The synthesis.\n",
+    // The container holds the art alone.
+    for other in [
+        "<dl class=\"data\"",
+        "class=\"share\"",
+        "class=\"chord\"",
+        "class=\"lyrics\"",
+    ] {
+        assert!(!art.contains(other), "{other} is in the art: {art}");
+    }
+    // The text opens with the lyrics, then the facts, then the sections.
+    assert!(
+        body.starts_with("<div class=\"entry-body\">\n<section class=\"section\" aria-labelledby=\"lyrics\"><h2 class=\"label\" id=\"lyrics\">Lyrics <a class=\"anchor\" href=\"#lyrics\" aria-label=\"Link to Lyrics\">#</a></h2>\n<div class=\"lyrics\">\n<p>One line<br />\nand another</p>\n<p>A second stanza</p>\n</div>\n</section>\n<section class=\"facts\" aria-labelledby=\"facts\"><h2 class=\"facts-label\" id=\"facts\">Facts</h2>\n<dl class=\"data\">"),
+        "{body}"
+    );
+    assert_in_order(
+        &body,
+        &[
+            "id=\"lyrics\"",
+            "id=\"facts\"",
+            "<dl class=\"data\">",
+            "class=\"share\"",
+            "</section>\n<section class=\"section\" aria-labelledby=\"function\">",
+            "id=\"synthesis\"",
+        ],
+    );
+    let lyrics = section_of(&page, "lyrics");
+    assert!(!lyrics.contains("<audio"), "{lyrics}");
+    assert_eq!(page.matches("id=\"song\"").count(), 1, "{page}");
+    for marker in ["<details", "<summary"] {
+        assert!(!page.contains(marker), "{marker} is on the page: {page}");
+    }
+}
+
+#[test]
+fn the_pages_headings_are_the_name_the_title_lyrics_facts_and_the_sections() {
+    let (page, _, _) = song_page(Some(LYRICS));
+    let article =
+        &page[page.find("<article class=\"entry\">").unwrap()..page.find("</article>").unwrap()];
+    let headings: Vec<&str> = article
+        .match_indices("<h")
+        .filter(|(at, _)| article[*at..].starts_with("<h1") || article[*at..].starts_with("<h2"))
+        .map(|(at, _)| {
+            let rest = &article[at..];
+            &rest[..=rest.find('>').unwrap()]
+        })
+        .collect();
+    assert_eq!(
+        headings,
+        [
+            "<h1>",
+            "<h2 class=\"song-title\" id=\"song\">",
+            "<h2 class=\"label\" id=\"lyrics\">",
+            "<h2 class=\"facts-label\" id=\"facts\">",
+            "<h2 class=\"label\" id=\"function\">",
+            "<h2 class=\"label\" id=\"synthesis\">",
+            "<h2 class=\"label\" id=\"formulation\">",
+            "<h2 class=\"label\" id=\"crafting\">",
+        ],
+        "{article}"
+    );
+}
+
+#[test]
+fn an_instrumental_has_its_song_and_no_lyrics() {
+    let (page, art, body) = song_page(None);
+    assert!(art.contains("id=\"song\""), "{art}");
+    assert!(!page.contains("id=\"lyrics\""), "{page}");
+    assert!(
+        body.starts_with(
+            "<div class=\"entry-body\">\n<section class=\"facts\" aria-labelledby=\"facts\">"
+        ),
+        "{body}"
+    );
+}
+
+#[test]
+fn an_entry_without_a_song_opens_its_text_with_the_facts() {
+    let s = entry_with(
+        Some(common::TWO_TERMS),
+        &[("function.md", "What it does.\n")],
+    );
+    let page = entry_page_of(&s);
+    assert!(!page.contains("class=\"song\""), "{page}");
+    assert!(!page.contains("id=\"lyrics\""), "{page}");
+    let face = &page[page.find("<div class=\"entry-face\">").unwrap()
+        ..page.find("<div class=\"entry-body\">").unwrap()];
+    assert_eq!(
+        face.matches("<div class=\"well").count(),
+        1,
+        "the art's container holds the well: {face}"
+    );
+    for other in ["<dl", "<section", "class=\"share\""] {
+        assert!(!face.contains(other), "{other} is in the art: {face}");
+    }
+    let body = &page[page.find("<div class=\"entry-body\">").unwrap()..];
+    assert!(
+        body.starts_with("<div class=\"entry-body\">\n<section class=\"facts\" aria-labelledby=\"facts\"><h2 class=\"facts-label\" id=\"facts\">Facts</h2>\n<dl class=\"data\">"),
+        "{body}"
+    );
+    assert_in_order(
+        body,
+        &[
+            "<dl class=\"data\">",
+            "class=\"share\"",
+            "</section>\n<section class=\"section\" aria-labelledby=\"function\">",
+        ],
+    );
+}
+
+#[test]
+fn the_search_record_of_a_song_holds_its_title_credit_and_lyrics_and_no_fact() {
+    let (_s, out) = songful(Some(LYRICS));
+    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let record = index
+        .lines()
+        .find(|l| l.contains("\"/entries/0-salt-and-void/\""))
+        .unwrap();
+    assert_in_order(
+        record,
+        &[
+            "A made-up song",
+            "Made up for the tests",
+            "One line",
+            "A second stanza",
+            "What it does.",
+            "The synthesis.",
+        ],
+    );
+    for out_of_it in [
+        "Facts",
+        "Lyrics",
+        "watchface.xml",
+        "Link to the song",
+        " # ",
+    ] {
+        assert!(
+            !record.contains(out_of_it),
+            "{out_of_it} is in the record: {record}"
+        );
+    }
+}
+
+#[test]
+fn a_term_links_at_its_first_use_in_the_pages_new_order() {
+    // "zero point" stands in the lyrics and again in the function: the
+    // lyrics link nothing, so the function's use is the page's first.
+    let s = entry_with(
+        Some(common::TWO_TERMS),
+        &[("function.md", "It begins at the zero point.\n")],
     );
     common::song(
         s.path(),
         "0-salt-and-void",
-        Some("One line\nand another\n\nA second stanza in the Hub\n"),
+        Some("At the zero point\nand again\n"),
     );
-    let out = s.path().join("out");
-    rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    let (address, _) = song_address();
-    let at = |needle: &str, from: usize| -> usize {
-        from + page[from..]
-            .find(needle)
-            .unwrap_or_else(|| panic!("{needle} is missing after {from}: {page}"))
-    };
-    let function = at("id=\"function\"", 0);
-    let section = at(
-        "<section class=\"section song\" aria-labelledby=\"song\">",
-        function,
-    );
-    let heading = at("id=\"song\"", section);
-    let title = at("A made-up song", heading);
-    let audio = at(
-        &format!("<audio controls preload=\"none\" src=\"{address}\"></audio>"),
-        title,
-    );
-    let credit = at("Made up for the tests", audio);
-    let lyrics = at("<div class=\"lyrics\">", credit);
-    let first = at("<p>One line<br />\nand another</p>", lyrics);
-    let second = at("<p>A second stanza in the Hub</p>", first);
-    let end = at("</div>", second);
-    at("id=\"synthesis\"", end);
+    let page = entry_page_of(&s);
+    let href = "href=\"/glossary/#zero-point\"";
+    let body = &page[page.find("<div class=\"entry-body\">").unwrap()..];
+    assert_eq!(body.matches(href).count(), 1, "{body}");
     assert!(
-        page.contains("<p class=\"song-title\">A made-up song</p>"),
+        !section_of(&page, "lyrics").contains("<a class=\"term\""),
         "{page}"
     );
-    assert!(
-        page.contains("<p class=\"song-credit\">Made up for the tests</p>"),
-        "{page}"
-    );
-    let song = &page[section..end];
-    assert!(
-        !song.contains("class=\"term\""),
-        "the lyrics link no term: {song}"
-    );
-    for marker in ["<details", "<summary>Lyrics</summary>"] {
-        assert!(!page.contains(marker), "{marker} is on the page: {page}");
-    }
-    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
-    assert!(index.contains("A made-up song"), "{index}");
-    assert!(index.contains("A second stanza"), "{index}");
+    assert!(section_of(&page, "function").contains(href), "{page}");
 }
 
 #[test]
-fn a_song_opens_an_entry_that_has_no_function() {
-    let s = entry_with(Some(common::TWO_TERMS), &[]);
-    common::song(s.path(), "0-salt-and-void", Some(LYRICS));
-    let page = entry_page_of(&s);
-    assert!(!page.contains("id=\"function\""), "{page}");
-    assert_in_order(&page, &["id=\"song\"", "id=\"formulation\""]);
-    let body = &page[page.find("<div class=\"entry-body\">").unwrap()..];
-    let first_section = &body[body.find("<section ").unwrap()..];
-    assert!(
-        first_section.starts_with("<section class=\"section song\" aria-labelledby=\"song\">"),
-        "{first_section}"
+fn a_term_the_facts_link_is_not_linked_again_in_a_section() {
+    // The chord's label links its term, and the chord leads the facts, so a
+    // section after them that names a chord does not link it again.
+    let s = site();
+    common::chords(s.path());
+    common::write(
+        s.path(),
+        "entries/2-meniscus/function.md",
+        "One face of a chord.\n",
     );
-    assert_eq!(body.matches("id=\"song\"").count(), 1, "{body}");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("entries/2-meniscus/index.html")).unwrap();
+    let href = "href=\"/glossary/#chord\"";
+    assert_eq!(page.matches(href).count(), 1, "{page}");
+    assert_in_order(&page, &["id=\"facts\"", href, "id=\"function\""]);
+    assert!(!section_of(&page, "function").contains(href), "{page}");
+}
+
+#[test]
+fn a_face_not_kept_holds_its_song_under_its_empty_well() {
+    let s = site();
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set.station]]\nname = \"Melting\"\nseq = 1\nfaces = [\"meniscus\"]\n",
+            "Told.\n",
+        )],
+    );
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::unkept_entry(s.path(), 1, "meniscus", "Meniscus");
+    common::song(s.path(), "1-meniscus", None);
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("entries/1-meniscus/index.html")).unwrap();
+    assert_in_order(
+        &page,
+        &[
+            "class=\"well well-unkept\"",
+            "class=\"dial-note\"",
+            "<section class=\"song\" aria-label=\"Song\">",
+            "<div class=\"entry-body\">",
+        ],
+    );
+    // It has no chord, no data and no tags, so it has no facts.
+    assert!(!page.contains("class=\"facts\""), "{page}");
 }
 
 #[test]
@@ -5446,12 +5626,114 @@ fn an_entry_without_a_song_is_unchanged() {
         assert!(!page.contains(marker), "{marker} is on the page: {page}");
     }
     let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
-    assert!(!twin.contains("Song"), "{twin}");
+    // Its twin is as it was before the song's places moved, byte for byte:
+    // the head's list, the statement where there is one, the sections, and
+    // the path. (The repository's own entries were compared whole, before
+    // and after, when this was built.)
+    assert_eq!(
+        twin,
+        "# № 0 Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- [Installation](/install/index.md): [package.apk](https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head/faces/salt-and-void/package.apk), kept as the record\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n## Morphology\n\nThe name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
+    );
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     for marker in ["enclosure", "audio", "Song"] {
         assert!(!feed.contains(marker), "{marker} is in the feed: {feed}");
     }
     assert!(!out.join("audio").exists());
+}
+
+#[test]
+fn an_entry_with_a_song_a_chord_tags_and_every_section_holds_one_order() {
+    // Salt & Void, the first face of a chord in the made-up Wheel, with its
+    // tags, a song with words, and all six sections; Prayer stands again in
+    // its Function, after the data list has linked it.
+    let s = site();
+    common::chords(s.path());
+    let e = "0-salt-and-void";
+    common::fact(
+        s.path(),
+        e,
+        "tags = [\"condition:made-up\", \"state:diffused-awareness\"]",
+    );
+    for (file, text) in [
+        ("function.md", "Its prayer turns in the wheel.\n"),
+        ("synthesis.md", "The synthesis.\n"),
+        ("formulation.md", "The formulation.\n"),
+        (
+            "crafting.md",
+            "- Symbolic Reduction\n  - Clauses: made up.\n- Horological Transmutation\n  - Palette: made up.\n",
+        ),
+        ("reflections.md", "The reflection.\n"),
+        ("field-notes.md", "The note.\n"),
+    ] {
+        common::write(s.path(), &format!("entries/{e}/{file}"), text);
+    }
+    common::song(s.path(), e, Some(LYRICS));
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join(format!("entries/{e}/index.html"))).unwrap();
+    assert_in_order(
+        &page,
+        &[
+            "<header class=\"entry-head\">",
+            "<div class=\"entry-face\">",
+            "<div class=\"well well-large\">",
+            "<section class=\"song\" aria-label=\"Song\">",
+            "<div class=\"entry-body\">",
+            "id=\"lyrics\"",
+            "id=\"facts\"",
+            "<nav class=\"chord\"",
+            "<dl class=\"data\">",
+            "<dl class=\"tags\"",
+            "<p class=\"share\">",
+            "id=\"function\"",
+            "id=\"synthesis\"",
+            "id=\"formulation\"",
+            "id=\"crafting\"",
+            "id=\"reflections\"",
+            "id=\"field-notes\"",
+            "<nav class=\"path-nav\"",
+        ],
+    );
+    // The data list links Prayer, so the Function does not link it again.
+    let prayer = "href=\"/glossary/#prayer\"";
+    assert_eq!(page.matches(prayer).count(), 1, "{page}");
+    assert!(!section_of(&page, "function").contains(prayer), "{page}");
+    // The search record's text holds the song and the sections, and no word
+    // of the facts: neither the chord's other face, nor a tag, nor the data.
+    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let record = index
+        .lines()
+        .find(|l| l.contains(&format!("\"/entries/{e}/\"")))
+        .unwrap();
+    let text = &record[record.find("\"text\":").expect("the record's text")..];
+    let text = &text[..text.find("\",\"").unwrap_or(text.len())];
+    assert_in_order(
+        text,
+        &[
+            "A made-up song",
+            "Made up for the tests",
+            "One line",
+            "Its prayer turns",
+            "The synthesis.",
+            "The formulation.",
+            "The reflection.",
+            "The note.",
+        ],
+    );
+    for fact in [
+        "Panthera",
+        "diffused awareness",
+        "made up,",
+        "watchface.xml",
+        "package.apk",
+        "Copy link",
+        "Facts",
+    ] {
+        assert!(
+            !text.contains(fact),
+            "{fact} is in the record's text: {text}"
+        );
+    }
 }
 
 #[test]
