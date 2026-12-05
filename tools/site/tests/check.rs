@@ -1936,6 +1936,21 @@ fn lyrics_stand_beside_a_song_alone() {
 }
 
 #[test]
+fn a_lyrics_file_with_no_words_is_refused() {
+    // A song without words has no `song.md`: a file of blank lines, or one
+    // holding only what Markdown does not show, would render a Lyrics
+    // section with no verse.
+    for empty in ["\n  \n\n", "[unused]: https://example.org/\n"] {
+        let s = sung();
+        write(s.path(), &format!("entries/{SALT}/song.md"), empty);
+        has(
+            s.path(),
+            &format!("entries/{SALT}/song.md: holds no words; a song without words has no song.md"),
+        );
+    }
+}
+
+#[test]
 fn audio_is_never_kept_in_the_repository() {
     let said = |file: &str| {
         format!(

@@ -625,9 +625,26 @@ fn audio_path(path: &str) -> bool {
         && !written_at_top(rest.split('/').next().unwrap_or(""))
 }
 
+/// Whether rendered HTML shows any word: any character outside its tags
+/// that is not white space.
+fn shows_words(html: &str) -> bool {
+    let mut inside = false;
+    html.chars().any(|c| match c {
+        '<' => {
+            inside = true;
+            false
+        }
+        '>' => {
+            inside = false;
+            false
+        }
+        _ => !inside && !c.is_whitespace(),
+    })
+}
+
 /// What an entry's song, its lyrics, and its making must hold: the table's
-/// fields, the lyrics beside a `[song]` alone, and a Sonic Transmutation in
-/// its Morphology exactly when it has a song.
+/// fields, the lyrics beside a `[song]` alone and never empty, and a Sonic
+/// Transmutation in its Morphology exactly when it has a song.
 fn song(at: &str, entry: &Entry) -> Vec<String> {
     let mut out = Vec::new();
     if let Some(lyrics) = &entry.lyrics {
@@ -637,8 +654,20 @@ fn song(at: &str, entry: &Entry) -> Vec<String> {
                 source::LYRICS
             ));
         }
-        if let Err(e) = markdown::render(lyrics) {
-            out.push(format!("{at}/{}: {e}", source::LYRICS));
+        // A song without words has no file of lyrics: one that renders no
+        // words, blank or holding only what Markdown does not show, would
+        // set a Lyrics section with no verse.
+        match markdown::render(lyrics) {
+            Ok(html) => {
+                if !shows_words(&html) {
+                    out.push(format!(
+                        "{at}/{}: holds no words; a song without words has no {}",
+                        source::LYRICS,
+                        source::LYRICS
+                    ));
+                }
+            }
+            Err(e) => out.push(format!("{at}/{}: {e}", source::LYRICS)),
         }
     }
     if let Some(song) = &entry.facts.song {
