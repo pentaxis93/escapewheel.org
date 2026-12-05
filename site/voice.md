@@ -236,8 +236,30 @@ says what is so, in full sentences, and gives its reasons.
 
 ### An entry
 
-An entry's sections, in the order the page sets them, proceed from what
-can be checked to what was only observed.
+After the song, and its lyrics where it has them, an entry's sections,
+in the order the page sets them, proceed from what can be checked to what
+was only observed.
+
+**Song.** A song is made from the same reduction as its working's face, and
+the page sets the two together (the operator's decision of 5 December
+2026): under the face stand the song's title, the audio, and its credit
+where the entry gives one, and the entry's text opens with its lyrics where
+the song has words. The page holds nothing else of the song in either
+place: how the song was made is the Morphology's to tell, and what was
+observed of it is the Field notes'. The title and the credit are the site's
+own words and are held to this reference as every other text of the site
+is: neither says what the song does for anyone who hears it, as clause 4
+holds of a face and its wearer. The lyrics are the song's words, with no
+direction for the singing among them. They are verse and not the site's
+prose: an "I" or a "you" in them is the song's, as the "MY" of a working's
+statement is the working's.
+
+- Reason: a song is crafted together with its working, so the song belongs
+  to the same voice as the rest of the entry (the operator's decision of
+  4 December 2026).
+- Passes, made up: a title, "Low Water", and a credit, "A waltz for one
+  voice and a reed organ."
+- Fails, made up: a credit, "A soothing waltz that settles the nerves."
 
 **Function and role.** A working names a state, and does not perform one.
 A Function says what the working names in its tradition, and what its place
@@ -251,25 +273,6 @@ against. It says nothing there, either, of what the working does to anyone.
   inflammatory heat".
 - Fails: Salt & Void, as it stood before this reference: "It clears the
   vessel". It was mended in the change that wrote the reference.
-
-**Song.** A song is made from the same reduction as its working's face.
-Beside the audio, the section holds the song's title, its credit where the
-entry gives one, and its lyrics where the song has words, and nothing
-else: how the song was made is the Morphology's to tell, and what was
-observed of it is the Field notes'. The title and the credit are the
-site's own words and are held to this reference as every other text of the
-site is: neither says what the song does for anyone who hears it, as
-clause 4 holds of a face and its wearer. The lyrics are the song's words,
-with no direction for the singing among them. They are verse and not the
-site's prose: an "I" or a "you" in them is the song's, as the "MY" of a
-working's statement is the working's.
-
-- Reason: a song is crafted together with its working, so the song belongs
-  to the same voice as the rest of the entry (the operator's decision of
-  4 December 2026).
-- Passes, made up, since no entry yet holds a song: a title, "Low Water",
-  and a credit, "A waltz for one voice and a reed organ."
-- Fails, made up: a credit, "A soothing waltz that settles the nerves."
 
 **Operational synthesis.** The tradition's account. Where the working
 reaches past its tradition, the sentence says so.

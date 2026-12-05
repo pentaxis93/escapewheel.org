@@ -4,7 +4,18 @@ Date: 2026-12-03
 
 ## Status
 
-Accepted
+Superseded in part
+
+[ADR 0018](0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
+supersedes this record on 5 December 2026 as to three things: the Song's
+place after Function and role; the clause that the Song's lyrics stand open
+under it; and the sentence that `SECTIONS` alone sets the order of the page,
+the twin, and the feed. An entry leads with its art, the face with the song
+under it, and its text opens with the lyrics. What stands of this record is
+the six sections' order, from what can be checked to what was only observed;
+that nothing on the site is folded; what it kept of ADR 0010; and the
+decision of 25 November 2026 on a section's anchor, for the six sections.
+The text below is kept as it was decided.
 
 Recorded on 2026-12-04 from the voice design
 ([2026-12-03-bridges-voice-design.md](../superpowers/specs/2026-12-03-bridges-voice-design.md)),

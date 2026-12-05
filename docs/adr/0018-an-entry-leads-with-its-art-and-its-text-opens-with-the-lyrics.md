@@ -1,0 +1,130 @@
+# 18. An entry leads with its art, and its text opens with the lyrics
+
+Date: 2026-12-05
+
+## Status
+
+Accepted
+
+Recorded on 2026-12-05 from the art-first design
+([2026-12-05-art-first-design.md](../superpowers/specs/2026-12-05-art-first-design.md)),
+which gives the operator's decisions with their times and reasons, what the
+liaison answered as their envoy, and what was answered from silence.
+
+Supersedes [ADR 0016](0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md)
+in part: as to the Song's place after Function and role, its clause that
+the Song's lyrics stand open under it, and its sentence that `SECTIONS`
+alone sets the order of the page, the twin, and the feed. What stands of
+ADR 0016 is below.
+
+## Context
+
+A working's crafted works are two: its watch face and its song. The operator
+decided on 5 December 2026 that the song and the face are both the sigil,
+which [the voice reference](../../site/voice.md) records. The page did not
+show them so. It set the face beside the text, with the face's data under
+it, and it set the song as one section among the others, after Function and
+role, so that a reader met the song a screen or more into the prose.
+
+The first entry with a song was to be published on 6 December 2026.
+
+## Decision
+
+The operator's decisions of 5 December 2026, each with its reason.
+
+- **The art leads (17:48Z).** An entry opens with the face and the song
+  together, as the two crafted works. Reason: the songs are strong enough
+  that a page should lead with what was crafted, the watch face and the
+  music.
+- **The text opens with the lyrics (17:52Z),** then the sections in their
+  present order: Function and role, Operational synthesis, Formulation,
+  Morphology, Reflections, and Field notes. Of that order the operator
+  said: "the original sequence is the good sequence".
+- **After the lyrics, the order still runs from what can be checked to what
+  was observed (17:52Z),** as ADR 0016 has it, and nothing is folded.
+- **Where the entry is one column, the whole head stands first, then the
+  art (18:43Z).** Reason: that the art leads never meant that it replaces
+  the header; the head is the page's header and comes first, and the art
+  follows it.
+
+From these the liaison, as the operator's envoy, answered from the record:
+
+- **The song stands with the face.** Its title, its audio, and its credit
+  stand directly under the dial, and the lyrics alone open the text. Only
+  this sets the two works together on a wide screen and on a phone.
+- **The entry's facts stand after the lyrics and before Function and
+  role:** the chord, the face's data, the tags, and the Share key. The
+  lyrics open the text, so the tags may not; and the face's data, its code,
+  its prayer's hash, and its package, is the most checkable thing an entry
+  holds, so the facts lead the order that runs from what can be checked.
+- **The chord stands with the facts, and not with the art.** The art is
+  this entry's two works. A chord's other faces are the works of other
+  entries, and what the chord says is a fact of the station.
+- **One layout serves every entry.** An entry without a song is the same
+  page with one work.
+
+The design gives what was answered from silence, among it the names of the
+song's two places and the heading over the facts.
+
+## What stands of ADR 0016
+
+- The six sections' order, from what can be checked to what was only
+  observed, with what each rests on.
+- Nothing on the site is folded. No page renders a `<details>` element.
+- What ADR 0016 kept of
+  [ADR 0010](0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md):
+  the statement in the head, which links no term and is left out of the
+  search text; that nothing is removed; that links and search reach every
+  section; and that the twin and the feed take the page's order whole.
+- The decision of 25 November 2026 that each section is its own anchor,
+  named by its file, stands for the six sections. Its reason is that a
+  section can be linked. The song's two places are named by what each is,
+  `#song` and `#lyrics`, though the lyrics' file is `song.md`; each can be
+  linked, and each name says what it leads to.
+
+## Consequences
+
+An entry's page holds, in its source, the head, then the art, then the
+text. That is the order on one column and the order a keyboard, a screen
+reader, and the search text follow. On a wide screen the art stands in a
+column to the left of the head and the text, and is held in view while the
+text scrolls, in a window 760 px high or higher.
+
+The art holds the dial and, under it, the song's block: a region named
+Song, headed by the song's title at `#song`, with the browser's own audio
+control and the credit. `#song` is kept from the section it named, and
+still leads to the song. Where the art's column is held in view, the song
+is on the first screen, and a link to `#song` leaves the page where it
+opens. Under the dial, the forms' control keeps its room while it is
+hidden, so that the song does not move when the face is drawn.
+
+The text opens with the Lyrics section, at `#lyrics`, where the song has
+words. A song without words has `#song` and no `#lyrics`, and `site check`
+refuses a `song.md` that holds no words.
+
+The facts are one block: the chord, the face's data, the tags, and the
+key, the two lists in one label column. The block opens with a heading,
+Facts, that no page shows, and the chord's label on an entry's page is no
+longer a heading, so that a reader who moves by headings finds the lists
+under neither the Lyrics nor the chord.
+
+An entry without a song has its dial alone in the art, and its text opens
+with its facts. On a wide screen its data and its key move from under the
+dial to the text's column.
+
+The twin and the feed set, after the statement, the Song, then the Lyrics
+under a heading of their own, then the six sections. Their Song is headed
+by the word, with the title under it. The twin keeps the entry's facts as
+one list in its head, and the feed carries none. A feed item's `<id>`,
+`<published>`, and `<updated>` do not change; the content of an item with
+a song does.
+
+`SECTIONS` orders the six sections. The song and the lyrics stand before
+them on the page, in the twin, and in the feed; each renderer says so
+plainly, and one test holds the three to one order. An entry's search
+record follows the page with nothing written for it, and holds the song's
+title, its credit, and its lyrics; the facts' words are not in it, as they
+were not.
+
+The voice reference describes the page's order in its section on an entry.
+That description is made true again, and no rule of voice changes.

@@ -116,20 +116,53 @@ station lists its faces. An entry holds:
   hold has no file, and the page leaves no gap. The Markdown is text alone:
   no raw HTML and no images.
 
-  The page's order is the files'. After the face and its data, the chord, and
-  the tags, it sets the sections in the order of the list above, from what can
-  be checked to what was only observed, each open under its heading and
-  anchor: Function and role, the Song where the entry has one, Operational
-  synthesis, Formulation, Morphology, Reflections, and Field notes. This is
-  the operator's decision of 2026-12-03 (14:12Z), recorded in
+  The page leads with its art. In its source, and on one column, an entry's
+  page holds the head, then the art, then the text. The art is the face,
+  drawn live, and under it the song where the entry has one
+  ([A song](#a-song)). The text opens with the song's lyrics where the song
+  has words; then come the entry's facts, as one block: the chord where its
+  station holds one, the face's data, the tags, and the Share key; then the
+  sections in the order of the list above, from what can be checked to what
+  was only observed, each open under its heading and anchor: Function and
+  role, Operational synthesis, Formulation, Morphology, Reflections, and
+  Field notes. On a wide screen the art stands in a column of its own, to the
+  left, and is held in view while the text scrolls; the head and the text
+  stand beside it. Every entry has this one layout: an entry without a song
+  has its face alone in the art, and its text opens with its facts.
+
+  This is the operator's decision of 2026-12-05 (17:48Z, with its principles
+  agreed at 17:52Z), recorded in
+  [ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md):
+  the songs are strong enough that a page should lead with what was crafted,
+  the watch face and the music. On one column the whole head stands first and
+  the art follows it, by their decision of the same day (18:43Z): that the
+  art leads never meant that it replaces the page's header. The facts stand
+  after the lyrics because the order after the lyrics still runs from what
+  can be checked, and the face's data, its code, its prayer's hash, and its
+  package, is the most checkable thing an entry holds.
+
+  The facts carry a heading, Facts, that no page shows. It names the block
+  for a reader who moves by headings, so that the two lists stand under
+  neither the Lyrics nor the chord, whose label on an entry's page is a label
+  and no heading. The face's data and the tags are two lists with one label
+  column.
+
+  The order of the six sections is the operator's decision of 2026-12-03
+  (14:12Z), recorded in
   [ADR 0016](adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
   a field study is ordered so, the object identified and placed, described,
   and compared with its neighbors, and the observer's own account last, as the
   most qualified layer of the record, and the order is the one most fitting to
   an anthropologist and to the stance. It supersedes the operator's decision of 2026-12-02, that an
-  entry leads with the experience. `SECTIONS` in `tools/site/src/source.rs`
-  alone sets the order, of the page, the twin, and the feed, so a section is
-  placed and named by its file.
+  entry leads with the experience. Under it the page set, after the face and
+  its data, the chord and the tags, and then the sections, with the Song
+  after Function and role; the decision of 2026-12-05 supersedes those
+  places and keeps the six sections' order. `SECTIONS` in
+  `tools/site/src/source.rs` sets the order of the six, so a section is
+  placed and named by its file. It was said here that `SECTIONS` alone sets
+  the order of the page, the twin, and the feed, which was loose as to the
+  Song: the song and its lyrics stand before the six on all three, each
+  renderer says so plainly, and a test holds the three to one order.
 
   The statement. Where `formulation.md` opens with a block quote, the head
   sets that quote, verbatim and whole, between two fine rules, after the
@@ -162,15 +195,21 @@ station lists its faces. An entry holds:
   for a link, was the operator's decision of 2026-12-02, and the decision of
   2026-12-03 supersedes it: the script is removed with the disclosures.
 
-  The twin and the feed take the page's order, whole: the facts, the
-  statement as the block quote it is, and each section the entry holds in the
-  order of the list, the Song after Function and role, each under its
-  heading. The line that named the sections of the closed disclosure, the
+  The twin and the feed take the page's order, whole: the statement as the
+  block quote it is, the Song and its Lyrics where the entry has them, and
+  each section the entry holds in the order of the list, each under its
+  heading. The twin sets the entry's facts as one list in its head, before
+  the statement, as it has since it was first written, and the feed carries
+  none: under the lyrics, a list with no heading of its own would read, to an
+  agent, as part of the song. That the Song stands after Function and role
+  is superseded by the decision of 2026-12-05. The line that named the
+  sections of the closed disclosure, the
   operator's decision of 2026-12-02, is removed from both, by the decision of
   2026-12-03. A feed item's content opens with the chord's line where it has
   one. An item's `id`, `published`, and `updated` never change, and its content
-  follows its entry. Search is one record for the entry, holding every word of
-  every section, in the page's order; the head's statement is left out.
+  follows its entry. Search is one record for the entry, holding the song's
+  title and credit, its lyrics, and every word of every section, in the
+  page's order; the head's statement and the facts are left out.
 
   A section writes no link to the site's own pages: the render makes them,
   so that every entry links alike and its words stay the draft's. On the
@@ -180,7 +219,11 @@ station lists its faces. An entry holds:
   to the entry, so that a face's notes that name another face link to it; a
   later use, in the same section or another, does not. With nothing folded
   there is no region to count apart, so each links at its first use on the
-  page. The operator's rule of 2026-12-01 and 2026-12-02, that the open page,
+  page. The lyrics link nothing, so a term that stands in them is first
+  linked where prose next uses it; and the facts stand before the sections,
+  so a term that the chord's label or the data list links is not linked
+  again in a section. The operator's rule of 2026-12-01 and 2026-12-02,
+  that the open page,
   the closed disclosure, and each fold within it count on their own, so that
   a use in one is no first use for another, is superseded by the decision of
   2026-12-03. A name matches whole and as written, case and diacritics and
@@ -282,8 +325,11 @@ scheme; the entry's twin carries the same row.
 
 ### A song
 
-An entry may carry a song, and an entry without one is as it always was. A
-song is an MP3 kept outside this repository and named by its own bytes
+An entry may carry a song. An entry without one is the same page with one
+work: its face stands alone in the art. (It was said here that an entry
+without a song is as it always was, when the song was a section added to an
+unchanged page; the one layout of 2026-12-05 supersedes that.) A song is an
+MP3 kept outside this repository and named by its own bytes
 ([ADR 0011](adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md)),
 so the entry holds its title, its credit, and the file's hash and size, and
 the site derives where the file is served.
@@ -314,20 +360,42 @@ serves, and backs up the files; those are weforge-infra's and not this
 repository's. A file at an address never changes, so a corrected song is a new
 address.
 
-**The page.** A section, Song, stands after Function and role and before
-Operational synthesis, open, under the anchor `#song`. It holds the title, an
-`<audio controls preload="none">` that fetches nothing until it is played,
-the credit set as a note where the entry gives one, and the lyrics, open, in
-a `<div class="lyrics">`. The lyrics link no term, since verse is not prose,
-and the title and the lyrics are in the entry's search text. The lyrics were
+**The page.** The song stands in two places, by the operator's decision of
+2026-12-05
+([ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)).
+Its block stands in the entry's art, under the dial: a region named Song,
+headed by the song's title under the anchor `#song`, with an
+`<audio controls preload="none">` that fetches nothing until it is played
+and is named by the title, and the credit set as a note where the entry
+gives one. Its lyrics, where the song has words, open the entry's text: a
+section, Lyrics, under the anchor `#lyrics`, open, in a
+`<div class="lyrics">`. The lyrics link no term, since verse is not prose,
+and neither do the title and the credit; all three are in the entry's search
+text. A song without words has `#song` and no `#lyrics`.
+
+A link to `#song` arrives where the song plays. Where the art's column is
+held in view, the song is already on the first screen, and the link leaves
+the page where it opens. Under the dial the forms' control keeps its room
+while it is hidden, so that the song does not move when the face is drawn
+and the control shows.
+
+The song was one section, Song, after Function and role and before
+Operational synthesis, under the anchor `#song`, holding the title, the
+audio, the credit, and the lyrics, by the design of 2026-12-02 and the
+decision of 2026-12-03; the decision of 2026-12-05 supersedes its place and
+keeps its anchor, which still leads to the song. The lyrics were
 set in a closed disclosure, labeled Lyrics, and before the closed disclosure
 that held the sections after it, by the design of 2026-12-02; the operator's
 decision of 2026-12-03, that nothing on the site is folded, supersedes both.
 
-The twin carries `## Song`, the title, the credit, the link
-"The audio, as MP3" (a draft of the words, the operator's to change on the
-live site), and the lyrics, open; the feed's item carries the same with the
-audio control and an enclosure of type `audio/mpeg` and the file's size.
+After the statement, the twin carries `## Song`, the title, the credit, and
+the link "The audio, as MP3" (a draft of the words, the operator's to change
+on the live site), and then `## Lyrics` and the lyrics, open, before the
+sections; the feed's item carries the same, with the audio control at its
+whole address and an enclosure of type `audio/mpeg` and the file's size. In
+both, the Song's heading is the word, with the title under it, where the
+page's block is headed by the title itself: a reader of Markdown or of a
+feed has no dial above the title to say what it is the title of.
 
 #### The song's making
 
@@ -348,7 +416,8 @@ their own, closed, under one line that named its items, the Horological
 Transmutation's since 2026-12-01 and the Sonic Transmutation's by the design
 of 2026-12-02; the operator's decision of 2026-12-03, that nothing on the
 site is folded, supersedes both. The twin and the feed carry them as the page
-does. An entry without a song renders as it did before.
+does. An entry without a song holds neither the song's block nor a Sonic
+Transmutation.
 
 #### What `site check` and the commands prove
 
@@ -356,7 +425,8 @@ does. An entry without a song renders as it did before.
 
 - a `[song]` with an empty title, a credit of more than one line, a hash that
   is not 64 lowercase hex digits, or a size of 0 or above 20 MiB;
-- a `song.md` with no `[song]`;
+- a `song.md` with no `[song]`, and a `song.md` that holds no words, since a
+  song without words has none;
 - an entry with a `[song]` whose Morphology does not hold a Sonic
   Transmutation with its list, once, and an entry with no `[song]` whose
   Morphology holds one, so that every published song says how it was made,
@@ -492,8 +562,11 @@ Wherever a station stands, its faces stand together, in casting order and
 at one size: as one turn of a ledger, holding the number once and each
 face's name, as `№ 3 First · Second`; as one unit in a plain list and
 in the map's grid of faces; and, on the entry of each face of a chord, as
-the chord, under the face's data, where the page's own face is the one
-face that is no link. A station with one face is shown as before chords
+the chord, at the head of the entry's facts, where the page's own face is
+the one face that is no link. (The chord stood under the face's data until
+the decision of 2026-12-05, which sets it first among the facts, so that
+the two lists after it share one label column.) A station with one face is
+shown as before chords
 existed. The dial draws one tick for a station, made once it holds a
 face, and beside the tick of a station that holds a chord, a small mark
 of its own, which the key names while the figure holds one. The design

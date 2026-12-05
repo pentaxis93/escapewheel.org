@@ -94,20 +94,45 @@ and the decision of 2026-12-03, that nothing on the site is folded
 supersedes it: the disclosure is removed, and the specimen shows no
 `<details>` element.
 
-## An entry's song
+## An entry's art, its lyrics, and its facts
 
-An entry that has a song sets one more component, `components/42-song.css`,
-which the specimen shows beside the Morphology's lists. The Song's section is
-a `<section class="section song">` that stands after the Function and role:
-the song's title in `<p class="song-title">`, set as the standfirst is, as the
-lead; the browser's own `<audio controls>` at the measure's width and no wider,
-so that nothing scrolls sideways on a phone; the credit in
-`<p class="song-credit">`, set in the note's type and quiet; and the lyrics
-open in a `<div class="lyrics">`, one stanza to a paragraph with its lines
-kept. The specimen shows the section with the fixture's title and no audio
-file. The lyrics were set in a closed `<details>`, and each of the Morphology's two
-lists in a fold of its own; the decision of 2026-12-03, that nothing on the
-site is folded, supersedes both.
+An entry leads with its art
+([ADR 0018](../docs/adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)).
+The art's container, `.entry-face`, holds the dial in its large well and,
+where the entry has a song, the song's block under it, and nothing else.
+`components/42-song.css` sets the block, a `<section class="song">`: the
+song's title as its heading, `<h2 class="song-title">`, set as the standfirst
+is, with the quiet `#` after it in the label's own type; the browser's own
+`<audio controls>`, as wide as the block; and the credit in
+`<p class="song-credit">`, in the note's type and quiet. The block is as wide
+as the art's column, `--entry-art`, and no wider, and stands centered under
+the dial where the entry is one column, so that nothing scrolls sideways on
+a phone. On a wide screen the column is held in view while the text
+scrolls, and there the heading's scroll margin is the window's height, so
+that a link to the song leaves the page where it opens.
+`components/30-well.css` keeps the room of the forms' control in an entry's
+art while the control is hidden, so that the song does not move when the
+face is drawn.
+
+The entry's text opens with the Lyrics section, a `<section class="section">`
+as the six are, whose verse stands open in a `<div class="lyrics">`, one
+stanza to a paragraph with its lines kept. After it stand the facts,
+`<section class="facts">`, which `components/40-entry.css` sets as one grid
+under a fine rule: the chord, the face's data list, the tags, and the Share
+key. The data list and the tags are two lists and take the grid's one label
+column, so that their values begin at one edge; the colophon's and the
+Installation page's data lists are not in such a grid and stand as they
+did. The facts open with a heading, `<h2 class="facts-label">`, which names
+the block for a reader who moves by headings and is set out of sight, as a
+strand's words are. Where an entry has no lyrics the facts open the text,
+with no rule.
+
+The specimen shows the art with the fixture's title and no audio file, the
+lyrics, and the facts. The song was one section after the Function and
+role, with its lyrics in a closed `<details>` and each of the Morphology's
+two lists in a fold of its own; the decision of 2026-12-03, that nothing on
+the site is folded, superseded the folds, and the decision of 2026-12-05
+the section's place.
 
 The Morphology of an entry with a song holds two lists, the Horological
 Transmutation's and the Sonic Transmutation's, open beside the list under the
