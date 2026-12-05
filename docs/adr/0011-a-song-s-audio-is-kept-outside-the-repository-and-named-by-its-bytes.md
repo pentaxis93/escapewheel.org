@@ -65,7 +65,11 @@ are the masters of the site's works, and a download credit is a work the
 site can use, so no song spends two. The master is named by its own bytes
 beside the MP3, in the store and in the working's record, and never
 reaches the site: the entry names the MP3 alone, and the address, the
-proofs and the placing above are the MP3's as before.
+proofs and the placing above are the MP3's as before. The MP3 is the
+site's distribution copy, which the operator asked to be a really nice
+variable-quality MP3: LAME 3.100 at `-V 0`, at the master's own rate, for
+the reasons and measurements in [the change's
+evidence](../evidence/2026-12-song-masters.md).
 
 Naming a file by its bytes gives four things. A file at an address never
 changes, so it can be cached for good and backed up by plain copying. A
