@@ -1128,6 +1128,14 @@ fn the_voice_reference_is_served_as_written_and_listed_in_llms_txt() {
     let voice = optional.find(line).unwrap();
     assert!(optional.find("- [Approaches](").unwrap() < voice, "{llms}");
     assert!(voice < optional.find("- [Tags](").unwrap(), "{llms}");
+    assert_eq!(
+        fs::read(out.join("voice-passages.md")).unwrap(),
+        fs::read(s.path().join("site/voice-passages.md")).unwrap()
+    );
+    let passages = "- [Voice passages](https://escapewheel.org/voice-passages.md): the voice reference's companion: made-up model passages for an entry's sections, each beside the telling or the recording it is set against";
+    let lines: Vec<_> = optional.lines().collect();
+    let at = lines.iter().position(|l| *l == line).unwrap();
+    assert_eq!(lines[at + 1], passages, "{llms}");
 
     let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
     assert!(!sitemap.contains("voice"), "{sitemap}");
@@ -1140,20 +1148,25 @@ fn the_voice_reference_is_served_as_written_and_listed_in_llms_txt() {
         );
     }
     assert!(!out.join("voice").exists());
+    assert!(!out.join("voice-passages").exists());
     let mut output = Vec::new();
     files(&out, &out, &mut output);
     for (path, bytes) in output {
         if path.ends_with(".html") {
-            assert!(
-                !String::from_utf8(bytes).unwrap().contains("voice.md"),
-                "{path}"
-            );
+            let page = String::from_utf8(bytes).unwrap();
+            assert!(!page.contains("voice.md"), "{path}");
+            assert!(!page.contains("voice-passages.md"), "{path}");
         }
     }
     assert_eq!(
         site::preview::content_type(Path::new("voice.md")),
         "text/markdown; charset=utf-8"
     );
+    assert_eq!(
+        site::preview::content_type(Path::new("voice-passages.md")),
+        "text/markdown; charset=utf-8"
+    );
+    assert!(site::check::written_at_top("voice-passages.md"));
 }
 
 #[test]

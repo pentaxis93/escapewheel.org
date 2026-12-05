@@ -575,7 +575,7 @@ fn face_name(name: &str) -> bool {
 /// directories and top-level files alike, which the audio path may not begin
 /// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
 /// holds it to every top-level name of a rendering.
-const WRITTEN_FIRST: [&str; 22] = [
+const WRITTEN_FIRST: [&str; 23] = [
     "entries",
     "faces",
     "wheel",
@@ -598,6 +598,7 @@ const WRITTEN_FIRST: [&str; 22] = [
     "robots.txt",
     "sitemap.xml",
     "voice.md",
+    "voice-passages.md",
 ];
 
 /// Whether the render writes `segment` at the top of its output: a directory

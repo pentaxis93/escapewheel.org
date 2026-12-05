@@ -3167,6 +3167,10 @@ mod twin {
             out,
             "- [Voice]({origin}/voice.md): the reference the site's text is held to: its stance, its clauses, and what its check holds"
         );
+        let _ = writeln!(
+            out,
+            "- [Voice passages]({origin}/voice-passages.md): the voice reference's companion: made-up model passages for an entry's sections, each beside the telling or the recording it is set against"
+        );
         if entries.iter().any(|(e, _)| !e.facts.tags.is_empty()) {
             let _ = writeln!(
                 out,
@@ -4333,6 +4337,9 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let voice =
         fs::read(root.join("site/voice.md")).map_err(|e| one(format!("site/voice.md: {e}")))?;
     write(out, "voice.md", &voice).map_err(one)?;
+    let passages = fs::read(root.join("site/voice-passages.md"))
+        .map_err(|e| one(format!("site/voice-passages.md: {e}")))?;
+    write(out, "voice-passages.md", &passages).map_err(one)?;
 
     if mode.preview {
         let specimen = read(root, "design/specimen/specimen.html").map_err(one)?;
