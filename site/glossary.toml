@@ -368,19 +368,6 @@ at = "entry \"bar\" n. (French pont), the third sense, the one opening \"Metal p
 rung = 2
 
 [[term]]
-name = "Cap height"
-forms = ["cap height"]
-definition = "The height of a capital letter in a font: [the W3C's CSS Values and Units](https://www.w3.org/TR/css-values-4/#cap) defines its `cap` unit as the used cap-height of the font, \"so called because it is approximately equal to the height of a capital Latin letter\". Here the term names the height of Montserrat's capitals, at which Meniscus's date pill is optically centered."
-lineage = "computing"
-sealed = "6355c8741920"
-
-[[term.source]]
-cite = "W3C, \"CSS Values and Units Module Level 4\""
-url = "https://www.w3.org/TR/css-values-4/#cap"
-at = "6.1.1 Font-relative Lengths, the cap unit: \"Equal to the used cap-height of the first available font\""
-rung = 1
-
-[[term]]
 name = "Capacitance"
 forms = ["capacitive charge"]
 definition = "The capacitance C of a capacitor is the ratio of the maximum charge Q that can be stored in it to the voltage V applied across its plates, C = Q/V; V is the potential difference between the plates ([OpenStax, *University Physics Volume 2*, 8.1](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance)). A capacitor is a device used to store electrical charge and electrical energy (same section). Here Datum Zero's \"capacitive charge\" names charge held in this way, among the stray charges that earthing drains."

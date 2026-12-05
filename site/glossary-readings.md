@@ -116,15 +116,6 @@ Read on 2026-12-02 by a fresh subagent, Claude Sonnet 5.5.
 1. "The person, thing, or idea that a word, phrase, or object refers to": supported. "the person, thing, or idea that a word, phrase, or object refers to"
 2. "Here the term names what every pass of the Hub points to in its own vocabulary: the pair of stations that the passes elaborate.": the site's own, marked so.
 
-## Cap height (6355c8741920)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- W3C, "CSS Values and Units Module Level 4", at 6.1.1 Font-relative Lengths, the cap unit: opened at the passage; names the term (as "cap-height"); of its tradition; rung 1.
-
-1. "The height of a capital letter in a font: the W3C's CSS Values and Units defines its `cap` unit as the used cap-height of the font, \"so called because it is approximately equal to the height of a capital Latin letter\".": supported. "Equal to the used cap-height of the first available font." "The cap-height is so called because it is approximately equal to the height of a capital Latin letter."
-2. "Here the term names the height of Montserrat's capitals, at which Meniscus's date pill is optically centered.": the site's own, marked so.
-
 ## Tourbillon (39c9d9db03a4)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
