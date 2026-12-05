@@ -2939,41 +2939,29 @@ mod twin {
             }
             None => out.push_str("- Code: not kept yet\n"),
         }
-        // The page's order, whole and open: the statement, then the sections
-        // as the entry holds them, the song after the Function.
+        // The statement, then the song, its lyrics, and the sections as the
+        // entry holds them. The Song's heading is the word, with the title
+        // under it: a reader of Markdown has no dial above the title to say
+        // what it is the title of.
         if let Some(quote) = entry.statement() {
             let _ = write!(out, "\n{}", ensure_newline(quote));
         }
-        let song = |out: &mut String| {
-            if let Some(song) = &entry.facts.song {
-                // Its title, credit, a link to the audio, and the lyrics as
-                // written.
-                let _ = write!(out, "\n## Song\n\n{}\n", song.title);
-                if let Some(credit) = &song.credit {
-                    let _ = write!(out, "\n{credit}\n");
-                }
-                let _ = write!(
-                    out,
-                    "\n[The audio, as MP3]({})\n",
-                    song_path(settings, song)
-                );
-                if let Some(lyrics) = &entry.lyrics {
-                    let _ = write!(out, "\n{}", ensure_newline(lyrics));
-                }
+        if let Some(song) = &entry.facts.song {
+            let _ = write!(out, "\n## Song\n\n{}\n", song.title);
+            if let Some(credit) = &song.credit {
+                let _ = write!(out, "\n{credit}\n");
             }
-        };
-        if !entry
-            .sections
-            .iter()
-            .any(|(label, _)| *label == "Function and role")
-        {
-            song(&mut out);
+            let _ = write!(
+                out,
+                "\n[The audio, as MP3]({})\n",
+                song_path(settings, song)
+            );
+            if let Some(lyrics) = &entry.lyrics {
+                let _ = write!(out, "\n## Lyrics\n\n{}", ensure_newline(lyrics));
+            }
         }
         for (label, text) in &entry.sections {
             let _ = write!(out, "\n## {label}\n\n{}", ensure_newline(text));
-            if *label == "Function and role" {
-                song(&mut out);
-            }
         }
         let link = |e: &Entry| format!("[{}]({}index.md)", e.facts.name, entry_path(e));
         // A face with no station goes up to the Wheel, whose twin gives the
@@ -3248,8 +3236,8 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
     // An entry in the feed stands as on a page of its own.
     let links = &links.page();
     let mut out = String::new();
-    // The page's order, whole and open: the statement, then the sections as
-    // the entry holds them, the song after the Function.
+    // The statement, then the song, its lyrics, and the sections as the
+    // entry holds them.
     if let Some(quote) = entry.statement() {
         out.push_str(
             &markdown::render(quote)
@@ -3263,11 +3251,8 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
         Ok(())
     };
     // The song, whole and open, its audio at its whole address, since a feed
-    // is read away from the site.
-    let song = |out: &mut String| -> Result<(), String> {
-        let Some(song) = &entry.facts.song else {
-            return Ok(());
-        };
+    // is read away from the site; then its lyrics.
+    if let Some(song) = &entry.facts.song {
         let _ = write!(
             out,
             "<h2>Song</h2>\n<p>{}</p>\n<audio controls preload=\"none\" src=\"{}{}\"></audio>\n",
@@ -3279,24 +3264,14 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
             let _ = writeln!(out, "<p>{}</p>", escape(credit));
         }
         if let Some(lyrics) = &entry.lyrics {
+            out.push_str("<h2>Lyrics</h2>\n");
             out.push_str(
                 &lyrics_html(lyrics).map_err(|e| format!("entries/{}: song: {e}", entry.slug))?,
             );
         }
-        Ok(())
-    };
-    if !entry
-        .sections
-        .iter()
-        .any(|(label, _)| *label == "Function and role")
-    {
-        song(&mut out)?;
     }
     for (label, text) in &entry.sections {
         section(&mut out, label, text)?;
-        if *label == "Function and role" {
-            song(&mut out)?;
-        }
     }
     Ok(out
         .replace("<a class=\"term\" href=\"/", "<a href=\"/")

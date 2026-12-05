@@ -5853,20 +5853,165 @@ fn a_songs_making_is_whole_in_the_twin_and_the_feed() {
     assert!(!item.contains("details"), "{item}");
 }
 
+/// Which of `markers` stand in `text`, by their names, in the order they
+/// stand.
+fn order_on(text: &str, markers: &[(&'static str, &str)]) -> Vec<&'static str> {
+    let mut found: Vec<(usize, &'static str)> = markers
+        .iter()
+        .filter_map(|(name, marker)| text.find(marker).map(|at| (at, *name)))
+        .collect();
+    found.sort_unstable();
+    found.into_iter().map(|(_, name)| name).collect()
+}
+
+#[test]
+fn the_page_the_twin_and_the_feed_set_one_order() {
+    // With a song and its words, with a song without words, and without a
+    // song: the song, its lyrics, and the sections stand in one order on
+    // all three. Where the facts stand is each surface's own.
+    for (lyrics, song, expected) in [
+        (
+            Some(LYRICS),
+            true,
+            vec!["song", "lyrics", "function", "synthesis", "crafting"],
+        ),
+        (
+            None,
+            true,
+            vec!["song", "function", "synthesis", "crafting"],
+        ),
+        (None, false, vec!["function", "synthesis"]),
+    ] {
+        let (_s, out) = if song {
+            songful(lyrics)
+        } else {
+            let s = entry_with(
+                Some(common::TWO_TERMS),
+                &[
+                    ("function.md", "What it does.\n"),
+                    ("synthesis.md", "The synthesis.\n"),
+                ],
+            );
+            let out = s.path().join("out");
+            rendered(s.path(), &out, false);
+            (s, out)
+        };
+        let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
+        let page = read("entries/0-salt-and-void/index.html");
+        let twin = read("entries/0-salt-and-void/index.md");
+        let feed = read("feed.xml");
+        let item = feed_items(&feed)
+            .into_iter()
+            .find(|i| i.contains("<id>https://escapewheel.org/entries/0-salt-and-void/</id>"))
+            .unwrap();
+        assert_eq!(
+            order_on(
+                &page,
+                &[
+                    ("song", "id=\"song\""),
+                    ("lyrics", "id=\"lyrics\""),
+                    ("function", "id=\"function\""),
+                    ("synthesis", "id=\"synthesis\""),
+                    ("crafting", "id=\"crafting\""),
+                ]
+            ),
+            expected,
+            "the page: {page}"
+        );
+        assert_eq!(
+            order_on(
+                &twin,
+                &[
+                    ("song", "\n## Song\n"),
+                    ("lyrics", "\n## Lyrics\n"),
+                    ("function", "\n## Function and role\n"),
+                    ("synthesis", "\n## Operational synthesis\n"),
+                    ("crafting", "\n## Morphology\n"),
+                ]
+            ),
+            expected,
+            "the twin: {twin}"
+        );
+        assert_eq!(
+            order_on(
+                &item,
+                &[
+                    ("song", "&lt;h2&gt;Song&lt;/h2&gt;"),
+                    ("lyrics", "&lt;h2&gt;Lyrics&lt;/h2&gt;"),
+                    ("function", "&lt;h2&gt;Function and role&lt;/h2&gt;"),
+                    ("synthesis", "&lt;h2&gt;Operational synthesis&lt;/h2&gt;"),
+                    ("crafting", "&lt;h2&gt;Morphology&lt;/h2&gt;"),
+                ]
+            ),
+            expected,
+            "the feed: {item}"
+        );
+    }
+}
+
+#[test]
+fn the_statement_stands_before_the_song_in_the_twin_and_the_feed() {
+    // The statement is the head's, and the head comes before the art.
+    let s = entry_with(
+        Some(common::TWO_TERMS),
+        &[(
+            "formulation.md",
+            "> THIS MY WISH A TEST\n\nIts derivation.\n",
+        )],
+    );
+    common::song(s.path(), "0-salt-and-void", Some(LYRICS));
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    assert_in_order(
+        &twin,
+        &[
+            "\n> THIS MY WISH A TEST\n",
+            "\n## Song\n",
+            "\n## Lyrics\n",
+            "\n## Formulation\n",
+        ],
+    );
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let item = feed_items(&feed)
+        .into_iter()
+        .find(|i| i.contains("<id>https://escapewheel.org/entries/0-salt-and-void/</id>"))
+        .unwrap();
+    assert_in_order(
+        &item,
+        &[
+            "THIS MY WISH A TEST",
+            "&lt;h2&gt;Song&lt;/h2&gt;",
+            "&lt;h2&gt;Lyrics&lt;/h2&gt;",
+            "&lt;h2&gt;Formulation&lt;/h2&gt;",
+        ],
+    );
+}
+
 #[test]
 fn a_songs_twin_and_feed_item_carry_it() {
     let (_s, out) = songful(Some(LYRICS));
     let (address, bytes) = song_address();
     let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    // The Song and its Lyrics stand before the sections, each under its
+    // own heading.
+    let song = twin
+        .find("\n## Song\n")
+        .unwrap_or_else(|| panic!("the twin has no Song: {twin}"))
+        + 1;
     let function = twin.find("## Function and role").unwrap();
-    let song = function
-        + twin[function..]
-            .find("## Song")
-            .unwrap_or_else(|| panic!("the twin has no Song after Function: {twin}"));
-    let synthesis = twin.find("## Operational synthesis").unwrap();
-    assert!(song < synthesis, "{twin}");
-    let held = &twin[song..synthesis];
+    assert!(song < function, "{twin}");
+    let held = &twin[song..function];
     assert!(held.starts_with("## Song\n"), "{held}");
+    assert_in_order(
+        held,
+        &[
+            "A made-up song",
+            "Made up for the tests",
+            "[The audio, as MP3](",
+            "\n## Lyrics\n\nOne line\nand another\n\nA second stanza\n",
+        ],
+    );
     assert!(held.contains("A made-up song"), "{held}");
     assert!(
         held.contains(&format!("[The audio, as MP3]({address})")),
@@ -5895,9 +6040,11 @@ fn a_songs_twin_and_feed_item_carry_it() {
     assert_in_order(
         &item,
         &[
-            "&lt;h2&gt;Function and role&lt;/h2&gt;",
             "&lt;h2&gt;Song&lt;/h2&gt;",
             "&lt;audio controls",
+            "&lt;h2&gt;Lyrics&lt;/h2&gt;",
+            "One line",
+            "&lt;h2&gt;Function and role&lt;/h2&gt;",
             "&lt;h2&gt;Operational synthesis&lt;/h2&gt;",
         ],
     );
