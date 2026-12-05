@@ -179,8 +179,8 @@ testimony.
 - Passes: Tide Basin's description, where its page is shared: "Clean
   intake: breath, and vitality restored.", its station's line and no
   sentence of its notes.
-- Fails, made up: the home page setting a sentence of Salt & Void's Field
-  notes beside that entry's face.
+- Fails, made up: the home page setting a sentence of Cupel's Field notes
+  beside that entry's face.
 
 ### 12. No promotion
 
@@ -357,8 +357,9 @@ A note gives the occasion, what was noticed, and what it was noticed
 against: a baseline, an expectation, or an earlier working. A summary of
 how the wear felt is not a note.
 
-- Fails: Salt & Void: "I felt noticeably lighter, more energized, and in
-  less pain."
+- Fails: Salt & Void, as it stood before its re-pass of voice: "I felt
+  noticeably lighter, more energized, and in less pain." It was cut in
+  that re-pass, and the entry holds no Field notes.
 - Passes: Perfusion: "My first impression of Perfusion's deep carmine
   palette was guarded—expecting blood-red shades to feel
   unattractive—before the face reversed that judgment altogether."

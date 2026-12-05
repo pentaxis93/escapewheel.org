@@ -2,6 +2,7 @@ number = 0
 name = "Salt & Void"
 face = "salt-and-void"
 published = 2026-11-27
+corrected = 2026-12-05
 tags = [
   "condition:mental-noise",
   "condition:obsession",
