@@ -14,6 +14,12 @@ failing example that the site has since mended keeps its place and says
 that it was mended. Where the site has no example, one is made up and
 marked as made up.
 
+An example here is a sentence long. Passages at the length of an entry's
+section, each made up, stand in this reference's companion,
+`site/voice-passages.md`, which the site serves at `/voice-passages.md`.
+The companion sets no rule: where a passage there and a clause here
+differ, the clause holds.
+
 The reference grows by observed failure. A drift that is caught becomes a
 clause, with the sentence that showed it as its failing example. A clause
 is never added in anticipation of a failure nobody has seen. The Song's
@@ -414,6 +420,11 @@ the Wheel's tellings, its domains' lines and groups, its layers, the
 faces set apart, the site's description and summary, the facets' notes,
 each glossary term's definition, and each section of each entry. A song's
 title and credit are read; its lyrics are verse, and pass unread.
+
+It also reads the companion's passages: each fenced block of
+`site/voice-passages.md` that is labeled with a section's name, as that
+section's text in an entry. A block labeled `fails` or `recording` is
+passed over.
 
 It reads text as the page shows it: a link's label and never its address,
 and neither code nor a block quote. Words between double quotation marks

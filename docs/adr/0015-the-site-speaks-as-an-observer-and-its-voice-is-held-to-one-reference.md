@@ -4,7 +4,7 @@ Date: 2026-12-03
 
 ## Status
 
-Accepted, amended 2026-12-04.
+Accepted, amended 2026-12-04 and 2026-12-05.
 
 Recorded on 2026-12-04 from the voice design
 ([2026-12-03-bridges-voice-design.md](../superpowers/specs/2026-12-03-bridges-voice-design.md)),
@@ -24,6 +24,23 @@ not set aside. The Song's clause was written before the site held a song,
 so it is the one clause added since the reference was written that did not
 come by an observed failure. The rule below, that the reference grows by
 observed failure, stands for every other addition.
+
+Amended 2026-12-05: the operator decided (03:34Z, and in the brainstorm
+that followed) that the reference has a companion,
+[site/voice-passages.md](../../site/voice-passages.md): made-up model
+passages at the length of an entry's section, served beside the reference
+at `/voice-passages.md` and listed in `llms.txt`. The reason: the
+reference works as a skill for every session that writes for the site,
+and examples teach a register better than clauses do. The companion sets
+no rule, and names no source of the voice, since the site cites a source
+where it supports a claim and names none for its own voice. A model
+Reflection or Field note stands beside a made-up recording, because a
+recording and a published note do different jobs and the writer's work is
+the way from one to the other. `site check` holds the companion's
+passages to its four refusals, and the companion grows as the reference
+does, by observed failure and with the operator's approval.
+[The design](../superpowers/specs/2026-12-05-voice-companion-design.md)
+gives the decisions with their times and reasons.
 
 ## Context
 

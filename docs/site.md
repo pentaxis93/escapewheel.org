@@ -1015,6 +1015,35 @@ The render serves the reference byte for byte at `/voice.md` and lists it
 in `llms.txt`. It gives the file no HTML page, no link from a page, no
 place in the sitemap, and no record in search.
 
+[site/voice-passages.md](../site/voice-passages.md) is the reference's
+companion: made-up model passages at the length of an entry's section,
+for the five sections in which the audit of 4 December 2026 found failing
+sentences. It sets no rule. Each passage is a fenced block labeled with
+its section's name (`function`, `synthesis`, `formulation`, `reflections`,
+or `field-notes`), and it stands beside a block labeled `fails`, a telling
+that fails, or `recording`, a made-up recording.
+[The design](superpowers/specs/2026-12-05-voice-companion-design.md) gives
+the operator's decisions and how the companion changes: by observed
+failure, with the operator's approval, and never by a passage drawn from a
+real entry or a real recording.
+
+`site check` reads the companion's code blocks. It holds each passage to
+the four refusals above, as its section's text in an entry: `reflections`
+and `field-notes` stand where a first person may. It passes over the
+blocks labeled `fails` and `recording`. It refuses a code block that is
+indented or that bears another label or none, a passage that holds no
+word, and a companion in which any of the five sections has no passage. A
+problem names the passage and the line at which its block opens:
+
+```text
+site/voice-passages.md: its <label> passage at line <n>: "<word>" breaks clause <c> of site/voice.md: <rule>
+```
+
+The render serves the companion byte for byte at `/voice-passages.md` and
+lists it in `llms.txt` after the reference. Like the reference, it has no
+HTML page, no link from a page, no place in the sitemap, and no record in
+search.
+
 ## Drafting an entry
 
 An entry is drafted as any content site's is:

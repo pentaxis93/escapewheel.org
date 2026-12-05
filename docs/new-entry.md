@@ -54,6 +54,10 @@ order of work. No 6 Cupel was the first entry carried this way.
   reference, and every text of the site is held to it). `site check`
   holds the part of it a machine can; the rest is held by a reading of
   the draft against the reference, clause by clause.
+  [Its companion](../site/voice-passages.md) shows the voice at the
+  length of a section, in made-up passages, each beside the telling or
+  the recording it is set against. A passage there is a model and no
+  rule.
 - **Every term is defined.** Every term of art the entry uses is defined
   in the glossary, sourced in its own lineage and read by a second reader,
   or reported (step 7).
@@ -397,7 +401,8 @@ entry without one holds none.
 
 Read the copied draft against [the voice reference](../site/voice.md),
 clause by clause: the stance, the general clauses, and each section's own
-clauses. A sentence that fails that reading is left out, or rewritten
+clauses, with [its companion's passages](../site/voice-passages.md) beside
+it for each section at length. A sentence that fails that reading is left out, or rewritten
 without the failure where it also carries the working's own content, and
 reported under section 10.
 
@@ -569,7 +574,8 @@ The page lists the face from the entry alone, with no step of its own.
 
 Read the entry once more against [the voice reference](../site/voice.md):
 the stance, the general clauses, and each section's own clauses, clause
-by clause. Check the routine's form as well: the Formulation opens with
+by clause, with [its companion's passages](../site/voice-passages.md)
+beside it. Check the routine's form as well: the Formulation opens with
 the statement of intent as a block quote, since the entry's head sets that
 quote and rests on it. A draft whose Formulation opens otherwise is reported
 among [the gaps](#10-the-gaps), and the entry is not held back for it: the
