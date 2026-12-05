@@ -390,8 +390,9 @@ The song stands in that list by the operator's decision of 4 December
 song is crafted together with its working, so an observation that bears on
 the song is a real one and is not set aside.
 
-- Fails: Perfusion's last paragraph, which opens: "In an unrelated stretch
-  of work".
+- Fails: Perfusion's last paragraph, as it stood before its re-pass of
+  voice, which opened: "In an unrelated stretch of work". It was cut in
+  that re-pass.
 - Passes: Cupel: "I found myself performing the exact operation of the
   archetype". Nadir: "The coincidence of that opening with this working
   stood out to me as a synchronicity."
