@@ -620,19 +620,6 @@ at = "the paragraph on mysia, tendon and aponeurosis, \"In other places, the mys
 rung = 2
 
 [[term]]
-name = "Fourier transform"
-forms = ["Fourier transform"]
-definition = "The Fourier transform of a real- or complex-valued function f(t) is the function of x defined by (2π)^(−1/2) times the integral of f(t) e^(ixt) dt over the whole real line ([NIST Digital Library of Mathematical Functions, §1.14(i), Eq. 1.14.1](https://dlmf.nist.gov/1.14)). Here the likeness is the site's own: Cupel's notes say the solve's triad acts on lived experience as the transform does, taking its raw, tangled substance and resolving it into separated constituent factors."
-lineage = "mathematics"
-sealed = "a6c1902551be"
-
-[[term.source]]
-cite = "NIST Digital Library of Mathematical Functions, §1.14(i) Fourier Transform"
-url = "https://dlmf.nist.gov/1.14"
-at = "§1.14(i), the sentence \"The Fourier transform of a real- or complex-valued function f(t) is defined by\" and Eq. 1.14.1"
-rung = 2
-
-[[term]]
 name = "Free belief"
 forms = ["free belief"]
 definition = "Austin Osman Spare's term, in *The Book of Pleasure* (1913), glossed there as \"Free belief or energy, i.e., a disappointed desire, not yet an obsession\"; it is left when \"a belief [is] subtracted, that period when disillusionment has taken place,\" and sigils are \"the means of guiding and uniting the partially free belief with an organic desire\" ([*The Book of Pleasure*, \"The Complete Ritual and Doctrine of Magic\" and \"Sigils. Belief with Protection\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). Here the term names the belief left free when a working burns away fixed expectations and narrative commitments."

@@ -584,15 +584,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "The name Austin Osman Spare takes for the speaker of his *Anathema of Zos*: \"Know me as Zos the Goatherd, saviour of myself\"": supported. "Know me as Zos the Goatherd, saviour of myself and of those things I have not yet regretted."
 2. "In these notes it is another name for Zoe: the body taken as a whole, with all its life.": the site's own, marked so.
 
-## Fourier transform (a6c1902551be)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- NIST Digital Library of Mathematical Functions, §1.14(i), Eq. 1.14.1: opened at the passage; names the term; of its discipline; rung 2.
-
-1. "The Fourier transform of a real- or complex-valued function f(t) is …": supported. "The Fourier transform of a real- or complex-valued function f(t) is defined by", with Eq. 1.14.1.
-2. "Here the likeness is the site's own: …": the site's own, marked so.
-
 ## Jhāna (49e57dc6375c)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
