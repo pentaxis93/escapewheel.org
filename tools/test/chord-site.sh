@@ -47,7 +47,10 @@ while IFS="$tab" read -r n face name day; do
   printf 'Made up for the tests.\n\n> A statement\n' > "$e/formulation.md"
   if [ "$first" = yes ]; then
     first=no
-    printf '\n[song]\ntitle = "Silence"\nsha256 = "%s"\nbytes = %s\n' "$song_sha" "$song_bytes" >> "$e/entry.toml"
+    # Its tags stand before the table, which ends the file's own keys; one
+    # value is of two words, and the credit is long enough to turn.
+    printf 'tags = ["condition:made-up", "state:diffused-awareness", "element:void"]\n' >> "$e/entry.toml"
+    printf '\n[song]\ntitle = "Silence"\ncredit = "Made up for the tests, and long enough to turn onto a second line."\nsha256 = "%s"\nbytes = %s\n' "$song_sha" "$song_bytes" >> "$e/entry.toml"
     printf 'A line of silence\nand another\n\nA second stanza\n' > "$e/song.md"
     for section in function synthesis reflections field-notes; do
       printf 'A line made up for the tests: %s.\n' "$section" > "$e/$section.md"

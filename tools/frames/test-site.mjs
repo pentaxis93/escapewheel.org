@@ -969,10 +969,114 @@ window.ready = true;
       check(await sideways(p), `at ${width} px the song's page does not scroll sideways`);
       await p.close();
     }
+    // The art's column is held in view: in a window 760 px high, scrolled
+    // as far into the text as the column is held, which is until the entry
+    // itself ends, the whole of the art, the dial, the audio control and
+    // the credit, is within the window, and the head has left it.
+    {
+      const p = await full.newPage({ viewport: { width: 1280, height: 760 } });
+      await p.goto(entry);
+      await p.waitForFunction(() => document.documentElement.dataset.faces === "settled");
+      const art = await p.evaluate(async () => {
+        const box = s => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, height: r.height }; };
+        // The column is held 32 px from the window's top while the entry
+        // reaches below it; this is the last such place.
+        scrollTo(0, box(".entry").bottom + scrollY - box(".entry-face").height - 33);
+        await new Promise(ok => setTimeout(ok, 200));
+        return { scrolled: scrollY, head: box(".entry-head"), face: box(".entry-face"), dial: box(".entry-face .dial"), audio: box(".entry-face audio"), credit: box(".entry-face .song-credit"), height: innerHeight };
+      });
+      check(art.head.bottom < 0 && art.face.top >= 0 && art.dial.top >= 0 && art.audio.bottom <= art.height && art.credit.bottom <= art.height && art.face.bottom <= art.height, `at 1280 by 760 px, scrolled ${Math.round(art.scrolled)} px into the text, past the head, the whole art is in the window (${Math.round(art.face.top)} to ${Math.round(art.face.bottom)} of ${art.height})`);
+      // A wide screen's places: the song under the dial in the left column,
+      // the lyrics opening the right column under the head, the facts
+      // between the lyrics and the first section after them.
+      const places = await p.evaluate(async () => {
+        scrollTo(0, 0);
+        await new Promise(ok => setTimeout(ok, 100));
+        const box = s => document.querySelector(s).getBoundingClientRect();
+        const dial = box(".entry-face .dial"), song = box(".entry-face .song"), head = box(".entry-head"), lyrics = box("#lyrics"), facts = box(".facts"), first = box(".facts ~ .section");
+        return { under: song.top >= dial.bottom && song.right <= head.left, opens: lyrics.left >= head.left - 1 && lyrics.top >= head.bottom, between: facts.top >= lyrics.bottom && facts.bottom <= first.top };
+      });
+      check(places.under && places.opens && places.between, `at 1280 px the song stands under the dial, the lyrics open the text under the head, and the facts stand before the first section (${JSON.stringify(places)})`);
+      await p.close();
+    }
+    // A link to the song, where the art's column is held, leaves the page
+    // where it opens, with the head and the song's heading both in view.
+    {
+      const p = await full.newPage({ viewport: { width: 1280, height: 800 } });
+      await p.goto(`${entry}#song`);
+      await p.waitForFunction(() => document.documentElement.dataset.faces === "settled");
+      const at = await p.evaluate(() => { const h = document.getElementById("song").getBoundingClientRect(), head = document.querySelector(".entry-head").getBoundingClientRect(); return { scrolled: scrollY, heading: h.top >= 0 && h.bottom <= innerHeight, head: head.top >= 0 }; });
+      check(at.scrolled === 0 && at.heading && at.head, `at 1280 by 800 px a link to #song leaves the page not scrolled, the head and the song's heading in view (${JSON.stringify(at)})`);
+      await p.close();
+    }
+    // The song's own sign, pressed on a page already scrolled where the
+    // column is held, keeps the song's heading in view (the page moves; the
+    // design's Limits say by how much).
+    {
+      const p = await full.newPage({ viewport: { width: 1280, height: 800 } });
+      await p.goto(entry);
+      await p.waitForFunction(() => document.documentElement.dataset.faces === "settled");
+      await p.evaluate(() => scrollTo(0, 1200));
+      await p.hover("#song");
+      await p.click("#song .anchor");
+      await p.waitForTimeout(300);
+      const at = await p.evaluate(() => { const h = document.getElementById("song").getBoundingClientRect(); return { scrolled: scrollY, top: h.top, bottom: h.bottom, height: innerHeight }; });
+      check(at.top >= 0 && at.bottom <= at.height, `at 1280 by 800 px the song's own sign, pressed 1200 px down, keeps its heading in view (now ${Math.round(at.scrolled)} px down, the heading at ${Math.round(at.top)})`);
+      await p.close();
+    }
+    // Nothing under the dial moves when the forms' control shows: the
+    // song's heading stands at one place before the face is drawn and after.
+    for (const width of [1280, 390]) {
+      const p = await full.newPage({ viewport: { width, height: 900 } });
+      await p.route("**/faces/**", async route => { await new Promise(ok => setTimeout(ok, 600)); await route.continue(); });
+      await p.goto(entry, { waitUntil: "domcontentloaded" });
+      const top = () => p.evaluate(() => document.getElementById("song").getBoundingClientRect().top + scrollY);
+      await p.evaluate(() => document.fonts.ready);
+      const before = await top();
+      const hidden = await p.evaluate(() => document.querySelector(".entry-face .forms").hidden);
+      await p.waitForFunction(() => document.documentElement.dataset.faces === "settled");
+      const after = await top();
+      const shown = await p.evaluate(() => !document.querySelector(".entry-face .forms").hidden);
+      check(hidden && shown && Math.abs(after - before) < 1, `at ${width} px the song's heading does not move when the forms' control shows (${Math.round(before)} then ${Math.round(after)}, hidden ${hidden}, shown ${shown})`);
+      await p.close();
+    }
+    // One label column, the facts' heading out of sight, and nothing
+    // sideways, with tags of two words in the list.
+    for (const width of [1280, 390, 360]) {
+      const p = await full.newPage({ viewport: { width, height: 900 } });
+      await p.goto(entry);
+      const facts = await p.evaluate(() => {
+        const left = s => document.querySelector(s).getBoundingClientRect().left;
+        const label = document.querySelector(".facts-label").getBoundingClientRect();
+        const first = document.querySelector(".facts > :not(.facts-label)").getBoundingClientRect();
+        const block = document.querySelector(".facts").getBoundingClientRect();
+        return { data: left(".facts .data dd"), tags: left(".facts .tags dd"), label: label.width <= 1 && label.height <= 1, room: first.top - block.top };
+      });
+      check(Math.abs(facts.data - facts.tags) < 1, `at ${width} px the data's values and the tags' values begin at one left edge (${facts.data} and ${facts.tags})`);
+      check(facts.label && facts.room <= 30, `at ${width} px the facts' heading is out of sight and takes no room (${facts.room} px above the first of the facts)`);
+      check(await sideways(p), `at ${width} px the entry with its song, its lyrics and its facts does not scroll sideways`);
+      await p.close();
+    }
+    // One column's order, and the song's block centered under the dial
+    // where the column is wider than a phone's.
+    {
+      const p = await full.newPage({ viewport: { width: 390, height: 900 } });
+      await p.goto(entry);
+      const order = await p.evaluate(() => [".entry-head", ".entry-face .dial", ".entry-face .song", "#lyrics", ".facts", "#function"].map(s => document.querySelector(s).getBoundingClientRect().top));
+      check(order.every((top, i) => i === 0 || top > order[i - 1]), `at 390 px the head, the dial, the song, the lyrics, the facts and the first section stand in that order (${order.map(Math.round).join(", ")})`);
+      await p.close();
+    }
+    {
+      const p = await full.newPage({ viewport: { width: 800, height: 900 } });
+      await p.goto(entry);
+      const mid = await p.evaluate(() => { const c = s => { const r = document.querySelector(s).getBoundingClientRect(); return (r.left + r.right) / 2; }; return { dial: c(".entry-face .dial"), song: c(".entry-face .song"), width: document.querySelector(".entry-face .song").getBoundingClientRect().width }; });
+      check(Math.abs(mid.dial - mid.song) < 1 && mid.width <= 460, `at 800 px the song's block is centered under the dial and no wider than 460 px (${Math.round(mid.width)} px)`);
+      await p.close();
+    }
     heard.close();
   }
   // A link to a section of an entry arrives by the browser alone: on the
-  // first entry, which holds all six sections and a song, each section's
+  // first entry, which holds all six sections, a song and its lyrics, each's
   // address opens the page with the section's heading in view, wide and at a
   // phone's width, with script off and on, and at a phone's width again with
   // every font answering late; no page holds a disclosure; and the entry does
@@ -982,7 +1086,7 @@ window.ready = true;
   // arrives after the browser has scrolled would show as a heading out of view.
   {
     const entry = `${site.origin}/entries/0-salt-and-void/`;
-    const ids = ["function", "song", "synthesis", "formulation", "crafting", "reflections", "field-notes"];
+    const ids = ["song", "lyrics", "function", "synthesis", "formulation", "crafting", "reflections", "field-notes"];
     const arrivals = [];
     for (const javaScriptEnabled of [false, true]) {
       for (const [width, fontDelay] of [[1280, 0], [390, 0], [390, 600]]) {
@@ -1002,6 +1106,9 @@ window.ready = true;
       for (const id of ids) {
         const p = await context.newPage();
         await p.goto(`${entry}#${id}`);
+        // With script on, the faces settle first, so that a control shown
+        // late cannot move a heading after the measure.
+        if (javaScriptEnabled) await p.waitForFunction(() => document.documentElement.dataset.faces === "settled");
         // The timers are the test's, not the page's, which has none with script off.
         const measure = () => p.evaluate(i => {
           const el = document.getElementById(i);
