@@ -1,11 +1,21 @@
-/* An entry's song (spec 2026-12-02): after the function and role, before
-   the Operational synthesis. Its title is set as the standfirst is, as the lead; the
-   audio's own plain control stands at the measure's width and no wider,
-   so nothing scrolls sideways on a phone; its credit is set in the note's
-   type, quiet; and its lyrics stand open, one stanza to a paragraph with
-   its lines kept. */
-.song .song-title { font: var(--type-lead)/1.4 var(--font-text); margin: 0 0 var(--space-4); text-wrap: pretty; }
-.song audio { display: block; width: 100%; max-width: calc(var(--measure-text) * 1ch); margin: 0 0 var(--space-4); }
-.song .song-credit { font: var(--type-note)/1.4 var(--font-data); color: var(--color-ink-quiet); }
-.song .lyrics { margin: var(--space-2) 0 var(--space-3); }
-.song .lyrics > p { margin: var(--space-3) 0 0; }
+/* An entry's song (spec 2026-12-05): its block stands under the dial, as
+   wide as the art's column and no wider, centered under the dial where the
+   entry is one column. Its heading is the song's title, set as the
+   standfirst is, with the quiet sign after it in the label's own type; the
+   audio's own plain control fills the block; its credit is set in the
+   note's type, quiet. */
+.song { width: 100%; max-width: var(--entry-art); justify-self: center; }
+.song .song-title { font: var(--type-lead)/1.4 var(--font-text); margin: 0 0 var(--space-3); text-wrap: pretty; scroll-margin-top: var(--space-8); }
+.song-title .anchor { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); vertical-align: middle; }
+.song audio { display: block; width: 100%; margin: 0 0 var(--space-3); }
+.song .song-credit { font: var(--type-note)/1.4 var(--font-data); color: var(--color-ink-quiet); margin: 0; }
+/* Where the art's column is held in view the song is on the first screen,
+   so a link to it leaves the page where it opens: the browser scrolls a
+   target no further than its scroll margin, and this one is the window. */
+@media (min-width: 1025px) and (min-height: 760px) {
+  .song .song-title { scroll-margin-top: 100vh; }
+}
+/* Its lyrics open the entry's text: one stanza to a paragraph, its lines
+   kept. */
+.section .lyrics > p { margin: var(--space-3) 0 0; }
+.section .lyrics > p:first-child { margin-top: 0; }

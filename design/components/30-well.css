@@ -20,6 +20,10 @@
    set in ink on the ground reversed, as a pressed key. */
 .forms { display: inline-flex; margin-top: var(--space-3); border: 1px solid var(--color-ink-quiet); border-radius: 999px; padding: 2px; gap: 2px; }
 .forms[hidden] { display: none; }
+/* In an entry's art the control keeps its room while it is hidden, so that
+   the song under it does not move when the face is drawn and the control
+   shows. Hidden so, it takes no focus. */
+.entry-face .well-large .forms[hidden] { display: inline-flex; visibility: hidden; }
 .forms button, .alone-line .full {
   font: var(--font-weight-medium) var(--type-label)/1 var(--font-data); letter-spacing: .16em; text-transform: uppercase;
   color: var(--color-ink-quiet); background: none; border: 0; border-radius: 999px; min-height: calc(var(--type-label) * 2.5); padding: 0 calc(var(--type-label) * 1.25); cursor: pointer;
