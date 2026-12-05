@@ -2,4 +2,4 @@ number = 2
 name = "Datum Zero"
 face = "datum-zero"
 published = 2026-11-27
-tags = ["direction:clearing", "condition:reactivity", "condition:rumination", "condition:lust-of-result", "condition:bracing", "state:grounding", "state:neutrality", "state:equilibrium", "lineage:alchemy", "lineage:spare", "element:earth", "element:fire", "body:nervous-system", "body:musculoskeletal"]
+tags = ["condition:reactivity", "condition:rumination", "condition:lust-of-result", "condition:bracing", "state:grounding", "state:neutrality", "state:equilibrium", "lineage:alchemy", "lineage:spare", "element:earth", "element:fire", "body:nervous-system", "body:musculoskeletal"]

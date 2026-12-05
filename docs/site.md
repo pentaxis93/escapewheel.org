@@ -54,7 +54,7 @@ station lists its faces. An entry holds:
   name = "Panthera"          # the face's name, as its manifest gives it
   face = "panthera"
   published = 2026-11-30     # the day the entry goes up
-  tags = ["direction:charging", "condition:bracing"]  # optional: the operator's tags
+  tags = ["condition:bracing", "state:vitality"]  # optional: the operator's tags
   library = "https://…"      # optional: the face's page in its public library
   corrected = 2026-12-03     # optional: the day its text or tags were last corrected
   ```
@@ -67,9 +67,7 @@ station lists its faces. An entry holds:
   ([The two orders](#the-two-orders)). `site check` refuses one that is not
   a day alone or is earlier than `published`.
 
-  A tag is a facet and a value, `facet:value`. The facets are six:
-  `direction` (how the face works, `clearing` or `charging`, exactly one on
-  a tagged entry),
+  A tag is a facet and a value, `facet:value`. The facets are five:
   `condition` (what the face meets), `state` (what it cultivates), `lineage`
   (the tradition or taxonomy it is anchored in), `element` (`void`, `earth`,
   `water`, `fire` or `air`) and `body` (the body system or somatic locus). A
@@ -81,6 +79,19 @@ station lists its faces. An entry holds:
   [tags](superpowers/specs/2026-11-25-sigil-library-design.md): the operator
   is asked only about a real conflict or a special case. An entry with none
   has none.
+
+  No tag says whether a working clears or charges. The strand its station
+  stands in says it, in `site/wheel/`, and an entry's place derives it from
+  there: where the station's group is a braid of two strands, the place
+  line at the head of the page and in its twin gives the strand's heading
+  before the station, as the part's page writes it ("Charging, by the five
+  vāyus: Apāna"). `site check` refuses a tag under `direction` or
+  `strand`. This is the operator's decision of 2026-12-05 (17:35Z),
+  recorded in
+  [ADR 0017](adr/0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md):
+  a hand-typed tag beside the Wheel's structure can only agree with it or
+  be wrong, and Nadir's `direction:clearing` was wrong. It supersedes the
+  `direction` facet, one on every tagged entry.
 
   A word of a value that the site shows otherwise than it is written has a
   line in `site/tags.toml`, under `[shown]`: the word as written and the

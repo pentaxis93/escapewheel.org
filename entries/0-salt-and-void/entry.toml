@@ -3,7 +3,6 @@ name = "Salt & Void"
 face = "salt-and-void"
 published = 2026-11-27
 tags = [
-  "direction:clearing",
   "condition:mental-noise",
   "condition:obsession",
   "condition:rumination",

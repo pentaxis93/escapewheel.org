@@ -536,6 +536,11 @@ three to five; it is a special case, by the operator's word. The
 direction stays: a direction is the face's own way of working, and says
 nothing of a strand of the Braid, which this face has not.
 
+*Superseded on 2026-12-05 (17:35Z), by the operator's decision recorded in
+[ADR 0017](../../adr/0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md):
+the direction facet is removed, since whether a working clears or charges is
+said by its strand alone, and Unison, which stands in no strand, carries none.*
+
 ### Perfusion (`entries/9-perfusion/`)
 
 **`field-notes.md`,** the second paragraph:
@@ -600,6 +605,8 @@ is kept by the people and sessions who correct an entry, and
 Of an entry's tags, `site check` holds only that it has exactly one
 direction; the other ranges are kept by review. So Unison's two
 conditions pass the check, and need no exemption built for them.
+(Since 2026-12-05, by ADR 0017, there is no direction, and every range is
+kept by review.)
 
 ## The documents and records
 

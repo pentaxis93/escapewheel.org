@@ -2,4 +2,4 @@ number = 1
 name = "Panthera"
 face = "panthera"
 published = 2026-11-27
-tags = ["direction:charging", "condition:disembodiment", "condition:lethargy", "condition:hesitation", "condition:depletion", "state:vitality", "state:physical-grace", "state:poise", "lineage:chaos-magic", "lineage:spare", "element:fire", "body:musculoskeletal", "body:cardiovascular", "body:nervous-system"]
+tags = ["condition:disembodiment", "condition:lethargy", "condition:hesitation", "condition:depletion", "state:vitality", "state:physical-grace", "state:poise", "lineage:chaos-magic", "lineage:spare", "element:fire", "body:musculoskeletal", "body:cardiovascular", "body:nervous-system"]

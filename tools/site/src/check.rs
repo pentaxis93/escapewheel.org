@@ -770,15 +770,15 @@ fn listed(words: &[&str], last: &str) -> String {
 }
 
 /// An entry's tags are each a facet and a value, as `condition:rumination`:
-/// the facet one of the six, the value lowercase words joined by hyphens,
-/// a direction's and an element's from their closed sets, and none listed
-/// twice. An entry with tags has exactly one direction. Each tag has a page of
-/// its own, `/tags/<facet>/<value>/`: two tags that share one are one tag
-/// written two ways.
+/// the facet one of the five, the value lowercase words joined by hyphens,
+/// an element's from its closed set, and none listed twice. No tag says
+/// whether a working clears or charges: the strand its station stands in
+/// says it, in `site/wheel/`. Each tag has a page of its own,
+/// `/tags/<facet>/<value>/`: two tags that share one are one tag written two
+/// ways.
 fn tags(at: &str, tags: &[String], pages: &mut BTreeMap<String, String>) -> Vec<String> {
     let mut problems = Vec::new();
     let mut seen = BTreeSet::new();
-    let mut directions = 0;
     for tag in tags {
         let Some((key, value)) = source::halves(tag) else {
             problems.push(format!(
@@ -786,6 +786,12 @@ fn tags(at: &str, tags: &[String], pages: &mut BTreeMap<String, String>) -> Vec<
             ));
             continue;
         };
+        if STRANDS_OWN.contains(&key) {
+            problems.push(format!(
+                "{at}: the tag {tag:?}: whether a working clears or charges is not tagged; the strand its station stands in says it, in site/wheel/"
+            ));
+            continue;
+        }
         let Some((facet, _)) = source::faceted(tag) else {
             let keys: Vec<&str> = source::FACETS.iter().map(|f| f.key).collect();
             problems.push(format!(
@@ -794,9 +800,6 @@ fn tags(at: &str, tags: &[String], pages: &mut BTreeMap<String, String>) -> Vec<
             ));
             continue;
         };
-        if facet.key == "direction" {
-            directions += 1;
-        }
         if !value_plain(value) {
             problems.push(format!(
                 "{at}: the tag {tag:?}: its value is not lowercase words joined by hyphens"
@@ -838,18 +841,13 @@ fn tags(at: &str, tags: &[String], pages: &mut BTreeMap<String, String>) -> Vec<
             }
         }
     }
-    if !tags.is_empty() && directions != 1 {
-        let named = if directions == 0 {
-            "no direction".to_owned()
-        } else {
-            format!("{directions} directions")
-        };
-        problems.push(format!(
-            "{at}: its tags name {named}; a tagged entry has exactly one"
-        ));
-    }
     problems
 }
+
+/// The facets that once said, beside the Wheel, whether a working clears or
+/// charges: `strand`, and then `direction`. A tag under either is refused
+/// with the reason, since the strand alone says it (ADR 0017).
+const STRANDS_OWN: [&str; 2] = ["direction", "strand"];
 
 /// The table of the words shown otherwise than written holds only what the
 /// tags use: each key one word of a tag's value in use, as written, or a

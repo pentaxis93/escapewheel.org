@@ -2,4 +2,5 @@ number = 5
 name = "Nadir"
 face = "nadir"
 published = 2026-11-27
-tags = ["direction:clearing", "condition:stagnation", "condition:holding-on", "condition:lethargy", "state:release", "state:downward-flow", "state:grounding", "state:completion", "lineage:yoga", "lineage:spare", "element:earth", "element:air", "body:digestive", "body:pelvic-floor", "body:nervous-system"]
+corrected = 2026-12-05
+tags = ["condition:stagnation", "condition:holding-on", "condition:lethargy", "state:release", "state:downward-flow", "state:grounding", "state:completion", "lineage:yoga", "lineage:spare", "element:earth", "element:air", "body:digestive", "body:pelvic-floor", "body:nervous-system"]

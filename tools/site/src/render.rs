@@ -808,6 +808,9 @@ struct Place<'a> {
     /// Its group in the part, if the part has groups.
     group: Option<&'a str>,
     set: &'a Set,
+    /// The strand it stands in, by its heading, where its group is a braid:
+    /// the one place that says whether its working clears or charges.
+    strand: Option<&'a str>,
     station: &'a Station,
 }
 
@@ -833,6 +836,7 @@ impl Place<'_> {
 fn place<'a>(parts: &'a [Part], face: &str) -> Option<Place<'a>> {
     parts.iter().find_map(|part| {
         part.groups().into_iter().find_map(|(group, sets)| {
+            let braid = source::braids(&sets);
             sets.into_iter().find_map(|set| {
                 set.stations
                     .iter()
@@ -841,6 +845,7 @@ fn place<'a>(parts: &'a [Part], face: &str) -> Option<Place<'a>> {
                         part,
                         group,
                         set,
+                        strand: set.heading.as_deref().filter(|_| braid),
                         station,
                     })
             })
@@ -2395,9 +2400,16 @@ fn entry_page(
                 escape(g)
             );
         }
+        // In a braid, the strand stands before the station, as the part's
+        // own ledger writes it: whether the working clears or charges is
+        // said by its strand alone.
+        let strand = p
+            .strand
+            .map(|h| format!("{}: ", escape(h)))
+            .unwrap_or_default();
         let _ = write!(
             head,
-            " / <a href=\"{}\">{}</a></nav>",
+            " / {strand}<a href=\"{}\">{}</a></nav>",
             p.href(),
             escape(&p.station.name)
         );
@@ -2863,7 +2875,8 @@ mod twin {
             if let Some(g) = p.group {
                 let _ = write!(out, " / {g}");
             }
-            let _ = writeln!(out, " / {}", p.station.name);
+            let strand = p.strand.map(|h| format!("{h}: ")).unwrap_or_default();
+            let _ = writeln!(out, " / {strand}{}", p.station.name);
         }
         // Its chord, where its station holds one: the faces in casting
         // order, each but its own a link to its entry's twin.
@@ -3174,7 +3187,7 @@ mod twin {
         if entries.iter().any(|(e, _)| !e.facts.tags.is_empty()) {
             let _ = writeln!(
                 out,
-                "- [Tags]({origin}{TAGS}index.md): the entries by tag, in six facets: direction, condition, state, lineage, element, and body"
+                "- [Tags]({origin}{TAGS}index.md): the entries by tag, in five facets: condition, state, lineage, element, and body"
             );
         }
         let _ = writeln!(

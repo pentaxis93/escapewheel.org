@@ -87,7 +87,7 @@ pub struct Song {
     pub bytes: u64,
 }
 
-/// One of the six facets a tag is under.
+/// One of the five facets a tag is under.
 #[derive(Debug, PartialEq, Eq)]
 pub struct Facet {
     /// Its name in a tag and in an address, as `condition`.
@@ -103,14 +103,7 @@ pub struct Facet {
 }
 
 /// The facets, in the order a page shows them.
-pub const FACETS: [Facet; 6] = [
-    Facet {
-        key: "direction",
-        label: "Direction",
-        heading: "Directions",
-        note: "Which of the Braid's two movements a working names: clearing, as emptying, grounding, dissolving, or eliminating; or charging, as igniting, receiving, energizing, or circulating.",
-        closed: Some(&["clearing", "charging"]),
-    },
+pub const FACETS: [Facet; 5] = [
     Facet {
         key: "condition",
         label: "Condition",
@@ -155,7 +148,7 @@ pub fn halves(tag: &str) -> Option<(&str, &str)> {
     tag.split_once(':')
 }
 
-/// The facet a tag is under and its value, when the facet is one of the six.
+/// The facet a tag is under and its value, when the facet is one of the five.
 #[must_use]
 pub fn faceted(tag: &str) -> Option<(&'static Facet, &str)> {
     let (key, value) = halves(tag)?;

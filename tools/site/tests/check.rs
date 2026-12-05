@@ -1377,19 +1377,12 @@ fn a_tag_is_a_facet_and_a_value_under_the_facets_rules() {
     common::fact(
         s.path(),
         "0-salt-and-void",
-        "tags = [\"direction:clearing\", \"condition:made-up\", \"condition:fixture\", \"state:made-up\", \"state:suññatā\", \"lineage:test-3\", \"element:void\", \"element:earth\", \"body:fixture\"]",
+        "tags = [\"condition:made-up\", \"condition:fixture\", \"state:made-up\", \"state:suññatā\", \"lineage:test-3\", \"element:void\", \"element:earth\", \"body:fixture\"]",
     );
-    common::fact(
-        s.path(),
-        "1-panthera",
-        "tags = [\"direction:charging\", \"condition:made-up\"]",
-    );
+    common::fact(s.path(), "1-panthera", "tags = [\"condition:made-up\"]");
     assert_eq!(problems(s.path()), Vec::<String>::new());
     let checked = check(s.path()).unwrap();
-    assert_eq!(
-        checked.entries[1].0.facts.tags,
-        ["direction:charging", "condition:made-up"]
-    );
+    assert_eq!(checked.entries[1].0.facts.tags, ["condition:made-up"]);
     // An entry need carry no tag at all.
     let untagged = site();
     entry(untagged.path(), 0, "salt-and-void", "Salt & Void");
@@ -1398,81 +1391,78 @@ fn a_tag_is_a_facet_and_a_value_under_the_facets_rules() {
     for (tags, problem) in [
         // A tag is a facet and a value.
         (
-            "[\"direction:charging\", \"made-up\"]",
+            "[\"made-up\"]",
             "entries/1-panthera: the tag \"made-up\" is not a facet and a value, as condition:rumination",
         ),
         (
-            "[\"direction:charging\", \"condition:made:up\"]",
+            "[\"condition:made:up\"]",
             "entries/1-panthera: the tag \"condition:made:up\": its value is not lowercase words joined by hyphens",
         ),
         // The facets are a closed set.
         (
-            "[\"direction:charging\", \"mood:made-up\"]",
-            "entries/1-panthera: the tag \"mood:made-up\": mood is not a facet; the facets are direction, condition, state, lineage, element and body",
+            "[\"mood:made-up\"]",
+            "entries/1-panthera: the tag \"mood:made-up\": mood is not a facet; the facets are condition, state, lineage, element and body",
         ),
         (
-            "[\"direction:charging\", \"Condition:made-up\"]",
+            "[\"Condition:made-up\"]",
             "entries/1-panthera: the tag \"Condition:made-up\": Condition is not a facet",
         ),
         // A value is lowercase words joined by hyphens.
         (
-            "[\"direction:charging\", \"condition:Made-up\"]",
+            "[\"condition:Made-up\"]",
             "entries/1-panthera: the tag \"condition:Made-up\": its value is not lowercase words joined by hyphens",
         ),
         (
-            "[\"direction:charging\", \"condition:made up\"]",
+            "[\"condition:made up\"]",
             "entries/1-panthera: the tag \"condition:made up\": its value is not lowercase words joined by hyphens",
         ),
         (
-            "[\"direction:charging\", \"condition: made\"]",
+            "[\"condition: made\"]",
             "entries/1-panthera: the tag \"condition: made\": its value is not lowercase words joined by hyphens",
         ),
         (
-            "[\"direction:charging\", \"condition:made--up\"]",
+            "[\"condition:made--up\"]",
             "entries/1-panthera: the tag \"condition:made--up\": its value is not lowercase words joined by hyphens",
         ),
         (
-            "[\"direction:charging\", \"condition:-made\"]",
+            "[\"condition:-made\"]",
             "entries/1-panthera: the tag \"condition:-made\": its value is not lowercase words joined by hyphens",
         ),
         (
-            "[\"direction:charging\", \"condition:made-\"]",
+            "[\"condition:made-\"]",
             "entries/1-panthera: the tag \"condition:made-\": its value is not lowercase words joined by hyphens",
         ),
         (
-            "[\"direction:charging\", \"condition:\"]",
+            "[\"condition:\"]",
             "entries/1-panthera: the tag \"condition:\": its value is not lowercase words joined by hyphens",
         ),
         (
-            "[\"direction:charging\", \"condition:a-value-that-runs-on-for-far-longer-than-a-few-words-do\"]",
+            "[\"condition:a-value-that-runs-on-for-far-longer-than-a-few-words-do\"]",
             "its value is longer than 40 characters",
         ),
-        // A direction and an element are each from a closed set.
+        // An element is from a closed set.
         (
-            "[\"direction:made-up\"]",
-            "entries/1-panthera: the tag \"direction:made-up\": a direction is clearing or charging",
-        ),
-        (
-            "[\"direction:charging\", \"element:aether\"]",
+            "[\"element:aether\"]",
             "entries/1-panthera: the tag \"element:aether\": an element is void, earth, water, fire or air",
         ),
         // No tag twice.
         (
-            "[\"direction:charging\", \"body:fixture\", \"body:fixture\"]",
+            "[\"body:fixture\", \"body:fixture\"]",
             "entries/1-panthera: the tag \"body:fixture\" is listed twice",
         ),
-        // A tagged entry has exactly one direction.
+        // No tag says whether a working clears or charges, under the
+        // facet's name or its first: its strand says it.
         (
-            "[\"condition:made-up\"]",
-            "entries/1-panthera: its tags name no direction; a tagged entry has exactly one",
+            "[\"condition:made-up\", \"direction:clearing\"]",
+            "entries/1-panthera: the tag \"direction:clearing\": whether a working clears or charges is not tagged; the strand its station stands in says it, in site/wheel/",
         ),
         (
-            "[\"direction:clearing\", \"direction:charging\"]",
-            "entries/1-panthera: its tags name 2 directions; a tagged entry has exactly one",
+            "[\"strand:charging\"]",
+            "entries/1-panthera: the tag \"strand:charging\": whether a working clears or charges is not tagged; the strand its station stands in says it, in site/wheel/",
         ),
         // Two values that would share a page are one value written two ways.
         (
-            "[\"direction:charging\", \"state:sunnata\"]",
+            "[\"state:sunnata\"]",
             "entries/1-panthera: the tag \"state:sunnata\" has the page /tags/state/sunnata/, which is the tag \"state:suññatā\"'s",
         ),
     ] {
@@ -1498,7 +1488,6 @@ fn the_wheels_own_entries_carry_tags_the_check_accepts() {
     assert_eq!(
         zero.facts.tags,
         [
-            "direction:clearing",
             "condition:mental-noise",
             "condition:obsession",
             "condition:rumination",
@@ -1522,7 +1511,7 @@ fn the_table_of_shown_words_holds_only_what_the_tags_use() {
     common::fact(
         s.path(),
         "0-salt-and-void",
-        "tags = [\"direction:clearing\", \"lineage:five-fixtures\", \"lineage:made-up\"]",
+        "tags = [\"lineage:five-fixtures\", \"lineage:made-up\"]",
     );
     // A word of a value in use, whichever facet holds it, with its form.
     common::words(

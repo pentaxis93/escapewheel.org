@@ -652,7 +652,7 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
     common::write(
         s.path(),
         "entries/0-salt-and-void/entry.toml",
-        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\npublished = 2026-11-26\ntags = [\"direction:clearing\", \"lineage:chaos-magic\", \"lineage:spare\", \"condition:mental-noise\", \"state:vacuity\", \"condition:rumination\", \"state:clarity\", \"condition:stagnation\", \"condition:obsession\"]\n",
+        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\npublished = 2026-11-26\ntags = [\"lineage:chaos-magic\", \"lineage:spare\", \"condition:mental-noise\", \"state:vacuity\", \"condition:rumination\", \"state:clarity\", \"condition:stagnation\", \"condition:obsession\"]\n",
     );
     common::write(
         s.path(),
@@ -1112,7 +1112,7 @@ fn the_voice_reference_is_served_as_written_and_listed_in_llms_txt() {
     common::fact(
         s.path(),
         "0-salt-and-void",
-        "tags = [\"direction:clearing\"]",
+        "tags = [\"condition:made-up\"]",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
@@ -2473,15 +2473,14 @@ fn a_new_entry_leaves_the_braid_in_its_order() {
 }
 
 #[test]
-fn a_workings_strand_is_its_place_and_its_entrys_direction_is_its_own() {
+fn a_workings_strand_is_said_by_its_place_alone() {
     let s = site();
     first_pass(s.path());
-    // Apana stands in the charging strand, and its entry's direction is
-    // clearing: the strand is where the braid places a working, and the
-    // direction is how its face works. Neither answers to the other.
-    common::fact(s.path(), "5-nadir", "tags = [\"direction:clearing\"]");
+    common::fact(s.path(), "5-nadir", "tags = [\"element:earth\"]");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
+    // Apana stands in the charging strand. Its entry's place says so, as the
+    // Hub's ledger does, and no tag says otherwise beside it.
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     assert!(
         hub.contains("<li class=\"turn b made\" id=\"apana\">")
@@ -2490,11 +2489,21 @@ fn a_workings_strand_is_its_place_and_its_entrys_direction_is_its_own() {
     );
     let page = fs::read_to_string(out.join("entries/5-nadir/index.html")).unwrap();
     assert!(
-        page.contains("<dt>Direction</dt><dd><a rel=\"tag\" href=\"/tags/direction/clearing/\">clearing</a></dd>"),
+        page.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1\">Pass 1</a> / Charging, by the five winds: <a href=\"/wheel/hub/#apana\">Apana</a></nav>"),
         "{page}"
     );
-    let tag = fs::read_to_string(out.join("tags/direction/clearing/index.html")).unwrap();
-    assert!(tag.contains("/entries/5-nadir/"), "{tag}");
+    let twin = fs::read_to_string(out.join("entries/5-nadir/index.md")).unwrap();
+    assert!(
+        twin.contains("\n- Place: [The Hub](/wheel/hub/index.md) / Pass 1 / Charging, by the five winds: Apana\n"),
+        "{twin}"
+    );
+    // A station in a group of one set stands in no strand, and its place
+    // names none.
+    let zero = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    assert!(
+        zero.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / <a href=\"/wheel/hub/#banishing\">Banishing</a></nav>"),
+        "{zero}"
+    );
 }
 
 #[test]
@@ -2699,7 +2708,7 @@ fn with_no_tags_there_are_no_tag_pages() {
     );
     let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
     assert!(
-        !twin.contains("Tags") && !twin.contains("Direction"),
+        !twin.contains("Tags") && !twin.contains("Condition"),
         "{twin}"
     );
     assert!(
@@ -2724,12 +2733,12 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
     common::fact(
         s.path(),
         "0-salt-and-void",
-        "tags = [\"element:void\", \"condition:made-up\", \"state:made-up\", \"direction:clearing\", \"condition:fixture\"]",
+        "tags = [\"element:void\", \"condition:made-up\", \"state:made-up\", \"condition:fixture\"]",
     );
     common::fact(
         s.path(),
         "1-panthera",
-        "tags = [\"direction:charging\", \"condition:made-up\"]",
+        "tags = [\"element:earth\", \"condition:made-up\"]",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
@@ -2743,7 +2752,6 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         page.contains(concat!(
             "<div class=\"entry-body\">\n",
             "<dl class=\"tags\" aria-label=\"Tags\">\n",
-            "<div><dt>Direction</dt><dd><a rel=\"tag\" href=\"/tags/direction/clearing/\">clearing</a></dd></div>\n",
             "<div><dt>Condition</dt><dd><a rel=\"tag\" href=\"/tags/condition/made-up/\">made up</a>, <a rel=\"tag\" href=\"/tags/condition/fixture/\">fixture</a></dd></div>\n",
             "<div><dt>State</dt><dd><a rel=\"tag\" href=\"/tags/state/made-up/\">made up</a></dd></div>\n",
             "<div><dt>Element</dt><dd><a rel=\"tag\" href=\"/tags/element/void/\">void</a></dd></div>\n",
@@ -2754,7 +2762,6 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
     let twin = read("entries/0-salt-and-void/index.md");
     assert!(
         twin.contains(concat!(
-            "- Direction: [clearing](/tags/direction/clearing/index.md)\n",
             "- Condition: [made up](/tags/condition/made-up/index.md), [fixture](/tags/condition/fixture/index.md)\n",
             "- State: [made up](/tags/state/made-up/index.md)\n",
             "- Element: [void](/tags/element/void/index.md)\n",
@@ -2824,10 +2831,12 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
     }
     // A closed facet's values stand in the facet's own order.
     assert!(
-        read("tags/direction/index.html").contains("<ul class=\"tag-index\"><li><a href=\"/tags/direction/clearing/\">clearing</a></li><li><a href=\"/tags/direction/charging/\">charging</a></li></ul>"),
+        read("tags/element/index.html").contains("<ul class=\"tag-index\"><li><a href=\"/tags/element/void/\">void</a></li><li><a href=\"/tags/element/earth/\">earth</a></li></ul>"),
         "{}",
-        read("tags/direction/index.html")
+        read("tags/element/index.html")
     );
+    // No facet says whether a working clears or charges: its strand does.
+    assert!(!out.join("tags/direction").exists());
     // A facet no entry uses has no page.
     assert!(!out.join("tags/lineage").exists());
     assert!(!out.join("tags/body").exists());
@@ -2839,18 +2848,13 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         "<title>Tags · escapewheel.org</title>",
         "<h1>Tags</h1>",
         "<meta name=\"description\" content=\"The tags of the Wheel&#39;s entries, by facet.\">",
-        "<section class=\"facet\" aria-labelledby=\"direction\"><h2 class=\"label\" id=\"direction\"><a href=\"/tags/direction/\">Directions</a></h2>\n<p class=\"facet-note\">Which of the Braid&#39;s two movements a working names: clearing, as emptying, grounding, dissolving, or eliminating; or charging, as igniting, receiving, energizing, or circulating.</p>\n<ul class=\"tag-index\"><li><a href=\"/tags/direction/clearing/\">clearing</a></li>",
         "<section class=\"facet\" aria-labelledby=\"condition\"><h2 class=\"label\" id=\"condition\"><a href=\"/tags/condition/\">Conditions</a></h2>",
         "<li><a href=\"/tags/state/made-up/\">made up</a></li>",
     ] {
         assert!(index.contains(part), "{part:?} in {index}");
     }
     let at = |id: &str| index.find(&format!("id=\"{id}\"")).unwrap();
-    assert!(
-        at("direction") < at("condition")
-            && at("condition") < at("state")
-            && at("state") < at("element")
-    );
+    assert!(at("condition") < at("state") && at("state") < at("element"));
     assert!(
         !index.contains("id=\"lineage\"") && !index.contains("id=\"body\""),
         "{index}"
@@ -2859,10 +2863,9 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         read("tags/index.md"),
         concat!(
             "# Tags\n\n",
-            "## Directions\n\nWhich of the Braid's two movements a working names: clearing, as emptying, grounding, dissolving, or eliminating; or charging, as igniting, receiving, energizing, or circulating.\n\n- [clearing](/tags/direction/clearing/index.md)\n- [charging](/tags/direction/charging/index.md)\n\n",
             "## Conditions\n\nWhat a face meets: the condition its working is set against, by association in its tradition or in the Wheel's reading of it.\n\n- [fixture](/tags/condition/fixture/index.md)\n- [made up](/tags/condition/made-up/index.md)\n\n",
             "## States\n\nThe state a working names, as already so.\n\n- [made up](/tags/state/made-up/index.md)\n\n",
-            "## Elements\n\nA face's element: void, earth, water, fire, or air.\n\n- [void](/tags/element/void/index.md)\n",
+            "## Elements\n\nA face's element: void, earth, water, fire, or air.\n\n- [void](/tags/element/void/index.md)\n- [earth](/tags/element/earth/index.md)\n",
         )
     );
 
@@ -2871,9 +2874,6 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
     let mut last = 0;
     for path in [
         "/tags/",
-        "/tags/direction/",
-        "/tags/direction/clearing/",
-        "/tags/direction/charging/",
         "/tags/condition/",
         "/tags/condition/fixture/",
         "/tags/condition/made-up/",
@@ -2881,6 +2881,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         "/tags/state/made-up/",
         "/tags/element/",
         "/tags/element/void/",
+        "/tags/element/earth/",
     ] {
         let at = sitemap
             .find(&format!(
@@ -2892,7 +2893,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
     }
     let llms = read("llms.txt");
     assert!(
-        llms.contains("- [Tags](https://escapewheel.org/tags/index.md): the entries by tag, in six facets: direction, condition, state, lineage, element, and body\n"),
+        llms.contains("- [Tags](https://escapewheel.org/tags/index.md): the entries by tag, in five facets: condition, state, lineage, element, and body\n"),
         "{llms}"
     );
     // A feed's category carries the tag as written, and a label to read.
@@ -2900,7 +2901,6 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
     assert!(
         feed.contains(concat!(
             "<category term=\"The Hub\"/>\n",
-            "<category term=\"direction:clearing\" label=\"Direction: clearing\"/>\n",
             "<category term=\"condition:made-up\" label=\"Condition: made up\"/>\n",
             "<category term=\"condition:fixture\" label=\"Condition: fixture\"/>\n",
             "<category term=\"state:made-up\" label=\"State: made up\"/>\n",
@@ -2919,7 +2919,7 @@ fn a_tags_words_are_shown_as_the_table_gives_them_and_written_as_they_are() {
     common::fact(
         s.path(),
         "0-salt-and-void",
-        "tags = [\"direction:clearing\", \"condition:fixtural-loops\", \"lineage:five-fixtures\", \"lineage:made\"]",
+        "tags = [\"condition:fixtural-loops\", \"lineage:five-fixtures\", \"lineage:made\"]",
     );
     common::words(
         s.path(),
@@ -2985,7 +2985,7 @@ fn a_tags_words_are_shown_as_the_table_gives_them_and_written_as_they_are() {
     // The search index carries both, so that a result shows the one and a
     // word asked either way finds the tag.
     assert!(
-        read("assets/search.json").contains(",\"tags\":[[\"Direction\",\"clearing\",\"clearing\"],[\"Condition\",\"fixturale loops\",\"fixtural-loops\"],[\"Lineage\",\"five fixtūres\",\"five-fixtures\"],[\"Lineage\",\"Made\",\"made\"]]}"),
+        read("assets/search.json").contains(",\"tags\":[[\"Condition\",\"fixturale loops\",\"fixtural-loops\"],[\"Lineage\",\"five fixtūres\",\"five-fixtures\"],[\"Lineage\",\"Made\",\"made\"]]}"),
         "{}",
         read("assets/search.json")
     );
@@ -3007,7 +3007,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
     common::fact(
         s.path(),
         "0-salt-and-void",
-        "tags = [\"condition:made-up\", \"direction:clearing\"]",
+        "tags = [\"condition:made-up\", \"element:void\"]",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
@@ -3105,12 +3105,14 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
     assert_eq!(
         entry["tags"],
         serde_json::json!([
-            ["Direction", "clearing", "clearing"],
-            ["Condition", "made up", "made-up"]
+            ["Condition", "made up", "made-up"],
+            ["Element", "void", "void"]
         ])
     );
     assert!(
-        index.contains(",\"tags\":[[\"Direction\",\"clearing\",\"clearing\"],[\"Condition\",\"made up\",\"made-up\"]]}"),
+        index.contains(
+            ",\"tags\":[[\"Condition\",\"made up\",\"made-up\"],[\"Element\",\"void\",\"void\"]]}"
+        ),
         "{index}"
     );
     for (i, r) in records.iter().enumerate() {
@@ -3772,7 +3774,7 @@ fn the_sitemap_dates_a_corrected_entry_by_its_correction() {
 fn the_item_of_a_face_with_no_station_is_named_and_filed_by_itself() {
     let s = site();
     common::chords(s.path());
-    common::fact(s.path(), "2-athanor", "tags = [\"direction:clearing\"]");
+    common::fact(s.path(), "2-athanor", "tags = [\"element:void\"]");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let items = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
@@ -3780,7 +3782,7 @@ fn the_item_of_a_face_with_no_station_is_named_and_filed_by_itself() {
     for part in [
         "<title>Athanor</title>",
         "<summary>A made-up line of its own.</summary>",
-        "<category term=\"direction:clearing\" label=\"Direction: clearing\"/>",
+        "<category term=\"element:void\" label=\"Element: void\"/>",
     ] {
         assert!(item.contains(part), "{part} in {item}");
     }
@@ -4583,7 +4585,7 @@ fn a_stationed_entrys_head_and_foot_are_what_they_were() {
     let page = fs::read_to_string(out.join("entries/3-cupel/index.html")).unwrap();
     assert_eq!(
         entry_head(&page),
-        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a> / <a href=\"/wheel/hub/#prana\">Prāṇa</a></nav><div class=\"number\">№ 3</div><h1>Cupel</h1>\n<div class=\"published\">Published <time datetime=\"2026-11-27\">2026-11-27</time></div></header>"
+        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a> / Charging, by the five vāyus: <a href=\"/wheel/hub/#prana\">Prāṇa</a></nav><div class=\"number\">№ 3</div><h1>Cupel</h1>\n<div class=\"published\">Published <time datetime=\"2026-11-27\">2026-11-27</time></div></header>"
     );
     assert!(!page.contains("class=\"apart-note\""), "{page}");
     assert!(
@@ -4592,17 +4594,12 @@ fn a_stationed_entrys_head_and_foot_are_what_they_were() {
     );
 }
 
-/// The made-up Wheel with chords, Cupel and Athanor tagged `state:vitality`
-/// and, as every tagged entry is, with one direction.
+/// The made-up Wheel with chords, Cupel and Athanor tagged `state:vitality`.
 fn chords_tagged() -> tempfile::TempDir {
     let s = site();
     common::chords(s.path());
     for entry in ["3-cupel", "2-athanor"] {
-        common::fact(
-            s.path(),
-            entry,
-            "tags = [\"direction:charging\", \"state:vitality\"]",
-        );
+        common::fact(s.path(), entry, "tags = [\"state:vitality\"]");
     }
     s
 }
@@ -4853,11 +4850,11 @@ fn a_tags_page_lists_faces_each_under_its_station() {
     let s = site();
     common::chords(s.path());
     for entry in ["2-tide-basin", "2-nadir"] {
-        common::fact(s.path(), entry, "tags = [\"direction:clearing\"]");
+        common::fact(s.path(), entry, "tags = [\"element:earth\"]");
     }
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("tags/direction/clearing/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("tags/element/earth/index.html")).unwrap();
     assert_eq!(entry_order(&page), ["2-tide-basin", "2-nadir"], "{page}");
     assert_eq!(
         page.matches("<li class=\"station made\">").count(),
@@ -4883,7 +4880,7 @@ fn a_tags_page_lists_faces_each_under_its_station() {
 fn a_faces_page_shows_its_chord_after_its_face_and_before_its_tags() {
     let s = site();
     common::chords(s.path());
-    common::fact(s.path(), "2-meniscus", "tags = [\"direction:clearing\"]");
+    common::fact(s.path(), "2-meniscus", "tags = [\"element:water\"]");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let page = fs::read_to_string(out.join("entries/2-meniscus/index.html")).unwrap();

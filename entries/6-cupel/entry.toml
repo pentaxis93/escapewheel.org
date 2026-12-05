@@ -2,4 +2,4 @@ number = 6
 name = "Cupel"
 face = "cupel"
 published = 2026-11-27
-tags = ["direction:clearing", "condition:mental-noise", "condition:stagnation", "condition:rumination", "condition:reactivity", "state:discernment", "state:clarity", "state:boundary", "lineage:alchemy", "lineage:spare", "element:fire", "element:earth", "body:nervous-system"]
+tags = ["condition:mental-noise", "condition:stagnation", "condition:rumination", "condition:reactivity", "state:discernment", "state:clarity", "state:boundary", "lineage:alchemy", "lineage:spare", "element:fire", "element:earth", "body:nervous-system"]

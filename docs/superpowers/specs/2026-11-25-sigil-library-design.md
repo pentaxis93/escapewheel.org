@@ -1050,6 +1050,13 @@ order:
   circulating). A tagged entry has exactly one. A direction is the face's
   own, and a strand is the braid's placement of a working: a working in a
   pass's charging strand may have an entry whose direction is clearing.
+
+  *Superseded on 2026-12-05 (17:35Z), by the operator's decision recorded
+  in [ADR 0017](../../adr/0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md):
+  the facet is removed, and whether a working clears or charges is said by
+  its strand alone, in `site/wheel/`, from which an entry's place derives
+  it. Their reason: a hand-typed tag beside the Wheel's structure can only
+  agree with it or be wrong, and it was wrong. The facets are five.*
 - `condition`: what the face meets, the condition its working is set
   against, by association in its tradition or in the Wheel's reading of it,
   as `mental-noise`.
@@ -1083,7 +1090,8 @@ case. This is the operator's decision of 27 November 2026, and replaces the
 earlier rule that a facet's count was their judgment; they gave no reason.
 An entry carries, of each facet:
 
-- `direction`: exactly one, `clearing` or `charging`;
+- `direction`: exactly one, `clearing` or `charging` (removed on
+  2026-12-05, by ADR 0017);
 - `condition`: three to five;
 - `state`: two to four;
 - `lineage`: one to three, at the level of the tradition, as `alchemy` or
@@ -1093,7 +1101,9 @@ An entry carries, of each facet:
 
 A tag of the vocabulary is reused before a new one is coined, and no tag names
 a private health condition. `site check` holds the direction to exactly one;
-the other ranges are kept by review.
+the other ranges are kept by review. (Since 2026-12-05, by ADR 0017, there
+is no direction, and `site check` refuses a tag under `direction` or
+`strand`; every range is kept by review.)
 
 **A tag's words as shown.** A value is written plainly, since it is also an
 address, but the site's own words keep a transliteration's marks and a
@@ -1323,7 +1333,9 @@ proves that:
 - an entry's tags are each a facet and a value: the facet one of the six,
   the value lowercase words joined by hyphens, a direction's and an
   element's from their closed sets, none listed twice, exactly one
-  direction on a tagged entry, and no two tags across the entries sharing a page;
+  direction on a tagged entry, and no two tags across the entries sharing a page
+  (since 2026-12-05, by ADR 0017, the facets are five, with no direction, and
+  a tag under `direction` or `strand` is refused);
 - each key of `site/tags.toml` is one word of a tag's value in use, with a
   form to show that is not the word itself, or a whole value in use;
 - an entry's `library`, where it has one, is an `https` URL, and so is the
