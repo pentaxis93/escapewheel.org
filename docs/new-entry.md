@@ -44,9 +44,10 @@ order of work. No 6 Cupel was the first entry carried this way.
   hold people and places that do not go public. The session never has
   them, and nothing of them is copied into an entry. This is the
   operator's constraint. The keepers' store of songs, a directory on Babbie
-  outside every repository, is read the same way: it holds one file of the
-  song's, named by the hash `working.toml` gives, and the routine reads
-  that file and nothing else there ([The song's audio](#the-songs-audio)).
+  outside every repository, is read the same way: it holds each song's
+  master and the MP3 made from it, and the routine reads the MP3 named by
+  the hash `working.toml` gives and nothing else there
+  ([The song's audio](#the-songs-audio)).
 - **The voice is the site's.** Every section is written and read against
   [the voice reference](../site/voice.md): the stance, the general
   clauses, and the section's own clauses, the Field notes' among them
@@ -377,13 +378,14 @@ here.
 
 Where a working's folder supplies a song, it joins the entry by the format
 in [docs/site.md](site.md#a-song). The entry's `entry.toml` takes the
-`[song]` table of `working.toml`, field for field, after `tags`; the
-entry's `song.md` is the folder's `entry/song.md`, where there is one, and
-a song without words has none. The song's making is the Morphology's Sonic
-Transmutation, and is joined into `crafting.md` by the entry's routine and
-not by the draft, since the face's and the song's makings are written apart
-and the face's may be rewritten until the entry is published. The joined
-`crafting.md` holds:
+`title`, `credit`, `sha256` and `bytes` of `working.toml`'s `[song]`, in
+that order, after `tags`, and not its `[song.master]`, since the site
+serves the MP3 and never the master; the entry's `song.md` is the folder's
+`entry/song.md`, where there is one, and a song without words has none.
+The song's making is the Morphology's Sonic Transmutation, and is joined
+into `crafting.md` by the entry's routine and not by the draft, since the
+face's and the song's makings are written apart and the face's may be
+rewritten until the entry is published. The joined `crafting.md` holds:
 
 - the face's paragraph or paragraphs, as the draft's `entry/crafting.md`
   gives them, then the paragraph of `entry/song-crafting.md`, before the
@@ -440,8 +442,10 @@ routine never puts a face there by its own judgment.
 ### The song's audio
 
 The audio of a song is in no repository. The keepers' store holds it on
-Babbie, outside every checkout, as one file for each song, named by the
-SHA-256 of its bytes, which is the `sha256` of the working's `[song]`:
+Babbie, outside every checkout: each song's master, the WAV of its chosen
+clip, and the MP3 made from it, each named by the SHA-256 of its own
+bytes. The MP3 is the site's, and its hash is the `sha256` of the
+working's `[song]`:
 
 ```sh
 song=~/.local/share/sigil-songs/<sha256>.mp3

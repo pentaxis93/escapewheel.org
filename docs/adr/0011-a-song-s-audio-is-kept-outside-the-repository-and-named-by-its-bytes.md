@@ -56,6 +56,17 @@ The site's half of it:
   and backing it up are weforge-infra's.** The contract between the two
   changes is the address, and that a file at an address never changes.
 
+**The song's master,** by the operator's decision made at 16:27Z on 5
+December 2026, which adds to the above and supersedes none of it: a song's
+master is its WAV. A working's chosen clip is downloaded once, as WAV, and
+kept in the keepers' store on Babbie; the MP3 the site serves is made from
+that master, automatically, at a variable bitrate. Their reason: the songs
+are the masters of the site's works, and a download credit is a work the
+site can use, so no song spends two. The master is named by its own bytes
+beside the MP3, in the store and in the working's record, and never
+reaches the site: the entry names the MP3 alone, and the address, the
+proofs and the placing above are the MP3's as before.
+
 Naming a file by its bytes gives four things. A file at an address never
 changes, so it can be cached for good and backed up by plain copying. A
 corrected song is a new address, so an old link cannot play the wrong
