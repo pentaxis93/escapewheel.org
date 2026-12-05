@@ -134,8 +134,8 @@ fn an_empty_site_renders() {
         "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\n<link rel=\"icon\" href=\"/assets/mark-small.svg\" type=\"image/svg+xml\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">",
         "<p>Notes from the escapement</p>",
         "<section class=\"lead\">\n<div class=\"genesis\">",
-        // The copy says that more are coming.
-        "few of its faces exist. More are on their way, and\n<a href=\"/feed.xml\">the feed</a> follows the unfolding.</p>\n</section>\n<h2 class=\"label\">The five domains</h2>",
+        // The copy closes on the feed, which follows the unfolding.
+        "few of its faces exist;\n<a href=\"/feed.xml\">the feed</a> follows the unfolding.</p>\n</section>\n<h2 class=\"label\">The five domains</h2>",
     ] {
         assert!(home.contains(part), "{part:?} in {home}");
     }
@@ -297,7 +297,7 @@ fn the_wheel_is_five_domains_drawn_as_one_dial() {
         "{twin}"
     );
     assert!(
-        twin.contains("\nIts passes are worked out when the Wheel reaches it.\n\n1. **Somatic and material**: Grounds"),
+        twin.contains("\nIts passes are worked out when the Wheel reaches it.\n\n1. **Somatic and material**: The element"),
         "{twin}"
     );
     // The Hub is the center: it has no seeds, and the layers are not its.
@@ -2826,7 +2826,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         "<title>Tags · escapewheel.org</title>",
         "<h1>Tags</h1>",
         "<meta name=\"description\" content=\"The tags of the Wheel&#39;s entries, by facet.\">",
-        "<section class=\"facet\" aria-labelledby=\"direction\"><h2 class=\"label\" id=\"direction\"><a href=\"/tags/direction/\">Directions</a></h2>\n<p class=\"facet-note\">The way a face works: clearing empties, grounds, dissolves, or eliminates; charging ignites, receives, energizes, or circulates.</p>\n<ul class=\"tag-index\"><li><a href=\"/tags/direction/clearing/\">clearing</a></li>",
+        "<section class=\"facet\" aria-labelledby=\"direction\"><h2 class=\"label\" id=\"direction\"><a href=\"/tags/direction/\">Directions</a></h2>\n<p class=\"facet-note\">Which of the Braid&#39;s two movements a working names: clearing, as emptying, grounding, dissolving, or eliminating; or charging, as igniting, receiving, energizing, or circulating.</p>\n<ul class=\"tag-index\"><li><a href=\"/tags/direction/clearing/\">clearing</a></li>",
         "<section class=\"facet\" aria-labelledby=\"condition\"><h2 class=\"label\" id=\"condition\"><a href=\"/tags/condition/\">Conditions</a></h2>",
         "<li><a href=\"/tags/state/made-up/\">made up</a></li>",
     ] {
@@ -2846,9 +2846,9 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         read("tags/index.md"),
         concat!(
             "# Tags\n\n",
-            "## Directions\n\nThe way a face works: clearing empties, grounds, dissolves, or eliminates; charging ignites, receives, energizes, or circulates.\n\n- [clearing](/tags/direction/clearing/index.md)\n- [charging](/tags/direction/charging/index.md)\n\n",
+            "## Directions\n\nWhich of the Braid's two movements a working names: clearing, as emptying, grounding, dissolving, or eliminating; or charging, as igniting, receiving, energizing, or circulating.\n\n- [clearing](/tags/direction/clearing/index.md)\n- [charging](/tags/direction/charging/index.md)\n\n",
             "## Conditions\n\nWhat a face meets: the condition its working is set against, by association in its tradition or in the Wheel's reading of it.\n\n- [fixture](/tags/condition/fixture/index.md)\n- [made up](/tags/condition/made-up/index.md)\n\n",
-            "## States\n\nWhat a face cultivates: the quality arrived at.\n\n- [made up](/tags/state/made-up/index.md)\n\n",
+            "## States\n\nThe state a working names, as already so.\n\n- [made up](/tags/state/made-up/index.md)\n\n",
             "## Elements\n\nA face's element: void, earth, water, fire, or air.\n\n- [void](/tags/element/void/index.md)\n",
         )
     );

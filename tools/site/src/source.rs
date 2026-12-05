@@ -108,7 +108,7 @@ pub const FACETS: [Facet; 6] = [
         key: "direction",
         label: "Direction",
         heading: "Directions",
-        note: "The way a face works: clearing empties, grounds, dissolves, or eliminates; charging ignites, receives, energizes, or circulates.",
+        note: "Which of the Braid's two movements a working names: clearing, as emptying, grounding, dissolving, or eliminating; or charging, as igniting, receiving, energizing, or circulating.",
         closed: Some(&["clearing", "charging"]),
     },
     Facet {
@@ -122,7 +122,7 @@ pub const FACETS: [Facet; 6] = [
         key: "state",
         label: "State",
         heading: "States",
-        note: "What a face cultivates: the quality arrived at.",
+        note: "The state a working names, as already so.",
         closed: None,
     },
     Facet {

@@ -11,11 +11,9 @@ vessel is cleared, then charged. Neither state persists without the other.
 Out of these three turns the Wheel, a sequence of workings. Each holds one
 archetype, of which wu wei is one. Each masks itself as a watch dial.
 
-Its order is borrowed. The paramparā and the silsila, each a chain of
-transmission from master to successor, labored for centuries to perfect a
-technology for doing this work without harm. The Wheel claims no place in
-either chain: it takes their forms and weaves them anew, in play and for
-use.
+Its order is borrowed from the paramparā and the silsila, each a chain of
+transmission from master to successor. The Wheel claims no place in either
+chain: it takes their forms and weaves them anew, in play and for use.
 
 A mandala of five domains.\
 The Hub, at the center: the vessel is cleared, and the body is charged.\
@@ -27,5 +25,5 @@ The North, in Earth and at midnight: structure, containment, and grounded stilln
 And the Wheel returns to its zero point.
 
 The whole architecture stands below, though only part of it is yet
-elaborated and few of its faces exist. More are on their way, and
+elaborated and few of its faces exist;
 [the feed](/feed.xml) follows the unfolding.

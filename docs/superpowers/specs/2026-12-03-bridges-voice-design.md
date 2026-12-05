@@ -659,7 +659,11 @@ before it sets the words.
 
 **Nothing else is reworded here.** The two Reflections that hold a first
 person keep it, as a witness's. The Method's procedural imperatives, such
-as "Formulate the statement of intent", stand as they are.
+as "Formulate the statement of intent", stand as they are. The operator's
+decision of 2026-12-05 on the audit's list supersedes this line: the change
+copy-voice tells the two operations as description, since an instruction
+with no pronoun fails clause 1, and each failing sentence of the site's copy
+is brought within the clause it failed.
 
 **An audit, returned as a list.** Once the parts that change copy have
 landed, the build reads every page of copy and every section of every

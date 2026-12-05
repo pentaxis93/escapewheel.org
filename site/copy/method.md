@@ -10,11 +10,11 @@ letters hold the state alone.
 
 Three consequences follow.
 
-- **Nothing to translate.** An archetype is innate. The body holds the
-  strength of a tiger, or the stillness of equanimity, as a state and not as
-  a task to be worked out.
+- **Nothing to translate.** An archetype is innate. In the Wheel's account,
+  the body holds the strength of a tiger, or the stillness of equanimity, as
+  a state and not as a task to be worked out.
 - **Workings stack.** Each names a pure principle, not a demand on a
-  circumstance, so workings reinforce one another and never contend.
+  circumstance, so no two workings make contrary demands.
 - **A common intent, a private cipher.** The state is universal, and its
   compression into the geometry of one dial is singular. By Spare's
   account in *The Book of Pleasure*, a sigil's form escapes
@@ -23,11 +23,11 @@ Three consequences follow.
 
 ## The two operations
 
-1. **Symbolic reduction.** Formulate the statement of intent, then compress
-   it: divide it into its clauses, and keep each letter once. The letters
-   that remain, counted by clause and as consonants and vowels, are the
-   symbolic primitive.
-2. **Horological transmutation.** Encode the primitive in the dial's
+1. **Symbolic reduction.** The statement of intent is formulated, then
+   compressed: divided into its clauses, with each letter kept once. The
+   letters that remain, counted by clause and as consonants and vowels, are
+   the symbolic primitive.
+2. **Horological transmutation.** The primitive is encoded in the dial's
    geometry, in its rings, its hands, its counts, and its motion, until the
    face passes the Glance Test: at a glance, it reads as ordinary
    horological design. Its form for ambient mode is a further reduction.
