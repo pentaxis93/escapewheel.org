@@ -1,6 +1,7 @@
 #!/bin/sh
 # Checks the repository, from its root: formatting, lints and tests; the
-# sitting script's tests; the tokens' contrast; the site's sources; the link
+# sitting script's tests; take-entry's and take-release's tests; the tokens'
+# contrast; the site's sources; the link
 # helper's tests; the icons kept, which are what the small mark draws; two
 # renders alike, byte for byte, cards included; two renders alike of a
 # made-up Wheel with chords, which the browser tests also read; the decision
@@ -12,6 +13,7 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 sh tools/test/test-sitting.sh
 sh tools/test/test-take-entry.sh
+sh tools/test/test-take-release.sh
 (cd tools/frames && corepack pnpm install --frozen-lockfile > /dev/null)
 sh tools/build-tool.sh tokens > /dev/null
 sh tools/build-tool.sh site > /dev/null
