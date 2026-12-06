@@ -500,6 +500,12 @@ pub fn headings(text: &str) -> Vec<(u8, String)> {
                     text.push_str(&t);
                 }
             }
+            // A heading written over two lines is one line of words.
+            Event::SoftBreak | Event::HardBreak => {
+                if let Some((_, text)) = &mut open {
+                    text.push(' ');
+                }
+            }
             Event::End(TagEnd::Heading(_)) => out.extend(open.take()),
             _ => {}
         }

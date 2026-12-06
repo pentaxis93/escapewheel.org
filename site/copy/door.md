@@ -1,39 +1,41 @@
 # Welcome to the Escape Wheel
 
-Give an idea a shape and a sound, then put it somewhere you'll come across
-it in the middle of an ordinary day. That's the magical technique behind the
-Escape Wheel. Its pages are watch faces, and each has a piece of music.
+The Escape Wheel is a grimoire built out of watch faces and music. It turns
+abstract ideas into forms you meet by chance in the middle of an ordinary
+day, when your guard is down and your attention is already spoken for.
 
-It's easy to think about compassion while you're reading about it. The
-harder part is remembering it when someone has tried your patience. A watch
-face gives an idea a chance to catch your eye while you're thinking about
-something else.
+Intentions are easy to admire in a quiet hour and effortless to lose ten
+minutes later. A watch face meets you mid-stride—while you are checking the
+time, waiting on a train, or mid-thought—bringing a principle back into view
+without asking you to stop and study first.
 
-On Salt & Void, two rings turn in opposite directions over black obsidian. A
-cyan second hand lights six markers as it passes. That's one way to give the
-clearing of a space by ceremonial banishing a form you can live with. The
-vitality of a tiger and Buddhist emptiness have their own faces and music.
+Arthur C. Clarke had it backwards. Clarke said that any sufficiently
+advanced technology is indistinguishable from magic; I read it the other way
+around. Magic is technology so old that people have misfiled it under the
+wrong heading for centuries.
 
-Arthur C. Clarke observed that sufficiently advanced technology is
-indistinguishable from magic. The Wheel reads him backwards. Magic is
-technology old enough to have been shelved under the wrong heading. A
-grimoire, on that reading, is a [technical manual](/philosophy/).
+Look at what actually happens here: watch faces and songs, each built around
+a theme. Nothing is summoned, nothing is promised, and there's nothing to
+believe in. Whatever power there is was already yours, down in the part of
+your mind that ignores instructions but never misses a good symbol.
 
-At the center of the Wheel, the Hub alternates clearing and charging, like
-breathing out and breathing in. The cycle begins with the body and moves
-through mind, agency, and heart. Around it sit four Quarters: East, lucidity
-at dawn; South, will at noon; West, flow at dusk; and North, stillness at
-midnight.
+The technique only finds a way to talk to it, through play, symbols and
+transformations. Once you see that, a grimoire is just a very old
+[technical manual](/philosophy/#magic-as-technique)—and this one runs on
+your wrist and in your browser.
 
-You can explore the first faces of the Hub now and follow the rest as
-they're made. When the Wheel returns to an idea, the earlier face stays.
-Over time, you'll be able to wear the same idea in more than one way.
+The Wheel is built around archetypes that press on real life: the cold
+clarity of a banishing blade when noise crowds in, the coiled drive of a
+panther when resolve thins, the quiet refusal of emptiness when everything
+demands a reaction, and compass quarters that meet you across dawn, noon,
+dusk, and midnight. Each archetype names a posture you actually have to live
+inside, not a tidy symbol to collect—and there is a whole cast of them
+waiting across the Hub and the Four Quarters.
 
-In a mechanical watch, the escape wheel lets the movement advance one tick
-at a time. That's about the pace here, too.
+You are welcome here—browse the faces, listen in, and take your time.
 
 ## Three ways in
 
-- [Explore the grimoire](/wheel/). Browse the faces and listen to their music.
-- [Wear a face](/install/). Put it on your Wear OS watch.
-- [Open a face full-screen](/approaches/). Run it in a browser on any screen.
+- **[Explore the grimoire](/wheel/).** Browse the faces and listen to their music.
+- **[Wear a face](/install/).** Put it on your Wear OS watch.
+- **[Open a face full-screen](/approaches/).** Run it in a browser on any screen.

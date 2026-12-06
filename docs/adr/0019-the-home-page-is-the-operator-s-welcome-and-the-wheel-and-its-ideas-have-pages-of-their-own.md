@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-06.
 
 Recorded on 2026-12-06 from the brief of the change welcome-philosophy and
 the operator's reading of its Philosophy page, each decision with its time
@@ -17,6 +17,28 @@ paragraphs and a line of three routes, "The first entry · The method ·
 Approaches". The live face beside the door stands. Amends
 [ADR 0015](0015-the-site-speaks-as-an-observer-and-its-voice-is-held-to-one-reference.md):
 one text of the site stands outside the voice reference.
+
+Amended 2026-12-06: the operator revised the welcome (21:10Z), and the
+home page takes the revision, under the decision of 16:40Z and for its
+reason: it is their own words for the first thing a visitor reads, and
+this is their revision of them. The three ways in keep their links, laid
+on the words that name them, and the welcome stays outside the voice
+reference. The revision no longer says that each face has a piece of
+music, so the decision on that line has no text to govern; it is kept.
+
+Amended again the same day: the operator replaced the revision's
+paragraph on Clarke with three of their own (21:26Z), which say that magic
+was always a psychological technique, with nothing to believe in and no
+power claimed, and "technical manual" links the Philosophy page again.
+Reason (theirs): the welcome had to make that turn of its idea plain
+before it points the reader to Philosophy. The link lands on the page's
+discussion of magic, whose headings now carry ids, and that discussion
+opens by carrying on from the welcome, with the maker's account of magic
+as a psychological technology that gives no power. Its line that the
+practice rests on no theory of mind gives way to that account, and the
+site still claims no effect for any face. Reason (theirs): set as the
+maker's account, the two pages agree, and the link lands where its
+thought goes on.
 
 ## Context
 

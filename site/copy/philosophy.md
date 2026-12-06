@@ -26,10 +26,17 @@ And the Wheel returns to its zero point.
 
 ## Magic as technique
 
-The home page calls the Wheel's way of working a magical technique: an
-idea is given a shape and a sound, and the form is set where it will be
-met in the course of an ordinary day. What follows sets out what the
-Wheel means by that, what it borrows, and what it leaves open.
+The welcome on the home page reads Clarke's law the other way around, and
+the maker's account takes the reading further. Magic, in that account, is
+a psychological technology, as old as the shamans', and a technology in
+the sense that a ceremony is one: a means made and handed on for a
+purpose. It gives no power. Whatever power there is lies already in the
+subconscious, and the technique only finds a way to speak to it, through
+playful symbols and transformations. The Wheel's means are ordinary ones,
+watch faces and songs, which keep the technique in plain view: an idea is
+given a shape and a sound, and the form is set where it will be met in the
+course of an ordinary day. What follows sets out what the Wheel means by
+that, what it borrows, and what it leaves open.
 
 ### An idea met again
 
@@ -48,8 +55,9 @@ that the form recur, so that an idea has many chances to be in view.
 
 What happens at any one meeting is left open. The site does not say that
 a face or a song does anything for the one who wears or hears it, since
-there is no data for such a claim. Nor does the practice rest on a theory
-of mind: a form that recurs is a matter of where it is put.
+there is no data for such a claim. The account of the subconscious above
+is the maker's, and the practice asks no one to hold it: a form that
+recurs is a matter of where it is put.
 
 ### Clarke, read backwards
 

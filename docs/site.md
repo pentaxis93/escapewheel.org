@@ -12,8 +12,9 @@ beside the newest published entry's live face, which links to its entry.
 The welcome opens on its heading, "Welcome to the Escape Wheel", which is
 the page's title, and closes on "Three ways in": to the Wheel's page, to
 Installation, and to Approaches. Its one other link is "technical manual",
-to the Philosophy page. Its text links no glossary term. The home card's
-words are the door's heading, or its first paragraph where it opens on
+to the Philosophy page's discussion of magic,
+`/philosophy/#magic-as-technique`. Its text links no glossary term. The
+home card's words are the door's heading, or its first paragraph where it opens on
 none, and the home page's search record is titled by them.
 
 The welcome is the operator's own text, used as written, by their decision
@@ -22,6 +23,17 @@ visitor reads, revised until settled, and a word of it changes only to fit
 the site's form, such as a link's address. It addresses its reader, which
 [the voice](#the-voice) refuses everywhere else, so it stands outside the
 voice reference, and `site check` does not read it for the voice.
+
+The text that stands is the operator's revision of 6 December 2026
+(21:10Z), under that decision and for its reason: it is their revision of
+their own words. The three ways in keep their links, laid on the words that
+name them. Its paragraph on Clarke is three paragraphs of their later
+decision (21:26Z), which say that magic was always a psychological
+technique, with nothing to believe in and no power claimed, before
+"technical manual" leads to the Philosophy page again. Reason (theirs):
+the welcome had to make that turn of its idea plain before it points the
+reader there. The link lands on the section where the page takes the
+thought up.
 
 `site check` holds the door to one level-1 heading, the one that opens it,
 and to a link to `/wheel/`. A door that opens on no heading of its own is
@@ -80,6 +92,17 @@ follows it, did not move: nothing stands below it here, and every page's
 foot links the feed. The page is reached from the welcome, from a row in
 the colophon's list, and from the sitemap, `llms.txt`, and search; it is
 not in the navigation.
+
+Each heading after the essay has an id made of its words, in lower case,
+with each run of other characters made one hyphen, so that a link can land
+on its section: the welcome's lands on `#magic-as-technique`. That
+section opens by carrying on from the welcome's paragraphs on Clarke, with
+the maker's account of magic as a psychological technology that gives no
+power, the operator's decision of 6 December 2026 (21:26Z). Reason
+(theirs): the welcome names a mechanism, and the page as approved said the
+practice rests on none; set as the maker's account, the two pages agree,
+and the link lands where its thought goes on. The site still claims no
+effect for any face.
 
 A paragraph whose lines end in a backslash, CommonMark's hard break, is
 set as a block of lines. Each line starts at the block's left edge; a line
@@ -765,7 +788,8 @@ follow a change to them, and nothing checks these:
 - A domain added or taken away changes what the Philosophy page's copy
   says, `site/copy/philosophy.md`, which names the five domains and the
   four Quarters in words, and what the welcome says, `site/copy/door.md`,
-  which names the four Quarters; the welcome is the operator's to change.
+  which names the Hub and the Four Quarters; the welcome is the operator's
+  to change.
 - The layers' `title` in `layers.toml` states how many there are.
 
 ## The colophon

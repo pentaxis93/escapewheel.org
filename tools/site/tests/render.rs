@@ -613,6 +613,12 @@ fn the_home_card_carries_the_doors_heading_or_first_paragraph() {
         "site/copy/door.md",
         &fs::read_to_string(common::repo().join("site/copy/door.md")).unwrap(),
     );
+    // The section its "technical manual" lands on.
+    common::write(
+        s.path(),
+        "site/copy/philosophy.md",
+        "## Magic as technique\n\nThe rest.\n",
+    );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let (_, card) = card_of(&out, "index.html");
@@ -1868,6 +1874,12 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
         "site/copy/door.md",
         &fs::read_to_string(common::repo().join("site/copy/door.md")).unwrap(),
     );
+    // The page its "technical manual" lands on.
+    common::write(
+        s.path(),
+        "site/copy/philosophy.md",
+        &fs::read_to_string(common::repo().join("site/copy/philosophy.md")).unwrap(),
+    );
     common::glossary(
         s.path(),
         "[[term]]\nname = \"Hub\"\nforms = [\"Hub\"]\ndefinition = \"A made-up definition.\"\nown = true\n",
@@ -1896,13 +1908,13 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     );
     assert_eq!(door.matches("data-face=").count(), 1, "{door}");
     // The welcome opens on its heading, and closes on its three ways in; its
-    // links are only those and the one to the Philosophy page, and no term
-    // is linked in it.
+    // links are only those and the one to the Philosophy page's discussion
+    // of magic, and no term is linked in it.
     let copy = &door[door.find("<div class=\"door-copy\">").unwrap()..];
     for part in [
-        "<div class=\"door-copy\">\n<h1>Welcome to the Escape Wheel</h1>\n<p>Give an idea a shape and a sound,",
-        "is a <a href=\"/philosophy/\">technical manual</a>.</p>",
-        "<h2>Three ways in</h2>\n<ul>\n<li><a href=\"/wheel/\">Explore the grimoire</a>. Browse the faces and listen to their music.</li>\n<li><a href=\"/install/\">Wear a face</a>. Put it on your Wear OS watch.</li>\n<li><a href=\"/approaches/\">Open a face full-screen</a>. Run it in a browser on any screen.</li>\n</ul>",
+        "<div class=\"door-copy\">\n<h1>Welcome to the Escape Wheel</h1>\n<p>The Escape Wheel is a grimoire built out of watch faces and music.",
+        "a very old\n<a href=\"/philosophy/#magic-as-technique\">technical manual</a>—and this one runs on\nyour wrist and in your browser.</p>",
+        "<h2>Three ways in</h2>\n<ul>\n<li><strong><a href=\"/wheel/\">Explore the grimoire</a>.</strong> Browse the faces and listen to their music.</li>\n<li><strong><a href=\"/install/\">Wear a face</a>.</strong> Put it on your Wear OS watch.</li>\n<li><strong><a href=\"/approaches/\">Open a face full-screen</a>.</strong> Run it in a browser on any screen.</li>\n</ul>",
     ] {
         assert!(copy.contains(part), "{part:?} in {copy}");
     }
@@ -1911,11 +1923,11 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     // The twin opens with it, its links led to the pages' twins.
     let twin = fs::read_to_string(out.join("index.md")).unwrap();
     assert!(
-        twin.starts_with("# Welcome to the Escape Wheel\n\nGive an idea a shape and a sound,"),
+        twin.starts_with("# Welcome to the Escape Wheel\n\nThe Escape Wheel is a grimoire built out of watch faces and music."),
         "{twin}"
     );
     assert!(
-        twin.contains("[technical manual](/philosophy/index.md)"),
+        twin.contains("- **[Explore the grimoire](/wheel/index.md).**"),
         "{twin}"
     );
     // The card takes the welcome's heading, and the welcome is searched with
@@ -1927,7 +1939,7 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     );
     let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
     assert!(
-        index.contains("Give an idea a shape and a sound, then put it somewhere"),
+        index.contains("The Escape Wheel is a grimoire built out of watch faces and music."),
         "{index}"
     );
     // An entry published on a later day is the newest, whatever its number.
@@ -1983,7 +1995,7 @@ fn the_philosophy_page_sets_its_essay_in_the_lead_and_the_rest_after_it() {
     common::write(
         s.path(),
         "site/copy/philosophy.md",
-        "**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n\n## Magic\n\nThe rest.\n\n### A part\n\nMore.\n",
+        "**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n\n## Magic as technique\n\nThe rest.\n\n### Clarke, read *backwards*\n\nMore.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
@@ -1991,7 +2003,9 @@ fn the_philosophy_page_sets_its_essay_in_the_lead_and_the_rest_after_it() {
     for part in [
         "<title>Philosophy · escapewheel.org</title>",
         "<article class=\"philosophy\">\n<h1>Philosophy</h1>\n<section class=\"lead\">\n<div class=\"genesis\">",
-        "</div>\n</div>\n</section>\n<h2>Magic</h2>\n<p>The rest.</p>\n<h3>A part</h3>\n<p>More.</p>\n</article>",
+        // Each heading after the essay has an id made of its words, so
+        // that a link lands on its section, as the welcome's does.
+        "</div>\n</div>\n</section>\n<h2 id=\"magic-as-technique\">Magic as technique</h2>\n<p>The rest.</p>\n<h3 id=\"clarke-read-backwards\">Clarke, read <em>backwards</em></h3>\n<p>More.</p>\n</article>",
         "<link rel=\"alternate\" type=\"text/markdown\" href=\"/philosophy/index.md\">",
     ] {
         assert!(page.contains(part), "{part:?} in {page}");
@@ -2005,9 +2019,30 @@ fn the_philosophy_page_sets_its_essay_in_the_lead_and_the_rest_after_it() {
     rendered(s.path(), &out, false);
     let page = fs::read_to_string(out.join("philosophy/index.html")).unwrap();
     assert!(
-        page.contains("<h1>Philosophy</h1>\n<h2>Magic</h2>\n<p>The rest.</p>\n</article>"),
+        page.contains(
+            "<h1>Philosophy</h1>\n<h2 id=\"magic\">Magic</h2>\n<p>The rest.</p>\n</article>"
+        ),
         "{page}"
     );
+    // Each heading's id is its own, whatever its words: one taken already
+    // takes a number, one with no letter or digit is a section, and a
+    // heading over two lines keeps its words apart.
+    common::write(
+        s.path(),
+        "site/copy/philosophy.md",
+        "## A b\n\n### A-b\n\n## Main\n\n## …\n\nTwo\nwords\n---\n",
+    );
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("philosophy/index.html")).unwrap();
+    for part in [
+        "<h2 id=\"a-b\">A b</h2>",
+        "<h3 id=\"a-b-2\">A-b</h3>",
+        "<h2 id=\"main-2\">Main</h2>",
+        "<h2 id=\"section\">…</h2>",
+        "<h2 id=\"two-words\">Two\nwords</h2>",
+    ] {
+        assert!(page.contains(part), "{part:?} in {page}");
+    }
     // The colophon leads to it, as it leads to Installation and Approaches.
     let colophon = fs::read_to_string(out.join("colophon/index.html")).unwrap();
     assert!(

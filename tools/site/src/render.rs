@@ -1387,8 +1387,71 @@ fn philosophy_page(copy: &str, links: &Links, mark: &str) -> Result<String, Stri
     Ok(format!(
         "<article class=\"philosophy\">\n<h1>{}</h1>\n{essay}{}</article>\n",
         PHILOSOPHY.1,
-        markdown::render_linked(rest, links)?
+        headings_anchored(&markdown::render_linked(rest, links)?, rest)
     ))
+}
+
+/// `html`, rendered from the Markdown `text`, with each `<h2>` and `<h3>`
+/// given an id made from its words, so that a link can land on a section of
+/// the Philosophy page, as the welcome's "technical manual" lands on its
+/// discussion of magic: lower case, with each run of characters that are
+/// not letters or digits made one hyphen, as `Magic as technique` is
+/// `magic-as-technique`. An id that the page's `main` or an earlier heading
+/// has taken takes a number after it, so that each heading's id is its own,
+/// and a heading with no letter or digit is a `section`.
+fn headings_anchored(html: &str, text: &str) -> String {
+    let mut taken: BTreeSet<String> = BTreeSet::from(["main".to_owned()]);
+    let mut ids = markdown::headings(text)
+        .into_iter()
+        .filter(|(level, _)| matches!(level, 2 | 3))
+        .map(|(_, words)| {
+            let id = anchor_of(&words);
+            let id = if id.is_empty() {
+                "section".to_owned()
+            } else {
+                id
+            };
+            let id = (1..)
+                .map(|n| {
+                    if n == 1 {
+                        id.clone()
+                    } else {
+                        format!("{id}-{n}")
+                    }
+                })
+                .find(|id| !taken.contains(id))
+                .unwrap_or_default();
+            taken.insert(id.clone());
+            id
+        })
+        .collect::<Vec<_>>()
+        .into_iter();
+    let mut out = String::with_capacity(html.len());
+    let mut rest = html;
+    while let Some(at) = ["<h2>", "<h3>"].iter().filter_map(|o| rest.find(o)).min() {
+        let Some(id) = ids.next() else {
+            break;
+        };
+        out.push_str(&rest[..at + 3]);
+        out.push_str(&format!(" id=\"{id}\">"));
+        rest = &rest[at + 4..];
+    }
+    out.push_str(rest);
+    out
+}
+
+/// A heading's id: its words in lower case, with each run of characters
+/// that are not letters or digits made one hyphen.
+fn anchor_of(words: &str) -> String {
+    let mut id = String::new();
+    for c in words.chars().flat_map(char::to_lowercase) {
+        if c.is_alphanumeric() {
+            id.push(c);
+        } else if !id.is_empty() && !id.ends_with('-') {
+            id.push('-');
+        }
+    }
+    id.trim_end_matches('-').to_owned()
 }
 
 /// The essay that opens the Philosophy page. Where it opens with its ideas, they and the
