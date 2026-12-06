@@ -23,8 +23,9 @@ The kit lives on Oreb in the XDG layout:
 - `~/.local/share/face-code/` holds the kit, unpacked: `tools/` and `docs/`;
 - `~/.local/state/face-code/sittings/` holds each sealing's folder and
   archive, with `~/.local/state/face-code` at mode 700;
-- `~/.local/state/face-code/watch-address` keeps the watch's
-  wireless-debugging address, written once at step 1c;
+- `~/.local/state/face-code/watch-address` and `watch-serial` keep the
+  watch's wireless-debugging address when it last connected, and its serial
+  number. `seal` writes them, and uses them only as hints;
 - `~/.local/bin/seal`, installed by your dotfiles, runs one sealing.
 
 Each step says what it does and how it is undone. Step B is done once,
@@ -99,18 +100,9 @@ adb pair <the address and port the pairing screen shows>
 ```
 
 Enter the code. When the watch asks whether to allow debugging, answer
-**Allow**, not "Always allow on this network". Then write down the
-address Wireless debugging shows on its main screen, which is not the
-pairing screen's:
-
-```sh
-mkdir -p ~/.local/state/face-code && chmod 700 ~/.local/state/face-code
-printf '%s\n' '<the address and port Wireless debugging shows on its main screen>' > ~/.local/state/face-code/watch-address
-```
-
-`seal` finds a changed port by itself, as it is when Wireless debugging
-has restarted, and keeps the new one. This line is needed again only when
-the watch's address itself changes.
+**Allow**, not "Always allow on this network". Nothing is written down:
+the watch's address changes from day to day, its port whenever Wireless
+debugging restarts, and `seal` finds it where it is.
 *Undo:* step 7.
 
 ### 2 to 6. The sealing
@@ -122,22 +114,30 @@ watch, run on Oreb:
 seal
 ```
 
-Oreb keeps `adb`, its key, and the watch's address between sealings, so
-steps 1a and 1c are not repeated. The script's own steps 2 to 5 and the
+Oreb keeps `adb` and its key between sealings, so steps 1a and 1c are not
+repeated. The script's own steps 2 to 5 and the
 sending, step 6, are all `seal`'s.
 
-`seal` asks nothing more when a face is due, and does this in order:
+`seal` asks nothing more when a face is due and the watch is found, and
+does this in order:
 
 - it asks Babbie which face is due. When none is, it asks you for the
   face's name, as the Wheel names it;
 - it holds the name to the Wheel's rule for a face's name and prints it:
   `Sealing the face on the watch as: <name>`. If that is not the face on
   the watch, press Ctrl-C; nothing is sent;
-- it runs the kit's unattended form, which connects to the watch at its
-  address, or at the new port it finds there; reads the watch's model,
-  build, screen, time zone, 12/24-hour setting, locale, and configuration;
-  copies the face's package only if the watch lists exactly one Watch Face
-  Push package, and checks that it is a face; then disconnects;
+- it runs the kit's unattended form, which finds the watch: at the address
+  it last connected at, or, where the watch has moved, as `adb` finds a
+  paired device on the network, by the Wireless debugging services its mDNS
+  lists, taking only the device whose serial number is the watch's. Where
+  neither finds it, it asks, in the terminal, for the address and port
+  Wireless debugging shows on its main screen, and takes the address you
+  give as the watch's; pressing Enter stops it. It keeps the address and
+  serial number once the watch has listed its faces. Then it reads the
+  watch's model, build, screen, time zone, 12/24-hour setting, locale, and
+  configuration; copies the face's package only if the watch lists exactly
+  one Watch Face Push package, and checks that it is a face; then
+  disconnects;
 - it sends the archive to Babbie;
 - it compares the archive's SHA-256 on Oreb with the one Babbie took, and
   says whether the sealing arrived whole:
@@ -152,18 +152,24 @@ once the sealing has arrived whole they may go:
 `rm -r ~/.local/state/face-code/sittings/sitting-<stamp> ~/.local/state/face-code/sittings/sitting-<stamp>.tar`.
 
 **When `seal` stops**, it says why, and nothing is sent. Where the watch
-was not found, or no address was written, the kit prints the step itself
+was not found, or refuses this computer, the kit prints the step itself
 last, above `seal`'s own line, so that nothing beyond the terminal is
-needed. In those two stops the kit packs nothing and prints no sum, so
-the stop is all it says:
+needed. In those stops the kit packs nothing and prints no sum, so the
+stop is all it says:
 
 - *the kit refused its arguments*: the kit installed has no unattended
   form. Install the new kit (step B), then seal again.
-- *the watch was not found*: the kit prints where Wireless debugging is on
-  the watch, which is step 1b, and the one line that writes a changed
-  address, from step 1c. Turn Wireless debugging on, and seal again.
-- *no address of the watch is remembered*: the kit prints how to pair
-  this computer with the watch and write its address, which is step 1c.
+- *the watch was not found*: neither the search nor the address typed
+  found it, or Enter was pressed at the question. The kit prints where
+  Wireless debugging is on the watch, which is step 1b, or, where no
+  sealing on this computer has found the watch, how to pair with it, which
+  is step 1c. Turn Wireless debugging on, and seal again.
+- *the watch is on the network, but it refuses this computer*: the watch's
+  own Wireless debugging service is listed, and it refuses the connection,
+  as it does once its pairing with this computer has lapsed after some
+  days unused. The kit asks for no address, and prints how to pair again,
+  which is step 1c. Pair again, and seal again. `seal`'s own last line
+  still says the watch was not found.
 - *the watch does not list exactly one face*: more or fewer than one Watch
   Face Push package is on the watch, and nothing was copied. Tell the
   liaison.
@@ -193,8 +199,9 @@ the stop is all it says:
   deleted: `rm ~/.android/adbkey ~/.android/adbkey.pub`. Deleting the key
   ends the pairing with every device that computer had paired with, so the
   next sealing pairs again (step 1c).
-- The remembered address: `rm ~/.local/state/face-code/watch-address`.
-  `seal` then stops until step 1c writes it again.
+- The remembered address and serial number:
+  `rm ~/.local/state/face-code/watch-address ~/.local/state/face-code/watch-serial`.
+  The next sealing finds the watch without them, or asks for its address.
 - The installation: `rm -rf ~/.local/share/face-code`. `seal` is your
   dotfiles', and goes with them. The sealings go with
   `rm -rf ~/.local/state/face-code`, once every archive in it has arrived

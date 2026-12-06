@@ -13,6 +13,19 @@
 #   mdns            what adb mdns services prints
 #   already-connected  connect answers as adb does when its mDNS has already
 #                   connected the watch
+#   other-device    the address of another paired device, which connects
+#                   and answers to its own serial number, OTHER1, and to
+#                   every other shell command with nothing
+#   other-serial    if present, the other device's serial number instead,
+#                   which may be empty
+#   connect-fails   every connect is refused, as by a device that no longer
+#                   trusts this computer
+#   unreachable     every connect fails on the network, with its reason
+#   other-unauthorized  the other device answers get-state as unauthorized
+#   other-already-connected  connect answers for the other device as adb
+#                   does when its mDNS has already connected it
+#
+# The watch's serial number is ABC123.
 #   hook            a script run with each call's arguments
 
 set -u
@@ -39,7 +52,13 @@ drops_at() {
 
 case ${1:-} in
 connect)
+	if [ -e "$STANDIN/other-device" ] && [ "$2" = "$(cat "$STANDIN/other-device")" ]; then
+		echo "$2" > "$STANDIN/other-address"
+		if [ -e "$STANDIN/other-already-connected" ]; then echo "already connected to $2"; else echo "connected to $2"; fi
+		exit 0
+	fi
 	[ -e "$STANDIN/connect-fails" ] && { echo "failed to connect to $2"; exit 1; }
+	[ -e "$STANDIN/unreachable" ] && { echo "failed to connect to '$2': No route to host"; exit 1; }
 	if [ -e "$STANDIN/dropped" ]; then
 		[ "$2" = "$(cat "$STANDIN/new-address")" ] || { echo "failed to connect to $2"; exit 1; }
 		rm -f "$STANDIN/dropped"
@@ -65,6 +84,20 @@ esac
 
 serial=$2
 shift 2
+if [ "$serial" = "$(cat "$STANDIN/other-address" 2> /dev/null)" ]; then
+	case $* in
+	get-state)
+		if [ -e "$STANDIN/other-unauthorized" ]; then echo unauthorized; else echo device; fi
+		;;
+	'shell getprop ro.serialno')
+		cat > /dev/null
+		if [ -e "$STANDIN/other-serial" ]; then cat "$STANDIN/other-serial"; else echo OTHER1; fi
+		;;
+	shell*) cat > /dev/null ;;
+	*) echo "stand-in adb: a call to the other device: $*" >&2; exit 64 ;;
+	esac
+	exit 0
+fi
 if [ -e "$STANDIN/dropped" ] || [ "$serial" != "$(cat "$STANDIN/address" 2> /dev/null)" ]; then
 	echo "error: device '$serial' not found" >&2
 	exit 1
@@ -100,6 +133,7 @@ shell)
 	'getprop ro.build.version.release') echo '17' ;;
 	'getprop persist.sys.timezone') echo 'Etc/UTC' ;;
 	'getprop persist.sys.locale') echo 'en-US' ;;
+	'getprop ro.serialno') echo 'ABC123' ;;
 	getprop*) echo ;;
 	'wm size') echo 'Physical size: 456x456' ;;
 	'wm density') echo 'Physical density: 320' ;;

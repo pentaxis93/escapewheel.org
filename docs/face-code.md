@@ -28,7 +28,7 @@ and the undo for each step are in [sitting-steps.md](sitting-steps.md).
 | Step | What happens | Who |
 |---|---|---|
 | 1 | adb is installed, Wireless debugging is turned on at the watch, and the side computer is paired with the watch once | the operator's hand |
-| 2 | `seal` asks Babbie which face is due; the script connects at the remembered address, identifies the watch, and lists its Watch Face Push packages | `seal` and the script |
+| 2 | `seal` asks Babbie which face is due; the script finds the watch, identifies it, and lists its Watch Face Push packages | `seal` and the script |
 | 3 | the script copies the face on the watch, only when exactly one package is listed, checks it, and names it with the due name | the script |
 | 5 | the script disconnects from the watch | the script |
 | 6 | `seal` sends the archive to Babbie and checks that it arrived whole | `seal` |
@@ -40,10 +40,18 @@ and several faces are sealed by one run of `seal` each.
 
 Wireless debugging cannot be turned on from afar, so step 1 needs a hand at
 the watch. That is what any fully automatic copy would have to overcome.
-The script keeps the watch's address between sealings. When the address
-fails, as it does when Wireless debugging's port moves, the script finds
-the new port by mDNS and goes on, and it does the same when the watch
-drops its connection mid-sealing. The script takes every face it copies to
+The watch's address moves often: its port whenever Wireless debugging
+restarts, and its address on the network from day to day. The script
+keeps the address that last connected, and the watch's serial number, as
+hints. When the address fails, the script finds the watch as adb finds a
+paired device, by the Wireless debugging services adb's mDNS lists,
+wherever the watch has moved, and takes only the device whose serial is
+the watch's. Where the watch's own service is listed and refuses the
+connection, its pairing with the side computer has lapsed, and the script
+says to pair again. Only where the search finds nothing does it ask for
+the address.
+It keeps the address and serial once the watch has listed its faces, and
+finds the watch the same way when it drops its connection mid-sealing. The script takes every face it copies to
 be a Wheel working, under the name it is given.
 
 On Babbie, nothing of a sitting is kept until it is clear of personal

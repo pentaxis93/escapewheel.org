@@ -14,10 +14,16 @@
 # folder outside it, which is deleted at the end of step 3, at the end of the
 # sitting, and on an interrupt.
 #
-# The watch's wireless-debugging address is remembered between sittings in
-# $XDG_STATE_HOME/face-code/watch-address (by default
-# ~/.local/state/face-code/watch-address). The operator is asked for it only
-# when the remembered address and an mDNS lookup both fail.
+# The watch's wireless-debugging address changes often: its port whenever
+# Wireless debugging restarts, and its address on the network from day to
+# day. The script keeps the address that last connected, and the watch's
+# serial number, between sittings in $XDG_STATE_HOME/face-code/ (by default
+# ~/.local/state/face-code/), as watch-address and watch-serial, and uses
+# them only as hints. It connects at the remembered address; where that
+# fails, it finds the watch as adb does a paired device, by the Wireless
+# debugging services adb's mDNS lists, and takes only a device whose serial
+# is the watch's. The operator is asked for the address only when both find
+# nothing, and the address given is kept.
 #
 # Usage: sh tools/sitting.sh <directory to hold the sitting folder>
 #        sh tools/sitting.sh <directory> --face -- <name>
@@ -27,19 +33,20 @@
 # there is another.
 #
 # With --face -- <name> it is the unattended form, which the operator's seal
-# command runs. It reads no input and asks nothing. It connects at the
-# remembered address, or at the port mDNS finds on the same host, and copies
-# the face only when exactly one Watch Face Push package is listed, naming it
-# <name>. On success it writes exactly two lines to stdout, and nothing else
-# goes there:
+# command runs with its input closed. It reads no input, and asks one thing
+# only: the watch's address, at the terminal it runs in, when the watch was
+# not found; with no terminal it asks nothing and stops. It copies the face
+# only when exactly one Watch Face Push package is listed, naming it <name>.
+# On success it writes exactly two lines to stdout, and nothing else goes
+# there:
 #
 #   archive <absolute path of the tar>
 #   sha256 <64 hex digits>
 #
 # What a person reads goes to stderr in both forms. The statuses: 0 copied;
 # 1 the route failed or the ending did; 2 usage, or a name that makes no file
-# name; 3 not exactly one face listed (unattended); 4 the watch was not found,
-# or no address is remembered (unattended); 130 interrupted.
+# name; 3 not exactly one face listed (unattended); 4 the watch was not found
+# (unattended); 130 interrupted.
 #
 # A sitting that does not find the watch keeps nothing: it deletes its
 # folder, log and all, unpacked, and prints nothing of a packing, a sum or
@@ -47,7 +54,9 @@
 #
 # ADB names the program to run (the tests point it at a stand-in), and scp
 # is the one on the PATH (the tests put a stand-in there).
-# SITTING_HOLD names the holding folder, for the tests only.
+# SITTING_HOLD names the holding folder, and SITTING_TTY the terminal the
+# unattended form asks at, for the tests only; SITTING_TRIES is how many
+# times the mDNS listing is read before the watch is taken as not found.
 
 set -u
 
@@ -89,6 +98,17 @@ chmod 700 "$STATE"
 ADDR_FILE=$STATE/address
 REMEMBER_DIR=${XDG_STATE_HOME:-$HOME/.local/state}/face-code
 REMEMBER=$REMEMBER_DIR/watch-address
+REMEMBER_SERIAL=$REMEMBER_DIR/watch-serial
+# The watch's serial number, remembered from an earlier sitting or read at
+# a connection to it, kept in a file for the same reason as the address;
+# empty while it is not known.
+SERIAL_FILE=$STATE/serial
+# The terminal the unattended form asks at: seal closes the kit's input, but
+# not its terminal. It asks only where the terminal can be opened and its
+# question is seen there, on stderr.
+TTY=${SITTING_TTY:-/dev/tty}
+CAN_ASK=no
+TRIES=${SITTING_TRIES:-5}
 INPUT_ENDED=no
 RESULT=0
 # The words a stop prints last, by finish: a function's name, or empty.
@@ -122,7 +142,7 @@ log() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >> "$LOG"; }
 ask() {
 	if [ "$UNATTENDED" = yes ]; then
 		log "the unattended form reached a question; it stops"
-		say "The unattended form asks nothing, and stops here."
+		say "The unattended form asks nothing but the watch's address, and stops here."
 		finish 4
 	fi
 	printf '%s ' "$1" >&3
@@ -177,7 +197,9 @@ delete_hold() {
 # --- The watch -------------------------------------------------------------
 
 # w ARGS...: one adb call to the watch, reconnecting once if adb has dropped.
+# Once the watch is lost, it fails at once.
 w() {
+	[ ! -e "$STATE/lost" ] || return 1
 	[ -s "$ADDR_FILE" ] && ADDR=$(cat "$ADDR_FILE")
 	"$ADB" -s "$ADDR" "$@" && return 0
 	w_status=$?
@@ -189,68 +211,215 @@ w() {
 	"$ADB" -s "$ADDR" "$@"
 }
 
+# connect [given]: connects to the watch at ADDR. A device that answers
+# there with any serial number but the watch's, where the watch's is known,
+# is another paired device: it is let go, where this call connected it, and
+# not used. An address the operator gave is taken at their word, so that a
+# watch whose serial has changed is still found. A connection this call made
+# and does not use is let go. It fails with 2 where a device answered at
+# ADDR and refused the connection, as adb says it with no reason after the
+# address, and with 1 otherwise: a network error comes with its reason.
 connect() {
-	"$ADB" connect "$ADDR" 2> /dev/null | grep -q -E '^(already )?connected to' || return 1
-	[ "$("$ADB" -s "$ADDR" get-state 2> /dev/null)" = device ] || return 1
+	said=$("$ADB" connect "$ADDR" 2> /dev/null)
+	if ! printf '%s\n' "$said" | grep -q -E '^(already )?connected to'; then
+		printf '%s\n' "$said" | grep -q -x -F "failed to connect to $ADDR" && return 2
+		return 1
+	fi
+	made=no
+	printf '%s\n' "$said" | grep -q '^connected to' && made=yes
+	if [ "$("$ADB" -s "$ADDR" get-state 2> /dev/null)" != device ]; then
+		let_go
+		return 1
+	fi
+	if ! found=$("$ADB" -s "$ADDR" shell getprop ro.serialno 2> /dev/null); then
+		let_go
+		return 1
+	fi
+	found=$(printf '%s' "$found" | tr -d '\r')
+	printf '%s\n' "$found" | grep -q -x -E '[A-Za-z0-9]{1,64}' || found=
+	known=$(cat "$SERIAL_FILE" 2> /dev/null)
+	if [ "${1:-}" != given ] && [ -n "$known" ] && [ "$found" != "$known" ]; then
+		log "a paired device other than the watch answered; it is not used"
+		let_go
+		return 1
+	fi
+	# The device an address given is taken for is the watch, whatever
+	# serial it gives, so a serial known before is not kept beside it.
+	if [ -n "$found" ]; then
+		printf '%s\n' "$found" > "$SERIAL_FILE"
+	elif [ "${1:-}" = given ]; then
+		: > "$SERIAL_FILE"
+	fi
 	printf '%s\n' "$ADDR" > "$ADDR_FILE"
 	CONNECTED=yes
-	remember
+	[ ! -e "$STATE/verified" ] || remember
 }
 
-# remember: keeps the address that connected for the next sitting. A failure
-# to keep it costs only the next sitting's question.
-remember() {
-	if mkdir -p "$REMEMBER_DIR" 2> /dev/null; then
-		(umask 077 && printf '%s\n' "$ADDR" > "$REMEMBER") 2> /dev/null && return 0
-	fi
-	say "The watch's address could not be kept in $REMEMBER; the next sitting asks for it."
+# let_go: disconnects from ADDR where connect made the connection.
+let_go() {
+	[ "$made" = yes ] && "$ADB" disconnect "$ADDR" > /dev/null 2>&1
 	return 0
 }
 
-# reconnect: finds the watch again after adb drops. Wireless debugging's port
-# changes when it restarts, so it looks the port up by mDNS on the watch's own
-# address, and asks the operator when that finds nothing.
+# remember: keeps the address that connected, and the watch's serial, for
+# the next sitting. It is called once the device has listed a Watch Face
+# Push package, and at each connection after that, so that another paired
+# device is never kept as the watch. A failure to keep them costs only the
+# next sitting's search, or its question.
+remember() {
+	[ -s "$ADDR_FILE" ] || return 0
+	if mkdir -p "$REMEMBER_DIR" 2> /dev/null &&
+		(umask 077 && cat "$ADDR_FILE" > "$REMEMBER") 2> /dev/null; then
+		if [ -s "$SERIAL_FILE" ]; then
+			(umask 077 && cat "$SERIAL_FILE" > "$REMEMBER_SERIAL") 2> /dev/null || :
+		else
+			rm -f "$REMEMBER_SERIAL"
+		fi
+		return 0
+	fi
+	say "The watch's address could not be kept in $REMEMBER; the next sitting looks for it again."
+	return 0
+}
+
+# reconnect: finds the watch again after adb drops. Once that has failed,
+# it fails at once: a drop is met by one search and one question, and
+# every later call to the watch fails without asking again.
 reconnect() {
+	[ ! -e "$STATE/lost" ] || return 1
 	say "The watch dropped its connection. Reconnecting."
-	find_watch
+	find_watch && return 0
+	: > "$STATE/lost"
+	return 1
 }
 
-# lookup_watch: looks the watch's port up by mDNS on the host of ADDR.
-lookup_watch() {
-	host=${ADDR%:*}
-	found=$("$ADB" mdns services 2> /dev/null | tr '\t' ' ' |
-		grep '_adb-tls-connect' | grep -o "$host:[0-9]*" | head -n 1)
-	[ -n "$found" ] || return 1
-	ADDR=$found
-	connect
+# candidates: the addresses of the Wireless debugging services in
+# $STATE/mdns, a name and an address to a line, the watch's likeliest
+# first: those adb names for its serial (adb-<serial>-<suffix>), then those
+# on the host of HINT, the address last known, then every other. Each is
+# printed with ",watch" where it is the watch's own service as far as can
+# be told, and ",other" otherwise: where the watch's serial is known, only a
+# service named for it is the watch's, since another device may have the
+# watch's old address; where it is not, a service on the old host is taken
+# for the watch's. Only an IPv4 address and port is taken.
+candidates() {
+	hint_host=${HINT%:*}
+	known=$(cat "$SERIAL_FILE" 2> /dev/null)
+	if [ -n "$known" ]; then host_tag=other; else host_tag=watch; fi
+	{
+		[ -z "$known" ] || awk -F '\t' -v p="adb-$known-" 'index($1, p) == 1 { print $2 ",watch" }' "$STATE/mdns"
+		[ -z "$hint_host" ] || awk -F '\t' -v h="$hint_host" -v t="$host_tag" '{ a = $2; sub(/:[0-9]+$/, "", a); if (a == h) print $2 "," t }' "$STATE/mdns"
+		awk -F '\t' '{ print $2 ",other" }' "$STATE/mdns"
+	} | grep -x -E '[0-9]{1,3}(\.[0-9]{1,3}){3}:[0-9]{1,5},(watch|other)' | awk -F , '!seen[$1]++'
 }
 
-# find_watch: looks the watch's port up by mDNS, and asks the operator for the
-# address when that finds nothing. The unattended form asks nothing and
-# fails instead: find_watch runs inside command substitutions, where a
-# finish would end only the subshell, so the caller's own failure ends the
-# sitting.
+# discover: finds the watch as adb finds a paired device on the network, by
+# the Wireless debugging services its mDNS lists, wherever the watch's
+# address has moved. It tries each candidate once, and the first that
+# connects as the watch is the watch: only a paired device takes the
+# connection, and connect lets any other go. adb's listing can be empty
+# for a moment after its server starts, so it is read up to TRIES times.
+# Where the watch's own service is listed and refuses the connection, the
+# watch is there but no longer trusts this computer's key, and the file
+# $STATE/refused says so. A watch that has connected at this sitting has not
+# lost its pairing since, so a refusal after a drop, as from a listing adb
+# still holds from before it, says nothing of the pairing.
+discover() {
+	HINT=$ADDR
+	: > "$STATE/tried"
+	rm -f "$STATE/refused"
+	try=0
+	while [ "$try" -lt "$TRIES" ]; do
+		try=$((try + 1))
+		"$ADB" mdns services 2> /dev/null |
+			awk -F '\t' '$2 ~ /^_adb-tls-connect\._tcp/ { print $1 "\t" $3 }' > "$STATE/mdns"
+		for c in $(candidates); do
+			ADDR=${c%,*}
+			grep -q -x -F "$ADDR" "$STATE/tried" && continue
+			printf '%s\n' "$ADDR" >> "$STATE/tried"
+			connect
+			case $? in
+			0) rm -f "$STATE/refused"; return 0 ;;
+			2) [ "${c#*,}" = other ] || [ -s "$ADDR_FILE" ] || : > "$STATE/refused" ;;
+			esac
+		done
+		[ "$try" -lt "$TRIES" ] && sleep 1
+	done
+	ADDR=$HINT
+	return 1
+}
+
+# ask_address PROMPT: asks for the watch's address and sets REPLY, empty to
+# stop. The interactive form asks on its input; the unattended form asks at
+# its terminal, on descriptor 5, which find_watch opens.
+ask_address() {
+	if [ "$UNATTENDED" = no ]; then
+		ask "$1"
+		return
+	fi
+	printf '%s ' "$1" >&3
+	REPLY=
+	if ! read -r REPLY <&5; then
+		REPLY=
+		log "the terminal's input ended"
+	fi
+}
+
+# find_watch: finds the watch by mDNS, and asks the operator for the address
+# when that finds nothing, until it connects or the answer is empty. With
+# no one to ask, or no answer, it fails. It may run inside a command
+# substitution, where a finish would end only the subshell, so the caller's
+# own failure ends the sitting.
 find_watch() {
-	lookup_watch && return 0
-	[ "$UNATTENDED" = yes ] && return 1
+	if discover; then
+		log "the watch was found by mDNS"
+		return 0
+	fi
+	# A watch that refuses this computer is paired again; its address is not
+	# the matter, so nothing is asked.
+	if [ -e "$STATE/refused" ]; then
+		log "the watch is on the network and refused the connection"
+		return 1
+	fi
+	if [ "$UNATTENDED" = yes ]; then
+		[ "$CAN_ASK" = yes ] || return 1
+		# The terminal is opened only for the question, so that nothing
+		# started meanwhile, adb's server among them, holds it. It is tried
+		# first, since a failed exec would end the script unclean.
+		(: < "$TTY") 2> /dev/null || return 1
+		exec 5< "$TTY"
+	fi
+	say "The watch was not found on this network. On the watch, open Settings →"
+	say "Developer options → Wireless debugging, and turn it on if it is off."
+	asked=1
 	while :; do
-		ask "Enter the address the watch shows under Wireless debugging (for example 192.168.1.20:41234), or s to stop:" s
-		[ "$REPLY" = s ] && return 1
+		ask_address "Enter the address and port Wireless debugging shows on its main screen (for example 192.168.1.20:41234), or press Enter to stop:"
+		[ -n "$REPLY" ] || break
 		ADDR=$REPLY
-		connect && return 0
+		if connect given 5<&-; then
+			log "the watch connected at the address the operator gave"
+			asked=0
+			break
+		fi
 		say "That did not connect."
 	done
+	[ "$UNATTENDED" = no ] || exec 5<&-
+	return "$asked"
 }
 
 prop() { w shell getprop "$1" | tr -d '\r'; }
 
 # list_faces FILE: writes every Watch Face Push package on the watch into FILE,
 # which is always in the holding folder. A listing of more than one keeps the
-# archive from being sent.
+# archive from being sent. A listing of one or more shows the device to be
+# the watch, and its address and serial are kept.
 list_faces() {
 	w shell pm list packages | tr -d '\r' | sed -n 's/^package://p' |
 		grep '\.watchfacepush\.' | sort > "$1"
-	[ "$(wc -l < "$1" | tr -d ' ')" -le 1 ] || LISTED_MORE=yes
+	n_listed=$(wc -l < "$1" | tr -d ' ')
+	[ "$n_listed" -le 1 ] || LISTED_MORE=yes
+	[ "$n_listed" -eq 0 ] && return 0
+	: > "$STATE/verified"
+	remember
 }
 
 # choose_active: asks the operator which listed face is on the watch and sets
@@ -333,13 +502,6 @@ send() {
 # words in STOP_SAYS, and finish prints them last, so that they are the last
 # thing on the screen above seal's own line; not_found prints them alone.
 
-# say_write_address: the one line that writes the address Wireless
-# debugging shows, to the file the next sealing reads it from.
-say_write_address() {
-	say ""
-	say "  printf '%s\\n' '<the address and port Wireless debugging shows on its main screen>' > '$REMEMBER'"
-}
-
 # say_wireless_debugging: where Wireless debugging is on the watch, for a
 # watch that was not found.
 say_wireless_debugging() {
@@ -348,10 +510,8 @@ say_wireless_debugging() {
 	say "(Settings → Connectivity → Wi-Fi). If Developer options is not in Settings,"
 	say "open Settings → System → About → Versions and tap Build number seven times;"
 	say "then, in Developer options, turn on ADB debugging and Wireless debugging."
-	say "Then seal again. A changed port is found by itself. If the address before"
-	say "the colon on Wireless debugging's main screen has changed, write the address"
-	say "and port it shows there first, on this computer:"
-	say_write_address
+	say "Then seal again. It finds the watch wherever its address has moved, and"
+	say "asks for the address only when it cannot."
 }
 
 say_watch_not_found() {
@@ -359,9 +519,9 @@ say_watch_not_found() {
 	say_wireless_debugging
 }
 
-# say_pair_and_write: how to pair this computer with the watch and write
-# the watch's address, for a sealing that has no address remembered.
-say_pair_and_write() {
+# say_pair: how to pair this computer with the watch, for a sealing that has
+# never found the watch.
+say_pair() {
 	say "On the watch, turn Wireless debugging on: Settings → Developer options →"
 	say "Wireless debugging. If this computer has never been paired with the watch,"
 	say "open Wireless debugging → Pair new device on the watch, which shows a code"
@@ -369,17 +529,47 @@ say_pair_and_write() {
 	say ""
 	say "  adb pair <the address and port the pairing screen shows>"
 	say ""
-	say "Enter the code, and answer Allow when the watch asks. Then write the"
-	say "address and port Wireless debugging shows on its main screen, which is not"
-	say "the pairing screen's, and seal again:"
-	say ""
-	say "  mkdir -p '$REMEMBER_DIR' && chmod 700 '$REMEMBER_DIR'"
-	say_write_address
+	say "Enter the code, and answer Allow when the watch asks. Then seal again."
+	say "It finds the watch, and asks for the address only when it cannot."
 }
 
-say_no_address() {
-	say "No address of the watch is remembered."
-	say_pair_and_write
+say_never_found() {
+	say "The watch was not found, and no sealing on this computer has found it before."
+	say_pair
+}
+
+# say_refused: how to pair again, for a watch on the network that refuses
+# this computer, as it does once their pairing has lapsed.
+say_refused() {
+	say "The watch is on the network, but it refuses this computer: their pairing"
+	say "has lapsed, as it does after some days unused. Pair them again. On the"
+	say "watch, open Settings → Developer options → Wireless debugging → Pair new"
+	say "device, which shows a code and an address with a port, and run on this"
+	say "computer:"
+	say ""
+	say "  adb pair <the address and port the pairing screen shows>"
+	say ""
+	say "Enter the code, and answer Allow when the watch asks. Then seal again."
+}
+
+# stop_not_found STATUS: ends a sitting whose watch was not found, with the
+# words for why: refused, never found, or not found. The interactive form,
+# which seal does not run, says only that it did not connect, and how to
+# pair again where the watch refused.
+stop_not_found() {
+	if [ -e "$STATE/refused" ]; then
+		STOP_SAYS=say_refused
+	elif [ -z "$REMEMBERED" ]; then
+		STOP_SAYS=say_never_found
+	else
+		STOP_SAYS=say_watch_not_found
+	fi
+	if [ "$UNATTENDED" = no ]; then
+		[ "$STOP_SAYS" != say_refused ] || say_refused
+		STOP_SAYS=
+		say "The watch did not connect. Nothing has been sent to it."
+	fi
+	not_found "$1"
 }
 
 undo_reminder() {
@@ -483,40 +673,31 @@ fi
 
 say "face-code's sitting. Step 1 is done when the watch is paired."
 ADDR=$(head -n 1 "$REMEMBER" 2> /dev/null | tr -d '\r')
-if [ "$UNATTENDED" = yes ]; then
-	if [ -z "$ADDR" ]; then
-		log "no address is remembered"
-		STOP_SAYS=say_no_address
-		not_found 4
-	fi
-	if connect; then
-		log "connected at the remembered address"
-	elif lookup_watch; then
-		log "connected after the remembered address failed"
-	else
-		log "could not connect to the watch"
-		STOP_SAYS=say_watch_not_found
-		not_found 4
-	fi
-elif [ -n "$ADDR" ]; then
-	say "Connecting to the watch at the address remembered from the last sitting."
+REMEMBERED=$ADDR
+head -n 1 "$REMEMBER_SERIAL" 2> /dev/null | tr -d '\r' |
+	grep -x -E '[A-Za-z0-9]{1,64}' > "$SERIAL_FILE"
+# A terminal that cannot be opened, as where nothing runs in one, or a
+# stderr that is no terminal, leaves the unattended form no one to ask. The
+# tests name a file for the terminal, and their stderr is a file.
+if [ "$UNATTENDED" = yes ] && (: < "$TTY") 2> /dev/null &&
+	{ [ -t 2 ] || [ -n "${SITTING_TTY:-}" ]; }; then
+	CAN_ASK=yes
+fi
+if [ -n "$REMEMBERED" ]; then
+	[ "$UNATTENDED" = yes ] ||
+		say "Connecting to the watch at the address remembered from the last sitting."
 	if connect; then
 		log "connected at the remembered address"
 	elif find_watch; then
 		log "connected after the remembered address failed"
-	else
-		log "could not connect to the watch"
-		say "The watch did not connect. Nothing has been sent to it."
-		not_found 1
 	fi
-else
-	ask "Enter the address the watch shows under Wireless debugging (for example 192.168.1.20:41234):"
-	ADDR=$REPLY
-	if ! connect; then
-		log "could not connect to the watch"
-		say "The watch did not connect. Nothing has been sent to it."
-		not_found 1
-	fi
+elif find_watch; then
+	log "connected with no address remembered"
+fi
+if [ "$CONNECTED" = no ]; then
+	log "could not connect to the watch"
+	[ "$UNATTENDED" = yes ] && stop_not_found 4
+	stop_not_found 1
 fi
 make_hold
 
@@ -539,10 +720,10 @@ if [ "$UNATTENDED" = yes ]; then
 	SLOTS=$(wc -l < "$HOLD/packages" | tr -d ' ')
 	# An empty listing from a watch that no longer answers is a watch not
 	# found, not a watch with no face.
-	if [ "$SLOTS" -eq 0 ] && ! w get-state > /dev/null 2>&1; then
+	if [ "$SLOTS" -eq 0 ] && { [ -e "$STATE/lost" ] ||
+		! "$ADB" -s "$(cat "$ADDR_FILE")" get-state > /dev/null 2>&1; }; then
 		log "unattended: the watch did not answer at the listing"
-		STOP_SAYS=say_watch_not_found
-		not_found 4
+		stop_not_found 4
 	fi
 	if [ "$SLOTS" -ne 1 ]; then
 		log "unattended: $SLOTS Watch Face Push face(s) listed; nothing is copied"
@@ -600,6 +781,8 @@ MORE=0
 if [ "$UNATTENDED" = no ]; then
 	while :; do
 		make_hold
+		# A watch lost at the last face is looked for again at this one.
+		rm -f "$STATE/lost"
 		ask "Step 4: is there another face to copy? If there is, put it on the watch and enter its name as the Wheel names it; if not, enter done:" done
 		if [ "$REPLY" = done ]; then
 			delete_hold || finish 1

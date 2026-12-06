@@ -29,6 +29,9 @@ setup() {
 	export ADB="$ROOT/tools/test/stand-in/adb"
 	export SITTING_HOLD="$T/hold"
 	export XDG_STATE_HOME="$T/xdg-state"
+	# No terminal for the unattended form to ask at, unless a test gives one:
+	# the tests may run in a terminal, where /dev/tty would wait on a person.
+	export SITTING_TTY="$T/no-terminal"
 	# Babbie, for the sending at the sitting's end: scp records each call and
 	# copies the file it is given into $T/babbie, unless scp-fails is present.
 	mkdir -p "$T/babbie"
@@ -49,6 +52,16 @@ remember_address() {
 	mkdir -p "$XDG_STATE_HOME/face-code"
 	echo "$1" > "$XDG_STATE_HOME/face-code/watch-address"
 }
+
+# terminal ANSWER...: the terminal the unattended form asks at, holding the
+# operator's answers, one a line.
+terminal() {
+	printf '%s\n' "$@" > "$T/terminal"
+	export SITTING_TTY="$T/terminal"
+}
+
+# remembered FILE: what a sitting kept in FILE under face-code's state.
+remembered() { cat "$XDG_STATE_HOME/face-code/$1" 2> /dev/null; }
 
 # run_sitting ANSWER...: runs the sitting with the operator's answers, one a
 # line, on stdin (`_` stands for pressing Enter); sets STATUS.
