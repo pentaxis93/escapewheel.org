@@ -107,7 +107,7 @@ misspelling cannot make a lineage of its own.
   `kashmir-shaivism`, `spare`, `stoicism`, `sufism`, `tantra`, `thelema`,
   `vedanta`, `yoga`.
 - **The disciplines:** `astronomy`, `computing`, `grammar`, `horology`,
-  `mathematics`, `philosophy`, `physics`, `physiology`.
+  `mathematics`, `music`, `philosophy`, `physics`, `physiology`, `prosody`.
 
 A person takes their tradition: Austin Osman Spare's term is `spare`. A patch
 whose term needs a lineage the list lacks adds it to the list in the same

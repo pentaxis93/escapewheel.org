@@ -917,7 +917,8 @@ and it is the code's, not this page's:
   `kashmir-shaivism`, `spare`, `stoicism`, `sufism`, `tantra`, `thelema`,
   `vedanta` and `yoga`; and
 - the disciplines: `astronomy`, `computing`, `grammar`, `horology`,
-  `mathematics`, `philosophy`, `physics` and `physiology`.
+  `mathematics`, `music`, `philosophy`, `physics`, `physiology` and
+  `prosody`.
 
 A person takes their tradition: Austin Osman Spare's term is `spare`. A patch
 whose term needs a lineage the list lacks adds it to `LINEAGES` in the same

@@ -222,6 +222,25 @@ at = "the entry's first paragraph, \"In the eighteenth century they were decorat
 rung = 2
 
 [[term]]
+name = "Ballad meter"
+forms = ["ballad meter", "common ballad meter"]
+definition = "A quatrain that alternates four-stress and three-stress iambic lines, which the Poetry Foundation's glossary calls common measure, \"the meter of the hymn and the ballad\" ([Poetry Foundation, \"Common measure\"](https://www.poetryfoundation.org/learn/glossary-terms/common-measure)). The same glossary gives the two names as one: \"common measure or ballad meter\" ([Poetry Foundation, \"Fourteener\"](https://www.poetryfoundation.org/learn/glossary-terms/fourteener))."
+lineage = "prosody"
+sealed = "df634601d83e"
+
+[[term.source]]
+cite = "Poetry Foundation, Glossary of Poetic Terms, \"Common measure\""
+url = "https://www.poetryfoundation.org/learn/glossary-terms/common-measure"
+at = "the entry's definition"
+rung = 2
+
+[[term.source]]
+cite = "Poetry Foundation, Glossary of Poetic Terms, \"Fourteener\""
+url = "https://www.poetryfoundation.org/learn/glossary-terms/fourteener"
+at = "the entry's last sentence (\"Fourteener couplets broken into quatrains\")"
+rung = 2
+
+[[term]]
 name = "Banishing"
 forms = ["banishing"]
 definition = "In Aleister Crowley's *Liber O vel Manus et Sagittae*, one of the \"Rituals of 'Banishing' and 'Invoking'\" to be mastered before the methods of its chapters V and VI, which he calls dangerous, the banishing rituals \"should be used at the commencement of any ceremony whatever,\" before a general invocation and a special one; success in banishing \"is known by a 'feeling of cleanliness' in the atmosphere\" ([Crowley, *Liber O*, *The Equinox* I:2, 1909](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). Here the term names the working Banishing and a banishing as the Wheel's faces use it: the clearing that establishes baseline vacuity."
@@ -290,6 +309,19 @@ cite = "Austin Osman Spare, The Book of Pleasure (Self-Love): The Psychology of 
 url = "https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html"
 at = "\"Ecstasy in Self-love the Obsession\" (\"Hence let him wait for a belief to be subtracted\"); \"The Psychology of Believing\" (\"Belief exhausts itself by confession and non-resistance\"); \"The Key to Prophecy\" (\"An economy of energy and method of learning by enjoyment\")"
 rung = 1
+
+[[term]]
+name = "Bezel"
+forms = ["bezel"]
+definition = "In watchmaking, a ring driven or snapped into the middle of the watch that holds the glass; a rotating bezel carries minute divisions that coincide with those on the dial ([Berner, *eyeglasses*, sense III](https://dictionary.fhs.swiss/xhr/definition.php?id=2047&lang=en&i=0)). Here the term names the outer ring of a dial drawn on a screen, with no glass to hold."
+lineage = "horology"
+sealed = "33f6d0004d82"
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"eyeglasses\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=2047&lang=en&i=0"
+at = "entry \"eyeglasses\" n. (French lunette, 2047), sense III \"bezel\""
+rung = 2
 
 [[term]]
 name = "Bios"
@@ -394,7 +426,7 @@ own = true
 
 [[term]]
 name = "Chora"
-forms = ["Chora"]
+forms = ["Chora", "chōra"]
 definition = "The receptacle (*hupodochē*) of Plato's *Timaeus*, which Timaeus also calls *chōra*, 'space': a 'third kind' alongside the forms and their imitations, providing a spatial location for the things that enter it and disappear from it, itself \"a totally characterless subject\" that is only temporarily characterized in various ways ([Stanford Encyclopedia of Philosophy, \"Plato's *Timaeus*\"](https://plato.stanford.edu/entries/plato-timaeus/)). In these notes, Austin Osman Spare's Kia is its likeness."
 lineage = "philosophy"
 sealed = "62dc711bea42"
@@ -684,6 +716,25 @@ at = "1. Introduction (\"The Doctrinal Context of Jhana\", \"Etymology of Jhana\
 rung = 1
 
 [[term]]
+name = "Jump hour"
+forms = ["jump hour", "jump-hour"]
+definition = "A means of display in which the hour, shown through an aperture, instantly changes every 60 minutes ([Fondation de la Haute Horlogerie, \"Jumping hour\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/jumping-hour)); in Berner's words, a watch in which the hours are shown through an aperture in the dial, the change of hours occurring as the result of a sudden jumping action ([Berner, *jumping*](https://dictionary.fhs.swiss/xhr/definition.php?id=3038&lang=en&i=0)). Here the term names the hour numeral that a dial drawn on a screen sets in a framed aperture."
+lineage = "horology"
+sealed = "a36f256844b0"
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Jumping hour\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/jumping-hour"
+at = "the entry's definition"
+rung = 2
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"jumping\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=3038&lang=en&i=0"
+at = "entry \"jumping\" adj. (French sautant, 3038), the clause \"jumping dial watch\""
+rung = 2
+
+[[term]]
 name = "Kia"
 forms = ["Kia"]
 definition = "Austin Osman Spare's name for \"the absolute freedom\" that comes \"by being free of ideas about it and by not believing\" ([*The Book of Pleasure*, \"Definitions\"](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html)). The \"eternal Kia\" is the one \"which burns up all belief,\" and \"the Kia which can be vaguely expressed in words\" is the \"Neither-Neither\" (the same, \"Kia, in its Transcendental and Conceivable Manifestation\"). In these notes it is another name for Chora."
@@ -735,7 +786,7 @@ own = true
 
 [[term]]
 name = "Lesser Banishing Ritual of the Pentagram"
-forms = ["Lesser Banishing Ritual of the Pentagram"]
+forms = ["Lesser Banishing Ritual of the Pentagram", "Lesser Ritual of the Pentagram"]
 definition = "The ritual that Aleister Crowley gives in *Liber O vel Manus et Sagittae* as \"The Lesser Ritual of the Pentagram\": after the Qabalistic Cross, the practitioner turns to the East, the South, the West, and the North in turn, makes in each a pentagram, \"that of Earth,\" with the proper weapon, and vibrates *I H V H*, *A D N I*, *A H I H*, and *A G L A*; then, \"extending the arms in the form of a Cross,\" says, \"Before me Raphael; Behind me Gabriel; On my right hand Michael; On my left hand Auriel\" ([Crowley, *Liber O*, *The Equinox* I:2, 1909](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). In \"The Temple of Solomon the King\", in the same number of *The Equinox*, a vision is \"commenced by the 'Lesser Banishing Ritual'\" ([*The Equinox* I:2](https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt)). The Quarters' elements (Air in the East, Fire in the South, Water in the West, Earth in the North), their hours, and the placing of the archangels in them are the site's own (Raphael in the East, Michael in the South, Gabriel in the West, Uriel in the North, as the ritual stands when faced to the East)."
 lineage = "thelema"
 sealed = "22563230ed28"
@@ -1058,6 +1109,25 @@ at = "the entry's one definition, \"the person, thing, or idea that a word, phra
 rung = 2
 
 [[term]]
+name = "Retrograde"
+forms = ["retrograde"]
+definition = "Of an analog display, an hour, minute, seconds, or calendar hand that moves across a scale and, at the end of its cycle, returns immediately to zero to begin again ([Fondation de la Haute Horlogerie, \"Retrograde\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/retrograde)); Berner has the hand move on an arc of a circle and instantly return to its initial position once it has finished its travel ([Berner, *retrograde*](https://dictionary.fhs.swiss/xhr/definition.php?id=2934&lang=en&i=0)). Here the entries draw such a track and hand on a screen, with no mechanism."
+lineage = "horology"
+sealed = "c38dce669d20"
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, encyclopedia, \"Retrograde\""
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/retrograde"
+at = "the entry's definition"
+rung = 2
+
+[[term.source]]
+cite = "G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition (Fédération de l'industrie horlogère suisse), \"retrograde\""
+url = "https://dictionary.fhs.swiss/xhr/definition.php?id=2934&lang=en&i=0"
+at = "entry \"retrograde\" adj. (French rétrograde, 2934), sense II"
+rung = 2
+
+[[term]]
 name = "Sanbao"
 forms = ["sanbao", "three treasures"]
 definition = "Chinese, 'three treasures': the three main components of the cosmos that the Dao gives birth to, and the primary components of the human being, *jing*, Essence, *qi*, Breath, and *shen*, Spirit ([Stanford Encyclopedia of Philosophy, \"Religious Daoism\"](https://plato.stanford.edu/entries/daoism-religion/), §4.2). *Jing* is 'the principle that presides over material entities'; in the human being its main materializations include the liquid components of the body. *Qi* is 'the principle that maintains the whole cosmos for its entire extent and duration and throughout its continuous changes'; in the human being it appears as breath. *Shen* is 'the principle that presides over non-material entities'; in the human being it emerges as the mind. In *neidan*, Internal Alchemy, in its most widespread codification, which originates in the Southern Lineage, the practice 'consists of three main stages', and leads 'through the gradual reintegration of each of the three main components… into the one that precedes it' (§10.3)."
@@ -1188,6 +1258,19 @@ name = "Stealth"
 forms = ["stealth", "Stealth"]
 definition = "The discipline by which a face shows nothing of its sigil, and reads wholly as an ordinary watch."
 own = true
+
+[[term]]
+name = "Strophic"
+forms = ["strophic"]
+definition = "Of a song, one in which the same music is repeated, perhaps with very minor change, for each successive stanza of a poem, in the manner of a folk song; its opposite, where the music progresses, is called through-composed ([Kennedy and Bourne, *The Concise Oxford Dictionary of Music*, \"strophic\"](https://www.encyclopedia.com/literature-and-arts/performing-arts/music-history/strophic))."
+lineage = "music"
+sealed = "7fbcac196e31"
+
+[[term.source]]
+cite = "Michael Kennedy and Joyce Bourne, The Concise Oxford Dictionary of Music, \"strophic\", as reproduced by Encyclopedia.com"
+url = "https://www.encyclopedia.com/literature-and-arts/performing-arts/music-history/strophic"
+at = "the entry \"strophic\", the whole entry"
+rung = 2
 
 [[term]]
 name = "Svabhāva-śūnyatā"

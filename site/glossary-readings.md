@@ -826,3 +826,50 @@ Read on 2026-12-02 by a fresh subagent, Claude Opus 5.5.
 2. "The text counts 350,000 *nāḍīs* in the human body, of which fourteen are principal, and among these *Iḍā*, *Piṅgalā*, and *Suṣumṇā* are the chief (2.13–15).": supported. "In the body of man there are 3, 50,000 nadis; of them, the principal are fourteen"; "Among these Ida, Pingala and Sushumna are the chief."
 3. "The other *nāḍīs* rise from the *mūlādhāra* and go to the various parts of the body, and from the fourteen arise branches and sub-branches that supply their respective places (2.29–30).": supported. "The other nadis, rising from Muladhar, go to the various parts of the body"; "From all these (fourteen) nadis, there arise gradually other branches and sub-branches"; "and supply their respective places."
 4. "They are spread through the body crosswise and lengthwise, and are vehicles of sensation that keep watch over the movements of the air (2.31).": supported. "These nadis are spread through the body cross-wise and length-wise; they are vehicles of sensation and keep watch over the movements of the air"
+
+## Ballad meter (df634601d83e)
+
+Read on 2026-12-06 by a fresh subagent, Claude Sonnet 5.5. The definition it read opened "In English verse,", which it found the page does not state; those words were cut before the term was sealed, and the rest stands as read.
+
+- Poetry Foundation, Glossary of Poetic Terms, "Common measure", at the entry's definition: opened at the passage; names the term by implication ("the meter of the hymn and the ballad"); of its discipline; rung 2.
+- Poetry Foundation, Glossary of Poetic Terms, "Fourteener", at the entry's last sentence: opened at the passage; names the term; of its discipline; rung 2.
+
+1. "A quatrain that alternates four-stress and three-stress iambic lines, which the Poetry Foundation's glossary calls common measure, \"the meter of the hymn and the ballad\"": supported. "A quatrain that rhymes ABAB and alternates four-stress and three-stress iambic lines. It is the meter of the hymn and the ballad."
+2. "The same glossary gives the two names as one: \"common measure or ballad meter\"": supported. "Fourteener couplets broken into quatrains are known as common measure or ballad meter."
+
+## Bezel (33f6d0004d82)
+
+Read on 2026-12-06 by a fresh subagent, Claude Sonnet 5.5.
+
+- G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition, "eyeglasses", at sense III "bezel": opened at the passage; names the term; of its discipline; rung 2.
+
+1. "In watchmaking, a ring driven or snapped into the middle of the watch that holds the glass; a rotating bezel carries minute divisions that coincide with those on the dial": supported. "a ring which is driven or snapped into the middle of the watch and that holds the glass"; "rotating bezel: watch bezel that rotates and is notched and fitted with a reference mark , as well as minute divisions which coincide perfectly with those on the dial."
+2. "Here the term names the outer ring of a dial drawn on a screen, with no glass to hold.": the site's own, marked so.
+
+## Jump hour (a36f256844b0)
+
+Read on 2026-12-06 by a fresh subagent, Claude Sonnet 5.5.
+
+- Fondation de la Haute Horlogerie, encyclopedia, "Jumping hour", at the entry's definition: opened at the passage; names the term; of its discipline; rung 2.
+- G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition, "jumping", at the clause "jumping dial watch": opened at the passage; names the term as "jumping dial watch"; of its discipline; rung 2.
+
+1. "A means of display in which the hour, shown through an aperture, instantly changes every 60 minutes; in Berner's words, a watch in which the hours are shown through an aperture in the dial, the change of hours occurring as the result of a sudden jumping action": supported. "A means of display in which the hour, shown through an aperture, instantly changes every 60 minutes."; "jumping dial watch: watch in which the hours are shown through an aperture in the dial . The change of hours occurs as the result of a sudden jumping action."
+2. "Here the term names the hour numeral that a dial drawn on a screen sets in a framed aperture.": the site's own, marked so.
+
+## Retrograde (c38dce669d20)
+
+Read on 2026-12-06 by a fresh subagent, Claude Sonnet 5.5.
+
+- Fondation de la Haute Horlogerie, encyclopedia, "Retrograde", at the entry's definition: opened at the passage; names the term; of its discipline; rung 2.
+- G.-A. Berner, Dictionnaire professionnel illustré de l'horlogerie, English edition, "retrograde", at sense II: opened at the passage; names the term; of its discipline; rung 2.
+
+1. "Of an analog display, an hour, minute, seconds, or calendar hand that moves across a scale and, at the end of its cycle, returns immediately to zero to begin again; Berner has the hand move on an arc of a circle and instantly return to its initial position once it has finished its travel": supported. "An hour, minute, seconds or calendar hand which moves across a scale and, at the end of its cycle, returns immediately to zero to begin again."; "Describes analogue displays in which the hand moves backwards on an arc of a circle , and then instantly returns to its initial position once it has finished its travel."
+2. "Here the entries draw such a track and hand on a screen, with no mechanism.": the site's own, marked so.
+
+## Strophic (7fbcac196e31)
+
+Read on 2026-12-06 by a fresh subagent, Claude Sonnet 5.5.
+
+- Michael Kennedy and Joyce Bourne, The Concise Oxford Dictionary of Music, "strophic", as reproduced by Encyclopedia.com, at the whole entry: opened at the passage; names the term; of its discipline; rung 2.
+
+1. "Of a song, one in which the same music is repeated, perhaps with very minor change, for each successive stanza of a poem, in the manner of a folk song; its opposite, where the music progresses, is called through-composed": supported. "Term applied to song in which the same mus. is repeated, perhaps with very minor change, for each successive stanza of setting of a poem, in manner of folk-song. The opposite, where the mus. progresses, is called 'through-composed'."

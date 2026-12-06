@@ -34,9 +34,11 @@ pub const LINEAGES: &[&str] = &[
     "grammar",
     "horology",
     "mathematics",
+    "music",
     "philosophy",
     "physics",
     "physiology",
+    "prosody",
 ];
 
 /// Whether a term carries any of the shape's fields.
