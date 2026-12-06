@@ -29,11 +29,17 @@ order of work. No 6 Cupel was the first entry carried this way.
 - **The sealing is the word.** An entry goes up once its face is kept
   from the operator's sealing and its entry is finished: `wear_closed` is
   set, `entry/` holds its sections, and no placeholder is anywhere in it.
-  Field notes are among the sections unless the liaison's mail says that
-  the working is published without them (the operator's decision of
-  5 December 2026: an entry need not have Field notes, and none is better
-  than notes that are forced). An unfinished entry waits, and the liaison
-  hears what it lacks.
+  An unfinished entry waits, and the liaison hears what it lacks.
+- **Field notes are optional.** An entry has Field notes where its
+  working's `entry/field-notes.md` exists, and has none where it does not.
+  Nothing waits on them, and the liaison's mail says nothing of them. This
+  is the operator's decision of 6 December 2026. Their reason: no one can
+  force observations to appear, so Field notes are optional and always
+  have been. It supersedes the rule that took Field notes to be among an
+  entry's sections unless the liaison's mail said that the working was
+  published without them. That rule carried the operator's decision of
+  5 December 2026, which stands: an entry need not have Field notes, and
+  none is better than notes that are forced.
 - **The history is public.** What is committed stays in the repository's
   history, so a private detail cannot be revised away after publishing.
   The Field notes come only from `entry/field-notes.md`, and the
@@ -91,7 +97,6 @@ order of work. No 6 Cupel was the first entry carried this way.
 The liaison's mail names the station as the Wheel names it, and its
 number, the station's `seq` in `site/wheel/`. Where the station already
 holds a face, the mail says that this is a later casting there, and which.
-Where the working is published without Field notes, the mail says so.
 The face's name is `face` in the working's `working.toml` (section 2), and
 its directory is that name in kebab case: Cupel is `faces/cupel/` and
 `entries/6-cupel/`.
@@ -126,12 +131,12 @@ Babbie, and not its repository on GitHub.
   words, and `song-crafting.md`, the song's making, which is not a section
   of its own: section 5 joins it into `crafting.md`.
 
-Without `wear_closed`, or without `entry/field-notes.md` (unless the
-liaison's mail says that the working is published without Field notes),
-the entry waits; tell the liaison which is missing. So it does for a song whose audio is not
-kept, as [The song's audio](#the-songs-audio) says. The operator may still
-be revising the draft: take it again, into a new empty directory, before
-publishing, and take any change.
+Without `wear_closed` the entry waits; tell the liaison that it is
+missing. So it does for a song whose audio is not kept, as
+[The song's audio](#the-songs-audio) says. Without
+`entry/field-notes.md` it does not wait: the entry has no Field notes.
+The operator may still be revising the draft: take it again, into a new
+empty directory, before publishing, and take any change.
 
 ## 3. The face's code: the sealing
 
@@ -368,7 +373,7 @@ working's `entry/` to the file of the same name in `entries/<n>-<face>/`.
 | `entry/formulation.md` | `formulation.md` |
 | `entry/crafting.md` | `crafting.md` |
 | `entry/reflections.md` | `reflections.md` |
-| `entry/field-notes.md` | `field-notes.md` |
+| `entry/field-notes.md`, where the draft has it | `field-notes.md` |
 | `entry/song.md`, where `working.toml` has `[song]` and the song has words | `song.md` |
 | `entry/song-crafting.md`, where `working.toml` has `[song]` | none: joined into `crafting.md`, as below |
 
