@@ -438,15 +438,23 @@ mod tests {
     #[test]
     fn malformed_settings_are_refused_without_copying_values_into_errors() {
         let home = tempfile::tempdir().unwrap();
-        for text in [
-            "fill = [",
-            "fill = 3",
-            "endpoints = 'made-up-value'",
-            "[endpoints]\ntoken = 3",
+        for (text, value) in [
+            ("fill = ['made-up-unclosed'", "made-up-unclosed"),
+            ("fill = ['made-up-fill']", "made-up-fill"),
+            ("endpoints = 'made-up-value'", "made-up-value"),
+            ("[endpoints]\ntoken = ['made-up-token']", "made-up-token"),
+            (
+                "[endpoints]\ntoken = 'https://made-up-secret host/'",
+                "https://made-up-secret host/",
+            ),
         ] {
             write(home.path(), text);
-            assert!(Settings::read(home.path()).is_err());
-            assert!(Places::read(home.path()).is_err());
+            for error in [
+                Settings::read(home.path()).unwrap_err(),
+                Places::read(home.path()).unwrap_err(),
+            ] {
+                assert!(!error.contains(value), "error disclosed the fixture value");
+            }
         }
     }
 }

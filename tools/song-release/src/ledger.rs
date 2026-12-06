@@ -125,39 +125,50 @@ impl Ledger {
 
     /// Replace the ledger only after its complete new contents are on disk.
     pub fn write(&self, path: &Path) -> io::Result<()> {
-        let parent = path
-            .parent()
-            .filter(|p| !p.as_os_str().is_empty())
-            .unwrap_or(Path::new("."));
-        let bytes = serde_json::to_vec_pretty(self).map_err(io::Error::other)?;
-        static NEXT: AtomicU64 = AtomicU64::new(0);
-        let (mut file, mut temporary) = loop {
-            let name = format!(
-                ".ledger.{}.{}.tmp",
-                std::process::id(),
-                NEXT.fetch_add(1, Ordering::Relaxed)
-            );
-            let candidate = parent.join(name);
-            match OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .mode(0o600)
-                .open(&candidate)
-            {
-                Ok(file) => break (file, Temporary(Some(candidate))),
-                Err(error) if error.kind() == io::ErrorKind::AlreadyExists => continue,
-                Err(error) => return Err(error),
-            }
-        };
-        file.write_all(&bytes)?;
-        file.write_all(b"\n")?;
-        file.sync_all()?;
-        // The guard owns this path until the rename succeeds, so any earlier
-        // failure removes the temporary file without touching the old ledger.
-        fs::rename(temporary.0.as_ref().unwrap(), path)?;
-        temporary.0 = None;
-        File::open(parent)?.sync_all()
+        let mut bytes = serde_json::to_vec_pretty(self).map_err(io::Error::other)?;
+        bytes.push(b'\n');
+        write_whole(path, &bytes)
     }
+}
+
+/// Atomically replace a file with these exact bytes at mode 0600.
+/// A directory-sync error can be returned after the replacement has succeeded.
+pub fn write_whole(path: &Path, bytes: &[u8]) -> io::Result<()> {
+    let parent = path
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    let stem = path.file_name().ok_or_else(|| {
+        io::Error::new(io::ErrorKind::InvalidInput, "destination needs a file name")
+    })?;
+    static NEXT: AtomicU64 = AtomicU64::new(0);
+    let (mut file, mut temporary) = loop {
+        let mut name = std::ffi::OsString::from(".");
+        name.push(stem);
+        name.push(format!(
+            ".{}.{}.tmp",
+            std::process::id(),
+            NEXT.fetch_add(1, Ordering::Relaxed)
+        ));
+        let candidate = parent.join(name);
+        match OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(0o600)
+            .open(&candidate)
+        {
+            Ok(file) => break (file, Temporary(Some(candidate))),
+            Err(error) if error.kind() == io::ErrorKind::AlreadyExists => continue,
+            Err(error) => return Err(error),
+        }
+    };
+    file.write_all(bytes)?;
+    file.sync_all()?;
+    // The guard owns this path until the rename succeeds, so any earlier
+    // failure removes the temporary file without touching the old destination.
+    fs::rename(temporary.0.as_ref().unwrap(), path)?;
+    temporary.0 = None;
+    File::open(parent)?.sync_all()
 }
 
 struct Temporary(Option<PathBuf>);

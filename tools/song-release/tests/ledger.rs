@@ -74,6 +74,29 @@ fn mode(path: &Path) -> u32 {
 }
 
 #[test]
+fn whole_bytes_replace_any_named_file_at_mode_0600() {
+    let folder = tempfile::tempdir().unwrap();
+    let path = folder.path().join("made-up-grant.json");
+    fs::write(&path, b"old bytes").unwrap();
+    fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).unwrap();
+    let bytes = b"made-up replacement\0without a trailing newline";
+    song_release::ledger::write_whole(&path, bytes).unwrap();
+    assert_eq!(fs::read(&path).unwrap(), bytes);
+    assert_eq!(mode(&path), 0o600);
+    assert_eq!(fs::read_dir(folder.path()).unwrap().count(), 1);
+}
+
+#[test]
+fn a_failed_whole_write_cleans_up_for_another_filename() {
+    let folder = tempfile::tempdir().unwrap();
+    let path = folder.path().join("made-up-grant.json");
+    fs::create_dir(&path).unwrap();
+    assert!(song_release::ledger::write_whole(&path, b"made-up bytes").is_err());
+    assert!(path.is_dir());
+    assert_eq!(fs::read_dir(folder.path()).unwrap().count(), 1);
+}
+
+#[test]
 fn an_absent_ledger_is_an_empty_one() {
     let folder = tempfile::tempdir().unwrap();
     let path = folder.path().join("ledger.json");
