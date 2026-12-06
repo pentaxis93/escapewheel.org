@@ -780,6 +780,6 @@ mod tests {
             std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../site/voice-passages.md");
         let text = std::fs::read_to_string(path).unwrap();
         assert_eq!(unkept(&text), Vec::<String>::new());
-        assert_eq!(passages(&text).0.len(), 9);
+        assert_eq!(passages(&text).0.len(), 10);
     }
 }

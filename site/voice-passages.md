@@ -6,10 +6,12 @@ with a sentence that passes and a sentence that fails. This file shows the
 same voice at the length of a passage: the sections of an entry, written
 as the site would publish them.
 
-Everything here is made up. Gnomon, Fathom, and Lodestar are no faces of
-the Wheel and stand at no station of it. The sequence of three that they
-form does not exist. No recording below was ever made. Nothing here is
-testimony, and nothing here is the Wheel's.
+Everything here is made up but one quotation: the sentence of the *Śiva
+Saṃhitā* in Fathom's Operational synthesis, which is real and is cited
+there. Gnomon, Fathom, and Lodestar are no faces of the Wheel and stand
+at no station of it. The sequence of three that they form does not exist.
+No recording below was ever made. Nothing here is testimony, and nothing
+here is the Wheel's.
 
 This file sets no rule. A rule of the voice is the reference's. Where a
 passage here and a clause there differ, the clause holds and the passage
@@ -126,7 +128,9 @@ names a bearing taken; Gnomon names the place a bearing is taken from.
   taken as done (clause 4).
 - Dialing is a craft, and teaches nothing of a state. Where a tradition of
   practice does, its claim is given as the tradition's and in its source's
-  words: the reference's example under clause 5 shows that.
+  words: the reference's example under clause 5 shows that. Fathom's
+  Operational synthesis, below, shows a tradition's claim kept the
+  tradition's at the length of a passage.
 
 ### Formulation
 
@@ -369,7 +373,55 @@ Neither ending is a form to repeat.
 ## Fathom
 
 A made-up working, the first of the same sequence. It names depth
-sounded. A wear with little to observe gets a short section.
+sounded, and takes its figure from a tradition of practice. A wear with
+little to observe gets a short section of Field notes.
+
+### Operational synthesis
+
+```fails
+Fathom sounds the heart. As the yogis teach, prāṇa, the breath of life,
+dwells in the heart, and the working lowers attention to that seat, past
+the chatter of the head, until it touches bottom. There the wearer finds
+the still water under every passing mood, and each glance at the dial
+lets the line down again.
+```
+
+```synthesis
+In yogic physiology, the *Śiva Saṃhitā* (3.7) says of five of the
+*vāyus*, in Rai Bahadur Srisa Chandra Vasu's translation: "The seat of
+the Prana is the heart; of the apana, anus; of the samana, the region
+about the navel; of the udana, the throat; while the vyana moves all over
+the body."
+
+The working takes the first of these seats for its figure, and names a
+state by it: depth sounded, attention let down to the seat the text gives
+to *prāṇa*, as a sounding line is let down until it finds the bottom. The
+text gives a seat, and says nothing there of depth or of attention. The
+sounding is the working's.
+
+It opens its sequence of three, and Lodestar and Gnomon follow it.
+```
+
+- "As the yogis teach" gives a teaching to no source, and what follows
+  it, that *prāṇa* dwells in the heart, stands as the site's own
+  statement. "The breath of life" is a gloss that rests on nothing
+  (clauses 5 and 8).
+- "Sounds the heart", "lowers attention", "the wearer finds", and "lets
+  the line down" say what the working does to someone (clause 4).
+- The passage names the tradition, and gives its claim as the text's, in
+  its source's words, with the text and its place named (clauses 5, 8,
+  and 9):
+  [the *Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt),
+  in Vasu's translation (1914), Chapter III, "On Yoga Practice. The
+  Vayus.", verse 7. The quotation keeps the translation's spellings,
+  "Prana" among them, word for word, and is the one real quotation in
+  this file.
+- No sentence of the passage says in the site's voice that *prāṇa* has a
+  seat. "The seat the text gives to *prāṇa*" keeps the claim the text's
+  where the working takes it up (clause 5).
+- "The sounding is the working's" declares the step where it is made,
+  from a seat in the body to a state of attention (clause 9, and the
+  clause on the Operational synthesis).
 
 ### Field notes
 
