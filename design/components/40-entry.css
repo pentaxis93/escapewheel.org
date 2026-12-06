@@ -1,15 +1,19 @@
-/* An entry: its head, its art (the dial with the song under it) beside its
-   text, its facts, its sections, and the path's navigation at its foot.
-   The art's column is one width, which the song's block keeps wherever it
-   stands. */
+/* An entry: the head, face, song, lyrics, statement, and facts on the
+   left; the standfirst and prose on the right. The first row takes only
+   the opening's height, so long prose cannot leave a gap above the facts. */
 :root { --entry-art: 460px; }
 .entry {
-  display: grid; grid-template-columns: var(--entry-art) 1fr; grid-template-rows: auto 1fr; grid-template-areas: "face head" "face body";
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: max-content minmax(0, 1fr) auto;
   column-gap: var(--space-16); row-gap: 0; margin-top: var(--space-12); align-items: start;
 }
-.entry-head { grid-area: head; max-width: calc(var(--measure-text) * 1ch); }
-.entry-face { grid-area: face; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
-.entry-body { grid-area: body; min-width: 0; }
+.entry-opening { grid-column: 1; grid-row: 1; min-width: 0; }
+.entry-head { max-width: calc(var(--measure-text) * 1ch); }
+.entry-opening .entry-head { margin-bottom: var(--space-8); }
+.entry-face { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.entry-face > .section { margin-top: 0; }
+.entry-body { grid-column: 2; grid-row: 1 / 3; min-width: 0; }
+.entry-end { grid-column: 1; grid-row: 2; min-width: 0; }
+.entry > .path-nav { grid-column: 2; grid-row: 3; }
 /* Where the working stands in the Wheel, each step a link to that place. */
 .place { font: var(--font-weight-medium) var(--type-label)/1.6 var(--font-data); letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-quiet); margin-bottom: var(--space-4); }
 .place a { text-decoration: none; }
@@ -18,18 +22,15 @@
 .entry-head h1 { margin: var(--space-2) 0 var(--space-3); }
 /* What the working is: its line from its part's telling. */
 .standfirst { font: var(--type-lead)/1.4 var(--font-text); margin: 0 0 var(--space-6); text-wrap: pretty; }
-.entry-head .published { font: var(--type-note)/1.4 var(--font-data); color: var(--color-ink-quiet); }
-/* A face with no station's note, last in its head: the body's size in the
+.entry .published, .entry-head .published { font: var(--type-note)/1.4 var(--font-data); color: var(--color-ink-quiet); }
+/* A face with no station's note, after its standfirst: the body's size in the
    quiet ink of the day published, with no rule. */
-.entry-head .apart-note { font-size: var(--type-body); color: var(--color-ink-quiet); margin-top: var(--space-4); }
-.entry-head .apart-note p { margin: 0; }
+.entry-body .apart-note { font-size: var(--type-body); color: var(--color-ink-quiet); margin-top: var(--space-4); }
+.entry-body .apart-note p { margin: 0; }
 
-/* The text's first block, the lyrics or the facts, stands close under the
-   head on a wide screen; on one column the entry's own row gap parts it
-   from the art. */
-.entry-body > :first-child { margin-top: var(--space-8); }
+.entry-end .published { margin-top: var(--space-6); }
 
-/* An entry's facts, after its lyrics: its chord, its face's data, its
+/* An entry's facts, under the art and statement: its chord, its face's data, its
    tags, and the key, under a fine rule. The data and the tags are two lists with
    one label column, so that their values begin at one edge. The heading
    names the block for a reader who moves by headings, and is set out of
@@ -37,9 +38,9 @@
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-6) var(--space-4); margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-hairline); max-width: calc(var(--measure-text) * 1ch); }
 .facts > * { grid-column: 1 / -1; }
 .facts .data, .facts .tags { grid-template-columns: subgrid; }
+/* Without lyrics the facts keep their former unruled opening. */
+.entry:not(:has(.lyrics)) .facts { border-top: 0; padding-top: 0; }
 .facts-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; margin: 0; }
-/* Where the facts open the text there are no lyrics to part them from. */
-.entry-body > .facts:first-child { border-top: 0; padding-top: 0; }
 
 /* An entry's tags: a quiet list in the data's own mono, one row to a
    facet, its label hanging beside its values, each value a link to its
@@ -81,11 +82,12 @@
 .section li > p { margin: 0; }
 /* The statement: set between two fine rules, as printing on a dial's plate,
    in ink, since the accent marks links and active states alone. */
-.section blockquote, .entry-head .statement {
+.section blockquote, .entry-face .statement, .entry-head .statement {
   margin: var(--space-6) 0; padding: var(--space-6) 0; border: 0; border-block: 1px solid var(--color-ink-quiet);
   font: var(--font-weight-medium) var(--type-number)/1.7 var(--font-data); letter-spacing: .18em; text-transform: uppercase; text-wrap: balance;
 }
-.section blockquote p, .entry-head .statement p { margin: 0; }
+.section blockquote p, .entry-face .statement p, .entry-head .statement p { margin: 0; }
+.entry-face .statement { margin: 0; }
 .entry-head .statement { margin: 0 0 var(--space-6); }
 
 /* The path at a page's foot: its neighbours by name, each with an arrow,
@@ -107,24 +109,18 @@
 /* An entry whose face's code is not kept yet: on a narrow screen its empty
    well is small, so the entry leads with its text. */
 .well-unkept { --dial-size: 192px; }
-/* Beside a long entry the art stays in view, the dial with its forms'
-   control and the song, while the text scrolls past. A short window lets
-   it go. */
+/* The longer art column scrolls with the page. Below 1025px the prose
+   would be too narrow beside it, so the source order becomes one column. */
 @media (min-width: 1025px) {
   .well-unkept { --dial-size: var(--geometry-dial); }
 }
-@media (min-width: 1025px) and (min-height: 760px) {
-  .entry-face { position: sticky; top: var(--space-8); }
-}
-/* Below 1025px the text column beside a 460px face would fall under about 45 characters of
-   the body's size, so the entry stacks (Decision 7 of the bridges-structure plan). */
 @media (max-width: 1024px) {
-  .entry { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "head" "face" "body"; row-gap: var(--space-8); }
-  .entry-body > :first-child { margin-top: 0; }
+  .entry { display: block; }
+  .entry-body { margin-top: var(--space-8); }
 }
 @media (max-width: 720px) {
   .tags dt { letter-spacing: .12em; }
-  .section blockquote, .entry-head .statement { letter-spacing: .14em; }
+  .section blockquote, .entry-face .statement, .entry-head .statement { letter-spacing: .14em; }
   .path-nav { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
   .path-nav > [rel="up"], .path-nav > :last-child { grid-column: 1; text-align: left; }
   .path-nav > span { display: none; }

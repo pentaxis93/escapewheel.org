@@ -446,8 +446,9 @@ fn without(html: &str, open: &str, close: &str) -> String {
 /// alone, with one space between them. The page's title is left out, since
 /// its record carries it apart, as it carries an entry's tags; so are an
 /// entry's number and the day it was published, and the labels over a
-/// page's sections, which every entry shares, and the heading over an
-/// entry's facts, which no page shows. The page's navigation, the
+/// page's sections, which every entry shares, the Lyrics heading, which the
+/// lyrics under it already name, and the heading over an entry's facts,
+/// which no page shows. The page's navigation, the
 /// control of a face's forms, the data list and each heading's link to
 /// itself are left out too, since none is what a reader searches for; so
 /// is the Wheel's page's figure, whose words the map under it holds, and an
@@ -457,6 +458,7 @@ fn text_of(html: &str) -> String {
     for (open, close) in [
         ("<h1", "</h1>"),
         ("<h2 class=\"label\"", "</h2>"),
+        ("<h2 class=\"label lyrics-label\"", "</h2>"),
         ("<h2 class=\"facts-label\"", "</h2>"),
         ("<section class=\"package\"", "</section>"),
         ("<div class=\"number\"", "</div>"),
@@ -2428,7 +2430,7 @@ fn section(entry: &Entry, label: &str, text: &str, links: &Links) -> Result<Stri
     ))
 }
 
-/// The statement in the head, where the entry has one: its quote, set as
+/// The statement under the art, where the entry has one: its quote, set as
 /// the Formulation sets it, with no term linked.
 fn statement(entry: &Entry) -> Result<Option<String>, String> {
     let Some(quote) = entry.statement() else {
@@ -2484,11 +2486,11 @@ fn song_block(settings: &Settings, song: &Song) -> String {
     out
 }
 
-/// The Lyrics section, which opens an entry's text: the verse, each line a
+/// The Lyrics section, under the song with its heading out of sight: each line a
 /// line and each blank line a stanza, linking no term.
 fn lyrics_section(lyrics: &str) -> Result<String, String> {
     Ok(format!(
-        "<section class=\"section\" aria-labelledby=\"lyrics\"><h2 class=\"label\" id=\"lyrics\">Lyrics <a class=\"anchor\" href=\"#lyrics\" aria-label=\"Link to Lyrics\">#</a></h2>\n<div class=\"lyrics\">\n{}</div>\n</section>\n",
+        "<section class=\"section\" aria-labelledby=\"lyrics\"><h2 class=\"label lyrics-label\" id=\"lyrics\">Lyrics</h2>\n<div class=\"lyrics\">\n{}</div>\n</section>\n",
         lyrics_html(lyrics)?
     ))
 }
@@ -2587,36 +2589,27 @@ fn entry_page(
         Some(a) => Some(a.line.as_str()),
         None => place.as_ref().and_then(|p| p.station.line.as_deref()),
     };
+    let mut intro = String::new();
     if let Some(line) = line {
         let _ = writeln!(
-            head,
+            intro,
             "<p class=\"standfirst\">{}</p>",
             markdown::link_plain(line, links)
         );
     }
-    // What the working says of its state: its statement, where its
-    // Formulation opens with one, before the day it was published.
-    if let Some(quote) = statement(entry)? {
-        head.push_str(&quote);
-    }
-    let _ = write!(
-        head,
-        "<div class=\"published\">Published {}</div>",
-        time(&entry.facts.published),
-    );
-    // A face with no station's note: where it was cast, and that its station
-    // is not known. It is rendered before the face's data and the sections,
-    // so that its terms and names are the page's first uses.
+    // A face with no station keeps its note beside its line, before the
+    // sections, so that its terms and names are the page's first uses.
     if let Some(a) = &entry.apart {
         let _ = write!(
-            head,
+            intro,
             "<div class=\"apart-note\">\n{}</div>",
             markdown::render_linked(&a.note, links)
                 .map_err(|e| format!("entries/{}: apart note: {e}", entry.slug))?
         );
     }
-    // The page's order, in its source and on one column: the head, the art,
-    // the text. The art is the dial and, under it, the song's block.
+    // The source follows the one-column reading order: the head, the face,
+    // the song and lyrics, the statement, the prose, the facts and date,
+    // and the path. On a wide screen the prose stands to the right.
     let mut art = match face {
         Some(face) => dial(face, true),
         // The note says it once; a data list would only say it again.
@@ -2627,16 +2620,19 @@ fn entry_page(
     if let Some(song) = &entry.facts.song {
         art.push_str(&song_block(settings, song));
     }
-    // The text opens with the lyrics, which link nothing.
+    // The lyrics follow the song, and link nothing.
     let lyrics = match (&entry.facts.song, &entry.lyrics) {
         (Some(_), Some(lyrics)) => {
             lyrics_section(lyrics).map_err(|e| format!("entries/{}: song: {e}", entry.slug))?
         }
         _ => String::new(),
     };
-    // Then the facts, rendered in the order they stand, so that a term
-    // links at its first use on the page: the chord, the face's data, the
-    // tags, the key.
+    art.push_str(&lyrics);
+    if let Some(quote) = statement(entry)? {
+        art.push_str(&quote);
+    }
+    // The facts keep their order and form. Render them before the sections
+    // as before, preserving both blocks' glossary links as they move.
     let chord = chord_nav(entry, chord, links);
     let data = face.map_or_else(String::new, |face| data_list(entry, face, settings, links));
     let tags = tag_list(entry, words);
@@ -2661,7 +2657,8 @@ fn entry_page(
         None => apart_step(entry, apart),
     };
     Ok(format!(
-        "<article class=\"entry\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{art}</div>\n<div class=\"entry-body\">\n{lyrics}{facts}{sections}{}</div>\n</article>\n",
+        "<article class=\"entry\">\n<div class=\"entry-opening\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{art}</div>\n</div>\n<div class=\"entry-body\">\n{intro}{sections}</div>\n<div class=\"entry-end\">\n{facts}<div class=\"published\">Published {}</div>\n</div>\n{}</article>\n",
+        time(&entry.facts.published),
         path_nav(before.map(entry_step), up, after.map(entry_step)),
     ))
 }

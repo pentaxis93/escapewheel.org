@@ -4,7 +4,7 @@ Date: 2026-12-05
 
 ## Status
 
-Accepted
+Accepted, amended
 
 Recorded on 2026-12-05 from the art-first design
 ([2026-12-05-art-first-design.md](../superpowers/specs/2026-12-05-art-first-design.md)),
@@ -128,3 +128,33 @@ were not.
 
 The voice reference describes the page's order in its section on an entry.
 That description is made true again, and no rule of voice changes.
+
+## Amendment: the song and data stand beside the prose
+
+On 2026-12-06 the operator decided to rearrange the wide entry's columns:
+the left holds the place, number, and title; the face and its forms'
+control; the song's title, audio, description, and lyrics; the statement;
+the facts in their existing order through Share; and the published date.
+The right holds the standfirst, Function and role, and the remaining
+sections in their existing order through the path. Reason: to keep the
+focus on the song and to keep the two sides as near in balance as is
+natural. The lyrics have an accessible heading but no visible heading.
+An entry without a song simply omits the song's parts.
+
+This supersedes this record's earlier placement of the head, statement,
+date, lyrics, and facts, its rule that the art stays in view, and its
+consequences describing the lyrics or facts as the text's opening. The
+first decision above is kept as history. The six prose sections' order,
+open content, anchors, twin, feed, search contents, and one layout for all
+entries continue to stand. The blocks keep their existing content and
+links; this amendment changes their placement alone.
+
+The implementation takes the narrow-screen reading order as its source:
+the title, face, song and lyrics, statement, standfirst and prose, facts,
+date, and path. A face without a station keeps its note with its standfirst
+before the sections. On a wide screen the columns scroll normally, and
+the path ends the right column after the taller side. The
+[design](../superpowers/specs/2026-12-06-entry-columns-design.md) specifies
+the change, and the [plan](../superpowers/plans/2026-12-06-entry-columns.md)
+gives its implementation and checks. The site's existing prose is kept
+unchanged by the operator's instruction for this rearrangement.

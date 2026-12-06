@@ -867,13 +867,21 @@ window.ready = true;
       const nav = document.querySelector("nav.chord");
       const large = document.querySelector(".entry-face .well").getBoundingClientRect();
       const section = document.querySelector(".section");
-      const after = nav.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING;
+      const after = section.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING;
       const before = document.querySelector(".entry-face").compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING;
       const items = [...nav.querySelectorAll("li")];
       return { after: !!after, before: !!before, below: nav.getBoundingClientRect().top >= large.top, current: items[1]?.getAttribute("aria-current"), unlinked: !items[1]?.querySelector("a"), linked: !!items[0]?.querySelector("a") && !!items[2]?.querySelector("a") };
     });
     const [row] = await chords(p);
-    check(found.after && found.before && found.below, `at ${width} px a face's chord stands after its face and before its notes`);
+    check(found.after && found.before && found.below, `at ${width} px a face's chord stands after its face, with its facts after the prose in source`);
+    const layout = await p.evaluate(() => {
+      const box = s => document.querySelector(s).getBoundingClientRect();
+      const head = box(".entry-head"), face = box(".entry-face"), prose = box(".entry-body"), facts = box(".facts"), date = box(".published"), path = box(".entry > .path-nav");
+      const order = innerWidth > 1024 ? [head, face, facts, date] : [head, face, prose, facts, date, path];
+      return { noSong: !document.querySelector(".song, #lyrics"), order: order.every((r, i) => i === 0 || r.top >= order[i - 1].bottom - 1), columns: innerWidth <= 1024 || [head, face, facts, date].every(r => r.right <= prose.left) };
+    });
+    check(layout.noSong && layout.order && layout.columns, `at ${width} px an entry without a song keeps its face and facts in the new order (${JSON.stringify(layout)})`);
+    check(await sideways(p), `at ${width} px the entry without a song and its facts fit the screen`);
     check(row.length === 3 && even(row) && ordered(row), `at ${width} px the chord's three faces are of one size, in casting order`);
     check(together(row), `at ${width} px the chord's faces stand together, a gap apart (${row.map(w => w.left.toFixed(0)).join("/")})`);
     check(found.current === "page" && found.unlinked && found.linked, "the page's own face in its chord is no link, and is the current page");
@@ -943,13 +951,13 @@ window.ready = true;
     await settle(p);
     const note = await p.evaluate(() => {
       const note = document.querySelector(".apart-note");
-      const head = document.querySelector(".entry-head");
-      if (!note || !head) return null;
+      const body = document.querySelector(".entry-body");
+      if (!note || !body) return null;
       const n = note.getBoundingClientRect();
-      const h = head.getBoundingClientRect();
-      return { shown: n.width > 0 && n.height > 0 && getComputedStyle(note).visibility === "visible", inside: head.contains(note) && n.left >= h.left - 0.5 && n.right <= h.right + 0.5 && n.top >= h.top - 0.5 && n.bottom <= h.bottom + 0.5 };
+      const h = body.getBoundingClientRect();
+      return { shown: n.width > 0 && n.height > 0 && getComputedStyle(note).visibility === "visible", inside: body.contains(note) && n.left >= h.left - 0.5 && n.right <= h.right + 0.5 && n.top >= h.top - 0.5 && n.bottom <= h.bottom + 0.5 };
     });
-    check(note && note.shown && note.inside, `at ${width} px the entry of a face with no station shows its note inside its head`);
+    check(note && note.shown && note.inside, `at ${width} px the entry of a face with no station shows its note with its prose`);
     check(await sideways(p), `at ${width} px /entries/2-athanor/ fits the screen`);
     await p.close();
   }
@@ -976,49 +984,46 @@ window.ready = true;
       check(await sideways(p), `at ${width} px the song's page does not scroll sideways`);
       await p.close();
     }
-    // The art's column is held in view: in a window 760 px high, scrolled
-    // as far into the text as the column is held, which is until the entry
-    // itself ends, the whole of the art, the dial, the audio control and
-    // the credit, is within the window, and the head has left it.
-    {
-      const p = await full.newPage({ viewport: { width: 1280, height: 760 } });
+    // On wide screens the left column holds the head, art, lyrics,
+    // statement, facts, and date. The right opens with the standfirst and
+    // Function and role, keeps the remaining prose in order, and ends with
+    // the path. Long content scrolls normally.
+    for (const width of [1280, 1440]) {
+      const p = await full.newPage({ viewport: { width, height: 760 } });
       await p.goto(entry);
       await p.waitForFunction(() => document.documentElement.dataset.faces === "settled");
-      const art = await p.evaluate(async () => {
-        const box = s => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, height: r.height }; };
-        // The column is held 32 px from the window's top while the entry
-        // reaches below it; this is the last such place.
-        scrollTo(0, box(".entry").bottom + scrollY - box(".entry-face").height - 33);
-        await new Promise(ok => setTimeout(ok, 200));
-        return { scrolled: scrollY, head: box(".entry-head"), face: box(".entry-face"), dial: box(".entry-face .dial"), audio: box(".entry-face audio"), credit: box(".entry-face .song-credit"), height: innerHeight };
-      });
-      check(art.head.bottom < 0 && art.face.top >= 0 && art.dial.top >= 0 && art.audio.bottom <= art.height && art.credit.bottom <= art.height && art.face.bottom <= art.height, `at 1280 by 760 px, scrolled ${Math.round(art.scrolled)} px into the text, past the head, the whole art is in the window (${Math.round(art.face.top)} to ${Math.round(art.face.bottom)} of ${art.height})`);
-      // A wide screen's places: the song under the dial in the left column,
-      // the lyrics opening the right column under the head, the facts
-      // between the lyrics and the first section after them.
-      const places = await p.evaluate(async () => {
-        scrollTo(0, 0);
-        await new Promise(ok => setTimeout(ok, 100));
+      await p.evaluate(() => document.fonts.ready);
+      const places = await p.evaluate(() => {
         const box = s => document.querySelector(s).getBoundingClientRect();
-        const dial = box(".entry-face .dial"), song = box(".entry-face .song"), head = box(".entry-head"), lyrics = box("#lyrics"), facts = box(".facts"), first = box(".facts ~ .section");
-        return { under: song.top >= dial.bottom && song.right <= head.left, opens: lyrics.left >= head.left - 1 && lyrics.top >= head.bottom, between: facts.top >= lyrics.bottom && facts.bottom <= first.top };
+        const head = box(".entry-head"), dial = box(".entry-face .dial"), forms = box(".entry-face .forms"), song = box(".song"), lyrics = box(".entry-face .section"), statement = document.querySelector(".entry-face .statement")?.getBoundingClientRect(), facts = box(".facts"), date = box(".published"), prose = box(".entry-body"), lead = box(".standfirst"), first = box("#function"), path = box(".entry > .path-nav");
+        const left = [head, dial, forms, song, lyrics, statement, facts, date].filter(Boolean);
+        const label = box("#lyrics");
+        return {
+          order: left.every((r, i) => i === 0 || r.top >= left[i - 1].bottom - 1),
+          columns: left.every(r => r.right <= prose.left) && Math.abs(head.top - lead.top) < 1,
+          prose: !!document.querySelector(".standfirst").nextElementSibling?.querySelector("#function") && first.top >= lead.bottom && path.top >= prose.bottom,
+          joined: facts.top - (statement || lyrics).bottom <= 49,
+          lyrics: label.width <= 1 && label.height <= 1 && document.getElementById("lyrics").textContent === "Lyrics",
+          flow: getComputedStyle(document.querySelector(".entry-face")).position === "static",
+        };
       });
-      check(places.under && places.opens && places.between, `at 1280 px the song stands under the dial, the lyrics open the text under the head, and the facts stand before the first section (${JSON.stringify(places)})`);
+      check(places.order && places.columns && places.prose && places.joined, `at ${width} px the song, lyrics, statement, facts, and date stand on the left, and the standfirst and prose on the right (${JSON.stringify(places)})`);
+      check(places.lyrics, `at ${width} px the lyrics keep a named section and no visible heading`);
+      check(places.flow, `at ${width} px the longer art column scrolls with the page`);
       await p.close();
     }
-    // A link to the song, where the art's column is held, leaves the page
-    // where it opens, with the head and the song's heading both in view.
+    // A direct link brings the song's heading into view after the head and
+    // dial, using the browser's normal anchor scroll.
     {
-      const p = await full.newPage({ viewport: { width: 1280, height: 800 } });
+      const p = await full.newPage({ viewport: { width: 1440, height: 800 } });
       await p.goto(`${entry}#song`);
       await p.waitForFunction(() => document.documentElement.dataset.faces === "settled");
-      const at = await p.evaluate(() => { const h = document.getElementById("song").getBoundingClientRect(), head = document.querySelector(".entry-head").getBoundingClientRect(); return { scrolled: scrollY, heading: h.top >= 0 && h.bottom <= innerHeight, head: head.top >= 0 }; });
-      check(at.scrolled === 0 && at.heading && at.head, `at 1280 by 800 px a link to #song leaves the page not scrolled, the head and the song's heading in view (${JSON.stringify(at)})`);
+      const at = await p.evaluate(() => { const h = document.getElementById("song").getBoundingClientRect(); return { heading: h.top >= 0 && h.bottom <= innerHeight }; });
+      check(at.heading, "at 1440 px a link to #song brings its heading into view");
       await p.close();
     }
-    // The song's own sign, pressed on a page already scrolled where the
-    // column is held, keeps the song's heading in view (the page moves; the
-    // design's Limits say by how much).
+    // The song's own sign brings its heading into view from further down
+    // the page.
     {
       const p = await full.newPage({ viewport: { width: 1280, height: 800 } });
       await p.goto(entry);
@@ -1064,13 +1069,14 @@ window.ready = true;
       check(await sideways(p), `at ${width} px the entry with its song, its lyrics and its facts does not scroll sideways`);
       await p.close();
     }
-    // One column's order, and the song's block centered under the dial
-    // where the column is wider than a phone's.
-    {
-      const p = await full.newPage({ viewport: { width: 390, height: 900 } });
+    // One column follows the source order, with the song first, the facts
+    // after the prose, and the path last.
+    for (const width of [390, 360]) {
+      const p = await full.newPage({ viewport: { width, height: 900 } });
       await p.goto(entry);
-      const order = await p.evaluate(() => [".entry-head", ".entry-face .dial", ".entry-face .song", "#lyrics", ".facts", "#function"].map(s => document.querySelector(s).getBoundingClientRect().top));
-      check(order.every((top, i) => i === 0 || top > order[i - 1]), `at 390 px the head, the dial, the song, the lyrics, the facts and the first section stand in that order (${order.map(Math.round).join(", ")})`);
+      await p.waitForFunction(() => document.documentElement.dataset.faces === "settled");
+      const order = await p.evaluate(() => [".entry-head", ".entry-face .dial", ".entry-face .forms", "#song", ".song audio", ".song-credit", "#lyrics", ".entry-face .statement", ".standfirst", "#function", "#synthesis", "#formulation", "#crafting", "#reflections", "#field-notes", ".facts", ".published", ".entry > .path-nav"].filter(s => s !== ".entry-face .statement" || document.querySelector(s)).map(s => document.querySelector(s).getBoundingClientRect().top));
+      check(order.every((top, i) => i === 0 || top > order[i - 1]), `at ${width} px the title, face, song, lyrics, statement, prose, facts, date, and path stand in that order (${order.map(Math.round).join(", ")})`);
       await p.close();
     }
     {
@@ -1084,8 +1090,8 @@ window.ready = true;
   }
   // A link to a section of an entry arrives by the browser alone: on the
   // first entry, which holds all six sections, a song and its lyrics, each's
-  // address opens the page with the section's heading in view, wide and at a
-  // phone's width, with script off and on, and at a phone's width again with
+  // address opens the page with its heading or first lyric stanza in view,
+  // wide and at a phone's width, with script off and on, and at a phone's width again with
   // every font answering late; no page holds a disclosure; and the entry does
   // not scroll sideways at 360 or 390 px, the Morphology's lists open. The
   // heading is measured once the fonts have settled and its place has held
@@ -1118,7 +1124,7 @@ window.ready = true;
         if (javaScriptEnabled) await p.waitForFunction(() => document.documentElement.dataset.faces === "settled");
         // The timers are the test's, not the page's, which has none with script off.
         const measure = () => p.evaluate(i => {
-          const el = document.getElementById(i);
+          const el = i === "lyrics" ? document.querySelector(".lyrics > p") : document.getElementById(i);
           if (!el) return null;
           const r = el.getBoundingClientRect();
           return { top: r.top, bottom: r.bottom, height: innerHeight, fonts: document.fonts.status };
