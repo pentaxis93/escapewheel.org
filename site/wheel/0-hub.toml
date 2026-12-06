@@ -12,7 +12,7 @@ sign = "Spare · {}"
 name = "Banishing"
 seq = 0
 line = "The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns."
-faces = ["salt-and-void"]
+faces = ["salt-and-void", "isobar"]
 
 [[set]]
 group = "The apex"

@@ -1,0 +1,26 @@
+number = 0
+name = "Isobar"
+face = "isobar"
+published = 2026-12-06
+tags = [
+  "condition:mental-noise",
+  "condition:obsession",
+  "condition:rumination",
+  "condition:stagnation",
+  "state:vacuity",
+  "state:clarity",
+  "state:neutrality",
+  "state:boundary",
+  "lineage:chaos-magic",
+  "lineage:spare",
+  "element:void",
+  "element:air",
+  "body:nervous-system",
+  "body:respiratory",
+]
+
+[song]
+title = "After the Squall"
+credit = "A strophic folk ballad for one voice and sparse acoustic guitar."
+sha256 = "26c73715fef903bb6704cd3d185038746f8d537be07b9d58cb01e941fdc19b6b"
+bytes = 2112384

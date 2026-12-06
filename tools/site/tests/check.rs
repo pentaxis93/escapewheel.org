@@ -1480,11 +1480,15 @@ fn a_tag_is_a_facet_and_a_value_under_the_facets_rules() {
 
 #[test]
 fn the_wheels_own_entries_carry_tags_the_check_accepts() {
-    // Entry 0's tags are the operator's, in the facets' order.
+    // Salt & Void's tags are the operator's, in the facets' order. Station 0
+    // holds a chord, so the entry is found by its face and not its number.
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let (entries, problems) = site::source::entries(&root);
     assert_eq!(problems, Vec::<String>::new());
-    let zero = entries.iter().find(|e| e.facts.number == 0).unwrap();
+    let zero = entries
+        .iter()
+        .find(|e| e.facts.face == "salt-and-void")
+        .unwrap();
     assert_eq!(
         zero.facts.tags,
         [
