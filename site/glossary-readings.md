@@ -333,15 +333,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "A relatively small-scale, rising current of air …": supported. "A relatively small-scale, rising current of air produced when the atmosphere is heated enough locally by the earth's surface to produce absolute instability in its lowest layers… It is generally believed that the term originated in glider flying."
 2. "Here Thermal's notes take the working's physics from it: …": the site's own, marked so.
 
-## Amplitude modulation (d94cd210dc4a)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- American Meteorological Society, Glossary of Meteorology, "amplitude modulation": opened at the passage; names the term; of its tradition; rung 2.
-
-1. "Changing the amplitude of a carrier wave by some means so that the resultant waveform transmits a signal conveying information.": supported. "Changing the amplitude of a carrier wave by some means so that the resultant waveform transmits a signal conveying information."
-2. "Here Unison's notes mean no carrier or signal: …": the site's own, marked so.
-
 ## Ambient mode (270cee83957b)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.

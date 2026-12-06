@@ -59,19 +59,6 @@ at = "the page's opening paragraph, \"All watch faces should have not only an in
 rung = 1
 
 [[term]]
-name = "Amplitude modulation"
-forms = ["amplitude modulation"]
-definition = "Changing the amplitude of a carrier wave by some means so that the resultant waveform transmits a signal conveying information ([Glossary of Meteorology, \"amplitude modulation\"](https://glossary.ametsoc.org/wiki/Amplitude_modulation)). Here Unison's notes mean no carrier or signal: the term names the sine-weighted swelling and fading of the expanding ripples, which they liken to the sound of a struck bell."
-lineage = "physics"
-sealed = "d94cd210dc4a"
-
-[[term.source]]
-cite = "American Meteorological Society, Glossary of Meteorology, \"amplitude modulation\""
-url = "https://glossary.ametsoc.org/wiki/Amplitude_modulation"
-at = "The entry \"amplitude modulation\", first sentence"
-rung = 2
-
-[[term]]
 name = "Anattā"
 forms = ["anattā", "anatta"]
 definition = "'Not-self': the last of the three characteristics of existence. The doctrine teaches that neither within the bodily and mental phenomena of existence nor outside them can anything be found that in the ultimate sense could be regarded as a self-existing real ego-entity, soul, or any other abiding substance ([Nyanatiloka, *Buddhist Dictionary*, s.v. *anattā*](https://www.palikanon.com/english/wtb/a/anatta.htm)). As a doctrinal term, *suññatā*, emptiness, refers in Theravāda exclusively to the anattā doctrine: the world is void \"because it is void of a self and anything belonging to a self\" (*suññam attena vā attaniyena vā*) (Nyanatiloka, [s.v. *suñña*](https://www.palikanon.com/english/wtb/s_t/sunna.htm))."
