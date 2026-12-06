@@ -592,11 +592,19 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
         let _ = write!(nav, "<a href=\"{href}\"{current}>{name}</a>");
     }
     nav.push_str("</nav>");
-    // The footer carries the Wheel's parts and, beside them, the method, so
-    // that any page leads to each. The method is not in the navigation above,
-    // and neither is the feed: the template's head names it for a feed
-    // reader, and its footer links it under the feed's sign.
-    let mut foot = String::from("<nav class=\"foot-path\" aria-label=\"The Wheel\">");
+    // The footer repeats the header's paths, then gives the fuller map: the
+    // Wheel's parts and its other pages. The feed is named by the template.
+    let mut foot = String::from("<nav class=\"foot-path\" aria-label=\"Site map\">");
+    for (href, name) in NAV {
+        let current = if meta.path == href {
+            " aria-current=\"page\""
+        } else if href == WHEEL.0 && meta.part.is_some() {
+            " aria-current=\"true\""
+        } else {
+            ""
+        };
+        let _ = write!(foot, "<a href=\"{href}\"{current}>{name}</a>");
+    }
     for (path, label) in &frame.parts {
         let current = match meta.part {
             Some(p) if p == path && meta.path == path => " aria-current=\"page\"",
@@ -610,11 +618,24 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     } else {
         ""
     };
-    let _ = writeln!(
-        foot,
-        "<a href=\"{}\"{current}>{}</a></nav>",
-        METHOD.0, METHOD.1
-    );
+    let _ = write!(foot, "<a href=\"{}\"{current}>{}</a>", METHOD.0, METHOD.1);
+    for (path, label) in [PHILOSOPHY, INSTALL, APPROACHES] {
+        let current = if meta.path == path {
+            " aria-current=\"page\""
+        } else {
+            ""
+        };
+        let _ = write!(foot, "<a href=\"{path}\"{current}>{label}</a>");
+    }
+    if frame.twins.contains(TAGS) {
+        let current = if meta.path == TAGS {
+            " aria-current=\"page\""
+        } else {
+            ""
+        };
+        let _ = write!(foot, "<a href=\"{TAGS}\"{current}>Tags</a>");
+    }
+    foot.push_str("</nav>\n");
     fill(
         &frame.template,
         &[
@@ -4538,6 +4559,42 @@ mod tests {
 
     use super::*;
     use crate::package::Package;
+
+    #[test]
+    fn footer_repeats_the_header_and_maps_every_standalone_page() {
+        let frame = Frame {
+            template: "{{title}}{{shared}}{{description}}{{card_alt}}{{canonical}}{{card}}{{twin}}{{og}}{{mark}}{{nav}}{{content}}{{foot}}".to_owned(),
+            settings: settings(),
+            mark: String::new(),
+            card_alt: String::new(),
+            parts: Vec::new(),
+            twins: [TAGS.to_owned()].into_iter().collect(),
+        };
+        let html = page(
+            &frame,
+            &Page {
+                path: PHILOSOPHY.0,
+                title: "Philosophy",
+                ..Page::default()
+            },
+            "",
+        )
+        .unwrap();
+        let nav = html.split("<nav class=\"foot-path\"").nth(1).unwrap();
+        for (href, _) in NAV {
+            assert!(
+                nav.contains(&format!("href=\"{href}\"")),
+                "footer misses {href}: {nav}"
+            );
+        }
+        for href in [METHOD.0, PHILOSOPHY.0, INSTALL.0, APPROACHES.0, TAGS] {
+            assert!(
+                nav.contains(&format!("href=\"{href}\"")),
+                "footer misses {href}: {nav}"
+            );
+        }
+        assert!(nav.contains("href=\"/philosophy/\" aria-current=\"page\""));
+    }
 
     fn settings() -> Settings {
         toml::from_str(

@@ -913,6 +913,11 @@ Installation's, a record in the search index, and a row in the colophon's list
 and its twin. It is not in the top navigation, which is the Wheel, the glossary,
 the colophon, and search.
 
+The footer repeats those four paths, then maps the Wheel's domains, The method,
+Philosophy, Installation, Approaches, and Tags when the tags index is present.
+Thus each of these pages is one link away from every page; the welcome and the
+pages' own links give their more specific routes.
+
 ## The glossary
 
 `site/glossary.toml` is the one home of every term of art the site uses, and

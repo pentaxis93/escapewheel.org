@@ -173,7 +173,8 @@ fn an_empty_site_renders() {
     assert!(colophon.contains(
         "<meta name=\"description\" content=\"How each face is kept as Watch Face Format code, and drawn live from it.\">"
     ));
-    assert_eq!(colophon.matches("aria-current=\"page\"").count(), 1);
+    // The header and the footer each mark the page one is on.
+    assert_eq!(colophon.matches("aria-current=\"page\"").count(), 2);
     assert!(
         colophon.contains("/tree/site/wheel\">site/wheel/ in the repository</a>"),
         "{colophon}"
@@ -477,7 +478,7 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
         "<link rel=\"alternate\" type=\"application/atom+xml\" title=\"escapewheel.org\" href=\"/feed.xml\">",
         "<a class=\"feed\" href=\"/feed.xml\" type=\"application/atom+xml\"><svg ",
         "</svg>Feed</a>",
-        "<nav class=\"foot-path\" aria-label=\"The Wheel\"><a href=\"/wheel/hub/\" aria-current=\"true\">The Hub</a><a href=\"/wheel/east/\">Quarter I</a>",
+        "<nav class=\"foot-path\" aria-label=\"Site map\"><a href=\"/wheel/\" aria-current=\"true\">The Wheel</a><a href=\"/glossary/\">Glossary</a><a href=\"/colophon/\">Colophon</a><a href=\"/search/\">Search</a><a href=\"/wheel/hub/\" aria-current=\"true\">The Hub</a><a href=\"/wheel/east/\">Quarter I</a>",
         "<link rel=\"icon\" href=\"/assets/mark-small.svg\" type=\"image/svg+xml\">",
         "<link rel=\"canonical\" href=\"https://escapewheel.org/entries/0-salt-and-void/\">",
         "data-face=\"/faces/salt-and-void/\"",
@@ -1074,8 +1075,8 @@ fn the_path_runs_from_the_map_to_the_method() {
     assert_eq!(home.matches("class=\"tick made\"").count(), 2, "{home}");
     assert_eq!(home.matches("<line class=\"hand\"").count(), 2, "{home}");
     assert!(
-        home.contains("<nav class=\"foot-path\" aria-label=\"The Wheel\"><a href=\"/wheel/hub/\">The Hub</a><a href=\"/wheel/far/\">Quarter I</a><a href=\"/method/\">The method</a></nav>"),
-        "the footer names the method beside the parts: {home}"
+        home.contains("<nav class=\"foot-path\" aria-label=\"Site map\"><a href=\"/wheel/\" aria-current=\"page\">The Wheel</a><a href=\"/glossary/\">Glossary</a><a href=\"/colophon/\">Colophon</a><a href=\"/search/\">Search</a><a href=\"/wheel/hub/\">The Hub</a><a href=\"/wheel/far/\">Quarter I</a><a href=\"/method/\">The method</a><a href=\"/philosophy/\">Philosophy</a><a href=\"/install/\">Installation</a><a href=\"/approaches/\">Approaches</a></nav>"),
+        "the footer repeats the header and maps the pages: {home}"
     );
     assert!(
         !home.contains("data-face=\"/faces/panthera/\""),
@@ -1127,7 +1128,7 @@ fn the_path_runs_from_the_map_to_the_method() {
     let method = fs::read_to_string(out.join("method/index.html")).unwrap();
     assert!(method.contains("<h1>The method</h1>"));
     assert!(
-        method.contains("<a href=\"/method/\" aria-current=\"page\">The method</a></nav>"),
+        method.contains("<a href=\"/method/\" aria-current=\"page\">The method</a><a href=\"/philosophy/\">Philosophy</a>"),
         "the footer marks the method on its own page: {method}"
     );
     assert!(
