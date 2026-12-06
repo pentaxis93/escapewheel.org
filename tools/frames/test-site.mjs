@@ -29,10 +29,10 @@
 // sizes of a small face and of the figure are the design's, wide and at a
 // phone's width; a tag's comma stays on its tag's line, and a tag of two words stays whole, at a phone's width;
 // the specimen shows the nine type sizes, each captioned as it is set, and the door's face at 213 px;
-// the door's line leads to the first entry, the method, and Approaches, each
-// link whole on one row, and its text links no term; the lead's eight lines
-// start at their block's left edge and do not overlap, wide and at a phone's
-// width; every face's link on Approaches answers; a link to each section of
+// the welcome's three ways in lead to the Wheel's page, Installation, and
+// Approaches, each link whole on one row, and the door links no term; the
+// Philosophy page's eight lines start at their block's left edge and do not
+// overlap, wide and at a phone's width; every face's link on Approaches answers; a link to each section of
 // an entry arrives at it, wide and at a phone's width, with script off and on,
 // and no page holds a disclosure; and no page scrolls sideways at a phone's
 // width.
@@ -74,8 +74,8 @@ ${well("clock", "12-analog-clock", false)}${well("ambient", "15-ambient-mode", f
     // Two faces that move, one of which the test holds back.
     "/held.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><body style="margin:0">
 ${well("clock", "12-analog-clock", false)}${well("late", "late-clock", false)}<script type="module" src="/assets/face.js"></script>`],
-    // One face in two wells, as the home page's door and its map draw the
-    // newest entry's.
+    // One face in two wells, as the home page's door and the Wheel's map
+    // draw the newest entry's.
     "/twice.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><body style="margin:0">
 ${well("clock", "12-analog-clock", false)}${well("again", "12-analog-clock", false)}<script type="module" src="/assets/face.js"></script>`],
   },
@@ -546,7 +546,9 @@ window.ready = true;
     }
     // The foot row: the place at the row's centre, whatever stands beside it.
     const rows = [entry, "/method/"];
-    for (const name of await readdir(join(root, "target/check-a/wheel"))) rows.push(`/wheel/${name}/`);
+    // The Wheel's page stands beside its domains' folders: each folder is a
+    // domain's page.
+    for (const item of await readdir(join(root, "target/check-a/wheel"), { withFileTypes: true })) if (item.isDirectory()) rows.push(`/wheel/${item.name}/`);
     for (const path of rows) {
       await p.goto(`${site.origin}${path}`);
       await settled(p);
@@ -655,8 +657,11 @@ window.ready = true;
     check(dial.right - dial.left === 213 && dial.height === 213, `at 1280 px the door's face is 213 by 213 (${dial.right - dial.left} by ${dial.height})`);
     check(dial.right <= copy.left && copy.top >= dial.top && copy.top < dial.bottom, `at 1280 px the door's face stands left of its text (face to ${dial.right}, text from ${copy.left}, its top ${copy.top} within ${dial.bottom})`);
     check(await p.evaluate(() => document.querySelector(".door .dial .ticks") === null), "the door's face, once drawn, has no minute track");
+    // Its small faces stand on the Wheel's own page.
+    await p.goto(`${site.origin}/wheel/`);
+    await settled(p);
     const wide = [...await dials(p, false), ...await dials(p, true)];
-    check(wide.length > 0 && wide.every(w => w === 112), `at 1280 px every small face on the home page is 112 wide (${[...new Set(wide)]})`);
+    check(wide.length > 0 && wide.every(w => w === 112), `at 1280 px every small face on the Wheel's page is 112 wide (${[...new Set(wide)]})`);
     await p.close();
     const phone = await full.newPage({ viewport: { width: 390, height: 844 } });
     await phone.goto(`${site.origin}/`);
@@ -665,14 +670,16 @@ window.ready = true;
     const [dial2, copy2] = [await box(phone, ".door .dial"), await box(phone, ".door-copy")];
     check(dial2.right - dial2.left === 213, `at 390 px the door's face is 213 wide (${dial2.right - dial2.left})`);
     check(dial2.bottom <= copy2.top, `at 390 px the door's face stands above its text (face to ${dial2.bottom}, text from ${copy2.top})`);
+    await phone.goto(`${site.origin}/wheel/`);
+    await settled(phone);
     const narrow = await dials(phone, false);
-    check(narrow.length > 0 && narrow.every(w => w === 88), `at 390 px every small face on the home page, a chord's apart, is 88 wide (${[...new Set(narrow)]})`);
+    check(narrow.length > 0 && narrow.every(w => w === 88), `at 390 px every small face on the Wheel's page, a chord's apart, is 88 wide (${[...new Set(narrow)]})`);
     await phone.close();
   }
   {
     // The Five Domains figure is geometry.figure wide.
     const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
-    await p.goto(`${site.origin}/`);
+    await p.goto(`${site.origin}/wheel/`);
     await settled(p);
     const figure = await box(p, ".wheel-figure .dial-figure");
     check(figure.right - figure.left === 560, `at 1280 px the Five Domains figure is 560 wide (${figure.right - figure.left})`);
@@ -701,11 +708,11 @@ window.ready = true;
   const across = found => found.every((t, i) => i === 0 || (near(t.top, found[i - 1].top) ? t.left > found[i - 1].left : t.top > found[i - 1].top));
   // A working of the first strand and the second's after it share a row.
   const paired = found => found.every((t, i) => i === 0 || !(found[i - 1].side === "a" && t.side === "b") || near(t.top, found[i - 1].top));
-  let hub = "/";
+  let hub = "/wheel/";
   {
     // A phone.
     const p = await full.newPage({ viewport: { width: 390, height: 844 } });
-    await p.goto(`${site.origin}/`);
+    await p.goto(`${site.origin}/wheel/`);
     await p.evaluate(() => document.fonts.ready);
     const dial = await p.evaluate(() => {
       const svg = document.querySelector(".dial-figure");
@@ -826,18 +833,18 @@ window.ready = true;
   }
   for (const width of [390, 320]) {
     const p = await full.newPage({ viewport: { width, height: 844 } });
-    for (const path of ["/wheel/hub/", "/", "/entries/2-meniscus/", "/entries/0-panthera/", "/install/"]) {
+    for (const path of ["/wheel/hub/", "/", "/wheel/", "/entries/2-meniscus/", "/entries/0-panthera/", "/install/"]) {
       await p.goto(`${site.origin}${path}`);
       await settle(p);
       // At 320 px the site's frame is already a few pixels wider than the
       // screen, apart from chords; there the chords alone are held to it.
       if (width === 390) check(await sideways(p), `at ${width} px ${path} fits the screen`);
       else check(await p.evaluate(() => [...document.querySelectorAll(".faces, .chord-faces")].every(row => row.getBoundingClientRect().right <= document.documentElement.clientWidth + 0.5)), `at ${width} px every chord on ${path} stands inside the screen`);
-      if (path === "/" && width === 390) {
-        // The home page's 88 holds for every small face but a chord's,
+      if (path === "/wheel/" && width === 390) {
+        // The Wheel's page's 88 holds for every small face but a chord's,
         // which shrink to share their row, down to geometry.face-least.
         const chorded = await p.evaluate(() => [...document.querySelectorAll(".domains .turn.chord .dial")].map(d => d.getBoundingClientRect().width));
-        check(chorded.length > 0 && chorded.every(w => w >= 64 && w <= 88), `at 390 px a chord's faces on the home page stay between face-least and 88 (${[...new Set(chorded)]})`);
+        check(chorded.length > 0 && chorded.every(w => w >= 64 && w <= 88), `at 390 px a chord's faces on the Wheel's page stay between face-least and 88 (${[...new Set(chorded)]})`);
       }
       if (path === "/wheel/hub/") {
         const rows = await chords(p);
@@ -875,7 +882,7 @@ window.ready = true;
   }
   {
     const p = await full.newPage({ viewport: { width: 390, height: 844 } });
-    await p.goto(`${site.origin}/`);
+    await p.goto(`${site.origin}/wheel/`);
     await p.evaluate(() => document.fonts.ready);
     const marks = await p.evaluate(() => {
       const svg = document.querySelector(".dial-figure");
@@ -906,7 +913,7 @@ window.ready = true;
   // is the map's size to match.
   for (const width of [1280, 390]) {
     const p = await full.newPage({ viewport: { width, height: 900 } });
-    await p.goto(`${site.origin}/`);
+    await p.goto(`${site.origin}/wheel/`);
     await settle(p);
     const home = await p.evaluate(() => {
       const section = document.querySelector(".apart");
@@ -1136,7 +1143,7 @@ window.ready = true;
       check(await sideways(p), `at ${width} px the entry, its sections and the Morphology's lists open, does not scroll sideways`);
       await p.close();
     }
-    for (const path of ["/", "/colophon/", "/wheel/hub/", "/glossary/"]) {
+    for (const path of ["/", "/wheel/", "/colophon/", "/wheel/hub/", "/glossary/"]) {
       const p = await full.newPage({ viewport: { width: 1280, height: 800 } });
       await p.goto(`${site.origin}${path}`);
       check(await p.evaluate(() => document.querySelector("details") === null), `${path} holds no details element`);
@@ -1192,9 +1199,10 @@ window.ready = true;
   site.close();
 }
 {
-  // The door's line of links and the Approaches page, in the site bin/check
-  // rendered to target/check-a: the three routes stay whole, and the lead's
-  // eight lines start at the block's left edge without overlapping. On
+  // The welcome's ways in, the Philosophy page, and the Approaches page, in
+  // the site bin/check rendered to target/check-a: the three ways in stay
+  // whole, and the essay's eight lines start at the block's left edge
+  // without overlapping. On
   // Approaches, at 360 px, nothing scrolls sideways, and every face's link
   // is a /faces/…/ address that answers 200.
   const site = await serve(join(root, "target/check-a"));
@@ -1206,17 +1214,22 @@ window.ready = true;
     await settle(p);
     await p.evaluate(() => document.fonts.ready);
     const door = await p.evaluate(() => {
-      // The door's only copy links are the routes in, in its last paragraph.
-      const line = [...document.querySelectorAll(".door-copy p")].at(-1);
+      // The welcome closes on its three ways in, a list.
+      const list = document.querySelector(".door-copy ul");
       return {
-        links: [...(line?.querySelectorAll("a") ?? [])].map(a => ({ href: a.getAttribute("href"), rows: a.getClientRects().length })),
+        links: [...(list?.querySelectorAll("a") ?? [])].map(a => ({ href: a.getAttribute("href"), rows: a.getClientRects().length })),
         terms: document.querySelectorAll(".door a.term").length,
       };
     });
     const routes = door.links.map(a => a.href);
-    check(JSON.stringify(routes) === JSON.stringify(["/entries/0-salt-and-void/", "/method/", "/approaches/"]), `at ${width} px the door's last paragraph leads to the first entry, the method, and Approaches (${routes.join(", ") || "no links"})`);
-    check(door.links.length === 3 && door.links.every(a => a.rows === 1), `at ${width} px each door route stays whole on one row (${door.links.map(a => a.rows).join(", ")})`);
+    check(JSON.stringify(routes) === JSON.stringify(["/wheel/", "/install/", "/approaches/"]), `at ${width} px the welcome's ways in lead to the Wheel's page, Installation, and Approaches (${routes.join(", ") || "no links"})`);
+    check(door.links.length === 3 && door.links.every(a => a.rows === 1), `at ${width} px each way in stays whole on one row (${door.links.map(a => a.rows).join(", ")})`);
     check(door.terms === 0, `at ${width} px the door links no glossary term (${door.terms})`);
+    if (width < 720) {
+      check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `at ${width} px the home page fits the screen`);
+    }
+    await p.goto(`${site.origin}/philosophy/`);
+    await p.evaluate(() => document.fonts.ready);
     const lines = await p.evaluate(() => [...document.querySelectorAll(".lead .lines")].map(block => {
       const left = block.getBoundingClientRect().left;
       return [...block.querySelectorAll(".line")].map(line => {
@@ -1229,12 +1242,9 @@ window.ready = true;
         return { start: first ? first.left - left : null, top: box.top, bottom: box.bottom };
       });
     }));
-    check(lines.length === 1 && lines[0].length === 8, `at ${width} px the lead holds one block of eight lines (${lines.map(block => block.length).join(", ") || "no block"})`);
+    check(lines.length === 1 && lines[0].length === 8, `at ${width} px the Philosophy page's essay holds one block of eight lines (${lines.map(block => block.length).join(", ") || "no block"})`);
     check(lines.length === 1 && lines[0].length === 8 && lines[0].every(line => line.start !== null && Math.abs(line.start) < 1), `at ${width} px each line begins at its block's left edge (${lines.flat().map(line => line.start).join(", ")})`);
     check(lines.length === 1 && lines[0].length === 8 && lines[0].every((line, i, block) => line.bottom > line.top && (i === 0 || line.top >= block[i - 1].bottom)), `at ${width} px the lead's lines do not overlap`);
-    if (width < 720) {
-      check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `at ${width} px the home page fits the screen`);
-    }
   }
   await p.goto(`${site.origin}/approaches/`);
   await settle(p);
@@ -1251,10 +1261,10 @@ window.ready = true;
   // the screen, the face on an entry included.
   const site = await serve(join(root, "target/check-a"));
   const p = await full.newPage({ viewport: { width: 390, height: 844 } });
-  const pages = ["/", "/glossary/", "/method/", "/colophon/", "/install/", "/search/", "/search/?q=the", "/404.html"];
+  const pages = ["/", "/wheel/", "/glossary/", "/method/", "/philosophy/", "/colophon/", "/install/", "/search/", "/search/?q=the", "/404.html"];
   for (const dir of ["wheel", "entries"]) {
     if (!existsSync(join(root, "target/check-a", dir))) continue;
-    for (const name of await readdir(join(root, "target/check-a", dir))) pages.push(`/${dir}/${name}/`);
+    for (const item of await readdir(join(root, "target/check-a", dir), { withFileTypes: true })) if (item.isDirectory()) pages.push(`/${dir}/${item.name}/`);
   }
   // The tags' index, each facet's page and each tag's.
   if (existsSync(join(root, "target/check-a/tags"))) {

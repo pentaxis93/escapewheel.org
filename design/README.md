@@ -68,7 +68,7 @@ the specimen shows it above a paragraph of text.
 ## A block of lines
 
 A paragraph with a backslash at the end of each line but the last uses
-CommonMark's hard breaks. The home page sets it as `<p class="lines">`,
+CommonMark's hard breaks. The Philosophy page sets it as `<p class="lines">`,
 each line in a `<span class="line">`, with `<br>` between them. The breaks
 keep the lines separate without a stylesheet, and the Markdown twin keeps
 the copy as written.

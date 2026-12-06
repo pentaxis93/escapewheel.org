@@ -40,7 +40,11 @@ pub fn texts(root: &Path) -> Vec<Text> {
     };
     if let Ok(files) = source::listing(&root.join("site/copy")) {
         for (name, path) in files {
+            // The door holds the operator's welcome, their own words, used
+            // as written by their decision of 2026-12-06: it stands outside
+            // the voice reference, and is not read here.
             if name.ends_with(".md")
+                && name != "door.md"
                 && let Ok(words) = fs::read_to_string(path)
             {
                 add(format!("site/copy/{name}"), &words, true, Elsewhere);
@@ -327,8 +331,8 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     // Each page sets its own title, so its copy holds neither a level-1
     // heading nor its title again.
     for (page, title) in [
-        ("home", "The Wheel"),
         ("method", "The method"),
+        ("philosophy", "Philosophy"),
         ("colophon", "Colophon"),
         ("install", "Installation"),
         ("approaches", "Approaches"),
@@ -339,7 +343,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 if let Err(e) = markdown::render(&text) {
                     problems.push(format!("{rel}: {e}"));
                 }
-                if page == "home"
+                if page == "philosophy"
                     && let Err(e) = source::opening(&markdown::named(&text))
                 {
                     problems.push(e);
@@ -372,7 +376,8 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             "site/copy/approaches.md: its quotation is not the sentence checked against its source on 2026-12-02; read {QUOTED} again, and change the check with the copy"
         ));
     }
-    // The door stands under the home page's title, so it sets no heading.
+    // The door is the home page: it opens on its one level-1 heading, the
+    // page's title, and its other headings begin at level 2.
     let door = source::door(root).unwrap_or_else(|e| {
         problems.push(e);
         None
@@ -381,11 +386,14 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         if let Err(e) = markdown::render(text) {
             problems.push(format!("site/copy/door.md: {e}"));
         }
-        for (_, heading) in markdown::headings(text) {
-            problems.push(format!(
-                "site/copy/door.md: a heading, {}; the door stands under the page's own title and sets none",
-                heading.trim()
-            ));
+        let opens = text.trim_start().starts_with("# ");
+        for (i, (level, heading)) in markdown::headings(text).into_iter().enumerate() {
+            if level == 1 && !(i == 0 && opens) {
+                problems.push(format!(
+                    "site/copy/door.md: a level-1 heading, {}; only the heading that opens the door is the page's title, and its others begin at level 2",
+                    heading.trim()
+                ));
+            }
         }
     }
     let (entries, mut found) = source::entries(root);
@@ -494,17 +502,18 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             .find(|f| f.face == entry.facts.face)
             .cloned();
     }
-    // The door's copy leads a reader to where the Wheel begins, its first
-    // entry, while the face beside it, which the render chooses, is the
-    // newest and is a link of its own (the operator's decision of
-    // 2026-12-01).
-    if let (Some(text), Some((first, _))) = (&door, ready.first()) {
-        let path = format!("/entries/{}/", first.slug);
-        if !markdown::links(text).contains(&path) {
-            problems.push(format!(
-                "site/copy/door.md: it holds no link to {path}, the first entry, where the Wheel begins"
-            ));
-        }
+    // The door's copy leads a reader to the Wheel's page, where the faces
+    // are browsed, while the face beside it, which the render chooses, is
+    // the newest and is a link of its own (the operator's decisions of
+    // 2026-12-01 and 2026-12-06, which supersedes the first's link to the
+    // first entry).
+    if let Some(text) = &door
+        && !markdown::links(text).iter().any(|l| l == "/wheel/")
+    {
+        problems.push(
+            "site/copy/door.md: it holds no link to /wheel/, the Wheel's page, where the faces are browsed"
+                .to_owned(),
+        );
     }
     problems.extend(wheel(root, &ready));
     problems.extend(places(&parts, apart.as_ref(), &ready));
@@ -575,7 +584,7 @@ fn face_name(name: &str) -> bool {
 /// directories and top-level files alike, which the audio path may not begin
 /// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
 /// holds it to every top-level name of a rendering.
-const WRITTEN_FIRST: [&str; 23] = [
+const WRITTEN_FIRST: [&str; 24] = [
     "entries",
     "faces",
     "wheel",
@@ -584,6 +593,7 @@ const WRITTEN_FIRST: [&str; 23] = [
     "colophon",
     "install",
     "approaches",
+    "philosophy",
     "method",
     "tags",
     "search",

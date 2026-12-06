@@ -585,14 +585,14 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "They are 'three different approaches to the paths of holiness'": supported. "also called 'the triple gateway to liberation' (vimokkha-mukha …), as they are three different approaches to the paths of holiness."
 3. "Here the Wheel's workings of Pass 2 name them …": the site's own, marked so.
 
-## Mandala (b97cd23fc9e1)
+## Mandala (05d94ef5ffc5)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-06 by a fresh subagent, Claude Opus 5.5, after the essay that calls the Wheel a mandala moved from the home page to the Philosophy page.
 
-- Lama Zopa Rinpoche, *Teachings from the Medicine Buddha Retreat*, Chapter 5 (Lama Yeshe Wisdom Archive, #1331): opened at the passage; names the term; of its tradition; rung 1.
+- Lama Zopa Rinpoche, *Teachings from the Medicine Buddha Retreat*, Chapter 5 (Lama Yeshe Wisdom Archive, #1331): opened at the passage; names the term; of its tradition; rung 1. The page's byline reads "By Kyabje Lama Zopa Rinpoche", and its description, "Kyabje Lama Zopa Rinpoche gave these teachings during a retreat held at Land of Medicine Buddha in Soquel, California, from October 26 to November 17, 2001", covers the chapter's session of October 27.
 
-1. "In the Medicine Buddha practice that Lama Zopa Rinpoche teaches, the visualized realm arranged around the deity at its center: …": supported. "In the center, you yourself, Medicine Buddha, are seated"; "At the four doors of the mandala are the four guardians, one in each door"; "The whole mandala is constructed from wisdom understanding emptiness".
-2. "Here the home page calls the Wheel 'a mandala of five domains', …": the site's own, marked so.
+1. "In the Medicine Buddha practice that Lama Zopa Rinpoche teaches, the visualized realm arranged around the deity at its center: …": supported. "In the center, you yourself, Medicine Buddha, are seated. Around you there are eight petals."; "At the four doors of the mandala are the four guardians, one in each door."; "The whole mandala is constructed from wisdom understanding emptiness, wisdom nondual with emptiness."
+2. "Here the Philosophy page calls the Wheel 'a mandala of five domains', …": the site's own, marked so.
 
 ## Pu (63cd7a14965c)
 
@@ -635,14 +635,14 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "Sanskrit: in Āyurveda, the digestive fire, which the Charak Samhita Research Centre's online edition of the *Caraka Saṃhitā* names *jaṭharāgni* and calls \"the King among all the forms of agni\", …": supported. "Jatharagni is known as the King among all the forms of agni. The intensification and diminution of all other forms of agni is in fact dependent on jatharagni"; "Grahani is seat of agni".
 2. "Here Athanor's synthesis names it as the fire that Samāna steadies.": the site's own, marked so.
 
-## Paramparā (70bdb358d986)
+## Paramparā (d34f458d94f5)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-06 by a fresh subagent, Claude Opus 5.5, after the essay that names the paramparā moved from the home page to the Philosophy page.
 
 - *Bhagavad Gītā*, Chapter IV, trans. Swami Sivananda (Divine Life Society), at 4.1–4.2: opened at the passage; names the term ("Evam paramparaa praaptam"); of its tradition; rung 1.
 
 1. "Sanskrit, 'succession': in the *Bhagavad Gītā*, the line by which a teaching is handed from one teacher to the next. The Lord says he taught the imperishable Yoga to Vivasvat, …": supported. "I taught this imperishable Yoga to Vivasvan; he told it to Manu; Manu proclaimed it to Ikshvaku."; "This, handed down thus in regular succession, the royal sages knew. This Yoga, by a long lapse of time, has been lost here".
-2. "Here the term names a chain of transmission from master to successor, …": the site's own, marked so.
+2. "Here the term names a chain of transmission from master to successor, as the Philosophy page says of the paramparā and the silsila, …": the site's own, marked so.
 
 ## Vessel (1f415715baa2)
 

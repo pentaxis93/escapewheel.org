@@ -18,8 +18,8 @@ use site::radicle::{Identity, Radicle};
 use site::song::Served;
 use tempfile::TempDir;
 
-/// The home page's copy, which the tests change to move main.
-const HOME: &str = "site/copy/home.md";
+/// The Philosophy page's copy, which the tests change to move main.
+const HOME: &str = "site/copy/philosophy.md";
 
 const ENV: [(&str, &str); 2] = [
     ("GIT_CONFIG_GLOBAL", "/dev/null"),
@@ -451,7 +451,7 @@ fn published(head: &str, pages: &str) -> String {
     format!("published main at {head} as pages {pages}")
 }
 
-const NAMES: &str = "404.html\napple-touch-icon.png\napproaches\nassets\ncard-<hash>.png\ncolophon\nfavicon.ico\nfeed.xml\nglossary\nindex.html\nindex.md\ninstall\nllms.txt\nmethod\nrobots.txt\nsearch\nsitemap.xml\nvoice-passages.md\nvoice.md\nwheel";
+const NAMES: &str = "404.html\napple-touch-icon.png\napproaches\nassets\ncard-<hash>.png\ncolophon\nfavicon.ico\nfeed.xml\nglossary\nindex.html\nindex.md\ninstall\nllms.txt\nmethod\nphilosophy\nrobots.txt\nsearch\nsitemap.xml\nvoice-passages.md\nvoice.md\nwheel";
 
 #[test]
 fn first_publish_is_an_orphan() {

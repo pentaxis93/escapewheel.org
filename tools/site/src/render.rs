@@ -383,6 +383,13 @@ const ICONS: [&str; 2] = ["favicon.ico", "apple-touch-icon.png"];
 /// The method's page.
 const METHOD: (&str, &str) = ("/method/", "The method");
 
+/// The Philosophy page: the ideas the Wheel rests on, and magic as
+/// technique.
+const PHILOSOPHY: (&str, &str) = ("/philosophy/", "Philosophy");
+
+/// What the colophon says of the Philosophy page, where it leads to it.
+const PHILOSOPHY_LEADS: &str = "The ideas the Wheel rests on, and magic as technique";
+
 /// The Installation page.
 const INSTALL: (&str, &str) = ("/install/", "Installation");
 
@@ -392,9 +399,14 @@ const APPROACHES: (&str, &str) = ("/approaches/", "Approaches");
 /// What the colophon says of the Approaches page, where it leads to it.
 const APPROACHES_LEADS: &str = "Each face on any screen, as a prayer wheel, and on a watch";
 
+/// The Wheel's own page: its dial, its domains with their faces, and the
+/// faces with no station, which the home page held until the operator's
+/// welcome took its place (their decision of 2026-12-06).
+const WHEEL: (&str, &str) = ("/wheel/", "The Wheel");
+
 /// The main navigation's pages.
 const NAV: [(&str, &str); 4] = [
-    ("/", "The Wheel"),
+    (WHEEL.0, WHEEL.1),
     ("/glossary/", "Glossary"),
     ("/colophon/", "Colophon"),
     (SEARCH, "Search"),
@@ -438,7 +450,7 @@ fn without(html: &str, open: &str, close: &str) -> String {
 /// entry's facts, which no page shows. The page's navigation, the
 /// control of a face's forms, the data list and each heading's link to
 /// itself are left out too, since none is what a reader searches for; so
-/// is the home page's figure, whose words the map under it holds, and an
+/// is the Wheel's page's figure, whose words the map under it holds, and an
 /// entry's statement in its head, whose words its Formulation holds.
 fn text_of(html: &str) -> String {
     let mut html = html.to_owned();
@@ -539,7 +551,7 @@ fn search_page(tags: bool) -> String {
         String::new()
     };
     format!(
-        "<article class=\"search\">\n<form class=\"search-form\" role=\"search\" action=\"{SEARCH}\" method=\"get\">\n<h1><label for=\"q\">Search</label></h1>\n<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"search\">\n</form>\n<p class=\"search-status\" role=\"status\"></p>\n<ol class=\"search-results\"></ol>\n<noscript><p class=\"search-note\">Search runs by script. Without it, <a href=\"/\">the Wheel</a> and <a href=\"/glossary/\">the glossary</a> lead to every page.</p></noscript>\n{tags}</article>\n<script type=\"module\" src=\"/assets/search.js\"></script>\n"
+        "<article class=\"search\">\n<form class=\"search-form\" role=\"search\" action=\"{SEARCH}\" method=\"get\">\n<h1><label for=\"q\">Search</label></h1>\n<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"search\">\n</form>\n<p class=\"search-status\" role=\"status\"></p>\n<ol class=\"search-results\"></ol>\n<noscript><p class=\"search-note\">Search runs by script. Without it, <a href=\"/wheel/\">the Wheel</a> and <a href=\"/glossary/\">the glossary</a> lead to every page.</p></noscript>\n{tags}</article>\n<script type=\"module\" src=\"/assets/search.js\"></script>\n"
     )
 }
 
@@ -572,7 +584,7 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     for (href, name) in NAV {
         let current = if meta.path == href {
             " aria-current=\"page\""
-        } else if href == "/" && meta.part.is_some() {
+        } else if href == WHEEL.0 && meta.part.is_some() {
             " aria-current=\"true\""
         } else {
             ""
@@ -909,21 +921,21 @@ fn part_step(part: &Part) -> Step {
     }
 }
 
-/// The home page's section of the faces with no station, as the step up
+/// The Wheel's page's section of the faces with no station, as the step up
 /// from the entry of one: the Wheel, at that section.
 fn apart_step(entry: &Entry, apart: Option<&Apart>) -> Option<Step> {
     let heading = apart.and_then(|a| a.heading.as_deref())?;
     entry.apart.is_some().then(|| Step {
-        href: format!("/#{}", source::anchor(heading)),
+        href: format!("{}#{}", WHEEL.0, source::anchor(heading)),
         name: "The Wheel".to_owned(),
     })
 }
 
-/// The home page as a step on the path.
+/// The Wheel's page as a step on the path.
 fn home_step() -> Step {
     Step {
-        href: "/".to_owned(),
-        name: "The Wheel".to_owned(),
+        href: WHEEL.0.to_owned(),
+        name: WHEEL.1.to_owned(),
     }
 }
 
@@ -1353,7 +1365,33 @@ fn breath(side: &str) -> String {
 /// An anchor seed's mark, which is no breath's: a lozenge.
 const SEED: &str = "<span class=\"seed-mark\" aria-hidden=\"true\"></span>";
 
-/// The home page's copy. Where it opens with its ideas, they and the
+/// The Philosophy page: its title, then the essay that opens its copy, set
+/// in the lead's type as the home page set it until the operator's welcome
+/// took its place (their decision of 2026-12-06), and then the rest of the
+/// copy, from its first heading, as a page of copy is set.
+fn philosophy_page(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
+    let at = if copy.starts_with('#') {
+        0
+    } else {
+        copy.find("\n#").map_or(copy.len(), |i| i + 1)
+    };
+    let (essay, rest) = copy.split_at(at);
+    let essay = if essay.trim().is_empty() {
+        String::new()
+    } else {
+        format!(
+            "<section class=\"lead\">\n{}</section>\n",
+            lead(essay, links, mark)?
+        )
+    };
+    Ok(format!(
+        "<article class=\"philosophy\">\n<h1>{}</h1>\n{essay}{}</article>\n",
+        PHILOSOPHY.1,
+        markdown::render_linked(rest, links)?
+    ))
+}
+
+/// The essay that opens the Philosophy page. Where it opens with its ideas, they and the
 /// paragraph on what comes of them stand as one figure, drawn beside them
 /// in a pass's own grammar: one rule down the gutter, as between a pass's
 /// two columns; the first idea's mark, open, on one side of it, and the
@@ -1392,9 +1430,9 @@ fn newest(entries: &[(Entry, Option<Face>)]) -> Option<&(Entry, Option<Face>)> {
         .max_by_key(|(entry, _)| (day(&entry.facts.published), entry.facts.number))
 }
 
-/// The home page's door, under its title: the newest entry's face, small
-/// and leading to its entry, beside the door's copy, which says plainly what
-/// the Wheel is and where a reader goes next. The face follows the Wheel as
+/// The home page's door: the newest entry's face, small and leading to its
+/// entry, beside the door's copy, the operator's welcome, which opens on the
+/// page's title and closes on where a reader goes next. The face follows the Wheel as
 /// entries go up, with no hand at each (the operator's decision of
 /// 2026-12-01). Nothing beside it names that entry, so the face is a link a
 /// keyboard and a screen reader meet too, named for its entry. No term in
@@ -1445,7 +1483,7 @@ fn map_faces(published: &[&(Entry, Option<Face>)]) -> String {
     out
 }
 
-/// The Wheel's faces that have no station, under the home page's map and
+/// The Wheel's faces that have no station, under the Wheel's page's map and
 /// outside its count of the domains: the heading, and for each face its
 /// sentence and its small face over its name, leading to its entry. No
 /// number stands with the name, and nothing here says where such a face
@@ -1603,7 +1641,7 @@ fn drawn_domain<'a>(part: &'a Part, entries: &[(Entry, Option<Face>)]) -> dial::
     }
 }
 
-/// The home page's figure: the Wheel's domains as one dial (see [`dial`]),
+/// The Wheel's page's figure: the Wheel's domains as one dial (see [`dial`]),
 /// and under it a key to its marks, which names where the Wheel stands.
 fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     let Some((center, ring)) = parts.split_first() else {
@@ -1683,7 +1721,7 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     )
 }
 
-/// The home page's map, under its figure: each domain under a heading that
+/// The Wheel's page's map, under its figure: each domain under a heading that
 /// leads to its page, with what it holds named and the faces of its
 /// published entries, in the entries' order. A
 /// part in groups, as the Hub in its passes, sets each group as a row of
@@ -1807,7 +1845,7 @@ fn in_rows(groups: &[(Option<&str>, Vec<&Set>)]) -> bool {
 
 /// Where a ledger stands, and so how much of a station it shows.
 enum Ledger<'a> {
-    /// On the home page's map: a station's name and its entry, with no
+    /// On the Wheel's page's map: a station's name and its entry, with no
     /// line. One not made yet leads to its place on its part's page, at
     /// `path`, and the first of them after the last face is marked as
     /// coming soon. A pass that is not `open`, having no face yet, shows its
@@ -2421,7 +2459,7 @@ fn entry_page(
     if let (Some(heading), Some(_)) = (heading, &entry.apart) {
         let _ = write!(
             head,
-            "<nav class=\"place\" aria-label=\"Place\"><a href=\"/#{}\">{}</a></nav>",
+            "<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/#{}\">{}</a></nav>",
             source::anchor(heading),
             escape(heading)
         );
@@ -2585,7 +2623,7 @@ mod twin {
 
     /// The Wheel as the place of a part or the method.
     fn wheel() -> String {
-        "[The Wheel](/index.md)".to_owned()
+        "[The Wheel](/wheel/index.md)".to_owned()
     }
 
     /// The method's twin: its copy, then the path.
@@ -2610,21 +2648,23 @@ mod twin {
         }
     }
 
-    /// The home page's twin: the door's copy where the site has one, the
-    /// home copy, and the domains.
-    pub fn home(
-        door: Option<&str>,
-        copy: &str,
+    /// The home page's twin: the door's copy, which opens on its own
+    /// title, or, with no door, the site's name and the way to the Wheel.
+    pub fn home(door: Option<&str>) -> String {
+        door.map_or_else(
+            || "# escapewheel.org\n\n[The Wheel](/wheel/index.md)\n".to_owned(),
+            ensure_newline,
+        )
+    }
+
+    /// The Wheel's page's twin: the domains, with every face at its
+    /// station, and the faces with no station.
+    pub fn wheel_page(
         parts: &[Part],
         entries: &[(Entry, Option<Face>)],
         apart: Option<&Apart>,
     ) -> String {
-        let mut out = format!(
-            "# The Wheel\n\n{}{}\n## {}\n\n",
-            door.map_or_else(String::new, |door| format!("{}\n", ensure_newline(door))),
-            ensure_newline(copy),
-            domains_heading(parts)
-        );
+        let mut out = format!("# The Wheel\n\n## {}\n\n", domains_heading(parts));
         // What the page's figure shows: where the Wheel stands.
         if let Some((place, of)) = stands(parts, entries) {
             let _ = writeln!(
@@ -2873,7 +2913,7 @@ mod twin {
         }
         out.push('\n');
         if let (Some(heading), Some(_)) = (apart.and_then(|a| a.heading.as_deref()), &entry.apart) {
-            let _ = writeln!(out, "- Place: [{heading}](/index.md)");
+            let _ = writeln!(out, "- Place: [{heading}](/wheel/index.md)");
         }
         if let Some(p) = &place {
             let _ = write!(
@@ -2968,7 +3008,7 @@ mod twin {
         // faces with none.
         let up = match &place {
             Some(p) => Some(format!("[{}]({}index.md)", p.name(), part_path(p.part))),
-            None => apart_step(entry, apart).map(|_| "[The Wheel](/index.md)".to_owned()),
+            None => apart_step(entry, apart).map(|_| "[The Wheel](/wheel/index.md)".to_owned()),
         };
         out.push_str(&path_line(before.map(link), up, after.map(link)));
         out
@@ -3140,7 +3180,7 @@ mod twin {
     pub fn llms(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
         let origin = &settings.origin;
         let mut out = format!(
-            "# escapewheel.org\n\n> {}. Each link below is a page's Markdown twin.\n\n## The Wheel\n\n- [The Wheel]({origin}/index.md): Chora, Zoe, and the Braid, and the Wheel's {} domains\n",
+            "# escapewheel.org\n\n> {}. Each link below is a page's Markdown twin.\n\n## The Wheel\n\n- [Welcome]({origin}/index.md): the welcome, and three ways in\n- [The Wheel]({origin}/wheel/index.md): the Wheel's {} domains, with each face at its station\n",
             settings.description,
             count_word(parts.len())
         );
@@ -3157,6 +3197,10 @@ mod twin {
         let _ = writeln!(
             out,
             "- [The method]({origin}/method/index.md): the rule, and the two operations of a working"
+        );
+        let _ = writeln!(
+            out,
+            "- [Philosophy]({origin}/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique"
         );
         if !entries.is_empty() {
             out.push_str("\n## Entries\n\n");
@@ -3420,10 +3464,12 @@ fn sitemap(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)
         out.push_str("</url>\n");
     };
     url("/", None);
+    url(WHEEL.0, None);
     for part in parts {
         url(&part_path(part), None);
     }
     url(METHOD.0, None);
+    url(PHILOSOPHY.0, None);
     for (entry, _) in entries {
         let changed = entry
             .facts
@@ -3594,13 +3640,17 @@ fn sign(entry: &Entry, place: &Place, words: &Words) -> String {
     }
 }
 
-/// The home card's hook: the door's first paragraph, or the home copy's
-/// where the site has no door. `file` names the copy selected.
+/// The home card's hook: the door's heading, where the door opens with one,
+/// as the operator's welcome does, and otherwise its first paragraph. A
+/// site with no door has the site's description. `file` names the copy.
 fn hook(copy: &str, file: &str) -> Result<String, String> {
-    let hook = markdown::first_paragraph(copy);
+    let hook = match markdown::headings(copy).into_iter().next() {
+        Some((_, heading)) if copy.trim_start().starts_with('#') => heading.trim().to_owned(),
+        _ => markdown::first_paragraph(copy),
+    };
     if hook.trim().is_empty() {
         return Err(format!(
-            "{file}: its first paragraph is the home card's words, and it has none"
+            "{file}: its heading, or its first paragraph, is the home card's words, and it has neither"
         ));
     }
     Ok(hook)
@@ -3738,13 +3788,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .flat_map(|t| t.forms.iter().map(|f| (f.clone(), t.anchor())))
         .collect();
     let links = Links::new(&forms);
-    let home_copy = read(root, "site/copy/home.md").map_err(one)?;
     let door_copy = source::door(root).map_err(one)?;
-    let (hook_copy, hook_file) = match door_copy.as_deref() {
-        Some(copy) => (copy, "site/copy/door.md"),
-        None => (home_copy.as_str(), "site/copy/home.md"),
+    let hook = match door_copy.as_deref() {
+        Some(copy) => hook(copy, "site/copy/door.md").map_err(one)?,
+        None => settings.description.clone(),
     };
-    let hook = hook(hook_copy, hook_file).map_err(one)?;
+    // The home page is searched under the words its card carries.
+    let home_title = hook.clone();
     let frame = Frame {
         template,
         settings,
@@ -3758,7 +3808,9 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             .collect(),
         twins: [
             "/",
+            WHEEL.0,
             METHOD.0,
+            PHILOSOPHY.0,
             "/colophon/",
             INSTALL.0,
             APPROACHES.0,
@@ -3802,7 +3854,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 .unwrap_or_default();
             records.borrow_mut().push(Record {
                 path: meta.path.to_owned(),
-                title: if meta.path == "/" { "The Wheel" } else { title }.to_owned(),
+                title: if meta.path == "/" { &home_title } else { title }.to_owned(),
                 text: text_of(content),
                 tags,
             });
@@ -3857,18 +3909,16 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .zip(addresses[1..].iter().map(String::as_str))
         .collect();
 
-    let home = format!(
-        "<h1 class=\"label\">The Wheel</h1>\n{}<section class=\"lead\">\n{}</section>\n<h2 class=\"label\">{}</h2>\n{}{}{}",
-        match &door_copy {
-            Some(copy) => door(copy, entries).map_err(one)?,
-            None => String::new(),
-        },
-        lead(&home_copy, &links, &frame.mark).map_err(one)?,
-        escape(&domains_heading(parts)),
-        figure(parts, entries),
-        domains(parts, entries),
-        apart_section(checked.apart.as_ref(), parts, entries, &links).map_err(one)?,
-    );
+    // The home page is the door: the operator's welcome, whose heading is
+    // the page's title, beside the newest face. A door that opens on no
+    // title stands under the site's name, and a site with no door's copy
+    // has its name and the way to the Wheel.
+    let title = "<h1 class=\"label\">escapewheel.org</h1>\n";
+    let home = match &door_copy {
+        Some(copy) if copy.trim_start().starts_with("# ") => door(copy, entries).map_err(one)?,
+        Some(copy) => format!("{title}{}", door(copy, entries).map_err(one)?),
+        None => format!("{title}<p><a href=\"{}\">{}</a></p>\n", WHEEL.0, WHEEL.1),
+    };
     emit(
         &Page {
             path: "/",
@@ -3879,17 +3929,36 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             ..Page::default()
         },
         &home,
-        Some(&twin::home(
-            door_copy.as_deref(),
-            &home_copy,
-            parts,
-            entries,
-            checked.apart.as_ref(),
-        )),
+        Some(&twin::home(door_copy.as_deref())),
+    )?;
+
+    let wheel = format!(
+        "<h1 class=\"label\">{}</h1>\n<h2 class=\"label\">{}</h2>\n{}{}{}",
+        WHEEL.1,
+        escape(&domains_heading(parts)),
+        figure(parts, entries),
+        domains(parts, entries),
+        apart_section(checked.apart.as_ref(), parts, entries, &links).map_err(one)?,
+    );
+    let wheel_description = format!(
+        "The Wheel's {} domains, the Hub at the center and the Quarters round it, with each face at its station.",
+        count_word(parts.len())
+    );
+    emit(
+        &Page {
+            path: WHEEL.0,
+            title: "The Wheel · escapewheel.org",
+            description: &wheel_description,
+            card: home_card,
+            twin: true,
+            ..Page::default()
+        },
+        &wheel,
+        Some(&twin::wheel_page(parts, entries, checked.apart.as_ref())),
     )?;
     uses.push(Use {
-        path: "/".to_owned(),
-        name: "The Wheel".to_owned(),
+        path: WHEEL.0.to_owned(),
+        name: WHEEL.1.to_owned(),
         terms: links.taken(),
     });
 
@@ -3964,6 +4033,26 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         terms: links.taken(),
     });
 
+    let philosophy_copy = read(root, "site/copy/philosophy.md").map_err(one)?;
+    let philosophy = philosophy_page(&philosophy_copy, &links, &frame.mark).map_err(one)?;
+    emit(
+        &Page {
+            path: PHILOSOPHY.0,
+            title: "Philosophy · escapewheel.org",
+            description: "The ideas the Wheel rests on: Chora, Zoe, and the Braid, the five domains, and magic as technique.",
+            card: home_card,
+            twin: true,
+            ..Page::default()
+        },
+        &philosophy,
+        Some(&twin::page(PHILOSOPHY.1, &philosophy_copy)),
+    )?;
+    uses.push(Use {
+        path: PHILOSOPHY.0.to_owned(),
+        name: PHILOSOPHY.1.to_owned(),
+        terms: links.taken(),
+    });
+
     let colophon_copy = read(root, "site/copy/colophon.md").map_err(one)?;
     let dedication = source::dedication(root).map_err(one)?;
     let dedication_html = match dedication.as_deref() {
@@ -3975,13 +4064,15 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         None => String::new(),
     };
     let colophon = format!(
-        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{dedication_html}{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and each face's package</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{APPROACHES_LEADS}</a></dd>\n</dl>\n</article>\n",
+        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{dedication_html}{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and each face's package</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{APPROACHES_LEADS}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{PHILOSOPHY_LEADS}</a></dd>\n</dl>\n</article>\n",
         markdown::render_linked(&colophon_copy, &links).map_err(one)?,
         escape(&renderer),
         INSTALL.1,
         INSTALL.0,
         APPROACHES.1,
         APPROACHES.0,
+        PHILOSOPHY.1,
+        PHILOSOPHY.0,
         repo = escape(&settings.repository),
     );
     let colophon_twin_copy = match dedication {
@@ -3989,12 +4080,14 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         None => colophon_copy,
     };
     let colophon_twin = format!(
-        "{}\n- Repository: [escapewheel.org on WeForge]({repo})\n- The Wheel: [site/wheel/ in the repository]({repo}/tree/site/wheel)\n- Drawn by: wff_web at {renderer}\n- {}: [The public library, and each face's package]({}index.md)\n- {}: [{APPROACHES_LEADS}]({}index.md)\n",
+        "{}\n- Repository: [escapewheel.org on WeForge]({repo})\n- The Wheel: [site/wheel/ in the repository]({repo}/tree/site/wheel)\n- Drawn by: wff_web at {renderer}\n- {}: [The public library, and each face's package]({}index.md)\n- {}: [{APPROACHES_LEADS}]({}index.md)\n- {}: [{PHILOSOPHY_LEADS}]({}index.md)\n",
         twin::page("Colophon", &colophon_twin_copy),
         INSTALL.1,
         INSTALL.0,
         APPROACHES.1,
         APPROACHES.0,
+        PHILOSOPHY.1,
+        PHILOSOPHY.0,
         repo = settings.repository,
     );
     emit(

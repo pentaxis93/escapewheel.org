@@ -7,6 +7,15 @@ and every skill that writes for the site, which reads it here, in the
 repository, or as the site serves it, at `/voice.md`. The decision that the
 voice has one reference is recorded in the repository, under `docs/adr/`.
 
+One text of the site stands outside this reference: the welcome that is
+the home page, `site/copy/door.md`. It is the operator's own text, used as
+written, by their decision of 6 December 2026: it is their own words for
+the first thing a visitor reads, revised until settled, and a word of it
+changes only to fit the site's form, such as a link's address. It
+addresses its reader, which clause 1 refuses everywhere else. A finding
+of the voice on it goes to the operator, and no session mends it. The
+check does not read it.
+
 A clause gives its rule, its reason with the date of the decision behind
 it, one example that passes, and one that fails. An example is drawn from
 the site's own text wherever the site has one, and its place is named. A
@@ -57,7 +66,7 @@ face, or a tradition. *Checked.*
 
 - Reason: the stance stands one step back from the work, and a maker's
   "we" stands inside it.
-- Passes: the home page: "The Wheel claims no place in either chain".
+- Passes: the Philosophy page: "The Wheel claims no place in either chain".
 - Fails, made up: "We keep each face as its code."
 
 ### 3. First person only where the observer witnesses
@@ -198,7 +207,8 @@ from what is shown. *Checked in part: the exclamation mark.*
 - Reason: a first page may be brief and a record may be long, and each is
   still an observer's.
 - Passes: "Three ancient ideas. One escape wheel." where the home page
-  opens, beside the colophon's "Each face is kept in this site's
+  opened until the operator's welcome took its place on 6 December 2026,
+  beside the colophon's "Each face is kept in this site's
   repository as Watch Face Format code.": two cadences, one stance.
 - Fails, made up: "Three ancient ideas. One escape wheel. Yours."
 
@@ -219,14 +229,20 @@ The door's text links no term.
 - Reason: the door shows the live face, says what the Wheel is, and gives
   the routes in, and its links are only those routes (the operator's
   decision of 3 December 2026).
-- Passes: where the home page opens: "Three ancient ideas. One escape
-  wheel."
+- Passes: where the home page opened until 6 December 2026: "Three
+  ancient ideas. One escape wheel."
 - Fails, made up: "Welcome to a site that sets out, at some length, to
   explain what the Wheel is and why it was made."
 
+The operator's decision of 6 December 2026 set their own welcome in the
+door's place, outside this reference, as this file's opening says. The
+surface's cadence no longer governs a text of the site; the clause is kept
+beside the decision that took its text away. The door's text still links
+no term.
+
 ### The pages of copy: expository
 
-The Method, the colophon, Approaches, and Installation. A page of copy
+The Method, Philosophy, the colophon, Approaches, and Installation. A page of copy
 says what is so, in full sentences, and gives its reasons.
 
 - Passes: the colophon: "Where a face's code reads a heart rate, a step
@@ -431,7 +447,7 @@ station's notes may grow at a later casting.
 `site check` holds what a machine can enumerate, and nothing else.
 
 It reads every text a page shows, where it is written: the pages' copy,
-the Wheel's tellings, its domains' lines and groups, its layers, the
+but the welcome's, which stands outside this reference, the Wheel's tellings, its domains' lines and groups, its layers, the
 faces set apart, the site's description and summary, the facets' notes,
 each glossary term's definition, and each section of each entry. A song's
 title and credit are read; its lyrics are verse, and pass unread.

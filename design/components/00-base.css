@@ -32,7 +32,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); 
   margin: 0;
 }
 /* A page's title, the same on every page that has one. */
-.entry-head h1, .part-head h1, .method h1, .glossary h1, .colophon h1, .approaches h1, .tag-page h1 { font: var(--font-weight-bold) var(--type-title)/1.1 var(--font-text); letter-spacing: -.01em; text-wrap: balance; }
+.entry-head h1, .part-head h1, .method h1, .philosophy h1, .glossary h1, .colophon h1, .approaches h1, .tag-page h1 { font: var(--font-weight-bold) var(--type-title)/1.1 var(--font-text); letter-spacing: -.01em; text-wrap: balance; }
 .empty { color: var(--color-ink-quiet); font-style: italic; }
 @media (max-width: 720px) {
   /* The least face of a chord stays 64px here rather than rising with the rest: at 390px a chord's row is 166px, and two faces of any larger size would wrap it. */

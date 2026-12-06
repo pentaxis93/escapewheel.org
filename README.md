@@ -57,6 +57,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0019](docs/adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md) | The home page is the operator's welcome, and the Wheel and its ideas have pages of their own | 2026-12-06 | Accepted |
 | [0018](docs/adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md) | An entry leads with its art, and its text opens with the lyrics | 2026-12-05 | Accepted |
 | [0017](docs/adr/0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md) | Whether a working clears or charges is said once, by the strand it stands in | 2026-12-05 | Accepted |
 | [0016](docs/adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md) | An entry proceeds from what can be checked to what was observed, and nothing on the site is folded | 2026-12-03 | Superseded in part |

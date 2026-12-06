@@ -206,9 +206,9 @@ pub fn words(root: &Path) -> Result<Words, String> {
     Ok(Words(file.shown))
 }
 
-/// Reads `site/copy/door.md`, the home page's door: what the Wheel is, said
-/// plainly under the page's title, and where a reader goes next. A site with
-/// no such file, or with no word in it, has no door.
+/// Reads `site/copy/door.md`, the home page's door: the operator's welcome,
+/// which opens on the page's title and closes on where a reader goes next.
+/// A site with no such file, or with no word in it, has no door.
 ///
 /// # Errors
 ///
@@ -714,7 +714,7 @@ pub const APART: &str = "apart.toml";
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Apart {
-    /// The heading over them on the home page, and the place an entry
+    /// The heading over them on the Wheel's page, and the place an entry
     /// of one links up to.
     pub heading: Option<String>,
     #[serde(default, rename = "face")]
@@ -732,7 +732,7 @@ pub struct ApartFace {
     pub at: u32,
     /// Its own line, as plain text, where a station's line would stand.
     pub line: String,
-    /// Its sentence under the home page's map, in Markdown.
+    /// Its sentence under the Wheel's page's map, in Markdown.
     pub text: String,
     /// The note under its entry's head, in Markdown.
     pub note: String,
@@ -882,12 +882,12 @@ impl Part {
     }
 }
 
-/// Whether the home copy opens with its ideas, given which of its top-level
+/// Whether the Philosophy page's copy opens with its ideas, given which of its top-level
 /// blocks are paragraphs that open with a name in bold: the three ideas
 /// the Wheel rests on (two, and the third their alternation),
 /// each a paragraph that opens with its name in bold, and then a paragraph on
 /// what comes of them. The page draws that opening as one figure. A copy with
-/// no such paragraph has no figure. The first line stands at the door.
+/// no such paragraph has no figure.
 ///
 /// # Errors
 ///
@@ -899,7 +899,7 @@ pub fn opening(named: &[bool]) -> Result<bool, String> {
     if named.len() > 3 && named[..4] == [true, true, true, false] && !named[4..].contains(&true) {
         return Ok(true);
     }
-    Err("site/copy/home.md: its ideas are its first three paragraphs, each opening with its name in bold, and a paragraph follows them on what comes of them; no other paragraph opens in bold".to_owned())
+    Err("site/copy/philosophy.md: its ideas are its first three paragraphs, each opening with its name in bold, and a paragraph follows them on what comes of them; no other paragraph opens in bold".to_owned())
 }
 
 /// Reads every part under `site/wheel/`, in order, each with the problems it

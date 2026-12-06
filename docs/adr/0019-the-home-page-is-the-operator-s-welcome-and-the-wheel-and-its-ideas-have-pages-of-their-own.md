@@ -1,0 +1,82 @@
+# 19. The home page is the operator's welcome, and the Wheel and its ideas have pages of their own
+
+Date: 2026-12-06
+
+## Status
+
+Accepted
+
+Recorded on 2026-12-06 from the brief of the change welcome-philosophy and
+the operator's reading of its Philosophy page, each decision with its time
+and reason as the operator gave it.
+
+Supersedes, as to the home page,
+[the operator's decisions of 1 and 3 December 2026](../site.md#the-home-page-and-its-door)
+that the door's copy links the first entry and that the door gives three
+paragraphs and a line of three routes, "The first entry · The method ·
+Approaches". The live face beside the door stands. Amends
+[ADR 0015](0015-the-site-speaks-as-an-observer-and-its-voice-is-held-to-one-reference.md):
+one text of the site stands outside the voice reference.
+
+## Context
+
+The home page opened with the door: "Three ancient ideas. One escape
+wheel.", a line of routes, and the newest entry's live face. Beneath it
+stood an essay on Chora, Zoe, and the Braid and the five domains, and
+beneath that, the dial and the map of the Wheel. A first visitor met the
+Wheel's ideas before meeting its practice in plain words.
+
+## Decision
+
+The operator's decisions of 6 December 2026, each with its reason.
+
+- **The welcome (16:40Z).** The home page opens with the operator's own
+  welcome, used as written. A word of it changes only to fit the site's
+  form, such as a link's address; anything more, a finding of the voice
+  included, goes back to the operator. Reason: it is their own words for
+  the first thing a visitor reads, revised until settled. It stands in the
+  door's place, beside the newest face, and outside the voice reference,
+  since it addresses its reader.
+- **"Each has a piece of music" (16:40Z)** stands, though today only the
+  newest faces have songs. Reason: it will be practically true by the time
+  people read it, and qualifying it would clutter the home page.
+- **The essay moves (16:40Z)** to a Philosophy page, at `/philosophy/`,
+  unchanged. Reason: that is exactly what belongs there. Its closing
+  paragraph, on the architecture that stood below it on the home page,
+  does not move, since nothing stands below it there.
+- **A discussion of magic (16:40Z)** follows the essay on that page.
+  Reason: the welcome's "technical manual" sends the reader there for the
+  argument. The operator read the page whole before it landed, and it
+  stands as they read it (17:14Z), with one correction: a face and its
+  song are one sigil, rendered in two ways.
+- **"Explore the grimoire" leads to the Wheel's map (17:14Z).** Reason:
+  the line promises browsing, and the map is where the faces are browsed.
+- **The map has a page of its own (17:14Z)**, at `/wheel/`, where that
+  works with the way the pages come out. Reason: it deserves its own page,
+  and the welcome's link then has a clean place to point to. The home page
+  keeps the welcome and the newest face. This replaces the brief's line
+  that the map stays on the home page.
+
+The scope was the welcome and the Philosophy page, and then the map's
+page: the navigation keeps its items and their order. Its first item, The
+Wheel, leads to `/wheel/`, since an item that named a page no longer
+showing the Wheel would break the navigation as kept. The liaison agreed
+to this on the operator's behalf, on 6 December 2026.
+
+## Consequences
+
+- `site/copy/door.md` holds the welcome, which opens on the home page's
+  title. `site check` holds it to that one level-1 heading and to a link
+  to `/wheel/`, and does not read it for the voice.
+- `site/copy/philosophy.md` holds the essay and the discussion. The check
+  holds the essay's figure there, as it held it on the home page.
+- Every page that led up to the Wheel at `/` leads to `/wheel/`: a
+  domain's page, the method, and the entry of a face with no station. The
+  section of the faces with no station stands at `/wheel/` under its
+  anchor.
+- The home card's words are the welcome's heading.
+- Two sealed glossary definitions, Mandala and Paramparā, named the home
+  page as the place of the essay's words. They name the Philosophy page,
+  and each was read again.
+- [docs/site.md](../site.md#the-home-page-and-its-door) gives the home
+  page, the Wheel's page, and the Philosophy page.

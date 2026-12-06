@@ -4,7 +4,7 @@ Date: 2026-12-02
 
 ## Status
 
-Accepted, amended 2026-12-05.
+Accepted, amended 2026-12-05 and 2026-12-06.
 
 Amends [ADR 0005](0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md):
 the entry of a face with no station keeps the number of the station it was
@@ -27,6 +27,15 @@ their pages, and that one page for a station would tend to make the
 first casting the root. Chosen over one page of analysis for a station.
 [The design](../superpowers/specs/2026-12-05-entries-voice-design.md)
 gives the decision with the others of that day.
+
+Amended 2026-12-06: the operator decided (17:14Z) that the Wheel's map has
+a page of its own, at `/wheel/`. Reason: it deserves its own page, and the
+home page's welcome then has a clean place to point to. The section of the
+faces with no station stands under the map, so it moves with it: the
+decision below that it stands "under the home page's map" now holds at the
+Wheel's page, and the entry of such a face links up to it there.
+[ADR 0019](0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)
+records the decision.
 
 ## Context
 

@@ -4,7 +4,7 @@ Date: 2026-12-03
 
 ## Status
 
-Accepted, amended 2026-12-04 and 2026-12-05.
+Accepted, amended 2026-12-04, 2026-12-05, and 2026-12-06.
 
 Recorded on 2026-12-04 from the voice design
 ([2026-12-03-bridges-voice-design.md](../superpowers/specs/2026-12-03-bridges-voice-design.md)),
@@ -41,6 +41,16 @@ passages to its four refusals, and the companion grows as the reference
 does, by observed failure and with the operator's approval.
 [The design](../superpowers/specs/2026-12-05-voice-companion-design.md)
 gives the decisions with their times and reasons.
+
+Amended 2026-12-06: the operator decided (16:40Z) that the home page opens
+with their own welcome, used as written, and that a voice-check finding on
+it comes back to them and is not mended. The reason: it is their own words
+for the first thing a visitor reads, revised until settled. The welcome
+addresses its reader, which the reference's first clause refuses, so it is
+the one text of the site that stands outside the reference, and
+`site check` does not read it.
+[ADR 0019](0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)
+records the decision.
 
 ## Context
 

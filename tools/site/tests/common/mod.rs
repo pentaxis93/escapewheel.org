@@ -46,9 +46,15 @@ pub fn site_in(dir: &Path) {
     // The repository's table of the tags' words names words its own tags
     // hold; a site with no entries has none.
     fs::remove_file(dir.join("site/tags.toml")).unwrap();
-    // The repository's door leads to its first entry, which a site with no
-    // entries does not have. A site with no door's copy has no door.
+    // The repository's door is the operator's welcome, which a made-up site
+    // sets as each test needs. A site with no door's copy has no door.
     let _ = fs::remove_file(dir.join("site/copy/door.md"));
+    // The repository's Philosophy page links an entry, which a site with no
+    // entries does not have: the made-up site keeps its essay alone.
+    let philosophy = dir.join("site/copy/philosophy.md");
+    let text = fs::read_to_string(&philosophy).unwrap();
+    let essay = text.split("\n#").next().unwrap().trim_end();
+    fs::write(&philosophy, format!("{essay}\n")).unwrap();
     // The repository's file of the faces with no station names a face a
     // made-up site lacks.
     let _ = fs::remove_file(dir.join("site/wheel/apart.toml"));
@@ -364,7 +370,7 @@ pub fn manifest(root: &Path, faces: &[(&str, &str)]) {
 
 /// The made-up Wheel with chords, `tools/test/chord/`: its hub, its eight
 /// entries with their days, their faces kept, its manifest in the Wheel's
-/// order, and a door, whose copy leads to the first entry.
+/// order, and a door, whose copy leads to the Wheel's page.
 pub fn chords(root: &Path) {
     let dir = repo().join("tools/test/chord");
     let hub = fs::read_to_string(dir.join("0-hub.toml")).unwrap();
@@ -386,6 +392,6 @@ pub fn chords(root: &Path) {
     write(
         root,
         "site/copy/door.md",
-        "The Wheel is a sequence of watch faces.\n\n[The first entry](/entries/0-salt-and-void/)\n",
+        "The Wheel is a sequence of watch faces.\n\n[The Wheel](/wheel/)\n",
     );
 }

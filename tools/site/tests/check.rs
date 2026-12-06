@@ -519,53 +519,78 @@ fn a_face_is_named_plainly() {
 #[test]
 fn the_copy_is_text_alone() {
     let s = site();
-    write(s.path(), "site/copy/home.md", "<div>x</div>\n");
-    has(s.path(), "site/copy/home.md: it holds raw HTML");
+    write(s.path(), "site/copy/philosophy.md", "<div>x</div>\n");
+    has(s.path(), "site/copy/philosophy.md: it holds raw HTML");
 }
 
 #[test]
-fn the_door_is_text_alone_and_sets_no_heading() {
+fn the_door_is_text_alone_and_opens_on_the_pages_title() {
     let s = site();
+    let refused = |heading: &str| {
+        format!(
+            "site/copy/door.md: a level-1 heading, {heading}; only the heading that opens the door is the page's title, and its others begin at level 2"
+        )
+    };
     write(s.path(), "site/copy/door.md", "<div>x</div>\n");
     has(s.path(), "site/copy/door.md: it holds raw HTML");
-    write(s.path(), "site/copy/door.md", "## The door\n\nText.\n");
-    has(
+    // The operator's welcome opens on the page's title, and closes on a
+    // heading over its ways in.
+    write(
         s.path(),
-        "site/copy/door.md: a heading, The door; the door stands under the page's own title and sets none",
+        "site/copy/door.md",
+        "# A welcome\n\nWhat the Wheel is.\n\n## Ways in\n\n- [The Wheel](/wheel/)\n",
     );
-    write(s.path(), "site/copy/door.md", "What the Wheel is.\n");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    // A level-1 heading anywhere but at the opening is refused.
+    write(
+        s.path(),
+        "site/copy/door.md",
+        "What the Wheel is.\n\n# Later\n\n[The Wheel](/wheel/)\n",
+    );
+    has(s.path(), &refused("Later"));
+    write(
+        s.path(),
+        "site/copy/door.md",
+        "# A welcome\n\n# Again\n\n[The Wheel](/wheel/)\n",
+    );
+    has(s.path(), &refused("Again"));
+    write(
+        s.path(),
+        "site/copy/door.md",
+        "What the Wheel is.\n\n[The Wheel](/wheel/)\n",
+    );
     assert_eq!(problems(s.path()), Vec::<String>::new());
     fs::remove_file(s.path().join("site/copy/door.md")).unwrap();
     assert_eq!(problems(s.path()), Vec::<String>::new());
 }
 
 #[test]
-fn the_door_leads_to_the_first_entry() {
+fn the_door_leads_to_the_wheels_page() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    entry(s.path(), 1, "panthera", "Panthera");
     // The face beside the door is the newest entry's and a link of its own;
-    // the copy leads to where the Wheel begins.
-    let refused = "site/copy/door.md: it holds no link to /entries/0-salt-and-void/, the first entry, where the Wheel begins";
+    // the copy leads to the Wheel's page, where the faces are browsed (the
+    // operator's decision of 2026-12-06).
+    let refused = "site/copy/door.md: it holds no link to /wheel/, the Wheel's page, where the faces are browsed";
     write(s.path(), "site/copy/door.md", "What the Wheel is.\n");
-    has(s.path(), refused);
-    write(
-        s.path(),
-        "site/copy/door.md",
-        "What the Wheel is.\n\n[An entry](/entries/1-panthera/)\n",
-    );
     has(s.path(), refused);
     write(
         s.path(),
         "site/copy/door.md",
         "What the Wheel is.\n\n[The first entry](/entries/0-salt-and-void/)\n",
     );
+    has(s.path(), refused);
+    write(
+        s.path(),
+        "site/copy/door.md",
+        "What the Wheel is.\n\n[Explore the grimoire](/wheel/)\n",
+    );
     assert_eq!(problems(s.path()), Vec::<String>::new());
 }
 
 #[test]
-fn the_home_copy_names_its_ideas_in_the_figures_form() {
-    let refused = "site/copy/home.md: its ideas are its first three paragraphs, each opening with its name in bold, and a paragraph follows them on what comes of them; no other paragraph opens in bold";
+fn the_philosophy_copy_names_its_ideas_in_the_figures_form() {
+    let refused = "site/copy/philosophy.md: its ideas are its first three paragraphs, each opening with its name in bold, and a paragraph follows them on what comes of them; no other paragraph opens in bold";
     let s = site();
     for copy in [
         // Two ideas, four, no paragraph after them, another named later,
@@ -576,7 +601,7 @@ fn the_home_copy_names_its_ideas_in_the_figures_form() {
         "**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n\n**E** again.\n",
         "First.\n\n**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n",
     ] {
-        write(s.path(), "site/copy/home.md", copy);
+        write(s.path(), "site/copy/philosophy.md", copy);
         has(s.path(), refused);
     }
     // Three ideas and what comes of them, or none at all, pass.
@@ -584,7 +609,7 @@ fn the_home_copy_names_its_ideas_in_the_figures_form() {
         "**A** one.\n\n**B** two.\n\n**C** three.\n\nAfter.\n\nMore.\n",
         "First.\n\nAfter.\n",
     ] {
-        write(s.path(), "site/copy/home.md", copy);
+        write(s.path(), "site/copy/philosophy.md", copy);
         assert_eq!(problems(s.path()), Vec::<String>::new(), "{copy}");
     }
 }
@@ -2061,7 +2086,6 @@ fn each_refusal_is_held_in_every_kind_of_source() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     for (file, field, place) in [
         ("site/copy/install.md", "paragraph", "site/copy/install.md"),
-        ("site/copy/door.md", "door", "site/copy/door.md"),
         ("site/wheel/0-hub.md", "paragraph", "site/wheel/0-hub.md"),
         (
             "site/wheel/0-hub.toml",
@@ -2090,11 +2114,6 @@ fn each_refusal_is_held_in_every_kind_of_source() {
                     s.path(),
                     file,
                     &format!("{}\n\n{sentence}\n", original.as_deref().unwrap()),
-                ),
-                "door" => write(
-                    s.path(),
-                    file,
-                    &format!("{sentence}\n\n[The first entry](/entries/0-salt-and-void/)\n"),
                 ),
                 "entry" => write(s.path(), file, sentence),
                 "definition" => common::glossary(
@@ -2131,6 +2150,20 @@ fn each_refusal_is_held_in_every_kind_of_source() {
             }
         }
     }
+}
+
+#[test]
+fn the_door_holds_the_operators_welcome_outside_the_voice() {
+    // The welcome is the operator's own words, used as written by their
+    // decision of 2026-12-06, and the check does not read it.
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    write(
+        s.path(),
+        "site/copy/door.md",
+        "# Welcome\n\nPut it where you'll come across it!\n\n[Explore](/wheel/)\n",
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
 }
 
 #[test]

@@ -7,29 +7,87 @@ routes a person or a session follows. The design is
 
 ## The home page and its door
 
-Under the home page's title, the door sets `site/copy/door.md` beside the
-newest published entry's live face, which links to its entry. The copy is
-three paragraphs followed by a line of three routes: "The first entry ·
-The method · Approaches". Its text links no glossary term; its links are
-only the routes in. This is the operator's decision of 3 December 2026
-(13:44Z): the door shows the live face, says what the Wheel is, and gives
-the routes in. A term in the door is linked at its first use in the text
-beneath it. The home card's words come from the door's first paragraph.
+The home page is the door: `site/copy/door.md`, the operator's welcome,
+beside the newest published entry's live face, which links to its entry.
+The welcome opens on its heading, "Welcome to the Escape Wheel", which is
+the page's title, and closes on "Three ways in": to the Wheel's page, to
+Installation, and to Approaches. Its one other link is "technical manual",
+to the Philosophy page. Its text links no glossary term. The home card's
+words are the door's heading, or its first paragraph where it opens on
+none, and the home page's search record is titled by them.
 
-The text beneath is `site/copy/home.md`. It opens with three paragraphs,
-each beginning with an idea's name in bold: Chora, Zoe, and the Braid. They
-and the paragraph after them, on what comes of them, stand as one figure.
-`site check` holds this shape: the ideas are the first three paragraphs,
-a paragraph follows them, and no later paragraph opens in bold. A copy
-with no paragraph opening in bold is set plainly, with no figure.
+The welcome is the operator's own text, used as written, by their decision
+of 6 December 2026 (16:40Z): it is their own words for the first thing a
+visitor reads, revised until settled, and a word of it changes only to fit
+the site's form, such as a link's address. It addresses its reader, which
+[the voice](#the-voice) refuses everywhere else, so it stands outside the
+voice reference, and `site check` does not read it for the voice.
+
+`site check` holds the door to one level-1 heading, the one that opens it,
+and to a link to `/wheel/`. A door that opens on no heading of its own is
+set under the site's name, and a site with no door's copy has a home page
+of its name and a link to the Wheel's page. The home page's Markdown twin
+is the door's copy as written.
+
+That the door leads to the Wheel's page, where the faces are browsed, is
+the operator's decision of 6 December 2026 (17:14Z): "Explore the grimoire"
+promises browsing, and the map is where the faces are browsed. It
+supersedes the rule that the door's copy links the first entry, the
+operator's decision of 1 December 2026. The welcome takes the place of the
+door's three paragraphs and its line of three routes, "The first entry ·
+The method · Approaches", the operator's decision of 3 December 2026
+(13:44Z), that the door shows the live face, says what the Wheel is, and
+gives the routes in. The live face stays. It also takes the place of the
+text that stood beneath the door, Chora, Zoe, and the Braid and the five
+domains, which is now the Philosophy page's.
+
+## The Wheel's page
+
+`/wheel/`, titled The Wheel, holds the dial of the five domains, the map
+of the domains with every face at its station, and the section of the
+faces with no station. The home page held them under its door until the
+operator's decision of 6 December 2026 (17:14Z) gave the map a page of its
+own: it deserves one, and the welcome's link then has a clean place to
+point to. It stands at the head of the domains' pages, `/wheel/<name>/`.
+The navigation's first item, The Wheel, leads to it, and is the current
+item on it, on each domain's page, and on the entry of each face with a
+station; the entry of a face with no station stands in no domain, and marks
+no item. A page whose path leads up
+to the Wheel, a domain's page, the method, or the entry of a face with no
+station, leads to it. Its Markdown twin gives the domains and the faces
+with no station, as the home page's twin did.
+
+## The Philosophy page
+
+`/philosophy/` sets `site/copy/philosophy.md` under its title, Philosophy.
+Its copy opens on the essay that opened the home page until 6 December
+2026: three paragraphs, each beginning with an idea's name in bold: Chora,
+Zoe, and the Braid. They and the paragraph after them, on what comes of
+them, stand as one figure. `site check` holds this shape: the ideas are the
+first three paragraphs, a paragraph follows them, and no later paragraph
+opens in bold. A copy with no paragraph opening in bold is set plainly,
+with no figure. The essay, up to the copy's first heading, is set in the
+lead's type, as the home page set it. The rest, the discussion of magic as
+technique, is set as a page of copy is, and its terms are linked at their
+first use on the page.
+
+The operator decided on 6 December 2026 (16:40Z) that the essay moves here
+unchanged, since that is exactly what belongs here, and that the page also
+holds a detailed discussion of magic, since the welcome's "technical
+manual" sends the reader here for the argument. The essay's closing
+paragraph, on the architecture that "stands below" and the feed that
+follows it, did not move: nothing stands below it here, and every page's
+foot links the feed. The page is reached from the welcome, from a row in
+the colophon's list, and from the sitemap, `llms.txt`, and search; it is
+not in the navigation.
 
 A paragraph whose lines end in a backslash, CommonMark's hard break, is
 set as a block of lines. Each line starts at the block's left edge; a line
-too long for the measure turns under itself, indented. The home page's
-five domains are set this way, in eight lines. The
+too long for the measure turns under itself, indented. The essay's five
+domains are set this way, in eight lines. The
 [design system](../design/README.md#a-block-of-lines) gives the markup and
-the component that sets it. The home page's Markdown twin carries the door
-and the text beneath as written, with the backslashes kept.
+the component that sets it. The page's Markdown twin carries its copy as
+written, with the backslashes kept.
 
 ## An entry
 
@@ -474,7 +532,7 @@ the entry's `bytes`; where no entry has a song it asks nothing.
 The Wheel is five domains: the Hub at the center, and the Quarters East,
 South, West, and North round it. Each is one file,
 `site/wheel/<n>-<name>.toml`, numbered from 0 with no gap; the first is the
-center. The home page's dial, its map, and each domain's page,
+center. The Wheel's page's dial, its map, and each domain's page,
 `/wheel/<name>/`, are drawn from these files, so filling a domain needs no
 change to the renderer or the stylesheet.
 
@@ -628,7 +686,7 @@ no strand, takes no beat of the Braid, and no source says how it stands to
 any other face. The state has no name, on the site or in the glossary,
 since a name would say more than is known.
 
-On the home page it stands under the map, after the last domain and outside
+On the Wheel's page it stands under the map, after the last domain and outside
 the heading that counts the domains, in a section with an anchor of its
 own: the heading, and then each face's sentence and its face, drawn live at
 the size of the map's small faces over its name, with no number, leading to
@@ -641,7 +699,7 @@ previous or next; and its title, card, and shared description name the face
 alone. Everything else on the entry is as on any. The door, where it shows
 such a face, names it alone. A tag's page, the Installation page, the
 Approaches page, `llms.txt`, and the sitemap set it after the faces with
-stations, under its own name; the home page's twin gives the section after
+stations, under its own name; the Wheel's page's twin gives the section after
 the domains, and the entry's twin gives the heading and the note. Its feed
 item is titled by its name alone, and its categories hold no domain.
 
@@ -704,9 +762,10 @@ follow a change to them, and nothing checks these:
 - A station added before the Wheel's last shifts the `seq` of every station
   after it, and with it the `number`, and so the directory and address, of
   every later entry, since an entry's number is its station's.
-- A domain added or taken away changes what the home copy says,
-  `site/copy/home.md`, which names the five domains and the four Quarters
-  in words.
+- A domain added or taken away changes what the Philosophy page's copy
+  says, `site/copy/philosophy.md`, which names the five domains and the
+  four Quarters in words, and what the welcome says, `site/copy/door.md`,
+  which names the four Quarters; the welcome is the operator's to change.
 - The layers' `title` in `layers.toml` states how many there are.
 
 ## The colophon
@@ -798,13 +857,15 @@ the face.
 ## The Approaches page
 
 `/approaches/` gathers the ways to have a face of the Wheel: on any screen,
-as a prayer wheel, and on a watch. It is the page the door's line of links
-leads to, beside the first entry and the method: "The first entry · The
+as a prayer wheel, and on a watch. The welcome's third way in, "Open a
+face full-screen", leads to it. It was the page the door's line of links
+led to, beside the first entry and the method: "The first entry · The
 method · Approaches". Approaches joined that line by the operator's
 decision of 03:31Z on 2 December 2026, which the site's design of
 25 November records beside the door's first line; the method joined it
 with the door's text of 3 December 2026 (14:26Z), so the routes include the
-page that explains a working. The page names no maker of the faces' app:
+page that explains a working. The operator's welcome of 6 December 2026
+took the line's place. The page names no maker of the faces' app:
 that is the Installation page's alone.
 
 The page has two parts. Its copy is `site/copy/approaches.md`, the
@@ -1060,7 +1121,9 @@ skill that writes for the site. [The decision](adr/0015-the-site-speaks-as-an-ob
 records the operator's stance and the reason for one reference.
 
 `site check` reads every text a page shows, where it is written: the pages'
-copy, the Wheel's tellings, its domains' text and groups, its layers, the
+copy but the door's, the operator's welcome, which stands outside the
+reference ([The home page and its door](#the-home-page-and-its-door)), the
+Wheel's tellings, its domains' text and groups, its layers, the
 faces set apart, the site's description and summary, the facets' notes in
 the program, the glossary's definitions, and each entry's section files.
 Of an entry's song it reads the title and the credit; the lyrics are verse,
@@ -1229,8 +1292,8 @@ served and stops unless each comes out the same. A text whose strings it
 cannot know stops it too ([new-entry.md](new-entry.md#8-check-look-and-patch)
 lists them). `tools/site/src/served.rs` holds the rules, and the face
 module's test draws every served face beside its kept one, pixel for
-pixel. For the home page's seven faces this serves 1.8 MB where 2.9 MB is
-kept.
+pixel. For the seven faces the home page held, when the map stood on it,
+this serves 1.8 MB where 2.9 MB is kept.
 
 ## Publishing
 
@@ -1247,7 +1310,8 @@ It renders that commit, draws the cards, commits the rendering to
 serves it. It refuses anything else. Pages polls every five minutes.
 
 The cards are `/card-<hash>.png`, the home card, the mark over the door's
-first paragraph (the home copy's where the site has no door) and the site's name, and
+heading, or its first paragraph where it opens on none (the site's
+description where the site has no door), and the site's name, and
 `/entries/<n>-<face>/card-<hash>.png` for every entry, its face over its name
 and its sign, the station's lineage and operation, which a set of
 `site/wheel/` may write as `sign`; each new entry's card follows from the
