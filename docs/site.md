@@ -403,11 +403,15 @@ An entry with a song holds, in its Morphology, three groups: the Symbolic
 Reduction, which the face and the song share; the Horological
 Transmutation, the face's making; and the Sonic Transmutation, the song's.
 This is the operator's decision of 2026-12-02 (05:39Z), with their reason:
-the face and the song are two sigils from one reduction, so the record shows
-both makings side by side, and later songs read the earlier songs' sound
-from the published entries. The group is a top-level item of the
-Morphology's list named "Sonic Transmutation", with a list under it, beside
-"Horological Transmutation"; its place among the three is the text's.
+the face and the song are two renderings of one sigil, from one reduction,
+so the record shows both makings side by side, and later songs read the
+earlier songs' sound from the published entries. The reason named them two
+sigils when it was given; the operator's decision of 2026-12-06 names the
+face and the song one sigil, rendered as each, since both point to the same
+idea, and the reason is given here in its words. The group is a top-level
+item of the Morphology's list named "Sonic Transmutation", with a list under
+it, beside "Horological Transmutation"; its place among the three is the
+text's.
 
 On the page the list under each of the two Transmutations stands open, under
 its group's name, as the list under the Symbolic Reduction does, and the

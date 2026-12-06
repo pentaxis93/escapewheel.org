@@ -298,9 +298,11 @@ well, true to the recording in every fact of sound.
 
 - Reason: a fact of form rests on the face's code, by clause 8, and a fact
   of sound on the song's recording. The Morphology holds the song's making
-  beside the face's because the two are sigils from one reduction, and
-  later songs read the earlier songs' sound from the published entries (the
-  operator's decision of 2 December 2026).
+  beside the face's because the two are renderings of one sigil, from one
+  reduction, and later songs read the earlier songs' sound from the
+  published entries (the operator's decision of 2 December 2026, its reason
+  given in the words of their decision of 6 December 2026, that the face
+  and the song are one sigil).
 - Passes: Datum Zero: "Full unique consonants (10): T, H, S, M, Y, W, N,
   D, G, R."
 - Fails, made up: "The hands are of brushed steel", of a face whose code
