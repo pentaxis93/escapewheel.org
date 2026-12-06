@@ -1,0 +1,157 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="428" name="Ambient Scale" pivotX="0.5" pivotY="0.5" width="428" x="26" y="26">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="425" name="Ambient Scale - 0" width="425" x="2" y="2">
+            <Image resource="3683d331a5ba43dcbd35311885e568ae_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Ambient Cardinal Notches" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="22" name="Ambient Cardinal Notches - 0" width="6" x="237" y="18">
+            <Image resource="5cf9fcb3054c409aa4a0ca2552672971_d"/>
+         </PartImage>
+         <PartImage height="6" name="Ambient Cardinal Notches - 1" width="22" x="18" y="237">
+            <Image resource="847ff30bf0754a1b9c2d48110043d28a_d"/>
+         </PartImage>
+         <PartImage height="6" name="Ambient Cardinal Notches - 2" width="22" x="440" y="237">
+            <Image resource="c974bf9106e04ab69fb3b657ac981afb_d"/>
+         </PartImage>
+         <PartImage height="22" name="Ambient Cardinal Notches - 3" width="6" x="237" y="440">
+            <Image resource="c2e3f981a7884269ab8f0edce08bc3a3_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="56" name="Ambient Jump Hour" pivotX="0.5" pivotY="-1.4285715" width="82" x="199" y="320">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="56" name="Ambient Aperture Frame" pivotX="0.5" pivotY="0.5" width="82" x="0" y="0">
+            <PartImage height="58" name="Ambient Aperture Frame - 0" width="85" x="-1" y="-1">
+               <Image resource="844dc6b62fe04069aa83fc2e5dad4aa2_d"/>
+            </PartImage>
+         </Group>
+         <Group height="58" name="Ambient Hour Numeral" pivotX="0.5" pivotY="0.5" width="88" x="-3" y="-2">
+            <Group height="58" name="Ambient Hour Numeral - fill" width="88" x="0" y="0">
+               <PartText alpha="255" height="58" width="88" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FFD8DDD9" family="ibm_plex_sans_600_v23" size="54">
+                        <Template>%s
+                           <Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23_Z] : [HOUR_1_12_Z])"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group alpha="0" height="192" name="Ambient Retrograde Needle" pivotX="0.5" pivotY="0.828125" width="24" x="228" y="81">
+         <Transform mode="TO" target="y" value="95.4"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="192" name="Ambient Pointer Blade - automation" pivotX="0.5" pivotY="0.828125" width="8" x="8" y="0">
+            <Transform mode="TO" target="angle" value="((([MINUTE] * 3.0)) - 90.0)"/>
+            <Group height="192" name="Ambient Pointer Blade" pivotX="0.49999902" pivotY="0.8301887" width="8" x="0" y="0">
+               <PartImage height="194" name="Ambient Pointer Blade - 0" width="11" x="-1" y="-1">
+                  <Image resource="1fa0ae872a50499490588d92ac8c5af8_d"/>
+               </PartImage>
+            </Group>
+         </Group>
+         <Group height="24" name="Ambient Pivot Collar" pivotX="0.5" pivotY="0.5" width="24" x="0" y="147">
+            <PartDraw alpha="255" height="24" width="24" x="0" y="0">
+               <Ellipse height="24.0" width="24.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+            <PartDraw alpha="255" height="24" width="24" x="0" y="0">
+               <Ellipse height="24.0" width="24.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FFD8DDD9" thickness="2.25"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="493" name="Chamber Plate" pivotX="0.4989858" pivotY="0.4989858" width="493" x="-6" y="-6">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="490" name="Chamber Plate - 0" width="490" x="2" y="2">
+            <Image resource="b94c3626433444378cceb08d80499112_d"/>
+         </PartImage>
+      </Group>
+      <Group height="420" name="Laminar Clearing Front" pivotX="0.5" pivotY="0.5" width="4" x="238" y="30">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="420" name="Isobar Front - automation" pivotX="0.5" pivotY="0.5" width="4" x="0" y="0">
+            <Transform mode="TO" target="x" value="238 + (((-0.872 * cos((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 3.141592653589793)))) / 2.0) * 480 + -238.0"/>
+            <Group height="420" name="Isobar Front" pivotX="0.5" pivotY="0.5" width="4" x="0" y="0">
+               <PartDraw alpha="146" height="420" width="4" x="0" y="0">
+                  <Transform target="alpha" value="((0.72 * sin((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 3.141592653589793)))) * 255"/>
+                  <Rectangle height="420.0" width="4.0" x="0.0" y="0.0">
+                     <Transform target="y" value="(-210.0) * (clamp(0.01, sin((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 3.141592653589793)), 1000000000000000000.0)) + 210.0"/>
+                     <Transform target="height" value="((210.0) * (clamp(0.01, sin((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 3.141592653589793)), 1000000000000000000.0)) + 210.0) - ((-210.0) * (clamp(0.01, sin((((((((([SECOND] * 1000.0) + [MILLISECOND])) % 15000.0)) / 15000.0)) * 3.141592653589793)), 1000000000000000000.0)) + 210.0)"/>
+                     <Fill color="#FF4E6370"/>
+                  </Rectangle>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="480" name="Cardinal Quarter Notches" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="22" name="Cardinal Quarter Notches - 0" width="6" x="237" y="18">
+            <Image resource="15c91ba837db4789ac1d0219d5f7ff4a_d"/>
+         </PartImage>
+         <PartImage height="6" name="Cardinal Quarter Notches - 1" width="22" x="18" y="237">
+            <Image resource="5e018bd3b15044c684117b44a1623583_d"/>
+         </PartImage>
+         <PartImage height="6" name="Cardinal Quarter Notches - 2" width="22" x="440" y="237">
+            <Image resource="639250fd61cf424d90fb223eb2092002_d"/>
+         </PartImage>
+         <PartImage height="22" name="Cardinal Quarter Notches - 3" width="6" x="237" y="440">
+            <Image resource="a9ec2af8031d460289be1cf6765975d1_d"/>
+         </PartImage>
+      </Group>
+      <Group height="370" name="Barometer Scale" pivotX="0.5" pivotY="0.5" width="370" x="55" y="55">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="365" name="Barometer Scale - 0" width="334" x="18" y="3">
+            <Image resource="f6bc847fc1ce4dc68e71c595625cdf01_d"/>
+         </PartImage>
+      </Group>
+      <Group height="56" name="Jump Hour Aperture" pivotX="0.5" pivotY="-1.4285715" width="82" x="199" y="320">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="58" name="Jump Hour Aperture - 0" width="86" x="-2" y="-1">
+            <Image resource="3b01d5baa6a04e0e81baeba2e64a1d15_d"/>
+         </PartImage>
+         <Group height="58" name="Hour Numeral" pivotX="0.5" pivotY="0.5" width="88" x="-3" y="-2">
+            <Group height="58" name="Hour Numeral - fill" width="88" x="0" y="0">
+               <PartText alpha="255" height="58" width="88" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF181C1F" family="ibm_plex_sans_600_v23" size="54">
+                        <Template>%s
+                           <Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23_Z] : [HOUR_1_12_Z])"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="192" name="Retrograde Minute Needle" pivotX="0.5" pivotY="0.828125" width="24" x="228" y="81">
+         <Transform mode="TO" target="y" value="95.4"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="192" name="Minute Pointer Blade - automation" pivotX="0.5" pivotY="0.828125" width="8" x="8" y="0">
+            <Transform mode="TO" target="angle" value="((((((([MINUTE] * 60.0) + [SECOND]) + ([MILLISECOND] / 1000.0))) * 0.05)) - 90.0)"/>
+            <Group height="192" name="Minute Pointer Blade" pivotX="0.49999902" pivotY="0.8301887" width="8" x="0" y="0">
+               <PartImage height="200" name="Minute Pointer Blade - 0" width="18" x="-4" y="-1">
+                  <Image resource="527da60c24d249e890549f0d1735c385_d"/>
+               </PartImage>
+            </Group>
+         </Group>
+         <PartImage height="27" name="Retrograde Minute Needle - 0" width="28" x="-2" y="145">
+            <Image resource="6d4e362d7f7c459ba924d3f533f934a3_d"/>
+         </PartImage>
+      </Group>
+      <Group height="25" name="Perimeter Seconds Pointer" pivotX="0.5" pivotY="8.56" width="22" x="229" y="26">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="21" name="Perimeter Seconds Pointer - 0" width="19" x="2" y="2">
+            <Image resource="bcd3abb07e5244b5a40489916a337b98_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>

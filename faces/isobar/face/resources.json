@@ -1,0 +1,84 @@
+{
+  "assets": [
+    {
+      "key": "15c91ba837db4789ac1d0219d5f7ff4a_d",
+      "path": "assets/drawable/15c91ba837db4789ac1d0219d5f7ff4a_d.png"
+    },
+    {
+      "key": "1fa0ae872a50499490588d92ac8c5af8_d",
+      "path": "assets/drawable/1fa0ae872a50499490588d92ac8c5af8_d.png"
+    },
+    {
+      "key": "3683d331a5ba43dcbd35311885e568ae_d",
+      "path": "assets/drawable/3683d331a5ba43dcbd35311885e568ae_d.png"
+    },
+    {
+      "key": "3b01d5baa6a04e0e81baeba2e64a1d15_d",
+      "path": "assets/drawable/3b01d5baa6a04e0e81baeba2e64a1d15_d.png"
+    },
+    {
+      "key": "527da60c24d249e890549f0d1735c385_d",
+      "path": "assets/drawable/527da60c24d249e890549f0d1735c385_d.png"
+    },
+    {
+      "key": "5cf9fcb3054c409aa4a0ca2552672971_d",
+      "path": "assets/drawable/5cf9fcb3054c409aa4a0ca2552672971_d.png"
+    },
+    {
+      "key": "5e018bd3b15044c684117b44a1623583_d",
+      "path": "assets/drawable/5e018bd3b15044c684117b44a1623583_d.png"
+    },
+    {
+      "key": "639250fd61cf424d90fb223eb2092002_d",
+      "path": "assets/drawable/639250fd61cf424d90fb223eb2092002_d.png"
+    },
+    {
+      "key": "6d4e362d7f7c459ba924d3f533f934a3_d",
+      "path": "assets/drawable/6d4e362d7f7c459ba924d3f533f934a3_d.png"
+    },
+    {
+      "key": "844dc6b62fe04069aa83fc2e5dad4aa2_d",
+      "path": "assets/drawable/844dc6b62fe04069aa83fc2e5dad4aa2_d.png"
+    },
+    {
+      "key": "847ff30bf0754a1b9c2d48110043d28a_d",
+      "path": "assets/drawable/847ff30bf0754a1b9c2d48110043d28a_d.png"
+    },
+    {
+      "key": "a9ec2af8031d460289be1cf6765975d1_d",
+      "path": "assets/drawable/a9ec2af8031d460289be1cf6765975d1_d.png"
+    },
+    {
+      "key": "b94c3626433444378cceb08d80499112_d",
+      "path": "assets/drawable/b94c3626433444378cceb08d80499112_d.png"
+    },
+    {
+      "key": "bcd3abb07e5244b5a40489916a337b98_d",
+      "path": "assets/drawable/bcd3abb07e5244b5a40489916a337b98_d.png"
+    },
+    {
+      "key": "c2e3f981a7884269ab8f0edce08bc3a3_d",
+      "path": "assets/drawable/c2e3f981a7884269ab8f0edce08bc3a3_d.png"
+    },
+    {
+      "key": "c974bf9106e04ab69fb3b657ac981afb_d",
+      "path": "assets/drawable/c974bf9106e04ab69fb3b657ac981afb_d.png"
+    },
+    {
+      "key": "f6bc847fc1ce4dc68e71c595625cdf01_d",
+      "path": "assets/drawable/f6bc847fc1ce4dc68e71c595625cdf01_d.png"
+    },
+    {
+      "key": "ibm_plex_sans_600_v23",
+      "path": "assets/font/ibm_plex_sans_600_v23.ttf"
+    },
+    {
+      "key": "preview",
+      "path": "assets/drawable/preview.png"
+    }
+  ],
+  "strings": [
+    "res/values/strings.xml"
+  ],
+  "xml": "watchface.xml"
+}
