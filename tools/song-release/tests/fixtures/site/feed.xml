@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Made-up songs</title>
+<subtitle>A made-up feed for the reader</subtitle>
+<id>https://songs.example/</id>
+<link rel="alternate" href="https://songs.example/"/>
+<link rel="self" href="https://songs.example/feed.xml"/>
+<updated>2026-12-05T00:00:00Z</updated>
+<author><name>Made-up songs</name></author>
+<entry>
+<title>New song</title>
+<id>https://songs.example/entries/4-new-song/</id>
+<link rel="alternate" href="https://songs.example/entries/4-new-song/"/>
+<link rel="alternate" type="text/markdown" href="https://songs.example/entries/4-new-song/index.md"/>
+<link rel="enclosure" type="audio/mpeg" length="400" href="https://songs.example/songs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.mp3"/>
+<published>2026-12-04T00:00:00Z</published>
+<updated>2026-12-04T00:00:00Z</updated>
+<summary>A made-up new song.</summary>
+</entry>
+<entry>
+<title>A face without a song</title>
+<id>https://songs.example/entries/3-no-song/</id>
+<link rel="alternate" href="https://songs.example/entries/3-no-song/"/>
+<link rel="alternate" type="text/markdown" href="https://songs.example/entries/3-no-song/index.md"/>
+<published>2026-12-03T00:00:00Z</published>
+<updated>2026-12-03T00:00:00Z</updated>
+<summary>A made-up face.</summary>
+</entry>
+<entry>
+<title>Old song</title>
+<id>https://songs.example/entries/2-old-song/</id>
+<link rel="alternate" href="https://songs.example/entries/2-old-song/"/>
+<link rel="alternate" type="text/markdown" href="https://songs.example/entries/2-old-song/index.md"/>
+<link rel="enclosure" type="audio/mpeg" length="200" href="https://songs.example/songs/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.mp3"/>
+<published>2026-12-02T00:00:00Z</published>
+<updated>2026-12-05T00:00:00Z</updated>
+<summary>A made-up old song corrected later.</summary>
+</entry>
+<entry>
+<title>A song elsewhere</title>
+<id>https://elsewhere.example/entries/1-elsewhere/</id>
+<link rel="alternate" href="https://elsewhere.example/entries/1-elsewhere/"/>
+<link rel="alternate" type="text/markdown" href="https://elsewhere.example/entries/1-elsewhere/index.md"/>
+<link rel="enclosure" type="audio/mpeg" length="100" href="https://songs.example/songs/cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.mp3"/>
+<published>2026-12-01T00:00:00Z</published>
+<updated>2026-12-01T00:00:00Z</updated>
+<summary>A made-up song at another host.</summary>
+</entry>
+</feed>

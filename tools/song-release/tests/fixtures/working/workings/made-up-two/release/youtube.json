@@ -1,0 +1,20 @@
+{
+  "snippet": {
+    "title": "New song",
+    "description": "How this song was made, and the working it belongs to: https://songs.example/entries/4-new-song/",
+    "tags": [
+      "made-up music",
+      "quiet song",
+      "warm piano"
+    ],
+    "categoryId": "10",
+    "defaultLanguage": "en"
+  },
+  "status": {
+    "privacyStatus": "public",
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true,
+    "license": "youtube",
+    "embeddable": true
+  }
+}

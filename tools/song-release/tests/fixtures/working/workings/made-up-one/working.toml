@@ -1,0 +1,15 @@
+[song]
+title = "Old song"
+sha256 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+bytes = 200
+credit = "A made-up credit."
+tags = ["made-up"]
+[song.master]
+sha256 = "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+bytes = 20
+[song.cover]
+sha256 = "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+bytes = 10
+[song.youtube]
+tags = ["made-up music", "quiet song", "warm piano"]
+language = "en"
