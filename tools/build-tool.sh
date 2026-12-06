@@ -5,7 +5,7 @@
 # that the tool runs on Babbie, beside the sitting's files, which never leave
 # it. Elsewhere the binary is copied from target/release/.
 #
-# Usage, from the repository's root: sh tools/build-tool.sh <face-check|face-unpack|face-measure|tokens|site>
+# Usage, from the repository's root: sh tools/build-tool.sh <face-check|face-unpack|face-measure|tokens|site|song-release>
 
 set -eu
 [ $# -eq 1 ] || { echo "usage: sh tools/build-tool.sh <tool>" >&2; exit 2; }
