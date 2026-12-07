@@ -235,8 +235,8 @@ station lists its faces. An entry holds:
   The page leads with its art. In its source, and on one column, an entry's
   page holds the head, then the art, then the text. The art is the face,
   drawn live, and under it the song where the entry has one
-  ([A song](#a-song)). The text opens with the song's lyrics where the song
-  has words; then come the entry's facts, as one block: the chord where its
+  ([A song](#a-song)). The text opens with the lyrics where the entry gives
+  them; then come the entry's facts, as one block: the chord where its
   station holds one, the face's data, the tags, and the Share key; then the
   sections in the order of the list above, from what can be checked to what
   was only observed, each open under its heading and anchor: Function and
@@ -385,8 +385,8 @@ station lists its faces. An entry holds:
   name two stations bear links to neither, and a name that is also a term's
   form links to the term.
 
-- `song.md`, only where the entry has a song with words: the lyrics, as
-  Markdown text. It stands beside a `[song]` table in `entry.toml`, and
+- `song.md`, optionally where the entry has a song: its words or wordless
+  vocalise, as Markdown text. It stands beside a `[song]` table in `entry.toml`, and
   [A song](#a-song) gives both.
 
 `entry.toml` has those fields, and the `[song]` table of
@@ -488,7 +488,7 @@ so the entry holds its title, its credit, and the file's hash and size, and
 the site derives where the file is served.
 
 **The format.** `entry.toml` holds a `[song]` table, and `song.md` beside it
-holds the lyrics where the song has words:
+holds its words or wordless vocalise, where supplied:
 
 ```toml
 [song]
@@ -498,9 +498,14 @@ sha256 = "…"       # the SHA-256 of the audio file, 64 lowercase hex digits
 bytes = 5812345    # the audio file's size
 ```
 
-A song without words has no `song.md`, and a `song.md` with no `[song]` is
-refused. The lyrics are Markdown text: a blank line ends a stanza, and each
-line of a stanza is kept as written, with no break of its own to add.
+A wordless song made under the mark has a `song.md`: its open-vowel lines
+as sent, line by line and stanza by stanza. This is the operator's decision
+of 2026-12-07 at 04:52Z. Reason: wordless songs remain, and every song
+carries the whole wish; the rule rests on lines that listening cannot
+establish. The accepted cost is a page of vowels. This supersedes the rule
+that a wordless song has no lyric file. Earlier wordless songs keep none,
+and `song.md` remains optional. A `song.md` with no `[song]` is refused.
+The lyrics are Markdown text: a blank line ends a stanza, and each line of a stanza is kept as written, with no break of its own to add.
 
 **The address.** `site/site.toml` holds `audio`, a path under the site's own
 origin, as `audio = "/audio"`. A song is served at the audio path, its
@@ -520,11 +525,12 @@ Its block stands in the entry's art, under the dial: a region named Song,
 headed by the song's title under the anchor `#song`, with an
 `<audio controls preload="none">` that fetches nothing until it is played
 and is named by the title, and the credit set as a note where the entry
-gives one. Its lyrics, where the song has words, open the entry's text: a
-section, Lyrics, under the anchor `#lyrics`, open, in a
+gives one. Its lyrics, where supplied, open the entry's text: a section,
+Lyrics, under the anchor `#lyrics`, open, in a
 `<div class="lyrics">`. The lyrics link no term, since verse is not prose,
 and neither do the title and the credit; all three are in the entry's search
-text. A song without words has `#song` and no `#lyrics`.
+text. A song without `song.md` has `#song` and no `#lyrics`; vowel lines
+create the same Lyrics section as words.
 
 A link to `#song` arrives where the song plays. Where the art's column is
 held in view, the song is already on the first screen, and the link leaves
@@ -582,8 +588,8 @@ Transmutation.
 
 - a `[song]` with an empty title, a credit of more than one line, a hash that
   is not 64 lowercase hex digits, or a size of 0 or above 20 MiB;
-- a `song.md` with no `[song]`, and a `song.md` that holds no words, since a
-  song without words has none;
+- a `song.md` with no `[song]`, and a `song.md` that renders no verse,
+  whether words or vowel lines; blank files and invisible Markdown fail;
 - an entry with a `[song]` whose Morphology does not hold a Sonic
   Transmutation with its list, once, and an entry with no `[song]` whose
   Morphology holds one, so that every published song says how it was made,
@@ -993,7 +999,68 @@ The method, Philosophy, Installation, and Approaches. The feed remains in the
 footer's last line. Thus each of these pages is one link away from every page;
 the welcome and the pages' own links give their more specific routes.
 
+## The method page and the Engine link
+
+`site/copy/method.md` gives the shared rule and the two operations once,
+then gives each method its own section. The stable headings and anchors
+are Spare Direct at `/method/#spare-direct` and The letter wheel at
+`/method/#the-letter-wheel`. The renderer gives the copy's level-2 and
+level-3 headings the same anchors from their words as Philosophy's. Its
+Markdown twin keeps those headings; its description and `llms.txt` line
+name both methods and the sigil rather than the dial alone. Copy may hold
+external `https` and `http` source links: the Markdown check permits these,
+`mailto`, and site links, while refusing unsafe schemes, raw HTML, and
+images. The lineage is sourced on this page, with its quotations linked.
+
+The operator decided on 2026-12-07 at 04:52Z that entries under the mark
+name `Spare Direct, letter wheel`, with the wording proposed for them and
+open to their later correction. Earlier entries keep `Spare Direct`.
+Reason: the engine distinguishes the transformations. Their intent is that
+each method has its own section and the Engine item leads to it.
+[ADR 0022](adr/0022-each-method-has-a-section-and-an-entrys-engine-links-to-it.md)
+records this published form.
+
+In the Morphology's top-level `Engine:` item, the site links the method's
+plain name, matching `Spare Direct, letter wheel` before `Spare Direct`.
+The latter also covers the earliest entry's `Spare Direct on a verbless
+archetype`. Only the method's name takes the link; the draft's words,
+punctuation, qualifiers, and launch stay as written. `tools/site/src/method.rs`
+is the single mapping used by the render and check. An Engine item whose
+name is unknown, already linked, or not plain text is refused, as is one
+whose method has no corresponding level-2 heading on the Method page.
+An absent Engine item remains outside this check; no new arithmetic check
+of either Symbolic Reduction is imposed.
+
+The generated method link takes precedence over glossary linking at that
+name alone. It is an ordinary link, not a glossary use: it neither nests
+another link nor consumes the glossary's first use. A later prose use can
+therefore link once to the short glossary definition. The Engine label,
+launch, and surrounding terms follow the usual glossary rule. The twin
+carries the generated Markdown link and rewrites its destination to
+`/method/index.md#…`; the feed takes the same linked HTML and makes the
+address absolute. Search continues to read the entry's source text.
+
+Under the letter wheel, Symbolic Reduction gives the statement, then the
+two clauses with their kept letters and positions. It gives no core
+payload, full unique set, or consonant and vowel counts. Each
+Transmutation's Parametric encoding states its own rule, reading and
+carrier, enough to work again from the mark, including the origin,
+direction, scale, and treatment of the formula. Each takes every wish
+position in order and carries the formula whole, in a stated part, or by
+its count. A song's rule is given as made and names any departure of the
+recording. Other facts of sound still rest on the recording. Earlier
+entries keep their counts and their prose.
+
 ## The glossary
+
+The site's own terms Spare Direct and Letter wheel each give a short definition
+and link to their section of the Method page. The latter's forms include
+`Spare Direct, letter wheel`, `letter wheel`, and `Letter wheel`; longest
+matching keeps the full name from linking its Spare Direct prefix. There
+is no form `mark` or `the mark`: those phrases also name the site's logo.
+The method defines the reduction's mark in context. The lineage's rose
+and planetary tables are sourced on the Method page, with no new lineage
+term in the glossary.
 
 `site/glossary.toml` is the one home of every term of art the site uses, and
 the one record of every source its definitions rest on. The render links the
@@ -1251,8 +1318,8 @@ left open runs to its block's end.
 
 It takes for something else a statement's words in capitals, as THIS MY
 WISH; a capital among letters set apart by spaces or commas, as a
-reduction lists them or a name is spelled out; a Roman numeral in a
-citation or after "Quarter"; and "(i)". The reference gives the cases that
+reduction lists them or a name is spelled out; `I 8`, the letter beside
+its letter-wheel position; a Roman numeral in a citation or after "Quarter"; and "(i)". The reference gives the cases that
 distinguish these from pronouns. A problem names the source, the word,
 and the clause:
 

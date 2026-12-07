@@ -1965,16 +1965,17 @@ fn lyrics_stand_beside_a_song_alone() {
 }
 
 #[test]
-fn a_lyrics_file_with_no_words_is_refused() {
-    // A song without words has no `song.md`: a file of blank lines, or one
-    // holding only what Markdown does not show, would render a Lyrics
-    // section with no verse.
+fn a_lyrics_file_with_no_verse_is_refused() {
+    // Words or vowel lines give verse; blank lines and invisible Markdown
+    // would render an empty Lyrics section.
     for empty in ["\n  \n\n", "[unused]: https://example.org/\n"] {
         let s = sung();
         write(s.path(), &format!("entries/{SALT}/song.md"), empty);
         has(
             s.path(),
-            &format!("entries/{SALT}/song.md: holds no words; a song without words has no song.md"),
+            &format!(
+                "entries/{SALT}/song.md: holds no verse; lyrics give words or a wordless vocalise"
+            ),
         );
     }
 }
@@ -2462,4 +2463,70 @@ fn a_songs_title_and_credit_keep_the_voice_and_its_lyrics_pass() {
         }
     }
     lacks(s.path(), &["site/voice.md"]);
+}
+
+#[test]
+fn a_wordless_vocalise_is_a_lyric_and_keeps_its_song() {
+    let s = sung();
+    write(
+        s.path(),
+        &format!("entries/{SALT}/song.md"),
+        "Ah oh\nEe ah\n\nOo\n",
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn an_engine_names_a_method_with_a_section_and_no_authored_link() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let file = "entries/0-salt-and-void/crafting.md";
+    for engine in [
+        "Spare Direct on a verbless archetype, with a Kinetic Watch-Mounted Sweep.",
+        "Spare Direct, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.",
+        "Spare Direct, letter wheel, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.",
+    ] {
+        write(s.path(), file, &format!("- Engine: {engine}\n"));
+        assert_eq!(problems(s.path()), Vec::<String>::new(), "{engine}");
+    }
+    for engine in [
+        "Another method.",
+        "Spare Directly.",
+        "Spare Direct, letter wheels.",
+        "[Spare Direct](/method/#spare-direct).",
+        "[Spare Direct](/method/#spare-direct) and Spare Direct.",
+        "`Spare Direct`.",
+        "",
+    ] {
+        write(s.path(), file, &format!("- Engine: {engine}\n"));
+        has(s.path(), "an Engine item must name a supported method");
+    }
+    write(s.path(), file, "- Engine: Spare Direct, letter wheel.\n");
+    let copy = fs::read_to_string(s.path().join("site/copy/method.md")).unwrap();
+    write(
+        s.path(),
+        "site/copy/method.md",
+        &copy.replace("## The letter wheel", "## Another method"),
+    );
+    has(s.path(), "an Engine item must name a supported method");
+}
+
+#[test]
+fn both_reductions_keep_the_voice_and_a_makers_i_is_still_refused() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let file = "entries/0-salt-and-void/crafting.md";
+    for reduction in [
+        "- Symbolic Reduction\n  - Clauses: THIS MY WISH (T H I S M Y W, 7).\n",
+        "- Symbolic Reduction\n  - SOI: THIS MY WISH ANIMAL VITALITY.\n  - The mark:\n    - THIS MY WISH → T 19 · H 7 · I 8 · S 18 · M 12 · Y 24 · W 22.\n    - ANIMAL VITALITY → A 0 · N 13 · I 8 · M 12 · L 11 · V 21 · T 19 · Y 24.\n",
+    ] {
+        write(s.path(), file, reduction);
+        assert_eq!(site::check::voice(s.path()), Vec::<String>::new());
+    }
+    write(s.path(), file, "I chose copper for the hands.\n");
+    assert!(
+        site::check::voice(s.path())
+            .iter()
+            .any(|p| p.contains("breaks clause 3"))
+    );
 }

@@ -200,7 +200,7 @@ fn an_empty_site_renders() {
     // nothing is described by how or when a face is made.
     let method = fs::read_to_string(out.join("method/index.html")).unwrap();
     assert!(
-        method.contains("<meta name=\"description\" content=\"The method of the Wheel&#39;s workings: one rule, and the two operations by which a statement of intent becomes a dial.\">"),
+        method.contains("<meta name=\"description\" content=\"The methods of the Wheel&#39;s workings: one rule and two operations by which a statement of intent becomes a sigil.\">"),
         "{method}"
     );
     let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
@@ -212,7 +212,7 @@ fn an_empty_site_renders() {
     for line in [
         "/index.md): the welcome, and three ways in\n",
         "/wheel/index.md): the Wheel's five domains, with each face at its station\n",
-        "/method/index.md): the rule, and the two operations of a working\n",
+        "/method/index.md): the rule, the two operations, Spare Direct, and the letter wheel\n",
         "/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique\n",
         "/glossary/index.md): the technical vocabulary, with its sources in the traditions\n",
         "/colophon/index.md): how the faces are kept and drawn\n",
@@ -6152,8 +6152,8 @@ fn order_on(text: &str, markers: &[(&'static str, &str)]) -> Vec<&'static str> {
 
 #[test]
 fn the_page_the_twin_and_the_feed_set_one_order() {
-    // With a song and its words, with a song without words, and without a
-    // song: the song, its lyrics, and the sections stand in one order on
+    // With a song and its lyric, with a song without a lyric file, and
+    // without a song: the song, its lyrics, and the sections stand in one order on
     // all three. Where the facts stand is each surface's own.
     for (lyrics, song, expected) in [
         (
@@ -6541,5 +6541,156 @@ fn every_page_and_asset_names_the_bytes_it_was_built_with() {
         !fs::read_to_string(preview.join("design/index.html"))
             .unwrap()
             .contains("/assets/site.css")
+    );
+}
+
+#[test]
+fn the_method_has_two_anchored_methods_and_sourced_lineage() {
+    let s = site();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("method/index.html")).unwrap();
+    for heading in [
+        "<h2 id=\"spare-direct\">Spare Direct</h2>",
+        "<h2 id=\"the-letter-wheel\">The letter wheel</h2>",
+        "Sigils_from_the_Rose",
+        "Ritual_Adeptus_Minor.html",
+        "agripp2b.htm#chap22",
+        "two sequences of positions",
+    ] {
+        assert!(page.contains(heading), "missing {heading}: {page}");
+    }
+    let twin = fs::read_to_string(out.join("method/index.md")).unwrap();
+    assert!(twin.contains("## Spare Direct\n"));
+    assert!(twin.contains("## The letter wheel\n"));
+    assert!(page.contains("a statement of intent becomes a sigil."));
+    let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
+    assert!(llms.contains("the rule, the two operations, Spare Direct, and the letter wheel"));
+}
+
+#[test]
+fn an_earlier_engine_links_to_its_method_and_keeps_its_words() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let crafting =
+        fs::read_to_string(common::repo().join("entries/0-salt-and-void/crafting.md")).unwrap();
+    common::write(s.path(), "entries/0-salt-and-void/crafting.md", &crafting);
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    assert!(
+        page.contains("<a href=\"/method/#spare-direct\">Spare Direct</a> on a <a class=\"term\" href=\"/glossary/#verbless\">verbless</a> <a class=\"term\" href=\"/glossary/#archetype\">archetype</a>"),
+        "{page}"
+    );
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let linked = crafting.replacen(
+        "Spare Direct",
+        "[Spare Direct](/method/index.md#spare-direct)",
+        1,
+    );
+    assert!(twin.contains(&linked), "{twin}");
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    assert!(feed.contains("href=&quot;https://escapewheel.org/method/#spare-direct&quot;&gt;Spare Direct&lt;/a&gt;"), "{feed}");
+    // Every earlier source differs only by its method's generated link.
+    for dir in fs::read_dir(common::repo().join("entries")).unwrap() {
+        let crafting = fs::read_to_string(dir.unwrap().path().join("crafting.md")).unwrap();
+        assert_eq!(
+            site::method::linked(&crafting),
+            crafting.replacen("Spare Direct", "[Spare Direct](/method/#spare-direct)", 1)
+        );
+    }
+}
+
+#[test]
+fn a_letter_wheel_entry_links_its_engine_and_the_glossary_independently() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    // A made-up entry: its mark is real arithmetic, its rendering no claim
+    // about the kept face the test borrows for its page.
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/formulation.md",
+        "> THIS MY WISH ANIMAL VITALITY\n",
+    );
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/crafting.md",
+        concat!(
+            "A made-up specification.\n\n",
+            "- Engine: Spare Direct, letter wheel, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.\n",
+            "- Symbolic Reduction\n  - SOI: THIS MY WISH ANIMAL VITALITY.\n",
+            "  - The mark:\n    - THIS MY WISH → T 19 · H 7 · I 8 · S 18 · M 12 · Y 24 · W 22.\n",
+            "    - ANIMAL VITALITY → A 0 · N 13 · I 8 · M 12 · L 11 · V 21 · T 19 · Y 24.\n",
+            "- Horological Transmutation\n  - Parametric encoding: the wish gives one station per position, in order, at position × 360/26 degrees clockwise from twelve; seven inner stations carry the formula by its count.\n",
+            "\nThe letter wheel carries the mark; the letter wheel is named again. Spare Direct, letter wheel names the same method.\n",
+            "\nThe mark stands beside a mark on the dial.\n",
+        ),
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let crafting = page
+        .split("id=\"crafting\"")
+        .nth(1)
+        .unwrap()
+        .split("</section>")
+        .next()
+        .unwrap();
+    assert!(crafting.contains("<a href=\"/method/#the-letter-wheel\">Spare Direct, letter wheel</a>, single-<a class=\"term\" href=\"/glossary/#sigil\">sigil</a> and <a class=\"term\" href=\"/glossary/#archetype\">archetypal</a>"), "{crafting}");
+    assert_eq!(
+        crafting.matches("href=\"/glossary/#letter-wheel\"").count(),
+        1,
+        "{crafting}"
+    );
+    assert!(
+        !crafting.contains("href=\"/glossary/#spare-direct\""),
+        "{crafting}"
+    );
+    assert!(crafting.contains("The mark stands beside a mark on the dial."));
+    assert!(!crafting.contains("<a href=\"/method/#the-letter-wheel\"><a"));
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    assert!(twin.contains("Engine: [Spare Direct, letter wheel](/method/index.md#the-letter-wheel), single-sigil and archetypal"), "{twin}");
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    assert!(feed.contains("href=&quot;https://escapewheel.org/method/#the-letter-wheel&quot;&gt;Spare Direct, letter wheel&lt;/a&gt;"), "{feed}");
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    assert!(glossary.contains("href=\"/method/#the-letter-wheel\""));
+}
+
+#[test]
+fn a_wordless_vocalise_stands_under_lyrics_on_every_surface() {
+    let vocalise = "Ah oh\nEe ah\n\nOo ah ee\n";
+    let (_s, out) = songful(Some(vocalise));
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    assert!(page.contains("id=\"lyrics\">Lyrics</h2>\n<div class=\"lyrics\">\n<p>Ah oh<br />\nEe ah</p>\n<p>Oo ah ee</p>"), "{page}");
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    assert!(twin.contains(&format!("## Lyrics\n\n{vocalise}")), "{twin}");
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    assert!(feed.contains("&lt;h2&gt;Lyrics&lt;/h2&gt;\n&lt;p&gt;Ah oh&lt;br /&gt;\nEe ah&lt;/p&gt;\n&lt;p&gt;Oo ah ee&lt;/p&gt;"), "{feed}");
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+    let record = index
+        .lines()
+        .find(|line| line.contains("\"/entries/0-salt-and-void/\""))
+        .unwrap();
+    assert_in_order(record, &["Ah oh", "Ee ah", "Oo ah ee"]);
+}
+
+#[test]
+fn both_letter_wheel_forms_link_whole_and_mark_stays_bare() {
+    let terms = site::source::glossary(&common::repo()).unwrap();
+    let forms: Vec<_> = terms
+        .iter()
+        .flat_map(|term| term.forms.iter().map(|form| (form.clone(), term.anchor())))
+        .collect();
+    for form in ["Spare Direct, letter wheel", "letter wheel", "Letter wheel"] {
+        let links = site::markdown::Links::new(&forms);
+        assert_eq!(
+            site::markdown::link_plain(form, &links),
+            format!("<a class=\"term\" href=\"/glossary/#letter-wheel\">{form}</a>")
+        );
+    }
+    let links = site::markdown::Links::new(&forms);
+    assert_eq!(
+        site::markdown::link_plain("The mark, a mark.", &links),
+        "The mark, a mark."
     );
 }

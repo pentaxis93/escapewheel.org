@@ -29,9 +29,7 @@ them.
 
 A candidate is a term of art that the entry uses and the render leaves bare
 at every use on the page (a use after the page's first link of a term is bare
-by rule, and a fold, as the Morphology's "Horological Transmutation", links
-its own first uses apart from the rest of the page, so a term it links is no
-candidate): a word or phrase with an exact sense in a tradition, in
+by rule): a word or phrase with an exact sense in a tradition, in
 horology, in a science or in grammar, or in the site's own method. Each goes into a
 table with its lineage, the forms exactly as the entry writes them, and the
 sections that use it.
@@ -40,7 +38,19 @@ Not candidates:
 
 - a working's bare name and a face's name, which the Wheel links;
 - the words of a statement of intent, which stays bare;
-- a proper name that is no term, as a typeface's.
+- a proper name that is no term, as a typeface's;
+- the method name in an Engine item: the render links it directly to the
+  Method page, so it is already linked. This ordinary link does not consume
+  the glossary's first use; a prose use elsewhere can still link to its
+  definition. `Spare Direct, letter wheel` is one full name, not a use of
+  Spare Direct followed by another term.
+
+Both reductions supply candidates: the counts of Spare Direct and the
+letter wheel's clauses, positions, and stated rules. Their method names
+are the site's own terms. A bare `mark` is withheld because it also names
+ordinary marks and the site's logo; the Method page defines the reduction's
+mark in context. Every Morphology list stands open, and the whole page has
+one first-use count.
 
 ## The two shapes of a term
 

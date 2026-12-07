@@ -1450,8 +1450,8 @@ fn philosophy_page(copy: &str, links: &Links, mark: &str) -> Result<String, Stri
 
 /// `html`, rendered from the Markdown `text`, with each `<h2>` and `<h3>`
 /// given an id made from its words, so that a link can land on a section of
-/// the Philosophy page, as the welcome's "technical manual" lands on its
-/// discussion of magic: lower case, with each run of characters that are
+/// the Method or Philosophy page, as the welcome's "technical manual" lands
+/// on its discussion of magic: lower case, with each run of characters that are
 /// not letters or digits made one hyphen, as `Magic as technique` is
 /// `magic-as-technique`. An id that the page's `main` or an earlier heading
 /// has taken takes a number after it, so that each heading's id is its own,
@@ -2455,7 +2455,12 @@ fn section(entry: &Entry, label: &str, text: &str, links: &Links) -> Result<Stri
     // already linked it.
     let named = links.named(&source::anchor(label), label);
     let anchor = section_anchor(label);
-    let body = markdown::render_linked(text, links)
+    let text = if label == "Morphology" {
+        crate::method::linked(text)
+    } else {
+        text.to_owned()
+    };
+    let body = markdown::render_linked(&text, links)
         .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
     Ok(format!(
         "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{named} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {}\">#</a></h2>\n{body}</section>\n",
@@ -3114,7 +3119,12 @@ mod twin {
             }
         }
         for (label, text) in &entry.sections {
-            let _ = write!(out, "\n## {label}\n\n{}", ensure_newline(text));
+            let text = if *label == "Morphology" {
+                crate::method::linked(text)
+            } else {
+                text.to_owned()
+            };
+            let _ = write!(out, "\n## {label}\n\n{}", ensure_newline(&text));
         }
         let link = |e: &Entry| format!("[{}]({}index.md)", e.facts.name, entry_path(e));
         // A face with no station goes up to the Wheel, whose twin gives the
@@ -3309,7 +3319,7 @@ mod twin {
         }
         let _ = writeln!(
             out,
-            "- [The method]({origin}/method/index.md): the rule, and the two operations of a working"
+            "- [The method]({origin}/method/index.md): the rule, the two operations, Spare Direct, and the letter wheel"
         );
         let _ = writeln!(
             out,
@@ -3403,7 +3413,12 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
         );
     }
     let section = |out: &mut String, label: &str, text: &str| -> Result<(), String> {
-        let body = markdown::render_linked(text, links)
+        let text = if label == "Morphology" {
+            crate::method::linked(text)
+        } else {
+            text.to_owned()
+        };
+        let body = markdown::render_linked(&text, links)
             .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
         let _ = write!(out, "<h2>{}</h2>\n{body}", escape(label));
         Ok(())
@@ -4124,7 +4139,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let method_copy = read(root, "site/copy/method.md").map_err(one)?;
     let method = format!(
         "<article class=\"method\">\n<h1>The method</h1>\n{}{}</article>\n",
-        markdown::render_linked(&method_copy, &links).map_err(one)?,
+        headings_anchored(
+            &markdown::render_linked(&method_copy, &links).map_err(one)?,
+            &method_copy,
+        ),
         // The method stands after the last part, and its place is the Wheel.
         path_nav(parts.last().map(part_step), Some(home_step()), None),
     );
@@ -4133,7 +4151,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         &Page {
             path: "/method/",
             title: "The method · escapewheel.org",
-            description: "The method of the Wheel's workings: one rule, and the two operations by which a statement of intent becomes a dial.",
+            description: "The methods of the Wheel's workings: one rule and two operations by which a statement of intent becomes a sigil.",
             card: home_card,
             twin: true,
             ..Page::default()

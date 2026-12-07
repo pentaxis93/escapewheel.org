@@ -195,3 +195,26 @@ statement under the art.
 The [design](../superpowers/specs/2026-12-07-entry-format-design.md) and
 [plan](../superpowers/plans/2026-12-07-entry-format.md) specify the markup,
 styles, and checks.
+
+## Amendment: a wordless vocalise is published as the lyric
+
+On 2026-12-07 at 04:52Z the operator decided that a wordless song made
+under the mark publishes its vocalise as its lyric: the open-vowel lines
+as sent, line by line and stanza by stanza. Reason: wordless songs remain,
+and every song carries the whole wish; the rule rests on lines that
+listening cannot establish. The accepted cost is a page showing vowels.
+
+This supersedes this record's rule that a song without words has no
+`#lyrics` and that the check refuses lyrics with no words. The earlier
+rule is kept above as history. `song.md` remains optional, so earlier
+wordless songs keep their existing form. A file that renders no verse is
+still refused; vowel lines render as verse. A supplied vocalise has the
+same Lyrics section, twin, feed content, and search text as a lyric of
+words. The lyric links no glossary term and passes unread by the prose
+voice check. The song's Parametric encoding states its rule as made and
+names any departure of the recording; other facts of sound still rest on
+the recording. The page's placement and order remain those of the earlier
+amendments.
+
+The [design](../superpowers/specs/2026-12-07-letter-wheel-site-design.md)
+records this beside the new method's Engine name and links.

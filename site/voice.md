@@ -281,15 +281,24 @@ was only observed.
 the page sets the two together (the operator's decision of 5 December
 2026): under the face stand the song's title, the audio, and its credit
 where the entry gives one, and the entry's text opens with its lyrics where
-the song has words. The page holds nothing else of the song in either
+the entry gives a lyric. The page holds nothing else of the song in either
 place: how the song was made is the Morphology's to tell, and what was
 observed of it is the Field notes'. The title and the credit are the site's
 own words and are held to this reference as every other text of the site
 is: neither says what the song does for anyone who hears it, as clause 4
-holds of a face and its wearer. The lyrics are the song's words, with no
-direction for the singing among them. They are verse and not the site's
+holds of a face and its wearer. The lyrics are the song's words or its
+wordless vocalise, with no direction for the singing among them. They are verse and not the site's
 prose: an "I" or a "you" in them is the song's, as the "MY" of a working's
 statement is the working's.
+
+A wordless song's vocalise is set as sent, line by line and stanza by
+stanza. This is the operator's decision of 2026-12-07 at 04:52Z, superseding
+the Song's restriction of lyrics to words. Reason: wordless songs remain,
+and every song carries the whole wish; the rule rests on the vowel lines,
+which listening cannot establish. The accepted cost is a page of vowels.
+The song's rule is also given as made, with any departure of the recording
+named in its Parametric encoding; other facts of sound rest on the
+recording.
 
 - Reason: a song is crafted together with its working, so the song belongs
   to the same voice as the rest of the entry (the operator's decision of
@@ -497,8 +506,8 @@ It refuses four things:
 
 It takes for something else the words of a statement set in capitals, as
 THIS MY WISH; a capital standing among letters set apart by spaces or
-commas, as a reduction lists them and as a name is spelled out; a Roman
-numeral in a citation and after "Quarter"; and "(i)".
+commas, as a reduction lists them and as a name is spelled out; I beside
+its letter-wheel position, 8; a Roman numeral in a citation and after "Quarter"; and "(i)".
 
 Clauses 1, 3, and 12 are checked in part. An instruction with no pronoun,
 a maker's "I" in a Reflection, a superlative, and every clause not listed
@@ -544,6 +553,9 @@ pass witness      | The coincidence stood out to me as a synchronicity.
 refuse 3          | The palette carries my own habit.
 refuse 3          | I'm drawn to the ivory chapter ring.
 pass              | Clauses: THIS MY WISH (T H I S M Y W, 7) · A BANISHING (A B N I S H G, 7).
+pass              | The mark: T 19 · H 7 · I 8 · S 18 · M 12 · Y 24 · W 22.
+pass              | The wish: A 0 · N 13 · I 8 · M 12 · L 11 · V 21 · T 19 · Y 24.
+refuse 3          | I 9 chose copper for the hands.
 pass              | The set holds 4 vowels (I, A, E, U).
 pass              | It holds all five English vowels (A, E, O, and I).
 pass              | The core payload spans ten consonants and four vowels (A, E, O, and I).

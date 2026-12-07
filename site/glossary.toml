@@ -446,7 +446,7 @@ own = true
 [[term]]
 name = "Clause"
 forms = ["Clauses", "clause", "clauses"]
-definition = "In these notes, each of the parts into which [the method](/method/) divides a statement of intent, whose letters are counted on their own, as Unison's divides into THIS MY WISH, FIVE SHEATHS, and ONE BELL. The word is the method's own, used for these verbless parts and not in grammar's sense, and intended."
+definition = "In the Wheel's [method](/method/), a part of a statement reduced on its own. Spare Direct divides the statement into clauses whose letters are counted separately, as Unison's THIS MY WISH, FIVE SHEATHS, and ONE BELL. The letter wheel always has two: THIS MY WISH and the whole wish after it, each reduced to an ordered sequence of positions. The word is the method's own for these verbless parts, rather than grammar's."
 own = true
 
 [[term]]
@@ -584,7 +584,7 @@ rung = 2
 [[term]]
 name = "Engine"
 forms = ["Engine"]
-definition = "What a face is built on, as an entry's crafting states it: its reduction, such as Spare Direct, single-sigil and archetypal, with its launch, such as the Kinetic Watch-Mounted Sweep."
+definition = "The pairing an entry's Morphology names: its method of reduction, *Spare Direct* or *Spare Direct, letter wheel*, with single-sigil and archetypal as qualifiers, and its launch, such as the Kinetic Watch-Mounted Sweep. The method's name links to its section on [the Method page](/method/)."
 own = true
 
 [[term]]
@@ -660,7 +660,7 @@ rung = 2
 [[term]]
 name = "Horological transmutation"
 forms = ["Horological Transmutation", "Horological transmutation", "horological transmutation", "Transmutation Gate", "transmutation", "Transmute"]
-definition = "The second operation of [the method](/method/): the encoding of a working's symbolic primitive in a dial's geometry, its rings, hands, counts, and motion, until the face passes the Glance Test."
+definition = "The face's part of the second operation of [the method](/method/): the reduction takes form in a dial's geometry, rings, hands, counts, and motion, until the face passes the Glance Test. Spare Direct carries letter counts; the letter wheel carries the mark by the entry's stated rule. A song has its own Sonic Transmutation."
 own = true
 
 [[term]]
@@ -804,6 +804,12 @@ at = "the visions No. 14 (\"I draw the circle and recite the 'Lesser Banishing R
 rung = 1
 
 [[term]]
+name = "Letter wheel"
+forms = ["Spare Direct, letter wheel", "letter wheel", "Letter wheel"]
+definition = "The Wheel's [method of reduction to the mark](/method/#the-letter-wheel). A to Z stand in order on a circle, at positions 0 to 25; the formula and the wish each yield a sequence of positions, each letter kept once in its order of first appearance. The face and the song each carry the mark by a stated rule."
+own = true
+
+[[term]]
 name = "Letter-space"
 forms = ["letter-space"]
 definition = "The letters a statement of intent keeps once it is reduced, taken together as the space a dial encodes."
@@ -863,7 +869,7 @@ rung = 2
 [[term]]
 name = "Morphology"
 forms = ["Morphology", "morphology"]
-definition = "The heading of the section of an entry that sets out a face's form: its statement of intent reduced to a symbolic primitive, and the palette, geometry, counts, and motion of the dial that encodes it."
+definition = "The section of an entry that specifies its making: the Engine, the statement's Symbolic Reduction, and the face's Horological Transmutation, with Sonic Transmutation where there is a song. The reduction gives counts under Spare Direct or the mark under the letter wheel; the transmutations say how the face and the song carry it."
 own = true
 
 [[term]]
@@ -978,7 +984,7 @@ rung = 1
 [[term]]
 name = "Parametric encoding"
 forms = ["Parametric encoding", "parametric encoding"]
-definition = "The mapping of a symbolic primitive's letter counts onto the countable features of a dial: its segments, notches, rungs, and pins."
+definition = "The mapping from a reduction to the features that carry it. Under [Spare Direct](/method/#spare-direct), letter counts enter a dial's segments, notches, rungs, or pins, or a song's structure. Under [the letter wheel](/method/#the-letter-wheel), a fixed rule joins a reading of the mark's positions to a carrier in the face or the song; each transmutation states its rule in an item of this name."
 own = true
 
 [[term]]
@@ -1238,7 +1244,7 @@ own = true
 [[term]]
 name = "Spare Direct"
 forms = ["Spare Direct"]
-definition = "The engine's reduction: the letters of a verbless statement, each kept once, built into a single sigil."
+definition = "The Wheel's [method of reduction by counts](/method/#spare-direct): a statement is divided into clauses, each letter kept once within its clause, and the remaining letters counted by clause and as consonants and vowels. The face and the song carry those counts."
 own = true
 
 [[term]]
@@ -1294,7 +1300,7 @@ rung = 2
 [[term]]
 name = "Symbolic reduction"
 forms = ["Symbolic Reduction", "Symbolic reduction", "symbolic reduction", "symbolic primitive"]
-definition = "The first operation of [the method](/method/): a statement of intent is divided into its clauses and each letter kept once. The letters that remain, counted by clause and as consonants and vowels, are its symbolic primitive."
+definition = "The first operation of [the method](/method/): a statement is divided into clauses, with each letter kept once within its clause. Spare Direct counts the remaining letters by clause and as consonants and vowels. The letter wheel keeps their order and gives each its position on the alphabet's circle; its result is the mark, two sequences of positions."
 own = true
 
 [[term]]

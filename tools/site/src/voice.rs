@@ -405,6 +405,13 @@ fn non_pronoun_i(text: &str, words: &[Word<'_>], i: usize) -> bool {
     if word.text != "I" {
         return false;
     }
+    // A letter-wheel pair writes the letter I beside its position, 8.
+    // Keep this narrower than a capital followed by an arbitrary number.
+    if let Some(after) = text[word.end..].strip_prefix(" 8")
+        && (after.is_empty() || after.starts_with([' ', '·', ',', '.', ')']))
+    {
+        return true;
+    }
     let before = i.checked_sub(1).map(|j| &words[j]);
     let after = words.get(i + 1);
     let left = |w: &Word<'_>| spaces_and_commas(&text[w.end..word.start]);

@@ -127,9 +127,9 @@ Babbie, and not its repository on GitHub.
 - `entry/`: one Markdown file for each section the operator publishes, named
   as this repository names them, and in this site's own form. `crafting.md`
   is the section the operator's craft calls Morphology. Where the working
-  has a song, `entry/` also holds `song.md`, the lyric, where the song has
-  words, and `song-crafting.md`, the song's making, which is not a section
-  of its own: section 5 joins it into `crafting.md`.
+  has a song, `entry/` also holds `song.md`, its words or wordless vocalise
+  where supplied, and `song-crafting.md`, the song's making, which is not a
+  section of its own: section 5 joins it into `crafting.md`.
 
 Without `wear_closed` the entry waits; tell the liaison that it is
 missing. So it does for a song whose audio is not kept, as
@@ -374,7 +374,7 @@ working's `entry/` to the file of the same name in `entries/<n>-<face>/`.
 | `entry/crafting.md` | `crafting.md` |
 | `entry/reflections.md` | `reflections.md` |
 | `entry/field-notes.md`, where the draft has it | `field-notes.md` |
-| `entry/song.md`, where `working.toml` has `[song]` and the song has words | `song.md` |
+| `entry/song.md`, where `working.toml` has `[song]` and the draft supplies a lyric, including a wordless vocalise | `song.md` |
 | `entry/song-crafting.md`, where `working.toml` has `[song]` | none: joined into `crafting.md`, as below |
 
 The draft is written in this site's own form, so the copy converts
@@ -384,6 +384,43 @@ list whose groups are named "Symbolic Reduction" and "Horological
 Transmutation" and, where the draft has a song, "Sonic Transmutation". The
 lists under the groups stand open on the page, and `site check` and the unit
 tests hold the two names.
+
+An entry made under the letter wheel names `Engine: Spare Direct, letter
+wheel, single-sigil and archetypal, with <its launch>.` Its Symbolic
+Reduction gives the statement and the mark: two clauses, THIS MY WISH and
+the entire wish, each with its kept letters and their positions. It adds
+no separate clause counts, core payload, full unique set, or consonant and
+vowel counts. The Parametric encoding under each Transmutation states its
+rule, reading and carrier, including the origin, forward direction, scale,
+and form of the formula. Each rule takes every wish position in order and
+carries the formula whole, in a stated part, or by its count; its statement
+must suffice to work the values again from the published mark and find
+them in the rendering. A song's item names any departure of the recording
+from the rule as stated. The rule and a wordless vocalise are given as
+made; other facts of sound remain the recording's.
+
+The operator's decisions of 2026-12-07 at 04:52Z set the engine name and
+the wordless song's vocalise. Reason for the name: to distinguish the new
+transformation, with each method's section linked from Engine; the wording
+was proposed for the operator and remains open to correction. Reason for
+the lyric: wordless songs remain and carry the whole wish, whose rule
+rests on vowel lines that listening cannot establish. A page of vowels is
+the accepted cost. The lyric rule supersedes the earlier requirement to
+omit `song.md` for a wordless song. Earlier entries keep their reduction
+and Engine wording. When a later song's rule needs a mark an earlier
+Symbolic Reduction lacks, the song's Parametric encoding gives both
+clauses, letters and positions, before its rule, without changing the
+face's record.
+
+An entry writes no link on its Engine name: the site draws it from the
+name, by [the method mapping](site.md#the-method-page-and-the-engine-link).
+Read the Engine name against that mapping; `site check` refuses an Engine
+item naming no supported method with a section on the Method page. The
+ordinary Markdown check accepts both reduction forms; it does not verify
+their arithmetic. Read the kept letters, their order, and the positions
+against the statement and the Method page, then work each stated rule
+again. The glossary pass reads the new method's terms as well as the old.
+
 Where a file is not in that form, put it in the form the other entries keep,
 and report it under section 10. A file the draft does not hold has no file
 here.
@@ -393,7 +430,9 @@ in [docs/site.md](site.md#a-song). The entry's `entry.toml` takes the
 `title`, `credit`, `sha256` and `bytes` of `working.toml`'s `[song]`, in
 that order, after `tags`, and not its `[song.master]`, since the site
 serves the MP3 and never the master; the entry's `song.md` is the folder's
-`entry/song.md`, where there is one, and a song without words has none.
+`entry/song.md`, where there is one. A wordless song made under the mark
+supplies its vocalise as sent, line by line and stanza by stanza. Earlier
+wordless songs may have no lyric file.
 The song's making is the Morphology's Sonic Transmutation, and is joined
 into `crafting.md` by the entry's routine and not by the draft, since the
 face's and the song's makings are written apart and the face's may be
@@ -484,7 +523,8 @@ grep -c '^\[' entries/<n>-<face>/song.md
 - The lyric holds no tag, which is a line that begins with a square
   bracket, as `[Verse]`: a direction for the singing and no word of it. The
   last command prints 0 (it also exits 1, as `grep` does with no match).
-  A song without words has no `song.md`, and nothing to count.
+  This applies to vowel lines too. An earlier song with no `song.md`
+  has nothing to count; skip the last command in that case.
 
 Of the song, the routine checks what the file itself shows, its duration
 and its size, and that the lyric holds no tag. The check of form against

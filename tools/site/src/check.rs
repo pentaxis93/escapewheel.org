@@ -399,6 +399,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     // Each tag's page, with the tag that first took it.
     let mut pages: BTreeMap<String, String> = BTreeMap::new();
     let mut ready = Vec::new();
+    let method_copy = fs::read_to_string(root.join("site/copy/method.md")).unwrap_or_default();
     for entry in entries {
         let at = format!("entries/{}", entry.slug);
         let f = &entry.facts;
@@ -428,6 +429,15 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         for (label, text) in &entry.sections {
             if let Err(e) = markdown::render(text) {
                 problems.push(format!("{at}: {label}: {e}"));
+            }
+        }
+        for (label, text) in &entry.sections {
+            if *label == "Morphology" {
+                problems.extend(
+                    crate::method::problems(text, &method_copy)
+                        .into_iter()
+                        .map(|problem| format!("{at}/crafting.md: {problem}")),
+                );
             }
         }
         problems.extend(song(&at, &entry));
@@ -634,9 +644,9 @@ fn audio_path(path: &str) -> bool {
         && !written_at_top(rest.split('/').next().unwrap_or(""))
 }
 
-/// Whether rendered HTML shows any word: any character outside its tags
+/// Whether rendered HTML shows any verse: any character outside its tags
 /// that is not white space.
-fn shows_words(html: &str) -> bool {
+fn shows_verse(html: &str) -> bool {
     let mut inside = false;
     html.chars().any(|c| match c {
         '<' => {
@@ -663,15 +673,14 @@ fn song(at: &str, entry: &Entry) -> Vec<String> {
                 source::LYRICS
             ));
         }
-        // A song without words has no file of lyrics: one that renders no
-        // words, blank or holding only what Markdown does not show, would
-        // set a Lyrics section with no verse.
+        // Words and a wordless vocalise both give verse. A blank file, or
+        // one holding only what Markdown does not show, would set an empty
+        // Lyrics section.
         match markdown::render(lyrics) {
             Ok(html) => {
-                if !shows_words(&html) {
+                if !shows_verse(&html) {
                     out.push(format!(
-                        "{at}/{}: holds no words; a song without words has no {}",
-                        source::LYRICS,
+                        "{at}/{}: holds no verse; lyrics give words or a wordless vocalise",
                         source::LYRICS
                     ));
                 }
