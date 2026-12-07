@@ -11,9 +11,10 @@ The home page is the door: `site/copy/door.md`, the operator's welcome,
 beside the newest published entry's live face, which links to its entry.
 The welcome opens on its heading, "Welcome to the Escape Wheel", which is
 the page's title, and closes on "Three ways in": to the Wheel's page, to
-Installation, and to Approaches. Its one other link is "technical manual",
-to the Philosophy page's discussion of magic,
-`/philosophy/#magic-as-technique`. Its text links no glossary term. The
+Installation, and to Approaches. Its two other links are "technical
+manual", to the Philosophy page's discussion of magic,
+`/philosophy/#magic-as-technique`, and "a Wheel", to the Wheel's page. Its
+text links no glossary term. The
 home card's words are the door's heading, or its first paragraph where it opens on
 none, and the home page's search record is titled by them.
 
@@ -35,7 +36,8 @@ page after their objection; their thinking is to be carried, not their
 words held fixed. The earlier record's reason, that these were their own
 words, was not given by the operator.
 
-The text that stands is still the operator's revision of 6 December 2026
+Superseded as to the text on 7 December 2026 (03:21Z): the text that
+stands is still the operator's revision of 6 December 2026
 (21:10Z), now held as above. The three ways in keep their links, laid on
 the words that name them. Its paragraph on Clarke is three paragraphs of
 their later decision (21:26Z), which say that magic was always a psychological
@@ -44,6 +46,29 @@ technique, with nothing to believe in and no power claimed, before
 the welcome had to make that turn of its idea plain before it points the
 reader there. The link lands on the section where the page takes the
 thought up.
+
+The operator's decision of 7 December 2026 (03:21Z) sets a new text in
+that one's place. It says first what the Escape Wheel is, and then gives
+its reasons in order, each paragraph answering the question the one
+before it leaves: the guard the mind keeps against the ideas most worth
+living by, the sideways approach by which an idea gets past that guard,
+and magic as an ordinary technique, where Clarke's law is quoted and read
+in reverse before "technical manual" leads to the Philosophy page. It then
+names the Wheel's layout, with a link to the Wheel's page, and closes on
+the three ways in, which keep their links and their words. The operator
+approved a draft together with a list of its weak points, and the text
+that stands is that draft with those points corrected in one pass,
+published without a further look of theirs. Reason (theirs): the draft
+was good, and good together with that list, so what remained was the
+correction.
+
+By a second decision of the same time, the welcome names no source for
+the defense mechanism of the human biological machine, and speaks of it
+as the maker's own understanding. Reason (theirs): naming the source is
+not necessary there. The decision settles this text only. It is no rule
+against naming a source, [the voice reference](../site/voice.md) does not
+change for it, and it answers a reading of that reference's clause 8
+against the sentence, at the place where the maker speaks for themselves.
 
 `site check` holds the door to one level-1 heading, the one that opens it,
 and to a link to `/wheel/`. A door that opens on no heading of its own is

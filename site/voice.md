@@ -258,8 +258,7 @@ Its text links no glossary term.
   insulting to readers, on the page after their objection; they want
   their thinking carried, not their words held fixed. This supersedes
   the hold of 6 December 2026 that placed it outside the reference.
-- Passes: the welcome, at the door: "You are welcome here—browse the
-  faces, listen in, and take your time."
+- Passes: the welcome, at the door: "Come in."
 - Fails, made up, at the door: "We welcome you!"
 
 ### The pages of copy: expository

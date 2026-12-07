@@ -1918,22 +1918,22 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     );
     assert_eq!(door.matches("data-face=").count(), 1, "{door}");
     // The welcome opens on its heading, and closes on its three ways in; its
-    // links are only those and the one to the Philosophy page's discussion
-    // of magic, and no term is linked in it.
+    // links are only those, the one to the Philosophy page's discussion of
+    // magic, and the one to the Wheel's page, and no term is linked in it.
     let copy = &door[door.find("<div class=\"door-copy\">").unwrap()..];
     for part in [
-        "<div class=\"door-copy\">\n<h1>Welcome to the Escape Wheel</h1>\n<p>The Escape Wheel is a grimoire built out of watch faces and music.",
-        "a very old\n<a href=\"/philosophy/#magic-as-technique\">technical manual</a>—and this one runs on\nyour wrist and in your browser.</p>",
+        "<div class=\"door-copy\">\n<h1>Welcome to the Escape Wheel</h1>\n<p>The Escape Wheel is a grimoire whose pages are watch faces, each with its\nown song.",
+        "any grimoire is a\n<a href=\"/philosophy/#magic-as-technique\">technical manual</a>, and all of magic is\nyours to use. This one is laid out as <a href=\"/wheel/\">a Wheel</a> of archetypes, with\na Hub at the center and four Quarters around it, keyed to dawn, noon, dusk,\nand midnight.</p>",
         "<h2>Three ways in</h2>\n<ul>\n<li><strong><a href=\"/wheel/\">Explore the grimoire</a>.</strong> Browse the faces and listen to their music.</li>\n<li><strong><a href=\"/install/\">Wear a face</a>.</strong> Put it on your Wear OS watch.</li>\n<li><strong><a href=\"/approaches/\">Open a face full-screen</a>.</strong> Run it in a browser on any screen.</li>\n</ul>",
     ] {
         assert!(copy.contains(part), "{part:?} in {copy}");
     }
-    assert_eq!(copy.matches("<a ").count(), 4, "{copy}");
+    assert_eq!(copy.matches("<a ").count(), 5, "{copy}");
     assert!(!copy.contains("class=\"term\""), "{copy}");
     // The twin opens with it, its links led to the pages' twins.
     let twin = fs::read_to_string(out.join("index.md")).unwrap();
     assert!(
-        twin.starts_with("# Welcome to the Escape Wheel\n\nThe Escape Wheel is a grimoire built out of watch faces and music."),
+        twin.starts_with("# Welcome to the Escape Wheel\n\nThe Escape Wheel is a grimoire whose pages are watch faces, each with its"),
         "{twin}"
     );
     assert!(
@@ -1949,7 +1949,7 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     );
     let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     assert!(
-        index.contains("The Escape Wheel is a grimoire built out of watch faces and music."),
+        index.contains("The Escape Wheel is a grimoire whose pages are watch faces, each with its"),
         "{index}"
     );
     // An entry published on a later day is the newest, whatever its number.

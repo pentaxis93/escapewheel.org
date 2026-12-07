@@ -57,6 +57,26 @@ was not given by the operator. That attribution is corrected here; the
 old record is kept. The revision and the later paragraphs on Clarke
 stand; this amendment changes how the welcome is held, not its text.
 
+Amended again the same day: the operator approved a new text for the
+welcome (03:21Z), which supersedes the revision of 2026-12-06 (21:10Z)
+and its paragraphs on Clarke (21:26Z) as the text that stands. It says
+first what the Escape Wheel is and then gives its reasons in order: the
+guard the mind keeps against the ideas most worth living by, the sideways
+approach by which an idea gets past it, and magic as an ordinary
+technique, where Clarke's law is read in reverse before "technical
+manual" links the Philosophy page. A second link, "a Wheel", leads to the
+Wheel's page, and the three ways in are unchanged. The operator approved
+a draft together with a list of its weak points; the text is that draft
+with those points corrected in one pass, published without a further look
+of theirs. Reason (theirs): the draft was good, and good together with
+that list, so what remained was the correction. By a second decision of
+the same time, the welcome names no source for the defense mechanism of
+the human biological machine and speaks of it as the maker's own
+understanding. Reason (theirs): naming the source is not necessary there.
+That decision settles this text only: it is no rule against naming a
+source, the voice reference does not change for it, and it answers a
+reading of that reference's clause 8 against the sentence.
+
 ## Context
 
 The home page opened with the door: "Three ancient ideas. One escape
