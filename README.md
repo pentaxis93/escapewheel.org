@@ -15,7 +15,7 @@ faces' code, and documents the Wheel itself.
 | `wheel/` | The Escape Wheel, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
 | `design/` | The design system: its tokens, components, fonts, mark, icons and specimen ([design/README.md](design/README.md)). |
 | `site/` | The site's settings, page template, copy, and its scripts: the face module, search and share. `site/wheel/` is the Wheel's topology: its five domains, the Hub and the four Quarters, with their anchor seeds, passes and stations in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. `site/voice.md` holds the voice reference, which the site serves as written. `site/voice-passages.md` holds its companion of made-up model passages, served the same way. |
-| `tools/` | `tokens` and `site` (Rust), the frames driver, and face-code's tools. |
+| `tools/` | `tokens`, `site`, and `song-release` (Rust), the take tools `take-entry.sh` and `take-release.sh`, the frames driver, and face-code's tools. |
 | `skills/` | The glossary pass, the skill that defines, sources and links each entry's terms of art. |
 | `proof/`, `vendor/wff_web/` | face-code's proof page, and the pinned renderer. |
 
@@ -27,6 +27,7 @@ host, so the tools are built with `tools/build-tool.sh` and run from
 
 ```sh
 sh tools/build-tool.sh site            # target/bin/site
+sh tools/build-tool.sh song-release    # target/bin/song-release
 target/bin/site check                  # the sources
 target/bin/site seal <name>            # a glossary term's seal
 target/bin/site sources [<lineage>]    # the glossary's sources, by lineage
@@ -44,6 +45,8 @@ bin/check                              # every check and test
 preview, publishing, and going public. [docs/new-entry.md](docs/new-entry.md)
 is the routine that carries each new entry from the liaison's mail to the
 site.
+`song-release` uploads each live song to YouTube; [docs/song-release.md](docs/song-release.md)
+gives its operation, grant, and recovery.
 
 ## Decisions
 
@@ -57,6 +60,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0023](docs/adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md) | A song goes up on YouTube by a job that reads the live site | 2026-12-05, 2026-12-06 | Accepted |
 | [0022](docs/adr/0022-each-method-has-a-section-and-an-entrys-engine-links-to-it.md) | Each method has a section, and an entry's Engine links to it | 2026-12-07 | Accepted |
 | [0021](docs/adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md) | A page names its assets by their bytes, and publishing keeps earlier sets | 2026-12-06 | Accepted |
 | [0020](docs/adr/0020-the-footer-maps-every-page-and-repeats-the-header.md) | The footer maps every page and repeats the header | 2026-12-06 | Accepted |

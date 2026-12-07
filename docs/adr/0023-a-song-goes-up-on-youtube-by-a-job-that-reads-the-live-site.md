@@ -1,0 +1,118 @@
+# 23. A song goes up on YouTube by a job that reads the live site
+
+Date: 2026-12-05; further decisions on 2026-12-06
+
+## Status
+
+Accepted.
+
+Recorded on 2026-12-07 from the operator's decisions given through the
+liaison on 5 and 6 December 2026, and the liaison's answers as envoy in the
+[approved design](../superpowers/specs/2026-12-06-song-release-design.md).
+Each decision keeps its date and reason below.
+
+## Context
+
+The Escape Wheel's songs can reach listeners on YouTube, where each is met
+as a song with its own name, cover, credit, and lyrics. Its depth and the
+working it belongs to wait on the site for whoever follows its link. The
+site already serves the MP3 itself, under
+[ADR 0011](0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md),
+and loads nothing from another host under
+[ADR 0012](0012-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md).
+YouTube's release must follow the entry being live without becoming a
+dependency of publishing the entry.
+
+## Decision
+
+The operator gave the first five decisions on **2026-12-05**:
+
+1. **The site is the songs' home; YouTube carries them for reach.** Each
+   video's page links to its entry, and the entry does not link to
+   YouTube. Reason: embedding YouTube would bring its scripts, cookies,
+   and possible ads onto a practice page. YouTube reaches listeners and
+   brings some to the site; the entry needs nothing from it.
+2. **The publishing package is a facet of each working.** It holds the
+   cover and the data and metadata YouTube takes, in YouTube's own shape.
+   Reason: publishing on YouTube makes the package part of the work,
+   made with it rather than after it.
+3. **The cover is Suno's cover for the song, and the site does not show
+   it.** Reason: each song stands on its own; a row of watch faces would
+   mean little to a listener unfamiliar with the Wheel. The cover is
+   already made in the same act, and another adds work without gain.
+   The operator kept it on the condition that it is theirs; the liaison
+   put the reading of Suno's terms assigning the subscriber its audio
+   and visual output on their plan to them, satisfying that condition.
+   A read-only check on **2026-12-06** confirmed that Suno's tool returns
+   both large and regular JPEG cover addresses, without pixel sizes.
+4. **The song goes up when its entry goes live.** Reason: the working
+   stays with the operator for its first day, through its wear. Once
+   the entry is live, its full address exists and the upload's link is
+   right the first time.
+5. **The upload declares YouTube's AI use.** Reason: there is no problem
+   saying that the songs are made with AI. The site's subject is the
+   Escape Wheel, which governs what it discusses; the package speaks
+   for the song, including how it was made.
+
+On **2026-12-05**, the liaison answered as envoy that songs already live
+when the upload exists go up automatically in Publication's order.
+Reason: their entries already exist, and the operator's hands are kept
+for what only they can do.
+
+The operator added two decisions on **2026-12-06**:
+
+6. **The frame's sides are black (17:33 UTC).** Reason: black is quiet
+   and neutral beside any cover and adds no unchosen look to the
+   channel. The setting has black as its one value.
+7. **The entry link is clickable from the first song (19:29 UTC).**
+   The channel verifies its phone and identity through YouTube Studio's
+   Feature eligibility before its first upload, to obtain Advanced
+   features. Reason: the link to the site is the main purpose of YouTube
+   here. Verification stays in the operator's Google Account and gives
+   the site and city nothing.
+
+### What the envoy derived
+
+The liaison answered these four points from the record on **2026-12-06**,
+in the approved design:
+
+- **An independent job reads the live site.** Decisions 1 and 4 require
+  both that no hand or session's memory can forget an upload and that
+  YouTube cannot hold up publishing the entry. Reading the served feed
+  proves the entry is live. A few minutes of delay is acceptable.
+- **The video is 16:9, 1920 by 1080, with the cover whole at its center
+  and no custom thumbnail.** A song should be met as a song, independently
+  of its length. A square or vertical video up to three minutes can be
+  classed as a Short; the landscape frame avoids that classification.
+- **Only Babbie keeps the job's upload ledger.** Decision 1 makes the
+  site's independence binding. The channel itself holds the public
+  upload record, so the ledger is the job's working memory, outside
+  every repository. Reconciliation against the channel makes this safe
+  to rebuild after loss.
+- **The package is kept in the working and gathered by the act.**
+  Decision 2 rules out authoring the package at upload time, and decision
+  1 keeps it out of the site's entry sources. The act gathers what the
+  renderers returned and authors nothing.
+
+`song-release` implements the job in this repository. It reads the live
+feed, reconciles each due song with the channel, and uploads from the
+working's package. It runs from a pinned build on a timer, with its grant,
+settings, lock, and ledger outside every checkout. Its operation and
+recovery are described in [docs/song-release.md](../song-release.md).
+
+## Consequences
+
+- The job writes into no repository and cannot collide with an entry, a
+  circle, or a hand editing one. Its package is read from
+  `sigil-workings: workings/<working>/release/youtube.json`; that private
+  repository's text is not copied into the site's public sources.
+- A lost ledger can be rebuilt from the channel's descriptions, whose
+  closing lines identify the entries. Attempt history and sent-mail
+  history are local state and are not recovered from the channel.
+- The site needs no YouTube grant, response, embed, link, or availability.
+  A corrected entry does not automatically rewrite a video's description.
+- A song that fails a check waits while later songs continue. Songs can
+  therefore go up out of Publication's order; this is accepted so one
+  song cannot hold the others.
+- The operator gives and, if revoked, restores the grant. Routine uploads
+  and the backlog need no hand, and failures that need one reach the Mayor.

@@ -11,6 +11,8 @@ Checks: `bin/check`, run from the repository's root. It builds the Rust tools
 with the toolchain that `rust-toolchain.toml` pins, and drives a browser for
 the icons and the site's and proof page's tests, so it also needs Node 24 with
 corepack and the Chromium builds of the Playwright that `tools/frames/` pins.
+It also needs `ffmpeg` and `ffprobe`, from `PATH` or through Nix at the
+commit pinned in `tools/song-release/ffmpeg-pin`.
 Where `PLAYWRIGHT_BROWSERS_PATH` does not already provide them, install them
 once in `tools/frames/` with
 `corepack pnpm exec playwright install chromium chromium-headless-shell`.

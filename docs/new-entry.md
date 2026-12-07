@@ -427,12 +427,13 @@ here.
 
 Where a working's folder supplies a song, it joins the entry by the format
 in [docs/site.md](site.md#a-song). The entry's `entry.toml` takes the
-`title`, `credit`, `sha256` and `bytes` of `working.toml`'s `[song]`, in
-that order, after `tags`, and not its `[song.master]`, since the site
-serves the MP3 and never the master; the entry's `song.md` is the folder's
-`entry/song.md`, where there is one. A wordless song made under the mark
-supplies its vocalise as sent, line by line and stanza by stanza. Earlier
-wordless songs may have no lyric file.
+`title`, `credit`, `sha256`, and `bytes` of `working.toml`'s `[song]`, in
+that order, after `tags`, and none of its `[song.master]`, `[song.cover]`,
+or `[song.youtube]`, since the site serves the MP3 and keeps the master,
+cover, and YouTube package out of its sources; the entry's `song.md` is
+the folder's `entry/song.md`, where there is one. A wordless song made
+under the mark supplies its vocalise as sent, line by line and stanza by
+stanza. Earlier wordless songs may have no lyric file.
 The song's making is the Morphology's Sonic Transmutation, and is joined
 into `crafting.md` by the entry's routine and not by the draft, since the
 face's and the song's makings are written apart and the face's may be
@@ -491,6 +492,10 @@ end of the manifest. That is done at the operator's word alone: the
 routine never puts a face there by its own judgment.
 
 ### The song's audio
+
+This routine uploads nothing to YouTube. Once an entry is live, a separate
+job reads the live site and uploads its song. [docs/song-release.md](song-release.md)
+gives that job's operation, grant, and recovery.
 
 The audio of a song is in no repository. The keepers' store holds it on
 Babbie, outside every checkout: each song's master, the WAV of its chosen
