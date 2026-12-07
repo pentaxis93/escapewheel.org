@@ -112,7 +112,7 @@ fn an_empty_site_renders() {
         "assets/face.js",
         "assets/wff_web.js",
     ] {
-        assert!(out.join(rel).is_file(), "{rel}");
+        assert!(common::asset(&out, rel).is_file(), "{rel}");
     }
     assert!(card_of(&out, "index.html").1.starts_with("Home"));
     assert!(!out.join("card.png").exists(), "a card keeps only its name");
@@ -145,7 +145,10 @@ fn an_empty_site_renders() {
         "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\n<link rel=\"icon\" href=\"/assets/mark-small.svg\" type=\"image/svg+xml\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">",
         "<p>Notes from the escapement</p>",
     ] {
-        assert!(home.contains(part), "{part:?} in {home}");
+        assert!(
+            home.contains(&common::versioned(&out, part)),
+            "{part:?} in {home}"
+        );
     }
     assert!(!home.contains("<section class=\"lead\">"), "{home}");
     // The essay the home page once opened with opens the Philosophy page,
@@ -155,7 +158,7 @@ fn an_empty_site_renders() {
         philosophy.contains("<article class=\"philosophy\">\n<h1>Philosophy</h1>\n<section class=\"lead\">\n<div class=\"genesis\">"),
         "{philosophy}"
     );
-    assert!(out.join("assets/mark-small.svg").is_file());
+    assert!(common::asset(&out, "assets/mark-small.svg").is_file());
     // The two images are the design system's own, byte for byte: a 32 px
     // .ico that holds one PNG, and a 180 px PNG.
     let kept = |name: &str| fs::read(common::repo().join("design").join(name)).unwrap();
@@ -453,7 +456,7 @@ fn an_entrys_page_loads_no_script_to_open_a_disclosure() {
     let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
     assert!(!page.contains("unfold.js"), "{page}");
     assert!(
-        !out.join("assets/unfold.js").exists(),
+        !common::asset(&out, "assets/unfold.js").exists(),
         "no page loads it, so the render writes none"
     );
 }
@@ -496,7 +499,7 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
             "https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/{h}.xml"
         ),
     ] {
-        assert!(page.contains(part), "{part:?}");
+        assert!(page.contains(&common::versioned(&out, part)), "{part:?}");
     }
     // The face stands without a caption, and the code's link carries its
     // lineage: the page says neither that it is drawn live nor by what. Its
@@ -849,7 +852,7 @@ fn the_faces_page_is_in_no_index() {
     rendered(s.path(), &out, false);
     assert!(out.join("faces/salt-and-void/index.html").is_file());
     for file in ["sitemap.xml", "llms.txt", "assets/search.json"] {
-        let text = fs::read_to_string(out.join(file)).unwrap();
+        let text = fs::read_to_string(common::asset(&out, file)).unwrap();
         assert!(!text.contains("/faces/"), "{file}: {text}");
     }
     assert!(!out.join("faces/salt-and-void/index.md").exists());
@@ -1197,7 +1200,8 @@ fn the_voice_reference_is_served_as_written_and_listed_in_llms_txt() {
     let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
     assert!(!sitemap.contains("voice"), "{sitemap}");
     let index: serde_json::Value =
-        serde_json::from_slice(&fs::read(out.join("assets/search.json")).unwrap()).unwrap();
+        serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
+            .unwrap();
     for record in index.as_array().unwrap() {
         assert!(
             !record["path"].as_str().unwrap().contains("voice"),
@@ -1309,7 +1313,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     );
     assert!(llms.contains("- [Feed](https://escapewheel.org/feed.xml): "));
     assert!(
-        llms.ends_with("- [Search index](https://escapewheel.org/assets/search.json): the path, title, and text of the pages and the glossary's terms, and each entry's tags, as JSON\n"),
+        llms.ends_with(&common::versioned(&out, "- [Search index](https://escapewheel.org/assets/search.json): the path, title, and text of the pages and the glossary's terms, and each entry's tags, as JSON\n")),
         "{llms}"
     );
     let home = fs::read_to_string(out.join("wheel/index.md")).unwrap();
@@ -1854,7 +1858,7 @@ fn the_philosophy_page_sets_its_three_ideas_and_what_comes_of_them_as_one_figure
         twin.starts_with("# Philosophy\n\n**Chora** is the receptacle"),
         "{twin}"
     );
-    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     assert!(!index.contains("mark-small"), "{index}");
     // Nor is the dial's key searched: the map under it names the domains.
     assert!(!index.contains("A station still to come"), "{index}");
@@ -1938,7 +1942,7 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
         card.contains("Home { hook: \"Welcome to the Escape Wheel\" }"),
         "{card}"
     );
-    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     assert!(
         index.contains("The Escape Wheel is a grimoire built out of watch faces and music."),
         "{index}"
@@ -2290,7 +2294,7 @@ fn a_pass_is_set_as_a_ledger_and_the_map_keeps_the_entries_order() {
     }
 
     // The strand's hidden names are no part of what a reader searches for.
-    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     assert!(!index.contains("Charging: Release"), "{index}");
     // The twin lists the pass in the same sequence, the strand named on
     // each line.
@@ -2801,7 +2805,7 @@ fn a_link_to_the_method_leads_to_it_and_in_a_twin_to_its_twin() {
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
+    let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
     for page in [
         "philosophy/index.html",
         "wheel/hub/index.html",
@@ -2857,13 +2861,13 @@ fn with_no_tags_there_are_no_tag_pages() {
         "{twin}"
     );
     assert!(
-        !fs::read_to_string(out.join("assets/search.json"))
+        !fs::read_to_string(common::asset(&out, "assets/search.json"))
             .unwrap()
             .contains("\"tags\""),
         "no record carries tags"
     );
     for file in ["llms.txt", "sitemap.xml", "feed.xml", "index.html"] {
-        let text = fs::read_to_string(out.join(file)).unwrap();
+        let text = fs::read_to_string(common::asset(&out, file)).unwrap();
         assert!(!text.contains("/tags/"), "{file}: {text}");
     }
 }
@@ -2887,7 +2891,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
+    let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
 
     // The entry groups its tags by facet, in the facets' order, each facet
     // labelled and each value a link, its hyphens shown as spaces. The
@@ -3080,7 +3084,7 @@ fn a_tags_words_are_shown_as_the_table_gives_them_and_written_as_they_are() {
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
+    let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
 
     // The entry, and its twin: the form shown, at the address as written.
     let page = read("entries/0-salt-and-void/index.html");
@@ -3164,7 +3168,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
+    let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
 
     // The search page: a field its title labels, a place for the results,
     // a line for a reader without script, and the script, from the site.
@@ -3183,9 +3187,12 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         "<a href=\"/tags/\">Tags</a>",
         "<script type=\"module\" src=\"/assets/search.js\"></script>",
     ] {
-        assert!(page.contains(part), "{part:?} in {page}");
+        assert!(
+            page.contains(&common::versioned(&out, part)),
+            "{part:?} in {page}"
+        );
     }
-    assert!(out.join("assets/search.js").is_file());
+    assert!(common::asset(&out, "assets/search.js").is_file());
     assert!(!out.join("search/index.md").exists());
     assert!(!read("sitemap.xml").contains("/search/"));
 
@@ -3304,7 +3311,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
     assert!(index.ends_with("]\n"), "{index}");
     // Agents are told of it.
     assert!(
-        read("llms.txt").contains("- [Search index](https://escapewheel.org/assets/search.json): the path, title, and text of the pages and the glossary's terms, and each entry's tags, as JSON\n"),
+        read("llms.txt").contains(&common::versioned(&out, "- [Search index](https://escapewheel.org/assets/search.json): the path, title, and text of the pages and the glossary's terms, and each entry's tags, as JSON\n")),
         "{}",
         read("llms.txt")
     );
@@ -3333,7 +3340,7 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
+    let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
     let repo = "https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6";
 
     // Beside the code: the face's page in the public library, only where
@@ -3376,7 +3383,10 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
         "<p class=\"share\"><button type=\"button\" hidden>Share</button><span role=\"status\"></span></p>",
         "<script type=\"module\" src=\"/assets/share.js\"></script>",
     ] {
-        assert!(plain.contains(part), "{part:?} in {plain}");
+        assert!(
+            plain.contains(&common::versioned(&out, part)),
+            "{part:?} in {plain}"
+        );
     }
     assert_eq!(
         plain.matches("<button").count(),
@@ -3394,7 +3404,7 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
     ] {
         assert!(!plain.contains(other), "{other}");
     }
-    assert!(out.join("assets/share.js").is_file());
+    assert!(common::asset(&out, "assets/share.js").is_file());
     let home = read("index.html");
     assert!(!home.contains("share.js"), "only an entry shares");
 }
@@ -3434,7 +3444,7 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
+    let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
     let hash_of =
         |face: &str| sha256(&fs::read(s.path().join(format!("faces/{face}/package.apk"))).unwrap());
 
@@ -3655,7 +3665,7 @@ fn approaches_has_a_twin_and_is_listed() {
     entry(s.path(), 1, "panthera", "Panthera");
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
+    let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
 
     // The twin: the copy, the faces' heading, and the items.
     // A link to another page with a twin leads to the twin.
@@ -3732,7 +3742,7 @@ fn approaches_names_no_maker() {
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     for rel in ["approaches/index.html", "approaches/index.md"] {
-        let text = fs::read_to_string(out.join(rel)).unwrap();
+        let text = fs::read_to_string(common::asset(&out, rel)).unwrap();
         assert!(!text.contains("Pujie"), "{rel}: {text}");
     }
 }
@@ -4803,7 +4813,7 @@ fn llms_txt_and_the_sitemap_set_it_last_among_the_entries() {
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     for rel in ["llms.txt", "sitemap.xml"] {
-        let text = fs::read_to_string(out.join(rel)).unwrap();
+        let text = fs::read_to_string(common::asset(&out, rel)).unwrap();
         let order = entry_order(&text);
         assert_eq!(
             &order[order.len() - 2..],
@@ -5080,7 +5090,7 @@ fn a_faces_page_shows_its_chord_at_the_head_of_its_facts() {
         twin.contains("- Chord: [Tide Basin](/entries/2-tide-basin/index.md), Meniscus, [Nadir](/entries/2-nadir/index.md)\n"),
         "{twin}"
     );
-    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     let record = index
         .lines()
         .find(|l| l.contains("\"/entries/2-meniscus/\""))
@@ -5340,7 +5350,7 @@ fn an_entrys_search_text_keeps_every_word_but_the_statement() {
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     let records: serde_json::Value = serde_json::from_str(&index).unwrap();
     let record = records
         .as_array()
@@ -5643,7 +5653,7 @@ fn an_entry_without_a_song_keeps_the_face_statement_prose_and_facts() {
 #[test]
 fn the_search_record_of_a_song_holds_its_title_credit_and_lyrics_and_no_fact() {
     let (_s, out) = songful(Some(LYRICS));
-    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     let record = index
         .lines()
         .find(|l| l.contains("\"/entries/0-salt-and-void/\""))
@@ -5858,7 +5868,7 @@ fn an_entry_with_a_song_a_chord_tags_and_every_section_holds_one_order() {
     assert!(!section_of(&page, "function").contains(prayer), "{page}");
     // The search record's text holds the song and the sections, and no word
     // of the facts: neither the chord's other face, nor a tag, nor the data.
-    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     let record = index
         .lines()
         .find(|l| l.contains(&format!("\"/entries/{e}/\"")))
@@ -5915,7 +5925,7 @@ fn a_songs_making_stands_open_beside_the_faces() {
         .find("<li>Sonic Transmutation\n<ul>\n<li>Made up: for the tests.</li>")
         .unwrap_or_else(|| panic!("the Sonic group does not stand open: {crafting}"));
     assert!(reduction < horological && horological < sonic, "{crafting}");
-    let index = fs::read_to_string(out.join("assets/search.json")).unwrap();
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     assert!(
         index.contains("for the tests"),
         "the search text keeps the Sonic group's words: {index}"
@@ -6054,7 +6064,7 @@ fn the_page_the_twin_and_the_feed_set_one_order() {
             rendered(s.path(), &out, false);
             (s, out)
         };
-        let read = |rel: &str| fs::read_to_string(out.join(rel)).unwrap();
+        let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
         let page = read("entries/0-salt-and-void/index.html");
         let twin = read("entries/0-salt-and-void/index.md");
         let feed = read("feed.xml");
@@ -6351,4 +6361,65 @@ fn the_colophon_opens_with_its_dedication() {
     );
     assert!(!page.contains("who planted the seeds"), "{page}");
     assert!(!twin.contains("who planted the seeds"), "{twin}");
+}
+
+#[test]
+fn every_page_and_asset_names_the_bytes_it_was_built_with() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    site::assets::check(&out).unwrap();
+    let addresses: site::assets::Addresses =
+        serde_json::from_slice(&fs::read(out.join(site::assets::MANIFEST)).unwrap()).unwrap();
+    for (source, address) in &addresses {
+        let bytes = fs::read(out.join(address)).unwrap();
+        assert_eq!(
+            site::assets::hash_in_name(address),
+            Some(&sha256(&bytes)[..12])
+        );
+        assert!(source == "assets/mark-small.svg" || !out.join(source).exists());
+    }
+    let css = fs::read_to_string(out.join(&addresses["assets/site.css"])).unwrap();
+    let mut fonts = 0;
+    for url in css.split("url(").skip(1) {
+        let path = url.split(')').next().unwrap().trim_matches(['\'', '"']);
+        assert!(path.starts_with("/assets/fonts/"), "{path}");
+        assert!(site::assets::hash_in_name(path).is_some(), "{path}");
+        assert!(out.join(path.trim_start_matches('/')).is_file());
+        fonts += 1;
+    }
+    assert_eq!(fonts, 7);
+    for page in [
+        "index.html",
+        "404.html",
+        "entries/0-salt-and-void/index.html",
+        "faces/salt-and-void/index.html",
+        "search/index.html",
+    ] {
+        let html = fs::read_to_string(out.join(page)).unwrap();
+        assert!(
+            html.contains(&format!("/{}", addresses["assets/site.css"])),
+            "{page}"
+        );
+        assert!(
+            html.contains(&format!("/{}", addresses["assets/face.js"])),
+            "{page}"
+        );
+    }
+    let face = fs::read_to_string(out.join(&addresses["assets/face.js"])).unwrap();
+    assert!(face.contains(&format!("from \"/{}\"", addresses["assets/wff_web.js"])));
+    let search = fs::read_to_string(out.join(&addresses["assets/search.js"])).unwrap();
+    assert!(search.contains(&format!("fetch(\"/{}\")", addresses["assets/search.json"])));
+    let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
+    assert!(llms.contains(&format!("/{}", addresses["assets/search.json"])));
+    // The preview takes exactly the same addressing pass, including its specimen.
+    let preview = s.path().join("preview");
+    rendered(s.path(), &preview, true);
+    site::assets::check(&preview).unwrap();
+    assert!(
+        !fs::read_to_string(preview.join("design/index.html"))
+            .unwrap()
+            .contains("/assets/site.css")
+    );
 }

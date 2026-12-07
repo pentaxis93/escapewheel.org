@@ -451,7 +451,7 @@ fn published(head: &str, pages: &str) -> String {
     format!("published main at {head} as pages {pages}")
 }
 
-const NAMES: &str = "404.html\napple-touch-icon.png\napproaches\nassets\ncard-<hash>.png\ncolophon\nfavicon.ico\nfeed.xml\nglossary\nindex.html\nindex.md\ninstall\nllms.txt\nmethod\nphilosophy\nrobots.txt\nsearch\nsitemap.xml\nvoice-passages.md\nvoice.md\nwheel";
+const NAMES: &str = ".site-assets.json\n404.html\napple-touch-icon.png\napproaches\nassets\ncard-<hash>.png\ncolophon\nfavicon.ico\nfeed.xml\nglossary\nindex.html\nindex.md\ninstall\nllms.txt\nmethod\nphilosophy\nrobots.txt\nsearch\nsitemap.xml\nvoice-passages.md\nvoice.md\nwheel";
 
 #[test]
 fn first_publish_is_an_orphan() {
@@ -470,9 +470,20 @@ fn first_publish_is_an_orphan() {
             NAMES.into()
         )
     );
+    let addresses: site::assets::Addresses = serde_json::from_str(&git(
+        &f.seed,
+        &["show", &format!("{c}:{}", site::assets::MANIFEST)],
+    ))
+    .unwrap();
+    let face = &addresses["assets/face.js"];
+    let bytes = git(&f.seed, &["show", &format!("{c}:{face}")]);
+    let source = git(&f.work, &["show", "HEAD:site/face.js"]);
     assert_eq!(
-        git(&f.seed, &["rev-parse", &format!("{c}:assets/face.js")]),
-        git(&f.work, &["rev-parse", "HEAD:site/face.js"])
+        bytes,
+        source.replace(
+            "/assets/wff_web.js",
+            &format!("/{}", addresses["assets/wff_web.js"])
+        )
     );
     assert_eq!(pages(&f.node), Some(c.clone()));
     assert_eq!(pages(&f.work), Some(c));
@@ -731,4 +742,39 @@ fn with_no_song_in_any_entry_the_live_site_is_asked_nothing() {
     publish(&f.work, &f.rad(), &f.options_with(live)).unwrap();
     assert!(pages(&f.seed).is_some());
     assert!(asked.borrow().is_empty(), "{:?}", asked.borrow());
+}
+
+#[test]
+fn a_publish_carries_old_assets_but_records_only_its_own_set() {
+    let f = fixture();
+    publish(&f.work, &f.rad(), &f.options()).unwrap();
+    let first = pages(&f.seed).unwrap();
+    let manifest = |commit: &str| -> site::assets::Addresses {
+        serde_json::from_str(&git(
+            &f.seed,
+            &["show", &format!("{commit}:{}", site::assets::MANIFEST)],
+        ))
+        .unwrap()
+    };
+    let old = manifest(&first);
+    f.advance(
+        "design/components/99-test.css",
+        "/* A changed stylesheet. */\n",
+    );
+    publish(&f.work, &f.rad(), &f.options()).unwrap();
+    let second = pages(&f.seed).unwrap();
+    let new = manifest(&second);
+    assert_ne!(old["assets/site.css"], new["assets/site.css"]);
+    let names = git(&f.seed, &["ls-tree", "-r", "--name-only", &second]);
+    for path in old.values().chain(new.values()) {
+        assert!(names.lines().any(|name| name == path), "{path}");
+    }
+    let html = git(&f.seed, &["show", &format!("{second}:404.html")]);
+    assert!(html.contains(&format!("/{}", new["assets/site.css"])));
+    assert!(!html.contains(&format!("/{}", old["assets/site.css"])));
+    assert_eq!(
+        old.len(),
+        new.len(),
+        "the manifest never includes carried files"
+    );
 }

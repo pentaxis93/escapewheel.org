@@ -296,7 +296,7 @@ pub fn check(out: &Path, origin: &str, cards: bool, audio: &str) -> Result<(), V
             if css.contains("@import") {
                 problems.push(format!("{rel}: @import is not allowed"));
             }
-        } else if rel.ends_with(".js") && rel != "assets/wff_web.js" {
+        } else if rel.ends_with(".js") && !rel.starts_with("assets/wff_web-") {
             let js = fs::read_to_string(&path).unwrap_or_default();
             for needle in [
                 "from \"http",

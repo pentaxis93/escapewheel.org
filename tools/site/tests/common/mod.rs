@@ -395,3 +395,41 @@ pub fn chords(root: &Path) {
         "The Wheel is a sequence of watch faces.\n\n[The Wheel](/wheel/)\n",
     );
 }
+
+/// The rendered address of a source asset, or an ordinary output path.
+pub fn asset(out: &Path, rel: &str) -> PathBuf {
+    let addresses: site::assets::Addresses =
+        serde_json::from_slice(&fs::read(out.join(site::assets::MANIFEST)).unwrap()).unwrap();
+    out.join(addresses.get(rel).map_or(rel, String::as_str))
+}
+
+/// An expected source spelling, with this rendering's asset addresses.
+pub fn versioned(out: &Path, text: &str) -> String {
+    let addresses: site::assets::Addresses =
+        serde_json::from_slice(&fs::read(out.join(site::assets::MANIFEST)).unwrap()).unwrap();
+    let mut text = text.to_owned();
+    for (source, address) in addresses {
+        // Only whole addresses: `assets/search.js` is a prefix of
+        // `assets/search.json`, and a plain replace would corrupt the latter.
+        let from = format!("/{source}");
+        let mut next = String::new();
+        let mut rest = text.as_str();
+        while let Some(at) = rest.find(&from) {
+            let end = at + from.len();
+            next.push_str(&rest[..at]);
+            let continues = rest[end..]
+                .chars()
+                .next()
+                .is_some_and(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '.' | '_'));
+            if continues {
+                next.push_str(&from);
+            } else {
+                next.push_str(&format!("/{address}"));
+            }
+            rest = &rest[end..];
+        }
+        next.push_str(rest);
+        text = next;
+    }
+    text
+}

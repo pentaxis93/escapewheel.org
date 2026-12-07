@@ -7,6 +7,10 @@
 //   node tools/frames/test-proof.mjs --accept   write the expected files, for
 //                                               a person to check by eye
 
+import { createHash } from "node:crypto";
+import { strict as assert } from "node:assert";
+import { proofAssets } from "./proof-assets.mjs";
+
 import { spawn } from "node:child_process";
 import { readFile, writeFile, mkdtemp, rm } from "node:fs/promises";
 import { createInterface } from "node:readline";
@@ -17,6 +21,19 @@ import { fileURLToPath } from "node:url";
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const accept = process.argv.includes("--accept");
 const fixtures = ["07-shape-primitives", "12-analog-clock", "15-ambient-mode"];
+// The proof's script and its renderer have content addresses that resolve
+// in the local driver's output, and their names match their final bytes.
+const proof = await proofAssets(root);
+for (const [path, body] of proof) {
+  if (path.endsWith(".js")) {
+    const hash = createHash("sha256").update(body).digest("hex").slice(0, 12);
+    assert.ok(path.endsWith(`-${hash}.js`), path);
+  }
+  for (const match of body.toString().matchAll(/(?:src=|from )"(\/assets\/[^" ]+)"/g)) {
+    assert.ok(proof.has(match[1]), match[1]);
+  }
+}
+
 const scratch = await mkdtemp(join(tmpdir(), "face-code-proof-"));
 let failed = 0;
 

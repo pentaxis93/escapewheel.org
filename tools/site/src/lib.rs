@@ -1,6 +1,7 @@
 //! site: checks, renders, previews and publishes escapewheel.org from its
 //! repository.
 
+pub mod assets;
 pub mod check;
 pub mod dial;
 pub mod git;

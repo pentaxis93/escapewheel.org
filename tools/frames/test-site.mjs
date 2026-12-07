@@ -48,6 +48,8 @@ import { chromium } from "playwright";
 import { serve } from "./serve.mjs";
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
+const siteAssets = JSON.parse(await readFile(join(root, "target/check-a/.site-assets.json"), "utf8"));
+const stylesheet = `/${siteAssets["assets/site.css"]}`;
 const well = (id, face, sw) => `<div class="well" id="${id}"><div class="dial" style="width:300px;aspect-ratio:1">
 <canvas data-face="/faces/${face}/" data-width="450" data-height="450" data-sample="{}"></canvas></div>
 ${sw ? '<div class="forms" role="group" aria-label="Form" hidden><button type="button" data-form="active" aria-pressed="true">Active</button><button type="button" data-form="ambient" aria-pressed="false">Ambient</button></div>' : ""}</div>`;
@@ -226,10 +228,12 @@ async function open(reducedMotion) {
     mounts: {
       "/kept/": join(root, "faces"),
       "/served/": join(root, "target/check-a/faces"),
+      // serve() applies mounts in order, so the exact file comes after the
+      // prefix that would otherwise shadow it.
+      "/assets/": join(root, "target/check-a/assets"),
       "/assets/wff_web.js": join(root, "vendor/wff_web/dist/index.js"),
-      "/assets/site.css": join(root, "target/check-a/assets/site.css"),
     },
-    routes: { "/draw.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/assets/site.css"><body><div class="dial"></div>
+    routes: { "/draw.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="${stylesheet}"><body><div class="dial"></div>
 <script type="module">
 import { renderWatchFace } from "/assets/wff_web.js";
 window.draw = async (tree, days) => {
@@ -787,7 +791,7 @@ window.ready = true;
     // its second strand, and closes on two of its first.
     const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
     const order = ["b", "a", "b", "a", "a"];
-    await p.setContent(`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="${site.origin}/assets/site.css"><body><div class="ledger"><div class="strand-head a">First</div><div class="strand-head b">Second</div><ol class="turns">${order.map((side, i) => `<li class="turn ${side}"><span class="breath ${side}"></span><div class="what"><span class="name">Working ${i}</span></div></li>`).join("")}</ol></div>`, { waitUntil: "load" });
+    await p.setContent(`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="${site.origin}${stylesheet}"><body><div class="ledger"><div class="strand-head a">First</div><div class="strand-head b">Second</div><ol class="turns">${order.map((side, i) => `<li class="turn ${side}"><span class="breath ${side}"></span><div class="what"><span class="name">Working ${i}</span></div></li>`).join("")}</ol></div>`, { waitUntil: "load" });
     const [found] = await turns(p);
     const row = i => found.filter((t, j) => j < i && !near(t.top, found[i].top) && t.top < found[i].top).map(t => t.top).filter((top, j, all) => all.findIndex(other => near(other, top)) === j).length;
     const placed = found.map((t, i) => `${row(i)}${t.side}`).join(" ");

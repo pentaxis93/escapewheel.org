@@ -28,6 +28,16 @@ impl<'a> Git<'a> {
             .map_err(|err| format!("cannot run git: {err}"))
     }
 
+    /// The exact standard output, for a blob whose bytes must be preserved.
+    pub fn bytes(&self, args: &[&str]) -> Result<Vec<u8>, String> {
+        let output = self.output(args, &[])?;
+        if output.status.success() {
+            Ok(output.stdout)
+        } else {
+            Err(failed(args, &output))
+        }
+    }
+
     /// The trimmed standard output.
     ///
     /// # Errors

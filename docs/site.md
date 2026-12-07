@@ -1355,6 +1355,51 @@ own. An app that keeps a shared page's image by the image's address, as
 WhatsApp does, then fetches the changed card instead of showing the old one.
 The card's former address is no longer served.
 
+**The assets.** Every file under `/assets/` takes a filename with the
+first 12 lowercase hex digits of its own SHA-256 before its extension, as
+`/assets/site-<hash>.css`. Fonts are hashed before the stylesheet, and a
+module before a script that imports it; each user's hash is taken after
+its references are rewritten. The stylesheet, scripts, fonts, marks, and
+search index follow this rule. Every emitted text file follows their
+addresses, including preloads, stylesheet URLs, module imports, the
+full-screen pages, `404.html`, twins, and `llms.txt`. Missing dependencies,
+a dependency cycle, an address that does not resolve, or a filename that
+does not match its bytes stops the render. The local proof driver also
+serves its script and renderer at content addresses; the proof page is
+not a published route.
+
+The operator requested this on 2026-12-06 because new HTML had arrived with
+an old stylesheet and broken an entry's layout. The host serves HTML and
+assets alike with `max-age=60, stale-while-revalidate=3600`; the repository
+sets no headers, and query strings do not distinguish the host's files.
+[ADR 0021](adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md)
+records the decision and its reason.
+
+A cached page may name the assets of an earlier rendering. Publishing
+keeps the immediately previous rendering's current set, however old, and
+the set of every earlier first-parent `pages` commit whose immediate
+successor's committer timestamp is at or after 24 hours before publishing
+began. This includes a page published long ago but replaced recently,
+and every page between several quick publishes. A day exceeds the host's
+3,660-second cache lifetime and five-minute polling interval.
+
+Each rendering's `.site-assets.json` records only its own current set.
+Publishing reads those maps from the branch's history and carries the
+files' exact blobs; a carried file never enters a later current set merely
+by being copied. Once a set expires, files no current or retained set
+needs are omitted from the next tree. Git history is kept. A local render
+or preview carries nothing. At the first publish under this rule, selected
+commits with no map supply their fixed `/assets/` paths for the same
+window, so cached HTML keeps its links through the handoff. Already-cached
+unversioned files cannot be bound to their pages retroactively.
+
+The root `/favicon.ico` and `/apple-touch-icon.png` keep their browser
+discovery addresses. `/assets/mark-small.svg` keeps a fixed copy for
+outside links; pages name its hashed copy. Cards and hosted audio keep
+their existing content-address schemes, and the kept faces keep their
+paths and resource maps. No fixed stylesheet, script, or font is used by
+new pages.
+
 **The proof of songs.** After it renders, and before it commits anything,
 `site publish` asks the live site for each entry's song, as [what `site
 check` and the commands prove](#what-site-check-and-the-commands-prove)
@@ -1363,7 +1408,9 @@ gives, and refuses to publish while one is not served as its entry says.
 **The weight.** `site render`, not as a preview, refuses a site whose files
 come to more than 112 MiB, naming its five heaviest files. WeForge Pages
 refuses a site above 128 MiB, and the guard meets that limit at home, with a
-message, in place of a failed publish. A song's audio is served apart from
+message, in place of a failed publish. Publishing weighs the combined
+tree again after carrying earlier assets, so those files count toward the
+same ceiling. A song's audio is served apart from
 the rendering and is not counted.
 
 **A missing address.** WeForge Pages serves the file `404.html` at the

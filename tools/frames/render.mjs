@@ -21,6 +21,7 @@ import { createInterface } from "node:readline";
 import { extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { proofAssets } from "./proof-assets.mjs";
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const [tree, width, height] = process.argv.slice(2);
@@ -35,6 +36,7 @@ const types = {
   ".gif": "image/gif", ".ttf": "font/ttf", ".otf": "font/otf",
 };
 
+const proof = await proofAssets(root);
 const server = createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname));
   const file = join(root, path);
@@ -43,7 +45,7 @@ const server = createServer(async (req, res) => {
     return;
   }
   try {
-    const body = await readFile(file);
+    const body = proof.get(path) ?? await readFile(file);
     res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(body);
   } catch {
     res.writeHead(404).end();

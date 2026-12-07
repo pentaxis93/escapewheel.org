@@ -4543,6 +4543,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             settings.audio
         )]);
     }
+    crate::assets::version(out).map_err(one)?;
+    crate::assets::check(out)?;
     output::check(out, &settings.origin, !mode.preview, &settings.audio)?;
     if !mode.preview {
         weigh(out, CEILING).map_err(one)?;
