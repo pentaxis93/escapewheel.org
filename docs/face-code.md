@@ -96,6 +96,7 @@ bears 9:
 | 0 | `faces/salt-and-void/`, with its evidence | re-send |
 | 0 | `faces/isobar/` | original |
 | 1 | `faces/panthera/` | original |
+| 1 | `faces/marrow/` | original |
 | 2 | `faces/datum-zero/` | re-send |
 | 3 | `faces/tide-basin/` | re-send |
 | 4 | `faces/meniscus/` | original |

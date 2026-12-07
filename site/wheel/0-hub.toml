@@ -23,7 +23,7 @@ sign = "Spare · {}"
 name = "Strength"
 seq = 1
 line = "Embodied vitality and immediate presence. The fuel the four Quarters clarify, direct, flow, and ground."
-faces = ["panthera"]
+faces = ["panthera", "marrow"]
 
 [[set]]
 group = "Pass 1 · The body"

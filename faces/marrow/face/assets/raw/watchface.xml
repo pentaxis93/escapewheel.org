@@ -1,0 +1,243 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="484" name="Ambient Chambers &amp; Arcs" pivotX="0.5" pivotY="0.5" width="484" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="480" name="Ambient Chambers &amp; Arcs - 0" width="480" x="2" y="2">
+            <Image resource="528706ba1ba8409fa9b6cada6e274c7b_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Ambient Time Cardinals" width="480" x="0" y="0">
+         <Transform mode="TO" target="x" value="-62.399998"/>
+         <Transform mode="TO" target="y" value="-24.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="24" name="Ambient Time Cardinals - 0" width="8" x="236" y="133">
+            <Image resource="4cc85721d00b438fb439c19183bc3d42_d"/>
+         </PartImage>
+         <PartImage height="8" name="Ambient Time Cardinals - 1" width="24" x="133" y="236">
+            <Image resource="73cf7a739f2342aea7ca21a74ec91f3c_d"/>
+         </PartImage>
+         <PartImage height="8" name="Ambient Time Cardinals - 2" width="24" x="323" y="236">
+            <Image resource="5d57f6e55e764a2dad6650e43a065deb_d"/>
+         </PartImage>
+         <PartImage height="24" name="Ambient Time Cardinals - 3" width="8" x="236" y="323">
+            <Image resource="0fc8dfd8bb574f249b211ad41c898c4f_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Ambient Time Hours" width="480" x="0" y="0">
+         <Transform mode="TO" target="x" value="-62.399998"/>
+         <Transform mode="TO" target="y" value="-24.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="9" name="Ambient Time Hours - 0" width="10" x="184" y="147">
+            <Image resource="a2d187a818464e858940afbac99ed85e_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Time Hours - 1" width="10" x="286" y="147">
+            <Image resource="6e2f1f10e4234d0f8e9c30db3612d452_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ambient Time Hours - 2" width="11" x="146" y="184">
+            <Image resource="94897d8b91c4481db7f84c1f6a848ff2_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ambient Time Hours - 3" width="11" x="323" y="184">
+            <Image resource="7e657a63662749c89a793df74ad90269_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ambient Time Hours - 4" width="11" x="146" y="286">
+            <Image resource="464ce6fcb3f94bf7be2bb6f1b07e90b3_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ambient Time Hours - 5" width="11" x="323" y="286">
+            <Image resource="0e3fd5cecf084d628afdd61c3c516ca2_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Time Hours - 6" width="10" x="184" y="324">
+            <Image resource="8bfc5c20b50045519d0cf6cd62d92ab1_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Time Hours - 7" width="10" x="286" y="324">
+            <Image resource="c006980c7a194f179ae54e1a362560f8_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Ambient Marrow Ticks" width="480" x="0" y="0">
+         <Transform mode="TO" target="x" value="120.0"/>
+         <Transform mode="TO" target="y" value="64.8"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="13" name="Ambient Marrow Ticks - 0" width="4" x="238" y="188">
+            <Image resource="d3c7f3633f3e466983bcad824c22f8f0_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Marrow Ticks - 1" width="12" x="195" y="213">
+            <Image resource="d95dc7a8d0ac4fabab6e4576ca972000_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Marrow Ticks - 2" width="12" x="273" y="213">
+            <Image resource="7bb7305a0ab241c288eb9de9f09963dc_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Marrow Ticks - 3" width="12" x="195" y="258">
+            <Image resource="ffdf21f54bee40a78da9ace4aee169a9_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Marrow Ticks - 4" width="12" x="273" y="258">
+            <Image resource="00de758d586b4d5789e5af0b2463b0d4_d"/>
+         </PartImage>
+         <PartImage height="13" name="Ambient Marrow Ticks - 5" width="4" x="238" y="279">
+            <Image resource="92edd34937a946f88f9625efdddf6bdd_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="101" name="Ambient Hour Hand" pivotX="0.5" pivotY="0.7821782" width="26" x="227" y="161">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Transform mode="TO" target="x" value="164.6"/>
+         <Transform mode="TO" target="y" value="137.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="97" name="Ambient Hour Hand - 0" width="23" x="2" y="2">
+            <Image resource="51d5c47e05c34e6da46b2bb46ed1525b_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="128" name="Ambient Minute Hand" pivotX="0.5" pivotY="0.8046875" width="26" x="227" y="137">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Transform mode="TO" target="x" value="164.6"/>
+         <Transform mode="TO" target="y" value="113.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="125" name="Ambient Minute Hand - 0" width="22" x="2" y="2">
+            <Image resource="df2b5310f1d141abb3ba21964bd59446_d"/>
+         </PartImage>
+      </Group>
+      <Group height="484" name="Stoneware Plate" pivotX="0.5" pivotY="0.5" width="484" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="480" name="Stoneware Plate - 0" width="480" x="2" y="2">
+            <Image resource="fce44cceab3e4e8bb769f38b79b1d558_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Time Chamber Cardinals" width="480" x="0" y="0">
+         <Transform mode="TO" target="x" value="-62.399998"/>
+         <Transform mode="TO" target="y" value="-24.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="24" name="Time Chamber Cardinals - 0" width="8" x="236" y="133">
+            <Image resource="54fff0ebbb984cc4bf6972baeacf9f75_d"/>
+         </PartImage>
+         <PartImage height="8" name="Time Chamber Cardinals - 1" width="24" x="133" y="236">
+            <Image resource="7de4149c39514a47bbea9ba4d1db9685_d"/>
+         </PartImage>
+         <PartImage height="8" name="Time Chamber Cardinals - 2" width="24" x="323" y="236">
+            <Image resource="b3db9b2be2e943f586afa896349d1516_d"/>
+         </PartImage>
+         <PartImage height="24" name="Time Chamber Cardinals - 3" width="8" x="236" y="323">
+            <Image resource="cf08200a917745068d83ff98334b1744_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Time Chamber Hours" width="480" x="0" y="0">
+         <Transform mode="TO" target="x" value="-62.399998"/>
+         <Transform mode="TO" target="y" value="-24.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="9" name="Time Chamber Hours - 0" width="10" x="184" y="147">
+            <Image resource="3ce863736e70437588e587ed1051f285_d"/>
+         </PartImage>
+         <PartImage height="9" name="Time Chamber Hours - 1" width="10" x="286" y="147">
+            <Image resource="0ac37d093c434c479d5589358b257e55_d"/>
+         </PartImage>
+         <PartImage height="10" name="Time Chamber Hours - 2" width="11" x="146" y="184">
+            <Image resource="7dabf769f4cd442da164e0e7dcbdf07d_d"/>
+         </PartImage>
+         <PartImage height="10" name="Time Chamber Hours - 3" width="11" x="323" y="184">
+            <Image resource="b07e12d98f114cc3ab7514b59848bce1_d"/>
+         </PartImage>
+         <PartImage height="10" name="Time Chamber Hours - 4" width="11" x="146" y="286">
+            <Image resource="0cb8ef5fffe64cc0896f4850761020ad_d"/>
+         </PartImage>
+         <PartImage height="10" name="Time Chamber Hours - 5" width="11" x="323" y="286">
+            <Image resource="b540ed7e4ead4201b04a75197ad68892_d"/>
+         </PartImage>
+         <PartImage height="9" name="Time Chamber Hours - 6" width="10" x="184" y="324">
+            <Image resource="1ad0fb855d4e4101b9b959a9acf96bb5_d"/>
+         </PartImage>
+         <PartImage height="9" name="Time Chamber Hours - 7" width="10" x="286" y="324">
+            <Image resource="827af6c31a674deba262393f56a74b6b_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Marrow Chamber Ticks" width="480" x="0" y="0">
+         <Transform mode="TO" target="x" value="120.0"/>
+         <Transform mode="TO" target="y" value="64.8"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="13" name="Marrow Chamber Ticks - 0" width="4" x="238" y="188">
+            <Image resource="77b6a27aaf6b450583a4896d39bfb1a7_d"/>
+         </PartImage>
+         <PartImage height="9" name="Marrow Chamber Ticks - 1" width="12" x="195" y="213">
+            <Image resource="578de55f0d1847288691ceac3402f354_d"/>
+         </PartImage>
+         <PartImage height="9" name="Marrow Chamber Ticks - 2" width="12" x="273" y="213">
+            <Image resource="03c2af7bf4cd40cabbc47894c12818e2_d"/>
+         </PartImage>
+         <PartImage height="9" name="Marrow Chamber Ticks - 3" width="12" x="195" y="258">
+            <Image resource="8c0b0de7ea04415d81f5b6a5cffa6f20_d"/>
+         </PartImage>
+         <PartImage height="9" name="Marrow Chamber Ticks - 4" width="12" x="273" y="258">
+            <Image resource="1cc922e8c24147309eb6d8d36551e0fe_d"/>
+         </PartImage>
+         <PartImage height="13" name="Marrow Chamber Ticks - 5" width="4" x="238" y="279">
+            <Image resource="9f3a02506ca349e7a27f7fe4e459ccb1_d"/>
+         </PartImage>
+      </Group>
+      <Group height="108" name="Marrow Living Pulse" pivotX="0.5" pivotY="0.5" width="108" x="186" y="186">
+         <Transform mode="TO" target="x" value="306.0"/>
+         <Transform mode="TO" target="y" value="250.8"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="34" name="Biometric Marrow Flush" pivotX="0.5" pivotY="0.5" width="34" x="37" y="37">
+            <PartDraw alpha="116" height="34" width="34" x="0" y="0">
+               <Transform target="alpha" value="((0.4 + (0.55 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((((round([HEART_RATE])) - 50.0)) / 100.0), 1000000000000000000.0))))) * 255"/>
+               <Ellipse height="34.0" width="34.0" x="0.0" y="0.0">
+                  <Fill color="#FFF26426"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="108" name="Primary Pulse Ring - automation" pivotX="0.5" pivotY="0.5" width="108" x="0" y="0">
+            <Group height="108" name="Primary Pulse Ring" pivotX="0.5" pivotY="0.5" width="108" x="0" y="0">
+               <PartDraw alpha="163" height="108" width="108" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * sin((3.141592653589793 * clamp(1.0, -1000000000000000000.0, ((((([UTC_TIMESTAMP] % 11000.0)) / 11000.0)) / 0.82)))))) * 255"/>
+                  <Ellipse height="108.0" width="108.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-54.0) * ((0.3 + (0.72 * pow(clamp(1.0, -1000000000000000000.0, ((((([UTC_TIMESTAMP] % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0"/>
+                     <Transform target="width" value="((54.0) * ((0.3 + (0.72 * pow(clamp(1.0, -1000000000000000000.0, ((((([UTC_TIMESTAMP] % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0) - ((-54.0) * ((0.3 + (0.72 * pow(clamp(1.0, -1000000000000000000.0, ((((([UTC_TIMESTAMP] % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0)"/>
+                     <Transform target="y" value="(-54.0) * ((0.3 + (0.72 * pow(clamp(1.0, -1000000000000000000.0, ((((([UTC_TIMESTAMP] % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0"/>
+                     <Transform target="height" value="((54.0) * ((0.3 + (0.72 * pow(clamp(1.0, -1000000000000000000.0, ((((([UTC_TIMESTAMP] % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0) - ((-54.0) * ((0.3 + (0.72 * pow(clamp(1.0, -1000000000000000000.0, ((((([UTC_TIMESTAMP] % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0)"/>
+                     <Stroke cap="BUTT" color="#FFFFD27D" thickness="4.8"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="108" name="Echo Pulse Ring - automation" pivotX="0.5" pivotY="0.5" width="108" x="0" y="0">
+            <Group height="108" name="Echo Pulse Ring" pivotX="0.5" pivotY="0.5" width="108" x="0" y="0">
+               <PartDraw alpha="224" height="108" width="108" x="0" y="0">
+                  <Transform target="alpha" value="((0.88 * sin((3.141592653589793 * clamp(1.0, -1000000000000000000.0, ((((((([UTC_TIMESTAMP] + 8500.0)) % 11000.0)) / 11000.0)) / 0.82)))))) * 255"/>
+                  <Ellipse height="108.0" width="108.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-54.0) * ((0.28 + (0.7 * pow(clamp(1.0, -1000000000000000000.0, ((((((([UTC_TIMESTAMP] + 8500.0)) % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0"/>
+                     <Transform target="width" value="((54.0) * ((0.28 + (0.7 * pow(clamp(1.0, -1000000000000000000.0, ((((((([UTC_TIMESTAMP] + 8500.0)) % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0) - ((-54.0) * ((0.28 + (0.7 * pow(clamp(1.0, -1000000000000000000.0, ((((((([UTC_TIMESTAMP] + 8500.0)) % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0)"/>
+                     <Transform target="y" value="(-54.0) * ((0.28 + (0.7 * pow(clamp(1.0, -1000000000000000000.0, ((((((([UTC_TIMESTAMP] + 8500.0)) % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0"/>
+                     <Transform target="height" value="((54.0) * ((0.28 + (0.7 * pow(clamp(1.0, -1000000000000000000.0, ((((((([UTC_TIMESTAMP] + 8500.0)) % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0) - ((-54.0) * ((0.28 + (0.7 * pow(clamp(1.0, -1000000000000000000.0, ((((((([UTC_TIMESTAMP] + 8500.0)) % 11000.0)) / 11000.0)) / 0.82)), 0.8)))) + 54.0)"/>
+                     <Stroke cap="BUTT" color="#FFFFF0D6" thickness="3.4499998"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="76" name="Marrow Seconds Hand" pivotX="0.5" pivotY="0.69736844" width="20" x="230" y="187">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Transform mode="TO" target="x" value="350.0"/>
+         <Transform mode="TO" target="y" value="251.8"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="73" name="Marrow Seconds Hand - 0" width="16" x="2" y="2">
+            <Image resource="fa60482b9a8e49e1b7ceaf1159edba17_d"/>
+         </PartImage>
+      </Group>
+      <Group height="109" name="Hour Hand" pivotX="0.42857143" pivotY="0.73394495" width="35" x="225" y="160">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Transform mode="TO" target="x" value="162.6"/>
+         <Transform mode="TO" target="y" value="136.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="106" name="Hour Hand - 0" width="35" x="0" y="2">
+            <Image resource="de01bac3f83f4b9298b8d2c5f0eabb48_d"/>
+         </PartImage>
+      </Group>
+      <Group height="136" name="Minute Hand" pivotX="0.4516129" pivotY="0.7647059" width="31" x="226" y="136">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Transform mode="TO" target="x" value="163.6"/>
+         <Transform mode="TO" target="y" value="112.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="131" name="Minute Hand - 0" width="30" x="2" y="4">
+            <Image resource="7150fae085ee412b8e6aa338c438123c_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>
