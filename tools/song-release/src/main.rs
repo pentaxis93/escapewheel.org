@@ -1,4 +1,5 @@
 use song_release::{
+    authorize::{self, Terminal},
     frame::{Ffmpeg, prove},
     google::Api,
     mail::MailCommand,
@@ -12,6 +13,7 @@ use song_release::{
 use std::{
     ffi::OsStr,
     fs,
+    io::IsTerminal,
     path::{Path, PathBuf},
     process::ExitCode,
 };
@@ -19,6 +21,43 @@ use std::{
 fn main() -> ExitCode {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
     match args.as_slice() {
+        [command] if command == OsStr::new("authorize") => {
+            let result = home().and_then(|home| Places::read(&home));
+            let places = match result {
+                Ok(places) => places,
+                Err(why) => {
+                    eprintln!("{why}");
+                    return ExitCode::from(2);
+                }
+            };
+            let stdin = std::io::stdin();
+            let is_terminal = stdin.is_terminal();
+            let echo = |on| {
+                if is_terminal {
+                    let _ = std::process::Command::new("stty")
+                        .arg(if on { "echo" } else { "-echo" })
+                        .stderr(std::process::Stdio::null())
+                        .status();
+                }
+            };
+            let mut input = stdin.lock();
+            let mut output = std::io::stdout().lock();
+            match authorize::authorize(
+                &places,
+                8765,
+                &mut Terminal {
+                    input: &mut input,
+                    output: &mut output,
+                    echo: &echo,
+                },
+            ) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(why) => {
+                    eprintln!("{why}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
         [command]
             if command == OsStr::new("run")
                 || command == OsStr::new("channel")
@@ -154,7 +193,7 @@ fn main() -> ExitCode {
         }
         _ => {
             eprintln!(
-                "usage: song-release run | unpark <entry> | channel | drill | frame <cover> <master> <out> | prove"
+                "usage: song-release run | unpark <entry> | channel | authorize | drill | frame <cover> <master> <out> | prove"
             );
             ExitCode::from(2)
         }

@@ -1,0 +1,2 @@
+Method: channels.list, https://developers.google.com/youtube/data/reference/rest/v3/channels/list, read 2026-12-07; typed with made-up values.
+{"items":[{"id":"UCmadeup","snippet":{"title":"Made-up channel","customUrl":"@made-up"},"contentDetails":{"relatedPlaylists":{"uploads":"UUmadeup"}}}]}

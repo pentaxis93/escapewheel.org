@@ -67,19 +67,7 @@ impl Api {
             endpoint(address)?;
         }
         Ok(Self {
-            agent: ureq::Agent::config_builder()
-                .max_redirects(0)
-                .http_status_as_error(false)
-                .proxy(None)
-                // No pooled connection can trigger a stale-connection replay.
-                .max_idle_connections(0)
-                .timeout_connect(Some(Duration::from_secs(30)))
-                .timeout_per_read(Some(Duration::from_secs(120)))
-                .timeout_per_write(Some(Duration::from_secs(120)))
-                .timeout_global(None)
-                .timeout_per_call(None)
-                .build()
-                .into(),
+            agent: agent(),
             token: places.token.clone(),
             api: places.api.trim_end_matches('/').into(),
             upload: places.upload.clone(),
@@ -140,34 +128,17 @@ impl Api {
     }
 
     fn reason(&self, value: &Value, pointer: &str) -> String {
-        let Some(reason) = value.pointer(pointer).and_then(Value::as_str) else {
+        let Some(name) = value.pointer(pointer).and_then(Value::as_str) else {
             return "unspecified".into();
         };
-        // Google's reasons are short identifiers, never prose. In particular,
-        // reject URLs, headers, raw JSON, and echoes of any kept credential.
-        let credentials = [
+        let mut credentials = vec![
             self.grant.client_id.as_str(),
             self.grant.client_secret.as_str(),
             self.grant.refresh_token.as_str(),
             self.access.as_deref().unwrap_or(""),
         ];
-        if reason.is_empty()
-            || reason.len() > 64
-            || !reason
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || b == b'_')
-            || credentials
-                .iter()
-                .any(|secret| !secret.is_empty() && reason.contains(secret))
-            || self
-                .redactions
-                .iter()
-                .any(|secret| !secret.is_empty() && reason.contains(secret))
-        {
-            "unspecified".into()
-        } else {
-            reason.into()
-        }
+        credentials.extend(self.redactions.iter().map(String::as_str));
+        reason(name, &credentials)
     }
 
     fn failure(&self, answer: &mut Response<ureq::Body>, sending: bool) -> Google {
@@ -188,7 +159,41 @@ impl Api {
     }
 }
 
-fn endpoint(address: &str) -> Result<Uri, Google> {
+pub(crate) fn reason(value: &str, secrets: &[&str]) -> String {
+    // Google's reasons are short identifiers, never prose. In particular,
+    // reject URLs, headers, raw JSON, and echoes of any kept credential.
+    if value.is_empty()
+        || value.len() > 64
+        || !value
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'_')
+        || secrets
+            .iter()
+            .any(|secret| !secret.is_empty() && value.contains(secret))
+    {
+        "unspecified".into()
+    } else {
+        value.into()
+    }
+}
+
+pub(crate) fn agent() -> ureq::Agent {
+    ureq::Agent::config_builder()
+        .max_redirects(0)
+        .http_status_as_error(false)
+        .proxy(None)
+        // No pooled connection can trigger a stale-connection replay.
+        .max_idle_connections(0)
+        .timeout_connect(Some(Duration::from_secs(30)))
+        .timeout_per_read(Some(Duration::from_secs(120)))
+        .timeout_per_write(Some(Duration::from_secs(120)))
+        .timeout_global(None)
+        .timeout_per_call(None)
+        .build()
+        .into()
+}
+
+pub(crate) fn endpoint(address: &str) -> Result<Uri, Google> {
     let bad = || Google::Rejected("invalid HTTP endpoint".into());
     let uri: Uri = address.parse().map_err(|_| bad())?;
     if uri.authority().is_none_or(|a| a.as_str().contains('@'))
