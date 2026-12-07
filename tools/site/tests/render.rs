@@ -176,8 +176,9 @@ fn an_empty_site_renders() {
     assert!(colophon.contains(
         "<meta name=\"description\" content=\"How each face is kept as Watch Face Format code, and drawn live from it.\">"
     ));
-    // The header and the footer each mark the page one is on.
-    assert_eq!(colophon.matches("aria-current=\"page\"").count(), 2);
+    // The footer marks the page one is on; the header does not carry the
+    // Colophon, which the footer's Site group holds.
+    assert_eq!(colophon.matches("aria-current=\"page\"").count(), 1);
     assert!(
         colophon.contains("/tree/site/wheel\">site/wheel/ in the repository</a>"),
         "{colophon}"
@@ -476,12 +477,12 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
         "<meta property=\"og:type\" content=\"article\">\n<meta property=\"article:published_time\" content=\"2026-11-26\">",
         "<a class=\"skip\" href=\"#main\">Skip to the text</a>",
         "<main id=\"main\">",
-        "<nav aria-label=\"Site\"><a href=\"/wheel/\" aria-current=\"true\">The Wheel</a><a href=\"/glossary/\">Glossary</a><a href=\"/colophon/\">Colophon</a><a href=\"/search/\">Search</a></nav>",
+        "<nav aria-label=\"Site\"><a href=\"/wheel/\" aria-current=\"true\">The Wheel</a><a href=\"/glossary/\">Glossary</a><a href=\"/search/\">Search</a></nav>",
         // The feed is found from the head, and named in the footer.
         "<link rel=\"alternate\" type=\"application/atom+xml\" title=\"escapewheel.org\" href=\"/feed.xml\">",
         "<a class=\"feed\" href=\"/feed.xml\" type=\"application/atom+xml\"><svg ",
         "</svg>Feed</a>",
-        "<nav class=\"foot-path\" aria-label=\"Site map\"><a href=\"/wheel/\" aria-current=\"true\">The Wheel</a><a href=\"/glossary/\">Glossary</a><a href=\"/colophon/\">Colophon</a><a href=\"/search/\">Search</a><a href=\"/wheel/hub/\" aria-current=\"true\">The Hub</a><a href=\"/wheel/east/\">Quarter I</a>",
+        "<nav class=\"foot-path\" aria-label=\"Site map\"><section aria-labelledby=\"foot-wheel\"><h2 id=\"foot-wheel\">Wheel</h2><ul><li><a href=\"/wheel/\" aria-current=\"true\">The Wheel</a></li><li><a href=\"/wheel/hub/\" aria-current=\"true\">The Hub</a></li><li><a href=\"/wheel/east/\">Quarter I</a></li>",
         "<link rel=\"icon\" href=\"/assets/mark-small.svg\" type=\"image/svg+xml\">",
         "<link rel=\"canonical\" href=\"https://escapewheel.org/entries/0-salt-and-void/\">",
         "data-face=\"/faces/salt-and-void/\"",
@@ -1082,7 +1083,7 @@ fn the_path_runs_from_the_map_to_the_method() {
     assert_eq!(home.matches("class=\"tick made\"").count(), 2, "{home}");
     assert_eq!(home.matches("<line class=\"hand\"").count(), 2, "{home}");
     assert!(
-        home.contains("<nav class=\"foot-path\" aria-label=\"Site map\"><a href=\"/wheel/\" aria-current=\"page\">The Wheel</a><a href=\"/glossary/\">Glossary</a><a href=\"/colophon/\">Colophon</a><a href=\"/search/\">Search</a><a href=\"/wheel/hub/\">The Hub</a><a href=\"/wheel/far/\">Quarter I</a><a href=\"/method/\">The method</a><a href=\"/philosophy/\">Philosophy</a><a href=\"/install/\">Installation</a><a href=\"/approaches/\">Approaches</a></nav>"),
+        home.contains("<nav class=\"foot-path\" aria-label=\"Site map\"><section aria-labelledby=\"foot-wheel\"><h2 id=\"foot-wheel\">Wheel</h2><ul><li><a href=\"/wheel/\" aria-current=\"page\">The Wheel</a></li>"),
         "the footer repeats the header and maps the pages: {home}"
     );
     assert!(
@@ -1135,7 +1136,7 @@ fn the_path_runs_from_the_map_to_the_method() {
     let method = fs::read_to_string(out.join("method/index.html")).unwrap();
     assert!(method.contains("<h1>The method</h1>"));
     assert!(
-        method.contains("<a href=\"/method/\" aria-current=\"page\">The method</a><a href=\"/philosophy/\">Philosophy</a>"),
+        method.contains("<li><a href=\"/method/\" aria-current=\"page\">The method</a></li><li><a href=\"/philosophy/\">Philosophy</a></li>"),
         "the footer marks the method on its own page: {method}"
     );
     assert!(
@@ -3616,7 +3617,9 @@ fn approaches_lists_every_face_by_its_own_address() {
         .find("<a href=\"/faces/panthera/\"><span class=\"number\">№ 1</span> Panthera</a>")
         .unwrap_or_else(|| panic!("Panthera's address in {page}"));
     assert!(copy < label && label < first && first < second, "{page}");
-    assert_eq!(page.matches("<li>").count(), 2, "{page}");
+    // The list items of the page's own content, not the footer's groups.
+    let main = page.split("</main>").next().unwrap();
+    assert_eq!(main.matches("<li>").count(), 2, "{page}");
     // The page is one of the site's: titled, described, and with a twin;
     // it draws no face, and names no maker of the faces' app.
     assert!(
@@ -3652,7 +3655,8 @@ fn approaches_takes_a_new_entry_unasked_and_heads_a_chords_face_as_installation_
     ] {
         assert!(page.contains(part), "{part:?} in {page}");
     }
-    assert_eq!(page.matches("<li>").count(), 8, "{page}");
+    let main = page.split("</main>").next().unwrap();
+    assert_eq!(main.matches("<li>").count(), 8, "{page}");
     let twin = fs::read_to_string(out.join("approaches/index.md")).unwrap();
     assert!(
         twin.contains("- [№ 0 Banishing · Panthera](/faces/panthera/)\n"),

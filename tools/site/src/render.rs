@@ -405,10 +405,9 @@ const APPROACHES_LEADS: &str = "Each face on any screen, as a prayer wheel, and 
 const WHEEL: (&str, &str) = ("/wheel/", "The Wheel");
 
 /// The main navigation's pages.
-const NAV: [(&str, &str); 4] = [
+const NAV: [(&str, &str); 3] = [
     (WHEEL.0, WHEEL.1),
     ("/glossary/", "Glossary"),
-    ("/colophon/", "Colophon"),
     (SEARCH, "Search"),
 ];
 
@@ -592,10 +591,14 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
         let _ = write!(nav, "<a href=\"{href}\"{current}>{name}</a>");
     }
     nav.push_str("</nav>");
-    // The footer repeats the header's paths, then gives the fuller map: the
-    // Wheel's parts and its other pages. The feed is named by the template.
+    // The footer groups the header's paths and the fuller map. The feed is
+    // named by the template.
     let mut foot = String::from("<nav class=\"foot-path\" aria-label=\"Site map\">");
+    foot.push_str("<section aria-labelledby=\"foot-wheel\"><h2 id=\"foot-wheel\">Wheel</h2><ul>");
     for (href, name) in NAV {
+        if href != WHEEL.0 {
+            continue;
+        }
         let current = if meta.path == href {
             " aria-current=\"page\""
         } else if href == WHEEL.0 && meta.part.is_some() {
@@ -603,7 +606,7 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
         } else {
             ""
         };
-        let _ = write!(foot, "<a href=\"{href}\"{current}>{name}</a>");
+        let _ = write!(foot, "<li><a href=\"{href}\"{current}>{name}</a></li>");
     }
     for (path, label) in &frame.parts {
         let current = match meta.part {
@@ -611,21 +614,23 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
             Some(p) if p == path => " aria-current=\"true\"",
             _ => "",
         };
-        let _ = write!(foot, "<a href=\"{path}\"{current}>{}</a>", escape(label));
+        let _ = write!(
+            foot,
+            "<li><a href=\"{path}\"{current}>{}</a></li>",
+            escape(label)
+        );
     }
-    let current = if meta.path == METHOD.0 {
-        " aria-current=\"page\""
-    } else {
-        ""
-    };
-    let _ = write!(foot, "<a href=\"{}\"{current}>{}</a>", METHOD.0, METHOD.1);
-    for (path, label) in [PHILOSOPHY, INSTALL, APPROACHES] {
-        let current = if meta.path == path {
+    foot.push_str("</ul></section><section aria-labelledby=\"foot-explore\"><h2 id=\"foot-explore\">Explore</h2><ul>");
+    for (href, name) in NAV {
+        if href == WHEEL.0 {
+            continue;
+        }
+        let current = if meta.path == href {
             " aria-current=\"page\""
         } else {
             ""
         };
-        let _ = write!(foot, "<a href=\"{path}\"{current}>{label}</a>");
+        let _ = write!(foot, "<li><a href=\"{href}\"{current}>{name}</a></li>");
     }
     if frame.twins.contains(TAGS) {
         let current = if meta.path == TAGS {
@@ -633,8 +638,39 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
         } else {
             ""
         };
-        let _ = write!(foot, "<a href=\"{TAGS}\"{current}>Tags</a>");
+        let _ = write!(foot, "<li><a href=\"{TAGS}\"{current}>Tags</a></li>");
     }
+    foot.push_str(
+        "</ul></section><section aria-labelledby=\"foot-site\"><h2 id=\"foot-site\">Site</h2><ul>",
+    );
+    let current = if meta.path == "/colophon/" {
+        " aria-current=\"page\""
+    } else {
+        ""
+    };
+    let _ = write!(
+        foot,
+        "<li><a href=\"/colophon/\"{current}>Colophon</a></li>"
+    );
+    let current = if meta.path == METHOD.0 {
+        " aria-current=\"page\""
+    } else {
+        ""
+    };
+    let _ = write!(
+        foot,
+        "<li><a href=\"{}\"{current}>{}</a></li>",
+        METHOD.0, METHOD.1
+    );
+    for (path, label) in [PHILOSOPHY, INSTALL, APPROACHES] {
+        let current = if meta.path == path {
+            " aria-current=\"page\""
+        } else {
+            ""
+        };
+        let _ = write!(foot, "<li><a href=\"{path}\"{current}>{label}</a></li>");
+    }
+    foot.push_str("</ul></section>");
     foot.push_str("</nav>\n");
     fill(
         &frame.template,
@@ -4590,6 +4626,30 @@ mod tests {
             );
         }
         assert!(nav.contains("href=\"/philosophy/\" aria-current=\"page\""));
+        let groups = nav.split("<section ").skip(1).collect::<Vec<_>>();
+        assert_eq!(groups.len(), 3, "footer groups: {nav}");
+        for group in groups {
+            let heading = group.find("<h2 ").unwrap();
+            let list = group.find("<ul>").unwrap();
+            assert!(
+                heading < list,
+                "group heading must precede its list: {group}"
+            );
+            assert!(
+                group.contains("<li><a href="),
+                "group links must be listed: {group}"
+            );
+            assert_eq!(
+                group.matches("<li><a href=").count(),
+                group.matches("<a href=").count(),
+                "every group link must be in a list: {group}"
+            );
+        }
+        assert_eq!(
+            nav.matches("<a href=").count(),
+            nav.matches("<li><a href=").count(),
+            "every footer link must belong to a headed group: {nav}"
+        );
     }
 
     fn settings() -> Settings {

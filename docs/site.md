@@ -959,13 +959,14 @@ quotation's link and Prayer Wheel's link are not checked by the site: after
 The page is listed as a page of text is: it has a twin at
 `/approaches/index.md`, a line in `llms.txt` and in the sitemap after
 Installation's, a record in the search index, and a row in the colophon's list
-and its twin. It is not in the top navigation, which is the Wheel, the glossary,
-the colophon, and search.
+and its twin. It is not in the top navigation, which is The Wheel, the glossary,
+and search.
 
-The footer repeats those four paths, then maps the Wheel's domains, The method,
-Philosophy, Installation, Approaches, and Tags when the tags index is present.
-Thus each of these pages is one link away from every page; the welcome and the
-pages' own links give their more specific routes.
+The footer groups every site-wide path: The Wheel and its domains; the
+glossary, search, and Tags when the tags index is present; then the Colophon,
+The method, Philosophy, Installation, and Approaches. The feed remains in the
+footer's last line. Thus each of these pages is one link away from every page;
+the welcome and the pages' own links give their more specific routes.
 
 ## The glossary
 

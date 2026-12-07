@@ -29,3 +29,17 @@ The header stays brief on phones, while the footer makes every main page and
 the tags index reachable from any page. Repeating the header's paths makes the
 two navigations agree without making either a substitute for the welcome's
 routes or the pages' internal links.
+
+## Amended 2026-12-07
+
+Keep The Wheel, Glossary, and Search in the header. Move Colophon to the
+footer, where the site's own account belongs. Keep every page in the footer,
+including the header's links, and arrange them under Wheel, Explore, and Site:
+the Wheel and its domains; Glossary, Search, and Tags; and Colophon, The
+method, Philosophy, Installation, and Approaches. Give each group a heading
+and a list.
+
+Common practice keeps the header to the main sections and useful site-wide
+tools, while site information belongs in the footer. The former footer put
+every link in one flat run of uppercase labels, which read as everything
+dropped there. Groups let visitors scan the same complete map at a glance.

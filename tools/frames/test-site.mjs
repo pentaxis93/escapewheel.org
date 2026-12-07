@@ -581,7 +581,7 @@ window.ready = true;
           scroll: document.documentElement.scrollWidth,
           inner: innerWidth,
         }));
-        check(row.tops.length === 4 && row.tops.every(t => t === row.tops[0]), `${path} at ${width} px: the navigation's four links share one row (${row.tops})`);
+        check(row.tops.length === 3 && row.tops.every(t => t === row.tops[0]), `${path} at ${width} px: the navigation's three links share one row (${row.tops})`);
         check(row.scroll <= row.inner, `${path} at ${width} px: the page does not scroll sideways (${row.scroll} in ${row.inner})`);
       }
       await p.close();
