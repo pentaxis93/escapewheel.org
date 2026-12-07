@@ -1,0 +1,2 @@
+Resumable Uploads and videos.insert, https://developers.google.com/youtube/data/guides/using_resumable_upload_protocol, read 2026-12-07; typed with made-up values.
+{"id":"made-up-video-private","snippet":{"title":"Made-up song private","description":"Made-up description"},"status":{"privacyStatus":"private"}}

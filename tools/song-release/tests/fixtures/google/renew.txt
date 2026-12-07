@@ -1,0 +1,2 @@
+OAuth 2.0 for Desktop Apps, https://developers.google.com/identity/protocols/oauth2/native-app, read 2026-12-07; typed with made-up values.
+{"access_token":"ya29.MADE-UP-ACCESS","expires_in":3600,"token_type":"Bearer"}

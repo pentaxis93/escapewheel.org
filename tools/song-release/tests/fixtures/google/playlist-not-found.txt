@@ -1,0 +1,2 @@
+YouTube Data API - Errors, https://developers.google.com/youtube/data/reference/rest/v3/errors, read 2026-12-07; typed with made-up values.
+{"error":{"code":404,"errors":[{"reason":"playlistNotFound","message":"Made-up error"}]}}

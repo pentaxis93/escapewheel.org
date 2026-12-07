@@ -1,0 +1,2 @@
+playlistItems.list, https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list, read 2026-12-07; typed with made-up values.
+{"items":[{"snippet":{"resourceId":{"videoId":"made-up-video-2"},"title":"Made-up song 2","description":"Made-up description"},"status":{"privacyStatus":"private"}}]}

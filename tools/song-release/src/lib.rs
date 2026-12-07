@@ -1,6 +1,7 @@
 pub mod entry;
 pub mod feed;
 pub mod frame;
+pub mod google;
 pub mod ledger;
 pub mod package;
 pub mod ports;

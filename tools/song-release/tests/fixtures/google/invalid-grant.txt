@@ -1,0 +1,2 @@
+OAuth 2.0 for Desktop Apps, https://developers.google.com/identity/protocols/oauth2/native-app, read 2026-12-07; typed with made-up values.
+{"error":"invalid_grant"}
