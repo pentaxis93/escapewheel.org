@@ -103,6 +103,15 @@ pub struct Lock {
     _file: File,
 }
 
+impl Drop for Lock {
+    fn drop(&mut self) {
+        // A concurrently spawned child can briefly inherit this open file
+        // before exec closes it. Closing our descriptor alone would leave
+        // that child holding a completed operation's lock.
+        let _ = self._file.unlock();
+    }
+}
+
 impl Ledger {
     /// A missing ledger is new; an unreadable one is never repaired in place.
     pub fn read(path: &Path) -> Result<Self, Unreadable> {

@@ -58,3 +58,55 @@ pub fn tell_wait(ledger: &Ledger, entry: &str, check: &str) -> bool {
 pub fn public(video: &Video) -> bool {
     video.privacy.as_deref() == Some("public")
 }
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum Resolve {
+    AskSession { session: String, size: u64 },
+    ListChannel,
+}
+/// Ask the most recent attempt's session when its address and size are known.
+pub fn resolve(song: &crate::ledger::Song) -> Resolve {
+    match song.attempts.last() {
+        Some(attempt) if attempt.session.is_some() && attempt.size.is_some() => {
+            Resolve::AskSession {
+                session: attempt.session.clone().unwrap(),
+                size: attempt.size.unwrap(),
+            }
+        }
+        _ => Resolve::ListChannel,
+    }
+}
+/// Called after recording the current unresolved attempt.
+pub fn parks(song: &crate::ledger::Song) -> bool {
+    song.attempts
+        .iter()
+        .filter(|a| {
+            matches!(
+                a.outcome,
+                crate::ledger::Outcome::Unresolved | crate::ledger::Outcome::Open
+            )
+        })
+        .count()
+        >= 2
+}
+/// Tell a continuous failure once, beginning at its one-day boundary.
+pub fn tell_passing(job: &crate::ledger::Job, step: &str, now: Moment) -> bool {
+    job.failing
+        .get(step)
+        .is_some_and(|f| f.told.is_none() && now.since(f.since) >= 86400)
+}
+/// Permit a notice when none was sent or a whole day has elapsed.
+pub fn tell_daily(told: Option<Moment>, now: Moment) -> bool {
+    told.is_none_or(|t| now.since(t) >= 86400)
+}
+/// Both the quota and upload-limit holds must have expired.
+pub fn youtube_open(job: &crate::ledger::Job, now: Moment) -> bool {
+    [job.quota_until, job.upload_limit_until]
+        .into_iter()
+        .flatten()
+        .all(|until| now >= until)
+}
+/// Renew on the first run and at the six-day boundary, including idle runs.
+pub fn renews(job: &crate::ledger::Job, now: Moment) -> bool {
+    job.renewed.is_none_or(|at| now.since(at) >= 6 * 86400)
+}

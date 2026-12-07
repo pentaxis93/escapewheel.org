@@ -288,6 +288,7 @@ fn a_song_that_goes_up_private_is_parked_and_the_mayor_told_and_not_the_liaison(
 fn a_parked_song_is_left_alone_until_it_is_unparked() {
     let mut r = Rig::new(1);
     let mut l = Ledger::default();
+    l.job.renewed = Some(NOW);
     let mut s = parked(Some("made-up"));
     s.told.insert("parked".into(), NOW);
     l.songs.insert(address(1), s);
@@ -301,10 +302,12 @@ fn a_parked_song_is_left_alone_until_it_is_unparked() {
 fn unpark_of_a_song_with_a_video_has_the_liaison_hear_at_the_next_run_by_the_ledgers_title() {
     let mut r = Rig::new(0);
     let mut l = Ledger::default();
+    l.job.renewed = Some(NOW);
     l.songs.insert(address(1), parked(Some("made-up")));
     r.save(&l);
     run::unpark(&r.settings.places, &address(1)).unwrap();
-    run(&mut r);
+    let ended = run(&mut r);
+    assert!(matches!(ended, Ended::Ran), "{ended:?}");
     assert_eq!(r.mail.sent.borrow().len(), 1);
     assert!(r.mail.sent.borrow()[0].3.contains("Kept title"));
     assert!(r.mail.sent.borrow()[0].3.contains("watch?v=made-up"));

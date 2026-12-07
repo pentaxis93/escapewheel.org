@@ -12,6 +12,7 @@ use std::{
 };
 
 pub const NOW: Moment = Moment(1_800_000_000);
+pub const SESSION: &str = "https://example.test/session/MADE-UP-SESSION";
 pub const SECRET: &str = "MADE-UP-SECRET-NOT-FOR-OUTPUT";
 pub const HIDDEN: &str = "MADE-UP-NOT-DUE-WORKING";
 pub const ORIGIN: &str = "https://example.test/";
@@ -80,12 +81,34 @@ impl Take for FakeTake {
     }
 }
 #[derive(Default)]
+pub struct Kill {
+    pub at: Cell<Option<usize>>,
+    pub after: Cell<bool>,
+    pub calls: Cell<usize>,
+}
+impl Kill {
+    pub fn hit(&self) {
+        let n = self.calls.get() + 1;
+        self.calls.set(n);
+        if !self.after.get() && self.at.get() == Some(n) {
+            panic!("made-up process kill");
+        }
+    }
+    pub fn finished(&self) {
+        if self.after.get() && self.at.get() == Some(self.calls.get()) {
+            panic!("made-up process kill");
+        }
+    }
+}
+#[derive(Default)]
 pub struct FakeMail {
+    pub kill: Kill,
     pub sent: RefCell<Vec<(String, bool, String, String)>>,
     pub refuse: Cell<bool>,
 }
 impl Mail for FakeMail {
     fn send(&self, to: &str, notify: bool, subject: &str, body: &str) -> Result<(), String> {
+        self.kill.hit();
         if self.refuse.get() {
             return Err("The mail could not be sent.".into());
         }
@@ -96,11 +119,13 @@ impl Mail for FakeMail {
     }
 }
 pub struct FakeFramer {
+    pub kill: Kill,
     pub fail: RefCell<Vec<String>>,
     pub bytes: usize,
 }
 impl Framer for FakeFramer {
     fn frame(&self, cover: &Path, _master: &Path, out: &Path) -> Result<(u32, u32), String> {
+        self.kill.hit();
         if self
             .fail
             .borrow()
@@ -110,11 +135,16 @@ impl Framer for FakeFramer {
             return Err("The frame failed.".into());
         }
         fs::write(out, vec![42; self.bytes]).unwrap();
+        self.kill.finished();
         Ok((320, 240))
     }
 }
 pub struct FakeChannel {
+    pub kill: Kill,
+    pub sessions: BTreeMap<String, String>,
+    pub sent_from: Vec<u64>,
     pub videos: Vec<Video>,
+    pub answer: Option<Asked>,
     pub renewals: usize,
     pub privacy: Option<String>,
     pub calls: BTreeMap<&'static str, usize>,
@@ -125,6 +155,7 @@ pub struct FakeChannel {
 }
 impl FakeChannel {
     fn call(&mut self, method: &'static str) -> Result<(), Google> {
+        self.kill.hit();
         let count = self.calls.entry(method).or_default();
         *count += 1;
         match self.failures.remove(&(method, *count)) {
@@ -137,10 +168,12 @@ impl Channel for FakeChannel {
     fn renew(&mut self) -> Result<(), Google> {
         self.call("renew")?;
         self.renewals += 1;
+        self.kill.finished();
         Ok(())
     }
     fn uploads(&mut self) -> Result<Vec<Video>, Google> {
         self.call("uploads")?;
+        self.kill.finished();
         Ok(self
             .videos
             .iter()
@@ -169,19 +202,26 @@ impl Channel for FakeChannel {
             assert!(path.exists());
         }
         self.opened.push(package.into());
-        Ok("https://example.test/session/MADE-UP-SESSION".into())
+        let session = format!("{SESSION}/{}", self.opened.len());
+        self.sessions.insert(session.clone(), package.into());
+        self.kill.finished();
+        Ok(session)
     }
     fn send(&mut self, session: &str, path: &Path, from: u64, size: u64) -> Result<Video, Google> {
         self.call("send")?;
-        assert_eq!(from, 0);
+        assert!(from < size);
+        self.sent_from.push(from);
         assert_eq!(fs::metadata(path).unwrap().len(), size);
         let ledger = Ledger::read(&self.ledger).unwrap();
         assert!(ledger.songs.values().any(|s| {
-            s.attempts
-                .last()
-                .is_some_and(|a| a.session.as_deref() == Some(session) && a.size == Some(size))
+            s.attempts.last().is_some_and(|a| {
+                a.session.as_deref() == Some(session)
+                    && a.size == Some(size)
+                    && a.outcome == Outcome::Open
+            })
         }));
-        let parsed: serde_json::Value = serde_json::from_str(self.opened.last().unwrap()).unwrap();
+        let parsed: serde_json::Value =
+            serde_json::from_str(self.sessions.get(session).unwrap()).unwrap();
         let v = Video {
             id: format!("uploaded-{}", self.videos.len()),
             title: parsed["snippet"]["title"].as_str().unwrap().into(),
@@ -194,10 +234,34 @@ impl Channel for FakeChannel {
             description: v.description.clone(),
             privacy: v.privacy.clone(),
         });
+        self.kill.finished();
         Ok(v)
     }
-    fn ask(&mut self, _session: &str, _size: u64) -> Result<Asked, Google> {
+    fn ask(&mut self, session: &str, _size: u64) -> Result<Asked, Google> {
         self.call("ask")?;
+        if let Some(answer) = self.answer.take() {
+            self.kill.finished();
+            return Ok(answer);
+        }
+        if let Some(package) = self.sessions.get(session) {
+            let parsed: serde_json::Value = serde_json::from_str(package).unwrap();
+            if let Some(v) = self
+                .videos
+                .iter()
+                .find(|v| v.description == parsed["snippet"]["description"].as_str().unwrap())
+            {
+                self.kill.finished();
+                return Ok(Asked::Whole(Video {
+                    id: v.id.clone(),
+                    title: v.title.clone(),
+                    description: v.description.clone(),
+                    privacy: v.privacy.clone(),
+                }));
+            }
+            self.kill.finished();
+            return Ok(Asked::Holds(0));
+        }
+        self.kill.finished();
         Ok(Asked::Gone)
     }
 }
@@ -227,7 +291,11 @@ impl Rig {
             from: "song-release".into(),
         };
         let channel = FakeChannel {
+            kill: Kill::default(),
+            sessions: BTreeMap::new(),
+            sent_from: vec![],
             videos: vec![],
+            answer: None,
             renewals: 0,
             privacy: Some("public".into()),
             calls: BTreeMap::new(),
@@ -249,6 +317,7 @@ impl Rig {
             },
             channel,
             framer: FakeFramer {
+                kill: Kill::default(),
                 fail: RefCell::new(vec![]),
                 bytes: 64,
             },
