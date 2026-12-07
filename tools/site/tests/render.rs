@@ -6610,7 +6610,7 @@ fn a_letter_wheel_entry_links_its_engine_and_the_glossary_independently() {
     common::write(
         s.path(),
         "entries/0-salt-and-void/formulation.md",
-        "> THIS MY WISH ANIMAL VITALITY\n",
+        "> THIS MY WISH THE STRENGTH OF A TIGER\n",
     );
     common::write(
         s.path(),
@@ -6618,9 +6618,9 @@ fn a_letter_wheel_entry_links_its_engine_and_the_glossary_independently() {
         concat!(
             "A made-up specification.\n\n",
             "- Engine: Spare Direct, letter wheel, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.\n",
-            "- Symbolic Reduction\n  - SOI: THIS MY WISH ANIMAL VITALITY.\n",
+            "- Symbolic Reduction\n  - SOI: THIS MY WISH THE STRENGTH OF A TIGER.\n",
             "  - The mark:\n    - THIS MY WISH → T 19 · H 7 · I 8 · S 18 · M 12 · Y 24 · W 22.\n",
-            "    - ANIMAL VITALITY → A 0 · N 13 · I 8 · M 12 · L 11 · V 21 · T 19 · Y 24.\n",
+            "    - THE STRENGTH OF A TIGER → T 19 · H 7 · E 4 · S 18 · R 17 · N 13 · G 6 · O 14 · F 5 · A 0 · I 8.\n",
             "- Horological Transmutation\n  - Parametric encoding: the wish gives one station per position, in order, at position × 360/26 degrees clockwise from twelve; seven inner stations carry the formula by its count.\n",
             "\nThe letter wheel carries the mark; the letter wheel is named again. Spare Direct, letter wheel names the same method.\n",
             "\nThe mark stands beside a mark on the dial.\n",

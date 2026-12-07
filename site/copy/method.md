@@ -83,10 +83,10 @@ The formula gives the same sequence in every working:
 THIS MY WISH → T 19 · H 7 · I 8 · S 18 · M 12 · Y 24 · W 22
 ```
 
-For example, the wish ANIMAL VITALITY gives:
+For example, the wish THE STRENGTH OF A TIGER gives:
 
 ```text
-ANIMAL VITALITY → A 0 · N 13 · I 8 · M 12 · L 11 · V 21 · T 19 · Y 24
+THE STRENGTH OF A TIGER → T 19 · H 7 · E 4 · S 18 · R 17 · N 13 · G 6 · O 14 · F 5 · A 0 · I 8
 ```
 
 The mark is the two sequences of positions alone. The entry gives their

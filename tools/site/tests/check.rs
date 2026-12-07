@@ -2518,7 +2518,7 @@ fn both_reductions_keep_the_voice_and_a_makers_i_is_still_refused() {
     let file = "entries/0-salt-and-void/crafting.md";
     for reduction in [
         "- Symbolic Reduction\n  - Clauses: THIS MY WISH (T H I S M Y W, 7).\n",
-        "- Symbolic Reduction\n  - SOI: THIS MY WISH ANIMAL VITALITY.\n  - The mark:\n    - THIS MY WISH → T 19 · H 7 · I 8 · S 18 · M 12 · Y 24 · W 22.\n    - ANIMAL VITALITY → A 0 · N 13 · I 8 · M 12 · L 11 · V 21 · T 19 · Y 24.\n",
+        "- Symbolic Reduction\n  - SOI: THIS MY WISH THE STRENGTH OF A TIGER.\n  - The mark:\n    - THIS MY WISH → T 19 · H 7 · I 8 · S 18 · M 12 · Y 24 · W 22.\n    - THE STRENGTH OF A TIGER → T 19 · H 7 · E 4 · S 18 · R 17 · N 13 · G 6 · O 14 · F 5 · A 0 · I 8.\n",
     ] {
         write(s.path(), file, reduction);
         assert_eq!(site::check::voice(s.path()), Vec::<String>::new());

@@ -554,7 +554,7 @@ refuse 3          | The palette carries my own habit.
 refuse 3          | I'm drawn to the ivory chapter ring.
 pass              | Clauses: THIS MY WISH (T H I S M Y W, 7) · A BANISHING (A B N I S H G, 7).
 pass              | The mark: T 19 · H 7 · I 8 · S 18 · M 12 · Y 24 · W 22.
-pass              | The wish: A 0 · N 13 · I 8 · M 12 · L 11 · V 21 · T 19 · Y 24.
+pass              | The wish: T 19 · H 7 · E 4 · S 18 · R 17 · N 13 · G 6 · O 14 · F 5 · A 0 · I 8.
 refuse 3          | I 9 chose copper for the hands.
 pass              | The set holds 4 vowels (I, A, E, U).
 pass              | It holds all five English vowels (A, E, O, and I).
