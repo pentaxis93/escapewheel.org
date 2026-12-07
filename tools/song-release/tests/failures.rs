@@ -502,6 +502,68 @@ fn a_successful_site_step_is_forgotten_even_when_listing_then_fails() {
 }
 
 #[test]
+fn a_successful_feed_is_forgotten_even_when_the_take_fails() {
+    let mut r = Rig::new(1);
+    r.site.fail.set(true);
+    run_at(&mut r, NOW);
+    assert_eq!(r.ledger().job.failing["site"].since, NOW);
+
+    r.site.fail.set(false);
+    r.take.fail = true;
+    for hour in 1..=25 {
+        run_at(&mut r, NOW.plus(hour * 3600));
+        assert!(!r.ledger().job.failing.contains_key("site"));
+    }
+    assert_eq!(r.ledger().job.failing["take"].since, NOW.plus(3600));
+
+    r.site.fail.set(true);
+    let outage = NOW.plus(25 * 3600 + 60);
+    run_at(&mut r, outage);
+    assert_eq!(r.ledger().job.failing["site"].since, outage);
+    assert!(
+        r.mail
+            .sent
+            .borrow()
+            .iter()
+            .all(|mail| { mail.2 != "song-release: site has failed for a day" })
+    );
+    assert!(r.channel.videos.is_empty());
+}
+
+#[test]
+fn a_successful_feed_is_forgotten_even_while_youtube_is_closed() {
+    for quota in [false, true] {
+        let mut r = Rig::new(1);
+        let mut ledger = Ledger::default();
+        let until = Some(NOW.plus(26 * 3600));
+        if quota {
+            ledger.job.quota_until = until;
+        } else {
+            ledger.job.upload_limit_until = until;
+        }
+        r.save(&ledger);
+        r.site.fail.set(true);
+        run_at(&mut r, NOW);
+        assert_eq!(r.ledger().job.failing["site"].since, NOW);
+        let calls = r.channel.kill.calls.get();
+
+        r.site.fail.set(false);
+        for hour in 1..=25 {
+            run_at(&mut r, NOW.plus(hour * 3600));
+            assert!(!r.ledger().job.failing.contains_key("site"));
+        }
+        assert_eq!(r.channel.kill.calls.get(), calls);
+
+        r.site.fail.set(true);
+        let outage = NOW.plus(25 * 3600 + 60);
+        run_at(&mut r, outage);
+        assert_eq!(r.ledger().job.failing["site"].since, outage);
+        assert!(r.mail.sent.borrow().is_empty());
+        assert!(r.channel.videos.is_empty());
+    }
+}
+
+#[test]
 fn a_completed_lock_is_released_even_while_a_child_is_waiting_to_exec() {
     use song_release::ledger::Lock;
     use std::{

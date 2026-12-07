@@ -687,6 +687,7 @@ fn run_locked(
         }
     }
     if !decide::youtube_open(&ledger.job, now) {
+        passed(ledger, settings, "site")?;
         return Ok(());
     }
     let due = decide::due(ledger, &live, now);
@@ -697,6 +698,7 @@ fn run_locked(
     fs::create_dir_all(settings.places.take())
         .map_err(|_| "The take folder could not be prepared.")?;
     if let Err(why) = outside.take.take(&settings.places.take()) {
+        passed(ledger, settings, "site")?;
         return passing_failure(outside, settings, ledger, "take", &why.0, now);
     }
     passed(ledger, settings, "take")?;
