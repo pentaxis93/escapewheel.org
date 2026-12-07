@@ -130,6 +130,55 @@ fn doubtful(r: &mut Rig, session: bool) {
     }
 }
 use song_release::ports::Google;
+
+fn a_recovered_feed_is_forgotten_when_doubt_resolution_fails(method: &'static str) {
+    let mut r = Rig::new(1);
+    doubtful(&mut r, true);
+    r.site.fail.set(true);
+    run_at(&mut r, NOW);
+    assert_eq!(r.ledger().job.failing["site"].since, NOW);
+
+    r.site.fail.set(false);
+    for hour in 1..=25 {
+        r.channel.failures.insert(
+            (method, hour as usize),
+            Google::Unreachable("no token endpoint".into()),
+        );
+        assert!(matches!(
+            run_at(&mut r, NOW.plus(hour * 3600)),
+            Ended::Stopped(_)
+        ));
+        assert_eq!(r.channel.calls[method], hour as usize);
+        assert!(!r.ledger().job.failing.contains_key("site"));
+    }
+    if method == "renew" {
+        assert_eq!(r.ledger().job.failing["token"].since, NOW.plus(3600));
+    }
+
+    r.site.fail.set(true);
+    let outage = NOW.plus(25 * 3600 + 60);
+    run_at(&mut r, outage);
+    assert_eq!(r.ledger().job.failing["site"].since, outage);
+    assert!(
+        r.mail
+            .sent
+            .borrow()
+            .iter()
+            .all(|mail| { mail.2 != "song-release: site has failed for a day" })
+    );
+    assert!(r.channel.videos.is_empty());
+}
+
+#[test]
+fn a_successful_feed_is_forgotten_even_when_doubt_renewal_fails() {
+    a_recovered_feed_is_forgotten_when_doubt_resolution_fails("renew");
+}
+
+#[test]
+fn a_successful_feed_is_forgotten_even_when_the_session_ask_fails() {
+    a_recovered_feed_is_forgotten_when_doubt_resolution_fails("ask");
+}
+
 #[test]
 fn a_send_that_gets_no_answer_leaves_the_song_in_doubt_for_an_hour() {
     let mut r = Rig::new(1);

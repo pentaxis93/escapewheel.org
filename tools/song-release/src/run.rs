@@ -705,44 +705,57 @@ fn run_locked(
     line(outside, "Took the release files.")?;
     let workings = working::workings(&settings.places.take());
     let mut listing = Vec::new();
-    // Resolve the previous upload before a corrected entry can reject its package.
-    for due in due.iter().filter(|d| d.doubt) {
-        let live = due.live;
-        let song = ledger.songs.get_mut(&live.entry).unwrap();
-        for a in &mut song.attempts {
-            if a.outcome == Outcome::Open {
-                a.outcome = Outcome::Unresolved;
-            }
-        }
-        save(ledger, &settings.places)?;
-        match decide::resolve(&ledger.songs[&live.entry]) {
-            decide::Resolve::ListChannel => listing.push(live),
-            decide::Resolve::AskSession { session, size } => {
-                if !renewed {
-                    renew(outside, settings, ledger, now)?;
-                    renewed = true;
-                }
-                match outside.channel.ask(&session, size) {
-                    Ok(Asked::Whole(video)) => {
-                        settle(outside, settings, ledger, live, &video, now)?
-                    }
-                    Ok(Asked::Holds(n))
-                        if n < size
-                            && fs::metadata(
-                                settings.places.videos().join(format!("{}.mp4", live.mp3)),
-                            )
-                            .is_ok_and(|m| m.len() == size) =>
-                    {
-                        begin(ledger, settings, live, Some(session), Some(size), now)?;
-                        send(outside, settings, ledger, live, n, now)?;
-                    }
-                    Ok(_) => listing.push(live),
-                    Err(error) => {
-                        google_failure(outside, settings, ledger, Call::Asking(live), error, now)?
-                    }
+    let resolved = (|| -> Result<(), String> {
+        // Resolve the previous upload before a corrected entry can reject its package.
+        for due in due.iter().filter(|d| d.doubt) {
+            let live = due.live;
+            let song = ledger.songs.get_mut(&live.entry).unwrap();
+            for a in &mut song.attempts {
+                if a.outcome == Outcome::Open {
+                    a.outcome = Outcome::Unresolved;
                 }
             }
+            save(ledger, &settings.places)?;
+            match decide::resolve(&ledger.songs[&live.entry]) {
+                decide::Resolve::ListChannel => listing.push(live),
+                decide::Resolve::AskSession { session, size } => {
+                    if !renewed {
+                        renew(outside, settings, ledger, now)?;
+                        renewed = true;
+                    }
+                    match outside.channel.ask(&session, size) {
+                        Ok(Asked::Whole(video)) => {
+                            settle(outside, settings, ledger, live, &video, now)?
+                        }
+                        Ok(Asked::Holds(n))
+                            if n < size
+                                && fs::metadata(
+                                    settings.places.videos().join(format!("{}.mp4", live.mp3)),
+                                )
+                                .is_ok_and(|m| m.len() == size) =>
+                        {
+                            begin(ledger, settings, live, Some(session), Some(size), now)?;
+                            send(outside, settings, ledger, live, n, now)?;
+                        }
+                        Ok(_) => listing.push(live),
+                        Err(error) => google_failure(
+                            outside,
+                            settings,
+                            ledger,
+                            Call::Asking(live),
+                            error,
+                            now,
+                        )?,
+                    }
+                }
+            }
         }
+        Ok(())
+    })();
+    if let Err(why) = resolved {
+        // No twin has been read; the successful feed is the whole site step.
+        passed(ledger, settings, "site")?;
+        return Err(why);
     }
     let mut ready = Vec::new();
     for due in due.iter().filter(|d| !d.doubt) {
