@@ -5,7 +5,8 @@
 # helper's tests; the icons kept, which are what the small mark draws; two
 # renders alike, byte for byte, cards included; two renders alike of a
 # made-up Wheel with chords, which the browser tests also read; the decision
-# records against the README's index; and the browser tests.
+# records against the README's index; the song's frame against ffmpeg and
+# ffprobe from PATH or Nix at tools/song-release/ffmpeg-pin; and the browser tests.
 set -eu
 cd "$(dirname "$0")/.."
 cargo fmt --check
@@ -17,6 +18,23 @@ sh tools/test/test-take-release.sh
 (cd tools/frames && corepack pnpm install --frozen-lockfile > /dev/null)
 sh tools/build-tool.sh tokens > /dev/null
 sh tools/build-tool.sh site > /dev/null
+sh tools/build-tool.sh song-release > /dev/null
+if command -v ffmpeg > /dev/null 2>&1 && command -v ffprobe > /dev/null 2>&1; then
+    target/bin/song-release prove
+elif command -v nix > /dev/null 2>&1; then
+    memory=$(free -m)
+    printf '%s\n' "$memory"
+    available=$(printf '%s\n' "$memory" | awk '/^Mem:/ { print $7 }')
+    [ -n "$available" ] && [ "$available" -ge 1024 ] || {
+        echo 'bin/check: less than 1 GiB available for Nix' >&2
+        exit 1
+    }
+    pin=$(cat tools/song-release/ffmpeg-pin)
+    nix shell "github:NixOS/nixpkgs/$pin#ffmpeg-headless" --command target/bin/song-release prove
+else
+    echo 'bin/check: ffmpeg and ffprobe or Nix are required' >&2
+    exit 1
+fi
 sh tools/test/test-glossary-links.sh
 sh tools/test/test-adr-index.sh
 target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json
