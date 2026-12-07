@@ -2153,17 +2153,44 @@ fn each_refusal_is_held_in_every_kind_of_source() {
 }
 
 #[test]
-fn the_door_holds_the_operators_welcome_outside_the_voice() {
-    // The welcome is the operator's own words, used as written by their
-    // decision of 2026-12-06, and the check does not read it.
+fn the_door_speaks_to_its_visitor_and_the_maker_speaks_for_themselves() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    write(
-        s.path(),
-        "site/copy/door.md",
-        "# Welcome\n\nPut it where you'll come across it!\n\n[Explore](/wheel/)\n",
-    );
+    let words = "# Welcome\n\nYou are welcome here. I read it the other way around.\n\n[Explore](/wheel/)\n";
+    write(s.path(), "site/copy/door.md", words);
+    let gathered = site::check::texts(s.path());
+    let door = gathered
+        .iter()
+        .find(|t| t.at == "site/copy/door.md")
+        .unwrap();
+    assert_eq!(door.words, words);
+    assert!(door.markdown);
+    assert_eq!(door.place, site::voice::Place::Door);
     assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn the_door_keeps_the_refusals_of_a_collective_maker_and_an_exclamation() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    for (sentence, word, clause) in [
+        ("We keep each face as its code.", "We", 2),
+        ("The faces are our record.", "our", 2),
+        ("You are welcome!", "!", 12),
+    ] {
+        write(
+            s.path(),
+            "site/copy/door.md",
+            &format!("# Welcome\n\n{sentence}\n\n[Explore](/wheel/)\n"),
+        );
+        assert_eq!(
+            site::check::voice(s.path()),
+            [format!(
+                "site/copy/door.md: \"{word}\" breaks clause {clause} of site/voice.md: {}",
+                site::voice::rule(clause)
+            )]
+        );
+    }
 }
 
 #[test]

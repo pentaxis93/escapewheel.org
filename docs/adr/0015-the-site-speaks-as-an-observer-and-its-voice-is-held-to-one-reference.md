@@ -4,7 +4,7 @@ Date: 2026-12-03
 
 ## Status
 
-Accepted, amended 2026-12-04, 2026-12-05, and 2026-12-06.
+Accepted, amended 2026-12-04, 2026-12-05, 2026-12-06, and 2026-12-07.
 
 Recorded on 2026-12-04 from the voice design
 ([2026-12-03-bridges-voice-design.md](../superpowers/specs/2026-12-03-bridges-voice-design.md)),
@@ -51,6 +51,23 @@ the one text of the site that stands outside the reference, and
 `site check` does not read it.
 [ADR 0019](0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)
 records the decision.
+
+Amended 2026-12-07: the operator decided (00:26Z) that the welcome is
+held to the reference, reviewed, read by the checks that apply to it,
+and open to improvement. This supersedes the amendment of 2026-12-06
+that used it as written, left a voice finding unmended, and placed it
+outside the reference and the check. It is the door: it speaks to its
+visitor, and there the maker speaks for themselves, so clauses 1 and 3
+give way there and every other clause holds. A change to what it says
+goes to the operator, since it speaks as them; its wording is improved
+like any text. Reason (theirs): the earlier hold kept a false line,
+insulting to readers, on the page after their objection, beyond review's
+reach. They want their thinking carried, not their words held fixed.
+The reason attributed to the operator in the earlier amendment, that
+these were their own words, was not given by the operator. That
+attribution is corrected here; the earlier amendment is kept.
+[ADR 0019](0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)
+records the same amendment beside the welcome's decisions.
 
 ## Context
 

@@ -7,14 +7,18 @@ and every skill that writes for the site, which reads it here, in the
 repository, or as the site serves it, at `/voice.md`. The decision that the
 voice has one reference is recorded in the repository, under `docs/adr/`.
 
-One text of the site stands outside this reference: the welcome that is
-the home page, `site/copy/door.md`. It is the operator's own text, used as
-written, by their decision of 6 December 2026: it is their own words for
-the first thing a visitor reads, revised until settled, and a word of it
-changes only to fit the site's form, such as a link's address. It
-addresses its reader, which clause 1 refuses everywhere else. A finding
-of the voice on it goes to the operator, and no session mends it. The
-check does not read it.
+The welcome, `site/copy/door.md`, is held to this reference, read by the
+check at its place, and open to improvement. It is the door: it speaks to
+its visitor, and there the maker speaks for themselves. Clauses 1 and 3
+give way there; every other clause holds. A change to what it says goes
+to the operator, since it speaks as them; its wording is improved like any
+text. This is the operator's decision of 7 December 2026 (00:26Z),
+superseding the hold of 6 December 2026 that used the welcome as written,
+changed words only to fit the site's form, and kept it outside review and
+the check. Reason: that hold kept a false line, insulting to readers, on
+the page after the operator objected; their thinking is to be carried,
+not their words held fixed. The reason attributed to the operator in the
+earlier record, that these were their own words, was not given by them.
 
 A clause gives its rule, its reason with the date of the decision behind
 it, one example that passes, and one that fails. An example is drawn from
@@ -45,7 +49,8 @@ decision of 3 December 2026.
 
 ## The general clauses
 
-These hold on every surface. All thirteen are the operator's decision of
+These hold on every surface, with the door's exceptions to clauses 1 and
+3 given below. All thirteen are the operator's decision of
 3 December 2026; where a clause rests on an earlier decision as well, its
 reason names it.
 
@@ -235,10 +240,27 @@ The door's text links no term.
   explain what the Wheel is and why it was made."
 
 The operator's decision of 6 December 2026 set their own welcome in the
-door's place, outside this reference, as this file's opening says. The
-surface's cadence no longer governs a text of the site; the clause is kept
-beside the decision that took its text away. The door's text still links
-no term.
+door's place and superseded this surface's cadence. The aphoristic clause
+is kept as the record of the earlier door. That decision also placed the
+welcome outside the reference; the decision of 7 December 2026 supersedes
+that hold, as this file's opening records.
+
+### The door and the home page: welcome
+
+The door speaks to its visitor, and there the maker speaks for themselves.
+Clauses 1 and 3 give way at this place; every other clause holds. The
+welcome is reviewed and its wording improved like any text of the site.
+A change to what it says goes to the operator, since it speaks as them.
+Its text links no glossary term.
+
+- Reason: the operator decided on 7 December 2026 (00:26Z) that the
+  welcome is held by what it is for. The earlier hold kept a false line,
+  insulting to readers, on the page after their objection; they want
+  their thinking carried, not their words held fixed. This supersedes
+  the hold of 6 December 2026 that placed it outside the reference.
+- Passes: the welcome, at the door: "You are welcome here—browse the
+  faces, listen in, and take your time."
+- Fails, made up, at the door: "We welcome you!"
 
 ### The pages of copy: expository
 
@@ -447,10 +469,11 @@ station's notes may grow at a later casting.
 `site check` holds what a machine can enumerate, and nothing else.
 
 It reads every text a page shows, where it is written: the pages' copy,
-but the welcome's, which stands outside this reference, the Wheel's tellings, its domains' lines and groups, its layers, the
-faces set apart, the site's description and summary, the facets' notes,
-each glossary term's definition, and each section of each entry. A song's
-title and credit are read; its lyrics are verse, and pass unread.
+including the welcome at the door, the Wheel's tellings, its domains'
+lines and groups, its layers, the faces set apart, the site's description
+and summary, the facets' notes, each glossary term's definition, and each
+section of each entry. A song's title and credit are read; its lyrics are
+verse, and pass unread.
 
 It also reads the companion's passages: each fenced block of
 `site/voice-passages.md` that is labeled with a section's name, as that
@@ -467,10 +490,10 @@ holds one is set in double marks.
 
 It refuses four things:
 
-- a second-person pronoun or its contraction, anywhere (clause 1);
+- a second-person pronoun or its contraction, outside the door (clause 1);
 - a first-person plural pronoun or its contraction, anywhere (clause 2);
-- a first-person singular pronoun or its contraction, in any text but an
-  entry's Field notes and Reflections (clause 3);
+- a first-person singular pronoun or its contraction, outside the door and
+  an entry's Field notes and Reflections (clause 3);
 - an exclamation mark, anywhere (clause 12).
 
 It takes for something else the words of a statement set in capitals, as
@@ -487,7 +510,8 @@ The cases below are the check's own test: it reads this block and no other
 part of this file, and must judge every case as it is marked. A case is a
 mark, a bar, and a line of text. The mark is `pass`, or `refuse` with the
 clause's number; `witness` after it sets the case in an entry's Field notes
-or Reflections. A rule of the check is changed here and in the check
+or Reflections, and `door` sets it at the door. Without either mark it
+stands elsewhere. A rule of the check is changed here and in the check
 together.
 
 ```cases
@@ -535,4 +559,8 @@ pass              | The source's own line reads "Behold!" and no more.
 refuse 2 witness  | We watched the second hand turn.
 refuse 1 witness  | You would have seen the glow.
 refuse 12 witness | The glow came back!
+pass door         | You are welcome here.
+pass door         | I read it the other way around.
+refuse 2 door     | We keep each face as its code.
+refuse 12 door    | The face is live!
 ```

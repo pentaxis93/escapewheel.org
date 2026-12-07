@@ -2,9 +2,12 @@
 
 use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 
-/// Where a text stands, for the one rule that depends on it.
+/// Where a text stands, for the rules that depend on its role.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Place {
+    /// The door, where the text speaks to its visitor and the maker speaks
+    /// for themselves.
+    Door,
     /// An entry's Field notes or Reflections, where a first person stands.
     Witness,
     /// Any other text of the site.
@@ -61,22 +64,24 @@ pub fn cases(reference: &str) -> Result<Vec<Case>, String> {
             let (mark, text) = line.split_once('|').ok_or_else(invalid)?;
             let words: Vec<_> = mark.split_whitespace().collect();
             let refused_by = match words.as_slice() {
-                ["pass"] | ["pass", "witness"] => None,
-                ["refuse", clause] | ["refuse", clause, "witness"] => Some(match *clause {
-                    "1" => 1,
-                    "2" => 2,
-                    "3" => 3,
-                    "12" => 12,
-                    _ => return Err(invalid()),
-                }),
+                ["pass"] | ["pass", "witness" | "door"] => None,
+                ["refuse", clause] | ["refuse", clause, "witness" | "door"] => {
+                    Some(match *clause {
+                        "1" => 1,
+                        "2" => 2,
+                        "3" => 3,
+                        "12" => 12,
+                        _ => return Err(invalid()),
+                    })
+                }
                 _ => return Err(invalid()),
             };
             Ok(Case {
                 refused_by,
-                place: if words.last() == Some(&"witness") {
-                    Place::Witness
-                } else {
-                    Place::Elsewhere
+                place: match words.last() {
+                    Some(&"door") => Place::Door,
+                    Some(&"witness") => Place::Witness,
+                    _ => Place::Elsewhere,
                 },
                 text: text.trim().to_owned(),
             })
@@ -105,8 +110,10 @@ pub fn misjudged(reference: &str) -> Result<Vec<String>, String> {
             let mut mark = case
                 .refused_by
                 .map_or_else(|| "pass".to_owned(), |clause| format!("refuse {clause}"));
-            if case.place == Place::Witness {
-                mark.push_str(" witness");
+            match case.place {
+                Place::Door => mark.push_str(" door"),
+                Place::Witness => mark.push_str(" witness"),
+                Place::Elsewhere => {}
             }
             out.push(format!("{:?}, marked {mark}: drew {found:?}", case.text));
         }
@@ -426,9 +433,10 @@ fn judge(text: &str, place: Place, out: &mut Vec<Refusal>) {
     let mut found = Vec::new();
     for (i, word) in words.iter().enumerate() {
         let head = word.text.split(apostrophe).next().unwrap_or("");
-        let clause = if ["you", "your", "yours", "yourself", "yourselves"]
-            .iter()
-            .any(|w| form(head, w))
+        let clause = if place != Place::Door
+            && ["you", "your", "yours", "yourself", "yourselves"]
+                .iter()
+                .any(|w| form(head, w))
         {
             1
         } else if ["we", "us", "our", "ours", "ourselves"]
@@ -522,6 +530,10 @@ mod tests {
             ),
             ("I kept my notes.", Place::Elsewhere, vec![3, 3]),
             ("I kept my notes.", Place::Witness, vec![]),
+            ("I kept my notes for you.", Place::Door, vec![]),
+            ("You're welcome. I'll read it myself.", Place::Door, vec![]),
+            ("We keep our notes for you.", Place::Door, vec![2, 2]),
+            ("You are welcome!", Place::Door, vec![12]),
             (
                 "You would have seen it, as we did.",
                 Place::Witness,
@@ -613,6 +625,18 @@ mod tests {
             place: Place::Witness,
             text: "I chose copper for the hands.".to_owned(),
         }));
+        for (text, refused_by) in [
+            ("You are welcome here.", None),
+            ("I read it the other way around.", None),
+            ("We keep each face as its code.", Some(2)),
+            ("The face is live!", Some(12)),
+        ] {
+            assert!(found.contains(&Case {
+                refused_by,
+                place: Place::Door,
+                text: text.to_owned(),
+            }));
+        }
         // No block, two blocks, and a line that is no case are each refused.
         assert!(cases("# A reference\n\nNo block.\n").is_err());
         let block = "```cases\npass | A line.\n```\n";
@@ -623,6 +647,9 @@ mod tests {
             "refuse | A line.",
             "refuse 4 | A line.",
             "pass 3 | A line.",
+            "pass doorway | A line.",
+            "pass door witness | A line.",
+            "refuse 2 witness door | A line.",
         ] {
             assert!(
                 cases(&format!("```cases\n{line}\n```\n")).is_err(),
@@ -637,6 +664,11 @@ mod tests {
         // A case marked wrongly is named, with what it drew.
         let wrong = "```cases\npass | It is your watch.\nrefuse 2 | A watch of one's own.\nrefuse 1 | We turn it for you.\n```\n";
         assert_eq!(misjudged(wrong).unwrap().len(), 3);
+        let wrong = "```cases\npass door | We keep it.\n```\n";
+        assert_eq!(
+            misjudged(wrong).unwrap(),
+            ["\"We keep it.\", marked pass door: drew [Refusal { clause: 2, word: \"We\" }]"]
+        );
     }
 
     /// A companion with one passage for each section, each with a word.

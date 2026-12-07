@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted, amended 2026-12-06.
+Accepted, amended 2026-12-06 and 2026-12-07.
 
 Recorded on 2026-12-06 from the brief of the change welcome-philosophy and
 the operator's reading of its Philosophy page, each decision with its time
@@ -39,6 +39,23 @@ practice rests on no theory of mind gives way to that account, and the
 site still claims no effect for any face. Reason (theirs): set as the
 maker's account, the two pages agree, and the link lands where its
 thought goes on.
+
+Amended 2026-12-07: the operator decided (00:26Z) that the welcome is held
+by what it is for, reviewed, read by the checks that apply to it, and open
+to improvement. This supersedes the hold in "The welcome (16:40Z)" and its
+21:10Z amendment of 2026-12-06: used as written, changed only to fit the
+site's form, and outside the voice reference and its check. The welcome
+is the door: it speaks to its visitor, and there the maker speaks for
+themselves. Clauses 1 and 3 give way there; every other clause holds. A
+change to what it says goes to the operator, since it speaks as them;
+its wording is improved like any text. Reason (theirs): the earlier hold
+kept a false line, insulting to readers, on the page after their
+objection, beyond review's reach. They want their thinking carried, not
+their words held fixed. The reason attributed to the operator in the
+16:40Z decision and the 21:10Z amendment, that these were their own words,
+was not given by the operator. That attribution is corrected here; the
+old record is kept. The revision and the later paragraphs on Clarke
+stand; this amendment changes how the welcome is held, not its text.
 
 ## Context
 
@@ -87,9 +104,15 @@ to this on the operator's behalf, on 6 December 2026.
 
 ## Consequences
 
-- `site/copy/door.md` holds the welcome, which opens on the home page's
-  title. `site check` holds it to that one level-1 heading and to a link
-  to `/wheel/`, and does not read it for the voice.
+- Superseded as to the voice on 2026-12-07: `site/copy/door.md` holds
+  the welcome, which opens on the home page's title. `site check` holds it
+  to that one level-1 heading and to a link to `/wheel/`, and does not
+  read it for the voice.
+- Under the amendment of 2026-12-07, those structural checks stand, and
+  the welcome is also read for the voice at the door: clauses 1 and 3
+  give way there, and every other clause holds. Its wording is open to
+  improvement; a change to what it says goes to the operator, since it
+  speaks as them.
 - `site/copy/philosophy.md` holds the essay and the discussion. The check
   holds the essay's figure there, as it held it on the home page.
 - Every page that led up to the Wheel at `/` leads to `/wheel/`: a

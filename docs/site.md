@@ -17,18 +17,28 @@ to the Philosophy page's discussion of magic,
 home card's words are the door's heading, or its first paragraph where it opens on
 none, and the home page's search record is titled by them.
 
-The welcome is the operator's own text, used as written, by their decision
-of 6 December 2026 (16:40Z): it is their own words for the first thing a
-visitor reads, revised until settled, and a word of it changes only to fit
-the site's form, such as a link's address. It addresses its reader, which
+Superseded on 7 December 2026: the welcome is the operator's own text,
+used as written, by their decision of 6 December 2026 (16:40Z): it is their
+own words for the first thing a visitor reads, revised until settled, and
+a word of it changes only to fit the site's form, such as a link's address. It addresses its reader, which
 [the voice](#the-voice) refuses everywhere else, so it stands outside the
 voice reference, and `site check` does not read it for the voice.
 
-The text that stands is the operator's revision of 6 December 2026
-(21:10Z), under that decision and for its reason: it is their revision of
-their own words. The three ways in keep their links, laid on the words that
-name them. Its paragraph on Clarke is three paragraphs of their later
-decision (21:26Z), which say that magic was always a psychological
+The operator's decision of 7 December 2026 (00:26Z) supersedes that hold.
+The welcome is reviewed, held to the voice reference, read by its check,
+and open to improvement. It is the door: it speaks to its visitor, and
+there the maker speaks for themselves, so clauses 1 and 3 give way there
+and every other clause holds. A change to what it says goes to the
+operator, since it speaks as them; its wording is improved like any text.
+Reason: the earlier hold kept a false line, insulting to readers, on the
+page after their objection; their thinking is to be carried, not their
+words held fixed. The earlier record's reason, that these were their own
+words, was not given by the operator.
+
+The text that stands is still the operator's revision of 6 December 2026
+(21:10Z), now held as above. The three ways in keep their links, laid on
+the words that name them. Its paragraph on Clarke is three paragraphs of
+their later decision (21:26Z), which say that magic was always a psychological
 technique, with nothing to believe in and no power claimed, before
 "technical manual" leads to the Philosophy page again. Reason (theirs):
 the welcome had to make that turn of its idea plain before it points the
@@ -788,8 +798,10 @@ follow a change to them, and nothing checks these:
 - A domain added or taken away changes what the Philosophy page's copy
   says, `site/copy/philosophy.md`, which names the five domains and the
   four Quarters in words, and what the welcome says, `site/copy/door.md`,
-  which names the Hub and the Four Quarters; the welcome is the operator's
-  to change.
+  which names the Hub and the Four Quarters; a change to what the welcome
+  says goes to the operator, since it speaks as them. Its wording is
+  improved like any text, under the decision recorded
+  [above](#the-home-page-and-its-door).
 - The layers' `title` in `layers.toml` states how many there are.
 
 ## The colophon
@@ -1150,10 +1162,9 @@ skill that writes for the site. [The decision](adr/0015-the-site-speaks-as-an-ob
 records the operator's stance and the reason for one reference.
 
 `site check` reads every text a page shows, where it is written: the pages'
-copy but the door's, the operator's welcome, which stands outside the
-reference ([The home page and its door](#the-home-page-and-its-door)), the
-Wheel's tellings, its domains' text and groups, its layers, the
-faces set apart, the site's description and summary, the facets' notes in
+copy, including the operator's welcome at the door
+([The home page and its door](#the-home-page-and-its-door)), the Wheel's
+tellings, its domains' text and groups, its layers, the faces set apart, the site's description and summary, the facets' notes in
 the program, the glossary's definitions, and each entry's section files.
 Of an entry's song it reads the title and the credit; the lyrics are verse,
 and pass unread.
@@ -1161,10 +1172,10 @@ A glossary source's `cite` and `at` are the source's own words and are not
 read by this check.
 It refuses four things:
 
-- a second-person pronoun or its contraction, anywhere (clause 1);
+- a second-person pronoun or its contraction, outside the door (clause 1);
 - a first-person plural pronoun or its contraction, anywhere (clause 2);
-- a first-person singular pronoun or its contraction, outside an entry's
-  Field notes and Reflections (clause 3); `I` is the capital alone;
+- a first-person singular pronoun or its contraction, outside the door and
+  an entry's Field notes and Reflections (clause 3); `I` is the capital alone;
 - an exclamation mark, anywhere (clause 12).
 
 The check reads a link's label, never its address, and neither code nor a
@@ -1190,8 +1201,8 @@ The reference's last section holds one fenced block marked `cases`. The
 check reads that block and no other part of the reference. Each nonempty
 line is a mark, a bar, and a text; the mark is `pass`, or `refuse` with one
 of the clause numbers 1, 2, 3, or 12. `witness` after the mark sets the text
-in an entry's Field notes or Reflections; without it the text stands
-elsewhere. For example:
+in an entry's Field notes or Reflections, and `door` sets it at the door;
+without either the text stands elsewhere. For example:
 
 ```cases
 refuse 3     | I watched the second hand.

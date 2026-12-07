@@ -27,7 +27,7 @@ pub struct Text {
 /// read is another rule's to report, and is passed over here.
 #[must_use]
 pub fn texts(root: &Path) -> Vec<Text> {
-    use voice::Place::{Elsewhere, Witness};
+    use voice::Place::{Door, Elsewhere, Witness};
 
     let mut out = Vec::new();
     let mut add = |at: String, words: &str, markdown, place| {
@@ -40,14 +40,11 @@ pub fn texts(root: &Path) -> Vec<Text> {
     };
     if let Ok(files) = source::listing(&root.join("site/copy")) {
         for (name, path) in files {
-            // The door holds the operator's welcome, their own words, used
-            // as written by their decision of 2026-12-06: it stands outside
-            // the voice reference, and is not read here.
             if name.ends_with(".md")
-                && name != "door.md"
                 && let Ok(words) = fs::read_to_string(path)
             {
-                add(format!("site/copy/{name}"), &words, true, Elsewhere);
+                let place = if name == "door.md" { Door } else { Elsewhere };
+                add(format!("site/copy/{name}"), &words, true, place);
             }
         }
     }
