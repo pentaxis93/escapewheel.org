@@ -127,6 +127,26 @@ the block for a reader who moves by headings and is set out of sight, as a
 strand's words are. Where an entry has no lyrics the facts open the text,
 with no rule.
 
+The operator's decision of 2026-12-06, recorded in
+[ADR 0018](../docs/adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md),
+supersedes the placement and scrolling behavior above: the left column
+holds the head, face, song, lyrics, statement, facts, and date, and the right
+holds the standfirst and prose. Reason: to keep the focus on the song and
+to keep the sides as near in balance as is natural. The lyrics' heading
+is hidden, and both columns scroll normally.
+
+The operator's decision of 2026-12-07 at 00:00Z supersedes the facts'
+separate rule and hidden heading, and the paired rules around the statement
+under the art. Reason: the left column now reads well, and its lower half
+should use the format the page already has, instead of devices of its own.
+The statement, chord, metadata, and date use `.section` hairlines. The
+first three have anchored `h2.label` headings: Statement of intent, Chord,
+and Metadata. The statement remains in capitals without its own borders;
+the Formulation's quotations retain theirs. Metadata holds a `<div
+class="facts">` grid for the data, tags, and unchanged Share key, with the
+lists' shared label column. Optional blocks bring no empty divider or
+heading. The earlier rules above are kept as history.
+
 The specimen shows the art with the fixture's title and no audio file, the
 lyrics, and the facts. The song was one section after the Function and
 role, with its lyrics in a closed `<details>` and each of the Morphology's

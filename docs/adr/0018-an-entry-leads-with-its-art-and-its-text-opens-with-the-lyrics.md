@@ -158,3 +158,40 @@ the path ends the right column after the taller side. The
 the change, and the [plan](../superpowers/plans/2026-12-06-entry-columns.md)
 gives its implementation and checks. The site's existing prose is kept
 unchanged by the operator's instruction for this rearrangement.
+
+## Amendment: the left column uses the page's dividers and headings
+
+On 2026-12-07 at 00:00Z the operator decided that the lower left column
+uses the page's existing thin dividers and small capitalized headings.
+Reason: the left column now reads well, and its lower half should use the
+format the page already has, instead of devices of its own.
+
+This supersedes the paired rules around the statement under the art, the
+hidden Facts heading, and the chord's paragraph label described above.
+The earlier decisions remain here as history. The placement and reading
+order of the 2026-12-06 amendment, the words of every block, and Share
+remain unchanged.
+
+The statement opens with the prose sections' hairline and an `h2.label`,
+Statement of intent, at `#statement-of-intent`; its quotation stays in
+capitals, with no borders of its own. The chord opens with the same rule
+and an `h2.label`, Chord, at `#chord`. Another ruled section, Metadata at
+`#metadata`, heads the data and tags, which retain their shared label
+column; Share follows them as before. The published date has a hairline
+above it. The three headings carry the sections' usual self-links.
+Metadata gives the lists their own place in the heading outline, so they
+do not fall under Chord. A missing statement, chord, or metadata block
+has no wrapper, heading, or rule; the date's rule stands once even when
+all three are absent. An entry without a song keeps the same format.
+
+The twin and feed follow the new statement label with a Statement of
+intent heading, without moving the statement or changing its words.
+Neither has a Facts heading to rename. The twin keeps its compact head
+list, including place and date; the feed continues to omit that list.
+Neither gains a Metadata section. The Formulation's quotations keep their
+paired rules, and the search index still omits section labels and the
+statement under the art.
+
+The [design](../superpowers/specs/2026-12-07-entry-format-design.md) and
+[plan](../superpowers/plans/2026-12-07-entry-format.md) specify the markup,
+styles, and checks.

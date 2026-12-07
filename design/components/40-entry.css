@@ -28,19 +28,14 @@
 .entry-body .apart-note { font-size: var(--type-body); color: var(--color-ink-quiet); margin-top: var(--space-4); }
 .entry-body .apart-note p { margin: 0; }
 
-.entry-end .published { margin-top: var(--space-6); }
-
-/* An entry's facts, under the art and statement: its chord, its face's data, its
-   tags, and the key, under a fine rule. The data and the tags are two lists with
-   one label column, so that their values begin at one edge. The heading
-   names the block for a reader who moves by headings, and is set out of
-   sight, as a strand's words are. */
-.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-6) var(--space-4); margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-hairline); max-width: calc(var(--measure-text) * 1ch); }
+/* The metadata's data, tags, and key. The two lists share one label column,
+   so their values begin at one edge. The containing section supplies the
+   page's usual divider and heading. */
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-6) var(--space-4); }
 .facts > * { grid-column: 1 / -1; }
 .facts .data, .facts .tags { grid-template-columns: subgrid; }
-/* Without lyrics the facts keep their former unruled opening. */
-.entry:not(:has(.lyrics)) .facts { border-top: 0; padding-top: 0; }
-.facts-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; margin: 0; }
+/* The section's paragraph spacing leaves the existing Share row alone. */
+.facts .share { margin: 0; }
 
 /* An entry's tags: a quiet list in the data's own mono, one row to a
    facet, its label hanging beside its values, each value a link to its
@@ -82,13 +77,13 @@
 .section li > p { margin: 0; }
 /* The statement: set between two fine rules, as printing on a dial's plate,
    in ink, since the accent marks links and active states alone. */
-.section blockquote, .entry-face .statement, .entry-head .statement {
+.section blockquote {
   margin: var(--space-6) 0; padding: var(--space-6) 0; border: 0; border-block: 1px solid var(--color-ink-quiet);
   font: var(--font-weight-medium) var(--type-number)/1.7 var(--font-data); letter-spacing: .18em; text-transform: uppercase; text-wrap: balance;
 }
-.section blockquote p, .entry-face .statement p, .entry-head .statement p { margin: 0; }
-.entry-face .statement { margin: 0; }
-.entry-head .statement { margin: 0 0 var(--space-6); }
+.section blockquote p { margin: 0; }
+/* Under the art, the statement's section supplies its rule and label. */
+.section .statement { margin: 0; padding: 0; border: 0; }
 
 /* The path at a page's foot: its neighbours by name, each with an arrow,
    and between them the page's place. The sides are equal columns and the
@@ -120,7 +115,7 @@
 }
 @media (max-width: 720px) {
   .tags dt { letter-spacing: .12em; }
-  .section blockquote, .entry-face .statement, .entry-head .statement { letter-spacing: .14em; }
+  .section blockquote { letter-spacing: .14em; }
   .path-nav { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
   .path-nav > [rel="up"], .path-nav > :last-child { grid-column: 1; text-align: left; }
   .path-nav > span { display: none; }

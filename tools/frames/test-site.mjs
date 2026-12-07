@@ -470,7 +470,7 @@ window.ready = true;
     p.on("request", r => asked.push(r.url()));
     await p.goto(`${site.origin}${entry}`);
     await ready(p);
-    check(await shown(p, ".share button") && await p.textContent(".share button") === "Copy link", "with no share sheet the action is named Copy link");
+    check(await shown(p, ".share button") && await p.textContent(".share button") === "Share this entry", "with no share sheet the action is named Share this entry");
     const tall = await height(p);
     await p.evaluate(() => { document.querySelector(".share button").hidden = true; });
     check(await height(p) === tall, "its line is as tall with the button hidden, so nothing moves when it shows");
@@ -490,7 +490,7 @@ window.ready = true;
     const p = await context.newPage();
     await p.goto(`${site.origin}${entry}`);
     await ready(p);
-    check(await p.textContent(".share button") === "Share", "with a share sheet the action is named Share");
+    check(await p.textContent(".share button") === "Share this entry", "with a share sheet the action is named Share this entry");
     await p.click(".share button");
     await p.waitForFunction(() => window.shared);
     const shared = await p.evaluate(() => window.shared);
@@ -870,7 +870,7 @@ window.ready = true;
     const found = await p.evaluate(() => {
       const nav = document.querySelector("nav.chord");
       const large = document.querySelector(".entry-face .well").getBoundingClientRect();
-      const section = document.querySelector(".section");
+      const section = document.querySelector(".entry-body .section");
       const after = section.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING;
       const before = document.querySelector(".entry-face").compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING;
       const items = [...nav.querySelectorAll("li")];
@@ -999,14 +999,14 @@ window.ready = true;
       await p.evaluate(() => document.fonts.ready);
       const places = await p.evaluate(() => {
         const box = s => document.querySelector(s).getBoundingClientRect();
-        const head = box(".entry-head"), dial = box(".entry-face .dial"), forms = box(".entry-face .forms"), song = box(".song"), lyrics = box(".entry-face .section"), statement = document.querySelector(".entry-face .statement")?.getBoundingClientRect(), facts = box(".facts"), date = box(".published"), prose = box(".entry-body"), lead = box(".standfirst"), first = box("#function"), path = box(".entry > .path-nav");
-        const left = [head, dial, forms, song, lyrics, statement, facts, date].filter(Boolean);
+        const head = box(".entry-head"), dial = box(".entry-face .dial"), forms = box(".entry-face .forms"), song = box(".song"), lyrics = box('[aria-labelledby="lyrics"]'), statement = document.querySelector('[aria-labelledby="statement-of-intent"]')?.getBoundingClientRect(), chord = document.querySelector("nav.chord")?.getBoundingClientRect(), metadata = box('[aria-labelledby="metadata"]'), date = box(".published"), prose = box(".entry-body"), lead = box(".standfirst"), first = box("#function"), path = box(".entry > .path-nav");
+        const left = [head, dial, forms, song, lyrics, statement, chord, metadata, date].filter(Boolean);
         const label = box("#lyrics");
         return {
           order: left.every((r, i) => i === 0 || r.top >= left[i - 1].bottom - 1),
           columns: left.every(r => r.right <= prose.left) && Math.abs(head.top - lead.top) < 1,
           prose: !!document.querySelector(".standfirst").nextElementSibling?.querySelector("#function") && first.top >= lead.bottom && path.top >= prose.bottom,
-          joined: facts.top - (statement || lyrics).bottom <= 49,
+          joined: (chord || metadata).top - (statement || lyrics).bottom <= 49,
           lyrics: label.width <= 1 && label.height <= 1 && document.getElementById("lyrics").textContent === "Lyrics",
           flow: getComputedStyle(document.querySelector(".entry-face")).position === "static",
         };
@@ -1056,20 +1056,35 @@ window.ready = true;
       check(hidden && shown && Math.abs(after - before) < 1, `at ${width} px the song's heading does not move when the forms' control shows (${Math.round(before)} then ${Math.round(after)}, hidden ${hidden}, shown ${shown})`);
       await p.close();
     }
-    // One label column, the facts' heading out of sight, and nothing
-    // sideways, with tags of two words in the list.
+    // The lower left column uses the prose's hairlines and labels. The
+    // lists keep one label column and tags of two words fit the screen.
     for (const width of [1280, 390, 360]) {
       const p = await full.newPage({ viewport: { width, height: 900 } });
       await p.goto(entry);
       const facts = await p.evaluate(() => {
         const left = s => document.querySelector(s).getBoundingClientRect().left;
-        const label = document.querySelector(".facts-label").getBoundingClientRect();
-        const first = document.querySelector(".facts > :not(.facts-label)").getBoundingClientRect();
-        const block = document.querySelector(".facts").getBoundingClientRect();
-        return { data: left(".facts .data dd"), tags: left(".facts .tags dd"), label: label.width <= 1 && label.height <= 1, room: first.top - block.top };
+        const label = document.getElementById("metadata");
+        const first = document.querySelector(".facts > :first-child").getBoundingClientRect();
+        const prose = getComputedStyle(document.querySelector(".entry-body .section"));
+        const heading = getComputedStyle(document.querySelector(".entry-body h2.label"));
+        const sameLabel = h => {
+          const style = getComputedStyle(h);
+          return h.tagName === "H2" && ["font", "letterSpacing", "textTransform", "color"].every(k => style[k] === heading[k]) && h.getBoundingClientRect().height > 1 && h.querySelector(`a.anchor[href="#${h.id}"]`);
+        };
+        const blocks = [document.querySelector('[aria-labelledby="statement-of-intent"]'), document.querySelector("nav.chord"), label.parentElement, document.querySelector(".published").parentElement].filter(Boolean);
+        const rules = blocks.length === 4 && blocks.every(block => {
+          const style = getComputedStyle(block);
+          return block.classList.contains("section") && style.borderTopWidth === "1px" && style.borderTopStyle === "solid" && style.borderTopColor === prose.borderTopColor;
+        });
+        const quote = document.querySelector(".entry-face .statement");
+        const plain = !quote || ["borderTopWidth", "borderBottomWidth"].every(k => getComputedStyle(quote)[k] === "0px");
+        const headings = blocks.flatMap(b => [...b.querySelectorAll(":scope > h2")]);
+        const labels = headings.length === 3 && headings.every(sameLabel) && headings.map(h => h.firstChild.textContent.trim()).join("|") === "Statement of intent|Chord|Metadata";
+        const share = getComputedStyle(document.querySelector(".share"));
+        return { data: left(".facts .data dd"), tags: left(".facts .tags dd"), label: label.textContent.startsWith("Metadata") && first.top > label.getBoundingClientRect().bottom, rules, plain, labels, share: share.marginTop === "0px" && share.marginBottom === "0px" };
       });
       check(Math.abs(facts.data - facts.tags) < 1, `at ${width} px the data's values and the tags' values begin at one left edge (${facts.data} and ${facts.tags})`);
-      check(facts.label && facts.room <= 30, `at ${width} px the facts' heading is out of sight and takes no room (${facts.room} px above the first of the facts)`);
+      check(facts.label && facts.rules && facts.plain && facts.labels && facts.share, `at ${width} px Statement of intent, Chord, Metadata, and the date use the prose's format and Share keeps its spacing (${JSON.stringify(facts)})`);
       check(await sideways(p), `at ${width} px the entry with its song, its lyrics and its facts does not scroll sideways`);
       await p.close();
     }

@@ -447,19 +447,17 @@ fn without(html: &str, open: &str, close: &str) -> String {
 /// its record carries it apart, as it carries an entry's tags; so are an
 /// entry's number and the day it was published, and the labels over a
 /// page's sections, which every entry shares, the Lyrics heading, which the
-/// lyrics under it already name, and the heading over an entry's facts,
-/// which no page shows. The page's navigation, the
+/// lyrics under it already name. The page's navigation, the
 /// control of a face's forms, the data list and each heading's link to
 /// itself are left out too, since none is what a reader searches for; so
 /// is the Wheel's page's figure, whose words the map under it holds, and an
-/// entry's statement in its head, whose words its Formulation holds.
+/// entry's statement under the art, whose words its Formulation holds.
 fn text_of(html: &str) -> String {
     let mut html = html.to_owned();
     for (open, close) in [
         ("<h1", "</h1>"),
         ("<h2 class=\"label\"", "</h2>"),
         ("<h2 class=\"label lyrics-label\"", "</h2>"),
-        ("<h2 class=\"facts-label\"", "</h2>"),
         ("<section class=\"package\"", "</section>"),
         ("<div class=\"number\"", "</div>"),
         ("<div class=\"published\"", "</div>"),
@@ -1335,7 +1333,7 @@ fn format_words(version: &str) -> String {
 /// `site/share.js` shows where the device can share or copy a link, and a
 /// place for its quiet word that the link was copied. The paragraph keeps
 /// its height while the button is hidden, so nothing moves when it shows.
-const SHARE: &str = "<p class=\"share\"><button type=\"button\" hidden>Share</button><span role=\"status\"></span></p>\n<script type=\"module\" src=\"/assets/share.js\"></script>\n";
+const SHARE: &str = "<p class=\"share\"><button type=\"button\" hidden>Share this entry</button><span role=\"status\"></span></p>\n<script type=\"module\" src=\"/assets/share.js\"></script>\n";
 
 /// The face's code, as served beside the pages.
 fn code(face: &Face) -> String {
@@ -2380,16 +2378,15 @@ fn entry_step(entry: &Entry) -> Step {
 /// casting order, each over its name. The page's own face stands in its
 /// place among them, drawn as the others are; it alone is no link, and a
 /// screen reader hears that it is the current page. The others lead to
-/// their entries. A station's only face has no chord. Its label is no
-/// heading: on an entry's page the chord stands among the facts, under
-/// their heading, and a heading of its own would set the lists that follow
-/// it under the chord.
+/// their entries. A station's only face has no chord. Its heading names
+/// this navigation alone: the lists that follow have their own Metadata
+/// heading, so they do not fall under the chord in the page's outline.
 fn chord_nav(entry: &Entry, of: &[&Kept], links: &Links) -> String {
     if of.len() < 2 {
         return String::new();
     }
     let mut out = format!(
-        "<nav class=\"chord\" aria-label=\"Chord\"><p class=\"label\">{}</p>\n<ol class=\"chord-faces\">\n",
+        "<nav class=\"section chord\" aria-labelledby=\"chord\"><h2 class=\"label\" id=\"chord\">{} <a class=\"anchor\" href=\"#chord\" aria-label=\"Link to Chord\">#</a></h2>\n<ol class=\"chord-faces\">\n",
         links.named("chord", "Chord")
     );
     for (e, face) in of {
@@ -2431,17 +2428,16 @@ fn section(entry: &Entry, label: &str, text: &str, links: &Links) -> Result<Stri
 }
 
 /// The statement under the art, where the entry has one: its quote, set as
-/// the Formulation sets it, with no term linked.
+/// capitals, with the section's usual heading and no term linked.
 fn statement(entry: &Entry) -> Result<Option<String>, String> {
     let Some(quote) = entry.statement() else {
         return Ok(None);
     };
     let html =
         markdown::render(quote).map_err(|e| format!("entries/{}: statement: {e}", entry.slug))?;
-    Ok(Some(html.replacen(
-        "<blockquote>",
-        "<blockquote class=\"statement\">",
-        1,
+    let quote = html.replacen("<blockquote>", "<blockquote class=\"statement\">", 1);
+    Ok(Some(format!(
+        "<section class=\"section\" aria-labelledby=\"statement-of-intent\"><h2 class=\"label\" id=\"statement-of-intent\">Statement of intent <a class=\"anchor\" href=\"#statement-of-intent\" aria-label=\"Link to Statement of intent\">#</a></h2>\n{quote}</section>\n"
     )))
 }
 
@@ -2631,16 +2627,16 @@ fn entry_page(
     if let Some(quote) = statement(entry)? {
         art.push_str(&quote);
     }
-    // The facts keep their order and form. Render them before the sections
+    // The facts keep their order. Render them before the sections
     // as before, preserving both blocks' glossary links as they move.
     let chord = chord_nav(entry, chord, links);
     let data = face.map_or_else(String::new, |face| data_list(entry, face, settings, links));
     let tags = tag_list(entry, words);
-    let facts = if chord.is_empty() && data.is_empty() && tags.is_empty() {
+    let metadata = if data.is_empty() && tags.is_empty() {
         String::new()
     } else {
         format!(
-            "<section class=\"facts\" aria-labelledby=\"facts\"><h2 class=\"facts-label\" id=\"facts\">Facts</h2>\n{chord}{data}{tags}{}</section>\n",
+            "<section class=\"section\" aria-labelledby=\"metadata\"><h2 class=\"label\" id=\"metadata\">Metadata <a class=\"anchor\" href=\"#metadata\" aria-label=\"Link to Metadata\">#</a></h2>\n<div class=\"facts\">\n{data}{tags}{}</div></section>\n",
             if face.is_some() { SHARE } else { "" },
         )
     };
@@ -2657,7 +2653,7 @@ fn entry_page(
         None => apart_step(entry, apart),
     };
     Ok(format!(
-        "<article class=\"entry\">\n<div class=\"entry-opening\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{art}</div>\n</div>\n<div class=\"entry-body\">\n{intro}{sections}</div>\n<div class=\"entry-end\">\n{facts}<div class=\"published\">Published {}</div>\n</div>\n{}</article>\n",
+        "<article class=\"entry\">\n<div class=\"entry-opening\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{art}</div>\n</div>\n<div class=\"entry-body\">\n{intro}{sections}</div>\n<div class=\"entry-end\">\n{chord}{metadata}<div class=\"section\"><div class=\"published\">Published {}</div></div>\n</div>\n{}</article>\n",
         time(&entry.facts.published),
         path_nav(before.map(entry_step), up, after.map(entry_step)),
     ))
@@ -3065,7 +3061,7 @@ mod twin {
         // under it: a reader of Markdown has no dial above the title to say
         // what it is the title of.
         if let Some(quote) = entry.statement() {
-            let _ = write!(out, "\n{}", ensure_newline(quote));
+            let _ = write!(out, "\n## Statement of intent\n\n{}", ensure_newline(quote));
         }
         if let Some(song) = &entry.facts.song {
             let _ = write!(out, "\n## Song\n\n{}\n", song.title);
@@ -3364,6 +3360,7 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
     // The statement, then the song, its lyrics, and the sections as the
     // entry holds them.
     if let Some(quote) = entry.statement() {
+        out.push_str("<h2>Statement of intent</h2>\n");
         out.push_str(
             &markdown::render(quote)
                 .map_err(|e| format!("entries/{}: statement: {e}", entry.slug))?,

@@ -1,15 +1,17 @@
 // The share action under an entry's data: one button, which hands the
-// page's address to the device's own share sheet where there is one, and
+// entry's address to the device's own share sheet where there is one, and
 // otherwise copies it. Nothing is sent to any share service.
 //
-//   <p class="share"><button type="button" hidden>Share</button>
+//   <p class="share"><button type="button" hidden>Share this entry</button>
 //     <span role="status"></span></p>
 //
 // The rules:
-// - what is shared is the page's canonical address and its title;
-// - where the device has a share sheet (the Web Share API), the button is
-//   named Share and opens it; a sheet the reader closes is no failure;
-// - where it has none but can copy, the button is named Copy link, and
+// - what is shared is the entry's canonical address and its title;
+// - the button keeps one name, Share this entry, on a phone and on a
+//   desktop alike, so that it says the entry itself is what is shared;
+// - where the device has a share sheet (the Web Share API), the button
+//   opens it; a sheet the reader closes is no failure;
+// - where it has none but can copy, the button copies the address, and
 //   after copying its status says "Link copied" for a few seconds;
 // - where the device can do neither, or without script, the button stays
 //   hidden. Its paragraph keeps its height either way.
@@ -23,7 +25,6 @@ for (const share of document.querySelectorAll(".share")) {
   const sheet = typeof navigator.share === "function";
   const copies = typeof navigator.clipboard?.writeText === "function";
   if (!sheet && !copies) continue;
-  if (!sheet) button.textContent = "Copy link";
   button.hidden = false;
   let clearing;
   button.addEventListener("click", async () => {

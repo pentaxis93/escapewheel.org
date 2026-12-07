@@ -30,12 +30,13 @@
 .station.chord, .map-face.chord { grid-template-columns: minmax(0, 1fr); }
 .station.chord > .faces, .map-face.chord > .faces { width: 100%; }
 /* The chord on a face's page: every face of its station, the page's own
-   among them and marked only by not being a link, under one label, at the
-   head of the entry's facts. */
-nav.chord { --dial-size: var(--geometry-face-small); --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); margin: 0; max-width: calc(var(--measure-text) * 1ch); }
-nav.chord .label { display: block; margin: 0 0 var(--space-3); }
+   among them and marked only by not being a link, under the page's usual
+   section heading, before the metadata. */
+nav.chord { --dial-size: var(--geometry-face-small); --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); }
 .chord-faces { --chord-gap: var(--space-4); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--geometry-face-least) + 2 * var(--dial-ring)), 1fr)); gap: var(--chord-gap); }
-.chord-faces > li { max-width: var(--well-size); min-width: 0; display: grid; justify-items: start; gap: var(--space-2); }
+/* The section's prose-list indents and markers do not apply to the dials. */
+nav.chord .chord-faces { margin: 0; padding: 0; }
+.chord-faces > li { margin: 0; padding: 0; max-width: var(--well-size); min-width: 0; display: grid; justify-items: start; gap: var(--space-2); }
 .chord-faces .face-link { width: 100%; }
 .chord-faces .well { width: 100%; padding: var(--dial-ring); }
 .chord-faces .ticks { display: none; }

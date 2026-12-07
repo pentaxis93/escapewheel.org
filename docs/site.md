@@ -238,6 +238,29 @@ station lists its faces. An entry holds:
   and no heading. The face's data and the tags are two lists with one label
   column.
 
+  The operator's decision of 2026-12-06 supersedes the placements above:
+  the wide page's left column holds the head, face, song and lyrics,
+  statement, facts through Share, and published date; the right holds the
+  standfirst and six prose sections, ending with the path. Reason: to keep
+  the focus on the song and to keep the sides as near in balance as is
+  natural. Neither column stays in view while the other scrolls. On one
+  column the reading order is the head, face, song and lyrics, statement,
+  standfirst and prose, facts, date, and path. The lyrics keep their heading
+  and anchor, but the heading is out of sight. The earlier account above
+  is kept as history; [ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
+  records the amendment.
+
+  On 2026-12-07 at 00:00Z the operator superseded the hidden Facts heading
+  and the chord's paragraph label with the page's ordinary ruled sections
+  and small capitalized `h2.label` headings. Reason: the left column now
+  reads well, and its lower half should use the format the page already
+  has, instead of devices of its own. Chord at `#chord` has its own heading;
+  Metadata at `#metadata` heads the face's data and tags, whose label column
+  stays shared. Share follows unchanged. A hairline precedes the published
+  date. The new headings have the sections' self-links. Missing content
+  has no section, heading, or divider, and the remaining dividers stand
+  singly. The 2026-12-06 placement and reading order remain in force.
+
   The order of the six sections is the operator's decision of 2026-12-03
   (14:12Z), recorded in
   [ADR 0016](adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
@@ -261,6 +284,20 @@ station lists its faces. An entry holds:
   file is never taken, and with no `formulation.md`, or one that opens
   otherwise, the head has none. It links no term, is left out of the search
   text, and is set once more, where it stands, in the Formulation.
+
+  The decision of 2026-12-06 moves that first statement under the lyrics,
+  as recorded above. The operator's decision of 2026-12-07 at 00:00Z
+  supersedes its paired rules there, for the same reason as the other
+  left-column changes: one `.section` hairline and the heading Statement
+  of intent at `#statement-of-intent` now precede the quotation, which
+  stays in capitals. The heading is an `h2.label` with the sections'
+  self-link. With no opening quotation there is no statement section or
+  divider. The earlier account is kept here; the extraction of the quote,
+  its words, its exclusion from search, and its place in the Formulation
+  remain as before. The twin and feed also name it Statement of intent,
+  keeping their existing order. Neither has a Facts heading to rename:
+  the twin keeps its compact head list, including place and date, and the
+  feed omits the list. Neither gains a Metadata heading.
 
   Nothing is folded. No page of the site renders a `<details>` element: every
   section stands open, in full, as a page of a book holds all of its text.

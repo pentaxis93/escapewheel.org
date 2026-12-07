@@ -51,6 +51,8 @@ while IFS="$tab" read -r n face name day; do
   printf 'Made up for the tests.\n\n> A statement\n' > "$e/formulation.md"
   if [ "$first" = yes ]; then
     first=no
+    # An opening quotation exercises the statement's section and divider.
+    printf '> A STATEMENT MADE UP FOR THE TESTS\n\nIts derivation.\n' > "$e/formulation.md"
     # Its tags stand before the table, which ends the file's own keys; one
     # value is of two words, and the credit is long enough to turn.
     printf 'tags = ["condition:made-up", "state:diffused-awareness", "element:void"]\n' >> "$e/entry.toml"

@@ -888,7 +888,10 @@ fn the_preview_adds_the_specimen_and_draws_no_cards() {
     rendered(s.path(), &out, true);
     assert!(out.join("design/index.html").is_file());
     let specimen = fs::read_to_string(out.join("design/index.html")).unwrap();
-    assert!(specimen.contains("<nav class=\"chord\""), "{specimen}");
+    assert!(
+        specimen.contains("<nav class=\"section chord\""),
+        "{specimen}"
+    );
     assert!(out.join("faces/panthera/resources.json").is_file());
     assert!(!out.join("card.png").exists());
     // Its pages name each card at the path it would be drawn at.
@@ -901,13 +904,13 @@ fn the_preview_adds_the_specimen_and_draws_no_cards() {
 }
 
 #[test]
-fn the_specimen_shows_the_heads_statement_and_no_disclosure() {
+fn the_specimen_shows_the_named_statement_and_no_disclosure() {
     let s = site();
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let specimen = fs::read_to_string(out.join("design/index.html")).unwrap();
-    // The specimen keeps its original head example, with the statement
-    // after the standfirst and before the published date.
+    // The specimen shows the statement's section and the current reading
+    // order, before the standfirst and published date.
     let at = |needle: &str| {
         specimen
             .find(needle)
@@ -917,8 +920,10 @@ fn the_specimen_shows_the_heads_statement_and_no_disclosure() {
     let statement = at("<blockquote class=\"statement\">");
     let published = at("class=\"published\"");
     assert!(
-        standfirst < statement && statement < published,
-        "the statement is not between the standfirst and the day published"
+        at("id=\"statement-of-intent\"") < statement
+            && statement < standfirst
+            && standfirst < published,
+        "the statement's heading and quotation precede the standfirst and date"
     );
     // Nothing on the site is folded, so the specimen shows no disclosure.
     assert!(
@@ -955,8 +960,7 @@ fn the_specimen_shows_the_song_and_the_morphologys_lists_open() {
     );
     assert!(!song.contains("class=\"lyrics\""), "{song}");
     // The specimen shows the art, the lyrics in a section of their own,
-    // and the facts in theirs: the chord, whose label is no
-    // heading, the data, the tags and the key.
+    // the chord with its own heading, and the metadata with its lists and key.
     assert_in_order(
         &specimen,
         &[
@@ -965,8 +969,8 @@ fn the_specimen_shows_the_song_and_the_morphologys_lists_open() {
             "<section class=\"section\" aria-labelledby=\"lyrics\"",
             "<h2 class=\"label\" id=\"lyrics\">Lyrics ",
             "<div class=\"lyrics\">",
-            "<section class=\"facts\" aria-labelledby=\"facts\"><h2 class=\"facts-label\" id=\"facts\">Facts</h2>",
-            "<nav class=\"chord\" aria-label=\"Chord\"><p class=\"label\">Chord</p>",
+            "<nav class=\"section chord\" aria-labelledby=\"chord\"><h2 class=\"label\" id=\"chord\">Chord ",
+            "<section class=\"section\" aria-labelledby=\"metadata\"><h2 class=\"label\" id=\"metadata\">Metadata ",
             "<dl class=\"data\">",
             "<dl class=\"tags\" aria-label=\"Tags\">",
             "<p class=\"share\">",
@@ -2901,7 +2905,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
     assert_in_order(
         &page,
         &[
-            "<div class=\"entry-end\">\n<section class=\"facts\"",
+            "<div class=\"entry-end\">\n<section class=\"section\" aria-labelledby=\"metadata\"",
             "</dl>\n<dl class=\"tags\" aria-label=\"Tags\">",
             "</dl>\n<p class=\"share\">",
         ],
@@ -3380,7 +3384,7 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
     // or copy; its place is kept, so nothing moves when it appears. No
     // other site's share address is on the page.
     for part in [
-        "<p class=\"share\"><button type=\"button\" hidden>Share</button><span role=\"status\"></span></p>",
+        "<p class=\"share\"><button type=\"button\" hidden>Share this entry</button><span role=\"status\"></span></p>",
         "<script type=\"module\" src=\"/assets/share.js\"></script>",
     ] {
         assert!(
@@ -5048,11 +5052,9 @@ fn a_faces_page_shows_its_chord_at_the_head_of_its_facts() {
     rendered(s.path(), &out, true);
     let page = fs::read_to_string(out.join("entries/2-meniscus/index.html")).unwrap();
     let body = &page[page.find("<div class=\"entry-end\">\n").unwrap()..];
-    // The chord leads the facts in the left column; its label is a
-    // label and no heading, so that the lists after it stand under the
-    // facts' own.
+    // The chord has its own heading; the lists after it stand under Metadata.
     assert!(
-        body.starts_with("<div class=\"entry-end\">\n<section class=\"facts\" aria-labelledby=\"facts\"><h2 class=\"facts-label\" id=\"facts\">Facts</h2>\n<nav class=\"chord\" aria-label=\"Chord\"><p class=\"label\"><a class=\"term\" href=\"/glossary/#chord\">Chord</a></p>"),
+        body.starts_with("<div class=\"entry-end\">\n<nav class=\"section chord\" aria-labelledby=\"chord\"><h2 class=\"label\" id=\"chord\"><a class=\"term\" href=\"/glossary/#chord\">Chord</a> "),
         "{body}"
     );
     let nav = &body[..body.find("</nav>").unwrap()];
@@ -5071,11 +5073,12 @@ fn a_faces_page_shows_its_chord_at_the_head_of_its_facts() {
         nav.contains("<a class=\"name\" href=\"/entries/2-tide-basin/\">Tide Basin</a>"),
         "{nav}"
     );
-    // The face's data, the tags and the key follow it, in the facts.
+    // The face's data, the tags, and the key follow it, under Metadata.
     assert_in_order(
         body,
         &[
             "</nav>",
+            "id=\"metadata\"",
             "<dl class=\"data\">",
             "<dl class=\"tags\"",
             "class=\"share\"",
@@ -5084,7 +5087,7 @@ fn a_faces_page_shows_its_chord_at_the_head_of_its_facts() {
     );
     // A station's only face has no chord.
     let cupel = fs::read_to_string(out.join("entries/3-cupel/index.html")).unwrap();
-    assert!(!cupel.contains("class=\"chord\""), "{cupel}");
+    assert!(!cupel.contains("class=\"section chord\""), "{cupel}");
     let twin = fs::read_to_string(out.join("entries/2-meniscus/index.md")).unwrap();
     assert!(
         twin.contains("- Chord: [Tide Basin](/entries/2-tide-basin/index.md), Meniscus, [Nadir](/entries/2-nadir/index.md)\n"),
@@ -5202,6 +5205,7 @@ fn the_statement_stands_under_the_art_before_the_stations_line() {
     let s = entry_with(None, &[]);
     let page = entry_page_of(&s);
     assert!(!page.contains("class=\"statement\""), "{page}");
+    assert!(!page.contains("id=\"statement-of-intent\""), "{page}");
 
     // One that opens with a quote has it set after the face and before
     // the standfirst in the reading order.
@@ -5213,6 +5217,8 @@ fn the_statement_stands_under_the_art_before_the_stations_line() {
         )],
     );
     let page = entry_page_of(&s);
+    let section = section_of(&page, "statement-of-intent");
+    assert!(section.contains("<h2 class=\"label\" id=\"statement-of-intent\">Statement of intent <a class=\"anchor\" href=\"#statement-of-intent\" aria-label=\"Link to Statement of intent\">#</a></h2>"), "{section}");
     let statement = "<blockquote class=\"statement\">\n<p>THIS MY WISH ONE BELL</p>\n</blockquote>";
     let at = page
         .find(statement)
@@ -5299,9 +5305,10 @@ fn an_entry_leaves_no_gap_for_a_section_it_does_not_hold() {
             "id=\"field-notes\"",
         ],
     );
+    // Its three sections and its Metadata, which the kept face's data fills.
     assert_eq!(
         page.matches("<section class=\"section\"").count(),
-        3,
+        4,
         "{page}"
     );
     assert!(!page.contains("class=\"provenance\""), "{page}");
@@ -5422,6 +5429,7 @@ fn the_twin_takes_the_pages_order_whole() {
         &twin,
         &[
             "- Code: ",
+            "\n## Statement of intent\n",
             "\n> THIS MY WISH ONE BELL\n",
             "\n## Function and role\n",
             "\n## Operational synthesis\n",
@@ -5455,6 +5463,7 @@ fn the_feed_takes_the_same_order_and_keeps_each_items_id_and_dates() {
     assert_in_order(
         content,
         &[
+            "<h2>Statement of intent</h2>",
             "<blockquote>",
             "<h2>Function and role</h2>",
             "<h2>Operational synthesis</h2>",
@@ -5465,7 +5474,10 @@ fn the_feed_takes_the_same_order_and_keeps_each_items_id_and_dates() {
         ],
     );
     assert!(!content.contains("Provenance"), "{content}");
-    assert!(content.starts_with("<blockquote>"), "{content}");
+    assert!(
+        content.starts_with("<h2>Statement of intent</h2>\n<blockquote>"),
+        "{content}"
+    );
     // The item is as it went out: its id and its dates are the base's.
     // Its entry was never corrected, so its updated is its published.
     assert_eq!(
@@ -5546,7 +5558,11 @@ fn a_song_and_its_lyrics_stand_with_the_face_before_the_prose() {
         ],
     );
     assert!(!art.contains("Link to Lyrics"), "{art}");
-    for other in ["<dl class=\"data\"", "class=\"share\"", "class=\"chord\""] {
+    for other in [
+        "<dl class=\"data\"",
+        "class=\"share\"",
+        "class=\"section chord\"",
+    ] {
         assert!(!art.contains(other), "{other} is in the art: {art}");
     }
     assert!(
@@ -5560,7 +5576,7 @@ fn a_song_and_its_lyrics_stand_with_the_face_before_the_prose() {
             "id=\"function\"",
             "id=\"synthesis\"",
             "<div class=\"entry-end\">",
-            "id=\"facts\"",
+            "id=\"metadata\"",
             "<dl class=\"data\">",
             "class=\"share\"",
             "class=\"published\"",
@@ -5598,7 +5614,7 @@ fn the_pages_headings_keep_the_lyrics_named_and_the_facts_after_the_sections() {
             "<h2 class=\"label\" id=\"synthesis\">",
             "<h2 class=\"label\" id=\"formulation\">",
             "<h2 class=\"label\" id=\"crafting\">",
-            "<h2 class=\"facts-label\" id=\"facts\">",
+            "<h2 class=\"label\" id=\"metadata\">",
         ],
         "{article}"
     );
@@ -5611,7 +5627,7 @@ fn an_instrumental_has_its_song_and_no_lyrics() {
     assert!(!page.contains("id=\"lyrics\""), "{page}");
     assert_in_order(
         &body,
-        &["class=\"standfirst\"", "id=\"function\"", "id=\"facts\""],
+        &["class=\"standfirst\"", "id=\"function\"", "id=\"metadata\""],
     );
 }
 
@@ -5641,7 +5657,7 @@ fn an_entry_without_a_song_keeps_the_face_statement_prose_and_facts() {
             "<div class=\"entry-body\">",
             "class=\"standfirst\"",
             "id=\"function\"",
-            "<div class=\"entry-end\">\n<section class=\"facts\"",
+            "<div class=\"entry-end\">\n<section class=\"section\" aria-labelledby=\"metadata\"",
             "<dl class=\"data\">",
             "class=\"share\"",
             "class=\"published\"",
@@ -5670,7 +5686,8 @@ fn the_search_record_of_a_song_holds_its_title_credit_and_lyrics_and_no_fact() {
         ],
     );
     for out_of_it in [
-        "Facts",
+        "Metadata",
+        "Statement of intent",
         "Lyrics",
         "watchface.xml",
         "Link to the song",
@@ -5723,7 +5740,7 @@ fn moving_the_facts_preserves_their_glossary_links() {
     let page = fs::read_to_string(out.join("entries/2-meniscus/index.html")).unwrap();
     let href = "href=\"/glossary/#chord\"";
     assert_eq!(page.matches(href).count(), 1, "{page}");
-    assert_in_order(&page, &["id=\"function\"", "id=\"facts\"", href]);
+    assert_in_order(&page, &["id=\"function\"", href, "id=\"metadata\""]);
     assert!(!section_of(&page, "function").contains(href), "{page}");
 }
 
@@ -5753,8 +5770,85 @@ fn a_face_not_kept_holds_its_song_under_its_empty_well() {
             "<div class=\"entry-body\">",
         ],
     );
-    // It has no chord, no data and no tags, so it has no facts.
+    // It has no chord, no data, and no tags, so only the date has a rule.
     assert!(!page.contains("class=\"facts\""), "{page}");
+    assert!(!page.contains("id=\"metadata\""), "{page}");
+    assert!(!page.contains("id=\"chord\""), "{page}");
+    assert!(!page.contains("id=\"statement-of-intent\""), "{page}");
+    assert!(
+        page.contains(
+            "<div class=\"entry-end\">\n<div class=\"section\"><div class=\"published\">Published "
+        ),
+        "{page}"
+    );
+
+    // Tags alone still have Metadata, even without a kept face or song.
+    fs::remove_dir_all(&out).unwrap();
+    // Its crafting describes a song, which this entry no longer has.
+    fs::remove_file(s.path().join("entries/1-meniscus/crafting.md")).unwrap();
+    fs::write(s.path().join("entries/1-meniscus/entry.toml"), "number = 1\nname = \"Meniscus\"\nface = \"meniscus\"\npublished = 2026-11-26\ntags = [\"element:water\"]\n").unwrap();
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("entries/1-meniscus/index.html")).unwrap();
+    let metadata = section_of(&page, "metadata");
+    assert!(metadata.contains("<dl class=\"tags\""), "{metadata}");
+    for absent in [
+        "<dl class=\"data\"",
+        "class=\"share\"",
+        "id=\"song\"",
+        "id=\"chord\"",
+        "id=\"statement-of-intent\"",
+    ] {
+        assert!(!page.contains(absent), "{absent} in {page}");
+    }
+}
+
+#[test]
+fn a_chord_without_kept_faces_or_tags_has_no_empty_metadata_section() {
+    let s = site();
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nfaces = [\"meniscus\", \"nadir\"]\n",
+            "Told.\n",
+        )],
+    );
+    common::unkept_entry(s.path(), 0, "meniscus", "Meniscus");
+    common::unkept_entry(s.path(), 0, "nadir", "Nadir");
+    common::write(
+        s.path(),
+        "entries/0-meniscus/formulation.md",
+        "> A STATEMENT WITHOUT A KEPT FACE\n\nThe derivation.\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    for (name, statement) in [("meniscus", true), ("nadir", false)] {
+        let page = fs::read_to_string(out.join(format!("entries/0-{name}/index.html"))).unwrap();
+        assert_eq!(
+            page.contains("id=\"statement-of-intent\""),
+            statement,
+            "{page}"
+        );
+        assert!(
+            page.contains("<nav class=\"section chord\" aria-labelledby=\"chord\">"),
+            "{page}"
+        );
+        assert!(
+            page.contains(
+                "</ol></nav>\n<div class=\"section\"><div class=\"published\">Published "
+            ),
+            "{page}"
+        );
+        for absent in [
+            "id=\"metadata\"",
+            "id=\"song\"",
+            "id=\"lyrics\"",
+            "<dl class=\"data\"",
+            "class=\"share\"",
+        ] {
+            assert!(!page.contains(absent), "{absent} in {page}");
+        }
+    }
 }
 
 #[test]
@@ -5844,6 +5938,7 @@ fn an_entry_with_a_song_a_chord_tags_and_every_section_holds_one_order() {
             "<div class=\"well well-large\">",
             "<section class=\"song\" aria-label=\"Song\">",
             "id=\"lyrics\"",
+            "id=\"statement-of-intent\"",
             "<blockquote class=\"statement\">",
             "<div class=\"entry-body\">",
             "id=\"function\"",
@@ -5853,14 +5948,32 @@ fn an_entry_with_a_song_a_chord_tags_and_every_section_holds_one_order() {
             "id=\"reflections\"",
             "id=\"field-notes\"",
             "<div class=\"entry-end\">",
-            "id=\"facts\"",
-            "<nav class=\"chord\"",
+            "<nav class=\"section chord\"",
+            "id=\"metadata\"",
             "<dl class=\"data\">",
             "<dl class=\"tags\"",
             "<p class=\"share\">",
             "class=\"published\"",
             "<nav class=\"path-nav\"",
         ],
+    );
+    for (anchor, label) in [
+        ("statement-of-intent", "Statement of intent"),
+        ("metadata", "Metadata"),
+    ] {
+        let section = section_of(&page, anchor);
+        assert!(section.contains(&format!("<h2 class=\"label\" id=\"{anchor}\">{label} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {label}\">#</a></h2>")), "{section}");
+    }
+    assert!(page.contains("<nav class=\"section chord\" aria-labelledby=\"chord\"><h2 class=\"label\" id=\"chord\">"), "{page}");
+    assert!(
+        page.contains("href=\"#chord\" aria-label=\"Link to Chord\""),
+        "{page}"
+    );
+    assert!(
+        page.contains(
+            "</div></section>\n<div class=\"section\"><div class=\"published\">Published "
+        ),
+        "{page}"
     );
     // The data list keeps its Prayer link, and the Function stays as it was.
     let prayer = "href=\"/glossary/#prayer\"";
@@ -5894,8 +6007,9 @@ fn an_entry_with_a_song_a_chord_tags_and_every_section_holds_one_order() {
         "made up,",
         "watchface.xml",
         "package.apk",
-        "Copy link",
-        "Facts",
+        "Share this entry",
+        "Metadata",
+        "Statement of intent",
     ] {
         assert!(
             !text.contains(fact),
@@ -6135,6 +6249,7 @@ fn the_statement_stands_before_the_song_in_the_twin_and_the_feed() {
     assert_in_order(
         &twin,
         &[
+            "\n## Statement of intent\n",
             "\n> THIS MY WISH A TEST\n",
             "\n## Song\n",
             "\n## Lyrics\n",
@@ -6149,6 +6264,7 @@ fn the_statement_stands_before_the_song_in_the_twin_and_the_feed() {
     assert_in_order(
         &item,
         &[
+            "&lt;h2&gt;Statement of intent&lt;/h2&gt;",
             "THIS MY WISH A TEST",
             "&lt;h2&gt;Song&lt;/h2&gt;",
             "&lt;h2&gt;Lyrics&lt;/h2&gt;",
