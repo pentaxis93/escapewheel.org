@@ -22,7 +22,7 @@ fn contents(home: &Path) -> BTreeMap<PathBuf, Option<Vec<u8>>> {
 }
 
 #[test]
-fn no_argument_is_usage_with_status_2_and_nothing_is_read_or_made() {
+fn no_argument_is_still_usage_and_runs_nothing() {
     let home = tempfile::tempdir().unwrap();
     // Missing and malformed settings must both be irrelevant to a bare invocation.
     for malformed in [false, true] {
@@ -63,6 +63,28 @@ fn no_argument_is_usage_with_status_2_and_nothing_is_read_or_made() {
 }
 
 #[test]
+fn run_without_settings_names_the_file_with_status_2() {
+    let home = tempfile::tempdir().unwrap();
+    let before = contents(home.path());
+    let settings = home.path().join(".config/song-release/config.toml");
+    let output = Command::new(env!("CARGO_BIN_EXE_song-release"))
+        .arg("run")
+        .env("HOME", home.path())
+        .current_dir(home.path())
+        .output()
+        .unwrap();
+
+    assert_eq!(contents(home.path()), before, "failed run changed HOME");
+    assert_eq!(output.status.code(), Some(2));
+    let diagnostic = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        diagnostic.contains(settings.to_str().unwrap()),
+        "missing settings file was not named: {diagnostic}"
+    );
+    assert!(output.stdout.is_empty());
+}
+
+#[test]
 fn an_unknown_argument_is_usage_with_status_2() {
     let home = tempfile::tempdir().unwrap();
     let output = Command::new(env!("CARGO_BIN_EXE_song-release"))
@@ -80,4 +102,36 @@ fn an_unknown_argument_is_usage_with_status_2() {
     assert!(printed.contains("usage:"));
     assert!(printed.contains("song-release"));
     assert!(contents(home.path()).is_empty());
+}
+
+#[test]
+fn an_idle_cli_run_does_not_read_the_grant_or_call_the_take_tool() {
+    #[allow(dead_code)]
+    #[path = "common/standin.rs"]
+    mod wire;
+    let server = wire::Standin::start();
+    server.answer(
+        "GET",
+        "/feed",
+        wire::Answer::json(200, "<feed xmlns=\"http://www.w3.org/2005/Atom\"/>"),
+    );
+    let home = tempfile::tempdir().unwrap();
+    let config = home.path().join(".config/song-release");
+    fs::create_dir_all(&config).unwrap();
+    fs::write(config.join("config.toml"),format!("fill='black'\nliaison='made-up-liaison'\nmayor='made-up-mayor'\ncity='/made-up/city'\nfrom='song-release'\n[endpoints]\nfeed='{}/feed'\n",server.address())).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_song-release"))
+        .arg("run")
+        .env("HOME", home.path())
+        .env_remove("SONG_RELEASE_TAKE")
+        .current_dir(home.path())
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(String::from_utf8_lossy(&output.stdout).contains("Read the live feed."));
+    assert!(!config.join("grant.json").exists());
+    server.finish();
 }
