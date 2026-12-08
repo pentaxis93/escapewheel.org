@@ -14,6 +14,30 @@ make every entry's Morphology short, pithy, and written with heart (and encode
 that standard for future workings), and give the home page welcome's second
 paragraph a more confident, compassionate, and warm voice.
 
+The operator wrote this design with Gemini 4 Neon in their own design session
+and approved it at 2026-12-08 17:12Z. A model of another family reviewed it
+the same day, and the plan hand took the corrections that change no decision
+of the operator's into the text below.
+[Review and triage](#review-and-triage) lists them, with the questions that
+went to the operator and their answers.
+
+## Non-goals
+
+- The dial's figure on `/wheel/`, its SVG, and its coordinates do not change.
+- An unworked Quarter's page keeps its head, anchor seeds, four layers, and
+  foot path.
+- The rewrite of an entry touches its `crafting.md` and its `corrected` date
+  alone. Field notes, Reflections, Function and role, Operational synthesis,
+  Formulation's prose, lyrics, songs, and kept face bytes stay as they are.
+- No page gains a fold: every section stays open
+  ([ADR 0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md)).
+- The welcome changes in its second paragraph alone.
+- No route or anchor that a published page or link reaches goes away:
+  `/wheel/`, `/wheel/<name>/`, every station's anchor on its domain's page,
+  `/wheel/#station-not-yet-known`, and every entry's section anchors (except
+  `#formulation` on an entry whose Formulation would be empty, of which none
+  is published) all remain.
+
 ## Operator decisions
 
 Every decision below is the operator's of 2026-12-08, recorded with its reason
@@ -75,10 +99,13 @@ grids.
 
 ### Page structure
 
-1. **Page head (`<header class="wheel-head">`).** Replaces the stacked uppercase
-   mono labels (`THE WHEEL` over `THE FIVE DOMAINS`) with the same head pattern
-   used by the domain pages: a quiet mono label (`The five domains`) over a
-   bold Source Serif `<h1>The Wheel</h1>`.
+1. **Page head.** Replaces the stacked uppercase mono labels (`THE WHEEL`
+   over `THE FIVE DOMAINS`) with the domain pages' own head, in their markup:
+   `<header class="part-head wheel-head"><div class="part-label">The five
+   domains</div><h1>The Wheel</h1></header>`. The label's words come from
+   `domains_heading` as today. `.part-label` stays out of the search text, as
+   it is on a domain's page, and `.wheel-head` holds only what differs from
+   `.part-head`, if anything.
 2. **The dial and its key (`.wheel-figure`).** Unchanged in visual grammar and
    SVG coordinates: dial on the left, key beside it on desktop (`≥ 900 px`),
    stacked below on narrower screens. Every domain on the dial links directly
@@ -116,6 +143,17 @@ grids.
    [ADR 0013](../../adr/0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md):
    the heading (`Station not yet known`), each face's sentence, and its live
    small dial over its unnumbered name linking to its entry.
+
+`/wheel/` shows no `Coming soon` marker: the frontier's status line says where
+the Wheel stands, and the marker stands on the domain page
+([Coming soon](#coming-soon)). The page's search record keeps the words of the
+directory and of `Station not yet known`. The names of stations and faces
+leave it, and each domain's page holds them in its own record.
+
+Three texts describe `/wheel/` as holding every face at its station, and are
+brought true by this change: the page's description (`render.rs`, the
+`/wheel/` page's `Page`), its line in `llms.txt`, and the Wheel page's
+account in `docs/site.md`.
 
 ### Markdown twin (`/wheel/index.md`)
 
@@ -157,6 +195,7 @@ layout** whether it holds zero faces, one face, or a chord of two or more faces:
        the quiet uppercase mono marker `Coming soon` (`.soon`) sits beside the
        station name in the header row. (Because the ledger leaves `/wheel/`,
        this marker moves to the domain page where the frontier sits.)
+       [Coming soon](#coming-soon) says which station that is.
   2. **Station description (`.line`):** The station's line in quiet ink, full
      width of the content column, with glossary links as today.
   3. **Faces row (`<ul class="station-faces">`, rendered only when made):**
@@ -170,7 +209,7 @@ layout** whether it holds zero faces, one face, or a chord of two or more faces:
        directly underneath its dial, in IBM Plex Mono (`--type-note`), with no
        station number attached.
 
-Single-face stations (`№ 2 Calcination` → `[dial] Datum Zero`) and chords
+Single-face stations (`№ 4 Dissolution` → `[dial] Meniscus`) and chords
 (`№ 0 Banishing` → `[dial] Salt & Void` `[dial] Isobar`) therefore share exact
 vertical and horizontal alignment down every column. A chord of three or more
 faces wraps naturally within `.station-faces` at the same dial size without
@@ -178,7 +217,44 @@ shrinking single faces or pushing text out of line.
 
 Non-braided plain station lists (`.stations`, if any domain uses a single
 unpaired set) adopt the same station-header-over-faces structure so every
-domain page speaks one visual grammar.
+domain page speaks one visual grammar. The tag pages build their rows by
+their own function and keep their layout. Only their numbering changes
+([Station-first numbering](#station-first-numbering-across-twins-and-listings)).
+
+### The cell's markup contract
+
+What a link, a test, or a style reaches stays where it is:
+
+- Each station is still an `<li>` carrying its anchor as `id`
+  (`id="sunnata"`), so `/wheel/hub/#sunnata` and every entry head's station
+  link still land, and the `:target` highlight still applies to the cell.
+- A braided pass's station keeps `class="turn a"` or `class="turn b"`, with
+  `made` where it holds a face and `chord` where it holds two or more. A
+  plain list's station keeps `class="station"`, with the same two
+  modifiers.
+- `.strand-of` stays the one place that names a station's strand. On phones
+  it is the visible strand tag, set at the right of the station's header row
+  in quiet mono with no trailing colon. At `≥ 721 px` it is visually hidden,
+  as today. No second copy of the strand's name is written, so the strand is
+  said once
+  ([ADR 0017](../../adr/0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md)).
+- Retired: the station's `.entry-link` with its number, the `.faces` grid
+  that shrank a chord's dials, the ledger's `.faced` modifier, and the
+  `.map-faces` and `.map-face` figures on `/wheel/` (`.apart`'s own figures
+  keep their class). `design/components/70-wheel.css` and
+  `design/components/72-chord.css` lose the rules that only these served.
+
+### Coming soon
+
+The marker stands beside the station whose sequence number (`seq` in
+`site/wheel/<n>-<name>.toml`) is one more than the frontier's, on whichever
+domain's page that station stands. The frontier is the highest-numbered
+station holding a face, as `stands` finds it. Where no station of the
+sources carries that number, as when the next station belongs to a pass or a
+domain whose stations are not yet listed, no marker stands anywhere. The
+marker is found from the sources, not from the order in which a page is
+written, so each domain's page can find it alone. `docs/site.md`'s account of
+the marker and ADR 0008's sentence that the map shows it are brought true.
 
 ### Responsive ledger (desktop vs. phone)
 
@@ -209,17 +285,30 @@ Every surface that names both a station and a face attaches `№ <n>` to the
 station, never to the face:
 
 - **Domain Markdown twins (`/wheel/<name>/index.md`):** Made stations render as
-  `- № 0 **Banishing** (Clearing): [Salt & Void](/entries/0-salt-and-void/index.md), [Isobar](/entries/0-isobar/index.md) — …`
-  (and single-face stations identically, as `- № 2 **Calcination** (Clearing, by solve): [Datum Zero](/entries/2-datum-zero/index.md) — …`).
-- **Multi-station listings (`/tags/<facet>/<value>/`, `/install/`,
-  `/approaches/`):** `numbered_at` uses the station-first form
-  `№ <n> <Station> · <Face>` for every entry that stands at a station—not only
-  for chords—while a face with no station yet stays `<Face>` alone with no
-  number.
-- **Design specimen (`design/specimen/specimen.html`):** Updated to demonstrate
-  the five-zone directory and the unified station/chord ledger (replacing the
-  retired map-ledger layout) while keeping every contrast pair in
-  `design/contrast.json` valid.
+  `- № 0 **Banishing** (Clearing): [Salt & Void](/entries/0-salt-and-void/index.md), [Isobar](/entries/0-isobar/index.md) — <line>`
+  (and single-face stations identically, as `- № 4 **Dissolution** (Clearing, by solve): [Meniscus](/entries/4-meniscus/index.md) — <line>`),
+  with the faces' links unnumbered. An unmade station's line keeps its present form,
+  `- № <seq> **<Station>** (<strand>): <line>`.
+- **Every surface that names an entry by number** names it station-first:
+  `№ <n> <Station> · <Face>` for every entry standing at a station, whether
+  or not its station holds a chord, and `<Face>` alone for a face with no
+  station yet. One function gives the form, as HTML (the number in
+  `<span class="number">`) and as Markdown, and replaces `titled`,
+  `numbered`, and `numbered_at`. Where the code calls them today:
+  - the tag pages (`/tags/<facet>/<value>/`), HTML and twin;
+  - `/install/` and `/approaches/`, HTML and twin;
+  - an entry's `<title>`, and so its search record's title;
+  - the alone page's `<title>` and heading;
+  - the door's newest face's `aria-label`;
+  - the Atom feed's entry `<title>`, which changes with the same `corrected`
+    date the Morphology's rewrite sets, so each item is updated once;
+  - `llms.txt`'s list of entries;
+  - the frontier's line in the dial's key and the `/wheel/` twin's line of
+    where the Wheel stands (`№ 10 **Suññatā**`, the station's name only).
+  The path's steps between entries name the face alone and do not change.
+- **Design specimen (`design/specimen/specimen.html`):** Gains the five-zone
+  directory and the unified station/chord cell, beside what it shows today,
+  while keeping every contrast pair in `design/contrast.json` valid.
 
 ---
 
@@ -233,13 +322,22 @@ above the dial well:
 1. **Place breadcrumb (`<nav class="place">`).** Links the domain and pass, and
    names the strand without repeating the station name:
    `The Hub / The apex / Charging` (or, in Pass 1,
-   `The Hub / Pass 1 · The body / Charging, by the five vāyus`).
+   `The Hub / Pass 1 · The body / Charging, by the five vāyus`). The domain
+   and the pass are links, as today; the strand is plain text, the last
+   crumb. In a part with no braid the breadcrumb ends at its pass, or at the
+   domain. The strand still stands before the station in reading order,
+   since the station's line follows the breadcrumb, as
+   [ADR 0017](../../adr/0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md)
+   asks.
 2. **Station line (`<div class="station-id">`).** Shows the station's number
    paired directly with the station's name, linked to its anchor on the domain's
    page:
    `№ 1 · Strength` (`№ 1` in mono tabular figures `--type-number`, quiet ink;
    `Strength` in bold Source Serif 4 `--type-lead`, linked to
-   `/wheel/hub/#strength`).
+   `/wheel/hub/#strength`). It replaces today's `<div class="number">`, and,
+   like it, it is left out of the search text (`text_of` strips
+   `<div class="station-id"`), so a station's name does not enter every
+   record of its faces.
 3. **Face title (`<h1>`).** The face's own name alone: `Marrow`.
 
 Everything below the face title on the left column remains in its existing
@@ -250,6 +348,8 @@ published date.
 - **Page `<title>` and twins:** An entry's `<title>` follows the same
   station-first order (`№ 1 Strength · Marrow · escapewheel.org`), and its
   Markdown twin opens with `# Marrow` and `№ 1 Strength` in its place line.
+  The twin's place line keeps the strand before the station, as ADR 0017
+  asks.
 - **A face with no station yet (Unison):** Preserves ADR 0013 unchanged:
   breadcrumb `Station not yet known` linking to
   `/wheel/#station-not-yet-known`, no `.station-id` line, `<h1>Unison</h1>`,
@@ -265,15 +365,23 @@ published date.
   intent` in the Markdown twin and Atom feed) and **omits that extracted
   opening block quote from `Formulation`** on HTML, twin, and feed alike.
   `Formulation` opens directly on its commentary paragraphs.
+- **Where it is cut:** three renderers set the Formulation, and each sets it
+  without its opening quote: the page's `section`, the twin's entry, and the
+  feed's `feed_content`. One function of `Entry` gives the Formulation's text
+  without its opening quote, beside `Entry::statement`, and all three use it.
 - **Edge cases:** Any *later* block quote inside `formulation.md` still renders
   in `Formulation` with its paired rules. If an entry's `formulation.md` ever
   holds only the opening block quote and no commentary paragraphs, the
   extracted statement still renders in `Statement of intent` and no empty
-  `Formulation` section is emitted.
-- **Search index:** Because the opening block quote is no longer repeated in
-  `Formulation`, the search indexer includes the extracted statement's text
-  once (rather than omitting it in both places) so statements remain
-  searchable without duplication.
+  `Formulation` section is emitted, on the page, in the twin, or in the
+  feed. Every published Formulation holds commentary, so no published
+  `#formulation` anchor goes away.
+- **Search index:** Today the statement under the art is left out of the
+  search text (`text_of` strips `<blockquote class="statement"`) because the
+  Formulation holds its words. Once the Formulation no longer holds them,
+  that strip is removed, so the statement is searched once, from its place
+  under the art. `docs/site.md` and ADR 0018, which say the head's statement
+  is left out of search, are brought true.
 
 ### Morphology: new style and structure
 
@@ -281,52 +389,81 @@ Morphology keeps its craft backbone while shedding the machine-generated
 specification template:
 
 1. **Opening line(s):** One or two crisp sentences naming what the face's name
-   honors (and, when the entry has a song, what the song's title names).
+   honors. When the entry has a song, the sentence naming what the song's
+   title names follows as a paragraph of its own: the entry routine joins the
+   song's making into `crafting.md` verbatim, its paragraph after the face's,
+   and does not reword either (`docs/new-entry.md`, the join of section 5).
 2. **Flat top-level list (no nested sub-bullet template):** Retires the rigid
    sub-headings (`Palette and material`, `Parametric encoding`, `Kinetic
    choreography`, `Stealth ambient mode`, `Lineage and voice`, `Tempo, meter,
    and key`, `Arc and ending`). Four compact top-level items stand directly in
-   one list:
+   one list, each a line of prose after its name and a colon, with no list
+   under it:
    - **`Engine:`** Names the method (`Spare Direct` or
      `Spare Direct, letter wheel`) so
      [ADR 0022](../../adr/0022-each-method-has-a-section-and-an-entrys-engine-links-to-it.md)'s
      automatic link to `/method/#…` works unchanged, plus the short launch
      phrase.
-   - **`Symbolic Reduction:`** One compact item (1–2 lines) holding the
-     statement's clauses and counts (for Spare Direct entries) or its two
-     clauses with kept letters and wheel positions (for letter-wheel entries,
-     keeping ADR 0022's rule).
+   - **`Symbolic Reduction:`** One compact item (1–2 lines). For a Spare
+     Direct entry: each clause with its kept letters and their count, then
+     the core payload's count and the full unique set with its count, so the
+     Method page's account of what an entry's Symbolic Reduction records
+     stays true (`site/copy/method.md`, Spare Direct). For a letter-wheel
+     entry: its two clauses with kept letters and wheel positions, keeping
+     ADR 0022's rule. The statement itself stands under the art and is not
+     repeated here.
    - **`Horological Transmutation:`** Two to four vivid, pithy sentences written
      with heart: what the dial looks like in plain visual language, how it
      moves, how the sigil's numbers or letter-wheel rule live in its geometry,
-     and what stays in ambient mode. **Excluded:** hex color codes (`#D88C56`),
-     stroke widths in `pt`/`px`, degree decimals (`276.3°`), and technical
-     boilerplate such as "effect-free, natively drawn"—the live rendered dial
-     and linked `watchface.xml` already hold the exact bytes.
+     and what stays in ambient mode. The exact values, colors as hex codes,
+     stroke widths, and angles, live in the kept code, which the page draws
+     live and links as `watchface.xml`. The prose gives what the eye meets,
+     in horology's plain words, and names a material or an effect only where
+     the code bears it out.
    - **`Sonic Transmutation:`** *(Present when and only when `entry.toml` has
-     `[song]`.)* Two to three crisp, musical sentences: the song's genre/feel,
-     voice and instrumentation, tempo and key in plain musical terms (whole
-     BPM, no decimal tenths or `A–A–B–C…` section strings), and how the
-     reduction or letter-wheel rule (including any recording departure) lives
-     in the music.
+     `[song]`.)* Two to three crisp, musical sentences: the song's genre and
+     feel, voice and instrumentation, tempo in whole beats per minute and key
+     in plain musical terms, and how the reduction or letter-wheel rule
+     (including any departure the recording makes) lives in the music. The
+     song's form is told in words, as its arc, rather than as a string of
+     section letters.
 
 Every fact of form still rests on the face's kept code (`watchface.xml` and
 images), every fact of sound still rests on the song's recording, and every
-general clause of [site/voice.md](../../../site/voice.md) still binds (no
-maker's "I", no claim of effect, no promotion).
+general clause of [site/voice.md](../../../site/voice.md) still binds.
 
-#### Object-level rewrite (all 14 published entries)
+**How the check reads the list.** An item is named by the words of its first
+line up to the colon, at the list's top level, in plain text or in bold, as
+the Engine item is read today (`method.rs`). `site check` holds that:
+
+- `Engine:` names a supported method with a section on `/method/`, as today;
+- `Horological Transmutation:` stands once in every entry, with prose after
+  its colon;
+- `Sonic Transmutation:` stands once, with prose after its colon, exactly
+  when `entry.toml` has `[song]`, and never otherwise; and
+- neither Transmutation has a list under it, so the retired template cannot
+  return unnoticed.
+
+`markdown::grouped`, which finds a Transmutation by a nested list under its
+name, gives way to a reader of these flat items, and its unit test that every
+published entry holds a nested Horological Transmutation is rewritten to hold
+the flat form.
+
+#### Object-level rewrite (all 15 published entries)
 
 Authorized under
 [ADR 0014](../../adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md)'s
-voice re-pass rule by the operator's decision of 2026-12-08 above, the
-implementation rewrites `crafting.md` across all fourteen published entries:
+voice re-pass rule by the operator's decision of 2026-12-08 above, that every
+published entry is rewritten, the implementation rewrites `crafting.md` across
+all fifteen published entries. Calx was published after the design was
+written and before its review, and the decision covers it:
 
 - `entries/0-salt-and-void/crafting.md`
 - `entries/0-isobar/crafting.md`
 - `entries/1-panthera/crafting.md`
 - `entries/1-marrow/crafting.md`
 - `entries/2-datum-zero/crafting.md`
+- `entries/2-calx/crafting.md`
 - `entries/3-tide-basin/crafting.md`
 - `entries/4-meniscus/crafting.md`
 - `entries/5-nadir/crafting.md`
@@ -337,50 +474,75 @@ implementation rewrites `crafting.md` across all fourteen published entries:
 - `entries/9-unison/crafting.md`
 - `entries/10-diaphane/crafting.md`
 
+The re-pass runs after the voice reference's Morphology clause is amended,
+since a re-pass brings an entry within the reference as it stands. It rewords
+and cuts, keeping every fact it retains true to the code, and adds nothing of
+a wear.
+
 For every entry:
 - Only `crafting.md` (and `corrected` in `entry.toml`, dated to the day the
   change lands) is edited; no Field notes, Reflections, Formulation prose,
   lyrics, or kept face bytes are altered.
 - Every retained fact of form is verified against `faces/<face>/face/`, and
-  every fact of sound (for `0-isobar` and `1-marrow`) against its recording.
+  every fact of sound (for `0-isobar`, `1-marrow`, and `2-calx`, the three
+  entries with a song) against its recording.
 - `sh tools/glossary-links.sh diff` is run and reviewed; any sealed glossary
   definition made untrue by the rewrite is updated and given a second reading.
-- A second reader reviews all 14 rewritten `crafting.md` files beside the
+- A second reader reviews all 15 rewritten `crafting.md` files beside the
   published text before merge, per `docs/new-entry.md`.
 
+A working drafted before this change lands and published after it is brought
+to the new form by the entry routine, as any draft that misses a rule is.
+
 #### Meta-level updates (carrying the style forward)
+
+The circle reads these texts when it writes an entry, so each states its rule
+as what to write, and every guard keeps its whole line: what a Morphology
+gives, what rests on the code and the recording, and where the exact values
+live (the operator's word of 2026-12-08 16:40Z, that everything the circle
+reads is written to encourage, never to forbid).
 
 1. **`site/voice.md`:** Amend the `Morphology` clause under "An entry" to state
    the new rule with its date (`2026-12-08`) and reason: short, pithy, written
    with heart; flat items for Engine, Symbolic Reduction, Horological
-   Transmutation, and (when present) Sonic Transmutation; no nested spec-sheet
-   sub-bullets, no hex codes, point sizes, degree decimals, or rendering
-   boilerplate. Keep the existing passing/failing examples true (recording any
-   mended earlier example as mended, and adding a mended failing spec-dump
-   example from before this change).
-2. **`site/voice-passages.md`:** Add a made-up `Morphology` pair (`fails`
-   spec-sheet dump vs. passing `crafting` passage in the short, pithy style) so
-   future sessions and skills have a concrete model at passage length, and add
-   `"crafting"` to `MODELED` in `tools/site/src/voice.rs` so `site check`
-   enforces it.
-3. **`docs/new-entry.md` & `docs/site.md`:** Update Morphology documentation,
-   the `song-crafting.md` join rule (joining the song's title sentence into the
-   opening paragraph and `- Sonic Transmutation: …` as the final flat top-level
-   list item), and the Formulation statement-extraction rule.
-4. **`tools/site` checks (`markdown.rs`, `check.rs`, `method.rs`):** Update the
-   Morphology check so `Horological Transmutation` and `Sonic Transmutation`
-   are recognized as flat top-level list items (`- Sonic Transmutation: …`
-   carrying non-empty prose) rather than requiring nested sub-lists, while
-   continuing to enforce:
-   - `Sonic Transmutation` appears exactly once iff `[song]` is set in
-     `entry.toml` (and zero times otherwise);
-   - `Engine:` names a supported method with a section on `/method/`; and
-   - `site/voice.md`'s automated check cases still pass.
-5. **Upstream handoff (outside this repository):** Once merged, the build
-   session mails the liaison noting the updated `/voice.md`,
-   `/voice-passages.md`, and `docs/new-entry.md` Morphology format so the
-   drafting skills in `sigil-workings` produce short, pithy drafts from the
-   start.
+   Transmutation, and (when present) Sonic Transmutation, each a line of
+   prose; the exact values left to the kept code, which the page draws live
+   and links, and the prose giving what the eye and the ear meet. The clause
+   keeps "true to the face's code in every fact of form" and "true to the
+   recording in every fact of sound". Its earlier reason (the decisions of
+   2026-12-02 and 2026-12-06 on why the song's making stands beside the
+   face's) is kept, and the new rule is recorded beside it as superseding the
+   nested form. Its passing example, Datum Zero's "Full unique consonants
+   (10): …", is published text that the rewrite removes: it is replaced by a
+   sentence of a rewritten entry, and the earlier example is recorded as
+   mended. A failing example quotes a spec-sheet sentence of a published
+   entry from before this change, marked as mended.
+2. **`site/voice-passages.md`:** Add a made-up `Morphology` pair for Gnomon,
+   a `fails` block (a spec-sheet dump) and a `crafting` passage in the new
+   form, so later sessions and skills have a model at passage length. Its
+   warmth comes from what it shows (clause 12), and its impressions are told
+   as felt (clause 4). "How a pair is read" gains the Morphology's pair. Add
+   `"crafting"` to `MODELED` in `tools/site/src/voice.rs` (an array of six) so
+   `site check` reads it, and bring `docs/site.md`'s count of modeled
+   sections to six.
+3. **`docs/new-entry.md` & `docs/site.md`:** Update the Morphology's account:
+   its form, the check's rule, and the join of `song-crafting.md`, whose
+   paragraph still follows the face's and whose single top-level item is now
+   the flat `- Sonic Transmutation: …`, set after the face's last item. Update
+   the Formulation's account (the statement cut from it), the search's, and
+   the Wheel page's and domain pages'. Where these documents record the
+   operator's earlier decisions on the Morphology's lists (2026-12-02: the
+   Sonic Transmutation as a group with a list under it; 2026-12-03: the lists
+   standing open), the new decision is recorded beside them, saying what it
+   supersedes. That nothing is folded still holds.
+4. **`tools/site` checks (`markdown.rs`, `check.rs`, `method.rs`):** As
+   [How the check reads the list](#morphology-new-style-and-structure) gives
+   them, with unit tests for each rule and `site/voice.md`'s automated cases
+   still passing.
+5. **The craft's own rules (sigil-craft):** The circle writes each entry's
+   Morphology by the craft's skills, which give the form being retired. A
+   separate part of the plan, in sigil-craft, brings them to this form. The
+   plan names their files by path, and public text states only the change.
 
 ---
 
@@ -421,16 +583,29 @@ history) and `README.md`'s index is updated where statuses or dates change:
 - **[ADR 0018](../../adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md):**
   Entry head displays `№ <n> · <Station>` above the face title (with the
   redundant station name dropped from the breadcrumb), and `Formulation` omits
-  the extracted opening Statement of intent across HTML, twin, and feed.
+  the extracted opening Statement of intent across HTML, twin, and feed. The
+  statement under the art enters the search text, which the record now says
+  it is left out of.
+- **[ADR 0011](../../adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md):**
+  The Sonic Transmutation stays the song's making, once, exactly when the
+  entry has a song, now as a flat item of prose rather than a group with a
+  list under it. The operator's decision of 2026-12-02 (05:39Z) and its
+  reason stand beside the amendment.
+- **[ADR 0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):**
+  Its consequence that the lists under the two Transmutations stand open
+  gives way: the Transmutations hold no list. Nothing is folded, as before.
 - **[ADR 0019](../../adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md):**
   `/wheel/` becomes the compact five-domain map and navigator (moving pass and
   station ledgers exclusively to `/wheel/<name>/`), and paragraph 2 of
   `site/copy/door.md` takes the operator-approved revision of 2026-12-08.
 
 No new ADR is required; ADR 0013 (faces with no station yet), ADR 0014 (voice
-re-pass authorization, satisfied by the explicit list of 14 entries above),
-ADR 0020 (header and grouped footer), and ADR 0022 (method sections and Engine
-links) remain in force as written.
+re-pass authorization, satisfied by the explicit list of 15 entries above),
+ADR 0017 (the strand said once, before the station), ADR 0020 (header and
+grouped footer), and ADR 0022 (method sections and Engine links) remain in
+force as written. Each amended record's Status reads "Accepted, amended
+<date>" with an `Amended <date>` paragraph, as `tools/test/test-adr-index.sh`
+holds, and the README's index rows follow.
 
 ---
 
@@ -444,16 +619,19 @@ Before the implementation patch merges:
      not yet known` with no duplicated pass/station ledger;
    - domain pages' unified station cells (0, 1, and 2+ faces), station-first
      numbers, per-face labels, and `Coming soon` placement on the domain page;
-   - `numbered_at` station-first formatting on `/tags/`, `/install/`, and
-     `/approaches/`;
+   - station-first naming on every surface the numbering section lists
+     (`/tags/`, `/install/`, `/approaches/`, `<title>`, the alone page, the
+     door's label, the feed, `llms.txt`), and `<Face>` alone for Unison;
    - entry head `.station-id` (`№ <n> · <Station>`), `<title>`, non-repeated
      Statement of intent in `Formulation` (HTML, twin, feed), quote-only
      `Formulation` edge case, and single inclusion in search;
-   - `Sonic Transmutation` prose-item check (accepted with non-empty prose,
-     refused when empty, refused when missing for a song entry or present
-     without `[song]`);
+   - the flat-item checks: each Transmutation accepted with prose after its
+     colon, and refused when empty, when it has a list under it, when the
+     Horological Transmutation is missing, and when the Sonic Transmutation is
+     missing for a song entry or present without `[song]`;
    - `site/voice.md` check passing on `site/copy/door.md`,
-     `site/voice-passages.md`, and all 14 entries.
+     `site/voice-passages.md` (its new `crafting` passage among them), and
+     all 15 entries.
 2. **Design system & browser tests:** `tokens check` passes on
    `design/contrast.json`. Browser assertions verify at 390 px and 1280 px, in
    both light and dark themes:
@@ -463,11 +641,71 @@ Before the implementation patch merges:
      390 px;
    - `/wheel/hub/` aligns single-face stations and chords on identical left
      edges at 1280 px, and flows as one column in canonical sequence at 390 px;
-   - `/entries/1-marrow/` shows `№ 1 · Strength` above `Marrow` and renders
-     `THIS MY WISH ANIMAL VITALITY` once on the page (in `Statement of intent`
-     and not in `Formulation`).
+   - `/entries/1-marrow/` shows `№ 1 · Strength` above `Marrow`, its
+     `Statement of intent` holds `THIS MY WISH ANIMAL VITALITY`, and its
+     `#formulation` section does not. (The assertion reads those two
+     sections: the Symbolic Reduction names the statement's clauses.)
+   - the tests that hold today's layout are rewritten to hold the new one,
+     not deleted: in `tools/frames/test-site.mjs`, the `/wheel/` map's dial
+     sizes, the ledger's columns at a phone's width (now one braided column
+     in sequence), the chord's `.faces` row, and `.apart` measured against
+     `.domains`; in `tools/site/tests/render.rs`, the Wheel page's map and
+     `Coming soon`, the `№` forms, the entry titles, and `#formulation`'s
+     content; and the made-up Wheel of `tools/test/chord-site.sh` and
+     `tools/test/chord/`, which the browser tests read.
 3. **Visual and editorial review:** Review-pack screenshots of `/`, `/wheel/`,
-   `/wheel/hub/`, `/wheel/west/`, `/entries/1-marrow/`, and `/entries/9-unison/`
-   at phone and desktop widths in light and dark themes; `sh
-   tools/glossary-links.sh diff` reviewed; and second-reader check of all 14
-   rewritten `crafting.md` files against their kept faces and recordings.
+   `/wheel/hub/`, `/wheel/west/`, `/entries/1-marrow/`, `/entries/2-calx/`,
+   and `/entries/9-unison/` at phone and desktop widths in light and dark
+   themes; `sh tools/glossary-links.sh diff` reviewed; and second-reader check
+   of all 15 rewritten `crafting.md` files against their kept faces and
+   recordings.
+
+---
+
+## Review and triage
+
+A Sonnet reviewer read this design on 2026-12-08 against the code, the
+site's standards, and its records, as a model of another family than the one
+that wrote it. The plan hand took these corrections into the text above,
+since each makes the design buildable or true without changing a decision of
+the operator's:
+
+- Calx, published on 2026-12-08 after the design was written, is the
+  fifteenth entry, with a song, and Calcination is now a chord; the examples
+  of a single-face station use Dissolution.
+- `/wheel/`'s head reuses the domain pages' markup. The page shows no
+  `Coming soon`, and the texts that describe it as holding every face are
+  brought true.
+- `Coming soon` is placed by the next station's sequence number, which each
+  domain's page can find alone.
+- The station cell keeps its anchor, its classes, and `.strand-of`, which on
+  phones is the visible strand tag, so the strand is said once.
+- Station-first naming reaches every surface that names an entry by number,
+  listed with where the code writes each.
+- The Formulation is cut in all three renderers by one function. The
+  statement enters the search text once, from under the art, where until now
+  it was left out because the Formulation held it.
+- The Symbolic Reduction keeps the core payload and the full unique set, so
+  the Method page stays true. The song's title sentence stays a paragraph of
+  its own, so the routine's verbatim join holds. The check's rule for the
+  flat items is stated.
+- The meta-level texts state the Morphology's rule as what to write, by the
+  operator's word of 2026-12-08 16:40Z. The voice reference's examples that
+  the rewrite removes are recorded as mended, and the records of the earlier
+  decisions on the Morphology's lists (docs/site.md, docs/new-entry.md, ADRs
+  0011 and 0016) gain the new decision beside them.
+- The craft's own rules move by a part in sigil-craft, not by a mail.
+- The tests that hold today's layout are named, to be rewritten.
+
+Two findings would change what the operator approved. They went to the
+operator through the liaison, and their answers are recorded here when given:
+
+1. The welcome's revised paragraph states the defense mechanism without "As
+   I understand it". The operator's decision of 2026-12-06 was that the
+   welcome names no source for it and speaks of it as the maker's own
+   understanding, which answered a reading of the voice reference's clause
+   8.
+2. The phone size of a station's dials: the spec's 96 px, or the site's
+   small-face token of 88 px, which the chord, the faces with no station,
+   and the tag pages share.
+
