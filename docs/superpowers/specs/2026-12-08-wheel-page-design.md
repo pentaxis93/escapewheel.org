@@ -203,7 +203,8 @@ layout** whether it holds zero faces, one face, or a chord of two or more faces:
      aligned to the left edge of column 2. Each face in casting order is one
      `<li>` containing:
      - its linked live small dial (`.face-link > .well`, `112 px` dial on
-       desktop, `96 px` dial on phones, `tabindex="-1" aria-hidden="true"` for
+       desktop, `88 px` dial on phones, the site's small-face token
+       `--geometry-face-small`, `tabindex="-1" aria-hidden="true"` for
        pointers, matching the existing accessibility pattern); and
      - **its own face name** (`<a class="face-name" href="/entries/…">`) centered
        directly underneath its dial, in IBM Plex Mono (`--type-note`), with no
@@ -273,7 +274,7 @@ the marker and ADR 0008's sentence that the map shows it are brought true.
     at `≥ 721 px` where column position already states the strand; screen
     readers still receive the full `.strand-of` heading text).
   - Station descriptions read at comfortable full phone width, and two-face
-    chords sit side by side at `96 px` without crowding.
+    chords sit side by side at `88 px` without crowding.
 
 Unworked Quarter pages (`/wheel/east/` through `/wheel/north/`) keep their
 existing head, anchor seeds, four layers, and foot path; once a Quarter gains
@@ -560,9 +561,16 @@ of 2026-12-08:
 > biological machine.
 
 All other paragraphs, links, and the "Three ways in" list of `site/copy/door.md`
-remain unchanged. The text satisfies every clause of `site/voice.md` that holds
-at the door (no "we"/"our", no claim of effect, no exclamation or promotion,
-no glossary term links).
+remain unchanged. The text keeps the clauses of `site/voice.md` that hold at
+the door: it speaks for the maker, claims no effect, promotes nothing, and
+links no glossary term.
+
+The operator's decision of 2026-12-06 stands in what it settled: the welcome
+names no source for the defense mechanism, and speaks of it as the maker's
+own understanding, at the door where the maker speaks for themselves, which
+answers the voice reference's clause 8 as before. The revision refines it:
+the understanding is no longer marked as tentative. `docs/site.md` and ADR
+0019 record it so, beside the decision of 2026-12-06.
 
 ---
 
@@ -697,15 +705,26 @@ the operator's:
 - The craft's own rules move by a part in sigil-craft, not by a mail.
 - The tests that hold today's layout are named, to be rewritten.
 
-Two findings would change what the operator approved. They went to the
-operator through the liaison, and their answers are recorded here when given:
+Two findings would have changed what the operator approved. They went to the
+liaison, who answered at 2026-12-08 17:25Z:
 
 1. The welcome's revised paragraph states the defense mechanism without "As
    I understand it". The operator's decision of 2026-12-06 was that the
    welcome names no source for it and speaks of it as the maker's own
    understanding, which answered a reading of the voice reference's clause
-   8.
+   8. Answer, from the operator's own decision: in their design session at
+   16:20Z they asked for the hedge to go and the voice to be a little more
+   confident, compassionate, and warm, and at 16:44Z they approved the
+   revised paragraph. The decision of 2026-12-06 still holds in what it
+   settled. The welcome still names no source and speaks as the maker's own
+   understanding, which is no longer marked as tentative. It is recorded as
+   a refinement of that decision, not a reversal, so clause 8 stays
+   answered as before.
 2. The phone size of a station's dials: the spec's 96 px, or the site's
    small-face token of 88 px, which the chord, the faces with no station,
-   and the tag pages share.
+   and the tag pages share. Answer, the liaison's own by judgment, which the
+   operator may correct: 88 px. The operator approved the station's layout
+   at 16:38Z, not the number, and 96 px was the design session's own
+   figure. The aim, a chord's two faces side by side without crowding,
+   holds at 88, and one small-face size keeps every surface consistent.
 
