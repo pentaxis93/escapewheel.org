@@ -244,15 +244,9 @@ against the other, it comes to read the tags too.
 The working writes no prose about the working for YouTube: its statement,
 its archetype, and its station wait on the site.
 
-**The closing line, read against the voice reference by its reasons.** The
-package's text is held to the voice reference clause by clause, each by
-its reason: a clause whose reason belongs to the site's pages alone does
-not bind a friendly line to the entry, and one whose reason does not
-depend on the surface holds in full. The line keeps the plain form all the
-same, since it is the first sentence of the site that a listener meets,
-and it says where to go without saying go. The credit is already held by
-the Song's clause. The lyrics are verse and the song's own, as on the
-entry. The other clauses meet nothing, since the package holds no prose.
+**The closing line, read against the voice reference.** The package's
+text is held to the voice reference, which the craft keeps privately. The
+lyrics are verse and the song's own, as on the entry.
 
 **No date.** The package sets no recording date. A song's one public date
 is its entry's published day, and the cast's day is not public. YouTube

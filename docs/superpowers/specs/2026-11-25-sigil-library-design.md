@@ -1143,7 +1143,7 @@ that is present is a section on the page. A missing file is a section the
 entry does not hold, and the page shows no gap and no placeholder for it.
 Nothing is published by default. `site check` refuses any other file name.
 
-Each section is written for the site as an anthropologist's field notes: what the working is, its effects
+Each section is written for the site: what the working is, its effects
 and the power of its form, with the face's technical facts kept as facts.
 The statement of intent alone is verbatim, since it is the sigil's source
 and the dial encodes its letters. The labels name what the sections hold:

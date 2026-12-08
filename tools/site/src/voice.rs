@@ -8,8 +8,7 @@ use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 /// Where a text stands, for the rules that depend on its role.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Place {
-    /// The door, where the text speaks to its visitor and the maker speaks
-    /// for themselves.
+    /// The door, the welcome on the home page.
     Door,
     /// An entry's Field notes or Reflections, where a witness stands.
     Witness,
@@ -242,8 +241,8 @@ pub struct Passage {
 }
 
 impl Passage {
-    /// Where the passage stands: a Reflection and a Field note where a
-    /// first person may, and any other section elsewhere.
+    /// Where the passage stands: a Reflection and a Field note as a
+    /// witness, and any other section elsewhere.
     #[must_use]
     pub fn place(&self) -> Place {
         match self.label {
@@ -466,10 +465,13 @@ fn words(text: &str) -> Vec<Word<'_>> {
 /// Only lowercase, an initial capital, and all capitals match a rule's word.
 fn form(word: &str, lower: &str) -> bool {
     let mut chars = word.chars();
+    let mut rule = lower.chars();
     word == lower
-        || word == lower.to_ascii_uppercase()
-        || (chars.next() == lower.chars().next().map(|c| c.to_ascii_uppercase())
-            && chars.as_str() == &lower[1..])
+        || word == lower.to_uppercase()
+        || (chars
+            .next()
+            .is_some_and(|c| rule.next().is_some_and(|r| r.to_uppercase().eq([c])))
+            && chars.as_str() == rule.as_str())
 }
 
 fn capitals(word: &str) -> bool {
@@ -607,6 +609,14 @@ mod tests {
             .iter()
             .map(|r| r.clause)
             .collect()
+    }
+
+    #[test]
+    fn a_rule_of_any_script_matches_without_splitting_a_letter() {
+        let voice = Voice::read("```rules\n1 | elsewhere | échec\n```\n").unwrap();
+        let found = |line| refusals(line, Place::Elsewhere, &voice).len();
+        assert_eq!(found("Une école."), 0);
+        assert_eq!(found("Un échec, Échec, ÉCHEC."), 3);
     }
 
     #[test]

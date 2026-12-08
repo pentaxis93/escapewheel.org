@@ -1427,7 +1427,7 @@ From a clean checkout of the seed's canonical `main`:
 ```sh
 (cd tools/frames && corepack pnpm install --frozen-lockfile)
 sh tools/build-tool.sh site
-target/bin/site publish
+SIGIL_CRAFT=<a checkout of sigil-craft at main> target/bin/site publish
 ```
 
 It renders that commit, draws the cards, commits the rendering to

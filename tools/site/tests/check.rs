@@ -2165,7 +2165,7 @@ fn each_refusal_is_held_in_every_kind_of_source() {
 }
 
 #[test]
-fn the_door_speaks_to_its_visitor_and_the_maker_speaks_for_themselves() {
+fn the_door_is_read_at_its_own_place() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     let words = "# Welcome\n\nZorp is welcome here. K read it the other way around.\n\n[Explore](/wheel/)\n";
@@ -2182,7 +2182,7 @@ fn the_door_speaks_to_its_visitor_and_the_maker_speaks_for_themselves() {
 }
 
 #[test]
-fn the_door_keeps_the_refusals_of_a_collective_maker_and_an_exclamation() {
+fn the_door_keeps_the_rules_that_hold_there() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     for (sentence, word, clause) in [
@@ -2307,7 +2307,7 @@ fn the_facets_notes_are_read_and_judged_as_any_text() {
 }
 
 #[test]
-fn a_first_person_stands_in_the_notes_and_the_reflections_alone() {
+fn the_notes_and_the_reflections_are_read_as_a_witness() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     for (file, _) in site::source::SECTIONS {
