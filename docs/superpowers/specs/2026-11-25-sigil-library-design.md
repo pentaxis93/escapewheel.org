@@ -413,7 +413,7 @@ each domain, each working's entry, and at the end, the method.
   (Superseded by the operator's door text of 3 December 2026, 14:26Z:
   three paragraphs and three routes. Behind it stands the wish of 13:44Z
   for more of a copywriter's cadence on the first page, provided the
-  anthropological tone holds; [the later design](2026-12-03-bridges-voice-design.md#the-door)
+  anthropological tone holds; the later design
   gives the text.)
   Its first line is the operator's: "Three ancient
   ideas. One escape wheel." (The same decision supersedes this first
@@ -530,8 +530,7 @@ each domain, each working's entry, and at the end, the method.
   operator's decision of that day that the site keeps nothing that is no
   longer true, an item follows its own entry: its `<published>` never
   moves, and its `<updated>` moves to the day its entry is corrected.)
-  (On 3 December 2026 [the voice
-  design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  (On 3 December 2026 the design of that day and [ADR
   0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md)
   read the feed's rule so, beside the words of 2026-12-01 that an item's
   content stays as it went out: an item's `<id>`, `<published>`, and
@@ -624,7 +623,7 @@ The 13:44Z decision also supersedes the linking of terms in the door: it
 shows the live face, says what the Wheel is, and gives the routes in, so
 its only links are those routes. A term first links in the text beneath.
 The home card keeps its words, now read from the door's first paragraph.
-[The later design](2026-12-03-bridges-voice-design.md#the-door) gives the
+The later design gives the
 text and the text beneath it.)
 
 (Superseded on 1 December 2026 by the operator's decision that the home
@@ -662,7 +661,7 @@ Braid. The reason is the wish of 13:44Z for more of a copywriter's cadence
 on the first page, provided the anthropological tone holds. The figure's
 three ideas and what comes of them stand; they are now the copy's first
 four paragraphs, the first three opening in bold and no later paragraph
-doing so. [The later design](2026-12-03-bridges-voice-design.md#the-door)
+doing so. The later design
 gives the new opening.)
 
 The figure is found in `site/copy/home.md` by its form, so the copy stays
@@ -828,8 +827,7 @@ it, so a term may link twice on a page. (The operator's decision,
 2026-12-01, which keeps the rule of the first use on each page for the
 page's open prose: a term links where a reader first meets it, and a reader
 who never opens a fold never meets what is inside it.)
-(Superseded on 3 December 2026 by [the voice
-design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+(Superseded on 3 December 2026 by the design of 3 December 2026 and [ADR
 0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
 nothing on the site is folded, so no fold counts apart and a term links at its
 first use on a page.)
@@ -1145,8 +1143,7 @@ that is present is a section on the page. A missing file is a section the
 entry does not hold, and the page shows no gap and no placeholder for it.
 Nothing is published by default. `site check` refuses any other file name.
 
-Each section is written for the site as an anthropologist's field notes, in
-the first person where the observer speaks: what the working is, its effects
+Each section is written for the site as an anthropologist's field notes: what the working is, its effects
 and the power of its form, with the face's technical facts kept as facts.
 The statement of intent alone is verbatim, since it is the sigil's source
 and the dial encodes its letters. The labels name what the sections hold:
@@ -1211,8 +1208,7 @@ only be text, so nothing in an entry can stand in for its face.
    "Symbolic Reduction" open, and the reason of 2026-12-01, that no field note
    becomes testimony.)
    (Superseded on 3 December 2026, as to the fold and the disclosure of
-   2026-12-02, by [the voice
-   design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+   2026-12-02, by the design of 3 December 2026 and [ADR
    0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md),
    by the operator's decisions that an entry proceeds from what can be checked
    to what was only observed (14:12Z) and that no section of the site is
@@ -1546,8 +1542,7 @@ service, since the tailnet also holds the city's servers.
   second use on the page does not, in the same section or another, a
   definition and a fold each link their own first uses, a use in a block
   quote or a link does not, and the words are unchanged.
-  (A fold is superseded on 3 December 2026 by [the voice
-  design](2026-12-03-bridges-voice-design.md#an-entrys-page) and [ADR
+  (A fold is superseded on 3 December 2026 by the design of 3 December 2026 and [ADR
   0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md):
   nothing is folded, and a definition alone links its own first uses besides
   the page.)

@@ -58,23 +58,20 @@ order of work. No 6 Cupel was the first entry carried this way.
   the hash `working.toml` gives and nothing else there
   ([The song's audio](#the-songs-audio)).
 - **The voice is the site's.** Every section is written and read against
-  [the voice reference](../site/voice.md): the stance, the general
-  clauses, and the section's own clauses, the Field notes' among them
-  (the operator's decision of 3 December 2026: the voice has one
-  reference, and every text of the site is held to it). `site check`
-  holds the part of it a machine can; the rest is held by a reading of
-  the draft against the reference, clause by clause.
-  [Its companion](../site/voice-passages.md) shows the voice at the
-  length of a section, in made-up passages, each beside the telling or
-  the recording it is set against. A passage there is a model and no
-  rule.
+  the voice reference (`voice/voice.md` in sigil-craft), which the craft
+  keeps privately; read it on Babbie from a checkout of sigil-craft at
+  `main`. Its companion (`voice/voice-passages.md` in sigil-craft) shows
+  the voice at the length of a section. `site check` holds the part of it
+  a machine can, reading it from the checkout that `SIGIL_CRAFT` names, and
+  fails without it; the rest is held by a reading of the draft against the
+  reference. Public text states nothing of what the reference holds
+  ([ADR 0024](adr/0024-the-craft-s-rules-are-kept-privately.md)).
 - **Every term is defined.** Every term of art the entry uses is defined
   in the glossary, sourced in its own lineage and read by a second reader,
   or reported (step 7).
 - **The site's English.** American spelling and the serial comma, as the
   rest of the site; the tags by the vocabulary's ranges
-  ([site.md](site.md#an-entry)). [The voice reference](../site/voice.md)
-  gives the register.
+  ([site.md](site.md#an-entry)). The voice reference gives the register.
 - **`sigil-workings` stays private.** Public text (this repository's
   pages, a commit, a patch, a bead, a mail) names the repository and a
   file's name or path, and nothing of what a file holds.
@@ -453,10 +450,9 @@ item, or a `crafting.md` that has no list to set the item after, is a gap
 format: an entry with a `[song]` holds the Sonic Transmutation once, and an
 entry without one holds none.
 
-Read the copied draft against [the voice reference](../site/voice.md),
-clause by clause: the stance, the general clauses, and each section's own
-clauses, with [its companion's passages](../site/voice-passages.md) beside
-it for each section at length. A sentence that fails that reading is left out, or rewritten
+Read the copied draft against the voice reference (`voice/voice.md` in
+sigil-craft), clause by clause, with its companion (`voice/voice-passages.md`
+there) beside it. A sentence that fails that reading is left out, or rewritten
 without the failure where it also carries the working's own content, and
 reported under section 10.
 
@@ -477,7 +473,8 @@ the Escape Wheel:
    face after the lines of every station before it, and a later casting
    after the lines of its station's earlier castings; either goes before
    the lines of the faces with no station, which stand last.
-3. Run `target/bin/site check`, which refuses a list, an entry, or a
+3. Run `target/bin/site check`, with `SIGIL_CRAFT` set to a checkout of
+   sigil-craft, which refuses a list, an entry, or a
    manifest that do not agree.
 
 At a return, the line numbers of the prayers after the one placed move by
@@ -612,8 +609,8 @@ patch's description and into that mail.
 ## 8. Check, look, and patch
 
 ```sh
-target/bin/site check
-bin/check
+SIGIL_CRAFT=<checkout of sigil-craft> target/bin/site check
+SIGIL_CRAFT=<checkout of sigil-craft> bin/check
 ```
 
 The render serves each face's fonts cut to the strings its texts can set
@@ -633,10 +630,9 @@ can state the new face truly: what its package declares and what its code
 reads. Where it refuses the face, that section says what each refusal asks.
 The page lists the face from the entry alone, with no step of its own.
 
-Read the entry once more against [the voice reference](../site/voice.md):
-the stance, the general clauses, and each section's own clauses, clause
-by clause, with [its companion's passages](../site/voice-passages.md)
-beside it. Check the routine's form as well: the Formulation opens with
+Read the entry once more against the voice reference (`voice/voice.md` in
+sigil-craft), clause by clause, with its companion
+(`voice/voice-passages.md` there) beside it. Check the routine's form as well: the Formulation opens with
 the statement of intent as a block quote, since the entry's head sets that
 quote and rests on it. A draft whose Formulation opens otherwise is reported
 among [the gaps](#10-the-gaps), and the entry is not held back for it: the
@@ -693,7 +689,7 @@ this routine writes in `sigil-workings`.
 Where the draft did not give what the site needs (a section missing or
 unfinished, a file not in the site's form, a fact of form the code
 contradicts, a tag outside the ranges, a section that fails its reading
-against [the voice reference](../site/voice.md),
+against the voice reference,
 a `song-crafting.md` or a `crafting.md` that the join of section 5 cannot
 take, a lyric that holds a tag, a Formulation that does not open
 with the statement of intent as a block quote, a later casting's draft that
@@ -735,8 +731,8 @@ Then check, patch, merge, and publish as steps 8 and 9 give them.
 
 ## Passing a published entry again against the voice
 
-A published entry may be read again against
-[the voice reference](../site/voice.md) and brought within it. This is a
+A published entry may be read again against the voice reference
+(`voice/voice.md` in sigil-craft) and brought within it. This is a
 re-pass of voice, the operator's decision of 5 December 2026, recorded in
 [ADR 0014](adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md).
 
@@ -755,9 +751,6 @@ re-pass of voice, the operator's decision of 5 December 2026, recorded in
   hold. An addition to a published note is no part of a re-pass, and
   enters only at the operator's word naming the text.
 - **A section that empties is left out,** and its file removed.
-- **The reference's examples stay true.** A failing example the pass
-  mends keeps its place in `site/voice.md` and says that it was mended;
-  words quoted there as passing stay as quoted.
 - **The glossary stays true.** A sentence of a definition that the pass
   makes untrue is reworded or removed, and a sealed term so changed is
   read again.

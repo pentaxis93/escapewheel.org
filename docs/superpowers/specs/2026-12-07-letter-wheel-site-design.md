@@ -73,9 +73,7 @@ the page and public entries.
 
 A supplied vowel lyric follows the existing lyric path through page,
 twin, feed, and search, preserving lines and stanzas. Empty rendered
-lyrics still fail. The voice reference admits a wordless vocalise and the
-voice check admits `I 8` as a letter-position pair while retaining its
-pronoun refusals.
+lyrics still fail. The voice reference admits a wordless vocalise.
 
 ## Verification and bounds
 

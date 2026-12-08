@@ -42,9 +42,7 @@ the plan is [2026-12-05-art-first.md](../superpowers/plans/2026-12-05-art-first.
 - **The specimen** shows the art, the lyrics, and the facts in an entry's
   order. The browser tests' made-up Wheel gives its song a credit and its
   entry tags.
-- **The documents.** `docs/site.md`, `design/README.md`, and
-  `site/voice.md`'s description of an entry's order (by the design's exact
-  text; no rule of voice changes). ADR 0018 is written, ADR 0016 is
+- **The documents.** `docs/site.md` and `design/README.md`. ADR 0018 is written, ADR 0016 is
   superseded in part, and the README indexes both.
 
 ## Reviews

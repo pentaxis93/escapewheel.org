@@ -14,9 +14,9 @@ Supersedes, as to the home page,
 [the operator's decisions of 1 and 3 December 2026](../site.md#the-home-page-and-its-door)
 that the door's copy links the first entry and that the door gives three
 paragraphs and a line of three routes, "The first entry · The method ·
-Approaches". The live face beside the door stands. Amends
-[ADR 0015](0015-the-site-speaks-as-an-observer-and-its-voice-is-held-to-one-reference.md):
-one text of the site stands outside the voice reference.
+Approaches". The live face beside the door stands. Amended ADR 0015, since withdrawn
+([ADR 0024](0024-the-craft-s-rules-are-kept-privately.md)): one text of the
+site stands outside the voice reference.
 
 Amended 2026-12-06: the operator revised the welcome (21:10Z), and the
 home page takes the revision, under the decision of 16:40Z and for its
@@ -46,7 +46,7 @@ to improvement. This supersedes the hold in "The welcome (16:40Z)" and its
 21:10Z amendment of 2026-12-06: used as written, changed only to fit the
 site's form, and outside the voice reference and its check. The welcome
 is the door: it speaks to its visitor, and there the maker speaks for
-themselves. Clauses 1 and 3 give way there; every other clause holds. A
+themselves. A
 change to what it says goes to the operator, since it speaks as them;
 its wording is improved like any text. Reason (theirs): the earlier hold
 kept a false line, insulting to readers, on the page after their
@@ -75,7 +75,7 @@ the human biological machine and speaks of it as the maker's own
 understanding. Reason (theirs): naming the source is not necessary there.
 That decision settles this text only: it is no rule against naming a
 source, the voice reference does not change for it, and it answers a
-reading of that reference's clause 8 against the sentence.
+reading of that reference against the sentence.
 
 ## Context
 
@@ -129,8 +129,7 @@ to this on the operator's behalf, on 6 December 2026.
   to that one level-1 heading and to a link to `/wheel/`, and does not
   read it for the voice.
 - Under the amendment of 2026-12-07, those structural checks stand, and
-  the welcome is also read for the voice at the door: clauses 1 and 3
-  give way there, and every other clause holds. Its wording is open to
+  the welcome is also read for the voice at the door. Its wording is open to
   improvement; a change to what it says goes to the operator, since it
   speaks as them.
 - `site/copy/philosophy.md` holds the essay and the discussion. The check

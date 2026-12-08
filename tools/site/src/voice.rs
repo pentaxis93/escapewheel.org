@@ -1,4 +1,7 @@
-//! The voice's four enumerable rules, applied to the words a text shows.
+//! The voice's check: the rules a machine can enumerate, applied to the
+//! words a text shows. The rules and their cases are the craft's, kept
+//! privately in the voice reference (`voice/voice.md` of a checkout of
+//! sigil-craft); this module holds only how a text is read and judged.
 
 use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 
@@ -8,13 +11,129 @@ pub enum Place {
     /// The door, where the text speaks to its visitor and the maker speaks
     /// for themselves.
     Door,
-    /// An entry's Field notes or Reflections, where a first person stands.
+    /// An entry's Field notes or Reflections, where a witness stands.
     Witness,
     /// Any other text of the site.
     Elsewhere,
 }
 
-/// A word the voice refuses, with the clause of `site/voice.md` it breaks.
+impl Place {
+    fn named(name: &str) -> Option<Place> {
+        match name {
+            "door" => Some(Place::Door),
+            "witness" => Some(Place::Witness),
+            "elsewhere" => Some(Place::Elsewhere),
+            _ => None,
+        }
+    }
+}
+
+/// One rule of the reference's `rules` block: the clause it holds, the
+/// places where it holds, the words it refuses, and the marks it refuses.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Rule {
+    pub clause: u8,
+    pub places: Vec<Place>,
+    /// A word with an apostrophe is matched whole; a word with a capital
+    /// is matched exactly; any other word is matched in lowercase, with an
+    /// initial capital, or in capitals, before any apostrophe.
+    pub words: Vec<String>,
+    /// A character refused wherever it stands outside a quotation.
+    pub marks: Vec<char>,
+}
+
+/// The rules of the voice, in the reference's order: a word is refused by
+/// the first rule that holds at its place and names it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Voice {
+    pub rules: Vec<Rule>,
+}
+
+/// The text of the reference's one fenced block labeled `label`.
+fn block(reference: &str, label: &str) -> Result<String, String> {
+    let mut block = None::<String>;
+    let mut reading = false;
+    for event in Parser::new_ext(reference, Options::empty()) {
+        match event {
+            Event::Start(Tag::CodeBlock(CodeBlockKind::Fenced(info))) if info.as_ref() == label => {
+                if block.replace(String::new()).is_some() {
+                    return Err(format!("more than one {label} block"));
+                }
+                reading = true;
+            }
+            Event::Text(text) if reading => block.as_mut().unwrap().push_str(&text),
+            Event::End(TagEnd::CodeBlock) => reading = false,
+            _ => {}
+        }
+    }
+    block.ok_or_else(|| format!("no {label} block"))
+}
+
+impl Voice {
+    /// The rules of the reference's one block of rules. Each nonempty line
+    /// is a clause's number, a bar, the places where it holds, a bar, and
+    /// the words and marks it refuses, each set apart by spaces.
+    ///
+    /// # Errors
+    ///
+    /// A reference with no such block, or more than one, or a line of the
+    /// block that is not a rule.
+    pub fn read(reference: &str) -> Result<Voice, String> {
+        let block = block(reference, "rules")?;
+        let mut rules = Vec::new();
+        for (index, line) in block.lines().enumerate() {
+            if line.trim().is_empty() {
+                continue;
+            }
+            let invalid = || format!("rules block line {} is not a rule: {line}", index + 1);
+            let fields: Vec<_> = line.split('|').map(str::trim).collect();
+            let [clause, places, refused] = fields.as_slice() else {
+                return Err(invalid());
+            };
+            let clause: u8 = clause.parse().map_err(|_| invalid())?;
+            let places = places
+                .split_whitespace()
+                .map(Place::named)
+                .collect::<Option<Vec<_>>>()
+                .ok_or_else(invalid)?;
+            let mut words = Vec::new();
+            let mut marks = Vec::new();
+            for item in refused.split_whitespace() {
+                if item.chars().any(char::is_alphabetic) {
+                    words.push(item.replace(['‘', '’'], "'"));
+                } else {
+                    let mut chars = item.chars();
+                    match (chars.next(), chars.next()) {
+                        (Some(mark), None) => marks.push(mark),
+                        _ => return Err(invalid()),
+                    }
+                }
+            }
+            if places.is_empty()
+                || (words.is_empty() && marks.is_empty())
+                || rules.iter().any(|rule: &Rule| rule.clause == clause)
+            {
+                return Err(invalid());
+            }
+            rules.push(Rule {
+                clause,
+                places,
+                words,
+                marks,
+            });
+        }
+        if rules.is_empty() {
+            return Err("the rules block holds no rule".to_owned());
+        }
+        Ok(Voice { rules })
+    }
+
+    fn holds(&self, clause: u8) -> bool {
+        self.rules.iter().any(|rule| rule.clause == clause)
+    }
+}
+
+/// A word the voice refuses, with the clause of the reference it breaks.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Refusal {
     pub clause: u8,
@@ -30,31 +149,15 @@ pub struct Case {
     pub text: String,
 }
 
-/// The cases of the reference's one block of cases.
+/// The cases of the reference's one block of cases, each refusing by a
+/// clause of `voice`.
 ///
 /// # Errors
 ///
 /// A reference with no such block, or more than one, or a line of the
 /// block that is not a case.
-pub fn cases(reference: &str) -> Result<Vec<Case>, String> {
-    let mut block = None::<String>;
-    let mut reading = false;
-    for event in Parser::new_ext(reference, Options::empty()) {
-        match event {
-            Event::Start(Tag::CodeBlock(CodeBlockKind::Fenced(info)))
-                if info.as_ref() == "cases" =>
-            {
-                if block.replace(String::new()).is_some() {
-                    return Err("more than one cases block".to_owned());
-                }
-                reading = true;
-            }
-            Event::Text(text) if reading => block.as_mut().unwrap().push_str(&text),
-            Event::End(TagEnd::CodeBlock) => reading = false,
-            _ => {}
-        }
-    }
-    let block = block.ok_or_else(|| "no cases block".to_owned())?;
+pub fn cases(reference: &str, voice: &Voice) -> Result<Vec<Case>, String> {
+    let block = block(reference, "cases")?;
     block
         .lines()
         .enumerate()
@@ -66,13 +169,10 @@ pub fn cases(reference: &str) -> Result<Vec<Case>, String> {
             let refused_by = match words.as_slice() {
                 ["pass"] | ["pass", "witness" | "door"] => None,
                 ["refuse", clause] | ["refuse", clause, "witness" | "door"] => {
-                    Some(match *clause {
-                        "1" => 1,
-                        "2" => 2,
-                        "3" => 3,
-                        "12" => 12,
+                    match clause.parse::<u8>() {
+                        Ok(clause) if voice.holds(clause) => Some(clause),
                         _ => return Err(invalid()),
-                    })
+                    }
                 }
                 _ => return Err(invalid()),
             };
@@ -89,18 +189,19 @@ pub fn cases(reference: &str) -> Result<Vec<Case>, String> {
         .collect()
 }
 
-/// Each of the reference's cases that is judged otherwise than it is
-/// marked, one line to a case: its text, its mark, and what it drew.
+/// Each of the reference's cases that its own rules judge otherwise than
+/// it is marked, one line to a case: its text, its mark, and what it drew.
 ///
 /// # Errors
 ///
-/// What `cases` refuses.
+/// What `Voice::read` or `cases` refuses.
 pub fn misjudged(reference: &str) -> Result<Vec<String>, String> {
+    let voice = Voice::read(reference)?;
     let mut out = Vec::new();
-    for case in cases(reference)? {
+    for case in cases(reference, &voice)? {
         let found: Vec<_> = prose(&case.text)
             .iter()
-            .flat_map(|block| refusals(block, case.place))
+            .flat_map(|block| refusals(block, case.place, &voice))
             .collect();
         let agrees = match case.refused_by {
             None => found.is_empty(),
@@ -223,37 +324,22 @@ pub fn passages(companion: &str) -> (Vec<Passage>, Vec<String>) {
 }
 
 /// What the companion holds that the check refuses, one line to each: the
-/// problems of its blocks' form, and each word the voice refuses in a
+/// problems of its blocks' form, and each word `voice` refuses in a
 /// passage, read as its section's text in an entry.
 #[must_use]
-pub fn unkept(companion: &str) -> Vec<String> {
+pub fn unkept(companion: &str, voice: &Voice) -> Vec<String> {
     let (found, mut problems) = passages(companion);
     for passage in &found {
         for block in prose(&passage.text) {
-            for refusal in refusals(&block, passage.place()) {
+            for refusal in refusals(&block, passage.place(), voice) {
                 problems.push(format!(
-                    "its {} passage at line {}: \"{}\" breaks clause {} of site/voice.md: {}",
-                    passage.label,
-                    passage.line,
-                    refusal.word,
-                    refusal.clause,
-                    rule(refusal.clause)
+                    "its {} passage at line {}: \"{}\" breaks clause {} of the voice reference",
+                    passage.label, passage.line, refusal.word, refusal.clause,
                 ));
             }
         }
     }
     problems
-}
-
-/// A clause's rule, as a problem states it.
-#[must_use]
-pub fn rule(clause: u8) -> &'static str {
-    match clause {
-        1 => "the text never speaks to its reader",
-        2 => "no \"we\" and no \"our\"",
-        3 => "a first person stands only in an entry's Field notes and Reflections",
-        _ => "no exclamation mark",
-    }
 }
 
 /// The words `markdown` shows, one string to each block of its text: a
@@ -299,9 +385,9 @@ fn finish(text: &mut String, out: &mut Vec<String>) {
     }
 }
 
-/// What `line`, one block of prose, holds that the voice refuses.
+/// What `line`, one block of prose, holds that `voice` refuses at `place`.
 #[must_use]
-pub fn refusals(line: &str, place: Place) -> Vec<Refusal> {
+pub fn refusals(line: &str, place: Place, voice: &Voice) -> Vec<Refusal> {
     let mut out = Vec::new();
     let mut quotation = None;
     let mut start = 0;
@@ -321,14 +407,14 @@ pub fn refusals(line: &str, place: Place) -> Vec<Refusal> {
             None if matches!(c, '"' | '“')
                 || (single && !before.is_some_and(char::is_alphanumeric)) =>
             {
-                judge(&line[start..i], place, &mut out);
+                judge(&line[start..i], place, voice, &mut out);
                 quotation = Some(if single { '\'' } else { '"' });
             }
             _ => {}
         }
     }
     if quotation.is_none() {
-        judge(&line[start..], place, &mut out);
+        judge(&line[start..], place, voice, &mut out);
     }
     out
 }
@@ -399,15 +485,18 @@ fn spaces_and_commas(text: &str) -> bool {
     text.chars().all(|c| matches!(c, ' ' | ','))
 }
 
-/// The letter-list and Roman-numeral exceptions apply to the capital alone.
-fn non_pronoun_i(text: &str, words: &[Word<'_>], i: usize) -> bool {
+/// Whether a word of one capital stands as a letter, not as a word: in a
+/// list of letters, beside its position on the letter wheel (A 0 to Z 25),
+/// after "Quarter", or as a numeral in a citation.
+fn as_letter(text: &str, words: &[Word<'_>], i: usize) -> bool {
     let word = &words[i];
-    if word.text != "I" {
+    if !letter(word.text) {
         return false;
     }
-    // A letter-wheel pair writes the letter I beside its position, 8.
-    // Keep this narrower than a capital followed by an arbitrary number.
-    if let Some(after) = text[word.end..].strip_prefix(" 8")
+    // A letter-wheel pair writes a letter beside its position. Keep this
+    // narrower than a capital followed by an arbitrary number.
+    let position = format!(" {}", word.text.as_bytes()[0] - b'A');
+    if let Some(after) = text[word.end..].strip_prefix(position.as_str())
         && (after.is_empty() || after.starts_with([' ', '·', ',', '.', ')']))
     {
         return true;
@@ -435,28 +524,30 @@ fn non_pronoun_i(text: &str, words: &[Word<'_>], i: usize) -> bool {
         || (text[..word.start].ends_with(", ") && text[word.end..].starts_with([')', ']']))
 }
 
-fn judge(text: &str, place: Place, out: &mut Vec<Refusal>) {
+/// Whether `word`, with `head` its part before any apostrophe, is the
+/// rule's word `refused`.
+fn names(word: &str, head: &str, refused: &str) -> bool {
+    if refused.contains('\'') {
+        form(&word.replace(['‘', '’'], "'"), refused)
+    } else if refused.chars().any(char::is_uppercase) {
+        head == refused
+    } else {
+        form(head, refused)
+    }
+}
+
+fn judge(text: &str, place: Place, voice: &Voice, out: &mut Vec<Refusal>) {
     let words = words(text);
     let mut found = Vec::new();
     for (i, word) in words.iter().enumerate() {
         let head = word.text.split(apostrophe).next().unwrap_or("");
-        let clause = if place != Place::Door
-            && ["you", "your", "yours", "yourself", "yourselves"]
-                .iter()
-                .any(|w| form(head, w))
-        {
-            1
-        } else if ["we", "us", "our", "ours", "ourselves"]
+        let Some(clause) = voice
+            .rules
             .iter()
-            .any(|w| form(head, w))
-            || form(&word.text.replace(['‘', '’'], "'"), "let's")
-        {
-            2
-        } else if place == Place::Elsewhere
-            && (head == "I" || ["me", "my", "mine", "myself"].iter().any(|w| form(head, w)))
-        {
-            3
-        } else {
+            .filter(|rule| rule.places.contains(&place))
+            .find(|rule| rule.words.iter().any(|w| names(word.text, head, w)))
+            .map(|rule| rule.clause)
+        else {
             continue;
         };
         let neighbors: Vec<_> = i
@@ -464,12 +555,12 @@ fn judge(text: &str, place: Place, out: &mut Vec<Refusal>) {
             .into_iter()
             .chain((i + 1 < words.len()).then_some(i + 1))
             .collect();
-        let statement = if word.text == "I" {
+        let statement = if letter(word.text) {
             !neighbors.is_empty() && neighbors.iter().all(|&j| capitals(words[j].text))
         } else {
             capitals(word.text) && neighbors.iter().any(|&j| capitals(words[j].text))
         };
-        if !statement && !non_pronoun_i(text, &words, i) {
+        if !statement && !as_letter(text, &words, i) {
             found.push((
                 word.start,
                 Refusal {
@@ -479,19 +570,22 @@ fn judge(text: &str, place: Place, out: &mut Vec<Refusal>) {
             ));
         }
     }
-    found.extend(
-        text.char_indices()
-            .filter(|&(_, c)| c == '!')
-            .map(|(i, _)| {
-                (
-                    i,
-                    Refusal {
-                        clause: 12,
-                        word: "!".to_owned(),
-                    },
-                )
-            }),
-    );
+    for (i, c) in text.char_indices() {
+        if let Some(rule) = voice
+            .rules
+            .iter()
+            .filter(|rule| rule.places.contains(&place))
+            .find(|rule| rule.marks.contains(&c))
+        {
+            found.push((
+                i,
+                Refusal {
+                    clause: rule.clause,
+                    word: c.to_string(),
+                },
+            ));
+        }
+    }
     found.sort_by_key(|(i, _)| *i);
     out.extend(found.into_iter().map(|(_, refusal)| refusal));
 }
@@ -500,8 +594,46 @@ fn judge(text: &str, place: Place, out: &mut Vec<Refusal>) {
 mod tests {
     use super::*;
 
+    /// A made-up voice, which holds no rule of the site's: each rule's
+    /// words are nonsense, so that a test shows how the machinery reads.
+    const MADE_UP: &str = "```rules\n1 | witness elsewhere | zorp zorps zorpself\n2 | door witness elsewhere | blick blicks fro'm\n3 | elsewhere | Q quim\n12 | door witness elsewhere | ~\n```\n";
+
+    fn voice() -> Voice {
+        Voice::read(MADE_UP).unwrap()
+    }
+
     fn clauses(line: &str, place: Place) -> Vec<u8> {
-        refusals(line, place).iter().map(|r| r.clause).collect()
+        refusals(line, place, &voice())
+            .iter()
+            .map(|r| r.clause)
+            .collect()
+    }
+
+    #[test]
+    fn the_rules_are_read_from_their_one_block() {
+        let voice = voice();
+        assert_eq!(voice.rules.len(), 4);
+        assert_eq!(voice.rules[0].places, [Place::Witness, Place::Elsewhere]);
+        assert_eq!(voice.rules[1].words, ["blick", "blicks", "fro'm"]);
+        assert_eq!(voice.rules[3].marks, ['~']);
+        assert!(Voice::read("# No block.\n").is_err());
+        let block = "```rules\n1 | door | zorp\n```\n";
+        assert!(Voice::read(&format!("{block}\n{block}")).is_err());
+        for line in [
+            "1 | door",
+            "one | door | zorp",
+            "1 | doorway | zorp",
+            "1 | | zorp",
+            "1 | door |",
+            "1 | door | ~~",
+            "1 | door | zorp\n1 | witness | blick",
+        ] {
+            assert!(
+                Voice::read(&format!("```rules\n{line}\n```\n")).is_err(),
+                "{line}"
+            );
+        }
+        assert!(Voice::read("```rules\n\n```\n").is_err());
     }
 
     #[test]
@@ -519,43 +651,52 @@ mod tests {
         );
         // Emphasis adds nothing, so a word in it keeps the marks beside it.
         assert_eq!(
-            prose("Being (*you*) is born of *wu*.\n"),
-            ["Being (you) is born of wu."]
+            prose("Being (*zorp*) is born of *wu*.\n"),
+            ["Being (zorp) is born of wu."]
         );
         // A block of marks alone is still a block; one of nothing is none.
-        assert_eq!(prose("!\n\n`code`\n"), ["!"]);
+        assert_eq!(prose("~\n\n`code`\n"), ["~"]);
     }
 
     #[test]
-    fn each_rule_refuses_its_word_in_the_texts_order() {
+    fn each_rule_refuses_its_word_in_the_texts_order_at_its_places() {
         for (line, place, want) in [
-            ("The route to your watch.", Place::Elsewhere, vec![1]),
+            ("The route to zorp watch.", Place::Elsewhere, vec![1]),
             (
-                "We keep the faces, and they are ours.",
+                "Blick keep the faces, and blicks.",
                 Place::Elsewhere,
                 vec![2, 2],
             ),
-            ("I kept my notes.", Place::Elsewhere, vec![3, 3]),
-            ("I kept my notes.", Place::Witness, vec![]),
-            ("I kept my notes for you.", Place::Door, vec![]),
-            ("You're welcome. I'll read it myself.", Place::Door, vec![]),
-            ("We keep our notes for you.", Place::Door, vec![2, 2]),
-            ("You are welcome!", Place::Door, vec![12]),
+            ("Q kept quim notes.", Place::Elsewhere, vec![3, 3]),
+            ("Q kept quim notes.", Place::Witness, vec![]),
+            ("Q kept quim notes for zorp.", Place::Door, vec![]),
+            ("Zorp'd read it. Zorpself.", Place::Door, vec![]),
+            ("Blick keep quim notes for zorp.", Place::Door, vec![2]),
+            ("Zorp is welcome~", Place::Door, vec![12]),
+            ("Zorp saw it, as blick did.", Place::Witness, vec![1, 2]),
+            ("The face is live~", Place::Witness, vec![12]),
+            // An apostrophe's word is matched whole, and curled alike.
             (
-                "You would have seen it, as we did.",
-                Place::Witness,
-                vec![1, 2],
+                "Fro'm the dial, and fro’m it.",
+                Place::Elsewhere,
+                vec![2, 2],
             ),
-            ("The face is live!", Place::Witness, vec![12]),
-            ("A watch of one's own.", Place::Elsewhere, vec![]),
+            ("A fro of one's own.", Place::Elsewhere, vec![]),
+            // A word with a capital is matched exactly; others in three forms.
+            (
+                "The q and the QUIM and the Quim.",
+                Place::Elsewhere,
+                vec![3, 3],
+            ),
+            ("The zOrp.", Place::Elsewhere, vec![]),
         ] {
             assert_eq!(clauses(line, place), want, "{line}");
         }
         assert_eq!(
-            refusals("It is yours.", Place::Elsewhere),
+            refusals("It is zorps.", Place::Elsewhere, &voice()),
             [Refusal {
                 clause: 1,
-                word: "yours".to_owned()
+                word: "zorps".to_owned()
             }]
         );
     }
@@ -563,24 +704,24 @@ mod tests {
     #[test]
     fn a_quotation_is_passed_over_and_a_possessive_is_no_quotation() {
         for (line, want) in [
-            ("The source says \"you turn it\" and no more.", vec![]),
-            ("The source says “you turn it” and no more.", vec![]),
-            ("It reads 'being (you) is born' there.", vec![]),
+            ("The source says \"zorp turn it\" and no more.", vec![]),
+            ("The source says “zorp turn it” and no more.", vec![]),
+            ("It reads 'being (zorp) is born' there.", vec![]),
             (
-                "It reads 'the cauldron's space, yours to hold' there.",
+                "It reads 'the cauldron's space, zorps to hold' there.",
                 vec![],
             ),
             (
-                "The faces' code is your code, and the entries' text.",
+                "The faces' code is zorp code, and the entries' text.",
                 vec![1],
             ),
             // A plural possessive inside a single quotation closes it, by the
             // rule taken to the letter; double marks hold such a quotation.
-            ("It reads 'the faces' code is yours' there.", vec![1]),
-            ("It reads \"the faces' code is yours\" there.", vec![]),
-            ("They read 'the gods' and your 'wheels' there.", vec![1]),
+            ("It reads 'the faces' code is zorps' there.", vec![1]),
+            ("It reads \"the faces' code is zorps\" there.", vec![]),
+            ("They read 'the gods' and zorp 'wheels' there.", vec![1]),
             (
-                "An open \"quotation runs to the block's end, you see",
+                "An open \"quotation runs to the block's end, zorp see",
                 vec![],
             ),
         ] {
@@ -591,63 +732,58 @@ mod tests {
     #[test]
     fn capitals_letters_and_numerals_are_taken_for_what_they_are() {
         for line in [
-            "The line is THIS MY WISH, then the state.",
-            "Clauses: THIS MY WISH (T H I S M Y W, 7).",
-            "It holds 4 vowels (I, A, E, U).",
-            "It holds the vowels (A, E, O, and I).",
-            "Quarter I",
-            "It is given in The Equinox I:2 (1909).",
-            "It is cited there (The Sublime Attitudes, Introduction, I).",
-            "The transform is defined in §1.14(i).",
+            "The line is QUIM THE WISH, then the state.",
+            "Clauses: SEE Q NOW (S E Q N, 4).",
+            "It holds 4 letters (Q, A, E, U).",
+            "It holds the letters (A, E, O, and Q).",
+            "It sits at Q 16 on the wheel.",
+            "Quarter Q",
+            "It is given in The Equinox Q:2 (1909).",
+            "It is cited there (The Sublime Attitudes, Introduction, Q).",
         ] {
             assert_eq!(clauses(line, Place::Elsewhere), Vec::<u8>::new(), "{line}");
         }
         for line in [
-            "It is MY wish.",
-            "The LBRP I performed.",
-            "Then I, alone, turned it.",
-            "I",
+            "It is QUIM wish.",
+            "The LBRP Q performed.",
+            "Then Q, alone, turned it.",
+            "Q",
+            "It sits at Q 15 on the wheel.",
         ] {
             assert_eq!(clauses(line, Place::Elsewhere), [3], "{line}");
         }
     }
 
-    /// The repository's own reference.
-    fn reference() -> String {
-        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../site/voice.md");
-        std::fs::read_to_string(path).unwrap()
-    }
-
     #[test]
     fn the_references_cases_are_read_from_its_one_block() {
-        let found = cases(&reference()).unwrap();
-        assert!(found.len() >= 40, "{}", found.len());
-        assert!(found.contains(&Case {
-            refused_by: Some(3),
-            place: Place::Elsewhere,
-            text: "I chose copper for the hands.".to_owned(),
-        }));
-        assert!(found.contains(&Case {
-            refused_by: None,
-            place: Place::Witness,
-            text: "I chose copper for the hands.".to_owned(),
-        }));
-        for (text, refused_by) in [
-            ("You are welcome here.", None),
-            ("I read it the other way around.", None),
-            ("We keep each face as its code.", Some(2)),
-            ("The face is live!", Some(12)),
-        ] {
-            assert!(found.contains(&Case {
-                refused_by,
-                place: Place::Door,
-                text: text.to_owned(),
-            }));
-        }
+        let voice = voice();
+        let reference = format!(
+            "{MADE_UP}\n```cases\nrefuse 3 | Q chose copper.\npass witness | Q chose copper.\nrefuse 12 door | The face is live~\n```\n"
+        );
+        assert_eq!(
+            cases(&reference, &voice).unwrap(),
+            [
+                Case {
+                    refused_by: Some(3),
+                    place: Place::Elsewhere,
+                    text: "Q chose copper.".to_owned()
+                },
+                Case {
+                    refused_by: None,
+                    place: Place::Witness,
+                    text: "Q chose copper.".to_owned()
+                },
+                Case {
+                    refused_by: Some(12),
+                    place: Place::Door,
+                    text: "The face is live~".to_owned()
+                },
+            ]
+        );
         // No block, two blocks, and a line that is no case are each refused.
-        assert!(cases("# A reference\n\nNo block.\n").is_err());
+        assert!(cases("# A reference\n\nNo block.\n", &voice).is_err());
         let block = "```cases\npass | A line.\n```\n";
-        assert!(cases(&format!("{block}\n{block}")).is_err());
+        assert!(cases(&format!("{block}\n{block}"), &voice).is_err());
         for line in [
             "A line with no mark.",
             "maybe | A line.",
@@ -659,23 +795,30 @@ mod tests {
             "refuse 2 witness door | A line.",
         ] {
             assert!(
-                cases(&format!("```cases\n{line}\n```\n")).is_err(),
+                cases(&format!("```cases\n{line}\n```\n"), &voice).is_err(),
                 "{line}"
             );
         }
     }
 
     #[test]
-    fn the_references_cases_are_judged_as_they_are_marked() {
-        assert_eq!(misjudged(&reference()), Ok(Vec::<String>::new()));
-        // A case marked wrongly is named, with what it drew.
-        let wrong = "```cases\npass | It is your watch.\nrefuse 2 | A watch of one's own.\nrefuse 1 | We turn it for you.\n```\n";
-        assert_eq!(misjudged(wrong).unwrap().len(), 3);
-        let wrong = "```cases\npass door | We keep it.\n```\n";
-        assert_eq!(
-            misjudged(wrong).unwrap(),
-            ["\"We keep it.\", marked pass door: drew [Refusal { clause: 2, word: \"We\" }]"]
+    fn the_references_cases_are_judged_by_its_own_rules() {
+        let right = format!(
+            "{MADE_UP}\n```cases\npass | A watch of its own.\nrefuse 1 | It is zorp watch.\n```\n"
         );
+        assert_eq!(misjudged(&right), Ok(Vec::<String>::new()));
+        // A case marked wrongly is named, with what it drew.
+        let wrong = format!(
+            "{MADE_UP}\n```cases\npass | It is zorp watch.\nrefuse 2 | A watch of its own.\nrefuse 1 | Blick turn it for zorp.\n```\n"
+        );
+        assert_eq!(misjudged(&wrong).unwrap().len(), 3);
+        let wrong = format!("{MADE_UP}\n```cases\npass door | Blick keep it.\n```\n");
+        assert_eq!(
+            misjudged(&wrong).unwrap(),
+            ["\"Blick keep it.\", marked pass door: drew [Refusal { clause: 2, word: \"Blick\" }]"]
+        );
+        // A reference with no rules has no cases to judge.
+        assert!(misjudged("```cases\npass | A line.\n```\n").is_err());
     }
 
     /// A companion with one passage for each section, each with a word.
@@ -689,7 +832,7 @@ mod tests {
     #[test]
     fn the_companions_passages_are_its_blocks_labeled_with_a_section() {
         let text = format!(
-            "# A companion\n\n```fails\nIt steadies you.\n```\n\n```recording\nI love it!\n```\n\n{}",
+            "# A companion\n\n```fails\nIt steadies zorp.\n```\n\n```recording\nQ love it~\n```\n\n{}",
             companion()
         );
         let (found, problems) = passages(&text);
@@ -703,46 +846,45 @@ mod tests {
         assert_eq!(found[4].place(), Place::Witness);
         // The failing telling and the recording are passed over, whatever
         // they hold.
-        assert_eq!(unkept(&text), Vec::<String>::new());
+        assert_eq!(unkept(&text, &voice()), Vec::<String>::new());
     }
 
     #[test]
-    fn a_passage_is_held_to_the_four_refusals_as_its_section() {
+    fn a_passage_is_held_to_the_rules_as_its_section() {
         let text = companion().replacen(
             "```synthesis\nThe dial is still.",
-            "```synthesis\nI turn the dial for you.",
+            "```synthesis\nQ turn the dial for zorp.",
             1,
         );
         assert_eq!(
-            unkept(&text),
+            unkept(&text, &voice()),
             [
-                "its synthesis passage at line 5: \"I\" breaks clause 3 of site/voice.md: a first person stands only in an entry's Field notes and Reflections",
-                "its synthesis passage at line 5: \"you\" breaks clause 1 of site/voice.md: the text never speaks to its reader",
+                "its synthesis passage at line 5: \"Q\" breaks clause 3 of the voice reference",
+                "its synthesis passage at line 5: \"zorp\" breaks clause 1 of the voice reference",
             ]
         );
-        // A first person stands in a Field note, and a second never does.
+        // A rule that gives way to a witness gives way in a Field note.
         let text = companion().replacen(
             "```field-notes\nThe dial is still.",
-            "```field-notes\nI turn the dial for you.",
+            "```field-notes\nQ turn the dial for zorp.",
             1,
         );
         assert_eq!(
-            unkept(&text),
-            [
-                "its field-notes passage at line 17: \"you\" breaks clause 1 of site/voice.md: the text never speaks to its reader"
-            ]
+            unkept(&text, &voice()),
+            ["its field-notes passage at line 17: \"zorp\" breaks clause 1 of the voice reference"]
         );
         // A block quote in a passage is passed over, as in an entry.
         let text = companion().replacen(
             "```formulation\nThe dial is still.",
-            "```formulation\n> THIS MY WISH\n\nThe dial is still.",
+            "```formulation\n> ZORP THE WISH zorp\n\nThe dial is still.",
             1,
         );
-        assert_eq!(unkept(&text), Vec::<String>::new());
+        assert_eq!(unkept(&text, &voice()), Vec::<String>::new());
     }
 
     #[test]
     fn a_block_of_another_form_and_a_section_with_no_passage_are_refused() {
+        let voice = voice();
         for (block, problem) in [
             (
                 "```notes\nA line.\n```\n",
@@ -754,7 +896,10 @@ mod tests {
                 "its code block at line 1 is indented, and has no label",
             ),
         ] {
-            assert_eq!(unkept(&format!("{block}\n{}", companion())), [problem]);
+            assert_eq!(
+                unkept(&format!("{block}\n{}", companion()), &voice),
+                [problem]
+            );
         }
         let text = companion().replacen(
             "```reflections\nThe dial is still.",
@@ -762,12 +907,12 @@ mod tests {
             1,
         );
         assert_eq!(
-            unkept(&text),
+            unkept(&text, &voice),
             ["its reflections passage at line 13 holds no word"]
         );
         let text = companion().replacen("```reflections\n", "```fails\n", 1);
-        assert_eq!(unkept(&text), ["it has no reflections passage"]);
-        assert_eq!(unkept("").len(), 5);
+        assert_eq!(unkept(&text, &voice), ["it has no reflections passage"]);
+        assert_eq!(unkept("", &voice).len(), 5);
     }
 
     #[test]
@@ -779,27 +924,27 @@ mod tests {
         let text = companion()
             .replacen(
                 "```function\nThe dial is still.\n```",
-                "~~~function\nThe dial is yours.\n~~~",
+                "~~~function\nThe dial is zorps.\n~~~",
                 1,
             )
             .replacen("```synthesis\n", "```synthesis as dialing gives it\n", 1)
             .replacen(
                 "```formulation\nThe dial is still.\n```",
-                "- An item.\n\n  ```formulation\n  The dial is ours.\n  ```",
+                "- An item.\n\n  ```formulation\n  The dial is blicks.\n  ```",
                 1,
             )
             .replacen(
                 "```reflections\nThe dial is still.\n```",
-                "> ```reflections\n> # The dial is still!\n> ```",
+                "> ```reflections\n> # The dial is still~\n> ```",
                 1,
             )
             .replace('\n', "\r\n");
         assert_eq!(
-            unkept(&text),
+            unkept(&text, &voice()),
             [
-                "its function passage at line 1: \"yours\" breaks clause 1 of site/voice.md: the text never speaks to its reader",
-                "its formulation passage at line 11: \"ours\" breaks clause 2 of site/voice.md: no \"we\" and no \"our\"",
-                "its reflections passage at line 15: \"!\" breaks clause 12 of site/voice.md: no exclamation mark",
+                "its function passage at line 1: \"zorps\" breaks clause 1 of the voice reference",
+                "its formulation passage at line 11: \"blicks\" breaks clause 2 of the voice reference",
+                "its reflections passage at line 15: \"~\" breaks clause 12 of the voice reference",
             ]
         );
         let text = companion().replacen(
@@ -808,17 +953,8 @@ mod tests {
             1,
         );
         assert_eq!(
-            unkept(&text),
+            unkept(&text, &voice()),
             ["its field-notes passage at line 17 holds no word"]
         );
-    }
-
-    #[test]
-    fn the_repositorys_own_companion_is_kept() {
-        let path =
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../site/voice-passages.md");
-        let text = std::fs::read_to_string(path).unwrap();
-        assert_eq!(unkept(&text), Vec::<String>::new());
-        assert_eq!(passages(&text).0.len(), 10);
     }
 }

@@ -17,9 +17,9 @@ that nothing on the site is folded; what it kept of ADR 0010; and the
 decision of 25 November 2026 on a section's anchor, for the six sections.
 The text below is kept as it was decided.
 
-Recorded on 2026-12-04 from the voice design
-([2026-12-03-bridges-voice-design.md](../superpowers/specs/2026-12-03-bridges-voice-design.md)),
-which gives the operator's decisions with their times and reasons.
+Recorded on 2026-12-04 from the design of 3 December 2026, which gave
+the operator's decisions with their times and reasons and is no longer in
+the current tree.
 
 Supersedes [ADR 0010](0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md)
 as to the order of an entry's sections and the disclosure that held four of

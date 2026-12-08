@@ -16,6 +16,8 @@ commit pinned in `tools/song-release/ffmpeg-pin`.
 Where `PLAYWRIGHT_BROWSERS_PATH` does not already provide them, install them
 once in `tools/frames/` with
 `corepack pnpm exec playwright install chromium chromium-headless-shell`.
+It also needs `SIGIL_CRAFT`, naming a checkout of sigil-craft, the private
+repository that keeps the voice's rules for `site check`.
 
 Delivery: Radicle patches to `main` of `rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`, by
 the WeForge pack's radicle skill. A change is done once its patch is merged.
@@ -51,10 +53,9 @@ cannot be taken back by a later change, so it is kept out from the start.
 ## Writing here
 
 - The repository's text is in American English with the serial comma. The
-  site's prose follows
-  [the voice reference](site/voice.md), which
-  [its companion](site/voice-passages.md) shows at the length of a
-  passage, and the further rules of
+  site's prose follows the voice reference that sigil-craft keeps at
+  `voice/voice.md`, with its companion `voice/voice-passages.md`, and the
+  further rules of
   [docs/new-entry.md](docs/new-entry.md#what-holds-for-every-entry).
 - A document that holds a decision of the operator's gives its date and
   reason beside the rule it sets. A later decision is recorded beside it,

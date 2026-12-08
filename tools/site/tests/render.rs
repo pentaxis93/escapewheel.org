@@ -1170,7 +1170,7 @@ fn the_path_runs_from_the_map_to_the_method() {
 }
 
 #[test]
-fn the_voice_reference_is_served_as_written_and_listed_in_llms_txt() {
+fn the_site_serves_no_rule_of_its_voice() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     entry(s.path(), 1, "panthera", "Panthera");
@@ -1182,25 +1182,10 @@ fn the_voice_reference_is_served_as_written_and_listed_in_llms_txt() {
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
 
-    assert_eq!(
-        fs::read(out.join("voice.md")).unwrap(),
-        fs::read(s.path().join("site/voice.md")).unwrap()
-    );
+    assert!(!out.join("voice.md").exists());
+    assert!(!out.join("voice-passages.md").exists());
     let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
-    let optional = llms.split_once("\n## Optional\n").unwrap().1;
-    let line = "- [Voice](https://escapewheel.org/voice.md): the reference the site's text is held to: its stance, its clauses, and what its check holds";
-    assert!(optional.lines().any(|l| l == line), "{llms}");
-    let voice = optional.find(line).unwrap();
-    assert!(optional.find("- [Approaches](").unwrap() < voice, "{llms}");
-    assert!(voice < optional.find("- [Tags](").unwrap(), "{llms}");
-    assert_eq!(
-        fs::read(out.join("voice-passages.md")).unwrap(),
-        fs::read(s.path().join("site/voice-passages.md")).unwrap()
-    );
-    let passages = "- [Voice passages](https://escapewheel.org/voice-passages.md): the voice reference's companion: made-up model passages for an entry's sections, each beside the telling or the recording it is set against";
-    let lines: Vec<_> = optional.lines().collect();
-    let at = lines.iter().position(|l| *l == line).unwrap();
-    assert_eq!(lines[at + 1], passages, "{llms}");
+    assert!(!llms.contains("voice"), "{llms}");
 
     let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
     assert!(!sitemap.contains("voice"), "{sitemap}");
@@ -1224,15 +1209,8 @@ fn the_voice_reference_is_served_as_written_and_listed_in_llms_txt() {
             assert!(!page.contains("voice-passages.md"), "{path}");
         }
     }
-    assert_eq!(
-        site::preview::content_type(Path::new("voice.md")),
-        "text/markdown; charset=utf-8"
-    );
-    assert_eq!(
-        site::preview::content_type(Path::new("voice-passages.md")),
-        "text/markdown; charset=utf-8"
-    );
-    assert!(site::check::written_at_top("voice-passages.md"));
+    assert!(!site::check::written_at_top("voice.md"));
+    assert!(!site::check::written_at_top("voice-passages.md"));
 }
 
 #[test]

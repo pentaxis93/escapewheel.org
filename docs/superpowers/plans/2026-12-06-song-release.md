@@ -82,7 +82,7 @@ Every task's brief rests on these.
   repository's history shows.
 - **Prose.** American English with the serial comma, and no em-dash. The
   package's text and the documents hold to
-  [the voice reference](../../../site/voice.md) where the spec says so.
+  the voice reference where the spec says so.
 - **Tests first.** Each task writes its tests before the code they hold,
   sees them fail for the reason the brief names, and then makes them pass.
   A test asserts on what is left after the act: the ledger, the mails

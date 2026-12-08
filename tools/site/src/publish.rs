@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -11,6 +11,7 @@ use tempfile::TempDir;
 
 use crate::Problems;
 use crate::assets::{self, Addresses};
+use crate::check;
 use crate::git::Git;
 use crate::radicle::Radicle;
 use crate::render::{self, Cards, Mode};
@@ -31,6 +32,9 @@ pub struct Options {
     pub cards: Box<dyn Cards>,
     /// What asks the live site for a song's address.
     pub served: Box<dyn Served>,
+    /// A checkout of sigil-craft, which keeps the voice reference the
+    /// published text is checked against; `None` refuses the publish.
+    pub craft: Option<PathBuf>,
 }
 
 impl Options {
@@ -47,6 +51,7 @@ impl Options {
                 root: root.to_owned(),
             }),
             served: Box::new(Curl),
+            craft: check::craft().ok(),
         }
     }
 }
@@ -335,10 +340,11 @@ fn render(
     git: &Git,
     head: &str,
     dir: &Path,
-    cards: &dyn Cards,
+    options: &Options,
     parent: Option<&str>,
     now: u64,
 ) -> Result<String, Problems> {
+    let cards = options.cards.as_ref();
     let one = |line: String| Problems(vec![line]);
     let source = dir.join("source");
     let export = dir.join("export-index");
@@ -356,6 +362,16 @@ fn render(
         &env,
     )
     .map_err(one)?;
+    let voiced = match &options.craft {
+        Some(craft) => check::voice(&source, craft),
+        None => vec![format!(
+            "the voice is not checked: {} names no checkout of sigil-craft, which keeps the voice reference",
+            check::CRAFT
+        )],
+    };
+    if !voiced.is_empty() {
+        return Err(Problems(voiced));
+    }
     let site = dir.join("site");
     render::render(
         &source,
@@ -434,7 +450,7 @@ pub fn publish(
         &git,
         &checked.head,
         dir.path(),
-        options.cards.as_ref(),
+        options,
         parent.as_deref(),
         now,
     )?;

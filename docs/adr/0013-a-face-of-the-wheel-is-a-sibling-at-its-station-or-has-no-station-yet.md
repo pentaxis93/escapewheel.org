@@ -25,8 +25,6 @@ gathers a station's analysis. The operator took the liaison's advice,
 whose reasons were that siblings share an archetype and little else on
 their pages, and that one page for a station would tend to make the
 first casting the root. Chosen over one page of analysis for a station.
-[The design](../superpowers/specs/2026-12-05-entries-voice-design.md)
-gives the decision with the others of that day.
 
 Amended 2026-12-06: the operator decided (17:14Z) that the Wheel's map has
 a page of its own, at `/wheel/`. Reason: it deserves its own page, and the

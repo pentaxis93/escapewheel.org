@@ -57,7 +57,7 @@ architecture, never by simplifying its language.
   as "Provenance · Operational synthesis · Formulation · Morphology ·
   Reflections". An entry that holds none of the four has no disclosure. It
   opens by a press or a key, with no script. The label is the liaison's, as
-  a word with no maker in it, since the site's voice is an observer's.
+  a word with no maker in it.
 - **Nothing is removed.** Every section, every heading, and every anchor
   stays, and the language of the site is not made plainer.
 - **Links and search reach every section.** A link to a folded section

@@ -9,11 +9,20 @@ use std::path::Path;
 use common::{apart, entry, hash, keep, site, write};
 use site::check::check;
 
+/// What the check finds, and what the voice finds by the made-up craft.
 fn problems(root: &Path) -> Vec<String> {
-    match check(root) {
+    let craft = common::craft();
+    let mut found = match check(root) {
         Ok(_) => Vec::new(),
         Err(p) => p,
-    }
+    };
+    found.extend(site::check::voice(root, craft.path()));
+    found
+}
+
+/// The made-up voice's rules.
+fn made_up() -> site::voice::Voice {
+    site::voice::Voice::read(common::REFERENCE).unwrap()
 }
 
 /// Asserts that no problem contains any of `parts`: a changed `TONOS` is
@@ -2074,11 +2083,13 @@ fn the_dedication_is_one_paragraph_that_links_nothing() {
     assert_eq!(problems(s.path()), Vec::<String>::new());
 }
 
+/// A sentence each rule of the made-up voice refuses, its word, and its
+/// clause.
 const VOICE_REFUSALS: [(&str, &str, u8); 4] = [
-    ("The face is yours.", "yours", 1),
-    ("The face is ours.", "ours", 2),
-    ("The face is mine.", "mine", 3),
-    ("The face is live!", "!", 12),
+    ("The face is zorps.", "zorps", 1),
+    ("The face is blicks.", "blicks", 2),
+    ("The face is quim.", "quim", 3),
+    ("The face is live¤", "¤", 12),
 ];
 
 #[test]
@@ -2134,7 +2145,7 @@ fn each_refusal_is_held_in_every_kind_of_source() {
                     write(s.path(), file, &toml::to_string(&data).unwrap());
                 }
             }
-            let refusal = format!("\"{word}\" breaks clause {clause} of site/voice.md");
+            let refusal = format!("\"{word}\" breaks clause {clause} of the voice reference");
             has(s.path(), &refusal);
             let found = problems(s.path());
             assert!(
@@ -2157,7 +2168,7 @@ fn each_refusal_is_held_in_every_kind_of_source() {
 fn the_door_speaks_to_its_visitor_and_the_maker_speaks_for_themselves() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let words = "# Welcome\n\nYou are welcome here. I read it the other way around.\n\n[Explore](/wheel/)\n";
+    let words = "# Welcome\n\nZorp is welcome here. K read it the other way around.\n\n[Explore](/wheel/)\n";
     write(s.path(), "site/copy/door.md", words);
     let gathered = site::check::texts(s.path());
     let door = gathered
@@ -2175,9 +2186,9 @@ fn the_door_keeps_the_refusals_of_a_collective_maker_and_an_exclamation() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     for (sentence, word, clause) in [
-        ("We keep each face as its code.", "We", 2),
-        ("The faces are our record.", "our", 2),
-        ("You are welcome!", "!", 12),
+        ("Blick keep each face as its code.", "Blick", 2),
+        ("The faces are blicks.", "blicks", 2),
+        ("Zorp is welcome¤", "¤", 12),
     ] {
         write(
             s.path(),
@@ -2185,10 +2196,9 @@ fn the_door_keeps_the_refusals_of_a_collective_maker_and_an_exclamation() {
             &format!("# Welcome\n\n{sentence}\n\n[Explore](/wheel/)\n"),
         );
         assert_eq!(
-            site::check::voice(s.path()),
+            site::check::voice(s.path(), common::craft().path()),
             [format!(
-                "site/copy/door.md: \"{word}\" breaks clause {clause} of site/voice.md: {}",
-                site::voice::rule(clause)
+                "site/copy/door.md: \"{word}\" breaks clause {clause} of the voice reference"
             )]
         );
     }
@@ -2222,10 +2232,10 @@ fn each_refusal_is_held_in_the_apart_faces() {
             assert_eq!(text.words, sentence);
             assert_eq!(text.markdown, markdown);
             assert_eq!(text.place, Place::Elsewhere);
-            let judged = voiced(text);
+            let judged = voiced(text, &made_up());
             assert_eq!(judged.len(), 1, "{at}: {judged:#?}");
             assert!(judged[0].starts_with(&format!(
-                "{at}: \"{word}\" breaks clause {clause} of site/voice.md:"
+                "{at}: \"{word}\" breaks clause {clause} of the voice reference"
             )));
         }
     }
@@ -2251,10 +2261,10 @@ fn each_refusal_is_held_in_a_sets_group() {
         assert_eq!(text.words, sentence);
         assert!(!text.markdown);
         assert_eq!(text.place, Place::Elsewhere);
-        let judged = voiced(text);
+        let judged = voiced(text, &made_up());
         assert_eq!(judged.len(), 1, "{at}: {judged:#?}");
         assert!(judged[0].starts_with(&format!(
-            "{at}: \"{word}\" breaks clause {clause} of site/voice.md:"
+            "{at}: \"{word}\" breaks clause {clause} of the voice reference"
         )));
     }
 }
@@ -2275,17 +2285,20 @@ fn the_facets_notes_are_read_and_judged_as_any_text() {
         assert!(!notes[0].markdown);
         assert_eq!(notes[0].place, Place::Elsewhere);
         for (sentence, word, clause) in VOICE_REFUSALS {
-            let found = voiced(&Text {
-                at: at.clone(),
-                words: sentence.to_owned(),
-                markdown: false,
-                place: Place::Elsewhere,
-            });
+            let found = voiced(
+                &Text {
+                    at: at.clone(),
+                    words: sentence.to_owned(),
+                    markdown: false,
+                    place: Place::Elsewhere,
+                },
+                &made_up(),
+            );
             assert_eq!(found.len(), 1, "{found:#?}");
             assert!(found[0].starts_with(&at), "{found:#?}");
             assert!(
                 found[0].contains(&format!(
-                    "\"{word}\" breaks clause {clause} of site/voice.md"
+                    "\"{word}\" breaks clause {clause} of the voice reference"
                 )),
                 "{found:#?}"
             );
@@ -2300,20 +2313,20 @@ fn a_first_person_stands_in_the_notes_and_the_reflections_alone() {
     for (file, _) in site::source::SECTIONS {
         let rel = format!("entries/0-salt-and-void/{file}");
         let witness = matches!(file, "field-notes.md" | "reflections.md");
-        write(s.path(), &rel, "I watched the second hand.\n");
+        write(s.path(), &rel, "K watched the second hand.\n");
         if witness {
-            lacks(s.path(), &["site/voice.md"]);
+            lacks(s.path(), &["the voice reference"]);
             for (sentence, word, clause) in VOICE_REFUSALS.into_iter().filter(|(_, _, n)| *n != 3) {
                 write(s.path(), &rel, sentence);
                 has(
                     s.path(),
-                    &format!("{rel}: \"{word}\" breaks clause {clause} of site/voice.md"),
+                    &format!("{rel}: \"{word}\" breaks clause {clause} of the voice reference"),
                 );
             }
         } else {
             has(
                 s.path(),
-                &format!("{rel}: \"I\" breaks clause 3 of site/voice.md"),
+                &format!("{rel}: \"K\" breaks clause 3 of the voice reference"),
             );
         }
         write(s.path(), &rel, "The second hand turns.\n");
@@ -2325,88 +2338,84 @@ fn what_a_page_does_not_show_as_prose_is_not_read() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     for text in [
-        "> You turn it.\n",
-        "The code is `you turn it`.\n",
-        "[The face](/your-own/) turns.\n",
-        "The source says \"you turn it\".\n",
-        "The source says 'you turn it'.\n",
+        "> Zorp turn it.\n",
+        "The code is `zorp turn it`.\n",
+        "[The face](/zorps-own/) turns.\n",
+        "The source says \"zorp turn it\".\n",
+        "The source says 'zorp turn it'.\n",
     ] {
         write(s.path(), "entries/0-salt-and-void/synthesis.md", text);
-        lacks(s.path(), &["site/voice.md"]);
+        lacks(s.path(), &["the voice reference"]);
     }
     let mut glossary: toml::Value = toml::from_str(common::TONOS).unwrap();
-    glossary["term"][0]["source"][0]["cite"] = "The source says you turn it".into();
-    glossary["term"][0]["source"][0]["at"] = "Where you turn it".into();
+    glossary["term"][0]["source"][0]["cite"] = "The source says zorp turn it".into();
+    glossary["term"][0]["source"][0]["at"] = "Where zorp turn it".into();
     common::glossary(s.path(), &toml::to_string(&glossary).unwrap());
-    lacks(s.path(), &["site/voice.md"]);
+    lacks(s.path(), &["the voice reference"]);
 }
 
 #[test]
-fn the_references_cases_are_held_by_the_check() {
+fn the_references_rules_and_cases_are_held_by_the_check() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let path = s.path().join("site/voice.md");
-    let original = fs::read_to_string(&path).unwrap();
-    let line = original
-        .lines()
-        .find(|line| {
-            line.starts_with("refuse 3") && line.ends_with("| I chose copper for the hands.")
-        })
-        .unwrap();
+    let craft = common::craft();
+    let voice = || site::check::voice(s.path(), craft.path());
+    assert_eq!(voice(), Vec::<String>::new());
+    let path = craft.path().join(site::check::REFERENCE);
+    let original = common::REFERENCE;
+    // A case its own rules judge otherwise than it is marked.
     fs::write(
         &path,
-        original.replacen(line, "pass | I chose copper for the hands.", 1),
+        original.replacen("refuse 3 | K chose", "pass | K chose", 1),
     )
     .unwrap();
-    has(s.path(), "site/voice.md: its case");
+    assert!(
+        voice()
+            .iter()
+            .any(|p| p.starts_with("the voice reference: its case \"K chose")),
+        "{:#?}",
+        voice()
+    );
+    // No block of cases, no block of rules, and no reference at all.
     let (before, block) = original.split_once("```cases\n").unwrap();
     let (_, after) = block.split_once("```").unwrap();
     fs::write(&path, format!("{before}{after}")).unwrap();
-    has(s.path(), "site/voice.md:");
+    assert_eq!(voice(), ["the voice reference: no cases block"]);
+    fs::write(&path, original.replacen("```rules", "```other", 1)).unwrap();
+    assert_eq!(voice(), ["the voice reference: no rules block"]);
     fs::remove_file(&path).unwrap();
-    has(s.path(), "site/voice.md: cannot be read");
+    let found = voice();
+    assert_eq!(found.len(), 1, "{found:#?}");
+    assert!(
+        found[0].starts_with("the voice reference (voice/voice.md of SIGIL_CRAFT) cannot be read"),
+        "{found:#?}"
+    );
 }
 
 #[test]
 fn the_companions_passages_are_held_by_the_check() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    lacks(s.path(), &["site/voice-passages.md"]);
-    let path = s.path().join("site/voice-passages.md");
-    let original = fs::read_to_string(&path).unwrap();
+    let craft = common::craft();
+    let voice = || site::check::voice(s.path(), craft.path());
+    assert_eq!(voice(), Vec::<String>::new());
+    let path = craft.path().join(site::check::COMPANION);
+    let original = common::COMPANION;
 
     // A word the voice refuses in a passage is a problem that names the
     // passage and its line.
-    let note = "At first sight on the wrist, Gnomon read as a fault.";
-    assert!(original.contains(note));
+    let note = "At first sight on the wrist,";
     fs::write(
         &path,
-        original.replacen(
-            note,
-            "At first sight on your wrist, Gnomon read as a fault.",
-            1,
-        ),
+        original.replacen(note, "At first sight on zorp wrist,", 1),
     )
     .unwrap();
-    let found = problems(s.path());
-    assert!(
-        found.iter().any(|p| p
-            .starts_with("site/voice-passages.md: its field-notes passage at line ")
-            && p.ends_with(
-                ": \"your\" breaks clause 1 of site/voice.md: the text never speaks to its reader"
-            )),
-        "{found:#?}"
+    assert_eq!(
+        voice(),
+        [
+            "the voice reference's companion: its field-notes passage at line 27: \"zorp\" breaks clause 1 of the voice reference"
+        ]
     );
-
-    // The same word in a recording passes.
-    let recording = "First look at it on the wrist,";
-    assert!(original.contains(recording));
-    fs::write(
-        &path,
-        original.replacen(recording, "First look at it on your wrist,", 1),
-    )
-    .unwrap();
-    lacks(s.path(), &["site/voice-passages.md"]);
 
     // A section with no passage, and a companion that cannot be read.
     fs::write(
@@ -2414,17 +2423,19 @@ fn the_companions_passages_are_held_by_the_check() {
         original.replacen("```reflections\n", "```fails\n", 1),
     )
     .unwrap();
-    has(
-        s.path(),
-        "site/voice-passages.md: it has no reflections passage",
+    assert_eq!(
+        voice(),
+        ["the voice reference's companion: it has no reflections passage"]
     );
     fs::remove_file(&path).unwrap();
-    has(s.path(), "site/voice-passages.md: cannot be read");
-}
-
-#[test]
-fn the_repositorys_own_text_keeps_the_voice() {
-    assert_eq!(site::check::voice(&common::repo()), Vec::<String>::new());
+    let found = voice();
+    assert_eq!(found.len(), 1, "{found:#?}");
+    assert!(
+        found[0].starts_with(
+            "the voice reference's companion (voice/voice-passages.md of SIGIL_CRAFT) cannot be read"
+        ),
+        "{found:#?}"
+    );
 }
 
 #[test]
@@ -2434,10 +2445,10 @@ fn a_songs_title_and_credit_keep_the_voice_and_its_lyrics_pass() {
     common::song(
         s.path(),
         SALT,
-        Some("You are the wheel!\nI turn you\n\nWe turn\n"),
+        Some("Zorp is the wheel¤\nK turn zorp\n\nBlick turn\n"),
     );
-    // The lyrics are verse, and break clauses 1, 2, and 12 on purpose.
-    lacks(s.path(), &["site/voice.md"]);
+    // The lyrics are verse, and break every rule on purpose.
+    lacks(s.path(), &["the voice reference"]);
 
     for (field, made_up) in [
         ("title", "A made-up song"),
@@ -2449,20 +2460,20 @@ fn a_songs_title_and_credit_keep_the_voice_and_its_lyrics_pass() {
             amend(s.path(), &written, &format!("{field} = {sentence:?}"));
             has(
                 s.path(),
-                &format!("\"{word}\" breaks clause {clause} of site/voice.md"),
+                &format!("\"{word}\" breaks clause {clause} of the voice reference"),
             );
             let found = problems(s.path());
             assert!(
                 found.iter().any(|p| p.contains(&place)
                     && p.contains(&format!(
-                        "\"{word}\" breaks clause {clause} of site/voice.md"
+                        "\"{word}\" breaks clause {clause} of the voice reference"
                     ))),
                 "{field}, {sentence:?}: {found:#?}"
             );
             amend(s.path(), &format!("{field} = {sentence:?}"), &written);
         }
     }
-    lacks(s.path(), &["site/voice.md"]);
+    lacks(s.path(), &["the voice reference"]);
 }
 
 #[test]
@@ -2512,20 +2523,24 @@ fn an_engine_names_a_method_with_a_section_and_no_authored_link() {
 }
 
 #[test]
-fn both_reductions_keep_the_voice_and_a_makers_i_is_still_refused() {
+fn a_reductions_letters_pass_and_the_same_capital_as_a_word_is_refused() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let craft = common::craft();
     let file = "entries/0-salt-and-void/crafting.md";
     for reduction in [
-        "- Symbolic Reduction\n  - Clauses: THIS MY WISH (T H I S M Y W, 7).\n",
-        "- Symbolic Reduction\n  - SOI: THIS MY WISH THE STRENGTH OF A TIGER.\n  - The mark:\n    - THIS MY WISH → T 19 · H 7 · I 8 · S 18 · M 12 · Y 24 · W 22.\n    - THE STRENGTH OF A TIGER → T 19 · H 7 · E 4 · S 18 · R 17 · N 13 · G 6 · O 14 · F 5 · A 0 · I 8.\n",
+        "- Symbolic Reduction\n  - Clauses: SEEK K NOW (S E K N O W, 6).\n",
+        "- Symbolic Reduction\n  - SOI: SEEK K NOW.\n  - The mark:\n    - SEEK K NOW → S 18 · E 4 · K 10 · N 13 · O 14 · W 22.\n",
     ] {
         write(s.path(), file, reduction);
-        assert_eq!(site::check::voice(s.path()), Vec::<String>::new());
+        assert_eq!(
+            site::check::voice(s.path(), craft.path()),
+            Vec::<String>::new()
+        );
     }
-    write(s.path(), file, "I chose copper for the hands.\n");
+    write(s.path(), file, "K chose copper for the hands.\n");
     assert!(
-        site::check::voice(s.path())
+        site::check::voice(s.path(), craft.path())
             .iter()
             .any(|p| p.contains("breaks clause 3"))
     );

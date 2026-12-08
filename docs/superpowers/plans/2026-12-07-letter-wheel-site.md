@@ -21,7 +21,7 @@ and the limits of this build are in the
    terms and withhold the ambiguous mark forms.
 5. Keep the optional lyric path, admitting words or vowel lines and
    refusing empty verse. Bring the voice reference and new-entry routine
-   level, and admit the letter-position pair `I 8` in the voice check.
+   level.
 6. Record ADR 0022, amend ADR 0018 with the dated lyric decision, update
    the README index, and document the method, Engine, glossary, song,
    and checks in docs/site.md and docs/new-entry.md.

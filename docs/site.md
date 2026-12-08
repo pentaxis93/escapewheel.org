@@ -21,15 +21,14 @@ none, and the home page's search record is titled by them.
 Superseded on 7 December 2026: the welcome is the operator's own text,
 used as written, by their decision of 6 December 2026 (16:40Z): it is their
 own words for the first thing a visitor reads, revised until settled, and
-a word of it changes only to fit the site's form, such as a link's address. It addresses its reader, which
-[the voice](#the-voice) refuses everywhere else, so it stands outside the
-voice reference, and `site check` does not read it for the voice.
+a word of it changes only to fit the site's form, such as a link's address. It addresses its
+reader, so it stood outside the voice reference, and `site check` did not
+read it for the voice.
 
 The operator's decision of 7 December 2026 (00:26Z) supersedes that hold.
 The welcome is reviewed, held to the voice reference, read by its check,
 and open to improvement. It is the door: it speaks to its visitor, and
-there the maker speaks for themselves, so clauses 1 and 3 give way there
-and every other clause holds. A change to what it says goes to the
+there the maker speaks for themselves. A change to what it says goes to the
 operator, since it speaks as them; its wording is improved like any text.
 Reason: the earlier hold kept a false line, insulting to readers, on the
 page after their objection; their thinking is to be carried, not their
@@ -66,9 +65,9 @@ By a second decision of the same time, the welcome names no source for
 the defense mechanism of the human biological machine, and speaks of it
 as the maker's own understanding. Reason (theirs): naming the source is
 not necessary there. The decision settles this text only. It is no rule
-against naming a source, [the voice reference](../site/voice.md) does not
-change for it, and it answers a reading of that reference's clause 8
-against the sentence, at the place where the maker speaks for themselves.
+against naming a source, the voice reference does not change for it, and
+it answers a reading of that reference against the sentence, at the place
+where the maker speaks for themselves.
 
 `site check` holds the door to one level-1 heading, the one that opens it,
 and to a link to `/wheel/`. A door that opens on no heading of its own is
@@ -892,10 +891,8 @@ directly from him; what is his is its spirit. At 14:40Z, the operator
 decided that the dedication stands alone, superseding the homage in four
 places of 2 December 2026: no correspondences with his teaching, no line on
 the home page, and no glossary entry for him. The rest of the colophon
-stands as it is. The
-[approved design](superpowers/specs/2026-12-03-bridges-voice-design.md#the-colophon)
-gives the line and its place, and keeps both decisions beside those they
-supersede.
+stands as it is. The line and its place are those the operator approved
+on 3 December 2026.
 
 ## The Installation page
 
@@ -1285,28 +1282,35 @@ source, since `site sources` prints those.
 
 ## The voice
 
-[site/voice.md](../site/voice.md) is the site's one voice reference: its
-stance, its general clauses, each surface's own clauses, and what the
-check holds. Every text of the site is held to it, as is every session and
-skill that writes for the site. [The decision](adr/0015-the-site-speaks-as-an-observer-and-its-voice-is-held-to-one-reference.md)
-records the operator's stance and the reason for one reference.
+The site's text is held to a voice reference, with a companion of model
+passages. The craft keeps both privately, in the repository sigil-craft, at
+`voice/voice.md` and `voice/voice-passages.md`, and neither is in this
+repository or on the site
+([ADR 0024](adr/0024-the-craft-s-rules-are-kept-privately.md) records the
+operator's decision of 8 December 2026 and its reason). The check's
+machinery stays here. No page or document of the site states a method of
+writing or promises objectivity.
+
+`site check` reads the voice's rules and cases from a checkout of
+sigil-craft whose path the environment variable `SIGIL_CRAFT` names. It
+reads `voice/voice.md` there, its fenced `rules` block and its fenced
+`cases` block, and `voice/voice-passages.md`, the companion, whose labeled
+passages it holds to the same rules. Without `SIGIL_CRAFT`, or where those
+files cannot be read, `site check` reports one problem and fails.
+`site publish` checks the voice the same way before it publishes and
+refuses without it, so every publish is checked. `site render` and
+`site preview` do not read the voice. `bin/check` therefore needs
+`SIGIL_CRAFT`; on Babbie, that is a checkout of sigil-craft at `main`.
 
 `site check` reads every text a page shows, where it is written: the pages'
 copy, including the operator's welcome at the door
 ([The home page and its door](#the-home-page-and-its-door)), the Wheel's
-tellings, its domains' text and groups, its layers, the faces set apart, the site's description and summary, the facets' notes in
-the program, the glossary's definitions, and each entry's section files.
-Of an entry's song it reads the title and the credit; the lyrics are verse,
-and pass unread.
-A glossary source's `cite` and `at` are the source's own words and are not
+tellings, its domains' text and groups, its layers, the faces set apart, the
+site's description and summary, the facets' notes in the program, the
+glossary's definitions, and each entry's section files. Of an entry's song
+it reads the title and the credit; the lyrics are verse, and pass unread. A
+glossary source's `cite` and `at` are the source's own words and are not
 read by this check.
-It refuses four things:
-
-- a second-person pronoun or its contraction, outside the door (clause 1);
-- a first-person plural pronoun or its contraction, anywhere (clause 2);
-- a first-person singular pronoun or its contraction, outside the door and
-  an entry's Field notes and Reflections (clause 3); `I` is the capital alone;
-- an exclamation mark, anywhere (clause 12).
 
 The check reads a link's label, never its address, and neither code nor a
 block quote. It passes over words in double or single quotation marks.
@@ -1316,67 +1320,18 @@ quotation opens none; inside a single quotation a plural possessive
 closes it, so a quotation holding one is set in double marks. A quotation
 left open runs to its block's end.
 
-It takes for something else a statement's words in capitals, as THIS MY
-WISH; a capital among letters set apart by spaces or commas, as a
-reduction lists them or a name is spelled out; `I 8`, the letter beside
-its letter-wheel position; a Roman numeral in a citation or after "Quarter"; and "(i)". The reference gives the cases that
-distinguish these from pronouns. A problem names the source, the word,
-and the clause:
+A problem names the place, the word, and the clause:
 
 ```text
-<place>: "<word>" breaks clause <n> of site/voice.md: <rule>
+<place>: "<word>" breaks clause <n> of the voice reference
 ```
 
-The reference's last section holds one fenced block marked `cases`. The
-check reads that block and no other part of the reference. Each nonempty
-line is a mark, a bar, and a text; the mark is `pass`, or `refuse` with one
-of the clause numbers 1, 2, 3, or 12. `witness` after the mark sets the text
-in an entry's Field notes or Reflections, and `door` sets it at the door;
-without either the text stands elsewhere. For example:
+A problem in the reference or its companion is named against "the voice
+reference" or "the voice reference's companion". The check is a tripwire,
+not a judgment of tone: a reading holds the rest.
 
-```cases
-refuse 3     | I watched the second hand.
-pass witness | I watched the second hand.
-```
-
-A missing or malformed block, or a case judged otherwise than it is
-marked, is a problem reported against `site/voice.md`. A rule of the
-check and its cases change together. The check is a tripwire, not a
-judgment of tone: an instruction with no pronoun, a maker's "I" in a
-Reflection, a superlative, and the other clauses remain a reading's work.
-
-The render serves the reference byte for byte at `/voice.md` and lists it
-in `llms.txt`. It gives the file no HTML page, no link from a page, no
-place in the sitemap, and no record in search.
-
-[site/voice-passages.md](../site/voice-passages.md) is the reference's
-companion: made-up model passages at the length of an entry's section,
-for the five sections in which the audit of 4 December 2026 found failing
-sentences. It sets no rule. Each passage is a fenced block labeled with
-its section's name (`function`, `synthesis`, `formulation`, `reflections`,
-or `field-notes`), and it stands beside a block labeled `fails`, a telling
-that fails, or `recording`, a made-up recording.
-[The design](superpowers/specs/2026-12-05-voice-companion-design.md) gives
-the operator's decisions and how the companion changes: by observed
-failure, with the operator's approval, and never by a passage drawn from a
-real entry or a real recording.
-
-`site check` reads the companion's code blocks. It holds each passage to
-the four refusals above, as its section's text in an entry: `reflections`
-and `field-notes` stand where a first person may. It passes over the
-blocks labeled `fails` and `recording`. It refuses a code block that is
-indented or that bears another label or none, a passage that holds no
-word, and a companion in which any of the five sections has no passage. A
-problem names the passage and the line at which its block opens:
-
-```text
-site/voice-passages.md: its <label> passage at line <n>: "<word>" breaks clause <c> of site/voice.md: <rule>
-```
-
-The render serves the companion byte for byte at `/voice-passages.md` and
-lists it in `llms.txt` after the reference. Like the reference, it has no
-HTML page, no link from a page, no place in the sitemap, and no record in
-search.
+The render does not serve the reference or its companion, and `llms.txt`
+does not list them.
 
 ## Drafting an entry
 

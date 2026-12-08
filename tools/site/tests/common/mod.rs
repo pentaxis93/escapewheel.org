@@ -433,3 +433,27 @@ pub fn versioned(out: &Path, text: &str) -> String {
     }
     text
 }
+
+/// A made-up voice reference, which holds no rule of the site's: its
+/// rules refuse nonsense words, a capital that is no pronoun, and a mark
+/// the site never writes, so that a test shows how the check reads.
+pub const REFERENCE: &str = "# A made-up voice\n\n```rules\n1 | witness elsewhere | zorp zorps zorpself\n2 | door witness elsewhere | blick blicks\n3 | elsewhere | K quim\n12 | door witness elsewhere | ¤\n```\n\n```cases\npass | The face turns.\nrefuse 1 | The face is zorps.\nrefuse 3 | K chose copper for the hands.\npass witness | K chose copper for the hands.\nrefuse 2 door | Blick keep it.\n```\n";
+
+/// A made-up companion, with one passage for each section the companion
+/// models, beside a failing telling and a recording.
+pub const COMPANION: &str = "# A made-up companion\n\n```fails\nIt steadies zorp.\n```\n\n```function\nThe dial is still.\n```\n\n```synthesis\nThe dial is still.\n```\n\n```formulation\nThe dial is still.\n```\n\n```recording\nK love it¤\n```\n\n```reflections\nThe dial is still.\n```\n\n```field-notes\nAt first sight on the wrist, the dial read as a fault.\n```\n";
+
+/// Writes the made-up reference and companion into `dir`, as a checkout
+/// of the craft holds them.
+pub fn craft_in(dir: &Path) {
+    fs::create_dir_all(dir.join("voice")).unwrap();
+    fs::write(dir.join(site::check::REFERENCE), REFERENCE).unwrap();
+    fs::write(dir.join(site::check::COMPANION), COMPANION).unwrap();
+}
+
+/// A made-up checkout of the craft, with `craft_in`'s files.
+pub fn craft() -> tempfile::TempDir {
+    let dir = tempfile::tempdir().unwrap();
+    craft_in(dir.path());
+    dir
+}

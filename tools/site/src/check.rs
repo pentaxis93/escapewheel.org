@@ -202,9 +202,9 @@ pub fn texts(root: &Path) -> Vec<Text> {
     out
 }
 
-/// What the voice refuses in `text`, one problem's line to each word.
+/// What `voice` refuses in `text`, one problem's line to each word.
 #[must_use]
-pub fn voiced(text: &Text) -> Vec<String> {
+pub fn voiced(text: &Text, voice: &voice::Voice) -> Vec<String> {
     let blocks = if text.markdown {
         voice::prose(&text.words)
     } else {
@@ -212,46 +212,92 @@ pub fn voiced(text: &Text) -> Vec<String> {
     };
     blocks
         .iter()
-        .flat_map(|block| voice::refusals(block, text.place))
+        .flat_map(|block| voice::refusals(block, text.place, voice))
         .map(|refusal| {
             format!(
-                "{}: \"{}\" breaks clause {} of site/voice.md: {}",
-                text.at,
-                refusal.word,
-                refusal.clause,
-                voice::rule(refusal.clause)
+                "{}: \"{}\" breaks clause {} of the voice reference",
+                text.at, refusal.word, refusal.clause
             )
         })
         .collect()
 }
 
-/// The site's voice (`site/voice.md`), where a machine can hold it: what
-/// `voiced` finds in each of `texts`, each of the reference's own cases
-/// that is judged otherwise than it is marked, and what the reference's
-/// companion (`site/voice-passages.md`) holds that `voice::unkept` refuses.
-#[must_use]
-pub fn voice(root: &Path) -> Vec<String> {
-    let mut problems: Vec<_> = texts(root).iter().flat_map(voiced).collect();
-    match fs::read_to_string(root.join("site/voice.md")) {
-        Ok(reference) => match voice::misjudged(&reference) {
-            Ok(cases) => problems.extend(
-                cases
-                    .into_iter()
-                    .map(|line| format!("site/voice.md: its case {line}")),
-            ),
-            Err(error) => problems.push(format!("site/voice.md: {error}")),
-        },
-        Err(error) => problems.push(format!("site/voice.md: cannot be read: {error}")),
+/// The environment variable that names a checkout of sigil-craft, the
+/// craft's private repository, which keeps the voice reference.
+pub const CRAFT: &str = "SIGIL_CRAFT";
+
+/// The voice reference, within a checkout of the craft.
+pub const REFERENCE: &str = "voice/voice.md";
+
+/// The reference's companion, within a checkout of the craft.
+pub const COMPANION: &str = "voice/voice-passages.md";
+
+/// The checkout of the craft that the environment names, or why there is
+/// none.
+///
+/// # Errors
+///
+/// When `SIGIL_CRAFT` is unset or empty.
+pub fn craft() -> Result<std::path::PathBuf, String> {
+    match std::env::var_os(CRAFT) {
+        Some(path) if !path.is_empty() => Ok(path.into()),
+        _ => Err(format!(
+            "the voice is not checked: {CRAFT} names no checkout of sigil-craft, which keeps the voice reference"
+        )),
     }
-    match fs::read_to_string(root.join("site/voice-passages.md")) {
-        Ok(companion) => problems.extend(
-            voice::unkept(&companion)
+}
+
+/// The site's voice, where a machine can hold it, by the reference in the
+/// checkout of the craft at `craft`: what `voiced` finds in each of
+/// `texts`, each of the reference's own cases that its rules judge
+/// otherwise than it is marked, and what the reference's companion holds
+/// that `voice::unkept` refuses.
+#[must_use]
+pub fn voice(root: &Path, craft: &Path) -> Vec<String> {
+    let reference = match fs::read_to_string(craft.join(REFERENCE)) {
+        Ok(reference) => reference,
+        Err(error) => {
+            return vec![format!(
+                "the voice reference ({REFERENCE} of {CRAFT}) cannot be read: {error}"
+            )];
+        }
+    };
+    let rules = match voice::Voice::read(&reference) {
+        Ok(rules) => rules,
+        Err(error) => return vec![format!("the voice reference: {error}")],
+    };
+    let mut problems: Vec<_> = texts(root)
+        .iter()
+        .flat_map(|text| voiced(text, &rules))
+        .collect();
+    match voice::misjudged(&reference) {
+        Ok(cases) => problems.extend(
+            cases
                 .into_iter()
-                .map(|line| format!("site/voice-passages.md: {line}")),
+                .map(|line| format!("the voice reference: its case {line}")),
         ),
-        Err(error) => problems.push(format!("site/voice-passages.md: cannot be read: {error}")),
+        Err(error) => problems.push(format!("the voice reference: {error}")),
+    }
+    match fs::read_to_string(craft.join(COMPANION)) {
+        Ok(companion) => problems.extend(
+            voice::unkept(&companion, &rules)
+                .into_iter()
+                .map(|line| format!("the voice reference's companion: {line}")),
+        ),
+        Err(error) => problems.push(format!(
+            "the voice reference's companion ({COMPANION} of {CRAFT}) cannot be read: {error}"
+        )),
     }
     problems
+}
+
+/// The voice, by the checkout of the craft that the environment names.
+#[must_use]
+pub fn voice_of_env(root: &Path) -> Vec<String> {
+    match craft() {
+        Ok(craft) => voice(root, &craft),
+        Err(problem) => vec![problem],
+    }
 }
 
 /// What a check found: the entries and their faces, ready to render, or every
@@ -563,7 +609,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             Words::default()
         }
     };
-    problems.extend(voice(root));
     if problems.is_empty() {
         Ok(Checked {
             entries: ready,
@@ -591,7 +636,7 @@ fn face_name(name: &str) -> bool {
 /// directories and top-level files alike, which the audio path may not begin
 /// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
 /// holds it to every top-level name of a rendering.
-const WRITTEN_FIRST: [&str; 24] = [
+const WRITTEN_FIRST: [&str; 22] = [
     "entries",
     "faces",
     "wheel",
@@ -614,8 +659,6 @@ const WRITTEN_FIRST: [&str; 24] = [
     "llms.txt",
     "robots.txt",
     "sitemap.xml",
-    "voice.md",
-    "voice-passages.md",
 ];
 
 /// Whether the render writes `segment` at the top of its output: a directory

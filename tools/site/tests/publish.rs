@@ -156,6 +156,7 @@ impl Fixture {
             git_env: ENV.map(|(k, v)| (k.to_owned(), v.to_owned())).to_vec(),
             cards: Box::new(FakeCards),
             served: Box::new(Live::default()),
+            craft: Some(self.tmp.path().join("craft")),
         }
     }
 
@@ -208,6 +209,7 @@ fn fixture() -> Fixture {
 /// A fixture whose first commit holds the site as `setup` leaves it.
 fn fixture_with(setup: impl FnOnce(&Path)) -> Fixture {
     let tmp = TempDir::new().unwrap();
+    common::craft_in(&tmp.path().join("craft"));
     let work = tmp.path().join("work");
     common::site_in(&work);
     setup(&work);
@@ -280,6 +282,28 @@ fn refuses_untracked_files() {
     fs::write(f.work.join("notes.txt"), "notes\n").unwrap();
     let line = refused(&f, &f.rad(), &f.options());
     assert_has(&line, &["uncommitted or untracked"]);
+}
+
+#[test]
+fn refuses_without_a_checkout_of_the_craft() {
+    let f = fixture();
+    let options = Options {
+        craft: None,
+        ..f.options()
+    };
+    let line = refused(&f, &f.rad(), &options);
+    assert_has(&line, &["the voice is not checked", "SIGIL_CRAFT"]);
+}
+
+#[test]
+fn refuses_a_text_the_voice_refuses() {
+    let f = fixture_with(|work| {
+        let path = work.join(HOME);
+        let text = fs::read_to_string(&path).unwrap();
+        fs::write(&path, format!("{text}\nThe face is zorps.\n")).unwrap();
+    });
+    let line = refused(&f, &f.rad(), &f.options());
+    assert_has(&line, &["\"zorps\" breaks clause 1 of the voice reference"]);
 }
 
 #[test]
@@ -451,7 +475,7 @@ fn published(head: &str, pages: &str) -> String {
     format!("published main at {head} as pages {pages}")
 }
 
-const NAMES: &str = ".site-assets.json\n404.html\napple-touch-icon.png\napproaches\nassets\ncard-<hash>.png\ncolophon\nfavicon.ico\nfeed.xml\nglossary\nindex.html\nindex.md\ninstall\nllms.txt\nmethod\nphilosophy\nrobots.txt\nsearch\nsitemap.xml\nvoice-passages.md\nvoice.md\nwheel";
+const NAMES: &str = ".site-assets.json\n404.html\napple-touch-icon.png\napproaches\nassets\ncard-<hash>.png\ncolophon\nfavicon.ico\nfeed.xml\nglossary\nindex.html\nindex.md\ninstall\nllms.txt\nmethod\nphilosophy\nrobots.txt\nsearch\nsitemap.xml\nwheel";
 
 #[test]
 fn first_publish_is_an_orphan() {

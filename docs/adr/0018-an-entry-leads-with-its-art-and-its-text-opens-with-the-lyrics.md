@@ -21,7 +21,7 @@ ADR 0016 is below.
 
 A working's crafted works are two: its watch face and its song. The operator
 decided on 5 December 2026 that the song and the face are both the sigil,
-which [the voice reference](../../site/voice.md) records. The page did not
+which the voice reference also records. The page did not
 show them so. It set the face beside the text, with the face's data under
 it, and it set the song as one section among the others, after Function and
 role, so that a reader met the song a screen or more into the prose.

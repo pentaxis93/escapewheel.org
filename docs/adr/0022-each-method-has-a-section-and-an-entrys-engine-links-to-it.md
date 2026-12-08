@@ -53,8 +53,7 @@ a link written into it, and an earlier entry gains only the method link.
 name, a name that is not plain text, or a method whose corresponding
 level-2 heading is absent from the Method page. An absent Engine item is
 not a new refusal. The generic Markdown checks continue to accept both
-forms of Symbolic Reduction, and do not verify their arithmetic. The
-voice check recognizes `I 8` as a letter-position pair.
+forms of Symbolic Reduction, and do not verify their arithmetic.
 
 The method page gives the wheel, the mark, and the rule that each rendering
 states. Its lineage rests on linked source quotations on that page; no

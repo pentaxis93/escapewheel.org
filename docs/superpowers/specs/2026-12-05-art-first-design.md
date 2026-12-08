@@ -15,8 +15,7 @@ The liaison checked the triage against the review and asked for three
 mendings, which are made.
 [The outside review](#the-outside-review) gives the triage. Approved by
 the liaison, as the operator's envoy, on 2026-12-05 (19:12Z), after the
-outside review; the operator was shown the edit to the voice reference
-and [Answered from silence](#answered-from-silence) the same hour.
+outside review; the operator was shown [Answered from silence](#answered-from-silence) the same hour.
 
 ## Intent
 
@@ -45,7 +44,7 @@ principles agreed, as stated, at 17:52Z.
    as the two crafted works. Their reason: the songs are strong enough that
    a page should lead with what was crafted, the watch face and the music.
    The song and the face are both the sigil, which is their decision of the
-   same day and which [the voice reference](../../../site/voice.md) records.
+   same day.
 2. **The text opens with the lyrics,** then the sections in their present
    order: Function and role, Operational synthesis, Formulation, Morphology,
    Reflections, and Field notes. Of that order the operator said: "the
@@ -566,60 +565,6 @@ is added there.
 - **`design/README.md`,** "An entry's head" and "An entry's song": the art,
   the Lyrics section, and the facts.
 - **`README.md`:** the index of the records gains this change's.
-- **`site/voice.md`,** "An entry". This edit changes no rule of voice. By
-  [ADR 0015](../../adr/0015-the-site-speaks-as-an-observer-and-its-voice-is-held-to-one-reference.md)
-  a rule of voice changes in that file and nowhere else, and the file grows
-  by observed failure; neither is touched here. The reference describes the
-  page's order in two places, and that description is made true again. No
-  clause is added and none is removed. One example loses a reason that has
-  stopped being true, and stays the example it is.
-
-  The section's opening sentence. Old:
-
-  > An entry's sections, in the order the page sets them, proceed from what
-  > can be checked to what was only observed.
-
-  New:
-
-  > After the song, and its lyrics where it has them, an entry's sections,
-  > in the order the page sets them, proceed from what can be checked to
-  > what was only observed.
-
-  The Song's clause moves from after Function and role to before it, since
-  the page now sets the song first, and its first two sentences say where
-  the song's parts stand. Old:
-
-  > **Song.** A song is made from the same reduction as its working's face.
-  > Beside the audio, the section holds the song's title, its credit where
-  > the entry gives one, and its lyrics where the song has words, and
-  > nothing else: how the song was made is the Morphology's to tell, and
-  > what was observed of it is the Field notes'.
-
-  New:
-
-  > **Song.** A song is made from the same reduction as its working's face,
-  > and the page sets the two together (the operator's decision of
-  > 5 December 2026): under the face stand the song's title, the audio, and
-  > its credit where the entry gives one, and the entry's text opens with
-  > its lyrics where the song has words. The page holds nothing else of the
-  > song in either place: how the song was made is the Morphology's to
-  > tell, and what was observed of it is the Field notes'.
-
-  The clause's passing example gives a reason for being made up that stops
-  being true on 6 December 2026, when the site's first entry with a song is
-  published, before this change can land. The reason comes out, and the
-  example stays made up. Old:
-
-  > - Passes, made up, since no entry yet holds a song: a title, "Low
-  >   Water", and a credit, "A waltz for one voice and a reed organ."
-
-  New:
-
-  > - Passes, made up: a title, "Low Water", and a credit, "A waltz for one
-  >   voice and a reed organ."
-
-  The rest of the clause, from "The title and the credit are the site's own
-  words" to its reason and its failing example, stands word for word.
 
 The entry routine, `docs/new-entry.md`, does not name the Song's place on
 the page, and does not change. The plan searches the repository for every
@@ -808,13 +753,6 @@ Taken whole:
 10. **Where the chord stands today.** It is at the head of the text and
     not under the dial, and the Share key stands between the data list and
     it. The cases and the silence's first entry are corrected.
-12. **The edit to the voice reference.** The review found that it changes
-    no rule, and two faults of wording: the opening sentence left the song
-    itself out, which an instrumental shows, and the clause gave the
-    audio before the title and no date for the decision it now states.
-    Both are mended in the text above. It also noted that the clause's
-    passing example gives a reason that is about to stop being true; at
-    the liaison's word that is mended here too.
 14. **Writing.** "The song" for the block and for the whole work, "the
     facts" for the page's block and the twin's list, "its own type", and
     "a title or a credit" are each made exact.
@@ -874,9 +812,6 @@ The review's seventh category, this spec's Library section, found nothing.
   outside the page arrives at the page's top, as above. Found by the
   build's review and measured in a browser; mending it would take a script,
   and the site gives the browser its links.
-- **Between 6 December 2026 and the day this change lands,** the voice
-  reference's Song clause says of its passing example that no entry yet
-  holds a song, which is then untrue. This change mends it when it lands.
 - **A feed reader that keys on an item's content** rather than on its id
   and dates may show the item of an entry with a song as changed. Only the
   entry of 6 December 2026 holds a song when this lands.
@@ -889,8 +824,7 @@ The review's seventh category, this spec's Library section, found nothing.
 2. The stylesheet and the specimen: the art's column, the song's block, the
    Lyrics section, the facts' shared label column, the chord's place.
 3. The browser tests, with the fixture's credit and tags.
-4. The documents: `docs/site.md`, `design/README.md`, `site/voice.md` by
-   the exact text above, and the search for any other text that names the
+4. The documents: `docs/site.md`, `design/README.md`, and the search for any other text that names the
    Song's place.
 5. The record, ADR 0016's status, and the README's index.
 6. The review by a model of another family, `bin/check`, the patch, the

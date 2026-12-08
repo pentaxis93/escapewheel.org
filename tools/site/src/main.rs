@@ -44,11 +44,19 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
         .as_slice()
     {
         ["check"] => {
-            let checked = check::check(root).map_err(|p| (1, p))?;
-            Ok(vec![format!(
-                "site check: {} entries, every rule holds",
-                checked.entries.len()
-            )])
+            let checked = check::check(root);
+            let mut problems = check::voice_of_env(root);
+            match checked {
+                Ok(checked) if problems.is_empty() => Ok(vec![format!(
+                    "site check: {} entries, every rule holds",
+                    checked.entries.len()
+                )]),
+                Ok(_) => Err((1, problems)),
+                Err(mut found) => {
+                    found.append(&mut problems);
+                    Err((1, found))
+                }
+            }
         }
         ["seal", name] => {
             let terms = source::glossary(root).map_err(|e| (1, vec![e]))?;

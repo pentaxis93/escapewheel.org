@@ -9,7 +9,8 @@ Accepted, amended 2026-12-05.
 Amended 2026-12-05: the operator decided (17:12Z, and 17:41Z on the
 design) that a published entry may change in a second way beside the
 correction below: a re-pass of voice, which reads the entry against
-[the voice reference](../../site/voice.md) and brings it within it. The
+the voice reference, which the craft keeps privately, and brings it
+within it. The
 limit of 2 December has two guards, one on what may change and one on
 whose word changes it. A re-pass relaxes the first for the voice alone.
 In place of the operator's word naming each text, it sets a design the
@@ -40,10 +41,8 @@ entry on its own judgment, and a record that the history contradicts
 would mislead the next session. Chosen over treating each entry as a
 correction, which would have the operator read every entry before it
 lands, and over changing no record.
-[The design](../superpowers/specs/2026-12-05-entries-voice-design.md)
-gives the decisions with their times, and
-[the routine](../new-entry.md#passing-a-published-entry-again-against-the-voice)
-the steps.
+[The routine](../new-entry.md#passing-a-published-entry-again-against-the-voice)
+gives the steps.
 
 ## Context
 
