@@ -98,6 +98,7 @@ bears 9:
 | 1 | `faces/panthera/` | original |
 | 1 | `faces/marrow/` | original |
 | 2 | `faces/datum-zero/` | re-send |
+| 2 | `faces/calx/` | original |
 | 3 | `faces/tide-basin/` | re-send |
 | 4 | `faces/meniscus/` | original |
 | 5 | `faces/nadir/` | original |

@@ -35,7 +35,7 @@ sign = "Solve · {}"
 name = "Calcination"
 seq = 2
 line = "Burning off excess heat, friction, and presiding obsession."
-faces = ["datum-zero"]
+faces = ["datum-zero", "calx"]
 
 [[set.station]]
 name = "Dissolution"

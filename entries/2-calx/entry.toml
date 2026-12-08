@@ -1,0 +1,26 @@
+number = 2
+name = "Calx"
+face = "calx"
+published = 2026-12-08
+tags = [
+  "condition:reactivity",
+  "condition:obsession",
+  "condition:holding-on",
+  "condition:rigidity",
+  "condition:lust-of-result",
+  "state:clarity",
+  "state:release",
+  "state:non-attachment",
+  "lineage:alchemy",
+  "lineage:spare",
+  "element:fire",
+  "element:earth",
+  "body:nervous-system",
+  "body:musculoskeletal",
+]
+
+[song]
+title = "White in the Kiln"
+credit = "A folk waltz for female voice, layered refrain harmonies, picked acoustic guitar, and bowed strings."
+sha256 = "18c3d8df1ae5bfe1ba550fb2041ceb760c02e6d3849c88e145a4249d15759d12"
+bytes = 3966720

@@ -160,7 +160,7 @@ rung = 1
 
 [[term]]
 name = "Autonomic nervous system"
-forms = ["autonomic", "parasympathetic"]
+forms = ["autonomic", "parasympathetic", "sympathetic"]
 definition = "The autonomic nervous system \"regulates many of the internal organs through a balance of two aspects, or divisions\", the sympathetic and the parasympathetic. The sympathetic is associated with the fight-or-flight response, and parasympathetic activity is called \"rest and digest\" ([OpenStax, *Anatomy and Physiology 2e*, \"15.1 Divisions of the Autonomic Nervous System\"](https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system))."
 lineage = "physiology"
 sealed = "80ce8438bfd6"
@@ -643,6 +643,19 @@ name = "Glance Test"
 forms = ["Glance Test"]
 definition = "The criterion of stealth: at a glance, a face reads as ordinary horological design, and as nothing else."
 own = true
+
+[[term]]
+name = "Great Work"
+forms = ["Great Work"]
+definition = "In Éliphas Lévi's *Transcendental Magic*, in A. E. Waite's translation, 'the great work is, before all things, the creation of man by himself, that is to say, the full and entire conquest of his faculties and his future'. Lévi says that it 'is something more than a chemical operation' ([Lévi, *Transcendental Magic*, trans. Waite, Doctrine, ch. XII, \"The Great Work\"](https://archive.org/stream/transcendentalma00leviuoft/transcendentalma00leviuoft_djvu.txt))."
+lineage = "hermeticism"
+sealed = "a74ee3ffe9df"
+
+[[term.source]]
+cite = "Éliphas Lévi, *Transcendental Magic: Its Doctrine and Ritual*, trans. A. E. Waite (1896)"
+url = "https://archive.org/stream/transcendentalma00leviuoft/transcendentalma00leviuoft_djvu.txt"
+at = "The Doctrine, chapter XII, \"The Great Work\" (\"The great work is, before all things\"; \"something more than a chemical operation\")"
+rung = 1
 
 [[term]]
 name = "Homeostasis"

@@ -6591,13 +6591,20 @@ fn an_earlier_engine_links_to_its_method_and_keeps_its_words() {
     assert!(twin.contains(&linked), "{twin}");
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     assert!(feed.contains("href=&quot;https://escapewheel.org/method/#spare-direct&quot;&gt;Spare Direct&lt;/a&gt;"), "{feed}");
-    // Every earlier source differs only by its method's generated link.
+    // Every published source differs only by its method's generated link,
+    // whichever method its Engine names.
     for dir in fs::read_dir(common::repo().join("entries")).unwrap() {
         let crafting = fs::read_to_string(dir.unwrap().path().join("crafting.md")).unwrap();
-        assert_eq!(
-            site::method::linked(&crafting),
+        let expected = if crafting.contains("Engine: Spare Direct, letter wheel") {
+            crafting.replacen(
+                "Spare Direct, letter wheel",
+                "[Spare Direct, letter wheel](/method/#the-letter-wheel)",
+                1,
+            )
+        } else {
             crafting.replacen("Spare Direct", "[Spare Direct](/method/#spare-direct)", 1)
-        );
+        };
+        assert_eq!(site::method::linked(&crafting), expected);
     }
 }
 

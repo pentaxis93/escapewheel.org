@@ -873,3 +873,12 @@ Read on 2026-12-06 by a fresh subagent, Claude Sonnet 5.5.
 - Michael Kennedy and Joyce Bourne, The Concise Oxford Dictionary of Music, "strophic", as reproduced by Encyclopedia.com, at the whole entry: opened at the passage; names the term; of its discipline; rung 2.
 
 1. "Of a song, one in which the same music is repeated, perhaps with very minor change, for each successive stanza of a poem, in the manner of a folk song; its opposite, where the music progresses, is called through-composed": supported. "Term applied to song in which the same mus. is repeated, perhaps with very minor change, for each successive stanza of setting of a poem, in manner of folk-song. The opposite, where the mus. progresses, is called 'through-composed'."
+
+## Great Work (a74ee3ffe9df)
+
+Read on 2026-12-08 by a fresh subagent, Claude Sonnet 5.5.
+
+- Éliphas Lévi, Transcendental Magic: Its Doctrine and Ritual, trans. A. E. Waite (1896), at the Doctrine, chapter XII, "The Great Work": opened at the passage; names the term; of its tradition; rung 1.
+
+1. "In Éliphas Lévi's Transcendental Magic, in A. E. Waite's translation, 'the great work is, before all things, the creation of man by himself, that is to say, the full and entire conquest of his faculties and his future'": supported. "THE great work is, before all things, the creation of man by himself, that is to say, the full and entire conquest of his faculties and his future"
+2. "Lévi says that it 'is something more than a chemical operation'": supported. "Therefore the great work is something more than a chemical operation"

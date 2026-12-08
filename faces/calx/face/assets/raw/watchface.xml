@@ -1,0 +1,476 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="480" name="Ambient Black Ground" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="480" name="OLED Black Plate" pivotX="0.5" pivotY="0.5" width="480" x="0" y="0">
+            <PartDraw alpha="255" height="480" width="480" x="0" y="0">
+               <Ellipse height="480.0" width="480.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group alpha="0" height="312" name="Ambient Spall Field" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="272" name="Ambient Spall Field - 0" width="233" x="18" y="2">
+            <Image resource="99b88d54bca840668dc913ff7bdf54a2_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="118" name="Ambient Core Ring" width="118" x="181" y="181">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="118" name="Ambient Core Rim" pivotX="0.5" pivotY="0.5" width="118" x="0" y="0">
+            <PartDraw alpha="255" height="118" width="118" x="0" y="0">
+               <Ellipse height="118.0" width="118.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FFC4B084" thickness="1.875"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group alpha="0" height="22" name="Ambient Zenith Mark" pivotX="0.5" pivotY="10.863636" width="14" x="233" y="1">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="16" name="Ambient Zenith Mark - 0" width="4" x="2" y="3">
+            <Image resource="2a377c1d2a5a457a8e4068391dd65d7c_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Zenith Mark - 1" width="4" x="9" y="3">
+            <Image resource="d7afa060290649378896099f0eef69d3_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Ambient Cardinal Index" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="4" name="Ambient Cardinal Index - 0" width="15" x="12" y="238">
+            <Image resource="aa568c7e024e4d608654023d53b3afa8_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Cardinal Index - 1" width="15" x="453" y="238">
+            <Image resource="a0b4dfd70676403b8afe241f0e608cc8_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Cardinal Index - 2" width="4" x="238" y="453">
+            <Image resource="bb9d4f59c557455c910ac320d5423a21_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Ambient Minor Hour Index" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="10" name="Ambient Minor Hour Index - 0" width="9" x="124" y="42">
+            <Image resource="80bea92e0b1647e1952539d2107e8f6c_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ambient Minor Hour Index - 1" width="8" x="347" y="42">
+            <Image resource="b3ea4dc5d8f8418a88a5ffa91293b65a_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Minor Hour Index - 2" width="10" x="42" y="125">
+            <Image resource="a6f2d8ebfbbf4e8693ffdbe605d1d7df_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Minor Hour Index - 3" width="10" x="428" y="125">
+            <Image resource="832d580197dd4a84b5549b0ca2188c1d_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Minor Hour Index - 4" width="10" x="42" y="348">
+            <Image resource="3182838db67245158c8590b7bebc643f_d"/>
+         </PartImage>
+         <PartImage height="7" name="Ambient Minor Hour Index - 5" width="10" x="428" y="348">
+            <Image resource="c954aa43771f4e83a4452819515c1c72_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ambient Minor Hour Index - 6" width="9" x="124" y="428">
+            <Image resource="0161bca486c646aca17ea08d345078ab_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ambient Minor Hour Index - 7" width="8" x="347" y="428">
+            <Image resource="4d78c1fbd90245dca6ac67ae7d51d8e9_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="424" name="Ambient Burning Trails" pivotX="0.5" pivotY="0.5" width="424" x="28" y="28">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="372" name="Ambient Hour Unburned Crust" pivotX="0.5" pivotY="0.5" width="372" x="26" y="26">
+            <PartDraw alpha="255" height="372" width="372" x="0" y="0">
+               <Arc height="372.0" width="372.0" centerX="186.0" centerY="186.0" endAngle="720.0" startAngle="360.0">
+                  <Transform target="endAngle" value="(((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? (clamp(((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)))))) + (270.0)), (((((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0), ((((((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0)))) : (((((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? (((((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) : (clamp(((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)))))) + (270.0)), ((((((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0)), (((((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FF292622" thickness="4.2"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="372" name="Ambient Hour Calcined Trail" pivotX="0.5" pivotY="0.5" width="372" x="26" y="26">
+            <PartDraw alpha="255" height="372" width="372" x="0" y="0">
+               <Arc height="372.0" width="372.0" centerX="186.0" centerY="186.0" endAngle="720.0" startAngle="360.0">
+                  <Transform target="endAngle" value="((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? (clamp((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))) + (270.0)), ((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + (((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0), (((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + (((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + (((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0)))) : ((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + (((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)) + 90)"/>
+                  <Transform target="startAngle" value="((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? ((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + (((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) : (clamp((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0))) + (270.0)), (((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + (((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + (((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0)), ((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + (((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFA89468" thickness="2.5500002"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="424" name="Ambient Minute Unburned Crust" pivotX="0.5" pivotY="0.5" width="424" x="0" y="0">
+            <PartDraw alpha="255" height="424" width="424" x="0" y="0">
+               <Arc height="424.0" width="424.0" centerX="212.0" centerY="212.0" endAngle="720.0" startAngle="360.0">
+                  <Transform target="endAngle" value="(((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? (clamp(((((-((360.0 - ([MINUTE] * 6.0)))))) + (270.0)), (((((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0), ((((((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 360.0 : -360.0)))) : (((((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? (((((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) : (clamp(((((-((360.0 - ([MINUTE] * 6.0)))))) + (270.0)), ((((((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 360.0 : -360.0)), (((((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ([MINUTE] * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FF332F2A" thickness="3.3000002"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="424" name="Ambient Minute Calcined Trail" pivotX="0.5" pivotY="0.5" width="424" x="0" y="0">
+            <PartDraw alpha="255" height="424" width="424" x="0" y="0">
+               <Arc height="424.0" width="424.0" centerX="212.0" centerY="212.0" endAngle="720.0" startAngle="360.0">
+                  <Transform target="endAngle" value="((((([MINUTE] * 6.0)) &gt; 0) ? (clamp((((([MINUTE] * 6.0))) + (270.0)), ((((((([MINUTE] * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((([MINUTE] * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0), (((((((([MINUTE] * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((([MINUTE] * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + (((([MINUTE] * 6.0)) &gt; 0) ? 360.0 : -360.0)))) : ((((((([MINUTE] * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((([MINUTE] * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)) + 90)"/>
+                  <Transform target="startAngle" value="((((([MINUTE] * 6.0)) &gt; 0) ? ((((((([MINUTE] * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((([MINUTE] * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) : (clamp((((([MINUTE] * 6.0))) + (270.0)), (((((((([MINUTE] * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((([MINUTE] * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + (((([MINUTE] * 6.0)) &gt; 0) ? 360.0 : -360.0)), ((((((([MINUTE] * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((([MINUTE] * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFD2CAB8" thickness="1.8000001"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group alpha="0" height="37" name="Ambient Hour Front" pivotX="0.5" pivotY="5.5135136" width="38" x="221" y="36">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="34" name="Ambient Hour Front - 0" width="34" x="2" y="2">
+            <Image resource="e2b398fc694e44d8aea1f46820eab94f_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="35" name="Ambient Minute Front" pivotX="0.5" pivotY="6.6857142" width="24" x="228" y="6">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="30" name="Ambient Minute Front - 0" width="20" x="2" y="3">
+            <Image resource="deb962179e504d2e80ba76ee4ff34859_d"/>
+         </PartImage>
+      </Group>
+      <Group height="484" name="Limestone Ground" pivotX="0.5" pivotY="0.5" width="484" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="480" name="Limestone Ground - 0" width="480" x="2" y="2">
+            <Image resource="f5bf714126b54198b21e3ff7c465c5c9_d"/>
+         </PartImage>
+      </Group>
+      <Group height="314" name="Spall Crust Field" pivotX="0.5" pivotY="0.5" width="314" x="83" y="83">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="273" name="Spall Crust Field - 0" width="234" x="18" y="2">
+            <Image resource="0b78b19f381b4dcca61ae95df1ba4032_d"/>
+         </PartImage>
+      </Group>
+      <Group height="336" name="Convection Mote 1" pivotX="0.5" pivotY="0.5" width="336" x="72" y="72">
+         <Transform mode="TO" target="angle" value="-90.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="12" name="Mote 1 Disc - automation" pivotX="0.5" pivotY="0.51666766" width="12" x="162" y="97">
+            <Transform mode="TO" target="y" value="169 + ((((-0.39 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 19.0) + 26.0)) % 26.0))) / 26.0)) / 2.0) * 480 + -72.0"/>
+            <Group height="12" name="Mote 1 Disc" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="129" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * sin((((((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 19.0) + 26.0)) % 26.0)) / 26.0)) * 3.141592653589793)))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 19.0) + 26.0)) % 26.0))) / 26.0))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 19.0) + 26.0)) % 26.0))) / 26.0))) + 6.0) - ((-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 19.0) + 26.0)) % 26.0))) / 26.0))) + 6.0)"/>
+                     <Transform target="y" value="(-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 19.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012"/>
+                     <Transform target="height" value="((5.799988) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 19.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012) - ((-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 19.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012)"/>
+                     <Fill color="#FFFFF1C2"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="336" name="Origin Pivot Bounds" pivotX="0.5" pivotY="0.5" width="336" x="0" y="0">
+            <PartDraw alpha="0" height="336" width="336" x="0" y="0">
+               <Ellipse height="336.0" width="336.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="336" name="Convection Mote 2" pivotX="0.5" pivotY="0.5" width="336" x="72" y="72">
+         <Transform mode="TO" target="angle" value="-60.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="12" name="Mote 2 Disc - automation" pivotX="0.5" pivotY="0.51666766" width="12" x="162" y="97">
+            <Transform mode="TO" target="y" value="169 + ((((-0.39 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 7.0) + 26.0)) % 26.0))) / 26.0)) / 2.0) * 480 + -72.0"/>
+            <Group height="12" name="Mote 2 Disc" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="218" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * sin((((((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 7.0) + 26.0)) % 26.0)) / 26.0)) * 3.141592653589793)))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 7.0) + 26.0)) % 26.0))) / 26.0))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 7.0) + 26.0)) % 26.0))) / 26.0))) + 6.0) - ((-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 7.0) + 26.0)) % 26.0))) / 26.0))) + 6.0)"/>
+                     <Transform target="y" value="(-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 7.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012"/>
+                     <Transform target="height" value="((5.799988) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 7.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012) - ((-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 7.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012)"/>
+                     <Fill color="#FFFFF1C2"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="336" name="Origin Pivot Bounds" pivotX="0.5" pivotY="0.5" width="336" x="0" y="0">
+            <PartDraw alpha="0" height="336" width="336" x="0" y="0">
+               <Ellipse height="336.0" width="336.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="336" name="Convection Mote 3" pivotX="0.5" pivotY="0.5" width="336" x="72" y="72">
+         <Transform mode="TO" target="angle" value="-30.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="12" name="Mote 3 Disc - automation" pivotX="0.5" pivotY="0.51666766" width="12" x="162" y="97">
+            <Transform mode="TO" target="y" value="169 + ((((-0.39 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 8.0) + 26.0)) % 26.0))) / 26.0)) / 2.0) * 480 + -72.0"/>
+            <Group height="12" name="Mote 3 Disc" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="229" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * sin((((((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 8.0) + 26.0)) % 26.0)) / 26.0)) * 3.141592653589793)))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 8.0) + 26.0)) % 26.0))) / 26.0))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 8.0) + 26.0)) % 26.0))) / 26.0))) + 6.0) - ((-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 8.0) + 26.0)) % 26.0))) / 26.0))) + 6.0)"/>
+                     <Transform target="y" value="(-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 8.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012"/>
+                     <Transform target="height" value="((5.799988) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 8.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012) - ((-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 8.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012)"/>
+                     <Fill color="#FFFFF1C2"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="336" name="Origin Pivot Bounds" pivotX="0.5" pivotY="0.5" width="336" x="0" y="0">
+            <PartDraw alpha="0" height="336" width="336" x="0" y="0">
+               <Ellipse height="336.0" width="336.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="336" name="Convection Mote 4" pivotX="0.5" pivotY="0.5" width="336" x="72" y="72">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="12" name="Mote 4 Disc - automation" pivotX="0.5" pivotY="0.51666766" width="12" x="162" y="97">
+            <Transform mode="TO" target="y" value="169 + ((((-0.39 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 18.0) + 26.0)) % 26.0))) / 26.0)) / 2.0) * 480 + -72.0"/>
+            <Group height="12" name="Mote 4 Disc" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="153" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * sin((((((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 18.0) + 26.0)) % 26.0)) / 26.0)) * 3.141592653589793)))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 18.0) + 26.0)) % 26.0))) / 26.0))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 18.0) + 26.0)) % 26.0))) / 26.0))) + 6.0) - ((-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 18.0) + 26.0)) % 26.0))) / 26.0))) + 6.0)"/>
+                     <Transform target="y" value="(-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 18.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012"/>
+                     <Transform target="height" value="((5.799988) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 18.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012) - ((-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 18.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012)"/>
+                     <Fill color="#FFFFF1C2"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="336" name="Origin Pivot Bounds" pivotX="0.5" pivotY="0.5" width="336" x="0" y="0">
+            <PartDraw alpha="0" height="336" width="336" x="0" y="0">
+               <Ellipse height="336.0" width="336.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="336" name="Convection Mote 5" pivotX="0.5" pivotY="0.5" width="336" x="72" y="72">
+         <Transform mode="TO" target="angle" value="30.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="12" name="Mote 5 Disc - automation" pivotX="0.5" pivotY="0.51666766" width="12" x="162" y="97">
+            <Transform mode="TO" target="y" value="169 + ((((-0.39 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 12.0) + 26.0)) % 26.0))) / 26.0)) / 2.0) * 480 + -72.0"/>
+            <Group height="12" name="Mote 5 Disc" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="239" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * sin((((((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 12.0) + 26.0)) % 26.0)) / 26.0)) * 3.141592653589793)))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 12.0) + 26.0)) % 26.0))) / 26.0))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 12.0) + 26.0)) % 26.0))) / 26.0))) + 6.0) - ((-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 12.0) + 26.0)) % 26.0))) / 26.0))) + 6.0)"/>
+                     <Transform target="y" value="(-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 12.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012"/>
+                     <Transform target="height" value="((5.799988) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 12.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012) - ((-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 12.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012)"/>
+                     <Fill color="#FFFFF1C2"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="336" name="Origin Pivot Bounds" pivotX="0.5" pivotY="0.5" width="336" x="0" y="0">
+            <PartDraw alpha="0" height="336" width="336" x="0" y="0">
+               <Ellipse height="336.0" width="336.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="336" name="Convection Mote 6" pivotX="0.5" pivotY="0.5" width="336" x="72" y="72">
+         <Transform mode="TO" target="angle" value="60.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="12" name="Mote 6 Disc - automation" pivotX="0.5" pivotY="0.51666766" width="12" x="162" y="97">
+            <Transform mode="TO" target="y" value="169 + ((((-0.39 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 24.0) + 26.0)) % 26.0))) / 26.0)) / 2.0) * 480 + -72.0"/>
+            <Group height="12" name="Mote 6 Disc" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="9" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * sin((((((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 24.0) + 26.0)) % 26.0)) / 26.0)) * 3.141592653589793)))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 24.0) + 26.0)) % 26.0))) / 26.0))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 24.0) + 26.0)) % 26.0))) / 26.0))) + 6.0) - ((-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 24.0) + 26.0)) % 26.0))) / 26.0))) + 6.0)"/>
+                     <Transform target="y" value="(-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 24.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012"/>
+                     <Transform target="height" value="((5.799988) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 24.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012) - ((-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 24.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012)"/>
+                     <Fill color="#FFFFF1C2"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="336" name="Origin Pivot Bounds" pivotX="0.5" pivotY="0.5" width="336" x="0" y="0">
+            <PartDraw alpha="0" height="336" width="336" x="0" y="0">
+               <Ellipse height="336.0" width="336.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="336" name="Convection Mote 7" pivotX="0.5" pivotY="0.5" width="336" x="72" y="72">
+         <Transform mode="TO" target="angle" value="90.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="12" name="Mote 7 Disc - automation" pivotX="0.5" pivotY="0.51666766" width="12" x="162" y="97">
+            <Transform mode="TO" target="y" value="169 + ((((-0.39 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 22.0) + 26.0)) % 26.0))) / 26.0)) / 2.0) * 480 + -72.0"/>
+            <Group height="12" name="Mote 7 Disc" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="48" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * sin((((((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 22.0) + 26.0)) % 26.0)) / 26.0)) * 3.141592653589793)))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 22.0) + 26.0)) % 26.0))) / 26.0))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 22.0) + 26.0)) % 26.0))) / 26.0))) + 6.0) - ((-6.0) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 22.0) + 26.0)) % 26.0))) / 26.0))) + 6.0)"/>
+                     <Transform target="y" value="(-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 22.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012"/>
+                     <Transform target="height" value="((5.799988) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 22.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012) - ((-6.200012) * ((1.0 - ((0.45 * ((((((((([UTC_TIMESTAMP] % 26000.0)) / 1000.0)) - 22.0) + 26.0)) % 26.0))) / 26.0))) + 6.200012)"/>
+                     <Fill color="#FFFFF1C2"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="336" name="Origin Pivot Bounds" pivotX="0.5" pivotY="0.5" width="336" x="0" y="0">
+            <PartDraw alpha="0" height="336" width="336" x="0" y="0">
+               <Ellipse height="336.0" width="336.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="122" name="Core Equilibrium Halo" pivotX="0.5" pivotY="0.5" width="122" x="179" y="179">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="122" name="Core Halo Ring - automation" pivotX="0.5" pivotY="0.5" width="122" x="0" y="0">
+            <Group height="122" name="Core Halo Ring" pivotX="0.5" pivotY="0.5" width="122" x="0" y="0">
+               <PartDraw alpha="74" height="122" width="122" x="0" y="0">
+                  <Transform target="alpha" value="((0.26 + (0.62 * ((0.5 + (0.5 * sin(((((([UTC_TIMESTAMP] % 13000.0)) / 13000.0) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="122.0" width="122.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-61.0) * ((0.985 + (0.065 * ((0.5 + (0.5 * sin(((((([UTC_TIMESTAMP] % 13000.0)) / 13000.0) * 2.0) * 3.141592653589793)))))))) + 61.0"/>
+                     <Transform target="width" value="((61.0) * ((0.985 + (0.065 * ((0.5 + (0.5 * sin(((((([UTC_TIMESTAMP] % 13000.0)) / 13000.0) * 2.0) * 3.141592653589793)))))))) + 61.0) - ((-61.0) * ((0.985 + (0.065 * ((0.5 + (0.5 * sin(((((([UTC_TIMESTAMP] % 13000.0)) / 13000.0) * 2.0) * 3.141592653589793)))))))) + 61.0)"/>
+                     <Transform target="y" value="(-61.0) * ((0.985 + (0.065 * ((0.5 + (0.5 * sin(((((([UTC_TIMESTAMP] % 13000.0)) / 13000.0) * 2.0) * 3.141592653589793)))))))) + 61.0"/>
+                     <Transform target="height" value="((61.0) * ((0.985 + (0.065 * ((0.5 + (0.5 * sin(((((([UTC_TIMESTAMP] % 13000.0)) / 13000.0) * 2.0) * 3.141592653589793)))))))) + 61.0) - ((-61.0) * ((0.985 + (0.065 * ((0.5 + (0.5 * sin(((((([UTC_TIMESTAMP] % 13000.0)) / 13000.0) * 2.0) * 3.141592653589793)))))))) + 61.0)"/>
+                     <Stroke cap="BUTT" color="#FFFFE18C" thickness="2.6999998"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="124" name="Calx Core" pivotX="0.5" pivotY="0.5" width="124" x="178" y="178">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="120" name="Calx Core - 0" width="120" x="2" y="2">
+            <Image resource="c659f1da5c5947d7b8985e9652640843_d"/>
+         </PartImage>
+      </Group>
+      <Group height="22" name="Zenith Ignition Mark" pivotX="0.5" pivotY="10.863636" width="14" x="233" y="1">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="16" name="Zenith Ignition Mark - 0" width="4" x="2" y="3">
+            <Image resource="f9cc54cada1047978d25dffa5495784c_d"/>
+         </PartImage>
+         <PartImage height="16" name="Zenith Ignition Mark - 1" width="4" x="9" y="3">
+            <Image resource="0d5d10963505451691c9bef21b176759_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Cardinal Index" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="4" name="Cardinal Index - 0" width="15" x="12" y="238">
+            <Image resource="b1098839c39547dca710303127b6424a_d"/>
+         </PartImage>
+         <PartImage height="4" name="Cardinal Index - 1" width="15" x="453" y="238">
+            <Image resource="88218b84de234d7eaccad9e867a0be9d_d"/>
+         </PartImage>
+         <PartImage height="15" name="Cardinal Index - 2" width="4" x="238" y="453">
+            <Image resource="f205cb7392284ab5bf5877c74b916f44_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Minor Hour Index" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="10" name="Minor Hour Index - 0" width="9" x="124" y="42">
+            <Image resource="058e713229d24702afe662b287629b49_d"/>
+         </PartImage>
+         <PartImage height="10" name="Minor Hour Index - 1" width="8" x="347" y="42">
+            <Image resource="c91a8662cc984a93aa3197f551f95858_d"/>
+         </PartImage>
+         <PartImage height="7" name="Minor Hour Index - 2" width="10" x="42" y="125">
+            <Image resource="829f2596d16c44c89081791e37fa9a42_d"/>
+         </PartImage>
+         <PartImage height="7" name="Minor Hour Index - 3" width="10" x="428" y="125">
+            <Image resource="24e80b60e1dd4d929f187009d929ebae_d"/>
+         </PartImage>
+         <PartImage height="7" name="Minor Hour Index - 4" width="10" x="42" y="348">
+            <Image resource="452cadbae3ea4744bda183af067568dc_d"/>
+         </PartImage>
+         <PartImage height="7" name="Minor Hour Index - 5" width="10" x="428" y="348">
+            <Image resource="143fa045c68e4ebb9afc24b71b1136da_d"/>
+         </PartImage>
+         <PartImage height="10" name="Minor Hour Index - 6" width="9" x="124" y="428">
+            <Image resource="def37536c72d4f8581bc28e4f5acecd5_d"/>
+         </PartImage>
+         <PartImage height="10" name="Minor Hour Index - 7" width="8" x="347" y="428">
+            <Image resource="747b7da9a15f44e48170ecacdea37e58_d"/>
+         </PartImage>
+      </Group>
+      <Group height="424" name="Burning Trails" pivotX="0.5" pivotY="0.5" width="424" x="28" y="28">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="334" name="Seconds Unburned Track" pivotX="0.5" pivotY="0.5" width="334" x="45" y="45">
+            <PartDraw alpha="255" height="334" width="334" x="0" y="0">
+               <Arc height="334.0" width="334.0" centerX="167.0" centerY="167.0" endAngle="720.0" startAngle="360.0">
+                  <Transform target="endAngle" value="(((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? (clamp(((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)))))) + (270.0)), (((((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0), ((((((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0)))) : (((((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? (((((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) : (clamp(((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)))))) + (270.0)), ((((((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0)), (((((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - ((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FF33302B" thickness="1.8000001"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="334" name="Seconds Calcined Trail" pivotX="0.5" pivotY="0.5" width="334" x="45" y="45">
+            <PartDraw alpha="183" height="334" width="334" x="0" y="0">
+               <Arc height="334.0" width="334.0" centerX="167.0" centerY="167.0" endAngle="720.0" startAngle="360.0">
+                  <Transform target="endAngle" value="((((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? (clamp((((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))) + (270.0)), ((((((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0), (((((((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + (((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0)))) : ((((((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)) + 90)"/>
+                  <Transform target="startAngle" value="((((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? ((((((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) : (clamp((((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0))) + (270.0)), (((((((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + (((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0)), ((((((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + (((((([SECOND] + ([MILLISECOND] / 1000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFEBC16B" thickness="1.5"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="372" name="Hour Unburned Crust" pivotX="0.5" pivotY="0.5" width="372" x="26" y="26">
+            <PartDraw alpha="255" height="372" width="372" x="0" y="0">
+               <Arc height="372.0" width="372.0" centerX="186.0" centerY="186.0" endAngle="720.0" startAngle="360.0">
+                  <Transform target="endAngle" value="(((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? (clamp(((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)))))) + (270.0)), (((((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0), ((((((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0)))) : (((((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? (((((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) : (clamp(((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)))))) + (270.0)), ((((((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0)), (((((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FF47423B" thickness="11.1"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="372" name="Hour Calcined Trail" pivotX="0.5" pivotY="0.5" width="372" x="26" y="26">
+            <PartDraw alpha="255" height="372" width="372" x="0" y="0">
+               <Arc height="372.0" width="372.0" centerX="186.0" centerY="186.0" endAngle="720.0" startAngle="360.0">
+                  <Transform target="endAngle" value="(((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? (clamp(((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))) + (270.0)), (((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + ((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0), ((((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + ((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0)))) : (((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + ((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? (((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + ((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) : (clamp(((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0))) + (270.0)), ((((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + ((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0)), (((((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 360.0 : -360.0) + ((((((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) * 30.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFFBECC4" thickness="5.1000004"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="424" name="Minute Unburned Crust" pivotX="0.5" pivotY="0.5" width="424" x="0" y="0">
+            <PartDraw alpha="255" height="424" width="424" x="0" y="0">
+               <Arc height="424.0" width="424.0" centerX="212.0" centerY="212.0" endAngle="720.0" startAngle="360.0">
+                  <Transform target="endAngle" value="(((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? (clamp(((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)))))) + (270.0)), (((((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0), ((((((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0)))) : (((((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? (((((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) : (clamp(((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)))))) + (270.0)), ((((((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0)), (((((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 360.0 : -360.0) + ((((-((360.0 - (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))))) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FF575148" thickness="8.700001"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="424" name="Minute Calcined Trail" pivotX="0.5" pivotY="0.5" width="424" x="0" y="0">
+            <PartDraw alpha="255" height="424" width="424" x="0" y="0">
+               <Arc height="424.0" width="424.0" centerX="212.0" centerY="212.0" endAngle="720.0" startAngle="360.0">
+                  <Transform target="endAngle" value="(((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? (clamp(((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))) + (270.0)), (((((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + ((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0), ((((((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + ((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0)))) : (((((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + ((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)) + 90)"/>
+                  <Transform target="startAngle" value="(((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? (((((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + ((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) : (clamp(((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0))) + (270.0)), ((((((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + ((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0) + ((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0)), (((((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 360.0 : -360.0) + ((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) * 6.0)) &gt; 0) ? 2.0 : -2.0)) * 0) + 270.0)))) + 90)"/>
+                  <Stroke cap="BUTT" color="#FFFFFBF0" thickness="2.6999998"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="16" name="Seconds Front" pivotX="0.5" pivotY="10.875" width="16" x="232" y="66">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="12" name="Seconds Front - 0" width="12" x="2" y="2">
+            <Image resource="46e97a8e04874964929bb58401921fe3_d"/>
+         </PartImage>
+      </Group>
+      <Group height="38" name="Hour Front" pivotX="0.5" pivotY="5.368421" width="38" x="221" y="36">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="34" name="Hour Front - 0" width="34" x="2" y="2">
+            <Image resource="39e8a781a67a409c8b58e52d33c7ff7c_d"/>
+         </PartImage>
+      </Group>
+      <Group height="35" name="Minute Front" pivotX="0.5" pivotY="6.6857142" width="24" x="228" y="6">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="30" name="Minute Front - 0" width="20" x="2" y="3">
+            <Image resource="84351a1abac9464a8a712ef6f6feb54f_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>
