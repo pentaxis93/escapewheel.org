@@ -56,7 +56,9 @@ after the fact. Such a record is dated when the decision was made, and its
 Status says when and from what it was recorded: the designs, the
 repository's history, and the operator's own record, as checked by the
 liaison, the session that speaks for the operator in WeForge's city. The opening set records the
-earliest of them (ADRs 0003 to 0007). The rest of the past is recorded on
+earliest of them (ADRs 0003 to 0007, of which
+[ADR 0024](0024-the-craft-s-rules-are-kept-privately.md) has since withdrawn
+0007 from the current tree). The rest of the past is recorded on
 contact: a change that meets an unrecorded decision writes its record then.
 
 Decisions of the craft, how a working is crafted, are not this

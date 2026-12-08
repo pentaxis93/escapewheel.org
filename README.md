@@ -16,7 +16,6 @@ faces' code, and documents the Wheel itself.
 | `design/` | The design system: its tokens, components, fonts, mark, icons and specimen ([design/README.md](design/README.md)). |
 | `site/` | The site's settings, page template, copy, and its scripts: the face module, search and share. `site/wheel/` is the Wheel's topology: its five domains, the Hub and the four Quarters, with their anchor seeds, passes and stations in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. |
 | `tools/` | `tokens`, `site`, and `song-release` (Rust), the take tools `take-entry.sh` and `take-release.sh`, the frames driver, and face-code's tools. |
-| `skills/` | The glossary pass, the skill that defines, sources and links each entry's terms of art. |
 | `proof/`, `vendor/wff_web/` | face-code's proof page, and the pinned renderer. |
 
 ## Commands
@@ -60,7 +59,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
-| [0024](docs/adr/0024-the-craft-s-rules-are-kept-privately.md) | The craft's rules are kept privately | 2026-12-08 | Accepted |
+| [0024](docs/adr/0024-the-craft-s-rules-are-kept-privately.md) | The craft's rules are kept privately | 2026-12-08 | Accepted, amended |
 | [0023](docs/adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md) | A song goes up on YouTube by a job that reads the live site | 2026-12-05, 2026-12-06 | Accepted |
 | [0022](docs/adr/0022-each-method-has-a-section-and-an-entrys-engine-links-to-it.md) | Each method has a section, and an entry's Engine links to it | 2026-12-07 | Accepted |
 | [0021](docs/adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md) | A page names its assets by their bytes, and publishing keeps earlier sets | 2026-12-06 | Accepted |
@@ -76,7 +75,6 @@ numbers.
 | [0010](docs/adr/0010-an-entry-leads-with-the-experience-and-folds-its-provenance.md) | An entry leads with the experience, and its provenance is folded | 2026-12-02 | Superseded in part |
 | [0009](docs/adr/0009-agents-are-first-class-visitors-and-the-site-serves-them-at-full-depth.md) | Agents are first-class visitors, and the site serves them at full depth | 2026-12-02 | Accepted |
 | [0008](docs/adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md) | A station of the Wheel holds its faces as a chord | 2026-12-01 | Accepted, amended |
-| [0007](docs/adr/0007-a-glossary-definition-of-a-lineage-s-term-rests-on-a-source-in-its-own-lineage.md) | A glossary definition of a lineage's term rests on a source in its own lineage | 2026-11-30 | Accepted |
 | [0006](docs/adr/0006-the-site-s-prose-is-american-english-in-an-erudite-register-with-the-serial-comma.md) | The site's prose is American English in an erudite register, with the serial comma | 2026-11-27 | Accepted, amended |
 | [0005](docs/adr/0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md) | Entries are numbered in the Wheel's order from zero | 2026-11-24 | Accepted, amended |
 | [0004](docs/adr/0004-a-face-is-kept-as-its-code-and-an-entry-draws-it-live-from-that-code.md) | A face is kept as its code, and an entry draws it live from that code | 2026-11-24, 2026-11-25 | Accepted, amended |

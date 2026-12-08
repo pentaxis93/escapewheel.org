@@ -103,8 +103,7 @@ understood, the understanding changes what is done, and what is done
 changes what follows. Biographies, in the maker's account, are where that
 passage from an inner change to an outer one can be seen. The site claims
 no such passage for any face. What a face has done for anyone who wore it
-is not known, and the entries' Field notes record impressions and never
-causes.
+is not known.
 
 ### Its words
 

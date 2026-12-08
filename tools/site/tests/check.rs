@@ -1342,7 +1342,7 @@ fn a_term_changed_after_its_reading_is_refused() {
     assert_eq!(
         problems(s.path()),
         vec![
-            "site/glossary.toml: Tonos was changed after its reading: read it again, as skills/glossary-pass/SKILL.md says"
+            "site/glossary.toml: Tonos was changed after its reading: read it again, by the glossary pass that the craft keeps"
                 .to_owned()
         ]
     );

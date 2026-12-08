@@ -67,8 +67,7 @@ order of work. No 6 Cupel was the first entry carried this way.
   reference. Public text states nothing of what the reference holds
   ([ADR 0024](adr/0024-the-craft-s-rules-are-kept-privately.md)).
 - **Every term is defined.** Every term of art the entry uses is defined
-  in the glossary, sourced in its own lineage and read by a second reader,
-  or reported (step 7).
+  in the glossary by the glossary pass, or reported (step 7).
 - **The site's English.** American spelling and the serial comma, as the
   rest of the site; the tags by the vocabulary's ranges
   ([site.md](site.md#an-entry)). The voice reference gives the register.
@@ -595,11 +594,12 @@ For Cupel every fact held.
 
 ## 7. The glossary pass
 
-Run [the glossary-pass skill](../skills/glossary-pass/SKILL.md) on the
-entry, now that its facts of form stand: find the terms of art the entry
-uses and the render leaves bare, source each in its own lineage, have a
-second reader check each definition against its source, seal what passes,
-and confirm from the rendered entry what now links. The gathering and the
+Run the glossary pass on the entry, now that its facts of form stand: it
+finds the terms of art the entry uses and the render leaves bare, defines
+them, and confirms from the rendered entry what now links. The craft keeps
+it privately; read it on Babbie from the checkout of sigil-craft that
+`SIGIL_CRAFT` names, at `glossary/glossary-pass/SKILL.md`
+([site.md](site.md#the-glossary-pass)). The gathering and the
 research may begin as soon as the draft is taken from the working's
 folder, in the wait for the sealing. The entry goes up at the sealing with
 every term that is read by then; a term still unread follows as a quick
@@ -720,9 +720,8 @@ limit.
   ([site.md](site.md#the-commands)) and list in the patch's description
   each term link the correction made or unmade.
 - **A sealed term is read again.** A change to the definition of a sealed
-  glossary term takes its second reading by
-  [the glossary-pass skill](../skills/glossary-pass/SKILL.md) before it is
-  sealed again.
+  glossary term is read again by the glossary pass
+  ([site.md](site.md#the-glossary-pass)) before it is sealed again.
 - **A face that leaves a station takes others with it.** Where a face
   leaves a station, each entry whose feed item named it in its chord's line
   takes `corrected` too, since its item changes with it.

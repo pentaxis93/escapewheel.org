@@ -1072,14 +1072,11 @@ definition does, within it and counting for no first use outside it, and
 the extension of it to a closed disclosure and its folds of 2026-12-02, are
 superseded by the decision of 2026-12-03 that nothing on the site is folded
 ([An entry](#an-entry) gives the page). A definition of a
-lineage or a discipline links on to a source in that lineage's own tradition. A
-reader of an entry is so two steps from the passage that sets a
-term out: the exact term, glossed and linked, and then its source. The
-design is
-[The glossary pass](superpowers/specs/2026-11-30-glossary-pass-design.md);
-this section is the reference that governs the file, and the skill,
-[skills/glossary-pass/SKILL.md](../skills/glossary-pass/SKILL.md), is the
-procedure that writes to it.
+lineage or a discipline links on to its sources. A reader of an entry is so
+two steps from the passage that sets a term out: the exact term, glossed and
+linked, and then its source. This section is the reference that governs the
+file, and [the glossary pass](#the-glossary-pass) is the procedure that
+writes to it.
 
 ### A term
 
@@ -1135,9 +1132,7 @@ The fields a term may carry beyond the three it keeps are these:
   scholarly reference).
 
 A term that gives a lineage's account and also the site's own use of the word
-takes the second shape. Its definition keeps the two apart: the lineage's
-account in sentences its sources support, and the site's own use in sentences
-that say so in the site's voice ("Here the term names…").
+takes the second shape.
 
 ### The lineages
 
@@ -1187,10 +1182,9 @@ so a glossary that breaks a rule cannot be published.
 
 ### The seal
 
-Two rules govern what goes up: no term of a lineage or a discipline without a
-source, and no definition before a second reader has checked it against that
-source. The fields hold the first rule, and the seal holds the second. It is
-computed so:
+A term of a lineage or a discipline carries its sources, which the fields
+hold, and a seal, which records that its text is the text its reading
+passed. It is computed so:
 
 1. Take the term's `name`, `definition` and `lineage`, and then, for each
    source in the file's order, its `cite`, `url`, `at` and `rung`, the rung as
@@ -1208,13 +1202,14 @@ links and not what the term says (the link helper guards that, and adding a
 form asks no second reading), and a term of the site's own, which takes no
 seal. Any change to a sealed definition, a corrected typo included, breaks
 the seal, and the check then names the term, says that it was changed after
-its reading, and names the skill; it does not print the seal that would pass.
+its reading, and names the glossary pass; it does not print the seal that
+would pass.
 
 Its limit is that it is a tripwire and no proof. A session can print a seal,
 write it, and write a reading it never made. What the seal stops is an edit
-made in passing by a session that never met the skill; the quoted words of a
-reading raise the cost of a false seal from running a command to inventing a
-source's text.
+made in passing by a session that never ran the glossary pass; the quoted
+words of a reading raise the cost of a false seal from running a command to
+inventing a source's text.
 
 ### The readings
 
@@ -1269,16 +1264,16 @@ A term link is an `a` element of class `term`, which is every link the render
 makes from a form or a name, so the lists show a glossary term's links, a
 station's and an entry's alike.
 
-### The skill
+### The glossary pass
 
-`skills/glossary-pass/SKILL.md` is the procedure: what a candidate is, how a
-form is chosen, the ladder of sources, how a definition is written, the second
-reader's brief, and the report. A change to a term, new or old, runs it,
-whether for an entry newly written, for the once-over, or because `site
-check` refuses a term changed after its reading.
-`skills/glossary-pass/references/sources.md` holds what is no rung, and the
-leads and refusals of the outside review, by lineage; it lists no cited
-source, since `site sources` prints those.
+The glossary pass is the procedure that writes to the file. The craft keeps
+it privately, in the repository sigil-craft at
+`glossary/glossary-pass/SKILL.md`, with the files it draws on
+([ADR 0024](adr/0024-the-craft-s-rules-are-kept-privately.md) records the
+operator's decision of 8 December 2026 and its reason); read it from the
+checkout that `SIGIL_CRAFT` names. A change to a term, new or old, runs it,
+whether for an entry newly written, for a pass over what is published, or
+because `site check` refuses a term changed after its reading.
 
 ## The voice
 

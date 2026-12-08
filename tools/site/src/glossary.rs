@@ -203,7 +203,7 @@ fn sealed(term: &Term, readings: &[String]) -> Vec<String> {
     let mut problems = Vec::new();
     if seal(term).as_deref() != Some(sealed) {
         problems.push(format!(
-            "{name} was changed after its reading: read it again, as skills/glossary-pass/SKILL.md says"
+            "{name} was changed after its reading: read it again, by the glossary pass that the craft keeps"
         ));
     }
     if !readings.contains(&reading_of(term, sealed)) {

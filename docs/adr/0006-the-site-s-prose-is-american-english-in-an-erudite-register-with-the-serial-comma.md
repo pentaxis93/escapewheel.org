@@ -59,7 +59,7 @@ ones, as scholarly usage sets them. A title cited keeps its own spelling.
 
 The exact term is glossed in the glossary and linked from the page, so the
 register depends on the glossary
-([ADR 0007](0007-a-glossary-definition-of-a-lineage-s-term-rests-on-a-source-in-its-own-lineage.md)).
+([docs/site.md](../site.md#the-glossary)).
 Transliteration is the scholarly one, with its marks, wherever the site's
 fonts can set them.
 

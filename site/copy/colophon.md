@@ -8,10 +8,7 @@ none.
 The repository also holds the Escape Wheel, a prayer wheel in which each
 face's code is a prayer, named by the SHA-256 of its bytes.
 
-The Wheel borrows from traditions without belonging to them. Each working
-is drawn from one tradition, and its statement keeps to that tradition's own
-terms. Where a statement crosses into another tradition's scheme, its entry
-names the crossing where it is made.
+The Wheel borrows from traditions without belonging to them.
 
 The faces and their songs are not medical devices.
 

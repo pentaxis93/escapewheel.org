@@ -14,11 +14,10 @@
 # its `lineage`, one `[[term.source]]` for each source its definition rests
 # on (its `cite`, `url`, `at` and `rung`), and `sealed`, the seal of its
 # text as a second reader passed it, whose reading is in
-# site/glossary-readings.md. Such a definition rests on its source in its
-# own lineage and says only what that source says; a sentence of the site's
-# own says so. Any change to a sealed definition, or to its sources, is read
-# again and sealed again. The procedure is skills/glossary-pass/SKILL.md,
-# and the reference is docs/site.md#the-glossary.
+# site/glossary-readings.md. Any change to a sealed definition, or to its
+# sources, is read again and sealed again. The procedure is the glossary
+# pass, which the craft keeps privately (docs/adr/0024), and the reference
+# is docs/site.md#the-glossary.
 
 [[term]]
 name = "Ākāśa"

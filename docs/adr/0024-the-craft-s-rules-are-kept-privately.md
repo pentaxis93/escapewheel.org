@@ -4,10 +4,28 @@ Date: 2026-12-08
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-08.
 
 Recorded on 2026-12-08 from the operator's decision of that day. It
 supersedes ADR 0015, which is withdrawn from the current tree.
+
+Amended 2026-12-08, at 21:06Z, by two answers to the outside review of
+this change. The operator cut three sentences from the site's pages: from
+the Philosophy page, a clause on how the entries' Field notes are made,
+and from the colophon, two sentences on how a working's statement is
+made. Reason (theirs): what the site does not claim is part of what the
+work says, while how the notes and the workings are made is a promise of
+method, and the entries show their practice without the pages promising
+it. The liaison, reading the operator's decision of the same day, sent
+ADR 0007, on how a glossary definition is sourced, and the glossary pass,
+the procedure that writes the glossary, to the craft as well, since they
+say how a definition is made and the glossary's own citations show the
+practice; the operator may correct this. ADR 0007 is withdrawn from the
+current tree with this amendment, and the glossary pass's design, plan,
+and evidence leave it with the procedure. The glossary's file, its seal,
+its readings, and their check stay here as machinery. ADR 0006, on the
+register, stays, being house style that says nothing of how a working is
+made.
 
 ## Context
 
@@ -39,6 +57,10 @@ by public promises or by making the craft public.
   record.** The repository's history keeps it. The designs, plans, and
   evidence that carried the rules leave the tree with it, and the history
   keeps them too.
+- **The glossary pass is kept with them** (amended 2026-12-08, above).
+  sigil-craft holds the procedure at `glossary/glossary-pass/SKILL.md`,
+  and the decision ADR 0007 recorded beside it. A session reads both from
+  the checkout that `SIGIL_CRAFT` names.
 - **Nothing replaces them publicly.** No page or document of the site
   states a method of writing or promises objectivity.
 
