@@ -35,7 +35,7 @@ differ, the clause holds.
 
 The reference grows by observed failure. A drift that is caught becomes a
 clause, with the sentence that showed it as its failing example. A clause
-is never added in anticipation of a failure nobody has seen. The Song's
+is added only for a failure that has been seen. The Song's
 clause is the one exception: the operator's decision of 4 December 2026
 added it before the site held a song, for the reason the clause gives.
 
@@ -54,20 +54,21 @@ These hold on every surface, with the door's exceptions to clauses 1 and
 3 December 2026; where a clause rests on an earlier decision as well, its
 reason names it.
 
-### 1. No address
+### 1. The text reports
 
-The text never speaks to its reader: no "you", no instruction, no
-invitation, and no question put to them. *Checked in part: the pronoun.*
+Every sentence is a declarative report of what is, told about its
+subject, with the reader as its audience alone. *Checked in part: the pronoun.*
 
-- Reason: an observer reports what is, and directs no one.
+- Reason: an observer reports what is, and each reader's course is their
+  own.
 - Passes: Approaches, "On a watch": "Installation gives the route to a
   watch of one's own".
 - Fails, made up: "Install the face on your watch."
 
-### 2. No collective maker
+### 2. The work is the subject
 
-No "we" and no "our". The subject of a sentence is the Wheel, a working, a
-face, or a tradition. *Checked.*
+The subject of a sentence is the Wheel, a working, a face, or a
+tradition, and any first person the text holds is singular. *Checked.*
 
 - Reason: the stance stands one step back from the work, and a maker's
   "we" stands inside it.
@@ -77,22 +78,21 @@ face, or a tradition. *Checked.*
 ### 3. First person only where the observer witnesses
 
 "I" stands in the Field notes, where it acts in the life around a working,
-and in a Reflection as a witness. It never makes the sigil: a choice of
-form, in the face or the song, is told with the form as its subject.
-*Checked in part: by section.*
+and in a Reflection as a witness. A choice of form, in the face or the
+song, is told with the form as its subject. *Checked in part: by section.*
 
 - Reason: the observer's own experience is recorded where it is the
-  record, and nowhere else; a Reflection keeps the witness's "I" and never
-  the maker's. The song is held as the face is, since both are the sigil
-  (the operator's decision of 5 December 2026).
+  record, and only there; a Reflection keeps the witness's "I" alone. The
+  song is held as the face is, since both are the sigil (the operator's
+  decision of 5 December 2026).
 - Passes: Meniscus, Reflections: "I caught the urge to re-forge the face".
 - Fails, made up: "I chose copper for the hands."
 
-### 4. No claim of effect
+### 4. An impression is told as felt
 
-The site never says what a face or a song does for its wearer or hearer,
-never claims a cause, and never judges whether a working helped. An
-impression is told as felt.
+The site names what a face or a song is and tells an impression as felt,
+and its account ends there: what either does for its wearer or hearer, any
+cause, and whether a working helped stay unspoken.
 
 - Reason: there is no data for a cause or for an effect (the operator's
   decision of 30 November 2026, on the Field notes, which this clause
@@ -110,8 +110,9 @@ impression is told as felt.
 A claim about a practice is attributed, in its source's words where
 possible.
 
-- Reason: the site has no standing to assert what a tradition teaches; it
-  can say that the tradition teaches it, and where.
+- Reason: the site stands as a reporter of what a tradition teaches: it
+  says that the tradition teaches it, and where, and the assertion stays
+  the tradition's.
 - Passes: Approaches, "As a prayer wheel": "The prayer wheel is a form of
   the Tibetan tradition, which says of its own wheels:", and then the
   tradition's sentence, with its source.
@@ -120,13 +121,14 @@ possible.
   was mended in the change that wrote the reference, by attribution to the
   text whose account it is.
 
-### 6. Neither advocate nor skeptic
+### 6. The subject in its own terms
 
 The subject is named in its own terms, such as grimoire, sigil, and
-working, without apology and without persuasion.
+working, plainly and at its own worth: judgment and assent are the
+reader's.
 
 - Reason: method and objectivity ask for the subject's own names, and for
-  no verdict on it.
+  the subject to stand as named, unjudged.
 - Passes: the site's description of itself: "A horological grimoire".
 - Fails, made up: "The faces are only a playful design exercise, whatever
   the old books say."
@@ -158,7 +160,8 @@ rests on nothing outside it, and is marked as the site's.
 ### 9. Borrowing is declared
 
 The tradition is named, a crossing between traditions is named where it is
-made, and no belonging is claimed.
+made, and the Wheel is told as a borrower, standing apart from the traditions it
+borrows from.
 
 - Reason: the Wheel borrows from traditions without belonging to them, as
   the colophon says.
@@ -166,25 +169,27 @@ made, and no belonging is claimed.
   working's and not the vāyu's".
 - Fails, made up: "The Wheel stands in the lineage of the five vāyus."
 
-### 10. The topology of the Wheel, never the dynamics of ceremony
+### 10. The topology of the Wheel
 
-Nothing of the wear's protocol or duration, the sittings, or their timing.
-That a face was worn, and what was observed then, is the Field notes' to
-record.
+The text describes the Wheel's topology. The Field notes alone record that
+a face was worn, and what was observed then. The practice itself is the
+sole home of the wear's protocol and duration, the sittings, and their
+timing.
 
-- Reason: the dynamics of ceremony stay off the site (the operator's
-  decisions of 26 November and 2 December 2026). The clause's ground is
-  the ceremony and never the wearing, which the Field notes exist to
-  record.
+- Reason: the site's ground is the topology, and the dynamics of ceremony
+  belong to the practice (the operator's decisions of 26 November and
+  2 December 2026). The clause's ground is the ceremony alone; the
+  wearing is the Field notes' to record.
 - Passes: the Hub's page, of its first station: "The clearing of the
   vessel and the dissolving of its residue."
-- Fails, described and not written out, since a specimen of it would be
-  what the clause keeps off the site: a sentence that gives how long a
+- Fails, described and not written out, since a specimen of it would put
+  the dynamics of ceremony on the page: a sentence that gives how long a
   face is worn, or when a sitting begins.
 
-### 11. No field note leaves its frame
+### 11. A field note stays in its frame
 
-No sentence of the Field notes is set on any other page or part of a page.
+Each sentence of an entry's Field notes is set in that entry's Field notes
+alone, on that page.
 This reference is the one exception: it quotes notes as specimens of form.
 It is no page of the site, and a specimen marked passing or failing is not
 testimony.
@@ -196,13 +201,16 @@ testimony.
 - Fails, made up: the home page setting a sentence of Cupel's Field notes
   beside that entry's face.
 
-### 12. No promotion
+### 12. Warmth comes from what is shown
 
-No superlative, no urgency, no promise, and no exclamation. Warmth comes
-from what is shown. *Checked in part: the exclamation mark.*
+Each thing is described at its own size, in plain or comparative degree;
+the text keeps the reader's pace, reports what is and what has been, and
+closes each sentence in a level voice. Warmth comes from what is shown. *Checked in part: the exclamation
+mark.*
 
 - Reason: promotion speaks to a reader and claims an effect, which
-  clauses 1 and 4 already refuse; a face shown live needs none.
+  clauses 1 and 4 already settle; a face shown live carries its own
+  warmth.
 - Passes: the colophon: "No image stands in for a face."
 - Fails, made up: "The most beautiful watch faces ever made. Get yours
   today!"
@@ -229,7 +237,7 @@ Each surface has its cadence, and some have clauses of their own.
 ### The door and the home page: aphoristic
 
 Short declaratives that state what is, as a working's own statement does.
-The door's text links no term.
+The door's terms stand as plain words, unlinked.
 
 - Reason: the door shows the live face, says what the Wheel is, and gives
   the routes in, and its links are only those routes (the operator's
@@ -251,7 +259,7 @@ The door speaks to its visitor, and there the maker speaks for themselves.
 Clauses 1 and 3 give way at this place; every other clause holds. The
 welcome is reviewed and its wording improved like any text of the site.
 A change to what it says goes to the operator, since it speaks as them.
-Its text links no glossary term.
+Its glossary terms stand as plain words, unlinked.
 
 - Reason: the operator decided on 7 December 2026 (00:26Z) that the
   welcome is held by what it is for. The earlier hold kept a false line,
@@ -281,14 +289,13 @@ was only observed.
 the page sets the two together (the operator's decision of 5 December
 2026): under the face stand the song's title, the audio, and its credit
 where the entry gives one, and the entry's text opens with its lyrics where
-the entry gives a lyric. The page holds nothing else of the song in either
+the entry gives a lyric. The page holds only these of the song in either
 place: how the song was made is the Morphology's to tell, and what was
 observed of it is the Field notes'. The title and the credit are the site's
 own words and are held to this reference as every other text of the site
-is: neither says what the song does for anyone who hears it, as clause 4
-holds of a face and its wearer. The lyrics are the song's words or its
-wordless vocalise, with no direction for the singing among them. They are verse and not the site's
-prose: an "I" or a "you" in them is the song's, as the "MY" of a working's
+is: each stays with what the song is, as clause 4 holds of a face and its
+wearer. The lyrics are the song's words or its wordless vocalise alone, as
+written for singing, with any direction for the singing kept in the call. They are verse and not the site's prose: an "I" or a "you" in them is the song's, as the "MY" of a working's
 statement is the working's.
 
 A wordless song's vocalise is set as sent, line by line and stanza by
@@ -307,14 +314,14 @@ recording.
   voice and a reed organ."
 - Fails, made up: a credit, "A soothing waltz that settles the nerves."
 
-**Function and role.** A working names a state, and does not perform one.
-A Function says what the working names in its tradition, and what its place
-is in the Wheel's scheme. The second paragraph says where the working
-stands in the scheme: what it opens, follows, completes, or is braided
-against. It says nothing there, either, of what the working does to anyone.
+**Function and role.** A working names a state, and its relation to that
+state is naming alone. A Function says what the working names in its tradition, and what
+its place is in the Wheel's scheme. The second paragraph says where the
+working stands in the scheme: what it opens, follows, completes, or is
+braided against, and it speaks of the working's place in the scheme alone.
 
-- Reason: the site never says what a face does for its wearer (the
-  operator's decision of 3 December 2026).
+- Reason: the site tells what a face is, and what it does for its wearer
+  stays unspoken (the operator's decision of 3 December 2026).
 - Passes: Datum Zero: "Datum Zero names the discharge of excess
   inflammatory heat".
 - Fails: Salt & Void, as it stood before this reference: "It clears the
@@ -329,10 +336,10 @@ reaches past its tradition, the sentence says so.
 
 **Formulation.** An entry holds its own working. What every working shares
 is stated once, on the Method page: the verbless statement, the opening
-formula, and the state named without negative or avoidant framing. No
-section of an entry restates it; each holds only what is unique to its
-working. This is the operator's decision of 27 November 2026: the shared
-method belongs where the method is taught.
+formula, and the state named in positive, approaching terms. Each section
+of an entry holds only what is unique to its working. This is the
+operator's decision of 27 November 2026: the shared method belongs where
+the method is taught.
 
 - Passes: Salt & Void: "The qualifiers are postpositive."
 - Fails, made up: "The statement is verbless, as every statement of the
@@ -357,14 +364,14 @@ well, true to the recording in every fact of sound.
 **Reflections.** A Reflection names a real change in the craft from the
 workings before it, in material, motion, polarity, layout, or the craft's
 own habits, and reads it as the archetypal movement that asked for it;
-continuity carried forward is movement too. It does not describe the face
-alone, which is the Morphology's place, nor the wear, which is the Field
-notes'. A Reflection with no real shift to name is left out, and a formula
-repeated across entries is the decay to avoid. This is the operator's
-decision of 30 November 2026: the early Reflections did exactly this and
+continuity carried forward is movement too. Its subject is the movement,
+with the face described in the Morphology's place and the wear in the Field
+notes'. A Reflection is kept for a real shift to name, and each entry's
+Reflection finds its own form, since a formula repeated across entries is
+the decay. This is the operator's decision of 30 November 2026: the early Reflections did exactly this and
 added what no other section does, the transitions that make the Wheel one
 movement, and the later ones had decayed into commentary on design. The
-form is the subject of a sentence. An "I" is a witness's, never a maker's.
+form is the subject of a sentence. An "I" is a witness's alone.
 
 - Passes: Meniscus: "Meniscus exposed the hardening of a house style."
 - Fails, made up: "The dial is handsome, and its palette is warm."
