@@ -43,7 +43,9 @@ service's executable. The required programs are `ffmpeg`, `ffprobe`, `sh`,
 `git`, `gh`, `gc`, and `stty`. The take tool uses the account's existing
 GitHub sign-in. The configuration pins ffmpeg too. For this repository's
 checks, `bin/check` uses ffmpeg and ffprobe from `PATH` where both exist,
-otherwise Nix at the commit in `tools/song-release/ffmpeg-pin`.
+otherwise Nix at the commit in `tools/song-release/ffmpeg-pin`. That
+commit is the nixpkgs Babbie's configuration locks, so the check proves
+the frame against the ffmpeg the job runs.
 
 Run these as the operator's account on Babbie, after deployment:
 
@@ -67,13 +69,19 @@ fill = "black"
 liaison = "liaison"
 mayor = "mayor"
 city = "<city directory>"
-from = "song-release"
+from = "controller"
 ```
 
 `fill` is the frame's surrounding color; `black` is its only accepted
 value. `liaison` receives a song's success mail. `mayor` receives the mail
 that needs a hand. `city` becomes `GC_CITY` for `gc mail send`, and `from`
-is its sender. All five keys are required for `run`, `frame`, and `drill`.
+is its sender. gc refuses a sender that is no session's, such as
+`song-release`. `controller` is the name Gas City keeps for its own
+machinery, so the job sends as `controller`, by the Mayor's decision of 9
+December 2026, and its subjects open with `song-release`
+([the evidence](evidence/2026-12-song-release.md#what-the-live-system-answered-otherwise)
+gives the reason). All five keys are required for `run`, `frame`, and
+`drill`.
 Keep the file at mode 0600 in the settings folder at mode 0700.
 
 An optional `[endpoints]` table overrides individual defaults, principally
