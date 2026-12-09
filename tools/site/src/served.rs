@@ -21,8 +21,9 @@
 //!
 //! A text whose strings cannot all be known fails the render, so that no
 //! face is served a font that might lack a letter it shows: one naming a
-//! data source the table in [`values`] does not hold, or that the face's
-//! sample data sets; a template with a format other than `%s` and `%d`, or
+//! data source the table in [`known`] does not hold, or that the face's
+//! sample data sets; a parameter whose expression [`Expr`] does not read, or
+//! whose values it cannot find as whole numbers or strings; a template with a format other than `%s` and `%d`, or
 //! whose pattern wff_web would read as an expression or a string's name; a
 //! text in a time, a clock or a complication; any text where the face holds
 //! a `Localization`. A font that draws in color is refused too.
@@ -298,74 +299,380 @@ const MONTHS: [&str; 12] = [
     "December",
 ];
 
-/// The two branches of a choice, `(<source> ? <a> : <b>)`, where the
-/// condition is one data source and each branch one data source, as Pujie
-/// writes a time that follows the watch's 24-hour setting. The condition only
-/// chooses a branch, so the choice shows what either branch shows.
-fn choice(expression: &str) -> Option<(&str, &str)> {
-    let inner = expression.trim().strip_prefix('(')?.strip_suffix(')')?;
-    let (condition, rest) = inner.split_once(" ? ")?;
-    let (a, b) = rest.split_once(" : ")?;
-    let source = |s: &str| {
-        let s = s.trim();
-        s.starts_with('[')
-            && s.ends_with(']')
-            && s[1..s.len() - 1]
-                .chars()
-                .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_')
-    };
-    (source(condition) && source(a) && source(b)).then_some((a, b))
-}
-
-/// Every value an expression can take, where the expression is one data
-/// source of the date or time whose values are known, or a [`choice`] between
-/// two, and the face's sample data does not set it.
+/// Every value an expression can take, as wff_web sets it in a text, where
+/// the face's sample data sets none of the sources it names. The expression
+/// is read by [`Expr::parse`], and its values found by [`Expr::values`].
 fn values(expression: &str, face: &Face) -> Result<Vec<String>, String> {
-    if let Some((a, b)) = choice(expression) {
-        let mut both = values(a, face)?;
-        both.extend(values(b, face)?);
-        return Ok(both);
-    }
-    let source = expression
-        .trim()
-        .trim_start_matches('[')
-        .trim_end_matches(']');
-    if face.sample.contains(source) {
+    let unknown = || format!("a text shows {expression}, whose values this site does not know");
+    let expr = Expr::parse(expression).ok_or_else(unknown)?;
+    if expr.sources().into_iter().any(|s| face.sample.contains(s)) {
         return Err(format!(
             "a text shows {expression}, which the face's sample data sets"
         ));
     }
+    expr.values()
+        .ok_or_else(unknown)?
+        .into_iter()
+        .map(|v| v.text().ok_or_else(unknown))
+        .collect()
+}
+
+/// The strings a data source of the date or time can show, where they are
+/// known.
+fn known(source: &str) -> Option<Vec<String>> {
     let numbers = |from: u32, to: u32| (from..=to).map(|n| n.to_string()).collect();
     let padded = |from: u32, to: u32| (from..=to).map(|n| format!("{n:02}")).collect();
     let names = |list: &[&str]| list.iter().map(|s| (*s).to_owned()).collect();
-    Ok(match expression.trim() {
-        "[DAY]" => numbers(1, 31),
-        "[DAY_Z]" => padded(1, 31),
-        "[DAY_OF_WEEK]" => numbers(1, 7),
-        "[DAY_OF_WEEK_S]" => names(&WEEKDAYS_SHORT),
-        "[DAY_OF_WEEK_F]" => names(&WEEKDAYS),
-        "[MONTH]" => numbers(1, 12),
-        "[MONTH_Z]" => padded(1, 12),
-        "[MONTH_S]" => names(&MONTHS_SHORT),
-        "[MONTH_F]" => names(&MONTHS),
-        "[HOUR_0_11]" => numbers(0, 11),
-        "[HOUR_0_11_Z]" => padded(0, 11),
-        "[HOUR_1_12]" => numbers(1, 12),
-        "[HOUR_1_12_Z]" => padded(1, 12),
-        "[HOUR_0_23]" => numbers(0, 23),
-        "[HOUR_0_23_Z]" => padded(0, 23),
-        "[HOUR_1_24]" => numbers(1, 24),
-        "[HOUR_1_24_Z]" => padded(1, 24),
-        "[MINUTE]" => numbers(0, 59),
-        "[MINUTE_Z]" => padded(0, 59),
-        "[SECOND]" => numbers(0, 59),
-        "[SECOND_Z]" => padded(0, 59),
-        other => {
-            return Err(format!(
-                "a text shows {other}, whose values this site does not know"
-            ));
-        }
+    Some(match source {
+        "DAY" => numbers(1, 31),
+        "DAY_Z" => padded(1, 31),
+        "DAY_OF_WEEK" => numbers(1, 7),
+        "DAY_OF_WEEK_S" => names(&WEEKDAYS_SHORT),
+        "DAY_OF_WEEK_F" => names(&WEEKDAYS),
+        "MONTH" => numbers(1, 12),
+        "MONTH_Z" => padded(1, 12),
+        "MONTH_S" => names(&MONTHS_SHORT),
+        "MONTH_F" => names(&MONTHS),
+        "HOUR_0_11" => numbers(0, 11),
+        "HOUR_0_11_Z" => padded(0, 11),
+        "HOUR_1_12" => numbers(1, 12),
+        "HOUR_1_12_Z" => padded(1, 12),
+        "HOUR_0_23" => numbers(0, 23),
+        "HOUR_0_23_Z" => padded(0, 23),
+        "HOUR_1_24" => numbers(1, 24),
+        "HOUR_1_24_Z" => padded(1, 24),
+        "MINUTE" => numbers(0, 59),
+        "MINUTE_Z" => padded(0, 59),
+        "SECOND" => numbers(0, 59),
+        "SECOND_Z" => padded(0, 59),
+        _ => return None,
     })
+}
+
+/// The most values one part of an expression may take.
+const MOST_VALUES: usize = 10_000;
+
+/// A value of an expression, as wff_web holds one: a number or a string.
+#[derive(Clone, Debug, PartialEq)]
+enum Value {
+    Number(f64),
+    Text(String),
+}
+
+impl Value {
+    /// The value as a text sets it: a string as it is, and a whole number in
+    /// its digits, as JavaScript's `String` writes it. A fraction, which
+    /// JavaScript may write otherwise, is not known.
+    fn text(&self) -> Option<String> {
+        match self {
+            Value::Text(s) => Some(s.clone()),
+            Value::Number(n) => whole(*n).map(|n| n.to_string()),
+        }
+    }
+
+    fn number(&self) -> Option<f64> {
+        match self {
+            Value::Number(n) => Some(*n),
+            Value::Text(s) => s.parse().ok(),
+        }
+    }
+}
+
+/// `n` as a whole number, where it is one.
+#[allow(clippy::cast_possible_truncation)]
+fn whole(n: f64) -> Option<i64> {
+    (n.is_finite() && n.fract() == 0.0 && n.abs() < 1e15).then_some(n as i64)
+}
+
+/// An expression of the Watch Face Format, of the forms a text's parameter
+/// takes, as Pujie writes a time that follows the watch's 24-hour setting:
+/// numbers and strings, data sources, arithmetic, comparisons, choices, and
+/// `numberFormat` of a whole number in a pattern of digits.
+#[derive(Debug)]
+enum Expr {
+    Number(f64),
+    Text(String),
+    Source(String),
+    /// A comparison, a logical operator or a negation: 0 or 1.
+    Truth(Vec<Expr>),
+    Arithmetic(char, Box<Expr>, Box<Expr>),
+    Negative(Box<Expr>),
+    Choice(Box<Expr>, Box<Expr>, Box<Expr>),
+    NumberFormat(String, Box<Expr>),
+}
+
+impl Expr {
+    /// The expression, where it is of the forms this site reads.
+    fn parse(s: &str) -> Option<Expr> {
+        let tokens = tokens(s)?;
+        let mut at = 0;
+        let expr = choice_of(&tokens, &mut at)?;
+        (at == tokens.len()).then_some(expr)
+    }
+
+    /// The data sources it names, its conditions' included.
+    fn sources(&self) -> Vec<&str> {
+        match self {
+            Expr::Number(_) | Expr::Text(_) => vec![],
+            Expr::Source(s) => vec![s],
+            Expr::Truth(parts) => parts.iter().flat_map(Expr::sources).collect(),
+            Expr::Arithmetic(_, a, b) => a.sources().into_iter().chain(b.sources()).collect(),
+            Expr::Negative(a) | Expr::NumberFormat(_, a) => a.sources(),
+            Expr::Choice(c, a, b) => c
+                .sources()
+                .into_iter()
+                .chain(a.sources())
+                .chain(b.sources())
+                .collect(),
+        }
+    }
+
+    /// Every value it can take, or more: a choice takes what either branch
+    /// takes, whatever chooses, and each source in an operation takes each
+    /// of its values apart from the others. More values only keep more
+    /// glyphs. `None` where a source's values or an operation's are not
+    /// known.
+    fn values(&self) -> Option<Vec<Value>> {
+        let out = match self {
+            Expr::Number(n) => vec![Value::Number(*n)],
+            Expr::Text(s) => vec![Value::Text(s.clone())],
+            Expr::Source(s) => known(s)?
+                .into_iter()
+                .map(|v| {
+                    // A number's source is a number, and a padded one or a
+                    // name a string.
+                    match v.parse::<u32>() {
+                        Ok(n) if n.to_string() == v => Value::Number(f64::from(n)),
+                        _ => Value::Text(v),
+                    }
+                })
+                .collect(),
+            Expr::Truth(_) => vec![Value::Number(0.0), Value::Number(1.0)],
+            Expr::Choice(_, a, b) => {
+                let mut both = a.values()?;
+                both.extend(b.values()?);
+                both
+            }
+            Expr::Negative(a) => a
+                .values()?
+                .iter()
+                .map(|v| v.number().map(|n| Value::Number(-n)))
+                .collect::<Option<_>>()?,
+            Expr::Arithmetic(op, a, b) => {
+                let (a, b) = (a.values()?, b.values()?);
+                if a.len().saturating_mul(b.len()) > MOST_VALUES {
+                    return None;
+                }
+                let mut out = Vec::new();
+                for l in &a {
+                    for r in &b {
+                        out.push(arithmetic(*op, l, r)?);
+                    }
+                }
+                out
+            }
+            Expr::NumberFormat(pattern, a) => a
+                .values()?
+                .iter()
+                .map(|v| number_format(pattern, v.number()?).map(Value::Text))
+                .collect::<Option<_>>()?,
+        };
+        let mut unique: Vec<Value> = Vec::new();
+        for v in out {
+            if !unique.contains(&v) {
+                unique.push(v);
+            }
+        }
+        (unique.len() <= MOST_VALUES).then_some(unique)
+    }
+}
+
+/// `l op r`, as wff_web takes it: `+` joins where either side is a string,
+/// and `/` and `%` by zero give 0.
+fn arithmetic(op: char, l: &Value, r: &Value) -> Option<Value> {
+    if op == '+' && (matches!(l, Value::Text(_)) || matches!(r, Value::Text(_))) {
+        return Some(Value::Text(format!("{}{}", l.text()?, r.text()?)));
+    }
+    let (a, b) = (l.number()?, r.number()?);
+    Some(Value::Number(match op {
+        '+' => a + b,
+        '-' => a - b,
+        '*' => a * b,
+        '/' if b == 0.0 => 0.0,
+        '/' => a / b,
+        '%' if b == 0.0 => 0.0,
+        '%' => a % b,
+        _ => return None,
+    }))
+}
+
+/// `numberFormat(pattern, n)` as wff_web sets it, for a pattern of `0` and
+/// `#` alone and a whole number that is not negative: its digits, padded
+/// with zeros to the count of the pattern's `0`, and at least one.
+fn number_format(pattern: &str, n: f64) -> Option<String> {
+    if pattern.is_empty() || !pattern.chars().all(|c| c == '0' || c == '#') {
+        return None;
+    }
+    let n = whole(n).filter(|n| *n >= 0)?;
+    let width = pattern.chars().filter(|c| *c == '0').count().max(1);
+    Some(format!("{n:0width$}"))
+}
+
+/// A token of an expression.
+#[derive(Clone, Debug, PartialEq)]
+enum Token {
+    Number(f64),
+    Text(String),
+    Source(String),
+    Name(String),
+    Op(&'static str),
+}
+
+fn tokens(s: &str) -> Option<Vec<Token>> {
+    const OPS: [&str; 19] = [
+        "==", "!=", "<=", ">=", "&&", "||", "<", ">", "!", "+", "-", "*", "/", "%", "?", ":", "(",
+        ")", ",",
+    ];
+    let mut out = Vec::new();
+    let mut rest = s.trim_start();
+    while !rest.is_empty() {
+        let c = rest.chars().next()?;
+        if c == '[' {
+            let close = rest.find(']')?;
+            let name = &rest[1..close];
+            if name.is_empty()
+                || !name
+                    .chars()
+                    .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_')
+            {
+                return None;
+            }
+            out.push(Token::Source(name.to_owned()));
+            rest = &rest[close + 1..];
+        } else if c == '"' {
+            let close = rest[1..].find('"')? + 1;
+            out.push(Token::Text(rest[1..close].to_owned()));
+            rest = &rest[close + 1..];
+        } else if c.is_ascii_digit() || c == '.' {
+            let end = rest
+                .find(|c: char| !(c.is_ascii_digit() || c == '.'))
+                .unwrap_or(rest.len());
+            out.push(Token::Number(rest[..end].parse().ok()?));
+            rest = &rest[end..];
+        } else if c.is_ascii_alphabetic() {
+            let end = rest
+                .find(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+                .unwrap_or(rest.len());
+            out.push(Token::Name(rest[..end].to_owned()));
+            rest = &rest[end..];
+        } else {
+            let op = OPS.iter().find(|op| rest.starts_with(**op))?;
+            out.push(Token::Op(op));
+            rest = &rest[op.len()..];
+        }
+        rest = rest.trim_start();
+    }
+    Some(out)
+}
+
+fn eat(tokens: &[Token], at: &mut usize, op: &'static str) -> bool {
+    let found = tokens.get(*at) == Some(&Token::Op(op));
+    if found {
+        *at += 1;
+    }
+    found
+}
+
+/// The operator at `at`, where it is one of `ops`.
+fn operator(tokens: &[Token], at: &mut usize, ops: &[&'static str]) -> Option<&'static str> {
+    match tokens.get(*at) {
+        Some(Token::Op(op)) if ops.contains(op) => {
+            *at += 1;
+            Some(op)
+        }
+        _ => None,
+    }
+}
+
+fn choice_of(tokens: &[Token], at: &mut usize) -> Option<Expr> {
+    let condition = binary(tokens, at, 0)?;
+    if !eat(tokens, at, "?") {
+        return Some(condition);
+    }
+    let a = choice_of(tokens, at)?;
+    if !eat(tokens, at, ":") {
+        return None;
+    }
+    let b = choice_of(tokens, at)?;
+    Some(Expr::Choice(Box::new(condition), Box::new(a), Box::new(b)))
+}
+
+/// The binary operators, from the loosest to the tightest.
+const LEVELS: [&[&str]; 6] = [
+    &["||"],
+    &["&&"],
+    &["==", "!="],
+    &["<", "<=", ">", ">="],
+    &["+", "-"],
+    &["*", "/", "%"],
+];
+
+fn binary(tokens: &[Token], at: &mut usize, level: usize) -> Option<Expr> {
+    if level == LEVELS.len() {
+        return unary(tokens, at);
+    }
+    let mut left = binary(tokens, at, level + 1)?;
+    while let Some(op) = operator(tokens, at, LEVELS[level]) {
+        let right = binary(tokens, at, level + 1)?;
+        left = if level >= 4 {
+            Expr::Arithmetic(op.chars().next()?, Box::new(left), Box::new(right))
+        } else {
+            Expr::Truth(vec![left, right])
+        };
+    }
+    Some(left)
+}
+
+fn unary(tokens: &[Token], at: &mut usize) -> Option<Expr> {
+    match operator(tokens, at, &["!", "-", "+"]) {
+        Some("!") => Some(Expr::Truth(vec![unary(tokens, at)?])),
+        Some("-") => Some(Expr::Negative(Box::new(unary(tokens, at)?))),
+        Some(_) => Some(Expr::Arithmetic(
+            '+',
+            Box::new(Expr::Number(0.0)),
+            Box::new(unary(tokens, at)?),
+        )),
+        None => primary(tokens, at),
+    }
+}
+
+fn primary(tokens: &[Token], at: &mut usize) -> Option<Expr> {
+    let token = tokens.get(*at)?.clone();
+    *at += 1;
+    match token {
+        Token::Number(n) => Some(Expr::Number(n)),
+        Token::Text(s) => Some(Expr::Text(s)),
+        Token::Source(s) => Some(Expr::Source(s)),
+        Token::Op("(") => {
+            let inner = choice_of(tokens, at)?;
+            eat(tokens, at, ")").then_some(inner)
+        }
+        Token::Name(name) if name == "numberFormat" => {
+            if !eat(tokens, at, "(") {
+                return None;
+            }
+            let Some(Token::Text(pattern)) = tokens.get(*at).cloned() else {
+                return None;
+            };
+            *at += 1;
+            if !eat(tokens, at, ",") {
+                return None;
+            }
+            let value = choice_of(tokens, at)?;
+            eat(tokens, at, ")").then_some(Expr::NumberFormat(pattern, Box::new(value)))
+        }
+        _ => None,
+    }
 }
 
 /// A font as served: `font` with the outlines of only the glyphs the strings
@@ -779,17 +1086,67 @@ mod tests {
         let strings = &texts(xml, &face(&["f"])).unwrap()["f"];
         assert_eq!(strings.len(), 24 * 60);
         assert!(strings.contains("0:00") && strings.contains("23:59") && strings.contains("12:30"));
-        // A branch whose values are not known, or a condition that is no
-        // single source, is still refused.
+        // A branch whose values are not known is still refused.
+        let xml = r#"<WatchFace><Text><Font family="f"><Template>%s<Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [STEP_COUNT])"/></Template></Font></Text></WatchFace>"#;
+        assert!(texts(xml, &face(&["f"])).is_err());
+    }
+
+    /// The strings of one `%s` template whose parameter is `expression`.
+    fn set(expression: &str) -> Result<BTreeSet<String>, String> {
+        let xml = format!(
+            r#"<WatchFace><Text><Font family="f"><Template>%s<Parameter expression="{expression}"/></Template></Font></Text></WatchFace>"#
+        );
+        texts(&xml, &face(&["f"])).map(|mut found| found.remove("f").unwrap_or_default())
+    }
+
+    #[test]
+    fn a_choice_shows_what_either_branch_shows_whatever_chooses() {
+        let hours: BTreeSet<String> = (0..24)
+            .map(|n| format!("{n:02}"))
+            .chain((1..=12).map(|n| n.to_string()))
+            .collect();
+        // Pujie's hour, and the hours before and after it, each following
+        // the watch's 24-hour setting.
         for expression in [
-            "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [STEP_COUNT])",
-            "([DAY] > 3 ? [HOUR_0_23] : [HOUR_1_12])",
-            "([IS_24_HOUR_MODE] ? ([DAY] ? [DAY] : [DAY]) : [DAY])",
+            r#"((([IS_24_HOUR_MODE] ? 24 : 12) == 24.0) ? numberFormat(&quot;00&quot;, ([HOUR_0_23])) : numberFormat(&quot;#0&quot;, (([HOUR_1_12]))))"#,
+            r#"((([IS_24_HOUR_MODE] ? 24 : 12) == 24.0) ? numberFormat(&quot;00&quot;, (((([HOUR_0_23] + 23.0)) % 24.0))) : numberFormat(&quot;#0&quot;, (((((([HOUR_1_12] + 10.0)) % 12.0) + 1.0)))))"#,
+            r#"((([IS_24_HOUR_MODE] ? 24 : 12) == 24.0) ? numberFormat(&quot;00&quot;, (((([HOUR_0_23] + 1.0)) % 24.0))) : numberFormat(&quot;#0&quot;, (((([HOUR_1_12] % 12.0) + 1.0)))))"#,
         ] {
-            let xml = format!(
-                r#"<WatchFace><Text><Font family="f"><Template>%s<Parameter expression="{expression}"/></Template></Font></Text></WatchFace>"#
-            );
-            assert!(texts(&xml, &face(&["f"])).is_err(), "{expression}");
+            assert_eq!(set(expression).unwrap(), hours, "{expression}");
+        }
+        assert_eq!(
+            set("([DAY] > 3 ? [HOUR_0_23] : [HOUR_1_12])")
+                .unwrap()
+                .len(),
+            24
+        );
+        assert_eq!(set("[MINUTE] + 1").unwrap().len(), 60);
+        assert!(set("[MINUTE] + 1").unwrap().contains("60"));
+        assert!(
+            set(r#"&quot;Day &quot; + [DAY]"#)
+                .unwrap()
+                .contains("Day 31")
+        );
+    }
+
+    #[test]
+    fn an_expression_whose_values_are_not_known_is_refused() {
+        for expression in [
+            // A source whose values are not known, in a condition's branch
+            // or in arithmetic.
+            "([DAY] ? [STEP_COUNT] : [DAY])",
+            "[HEART_RATE] + 1",
+            // A fraction, a function this site does not read, a pattern
+            // with a fraction, a negative number formatted, and no
+            // expression at all.
+            "[DAY] / 2",
+            "round([DAY] / 2)",
+            r#"numberFormat(&quot;0.0&quot;, [DAY])"#,
+            r#"numberFormat(&quot;00&quot;, 0 - [DAY])"#,
+            "[DAY] +",
+            "([DAY]",
+        ] {
+            assert!(set(expression).is_err(), "{expression}");
         }
     }
 

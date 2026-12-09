@@ -58,7 +58,7 @@ sign = "{} vāyu"
 name = "Prāṇa"
 seq = 3
 line = "Clean intake: breath, and vitality restored."
-faces = ["tide-basin"]
+faces = ["tide-basin", "diastole"]
 
 [[set.station]]
 name = "Apāna"

@@ -617,7 +617,10 @@ The render serves each face's fonts cut to the strings its texts can set
 (see [docs/site.md](site.md#what-a-face-is-served-as)). Where it cannot
 know every string a text in a font the face carries can show, it stops and
 names the text: a data source whose values it does not know, such as
-`[STEP_COUNT]`, or one the face's sample data sets; a template format
+`[STEP_COUNT]`, or one the face's sample data sets; a parameter whose
+expression it does not read, or whose values are not whole numbers or
+strings (it reads numbers, strings, data sources, arithmetic, comparisons,
+choices, and `numberFormat` in a pattern of digits); a template format
 other than `%s` and `%d`, or a pattern wff_web reads as an expression or a
 string's name; a text in a time, a clock or a complication; a face with a
 `Localization`. For a data source, teach the render its values in `values`

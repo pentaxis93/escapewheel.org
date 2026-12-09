@@ -419,7 +419,7 @@ rung = 2
 
 [[term]]
 name = "Charging"
-forms = ["charging tail", "for the charging", "a charging one", "Charging", "charged"]
+forms = ["charging tail", "charging strand", "for the charging", "a charging one", "Charging", "charged"]
 definition = "The Braid's second movement, which is Zoe's: the investing of a cleared vessel with force. Each of the Hub's passes charges under one tradition's set of terms."
 own = true
 
@@ -538,7 +538,7 @@ rung = 2
 
 [[term]]
 name = "Domain"
-forms = ["five domains", "domains", "domain"]
+forms = ["five domains", "domains", "a domain"]
 definition = "A division of the Wheel. There are five: the Hub at the center, and the four Quarters round it."
 own = true
 

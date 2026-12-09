@@ -1,0 +1,762 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="460" name="Ambient Plate Hairline" width="460" x="10" y="10">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="460" name="Ambient Outer Hairline" pivotX="0.5" pivotY="0.5" width="460" x="0" y="0">
+            <PartDraw alpha="255" height="460" width="460" x="0" y="0">
+               <Ellipse height="460.0" width="460.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF3A4D41" thickness="1.2750001"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 1" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="115" name="Ambient Stem 1 - 0" width="12" x="152" y="44">
+            <Image resource="6f3933cf6b464fcc983f3aac551b2ed3_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 11" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Transform mode="TO" target="angle" value="300.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="137" name="Ambient Stem 11 - 0" width="12" x="152" y="22">
+            <Image resource="c0be84dd99824ff19c6c3ff41b35d7b6_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 6" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Transform mode="TO" target="angle" value="150.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="83" name="Ambient Stem 6 - 0" width="12" x="152" y="76">
+            <Image resource="4d4e25f8484d46ac8c4c559e5451fb65_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 10" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Transform mode="TO" target="angle" value="270.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="83" name="Ambient Stem 10 - 0" width="12" x="152" y="76">
+            <Image resource="4d4e25f8484d46ac8c4c559e5451fb65_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 7" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Transform mode="TO" target="angle" value="180.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="83" name="Ambient Stem 7 - 0" width="12" x="152" y="76">
+            <Image resource="4d4e25f8484d46ac8c4c559e5451fb65_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 5" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Transform mode="TO" target="angle" value="120.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="108" name="Ambient Stem 5 - 0" width="12" x="152" y="51">
+            <Image resource="2b980dea635547eaafd00dd69a30cc81_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 4" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Transform mode="TO" target="angle" value="90.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="126" name="Ambient Stem 4 - 0" width="12" x="152" y="33">
+            <Image resource="44a1e9a230d3469e89c68bae59257195_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 3" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Transform mode="TO" target="angle" value="60.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="144" name="Ambient Stem 3 - 0" width="12" x="152" y="15">
+            <Image resource="b87859ac2cb3484f9b1856774856befb_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 9" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Transform mode="TO" target="angle" value="240.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="144" name="Ambient Stem 9 - 0" width="12" x="152" y="15">
+            <Image resource="b87859ac2cb3484f9b1856774856befb_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 2" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Transform mode="TO" target="angle" value="30.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="148" name="Ambient Stem 2 - 0" width="12" x="152" y="11">
+            <Image resource="a5ea2bdbf8134de9b2c58d89f470ccc5_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 8" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Transform mode="TO" target="angle" value="210.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="148" name="Ambient Stem 8 - 0" width="12" x="152" y="11">
+            <Image resource="a5ea2bdbf8134de9b2c58d89f470ccc5_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="316" name="Ambient Stem 12" pivotX="0.5" pivotY="0.5" width="316" x="82" y="82">
+         <Transform mode="TO" target="y" value="115.6"/>
+         <Transform mode="TO" target="angle" value="330.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="115" name="Ambient Stem 12 - 0" width="12" x="152" y="44">
+            <Image resource="6f3933cf6b464fcc983f3aac551b2ed3_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="86" name="Ambient Heart Corolla" pivotX="0.5681818" pivotY="0.5232558" width="88" x="190" y="195">
+         <Transform mode="TO" target="y" value="228.6"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="83" name="Ambient Heart Corolla - 0" width="83" x="2" y="2">
+            <Image resource="5dfac5c382ae45829bea9f93e12146b1_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="428" name="Ambient Minute Arch" pivotX="0.5" pivotY="0.52803737" width="406" x="37" y="14">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="13" name="Ambient Minute Arch - 0" width="18" x="194" y="7">
+            <Image resource="8646cd4fd8c84f00bc7c93493e45b25d_d"/>
+         </PartImage>
+         <PartImage height="145" name="Ambient Minute Arch - 1" width="386" x="10" y="25">
+            <Image resource="792ec8cdd1fc4517a33f5c86c3d64568_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="210" name="Ambient Wandering Hour" pivotX="0.5" pivotY="0.8857143" width="48" x="216" y="54">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="11" name="Active Pointer Nib - automation" pivotX="0.5" pivotY="16.90909" width="2" x="23" y="0">
+            <Transform mode="TO" target="angle" value="(-60.0 + ([MINUTE] * 2.0))"/>
+            <Group height="11" name="Active Pointer Nib" pivotX="0.5" pivotY="18.428574" width="2" x="0" y="0">
+               <PartDraw alpha="255" height="11" width="2" x="0" y="0">
+                  <Line endX="1.0" endY="0.24000168" startX="1.0" startY="10.32">
+                     <Stroke cap="ROUND" color="#FFC4665C" thickness="2.6999998"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="48" name="Active Hour Disc - automation" pivotX="0.5" pivotY="0.5" width="48" x="0" y="162">
+            <Transform mode="TO" target="x" value="216 + (((0.64 * sin(((((-60.0 + ([MINUTE] * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -216.0"/>
+            <Transform mode="TO" target="y" value="216 + (((-0.64 * cos(((((-60.0 + ([MINUTE] * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -54.0"/>
+            <Group height="48" name="Active Hour Disc" pivotX="0.5" pivotY="0.5" width="48" x="0" y="0">
+               <PartDraw alpha="255" height="48" width="48" x="0" y="0">
+                  <Ellipse height="48.0" width="48.0" x="0.0" y="0.0">
+                     <Fill color="#FF000000"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="255" height="48" width="48" x="0" y="0">
+                  <Ellipse height="48.0" width="48.0" x="0.0" y="0.0">
+                     <Stroke cap="BUTT" color="#FFD1AB64" thickness="2.1750002"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="35" name="Active Hour Numeral - automation" pivotX="0.5029517" pivotY="0.50856674" width="43" x="2" y="168">
+            <Transform mode="TO" target="x" value="218 + (((0.64 * sin(((((-60.0 + ([MINUTE] * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -216.0"/>
+            <Transform mode="TO" target="y" value="222 + (((-0.64 * cos(((((-60.0 + ([MINUTE] * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -54.0"/>
+            <Group height="35" name="Active Hour Numeral" pivotX="0.5" pivotY="0.5" width="43" x="0" y="0">
+               <Group height="35" name="Active Hour Numeral - fill" width="43" x="0" y="0">
+                  <PartText alpha="255" height="35" width="43" x="0" y="0">
+                     <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                        <Font color="#FFEBE4D4" family="fraunces_600_v38" size="31">
+                           <Template>%s
+                              <Parameter expression="((([IS_24_HOUR_MODE] ? 24 : 12) == 24.0) ? numberFormat(&quot;00&quot;, ([HOUR_0_23])) : numberFormat(&quot;#0&quot;, (([HOUR_1_12]))))"/>
+                           </Template>
+                        </Font>
+                     </Text>
+                  </PartText>
+               </Group>
+            </Group>
+         </Group>
+      </Group>
+      <Group alpha="0" height="12" name="Ambient Date Line" pivotX="0.5" pivotY="-16.083334" width="58" x="211" y="433">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="22" name="Date Readout" pivotX="0.5" pivotY="0.5" width="126" x="-34" y="-5">
+            <Group height="22" name="Date Readout - fill" width="126" x="0" y="0">
+               <PartText alpha="255" height="22" width="126" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF859989" family="spectral_500_v15" size="15">
+                        <Upper>
+                           <Template>%s · %s
+                              <Parameter expression="[DAY_OF_WEEK_S]"/>
+                              <Parameter expression="[DAY]"/>
+                           </Template>
+                        </Upper>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="493" name="Vellum Ground" pivotX="0.4989858" pivotY="0.4989858" width="493" x="-6" y="-6">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="490" name="Vellum Ground - 0" width="490" x="2" y="2">
+            <Image resource="0323bd565dda40fa9cab52a6273d7692_d"/>
+         </PartImage>
+      </Group>
+      <Group height="312" name="Intake Channel 1" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="117" name="Intake Channel 1 - 0" width="28" x="142" y="41">
+            <Image resource="942751957e204d92b7bf4d9130fc3bb1_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.45 - (0.39 * (((0.35 * ((((([UTC_TIMESTAMP] + 0.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 0.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 0.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="59" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 0.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 0.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 0.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 0.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 0.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 0.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 0.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="312" name="Intake Channel 11" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Transform mode="TO" target="angle" value="300.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="139" name="Intake Channel 11 - 0" width="28" x="142" y="19">
+            <Image resource="1e6a4d9111604368b5d7081d1755df2b_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.54 - (0.48000000000000004 * (((0.35 * ((((([UTC_TIMESTAMP] + 2000.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 2000.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 2000.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="173" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 2000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 2000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 2000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 2000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 2000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 2000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 2000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="312" name="Intake Channel 6" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Transform mode="TO" target="angle" value="150.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="85" name="Intake Channel 6 - 0" width="28" x="142" y="73">
+            <Image resource="88ff078186fd4db1a9ceff4c3444cb4c_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.315 - (0.255 * (((0.35 * ((((([UTC_TIMESTAMP] + 1000.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 1000.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 1000.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="126" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 1000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 1000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 1000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 1000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 1000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 1000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 1000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="312" name="Intake Channel 10" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Transform mode="TO" target="angle" value="270.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="85" name="Intake Channel 10 - 0" width="28" x="142" y="73">
+            <Image resource="88ff078186fd4db1a9ceff4c3444cb4c_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.315 - (0.255 * (((0.35 * ((((([UTC_TIMESTAMP] + 9000.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 9000.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 9000.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="177" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 9000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 9000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 9000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 9000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 9000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 9000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 9000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="312" name="Intake Channel 7" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Transform mode="TO" target="angle" value="180.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="85" name="Intake Channel 7 - 0" width="28" x="142" y="73">
+            <Image resource="88ff078186fd4db1a9ceff4c3444cb4c_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.315 - (0.255 * (((0.35 * ((((([UTC_TIMESTAMP] + 6000.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 6000.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 6000.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="241" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 6000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 6000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 6000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 6000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 6000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 6000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 6000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="312" name="Intake Channel 5" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Transform mode="TO" target="angle" value="120.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="110" name="Intake Channel 5 - 0" width="28" x="142" y="48">
+            <Image resource="6d93a9aa824445088cac47c92ddab8e9_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.42 - (0.36 * (((0.35 * ((((([UTC_TIMESTAMP] + 8000.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 8000.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 8000.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="210" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 8000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 8000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 8000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 8000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 8000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 8000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 8000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="312" name="Intake Channel 4" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Transform mode="TO" target="angle" value="90.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="128" name="Intake Channel 4 - 0" width="28" x="142" y="30">
+            <Image resource="89cf8c25faf341c1ae7149d427c9307b_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.495 - (0.435 * (((0.35 * ((((([UTC_TIMESTAMP] + 3000.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 3000.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 3000.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="206" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 3000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 3000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 3000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 3000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 3000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 3000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 3000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="312" name="Intake Channel 3" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Transform mode="TO" target="angle" value="60.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="146" name="Intake Channel 3 - 0" width="28" x="142" y="12">
+            <Image resource="3ba2ffc9558f49fd8dbc7df241c64c56_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.57 - (0.51 * (((0.35 * ((((([UTC_TIMESTAMP] + 10000.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 10000.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 10000.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="132" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 10000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 10000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 10000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 10000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 10000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 10000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 10000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="312" name="Intake Channel 9" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Transform mode="TO" target="angle" value="240.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="146" name="Intake Channel 9 - 0" width="28" x="142" y="12">
+            <Image resource="3ba2ffc9558f49fd8dbc7df241c64c56_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.57 - (0.51 * (((0.35 * ((((([UTC_TIMESTAMP] + 4000.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 4000.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 4000.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="229" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 4000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 4000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 4000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 4000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 4000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 4000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 4000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="312" name="Intake Channel 2" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Transform mode="TO" target="angle" value="30.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="149" name="Intake Channel 2 - 0" width="28" x="142" y="8">
+            <Image resource="7d591e2d53304e60803f15df0098e2a3_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.585 - (0.5249999999999999 * (((0.35 * ((((([UTC_TIMESTAMP] + 5000.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 5000.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 5000.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="240" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 5000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 5000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 5000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 5000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 5000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 5000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 5000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="312" name="Intake Channel 8" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Transform mode="TO" target="angle" value="210.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="149" name="Intake Channel 8 - 0" width="28" x="142" y="8">
+            <Image resource="7d591e2d53304e60803f15df0098e2a3_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.585 - (0.5249999999999999 * (((0.35 * ((((([UTC_TIMESTAMP] + 11000.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 11000.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 11000.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="69" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 11000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 11000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 11000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 11000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 11000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 11000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 11000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="312" name="Intake Channel 12" pivotX="0.5" pivotY="0.5" width="312" x="84" y="84">
+         <Transform mode="TO" target="y" value="117.6"/>
+         <Transform mode="TO" target="angle" value="330.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="117" name="Intake Channel 12 - 0" width="28" x="142" y="41">
+            <Image resource="942751957e204d92b7bf4d9130fc3bb1_d"/>
+         </PartImage>
+         <Group height="12" name="Intake Droplet - automation" pivotX="0.5" pivotY="0.5" width="12" x="150" y="150">
+            <Transform mode="TO" target="y" value="234 + (((-((0.45 - (0.39 * (((0.35 * ((((([UTC_TIMESTAMP] + 7000.0)) % 12000.0)) / 12000.0)) + ((0.65 * ((((([UTC_TIMESTAMP] + 7000.0)) % 12000.0)) / 12000.0)) * ((((([UTC_TIMESTAMP] + 7000.0)) % 12000.0)) / 12000.0))))))))) / 2.0) * 480 + -84.0"/>
+            <Group height="12" name="Intake Droplet" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="231" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((0.95 * pow(clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 7000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0), 0.65))) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 7000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 7000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 7000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Transform target="y" value="(-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 7000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0"/>
+                     <Transform target="height" value="((6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 7000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0) - ((-6.0) * ((0.6 + (0.55 * clamp(0.0, sin((3.141592653589793 * ((((([UTC_TIMESTAMP] + 7000.0)) % 12000.0)) / 12000.0))), 1000000000000000000.0)))) + 6.0)"/>
+                     <Fill color="#FFC84238"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="312" name="Pivot Frame" pivotX="0.5" pivotY="0.5" width="312" x="0" y="0">
+            <PartDraw alpha="0" height="312" width="312" x="0" y="0">
+               <Ellipse height="312.0" width="312.0" x="0.0" y="0.0">
+                  <Fill color="#FF000000"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="86" name="Heart Corolla" pivotX="0.5697674" pivotY="0.5232558" width="86" x="191" y="195">
+         <Transform mode="TO" target="y" value="228.6"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="82" name="Heart Corolla - 0" width="83" x="2" y="2">
+            <Image resource="580dbf3b5262440b99e20d978cf25d53_d"/>
+         </PartImage>
+      </Group>
+      <Group height="46" name="Heart Pulse Core" width="46" x="217" y="217">
+         <Transform mode="TO" target="y" value="250.6"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="46" name="Diastolic Outer Ring - automation" pivotX="0.5" pivotY="0.5" width="46" x="0" y="0">
+            <Group height="46" name="Diastolic Outer Ring" pivotX="0.5" pivotY="0.5" width="46" x="0" y="0">
+               <PartDraw alpha="72" height="46" width="46" x="0" y="0">
+                  <Transform target="alpha" value="((0.25 + (0.67 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) * 255"/>
+                  <Ellipse height="46.0" width="46.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-23.0) * ((0.9 + (0.3 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 23.0"/>
+                     <Transform target="width" value="((23.0) * ((0.9 + (0.3 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 23.0) - ((-23.0) * ((0.9 + (0.3 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 23.0)"/>
+                     <Transform target="y" value="(-23.0) * ((0.9 + (0.3 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 23.0"/>
+                     <Transform target="height" value="((23.0) * ((0.9 + (0.3 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 23.0) - ((-23.0) * ((0.9 + (0.3 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 23.0)"/>
+                     <Stroke cap="BUTT" color="#FFA62C29" thickness="3.1499999"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="36" name="Diastolic Core Disc - automation" pivotX="0.5" pivotY="0.5" width="36" x="5" y="5">
+            <Group height="36" name="Diastolic Core Disc" pivotX="0.5" pivotY="0.5" width="36" x="0" y="0">
+               <PartDraw alpha="151" height="36" width="36" x="0" y="0">
+                  <Transform target="alpha" value="((0.55 + (0.4 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((((round([HEART_RATE])) - 50.0)) / 90.0), 1000000000000000000.0))))) * 255"/>
+                  <Ellipse height="36.0" width="36.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-18.0) * ((0.94 + (0.12 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 18.0"/>
+                     <Transform target="width" value="((18.0) * ((0.94 + (0.12 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 18.0) - ((-18.0) * ((0.94 + (0.12 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 18.0)"/>
+                     <Transform target="y" value="(-18.0) * ((0.94 + (0.12 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 18.0"/>
+                     <Transform target="height" value="((18.0) * ((0.94 + (0.12 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 18.0) - ((-18.0) * ((0.94 + (0.12 * (0.5 - (0.5 * cos(((6.283185307179586 * (([UTC_TIMESTAMP] % 6000.0))) / 6000.0))))))) + 18.0)"/>
+                     <Fill color="#FFB5332E"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="12" name="Heart Center Seed" pivotX="0.5" pivotY="0.5" width="12" x="17" y="17">
+            <PartDraw alpha="255" height="12" width="12" x="0" y="0">
+               <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                  <Fill color="#FFFDF1D8"/>
+               </Ellipse>
+            </PartDraw>
+            <PartDraw alpha="255" height="12" width="12" x="0" y="0">
+               <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FFC8943C" thickness="1.8000001"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="428" name="Minute Arch Scale" pivotX="0.5" pivotY="0.52803737" width="406" x="37" y="14">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="13" name="Minute Arch Scale - 0" width="18" x="194" y="7">
+            <Image resource="b573b4b2ea1845e391809afeb4d5dcc3_d"/>
+         </PartImage>
+         <PartImage height="145" name="Minute Arch Scale - 1" width="386" x="10" y="25">
+            <Image resource="c4035f5b1ad94f9eaf5babc9b5679499_d"/>
+         </PartImage>
+      </Group>
+      <Group height="210" name="Wandering Hours" pivotX="0.5" pivotY="0.8857143" width="48" x="216" y="54">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="38" name="Previous Hour Disc - automation" pivotX="0.5" pivotY="0.5" width="38" x="5" y="167">
+            <Transform mode="TO" target="x" value="221 + (((0.64 * sin(((((60.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -216.0"/>
+            <Transform mode="TO" target="y" value="221 + (((-0.64 * cos(((((60.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -54.0"/>
+            <Group height="38" name="Previous Hour Disc" pivotX="0.5" pivotY="0.5" width="38" x="0" y="0">
+               <PartDraw alpha="0" height="38" width="38" x="0" y="0">
+                  <Transform target="alpha" value="((0.78 * clamp(0.0, (1.0 - (([MINUTE] + ([SECOND] / 60.0)) / 10.0)), 1000000000000000000.0))) * 255"/>
+                  <Ellipse height="38.0" width="38.0" x="0.0" y="0.0">
+                     <Fill color="#FFEDE2CA"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="0" height="38" width="38" x="0" y="0">
+                  <Transform target="alpha" value="((0.78 * clamp(0.0, (1.0 - (([MINUTE] + ([SECOND] / 60.0)) / 10.0)), 1000000000000000000.0))) * 255"/>
+                  <Ellipse height="38.0" width="38.0" x="0.0" y="0.0">
+                     <Stroke cap="BUTT" color="#FF4E6E5A" thickness="1.6500001"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="28" name="Previous Hour Numeral - automation" pivotX="0.5" pivotY="0.5" width="36" x="6" y="172">
+            <Transform mode="TO" target="x" value="222 + (((0.64 * sin(((((60.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -216.0"/>
+            <Transform mode="TO" target="y" value="226 + (((-0.64 * cos(((((60.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -54.0"/>
+            <Group height="28" name="Previous Hour Numeral" pivotX="0.5" pivotY="0.5" width="36" x="0" y="0">
+               <Group height="28" name="Previous Hour Numeral - fill" width="36" x="0" y="0">
+                  <PartText alpha="0" height="28" width="36" x="0" y="0">
+                     <Transform target="alpha" value="((0.78 * clamp(0.0, (1.0 - (([MINUTE] + ([SECOND] / 60.0)) / 10.0)), 1000000000000000000.0))) * 255"/>
+                     <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                        <Font color="#FF2A473A" family="fraunces_500_v38" size="24">
+                           <Template>%s
+                              <Parameter expression="((([IS_24_HOUR_MODE] ? 24 : 12) == 24.0) ? numberFormat(&quot;00&quot;, (((([HOUR_0_23] + 23.0)) % 24.0))) : numberFormat(&quot;#0&quot;, (((((([HOUR_1_12] + 10.0)) % 12.0) + 1.0)))))"/>
+                           </Template>
+                        </Font>
+                     </Text>
+                  </PartText>
+               </Group>
+            </Group>
+         </Group>
+         <Group height="38" name="Next Hour Disc - automation" pivotX="0.5" pivotY="0.5" width="38" x="5" y="167">
+            <Transform mode="TO" target="x" value="221 + (((0.64 * sin(((((-180.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -216.0"/>
+            <Transform mode="TO" target="y" value="221 + (((-0.64 * cos(((((-180.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -54.0"/>
+            <Group height="38" name="Next Hour Disc" pivotX="0.5" pivotY="0.5" width="38" x="0" y="0">
+               <PartDraw alpha="0" height="38" width="38" x="0" y="0">
+                  <Transform target="alpha" value="((0.78 * clamp(0.0, (((([MINUTE] + ([SECOND] / 60.0)) - 50.0)) / 10.0), 1000000000000000000.0))) * 255"/>
+                  <Ellipse height="38.0" width="38.0" x="0.0" y="0.0">
+                     <Fill color="#FFEDE2CA"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="0" height="38" width="38" x="0" y="0">
+                  <Transform target="alpha" value="((0.78 * clamp(0.0, (((([MINUTE] + ([SECOND] / 60.0)) - 50.0)) / 10.0), 1000000000000000000.0))) * 255"/>
+                  <Ellipse height="38.0" width="38.0" x="0.0" y="0.0">
+                     <Stroke cap="BUTT" color="#FF4E6E5A" thickness="1.6500001"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="28" name="Next Hour Numeral - automation" pivotX="0.5" pivotY="0.5" width="36" x="6" y="172">
+            <Transform mode="TO" target="x" value="222 + (((0.64 * sin(((((-180.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -216.0"/>
+            <Transform mode="TO" target="y" value="226 + (((-0.64 * cos(((((-180.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -54.0"/>
+            <Group height="28" name="Next Hour Numeral" pivotX="0.5" pivotY="0.5" width="36" x="0" y="0">
+               <Group height="28" name="Next Hour Numeral - fill" width="36" x="0" y="0">
+                  <PartText alpha="0" height="28" width="36" x="0" y="0">
+                     <Transform target="alpha" value="((0.78 * clamp(0.0, (((([MINUTE] + ([SECOND] / 60.0)) - 50.0)) / 10.0), 1000000000000000000.0))) * 255"/>
+                     <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                        <Font color="#FF2A473A" family="fraunces_500_v38" size="24">
+                           <Template>%s
+                              <Parameter expression="((([IS_24_HOUR_MODE] ? 24 : 12) == 24.0) ? numberFormat(&quot;00&quot;, (((([HOUR_0_23] + 1.0)) % 24.0))) : numberFormat(&quot;#0&quot;, (((([HOUR_1_12] % 12.0) + 1.0)))))"/>
+                           </Template>
+                        </Font>
+                     </Text>
+                  </PartText>
+               </Group>
+            </Group>
+         </Group>
+         <Group height="11" name="Active Pointer Nib - automation" pivotX="0.5" pivotY="16.90909" width="2" x="23" y="0">
+            <Transform mode="TO" target="angle" value="(-60.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))"/>
+            <Group height="11" name="Active Pointer Nib" pivotX="0.5" pivotY="18.428574" width="2" x="0" y="0">
+               <PartDraw alpha="255" height="11" width="2" x="0" y="0">
+                  <Line endX="1.0" endY="0.24000168" startX="1.0" startY="10.32">
+                     <Stroke cap="ROUND" color="#FFC84238" thickness="3.6000001"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="48" name="Active Hour Disc - automation" pivotX="0.5" pivotY="0.5" width="48" x="0" y="162">
+            <Transform mode="TO" target="x" value="216 + (((0.64 * sin(((((-60.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -216.0"/>
+            <Transform mode="TO" target="y" value="216 + (((-0.64 * cos(((((-60.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -54.0"/>
+            <Group height="48" name="Active Hour Disc" pivotX="0.5" pivotY="0.5" width="48" x="0" y="0">
+               <PartDraw alpha="255" height="48" width="48" x="0" y="0">
+                  <Ellipse height="48.0" width="48.0" x="0.0" y="0.0">
+                     <Fill color="#FF183026"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="255" height="48" width="48" x="0" y="0">
+                  <Ellipse height="48.0" width="48.0" x="0.0" y="0.0">
+                     <Stroke cap="BUTT" color="#FFC89640" thickness="2.4"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="35" name="Active Hour Numeral - automation" pivotX="0.5029517" pivotY="0.50856674" width="43" x="2" y="168">
+            <Transform mode="TO" target="x" value="218 + (((0.64 * sin(((((-60.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -216.0"/>
+            <Transform mode="TO" target="y" value="222 + (((-0.64 * cos(((((-60.0 + ((([MINUTE] + ([SECOND] / 60.0))) * 2.0))) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -54.0"/>
+            <Group height="35" name="Active Hour Numeral" pivotX="0.5" pivotY="0.5" width="43" x="0" y="0">
+               <Group height="35" name="Active Hour Numeral - fill" width="43" x="0" y="0">
+                  <PartText alpha="255" height="35" width="43" x="0" y="0">
+                     <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                        <Font color="#FFFAF4E6" family="fraunces_600_v38" size="31">
+                           <Template>%s
+                              <Parameter expression="((([IS_24_HOUR_MODE] ? 24 : 12) == 24.0) ? numberFormat(&quot;00&quot;, ([HOUR_0_23])) : numberFormat(&quot;#0&quot;, (([HOUR_1_12]))))"/>
+                           </Template>
+                        </Font>
+                     </Text>
+                  </PartText>
+               </Group>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="14" name="Seconds Pip" pivotX="0.5" pivotY="16.857143" width="14" x="233" y="4">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="11" name="Seconds Pip - 0" width="11" x="2" y="2">
+            <Image resource="6aa66f7ddb4544afab26d7785508267b_d"/>
+         </PartImage>
+      </Group>
+      <Group height="12" name="Date Line" pivotX="0.5" pivotY="-16.083334" width="58" x="211" y="433">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="22" name="Date Readout" pivotX="0.5" pivotY="0.5" width="126" x="-34" y="-5">
+            <Group height="22" name="Date Readout - fill" width="126" x="0" y="0">
+               <PartText alpha="255" height="22" width="126" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF2A473A" family="spectral_500_v15" size="15">
+                        <Upper>
+                           <Template>%s · %s
+                              <Parameter expression="[DAY_OF_WEEK_S]"/>
+                              <Parameter expression="[DAY]"/>
+                           </Template>
+                        </Upper>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+   </Scene>
+</WatchFace>

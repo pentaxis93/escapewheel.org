@@ -1,0 +1,3 @@
+This working is Prāṇa Vāyu, the first of the five principal *vāyus* of yogic physiology, to which the *Śiva Saṃhitā* (3.3–7) gives the heart for its seat. Rather than atmospheric air alone, it names the living heart's continuous inward taking-in of life itself: active vital intake and replenishment at the center of the vital sheath (*prāṇamaya-kośa*).
+
+In the Wheel it opens the charging strand of the five *vāyus* in Pass 1, the body, as the second harmonic in the chord of Prāṇa, beside Tide Basin. It follows Calcination across the Braid, stands opposite Dissolution, and opens the five-vāyu sequence in which Apāna, Samāna, Udāna, and Vyāna follow it.

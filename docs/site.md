@@ -1404,8 +1404,8 @@ The render serves each face lighter than it is kept, drawing the same:
 Each PNG is recompressed without loss, and served so only where it is
 smaller and decodes to the same pixels. Each font the face carries keeps
 the outlines of only the glyphs its texts can set: the render finds every
-string each text can show, every value of each data source in its
-template, shapes it with HarfBuzz's rules whole, a word at a time and a
+string each text can show, every value each parameter of its template
+can take from the data sources it reads, shapes it with HarfBuzz's rules whole, a word at a time and a
 letter at a time, and keeps those glyphs' outlines, every glyph keeping
 its number and metrics; then it shapes every string again in the font as
 served and stops unless each comes out the same. A text whose strings it

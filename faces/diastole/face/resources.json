@@ -1,0 +1,112 @@
+{
+  "assets": [
+    {
+      "key": "0323bd565dda40fa9cab52a6273d7692_d",
+      "path": "assets/drawable/0323bd565dda40fa9cab52a6273d7692_d.png"
+    },
+    {
+      "key": "1e6a4d9111604368b5d7081d1755df2b_d",
+      "path": "assets/drawable/1e6a4d9111604368b5d7081d1755df2b_d.png"
+    },
+    {
+      "key": "2b980dea635547eaafd00dd69a30cc81_d",
+      "path": "assets/drawable/2b980dea635547eaafd00dd69a30cc81_d.png"
+    },
+    {
+      "key": "3ba2ffc9558f49fd8dbc7df241c64c56_d",
+      "path": "assets/drawable/3ba2ffc9558f49fd8dbc7df241c64c56_d.png"
+    },
+    {
+      "key": "44a1e9a230d3469e89c68bae59257195_d",
+      "path": "assets/drawable/44a1e9a230d3469e89c68bae59257195_d.png"
+    },
+    {
+      "key": "4d4e25f8484d46ac8c4c559e5451fb65_d",
+      "path": "assets/drawable/4d4e25f8484d46ac8c4c559e5451fb65_d.png"
+    },
+    {
+      "key": "580dbf3b5262440b99e20d978cf25d53_d",
+      "path": "assets/drawable/580dbf3b5262440b99e20d978cf25d53_d.png"
+    },
+    {
+      "key": "5dfac5c382ae45829bea9f93e12146b1_d",
+      "path": "assets/drawable/5dfac5c382ae45829bea9f93e12146b1_d.png"
+    },
+    {
+      "key": "6aa66f7ddb4544afab26d7785508267b_d",
+      "path": "assets/drawable/6aa66f7ddb4544afab26d7785508267b_d.png"
+    },
+    {
+      "key": "6d93a9aa824445088cac47c92ddab8e9_d",
+      "path": "assets/drawable/6d93a9aa824445088cac47c92ddab8e9_d.png"
+    },
+    {
+      "key": "6f3933cf6b464fcc983f3aac551b2ed3_d",
+      "path": "assets/drawable/6f3933cf6b464fcc983f3aac551b2ed3_d.png"
+    },
+    {
+      "key": "792ec8cdd1fc4517a33f5c86c3d64568_d",
+      "path": "assets/drawable/792ec8cdd1fc4517a33f5c86c3d64568_d.png"
+    },
+    {
+      "key": "7d591e2d53304e60803f15df0098e2a3_d",
+      "path": "assets/drawable/7d591e2d53304e60803f15df0098e2a3_d.png"
+    },
+    {
+      "key": "8646cd4fd8c84f00bc7c93493e45b25d_d",
+      "path": "assets/drawable/8646cd4fd8c84f00bc7c93493e45b25d_d.png"
+    },
+    {
+      "key": "88ff078186fd4db1a9ceff4c3444cb4c_d",
+      "path": "assets/drawable/88ff078186fd4db1a9ceff4c3444cb4c_d.png"
+    },
+    {
+      "key": "89cf8c25faf341c1ae7149d427c9307b_d",
+      "path": "assets/drawable/89cf8c25faf341c1ae7149d427c9307b_d.png"
+    },
+    {
+      "key": "942751957e204d92b7bf4d9130fc3bb1_d",
+      "path": "assets/drawable/942751957e204d92b7bf4d9130fc3bb1_d.png"
+    },
+    {
+      "key": "a5ea2bdbf8134de9b2c58d89f470ccc5_d",
+      "path": "assets/drawable/a5ea2bdbf8134de9b2c58d89f470ccc5_d.png"
+    },
+    {
+      "key": "b573b4b2ea1845e391809afeb4d5dcc3_d",
+      "path": "assets/drawable/b573b4b2ea1845e391809afeb4d5dcc3_d.png"
+    },
+    {
+      "key": "b87859ac2cb3484f9b1856774856befb_d",
+      "path": "assets/drawable/b87859ac2cb3484f9b1856774856befb_d.png"
+    },
+    {
+      "key": "c0be84dd99824ff19c6c3ff41b35d7b6_d",
+      "path": "assets/drawable/c0be84dd99824ff19c6c3ff41b35d7b6_d.png"
+    },
+    {
+      "key": "c4035f5b1ad94f9eaf5babc9b5679499_d",
+      "path": "assets/drawable/c4035f5b1ad94f9eaf5babc9b5679499_d.png"
+    },
+    {
+      "key": "fraunces_500_v38",
+      "path": "assets/font/fraunces_500_v38.ttf"
+    },
+    {
+      "key": "fraunces_600_v38",
+      "path": "assets/font/fraunces_600_v38.ttf"
+    },
+    {
+      "key": "preview",
+      "path": "assets/drawable/preview.png"
+    },
+    {
+      "key": "spectral_500_v15",
+      "path": "assets/font/spectral_500_v15.ttf"
+    }
+  ],
+  "strings": [
+    "res/values/strings.xml"
+  ],
+  "xml": "watchface.xml"
+}
