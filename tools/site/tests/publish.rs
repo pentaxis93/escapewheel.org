@@ -156,7 +156,6 @@ impl Fixture {
             git_env: ENV.map(|(k, v)| (k.to_owned(), v.to_owned())).to_vec(),
             cards: Box::new(FakeCards),
             served: Box::new(Live::default()),
-            craft: Some(self.tmp.path().join("craft")),
         }
     }
 
@@ -209,7 +208,6 @@ fn fixture() -> Fixture {
 /// A fixture whose first commit holds the site as `setup` leaves it.
 fn fixture_with(setup: impl FnOnce(&Path)) -> Fixture {
     let tmp = TempDir::new().unwrap();
-    common::craft_in(&tmp.path().join("craft"));
     let work = tmp.path().join("work");
     common::site_in(&work);
     setup(&work);
@@ -285,14 +283,15 @@ fn refuses_untracked_files() {
 }
 
 #[test]
-fn refuses_without_a_checkout_of_the_craft() {
-    let f = fixture();
-    let options = Options {
-        craft: None,
-        ..f.options()
-    };
-    let line = refused(&f, &f.rad(), &options);
-    assert_has(&line, &["the voice is not checked", "SIGIL_CRAFT"]);
+fn refuses_a_commit_that_lacks_its_voice_reference() {
+    let f = fixture_with(|work| {
+        fs::remove_file(work.join(site::check::REFERENCE)).unwrap();
+    });
+    let line = refused(&f, &f.rad(), &f.options());
+    assert_has(
+        &line,
+        &["the voice reference (craft/voice/voice.md) cannot be read"],
+    );
 }
 
 #[test]

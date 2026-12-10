@@ -1,7 +1,7 @@
 //! The voice's check: the rules a machine can enumerate, applied to the
-//! words a text shows. The rules and their cases are the craft's, kept
-//! privately in the voice reference (`voice/voice.md` of a checkout of
-//! sigil-craft); this module holds only how a text is read and judged.
+//! words a text shows. The rules and their cases are the craft's, kept in
+//! the voice reference (`craft/voice/voice.md` of this repository); this
+//! module holds only how a text is read and judged.
 
 use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 

@@ -58,6 +58,9 @@ pub fn site_in(dir: &Path) {
     // The repository's file of the faces with no station names a face a
     // made-up site lacks.
     let _ = fs::remove_file(dir.join("site/wheel/apart.toml"));
+    // The repository's voice reference holds the site's own rules; a
+    // made-up site keeps a made-up one, so that a test shows the machinery.
+    voice_in(dir);
     fs::create_dir_all(dir.join("wheel")).unwrap();
     fs::write(dir.join("wheel/manifest"), "").unwrap();
     fs::write(dir.join("wheel/.gitattributes"), "* -text\n").unwrap();
@@ -443,17 +446,9 @@ pub const REFERENCE: &str = "# A made-up voice\n\n```rules\n1 | witness elsewher
 /// models, beside a failing telling and a recording.
 pub const COMPANION: &str = "# A made-up companion\n\n```fails\nIt steadies zorp.\n```\n\n```function\nThe dial is still.\n```\n\n```synthesis\nThe dial is still.\n```\n\n```formulation\nThe dial is still.\n```\n\n```recording\nK love it¤\n```\n\n```reflections\nThe dial is still.\n```\n\n```field-notes\nAt first sight on the wrist, the dial read as a fault.\n```\n";
 
-/// Writes the made-up reference and companion into `dir`, as a checkout
-/// of the craft holds them.
-pub fn craft_in(dir: &Path) {
-    fs::create_dir_all(dir.join("voice")).unwrap();
-    fs::write(dir.join(site::check::REFERENCE), REFERENCE).unwrap();
-    fs::write(dir.join(site::check::COMPANION), COMPANION).unwrap();
-}
-
-/// A made-up checkout of the craft, with `craft_in`'s files.
-pub fn craft() -> tempfile::TempDir {
-    let dir = tempfile::tempdir().unwrap();
-    craft_in(dir.path());
-    dir
+/// Writes the made-up reference and companion into the site at `root`,
+/// where a site keeps them.
+pub fn voice_in(root: &Path) {
+    write(root, site::check::REFERENCE, REFERENCE);
+    write(root, site::check::COMPANION, COMPANION);
 }

@@ -45,7 +45,7 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     {
         ["check"] => {
             let checked = check::check(root);
-            let mut problems = check::voice_of_env(root);
+            let mut problems = check::voice(root);
             match checked {
                 Ok(checked) if problems.is_empty() => Ok(vec![format!(
                     "site check: {} entries, every rule holds",

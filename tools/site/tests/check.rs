@@ -9,14 +9,14 @@ use std::path::Path;
 use common::{apart, entry, hash, keep, site, write};
 use site::check::check;
 
-/// What the check finds, and what the voice finds by the made-up craft.
+/// What the check finds, and what the voice finds by the site's made-up
+/// reference.
 fn problems(root: &Path) -> Vec<String> {
-    let craft = common::craft();
     let mut found = match check(root) {
         Ok(_) => Vec::new(),
         Err(p) => p,
     };
-    found.extend(site::check::voice(root, craft.path()));
+    found.extend(site::check::voice(root));
     found
 }
 
@@ -2196,7 +2196,7 @@ fn the_door_keeps_the_rules_that_hold_there() {
             &format!("# Welcome\n\n{sentence}\n\n[Explore](/wheel/)\n"),
         );
         assert_eq!(
-            site::check::voice(s.path(), common::craft().path()),
+            site::check::voice(s.path()),
             [format!(
                 "site/copy/door.md: \"{word}\" breaks clause {clause} of the voice reference"
             )]
@@ -2358,10 +2358,9 @@ fn what_a_page_does_not_show_as_prose_is_not_read() {
 fn the_references_rules_and_cases_are_held_by_the_check() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let craft = common::craft();
-    let voice = || site::check::voice(s.path(), craft.path());
+    let voice = || site::check::voice(s.path());
     assert_eq!(voice(), Vec::<String>::new());
-    let path = craft.path().join(site::check::REFERENCE);
+    let path = s.path().join(site::check::REFERENCE);
     let original = common::REFERENCE;
     // A case its own rules judge otherwise than it is marked.
     fs::write(
@@ -2387,7 +2386,7 @@ fn the_references_rules_and_cases_are_held_by_the_check() {
     let found = voice();
     assert_eq!(found.len(), 1, "{found:#?}");
     assert!(
-        found[0].starts_with("the voice reference (voice/voice.md of SIGIL_CRAFT) cannot be read"),
+        found[0].starts_with("the voice reference (craft/voice/voice.md) cannot be read"),
         "{found:#?}"
     );
 }
@@ -2396,10 +2395,9 @@ fn the_references_rules_and_cases_are_held_by_the_check() {
 fn the_companions_passages_are_held_by_the_check() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let craft = common::craft();
-    let voice = || site::check::voice(s.path(), craft.path());
+    let voice = || site::check::voice(s.path());
     assert_eq!(voice(), Vec::<String>::new());
-    let path = craft.path().join(site::check::COMPANION);
+    let path = s.path().join(site::check::COMPANION);
     let original = common::COMPANION;
 
     // A word the voice refuses in a passage is a problem that names the
@@ -2432,7 +2430,7 @@ fn the_companions_passages_are_held_by_the_check() {
     assert_eq!(found.len(), 1, "{found:#?}");
     assert!(
         found[0].starts_with(
-            "the voice reference's companion (voice/voice-passages.md of SIGIL_CRAFT) cannot be read"
+            "the voice reference's companion (craft/voice/voice-passages.md) cannot be read"
         ),
         "{found:#?}"
     );
@@ -2526,21 +2524,17 @@ fn an_engine_names_a_method_with_a_section_and_no_authored_link() {
 fn a_reductions_letters_pass_and_the_same_capital_as_a_word_is_refused() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let craft = common::craft();
     let file = "entries/0-salt-and-void/crafting.md";
     for reduction in [
         "- Symbolic Reduction\n  - Clauses: SEEK K NOW (S E K N O W, 6).\n",
         "- Symbolic Reduction\n  - SOI: SEEK K NOW.\n  - The mark:\n    - SEEK K NOW → S 18 · E 4 · K 10 · N 13 · O 14 · W 22.\n",
     ] {
         write(s.path(), file, reduction);
-        assert_eq!(
-            site::check::voice(s.path(), craft.path()),
-            Vec::<String>::new()
-        );
+        assert_eq!(site::check::voice(s.path()), Vec::<String>::new());
     }
     write(s.path(), file, "K chose copper for the hands.\n");
     assert!(
-        site::check::voice(s.path(), craft.path())
+        site::check::voice(s.path())
             .iter()
             .any(|p| p.contains("breaks clause 3"))
     );

@@ -1200,6 +1200,10 @@ fn the_site_serves_no_rule_of_its_voice() {
     }
     assert!(!out.join("voice").exists());
     assert!(!out.join("voice-passages").exists());
+    // The made-up site keeps its voice reference under craft/, as the
+    // repository does, and the rendering holds nothing of that directory.
+    assert!(s.path().join(site::check::REFERENCE).is_file());
+    assert!(!out.join("craft").exists());
     let mut output = Vec::new();
     files(&out, &out, &mut output);
     for (path, bytes) in output {

@@ -222,43 +222,25 @@ pub fn voiced(text: &Text, voice: &voice::Voice) -> Vec<String> {
         .collect()
 }
 
-/// The environment variable that names a checkout of sigil-craft, the
-/// craft's private repository, which keeps the voice reference.
-pub const CRAFT: &str = "SIGIL_CRAFT";
+/// The voice reference, within the repository: the craft keeps it there.
+pub const REFERENCE: &str = "craft/voice/voice.md";
 
-/// The voice reference, within a checkout of the craft.
-pub const REFERENCE: &str = "voice/voice.md";
+/// The reference's companion, within the repository.
+pub const COMPANION: &str = "craft/voice/voice-passages.md";
 
-/// The reference's companion, within a checkout of the craft.
-pub const COMPANION: &str = "voice/voice-passages.md";
-
-/// The checkout of the craft that the environment names, or why there is
-/// none.
-///
-/// # Errors
-///
-/// When `SIGIL_CRAFT` is unset or empty.
-pub fn craft() -> Result<std::path::PathBuf, String> {
-    match std::env::var_os(CRAFT) {
-        Some(path) if !path.is_empty() => Ok(path.into()),
-        _ => Err(format!(
-            "the voice is not checked: {CRAFT} names no checkout of sigil-craft, which keeps the voice reference"
-        )),
-    }
-}
-
-/// The site's voice, where a machine can hold it, by the reference in the
-/// checkout of the craft at `craft`: what `voiced` finds in each of
-/// `texts`, each of the reference's own cases that its rules judge
-/// otherwise than it is marked, and what the reference's companion holds
-/// that `voice::unkept` refuses.
+/// The site's voice, where a machine can hold it, by the reference the
+/// tree at `root` keeps: what `voiced` finds in each of `texts`, each of
+/// the reference's own cases that its rules judge otherwise than it is
+/// marked, and what the reference's companion holds that `voice::unkept`
+/// refuses. The rules are read from `root` and from nowhere else, so a
+/// commit is checked by the rules it holds.
 #[must_use]
-pub fn voice(root: &Path, craft: &Path) -> Vec<String> {
-    let reference = match fs::read_to_string(craft.join(REFERENCE)) {
+pub fn voice(root: &Path) -> Vec<String> {
+    let reference = match fs::read_to_string(root.join(REFERENCE)) {
         Ok(reference) => reference,
         Err(error) => {
             return vec![format!(
-                "the voice reference ({REFERENCE} of {CRAFT}) cannot be read: {error}"
+                "the voice reference ({REFERENCE}) cannot be read: {error}"
             )];
         }
     };
@@ -278,26 +260,17 @@ pub fn voice(root: &Path, craft: &Path) -> Vec<String> {
         ),
         Err(error) => problems.push(format!("the voice reference: {error}")),
     }
-    match fs::read_to_string(craft.join(COMPANION)) {
+    match fs::read_to_string(root.join(COMPANION)) {
         Ok(companion) => problems.extend(
             voice::unkept(&companion, &rules)
                 .into_iter()
                 .map(|line| format!("the voice reference's companion: {line}")),
         ),
         Err(error) => problems.push(format!(
-            "the voice reference's companion ({COMPANION} of {CRAFT}) cannot be read: {error}"
+            "the voice reference's companion ({COMPANION}) cannot be read: {error}"
         )),
     }
     problems
-}
-
-/// The voice, by the checkout of the craft that the environment names.
-#[must_use]
-pub fn voice_of_env(root: &Path) -> Vec<String> {
-    match craft() {
-        Ok(craft) => voice(root, &craft),
-        Err(problem) => vec![problem],
-    }
 }
 
 /// What a check found: the entries and their faces, ready to render, or every

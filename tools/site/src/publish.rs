@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::thread;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -32,9 +32,6 @@ pub struct Options {
     pub cards: Box<dyn Cards>,
     /// What asks the live site for a song's address.
     pub served: Box<dyn Served>,
-    /// A checkout of sigil-craft, which keeps the voice reference the
-    /// published text is checked against; `None` refuses the publish.
-    pub craft: Option<PathBuf>,
 }
 
 impl Options {
@@ -51,7 +48,6 @@ impl Options {
                 root: root.to_owned(),
             }),
             served: Box::new(Curl),
-            craft: check::craft().ok(),
         }
     }
 }
@@ -362,13 +358,7 @@ fn render(
         &env,
     )
     .map_err(one)?;
-    let voiced = match &options.craft {
-        Some(craft) => check::voice(&source, craft),
-        None => vec![format!(
-            "the voice is not checked: {} names no checkout of sigil-craft, which keeps the voice reference",
-            check::CRAFT
-        )],
-    };
+    let voiced = check::voice(&source);
     if !voiced.is_empty() {
         return Err(Problems(voiced));
     }
