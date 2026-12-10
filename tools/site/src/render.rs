@@ -166,7 +166,7 @@ const CARD_HASH: usize = 12;
 /// new address of its own, while its page's address stays as it is. An app
 /// that keeps a shared page's preview image by the image's address, as
 /// WhatsApp does, so fetches the changed card again.
-fn named(out: &Path, path: &str) -> Result<String, String> {
+fn named_card(out: &Path, path: &str) -> Result<String, String> {
     let from = out.join(path);
     let bytes = fs::read(&from).map_err(|e| format!("{path}: {e}"))?;
     let hash = &source::sha256(&bytes)[..CARD_HASH];
@@ -759,17 +759,18 @@ fn alone_page(
     template: &str,
     entry: &Entry,
     face: &Face,
+    parts: &[Part],
     settings: &Settings,
     (card, shared): (&str, &str),
 ) -> Result<String, String> {
     let path = entry_path(entry);
-    let title = format!("{} · escapewheel.org", titled(entry));
+    let title = format!("{} · escapewheel.org", named(entry, parts).1);
     let description = format!("{}, alone and live, drawn from its code.", entry.facts.name);
     let content = format!(
         "<div class=\"well\">\n{}<div class=\"alone-line\"><h1 class=\"alone-name\"><a href=\"{}\">{}</a></h1>{FORMS}<button type=\"button\" class=\"full\" hidden>Full screen</button></div>\n</div>\n",
         canvas(face),
         escape(&path),
-        escape(&titled(entry)),
+        named(entry, parts).0,
     );
     let twin = format!(
         "<link rel=\"alternate\" type=\"text/markdown\" href=\"{}index.md\">\n",
@@ -1164,9 +1165,14 @@ fn tag_page(facet: &Facet, value: &str, of: &[&Kept], parts: &[Part], words: &Wo
             continue;
         }
         let place = place(parts, &entry.facts.face);
-        let name = place
-            .as_ref()
-            .map_or(entry.facts.name.as_str(), |p| p.station.name.as_str());
+        let name = match (number(entry), &place) {
+            (Some(n), Some(p)) => format!(
+                "<span class=\"number\">{}</span> {}",
+                escape(&n),
+                escape(&p.station.name)
+            ),
+            _ => escape(&entry.facts.name),
+        };
         let line = place
             .as_ref()
             .and_then(|p| p.station.line.as_deref())
@@ -1176,9 +1182,9 @@ fn tag_page(facet: &Facet, value: &str, of: &[&Kept], parts: &[Part], words: &Wo
             out,
             "<li class=\"station made\">\n{}<div class=\"what\"><span class=\"name\">{}</span>{line}<a class=\"entry-link\" href=\"{}\">{}</a></div>\n</li>",
             small_linked(face.as_ref(), entry),
-            escape(name),
+            name,
             entry_path(entry),
-            numbered(entry),
+            escape(&entry.facts.name),
         );
     }
     out.push_str("</ol>\n</article>\n");
@@ -1285,7 +1291,7 @@ fn install_page(
             "<section class=\"package\" id=\"{}\"><h3><a href=\"{}\">{}</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>{}</dd>\n",
             escape(&face.name),
             escape(&entry_path(entry)),
-            numbered_at(entry, parts, entries).0,
+            named(entry, parts).0,
             escape(&package::reads_line(&face.reads)),
         );
         if requires.is_none() {
@@ -1335,7 +1341,7 @@ fn approaches_page(copy: &str, parts: &[Part], entries: &[Kept]) -> String {
                 out,
                 "<li><a href=\"{}\">{}</a></li>",
                 escape(&face_path(face)),
-                numbered_at(entry, parts, entries).0
+                named(entry, parts).0
             );
         }
         out.push_str("</ul>\n");
@@ -1388,28 +1394,22 @@ fn numbered(entry: &Entry) -> String {
     }
 }
 
-/// An entry's number and name, with its station's name between them where
-/// the station holds a chord, so that a number two faces share is read as
-/// their station's: `№ 9 Vyāna · Perfusion`. As HTML, and as Markdown.
-fn numbered_at(entry: &Entry, parts: &[Part], entries: &[Kept]) -> (String, String) {
-    let station = place(parts, &entry.facts.face)
-        .filter(|p| entries_of(p.station, entries).len() > 1)
-        .map(|p| p.station.name.clone());
-    match station {
-        Some(station) => (
+/// An entry's name as a listing gives it: its station's number and name,
+/// then the face, as `№ 1 Strength · Marrow`; a face with no station by its
+/// name alone, as `Unison`. As HTML, the number in its own span, and as
+/// Markdown.
+fn named(entry: &Entry, parts: &[Part]) -> (String, String) {
+    match (number(entry), place(parts, &entry.facts.face)) {
+        (Some(n), Some(p)) => (
             format!(
                 "<span class=\"number\">{}</span> {} · {}",
-                escape(&number(entry).unwrap_or_default()),
-                escape(&station),
+                escape(&n),
+                escape(&p.station.name),
                 escape(&entry.facts.name)
             ),
-            format!(
-                "{} {station} · {}",
-                number(entry).unwrap_or_default(),
-                entry.facts.name
-            ),
+            format!("{n} {} · {}", p.station.name, entry.facts.name),
         ),
-        None => (numbered(entry), titled(entry)),
+        _ => (escape(&entry.facts.name), entry.facts.name.clone()),
     }
 }
 
@@ -1558,12 +1558,12 @@ fn newest(entries: &[(Entry, Option<Face>)]) -> Option<&(Entry, Option<Face>)> {
 /// keyboard and a screen reader meet too, named for its entry. No term in
 /// the copy is linked: the door's links are only the routes in. A site with
 /// no entry yet shows the copy alone.
-fn door(copy: &str, entries: &[(Entry, Option<Face>)]) -> Result<String, String> {
+fn door(copy: &str, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Result<String, String> {
     let face = newest(entries).map_or_else(String::new, |(entry, face)| {
         format!(
             "<a class=\"face-link\" href=\"{}\" aria-label=\"{}, the newest entry\">{}</a>\n",
             entry_path(entry),
-            escape(&titled(entry)),
+            escape(&named(entry, parts).1),
             small(face.as_ref()).trim_end()
         )
     });
@@ -2709,8 +2709,8 @@ mod twin {
         APPROACHES, Apart, Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part,
         Settings, Soon, Station, TAGS, Tagged, Term, Use, Words, apart_step, as_typed, code,
         common, count_word, day, describe, domains_heading, entries_of, entry_path, face_path,
-        faces_linked_md, facet_path, format_words, in_rows, numbered_at, package_link, part_path,
-        place, published, published_of, song_path, stands, tag_path, titled, woven,
+        faces_linked_md, facet_path, format_words, in_rows, named, package_link, part_path, place,
+        published, published_of, song_path, stands, tag_path, titled, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -3172,7 +3172,7 @@ mod twin {
             let _ = writeln!(
                 out,
                 "- [{}]({}index.md): {}",
-                titled(entry),
+                named(entry, parts).1,
                 entry_path(entry),
                 describe(entry, parts)
             );
@@ -3248,7 +3248,7 @@ mod twin {
             let _ = write!(
                 out,
                 "\n### [{}]({}index.md)\n\n- Reads: {}\n",
-                numbered_at(entry, parts, entries).1,
+                named(entry, parts).1,
                 entry_path(entry),
                 package::reads_line(&face.reads),
             );
@@ -3289,12 +3289,7 @@ mod twin {
         }
         out.push_str("\n## The faces\n\n");
         for (entry, face) in kept {
-            let _ = writeln!(
-                out,
-                "- [{}]({})",
-                numbered_at(entry, parts, entries).1,
-                face_path(face)
-            );
+            let _ = writeln!(out, "- [{}]({})", named(entry, parts).1, face_path(face));
         }
         out
     }
@@ -3331,7 +3326,7 @@ mod twin {
                 let _ = writeln!(
                     out,
                     "- [{}]({origin}{}index.md): {}",
-                    titled(entry),
+                    named(entry, parts).1,
                     entry_path(entry),
                     describe(entry, parts)
                 );
@@ -3522,7 +3517,7 @@ fn feed(
         let _ = write!(
             out,
             "<entry>\n<title>{}</title>\n<id>{url}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n{enclosure}<published>{at}</published>\n<updated>{changed}</updated>\n",
-            escape(&titled(entry)),
+            escape(&named(entry, parts).1),
         );
         if let Some(p) = place(parts, &entry.facts.face) {
             let _ = writeln!(out, "<category term=\"{}\"/>", escape(&p.part.facts.label));
@@ -3685,7 +3680,7 @@ fn describe(entry: &Entry, parts: &[Part]) -> String {
         return a.line.clone();
     }
     let Some(p) = place(parts, &entry.facts.face) else {
-        return format!("{}.", titled(entry));
+        return format!("{}.", entry.facts.name);
     };
     let mut out = p.part.facts.label.clone();
     if let Some(g) = p.group {
@@ -4020,7 +4015,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         mode.cards.draw(out, &cards).map_err(one)?;
         cards
             .iter()
-            .map(|c| named(out, c.path()))
+            .map(|c| named_card(out, c.path()))
             .collect::<Result<_, _>>()
             .map_err(one)?
     };
@@ -4036,8 +4031,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // has its name and the way to the Wheel.
     let title = "<h1 class=\"label\">escapewheel.org</h1>\n";
     let home = match &door_copy {
-        Some(copy) if copy.trim_start().starts_with("# ") => door(copy, entries).map_err(one)?,
-        Some(copy) => format!("{title}{}", door(copy, entries).map_err(one)?),
+        Some(copy) if copy.trim_start().starts_with("# ") => {
+            door(copy, parts, entries).map_err(one)?
+        }
+        Some(copy) => format!("{title}{}", door(copy, parts, entries).map_err(one)?),
         None => format!("{title}<p><a href=\"{}\">{}</a></p>\n", WHEEL.0, WHEEL.1),
     };
     emit(
@@ -4314,10 +4311,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             .copied()
             .unwrap_or(home_card);
         let place = place(parts, &entry.facts.face);
-        let title = match &place {
-            Some(p) => format!("{} · {} · escapewheel.org", titled(entry), p.station.name),
-            None => format!("{} · escapewheel.org", titled(entry)),
-        };
+        let title = format!("{} · escapewheel.org", named(entry, parts).1);
         let description = introduce(entry, parts, settings);
         let shared = share_title(entry, words);
         let alt = face_alt(entry);
@@ -4351,8 +4345,15 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         // which names its entry and its card. It is no entry's text, so it is
         // in no index and has no twin.
         if let Some(face) = face {
-            let page =
-                alone_page(&face_template, entry, face, settings, (card, &shared)).map_err(one)?;
+            let page = alone_page(
+                &face_template,
+                entry,
+                face,
+                parts,
+                settings,
+                (card, &shared),
+            )
+            .map_err(one)?;
             write(
                 out,
                 &format!("faces/{}/index.html", face.name),
