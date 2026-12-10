@@ -102,6 +102,7 @@ bears 9:
 | 3 | `faces/tide-basin/` | re-send |
 | 3 | `faces/diastole/` | original |
 | 4 | `faces/meniscus/` | original |
+| 4 | `faces/lamina/` | original |
 | 5 | `faces/nadir/` | original |
 | 6 | `faces/cupel/` | original |
 | 7 | `faces/athanor/` | original |
@@ -115,9 +116,9 @@ package from the face's design each time it sends the face to a watch. An
 original is the package the watch already held, and a re-send is one Pujie
 built anew for the copy.
 
-Three faces read data from the watch. Panthera reads its battery, heart
-rate and steps, drawn as three arcs, and Marrow and Diastole read the heart
-rate alone. Panthera's manifest's sample data gives the
+Four faces read data from the watch. Panthera reads its battery, heart
+rate and steps, drawn as three arcs, Marrow and Diastole read the heart
+rate alone, and Lamina reads the steps alone. Panthera's manifest's sample data gives the
 values the browser draws, read once from the watch's own drawing of
 Panthera: battery 94%, heart rate 116, and 1,650 steps of a 10,000 goal.
 The face draws only the steps' share of the goal, so the goal itself is a
@@ -210,13 +211,13 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
   Meniscus carries Montserrat, Nadir carries DM Mono, Cupel carries
   Cormorant Garamond, Athanor carries Cinzel, Thermal carries Jost,
   Unison carries DM Serif Display and Albert Sans, Diaphane carries
-  Manrope, Isobar carries IBM Plex Sans, and Diastole carries Fraunces
-  and Spectral; the gap check finds no font
+  Manrope, Isobar carries IBM Plex Sans, Diastole carries Fraunces
+  and Spectral, and Lamina carries Outfit; the gap check finds no font
   that a kept face names without carrying it. Babbie has no system
   fonts installed, so a face that named one would draw no text there.
 - **The licences are clear.** Roboto is under the Apache License 2.0, and
   Montserrat, DM Mono, Cormorant Garamond, Cinzel, Jost, DM Serif Display,
-  Albert Sans, Manrope, IBM Plex Sans, Fraunces, and Spectral are under the SIL Open Font
+  Albert Sans, Manrope, IBM Plex Sans, Fraunces, Spectral, and Outfit are under the SIL Open Font
   License 1.1; each allows its font to be published with the
   face. Pujie's terms leave users all rights to what they make, so a face
   the operator made in Pujie's app is their own and clear to publish.

@@ -1,0 +1,324 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="464" name="Ambient Frame &amp; Mark" pivotX="0.5" pivotY="0.5" width="464" x="8" y="8">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="461" name="Ambient Frame &amp; Mark - 0" width="461" x="2" y="2">
+            <Image resource="48ebb3845ad247348761b6da5672e231_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="198" name="Ambient Linear Scales" pivotX="0.5014245" pivotY="0.5" width="351" x="64" y="141">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="192" name="Ambient Linear Scales - 0" width="343" x="4" y="4">
+            <Image resource="dc75a7d03af944ceb18354f159cb52e2_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="122" name="Ambient Time Floats" pivotX="0.5" pivotY="0.5" width="318" x="81" y="179">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="4" name="Ambient Hour Column - automation" pivotX="0.5" pivotY="0.5" width="318" x="0" y="11">
+            <Transform mode="TO" target="x" value="81 + (((((clamp(0.01, ((((([HOUR_0_23] % 12.0)) + ([MINUTE] / 60.0))) / 12.0), 1000000000000000000.0) - 1.0)) * 0.66)) / 2.0) * 480 + -81.0"/>
+            <Group height="4" name="Ambient Hour Column" pivotX="0.5" pivotY="0.5" width="318" x="0" y="0">
+               <PartDraw alpha="229" height="4" width="318" x="0" y="0">
+                  <Rectangle height="4.0" width="318.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-159.0) * (clamp(0.01, ((((([HOUR_0_23] % 12.0)) + ([MINUTE] / 60.0))) / 12.0), 1000000000000000000.0)) + 159.0"/>
+                     <Transform target="width" value="((159.0) * (clamp(0.01, ((((([HOUR_0_23] % 12.0)) + ([MINUTE] / 60.0))) / 12.0), 1000000000000000000.0)) + 159.0) - ((-159.0) * (clamp(0.01, ((((([HOUR_0_23] % 12.0)) + ([MINUTE] / 60.0))) / 12.0), 1000000000000000000.0)) + 159.0)"/>
+                     <Fill color="#FF9E8248"/>
+                  </Rectangle>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="25" name="Ambient Hour Cursor - automation" pivotX="0.5" pivotY="0.50079954" width="10" x="154" y="0">
+            <Transform mode="TO" target="x" value="235 + (((((((((([HOUR_0_23] % 12.0)) + ([MINUTE] / 60.0))) / 12.0) - 0.5)) * 1.32)) / 2.0) * 480 + -81.0"/>
+            <Group height="25" name="Ambient Hour Cursor" pivotX="0.5" pivotY="0.5" width="10" x="0" y="0">
+               <PartImage height="29" name="Ambient Hour Cursor - 0" width="13" x="-1" y="-2">
+                  <Image resource="a051e2481c0043e5a16accd653b26289_d"/>
+               </PartImage>
+            </Group>
+         </Group>
+         <Group height="4" name="Ambient Minute Column - automation" pivotX="0.5" pivotY="0.5" width="318" x="0" y="107">
+            <Transform mode="TO" target="x" value="81 + (((((clamp(0.01, ([MINUTE] / 60.0), 1000000000000000000.0) - 1.0)) * 0.66)) / 2.0) * 480 + -81.0"/>
+            <Group height="4" name="Ambient Minute Column" pivotX="0.5" pivotY="0.5" width="318" x="0" y="0">
+               <PartDraw alpha="229" height="4" width="318" x="0" y="0">
+                  <Rectangle height="4.0" width="318.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-159.0) * (clamp(0.01, ([MINUTE] / 60.0), 1000000000000000000.0)) + 159.0"/>
+                     <Transform target="width" value="((159.0) * (clamp(0.01, ([MINUTE] / 60.0), 1000000000000000000.0)) + 159.0) - ((-159.0) * (clamp(0.01, ([MINUTE] / 60.0), 1000000000000000000.0)) + 159.0)"/>
+                     <Fill color="#FF559E9A"/>
+                  </Rectangle>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="25" name="Ambient Minute Cursor - automation" pivotX="0.5" pivotY="0.4991992" width="8" x="155" y="97">
+            <Transform mode="TO" target="x" value="236 + (((((([MINUTE] / 60.0) - 0.5)) * 1.32)) / 2.0) * 480 + -81.0"/>
+            <Group height="25" name="Ambient Minute Cursor" pivotX="0.5" pivotY="0.5" width="8" x="0" y="0">
+               <PartImage height="29" name="Ambient Minute Cursor - 0" width="12" x="-2" y="-2">
+                  <Image resource="982c084e6d1a4eccae5d4b551b1bd27c_d"/>
+               </PartImage>
+            </Group>
+         </Group>
+      </Group>
+      <Group alpha="0" height="15" name="Ambient Zenith Date" pivotX="0.5" pivotY="11.866667" width="66" x="207" y="62">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="25" name="Ambient Day Date" pivotX="0.5" pivotY="0.5" width="168" x="-51" y="-5">
+            <Group height="25" name="Ambient Day Date - fill" width="168" x="0" y="0">
+               <PartText alpha="224" height="25" width="168" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF8EA8A4" family="outfit_500_v15" size="21">
+                        <Upper>
+                           <Template>%s %s
+                              <Parameter expression="[DAY_OF_WEEK_S]"/>
+                              <Parameter expression="[DAY_Z]"/>
+                           </Template>
+                        </Upper>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="484" name="Dial Bath Ground" pivotX="0.5" pivotY="0.5" width="484" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="480" name="Dial Bath Ground - 0" width="480" x="2" y="2">
+            <Image resource="ef50cf36fb53429fb615e0334ec59a20_d"/>
+         </PartImage>
+      </Group>
+      <Group height="218" name="Wish Gliding Laminae" pivotX="0.5" pivotY="0.5" width="280" x="100" y="131">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="2" name="Wish Lamina 1 - automation" pivotX="0.5" pivotY="0.5" width="58" x="39" y="0">
+            <Transform mode="TO" target="x" value="139 + (((0.12 * sin((6.283185307179586 * (((([UTC_TIMESTAMP] % 10000.0)) / 10000.0)))))) / 2.0) * 480 + -100.0"/>
+            <Group height="2" name="Wish Lamina 1" pivotX="0.5" pivotY="0.5" width="58" x="0" y="0">
+               <PartDraw alpha="90" height="2" width="58" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.22 * ((0.5 + (0.5 * cos((6.283185307179586 * (((([UTC_TIMESTAMP] % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Line endX="57.800003" endY="1.0" startX="0.2000122" startY="1.0">
+                     <Stroke cap="ROUND" color="#FF8CE3DB" thickness="10.5"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="2" name="Wish Lamina 2 - automation" pivotX="0.50169504" pivotY="0.5" width="59" x="96" y="24">
+            <Transform mode="TO" target="x" value="196 + (((0.12 * sin((6.283185307179586 * (((((([UTC_TIMESTAMP] + 3000.0)) % 10000.0)) / 10000.0)))))) / 2.0) * 480 + -100.0"/>
+            <Group height="2" name="Wish Lamina 2" pivotX="0.5" pivotY="0.5" width="59" x="0" y="0">
+               <PartDraw alpha="115" height="2" width="59" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.22 * ((0.5 + (0.5 * cos((6.283185307179586 * (((((([UTC_TIMESTAMP] + 3000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Line endX="58.399994" endY="1.0" startX="0.80000305" startY="1.0">
+                     <Stroke cap="ROUND" color="#FFB5ECD8" thickness="10.5"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="2" name="Wish Lamina 3 - automation" pivotX="0.5" pivotY="0.5" width="58" x="183" y="48">
+            <Transform mode="TO" target="x" value="283 + (((0.12 * sin((6.283185307179586 * (((((([UTC_TIMESTAMP] + 6000.0)) % 10000.0)) / 10000.0)))))) / 2.0) * 480 + -100.0"/>
+            <Group height="2" name="Wish Lamina 3" pivotX="0.5" pivotY="0.5" width="58" x="0" y="0">
+               <PartDraw alpha="71" height="2" width="58" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.22 * ((0.5 + (0.5 * cos((6.283185307179586 * (((((([UTC_TIMESTAMP] + 6000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Line endX="57.799988" endY="1.0" startX="0.2000122" startY="1.0">
+                     <Stroke cap="ROUND" color="#FF79D4D4" thickness="10.5"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="2" name="Wish Lamina 4 - automation" pivotX="0.49655178" pivotY="0.5" width="58" x="68" y="72">
+            <Transform mode="TO" target="x" value="168 + (((0.12 * sin((6.283185307179586 * (((((([UTC_TIMESTAMP] + 9000.0)) % 10000.0)) / 10000.0)))))) / 2.0) * 480 + -100.0"/>
+            <Group height="2" name="Wish Lamina 4" pivotX="0.5" pivotY="0.5" width="58" x="0" y="0">
+               <PartDraw alpha="73" height="2" width="58" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.22 * ((0.5 + (0.5 * cos((6.283185307179586 * (((((([UTC_TIMESTAMP] + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Line endX="57.600006" endY="1.0" startX="0.0" startY="1.0">
+                     <Stroke cap="ROUND" color="#FFE2D9A8" thickness="10.5"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="2" name="Wish Lamina 5 - automation" pivotX="0.49655178" pivotY="0.5" width="58" x="20" y="96">
+            <Transform mode="TO" target="x" value="120 + (((0.12 * sin((6.283185307179586 * (((((([UTC_TIMESTAMP] + 2000.0)) % 10000.0)) / 10000.0)))))) / 2.0) * 480 + -100.0"/>
+            <Group height="2" name="Wish Lamina 5" pivotX="0.5" pivotY="0.5" width="58" x="0" y="0">
+               <PartDraw alpha="116" height="2" width="58" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.22 * ((0.5 + (0.5 * cos((6.283185307179586 * (((((([UTC_TIMESTAMP] + 2000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Line endX="57.600006" endY="1.0" startX="0.0" startY="1.0">
+                     <Stroke cap="ROUND" color="#FF9AEAE0" thickness="10.5"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="1" name="Wish Lamina 6 - automation" pivotX="0.5034485" pivotY="0.99998474" width="58" x="106" y="120">
+            <Transform mode="TO" target="x" value="206 + (((0.12 * sin((6.283185307179586 * (((((([UTC_TIMESTAMP] + 5000.0)) % 10000.0)) / 10000.0)))))) / 2.0) * 480 + -100.0"/>
+            <Group height="1" name="Wish Lamina 6" pivotX="0.5" pivotY="0.5" width="58" x="0" y="0">
+               <PartDraw alpha="88" height="1" width="58" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.22 * ((0.5 + (0.5 * cos((6.283185307179586 * (((((([UTC_TIMESTAMP] + 5000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Line endX="58.0" endY="0.99998474" startX="0.40000916" startY="0.99998474">
+                     <Stroke cap="ROUND" color="#FFE6D59E" thickness="10.5"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="2" name="Wish Lamina 7 - automation" pivotX="0.49830523" pivotY="0.5" width="59" x="125" y="144">
+            <Transform mode="TO" target="x" value="225 + (((0.12 * sin((6.283185307179586 * (((((([UTC_TIMESTAMP] + 8000.0)) % 10000.0)) / 10000.0)))))) / 2.0) * 480 + -100.0"/>
+            <Group height="2" name="Wish Lamina 7" pivotX="0.5" pivotY="0.5" width="59" x="0" y="0">
+               <PartDraw alpha="62" height="2" width="59" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.22 * ((0.5 + (0.5 * cos((6.283185307179586 * (((((([UTC_TIMESTAMP] + 8000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Line endX="58.200012" endY="1.0" startX="0.6000061" startY="1.0">
+                     <Stroke cap="ROUND" color="#FF80DBD6" thickness="10.5"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="2" name="Wish Lamina 8 - automation" pivotX="0.50169504" pivotY="0.5" width="59" x="0" y="168">
+            <Transform mode="TO" target="x" value="100 + (((0.12 * sin((6.283185307179586 * (((((([UTC_TIMESTAMP] + 1000.0)) % 10000.0)) / 10000.0)))))) / 2.0) * 480 + -100.0"/>
+            <Group height="2" name="Wish Lamina 8" pivotX="0.5" pivotY="0.5" width="59" x="0" y="0">
+               <PartDraw alpha="106" height="2" width="59" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.22 * ((0.5 + (0.5 * cos((6.283185307179586 * (((((([UTC_TIMESTAMP] + 1000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Line endX="58.399994" endY="1.0" startX="0.80000305" startY="1.0">
+                     <Stroke cap="ROUND" color="#FFB8EEDA" thickness="10.5"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="2" name="Wish Lamina 9 - automation" pivotX="0.4983055" pivotY="0.5" width="59" x="173" y="192">
+            <Transform mode="TO" target="x" value="273 + (((0.12 * sin((6.283185307179586 * (((((([UTC_TIMESTAMP] + 4000.0)) % 10000.0)) / 10000.0)))))) / 2.0) * 480 + -100.0"/>
+            <Group height="2" name="Wish Lamina 9" pivotX="0.5" pivotY="0.5" width="59" x="0" y="0">
+               <PartDraw alpha="104" height="2" width="59" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.22 * ((0.5 + (0.5 * cos((6.283185307179586 * (((((([UTC_TIMESTAMP] + 4000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Line endX="58.200012" endY="1.0" startX="0.6000061" startY="1.0">
+                     <Stroke cap="ROUND" color="#FF72CED0" thickness="10.5"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="2" name="Wish Lamina 10 - automation" pivotX="0.498305" pivotY="0.5" width="59" x="221" y="216">
+            <Transform mode="TO" target="x" value="321 + (((0.12 * sin((6.283185307179586 * (((((([UTC_TIMESTAMP] + 7000.0)) % 10000.0)) / 10000.0)))))) / 2.0) * 480 + -100.0"/>
+            <Group height="2" name="Wish Lamina 10" pivotX="0.5" pivotY="0.5" width="59" x="0" y="0">
+               <PartDraw alpha="62" height="2" width="59" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.22 * ((0.5 + (0.5 * cos((6.283185307179586 * (((((([UTC_TIMESTAMP] + 7000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Line endX="58.19998" endY="1.0" startX="0.6000061" startY="1.0">
+                     <Stroke cap="ROUND" color="#FF98E4DC" thickness="10.5"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="52" name="Formula Calibration Comb" pivotX="0.5" pivotY="-2.5769231" width="170" x="155" y="374">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="48" name="Formula Calibration Comb - 0" width="166" x="2" y="2">
+            <Image resource="fd5c749e10bb42b3b67ca52598f738bd_d"/>
+         </PartImage>
+      </Group>
+      <Group height="198" name="Linear Time Scales" pivotX="0.5014245" pivotY="0.5" width="351" x="64" y="141">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="192" name="Linear Time Scales - 0" width="344" x="4" y="4">
+            <Image resource="e6157ab09e194847af7ada56411adb83_d"/>
+         </PartImage>
+      </Group>
+      <Group height="124" name="Linear Time Floats" pivotX="0.5" pivotY="0.5" width="314" x="83" y="178">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="6" name="Minute Capillary Column - automation" pivotX="0.49999994" pivotY="0.5" width="314" x="0" y="107">
+            <Transform mode="TO" target="x" value="83 + (((((clamp(0.01, (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) / 60.0), 1000000000000000000.0) - 1.0)) * 0.652)) / 2.0) * 480 + -83.0"/>
+            <Group height="6" name="Minute Capillary Column" pivotX="0.5" pivotY="0.5" width="314" x="0" y="0">
+               <PartDraw alpha="239" height="6" width="314" x="0" y="0">
+                  <Rectangle height="6.0" width="314.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-156.99998) * (clamp(0.01, (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) / 60.0), 1000000000000000000.0)) + 156.99998"/>
+                     <Transform target="width" value="((157.00002) * (clamp(0.01, (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) / 60.0), 1000000000000000000.0)) + 156.99998) - ((-156.99998) * (clamp(0.01, (((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) / 60.0), 1000000000000000000.0)) + 156.99998)"/>
+                     <Fill color="#FF8BF0E6"/>
+                  </Rectangle>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="6" name="Hour Capillary Column - automation" pivotX="0.49999994" pivotY="0.5" width="314" x="0" y="11">
+            <Transform mode="TO" target="x" value="83 + (((((clamp(0.01, (((((([HOUR_0_23] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) / 12.0), 1000000000000000000.0) - 1.0)) * 0.652)) / 2.0) * 480 + -83.0"/>
+            <Group height="6" name="Hour Capillary Column" pivotX="0.5" pivotY="0.5" width="314" x="0" y="0">
+               <PartDraw alpha="239" height="6" width="314" x="0" y="0">
+                  <Rectangle height="6.0" width="314.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-156.99998) * (clamp(0.01, (((((([HOUR_0_23] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) / 12.0), 1000000000000000000.0)) + 156.99998"/>
+                     <Transform target="width" value="((157.00002) * (clamp(0.01, (((((([HOUR_0_23] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) / 12.0), 1000000000000000000.0)) + 156.99998) - ((-156.99998) * (clamp(0.01, (((((([HOUR_0_23] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) / 12.0), 1000000000000000000.0)) + 156.99998)"/>
+                     <Fill color="#FFE5BF6B"/>
+                  </Rectangle>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="25" name="Hour Cursor Rim - automation" pivotX="0.5" pivotY="0.4928003" width="2" x="156" y="0">
+            <Transform mode="TO" target="x" value="239 + ((((((((((([HOUR_0_23] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) / 12.0) - 0.5)) * 1.32)) / 2.0) * 480 + -83.0"/>
+            <Group height="25" name="Hour Cursor Rim" pivotX="0.5" pivotY="0.5" width="2" x="0" y="0">
+               <PartDraw alpha="255" height="25" width="2" x="0" y="0">
+                  <Line endX="1.0" endY="24.559998" startX="1.0" startY="0.08000183">
+                     <Stroke cap="ROUND" color="#FFD9B25D" thickness="11.25"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="25" name="Hour Cursor Core - automation" pivotX="0.5" pivotY="0.4928003" width="2" x="156" y="0">
+            <Transform mode="TO" target="x" value="239 + ((((((((((([HOUR_0_23] % 12.0)) + ([MINUTE] / 60.0)) + ([SECOND] / 3600.0))) / 12.0) - 0.5)) * 1.32)) / 2.0) * 480 + -83.0"/>
+            <Group height="25" name="Hour Cursor Core" pivotX="0.5" pivotY="0.5" width="2" x="0" y="0">
+               <PartDraw alpha="255" height="25" width="2" x="0" y="0">
+                  <Line endX="1.0" endY="24.080002" startX="1.0" startY="0.55999756">
+                     <Stroke cap="ROUND" color="#FFFAFBF5" thickness="6.75"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="25" name="Minute Cursor Rim - automation" pivotX="0.5" pivotY="0.5071997" width="2" x="156" y="99">
+            <Transform mode="TO" target="x" value="239 + ((((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) / 60.0) - 0.5)) * 1.32)) / 2.0) * 480 + -83.0"/>
+            <Group height="25" name="Minute Cursor Rim" pivotX="0.5" pivotY="0.5" width="2" x="0" y="0">
+               <PartDraw alpha="255" height="25" width="2" x="0" y="0">
+                  <Line endX="1.0" endY="24.920013" startX="1.0" startY="0.44000244">
+                     <Stroke cap="ROUND" color="#FF5CD6CE" thickness="10.5"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="25" name="Minute Cursor Core - automation" pivotX="0.5" pivotY="0.5071997" width="2" x="156" y="99">
+            <Transform mode="TO" target="x" value="239 + ((((((((([MINUTE] + ([SECOND] / 60.0)) + ([MILLISECOND] / 60000.0))) / 60.0) - 0.5)) * 1.32)) / 2.0) * 480 + -83.0"/>
+            <Group height="25" name="Minute Cursor Core" pivotX="0.5" pivotY="0.5" width="2" x="0" y="0">
+               <PartDraw alpha="255" height="25" width="2" x="0" y="0">
+                  <Line endX="1.0" endY="24.440002" startX="1.0" startY="0.9199829">
+                     <Stroke cap="ROUND" color="#FFFAFBF5" thickness="6.2999997"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="24" name="Seconds Step Halo - automation" pivotX="0.5" pivotY="0.5" width="24" x="145" y="50">
+            <Transform mode="TO" target="x" value="228 + (((-0.7 * cos((3.141592653589793 * ((((([SECOND] * 1000.0) + [MILLISECOND])) / 30000.0)))))) / 2.0) * 480 + -83.0"/>
+            <Group height="24" name="Seconds Step Halo" pivotX="0.5" pivotY="0.5" width="24" x="0" y="0">
+               <PartDraw alpha="82" height="24" width="24" x="0" y="0">
+                  <Transform target="alpha" value="((0.22 + (0.42 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ([STEP_COUNT] / 8000.0), 1000000000000000000.0))))) * 255"/>
+                  <Ellipse height="24.0" width="24.0" x="0.0" y="0.0">
+                     <Fill color="#FFF0CE78"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="12" name="Seconds Meniscus Bead - automation" pivotX="0.5" pivotY="0.5" width="12" x="151" y="56">
+            <Transform mode="TO" target="x" value="234 + (((-0.7 * cos((3.141592653589793 * ((((([SECOND] * 1000.0) + [MILLISECOND])) / 30000.0)))))) / 2.0) * 480 + -83.0"/>
+            <Group height="12" name="Seconds Meniscus Bead" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="255" height="12" width="12" x="0" y="0">
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Fill color="#FFFAFBF5"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="255" height="12" width="12" x="0" y="0">
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Stroke cap="BUTT" color="#FFE5BC64" thickness="2.25"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="15" name="Zenith Date" pivotX="0.5" pivotY="11.866667" width="66" x="207" y="62">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="25" name="Day Date Readout" pivotX="0.5" pivotY="0.5" width="168" x="-51" y="-5">
+            <Group height="25" name="Day Date Readout - fill" width="168" x="0" y="0">
+               <PartText alpha="229" height="25" width="168" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FFDCEAE6" family="outfit_500_v15" size="21">
+                        <Upper>
+                           <Template>%s %s
+                              <Parameter expression="[DAY_OF_WEEK_S]"/>
+                              <Parameter expression="[DAY_Z]"/>
+                           </Template>
+                        </Upper>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+   </Scene>
+</WatchFace>

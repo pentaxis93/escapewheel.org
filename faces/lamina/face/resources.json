@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "key": "48ebb3845ad247348761b6da5672e231_d",
+      "path": "assets/drawable/48ebb3845ad247348761b6da5672e231_d.png"
+    },
+    {
+      "key": "982c084e6d1a4eccae5d4b551b1bd27c_d",
+      "path": "assets/drawable/982c084e6d1a4eccae5d4b551b1bd27c_d.png"
+    },
+    {
+      "key": "a051e2481c0043e5a16accd653b26289_d",
+      "path": "assets/drawable/a051e2481c0043e5a16accd653b26289_d.png"
+    },
+    {
+      "key": "dc75a7d03af944ceb18354f159cb52e2_d",
+      "path": "assets/drawable/dc75a7d03af944ceb18354f159cb52e2_d.png"
+    },
+    {
+      "key": "e6157ab09e194847af7ada56411adb83_d",
+      "path": "assets/drawable/e6157ab09e194847af7ada56411adb83_d.png"
+    },
+    {
+      "key": "ef50cf36fb53429fb615e0334ec59a20_d",
+      "path": "assets/drawable/ef50cf36fb53429fb615e0334ec59a20_d.png"
+    },
+    {
+      "key": "fd5c749e10bb42b3b67ca52598f738bd_d",
+      "path": "assets/drawable/fd5c749e10bb42b3b67ca52598f738bd_d.png"
+    },
+    {
+      "key": "outfit_500_v15",
+      "path": "assets/font/outfit_500_v15.ttf"
+    },
+    {
+      "key": "preview",
+      "path": "assets/drawable/preview.png"
+    }
+  ],
+  "strings": [
+    "res/values/strings.xml"
+  ],
+  "xml": "watchface.xml"
+}

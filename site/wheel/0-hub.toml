@@ -41,7 +41,7 @@ faces = ["datum-zero", "calx"]
 name = "Dissolution"
 seq = 4
 line = "Melting chronic bracing, armor, and fixed structure."
-faces = ["meniscus"]
+faces = ["meniscus", "lamina"]
 
 [[set.station]]
 name = "Separation"
