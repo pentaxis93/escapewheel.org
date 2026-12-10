@@ -976,6 +976,22 @@ window.ready = true;
     for (const width of [1280, 360]) {
       const p = await full.newPage({ viewport: { width, height: 900 } });
       await p.goto(entry);
+      await p.evaluate(() => document.fonts.ready);
+      const station = await p.evaluate(() => {
+        const line = document.querySelector(".station-id");
+        if (!line) return null;
+        const number = line.querySelector(".number"), name = line.querySelector("a");
+        const crumb = document.querySelector(".entry-head .place"), title = document.querySelector(".entry-head h1");
+        const box = line.getBoundingClientRect(), num = getComputedStyle(number), label = getComputedStyle(name), tokens = getComputedStyle(document.body);
+        return {
+          order: crumb.getBoundingClientRect().bottom <= box.top && box.bottom <= title.getBoundingClientRect().top,
+          breadcrumb: !crumb.querySelector('a[href$="#banishing"]'),
+          number: parseFloat(num.fontSize) === parseFloat(tokens.getPropertyValue("--type-number")) && num.fontVariantNumeric === "tabular-nums" && /mono/i.test(num.fontFamily),
+          name: parseFloat(label.fontSize) === parseFloat(tokens.getPropertyValue("--type-lead")) && label.fontWeight === tokens.getPropertyValue("--font-weight-bold").trim() && label.fontFamily.includes("Source Serif 4"),
+          link: name.getAttribute("href") === "/wheel/hub/#banishing",
+        };
+      });
+      check(station && Object.values(station).every(Boolean), `at ${width} px the station line stands between the breadcrumb and face title, with its tabular mono number and bold serif name (${JSON.stringify(station)})`);
       check(await p.evaluate(() => !!document.querySelector("section.song audio[controls]")), `at ${width} px the song's page has its audio control`);
       const played = await p.evaluate(async () => {
         const a = document.querySelector("section.song audio");

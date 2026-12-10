@@ -1161,7 +1161,8 @@ fn the_path_runs_from_the_map_to_the_method() {
 
     let entry = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
     for part in [
-        "<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / <a href=\"/wheel/hub/#clearing\">Clearing</a></nav>",
+        "<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a></nav>",
+        "<div class=\"station-id\"><span class=\"number\">№ 0</span> · <a href=\"/wheel/hub/#clearing\">Clearing</a></div>",
         "<p class=\"standfirst\">A made-up line.</p>",
         "<nav class=\"path-nav\" aria-label=\"The path\"><span></span><a rel=\"up\" href=\"/wheel/hub/#clearing\">The Hub · The apex</a><span></span></nav>",
     ] {
@@ -1246,8 +1247,8 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     }
     let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
     for part in [
-        "# № 0 Salt & Void\n",
-        "# № 0 Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / Clearing\n- Published: 2026-11-26\n- Code: ",
+        "# Salt & Void\n",
+        "# Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / № 0 Clearing\n- Published: 2026-11-26\n- Code: ",
         "## Function and role\n\nFirst.\n",
         "> A statement\n",
     ] {
@@ -2621,19 +2622,19 @@ fn a_workings_strand_is_said_by_its_place_alone() {
     );
     let page = fs::read_to_string(out.join("entries/5-nadir/index.html")).unwrap();
     assert!(
-        page.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1\">Pass 1</a> / Charging, by the five winds: <a href=\"/wheel/hub/#apana\">Apana</a></nav>"),
+        page.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1\">Pass 1</a> / Charging, by the five winds</nav>"),
         "{page}"
     );
     let twin = fs::read_to_string(out.join("entries/5-nadir/index.md")).unwrap();
     assert!(
-        twin.contains("\n- Place: [The Hub](/wheel/hub/index.md) / Pass 1 / Charging, by the five winds: Apana\n"),
+        twin.contains("\n- Place: [The Hub](/wheel/hub/index.md) / Pass 1 / Charging, by the five winds: № 5 Apana\n"),
         "{twin}"
     );
     // A station in a group of one set stands in no strand, and its place
     // names none.
     let zero = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
     assert!(
-        zero.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / <a href=\"/wheel/hub/#banishing\">Banishing</a></nav>"),
+        zero.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a></nav>"),
         "{zero}"
     );
 }
@@ -4733,6 +4734,98 @@ fn its_card_bears_no_sign() {
 }
 
 #[test]
+fn an_entry_head_names_its_station_by_number_above_the_face() {
+    let s = site();
+    common::keep(s.path(), "marrow");
+    entry(s.path(), 1, "marrow", "Marrow");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("entries/1-marrow/index.html")).unwrap();
+    assert_eq!(
+        entry_head(&page),
+        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / Charging</nav><div class=\"station-id\"><span class=\"number\">№ 1</span> · <a href=\"/wheel/hub/#strength\">Strength</a></div><h1>Marrow</h1>\n</header>"
+    );
+
+    common::two_parts(s.path());
+    entry(s.path(), 2, "panthera", "Panthera");
+    rendered(s.path(), &out, true);
+    for (slug, breadcrumb) in [
+        (
+            "1-marrow",
+            "<a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a>",
+        ),
+        ("2-panthera", "<a href=\"/wheel/far/\">Quarter I</a>"),
+    ] {
+        let page = fs::read_to_string(out.join(format!("entries/{slug}/index.html"))).unwrap();
+        assert!(
+            entry_head(&page).starts_with(&format!(
+                "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\">{breadcrumb}</nav><div class=\"station-id\">"
+            )),
+            "{}",
+            entry_head(&page)
+        );
+    }
+}
+
+#[test]
+fn an_entry_twin_opens_on_the_face_with_its_station_in_the_place_line() {
+    let s = site();
+    common::keep(s.path(), "marrow");
+    entry(s.path(), 1, "marrow", "Marrow");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let twin = fs::read_to_string(out.join("entries/1-marrow/index.md")).unwrap();
+    assert!(twin.starts_with("# Marrow\n"), "{twin}");
+    assert!(
+        twin.contains(
+            "\n- Place: [The Hub](/wheel/hub/index.md) / The apex / Charging: № 1 Strength\n"
+        ),
+        "{twin}"
+    );
+}
+
+#[test]
+fn a_face_with_no_station_has_no_station_line() {
+    let s = site();
+    common::apart(
+        s.path(),
+        "heading = \"Station not yet known\"\n[[face]]\nface = \"unison\"\nat = 9\nline = \"A made-up line of its own.\"\ntext = \"Unison was cast at № 9.\"\nnote = \"Cast at № 9. Its station is not yet known.\"\n",
+    );
+    common::keep(s.path(), "unison");
+    entry(s.path(), 9, "unison", "Unison");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let page = fs::read_to_string(out.join("entries/9-unison/index.html")).unwrap();
+    assert_eq!(
+        entry_head(&page),
+        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/#station-not-yet-known\">Station not yet known</a></nav><h1>Unison</h1>\n</header>"
+    );
+    let twin = fs::read_to_string(out.join("entries/9-unison/index.md")).unwrap();
+    assert!(twin.starts_with("# Unison\n"), "{twin}");
+}
+
+#[test]
+fn a_station_name_does_not_enter_its_faces_search_text() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 1, "panthera", "Panthera");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+    let records: serde_json::Value = serde_json::from_str(&index).unwrap();
+    let record = records
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["path"] == "/entries/1-panthera/")
+        .unwrap();
+    let text = record["text"].as_str().unwrap();
+    assert!(text.contains("Made up for the tests."), "{text}");
+    assert!(!text.contains("Strength"), "{text}");
+    assert!(!text.contains("№ 1"), "{text}");
+}
+
+#[test]
 fn a_stationed_entrys_head_keeps_its_place_and_name_and_its_path_is_unchanged() {
     let s = site();
     common::chords(s.path());
@@ -4741,7 +4834,7 @@ fn a_stationed_entrys_head_keeps_its_place_and_name_and_its_path_is_unchanged() 
     let page = fs::read_to_string(out.join("entries/3-cupel/index.html")).unwrap();
     assert_eq!(
         entry_head(&page),
-        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a> / Charging, by the five vāyus: <a href=\"/wheel/hub/#prana\">Prāṇa</a></nav><div class=\"number\">№ 3</div><h1>Cupel</h1>\n</header>"
+        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a> / Charging, by the five vāyus</nav><div class=\"station-id\"><span class=\"number\">№ 3</span> · <a href=\"/wheel/hub/#prana\">Prāṇa</a></div><h1>Cupel</h1>\n</header>"
     );
     assert!(!page.contains("class=\"apart-note\""), "{page}");
     assert!(
@@ -6049,13 +6142,11 @@ fn an_entry_without_a_song_keeps_its_content_and_its_twin_unchanged() {
         assert!(!page.contains(marker), "{marker} is on the page: {page}");
     }
     let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
-    // Its twin is as it was before the song's places moved, byte for byte:
-    // the head's list, the statement where there is one, the sections, and
-    // the path. (The repository's own entries were compared whole, before
-    // and after, when this was built.)
+    // With no song, its twin keeps the face heading, the station in the
+    // place line, the statement where there is one, the sections, and the path.
     assert_eq!(
         twin,
-        "# № 0 Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- [Installation](/install/index.md): [package.apk](https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head/faces/salt-and-void/package.apk), kept as the record\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n## Morphology\n\nThe name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
+        "# Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / № 0 Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- [Installation](/install/index.md): [package.apk](https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head/faces/salt-and-void/package.apk), kept as the record\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n## Morphology\n\nThe name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
     );
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     for marker in ["enclosure", "audio", "Song"] {

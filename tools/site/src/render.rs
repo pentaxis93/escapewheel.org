@@ -458,7 +458,7 @@ fn text_of(html: &str) -> String {
         ("<h2 class=\"label\"", "</h2>"),
         ("<h2 class=\"label lyrics-label\"", "</h2>"),
         ("<section class=\"package\"", "</section>"),
-        ("<div class=\"number\"", "</div>"),
+        ("<div class=\"station-id\"", "</div>"),
         ("<div class=\"published\"", "</div>"),
         ("<div class=\"part-label\"", "</div>"),
         ("<nav", "</nav>"),
@@ -2605,19 +2605,19 @@ fn entry_page(
         // In a braid, the strand stands before the station, as the part's
         // own ledger writes it: whether the working clears or charges is
         // said by its strand alone.
-        let strand = p
-            .strand
-            .map(|h| format!("{}: ", escape(h)))
-            .unwrap_or_default();
-        let _ = write!(
-            head,
-            " / {strand}<a href=\"{}\">{}</a></nav>",
-            p.href(),
-            escape(&p.station.name)
-        );
-    }
-    if let Some(n) = number(entry) {
-        let _ = write!(head, "<div class=\"number\">{}</div>", escape(&n));
+        if let Some(strand) = p.strand {
+            let _ = write!(head, " / {}", escape(strand));
+        }
+        head.push_str("</nav>");
+        if let Some(n) = number(entry) {
+            let _ = write!(
+                head,
+                "<div class=\"station-id\"><span class=\"number\">{}</span> · <a href=\"{}\">{}</a></div>",
+                escape(&n),
+                p.href(),
+                escape(&p.station.name)
+            );
+        }
     }
     let _ = writeln!(head, "<h1>{}</h1>", escape(&entry.facts.name));
     // What the station is: its line, from the site's own telling of its part;
@@ -2709,8 +2709,8 @@ mod twin {
         APPROACHES, Apart, Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part,
         Settings, Soon, Station, TAGS, Tagged, Term, Use, Words, apart_step, as_typed, code,
         common, count_word, day, describe, domains_heading, entries_of, entry_path, face_path,
-        faces_linked_md, facet_path, format_words, in_rows, named, package_link, part_path, place,
-        published, published_of, song_path, stands, tag_path, titled, woven,
+        faces_linked_md, facet_path, format_words, in_rows, named, number, package_link, part_path,
+        place, published, published_of, song_path, stands, tag_path, titled, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -3020,7 +3020,7 @@ mod twin {
         words: &Words,
     ) -> String {
         let place = place(parts, &entry.facts.face);
-        let mut out = format!("# {}\n", titled(entry));
+        let mut out = format!("# {}\n", entry.facts.name);
         // A face with no station's own line and note, as its page's head
         // gives them, and its place: the Wheel's section of such faces.
         if let Some(a) = &entry.apart {
@@ -3044,7 +3044,8 @@ mod twin {
                 let _ = write!(out, " / {g}");
             }
             let strand = p.strand.map(|h| format!("{h}: ")).unwrap_or_default();
-            let _ = writeln!(out, " / {strand}{}", p.station.name);
+            let number = number(entry).map(|n| format!("{n} ")).unwrap_or_default();
+            let _ = writeln!(out, " / {strand}{number}{}", p.station.name);
         }
         // Its chord, where its station holds one: the faces in casting
         // order, each but its own a link to its entry's twin.

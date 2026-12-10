@@ -18,7 +18,8 @@
 .place { font: var(--font-weight-medium) var(--type-label)/1.6 var(--font-data); letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-quiet); margin-bottom: var(--space-4); }
 .place a { text-decoration: none; }
 .place a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.entry-head .number { font: var(--font-weight-medium) var(--type-number)/1 var(--font-data); letter-spacing: .1em; color: var(--color-ink-quiet); }
+.station-id { font: var(--font-weight-bold) var(--type-lead)/1.4 var(--font-text); }
+.station-id .number { font: var(--font-weight-medium) var(--type-number)/1 var(--font-data); font-variant-numeric: tabular-nums; letter-spacing: .1em; color: var(--color-ink-quiet); }
 .entry-head h1 { margin: var(--space-2) 0 var(--space-3); }
 /* What the working is: its line from its part's telling. */
 .standfirst { font: var(--type-lead)/1.4 var(--font-text); margin: 0 0 var(--space-6); text-wrap: pretty; }
