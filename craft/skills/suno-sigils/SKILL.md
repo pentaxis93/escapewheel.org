@@ -1,0 +1,656 @@
+---
+name: suno-sigils
+description: Render a locked working's statement as a song through Suno, choose its keeper, keep its audio and cover, and write its private notes, its entry's Song and the Sonic Transmutation of its Morphology. Loaded by the song's renderer, a subagent of a build or of a later request about a working's song, with archetypal-invocation.
+---
+# Suno Sigils
+
+The song is the sigil's second rendering, beside the face and made apart
+from it: rendered from the statement, its mark and the archetype
+alone, as `archetypal-invocation`'s rule of one sigil holds. A cast is the
+making of one song: a first generation call, and the further calls the
+failure rule allows. Each call's two clips are audited, and the keeper is
+chosen from the first pair in which a clip did not misfire. Its audio and
+cover are kept, and its words and making go into the entry.
+
+Every file is read and written by its absolute path, in the folders the act
+gave: `intent.md` and the song's three files, `song-notes.md`,
+`entry/song.md` and `entry/song-crafting.md`, in this working's folder.
+
+## Reference Library
+
+- `references/sound_atlas.md`: load it in Step 3 (*Concept, Name &
+  Transmute*), whole, for the axes, the musical grammars, the craft
+  standards and Suno's idioms.
+- `archetypal-invocation`'s `references/site_entry_standard.md`: the entry's
+  common rules. Load it in Step 7, before writing the entry's two texts.
+
+## Core Mandate: A Song to Be Sung
+
+The song is a living thing to be sung, not a recitation set to music. Craft
+it with the same adoration as the face: aesthetic resonance is
+load-bearing.
+
+- **Semantics dictate medium.** There is no house sound. Each archetype
+  finds its own lineage, form, voice, pulse, mode and room, and consecutive
+  songs consciously contrast.
+- **Every song has a voice.** Words are the usual case. A voice without
+  words, a vocalise or a held tone, is chosen where the archetype is
+  contradicted by statement, and the reason is recorded. Every song is made
+  with a voice.
+- **The voice is one of Suno's, chosen for this working.** The call draws
+  its sound from this working's own request alone, since a voice of the
+  operator's library (`voice_id`), a custom model (`custom_model_id`) or an
+  earlier song as a reference would carry one song's sound into the next.
+
+## The Transmutation Gate
+
+The statement is sung only transmuted, as the bare trace is drawn only
+transmuted: a statement sung outright wakes the censor at every hearing.
+
+- **Naming.** The title is drawn from the archetype's own physical or
+  poetic essence, and is a name of its own, apart from the raw statement and
+  from the face's name.
+- **YouTube's tags.** Choose three to eight words or short phrases a
+  listener would search for the song by, of its form, its instruments, and
+  its mood, with the title. They pass the title's gate: each names the
+  song's sound in a listener's plain words, its matter is the song's form,
+  instruments and mood alone, and every name among them, the title's
+  aside, is the name of a sound. Each is 2 to 100 characters, each
+  different from the rest, and each written in any characters but `<` and
+  `>`. Together they are under 500 characters, counting one between each two and two more for
+  each that holds a space, so the publishing job can take them.
+- **The lyric.** The archetype is carried as image, motion and refrain. The
+  lyric has a grammar of its own, apart from the statement's, and may have
+  verbs. Its diction is the plain diction of material and bodily experience, and every line shows what
+  is seen, heard or done, as an image or a motion: the lyric speaks in
+  images alone, and what the song may do for anyone stays unsaid,
+  unpromised and unaffirmed.
+- **Lineage as semantics.** The musical grammar, the voice and the room are
+  chosen because they are the archetype, before a line is written.
+- **Parametric encoding.** Every song carries the mark by a rule, as
+  `archetypal-invocation` asks of one. The rule rests on the lyric as it
+  is sent, in what two readers cannot count differently: its sections, its
+  lines, their words, and what returns. Syllables carry a row only in a
+  line where no word's count is in doubt (*fire*, *hour*, *every* and
+  their like are in doubt). Who sings a line and where a rest falls
+  stay outside the rule's rows, free to the song's art, since the audit
+  does not hear them. Tempo,
+  meter and duration may take a value from the mark too, while the rule
+  rests on the lyric alone.
+  Choose the rule so that the atlas's craft standards hold: a reading that
+  would give answering lines very unlike lengths is folded, or given
+  another carrier.
+- **The arc.** The working's strand sets it, the strand its station
+  stands in on the published Wheel. A working in a clearing strand
+  releases: it descends, thins and resolves into silence. A working in a
+  charging strand gathers: it builds, and its refrain returns stronger.
+- **Words of a watch from the statement alone.** The lyric and the title hold a word of a watch or
+  of telling time (a dial, a rim, a hand, a sweep, a tick) only where the
+  statement itself holds it.
+- **Words and melody made new.** Every word and melody is made new for the song, and
+  a call names a sound by its genre, tradition, form and instruments alone,
+  in every field of the call.
+
+**The Listening Test:** *Does this sound like a song someone would choose to
+hear again and hum through a day, at home in a good record collection,
+rather than an incantation set to music?* A line that still sounds like a
+spell is transmuted one layer deeper, before the cast.
+
+### What a Voice May Sing
+
+A lyric is in English. A wordless voice sings open vowels or syllables of no
+language. These two are the whole of what is sung: every other language
+stays with its own speakers, and the sacred syllables and texts of living
+traditions stay with those traditions, since a sacred syllable is another tradition's sigil, already
+made, and singing it would pass the gate by. A lineage is taken from the
+atlas as a form alone, and this is where the form ends and its words begin.
+
+## Seven Expressive Dimensions
+
+Hold every earlier song by its published entry, its Song section and its
+`Sonic Transmutation`, as the orientation read it. For a working not yet
+published, read its `entry/song.md` and `entry/song-crafting.md` alone, since
+its `song-notes.md` is private to it. Choose consciously across seven dimensions, from the
+atlas's axes, so that consecutive songs keep moving, each in a posture of its own:
+
+1. **Lineage.**
+2. **Form.**
+3. **Voice.**
+4. **Rhythm, meter and tempo.**
+5. **Harmony and mode.**
+6. **Room and production.**
+7. **The mark's rendering.** The rule's reading and its carrier. `THIS MY
+   WISH` opens every statement, so its part of the mark is the part most
+   apt to settle into one habit: read, in the *Parametric encoding* of
+   each recent song made under the mark, the form it gave the formula,
+   write those forms into `song-notes.md` beside your own rule, and give
+   the formula a reading, a carrier or a form none of them did.
+
+The arc is not an eighth choice. The strand sets it, and each of the seven
+is chosen so that the arc can be carried.
+
+## Suno's Degrees of Freedom
+
+Read the live catalog when connected, as each tool's schema gives it,
+rather than guessing a parameter. A cast is `audio-create` in custom mode,
+whose song is given by `lyrics`, `style` and `title`; `description` belongs
+to the other mode. Set every parameter it
+takes by a conscious choice, and record each with its reason in the plan:
+
+- `model`: one of the `allowed_models` that `account-usage` lists.
+- `lyrics`: written in full, with section tags such as `[Verse]` and
+  `[Chorus]`; a wordless song's open-vowel line goes here too.
+- `style` and `negative_style`: at every notch of the ladder, by
+  *Writing the Two Fields* below.
+- `controls`: `style_influence` and `weirdness`, each 0 to 1, and `variety`,
+  which is 0, and above 0 only where this song's concept asks for
+  exploration, with the reason recorded.
+- `vocal_gender`: `male`, `female`, or omitted for the model to choose.
+- `duration` and `duration_strict`, below.
+- `title`, through the gate.
+- `max_mode`, below.
+
+Two of the call's parameters are not choices of craft:
+
+- **Strict duration.** A `duration` that is set is strict unless
+  `duration_strict` is `false` in the same call, and a strict song that
+  overruns is cut off. A song that wants a soft target sends
+  `duration_strict: false`, or sets no duration.
+- **The idempotency key.** Every call sends a new `idempotency_key`, the
+  working's number and name with the moment in UTC. The same key is sent
+  again only when a call's transport failed or timed out, or when Step 2
+  takes up a call the notes record with no outcome, so that a retry cannot
+  make a second pair. Every further call of a cast carries a new key, since
+  an old one would return its pair.
+
+A cast is made by generation calls alone, as the failure rule allows them.
+Extending, replacing a section, covering, remastering, splitting stems,
+mashups, uploads and visuals belong to other work.
+
+### Max Mode
+
+The operator has asked for Max Mode by name, as a standing instruction: it
+is on for every call of every cast. Send
+`max_mode: true` as the user's request; it is not one of the settings a
+renderer weighs for a song.
+
+### Writing the Two Fields
+
+`style` and `negative_style` are written by these rules at every notch of
+the ladder (*The Ladder*, below), and the atlas's recipes are read by
+them. The atlas's Suno idioms hold the casts behind each reason given
+here.
+
+**Three kinds of word.** The rules turn on what kind of word `style`
+holds. The table classes the words the atlas's recipes use. A word it does
+not hold goes in the row whose description fits it, and where that is in
+doubt, in the lower of the two rows.
+
+| Kind | What it is | The atlas's words of this kind |
+| --- | --- | --- |
+| Plain | A sound, as a listener names it | A genre's or a tradition's name; a cappella, unaccompanied; a key, major, minor; a meter by its count or its common name (3/4, 6/8, 4/4, a waltz); a tempo, as a word or as beats a minute; twelve-bar blues; call and response; unison; close harmony; a drone; falsetto, vibrato, melisma; free rhythm |
+| A light term of analysis | It names one property of the music | A mode's name (modal, Dorian, Phrygian, Mixolydian); a word for the form (strophic, through-composed); ostinato; rubato; unmetered |
+| A dense term of analysis | It says how the parts are built | An interval or its resolution (seconds, open fifths); polyphony, counterpoint, canon, staggered or fuguing entries, heterophony, hocket, antiphonal, monophonic; a cycle by its count and accents (a twelve-beat cycle, three against two); polyrhythmic; an additive process |
+
+**At the first notch, `style` is the concept in its own words.** It names
+the sound as the concept has it, the most distinctive first: the lineage,
+the voices, the instruments or that there are none, the pulse, the room.
+It keeps its terms of analysis, light and dense, since woven textures
+depend on such terms. At every notch every name in it
+is the name of a sound, and what is wanted is said by naming it ("no X" can
+summon X).
+
+**`negative_style` holds at most four plain words, and is empty beside a
+dense term of analysis.**
+
+- A word of it names a neighboring genre the style could drift into
+  (disco beside funk, pop beside folk), a habit of production
+  (autotune), or an instrument of another kind of band (drums or a
+  synthesizer, in an acoustic song).
+- A voice-only song's accompaniment and a dry room are stated positively
+  in `style`, as voices alone and a dry room, since naming an instrument
+  or room in `negative_style` lets Suno bring it in anyway.
+- Beside a dense term of analysis it is empty. This is a working
+  hypothesis on small evidence: dense analytical wording beside long
+  exclusion lists tends to stop short, whereas an empty `negative_style`
+  lets it run full length. A light term keeps `negative_style` available.
+- Down the ladder, a notch keeps the exclusions of the notch above. At
+  the notch where dense terms leave `style`, up to four may enter.
+
+The limit of four is a convention, not a hard ceiling, kept small so
+exclusions stay focused on plain styles.
+
+**Plain words**, the rule of the second notch. Every term of analysis,
+light or dense, is said as its sound in a listener's words where there are
+any, and held in the plan alone, as the concept's, where there are none.
+So: a round, for a canon; several lines of voices
+weaving, for polyphony; voices a note apart, hard-edged and ringing, for
+seconds; one tune for every verse, for strophic; a short figure that
+repeats, for an ostinato; unhurried, flexible time, for rubato. A mode is
+carried by a genre that implies it, or held in the plan alone.
+
+Wording for the arc or the ending may stand in `style` at any notch above
+the core, since arc wording is compatible with full-length clips.
+
+## Execution Workflow
+
+1. **Verify the Connection, the Plan and the Credits:** If Suno's tools are not
+   among your tools, or Suno does not answer, return saying which. Call
+   `account-usage`: a song is cast only on a paid plan, and on the free plan, or
+   where the plan cannot be read, return saying so. Keep the plan's name,
+   `credits_remaining` and `download_credits_remaining` for the notes.
+2. **Begin from the Statement:** The act gives the working's number and
+   name. Read `song-notes.md` where it exists, and take up its last cast
+   from the last call it records; the plan stands wherever a call is
+   recorded:
+   - No call is recorded, or the last cast says how it ended and the act
+     carries the operator's word for a new cast: begin from the
+     statement, below.
+   - The last call has a key and no outcome: send it again, with that key
+     and the request the plan holds for its notch, so that a call already
+     made returns its pair, and record it as Step 4 does.
+   - The last call has its outcome and no audit: audit it by Step 5,
+     after Step 4's wait where it returned clips.
+   - The last call's audit ended with both clips misfired: send the call
+     the failure rule allows, from the ladder in the plan, or, where it
+     allows none, go on to Step 7: the song waits.
+   - The last cast says how it ended: the cast is done, and a keeper whose
+     audio or cover is not kept is kept by *A request in a later circle*.
+
+   To begin from the statement, read `intent.md` whole: the locked
+   statement and its reduction, the reading of the set, the seeds and the
+   tag seed; then work the mark again and compare it with the mark
+   `intent.md` records, as `archetypal-invocation` says. Either way,
+   orient in the published Wheel by `archetypal-invocation`, holding the
+   earlier songs and the strand the working's station stands in, which
+   sets the arc.
+3. **Concept, Name & Transmute:** Load `references/sound_atlas.md`. Choose
+   across the seven dimensions, contrasting the recent songs. State the mark's
+   rule, by `archetypal-invocation`'s five requirements, and write to it the
+   lyric in full, or a wordless song's vowel lines in full; the title and
+   YouTube's tags; every setting, and where no `duration` is set, the length
+   the lyric is expected to run; and the ladder, by *The Ladder*. Pass all of
+   it through the gate and the listening test. Then write the plan into
+   `song-notes.md`, each choice with
+   its reason, and the rule with its derivation counted back from the lyric as
+   written, before the cast, so a session that ends during the cast loses
+   nothing. Return the rule and the lyric as it will be sent to the act, and go
+   on only at its word. The act works the rule again from the mark and counts
+   the lyric: a row it returns as differing is mended in the lyric, or, where
+   the difference is in the arithmetic, answered with your working of the row,
+   by `archetypal-invocation`'s rule for a row that differs. Where the rule or
+   the lyric is mended, write the plan again as it now stands before the cast:
+   a cast recovered from the notes sends what they hold.
+4. **Cast**, at the act's word: the first notch's `audio-create`. Before
+   each call, write its notch and its key into `song-notes.md`. As soon
+   as it returns, record its outcome: its moment, both `clip_ids` and the
+   credits `account-usage` gives after it, or that it returned none. Then
+   call `audio-wait` with both in `ids` and `until: complete`, again while
+   either is pending.
+5. **Audit Both Clips** by the audit below, and choose the keeper. Where
+   both clips misfired, the failure rule says what is sent next, from the
+   ladder in the plan, and each further call is made and audited by Steps
+   4 and 5; its lyric is the one the act checked, so it waits for no new
+   word. Write each call's audit into `song-notes.md` before anything
+   further is sent or kept; the audit that ends the cast is written with
+   the line that says how it ended. Where the song waits, go on to Step
+   7, where the keeping and the entry texts wait with the song.
+6. **Keep the Keeper's Audio and Cover**, by their section below. The keeper's is the
+   one clip fetched.
+7. **Write & Return:** Complete `song-notes.md` with the cast as it
+   happened. YouTube's tags are held to the recording: where the keeper
+   departs from the sound they were chosen for, at any notch, choose them
+   again from the recording, through their gate, and write the final tags
+   under the keeper. Load the entry's common rules, and write
+   `entry/song.md` and `entry/song-crafting.md` by their rules below.
+   Return to the act: the notch each call was at, how each pair ended,
+   and the notch the keeper came from; the song's title and its credit
+   line; where the operator hears it, the keeper's `song_url`; what in it
+   carries the statement; its rule, and each row in which the keeper
+   departs from it; its reservation; the hashes and sizes of the MP3 and
+   the master, and the cover's hash and size; YouTube's tags as finally
+   chosen; the lyric's language as a BCP-47 code, by What a Voice May
+   Sing, or that there is none for a wordless song; which watched habits
+   appeared; and anything you could not do.
+
+   The reservation is one plain line, and holds every one that applies:
+   each row in which the keeper departs from its rule, a listening test it
+   did not pass, an accompaniment or a room not asked for, and, where it
+   came from a notch below the first, that notch and what it gave up.
+
+   Where the song waits, the entry texts wait with it, and the return is the
+   one the failure rule gives for a song that waits.
+
+**A request in a later circle.** A song that waits and was never cast is made
+as above. Audio or a cover not yet kept is kept from the keeper `song-notes.md`
+records, by Step 6,
+and returned with the song's title and its credit line, YouTube's tags, and the
+language as Step 7 returns it. Return YouTube's tags as the notes record them
+under the keeper.
+Where none are recorded, choose them from the recorded song, through their gate.
+Record what was kept and chosen in `song-notes.md` alone. Only calls that keep or read are made, and a working's retired draft stays
+as it stands. A
+new cast, at the operator's word alone, reads `song-notes.md` for what was cast
+before, makes a new concept, and works as above; its plan says what in its
+request differs from every call the notes record, and why, since a renderer
+that starts cold would otherwise write the same request again. The entry's two
+texts become the new song's.
+
+A new cast is made only where the act carries the operator's word for it,
+in this circle or a later one.
+
+## The Ladder
+
+A cast's request is written at four notches, each plainer than the last.
+The first notch is sent first, and the failure rule steps down the rest.
+Each notch gives up one kind of thing. The lyric and every setting but
+`style` and `negative_style` are the same at all four.
+
+1. **The concept in its own words**, by *Writing the Two Fields*.
+2. **Plain words.** Every term of analysis is said as its sound or held
+   in the plan alone, by the rule of plain words, and all else in `style`
+   stays as it was.
+3. **The texture filled.** Whatever in the concept is thin is filled, and
+   all else stays as it was. The words that asked for the thinness are
+   replaced by the fill: a bed takes the place of "a cappella".
+   - Voices alone, or voices with percussion alone, get one sustained or
+     steadily played pitched instrument under them: the bed the grammar's
+     recipe names, where it names one.
+   - An instrument asked to be sparse, or to come and go, is asked to
+     play steadily throughout.
+   - A rhythm asked to be free gets a steady pulse, named.
+4. **The core.** `style` holds only a common genre's name, the voice, the
+   instruments by their names alone and the pulse, with "English vocals"
+   for a lyric. The song's manner, how its voice sings and how its
+   instruments are played among it, its room and its lineage's name are
+   given up together. This is the plainest notch.
+
+A notch that would change nothing in the request is passed over: a
+concept with no term of analysis has no second notch, and one with
+nothing thin in it has no third.
+
+The order gives up the least first, stepping down toward a plain style
+that reliably finishes. The third notch is a fallback, kept so that a song
+gives up its thinness before its manner and its name, and it is the one
+concession the atlas's first craft standard makes to what Suno will
+carry. Since each step changes one kind of thing, the notch at which a
+clip comes back whole says what Suno would carry.
+
+The ladder is written whole in Step 3, every notch's `style` and
+`negative_style` in full, from this song's own concept alone. A
+descent sends what the plan holds, so the concept stands as planned under a
+failure.
+
+## The Audit
+
+Two of Suno's tools hear for you, and neither spends a credit:
+`audio-analysis`, which measures a clip, and `audio-listen`, which answers
+a question about it, read with `audio-listen-wait`.
+
+**Stage one, what the analysis measures.** For each clip, call
+`audio-analysis` until it leaves `processing`, and read: its duration
+against the target; its `key` against the concept's mode; its `bpm`, and
+the tempo as felt; its `time_signature`; its sections against the lyric's
+structure; the instruments and voice its `terms` and `labels` hear, against
+the concept's; any flag on the mix's polish; any genre it reports that the
+concept did not ask for; and how it ends. A slow song is often measured at
+twice its pulse, so a measured tempo near double the intended one is held
+against the sections' lengths before it is called a departure, and both
+figures are recorded.
+
+**Stage two, the listening rubric.** Put the same questions to both clips,
+with the lyric's lines numbered, and ask for the answers as named fields in
+a closing JSON block:
+
+- *The words:* which lines, by number, are not sung as written, and how
+  each departs.
+- *The arc:* whether the song moves as its strand asks, and how it ends.
+- *The listening test:* a line a listener could hum after one hearing; and
+  anything theatrical, ceremonial or like a spell.
+- *The fit:* what in the recording departs from the concept: an
+  instrument, the room, the voice.
+
+A listening answer quotes at most two lines of a lyric, so a departure is
+asked for and recorded by its line's number alone. Where a recipe's ⚑ says to listen for words, ask too for any
+word or syllable of another language, or of worship, that the lyric did not
+hold.
+
+**A wordless song** has only its vowel lines, which no listening gives back
+line by line. Check instead
+that a voice is present in every section meant to have one, that all it
+sings is open vowels or syllables of no language, and that its line has a contour that returns, a
+phrase heard at least twice. Hold stage one's sections against the plan's.
+
+**A short clip gets a short audit.** Where stage one gives a clip a length
+under half the song's target (its `duration`, or the length the plan
+expects of its lyric), stage two puts one compact question to it: which
+line it sang last, and whether it broke off inside that line (for a
+wordless song, the last section reached, from stage one), and what of the
+concept's sound it held: the voices, the instruments, the room. Where the
+answer shows that it reached its last section after all, it gets the full
+rubric. A descent multiplies audits, and they spend the circle's time; the
+one question keeps what a short clip teaches, that Suno held the sound and
+lost only the length.
+
+**A clip misfires** when the call returned none, when it stops before its
+last section, when a section is missing, or when the words sung are
+materially not the words written: a line dropped or replaced, or, in a
+wordless song, words sung or no voice. A word slurred or a syllable
+stretched is not a misfire.
+
+**A clip stops short** when it ends before its last section, whatever else
+it did: a clip that also dropped or changed words on its way has stopped
+short. For a wordless song, the last section reached is read from stage
+one. Stopping short is a misfire, named apart because it is the one the
+request can cause, and a fault in the request is answered with a request
+corrected.
+
+**The choice.** A clip that misfired is out. Read each whole clip's
+departures against the rule's derivation: a clip in which every row still
+holds is kept over one in which a row does not. Between two that stand
+alike there, the one that passes the listening test and holds the concept
+more closely is the keeper; record why, with both clips' readouts. A
+keeper that departs from the rule in a row cannot be mended, since a new
+cast is the operator's alone: the departure is its reservation, by Step 7,
+and is kept in the notes.
+
+**The failure rule.** It is read after each call's audit, where both clips
+misfired:
+
+- **Both stopped short at the first notch, for the first time:** send the
+  first notch once more, unchanged but for a new key, since a double
+  stop-short at the first notch can be chance alongside full-length clips.
+- **Both stopped short otherwise:** send the next notch down. Where the
+  plainest notch has stopped short, the song waits.
+- **Both misfired, and not both by stopping short** (none returned, a
+  section missing in the middle, words replaced): send the same request
+  once more, once in a cast. Where that pair both stop short, the two
+  rules above apply to it. Where it misfires otherwise, or the cast has
+  had this repeat already, the song waits.
+
+The first call that returns a clip that did not misfire ends the cast, and
+the keeper is chosen from that pair as from any. A clip that came back
+whole is whole whatever accompanies it: a request for voices alone
+answered at full length with instruments does not step down, and its
+reservation names the accompaniment. So a cast is at most six calls: four
+notches, the first notch's repeat, and one repeat of another misfire.
+Every further call carries a new key and Max Mode.
+
+Where the song waits, the return carries what a reading outside the
+circle needs, so that nobody casts again to learn what the circle already
+saw:
+
+- the descent's table, from the notes;
+- what was the same in every call: the lyric and its section tags, the
+  model, Max Mode, the duration and its strictness, the sliders and the
+  voice's gender. Where the plainest notch was sent and failed with
+  them, these and Suno's own state on the day are what is left to look
+  at;
+- for each clip, what of the request it held, from the listening answers,
+  since a clip can hold the sound and lose only the length;
+- where the notes are.
+
+The renderer stops at what was seen: the song waits for the operator's
+word, and the record stands as the whole account.
+
+If the clips are whole and neither passes the listening test, the stronger
+is the keeper, with its reservation.
+
+## The Entry's Two Texts
+
+**Song** (`entry/song.md`): the words as the keeper sings them, and these
+alone. Each sung line is a line, and a blank line parts two stanzas; the
+title is the site's to draw from the working's record, the credit belongs
+to the package, and section tags and directions stay in the call. A wordless song's `song.md` holds its vowel
+lines as sent, set as a lyric is: they are its lyric, which its rule rests
+on, and the one thing the entry's common rules let an entry give as sent.
+
+For a song with words, the text is the lyric as written, corrected line by
+line for the departures the audit reported. Where several lines depart and
+their sung wording is needed exactly, call `audio-lyrics-alignment` for the
+keeper until it
+leaves `processing`; it can take ten minutes, and `unavailable` is final.
+Where it gives nothing, the page carries the written lyric corrected as far
+as the listening answers gave the sung words, `song-notes.md` names the
+lines whose sung words are not confirmed, and the return says so.
+
+**Sonic Transmutation** (`entry/song-crafting.md`): Morphology's third group,
+the song's, kept in a file of its own. One sentence on the title's
+referent, then a list whose one top-level item is `Sonic Transmutation`, in
+exact title case, with four items beneath it:
+
+- *Lineage and voice:* the grammar the song stands in, its form, its voice,
+  and what accompanies the voice.
+- *Parametric encoding:* the mark's rule, in the terms of the published
+  lyric: its reading, its carrier, and the form the formula takes, so that
+  a reader holding the mark from the `Symbolic Reduction` can work it
+  again and count it in the Song. Where the keeper departs from the rule
+  in a row, state the rule and name the row, and the rule stays as
+  planned, the recording's departure named beside it. Where the entry's `Symbolic Reduction` holds no mark, as
+  in a working whose face was built before the mark, give the mark first:
+  both clauses, each with its letters and their positions.
+- *Tempo, meter, and key:* as measured, with the pulse as felt where the
+  two differ.
+- *Arc and ending:* how the song moves for its strand, and how it ends.
+
+The whole group is held true to the recording by the entry's common rules.
+
+**The credit line.** One line that names the song's style or form, as a
+listener would name it, such as a round for three voices over a drone,
+held to the recording by the entry's common rules as the entry is. Return
+it; the act writes it.
+
+## Keeping the Keeper's Audio and Cover
+
+The keeper's audio is kept at once, outside every repository: its WAV,
+kept whole as the song's master, and the MP3 the site serves, which the
+keeper's tool makes from the master. The keeper is downloaded once, as WAV
+alone: a download credit is a work the site can use, so each song spends one.
+
+In harnesses that reach MCP tools through an explicit dispatch call, use
+the circle's configured Suno and keeper MCP servers for `audio-download`,
+`audio-retrieve`, `keep_song`, and `keep_cover` (see the circle's own
+instructions for their server names).
+
+1. **Fetch.** Call `audio-download` with the keeper's `id` and `format:
+   wav`, without `confirm`. When Suno answers `requires_credit`, call again
+   at once with `confirm: true` and proceed automatically. By standing
+   decision, every song's one WAV is downloaded without a separate
+   confirmation, since every song's master spends one download credit anyway.
+   This standing authorization covers that one download per song alone. Where
+   it answers `processing`, call `audio-download` again, since
+   `audio-wait` waits on a generation.
+2. **Keep.** Its `url` expires within about an hour: hand it at once, as
+   `address`, to the keeper's tool, `keep_song`. It fetches the file from
+   Suno's own hosts alone, refuses one that is not a WAV, keeps it whole as
+   the master, makes the MP3 from it, and stores both in the keepers' store,
+   each under its SHA-256. It answers the MP3's hash and size, then the
+   master's under `[song.master]`.
+3. **The cover.** Once the audio is kept, call Suno's `audio-retrieve`
+   with the keeper's `id`. It is read-only and spends no credit. Hand its
+   `cover_image_large_url` at once, as `address`, to the keeper's
+   `keep_cover`, reached as `keep_song` is. It fetches from Suno's own
+   CDN alone and keeps a JPEG of at most 10 MiB, returning its hash and
+   size. For a later request whose audio is already kept, begin here.
+4. **Record.** Write the MP3's, the master's, and the cover's hashes and
+   sizes into `song-notes.md`, and return them; the act writes `[song]`
+   in `working.toml`, its master with it.
+
+Where Suno refuses the download, or the keeper refuses the file, the song
+stands: the notes say that its audio is not yet kept, and the return says
+so. Where the keeper answers that the master is kept and its MP3 not made,
+hand it the same `url` once more while it holds; where that fails too, the notes and the return give the master's hash and
+size and the keeper's answer whole.
+
+Where the cover cannot be kept, the song stands: the notes say that its
+cover is not yet kept, and the return names the step that failed,
+`audio-retrieve` or `keep_cover`, with what it answered. Each step is tried
+once, with the repeats named above as its only repeats.
+
+## Watched, and Not Yet Rules
+
+Two habits of Suno's are watched, not ruled on:
+
+- **Added reverberation:** a room added to a sparse acoustic song that asked
+  for a dry one.
+- **The double pulse:** a slow song measured at twice its pulse.
+
+Record in `song-notes.md` whether each appeared in this cast, and say so in
+the return.
+
+## Suno Gotchas
+
+- **Two clips a call:** every `audio-create` returns two, and both are
+  charged in the one call.
+- **Variety rewrites the style:** a `variety` above 0 reinterprets the
+  `style` for each clip.
+- **A set duration is strict:** see Strict duration, and the atlas's idiom
+  that a duration is a ceiling. `duration_strict` sent without
+  `duration` is refused.
+- **The voice is kept:** `instrumental` belongs to songs without a voice, and
+  every song has one.
+- **The advanced controls:** `style_influence`, `weirdness`,
+  `negative_style` and `vocal_gender` need the plan's advanced-controls
+  grant. A 403 on them is a failure: return it, and cast again only with
+  them.
+- **Listening has limits:** five questions unanswered at once, and 200 in a
+  day. Read each answer before asking past five.
+- **Analysis arrives in parts:** the beats, the sections and the
+  description are separate runs, and a part can come minutes later.
+
+## The Notes
+
+`song-notes.md` is private, and holds, in this order:
+
+- **The plan,** written before the cast: the concept, each of the seven
+  choices and each setting with its reason, the mark's rule and its
+  derivation as `archetypal-invocation` sets them out, the forms the
+  recent songs gave the formula, the lyric as sent, the title and
+  YouTube's tags as planned, with the language as Step 7 returns it, and
+  the ladder: the request at each notch in full.
+- **The cast** as it happened: the plan the account was on (the record
+  that the song is the operator's) and the credits before it; then every
+  call: before it is sent, its notch and its key; when it returns, its
+  moment, both clips' identifiers and the credits after it, or that it
+  returned none.
+- **The audit:** each clip's readouts, the choice and its reason, each row
+  in which the keeper departs from the rule, and its reservation. Where
+  there was more than one call, the descent, as a table: a row for each
+  call, with its notch, what that notch gave up against the one before,
+  and for each clip its length against the target, the last line it sang
+  and whether it broke off inside a line, or for a wordless song the last
+  section it reached.
+- **How the cast ended,** in one line: the keeper and the notch it came
+  from, or that the song waits.
+- **The keeper:** its identifier, where the operator hears it, YouTube's
+  tags as finally chosen, and the hashes and sizes of its MP3, its master,
+  and its cover, or what is not yet kept; and the lines whose sung words
+  are not confirmed.
+- **The watched habits,** and what in the song carries the statement.
+
+The notes say what was seen. A guess at a cause is marked as a guess and
+kept apart from the readouts.
+
+A new cast adds its record below the earlier one, which stays. The
+operator's first reaction to the song, in their words, is added at the
+closing, by the act.

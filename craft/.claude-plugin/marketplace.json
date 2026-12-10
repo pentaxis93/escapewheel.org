@@ -1,0 +1,7 @@
+{
+  "name": "sigil-craft",
+  "owner": {"name": "pentaxis93"},
+  "plugins": [
+    {"name": "sigil-craft", "source": "./"}
+  ]
+}

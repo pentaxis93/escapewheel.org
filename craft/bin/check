@@ -1,0 +1,536 @@
+#!/usr/bin/env python3
+"""Checks the repository's tracked tree, from its root, against the rules its
+documents state that a program can read: each skill's frontmatter, and that it
+parses as YAML; the files its references/ hold, each named by its own skill and
+each one named present; every skill named in AGENTS.md, the README and the map;
+the plugin manifests the README describes; the relative links of the documents;
+American spelling in the skills; the letter wheel as the skills print it; and
+nothing tracked from the session folders .gitignore keeps out. The plans, specs and records under docs/superpowers/ are
+history, and are not checked. It needs Python 3 and git."""
+
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+
+failures = []
+
+
+def fail(where, what):
+    failures.append(f"{where}: {what}")
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def line_of(text, index):
+    return text.count("\n", 0, index) + 1
+
+
+FILES = set(
+    p
+    for p in subprocess.run(
+        ["git", "ls-files", "-z"], check=True, capture_output=True
+    ).stdout.decode("utf-8").split("\0")
+    if p
+)
+DIRS = {"."} | {os.path.dirname(p) for p in FILES}
+DIRS |= {"/".join(d.split("/")[:i]) for d in DIRS for i in range(1, d.count("/") + 1)}
+
+# A session's own folders, and the store's, are never committed; of .beads
+# only identity.toml is.
+for path in sorted(FILES):
+    top = path.split("/", 1)[0]
+    if top in (".agents", ".claude", ".codex", ".gc", "worktrees"):
+        fail(path, "a session's own folder is tracked")
+    elif top == ".beads" and path != ".beads/identity.toml":
+        fail(path, "of .beads only identity.toml may be tracked")
+
+# The skills, each a directory of skills/, and their frontmatter. A harness
+# reads the frontmatter as YAML and may skip a skill whose frontmatter does not
+# parse, so it is read here as a YAML loader reads it: fields whose values are
+# strings, plain, quoted or block, and anything a loader refuses in them fails.
+# A value a loader reads as no string, a mapping, a list, a flow collection, an
+# anchor, a tag or an alias, or a boolean, number or date written plain, fails
+# too, as one this reader does not take.
+skills = sorted({p.split("/")[1] for p in FILES
+                 if p.startswith("skills/") and p.count("/") >= 2})
+SKILL_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+FIELD = re.compile(r"^([A-Za-z_][A-Za-z0-9_-]*):(?: +(.*))?$")
+BLOCK = re.compile(r"^[>|](?:[1-9][+-]?|[+-][1-9]?)?$")
+NESTED = re.compile(r"^(?:[A-Za-z0-9_-]+:(?: |$)|-(?: |$))")
+COMMENT = re.compile(r"(?:^| +)#.*$")
+NON_PRINTABLE = re.compile(
+    "[^\t\n\r\x20-\x7e\x85\xa0-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+ESCAPES = {"0": "\0", "a": "\a", "b": "\b", "t": "\t", "\t": "\t", "n": "\n",
+           "v": "\v", "f": "\f", "r": "\r", "e": "\x1b", " ": " ", '"': '"',
+           "/": "/", "\\": "\\", "N": "\x85", "_": "\xa0", "L": "\u2028",
+           "P": "\u2029"}
+HEX_ESCAPES = {"x": 2, "u": 4, "U": 8}
+NULL = re.compile(r"^(?:~|null|Null|NULL|)$")
+# The plain values a YAML loader reads as other than a string: a boolean, a
+# number, a date, a merge key or a value key, by PyYAML's resolvers.
+NOT_STRING = re.compile(r"""^(?:
+    yes|Yes|YES|no|No|NO|true|True|TRUE|false|False|FALSE|on|On|ON|off|Off|OFF
+    |[-+]?(?:[0-9][0-9_]*)\.[0-9_]*(?:[eE][-+][0-9]+)?
+    |\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?
+    |[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\.[0-9_]*
+    |[-+]?\.(?:inf|Inf|INF)|\.(?:nan|NaN|NAN)
+    |[-+]?0b[0-1_]+|[-+]?0[0-7_]+|[-+]?(?:0|[1-9][0-9_]*)
+    |[-+]?0x[0-9a-fA-F_]+|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9])+
+    |[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]
+    |[0-9][0-9][0-9][0-9]-[0-9][0-9]?-[0-9][0-9]?
+     (?:[Tt]|[\ \t]+)[0-9][0-9]?:[0-9][0-9]:[0-9][0-9](?:\.[0-9]*)?
+     (?:[\ \t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?
+    |<<|=)$""", re.X)
+
+
+class NotYAML(Exception):
+    """What a YAML loader refuses in a value, or reads as no string, with the
+    number of its line."""
+
+
+def plain(lines):
+    """A plain value from its lines, (number, text) pairs whose first holds
+    the value's opening."""
+    pieces, blanks, ended = [], 0, False
+    for i, (n, raw) in enumerate(lines):
+        if "\t" in COMMENT.sub("", raw):
+            raise NotYAML(n, "a plain value holds a tab, which a YAML loader refuses")
+        text = raw.strip(" ")
+        if not text:
+            blanks += 1
+            continue
+        if text.startswith("#"):
+            ended = True
+            continue
+        if ended:
+            raise NotYAML(n, "a comment ends a plain value, and this line goes on with it")
+        bare = COMMENT.sub("", text)
+        ended = bare != text
+        if i == 0 and bare[0] in "[{&*!":
+            raise NotYAML(n, "a value that opens with '[', '{', '&', '*' or '!' "
+                             "is not one this check reads; quote it")
+        if i == 0 and (bare[0] in ",]}%@`|>"
+                       or bare[0] in "-?:" and bare[1:2] in ("", " ")):
+            raise NotYAML(n, f"'{bare[0]}' cannot open a plain value; quote the value")
+        if re.search(r":(?: |$)", bare):
+            raise NotYAML(n, "a plain value holds ': ' or ends a line with ':', which "
+                             "a YAML loader reads as a mapping; quote the value or fold it")
+        if pieces:
+            pieces.append("\n" * blanks or " ")
+        pieces.append(bare)
+        blanks = 0
+    value = "".join(pieces)
+    if NULL.match(value):
+        return None
+    if NOT_STRING.match(value):
+        raise NotYAML(lines[0][0], "a YAML loader reads this plain value as a boolean, "
+                                   "a number or a date, not a string; quote it")
+    return value
+
+
+def quoted(lines):
+    """A quoted value from its lines, as plain takes them."""
+    s = "\n".join([lines[0][1]] + [raw.lstrip(" \t") for _, raw in lines[1:]])
+    q, out, keep, j = s[0], [], 0, 1
+    while True:
+        if j >= len(s):
+            raise NotYAML(lines[0][0], "a quoted value does not close before the next field or "
+                                       "the frontmatter's end; indent the lines it goes on to")
+        c = s[j]
+        if c == q and q == "'" and s[j + 1:j + 2] == "'":
+            out.append("'")
+            j += 2
+        elif c == q:
+            break
+        elif c == "\\" and q == '"':
+            e = s[j + 1:j + 2]
+            width = HEX_ESCAPES.get(e, 0)
+            digits = s[j + 2:j + 2 + width]
+            if e == "\n":
+                j += 2
+                while s[j:j + 1] == "\n":
+                    out.append("\n")
+                    j += 1
+            elif e in ESCAPES:
+                out.append(ESCAPES[e])
+                j += 2
+            elif width and re.match(r"^[0-9A-Fa-f]{%d}$" % width, digits) \
+                    and int(digits, 16) <= 0x10FFFF:
+                out.append(chr(int(digits, 16)))
+                j += 2 + width
+            else:
+                raise NotYAML(lines[s.count("\n", 0, j)][0],
+                              f"'\\{e}' is no escape of a double-quoted value")
+            keep = len(out)
+        elif c == "\n":
+            while len(out) > keep and out[-1] in " \t":
+                out.pop()
+            k = j
+            while s[k + 1:k + 2] == "\n":
+                k += 1
+            out.append("\n" * (k - j) or " ")
+            j = k + 1
+        else:
+            out.append(c)
+            j += 1
+    closing = s.count("\n", 0, j)
+    tail = s[j + 1:].split("\n")[0]
+    if COMMENT.sub("", tail).strip(" ") or any(
+        raw.strip(" ") and not raw.lstrip(" ").startswith("#")
+        for _, raw in lines[closing + 1:]
+    ):
+        raise NotYAML(lines[closing][0], "text follows the quote that closes a quoted value")
+    return "".join(out)
+
+
+def block(header, lines):
+    """A block value from its header and the lines after it."""
+    m = re.search(r"[1-9]", header)
+    if m:
+        indent = int(m.group())
+    else:
+        indent = 1
+        for _, raw in lines:
+            indent = max(indent, len(raw) - len(raw.lstrip(" ")))
+            if raw.strip(" "):
+                break
+    out, breaks, last, ended = [], 0, None, False
+    for n, raw in lines:
+        depth = len(raw) - len(raw.lstrip(" "))
+        if ended or depth < indent:
+            if not raw.strip(" "):
+                breaks += not ended
+            elif raw.lstrip(" ").startswith("#"):
+                ended = True
+            else:
+                raise NotYAML(n, "this line is indented less than a block value's "
+                                 "first, or goes on with it after a comment")
+            continue
+        line = raw[indent:]
+        if not line:
+            breaks += 1
+            continue
+        if last is None:
+            out.append("\n" * breaks)
+        elif header[0] == ">" and last[0] not in " \t" and line[0] not in " \t":
+            out.append("\n" * breaks or " ")
+        else:
+            out.append("\n" * (breaks + 1))
+        out.append(line)
+        last, breaks = line, 0
+    if "-" not in header and last is not None:
+        out.append("\n")
+    if "+" in header:
+        out.append("\n" * breaks)
+    return "".join(out)
+
+
+def frontmatter(path, text):
+    lines = text.split("\n")
+    if lines[0] != "---":
+        fail(path, "does not open with frontmatter")
+        return None
+    if "---" not in lines[1:]:
+        fail(path, "never closes its frontmatter")
+        return None
+    fields, key, parsed = {}, None, True
+    for n, line in enumerate(lines[1:lines.index("---", 1)], start=2):
+        m = FIELD.match(line)
+        if NON_PRINTABLE.search(line):
+            fail(f"{path}:{n}", "holds a character that YAML does not allow")
+            parsed = False
+        elif re.search("[\r\x85\u2028\u2029]", line):
+            fail(f"{path}:{n}", "holds a line break other than a newline, "
+                                "which this check does not read")
+            parsed = False
+        elif m:
+            key = m.group(1)
+            if key in fields:
+                fail(f"{path}:{n}", f"repeats the field {key}")
+            fields[key] = [(n, m.group(2) or "")]
+        elif key and line[:1] in ("", " ", "\t", "#"):
+            fields[key].append((n, line))
+        elif line.strip(" ") and not line.startswith("#"):
+            fail(f"{path}:{n}", "is not a field of the frontmatter")
+            parsed = False
+    values = {}
+    for key, ((n, head), *rest) in fields.items():
+        bare = COMMENT.sub("", head).rstrip(" ")
+        lead = [i for i, (_, raw) in enumerate(rest)
+                if raw.strip(" ") and not raw.lstrip(" ").startswith("#")]
+        try:
+            if "\t" in bare and not head.startswith(("'", '"')):
+                raise NotYAML(n, "a tab is on the field's line outside a quoted value, "
+                                 "which a YAML loader refuses")
+            if BLOCK.match(bare):
+                values[key] = block(bare, rest)
+            elif head.startswith(("'", '"')):
+                values[key] = quoted([(n, head)] + rest)
+            elif bare:
+                values[key] = plain([(n, head)] + rest)
+            elif not lead:
+                values[key] = None
+            else:
+                (m, first), after = rest[lead[0]], rest[lead[0] + 1:]
+                first = first.lstrip(" ")
+                if NESTED.match(first):
+                    raise NotYAML(m, "a mapping or a list is not a value this check reads")
+                if BLOCK.match(COMMENT.sub("", first).rstrip(" ")):
+                    values[key] = block(COMMENT.sub("", first).rstrip(" "), after)
+                elif first.startswith(("'", '"')):
+                    values[key] = quoted([(m, first)] + after)
+                else:
+                    values[key] = plain([(m, first)] + after)
+        except NotYAML as e:
+            fail(f"{path}:{e.args[0]}", f"its {key}: {e.args[1]}")
+            parsed = False
+    return values if parsed else None
+
+
+skill_texts = {}
+for skill in skills:
+    path = f"skills/{skill}/SKILL.md"
+    if path not in FILES:
+        fail(f"skills/{skill}", "has no tracked SKILL.md")
+        continue
+    text = read(path)
+    skill_texts[skill] = text
+    fields = frontmatter(path, text)
+    if fields is None:
+        continue
+    if fields.get("name") != skill:
+        fail(path, f"its name {fields.get('name')!r} is not its directory's name '{skill}'")
+    if not SKILL_NAME.match(skill) or len(skill) > 64:
+        fail(path, "its name is not lowercase words joined by hyphens, of 64 characters at most")
+    description = fields.get("description")
+    if not description:
+        fail(path, "has no description")
+    elif len(description) > 1024:
+        fail(path, f"its description is {len(description)} characters, more than 1024")
+
+# The references: each mention names a file that is there, in the skill the
+# mention names or else in the skill whose text it is, and each file is named
+# in its own skill's text by its path.
+MENTION = re.compile(
+    r"(?:`([a-z0-9-]+)`'s\s+)?`?(?<![\w/.-])(?:\./|skills/([a-z0-9-]+)/)?"
+    r"references/([A-Za-z0-9_./-]*[A-Za-z0-9_-])"
+)
+references = {skill: sorted(p[len(f"skills/{skill}/references/"):] for p in FILES
+                            if p.startswith(f"skills/{skill}/references/"))
+              for skill in skills}
+
+checked = sorted(p for p in FILES
+                 if p.endswith(".md") and not p.startswith("docs/superpowers/"))
+for path in checked:
+    text = read(path)
+    home = path.split("/")[1] if path.startswith("skills/") else None
+    for m in MENTION.finditer(text):
+        owner, ref = m.group(2) or m.group(1) or home, m.group(3)
+        where = f"{path}:{line_of(text, m.start())}"
+        if owner is None:
+            fail(where, f"names references/{ref} without the skill that holds it")
+        elif owner not in skills:
+            fail(where, f"names references/{ref} of '{owner}', which is no skill")
+        elif ref not in references[owner]:
+            fail(where, f"names references/{ref}, which {owner} does not hold")
+
+for skill, refs in references.items():
+    named = {m.group(3) for m in MENTION.finditer(skill_texts.get(skill, ""))
+             if (m.group(2) or m.group(1) or skill) == skill}
+    for ref in refs:
+        if ref not in named:
+            fail(f"skills/{skill}/references/{ref}",
+                 f"is not named in {skill}'s SKILL.md by its path")
+
+# Every skill is named where the repository maps them: AGENTS.md, the README
+# and docs/workflows.md; and every skill a README table names is one.
+for doc in ("AGENTS.md", "README.md", "docs/workflows.md"):
+    text = read(doc)
+    for skill in skills:
+        if f"`{skill}`" not in text:
+            fail(doc, f"does not name the skill {skill}")
+
+in_table = False
+for n, line in enumerate(read("README.md").split("\n"), start=1):
+    if re.match(r"^\|\s*Skill\s*\|", line):
+        in_table = True
+        continue
+    if not line.startswith("|"):
+        in_table = False
+        continue
+    m = re.match(r"^\|\s*`([^`]+)`\s*\|", line)
+    if in_table and m and m.group(1) not in skills:
+        fail(f"README.md:{n}", f"its table names '{m.group(1)}', which is no skill")
+
+# The manifests by which the repository describes itself as one plugin,
+# sigil-craft, whose skills are skills/.
+manifests = {}
+for path in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
+             ".codex-plugin/plugin.json", "gemini-extension.json"):
+    if path not in FILES:
+        fail(path, "is not tracked")
+        continue
+    try:
+        data = json.loads(read(path))
+    except (OSError, ValueError) as e:
+        fail(path, f"is not readable JSON ({e})")
+        continue
+    if not isinstance(data, dict):
+        fail(path, "is not a JSON object")
+        continue
+    manifests[path] = data
+    if data.get("name") != "sigil-craft":
+        fail(path, "its name is not sigil-craft")
+    if path != ".claude-plugin/marketplace.json" and not data.get("description"):
+        fail(path, "has no description")
+for path in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+    if path in manifests and manifests[path].get("skills") not in (["./skills"], "./skills"):
+        fail(path, "its skills are not ./skills")
+if ".claude-plugin/marketplace.json" in manifests:
+    plugins = manifests[".claude-plugin/marketplace.json"].get("plugins")
+    if not isinstance(plugins, list) or not any(
+        isinstance(p, dict) and p.get("name") == "sigil-craft"
+        and os.path.normpath(str(p.get("source"))) == "." for p in plugins
+    ):
+        fail(".claude-plugin/marketplace.json", "does not list the plugin sigil-craft at ./")
+
+# The documents' relative links reach a tracked file or directory.
+LINK = re.compile(
+    r"\]\(\s*(<[^>]*>|(?:[^()\s]|\([^()\s]*\))+)"
+    r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?\s*\)"
+    r"|^ {0,3}\[[^\]]+\]:[ \t]*(<[^>]*>|\S+)",
+    re.MULTILINE,
+)
+for path in checked:
+    text = read(path)
+    for m in LINK.finditer(text):
+        target = (m.group(1) or m.group(2)).strip("<>")
+        if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("#"):
+            continue
+        resolved = os.path.normpath(os.path.join(os.path.dirname(path), target.split("#")[0]))
+        if resolved not in FILES and resolved not in DIRS:
+            fail(f"{path}:{line_of(text, m.start())}", f"links to {target}, which is not in the repository")
+
+# The skills are written in American English: a list of spellings that are
+# British and not American.
+STEMS = (
+    "realis|recognis|organis|emphasis|prioritis|minimis|maximis|summaris|"
+    "visualis|characteris|materialis|crystallis|harmonis|synchronis|symbolis|"
+    "stabilis|utilis|memoris|normalis|finalis|optimis|specialis|standardis|"
+    "categoris|authoris|criticis|ritualis|externalis|internalis|verbalis|"
+    "personalis|energis|magnetis|polaris|neutralis|actualis|idealis|spiritualis"
+)
+BRITISH = re.compile(
+    r"\b(?:(?:" + STEMS + r")(?:e|ed|es|ing|ation|ations|er|ers)"
+    r"|(?:analys|paralys|catalys)(?:e|ed|ing|er|ers)"
+    r"|(?:colour|behaviour|favour|honour|labour|rumour|vapour|armour|savour)\w*"
+    r"|centre[sd]?|metres?|fibres?|sombre|spectre|lustre|grey|whilst|amongst"
+    r"|learnt|programmes?|licence|defence|offence|pretence"
+    r"|(?:travell|modell|labell|signall|cancell|fuell|counsell|levell|channell)(?:ed|ing|er|ers)"
+    r"|practis(?:e|ed|es|ing)|sceptic\w*|mould\w*|smoulder\w*)\b",
+    re.IGNORECASE,
+)
+for path in checked:
+    if not path.startswith("skills/"):
+        continue
+    text = read(path)
+    for m in BRITISH.finditer(text):
+        fail(f"{path}:{line_of(text, m.start())}", f"'{m.group(0)}' is not American spelling")
+
+# The letter wheel, as the craft prints it. A circle works every mark from
+# these by hand, so a slip here is a slip in every working after it: the table
+# of 26 letters and positions in archetypal-invocation's reduction, the
+# formula's clause whole in that section's fourth step and in its form for the
+# record, every run of letters with positions that skill sets out, and the
+# ring's 26 stations in the face's atlas. Each is read token by token, so that
+# a figure with a digit too many or a sign before it, or a clause with a pair
+# too many, is no match.
+WHEEL = "skills/archetypal-invocation/SKILL.md"
+ATLAS = "skills/pujie-sigils/references/style_atlas.md"
+PAIR = re.compile(r"([A-Z]) (\d{1,2})")
+RUN = re.compile(r"(?<![A-Za-z0-9])[A-Z] [^\s·]+(?:\s*·\s*[A-Z] [^\s·]+)+")
+FORMULA = " · ".join(f"{a} {ord(a) - 65}" for a in dict.fromkeys("THISMYWISH"))
+
+
+def section(text, heading):
+    """A section from its heading to the next of its level. A heading inside
+    a fenced block is the block's own and ends nothing."""
+    out, inside, in_fence = [], False, False
+    for line in text.split("\n"):
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+        elif not in_fence and line.startswith("## "):
+            if inside:
+                break
+            inside = line == heading
+        if inside:
+            out.append(line)
+    return "\n".join(out)
+
+
+def fenced(text, lang, after=""):
+    """The first fenced block of a language that follows a phrase, or None."""
+    at = text.find(after)
+    m = re.search(r"```" + lang + r"\n(.*?)\n\s*```", text[at:], re.S) if at >= 0 else None
+    return m.group(1) if m else None
+
+
+def whole(text, lead=()):
+    """Whether a text holds the formula's clause whole: its tokens in a row,
+    after the lead's where one is given, with no further pair joined on
+    either side."""
+    tokens = [t.strip("`.,;:)") for t in text.split()]
+    want = list(lead) + FORMULA.split()
+    for i in range(len(tokens) - len(want) + 1):
+        if tokens[i:i + len(want)] == want and "·" not in (
+                (tokens[i - 1] if i else "") + (tokens + [""])[i + len(want)]):
+            return True
+    return False
+
+
+wheel = read(WHEEL) if WHEEL in FILES else ""
+reduction = section(wheel, "## Reduce the statement to its mark")
+table = fenced(reduction, "text")
+if table is None:
+    fail(WHEEL, "prints no table of the letter wheel under its reduction")
+elif table.split() != [t for i in range(26) for t in (chr(65 + i), str(i))]:
+    fail(WHEEL, "its table of the letter wheel is not A 0 to Z 25 in order")
+step = re.search(r"\n4\. (.*?)\n5\. ", reduction, re.S)
+if not step or not whole(step.group(1)):
+    fail(WHEEL, "its reduction's fourth step does not give the formula's "
+                "clause as " + FORMULA)
+if not whole(fenced(reduction, "markdown") or "", ("THIS", "MY", "WISH", "→")):
+    fail(WHEEL, "its reduction's form for the record does not give the "
+                "formula's clause as " + FORMULA)
+for m in RUN.finditer(wheel):
+    run = m.group(0).rstrip("`.,;:)")
+    pairs = [PAIR.fullmatch(t) for t in re.split(r"\s*·\s*", run)]
+    letters = [p.group(1) for p in pairs if p]
+    if (not all(pairs) or len(set(letters)) != len(letters)
+            or any(ord(p.group(1)) - 65 != int(p.group(2)) for p in pairs)):
+        fail(f"{WHEEL}:{line_of(wheel, m.start())}",
+             f"sets out '{run}', which is not letters kept once, each with "
+             "its position on the wheel")
+
+atlas = read(ATLAS) if ATLAS in FILES else ""
+stations = fenced(atlas, "text", "The 26 stations of a full ring")
+if stations is None:
+    fail(ATLAS, "prints no stations of the ring under its fifth axis")
+elif stations.split() != [t for i in range(26) for t in (str(i), f"{i * 360 / 26:.1f}")]:
+    fail(ATLAS, "its 26 stations are not each position's 26th of a turn, in "
+                "degrees to one decimal place")
+
+if failures:
+    for f in failures:
+        print(f, file=sys.stderr)
+    print(f"bin/check: {len(failures)} failing", file=sys.stderr)
+    sys.exit(1)
+print("bin/check: everything passes")

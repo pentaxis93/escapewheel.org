@@ -1,0 +1,392 @@
+# Sound Atlas
+
+A palette that widens a song's reach, the style atlas's twin for the song:
+an open range to draw from, as wide as the song calls for. Loaded whole in
+`suno-sigils`' Step 3. Breadth is the distance between grammars, not their
+number.
+
+## The Axes
+
+The seven dimensions of `suno-sigils`, each with the range a song may take
+along it. A song stands at one point on each, chosen for its archetype and
+in contrast to the songs before it.
+
+1. **Lineage:** the grammars below, grouped by how the voice stands in
+   them: a voice alone, a leader and many, voices woven, a voice inside a
+   cycle, time unfolding, and music made in the mix.
+2. **Form:** strophic, the same tune for each verse; a refrain that returns;
+   call and response; a round or canon; a litany, one line returning with
+   its changes; a cycle the voice rides; through-composed, nothing
+   returning.
+3. **Voice:** one voice or many; in unison, in harmony, or interlocking;
+   sung, chanted, spoken, or between; close to the ear or far off; low to
+   high; plain to ornamented; with words, or wordless on open vowels or a
+   held tone.
+4. **Rhythm, meter and tempo:** from free and unmetered, through a slow
+   walking pulse, to a driving groove; duple, triple, compound, or additive
+   and uneven meters; slow, moderate or fast, as felt.
+5. **Harmony and mode:** a drone alone; a mode and its final; major or
+   minor; open fifths and seconds; a short cycle of chords; a harmony that
+   moves away and returns home.
+6. **Room and production:** dry and close; a small wooden room; a stone
+   hall; open air with its echo; an electric wash; the voice near or far in
+   the mix; and how much is left silent.
+7. **The mark's rendering:** the rule by which the lyric carries the mark,
+   a reading and a carrier, as `archetypal-invocation` asks of one.
+   Readings, as material to work from: the positions as places on a scale
+   of 26; the steps forward from each to the next, 1 to
+   25; their order in time; each one's rank among its clause's own; a
+   remainder that folds them into a singable range. Carriers, each a
+   hypothesis until a cast has used it: sections (a clause as a section or
+   a group of them); lines (their number in a section, and their order);
+   words (how many a line holds); returns (which line or word comes back,
+   and when); and syllables, where `suno-sigils`' gate admits them.
+
+## The Grammars
+
+A grammar is a distinct way music is organized, not a genre's label. Each
+has four fields: **Essence**, what it is and where it comes from;
+**Grammar**, its form and vocal posture, its rhythm and meter, its harmony
+and mode, and its room; **Arc**, how it clears and how it charges; and
+**Suno recipe**, the call's settings that should call it up.
+
+Every recipe is a starting hypothesis for the first notch's `style`. General
+model behaviors live in the Suno idioms below, keeping working numbers and
+cast records in the circle's own notes. A recipe gives the cast's settings
+in the terms of Suno's live tool:
+
+- The quoted words are the first notch's `style`, the grammar in its own
+  words. The lower notches are the renderer's, written from the song's
+  concept by `suno-sigils`' ladder.
+- A grammar whose voices are alone, or have percussion alone under them,
+  names on a line of its own, **Bed**, the instrument its third notch puts
+  under the voices, in six words at most.
+- `style_influence` and `weirdness` go inside `controls`, each a fraction
+  from 0 to 1.
+- `vocal_gender` is `male` or `female`. A recipe that names neither omits it,
+  and the model chooses.
+- `duration` is in whole seconds, sent as `suno-sigils`' Strict duration
+  says. Where no duration is named, none is set.
+- A wordless recipe sends its open-vowel lines in `lyrics`.
+- Section tags such as `[Verse]` and `[Key Change]` belong in `lyrics`
+  alone; `style` holds the grammar's words.
+
+⚑ marks what the run doubts Suno will render as asked, which the audit
+listens for.
+
+### A voice alone
+
+#### Chant
+- **Essence**: One unaccompanied line in free, speech-shaped rhythm, sung alone or in unison. Western plainchant and Byzantine chant with its held ison; form only.
+- **Grammar**: Anonymous unison in free, speech-shaped rhythm; phrases rise to a reciting tone and settle on the mode's final. Modal, stepwise, perhaps one low tone held beneath. Stone room, long decay.
+- **Arc**: Clears: each phrase falls to the final, the held tone outlasts the line, then silence. Charges: the reciting tone climbs with each verse as voices join.
+- **Suno recipe** (*hypothesis*): "unaccompanied monophonic male unison chant, free rhythm, modal, low sustained vocal ison drone, stone church reverb, English vocals"; style_influence 0.75, weirdness 0.25; vocal_gender male. ⚑ Suno may add harmony or a beat; listen for Latin.
+- **Bed**: a soft low organ drone.
+
+#### The call across distance
+- **Essence**: A lone voice thrown across open land, a signal before a song. The field holler of Black Southern labor and the Scandinavian herding call.
+- **Grammar**: One voice, unaccompanied, free rhythm; breath-long phrases parted by silence. The holler bends its pitches through falsetto breaks; the herding call is very high and straight. Open air, the echo answering.
+- **Arc**: Clears: each call falls in a long tail into silence. Charges: the calls climb in pitch and urgency until a distant voice answers.
+- **Suno recipe** (*hypothesis*): "solo unaccompanied voice calling across a valley, free rhythm, long falling phrases, falsetto breaks, distant echo"; style_influence 0.70, weirdness 0.45. ⚑ Suno may add an instrument.
+- **Bed**: a soft low string drone.
+
+#### Long song
+- **Essence**: Few words stretched over long, ornamented, free phrases across a very wide range. The long song of the Mongolian steppe and the Japanese oiwake.
+- **Grammar**: Solo voice; syllables held for seconds; slow rising lines, ornamented falls, head voice at the top. Phrase lengths follow the breath freely. A fiddle or bamboo flute echoes the phrase ends. Open space, long breath.
+- **Arc**: Clears: phrases descend into held vowels, and the instrument lingers alone. Charges: each phrase climbs past the last, the range widening.
+- **Suno recipe** (*hypothesis*): "solo voice, very long sustained notes, wide range, free rhythm, ornamented melisma, high head voice, sparse bowed fiddle, vast open space"; style_influence 0.70, weirdness 0.40. Few words, vowels stretched. ⚑ Free rhythm is untested.
+
+#### The modal path
+- **Essence**: A free vocal journey through a mode's regions and home. The Arabic maqam, sung as layali and mawwal, and the Persian avaz within its dastgah.
+- **Grammar**: Solo voice, a lute or fiddle answering each phrase; unmetered; in the Arabic forms a rhythmic cycle may enter late. The mode is a path, not a chord loop: from the tonic, ascend, turn, return. Trills, neutral intervals.
+- **Arc**: Clears: the voice returns to the tonic as ornament falls away. Charges: the register climbs region by region, and the cycle enters.
+- **Suno recipe** (*hypothesis*): "unmetered solo vocal improvisation, modal, trills and melisma, oud answering each phrase, English vocals"; style_influence 0.65, weirdness 0.45. ⚑ Quarter tones will likely be tempered.
+
+#### Unaccompanied ballad
+- **Essence**: A story told in many verses to one modal tune by a single plain voice. The ballad of Britain, Ireland and the Appalachians; Irish sean-nós adds free rhythm and dense ornament.
+- **Grammar**: Strophic, one tune for every verse; plain delivery, narrow range, little vibrato, the words leading. Steady or rubato; Dorian, Mixolydian or pentatonic. A close, dry kitchen.
+- **Arc**: Clears: the verses grow sparer and the last stops on the final, and that final tone ends the song. Charges: incident accumulates and ornament thickens over the one unchanging tune.
+- **Suno recipe** (*hypothesis*): "unaccompanied solo folk ballad, modal melody, plain storytelling voice, ornamented, strophic, dry close room"; style_influence 0.75, weirdness 0.30. The lyric in `[Verse]` tags alone. ⚑ Suno may add a guitar.
+- **Bed**: a droning mountain dulcimer.
+
+#### Lament
+- **Essence**: Sung grief built from formulas: lines that fall, repeat and restate each other. Women's laments of the Karelian, Baltic, Slavic and Balkan worlds; form only, the most careful entry.
+- **Grammar**: One voice, free meter; each line a descending formula, the next restating it in other words. Breath catches and sobbed inflections, true to the moment. A close room among mourners.
+- **Arc**: Clears: its native arc: the lines descend, lower and shorter, until the voice stops. Charges: by repetition, each parallel line pressing higher before it falls.
+- **Suno recipe** (*hypothesis*): "solo unaccompanied voice, free rhythm, descending repeated phrases, restrained grief, hushed close room"; style_influence 0.70, weirdness 0.35; vocal_gender female. ⚑ Suno may turn theatrical.
+- **Bed**: a low bowed string drone.
+
+#### Lullaby
+- **Essence**: A quiet, repeated song to bring sleep, with a rocking pulse and a small, smooth melody. Sung close, to one listener.
+- **Grammar**: One close voice, sometimes humming; short verses, narrow range, small smooth intervals. Often a rocking 6/8 or 3/4, slow; one or two chords. The closest room of all.
+- **Arc**: Clears: its native arc: each verse slower, softer and thinner, to a hum, then silence. Charges: against its grain, the refrain returns warmer and a second voice joins.
+- **Suno recipe** (*hypothesis*): "lullaby, soft close voice, rocking 6/8, gentle melody in small steps, humming, nylon guitar, very intimate quiet room"; style_influence 0.70, weirdness 0.25; duration 150, duration_strict false.
+
+#### Art song
+- **Essence**: Voice and piano as equals, the music following a poem line by line without simply repeating. The European art song of the nineteenth century and its heirs.
+- **Grammar**: One trained voice; the piano paints each image and mood. Through-composed or modified strophic: new music as the text turns, rubato. Recital room.
+- **Arc**: Clears: the piano carries the last image after the voice stops, thinning to one chord. Charges: each stanza rises in register and density toward one late climax.
+- **Suno recipe** (*hypothesis*): "classical art song, trained voice, expressive classical piano accompaniment, through-composed, rubato, recital hall"; style_influence 0.70, weirdness 0.35. The lyric in numbered `[Verse]` tags alone. ⚑ Suno may fall back into verse and chorus.
+
+#### One voice, one drum
+- **Essence**: Long musical storytelling by one singer and one drummer, moving between song and stylized speech. Korean pansori.
+- **Grammar**: The singer stands; the drummer keeps the rhythmic cycles and shouts encouragement. A hoarse, weathered chest voice; song alternates with narration. Bare stage.
+- **Arc**: Clears: the song slows into speech, the drum leaves gaps, one last sung line. Charges: the cycles quicken, the voice roughens and climbs, the shouts multiply.
+- **Suno recipe** (*hypothesis*): "solo storyteller, hoarse weathered chest voice, single barrel drum with shouted encouragement, alternating singing and spoken narration, English vocals"; style_influence 0.65, weirdness 0.50. Song under `[Verse]` tags, narration under `[Spoken Word]`. ⚑ The language may drift.
+- **Bed**: a low bowed zither drone.
+
+#### Overtone voice
+- **Essence**: One singer sounds a drone and, above it, a whistling melody made of its own harmonics. The throat singing of Tuva and Mongolia, with spiritual ties: the shape only.
+- **Grammar**: Solo or a few; a low or middle drone held through each breath, a high flute-like line floating above; free or lightly metered; perhaps a plucked lute. Windswept space.
+- **Arc**: Clears: the harmonics drop away to the bare drone, which fades. Charges: the harmonic line climbs and brightens against the drone.
+- **Suno recipe** (*hypothesis*): "throat singing, low vocal drone with a high whistling overtone melody, wordless, two-string lute, spacious, windswept"; style_influence 0.70, weirdness 0.50; vocal_gender male. Open vowels in lyrics. ⚑ Suno may give only an approximation.
+
+### A leader and many
+
+#### Lined out
+- **Essence**: A leader gives out a line and the gathering sings it back slowly, each voice ornamenting at its own pace. Gaelic psalm singing and Black American lined-out hymnody; form only.
+- **Grammar**: The leader chants or sings the line; the many answer in loose heterophony: one tune in unison, each voice in its own timing. Very slow, modal, bent pitches. A plain room, bodies close.
+- **Arc**: Clears: each line settles into a long last tone. Charges: more voices answer each line, and the cloud swells.
+- **Suno recipe** (*hypothesis*): "slow unaccompanied congregation, leader sings each line and the crowd sings it back, heterophony, ornamented unison, unmetered, free rhythm"; style_influence 0.70, weirdness 0.40. ⚑ Suno may lock the voices to a beat.
+- **Bed**: a soft reed organ drone.
+
+#### Work song
+- **Essence**: A leader's call, the crew's answer, and the stroke of the task between them. Black American gang songs, Hebridean waulking, sea shanties, Japanese hauling chants.
+- **Grammar**: The leader varies the lines; the crew returns a fixed refrain or vocables. The work is the pulse, landing on the answer. A short cycle, modal, unison. Outdoors, breath audible.
+- **Arc**: Clears: the work ends and the answer thins to a hum. Charges: the tempo tightens, the answer grows louder.
+- **Suno recipe** (*hypothesis*): "a cappella work song, leader calls and crew answers, rhythmic metallic work-beat clangs, rough group voices"; style_influence 0.70, weirdness 0.35. The crew's answer in parentheses after each line. ⚑ Suno's reading of parentheses rests on one report.
+- **Bed**: a steady low concertina drone.
+
+#### The quickening circle
+- **Essence**: Call and response repeated until it quickens and swells. The ring shout of the Gullah Geechee coast and Vaishnava kirtan; form only.
+- **Grammar**: A leader and a circle answering; short phrases cycle. Feet, hands and a stick on a wooden floor, or hand drum and cymbals over a reed-organ drone. Small resonant room.
+- **Arc**: Charges: its native arc: tempo, volume and density rise for a long stretch. Clears: the leader lets the line fall and the answer fades.
+- **Suno recipe** (*hypothesis*): "call and response chant in a circle, handclaps and stomping on a wooden floor, steadily accelerating tempo, communal swell, English vocals"; style_influence 0.70, weirdness 0.40. ⚑ In-clip acceleration is untested; listen for devotional or Sanskrit words.
+- **Bed**: a sustained reed-organ drone.
+
+#### Gospel vamp
+- **Essence**: A soloist and a choir lift a short repeated vamp until it breaks open. Black American gospel, taken as form alone: its sacred words stay with the churches that sing them, and the song's words are its own.
+- **Grammar**: A lead over a choir that answers or holds a tag; piano, organ, drums. 4/4 or 12/8; major, blue thirds and sevenths; the key steps up. Resonant hall.
+- **Arc**: Charges: its native arc: the vamp repeats, the lead pushes, the key rises. Clears: the choir drops to a hum, the lead speaks the last line.
+- **Suno recipe** (*hypothesis*): "choir and soloist over a repeating vamp, call and response, organ swell, piano, handclaps, hall reverb"; style_influence 0.65, weirdness 0.35. `[Key Change]` in lyrics before the last vamp. ⚑ Listen for words of worship, such as "Hallelujah".
+
+#### Montuno
+- **Essence**: A short verse opens onto a long montuno, where the chorus repeats a refrain and the lead improvises answers. From Cuban son.
+- **Grammar**: Lead and chorus over tres, bass, bongo and claves. A two-bar clave timeline under a short looping chord pattern. Bright, warm dance hall.
+- **Arc**: Charges: its native arc: the refrain holds, the lead's answers rise, the percussion thickens. Clears: the refrain repeats softer and sparser, to a pause and one last hit.
+- **Suno recipe** (*hypothesis*): "Cuban son, clave rhythm, tres guitar riff, bongo, upright bass, chorus refrain answered by improvising lead, warm, English vocals"; style_influence 0.70, weirdness 0.30. ⚑ The language may drift.
+
+#### Roda
+- **Essence**: A fixed sequence sung around a ring: a solo litany, a call-and-response greeting, then short refrains on the moment. The capoeira roda of Afro-Brazilian communities; form only.
+- **Grammar**: The solo voice alone, then a unison chorus answering. A musical bow sets the tempo, with hand drum and tambourine. Open ring, outdoors.
+- **Arc**: Charges: the lead bow changes its rhythm and quickens the game. Clears: back to the solo voice, the bow slowing, one closing call.
+- **Suno recipe** (*hypothesis*): "berimbau musical bow, hand drum, tambourine, solo litany then group call and response, short refrains, outdoor ring, English vocals"; style_influence 0.70, weirdness 0.40. Lyrics in three tags: `[Solo Litany]`, `[Call and Response]`, `[Refrain]`. ⚑ The language may drift.
+
+### Voices woven
+
+#### Close harmony
+- **Essence**: Unaccompanied voices as the whole band: a lead over close harmony, the bass beneath. Doo-wop, barbershop, and the hushed isicathamiya of Zulu migrant workers.
+- **Grammar**: Four or five voices, or a leader and a male choir. Syllables as rhythm over a bass ostinato; a chord for each melody note, sevenths tuned to ring; falsetto, soft stepping. Stairwell echo.
+- **Arc**: Clears: a ringing chord left to die, or a sink to a whisper. Charges: the syllables thicken, the last chorus steps up a key.
+- **Suno recipe** (*hypothesis*): "a cappella vocal group, close four-part harmony, bass voice ostinato, falsetto lead, ringing chords, stairwell echo"; to clear, add "hushed, soft foot stepping"; style_influence 0.70, weirdness 0.30; vocal_gender male.
+- **Bed**: a soft upright bass line.
+
+#### Seconds and fifths
+- **Essence**: Folk polyphony whose sound is the rub of a second, resolving to unison or a fifth. Bulgarian women's two-part singing and Georgian three-part polyphony; their ritual songs, form only.
+- **Grammar**: Bulgarian: the tune and a voice held a second beside it, groups trading phrases. Georgian: three independent lines over a drone bass, a falsetto yodel crowning them. Outdoors or at table.
+- **Arc**: Clears: the parts converge on unison or a fifth, and hold. Charges: voices enter one by one, the yodel climbs.
+- **Suno recipe** (*hypothesis*): "folk polyphony, tight dissonant seconds resolving to open fifths, drone voice, bright open chest voice, straight-tone, antiphonal"; style_influence 0.75, weirdness 0.50; vocal_gender female, or male. ⚑ Suno may smooth the dissonance.
+- **Bed**: a low bowed drone.
+
+#### Fuguing tune
+- **Essence**: Four parts sung loud in a hollow square, faces inward, with a half where the parts enter one after another. American shape-note singing, from the New England singing schools; form only.
+- **Grammar**: Block harmony, then staggered entries on the same words. Open fifths and octaves, thirds often left out; modal, raw, full-throated. A steady beat the leader's arm keeps. Plain wooden hall.
+- **Arc**: Clears: it lands on a bare open fifth, held and let go. Charges: the entries pile up until all four sing the line together, louder each time.
+- **Suno recipe** (*hypothesis*): "four-part shape-note singing, full-throated unaccompanied choir, open fifths, staggered fuguing entries, modal, raw bright tone, wooden hall"; style_influence 0.75, weirdness 0.35.
+- **Bed**: a plain pump organ.
+
+#### Three-layer choir
+- **Essence**: Choral polyphony remade from missionary hymns into an architecture of its own. The himene tarava of Tahiti; hymn-derived, so form only.
+- **Grammar**: Three layers: a deep male drone, middle voices carrying the words, high soloists sliding above. Grunted rhythmic bass syllables; phrase ends drop in pitch. Staggered entries. Open air.
+- **Arc**: Clears: the phrases drop away and the drone ends it. Charges: the layers enter in turn until the soloists soar over the full choir.
+- **Suno recipe** (*hypothesis*): "a cappella mixed choir, deep bass drone, middle voices singing words, high gliding descant, grunted rhythmic bass syllables, English vocals"; style_influence 0.70, weirdness 0.50. Bass syllables of no language in lyrics. ⚑ Untested; listen for words of another language.
+- **Bed**: a soft low organ drone.
+
+#### Interlocking voices
+- **Essence**: Many equal voices, each repeating a short cell that interlocks with the others, with yodeled leaps. The polyphony of the Aka of the Central African forest; form only.
+- **Grammar**: Equal voices and interlocking cells make the whole; the cells hocket against each other and vary as they repeat. A steady cycle, handclaps. Wordless vowels. An open clearing.
+- **Arc**: Clears: voices drop out one by one, leaving one cell, then silence. Charges: voices enter in succession until the full web stands.
+- **Suno recipe** (*hypothesis*): "group vocal polyphony, interlocking repeating wordless lines, yodeling leaps, hocket, handclaps, many equal voices, open air"; style_influence 0.70, weirdness 0.55. Open-vowel cells in lyrics. ⚑ Untested.
+- **Bed**: a steady plucked harp cycle.
+
+#### Round
+- **Essence**: One melody sung against itself, voices entering at fixed delays so the tune makes its own harmony. An old English form, the rota, and a children's form across the West.
+- **Grammar**: Equal voices at one pitch, entering in turn; the tune falls into blocks that fit one chord loop. Steady simple meter. A bright circle of voices.
+- **Arc**: Clears: voices drop out one at a time until the last finishes alone. Charges: each entry adds a layer, and the full round repeats.
+- **Suno recipe** (*hypothesis*): "choral canon, staggered vocal entries, overlapping counterpoint, the same melody, unaccompanied, bright live room"; style_influence 0.75, weirdness 0.30. The stanza written out for each entry. ⚑ A strict canon is untested.
+- **Bed**: a soft sustained organ drone.
+
+#### Loop choir
+- **Essence**: One singer records a phrase, plays it back and sings over it, building a choir of themselves. A solo form grown from the loop pedal and the sampler.
+- **Grammar**: A base loop of hummed bass or beatbox, then harmony layers, then the lead. The first loop fixes the meter; stacked layers make the few chords; parts enter one at a time and repeat exactly. Close, dry mic.
+- **Arc**: Charges: its native arc: layer on layer. Clears: loops muted one by one back to the single voice.
+- **Suno recipe** (*hypothesis*): "one voice multi-tracked, layered vocal loops, hummed bass and beatbox loop, builds layer by layer, a cappella, close dry mic"; style_influence 0.70, weirdness 0.40.
+- **Bed**: a sustained synth pad.
+
+### A voice inside a cycle
+
+#### Twelve-bar blues
+- **Essence**: A three-line stanza, the first line sung twice and the third answering, over a twelve-bar cycle of three chords. From the rural Black South.
+- **Grammar**: One singer who plays: the voice sings two bars, the guitar answers two. I, IV and V in slack time; bent thirds and sevenths over major chords. A porch, close and dry.
+- **Arc**: Clears: the last stanza resolves home with a short guitar tag. Charges: by return, each stanza restating a little harder, the guitar's answers growing.
+- **Suno recipe** (*hypothesis*): "solo acoustic Delta blues, slide guitar answering the voice, twelve-bar, bent notes, close dry room"; style_influence 0.70, weirdness 0.30. The lyric in AAB stanzas: a line, the line again, the answering line.
+
+#### Plucked cycle
+- **Essence**: A free voice over a short plucked cycle that never stops. The Shona mbira, sacred and taken as form only, and the Mande griot's harp-lute ostinato.
+- **Grammar**: A fixed cycle: the mbira's two interlocking parts, three against two, buzzing, with a shaker; or the kora's rolling arpeggios. The voice declaims or yodels freely, its phrases ending off the cycle's. Close room.
+- **Arc**: Clears: the voice withdraws, the cycle thins and stops, without cadence. Charges: the cycle gathers variation and density, and the voice calls harder.
+- **Suno recipe** (*hypothesis*): "interlocking thumb piano cycle, buzzing metallic tone, shaker, free floating vocal over the loop", or "rolling harp-lute arpeggio ostinato, declaimed vocal"; style_influence 0.65, weirdness 0.40.
+
+#### Gong cycle
+- **Essence**: Time as nested cycles marked by gongs, the voice inside them. Javanese gamelan, with its female soloist and male chorus; its ritual pieces, form only.
+- **Grammar**: The great gong closes each cycle; smaller gongs divide it. Bronze metallophones in layered melody; five- and seven-tone tunings. A slow breathing pulse whose density can double or halve; the voice floats loosely against it.
+- **Arc**: Clears: the density broadens, the feel slows, the piece ends on the great gong. Charges: tempo and density rise.
+- **Suno recipe** (*hypothesis*): "gamelan, shimmering bronze gongs and metallophones, cyclic gong-marked time, a lone female voice among the bells, English vocals"; style_influence 0.65, weirdness 0.45; vocal_gender female. ⚑ The tunings will be approximate.
+
+#### Compás
+- **Essence**: Song over a twelve-count cycle of uneven accents, a cry at its heart. The deep song of flamenco, from Andalusia and its Romani communities.
+- **Grammar**: Solo voice, guitar and handclaps. Twelve counts, in the soleá family accented on 3, 6, 8, 10 and 12; Phrygian, closing on a major chord. Tense, ornamented lines; an opening cry on a vowel.
+- **Arc**: Clears: it slows into the Phrygian close, or stops dead on the cycle's last count. Charges: the claps intensify, the voice rises, the tempo quickens.
+- **Suno recipe** (*hypothesis*): "raw Andalusian flamenco vocal, flamenco guitar in a twelve-beat cycle, handclaps, Phrygian, ornamented cries, English vocals"; style_influence 0.70, weirdness 0.40. ⚑ A strong pull toward Spanish; the accents are untested.
+
+#### Hand-drum song
+- **Essence**: A high voice on very few notes, breaking into falsetto, over a hand drum's steady beat. The baguala and vidala of Argentina's Andean northwest; its ritual songs, form only.
+- **Grammar**: Solo or unison; three notes in the baguala, a few more in the vidala; short verses; glides and falsetto breaks. Duple or triple pulse. A thin voice against a dry drum.
+- **Arc**: Clears: the falsetto line drops back to the tonic and the drum stops. Charges: the verses repeat and the voice climbs.
+- **Suno recipe** (*hypothesis*): "sparse three-note melody, hand drum pulse, high plaintive solo voice with falsetto breaks and glides, dry open hillside, English vocals"; style_influence 0.70, weirdness 0.45. ⚑ The language may drift.
+- **Bed**: a steady strummed nylon guitar.
+
+#### Blossoming refrain
+- **Essence**: A composed song in one mode and one rhythmic cycle whose refrain returns more ornate each time. The South Indian kriti, devotional in its texts, so form only.
+- **Grammar**: Solo voice with violin, drone and barrel drum. The refrain, a higher section developing it, the long verse, the refrain again; each repeat of a line a richer variation. Metered in one cycle.
+- **Arc**: Charges: its native arc: the refrain returns richer each time. Clears: the ornament falls away until the refrain is sung plain.
+- **Suno recipe** (*hypothesis*): "South Indian classical song, solo voice, violin shadowing, tanpura drone, barrel drum, refrain returning richer, English vocals"; style_influence 0.65, weirdness 0.40. ⚑ The language may drift; listen for devotional words.
+
+#### Riff and break
+- **Essence**: Interlocking parts, mostly on a sixteenth-note grid, weight on the downbeat, hard stops. Funk, from 1960s Black American soul.
+- **Grammar**: A one- or two-chord vamp, Dorian or blues. Chopped guitar, the hook in the bass, horn stabs. The voice is a percussive part: shouts, answers to the band. Dry; the rests audible.
+- **Arc**: Charges: its native arc: parts layer in; each stop makes the return hit harder. Clears: a breakdown to drums and bass.
+- **Suno recipe** (*hypothesis*): "soul funk, 104 BPM, syncopated drums, muted bass groove, chicken-scratch guitar, punchy horn stabs, shouted call-and-response vocals, dry live mix, English vocals"; style_influence 0.75, weirdness 0.35. `[Break]` in lyrics. ⚑ Suno may drift to disco or smooth the stops.
+
+#### Turnaround
+- **Essence**: Functional harmony carries the song: chords move by fifths toward home, each section's end turning back to its start. The Tin Pan Alley and Broadway standard, taken up by jazz.
+- **Grammar**: Thirty-two bars, AABA; the bridge often ends on the dominant. ii–V–I as tension and release; the melody outlines the changes. Medium swing or a slow ballad. Warm room, voice in front.
+- **Arc**: Clears: its native arc: each chorus resolves; the last settles with a tag. Charges: a shout chorus, or the last chorus a key higher.
+- **Suno recipe** (*hypothesis*): "vocal swing standard, jazz vocal, walking upright bass, brushed swung drums, English vocals"; style_influence 0.75, weirdness 0.30. The bridge under `[Bridge]`. ⚑ Suno may lose the form and changes.
+
+### Time unfolding
+
+#### From stillness
+- **Essence**: A mode introduced note by note over a drone, without pulse; then a pulse; then speed. The opening of a Hindustani raga, sung on open vowels; form only.
+- **Grammar**: Solo voice over a tanpura. First unmetered, each phrase reaching one note further; then a steady pulse; then the tempo climbs until rhythm overtakes melody.
+- **Arc**: Charges: its native arc: stillness, pulse, acceleration. Clears: it stays in the stillness and ends on the tonic over the drone.
+- **Suno recipe** (*hypothesis*): "unmetered vocal improvisation on open vowels, tanpura drone, gradually accelerating"; style_influence 0.70, weirdness 0.40; duration 300, duration_strict false. Open-vowel lines under `[Unmetered]`, `[Steady Pulse]`, `[Accelerating]`. ⚑ In-clip acceleration is untested; listen for sargam or mantra syllables.
+
+#### Process
+- **Essence**: Music made by one audible rule applied slowly: two identical patterns drift out of step, or a figure grows a note at a time. The minimalism of the 1960s and after.
+- **Grammar**: A short repeating cell sung on vowels, or a looped spoken fragment; mallets or keyboard. A steady quick pulse, static consonant harmony; accents shift as the rule works. Bright, dry room.
+- **Arc**: Charges: the drift or growth itself, the patterns thickening. Clears: the rule runs backward, notes taken away until the cell is bare.
+- **Suno recipe** (*hypothesis*): "minimalist, drifting polyrhythmic patterns, interlocking wordless vocal ostinato, mallet percussion, electric piano, steady pulse, gradual additive process"; style_influence 0.70, weirdness 0.45. Open vowels in lyrics.
+
+#### Drone
+- **Essence**: A sustained tone or chord as the whole ground, a wordless voice laid over it, changing very slowly. Drone and ambient music, from held-tone organum to the sustained-tone experiments of the 1960s.
+- **Grammar**: A drone on root and fifth; the voice in long breaths on open vowels, close intervals beating against it; free-floating time and slight melodic movement. Static harmony. A vast, soft, enveloping room.
+- **Arc**: Clears: the voice drops out first, then the drone fades. Charges: voices join, the beating deepens, overtones surface.
+- **Suno recipe** (*hypothesis*): "ambient drone, sustained wordless voice, slowly evolving texture, beatless, unpulsed, vast soft reverb, meditative"; style_influence 0.70, weirdness 0.45. Open vowels in lyrics.
+
+#### Crescendo
+- **Essence**: A quiet cycling figure to which layers are added over minutes, rising to one great peak. The post-rock of guitar bands, from the 1990s on.
+- **Grammar**: Clean, delayed guitars on an ostinato; bass, then drums, entering in stages; two to four chords, often minor. The voice as distant wordless texture, or a few late lines.
+- **Arc**: Charges: its native arc: one long dynamic curve to a full-band peak. Clears: after the peak, a collapse to the opening figure and a long ring-out.
+- **Suno recipe** (*hypothesis*): "slow build from near silence, clean delayed guitar ostinato, bass then drums entering in stages, full-band climax, wordless vocal texture"; style_influence 0.70, weirdness 0.40; duration 330, duration_strict false. Open vowels in lyrics.
+
+### Made in the mix
+
+#### Motorik
+- **Essence**: A rigid, unchanging beat at a moderate tempo carries the whole song like a road. From German experimental rock of the early 1970s.
+- **Grammar**: Straight 4/4, the same pattern through every transition; a bass ostinato on one or two chords; guitars and synthesizers layered above. A sparse voice placed low, as texture. A tight, dry band.
+- **Arc**: Charges: layers accumulate on the unchanging beat; the build is texture, not rhythm. Clears: instruments leave one by one until only the beat remains, fading still moving.
+- **Suno recipe** (*hypothesis*): "motorik, unbroken 4/4 drum groove, repetitive bass ostinato, droning guitars, sparse detached vocal, forward motion, English vocals"; style_influence 0.70, weirdness 0.40.
+
+#### Dub
+- **Essence**: A song remade at the mixing desk: parts dropped out and thrown into echo, drum and bass left with ghosts. From Jamaican studios of the 1960s and 1970s.
+- **Grammar**: A slow one-drop pulse, heavy bass, off-beat chops; one or two chords. The voice comes in fragments, a phrase repeated into delay. The echo is the room; the space between hits is the form.
+- **Arc**: Clears: everything mutes but drum and bass, then the echo trails off alone. Charges: parts are thrown back in on the downbeat as the echo swells.
+- **Suno recipe** (*hypothesis*): "dub, deep sub bass, one-drop drums, tape echo, spring reverb, sparse dubwise mix, sudden instrument mutes, vocal fragments with delay trails"; style_influence 0.70, weirdness 0.50.
+
+#### Guitar wash
+- **Essence**: Many layers of guitar piled into one blur, with a soft voice mixed into it as one more texture. The shoegaze of British indie rock, late 1980s and early 1990s.
+- **Grammar**: Wide, heavily effected guitar layers; drums compressed and low; a breathy doubled voice with a plain, sweet melody inside the wash. Steady 4/4, few chords. No real room: an artificial wash.
+- **Arc**: Charges: layers accumulate until voice and guitars cannot be told apart. Clears: the wash strips back to one bare chord and decays into feedback.
+- **Suno recipe** (*hypothesis*): "shoegaze, wall of distorted guitars, washed-out reverb, breathy buried vocals, dreamy, swirling, melody inside noise"; style_influence 0.70, weirdness 0.45.
+
+#### Chant hook
+- **Essence**: A kick on every beat and a very short vocal phrase repeated as the hook. House music, from the Chicago clubs of the early 1980s.
+- **Grammar**: 4/4 at 120 to 130 BPM; off-beat hats, claps; one or two chords. A hook of one to five syllables, chopped and repeated on an 8- or 16-bar grid. A breakdown without the kick, then the return.
+- **Arc**: Charges: the filter opens, the phrase repeats faster, the drop restores the groove. Clears: the kick drops away, pad and voice hold alone, then stop.
+- **Suno recipe** (*hypothesis*): "four-on-the-floor house, 124 BPM, repeated vocal chant hook, offbeat hi-hats, filtered build, breakdown and drop, warm pads"; style_influence 0.70, weirdness 0.35.
+
+#### Flow over a beat
+- **Essence**: A voice organized by syllable, stress and rhyme on a drum grid, not by melody. Hip-hop MCing, from 1970s Bronx parties.
+- **Grammar**: Spoken verses, usually sixteen bars, around a short chanted or sung hook. About four stresses a line, internal rhyme; the flow sits in the grid or pushes against it. A short loop; dry, forward drums; the voice close.
+- **Arc**: Charges: rhyme and syllables thicken bar by bar. Clears: the flow thins to rests, the beat sheds parts.
+- **Suno recipe** (*hypothesis*): "rap vocals, spoken flow, internal multisyllabic rhyme, dusty drum break, boom bap, English vocals"; style_influence 0.75, weirdness 0.35. `[Verse]` and `[Hook]` tags; clean lyrics. ⚑ Suno may sing, and rhyme only at line ends.
+- **Bed**: a dusty sampled piano loop.
+
+## Craft Standards
+
+What turns a grammar into a good song. They hold for every song; where a grammar's own rule differs, as a buried voice in a guitar wash, the grammar's rule stands and the rest still hold.
+
+1. **Commit to the grammar's own rules, above all its economy.** A form announces itself by its conventions. Do what this grammar does and only that: a ballad with no bridge runs verse to verse, a chant stands on the voice and its held tone, and a song's hook, where it has one, is a single hook. This holds for the concept and for the first two notches of `suno-sigils`' ladder; the third notch is the one concession to what Suno will carry.
+2. **One melodic idea, and room around it.** One motif simple enough to hum, returned to and varied. Rests, sparse accompaniment and unfilled bars let it be heard.
+3. **The voice on the clearest tier.** The arrangement leaves the voice its register and its moments, and the clarity comes from that room. The line sits where its vowels stay clear.
+4. **Proportion over ornament.** Decide how long each part is and what returns before adding texture. A return is earned by a departure, and the ending is chosen and arrived at.
+5. **Prosody.** The lyric sets how the words will sing. Put stressed syllables and the weightiest words where the line's beats fall, keep lines that answer each other of like length, end a phrase on an open vowel that can be held, and let punctuation mark the breaths. A wordless line gives its longest, most open vowels to its weight.
+6. **Judge the recording alone.** What the song is, is what is heard. The concept is the yardstick and the recording is the thing measured.
+
+## Suno Idioms
+
+Working heuristics for Suno's model behavior (targeting Max Mode with
+`variety` at 0), stated as general craft guidance so a renderer can weigh
+them. "Short" means a clip that ends before its last section.
+
+- **The style as written.** A `variety` above 0 lets Suno rewrite the
+  hand-written `style` for each clip; at 0 the style is sent as written.
+- **A soft duration.** Setting `duration_strict: false` with a target
+  `duration` acts as a soft target that Max Mode tracks closely.
+- **A duration is a cap, and only a cap.** A strict duration cuts off a
+  clip that overruns and leaves short clips short, by Suno's own
+  description.
+- **Dense wording beside exclusions.** Combining dense analytical wording
+  (intervals, part interactions, modes, and meters together) with a long
+  `negative_style` list tends to produce short clips; keeping
+  `negative_style` empty beside dense analytical wording lets clips run
+  full length. Plain descriptive styles and lighter terms (a single mode
+  or form word) remain compatible with short `negative_style` lists.
+- **Woven or unaccompanied voices need analytical wording.** Analytical
+  vocal-texture wording preserves voice-only textures more reliably than
+  plain descriptions, which often return accompanied.
+- **Positive wording beats exclusions.** An instrument or room named in
+  `negative_style` often appears anyway; state the desired lineup and room
+  positively in `style`, and reserve `negative_style` for a small set of
+  neighboring genres or production habits.
+- **Named elements and modes can drift.** Individual instruments,
+  accompaniment beds, and named modes may be omitted or drifted; pair a
+  mode with a genre that implies it.
+- **A tempo as a BPM number tracks closely.** Explicit BPM figures are
+  usually met within about one beat per minute.
+- **An arc from section tags alone.** Lyric section tags can carry a
+  thinning arc and clean close even when `style` holds no arc wording.
+- **Watched habits.** Added reverberation (room sound added when a dry
+  room is requested) and the double pulse (a slow song measured at twice
+  its felt pulse), tracked as `suno-sigils` records them.
