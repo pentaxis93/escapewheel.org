@@ -1,9 +1,9 @@
 #!/bin/sh
 # Checks the repository, from its root: formatting, lints and tests; the
 # sitting script's tests; take-entry's and take-release's tests; the tokens'
-# contrast; the site's sources; the link
-# helper's tests; the icons kept, which are what the small mark draws; two
-# renders alike, byte for byte, cards included; two renders alike of a
+# contrast; the site's sources; that those sources check from the
+# tracked files alone; the link helper's tests; the icons kept, which are
+# what the small mark draws; two renders alike, byte for byte, cards included; two renders alike of a
 # made-up Wheel with chords, which the browser tests also read; the decision
 # records against the README's index; the craft's own check; the song's
 # frame against ffmpeg and ffprobe from PATH or Nix at
@@ -41,6 +41,7 @@ sh tools/test/test-adr-index.sh
 python3 craft/bin/check
 target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json
 target/bin/site check
+sh tools/test/test-one-repository.sh
 node tools/frames/icons.mjs --check
 rm -rf target/check-a target/check-b
 target/bin/site render --out target/check-a
