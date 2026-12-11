@@ -1,8 +1,9 @@
 # Project instructions
 
 This repository is the source of escapewheel.org: the site, the Wheel's kept
-faces with their code, and the Escape Wheel. [README.md](README.md) maps its
-layout and gives its commands. [docs/site.md](docs/site.md) is the reference
+faces with their code, the Escape Wheel, and the craft that makes them.
+[README.md](README.md) maps its layout and gives its commands.
+[docs/site.md](docs/site.md) is the reference
 for what an entry, a domain of the Wheel and a published page are, and
 [docs/new-entry.md](docs/new-entry.md) is the routine that carries a new entry
 to the site.
@@ -16,8 +17,8 @@ commit pinned in `tools/song-release/ffmpeg-pin`.
 Where `PLAYWRIGHT_BROWSERS_PATH` does not already provide them, install them
 once in `tools/frames/` with
 `corepack pnpm exec playwright install chromium chromium-headless-shell`.
-It also needs `SIGIL_CRAFT`, naming a checkout of sigil-craft, the private
-repository that keeps the voice's rules for `site check`.
+It also needs Python 3, for the craft's own check. It needs nothing outside
+the repository but those tools.
 
 Delivery: Radicle patches to `main` of `rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`, by
 the WeForge pack's radicle skill. A change is done once its patch is merged.
@@ -38,6 +39,11 @@ cannot be taken back by a later change, so it is kept out from the start.
 - Nothing of a personal face outside the Wheel's workings is committed.
 - No credential, private host address or work-store identifier appears in a
   file, a commit message or a patch.
+- The craft, under `craft/`, is held to the same rule. A skill, the voice
+  reference, and every file beside them hold nothing from a working's
+  private folder, name no book as one the operator holds, and hold nothing
+  of the private reference's kept text beyond what a page of the site
+  quotes.
 
 ## Kept and pinned bytes
 
@@ -50,12 +56,22 @@ cannot be taken back by a later change, so it is kept out from the start.
 - The site's icons are drawn from the small mark, never edited by hand
   ([docs/site.md](docs/site.md#publishing)).
 
+## The craft
+
+`craft/` is the craft of the Wheel's workings and of the site's text
+([ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)).
+[craft/AGENTS.md](craft/AGENTS.md) holds its rules for a change, which hold
+beside these. The crafting circle reads it from a checkout of this
+repository that follows `main`, so a patch that changes `craft/` is merged
+outside the circle's hours, which the city's Mayor keeps. The craft's
+skills are a circle's alone: nothing links `craft/skills/` into a
+harness's skills on a host.
+
 ## Writing here
 
 - The repository's text is in American English with the serial comma. The
-  site's prose follows the voice reference that sigil-craft keeps at
-  `voice/voice.md`, with its companion `voice/voice-passages.md`, and the
-  further rules of
+  site's prose follows the voice reference at `craft/voice/voice.md`, with
+  its companion `craft/voice/voice-passages.md`, and the further rules of
   [docs/new-entry.md](docs/new-entry.md#what-holds-for-every-entry).
 - A document that holds a decision of the operator's gives its date and
   reason beside the rule it sets. A later decision is recorded beside it,

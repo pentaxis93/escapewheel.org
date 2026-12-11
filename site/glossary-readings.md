@@ -3,8 +3,8 @@
 The second reader's reading of each sealed term in `site/glossary.toml`,
 under the term's name and the seal its reading passed. A term read again has
 its reading replaced here; the repository's history keeps the earlier one.
-The procedure is the glossary pass, which the craft keeps privately
-([ADR 0024](../docs/adr/0024-the-craft-s-rules-are-kept-privately.md)).
+The procedure is the glossary pass, which the craft keeps
+([ADR 0025](../docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)).
 
 ## Ākāśa (146f6c149142)
 

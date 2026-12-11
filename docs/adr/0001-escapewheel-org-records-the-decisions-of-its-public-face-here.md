@@ -4,7 +4,15 @@ Date: 2026-12-01
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-09.
+
+Amended 2026-12-09 by
+[ADR 0025](0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md):
+decisions of the craft, how a working is crafted, are recorded with the
+craft, under `craft/`, in this repository. The decision ADR 0007 recorded
+stands there with the glossary pass. The sentences below that place the
+craft's records in `sigil-craft` say what held from 8 December 2026 until
+this amendment.
 
 ## Context
 

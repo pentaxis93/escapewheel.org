@@ -4,7 +4,7 @@ Date: 2026-12-02
 
 ## Status
 
-Accepted, amended 2026-12-05.
+Accepted, amended 2026-12-05 and 2026-12-09.
 
 Amended 2026-12-05: the operator decided (17:12Z, and 17:41Z on the
 design) that a published entry may change in a second way beside the
@@ -43,6 +43,11 @@ correction, which would have the operator read every entry before it
 lands, and over changing no record.
 [The routine](../new-entry.md#passing-a-published-entry-again-against-the-voice)
 gives the steps.
+
+Amended 2026-12-09 by
+[ADR 0025](0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md):
+the voice reference that a re-pass reads is kept in this repository, at
+`craft/voice/voice.md`.
 
 ## Context
 

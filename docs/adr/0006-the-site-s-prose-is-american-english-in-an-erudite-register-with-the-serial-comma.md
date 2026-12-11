@@ -4,7 +4,7 @@ Date: 2026-11-27
 
 ## Status
 
-Accepted, amended 2026-12-03.
+Accepted, amended 2026-12-03 and 2026-12-09.
 
 Recorded on 2026-12-01, after the fact, from the sigil-library design
 ([2026-11-25-sigil-library-design.md](../superpowers/specs/2026-11-25-sigil-library-design.md)),
@@ -16,6 +16,11 @@ Amended 2026-12-03 by ADR 0015, which
 withdrawn from the current tree: the site's prose was held to one voice
 reference, and `site check` held its enumerable part. That reference is
 now kept privately, and the register stands.
+
+Amended 2026-12-09 by
+[ADR 0025](0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md):
+the voice reference is kept in this repository, at `craft/voice/voice.md`.
+The register stands.
 
 ## Context
 

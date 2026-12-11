@@ -16,6 +16,7 @@ faces' code, and documents the Wheel itself.
 | `design/` | The design system: its tokens, components, fonts, mark, icons and specimen ([design/README.md](design/README.md)). |
 | `site/` | The site's settings, page template, copy, and its scripts: the face module, search and share. `site/wheel/` is the Wheel's topology: its five domains, the Hub and the four Quarters, with their anchor seeds, passes and stations in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. |
 | `tools/` | `tokens`, `site`, and `song-release` (Rust), the take tools `take-entry.sh` and `take-release.sh`, the frames driver, and face-code's tools. |
+| `craft/` | The craft that makes the workings and the site's text: its skills, the voice reference, the glossary pass, and its own rules and check ([craft/README.md](craft/README.md), [ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)). |
 | `proof/`, `vendor/wff_web/` | face-code's proof page, and the pinned renderer. |
 
 ## Commands
@@ -27,7 +28,7 @@ host, so the tools are built with `tools/build-tool.sh` and run from
 ```sh
 sh tools/build-tool.sh site            # target/bin/site
 sh tools/build-tool.sh song-release    # target/bin/song-release
-target/bin/site check                  # the sources, and the voice by SIGIL_CRAFT
+target/bin/site check                  # the sources, and the voice by craft/voice/
 target/bin/site seal <name>            # a glossary term's seal
 target/bin/site sources [<lineage>]    # the glossary's sources, by lineage
 sh tools/glossary-links.sh list [<page>]  # the rendered site's term links
@@ -36,7 +37,7 @@ target/bin/site preview [--audio <dir>] # the preview, on the tailnet and loopba
 target/bin/site song <file>            # whether a song may be placed, and its hash and size
 target/bin/site song --served <entry>  # whether the live site serves an entry's song
 target/bin/site render --out <dir>     # the site, with its cards
-target/bin/site publish                # canonical main's rendering, to pages, with SIGIL_CRAFT
+target/bin/site publish                # canonical main's rendering, to pages
 bin/check                              # every check and test
 ```
 
@@ -59,7 +60,8 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
-| [0024](docs/adr/0024-the-craft-s-rules-are-kept-privately.md) | The craft's rules are kept privately | 2026-12-08 | Accepted, amended |
+| [0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md) | The craft is kept in this repository, and a commit is checked by the rules it holds | 2026-12-09 | Accepted |
+| [0024](docs/adr/0024-the-craft-s-rules-are-kept-privately.md) | The craft's rules are kept privately | 2026-12-08 | Superseded |
 | [0023](docs/adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md) | A song goes up on YouTube by a job that reads the live site | 2026-12-05, 2026-12-06 | Accepted |
 | [0022](docs/adr/0022-each-method-has-a-section-and-an-entrys-engine-links-to-it.md) | Each method has a section, and an entry's Engine links to it | 2026-12-07 | Accepted |
 | [0021](docs/adr/0021-a-page-names-its-assets-by-their-bytes-and-publishing-keeps-earlier-sets.md) | A page names its assets by their bytes, and publishing keeps earlier sets | 2026-12-06 | Accepted |
@@ -80,4 +82,4 @@ numbers.
 | [0004](docs/adr/0004-a-face-is-kept-as-its-code-and-an-entry-draws-it-live-from-that-code.md) | A face is kept as its code, and an entry draws it live from that code | 2026-11-24, 2026-11-25 | Accepted, amended |
 | [0003](docs/adr/0003-the-site-is-the-wheel-s-sigil-library-and-the-notes-of-its-workings.md) | The site is the Wheel's sigil library and the notes of its workings | 2026-11-22, 2026-11-24 | Accepted, amended |
 | [0002](docs/adr/0002-machinery-built-for-escapewheel-org-is-written-in-rust.md) | Machinery built for escapewheel.org is written in Rust | 2026-12-01 | Accepted, amended |
-| [0001](docs/adr/0001-escapewheel-org-records-the-decisions-of-its-public-face-here.md) | escapewheel.org records the decisions of its public face here | 2026-12-01 | Accepted |
+| [0001](docs/adr/0001-escapewheel-org-records-the-decisions-of-its-public-face-here.md) | escapewheel.org records the decisions of its public face here | 2026-12-01 | Accepted, amended |

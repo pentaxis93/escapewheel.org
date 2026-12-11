@@ -4,7 +4,12 @@ Date: 2026-12-08
 
 ## Status
 
-Accepted, amended 2026-12-08.
+Superseded
+
+[ADR 0025](0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)
+supersedes this record, by the operator's decision of 9 December 2026: the
+craft is kept in this repository. The record is kept as it stood, amended
+2026-12-08.
 
 Recorded on 2026-12-08 from the operator's decision of that day. It
 supersedes ADR 0015, which is withdrawn from the current tree.

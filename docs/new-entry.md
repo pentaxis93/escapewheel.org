@@ -58,14 +58,13 @@ order of work. No 6 Cupel was the first entry carried this way.
   the hash `working.toml` gives and nothing else there
   ([The song's audio](#the-songs-audio)).
 - **The voice is the site's.** Every section is written and read against
-  the voice reference (`voice/voice.md` in sigil-craft), which the craft
-  keeps privately; read it on Babbie from a checkout of sigil-craft at
-  `main`. Its companion (`voice/voice-passages.md` in sigil-craft) shows
+  the voice reference ([craft/voice/voice.md](../craft/voice/voice.md)).
+  Its companion
+  ([craft/voice/voice-passages.md](../craft/voice/voice-passages.md)) shows
   the voice at the length of a section. `site check` holds the part of it
-  a machine can, reading it from the checkout that `SIGIL_CRAFT` names, and
-  fails without it; the rest is held by a reading of the draft against the
-  reference. Public text states nothing of what the reference holds
-  ([ADR 0024](adr/0024-the-craft-s-rules-are-kept-privately.md)).
+  a machine can, reading it from the tree it checks; the rest is held by a
+  reading of the draft against the reference
+  ([ADR 0025](adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)).
 - **Every term is defined.** Every term of art the entry uses is defined
   in the glossary by the glossary pass, or reported (step 7).
 - **The site's English.** American spelling and the serial comma, as the
@@ -449,9 +448,9 @@ item, or a `crafting.md` that has no list to set the item after, is a gap
 format: an entry with a `[song]` holds the Sonic Transmutation once, and an
 entry without one holds none.
 
-Read the copied draft against the voice reference (`voice/voice.md` in
-sigil-craft), clause by clause, with its companion (`voice/voice-passages.md`
-there) beside it. A sentence that fails that reading is left out, or rewritten
+Read the copied draft against the voice reference (`craft/voice/voice.md`),
+clause by clause, with its companion (`craft/voice/voice-passages.md`)
+beside it. A sentence that fails that reading is left out, or rewritten
 without the failure where it also carries the working's own content, and
 reported under section 10.
 
@@ -472,9 +471,8 @@ the Escape Wheel:
    face after the lines of every station before it, and a later casting
    after the lines of its station's earlier castings; either goes before
    the lines of the faces with no station, which stand last.
-3. Run `target/bin/site check`, with `SIGIL_CRAFT` set to a checkout of
-   sigil-craft, which refuses a list, an entry, or a
-   manifest that do not agree.
+3. Run `target/bin/site check`, which refuses a list, an entry, or a manifest
+   that do not agree.
 
 At a return, the line numbers of the prayers after the one placed move by
 one. Nothing reads those numbers but Prayer Wheel's own log.
@@ -597,8 +595,8 @@ For Cupel every fact held.
 Run the glossary pass on the entry, now that its facts of form stand: it
 finds the terms of art the entry uses and the render leaves bare, defines
 them, and confirms from the rendered entry what now links. The craft keeps
-it privately; read it on Babbie from the checkout of sigil-craft that
-`SIGIL_CRAFT` names, at `glossary/glossary-pass/SKILL.md`
+it at
+[craft/glossary/glossary-pass/SKILL.md](../craft/glossary/glossary-pass/SKILL.md)
 ([site.md](site.md#the-glossary-pass)). The gathering and the
 research may begin as soon as the draft is taken from the working's
 folder, in the wait for the sealing. The entry goes up at the sealing with
@@ -609,8 +607,8 @@ patch's description and into that mail.
 ## 8. Check, look, and patch
 
 ```sh
-SIGIL_CRAFT=<checkout of sigil-craft> target/bin/site check
-SIGIL_CRAFT=<checkout of sigil-craft> bin/check
+target/bin/site check
+bin/check
 ```
 
 The render serves each face's fonts cut to the strings its texts can set
@@ -633,9 +631,9 @@ can state the new face truly: what its package declares and what its code
 reads. Where it refuses the face, that section says what each refusal asks.
 The page lists the face from the entry alone, with no step of its own.
 
-Read the entry once more against the voice reference (`voice/voice.md` in
-sigil-craft), clause by clause, with its companion
-(`voice/voice-passages.md` there) beside it. Check the routine's form as well: the Formulation opens with
+Read the entry once more against the voice reference (`craft/voice/voice.md`),
+clause by clause, with its companion (`craft/voice/voice-passages.md`)
+beside it. Check the routine's form as well: the Formulation opens with
 the statement of intent as a block quote, since the entry's head sets that
 quote and rests on it. A draft whose Formulation opens otherwise is reported
 among [the gaps](#10-the-gaps), and the entry is not held back for it: the
@@ -734,7 +732,7 @@ Then check, patch, merge, and publish as steps 8 and 9 give them.
 ## Passing a published entry again against the voice
 
 A published entry may be read again against the voice reference
-(`voice/voice.md` in sigil-craft) and brought within it. This is a
+(`craft/voice/voice.md`) and brought within it. This is a
 re-pass of voice, the operator's decision of 5 December 2026, recorded in
 [ADR 0014](adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md).
 

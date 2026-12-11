@@ -1267,35 +1267,31 @@ station's and an entry's alike.
 ### The glossary pass
 
 The glossary pass is the procedure that writes to the file. The craft keeps
-it privately, in the repository sigil-craft at
-`glossary/glossary-pass/SKILL.md`, with the files it draws on
-([ADR 0024](adr/0024-the-craft-s-rules-are-kept-privately.md) records the
-operator's decision of 8 December 2026 and its reason); read it from the
-checkout that `SIGIL_CRAFT` names. A change to a term, new or old, runs it,
-whether for an entry newly written, for a pass over what is published, or
-because `site check` refuses a term changed after its reading.
+it in this repository, at `craft/glossary/glossary-pass/SKILL.md`, with the
+files it draws on beside it
+([ADR 0025](adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)).
+A change to a term, new or old, runs it, whether for an entry newly
+written, for a pass over what is published, or because `site check` refuses
+a term changed after its reading.
 
 ## The voice
 
 The site's text is held to a voice reference, with a companion of model
-passages. The craft keeps both privately, in the repository sigil-craft, at
-`voice/voice.md` and `voice/voice-passages.md`, and neither is in this
-repository or on the site
-([ADR 0024](adr/0024-the-craft-s-rules-are-kept-privately.md) records the
-operator's decision of 8 December 2026 and its reason). The check's
-machinery stays here. No page or document of the site states a method of
-writing or promises objectivity.
+passages. The craft keeps both in this repository, at
+`craft/voice/voice.md` and `craft/voice/voice-passages.md`
+([ADR 0025](adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)
+records the operator's decision of 9 December 2026 and its reason). The
+site serves neither.
 
-`site check` reads the voice's rules and cases from a checkout of
-sigil-craft whose path the environment variable `SIGIL_CRAFT` names. It
-reads `voice/voice.md` there, its fenced `rules` block and its fenced
-`cases` block, and `voice/voice-passages.md`, the companion, whose labeled
-passages it holds to the same rules. Without `SIGIL_CRAFT`, or where those
-files cannot be read, `site check` reports one problem and fails.
-`site publish` checks the voice the same way before it publishes and
-refuses without it, so every publish is checked. `site render` and
-`site preview` do not read the voice. `bin/check` therefore needs
-`SIGIL_CRAFT`; on Babbie, that is a checkout of sigil-craft at `main`.
+`site check` reads the voice's rules and cases from the tree it checks. It
+reads `craft/voice/voice.md`, its fenced `rules` block and its fenced
+`cases` block, and `craft/voice/voice-passages.md`, the companion, whose
+labeled passages it holds to the same rules. Where either file cannot be
+read, `site check` reports one problem and fails. `site publish` checks the
+commit it publishes the same way, by the reference that commit holds, so
+every publish is checked and its commit names the rules that checked it.
+`site render` and `site preview` do not read the voice. Nothing outside
+the repository is read for it.
 
 `site check` reads every text a page shows, where it is written: the pages'
 copy, including the operator's welcome at the door
@@ -1422,7 +1418,7 @@ From a clean checkout of the seed's canonical `main`:
 ```sh
 (cd tools/frames && corepack pnpm install --frozen-lockfile)
 sh tools/build-tool.sh site
-SIGIL_CRAFT=<a checkout of sigil-craft at main> target/bin/site publish
+target/bin/site publish
 ```
 
 It renders that commit, draws the cards, commits the rendering to
