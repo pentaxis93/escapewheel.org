@@ -140,6 +140,9 @@
    row that wraps. */
 .station-head { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 0; min-width: 0; width: 100%; }
 .station-head .name { min-width: 0; }
+/* A station not made yet is named in quiet ink; one came for still takes the
+   accent, below. */
+:where(.turn, .station):not(.made) .station-head .name { color: var(--color-ink-quiet); }
 .station-num { flex: none; margin-right: 8px; font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); font-variant-numeric: tabular-nums; letter-spacing: .04em; color: var(--color-ink-quiet); }
 .station-head .soon { min-width: 0; margin: 0 0 0 var(--space-3); overflow-wrap: anywhere; }
 .station-faces { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); }

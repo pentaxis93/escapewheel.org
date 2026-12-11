@@ -7,6 +7,16 @@
 .tag-page .up:hover { text-decoration: underline; text-underline-offset: 4px; }
 .tag-page > h1 { margin: 0 0 var(--space-8); }
 .tag-page > .stations { margin-top: var(--space-8); max-width: calc(var(--measure-text) * 1ch + var(--well-size) + var(--space-6)); border-top-color: var(--color-ink-quiet); }
+/* A tag's row is a face beside its station's name, line and entry, as it was
+   before a part's page set its stations in one cell: the face first on a
+   narrow screen, and on a wide one after the text. */
+.tag-page .station.made { grid-template-columns: var(--well-size) minmax(0, 1fr); align-items: center; column-gap: var(--space-4); padding-block: var(--space-4); }
+.tag-page .station .entry-link { margin-top: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
+.tag-page .station .entry-link .number { letter-spacing: .1em; }
+@media (min-width: 721px) {
+  .tag-page .station.made { grid-template-columns: minmax(0, 1fr) var(--well-size); column-gap: var(--space-6); }
+  .tag-page .station.made > .face-link { order: 2; }
+}
 .tag-page .name .number { font: var(--font-weight-medium) var(--type-number)/1 var(--font-data); color: var(--color-ink-quiet); letter-spacing: .1em; }
 /* The list is as wide as the text's measure, so it takes the text's face and its values the mono.
    The values flow along the line and wrap, each whole, under one rule. */
