@@ -1730,6 +1730,20 @@ fn stands<'a>(parts: &'a [Part], entries: &'a [Kept]) -> Option<(Place<'a>, Vec<
     Some((place, of))
 }
 
+/// The station the marker `Coming soon` stands beside: the one whose
+/// sequence number is one more than the frontier's, wherever the sources
+/// list it. None when the Wheel has no face at a station, or when no
+/// station carries that number, as when the frontier is the last station.
+fn soon_station<'a>(parts: &'a [Part], entries: &[Kept]) -> Option<&'a Station> {
+    let (place, _) = stands(parts, entries)?;
+    let next = place.station.seq? + 1;
+    parts
+        .iter()
+        .flat_map(|p| &p.facts.sets)
+        .flat_map(|s| &s.stations)
+        .find(|s| s.seq == Some(next))
+}
+
 /// A part's stations by pass, each pass in the Wheel's order: whether each
 /// is made, which is to say has its entry.
 fn made(part: &Part, entries: &[(Entry, Option<Face>)]) -> Vec<Vec<dial::Tick>> {
@@ -1976,10 +1990,14 @@ enum Ledger<'a> {
         soon: &'a mut Soon,
         open: bool,
     },
-    /// On its part's page: each station under its anchor, with its line.
-    /// The strands' headings are headings, and link their terms where each
-    /// first stands on the page.
-    Page { links: &'a Links },
+    /// On its part's page: each station as one cell under its anchor, with
+    /// its line. The strands' headings are headings, and link their terms
+    /// where each first stands on the page. `soon` is the station the marker
+    /// stands beside, if it stands on this page.
+    Page {
+        links: &'a Links,
+        soon: Option<&'a Station>,
+    },
 }
 
 /// A pass of two strands, as a ledger of its turns. Its first strand is its
@@ -2001,6 +2019,7 @@ fn ledger(sets: &[&Set], entries: &[(Entry, Option<Face>)], mut mode: Ledger) ->
     // A pass with a face keeps a column for its faces, so that every name
     // in it stands in one line with the others.
     let faced = turns
+        && matches!(mode, Ledger::Map { .. })
         && sequence
             .iter()
             .any(|(_, w)| !entries_of(w, entries).is_empty());
@@ -2017,7 +2036,7 @@ fn ledger(sets: &[&Set], entries: &[(Entry, Option<Face>)], mut mode: Ledger) ->
                 "<div class=\"strand-head {side}\">{mark}{}</div>",
                 escape(heading)
             ),
-            Ledger::Page { links } => writeln!(
+            Ledger::Page { links, .. } => writeln!(
                 out,
                 "<h3 class=\"strand-head {side}\">{mark}{}</h3>",
                 markdown::link_plain(heading, links)
@@ -2028,16 +2047,16 @@ fn ledger(sets: &[&Set], entries: &[(Entry, Option<Face>)], mut mode: Ledger) ->
         out.push_str("<ol class=\"turns\">\n");
         for (strand, station) in sequence {
             let side = SIDES[strand];
-            let mark = breath(side);
-            let strand_of = format!(
-                "<span class=\"strand-of\">{}: </span>",
-                escape(headings[strand])
-            );
-            let name = escape(&station.name);
-            let of = entries_of(station, entries);
-            let (face, link, class) = unit(&of);
             let _ = match &mut mode {
                 Ledger::Map { path, soon, .. } => {
+                    let mark = breath(side);
+                    let strand_of = format!(
+                        "<span class=\"strand-of\">{}: </span>",
+                        escape(headings[strand])
+                    );
+                    let name = escape(&station.name);
+                    let of = entries_of(station, entries);
+                    let (face, link, class) = unit(&of);
                     let what = if of.is_empty() {
                         format!(
                             "<a class=\"name\" href=\"{path}#{}\">{name}</a>{}",
@@ -2053,17 +2072,15 @@ fn ledger(sets: &[&Set], entries: &[(Entry, Option<Face>)], mut mode: Ledger) ->
                         "<li class=\"turn {side}{class}\">{mark}{face}<div class=\"what\">{strand_of}{what}</div></li>"
                     )
                 }
-                Ledger::Page { links, .. } => {
-                    let line = station.line.as_deref().map_or_else(String::new, |l| {
-                        format!(
-                            "<span class=\"line\">{}</span>",
-                            markdown::link_plain(l, links)
-                        )
-                    });
+                Ledger::Page { links, soon } => {
+                    let strand = Strand {
+                        side,
+                        heading: headings[strand],
+                    };
                     writeln!(
                         out,
-                        "<li class=\"turn {side}{class}\" id=\"{}\">{mark}{face}<div class=\"what\">{strand_of}<span class=\"name\">{name}</span>{line}{link}</div></li>",
-                        station.anchor()
+                        "{}",
+                        cell(station, Some(&strand), entries, *soon, links).trim_end()
                     )
                 }
             };
@@ -2128,45 +2145,96 @@ fn published_of<'a>(
     found
 }
 
-/// One station of a list, under its anchor.
-fn station_item(station: &Station, entries: &[(Entry, Option<Face>)], links: &Links) -> String {
-    let line = station
-        .line
-        .as_deref()
-        .map(|l| {
-            format!(
-                "<span class=\"line\">{}</span>",
-                markdown::link_plain(l, links)
-            )
-        })
-        .unwrap_or_default();
-    let anchor = station.anchor();
-    let name = escape(&station.name);
+/// The strand a braided pass's station stands in: its side, `a` for the
+/// clearing and `b` for the charging, and its heading.
+struct Strand<'a> {
+    side: &'static str,
+    heading: &'a str,
+}
+
+/// A station of a domain's page as one cell, whether it holds no face, one,
+/// or a chord, under its anchor. Its head holds its number where it is made,
+/// its name, the marker where `soon` is this station, and, in a braided
+/// pass, its strand, said here once. Then its line, and where it is made,
+/// each of its faces in casting order: the dial, linked for a pointer, over
+/// the face's own name, which is the link a keyboard meets. A station of a
+/// braided pass stands in the ledger, so its breath leads its cell; a
+/// station of a plain list has neither breath nor strand.
+fn cell(
+    station: &Station,
+    strand: Option<&Strand>,
+    entries: &[Kept],
+    soon: Option<&Station>,
+    links: &Links,
+) -> String {
     let of = entries_of(station, entries);
-    if of.len() > 1 {
-        let (faces, link, class) = unit(&of);
-        return format!(
-            "<li class=\"station{class}\" id=\"{anchor}\">\n{faces}<div class=\"what\"><span class=\"name\">{name}</span>{line}{link}</div>\n</li>\n"
-        );
-    }
-    match of.first() {
-        Some((entry, face)) => format!(
-            "<li class=\"station made\" id=\"{anchor}\">\n{}<div class=\"what\"><span class=\"name\">{name}</span>{line}<a class=\"entry-link\" href=\"{}\">{}</a></div>\n</li>\n",
-            small_linked(face.as_ref(), entry),
-            entry_path(entry),
-            numbered(entry),
+    let class = match of.len() {
+        0 => "",
+        1 => " made",
+        _ => " made chord",
+    };
+    let num = of
+        .first()
+        .and_then(|(entry, _)| number(entry))
+        .map_or_else(String::new, |n| {
+            format!("<span class=\"station-num\">{}</span> ", escape(&n))
+        });
+    let marker = if soon.is_some_and(|s| std::ptr::eq(s, station)) {
+        SOON
+    } else {
+        ""
+    };
+    let strand_of = strand.map_or_else(String::new, |s| {
+        format!("<span class=\"strand-of\">{}</span>", escape(s.heading))
+    });
+    let line = station.line.as_deref().map_or_else(String::new, |l| {
+        format!(
+            "<span class=\"line\">{}</span>",
+            markdown::link_plain(l, links)
+        )
+    });
+    let faces = if of.is_empty() {
+        String::new()
+    } else {
+        let items: String = of
+            .iter()
+            .map(|(entry, face)| {
+                format!(
+                    "<li>{}<a class=\"face-name\" href=\"{}\">{}</a></li>",
+                    small_linked(face.as_ref(), entry).trim_end(),
+                    entry_path(entry),
+                    escape(&entry.facts.name)
+                )
+            })
+            .collect();
+        format!("<ul class=\"station-faces\">{items}</ul>")
+    };
+    let head = format!(
+        "<div class=\"station-head\">{num}<span class=\"name\">{}</span>{marker}{strand_of}</div>",
+        escape(&station.name)
+    );
+    let anchor = station.anchor();
+    match strand {
+        Some(s) => format!(
+            "<li class=\"turn {side}{class}\" id=\"{anchor}\"><span class=\"breath {side}\" aria-hidden=\"true\"></span><div class=\"what\">{head}{line}{faces}</div></li>\n",
+            side = s.side
         ),
         None => format!(
-            "<li class=\"station\" id=\"{anchor}\"><div class=\"what\"><span class=\"name\">{name}</span>{line}</div></li>\n",
+            "<li class=\"station{class}\" id=\"{anchor}\"><div class=\"what\">{head}{line}{faces}</div></li>\n"
         ),
     }
 }
 
 /// A list of stations, each under its anchor.
-fn stations(set: &Set, entries: &[(Entry, Option<Face>)], links: &Links) -> String {
+fn stations(
+    set: &Set,
+    entries: &[(Entry, Option<Face>)],
+    soon: Option<&Station>,
+    links: &Links,
+) -> String {
     let mut out = String::from("<ol class=\"stations\">\n");
     for station in &set.stations {
-        out.push_str(&station_item(station, entries, links));
+        out.push_str(&cell(station, None, entries, soon, links));
     }
     out.push_str("</ol>\n");
     out
@@ -2257,6 +2325,7 @@ fn layers_of(part: &Part, layers: &Layers, links: &Links) -> Result<String, Stri
 /// for a part round the center; and its stations, grouped as it groups
 /// them.
 fn part_page(
+    parts: &[Part],
     part: &Part,
     entries: &[(Entry, Option<Face>)],
     (before, after): (Option<&Part>, Option<&Part>),
@@ -2264,6 +2333,9 @@ fn part_page(
     links: &Links,
 ) -> Result<String, String> {
     let f = &part.facts;
+    // The marker stands on this page where its station does, found from the
+    // sources alone.
+    let soon = soon_station(parts, entries);
     let aspect = f
         .aspect()
         .map_or_else(String::new, |s| format!(" · {}", escape(&s)));
@@ -2338,18 +2410,18 @@ fn part_page(
                         markdown::link_plain(h, links)
                     );
                     if !set.stations.is_empty() {
-                        out.push_str(&stations(set, entries, links));
+                        out.push_str(&stations(set, entries, soon, links));
                     }
                     out.push_str("</div>\n");
                 }
                 None if !set.stations.is_empty() => {
-                    out.push_str(&stations(set, entries, links));
+                    out.push_str(&stations(set, entries, soon, links));
                 }
                 None => {}
             }
         }
         if braid {
-            out.push_str(&ledger(&sets, entries, Ledger::Page { links }));
+            out.push_str(&ledger(&sets, entries, Ledger::Page { links, soon }));
         }
         out.push_str("</section>\n");
     }
@@ -4188,6 +4260,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         let before = i.checked_sub(1).map(|j| &parts[j]);
         let after = parts.get(i + 1);
         let content = part_page(
+            parts,
             part,
             entries,
             (before, after),

@@ -17,18 +17,18 @@
 :is(.faces, .chord-faces):has(> :nth-child(6):last-child) { --chord-faces: 6; }
 .faces > .face-link { width: auto; max-width: var(--well-size); }
 .faces .well { width: 100%; }
-.turn.chord > .faces { grid-area: 1 / 1 / 2 / -1; }
-.turn.chord > .breath { grid-area: 2 / 1; }
-.turn.chord > .what { grid-area: 2 / 2; }
+.ledger.faced .turn.chord > .faces { grid-area: 1 / 1 / 2 / -1; }
+.ledger.faced .turn.chord > .breath { grid-area: 2 / 1; }
+.ledger.faced .turn.chord > .what { grid-area: 2 / 2; }
 @media (min-width: 721px) {
   .ledger.faced .turn.chord > .faces { grid-area: 1 / 2 / 2 / -1; }
   .ledger.faced .turn.chord > .breath { grid-area: 2 / 1; }
   .ledger.faced .turn.chord > .what { grid-area: 2 / 3; }
 }
-/* In a plain list and in the map's grid of faces, a chord is one item: its
-   faces in their row, and under them the station's name and theirs. */
-.station.chord, .map-face.chord { grid-template-columns: minmax(0, 1fr); }
-.station.chord > .faces, .map-face.chord > .faces { width: 100%; }
+/* In the map's grid of faces, a chord is one item: its faces in their row,
+   and under them the station's name and theirs. */
+.map-face.chord { grid-template-columns: minmax(0, 1fr); }
+.map-face.chord > .faces { width: 100%; }
 /* The chord on a face's page: every face of its station, the page's own
    among them and marked only by not being a link, under the page's usual
    section heading, before the metadata. */

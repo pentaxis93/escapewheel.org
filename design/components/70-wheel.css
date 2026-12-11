@@ -116,20 +116,36 @@
 .strand-head { display: block; margin: 0; padding-left: calc(9px + var(--space-2)); padding-block: var(--space-2); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); min-width: 0; overflow-wrap: anywhere; }
 .turns { list-style: none; margin: 0; padding: 0; display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .strand-head > .breath { margin-left: calc(-9px - var(--space-2)); margin-right: var(--space-2); }
-.turn { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: var(--space-2); row-gap: var(--space-2); align-items: start; align-content: start; padding-block: var(--space-3); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
+.turn { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: var(--space-3); row-gap: var(--space-2); align-items: start; align-content: start; padding-block: var(--space-3); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
 .strand-head.a, .turn.a { grid-column: 1; padding-right: var(--space-3); border-right: 1px solid var(--color-hairline); }
 .strand-head.b, .turn.b { grid-column: 2; padding-left: var(--space-3); border-left: 1px solid var(--color-hairline); margin-left: -1px; }
 .strand-head.b { padding-left: calc(var(--space-3) + 9px + var(--space-2)); }
 .turn > .breath { margin-top: .45em; margin-top: calc((1lh - 9px) / 2); }
-.turn.made > .face-link { grid-area: 1 / 1 / 2 / -1; justify-self: start; }
-.turn.made > .breath { grid-area: 2 / 1; }
-.turn.made > .what { grid-area: 2 / 2; }
-.turn > .what { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; row-gap: 2px; min-width: 0; overflow-wrap: anywhere; }
-.turn .name { font-weight: var(--font-weight-bold); }
-.turn .line { color: var(--color-ink-quiet); }
+/* On the map, a made working stacks its face above its mark and name. */
+.ledger.faced .turn.made > .face-link { grid-area: 1 / 1 / 2 / -1; justify-self: start; }
+.ledger.faced .turn.made > .breath { grid-area: 2 / 1; }
+.ledger.faced .turn.made > .what { grid-area: 2 / 2; }
+.turn > .what, .station > .what { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; row-gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.turn .name, .station .name { font-weight: var(--font-weight-bold); }
+.turn .line, .station .line { color: var(--color-ink-quiet); }
 .turn .entry-link { margin-top: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
 .turn .entry-link .number { letter-spacing: .1em; }
 .turn .soon { margin-top: var(--space-1); }
+/* A station of a part's page is one cell, whether it holds no face, one, or
+   a chord. Its head is one line: its number where it is made, in quiet mono
+   with figures that stand in a column, then its name, then the marker where
+   the Wheel's next station stands; it wraps only where a column is too
+   narrow to hold them. Under it stand its line and, where it is
+   made, its faces: each dial over its own name, which has no number, in a
+   row that wraps. */
+.station-head { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 0; min-width: 0; width: 100%; }
+.station-head .name { min-width: 0; }
+.station-num { flex: none; margin-right: 8px; font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); font-variant-numeric: tabular-nums; letter-spacing: .04em; color: var(--color-ink-quiet); }
+.station-head .soon { min-width: 0; margin: 0 0 0 var(--space-3); overflow-wrap: anywhere; }
+.station-faces { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); }
+.station-faces > li { display: grid; justify-items: center; align-content: start; gap: var(--space-2); width: var(--well-size); min-width: 0; margin: 0; padding: 0; }
+.face-name { font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.face-name:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* On the map a working not made yet is named quietly, and leads to its
    place on its part's page. */
 .turn a.name { color: var(--color-ink-quiet); font-weight: var(--font-weight-regular); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
@@ -143,9 +159,8 @@
 @media (min-width: 721px) {
   .strand-head { display: flex; align-items: center; gap: var(--space-3); padding-left: 0; }
   .strand-head > .breath { margin-inline: 0; }
-  .turn { column-gap: var(--space-3); align-items: center; align-content: normal; }
-  .turn > .breath { margin-top: 0; }
-  .ledger.faced .turn { grid-template-columns: 9px var(--well-size) minmax(0, 1fr); }
+  .ledger.faced .turn { grid-template-columns: 9px var(--well-size) minmax(0, 1fr); align-items: center; align-content: normal; }
+  .ledger.faced .turn > .breath { margin-top: 0; }
   .ledger.faced .turn.made > .breath, .ledger.faced .turn.made > .face-link, .ledger.faced .turn.made > .what { grid-area: auto; }
   .ledger.faced .turn:not(.made) > .what { grid-column: 3; }
   .strand-head.a, .turn.a { padding-right: var(--space-6); }
@@ -188,28 +203,11 @@
 .pass > .ledger { margin-top: var(--space-6); }
 .strand { margin-top: var(--space-8); min-width: 0; }
 /* One list alone is set at the measure, with its faces in the margin beside. */
-.pass > .stations { max-width: calc(var(--measure-text) * 1ch + var(--well-size) + var(--space-6)); }
+.pass > .stations { max-width: calc(var(--measure-text) * 1ch); }
 .stations { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--color-hairline); }
 .station { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: var(--space-3); border-bottom: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
-.station.made { grid-template-columns: var(--well-size) minmax(0, 1fr); align-items: center; column-gap: var(--space-4); padding-block: var(--space-4); }
-.station .what { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
-.station .name { font-weight: var(--font-weight-bold); }
-.station .line { color: var(--color-ink-quiet); }
-.station .entry-link { margin-top: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
-.station .entry-link .number { letter-spacing: .1em; }
 /* A working arrived at from its entry or the map shows which it is. */
 .station:target { background: var(--color-raised); box-shadow: calc(var(--space-3) * -1) 0 0 var(--color-raised), var(--space-3) 0 0 var(--color-raised); }
-@media (min-width: 721px) {
-  .station.made { grid-template-columns: minmax(0, 1fr) var(--well-size); column-gap: var(--space-6); }
-  .station.made > .face-link { order: 2; }
-  /* In one list alone the names stand in a column of their own, and the
-     lines in a second, across every row, made or not. */
-  .pass > .stations .what { grid-template-columns: 12.5em minmax(0, 1fr); grid-template-areas: "name line" "link line"; column-gap: var(--space-4); align-items: baseline; }
-  .pass > .stations .name { grid-area: name; }
-  .pass > .stations .line { grid-area: line; }
-  .pass > .stations .entry-link { grid-area: link; }
-}
-
 /* Where the browser forces its own colors, the figure and the marks take
    them: a mark's fill is what tells a clearing from a charging, and the
    forced colors would otherwise empty every one. */
