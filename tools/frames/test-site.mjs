@@ -1123,6 +1123,16 @@ window.ready = true;
     }
     heard.close();
   }
+  {
+    const site = await serve(join(root, "target/check-a"));
+    const p = await full.newPage();
+    await p.goto(`${site.origin}/entries/1-marrow/`);
+    const statement = await p.locator('[aria-labelledby="statement-of-intent"]').textContent();
+    const formulation = await p.locator('[aria-labelledby="formulation"]').textContent();
+    check(statement.includes("THIS MY WISH ANIMAL VITALITY") && !formulation.includes("THIS MY WISH ANIMAL VITALITY"), "Marrow's statement stands under Statement of intent and is not repeated in Formulation");
+    await p.close();
+    site.close();
+  }
   // A link to a section of an entry arrives by the browser alone: on the
   // first entry, which holds all six sections, a song and its lyrics, each's
   // address opens the page with its heading or first lyric stanza in view,

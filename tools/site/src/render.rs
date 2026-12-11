@@ -449,8 +449,7 @@ fn without(html: &str, open: &str, close: &str) -> String {
 /// lyrics under it already name. The page's navigation, the
 /// control of a face's forms, the data list and each heading's link to
 /// itself are left out too, since none is what a reader searches for; so
-/// is the Wheel's page's figure, whose words the map under it holds, and an
-/// entry's statement under the art, whose words its Formulation holds.
+/// is the Wheel's page's figure, whose words the map under it holds.
 fn text_of(html: &str) -> String {
     let mut html = html.to_owned();
     for (open, close) in [
@@ -472,7 +471,6 @@ fn text_of(html: &str) -> String {
         ("<a class=\"up\"", "</a>"),
         ("<span class=\"strand-of\"", "</span>"),
         ("<figure class=\"wheel-figure\"", "</figure>"),
-        ("<blockquote class=\"statement\"", "</blockquote>"),
     ] {
         html = without(&html, open, close);
     }
@@ -2684,6 +2682,14 @@ fn entry_page(
     // Then the sections, in their files' order.
     let mut sections = String::new();
     for (label, text) in &entry.sections {
+        let text = if *label == "Formulation" {
+            let Some(text) = entry.commentary().filter(|text| !text.is_empty()) else {
+                continue;
+            };
+            text
+        } else {
+            text.as_str()
+        };
         sections.push_str(&section(entry, label, text, links)?);
     }
     let up = match &place {
@@ -3120,6 +3126,14 @@ mod twin {
             }
         }
         for (label, text) in &entry.sections {
+            let text = if *label == "Formulation" {
+                let Some(text) = entry.commentary().filter(|text| !text.is_empty()) else {
+                    continue;
+                };
+                text
+            } else {
+                text.as_str()
+            };
             let text = if *label == "Morphology" {
                 crate::method::linked(text)
             } else {
@@ -3432,6 +3446,14 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
         }
     }
     for (label, text) in &entry.sections {
+        let text = if *label == "Formulation" {
+            let Some(text) = entry.commentary().filter(|text| !text.is_empty()) else {
+                continue;
+            };
+            text
+        } else {
+            text.as_str()
+        };
         section(&mut out, label, text)?;
     }
     Ok(out

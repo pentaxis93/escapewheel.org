@@ -5495,6 +5495,118 @@ fn the_statement_stands_under_the_art_before_the_stations_line() {
 }
 
 #[test]
+fn the_formulation_does_not_repeat_the_statement() {
+    let s = entry_with(
+        None,
+        &[(
+            "formulation.md",
+            "> THIS MY WISH ONE BELL\n\nThe derivation.\n\n> A later quote\n",
+        )],
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let doc = roxmltree::Document::parse(&feed).unwrap();
+    let content = doc
+        .descendants()
+        .find(|n| n.has_tag_name(("http://www.w3.org/2005/Atom", "content")))
+        .unwrap()
+        .text()
+        .unwrap();
+
+    for (surface, statement, formulation) in [
+        (
+            "page",
+            section_of(&page, "statement-of-intent"),
+            section_of(&page, "formulation"),
+        ),
+        (
+            "twin",
+            twin.split("\n## Formulation\n").next().unwrap(),
+            twin.split_once("\n## Formulation\n").unwrap().1,
+        ),
+        (
+            "feed",
+            content.split("<h2>Formulation</h2>").next().unwrap(),
+            content.split_once("<h2>Formulation</h2>").unwrap().1,
+        ),
+    ] {
+        assert!(
+            statement.contains("Statement of intent"),
+            "{surface}: {statement}"
+        );
+        assert!(
+            statement.contains("THIS MY WISH ONE BELL"),
+            "{surface}: {statement}"
+        );
+        assert!(
+            !formulation.contains("THIS MY WISH ONE BELL"),
+            "{surface} repeats the statement in Formulation: {formulation}"
+        );
+        assert!(
+            formulation.contains("The derivation."),
+            "{surface}: {formulation}"
+        );
+        assert!(
+            formulation.contains("A later quote"),
+            "{surface}: {formulation}"
+        );
+    }
+}
+
+#[test]
+fn a_formulation_of_a_quote_alone_is_not_set() {
+    let s = entry_with(None, &[("formulation.md", "> THIS MY WISH ONE BELL\n\n")]);
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    assert!(!page.contains("id=\"formulation\""), "{page}");
+    assert!(section_of(&page, "statement-of-intent").contains("THIS MY WISH ONE BELL"));
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    assert!(!twin.contains("\n## Formulation\n"), "{twin}");
+    assert!(
+        twin.contains("\n## Statement of intent\n\n> THIS MY WISH ONE BELL"),
+        "{twin}"
+    );
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let doc = roxmltree::Document::parse(&feed).unwrap();
+    let content = doc
+        .descendants()
+        .find(|n| n.has_tag_name(("http://www.w3.org/2005/Atom", "content")))
+        .unwrap()
+        .text()
+        .unwrap();
+    assert!(!content.contains("<h2>Formulation</h2>"), "{content}");
+    assert!(
+        content
+            .contains("<h2>Statement of intent</h2>\n<blockquote>\n<p>THIS MY WISH ONE BELL</p>"),
+        "{content}"
+    );
+}
+
+#[test]
+fn an_entry_search_record_holds_its_statement_once() {
+    for commentary in ["", "\nThe derivation.\n"] {
+        let formulation = format!("> THIS MY WISH ONE BELL\n\n{commentary}");
+        let s = entry_with(None, &[("formulation.md", &formulation)]);
+        let out = s.path().join("out");
+        rendered(s.path(), &out, false);
+        let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+        let records: serde_json::Value = serde_json::from_str(&index).unwrap();
+        let record = records
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["path"] == "/entries/0-salt-and-void/")
+            .unwrap();
+        let text = record["text"].as_str().unwrap();
+        assert_eq!(text.matches("THIS MY WISH ONE BELL").count(), 1, "{text}");
+    }
+}
+
+#[test]
 fn an_entrys_sections_stand_in_their_files_order_each_open() {
     let s = entry_with(
         None,
@@ -5597,7 +5709,7 @@ fn a_term_links_once_on_an_entrys_page() {
 }
 
 #[test]
-fn an_entrys_search_text_keeps_every_word_but_the_statement() {
+fn an_entrys_search_text_keeps_every_sections_words_and_the_statement() {
     let s = entry_with(
         None,
         &[
@@ -5642,8 +5754,7 @@ fn an_entrys_search_text_keeps_every_word_but_the_statement() {
             .unwrap_or_else(|| panic!("{word:?} after byte {from} in {text:?}"));
         from += at + word.len();
     }
-    // The item's lead stands once; so does the head's statement, which the
-    // Formulation holds, its words being there once.
+    // The item's lead and the statement under the art each stand once.
     assert_eq!(text.matches("Palette and material").count(), 1, "{text:?}");
     assert!(!text.contains("Provenance"), "{text:?}");
     assert_eq!(text.matches("THIS MY WISH ONE BELL").count(), 1, "{text:?}");

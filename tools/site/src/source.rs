@@ -288,6 +288,21 @@ impl Entry {
             .find(|(label, _)| *label == "Formulation")
             .and_then(|(_, text)| markdown::opening_quote(text))
     }
+
+    /// The Formulation below the statement, with its opening quote removed
+    /// and its text trimmed. Empty for a quote alone; None without a Formulation.
+    #[must_use]
+    pub fn commentary(&self) -> Option<&str> {
+        self.sections
+            .iter()
+            .find(|(label, _)| *label == "Formulation")
+            .map(|(_, text)| {
+                markdown::opening_quote(text)
+                    .and_then(|quote| text.split_once(quote))
+                    .map_or(text.as_str(), |(_, rest)| rest)
+                    .trim()
+            })
+    }
 }
 
 /// What a page needs of a kept face.
@@ -1171,5 +1186,42 @@ mod tests {
         assert_eq!(later.statement(), None);
         let none = entry_of(vec![("Function and role", "> Not a formulation\n")]);
         assert_eq!(none.statement(), None);
+    }
+
+    #[test]
+    fn the_commentary_is_the_formulation_without_its_opening_quote() {
+        for text in [
+            "> THIS MY WISH\n> ONE BELL\n\nThe derivation.\n",
+            "\n\n  > THIS MY WISH\n  > ONE BELL\n\nThe derivation.\n",
+        ] {
+            let entry = entry_of(vec![("Formulation", text)]);
+            assert_eq!(entry.commentary(), Some("The derivation."));
+        }
+        let absent = entry_of(vec![("Function and role", "The function.\n")]);
+        assert_eq!(absent.commentary(), None);
+        let prose = entry_of(vec![("Formulation", "\nThe derivation.\n")]);
+        assert_eq!(prose.commentary(), Some("The derivation."));
+    }
+
+    #[test]
+    fn a_formulation_of_a_quote_alone_has_empty_commentary() {
+        let entry = entry_of(vec![("Formulation", "> THIS MY WISH\n> ONE BELL\n\n")]);
+        assert_eq!(entry.commentary(), Some(""));
+        assert_eq!(
+            entry.statement().map(str::trim_end),
+            Some("> THIS MY WISH\n> ONE BELL")
+        );
+    }
+
+    #[test]
+    fn a_later_quote_stays_in_the_commentary() {
+        for opening in ["", "> THIS MY WISH\n\n"] {
+            let text = format!("{opening}The derivation.\n\n> A later quote\n");
+            let entry = entry_of(vec![("Formulation", &text)]);
+            assert_eq!(
+                entry.commentary(),
+                Some("The derivation.\n\n> A later quote")
+            );
+        }
     }
 }
