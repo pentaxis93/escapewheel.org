@@ -1,16 +1,17 @@
 ---
 name: circle-closing
-description: Close the crafting circle. Use when the operator says the circle is done, says "close", "close the circle" or "seal", or ends a session in sigil-workings, and at once after a circle opened only to jot has kept its note. Writes into the working's folder what exists only in the conversation, logs the circle, and commits and pushes the folder.
+description: Close the crafting circle. Use when the operator says the circle is done, says "close", "close the circle" or "seal", or ends a session in sigil-workings, and at once after a circle opened only to jot has kept its note. Writes into the working's folder what exists only in the conversation, logs the circle, commits and pushes the folder, and sends a working's finished song and its lyrics to the operator's phone.
 ---
 # Circle Closing
 
 The circle did its work. Before it ends, everything it made is in the
 working's folder, the circle is logged, and the folder is committed and
-pushed. All of it stays in the folder.
+pushed. All of it stays in the folder. Where the circle brought a working
+to its face and its song both, the song then goes to the operator's phone.
 
-Say only what matters: what the circle left in the folder, a failure, and
-that the circle is closed. A circle opened to jot says only that it is
-closed.
+Say only what matters: what the circle left in the folder, a failure, the
+song sent, and that the circle is closed. A circle opened to jot says only
+that it is closed.
 
 A circle that waited on the operator's word and was never given an act has
 no working's folder. Its one act is to commit `.agents/escapewheel.org` where the
@@ -96,5 +97,21 @@ git log --oneline origin/main..HEAD
 Both of the last two print nothing when the circle is closed. If the push
 fails, say that the circle is closed but not yet pushed to GitHub; the next
 opening seals it.
+
+## 4. Send the song to the phone
+
+The operator hears a working's song first from their phone, so a crafting
+that reaches its end sends it there (the operator's decision of 11
+December 2026). Where this circle built the face or kept the song, and
+`working.toml` now holds both `face` and `[song]`, call the keeper's tool
+`send_song` with the working's folder, `<number>-<name>`, as its
+`working`. The keeper makes the two files from
+the folder, the song's MP3 and its lyrics, and sends those alone.
+
+The send follows the push, so the circle is closed whatever it answers.
+Where the keeper answers that the song went, say so in a line. Where it
+answers with a failure, give its answer in a line, so that the operator can
+ask for the send again. A later circle asked for it makes this same call
+at once, as its act.
 
 Say that the circle is closed.

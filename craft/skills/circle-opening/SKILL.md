@@ -73,6 +73,7 @@ message only for what it is and which working it names.
 | "field notes" naming a working whose stage is `published`, or the re-pass named | the re-pass | the one named |
 | "open", "open the circle", or nothing more | waits on the operator's word | the next open place on the Wheel |
 | a request to cast a working's song, to keep its audio, to keep its cover and gather its package, or to cast it anew | a return | the one named |
+| a request to send a working's song to the phone | a send | the one named |
 | anything else | a return | the one named |
 
 A session started inside `workings/<number>-<name>/` is on that working.
@@ -81,14 +82,15 @@ which working.
 
 **A working cast again.** A working the operator casts again has a folder
 for each casting, as `AGENTS.md` lays them out (`<number>-<name>`, then
-`<number>-<name>-2`). The re-pass, an interview, and a request to keep a song's
-cover and gather its package, when of a published working, are of the
-published casting the operator names; where the name fits more than one
+`<number>-<name>-2`). The re-pass, an interview, a request to keep a song's
+cover and gather its package, and a request to send its song to the phone,
+when of a published working, are of the published casting the operator
+names; where the name fits more than one
 published casting, ask which. For every other act, a working named, or
 found by its stage, is its casting not yet `published`. Either way,
 `workings/<number>-<name>` in every skill is that casting's folder, and
 another casting's folder is another working's. Where every casting of the
-working named is `published` and the act is none of these three, say so in
+working named is `published` and the act is none of these four, say so in
 one line: only the operator casts a working again, and the city lays its
 folder.
 
@@ -174,6 +176,7 @@ line, and its own circle reads and seals it.
 | an interview | `wear-interview`, then `field-notes` and `field-notes-voice` |
 | the re-pass | `field-notes` and `field-notes-voice`; and `wear-interview` where the operator says "interview" within it |
 | waits on the operator's word | `archetypal-invocation`, to read the published Wheel |
+| a send | `circle-closing`, whose step 4 is the act |
 | a return | whichever the request calls for; for a request about a song, `archetypal-invocation` |
 
 `pujie-sigils` and `suno-sigils` are loaded as `archetypal-invocation`
@@ -189,6 +192,7 @@ says.
 | a reading | `intent.md`, and `entry/function.md` and `entry/synthesis.md` where they exist. From the site, with `read_escapewheel`: the working's line, from its domain's twin; and, where `entry/` lacks either section, the published entry at the address `entry` in `working.toml` gives. These are the whole of a reading's material, which draws on this working alone. |
 | an interview | `intent.md`, every file in `notes/`, `crafting-notes.md`, `song-notes.md` where it has one, every file in `interviews/`. The voice reference, which step 2 read: its stance, its general clauses, and its section for the Field notes; and its companion's passages of the Field notes, which step 2 read with it. Of a published working, also its Field notes as they stand: `entry/field-notes.md` where its folder has one, and else, with `read_escapewheel`, its published entry, at the address `entry` in `working.toml` gives; and, where it has no `notes/`, its `private-field-notes.md`. |
 | the re-pass | `intent.md`, `crafting-notes.md`, `song-notes.md` where it has one, and the wear's sources: every file in `notes/` and in `interviews/`; or, where the folder has no `notes/`, its `private-field-notes.md`, as the raw record of the wear, with every file in `interviews/` where it has any. The voice reference, which step 2 read: its stance, its general clauses, and its section for the Field notes; and its companion's passages of the Field notes, which step 2 read with it. |
+| a send | nothing; the keeper reads the folder |
 | a return | what the request calls for |
 
 **A new working's folder.** Where the act is a formulation and the working

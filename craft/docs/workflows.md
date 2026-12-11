@@ -12,6 +12,7 @@ A working's stage, in its `working.toml`: `forming` → `built` → `wearing` �
 | an interview | "interview"; "field notes", naming no published working | `wear-interview`, then `field-notes`, which words the public text by `field-notes-voice` | the site's voice reference and its companion; `intent.md`, `notes/`, `crafting-notes.md`, `song-notes.md`, `interviews/`; of a published working, also its Field notes as they stand, and, where it has no `notes/`, `private-field-notes.md` | `interviews/<date>.md`, `private-field-notes.md`, `entry/field-notes.md`; `wear_closed` in `working.toml`, where it is missing; of a published working, `interviews/<date>.md` and `entry/field-notes.md` alone | `interviewed`, the wear closed; unchanged where the working is published |
 | the re-pass | "field notes" naming a published working; the re-pass named | `field-notes`, with `field-notes-voice`; `wear-interview` where the operator asks for an interview within it | the site's voice reference and its companion; `intent.md`, `crafting-notes.md`, `song-notes.md`; `notes/` and `interviews/`, or, where the folder has no `notes/`, `private-field-notes.md` with `interviews/` | `entry/field-notes.md`; `interviews/<date>.md`, where the operator adds to the wear, or releases what was held back, at the showing | unchanged |
 | a request about a song | a request to cast a working's song that waits, to keep its audio, to keep its cover and gather its package, or to cast it anew; of these requests, only keeping the cover and gathering the package is admitted on a published working | `archetypal-invocation` (the act); then `song-renderer` alone, with `suno-sigils` | as a build's song's renderer; where the draft is retired, the published entry for its song's title, credit, and lyrics | `song-notes.md`; on a cast, `entry/song.md` and `entry/song-crafting.md` (the song's renderer); the mark in `intent.md`, where a song is cast on a working that has none, `[song]`, `[song.cover]`, and `[song.youtube]` in `working.toml`, and `release/youtube.json` (the act) | unchanged |
+| a send | a request to send a working's song to the phone | `circle-closing`, its step 4 | nothing; the keeper reads the folder | nothing | unchanged |
 | a return | anything else, naming a working | whichever the request calls for | what it calls for | what it calls for | unchanged |
 
 `published` is set by the city's entry routine, which carries `entry/` to
@@ -26,7 +27,9 @@ Wheel. A build's renderers orient themselves, each in its own context.
 **The closing.** `circle-closing` ends every circle: it writes into the
 folder what exists only in the conversation, brings the stage true, records
 a wear the operator says closed where no interview recorded it, and logs
-the circle in `circles.md`. Then it commits and pushes the folder.
+the circle in `circles.md`. Then it commits and pushes the folder, and
+sends a working's finished song and its lyrics to the operator's phone, as
+its step 4 says.
 
 ## The entry's sections
 

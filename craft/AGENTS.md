@@ -42,17 +42,18 @@ folders.
 - **What the skills are.** The craft of the Wheel's archetypal invocation:
   single archetypal marks, for the Wheel only. A working of another kind
   gets a craft of its own when it comes, so no room is kept for one here.
-- **What a line must do to stay.** It changes one of the circle's own acts:
-  orienting to the published Wheel, formulating and locking the wish,
-  reducing it to a mark, building and delivering the face, casting the
-  song and keeping its audio, tagging and writing the notes and the entry,
-  interviewing, and reading the wear back. The line is drawn by actor, not
-  by word. Doctrine that tells the practitioner how to conduct a rite or
-  manage their own attention goes. Mechanics built into the wish, the face
-  or the song stay, though they share that vocabulary: a kinetic loop by
-  which checking the time charges, an ambient release on wake and sleep,
-  a mark transmuted so a glance does not wake the censor, the polarity
-  of a parting operation. So does doctrine that is the reason for a craft
+- **What a line must do to stay.** It changes one of the circle's own
+  acts: orienting to the published Wheel, formulating and locking the
+  wish, reducing it to a mark, building and delivering the face, casting
+  the song, keeping its audio and sending it to the operator's phone,
+  tagging and writing the notes and the entry, interviewing, and reading
+  the wear back. The line is drawn by actor, not by word. Doctrine that
+  tells the practitioner how to conduct a rite or manage their own
+  attention goes. Mechanics built into the wish, the face or the song
+  stay, though they share that vocabulary: a kinetic loop by which
+  checking the time charges, an ambient release on wake and sleep, a mark
+  transmuted so a glance does not wake the censor, the polarity of a
+  parting operation. So does doctrine that is the reason for a craft
   decision, stated beside it. Without this test, a skill fills again with
   what the circle never does.
 - **One home for each rule.** A rule is stated once, across the skills,
