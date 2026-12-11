@@ -4,7 +4,16 @@ Date: 2026-12-05
 
 ## Status
 
-Accepted, amended
+Accepted, amended 2026-12-06, 2026-12-07, and 2026-12-08.
+
+Amended 2026-12-06: the song and data stand beside the prose.
+
+Amended 2026-12-07: the left column uses the page's dividers and headings,
+and a wordless vocalise is published as the lyric.
+
+Amended 2026-12-08: the head names the station above the face, and the
+Formulation omits the statement already set under the art, where search
+now reads it.
 
 Recorded on 2026-12-05 from the art-first design
 ([2026-12-05-art-first-design.md](../superpowers/specs/2026-12-05-art-first-design.md)),
@@ -76,6 +85,9 @@ song's two places and the heading over the facts.
   the statement in the head, which links no term and is left out of the
   search text; that nothing is removed; that links and search reach every
   section; and that the twin and the feed take the page's order whole.
+  The amendments of 2026-12-06 and 2026-12-08 supersede its placement in
+  the head and its exclusion from search, respectively; the earlier
+  account is kept here as history.
 - The decision of 25 November 2026 that each section is its own anchor,
   named by its file, stands for the six sections. Its reason is that a
   section can be linked. The song's two places are named by what each is,
@@ -190,7 +202,8 @@ Neither has a Facts heading to rename. The twin keeps its compact head
 list, including place and date; the feed continues to omit that list.
 Neither gains a Metadata section. The Formulation's quotations keep their
 paired rules, and the search index still omits section labels and the
-statement under the art.
+statement under the art. The amendment of 2026-12-08 supersedes that
+exclusion of the statement; the section labels remain outside search.
 
 The [design](../superpowers/specs/2026-12-07-entry-format-design.md) and
 [plan](../superpowers/plans/2026-12-07-entry-format.md) specify the markup,
@@ -218,3 +231,47 @@ amendments.
 
 The [design](../superpowers/specs/2026-12-07-letter-wheel-site-design.md)
 records this beside the new method's Engine name and links.
+
+## Amendment: the head names the station, and the statement is said once
+
+On 2026-12-08 the operator decided that an entry's head shows the station's
+number and name above the face's name, and that Formulation no longer
+repeats the Statement of intent. Reason: the left column already presents
+the statement cleanly, so repeating it in Formulation is redundant. The
+number's place follows the decision of the same day in
+[ADR 0008](0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md): the
+earlier layout made the number read as the face's rather than the station's.
+
+The head opens with the place breadcrumb, linking the domain and pass
+and ending at the strand as plain text. Where there is no braid, it ends
+at the pass, or at the domain. The next line, `.station-id`, sets
+`№ <n> · <Station>`, with
+the station's name linked to its anchor on the domain's page; the face's
+name alone is the `h1`. This supersedes the separate number line and the
+station's repetition in the breadcrumb. The strand still precedes the
+station, as
+[ADR 0017](0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md)
+requires. The twin opens with `# <Face>` and keeps `№ <n> <Station>` in its
+place line, after the strand. A face with no station has no station line;
+its breadcrumb still leads to `Station not yet known`.
+
+The opening quote stays in `formulation.md`, the statement's one source.
+The HTML page, twin, and feed extract it for Statement of intent and set
+Formulation from the commentary after it. A later quote stays in the
+commentary, with its usual paired rules. A Formulation holding only the
+opening quote produces no Formulation section, heading, or anchor; the
+statement still stands. Every published Formulation holds commentary, so
+every published `#formulation` anchor stays.
+
+This supersedes the repetition of the opening statement in Formulation
+and the earlier exclusion of the statement under the art from search.
+That exclusion depended on Formulation already holding its words. Search
+now reads the statement once from under the art, in the page's reading
+order. The station line and section labels stay outside the search text.
+The statement still links no term. The earlier decisions are kept above
+as history; the placement and format below the face's name remain those
+of the December 6 and 7 amendments.
+
+The [design](../superpowers/specs/2026-12-08-wheel-page-design.md) specifies
+the head and Formulation, and the
+[plan](../superpowers/plans/2026-12-08-wheel-page.md) gives their checks.

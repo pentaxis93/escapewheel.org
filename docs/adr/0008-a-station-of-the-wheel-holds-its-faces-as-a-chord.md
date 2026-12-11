@@ -4,7 +4,7 @@ Date: 2026-12-01
 
 ## Status
 
-Accepted, amended 2026-12-02.
+Accepted, amended 2026-12-02 and 2026-12-08.
 
 Amends [ADR 0005](0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md):
 an entry's number is its station's, and the faces of one station share it.
@@ -13,6 +13,9 @@ Amended 2026-12-02 by
 [ADR 0013](0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md):
 the chord's first instance, No 9, was not a chord, and the
 decision stands for siblings.
+
+Amended 2026-12-08: a numbered entry is named by its station first, as
+the amendment below records.
 
 ## Context
 
@@ -81,6 +84,8 @@ answered as envoy and the design settled:
 - **A face bears its station's number and no mark of its casting.** Casting
   order lives in position wherever a station's faces are set down, since a
   mark on the later faces alone would make the first the root.
+  The amendment of 2026-12-08 supersedes the presentation of that number
+  beside the face's name; the shared number and casting order stand.
 - **The lists and the entries agree one to one.** Every face a station
   lists has an entry, and every entry's face is listed by its station. A
   face joins its station's list in the change that publishes its entry.
@@ -132,3 +137,26 @@ than Prayer Wheel 0.1.0 does.
 station's faces and the two orders, and
 [docs/new-entry.md](../new-entry.md) gives the steps by which a later
 casting joins its station.
+
+## Amendment: the number stands with the station's name
+
+On 2026-12-08 the operator decided that numbers belong to stations, and
+that `№ <n>` attaches to the station wherever an entry is named by number.
+Reason: the earlier layout made the number read as the watch face's number
+rather than the station's. This supersedes the presentation of a number
+beside a face's name alone; the earlier decision is kept above as history.
+
+A numbered entry is named `№ <n> <Station> · <Face>`, as
+`№ 1 Strength · Marrow`, whether its station holds one face or a chord.
+A face with no station is named alone, as `Unison`. The tag pages,
+Installation, Approaches, entry titles, full-screen pages, the door's
+face label, feed titles, and `llms.txt` follow this form, in HTML and text.
+Where a tag row names the station separately, its number joins that name,
+and the face's link bears the face's name alone. An entry's head gives the
+station its own line above the face, as
+[ADR 0018](0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
+records. The entry's address and its place in either order do not change.
+
+The Wheel's map and its ledgers still use their earlier forms; the
+station and chord layout is the next part of the same
+[design](../superpowers/specs/2026-12-08-wheel-page-design.md).

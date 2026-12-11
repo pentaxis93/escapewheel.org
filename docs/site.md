@@ -160,7 +160,25 @@ number of the station it was cast at
 more than one face holds a chord:
 its faces, taken together in the order they were cast, with no root and no
 rank among them. [The Wheel's domains](#the-wheels-domains) gives how a
-station lists its faces. An entry holds:
+station lists its faces.
+
+An entry's head opens with its place breadcrumb, linking the domain and
+pass and ending with the strand as plain text. Where there is no braid,
+it ends at the pass, or at the domain. Below it, `.station-id` sets
+`№ <n> · <Station>`, the station's name linked to its anchor on the
+domain's page; the face's
+name alone is the `h1`. This is the operator's decision of 2026-12-08,
+recorded in
+[ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md).
+It supersedes the separate number line and the station's name at the end
+of the breadcrumb, kept here as history. Reason: the earlier layout made
+the number read as the face's rather than the station's. The strand still
+precedes the station, as ADR 0017 requires. The twin opens with `# <Face>`
+and keeps `№ <n> <Station>` after the strand in its place line. A face with
+no station has no station line, and its breadcrumb leads to
+`/wheel/#station-not-yet-known`.
+
+An entry holds:
 
 - `entry.toml`, the fixed facts:
 
@@ -201,10 +219,10 @@ station lists its faces. An entry holds:
   No tag says whether a working clears or charges. The strand its station
   stands in says it, in `site/wheel/`, and an entry's place derives it from
   there: where the station's group is a braid of two strands, the place
-  line at the head of the page and in its twin gives the strand's heading
-  before the station, as the part's page writes it ("Charging, by the five
-  vāyus: Apāna"). `site check` refuses a tag under `direction` or
-  `strand`. This is the operator's decision of 2026-12-05 (17:35Z),
+  breadcrumb at the head of the page and the place line in its twin give
+  the strand's heading before the station, as the part's page writes it
+  ("Charging, by the five vāyus"). `site check` refuses a tag under
+  `direction` or `strand`. This is the operator's decision of 2026-12-05 (17:35Z),
   recorded in
   [ADR 0017](adr/0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md):
   a hand-typed tag beside the Wheel's structure can only agree with it or
@@ -225,10 +243,11 @@ station lists its faces. An entry holds:
 
 - one Markdown file for each section the entry holds, from this list, in
   this order: `function.md`, `synthesis.md`, `formulation.md` (a
-  block quote that opens it is the working's statement, set in the page's
-  head), `crafting.md`, `reflections.md`, `field-notes.md`. An entry holds
-  only the sections the operator chooses to publish: a section it does not
-  hold has no file, and the page leaves no gap. The Markdown is text alone:
+  block quote that opens it is the working's statement, set under the art
+  as Statement of intent), `crafting.md`, `reflections.md`, `field-notes.md`.
+  An entry holds only the sections the operator chooses to publish: a
+  section it does not hold has no file, and the page leaves no gap.
+  The Markdown is text alone:
   no raw HTML and no images.
 
   The page leads with its art. In its source, and on one column, an entry's
@@ -302,12 +321,13 @@ station lists its faces. An entry holds:
   Song: the song and its lyrics stand before the six on all three, each
   renderer says so plainly, and a test holds the three to one order.
 
-  The statement. Where `formulation.md` opens with a block quote, the head
-  sets that quote, verbatim and whole, between two fine rules, after the
-  station's line and before the day published; a block quote later in the
-  file is never taken, and with no `formulation.md`, or one that opens
-  otherwise, the head has none. It links no term, is left out of the search
-  text, and is set once more, where it stands, in the Formulation.
+  The statement was first set in the head: where `formulation.md` opened
+  with a block quote, the head set it, verbatim and whole, between two fine
+  rules, after the station's line and before the day published. A later
+  block quote was never taken, and with no `formulation.md`, or one that
+  opened otherwise, the head had none. It linked no term, was left out of
+  search, and was set once more in the Formulation. This is the earlier
+  account, kept as history beside the amendments below.
 
   The decision of 2026-12-06 moves that first statement under the lyrics,
   as recorded above. The operator's decision of 2026-12-07 at 00:00Z
@@ -316,12 +336,33 @@ station lists its faces. An entry holds:
   of intent at `#statement-of-intent` now precede the quotation, which
   stays in capitals. The heading is an `h2.label` with the sections'
   self-link. With no opening quotation there is no statement section or
-  divider. The earlier account is kept here; the extraction of the quote,
-  its words, its exclusion from search, and its place in the Formulation
-  remain as before. The twin and feed also name it Statement of intent,
+  divider. At that amendment the extraction of the quote, its words, its
+  exclusion from search, and its place in the Formulation remained as
+  before; the decision of 2026-12-08 below supersedes the last two. The
+  twin and feed also name it Statement of intent,
   keeping their existing order. Neither has a Facts heading to rename:
   the twin keeps its compact head list, including place and date, and the
   feed omits the list. Neither gains a Metadata heading.
+
+  On 2026-12-08 the operator decided that Formulation is set without its
+  opening statement. Reason: the left column already presents the
+  Statement of intent cleanly, so repeating it in Formulation is redundant.
+  This supersedes the repetition described above on the HTML page, in the
+  twin, and in the feed. `formulation.md` keeps the opening quote as the
+  statement's one source; all three renderers set Formulation from the
+  commentary after it. A later quote stays in the commentary, with its
+  usual paired rules. With no opening quote, the Formulation is set whole;
+  with only an opening quote, the statement is set and no Formulation
+  section, heading, or anchor is emitted. Every published Formulation has
+  commentary, so every published `#formulation` anchor stays.
+
+  The statement's earlier exclusion from search depended on Formulation
+  holding its words. The same change supersedes that exclusion: search
+  now reads the statement once, from under the art, in the page's reading
+  order. The statement still links no term, and the station line and
+  section labels remain outside the search text.
+  [ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
+  records the amendment and keeps the earlier decisions beside it.
 
   Nothing is folded. No page of the site renders a `<details>` element: every
   section stands open, in full, as a page of a book holds all of its text.
@@ -360,8 +401,12 @@ station lists its faces. An entry holds:
   2026-12-03. A feed item's content opens with the chord's line where it has
   one. An item's `id`, `published`, and `updated` never change, and its content
   follows its entry. Search is one record for the entry, holding the song's
-  title and credit, its lyrics, and every word of every section, in the
-  page's order; the head's statement and the facts are left out.
+  title and credit, its lyrics, the Statement of intent, and the rendered
+  prose sections in the page's order. The statement enters once from under
+  the art, and Formulation contributes its commentary. The earlier rule,
+  that the head's statement was left out because Formulation held it, is
+  superseded by the decision of 2026-12-08 above. The station line, section
+  labels, and facts remain outside the search text.
 
   A section writes no link to the site's own pages: the render makes them,
   so that every entry links alike and its words stay the draft's. On the
@@ -400,8 +445,24 @@ number. Two entries share a number only by being faces of one station, or
 where one of them was cast at the station and has none; the pages that list
 faces from several stations, a tag's page and the Installation page, name
 the station beside a shared number so that it does not read as an error,
-and list a face with no station under its own name. Every station carries
-its `seq`; the Wheel's sequence
+and list a face with no station under its own name. The operator's decision
+of 2026-12-08, recorded in
+[ADR 0008](adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md),
+supersedes a numbered entry's name as `№ <n> <Face>`: its name is now
+`№ <n> <Station> · <Face>`, as `№ 1 Strength · Marrow`, whether its station
+holds one face or a chord. Reason: the earlier layout made the number read
+as the face's rather than the station's. The earlier naming is kept here
+as history. A face with no station is named alone, as `Unison`.
+
+The form holds on tag pages, Installation, Approaches, entry titles and
+their search titles, full-screen page titles and headings, the door's face
+label, feed titles, and `llms.txt`, in HTML and text. Where a tag row names
+the station separately, the number joins that name and each face's link
+names the face alone. The entry's head uses the separate station line
+described above. The Wheel's map and ledgers retain their earlier forms;
+their layout is the next part of the same design.
+
+Every station carries its `seq`; the Wheel's sequence
 is settled here, in `site/wheel/`, at the operator's word, and a domain's
 page orders a pass of two strands by those numbers alone.
 `site check` refuses a station with no `seq`, two stations of one number, a
@@ -451,8 +512,9 @@ height less the line's (`min(100vw, 100dvh - var(--line))`, where `--line`
 is the line's height), and the lesser of its width and its whole height in
 full-screen (`min(100vw, 100dvh)`), with no
 bezel, no minute track, no header, no footer, and no frame. Under the dial
-stands one quiet line in the site's mono: the face's number and name, as a
-link to its entry and the page's one `<h1>`; the control of its two forms;
+stands one quiet line in the site's mono: `№ <n> <Station> · <Face>`, or
+the face's name alone where it has no station, as a link to its entry and
+the page's one `<h1>`; the control of its two forms;
 and a Full screen key, which `site/alone.js` shows only where the browser
 has full-screen, and which asks the browser for it. In full-screen the line
 is not shown, by the stylesheet alone (`design/components/89-alone.css`),
@@ -463,7 +525,10 @@ where the browser cannot hold the screen, nothing is said and nothing else
 changes. A tablet left standing would otherwise go dark in a minute.
 
 The page holds no text of its own, so its head points to where the text is.
-Its title is `<№> <Name> · escapewheel.org` and its description
+Its title is `№ <n> <Station> · <Face> · escapewheel.org`, or
+`<Face> · escapewheel.org` for a face with no station, by the numbering
+decision of 2026-12-08 above. This supersedes the line and title's earlier
+`№ <n> <Face>` form, kept here as history. Its description is
 `<Name>, alone and live, drawn from its code.`; it names its entry as
 canonical and the entry's Markdown twin as its text alternate; its `og:*`
 and `twitter:card` are the entry's, its share card the entry's card; and
@@ -764,10 +829,13 @@ note = "Cast on 29 November 2026 at № 9, for Vyāna. … Its station in the Wh
 - `face` is the face's directory under `faces/`, as in a station's list.
 - `at` is the number of the station it was cast at. Its entry's `number` is
   this number, which keeps the entry's directory and address.
-- `line` stands where a station's line would: in the entry's head and as
-  the description a shared link shows.
+- `line` stands where a station's line would: as the entry's standfirst and
+  the description a shared link shows. Its earlier place in the head is
+  superseded by the entry placement of 2026-12-06 recorded above.
 - `text` is the face's sentence in the section under the map.
-- `note` is the dated note directly under the entry's head.
+- `note` is the dated note after the standfirst, before the prose sections.
+  Its earlier place directly under the head is superseded by the same
+  decision of 2026-12-06.
 
 The heading and the three texts are copy, in Markdown, and the operator's to
 change. `text` and `note` take the Markdown and the links a pass's own text
@@ -792,10 +860,10 @@ own: the heading, and then each face's sentence and its face, drawn live at
 the size of the map's small faces over its name, with no number, leading to
 its entry. The dial draws nothing for it, since any mark on the figure is a
 position. The station it was cast at shows only its own faces and says
-nothing of it. Its entry's head links up to the section by its heading,
-shows the face's name with no number and the face's `line`, and has the
-`note` directly under it; its foot row leads back to the Wheel and names no
-previous or next; and its title, card, and shared description name the face
+nothing of it. Its entry's head links up to the section by its heading
+and shows the face's name with no number; the face's `line` and `note`
+stand before the prose sections as described above. Its foot row leads
+back to the Wheel and names no previous or next; and its title, card, and shared description name the face
 alone. Everything else on the entry is as on any. The door, where it shows
 such a face, names it alone. A tag's page, the Installation page, the
 Approaches page, `llms.txt`, and the sitemap set it after the faces with
