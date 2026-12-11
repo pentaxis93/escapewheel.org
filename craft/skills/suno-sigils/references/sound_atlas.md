@@ -50,10 +50,10 @@ has four fields: **Essence**, what it is and where it comes from;
 and mode, and its room; **Arc**, how it clears and how it charges; and
 **Suno recipe**, the call's settings that should call it up.
 
-Every recipe is a starting hypothesis for the first notch's `style`. General
-model behaviors live in the Suno idioms below, keeping working numbers and
-cast records in the circle's own notes. A recipe gives the cast's settings
-in the terms of Suno's live tool:
+Every recipe here stands as a *hypothesis*. What casts have shown is in
+the Suno idioms, not in the recipe; which working cast a recipe, and from
+which notch its keeper came, is kept in the circle's own notes. A recipe
+gives the cast's settings in the terms of Suno's live tool:
 
 - The quoted words are the first notch's `style`, the grammar in its own
   words. The lower notches are the renderer's, written from the song's
@@ -356,37 +356,42 @@ What turns a grammar into a good song. They hold for every song; where a grammar
 
 ## Suno Idioms
 
-Working heuristics for Suno's model behavior (targeting Max Mode with
-`variety` at 0), stated as general craft guidance so a renderer can weigh
-them. "Short" means a clip that ends before its last section.
+What the circles take Suno to do, as against what a recipe supposes, so
+that a renderer can weigh it. Each is a working hypothesis, not an
+established behavior of Suno's: few casts stand behind it, they establish
+no rate, and the casts themselves are kept in the circle's own notes. The
+model is `v6` in Max Mode with `variety` at 0. "Short" is a clip that ends
+before its last section. The list grows from the circles' findings.
 
 - **The style as written.** A `variety` above 0 lets Suno rewrite the
   hand-written `style` for each clip; at 0 the style is sent as written.
-- **A soft duration.** Setting `duration_strict: false` with a target
-  `duration` acts as a soft target that Max Mode tracks closely.
-- **A duration is a cap, and only a cap.** A strict duration cuts off a
-  clip that overruns and leaves short clips short, by Suno's own
-  description.
-- **Dense wording beside exclusions.** Combining dense analytical wording
-  (intervals, part interactions, modes, and meters together) with a long
-  `negative_style` list tends to produce short clips; keeping
-  `negative_style` empty beside dense analytical wording lets clips run
-  full length. Plain descriptive styles and lighter terms (a single mode
-  or form word) remain compatible with short `negative_style` lists.
-- **Woven or unaccompanied voices need analytical wording.** Analytical
-  vocal-texture wording preserves voice-only textures more reliably than
-  plain descriptions, which often return accompanied.
-- **Positive wording beats exclusions.** An instrument or room named in
-  `negative_style` often appears anyway; state the desired lineup and room
-  positively in `style`, and reserve `negative_style` for a small set of
-  neighboring genres or production habits.
-- **Named elements and modes can drift.** Individual instruments,
-  accompaniment beds, and named modes may be omitted or drifted; pair a
-  mode with a genre that implies it.
-- **A tempo as a BPM number tracks closely.** Explicit BPM figures are
-  usually met within about one beat per minute.
-- **An arc from section tags alone.** Lyric section tags can carry a
-  thinning arc and clean close even when `style` holds no arc wording.
-- **Watched habits.** Added reverberation (room sound added when a dry
-  room is requested) and the double pulse (a slow song measured at twice
-  its felt pulse), tracked as `suno-sigils` records them.
+- **A soft duration.** `duration_strict: false` with a `duration` is taken
+  to give a whole clip near its target.
+- **A duration is a cap, and only a cap.** A strict duration cuts off a clip
+  that overruns and cannot lengthen one, by Suno's own description; it is
+  not known to cure a clip that stops short.
+- **Dense wording beside exclusions.** Dense terms of analysis beside many
+  exclusions are taken to cost a clip its length. This is the least
+  certain of the idioms: what stands behind it is within chance, and
+  confounded.
+- **Lighter wording,** a mode, or a mode and a word for the form, is not
+  taken to cost the length beside exclusions.
+- **A plain style** is taken to come back whole, whatever its exclusions.
+- **Voices alone** are taken to come only from the concept's own wording;
+  asked for in plain words, they are taken to come back accompanied.
+  Whether the concept's own wording gives them at full length is not known.
+- **What is not taken to cure a stop-short while the exclusions stand:**
+  taking the arc's wording out of `style`, a strict duration, Suno's
+  standard section tags, and a repeat.
+- **An exclusion by name** cannot be relied on to keep an instrument or a
+  room out. Whether an exclusion ever keeps something out is not known
+  either way: no call has compared a style with and without one.
+- **An instrument named** may not be given.
+- **A mode asked for by name** may or may not be heard.
+- **A tempo as a number** is taken to be met within about one beat a
+  minute.
+- **An arc from the lyric alone.** Section tags are taken to be able to
+  carry a song's arc with no word of it in `style`, a hypothesis that
+  stands on a single case.
+- **Watched:** the added reverberation and the double pulse, as
+  `suno-sigils` records them. A dry room, asked for, may not be given.

@@ -178,8 +178,8 @@ renderer weighs for a song.
 
 `style` and `negative_style` are written by these rules at every notch of
 the ladder (*The Ladder*, below), and the atlas's recipes are read by
-them. The atlas's Suno idioms hold the casts behind each reason given
-here.
+them. The atlas's Suno idioms hold the hypothesis behind each reason
+given here, and how far it is from established.
 
 **Three kinds of word.** The rules turn on what kind of word `style`
 holds. The table classes the words the atlas's recipes use. A word it does
@@ -195,10 +195,10 @@ doubt, in the lower of the two rows.
 **At the first notch, `style` is the concept in its own words.** It names
 the sound as the concept has it, the most distinctive first: the lineage,
 the voices, the instruments or that there are none, the pulse, the room.
-It keeps its terms of analysis, light and dense, since woven textures
-depend on such terms. At every notch every name in it
-is the name of a sound, and what is wanted is said by naming it ("no X" can
-summon X).
+It keeps its terms of analysis, light and dense, on the working
+hypothesis that a woven texture comes only under such terms. At every notch every name
+in it is the name of a sound, and what is wanted is said by naming it
+("no X" can summon X).
 
 **`negative_style` holds at most four plain words, and is empty beside a
 dense term of analysis.**
@@ -207,18 +207,17 @@ dense term of analysis.**
   (disco beside funk, pop beside folk), a habit of production
   (autotune), or an instrument of another kind of band (drums or a
   synthesizer, in an acoustic song).
-- A voice-only song's accompaniment and a dry room are stated positively
-  in `style`, as voices alone and a dry room, since naming an instrument
-  or room in `negative_style` lets Suno bring it in anyway.
+- A voice-only song's accompaniment and a dry room are said in `style`, as
+  voices alone and a dry room, on the working hypothesis that an
+  exclusion does not keep an instrument or a room out.
 - Beside a dense term of analysis it is empty. This is a working
-  hypothesis on small evidence: dense analytical wording beside long
-  exclusion lists tends to stop short, whereas an empty `negative_style`
-  lets it run full length. A light term keeps `negative_style` available.
+  hypothesis, and the least certain of them: that exclusions beside such
+  wording cost a clip its length. A light term does not empty it.
 - Down the ladder, a notch keeps the exclusions of the notch above. At
   the notch where dense terms leave `style`, up to four may enter.
 
-The limit of four is a convention, not a hard ceiling, kept small so
-exclusions stay focused on plain styles.
+The limit of four is a convention, not a measure of what Suno will
+carry.
 
 **Plain words**, the rule of the second notch. Every term of analysis,
 light or dense, is said as its sound in a listener's words where there are
@@ -230,7 +229,7 @@ repeats, for an ostinato; unhurried, flexible time, for rubato. A mode is
 carried by a genre that implies it, or held in the plan alone.
 
 Wording for the arc or the ending may stand in `style` at any notch above
-the core, since arc wording is compatible with full-length clips.
+the core: it is not taken to be what stops a clip short.
 
 ## Execution Workflow
 
@@ -369,12 +368,13 @@ A notch that would change nothing in the request is passed over: a
 concept with no term of analysis has no second notch, and one with
 nothing thin in it has no third.
 
-The order gives up the least first, stepping down toward a plain style
-that reliably finishes. The third notch is a fallback, kept so that a song
-gives up its thinness before its manner and its name, and it is the one
+The order gives up the least first, toward a plain style, the one taken
+to be least likely to stop short. The third notch is a fallback whose
+effect is not known, kept so that a song gives
+up its thinness before its manner and its name, and it is the one
 concession the atlas's first craft standard makes to what Suno will
 carry. Since each step changes one kind of thing, the notch at which a
-clip comes back whole says what Suno would carry.
+clip comes back whole says what Suno would not carry.
 
 The ladder is written whole in Step 3, every notch's `style` and
 `negative_style` in full, from this song's own concept alone. A
@@ -459,7 +459,7 @@ misfired:
 
 - **Both stopped short at the first notch, for the first time:** send the
   first notch once more, unchanged but for a new key, since a double
-  stop-short at the first notch can be chance alongside full-length clips.
+  stop-short there can be chance.
 - **Both stopped short otherwise:** send the next notch down. Where the
   plainest notch has stopped short, the song waits.
 - **Both misfired, and not both by stopping short** (none returned, a

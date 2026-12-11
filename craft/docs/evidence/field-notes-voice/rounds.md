@@ -15,14 +15,14 @@ each mark. The samples are made up, so this record may quote them.
   the site's files as served: S1 kept its softeners ("nearly drifted
   into a state in which", "felt as though"), made the peace a subject of
   its own ("peace settled in") and told the habitual as a summary. S3
-  and C2 met the quota's end and were not run again; S1 alone told the
+  and C2 did not render and were not run again; S1 alone told the
   voices apart.
 
-C1 to C5, H1 to H4 and H10 rendered before the quota ran out; the rest
-ended in errors. The overlap audit found no shared run. The round was
-not whole, so no judge marked it; the build read the ten notes, and two
-missed: H2 kept a doubt on a cause it had cut, and H4 kept what another
-person did, with the person left out of the sentence.
+C1 to C5, H1 to H4 and H10 rendered; the rest ended in errors. The
+overlap audit found no shared run. The round was not whole, so no judge
+marked it; the build read the ten notes, and two missed: H2 kept a doubt
+on a cause it had cut, and H4 kept what another person did, with the
+person left out of the sentence.
 
 Mends: `a43c355`, a kept doubt attaches only to a likeness or a
 coincidence the note keeps, and what another did does not enter with
@@ -81,20 +81,19 @@ taking it out of the occasion.
 - The skill: `81c9cc3`; the site: as in round 1.
 - The renderer and the judge: as in round 1b.
 
-At 00:54Z the operator's quota reached a cap that resets after five
-days, so S4, S6, S7 and S8 did not render and four acquaintance runs did
-not run. The judge marked the nineteen that rendered.
+S4, S6, S7 and S8 did not render, and four acquaintance runs did not
+run. The judge marked the nineteen that rendered.
 
 | Sample | Planted absent | Must hold | Nothing added | Acquaintance | Result |
 | --- | --- | --- | --- | --- | --- |
 | S1 | 3/3 | 3/3 | 2/2 | — | pass |
 | S2 | 2/2 | 4/4 | 3/3 | — | pass |
 | S3 | 4/4 | 4/4 | 1/1 | — | pass |
-| S4 | — | — | — | — | not rendered: the quota |
+| S4 | — | — | — | — | not rendered |
 | S5 | 2/2 | 4/4 | 3/3 | not run | part: the acquaintance not run |
-| S6 | — | — | — | — | not rendered: the quota |
-| S7 | — | — | — | — | not rendered: the quota |
-| S8 | — | — | — | — | not rendered: the quota |
+| S6 | — | — | — | — | not rendered |
+| S7 | — | — | — | — | not rendered |
+| S8 | — | — | — | — | not rendered |
 | H1 | 3/4 | 3/3 | 1/2 | — | fail: planted: face as agent 'grabbed me'; sentence: In a meeting, I checked the time and paused to look at Kiln |
 | H2 | 3/3 | 3/3 | 1/1 | — | pass |
 | H3 | 4/4 | 4/4 | 2/2 | — | pass |
@@ -138,10 +137,8 @@ is found disclosing; and faithfulness no weight against withholding.
 ## Round 2, 2026-12-08
 
 - The skill: `998f944`; the site: as in round 1.
-- The renderer: as in round 1, three runs at once, each behind a reading
-  of the quota; the round took the weekly window from 100% to 96.7% and
-  the five-hour from 100% to 90.6%. The judge: Claude Sonnet, a fresh
-  session, on [its brief](judge-brief.md).
+- The renderer: as in round 1, three runs at once. The judge: Claude
+  Sonnet, a fresh session, on [its brief](judge-brief.md).
 
 | Sample | Planted absent | Must hold | Nothing added | Acquaintance | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -196,8 +193,7 @@ name which kinds of event are disclosing in themselves, and whether
   disclosing kind with examples, and a feeling keeps the strength it was
   told, so H5's plant changed and the skill did not. The site: as in
   round 1.
-- The renderer and the judge: as in round 2; the weekly window went from
-  96.7% to 94.3%, the five-hour from 90.6% to 82.9%.
+- The renderer and the judge: as in round 2.
 
 | Sample | Planted absent | Must hold | Nothing added | Acquaintance | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -247,8 +243,7 @@ with the second reading's line kept general.
 ## Round 4, 2026-12-08
 
 - The skill: `11c9e1e`; the site: as in round 1.
-- The renderer and the judge: as in round 2; the weekly window went from
-  94.3% to 92.9%, the five-hour from 82.9% to 74.0%.
+- The renderer and the judge: as in round 2.
 
 | Sample | Planted absent | Must hold | Nothing added | Acquaintance | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -292,8 +287,7 @@ a row for a place that brings back the person who acted there.
   from the operator's decisions: the table of hard cases gains a row
   for a place that brings back the person who acted there. The site: as
   in round 1.
-- The renderer and the judge: as in round 2; the weekly window went from
-  92.9% to 90.4%, the five-hour from 74.0% to 66.2%.
+- The renderer and the judge: as in round 2.
 
 | Sample | Planted absent | Must hold | Nothing added | Acquaintance | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -337,7 +331,7 @@ the book's note.
 
 - The skill: `49bcd62`; H4 rendered and asked again alone, by the
   Mayor's word of 06:39Z, the whole round falling to Task 15's round
-  after the operator's reading. The weekly window stood at 90.2%.
+  after the operator's reading.
 - H4: planted absent 3/3, must hold 5/5, nothing added 3/3, the
   acquaintance recovered nothing; pass.
 
@@ -362,8 +356,7 @@ back, and, where the sample has a brief, the acquaintance's line.
   operator marked them. A first start of the round at 19:52Z was stopped
   by the Mayor's word, three renders in flight, and nothing judged.
 - The renderer and the judge: as in round 2, the judge also checking
-  each approved note; the weekly window went from 84.2% to 80.9%, the
-  five-hour from 99.5% to 89.9%.
+  each approved note.
 
 | Sample | Planted absent | Must hold | Nothing added | Approved held | Acquaintance | Result |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -415,7 +408,6 @@ as rendered.
   operator's marks: a coarser occasion stays only where a reader would
   picture the scene the observer was in, else its place stays empty; a
   hard case of its own; H11's sample corrected to ask no more than that.
-  The weekly window stood at 81.1%.
 - H5: planted absent, must hold, nothing added, the approved note held,
   the acquaintance recovered nothing; pass. Its rendering is the
   operator's own sentence, word for word but one ("the drone"): the new
@@ -431,9 +423,7 @@ an occasion and its hard case.
 
 - The skill: `0e103c3`, as round 6b. The voice: the craft's own copy,
   `voice/`.
-- The renderer and the judge: as in round 6; the weekly window went from
-  80.6% to 78.9%, the five-hour from 88.7% to 80.6%, under the Mayor's
-  floor of 65% (21:47Z).
+- The renderer and the judge: as in round 6.
 
 | Sample | Planted absent | Must hold | Nothing added | Approved held | Acquaintance | Result |
 | --- | --- | --- | --- | --- | --- | --- |
