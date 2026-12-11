@@ -1,8 +1,8 @@
 # The site's voice: model passages
 
 This file is the companion of the site's voice reference,
-`voice/voice.md`, beside it in the craft's repository. The reference gives
-the rules of the voice, each with a sentence that passes and a sentence
+`craft/voice/voice.md`, beside it in escapewheel.org's repository. The
+reference gives the rules of the voice, each with a sentence that passes and a sentence
 that fails. This file shows the same voice at the length of a passage: the
 sections of an entry, written as the site would publish them.
 

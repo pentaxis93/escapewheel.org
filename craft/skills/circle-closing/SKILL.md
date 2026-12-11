@@ -13,7 +13,7 @@ that the circle is closed. A circle opened to jot says only that it is
 closed.
 
 A circle that waited on the operator's word and was never given an act has
-no working's folder. Its one act is to commit `.agents/craft` where the
+no working's folder. Its one act is to commit `.agents/escapewheel.org` where the
 opening moved it; where nothing is staged, the circle is closed as it
 stands.
 
@@ -59,7 +59,7 @@ only moment the log is written.
 - For: <the circle's act, in a line>
 - Left: <what is now in the folder that was not>
 - Waits: <what the next circle takes up, or "nothing">
-- Craft: <the short commit of sigil-craft this circle opened on>
+- Craft: <the short commit of escapewheel.org this circle opened on>
 ```
 
 The next circle's opening reads `Waits:`. A rendering that waits, the face
@@ -86,10 +86,10 @@ Commit this working's folder, and the craft's pointer where the opening
 moved it, and those two alone:
 
 ```bash
-git add workings/<number>-<name> .agents/craft
+git add workings/<number>-<name> .agents/escapewheel.org
 git commit -m "Close a circle on <number>-<name>"
 git push
-git status --short -- workings/<number>-<name> .agents/craft
+git status --short -- workings/<number>-<name> .agents/escapewheel.org
 git log --oneline origin/main..HEAD
 ```
 

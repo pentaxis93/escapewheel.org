@@ -84,9 +84,9 @@ glossary, `/glossary/index.md`, and the tag index, `/tags/index.md`.
 The site's voice reference and its companion are held with them: a
 formulation holds them as `circle-opening` read them, and a renderer reads
 them here, from the craft's own copy in the circle's checkout of it: the
-reference at `.agents/craft/voice/voice.md`, for its stance, its general
+reference at `.agents/escapewheel.org/craft/voice/voice.md`, for its stance, its general
 clauses, and the sections for the surfaces it writes, and the companion
-at `.agents/craft/voice/voice-passages.md`, for its passages of those
+at `.agents/escapewheel.org/craft/voice/voice-passages.md`, for its passages of those
 sections, where it holds any. Hold, from the domains'
 twins, the lines of every station this working relates to: what came
 before it, its pass, its pair, its strand-mates and its counterparts.

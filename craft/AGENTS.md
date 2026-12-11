@@ -1,23 +1,20 @@
 # sigil-craft
 
 The craft of the Wheel's archetypal invocation: ten skills at
-`skills/<name>/SKILL.md`. Four are the craft (`archetypal-invocation`,
+`craft/skills/<name>/SKILL.md`. Four are the craft (`archetypal-invocation`,
 `archetypal-correspondences`, `pujie-sigils`, `suno-sigils`), and six are
 the crafting circle (`circle-opening`, `circle-closing`, `working-note`,
 `wear-interview`, `field-notes`, `field-notes-voice`). A circle reads them
 and never writes them; the city changes them.
 
-- The repository is private. No text of a skill leaves it: not into a public
-  repository, an issue, a public work store, mail or a log. A public note
-  names a skill and its path only.
-- A skill is changed by a Radicle patch to `main` of
-  `rad:z3Sog9utKVCh7LtJbeexN6qzijvgL`, a private repository, by the WeForge
-  pack's radicle skill, and the change is done once its patch is merged.
-  `github.com/pentaxis93/sigil-craft` is a read-only mirror of `main`, from
-  which the hosted Gemini app and `sigil-workings` read the skills; the
-  mirror alone writes it, and nothing is pushed or proposed there.
+- The craft is `craft/` of escapewheel.org. The section "Everything
+  committed is public" in that repository's root `AGENTS.md` holds here.
+- A skill is changed by a patch to this repository's `main`, by this
+  repository's delivery, and the change is done once its patch is merged.
+  A patch that changes the craft is merged outside the crafting circle's
+  hours; the circle reads it from `.agents/escapewheel.org`.
 - A commit message says what changed in the craft and why, in words that
-  hold nothing private, since a message can be quoted where the text cannot.
+  hold nothing private, since a message can be quoted anywhere.
 - A skill's `name` in its frontmatter is its directory's name. Its
   `description` says what the skill is for and what calls it, such as a
   phrase that begins a prompt, since a harness reads only the description to
@@ -29,11 +26,12 @@ and never writes them; the city changes them.
   is read from `escapewheel.org`, and a working's notes are written in its
   folder in `sigil-workings`.
 
-Checks: `bin/check`, run from the repository's root; it needs Python 3 and
-git. It tests the tracked tree against what of the rules above, the README and
+Checks: `python3 craft/bin/check`, run from the repository's root; it
+needs Python 3 and git. It tests the tracked tree against what of the rules
+above, the README and
 `.gitignore` a program can read: each skill's frontmatter and that it parses
 as YAML, its `references/` named and present, every skill named here, in the
-README and in `docs/workflows.md`, the plugin manifests, that the documents'
+README and in `craft/docs/workflows.md`, the plugin manifests, that the documents'
 relative links reach a file or directory, British spellings in the skills from
 a list, the letter wheel as the skills print it (its table, the formula's
 clause, and the ring's stations), and nothing tracked from a session's own
@@ -65,16 +63,16 @@ folders.
   Wheel and the tagging rules, in `archetypal-invocation`; the entry's
   common rules, in `archetypal-invocation`'s
   `references/site_entry_standard.md`;
-  the site's voice, in this repository's `voice/voice.md`, its one copy,
+  the site's voice, in this repository's `craft/voice/voice.md`, its one copy,
   which a circle reads from its checkout of this repository, at
-  `.agents/craft/voice/voice.md`, and of which a skill names a clause and
-  says what its act does with it, and restates none; its companion of
-  model passages, `voice/voice-passages.md`, is read with it and restated
+  `.agents/escapewheel.org/craft/voice/voice.md`, and of which a skill names
+  a clause and says what its act does with it, and restates none; its companion of
+  model passages, `craft/voice/voice-passages.md`, is read with it and restated
   nowhere;
   the act of voicing the Field notes and its filter, in
   `field-notes-voice`, with its book;
   and each section's own rule, in the
-  skill that writes it (see `docs/workflows.md`). Two copies of a rule
+  skill that writes it (see `craft/docs/workflows.md`). Two copies of a rule
   drift apart, and a model follows whichever it reads.
 - **A skill encourages.** Each line names the act or the quality it means
   to call up, and a line that would forbid an act states the quality
@@ -91,8 +89,8 @@ folders.
   stays.
   A rule against a mistake nobody makes teaches the mistake.
 - **The map moves with the skills.** A change to a skill's trigger, or to
-  what it writes, changes `docs/workflows.md` in the same commit.
+  what it writes, changes `craft/docs/workflows.md` in the same commit.
 - **The book is the voice's standing test.** A change to
   `field-notes-voice`, or to the reference's section on the Field notes,
-  renders the book again, as `docs/evidence/field-notes-voice/README.md`
+  renders the book again, as `craft/docs/evidence/field-notes-voice/README.md`
   says, before its patch.

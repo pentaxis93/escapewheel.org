@@ -21,9 +21,9 @@ Before anything is written, the circle holds the site's voice reference
 and its companion. The opening reads them for an interview and for the
 re-pass. Where the circle does not hold them, read them now, from the
 craft's own copy in the circle's checkout of it, at
-`.agents/craft/voice/voice.md`: its stance, its general clauses, and its
+`.agents/escapewheel.org/craft/voice/voice.md`: its stance, its general clauses, and its
 section for the Field notes; and with it its companion, at
-`.agents/craft/voice/voice-passages.md`, for its passages of the Field
+`.agents/escapewheel.org/craft/voice/voice-passages.md`, for its passages of the Field
 notes. The writing needs both.
 
 Where they still cannot be read, the writing waits for them: say so in

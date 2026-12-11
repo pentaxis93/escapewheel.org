@@ -10,7 +10,7 @@ standing test; this file says how a round is run.
 ## A round
 
 1. Render every sample, and ask the acquaintance's questions:
-   `bash docs/evidence/field-notes-voice/round.sh <out-dir>`, which gives
+   `bash craft/docs/evidence/field-notes-voice/round.sh <out-dir>`, which gives
    each session this checkout's [voice reference](../../../voice/voice.md)
    and its companion where a circle's checkout of the craft holds them.
 2. The judge, a fresh session of another family than the renderer's,

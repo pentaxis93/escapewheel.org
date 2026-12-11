@@ -5,10 +5,10 @@ into oneself by a worn face and a sung song, one working of the Wheel at a
 time, and the
 crafting circle in which every working is made.
 
-This repository is private and stays private. Its skills are not to be public:
-none of their text goes into a public repository, an issue tracker, a public
-work store or mail. A public note may name this repository and a skill's name
-or path, and nothing more.
+The craft is kept under `craft/` in escapewheel.org's public repository.
+The operator decided this on 9 December 2026, superseding their decision of
+8 December that it was kept privately: the Escape Wheel is self-contained,
+and each published commit names the rules that checked it.
 
 ## A working
 
@@ -53,8 +53,8 @@ The circle:
 `voice/voice-passages.md` its companion of made-up model passages: the one
 copy of each. Every skill that writes for the site reads them here, and a
 circle reads them from its checkout of this repository, at
-`.agents/craft/voice/`. The site neither serves them nor holds them, since
-the craft is private (the operator's decision of 8 December 2026).
+`.agents/escapewheel.org/craft/voice/`. The site's repository holds them
+under `craft/voice/`; the site serves neither.
 
 ## The site's glossary
 
@@ -67,27 +67,28 @@ on escapewheel.org. It is no skill of the circle's, so it stands outside
 ## Loading the skills
 
 On Babbie the skills reach one place: the crafting circle. `sigil-workings`
-carries this repository as a submodule at `.agents/craft` and links each
-skill into its own `.agents/skills`, so a session of Antigravity started
-there has them and no other session on the host does. Do not link or
-install them anywhere global on Babbie. A circle's opening brings the
-submodule to this repository's `main`, so a change here is live in the next
-circle.
+carries a checkout of escapewheel.org as a submodule at
+`.agents/escapewheel.org` and links each skill under its `craft/skills/`
+into its own `.agents/skills`, so a session of Antigravity started there
+has them and no other session on the host does. Do not link or install them
+anywhere global on Babbie. A circle's opening brings the submodule to this
+repository's `main`, so a change here is live in the next circle.
 
-The repository also describes itself as one plugin, `sigil-craft`, for
+The craft also describes itself as one plugin, `sigil-craft`, for
 other harnesses and other hosts: `.claude-plugin/plugin.json` with the
 marketplace in `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`,
-and `gemini-extension.json`. Fetching a private repository needs git
-credentials for GitHub; on Babbie, `gh` provides them.
+and `gemini-extension.json`, each relative to this directory.
 
 ## Source
 
-This repository's source is on Radicle, at
-`rad:z3Sog9utKVCh7LtJbeexN6qzijvgL`, and is private. GitHub holds a
-read-only mirror of its main branch at
-<https://github.com/pentaxis93/sigil-craft>, which the hosted Gemini app
-and `sigil-workings` read. GitHub is not the forge this repository is
-developed with: it takes no issues or pull requests.
+The craft's source is `craft/` of escapewheel.org, on Radicle at
+`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`. It is changed by a patch to this
+repository's `main`, by this repository's delivery, merged outside the
+crafting circle's hours.
+
+The dated documents under `craft/docs/` came with identifiers withheld
+where the reading withheld any, and those the reading held back are kept
+in the craft's private archive.
 
 ## Further
 

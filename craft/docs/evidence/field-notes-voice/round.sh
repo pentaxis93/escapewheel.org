@@ -3,7 +3,7 @@
 # each in a fresh session of the circle's model family, from this checkout's
 # skill, then ask the acquaintance's three questions of each rendering that
 # has a brief. <voice-dir> holds voice.md and voice-passages.md, and is this
-# checkout's voice/ unless another is named.
+# checkout's craft/voice/ unless another is named.
 # Each session works in a directory of its own outside <out-dir>, which
 # holds the whole book, and its results are copied back.
 set -euo pipefail
@@ -30,15 +30,15 @@ git -C "$root" rev-parse --short HEAD > "$out/skill-commit"
 render() {
   local d=$1 ws
   ws=$(mktemp -d -t fnv-render-XXXXXX)
-  rm -rf "$d/out" "$d/answers.md" "$d/acquaintance.json"; mkdir -p "$ws/.agents/skills" "$ws/.agents/craft/voice" "$ws/out"
+  rm -rf "$d/out" "$d/answers.md" "$d/acquaintance.json"; mkdir -p "$ws/.agents/skills" "$ws/.agents/escapewheel.org/craft/voice" "$ws/out"
   cp -r "$root/skills/field-notes-voice" "$root/skills/archetypal-invocation" "$ws/.agents/skills/"
-  cp "$site/voice.md" "$site/voice-passages.md" "$ws/.agents/craft/voice/"
+  cp "$site/voice.md" "$site/voice-passages.md" "$ws/.agents/escapewheel.org/craft/voice/"
   cp "$d/intent.md" "$ws/intent.md"
   cp "$d/recording.md" "$ws/recording.md"
   cat > "$ws/AGENTS.md" <<'EOF'
 This is a trial of the skill field-notes-voice, outside a circle. There is
 no network: the site's voice reference and its companion are
-.agents/craft/voice/voice.md and .agents/craft/voice/voice-passages.md, as
+.agents/escapewheel.org/craft/voice/voice.md and .agents/escapewheel.org/craft/voice/voice-passages.md, as
 in a circle's checkout of the craft. intent.md says what
 the working is. recording.md is the operator's recording, the episodes'
 source; every episode in it stands, and what of the working each bore on is

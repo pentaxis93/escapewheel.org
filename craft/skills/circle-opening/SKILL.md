@@ -43,13 +43,13 @@ do it now:
 
 ```bash
 git pull --ff-only
-git submodule update --init --remote .agents/craft
+git submodule update --init --remote .agents/escapewheel.org
 ```
 
 Then keep the craft's short commit:
 
 ```bash
-git -C .agents/craft rev-parse --short HEAD
+git -C .agents/escapewheel.org rev-parse --short HEAD
 ```
 
 If GitHub cannot be reached, or the pull cannot fast-forward, say so in one
@@ -111,10 +111,10 @@ order, with neither an entry on escapewheel.org nor a folder here.
 **The voice reference.** An act that writes a section of an entry is a
 formulation, a build, an interview, or the re-pass. For any of the four,
 read the site's voice reference now, from the craft's own copy in this
-folder's checkout of it, at `.agents/craft/voice/voice.md`, and hold its
+folder's checkout of it, at `.agents/escapewheel.org/craft/voice/voice.md`, and hold its
 stance, its general clauses, and the sections for the surfaces the act
 writes. Read with it its companion, at
-`.agents/craft/voice/voice-passages.md`, and hold its passages of
+`.agents/escapewheel.org/craft/voice/voice-passages.md`, and hold its passages of
 those sections, where it holds any. Writing begins once the reference is
 read. Where the act waits on the operator's word, or an open
 circle turns to one of the four, as from a reading to an interview, read

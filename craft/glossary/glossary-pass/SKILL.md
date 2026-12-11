@@ -25,11 +25,11 @@ The steps serve one entry. The once-over runs the same steps over all that is
 published. [Where the step runs](#where-the-step-runs) says how each reaches
 them.
 
-The craft keeps this skill, its one copy, in sigil-craft, and a session reads
-it from a checkout of sigil-craft: on Babbie, the checkout that `SIGIL_CRAFT`
-names for escapewheel.org's check. The pass works on a checkout of
-escapewheel.org. Every path and command below is that repository's, run from
-its root, save `sources.md`, which is this skill's own.
+The craft keeps this skill, its one copy, at
+`craft/glossary/glossary-pass/SKILL.md` in escapewheel.org, and a session
+reads it from that repository's checkout. The pass works on that checkout.
+Every path and command below is that repository's, run from its root,
+save `sources.md`, which is this skill's own.
 
 ## The decision it rests on
 
@@ -46,8 +46,8 @@ Reason (theirs): a definition's authority is its source, and the glossary's
 value rests on it. The same day they decided that the glossary and its
 cross-links are among the site's greatest values, since the linking
 multiplies the site's value. escapewheel.org recorded the decision as its
-ADR 0007 until 2026-12-08, when the craft became private and the decision
-came here with this skill; that repository's history keeps the record.
+ADR 0007 until 2026-12-08; the decision is now recorded here, with the
+procedure, in this repository. Its history keeps the earlier record.
 
 ## What a candidate is
 

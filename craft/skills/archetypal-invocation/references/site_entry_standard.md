@@ -8,11 +8,11 @@ Every Escape Wheel working's entry is drafted in that working's folder in `sigil
 ## The voice is the site's
 
 Write every section by the site's voice reference, which the opening read
-from the craft's own copy, at `.agents/craft/voice/voice.md`, before this
+from the craft's own copy, at `.agents/escapewheel.org/craft/voice/voice.md`, before this
 act began, and a build's renderer in its orientation: its stance, its
 general clauses, and the clauses of the section being written; and by the
 passages of that section in its companion, read with it from
-`.agents/craft/voice/voice-passages.md`, where it holds any. The
+`.agents/escapewheel.org/craft/voice/voice-passages.md`, where it holds any. The
 stance and the rules of voice are stated in the reference and nowhere
 here.
 

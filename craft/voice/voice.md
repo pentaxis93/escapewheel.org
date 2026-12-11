@@ -4,12 +4,14 @@ This file is the reference for the voice of escapewheel.org. Every text of
 the site is held to it: the pages' copy, the Wheel's own tellings, the
 glossary's definitions, and each section of each entry. So is every session
 and every skill that writes for the site, which reads it here, in the
-craft's repository, at `voice/voice.md`. The voice has one reference, the
-operator's decision of 3 December 2026. Its one copy is this one: the
-craft is private, the operator's decision of 8 December 2026, since the
-site earns its reader's trust by following its craft consistently over a
-long time, not by public promises or by making the craft public. The site
-neither serves this file nor holds it in its repository.
+directory `craft/` of escapewheel.org's repository, at `craft/voice/voice.md`.
+The voice has one reference, the operator's decision of 3 December 2026.
+Its one copy is this one. The operator's decision of 9 December 2026
+supersedes their decision of 8 December that the craft was kept privately:
+the Escape Wheel is self-contained, and each published commit names the
+rules that checked it. The site earns its reader's trust by following its
+craft consistently over a long time. It serves neither this file nor its
+companion.
 
 The welcome, `site/copy/door.md`, is held to this reference, read by the
 check at its place, and open to improvement. It is the door: it speaks to
@@ -33,7 +35,7 @@ marked as made up.
 
 An example here is a sentence long. Passages at the length of an entry's
 section, each made up, stand in this reference's companion,
-`voice/voice-passages.md`, beside it.
+`craft/voice/voice-passages.md`, beside it.
 The companion sets no rule: where a passage there and a clause here
 differ, the clause holds.
 
@@ -385,8 +387,8 @@ form is the subject of a sentence. An "I" is a witness's alone.
 ### The glossary: lexicographic
 
 A definition says only what its source says, and a sentence of the site's
-own says that it is the site's. The rule is recorded in escapewheel.org's
-repository, under `docs/adr/`, in the record on the glossary's sources.
+own says that it is the site's. The rule is recorded in this repository,
+with the procedure, at `craft/glossary/glossary-pass/SKILL.md`.
 
 - Passes: Madhya: "The account is the site's own."
 - Fails, made up: "The psychic censor screens what reaches the
@@ -521,9 +523,9 @@ station's notes may grow at a later casting.
 
 escapewheel.org's `site check` holds what a machine can enumerate, and
 nothing else. Its program is public and holds no rule: it reads the rules
-and the cases below from this file, in a checkout of this repository that
-`SIGIL_CRAFT` names, and refuses to pass, and `site publish` to publish,
-without it.
+and the cases below from `craft/voice/voice.md` in the tree it checks.
+`site publish` reads the reference from the commit it publishes. Both
+refuse to proceed without it.
 
 It reads every text a page shows, where it is written: the pages' copy,
 including the welcome at the door, the Wheel's tellings, its domains'
@@ -533,7 +535,7 @@ section of each entry. A song's title and credit are read; its lyrics are
 verse, and pass unread.
 
 It also reads the companion's passages: each fenced block of
-`voice/voice-passages.md` that is labeled with a section's name, as that
+`craft/voice/voice-passages.md` that is labeled with a section's name, as that
 section's text in an entry. A block labeled `fails` or `recording` is
 passed over.
 
