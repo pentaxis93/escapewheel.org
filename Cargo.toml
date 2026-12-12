@@ -1,5 +1,5 @@
 [workspace]
-members = ["tools/unpack", "tools/check", "tools/measure", "tools/tokens", "tools/site", "tools/song-release"]
+members = ["tools/unpack", "tools/check", "tools/measure", "tools/tokens", "tools/site", "tools/song-release", "tools/starter-kit"]
 resolver = "3"
 
 [workspace.package]

@@ -1,0 +1,122 @@
+mod common;
+use std::fs;
+
+use common::{Fixture, clip, fixture};
+use site::source::sha256;
+use starter_kit::album;
+
+#[test]
+fn another_casting_cannot_take_the_place_of_calx() {
+    let f = fixture();
+    let tracks = album::load(&f.root, &f.audio).unwrap();
+    let names = [
+        "After the Squall",
+        "Sun on the Hide",
+        "White in the Kiln",
+        "First Taste of Morning",
+        "Where the Current Turns",
+        "The Easy Drop",
+        "Clear Across the Room",
+    ];
+    assert_eq!(tracks.len(), names.len());
+    for (i, title) in names.into_iter().enumerate() {
+        assert_eq!(tracks[i].title, title);
+        assert!(tracks[i].bytes == clip(i + 1), "track {} recording", i + 1);
+    }
+    fs::remove_dir_all(f.root.join("entries/2-calx")).unwrap();
+    refused(&f, "missing");
+}
+
+fn refused(f: &Fixture, cause: &str) {
+    let Err(error) = album::load(&f.root, &f.audio) else {
+        panic!("accepted {cause}")
+    };
+    assert!(error.contains("03 2-calx"), "{error}");
+    assert!(error.contains(cause), "{error}");
+    assert!(!error.contains(f.audio.to_str().unwrap()));
+    assert!(!error.contains(f.root.to_str().unwrap()));
+}
+
+#[test]
+fn the_entry_must_agree_with_the_selection() {
+    let f = fixture();
+    let at = f.root.join("entries/2-calx/entry.toml");
+    let original = fs::read_to_string(&at).unwrap();
+    for (from, to, cause) in [
+        ("number = 2", "number = 1", "station"),
+        ("name = \"Calx\"", "name = \"Different\"", "casting"),
+        ("White in the Kiln", "Different", "title"),
+    ] {
+        fs::write(&at, original.replace(from, to)).unwrap();
+        refused(&f, cause);
+    }
+    fs::write(&at, original.split("[song]").next().unwrap()).unwrap();
+    refused(&f, "song");
+    fs::write(&at, "a private invalid field").unwrap();
+    let Err(error) = album::load(&f.root, &f.audio) else {
+        panic!("accepted bad entry")
+    };
+    assert!(!error.contains("private"));
+    assert!(error.contains("2-calx"), "{error}");
+}
+
+#[test]
+fn check_the_hash_before_using_it_as_a_filename() {
+    let f = fixture();
+    let at = f.root.join("entries/2-calx/entry.toml");
+    let original = fs::read_to_string(&at).unwrap();
+    let hash = sha256(&clip(3));
+    for bad in ["../bad".into(), "a".repeat(63), hash.to_uppercase()] {
+        fs::write(&at, original.replace(&hash, &bad)).unwrap();
+        refused(&f, "SHA-256");
+    }
+    f.recording(2, "Calx", "White in the Kiln", &clip(2));
+    refused(&f, "duplicate");
+}
+
+#[test]
+fn length_hash_and_mp3_frames_are_independent_checks() {
+    let f = fixture();
+    let mut bytes = clip(3);
+    let at = f.audio.join(format!("{}.mp3", sha256(&bytes)));
+    fs::remove_file(&at).unwrap();
+    refused(&f, "missing");
+    fs::create_dir(&at).unwrap();
+    refused(&f, "regular");
+    fs::remove_dir(&at).unwrap();
+    fs::write(&at, &bytes[1..]).unwrap();
+    refused(&f, "length");
+    bytes[0] = 0;
+    fs::write(&at, &bytes).unwrap();
+    refused(&f, "SHA-256");
+    f.recording(2, "Calx", "White in the Kiln", &bytes);
+    refused(&f, "MP3");
+    fs::File::create(f.audio.join(format!("{}.mp3", sha256(&bytes))))
+        .unwrap()
+        .set_len(site::song::CEILING + 1)
+        .unwrap();
+    refused(&f, "20 MiB");
+}
+
+#[cfg(unix)]
+#[test]
+fn a_link_to_good_bytes_is_still_refused() {
+    let f = fixture();
+    let at = f.audio.join(format!("{}.mp3", sha256(&clip(3))));
+    let other = f.audio.join("elsewhere");
+    fs::rename(&at, &other).unwrap();
+    std::os::unix::fs::symlink(other, at).unwrap();
+    refused(&f, "regular");
+}
+
+#[test]
+fn even_an_unselected_entry_error_stops_assembly_without_quoting_the_source() {
+    let f = fixture();
+    fs::write(f.root.join("entries/2-other/entry.toml"), "invalid input").unwrap();
+    let Err(error) = album::load(&f.root, &f.audio) else {
+        panic!("ignored bad entry")
+    };
+    assert!(error.contains("site check"));
+    assert!(!error.contains("invalid input"));
+    assert!(!error.contains(f.root.to_str().unwrap()));
+}
