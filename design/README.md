@@ -147,11 +147,23 @@ class="facts">` grid for the data, tags, and unchanged Share key, with the
 lists' shared label column. Optional blocks bring no empty divider or
 heading. The earlier rules above are kept as history.
 
-The specimen shows the art with the fixture's title and no audio file, the
-lyrics, and the facts. The song was one section after the Function and
-role, with its lyrics in a closed `<details>` and each of the Morphology's
-two lists in a fold of its own; the decision of 2026-12-03, that nothing on
-the site is folded, superseded the folds, and the decision of 2026-12-05
+The [December 12 amendment to ADR 0018](../docs/adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
+places Cognitive instructions in the left column after any song and
+lyrics, before the Statement of intent, at both widths. The ruled
+heading links to `#cognitive-instructions`. The introduction and any
+quiet Written line stand above the quotation. Without a set the
+whole section drops out.
+
+The specimen keeps the statement in Entry head. Its art example shows
+the fixture's title without audio, the lyrics, the instructions, and
+the facts. The statement and Formulation keep the dial's capitals.
+The instructions in `blockquote.instructions` keep the body's serif,
+case, and paragraph spacing so the two kinds of quotation read
+differently even on a phone.
+
+The song was one section after Function and role, with its lyrics in a
+closed `<details>` and each of the Morphology's two lists in a fold of
+its own. The decision of 2026-12-03, that nothing on the site is folded, superseded the folds, and the decision of 2026-12-05
 the section's place.
 
 The Morphology of an entry with a song holds two lists, the Horological

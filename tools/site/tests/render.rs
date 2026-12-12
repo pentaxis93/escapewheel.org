@@ -200,7 +200,7 @@ fn an_empty_site_renders() {
     // nothing is described by how or when a face is made.
     let method = fs::read_to_string(out.join("method/index.html")).unwrap();
     assert!(
-        method.contains("<meta name=\"description\" content=\"The methods of the Wheel&#39;s workings: one rule and two operations by which a statement of intent becomes a sigil.\">"),
+        method.contains("<meta name=\"description\" content=\"How the Wheel makes a sigil in two operations, renders it in a face and a song, and gives each working its cognitive instructions.\">"),
         "{method}"
     );
     let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
@@ -212,7 +212,7 @@ fn an_empty_site_renders() {
     for line in [
         "/index.md): the welcome, and three ways in\n",
         "/wheel/index.md): the Wheel's five domains, with each face at its station\n",
-        "/method/index.md): the rule, the two operations, Spare Direct, and the letter wheel\n",
+        "/method/index.md): the rule, the two operations, Spare Direct, and the letter wheel, with cognitive instructions beside the two renderings\n",
         "/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique\n",
         "/glossary/index.md): the technical vocabulary, with its sources in the traditions\n",
         "/colophon/index.md): how the faces are kept and drawn\n",
@@ -6929,9 +6929,13 @@ fn the_method_has_two_anchored_methods_and_sourced_lineage() {
     let twin = fs::read_to_string(out.join("method/index.md")).unwrap();
     assert!(twin.contains("## Spare Direct\n"));
     assert!(twin.contains("## The letter wheel\n"));
-    assert!(page.contains("a statement of intent becomes a sigil."));
+    assert!(page.contains("How the Wheel makes a sigil in two operations, renders it in a face and a song, and gives each working its cognitive instructions."));
+    for surface in [&page, &twin] {
+        assert!(surface.contains("The cognitive instructions are a third part of the working."));
+        assert!(surface.contains("the pause before a word"));
+    }
     let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
-    assert!(llms.contains("the rule, the two operations, Spare Direct, and the letter wheel"));
+    assert!(llms.contains("the rule, the two operations, Spare Direct, and the letter wheel, with cognitive instructions beside the two renderings"));
 }
 
 #[test]

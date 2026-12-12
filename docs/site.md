@@ -203,6 +203,20 @@ An entry holds:
   ([The two orders](#the-two-orders)). `site check` refuses one that is not
   a day alone or is earlier than `published`.
 
+  A set of cognitive instructions that goes up with the entry takes
+  neither date below. For a [later addition](adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md),
+  give these dates at the top level, before any `[song]` table.
+
+  - `instructions_added` requires `instructions.md`. It gives the day
+    of addition, on or after `published`.
+  - `instructions_written` requires `instructions_added`. Give it only
+    for an earlier writing day, which may precede publication.
+
+  Each is a TOML date alone. On the page, in the twin, and in the feed,
+  the line **Written** gives the earlier date where present and the
+  addition date otherwise, as `YYYY-MM-DD`. In HTML the date is a
+  `time` element with the same `datetime`.
+
   A tag is a facet and a value, `facet:value`. The facets are five:
   `condition` (what the face meets), `state` (what it cultivates), `lineage`
   (the tradition or taxonomy it is anchored in), `element` (`void`, `earth`,
@@ -388,9 +402,9 @@ An entry holds:
   for a link, was the operator's decision of 2026-12-02, and the decision of
   2026-12-03 supersedes it: the script is removed with the disclosures.
 
-  The twin and the feed take the page's order, whole: the statement as the
-  block quote it is, the Song and its Lyrics where the entry has them, and
-  each section the entry holds in the order of the list, each under its
+  The twin and the feed give the statement as a block quote, then
+  the Song, Lyrics, and Cognitive instructions where present. The
+  remaining sections follow in the order of the list, each under its
   heading. The twin sets the entry's facts as one list in its head, before
   the statement, as it has since it was first written, and the feed carries
   none: under the lyrics, a list with no heading of its own would read, to an
@@ -399,11 +413,13 @@ An entry holds:
   sections of the closed disclosure, the
   operator's decision of 2026-12-02, is removed from both, by the decision of
   2026-12-03. A feed item's content opens with the chord's line where it has
-  one. An item's `id`, `published`, and `updated` never change, and its content
-  follows its entry. Search is one record for the entry, holding the song's
-  title and credit, its lyrics, the Statement of intent, and the rendered
-  prose sections in the page's order. The statement enters once from under
-  the art, and Formulation contributes its commentary. The earlier rule,
+  one. An item's `id` and `published` stay fixed. Its content and
+  `updated` follow its entry ([The two orders](#the-two-orders)).
+  Search is one record for the entry. It holds the song's title and
+  credit, its lyrics, the instructions once, the Statement of intent,
+  and the rendered prose sections in the page's order. It omits the
+  instructions' heading, introduction, and date. The statement enters
+  once from under the art, and Formulation contributes its commentary. The earlier rule,
   that the head's statement was left out because Formulation held it, is
   superseded by the decision of 2026-12-08 above. The station line, section
   labels, and facts remain outside the search text.
@@ -416,10 +432,10 @@ An entry holds:
   to the entry, so that a face's notes that name another face link to it; a
   later use, in the same section or another, does not. With nothing folded
   there is no region to count apart, so each links at its first use on the
-  page. The lyrics link nothing, so a term that stands in them is first
-  linked where prose next uses it; and the facts stand before the sections,
-  so a term that the chord's label or the data list links is not linked
-  again in a section. The operator's rule of 2026-12-01 and 2026-12-02,
+  page. The lyrics, the instructions, and their introduction take no
+  automatic links. A term there still gets its first link in the prose.
+  The facts stand before the sections, so a term that the chord's label
+  or the data list links is not linked again in a section. The operator's rule of 2026-12-01 and 2026-12-02,
   that the open page,
   the closed disclosure, and each fold within it count on their own, so that
   a use in one is no first use for another, is superseded by the decision of
@@ -428,6 +444,30 @@ An entry holds:
   face by its name (`Athanor`). An entry links neither its own station nor itself, a
   name two stations bear links to neither, and a name that is also a term's
   form links to the term.
+
+- `instructions.md`, optional, holds the act's words for this casting.
+  The [craft's file rule](../craft/skills/archetypal-invocation/references/cognitive-instructions.md#save-the-work-alone)
+  gives the exact form. `site check` checks the three to five literal
+  UTF-8 paragraphs at their path. This file is independent of the song.
+
+  On the page the visible heading **Cognitive instructions** links to
+  `#cognitive-instructions` in the left column after any lyrics and before
+  the statement, in that order at either width with script off. The
+  section opens with “These words belong to {face} and are for anyone
+  who chooses to take up the working.” The published face name fills
+  `{face}`. Any writing date follows, then the quoted work. The whole
+  section, divider included, appears only with the file.
+  [ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
+  records the placement and its reason.
+
+  The page and feed set the words in `<blockquote class="instructions">`,
+  escaping them as HTML text. Atom escapes the resulting HTML again
+  as XML. An asset path in the words stays literal. The twin under
+  `## Cognitive instructions` quotes each paragraph with `> `, puts a
+  quoted empty line between paragraphs, and encodes ampersands as
+  `&amp;` to keep a literal entity intact. In all three quotations the
+  slashes of `/assets/` are written as `&#47;`. The browser and Markdown
+  reader recover the slashes and the asset pass leaves the words alone.
 
 - `song.md`, optionally where the entry has a song: its words or wordless
   vocalise, as Markdown text. It stands beside a `[song]` table in `entry.toml`, and
@@ -907,16 +947,18 @@ no station, moves none of them either.
 A feed item follows its own entry, and nothing else moves it. Its `id` and
 its `<published>` never change: `<published>` is the face's published day
 with the entry's number counted as seconds from midnight. Its content is its
-entry's sections as they stand. Its `<updated>` is its published instant
-until the entry is corrected or passed again against the voice, and from
-then the instant of its `corrected` day, made the same way, so that a feed reader shows a corrected item as
-changed. Nothing published after an item moves it, and the feed's own
-`<updated>` is the latest instant any item bears. Two items may bear one
+entry's sections as they stand. The latest of `published`, `corrected`,
+and `instructions_added` gives the sitemap's `<lastmod>` and the day
+of the item's `<updated>`, made into an instant the same way. An
+addition leaves `corrected` alone. A later correction moves the item
+again. The writing day has no part in this reckoning. Nothing published
+after an item moves it. The feed's own `<updated>` is the latest
+instant any item bears. Two items may bear one
 instant, as two faces of one number published or corrected on one day do;
 the feed's order never reads `<updated>`, and the instant's form is not
 changed to part them, since any other form would move the instants already
 syndicated. A second correction on the day of the first does not move
-`<updated>` again. The sitemap dates an entry that has `corrected` by that day.
+`<updated>` again. An addition on the same day keeps that instant too.
 
 A face published at a station that already held one opens its item with a
 line naming its chord. A change of arrangement, as a new order of an
@@ -1076,12 +1118,14 @@ the welcome and the pages' own links give their more specific routes.
 ## The method page and the Engine link
 
 `site/copy/method.md` gives the shared rule and the two operations once,
-then gives each method its own section. The stable headings and anchors
+distinguishes the two renderings of the mark from the cognitive
+instructions drawn from the wish, then gives each method its own
+section. The stable headings and anchors
 are Spare Direct at `/method/#spare-direct` and The letter wheel at
 `/method/#the-letter-wheel`. The renderer gives the copy's level-2 and
 level-3 headings the same anchors from their words as Philosophy's. Its
-Markdown twin keeps those headings; its description and `llms.txt` line
-name both methods and the sigil rather than the dial alone. Copy may hold
+Markdown twin keeps those headings. Its description and `llms.txt` line
+place the cognitive instructions beside the two renderings. Copy may hold
 external `https` and `http` source links: the Markdown check permits these,
 `mailto`, and site links, while refusing unsafe schemes, raw HTML, and
 images. The lineage is sourced on this page, with its quotations linked.
@@ -1376,7 +1420,8 @@ copy, including the operator's welcome at the door
 tellings, its domains' text and groups, its layers, the faces set apart, the
 site's description and summary, the facets' notes in the program, the
 glossary's definitions, and each entry's section files. Of an entry's song
-it reads the title and the credit; the lyrics are verse, and pass unread. A
+it reads the title and the credit. It reads the introduction to Cognitive
+instructions. Both the lyrics and the quoted instructions pass unread. A
 glossary source's `cite` and `at` are the source's own words and are not
 read by this check.
 

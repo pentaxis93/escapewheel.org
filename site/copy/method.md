@@ -38,6 +38,12 @@ sigil's form, whenever it comes to mind outside the magical act, be met
 with "a deliberate striving to forget it"; the Wheel publishes every
 encoding.
 
+The face and the song are two renderings of the same mark.
+The cognitive instructions are a third part of the working. They draw
+on the wish itself. Each gives the wish a place in thought at a moment
+the day supplies. In the pause before a word, for instance, the whole
+act of attention may be to imagine four paws gathering under one back.
+
 ## Spare Direct
 
 Spare Direct is the Wheel's method of reduction by counts. The statement

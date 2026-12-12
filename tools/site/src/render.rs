@@ -3410,7 +3410,7 @@ mod twin {
         }
         let _ = writeln!(
             out,
-            "- [The method]({origin}/method/index.md): the rule, the two operations, Spare Direct, and the letter wheel"
+            "- [The method]({origin}/method/index.md): the rule, the two operations, Spare Direct, and the letter wheel, with cognitive instructions beside the two renderings"
         );
         let _ = writeln!(
             out,
@@ -4244,7 +4244,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         &Page {
             path: "/method/",
             title: "The method · escapewheel.org",
-            description: "The methods of the Wheel's workings: one rule and two operations by which a statement of intent becomes a sigil.",
+            description: "How the Wheel makes a sigil in two operations, renders it in a face and a song, and gives each working its cognitive instructions.",
             card: home_card,
             twin: true,
             ..Page::default()

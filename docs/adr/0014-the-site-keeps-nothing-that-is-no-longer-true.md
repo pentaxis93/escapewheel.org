@@ -4,7 +4,7 @@ Date: 2026-12-02
 
 ## Status
 
-Accepted, amended 2026-12-05 and 2026-12-09.
+Accepted, amended 2026-12-05, 2026-12-09, and 2026-12-12.
 
 Amended 2026-12-05: the operator decided (17:12Z, and 17:41Z on the
 design) that a published entry may change in a second way beside the
@@ -48,6 +48,20 @@ Amended 2026-12-09 by
 [ADR 0025](0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md):
 the voice reference that a re-pass reads is kept in this repository, at
 `craft/voice/voice.md`.
+
+Amended 2026-12-12 under the
+[design for cognitive instructions](../superpowers/specs/2026-12-12-cognitive-instructions-design.md).
+The operator decided that each casting, earlier ones included, takes its
+own instructions and that a finished working stands. To give an earlier
+casting this part without attributing it to the original wear, a dated
+addition is permitted. This supersedes the restriction to corrections
+and passes for voice. The limits on both still hold.
+
+The liaison chose to add only the missing `instructions.md` and its
+dates, leaving all earlier parts intact. A set already given is recovered
+verbatim. The writing day tells the reader when the words were made.
+The addition day tells the feed and sitemap when they became available.
+The two can differ. The entry keeps its publication and correction dates.
 
 ## Context
 

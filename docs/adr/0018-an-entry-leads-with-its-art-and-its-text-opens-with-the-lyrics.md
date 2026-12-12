@@ -4,7 +4,7 @@ Date: 2026-12-05
 
 ## Status
 
-Accepted, amended 2026-12-06, 2026-12-07, and 2026-12-08.
+Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, and 2026-12-12.
 
 Amended 2026-12-06: the song and data stand beside the prose.
 
@@ -14,6 +14,21 @@ and a wordless vocalise is published as the lyric.
 Amended 2026-12-08: the head names the station above the face, and the
 Formulation omits the statement already set under the art, where search
 now reads it.
+
+Amended 2026-12-12 under the
+[design for cognitive instructions](../superpowers/specs/2026-12-12-cognitive-instructions-design.md).
+The operator made the instructions part of each casting, open to whoever
+takes up the working. The liaison placed them with the art so the reader
+meets the parts together. This supersedes the statement's place
+immediately after the lyrics on the page and the account's place
+immediately after them in the twin and feed.
+
+Where the set stands, it follows any song and lyrics, before the
+statement on the page and after it in the twin and feed. Its heading
+and one line of introduction distinguish the quoted work from the
+site's voice and leave the choice to the reader. Ordinary body type
+and paragraph spacing let the words read as prose alongside the
+statement's capitals.
 
 Recorded on 2026-12-05 from the art-first design
 ([2026-12-05-art-first-design.md](../superpowers/specs/2026-12-05-art-first-design.md)),
