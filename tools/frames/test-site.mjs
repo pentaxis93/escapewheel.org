@@ -20,10 +20,11 @@
 // Wheel's figure reads at a phone's width, every label of it, and each
 // domain on it is a link the keyboard reaches; a pass's ledger sets its two
 // strands in two columns on a wide screen, at 100% and at 150%, a row to
-// each turn, read across in the workings' order, with every name of a column
-// on one line, and keeps the two columns on a phone, where a working's face
-// stands whole above its name; a ledger places a working by its strand
-// alone, whichever strand a pass opens or closes on; a song's page plays its
+// each turn, read across in the workings' order, and reads as one column on a
+// phone, in the Wheel's sequence, under its two strands' headings as a
+// legend, each station's strand shown once at its head's right; a ledger
+// places a working by its strand alone, whichever strand a pass opens or
+// closes on; a song's page plays its
 // audio
 // (the host serves the audio; the test mounts the fixture); the type scale and the
 // sizes of a small face and of the figure are the design's, wide and at a
@@ -701,12 +702,39 @@ window.ready = true;
     return { side: turn.classList.contains("a") ? "a" : "b", top: box.top, left: box.left, right: box.right, bottom: box.bottom, name: name.left, nameTop: name.top, face: face && { left: face.left, right: face.right, bottom: face.bottom, width: face.width } };
   })).filter(found => found.length > 0));
   const near = (a, b) => Math.abs(a - b) < 1;
-  // A ledger's matrix, at every width. Each strand is one column, the first
-  // to the left, and every name of a column begins on one line.
+  // A wide ledger's matrix. Each strand is one column, the first to the
+  // left, every station of it on one left edge.
   const columns = found => {
     const [a, b] = ["a", "b"].map(side => found.filter(t => t.side === side));
-    return [a, b].every(strand => strand.every(t => near(t.left, strand[0].left) && near(t.name, strand[0].name))) && (a.length === 0 || b.length === 0 || a[0].left < b[0].left);
+    return [a, b].every(strand => strand.every(t => near(t.left, strand[0].left))) && (a.length === 0 || b.length === 0 || a[0].left < b[0].left);
   };
+  // A phone's ledger is one column in the Wheel's sequence: every station on
+  // one left edge, each below the one before it.
+  const oneColumn = found => found.length > 0 && found.every((t, i) => near(t.left, found[0].left) && (i === 0 || t.top > found[i - 1].top));
+  // What a phone's ledger shows of each station's strand: the strand's
+  // heading is shown once by `.strand-of`, at the right of the station's
+  // head, and appears nowhere else in the station's text; the two strands'
+  // headings stand stacked above the stations as a legend.
+  const strands = p => p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => {
+    const heads = [...ledger.querySelectorAll(".strand-head")].map(h => { const r = h.getBoundingClientRect(); return { text: h.textContent.trim().replace(/\s+/g, " "), left: r.left, top: r.top, bottom: r.bottom }; });
+    const first = ledger.querySelector(".turn")?.getBoundingClientRect().top;
+    const turns = [...ledger.querySelectorAll(".turn")].map(turn => {
+      const own = turn.querySelectorAll(".strand-of");
+      const shown = [...own].filter(o => { const r = o.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(o).visibility === "visible"; });
+      const head = turn.querySelector(".station-head").getBoundingClientRect();
+      const tag = own[0]?.getBoundingClientRect();
+      // textContent, not innerText: the tag's uppercase is a style, and
+      // innerText would read it as "CLEARING" and never match the heading.
+      const text = turn.textContent.replace(/\s+/g, " ");
+      return {
+        count: own.length, shown: shown.length, text: own[0]?.textContent.trim().replace(/\s+/g, " "),
+        right: !!tag && tag.right > head.left + head.width / 2 && tag.right <= head.right + 1,
+        twice: heads.some(h => text.split(h.text).length > 2),
+        quiet: shown.length > 0 && getComputedStyle(shown[0]).textTransform === "uppercase" && parseFloat(getComputedStyle(shown[0]).fontSize) < parseFloat(getComputedStyle(turn.querySelector(".name")).fontSize) + 1,
+      };
+    });
+    return { heads, first, turns };
+  }));
   // Read across, row by row, the workings come in their order: each stands
   // in the row of the one before it, to its right, or in a row below.
   const across = found => found.every((t, i) => i === 0 || (near(t.top, found[i - 1].top) ? t.left > found[i - 1].left : t.top > found[i - 1].top));
@@ -741,17 +769,38 @@ window.ready = true;
     check(dial.outside.length === 0 && dial.upon.length === 0, `every label of the dial stands inside it, and clear of the others (${[...dial.outside, ...dial.upon].join("; ") || "all"})`);
     check(dial.links.length > 0 && dial.links.join() === dial.parts.join(), `each domain on the dial is a link to its page (${dial.links.length} of ${dial.parts.length})`);
     check(dial.focused, "and the keyboard reaches it");
+    // The map's passes, the closed ones too, keep their two columns and their
+    // headings side by side until the map is retired: the phone's one column
+    // is a part's page alone.
+    const mapped = await p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => ({ columns: getComputedStyle(ledger).gridTemplateColumns.split(" ").length, heads: [...ledger.querySelectorAll(".strand-head")].map(h => h.getBoundingClientRect().left) })));
+    check(mapped.length > 0 && mapped.every(l => l.columns === 2 && l.heads.length === 2 && l.heads[1] > l.heads[0] + 1), `at a phone's width every pass on the Wheel's page keeps its two columns, its headings side by side (${mapped.length} passes)`);
     await p.goto(`${site.origin}${hub}`);
     await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
     await p.evaluate(() => document.fonts.ready);
     const ledgers = await turns(p);
-    // A phone keeps the two columns, so that the strands are seen as two
-    // groups there too.
-    check(ledgers.length > 0 && ledgers.every(columns), `at a phone's width each strand of a pass is one column, every name of it on one line (${ledgers.length} passes)`);
-    check(ledgers.every(across), "at a phone's width, read across, a pass's workings stand in their order");
-    check(ledgers.every(paired), "at a phone's width a clearing and the charging after it share a row");
+    // A phone reads a pass as one column, in the Wheel's sequence.
+    check(ledgers.length > 0 && ledgers.every(oneColumn), `at a phone's width every station of a pass stands in one column, in the Wheel's sequence (${ledgers.length} passes)`);
+    const legend = await strands(p);
+    check(legend.length > 0 && legend.every(l => l.heads.length === 2 && near(l.heads[0].left, l.heads[1].left) && l.heads[1].top >= l.heads[0].bottom - 1 && l.heads[1].bottom <= l.first + 1), "at a phone's width a pass's two strand headings stand stacked above its stations, as a legend");
+    const tags = legend.flatMap(l => l.turns);
+    check(tags.length > 0 && tags.every(t => t.count === 1 && t.shown === 1), `at a phone's width each station shows its strand once (${tags.length} stations)`);
+    check(tags.every(t => t.right && t.quiet), "and it stands at the right of the station's head, in quiet uppercase mono");
+    check(tags.every(t => !t.twice), "and no strand's heading appears twice in one station's text");
+    // The measure can fail: a second copy of the heading, outside the tag, is
+    // found (transient, in the page alone).
+    await p.evaluate(() => {
+      const turn = document.querySelector(".ledger .turn");
+      const tag = turn.querySelector(".strand-of").textContent.trim();
+      const copy = document.createElement("span");
+      copy.className = "copy-probe";
+      copy.textContent = tag;
+      turn.querySelector(".station-head").after(copy);
+    });
+    const copied = (await strands(p)).flatMap(l => l.turns);
+    check(copied.filter(t => t.twice).length === 1, `and the measure finds a heading written a second time (${copied.filter(t => t.twice).length} of ${copied.length} stations)`);
+    await p.evaluate(() => document.querySelector(".copy-probe").remove());
     const faces = ledgers.flat().filter(t => t.face);
-    check(faces.length > 0 && faces.every(t => t.face.left >= t.left - 1 && t.face.right <= t.right + 1 && t.face.bottom <= t.nameTop + 1 && t.face.width >= 72), `at a phone's width a working's face stands whole in its column, above its name (${faces.length} faces)`);
+    check(faces.length > 0 && faces.every(t => t.face.left >= t.left - 1 && t.face.right <= t.right + 1 && t.face.width >= 72), `at a phone's width a working's face stands whole in its station (${faces.length} faces)`);
     // The narrowest phone: a word longer than its column breaks inside it.
     await p.setViewportSize({ width: 320, height: 844 });
     const cells = await p.evaluate(() => [...document.querySelectorAll(".turn, .strand-head")].map(cell => {
@@ -762,7 +811,9 @@ window.ready = true;
       const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
       const out = [];
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-        if (!n.textContent.trim() || n.parentElement.closest(".strand-of")) continue;
+        // A strand's tag that is not shown (clipped to a pixel) holds no word to place.
+        const tag = n.parentElement.closest(".strand-of");
+        if (!n.textContent.trim() || (tag && tag.getBoundingClientRect().width < 4)) continue;
         const range = document.createRange();
         range.selectNodeContents(n);
         if ([...range.getClientRects()].some(r => r.right > right + 0.5 || r.left < left - 0.5)) out.push(n.textContent.trim().split(/\s+/)[0]);
@@ -781,9 +832,10 @@ window.ready = true;
     await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
     await p.evaluate(() => document.fonts.ready);
     const ledgers = await turns(p);
-    check(ledgers.length > 0 && ledgers.every(columns), `wide at ${zoom}: each strand of a pass is one column, every name of it on one line (${ledgers.length} passes)`);
+    check(ledgers.length > 0 && ledgers.every(columns), `wide at ${zoom}: each strand of a pass is one column (${ledgers.length} passes)`);
     check(ledgers.every(across), `wide at ${zoom}: read across, a pass's workings stand in their order`);
     check(ledgers.every(paired), `wide at ${zoom}: a clearing and the charging after it share a row`);
+    check((await strands(p)).flatMap(l => l.turns).every(t => t.count === 1 && t.shown === 0), `wide at ${zoom}: a station's strand is told by its column, and its tag is kept for a screen reader alone`);
     await context.close();
   }
   {
@@ -810,13 +862,22 @@ window.ready = true;
   const site = await serve(join(root, "target/check-chord"));
   const settle = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 60000 });
   // Each chord's wells on a page, as boxes, in the order of their links.
-  const chords = p => p.evaluate(() => [...document.querySelectorAll(".faces, .chord-faces")].map(row => [...row.querySelectorAll(".well")].map(w => { const r = w.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width }; })));
+  const chords = p => p.evaluate(() => [...document.querySelectorAll(".chord .station-faces, .chord-faces")].map(row => [...row.querySelectorAll(".well")].map(w => { const r = w.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width }; })));
   const even = row => row.every(w => Math.abs(w.width - row[0].width) < 1);
   const ordered = row => row.every((w, i) => i === 0 || w.top > row[i - 1].top + 1 || (Math.abs(w.top - row[i - 1].top) < 1 && w.left > row[i - 1].left));
   // Faces side by side in a row stand a gap apart and no more, so that a
   // wide row does not spread them across its width.
   const together = row => row.every((w, i) => i === 0 || Math.abs(w.top - row[i - 1].top) >= 1 || w.left - (row[i - 1].left + row[i - 1].width) <= 24);
   const sideways = p => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+  // The dials of every station's faces on a page, and the design's small
+  // face, as the page sets it at this width.
+  const dials = p => p.evaluate(() => {
+    const probe = Object.assign(document.createElement("div"), { style: "position:absolute;width:var(--geometry-face-small)" });
+    document.body.append(probe);
+    const small = probe.getBoundingClientRect().width;
+    probe.remove();
+    return { small, sizes: [...document.querySelectorAll(".station-faces .dial")].map(d => d.getBoundingClientRect().width) };
+  });
   {
     const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
     await p.goto(`${site.origin}/wheel/hub/`);
@@ -826,13 +887,16 @@ window.ready = true;
     check(rows.every(together), `wide, a station's faces stand together, a gap apart (${rows.map(r => r.map(w => w.left.toFixed(0)).join("/")).join(", ")})`);
     const single = await p.evaluate(() => {
       const one = document.querySelector("#prana .well").getBoundingClientRect().width;
-      const turn = document.querySelector("#calcination .faces .well").getBoundingClientRect().width;
+      const turn = document.querySelector("#calcination .station-faces .well").getBoundingClientRect().width;
       return { one, turn };
     });
     check(Math.abs(single.one - single.turn) < 1, `wide, a chord's face is the size of a station's one face (${single.turn.toFixed(0)} and ${single.one.toFixed(0)} px)`);
-    // Each column's names, the strand's, begin on one line.
-    const lined = await p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => ["a", "b"].map(side => [...ledger.querySelectorAll(`.turn.${side} .what .name`)].map(n => n.getBoundingClientRect().left))));
-    check(lined.length > 0 && lined.every(ledger => ledger.every(col => col.every(left => Math.abs(left - col[0]) < 1))), "wide, the names of each column of a ledger with chords begin on one line");
+    // A chord's dials are the design's small face, as a station's one face is.
+    const wideDials = await dials(p);
+    check(wideDials.sizes.length > 0 && wideDials.small > 0 && wideDials.sizes.every(w => Math.abs(w - wideDials.small) < 1), `wide, every dial of a station is the design's small face (${wideDials.small} px; ${[...new Set(wideDials.sizes)]})`);
+    // Each column's station heads, the strand's, begin on one line.
+    const lined = await p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => ["a", "b"].map(side => [...ledger.querySelectorAll(`.turn.${side} .station-head`)].map(n => n.getBoundingClientRect().left))));
+    check(lined.length > 0 && lined.every(ledger => ledger.every(col => col.every(left => Math.abs(left - col[0]) < 1))), "wide, the station heads of each column of a ledger with chords begin on one line");
     await p.close();
   }
   for (const width of [390, 320]) {
@@ -843,7 +907,7 @@ window.ready = true;
       // At 320 px the site's frame is already a few pixels wider than the
       // screen, apart from chords; there the chords alone are held to it.
       if (width === 390) check(await sideways(p), `at ${width} px ${path} fits the screen`);
-      else check(await p.evaluate(() => [...document.querySelectorAll(".faces, .chord-faces")].every(row => row.getBoundingClientRect().right <= document.documentElement.clientWidth + 0.5)), `at ${width} px every chord on ${path} stands inside the screen`);
+      else check(await p.evaluate(() => [...document.querySelectorAll(".chord .station-faces, .chord-faces")].every(row => row.getBoundingClientRect().right <= document.documentElement.clientWidth + 0.5)), `at ${width} px every chord on ${path} stands inside the screen`);
       if (path === "/wheel/" && width === 390) {
         // The Wheel's page's 88 holds for every small face but a chord's,
         // which shrink to share their row, down to geometry.face-least.
@@ -852,10 +916,12 @@ window.ready = true;
       }
       if (path === "/wheel/hub/") {
         const rows = await chords(p);
-        check(rows.every(even) && rows.every(ordered) && rows.every(row => row.every(w => w.width >= 74)), `at ${width} px a chord's faces keep one size, at least the least, in casting order (${rows.map(r => r.map(w => w.width.toFixed(0)).join("/")).join(", ")})`);
+        check(rows.length > 0 && rows.every(even) && rows.every(ordered), `at ${width} px a chord's faces keep one size, in casting order (${rows.map(r => r.map(w => w.width.toFixed(0)).join("/")).join(", ")})`);
+        const narrow = await dials(p);
+        check(narrow.sizes.length > 0 && narrow.small > 0 && narrow.sizes.every(w => Math.abs(w - narrow.small) < 1), `at ${width} px every dial of a station is the design's small face (${narrow.small} px; ${[...new Set(narrow.sizes)]})`);
         if (width === 390) {
           const [apex] = rows;
-          check(apex.length === 2 && Math.abs(apex[0].top - apex[1].top) < 1, "at a phone's width a chord of two stands in one row");
+          check(apex.length === 2 && Math.abs(apex[0].top - apex[1].top) < 1, `at a phone's width a chord of two stands in one row (tops ${apex.map(w => w.top.toFixed(0))}, lefts ${apex.map(w => w.left.toFixed(0))})`);
         }
       }
     }
