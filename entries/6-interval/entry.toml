@@ -2,6 +2,7 @@ number = 6
 name = "Interval"
 face = "interval"
 published = 2026-12-12
+instructions_added = 2026-12-12
 tags = [
   "condition:mental-noise",
   "condition:stagnation",
