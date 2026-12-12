@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted, amended 2026-12-06 and 2026-12-07.
+Accepted, amended 2026-12-06, 2026-12-07 and 2026-12-08.
 
 Recorded on 2026-12-06 from the brief of the change welcome-philosophy and
 the operator's reading of its Philosophy page, each decision with its time
@@ -76,6 +76,20 @@ understanding. Reason (theirs): naming the source is not necessary there.
 That decision settles this text only: it is no rule against naming a
 source, the voice reference does not change for it, and it answers a
 reading of that reference against the sentence.
+
+Amended 2026-12-08: `/wheel/` is the map of the five domains, and its
+passes and stations stand on their domains' pages alone. The page keeps its
+head, the dial with its key, and the section of the faces with no station;
+between them it holds a directory of the five zones, the Hub in a row of its
+own over the four Quarters in the Wheel's order, each zone's heading one
+link to its page with its theme under it. This supersedes the decision of
+2026-12-06 (17:14Z) that the map at `/wheel/` shows every face at its
+station; that decision is kept above as history. The operator decided this
+on 2026-12-08. Reason (theirs): the page, as it stood, was far too
+complicated, and splitting the five zones onto their own pages under one
+high-level map makes the information digestible. The page's address, its
+anchors, and every domain's page stay where they were, and the navigation's
+first item still leads to it.
 
 ## Context
 

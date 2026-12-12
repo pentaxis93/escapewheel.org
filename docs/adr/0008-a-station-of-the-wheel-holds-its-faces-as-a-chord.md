@@ -157,6 +157,19 @@ station its own line above the face, as
 [ADR 0018](0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
 records. The entry's address and its place in either order do not change.
 
-The Wheel's map and its ledgers still use their earlier forms; the
-station and chord layout is the next part of the same
-[design](../superpowers/specs/2026-12-08-wheel-page-design.md).
+The same decision gives the station one layout wherever the Wheel's
+stations stand, on a domain's page: one cell for every station, whether it
+holds no face, one, or a chord. Its head holds the number where the
+station is made, its name, and, in a braided pass, its strand, said once.
+Under its line each face stands in casting order, the dial over the face's
+own name, which is the link a keyboard meets, so that a chord is the same
+cell with more faces in it and a station with one face is not shown as
+anything else. Below 721 px a pass is one column, in the Wheel's order, and
+each station says its strand in text. A station not yet made is marked
+Coming soon on its domain's page, where it is the first place after the
+frontier; the Wheel's own page no longer sets it, since that page is the
+map of the five domains and holds no station
+([ADR 0019](0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)).
+This is the layout part of the same
+[design](../superpowers/specs/2026-12-08-wheel-page-design.md), and the
+specimen shows the cell.

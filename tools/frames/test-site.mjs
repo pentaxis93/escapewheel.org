@@ -35,8 +35,11 @@
 // Philosophy page's eight lines start at their block's left edge and do not
 // overlap, wide and at a phone's width; every face's link on Approaches answers; a link to each section of
 // an entry arrives at it, wide and at a phone's width, with script off and on,
-// and no page holds a disclosure; and no page scrolls sideways at a phone's
-// width.
+// and no page holds a disclosure; no page scrolls sideways at a phone's
+// width; and the Wheel's pages are proven whole: the home page, the map, a
+// domain's page and an entry fit a phone's and a wide screen, in light and
+// dark, every entry's station link arrives at its id on its domain's page, and
+// the specimen shows the directory and the station's cell.
 //
 // Usage: node tools/frames/test-site.mjs
 
@@ -1464,6 +1467,109 @@ window.ready = true;
   }
   await p.close();
   site.close();
+}
+{
+  // The Wheel's pages proven whole, in the site bin/check rendered to
+  // target/check-a: at a phone's width and a wide screen, in light and in
+  // dark, none of the home page, the Wheel's map, a domain's page and an
+  // entry scrolls sideways; and every entry's station link, in the site and
+  // in the chord fixture, arrives at an element with that id on its domain's
+  // page. The specimen, in target/check-chord, shows what the Wheel's pages
+  // are built of: the directory of the five zones, and the one cell of a
+  // station, made and chord and not yet made, none of it wider than a phone.
+  const site = await serve(join(root, "target/check-a"));
+  for (const [width, height] of [[390, 844], [1280, 900]]) {
+    for (const colorScheme of ["light", "dark"]) {
+      const context = await full.newContext({ viewport: { width, height }, colorScheme });
+      const p = await context.newPage();
+      for (const path of ["/", "/wheel/", "/wheel/hub/", "/wheel/west/", "/entries/1-marrow/"]) {
+        await p.goto(`${site.origin}${path}`);
+        await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
+        await p.evaluate(() => document.fonts.ready);
+        const [wide, screen] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+        check(wide <= screen, `at ${width} px, in ${colorScheme}, ${path} does not scroll sideways (${wide} of ${screen} px)`);
+      }
+      await context.close();
+    }
+  }
+  site.close();
+  for (const dir of ["target/check-a", "target/check-chord"]) {
+    // Each entry's own page says where its face stands: a face with a station
+    // names its domain's page in its place line and links its station in
+    // `.station-id`; a face with no station links the Wheel's section of such
+    // faces and has no station link. So the entry sets which links are due,
+    // and the domain's page is held to hold that station, listing that face.
+    const heard = await serve(join(root, dir));
+    const names = (await readdir(join(root, dir, "entries"), { withFileTypes: true })).filter(item => item.isDirectory()).map(item => item.name);
+    for (const [width, height] of [[390, 844], [1280, 900]]) {
+      for (const colorScheme of ["light", "dark"]) {
+        const context = await full.newContext({ viewport: { width, height }, colorScheme });
+        const p = await context.newPage();
+        const entries = [];
+        for (const name of names) {
+          await p.goto(`${heard.origin}/entries/${name}/`);
+          entries.push({ name, ...await p.evaluate(() => ({
+            place: document.querySelector("nav.place a")?.getAttribute("href") ?? null,
+            station: document.querySelector(".station-id a")?.getAttribute("href") ?? null,
+          })) });
+        }
+        const apart = entries.filter(e => e.place !== null && e.place.startsWith("/wheel/#"));
+        const staged = entries.filter(e => e.place !== null && !e.place.startsWith("/wheel/#"));
+        const problems = [];
+        for (const e of entries) if (e.place === null) problems.push(`${e.name} has no place line`);
+        for (const e of apart) if (e.station !== null) problems.push(`${e.name} has no station but links ${e.station}`);
+        const wanted = new Map();
+        for (const e of staged) {
+          if (e.station === null) { problems.push(`${e.name} has a station and no link to it`); continue; }
+          const [path, id] = e.station.split("#");
+          if (path !== e.place) problems.push(`${e.name} places itself at ${e.place} but links ${e.station}`);
+          if (!id) { problems.push(`${e.name} links ${e.station} with no station id`); continue; }
+          if (!wanted.has(path)) wanted.set(path, []);
+          wanted.get(path).push({ name: e.name, id });
+        }
+        for (const [path, due] of wanted) {
+          await p.goto(`${heard.origin}${path}`);
+          const found = await p.evaluate(items => items.map(({ name, id }) => {
+            const el = document.getElementById(id);
+            return !!el && el.matches(".turns > .turn, .stations > .station") && [...el.querySelectorAll(".station-faces a.face-name")].some(a => a.getAttribute("href") === `/entries/${name}/`);
+          }), due);
+          due.forEach((item, i) => { if (!found[i]) problems.push(`${item.name} to ${path}#${item.id}, which does not hold its face`); });
+        }
+        await p.goto(`${heard.origin}/wheel/`);
+        for (const e of apart) {
+          if (!await p.evaluate(id => !!document.getElementById(id), e.place.split("#")[1])) problems.push(`${e.name} to ${e.place}, which is not on the Wheel's page`);
+        }
+        check(staged.length > 0 && staged.length + apart.length === names.length && problems.length === 0, `at ${width} px, in ${colorScheme}, in ${dir} every entry with a station links its place on its domain's page, and each face with none says so (${staged.length} stations, ${apart.length} with none of ${names.length}${problems.length ? `; ${problems.join("; ")}` : ""})`);
+        await context.close();
+      }
+    }
+    heard.close();
+  }
+  const specimen = await serve(join(root, "target/check-chord"));
+  for (const width of [1280, 390]) {
+    const p = await full.newPage({ viewport: { width, height: 900 } });
+    await p.goto(`${specimen.origin}/design/`);
+    await p.evaluate(() => document.fonts.ready);
+    const shown = await p.evaluate(() => {
+      const chord = document.querySelector(".turns .turn.made.chord");
+      return {
+        hub: document.querySelectorAll(".zones .zone-hub").length,
+        quarters: [...document.querySelectorAll(".zones .quarters > .zone .zone-kicker")].map(e => e.textContent.trim().replace(/^The (\w+) ·.*$/, "$1")),
+        heads: [...document.querySelectorAll(".zones .zone-hub, .zones .quarters > .zone")].length === 5 && [...document.querySelectorAll(".zones .zone-hub, .zones .quarters > .zone")].every(z => z.querySelectorAll(".zone-head a").length === 1 && [...z.querySelectorAll(".zone-head a")].every(a => a.querySelector(".zone-kicker") && a.querySelector(".zone-name") && a.querySelector(".zone-arrow"))),
+        single: document.querySelectorAll(".turns .turn.made:not(.chord)").length,
+        chordFaces: chord ? [...chord.querySelectorAll(".station-faces li")].map(li => !!li.querySelector(".dial") && !!li.querySelector("a.face-name")) : [],
+        unmade: [...document.querySelectorAll(".turns .turn:not(.made) .station-head .soon")].map(e => e.textContent.trim()),
+        sections: document.querySelectorAll(".zones, .turns").length,
+        wide: Math.max(0, ...[...document.querySelectorAll(".zones, .turns")].map(e => e.scrollWidth - e.clientWidth), ...[...document.querySelectorAll(".zones, .turns")].map(e => e.getBoundingClientRect().right - document.documentElement.clientWidth)),
+      };
+    });
+    check(shown.hub === 1 && shown.quarters.join() === "East,South,West,North" && shown.heads, `at ${width} px the specimen shows the directory: the Hub's row over the four Quarters in the Wheel's order, each zone's head a kicker, a name and an arrow (${shown.hub}, ${shown.quarters}, ${shown.heads})`);
+    check(shown.single >= 1 && shown.chordFaces.length === 2 && shown.chordFaces.every(Boolean), `at ${width} px the specimen shows a made station and a chord, each face named under its dial (${shown.single} made, ${shown.chordFaces.length} in the chord)`);
+    check(shown.unmade.length >= 1 && shown.unmade.every(t => t === "Coming soon"), `at ${width} px the specimen shows a station not yet made, marked Coming soon (${shown.unmade.join(", ") || "none"})`);
+    check(shown.sections >= 2 && shown.wide <= 0, `at ${width} px the specimen's directory and cell stand within the screen (${shown.sections} sections, ${shown.wide} px over)`);
+    await p.close();
+  }
+  specimen.close();
 }
 await browser.close();
 await full.close();

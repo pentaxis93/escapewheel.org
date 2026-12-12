@@ -89,12 +89,25 @@ domains, which is now the Philosophy page's.
 
 ## The Wheel's page
 
-`/wheel/`, titled The Wheel, holds the dial of the five domains, the map
-of the domains with every face at its station, and the section of the
-faces with no station. The home page held them under its door until the
-operator's decision of 6 December 2026 (17:14Z) gave the map a page of its
-own: it deserves one, and the welcome's link then has a clean place to
-point to. It stands at the head of the domains' pages, `/wheel/<name>/`.
+`/wheel/`, titled The Wheel, is the map of the five domains. It holds, in
+order, its head, the dial of the five domains with its key, a directory of
+the five zones, and the section of the faces with no station. The directory
+sets the Hub in a row of its own, and under it the four Quarters in the
+Wheel's order, two across on a wide screen and one column below 721 px.
+Each zone's heading is one link to its page, holding its kicker (its label
+and aspect), its name, and an arrow; under it stand its theme and, in the
+zone where the Wheel stands, one line, "Standing at", that links the
+frontier's station and its pass; then, while its sources still list them,
+its anchor seeds. The page sets no pass, station, or face of any zone, and
+no marker of a station to come: each is on its domain's page. The home page
+held the map under its door until the operator's decision of 6 December
+2026 (17:14Z) gave it a page of its own: it deserves one, and the welcome's
+link then has a clean place to point to. The operator's decision of
+8 December 2026 narrowed that page to the map of the domains, and moved the
+passes and stations to the pages of their domains, since the page as it
+stood was far too complicated
+([ADR 0019](adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)).
+It stands at the head of the domains' pages, `/wheel/<name>/`.
 The navigation's first item, The Wheel, leads to it, and is the current
 item on it, on each domain's page, and on the entry of each face with a
 station; the entry of a face with no station stands in no domain, and marks
@@ -499,8 +512,8 @@ their search titles, full-screen page titles and headings, the door's face
 label, feed titles, and `llms.txt`, in HTML and text. Where a tag row names
 the station separately, the number joins that name and each face's link
 names the face alone. The entry's head uses the separate station line
-described above. The Wheel's map and ledgers retain their earlier forms;
-their layout is the next part of the same design.
+described above. The station's layout, one cell for every station on a
+domain's page, is described below.
 
 Every station carries its `seq`; the Wheel's sequence
 is settled here, in `site/wheel/`, at the operator's word, and a domain's
@@ -737,8 +750,8 @@ the entry's `bytes`; where no entry has a song it asks nothing.
 The Wheel is five domains: the Hub at the center, and the Quarters East,
 South, West, and North round it. Each is one file,
 `site/wheel/<n>-<name>.toml`, numbered from 0 with no gap; the first is the
-center. The Wheel's page's dial, its map, and each domain's page,
-`/wheel/<name>/`, are drawn from these files, so filling a domain needs no
+center. The Wheel's page's dial and its directory of the zones, and each
+domain's page, `/wheel/<name>/`, are drawn from these files, so filling a domain needs no
 change to the renderer or the stylesheet.
 
 - **A Quarter not yet worked out** holds its `label`, `name`, `element`,
@@ -782,10 +795,10 @@ change to the renderer or the stylesheet.
   before the pass.
 
   The Quarter's page then shows each pass as a ledger, and drops the
-  `pending` line. The map shows the pass as a row under the Quarter. The
-  dial shows a tick for each of the Quarter's stations in place of its
-  lozenges. Its seeds stay on its page and the map until they are taken
-  out of its file.
+  `pending` line. The directory on the Wheel's page shows nothing of the
+  pass: it stays on the Quarter's page alone. The dial shows a tick for
+  each of the Quarter's stations in place of its lozenges. Its seeds stay on
+  its page and the directory until they are taken out of its file.
 - **A telling** is `site/wheel/<n>-<name>.md`. A part may have none.
 
 The design gives the forms:
@@ -826,9 +839,17 @@ neither names, and a face named twice: by one station, by two, by a
 station and `apart.toml`, or twice in `apart.toml`.
 
 Wherever a station stands, its faces stand together, in casting order and
-at one size: as one turn of a ledger, holding the number once and each
-face's name, as `№ 3 First · Second`; as one unit in a plain list and
-in the map's grid of faces; and, on the entry of each face of a chord, as
+at one size: as one cell, the same for a station that holds no face, one, or
+a chord, on its domain's page, in a pass's ledger as a turn and in a plain
+list as an item, under the station's anchor. The cell's head holds the
+number once, where the station is made, and the station's name, and in a
+braided pass its strand, said once (as text on a phone, and to a reader who
+cannot see its column); then the station's line, and under it each face, in
+casting order, as its dial linked for a pointer over the face's own name,
+which is the link a keyboard meets. Below 721 px a pass is one column, in
+the Wheel's order. A station that is not yet made holds no number and no
+face, and the first of them after the frontier carries the marker "Coming
+soon" in its head. On the entry of each face of a chord, the chord stands as
 the chord, at the head of the entry's facts, where the page's own face is
 the one face that is no link. (The chord stood under the face's data until
 the decision of 2026-12-05, which sets it first among the facts, so that
@@ -864,7 +885,7 @@ text = "Unison was cast at № 9 and proved to work something other than its sta
 note = "Cast on 29 November 2026 at № 9, for Vyāna. … Its station in the Wheel is not yet known."
 ```
 
-- `heading` heads the section under the map, and is the place the entry of
+- `heading` heads the section under the directory of the zones, and is the place the entry of
   such a face links up to.
 - `face` is the face's directory under `faces/`, as in a station's list.
 - `at` is the number of the station it was cast at. Its entry's `number` is
@@ -872,7 +893,7 @@ note = "Cast on 29 November 2026 at № 9, for Vyāna. … Its station in the Wh
 - `line` stands where a station's line would: as the entry's standfirst and
   the description a shared link shows. Its earlier place in the head is
   superseded by the entry placement of 2026-12-06 recorded above.
-- `text` is the face's sentence in the section under the map.
+- `text` is the face's sentence in that section.
 - `note` is the dated note after the standfirst, before the prose sections.
   Its earlier place directly under the head is superseded by the same
   decision of 2026-12-06.
@@ -894,10 +915,11 @@ no strand, takes no beat of the Braid, and no source says how it stands to
 any other face. The state has no name, on the site or in the glossary,
 since a name would say more than is known.
 
-On the Wheel's page it stands under the map, after the last domain and outside
-the heading that counts the domains, in a section with an anchor of its
-own: the heading, and then each face's sentence and its face, drawn live at
-the size of the map's small faces over its name, with no number, leading to
+On the Wheel's page it stands under the directory of the zones, after the
+last domain and outside the heading that counts the domains, in a section
+with an anchor of its own: the heading, and then each face's sentence and
+its face, drawn live at the size of a station's small faces over its name,
+with no number, leading to
 its entry. The dial draws nothing for it, since any mark on the figure is a
 position. The station it was cast at shows only its own faces and says
 nothing of it. Its entry's head links up to the section by its heading
@@ -924,7 +946,7 @@ The site sets faces in two orders, and each serves its own pages.
 
 - **The Wheel's order** is the station's number, then casting order, and
   after every face that has a station, the faces with none, in the order
-  `apart.toml` lists them. It orders the map and every ledger, a domain's
+  `apart.toml` lists them. It orders every ledger, a domain's
   page, a tag's page, the Installation page, the Approaches page, the
   twins, `llms.txt`, the sitemap, and the Escape Wheel's manifest. It is
   never sorted by name or by day.
@@ -937,10 +959,10 @@ The site sets faces in two orders, and each serves its own pages.
   feed, the newest first, and picks the door's face, the newest published,
   which may be a face with no station.
 
-The dial's hand, the key's line on where the Wheel stands, and the map's
-one "Coming soon" follow neither: they stand at the frontier, the
-highest-numbered station that holds a face, found among the faces that have
-stations, and "Coming soon" at the first place after it. A face cast at an
+The dial's hand, the key's line on where the Wheel stands, and the one
+"Coming soon" on a domain's page follow neither: they stand at the
+frontier, the highest-numbered station that holds a face, found among the
+faces that have stations, and "Coming soon" at the first place after it. A face cast at an
 earlier station moves none of them, and a face with no station, which is at
 no station, moves none of them either.
 
