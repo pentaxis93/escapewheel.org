@@ -1083,23 +1083,6 @@ fn station_linked(place: &Place, of: &[&Kept]) -> String {
 }
 
 /// A station's faces as Markdown, each name a link to its entry's twin:
-/// `[№ 9 Unison](…), [Perfusion](…)`.
-fn faces_linked_md(of: &[&Kept]) -> String {
-    of.iter()
-        .enumerate()
-        .map(|(i, (e, _))| {
-            let name = if i == 0 {
-                titled(e)
-            } else {
-                e.facts.name.clone()
-            };
-            format!("[{name}]({}index.md)", entry_path(e))
-        })
-        .collect::<Vec<_>>()
-        .join(", ")
-}
-
-/// A station's faces as Markdown, each name a link to its entry's twin:
 /// `[Unison](…), [Perfusion](…)`. The station's number stands with the
 /// station, not with them.
 fn faces_named_md(of: &[&Kept]) -> String {
@@ -2831,8 +2814,8 @@ mod twin {
         APPROACHES, Apart, Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part,
         Settings, Station, TAGS, Tagged, Term, Use, Words, apart_step, as_typed, code, common,
         count_word, day, describe, domains_heading, entries_of, entry_path, face_path,
-        faces_linked_md, faces_named_md, facet_path, format_words, named, number, package_link,
-        part_path, place, song_path, stands, tag_path, titled, woven,
+        faces_named_md, facet_path, format_words, named, number, package_link, part_path, place,
+        song_path, stands, tag_path, titled, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -3000,8 +2983,10 @@ mod twin {
             }
         }
         // A station's line: its number in the Wheel's sequence, its name,
-        // its strand in a braid, its line and its entry. The number is
-        // there for a reader that must find the next open place.
+        // its strand in a braid, then, where it holds a face, its faces by
+        // name alone, each a link to its entry, and its line after them. The
+        // number stands with the station, never with a face, and is there
+        // for a reader that must find the next open place.
         let station_line = |station: &Station, strand: Option<&str>| {
             let mut out = match station.seq {
                 Some(seq) => format!("№ {seq} **{}**", station.name),
@@ -3010,12 +2995,16 @@ mod twin {
             if let Some(strand) = strand {
                 let _ = write!(out, " ({strand})");
             }
-            if let Some(line) = &station.line {
-                let _ = write!(out, ": {line}");
-            }
             let of = entries_of(station, entries);
-            if !of.is_empty() {
-                let _ = write!(out, " {}", faces_linked_md(&of));
+            if of.is_empty() {
+                if let Some(line) = &station.line {
+                    let _ = write!(out, ": {line}");
+                }
+            } else {
+                let _ = write!(out, ": {}", faces_named_md(&of));
+                if let Some(line) = &station.line {
+                    let _ = write!(out, " — {line}");
+                }
             }
             out
         };

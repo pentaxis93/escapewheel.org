@@ -396,7 +396,7 @@ fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
     assert!(!east.contains("Still to come."), "{east}");
     let twin = fs::read_to_string(out.join("wheel/east/index.md")).unwrap();
     assert!(
-        twin.contains("\n## The layers\n\n1. **One**: First.\n\n## Pass 1 · Breath\n\n- № 2 **Hush** (Clearing, by hush) [№ 2 Meniscus](/entries/2-meniscus/index.md)\n- № 3 **Draw** (Charging, by draw)\n"),
+        twin.contains("\n## The layers\n\n1. **One**: First.\n\n## Pass 1 · Breath\n\n- № 2 **Hush** (Clearing, by hush): [Meniscus](/entries/2-meniscus/index.md)\n- № 3 **Draw** (Charging, by draw)\n"),
         "{twin}"
     );
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
@@ -1267,7 +1267,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     let hub = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
         hub.contains(
-            "- № 0 **Clearing**: A made-up line. [№ 0 Salt & Void](/entries/0-salt-and-void/index.md)"
+            "- № 0 **Clearing**: [Salt & Void](/entries/0-salt-and-void/index.md) — A made-up line."
         ),
         "{hub}"
     );
@@ -2270,7 +2270,7 @@ fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_entries_order() {
     // each line.
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains("\n## Pass 1 · The body\n\nThe pass's line.\n\n- № 0 **Burning** (Clearing) [№ 0 Salt & Void](/entries/0-salt-and-void/index.md)\n- № 1 **Intake** (Charging) [№ 1 Panthera](/entries/1-panthera/index.md)\n- № 2 **Melting** (Clearing) [№ 2 Meniscus](/entries/2-meniscus/index.md)\n- № 3 **Release** (Charging) [№ 3 Nadir](/entries/3-nadir/index.md)\n"),
+        twin.contains("\n## Pass 1 · The body\n\nThe pass's line.\n\n- № 0 **Burning** (Clearing): [Salt & Void](/entries/0-salt-and-void/index.md)\n- № 1 **Intake** (Charging): [Panthera](/entries/1-panthera/index.md)\n- № 2 **Melting** (Clearing): [Meniscus](/entries/2-meniscus/index.md)\n- № 3 **Release** (Charging): [Nadir](/entries/3-nadir/index.md)\n"),
         "{twin}"
     );
     assert!(
@@ -2551,7 +2551,7 @@ fn a_braided_pass_stands_in_the_order_of_its_workings_numbers() {
     assert!(!apex.contains("strand"), "{apex}");
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains("\n## Pass 1\n\n- № 2 **Calcination** (Clearing, by solve): Burning off. [№ 2 Datum Zero](/entries/2-datum-zero/index.md)\n- № 3 **Prana** (Charging, by the five winds) [№ 3 Tide Basin](/entries/3-tide-basin/index.md)\n- № 4 **Dissolution** (Clearing, by solve) [№ 4 Meniscus](/entries/4-meniscus/index.md)\n- № 5 **Apana** (Charging, by the five winds) [№ 5 Nadir](/entries/5-nadir/index.md)\n- № 6 **Separation** (Clearing, by solve): Signal from noise.\n- № 7 **Samana** (Charging, by the five winds)\n- № 8 **Udana** (Charging, by the five winds)\n- № 9 **Vyana** (Charging, by the five winds)\n\n## Pass 2\n\n- № 10 **Sunnata** (Clearing, by the doors)\n- № 11 **Chanda** (Charging, by the bases)\n"),
+        twin.contains("\n## Pass 1\n\n- № 2 **Calcination** (Clearing, by solve): [Datum Zero](/entries/2-datum-zero/index.md) — Burning off.\n- № 3 **Prana** (Charging, by the five winds): [Tide Basin](/entries/3-tide-basin/index.md)\n- № 4 **Dissolution** (Clearing, by solve): [Meniscus](/entries/4-meniscus/index.md)\n- № 5 **Apana** (Charging, by the five winds): [Nadir](/entries/5-nadir/index.md)\n- № 6 **Separation** (Clearing, by solve): Signal from noise.\n- № 7 **Samana** (Charging, by the five winds)\n- № 8 **Udana** (Charging, by the five winds)\n- № 9 **Vyana** (Charging, by the five winds)\n\n## Pass 2\n\n- № 10 **Sunnata** (Clearing, by the doors)\n- № 11 **Chanda** (Charging, by the bases)\n"),
         "{twin}"
     );
 }
@@ -2587,9 +2587,66 @@ fn a_new_entry_leaves_the_braid_in_its_order() {
     );
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains("\n- № 6 **Separation** (Clearing, by solve): Signal from noise. [№ 6 Cupel](/entries/6-cupel/index.md)\n- № 7 **Samana** (Charging, by the five winds)\n"),
+        twin.contains("\n- № 6 **Separation** (Clearing, by solve): [Cupel](/entries/6-cupel/index.md) — Signal from noise.\n- № 7 **Samana** (Charging, by the five winds)\n"),
         "{twin}"
     );
+}
+
+#[test]
+fn a_domain_twin_names_its_made_stations_number_first_with_their_faces() {
+    let s = site();
+    common::parts(
+        s.path(),
+        &[(
+            "0-hub",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing, by solve\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\nline = \"Where it begins.\"\n[[set.station]]\nname = \"Dissolution\"\nseq = 2\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging, by draw\"\n[[set.station]]\nname = \"Strength\"\nseq = 1\nline = \"Held.\"\n[[set.station]]\nname = \"Draw\"\nseq = 3\n",
+            "Told.\n",
+        )],
+    );
+    // A chord of two at № 0, one face at № 1 and at № 2.
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 0, "panthera", "Panthera");
+    common::keep(s.path(), "marrow");
+    entry(s.path(), 1, "marrow", "Marrow");
+    common::unkept_entry(s.path(), 2, "meniscus", "Meniscus");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
+    // The station's number stands with the station; its faces follow the
+    // strand, each a link by its name alone, a chord's joined by a comma;
+    // the station's line comes after them, set off by a dash.
+    assert!(
+        twin.contains("\n- № 0 **Banishing** (Clearing, by solve): [Salt & Void](/entries/0-salt-and-void/index.md), [Panthera](/entries/0-panthera/index.md) — Where it begins.\n"),
+        "{twin}"
+    );
+    assert!(
+        twin.contains("\n- № 1 **Strength** (Charging, by draw): [Marrow](/entries/1-marrow/index.md) — Held.\n"),
+        "{twin}"
+    );
+    // A station with a face and no line ends on its face.
+    assert!(
+        twin.contains("\n- № 2 **Dissolution** (Clearing, by solve): [Meniscus](/entries/2-meniscus/index.md)\n"),
+        "{twin}"
+    );
+    // No face's link carries a number.
+    assert!(!twin.contains("[№ "), "{twin}");
+}
+
+#[test]
+fn an_unmade_station_keeps_its_line_in_the_twin() {
+    let s = site();
+    first_pass(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
+    // Neither a face nor its dash stands on a station that holds none.
+    for line in [
+        "\n- № 6 **Separation** (Clearing, by solve): Signal from noise.\n",
+        "\n- № 7 **Samana** (Charging, by the five winds)\n",
+        "\n- № 8 **Udana** (Charging, by the five winds)\n",
+    ] {
+        assert!(twin.contains(line), "{line:?} in {twin}");
+    }
 }
 
 #[test]
@@ -2680,7 +2737,7 @@ fn a_braids_order_is_its_numbers_whatever_a_rule_would_make_of_it() {
     }
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains("\n## Pass 1\n\n- № 0 **Early** (Clearing) [№ 0 Salt & Void](/entries/0-salt-and-void/index.md)\n- № 1 **Mid** (Charging) [№ 1 Panthera](/entries/1-panthera/index.md)\n- № 2 **First** (Charging)\n- № 3 **Second** (Charging)\n- № 4 **Late** (Clearing) [№ 4 Meniscus](/entries/4-meniscus/index.md)\n- № 5 **Open** (Clearing)\n- № 6 **Third** (Charging)\n\n## Pass 2\n\n- № 7 **Wind** (Charging)\n- № 8 **Made** (Clearing) [№ 8 Nadir](/entries/8-nadir/index.md)\n- № 9 **Still** (Clearing)\n"),
+        twin.contains("\n## Pass 1\n\n- № 0 **Early** (Clearing): [Salt & Void](/entries/0-salt-and-void/index.md)\n- № 1 **Mid** (Charging): [Panthera](/entries/1-panthera/index.md)\n- № 2 **First** (Charging)\n- № 3 **Second** (Charging)\n- № 4 **Late** (Clearing): [Meniscus](/entries/4-meniscus/index.md)\n- № 5 **Open** (Clearing)\n- № 6 **Third** (Charging)\n\n## Pass 2\n\n- № 7 **Wind** (Charging)\n- № 8 **Made** (Clearing): [Nadir](/entries/8-nadir/index.md)\n- № 9 **Still** (Clearing)\n"),
         "{twin}"
     );
     // A group of three headed sets is no pass of two strands: each keeps
@@ -5906,7 +5963,7 @@ fn a_shared_number_stands_with_its_stations_name() {
         twin.contains("### [№ 0 Banishing · Panthera](/entries/0-panthera/index.md)"),
         "{twin}"
     );
-    let calcination = " [№ 2 Tide Basin](/entries/2-tide-basin/index.md), [Meniscus](/entries/2-meniscus/index.md), [Nadir](/entries/2-nadir/index.md)";
+    let calcination = "**Calcination** (Clearing, by solve): [Tide Basin](/entries/2-tide-basin/index.md), [Meniscus](/entries/2-meniscus/index.md), [Nadir](/entries/2-nadir/index.md)";
     let hub = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(hub.contains(calcination), "{hub}");
     let home = fs::read_to_string(out.join("wheel/index.md")).unwrap();
