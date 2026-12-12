@@ -1,6 +1,6 @@
 # Cognitive instructions, December 12, 2026
 
-These are invented castings. The trial used the
+Stillwater and Bend are invented castings. The trial used the
 [design's reading](../superpowers/specs/2026-12-12-cognitive-instructions-design.md#reading-the-craft-outside-the-circle)
 outside the circle. It can expose a demand in the words. It cannot say
 how anyone will receive them.
@@ -180,3 +180,59 @@ Unison stands apart from Perfusion despite the nine in both addresses.
 | Second | `0-isobar`, `1-marrow`, `2-calx`, `3-diastole`, `4-lamina`, `5-efflux`, `6-interval` |
 | First | `0-salt-and-void`, `1-panthera`, `2-datum-zero`, `3-tide-basin`, `4-meniscus`, `5-nadir`, `6-cupel`, `7-athanor`, `8-thermal`, `9-perfusion`, `10-diaphane` |
 | Apart | `9-unison` |
+
+## Reading the additions
+
+Each writer received one casting in a fresh GPT-6.3 Astra context.
+A fresh Gemini 4 Neon High reader received the same public sources and
+the draft alone. Each revision had a new reading. The model names come
+from the run records. The readers
+checked each occasion and act separately, traced the image to the wish,
+and tried the sibling's wish wherever there was one. For instance, the
+pine belongs to Isobar's song. Its drops are the writer's invention.
+
+The second question was what the recipient had to supply. Each
+accepted act, including its occasion, could take place in thought.
+The readings checked for assumptions about identity, a body, a
+sense, equipment, and prior knowledge. They also checked for a stated
+aim, pursuit, a test or promise of results, directions to software,
+and ceremony. Each set took under a minute to read.
+
+| Entry | Reading | What distinguishes the act |
+| --- | --- | --- |
+| `0-isobar` | Pass | A swallow makes a second circuit in air that kept no trace of the first. |
+| `1-marrow` | Pass | The calf leaves warmth behind it. The sleeping child gives warmth to the blanket. |
+| `2-calx` | Revised and passed | The first draft assumed a personal name. In the new reading, any name can be the ash that parts from the heat of what it names. |
+| `3-diastole` | Pass | The seed takes a second sip. The center draws nourishment in. |
+| `4-lamina` | Pass | The fish bends to keep a straight course. Elbow and shoulder carry a doorknob through one arc. |
+| `5-efflux` | Pass | A period falls through the line under its own weight. The drop leaves the leaf as the tip bends. |
+| `6-interval` | Revised and passed | The draft ended with overlapping voices. Cutting that line leaves the cups and taps of the lyric and the three separate pivots at noon. Each part keeps its place. |
+| `0-salt-and-void` | Pass | A rut lifts out whole. Even the cracks in the cup's glaze are empty. |
+| `1-panthera` | Pass | The stripes crowd together on the inside of a turn. A long leap fits in the folded legs. |
+| `2-datum-zero` | Pass | A copper hoop makes contact with the earth. The two wells reach the same still water. |
+| `3-tide-basin` | Pass | A break in the dunes lets the tide in. A pond takes two streams at once. |
+| `4-meniscus` | Pass | A sugar cube loses its corners. A fist of ice opens by melting. |
+| `5-nadir` | Pass | The second drop finds dry stone. The last grain carries away the dust of the others. |
+| `6-cupel` | Pass | The kernel lies whole beside the shell. One grain of gold remains in the pan. |
+| `7-athanor` | Revised and passed | The open fire missed the vessel, and the navel image left the body ambiguous. A warm tin and an eggshell each hold several parts becoming one. |
+| `8-thermal` | Pass | A question's last word rises on still wings. A ring of air opens into a vowel. |
+| `9-perfusion` | Pass | Routes of different lengths keep one pulse. Every branch of a river returns to its source. |
+| `10-diaphane` | Pass | Neither floating hand touches the center. Two threads of light cross without a knot. |
+| `9-unison` | Pass | A tap on one bowl rings the whole nest. The last of a note trembles in all five rings of wood. |
+
+## Comparison with the published source
+
+The additions rest on `5983d09bd7a1ba71f87178b0c949784c257050ed`.
+Between the published source and this base came the starter kit and
+its records (`43abaf68` through `97342b54`), the craft and site changes
+(`dcaef6a2` through `84b14a74`), and the guided practice design and
+plan (`9f6a31bd` and `5983d09b`). None changed the entries, faces,
+or Wheel. The rebase onto the guided practice plan preserved each
+patch in the series.
+
+For every row above, the new regular file matched the text read by
+the independent reader. Removing the inserted date from the top of
+each entry's facts restored the exact prior bytes. The file list and
+modes left every other entry file, face, and Wheel record intact.
+The site source check passed for all 19 entries. The publication
+check takes this same list in the same order.
