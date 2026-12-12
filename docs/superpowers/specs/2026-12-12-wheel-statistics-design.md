@@ -17,7 +17,10 @@ confirmed five of them as proposed and one with a change, and carried the
 seventh to the operator with a question the reviews reopened
 ([Open with the operator](#open-with-the-operator)). The words the public
 reads are drafts until the operator approves them
-([The public words](#the-public-words)).
+([The public words](#the-public-words)). Approved on 2026-12-12 by the
+liaison, as the operator's envoy, with those items open and one proof
+still to come: that the PROXY header edge sends carries the rewritten
+source ([The country, at edge](#the-country-at-edge)).
 
 ## Intent
 
