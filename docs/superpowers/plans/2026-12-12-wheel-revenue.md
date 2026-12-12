@@ -225,27 +225,36 @@ fixture has no player, list, or sequence module.
 
 **Covers:** 1, 2, 3, 8
 
-Create `site/sequence.js` and `tools/site/tests/sequence_browser.rs`.
+Create `site/sequence.js`, `tools/sequence-proof/Cargo.toml`, and
+`tools/sequence-proof/src/main.rs`. Register the `sequence-proof`
+package in `Cargo.toml` and lock its Rust DevTools client in `Cargo.lock`.
 Change `tools/site/src/render.rs` to copy and include the module only
 on an enabled render through the existing `assets` pass. Use the
-Playwright-pinned Chromium already installed for `tools/frames/`. Drive
-it with a Rust DevTools client in `tools/site/Cargo.toml` dev-dependencies
-and lock it in `Cargo.lock`. Keep the existing Node drivers unchanged.
-The Rust test uses a loopback fixture server with byte ranges, captures
-requests, and renders the temporary site with the preview renderer.
-Use ffmpeg to generate seven brief clips of silence of different lengths
-in that temporary tree. Replace all seven fixture hashes and sizes from
-their bytes before rendering. Keep these out of the public tree.
+Playwright-pinned Chromium already installed for `tools/frames/`.
+Keep the existing Node drivers unchanged.
 
-Mark this browser test ignored for ordinary Cargo runs. In `bin/check`
-run it explicitly once Playwright and the pinned ffmpeg are available,
-inside the existing Nix fallback when ffmpeg is absent from PATH.
+The browser proof runs on the machine with the installed browser.
+Cargo may build in a mirror with neither the local paths nor the
+browser. In `bin/check` use `tools/build-tool.sh` to retrieve the
+binary as for `site`. Accept the path of Chromium as the one argument
+and exit 2 with usage when missing. From the repository root run
 
 ```sh
-SEQUENCE_CHROME=$(cd tools/frames && node -p "require('playwright').chromium.executablePath()")
-export SEQUENCE_CHROME
-cargo test -p site --test sequence_browser -- --ignored
+sh tools/build-tool.sh sequence-proof
+chrome=$(cd tools/frames && node -p "require('playwright').chromium.executablePath()")
+target/bin/sequence-proof "$chrome"
 ```
+
+Run the last command inside the existing Nix ffmpeg fallback when
+ffmpeg is absent from PATH. The Rust executable receives the working
+root at runtime. Import the shared fixture module from 1.1 by path,
+passing that root explicitly. Use `target/bin/site render --preview`
+with the fixture as working directory and an explicit temporary
+`--out` path. Serve the result on loopback with byte ranges and
+capture requests. Use ffmpeg to generate seven brief clips of silence
+of different lengths in temporary storage. Replace all seven fixture
+hashes and sizes from their bytes before rendering. Keep these out
+of the public tree and ordinary Cargo tests.
 
 Use the list's links as the source. Keep a generation number, selected
 index, and one expected absolute URL. On a choice increment the generation,
@@ -312,33 +321,51 @@ tag `releases/0.1.0` of `rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw` peels to
 that commit. Preserve the license and upstream test inputs. Use the same
 source for the path dependency and executable.
 
+Build the executable from its unchanged entry point as a binary of
+`hosted-wheel`, with the vendored crate as its library dependency.
+This keeps both in one build and lets integration tests find the real
+executable on the build worker, even with no shared target directory.
+Use these entries in `tools/hosted-wheel/Cargo.toml`
+
+```toml
+[dependencies]
+prayer-wheel = { path = "../../vendor/prayer-wheel" }
+
+[[bin]]
+name = "prayer-wheel"
+path = "../../vendor/prayer-wheel/src/main.rs"
+```
+
+Use `env!("CARGO_BIN_EXE_prayer-wheel")` in the integration tests.
+Check that `--version` reports `prayer_wheel::version::OWN` before
+running it. Keep the site independently buildable with `cargo build -p site`.
+
 The upstream `tests/starter.rs` clones its crate root. Give the
-vendored subdirectory its own Git history in the test fixture. In
-`bin/check` use a fresh temporary directory for `pin`, copy the tracked
-source into it, and run with the pinned Rust toolchain.
-Build outside the source copy. The following commands run from the
-site root with `pin` absolute and empty.
+vendored subdirectory its own Git history in a disposable test fixture.
+In `bin/check` make `pin` a fresh absolute temporary directory outside
+the checkout. Run Cargo **from the fixture root**. A remote build
+mirrors the calling project, excludes nested Git metadata, and cannot
+resolve another machine's absolute paths. Copy the site's toolchain
+selection before invoking Cargo. Isolate Git from user settings.
 
 ```sh
 git archive HEAD:vendor/prayer-wheel | tar -xf - -C "$pin"
-git -C "$pin" init -q
-git -C "$pin" add --all
-git -C "$pin" -c user.name=fixture -c user.email=fixture@example.invalid commit -qm "Stage the pinned release"
-cargo test --locked --manifest-path "$pin/Cargo.toml" --target-dir "$PWD/target/prayer"
-cargo build --locked --manifest-path "$pin/Cargo.toml" --target-dir "$PWD/target/prayer" --bin prayer-wheel
-export PRAYER_WHEEL_BIN="$PWD/target/prayer/debug/prayer-wheel"
+cp rust-toolchain.toml "$pin/"
+(
+  cd "$pin"
+  export GIT_CONFIG_GLOBAL=/dev/null
+  git init -q
+  git add --all
+  git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm "Stage the pinned release"
+  cargo test --locked
+)
 ```
 
-Check the fixture against the pinned source before use, including local
-edits during development. For an uncommitted import export the index
-tree from `git write-tree` instead of HEAD. Discard the temporary fixture
-on exit. In a Nix sandbox pass the source tree directly into this same
-fixture setup and provide Git as a native check input.
-
-Keep the executable out of tracked files. Add the build directory to
-`.gitignore` if needed. Pass its absolute path as `PRAYER_WHEEL_BIN`
-to the service integration tests before the workspace test run. Keep
-the site independently buildable with `cargo build -p site`.
+Check the fixture against the pinned source before use. For an
+uncommitted import export the index tree from `git write-tree` instead
+of HEAD. Discard the temporary fixture on exit. In a Nix sandbox pass
+the source tree directly into this same fixture setup and provide
+Git as a native check input.
 
 Hold `state::lock` over load, turn, and reread. If a valid first save
 already exists, return it unchanged. Never overwrite an unexpected count
@@ -368,9 +395,8 @@ The executable accepts only `--wheel` and `--state` from the supervisor.
 * [ ] Run both pinned programs on the same state at normal speed and
   verify the second resumes the first. Commit the pin and helper.
 
-Verify: run the upstream build and tests, then
-`cargo test -p hosted-wheel --test first` with the executable supplied.
-Both suites pass. The Nth rest follows the Nth read and
+Verify: the standalone upstream tests and
+`cargo test -p hosted-wheel --test first` both pass. The Nth rest follows the Nth read and
 save attempt. A failed circuit supplies no timestamp.
 
 #### Task 1.5: Verify the served face set before promoting a release
@@ -718,8 +744,8 @@ a successful save. Never switch an unconfirmed first save.
 * [ ] Stop during merchant delay and across expiry. Verify no remaining
   child or restart. Commit the supervisor and tests.
 
-Verify: `cargo test -p hosted-wheel --test runner` with `PRAYER_WHEEL_BIN`
-set passes including the real executable. An empty host resumes a
+Verify: `cargo test -p hosted-wheel --test runner` passes with the
+real executable built by Cargo. An empty host resumes a
 confirmed order to its original end and reports unavailable history.
 
 #### Task 1.10: Serve the offer and the buyer's private status
@@ -838,10 +864,10 @@ derivations from the final source. The production package enables no
 test features. A separate VM-only package uses `--features fixture` and
 installs the fixture binary for 2.3. Keep it out of the guest closure
 and deployment outputs. Use the source
-workspace lock for the service and the vendored lock for the standalone
-executable. Use fixed Cargo dependency hashes for both. Supply the
-standalone executable to tests. Include the MIT notice and run only
-offline tests during the build.
+workspace lock for all three installed binaries. The separate upstream
+test fixture uses the vendored lock. Use fixed Cargo dependency hashes
+for both sets. Include the MIT notice and run only offline tests
+during the build.
 
 ```nix
 cargoBuildFlags = [ "-p" "hosted-wheel" "--bins" ];
