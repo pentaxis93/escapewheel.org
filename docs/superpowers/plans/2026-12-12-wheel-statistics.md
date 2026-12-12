@@ -2,7 +2,8 @@
 
 Date: 2026-12-12. Status: planned by the hand wheel-statistics on
 2026-12-12, from the spec the liaison approved as the operator's envoy that
-day; awaiting the Mayor's merge. Slug: `wheel-statistics`. Home:
+day, and revised the same day to an outside review by Gemini 4 Neon (The
+review's round); awaiting the Mayor's merge. Slug: `wheel-statistics`. Home:
 escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`), which holds this plan,
 the spec, and the shared fixture. Parts 2 and 3 are built in weforge-infra,
 the city's rig of that name.
@@ -57,7 +58,8 @@ alone.
    merged, since its VM test stands edge in front of part 2's guest.
 4. **Part 4, escapewheel.org: the site.** Slung at once, beside part 2,
    and built against the shared fixture. Its patch is merged only at gate
-   G2.
+   G2, and so always after part 1's; it is rebased on `main` then, where
+   the two parts' edits to `docs/site.md` lie in different sections.
 
 Two gates hold the order the spec sets, and the Mayor keeps them:
 
@@ -69,7 +71,9 @@ Two gates hold the order the spec sets, and the Mayor keeps them:
 - **G2.** Part 4's patch is merged only once collection is live (D2 done),
   which is also later than G1. Anyone's `site publish` from `main` would
   otherwise publish a page that says, in the present tense, that the
-  server counts.
+  server counts. The build's publish step merges as soon as it runs and
+  has no hold of its own, so part 4 is slung with publishing off and is
+  published apart once G2 is open.
 
 ## Parameters
 
@@ -83,17 +87,21 @@ published.
 | `COLOPHON` | Draft: the sentence "The site loads nothing from another host, sets no cookies, and runs no analytics." is removed whole, with nothing in its place. | `site/copy/colophon.md` | Part 1 is slung only once this is approved; other words change Task 1.1's one edit. |
 | `SEED` | Pending. The design recommends `yes`. | Deploy step D3 | `yes`: D3 seeds, then removes the kept logs. `no`: D3 removes them without seeding. Pending: D3 does not run and the kept files stay. |
 | `BREAKDOWNS` | Draft: `daily`. | The Nix option `weforge.pages.statistics.breakdowns`, an enumeration of `daily` and `each-run` | `each-run` releases the breakdowns at every counting, through the day of `as_of`. A wider reach (a page's breakdowns) is a later change. |
-| `W1` | Draft: `Statistics`, the header's and the footer's label. | `NAV` in `tools/site/src/render.rs` | One string. |
-| `W2` | Draft: `Statistics`, the page's title. | The page's `emit` block in `tools/site/src/render.rs`, and `title` under `[words]` in the rules file | Two strings. |
-| `W3` | Draft: `Witnesses`, the foot's label. | `site/templates/page.html`'s foot | One string. |
+| `W1` | Draft: `Statistics`, the header's and the footer's label. | `STATISTICS_WORDS.label` in `tools/site/src/render.rs`, which `NAV` reads | One string. |
+| `W2` | Draft: `Statistics`, the page's title. | `STATISTICS_WORDS.title`; `title` under `[words]` in the rules file; the first line of the fixture's `index.md` | Two strings, and the fixture's `index.md` with its digest in both repositories. |
+| `W3` | Draft: `Witnesses`, the foot's label. | `STATISTICS_WORDS.foot`, which `page()` writes | One string. |
 | `W4` | Draft: the page's copy, as the spec's "The public words" gives it. | `site/copy/statistics.md` | One file. |
-| `W5` | Draft: the page's labels `Rotations`, `Witnesses`, `By day`, `Pages`, `Visitors`, `Sources`, `Countries`, `Languages`, `Devices`, `No counts yet.`, and `The counts as text`. | The constant `STATISTICS_WORDS` in `tools/site/src/render.rs` | Strings in one constant. |
-| `W6` | Draft: the credit `IP geolocation by DB-IP`, linked to `https://db-ip.com`. | `STATISTICS_WORDS`, and `credit` under `[words]` in the rules file | Two strings. |
-| `W7` | Draft, added by this plan: `Not known`, the page's label for an empty country or language; and `face`, the page's label for the part of an entry's counts that came by its face alone, beside the contract's own `page` and `twin`. | `STATISTICS_WORDS` | Two strings. |
-| `W8` | The kinds' names `human`, `agent`, `crawler`, `preview`, `feed`, `tool`, `unknown`, as the spec gives them, and every visitor's and source's name. | The rules file | Words in one data file; a change is a deploy of the guest. |
+| `W5` | Draft: the page's labels `Rotations`, `Witnesses`, `By day`, `Pages`, `Visitors`, `Sources`, `Countries`, `Languages`, `Devices`, `No counts yet.`, and `The counts as text`. | `STATISTICS_WORDS` | Strings in one constant. |
+| `W6` | Draft: the credit `IP geolocation by DB-IP`, linked to `https://db-ip.com`. | `STATISTICS_WORDS`; `credit` under `[words]` in the rules file; the last line of the fixture's `index.md` | Two strings, and the fixture's `index.md` with its digest in both repositories. |
+| `W7` | Draft, added by this plan: `Not known`, the page's label for an empty country or language; and `face`, the page's label for the part of an entry's counts that came by its face alone. | `STATISTICS_WORDS` | Two strings. |
+| `W8` | The contract's own values, shown on the page as they are given: the kinds `human`, `agent`, `crawler`, `preview`, `feed`, `tool`, `unknown`; the forms `page` and `twin`; the device classes `phone`, `tablet`, `desktop`, `other`; the fixed sources `none`, `internal`, `other` and the sources' kinds `search`, `assistant`, `site`; and every visitor's and source's name. | The rules file, but the forms and the fixed sources, which are the spec's contract | Words in one data file; a change is a deploy of the guest. |
+| `W9` | Draft, added by this plan: the page's description for a search result, `What the server counts for each page of the site: its rotations and its witnesses.`; its line in `llms.txt`, `what the server counts for each page, and where the counts are`; and the counts' document's line there, `every count of the site and of each page, as Markdown tables`. | `STATISTICS_WORDS` | Three strings. |
 
-The liaison carries each to the operator. `W7` is new with this plan and
-goes to the liaison with the plan's closing mail.
+The liaison carries each to the operator. `W7`, `W9`, and the showing of
+the contract's values as given (`W8`) are new with this plan and go to
+the liaison with the plan's closing mail. The page shows no date: the
+contract's `as_of`, `since`, `through`, and `countries.since` are in the
+counts' text and in the two files, as the spec places them.
 
 ## Global Constraints
 
@@ -163,6 +171,10 @@ blind.
    and nothing then sets `skip_unmapped_hosts`
    (`caddyconfig/httpcaddyfile/httptype.go`, "add log associations"). An
    unmapped host's requests would go to the default access logger.
+   Caddy's `host` matcher lowers a request's host and drops its port but
+   keeps a last dot; its `header_regexp` matcher, given `Host`, reads the
+   request's host as sent (`modules/caddyhttp/matchers.go`, `MatchHost`
+   and `getHeaderFieldVals`).
 5. **Server options are taken from the first `servers` block that matches
    a listener** (`serveroptions.go`, `applyServerOptions`), and are not
    merged. A `servers :443` block must repeat `protocols h1 h2` and stand
@@ -173,10 +185,34 @@ blind.
 7. **The backup's SQLite copy makes its scratch with `mktemp -d`,** which
    on a guest whose root is memory is memory
    (`os/mixin/backup-copy.sh`).
-8. **In escapewheel.org the page for a missing address has a foot today:**
+8. **Caddy matches a path after decoding and cleaning it**
+   (`modules/caddyhttp/matchers.go`, `MatchPathRE` and the path matcher),
+   so `/counts%2Fpages.json` matches a rule for `/counts/pages.json`. The
+   request's address as sent is the placeholder `{http.request.orig_uri}`
+   (`modules/caddyhttp/replacer.go`).
+9. **A restore removes each backed-up and discarded path with `rm -rf`,
+   extracts, and starts the declared services in the reverse of their
+   order,** restarting nothing else (weforge-infra,
+   `ops/src/cmd/backup_restore.rs`). A directory Caddy has bound must
+   therefore not itself be discarded, only a directory beneath it. A unit
+   stopped while its socket stays up is started again by the next
+   datagram.
+10. **Several of weforge-infra's checks hold exact lists that this change
+    lengthens:** in `os/checks.nix`, `pages-caddy` (Caddy's read-only
+    binds), `pages-health`, `pages-audio-route` (it counts `no-store` in
+    the `https://` site), and `pages-backup`; in `tests/nixos/pages.nix`,
+    the listing of `/var/lib` inside Caddy's namespace; in
+    `os/lib/tenants-test.nix`, `testListFields`, the exact fields of each
+    entry of the grants' exported list.
+11. **In escapewheel.org the page for a missing address has a foot today:**
    it is drawn by `page()` like every other page. Only a face's own page,
    from `face.html`, has none. No script reads a setting from a page
-   today, and the output check reads no `data-` attribute but `data-face`.
+   today, and the output check reads no `data-` attribute but `data-face`,
+   which it takes for an address. The search page and the page for a
+   missing address are written by `page()` directly, outside the `emit`
+   closure; `assets/search.json` is written before both, from the records
+   `emit` has gathered by then; and a preview writes `/design/` after the
+   sitemap. `emit` makes a page's search record from all of its content.
 
 ## Decisions this plan makes
 
@@ -201,7 +237,7 @@ Choices the spec leaves to the plan. Each is the plan's own.
 
    | What | Value |
    | --- | --- |
-   | The stream's socket | UDP `127.0.0.1:3006`, held by `pages-statistics.socket`, receive buffer 8 MiB |
+   | The stream's socket | UDP `127.0.0.1:3006`, held by `pages-statistics.socket`, receive buffer 8 MiB (the option `receiveBufferBytes`) |
    | The account | `pages-statistics`, a system user |
    | The store | `/var/lib/pages-statistics/<site>/store.db`, directory mode 0700 |
    | The public files | `/var/lib/pages-counts/site/<site>/` |
@@ -241,8 +277,10 @@ Choices the spec leaves to the plan. Each is the plan's own.
    but the declared.** The `log` directive in the `https://` site carries
    no `hostnames`; a `log_skip` in that site skips every request whose
    `Host`, read without regard to case, an optional port, and an optional
-   last dot, is none of the declared names. The collector applies the
-   spec's own host rule again. Reading 4 is why `hostnames` is not used.
+   last dot, is none of the declared names, by a `header_regexp` on
+   `Host` under `not`. The collector applies the spec's own host rule
+   again. Reading 4 is why neither `hostnames` nor the `host` matcher is
+   used.
 10. **The order within each public list** is fixed, so that the fixture is
     reproducible; a reader relies on none of it. Pages by address, in byte
     order. Kinds, and a page's kinds, in the rules' order. Days ascending.
@@ -277,7 +315,8 @@ Choices the spec leaves to the plan. Each is the plan's own.
     browser tests serve the same three files. A change of the contract's
     example changes the files and both digest lists together.
 13. **Sample counts are served by the tests' own server,**
-    `tools/frames/serve.mjs`, by its `mounts` and `routes`. The preview
+    `tools/frames/serve.mjs`, by its `mounts` and `routes`, with `.md`
+    added to its types as `text/markdown; charset=utf-8`. The preview
     gains nothing.
 14. **The browser tests stay in `tools/frames/test-site.mjs`,** as
     assertions of the kind it holds, with the fixture re-keyed to the
@@ -288,12 +327,14 @@ Choices the spec leaves to the plan. Each is the plan's own.
     by its address without its first and last slash and with each inner
     slash as a hyphen; the home page's is `page-home`. The render refuses
     two pages with one `id`. The list holds every page the render writes
-    through `page()` but the page for a missing address: in the sitemap's
-    order, then the rest in the order the render writes them.
+    through `page()` but two, which are uncounted and carry no foot link:
+    the page for a missing address, and the preview's specimen, which is
+    no page of the published site. The order is the sitemap's, then the
+    rest in the order the render writes them.
 16. **The foot's link carries what its script needs,** as `data-counts`
     (the counts' path) and `data-addresses` (the page's addresses, divided
-    by one space). The page for a missing address gets no link, by a new
-    field of `Page`.
+    by one space). An uncounted page gets no link, by a new field of
+    `Page`.
 17. **A schema version from the first release,** in SQLite's
     `user_version`, set to 1; the store's opening refuses a version it does
     not know. A later change adds ordered migrations, each run once and
@@ -472,8 +513,10 @@ under Collection, names the cases.
 
 Make the package as `os/guest/pages/audio-place/` is made: `package.nix`
 with the same toolchain (`rust-bin.stable."1.98.0".minimal`),
-`lib.fileset` over `Cargo.toml`, `Cargo.lock`, `src`, `rules.toml`, and
-`tests`, `doCheck = true`, `meta.mainProgram = "pages-statistics"`.
+`lib.fileset` over `Cargo.toml`, `Cargo.lock`, and `src` (a later task
+adds `tests` and `rules.toml` to it when it makes them, since a fileset
+of a missing path fails to evaluate), `doCheck = true`,
+`meta.mainProgram = "pages-statistics"`.
 Dependencies: `serde` with `derive`, `serde_json`, `toml`, and (from Task
 2.2) `rusqlite` with `bundled`. Add the flake check `pages-statistics`
 beside `audio-place` in `flake.nix`. `src/main.rs` in this task prints a
@@ -586,7 +629,7 @@ Commit: `pages: admit a request's line to a row of the statistics' store`.
 - Create: `os/guest/pages/statistics/src/store.rs`, `src/collect.rs`,
   `tests/collect.rs`
 - Modify: `os/guest/pages/statistics/src/main.rs`, `Cargo.toml`,
-  `Cargo.lock`
+  `Cargo.lock`, `package.nix` (the fileset gains `tests`)
 
 **Brief:**
 
@@ -642,17 +685,20 @@ table keeps no order of arrival and no column beside the key and the
 count.
 
 `src/collect.rs` is the mode `collect --config <file>`. The config is
-TOML that the guest's module writes: `site`, `hosts`, `audio`, `counts`,
-`store`, `ceiling_bytes`, `port`, and (for Task 2.3) `rules`, `public`,
-`staging`, `breakdowns`, and `words`. It takes the socket as descriptor 3
+TOML that the guest's module writes whole in Task 2.5: `site`, `hosts`,
+`audio`, `counts`, `store`, `ceiling_bytes`, and `port`, which this mode
+reads, and `rules`, `public`, `staging`, and `breakdowns`, which the
+counting reads; each mode refuses a file that lacks a key it reads and
+passes over the others. It takes the socket as descriptor 3
 from systemd (`LISTEN_FDS=1`), or, given `--listen <address>`, binds one
 itself, for the tests and for a person at a shell; with neither it refuses
 to start, with a fixed message. It reads datagrams with a timeout of 10
 seconds, admits each by
 `line::read` and `admit::admit`, and writes what it has gathered: up to
 256 rows or what one pass of the socket gives without waiting, in one
-`add`. After each pass it tells systemd it is alive (`READY=1` once, then
-`WATCHDOG=1`, a datagram to `NOTIFY_SOCKET`, by `std` alone). A row that
+`add`. It tells systemd it is ready once, when the store is open and
+before its first read (`READY=1`), and alive after each pass
+(`WATCHDOG=1`), each a datagram to `NOTIFY_SOCKET`, by `std` alone. A row that
 `add` refuses is dropped and counted, never retried, and never written to
 a file or printed; Decision 7 gives the two counts and their one line.
 Every message the program prints is fixed words and numbers.
@@ -687,7 +733,9 @@ Commit: `pages: keep the statistics' rows in a store of their own, written from 
 - Create: `os/guest/pages/statistics/rules.toml`, `src/rules.rs`,
   `src/count.rs`, `src/public.rs`, `tests/fixture/pages.json`,
   `tests/fixture/site.json`, `tests/fixture/index.md`, `tests/count.rs`
-- Modify: `os/guest/pages/statistics/src/main.rs`, `package.nix`
+- Modify: `os/guest/pages/statistics/src/main.rs`, `package.nix` (the
+  fileset gains `rules.toml`, and the package installs it as
+  `share/pages-statistics/rules.toml`)
 
 **Brief:**
 
@@ -773,9 +821,15 @@ exact user agent string taken from each for the tests:
 `https://developer.amazon.com/amazonbot`,
 `https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot`, and
 `https://developers.facebook.com/docs/sharing/webmasters/web-crawlers`.
-A name whose vendor's page cannot be opened or no longer documents it is
-left out of the first rules and named in the task's closing note; nothing
-is taken from memory in its place. Sources: search engines (Google, Bing,
+Every name above keeps its rule whether or not its page can be opened
+from the build. Where a page is opened, the test's request is the user
+agent string that page gives, quoted. Where it cannot be, the test's
+request is built from the product word alone, as
+`Mozilla/5.0 (compatible; <name>/1.0; +<the documentation's address>)`,
+and the test says that it is built and not quoted; no string is written
+from memory as a vendor's. The closing note lists which were quoted and
+which built. If no agent or no crawler at all can be quoted, stop with a
+note for the Mayor. Sources: search engines (Google, Bing,
 DuckDuckGo, Kagi, Brave, Ecosia, Startpage), AI assistants (ChatGPT at
 `chatgpt.com`, Claude at `claude.ai`, Perplexity at `perplexity.ai`,
 Gemini at `gemini.google.com` before Google, Copilot at
@@ -784,8 +838,8 @@ Gemini at `gemini.google.com` before Google, Copilot at
 `weforge.build`), with the kinds `search`, `assistant`, and `site`.
 Devices: `phone`, `tablet`, `desktop`, `other`, from the user agent's
 platform words and `Sec-CH-UA-Mobile`. The languages are the entries with
-a two-letter code in the pinned nixpkgs' `iso-codes` (`iso_639-2.json`),
-written into the file once.
+a two-letter code in the pinned nixpkgs' ISO codes package
+(`pkgs.isocodes`, its `iso_639-2.json`), written into the file once.
 
 `src/rules.rs`:
 
@@ -824,10 +878,14 @@ together and kept for the run.
 
 `src/public.rs` writes the two JSON files and the Markdown in Decision
 11's forms and Decision 10's orders, each to the staging directory and
-then renamed into the public directory, and removes from the public
-directory any name but the three. The mode `count --config <file>` opens
-the store read-only in one read transaction, takes `as_of` from the
-clock, and writes.
+then renamed into the public directory, makes either directory where it
+is missing, and removes from the public directory any name but the
+three. A page's `kinds` are written in the rules' order, so they are an
+ordered list of pairs in the program and not a sorted map. The mode `count --config <file>` opens
+the store with `query_only` set, reads it in one read transaction, takes
+`as_of` from the clock, and writes. It needs write access to the store's
+directory all the same: a reader of a database in WAL mode writes the
+`-shm` file beside it.
 
 Tests. In `src/rules.rs`: each first kind by the request its vendor's
 page gives; a browser's user agent that carries an agent's word is the
@@ -933,8 +991,9 @@ commits no longer carry.
 (an attribute set by short name, each with `hosts`, a list, and `path`,
 default `/counts`), `ceilingBytes` (default 268435456), `breakdowns`
 (an enumeration of `daily` and `each-run`, default `daily`), `port`
-(default 3006), and `edge` (edge's IPv4 from `config.weforge.render.list`,
-as `audio.from` reads Babbie's; Task 2.7 uses it). Assertions: a site's
+(default 3006), `receiveBufferBytes` (default 8388608), and `edge`
+(edge's IPv4 from `config.weforge.render.list`, as `audio.from` reads
+Babbie's; Task 2.7 uses it). Assertions: a site's
 name and path have the forms audio's have; at most one site; a site's
 path differs from that site's audio path. Declare
 `sites.escapewheel.hosts` as the four names the audio declaration holds.
@@ -950,27 +1009,40 @@ Decision 9. Caddy's default log, the one `aeaaf70` shapes, gains
 `output stdout`; Caddy's unit gains `StandardError = "null"`.
 
 **The socket and the unit.** `pages-statistics.socket` with
-`ListenDatagram=127.0.0.1:<port>` and `ReceiveBuffer=8M`, wanted by
-`sockets.target`. `pages-statistics.service`: `Type=notify`, the mode
-`collect` with a config file the module writes under `/etc`, the account
-`pages-statistics`, `StateDirectory=pages-statistics` at mode 0700,
-`Restart=always` after 2 seconds, and Decision 4's watchdog, core, memory,
-and processor settings, with the hardening `pages-poll` has and
-`RestrictAddressFamilies` of `AF_INET` and `AF_UNIX`. Caddy neither
-requires nor orders itself after either unit.
+`ListenDatagram=127.0.0.1:<port>` and `ReceiveBuffer` from the option,
+wanted by `sockets.target`. `pages-statistics.service`: wanted by
+`multi-user.target`, so that it runs from boot and not from the first
+request; requiring and ordered after its socket; `Type=notify`; the mode
+`collect` with the config file the module writes under `/etc`, holding
+every key Task 2.2 names, Decision 4's paths among them and `rules` as
+the package's installed `share/pages-statistics/rules.toml`; the account
+`pages-statistics`; `StateDirectory=pages-statistics` at mode 0700;
+`Restart=always` after 2 seconds; and Decision 4's watchdog, core,
+memory, and processor settings. Its hardening is written out, not copied
+from `pages-poll`, whose unit holds a capability and a view of
+`/var/lib` that this one must not: no capability
+(`CapabilityBoundingSet=` empty, no ambient set), `NoNewPrivileges`,
+`ProtectSystem=strict`, `ProtectHome`, `PrivateTmp`, `PrivateDevices`,
+the kernel, clock, hostname, and control-group protections, and
+`RestrictAddressFamilies` of `AF_INET` and `AF_UNIX`; `/proc/net` stays
+readable, for Decision 7. Caddy neither requires nor orders itself after
+either unit. The package joins `environment.systemPackages`, so that
+deploy step D3 finds the program.
 
 **Checks.** Policy checks in `os/checks.nix`, in the style of
 `pagesChecks`: `pages-statistics-stream` (the declaration, the socket,
-the unit's settings, Caddy's `StandardError`, no `soft_start`) and the
-amended `pages-keeps-no-visitor`. A new flake check `pages-caddy`
-(`tests/pages-caddy.nix`): a `runCommand` that runs the pinned
+the unit's wiring and settings, the package among the system's, Caddy's
+`StandardError`, no `soft_start`) and the amended
+`pages-keeps-no-visitor`. A new flake check `pages-caddy-adapt`
+(`tests/pages-caddy.nix`; the name `pages-caddy` is a policy check's
+already): a `runCommand` that runs the pinned
 `caddy adapt` over the real guest's generated Caddyfile and holds, with
 `jq`, that no logger writes to a file; that the one access logger writes
 to the socket and that the default log excludes it; that the `https://`
 server's routes skip the log for an undeclared host; and that the
 server's protocols are `h1` and `h2`.
 
-Verify: `flock /var/mnt/scratch/heavy-run.lock tests/run --check guest-policy fixture-policy renderers pages-caddy`
+Verify: `flock /var/mnt/scratch/heavy-run.lock tests/run --check guest-policy fixture-policy renderers pages-caddy-adapt`
 passes. The VM test is Task 2.8's.
 
 Commit: `pages: keep no access log in a file and send the declared site's requests to its collector`.
@@ -991,24 +1063,32 @@ Commit: `pages: keep no access log in a file and send the declared site's reques
 **Brief:**
 
 Read the spec's "The contract" under "How they are served", "The store"
-under the backup, and "What changes, by repository"; and Decisions 4 and
-5.
+under the backup, and "What changes, by repository"; Decisions 4 and 5;
+and readings 8, 9, and 10. Reading 10's exact lists are this task's to
+lengthen: `pages-caddy`, `pages-health`, `pages-audio-route`, and
+`pages-backup` in `os/checks.nix`.
 
 **The counting.** `pages-statistics-count.service`, a oneshot of the mode
 `count` as the same account, with Decision 4's memory and processor
-settings, a start timeout of 2 minutes, and write access to
-`/var/lib/pages-counts` as one path; and its timer, at boot plus one
-minute and five minutes after each run. Directories by tmpfiles:
+settings, a start timeout of 2 minutes, ordered after the collector's
+unit, with write access to `/var/lib/pages-counts` as one path and to the
+store's directory (a reader in WAL mode writes beside the database), and
+the same written-out hardening; and its timer, at boot plus one minute
+and five minutes after each run. Directories by tmpfiles:
 `/var/lib/pages-counts`, `site`, `site/<site>`, and `staging/<site>`,
-the account's. The config file gains `rules` (the package's
-`rules.toml`), `public`, `staging`, `breakdowns`, and the words.
+the account's.
 
 **The route,** for each site, ahead of the audio route and the label
 route in the `https://` site, in the audio route's style. Under the
 site's hosts, any path at or under the counts' path is the route's.
 `GET` and `HEAD` of exactly `<path>/pages.json`, `<path>/site.json`, and
 `<path>/index.md`, where the file exists in
-`/var/lib/pages-counts/site/<site>`, are served from it with
+`/var/lib/pages-counts/site/<site>`, are served from it. "Exactly" is
+read on the address as sent: by reading 8 a path matcher alone would
+serve `/counts%2Fpages.json`, so the route serves a file only where
+`{http.request.orig_uri}`, up to its query, is one of the three, by an
+`expression`, and everything else it took is the 404. They are served
+with
 `Cache-Control: max-age=60`, `X-Content-Type-Options: nosniff`, and the
 type `application/json; charset=utf-8` or
 `text/markdown; charset=utf-8`. Every other address under the path, the
@@ -1019,19 +1099,17 @@ read-only.
 
 **The health conditions,** fixed words, added to
 `weforge.health.conditions`: the collector's unit is active; the site's
-`pages.json` is younger than 30 minutes; the store's file is smaller than
-four fifths of the ceiling.
+`pages.json` is younger than 30 minutes; the store's file and its `-wal`
+file together are smaller than four fifths of the ceiling.
 
 **The backup.** `weforge.backup.paths` gains
 `/var/lib/pages-statistics`; `copies` gains the store as `sqlite`;
 `services` gains the socket, the collector, and the counting's timer;
-`stopped` gains the counting's service; `discard` gains the public
-directory, in whatever form leaves Caddy's read-only bind serving the
-files the first counting after a restore writes (the register document's
-directory is discarded and bound the same way today; read how
-`os/mixin/backup.nix` discards before choosing). The pages guest's
-`weforge-backup-copies` unit gets `TMPDIR=/var/tmp`, set here and not in
-the mixin.
+`stopped` gains the counting's service; `discard` gains
+`/var/lib/pages-counts/site/<site>` and `staging/<site>`, the directories
+beneath the one Caddy binds and never that one itself (reading 9), which
+the counting makes again. The pages guest's `weforge-backup-copies` unit
+gets `TMPDIR=/var/tmp`, set here and not in the mixin.
 
 **Checks.** Policy checks `pages-statistics-counting` (the units, the
 timer, the directories, the conditions, the backup's declarations, the
@@ -1039,7 +1117,7 @@ copy unit's `TMPDIR`) and, in `tests/pages-caddy.nix`, that the adapted
 configuration holds the counts' route for the declared hosts ahead of the
 proxy to git-pages.
 
-Verify: `flock /var/mnt/scratch/heavy-run.lock tests/run --check guest-policy fixture-policy pages-caddy`
+Verify: `flock /var/mnt/scratch/heavy-run.lock tests/run --check guest-policy fixture-policy pages-caddy-adapt`
 passes.
 
 Commit: `pages: count every five minutes, serve the counts, and back the store up`.
@@ -1076,7 +1154,7 @@ grants), and in `tests/pages-caddy.nix` that the adapted server for port
 443 holds the two wrappers in that order with that `allow` and timeout,
 keeps `h1` and `h2`, and that no other server holds a wrapper.
 
-Verify: `flock /var/mnt/scratch/heavy-run.lock tests/run --check guest-policy fixture-policy pages-caddy`
+Verify: `flock /var/mnt/scratch/heavy-run.lock tests/run --check guest-policy fixture-policy pages-caddy-adapt`
 passes.
 
 Commit: `pages: accept the PROXY protocol on 443 from edge alone`.
@@ -1102,7 +1180,12 @@ here, and of "The country" those that need no edge. Add them to
 and `docs.weforge.page` served, using its helpers. The seed machine
 stands for a visitor, as it does in the song's subtests, and for edge:
 the fixture sets `weforge.pages.statistics.edge` to the seed machine's
-address. Each subtest that searches for a string sends a marker made for
+address, and `receiveBufferBytes` to 262144, so that a few dozen requests
+overfill the socket (the policy check holds the real value). The pages
+machine's disk is raised (`virtualisation.diskSize`) to hold subtest 10's
+store with room under the guest's 90 percent condition. The existing
+subtest that lists `/var/lib` inside Caddy's namespace gains
+`pages-counts` (reading 10). Each subtest that searches for a string sends a marker made for
 it, and searches while the failure lasts as well as after it. A helper
 reads the store with `sqlite3` as root; a helper sends a request with
 markers in every header the admission table names, in `From`, in a
@@ -1124,61 +1207,74 @@ Subtests, each named for what it holds:
    leave no row; a placed song asked for whole and in part leaves rows of
    form `song`; a missing song none; a request to an undeclared host
    leaves nothing in the store or the journal; requests alike are one row
-   with their count.
-3. **Nothing of a request in the journal** with a header too large for a
-   datagram (60 KiB of marker), with the collector stopped, with its
-   socket stopped, and with the collector in a restart loop (its store
-   made unreadable for the loop, then mended).
+   with their count. A request whose `Host` is a declared name in capital
+   letters, with `:443`, or with a last dot, sent through Caddy, is
+   handled as the definitions say: where it is answered with the page it
+   makes a row under the declared name, and where git-pages refuses it,
+   none. This holds the `log_skip`'s expression, which no unit test
+   reaches.
+3. **Nothing of a request in the journal,** in each of four states: a
+   request whose headers hold 80 KiB of marker, more than a datagram's
+   65,507 bytes, which also leaves no row; the socket and the collector
+   both stopped, so that the port is closed; the collector in a restart
+   loop (its store's directory made unreadable, then mended); and the
+   collector stopped alone with its socket up, where the next request
+   starts it again, which the subtest also shows.
 4. **Never in a page's path.** With the collector frozen by `SIGSTOP`,
-   enough requests to overfill the socket's buffer four times are each
-   answered within twice the median time measured with the collector
-   running, and with it stopped, and in a restart loop; Caddy restarts
-   and serves with the socket and the collector both stopped. After
-   `SIGCONT` the `dropped:` line shows a risen `kernel` count and holds
-   no marker.
+   200 requests that each carry 16 KiB of harmless headers, which
+   overfill the fixture's socket several times, are each answered within
+   twice the median time measured with the collector running; the same
+   holds with the socket and the collector both stopped, and in a restart
+   loop; Caddy restarts and serves with both stopped. After `SIGCONT` the
+   `dropped:` line shows a risen `kernel` count and holds no marker.
 5. **At most once.** No line is stored twice across the collector's
-   restart: the sum of counts never exceeds the requests sent.
-6. **No core.** The collector, stopped until its watchdog ends it, leaves
+   restart, and none sent while it was down and its socket up is lost
+   short of the buffer: the sum of counts equals the requests sent.
+6. **No core.** The collector, frozen until its watchdog ends it, leaves
    no core file and no core entry in the journal, and is started again.
 7. **The counting and the route.** After a counting run the three files
    are served under both declared hosts with their types, `nosniff`, and
    `max-age=60`, hold the contract's opening fields, and their sums hold;
    the pages' counts match the requests the test sent; before the first
-   run, and for the bare path, the path with a slash, an unknown name, an
-   encoded separator, and a staging file's name, the answer is a 404 with
-   `no-store`; another method is a 405 naming `GET` and `HEAD`; no answer
-   sets a cookie; an undeclared host's `/counts/pages.json` goes to
-   git-pages as before; no string of a marker but a page's address is in
-   any public file.
-8. **The ceiling.** With the fixture's ceiling lowered and the store
-   filled with made-up rows by `sqlite3`, the warning's condition fails
-   at four fifths; at the ceiling rows stop being written and the size
-   holds; neither prints a marker. With a store filled to the real
-   ceiling of 256 MiB, a counting run ends within 60 seconds and within
-   its memory ceiling while a page is still answered within twice its
-   median time and the collector still writes.
-9. **The backup.** A backup made while requests arrive, restored after
-   further requests changed the counts, brings back the backed-up totals
-   at the first counting, with no `-wal` or `-shm` file left from before
-   and no public file older than the restore, and collection then goes
-   on.
-10. **The PROXY protocol.** A connection from the seed machine (the
-    fixture's edge) that sends a version 2 header with the source
-    `198.18.68.69` and port 0, then TLS, then a request for a page, makes
-    a row with the country `DE`; one with `198.18.0.0` makes a row with
-    none; a connection from the guest itself with a header is not
-    trusted and makes a row with none; a connection with no header, as
-    every earlier subtest makes, is served as before; the redirect on
-    port 80 and the issue of a certificate on demand for a new declared
-    name still work. The header is sent by a few lines of Python in the
-    test (the 12-byte signature, `0x21`, `0x11`, the length, the two
-    addresses, the two ports), wrapped by `ssl` after it.
+   run, and for the bare path, the path with a slash, an unknown name,
+   `/counts%2Fpages.json`, `/counts/%2e%2e/counts/pages.json`, and a
+   staging file's name, the answer is a 404 with `no-store`; another
+   method is a 405 naming `GET` and `HEAD`; no answer sets a cookie; an
+   undeclared host's `/counts/pages.json` goes to git-pages as before; no
+   string of a marker but a page's address is in any public file.
+8. **The backup.** A backup made while requests arrive, restored by the
+   restore's own commands after further requests changed the counts,
+   brings back the backed-up totals at the first counting, with no `-wal`
+   or `-shm` file left from before and no public file older than the
+   restore; the counts are then served, through the bind Caddy held all
+   along; and collection goes on.
+9. **The PROXY protocol.** A connection from the seed machine (the
+   fixture's edge) that sends a version 2 header with the source
+   `198.18.68.69` and port 0, then TLS, then a request for a page, makes
+   a row with the country `DE`; one with `198.18.0.0` makes a row with
+   none; a connection from the guest itself with a header is not
+   trusted and makes a row with none; a connection with no header, as
+   every earlier subtest makes, is served as before; the redirect on
+   port 80 and the issue of a certificate on demand for a new declared
+   name still work. The header is sent by a few lines of Python in the
+   test (the 12-byte signature, `0x21`, `0x11`, the length, the two
+   addresses, the two ports), wrapped by `ssl` after it.
+10. **The ceiling,** last, since it fills the disk. Made-up rows are
+    written into the store by `sqlite3`, which the collector's ceiling
+    does not bind. Past four fifths of the ceiling the warning's
+    condition fails. At the ceiling the collector's rows stop being
+    written, the `dropped:` line's `unwritten` rises, and the store's
+    size holds; neither prints a marker. On that store, at its real
+    ceiling of 256 MiB, a counting run ends within 60 seconds and within
+    its memory ceiling while a page is still answered within twice its
+    median time. The made-up rows are then deleted and the store
+    vacuumed, so that the conditions hold again.
 
 The health conditions' subtest at the test's end holds the three new
 conditions with every unit up.
 
 Verify: `flock /var/mnt/scratch/heavy-run.lock tests/run --check pages`
-passes, and with it `guest-policy fixture-policy pages-caddy pages-statistics`.
+passes, and with it `guest-policy fixture-policy pages-caddy-adapt pages-statistics`.
 This is the part's one run of the VM test unless a later task or a rebase
 changes the guest.
 
@@ -1287,8 +1383,9 @@ sandbox with the pinned `haproxy` and `python3`, no VM:
 
 - A map file of two lines: `127.0.0.0/8 198.18.68.69` and
   `::1/128 198.18.70.82`.
-- An HAProxy configuration with one TCP frontend bound on `127.0.0.1`
-  and on `::1`, and one backend holding exactly the three lines the
+- An HAProxy configuration with one TCP frontend bound as edge's is,
+  `bind :::<port> v4v6`, so that an IPv4 client arrives as it does in
+  production, and one backend holding exactly the three lines the
   renderer will write in Task 3.3:
 
   ```text
@@ -1303,10 +1400,13 @@ sandbox with the pinned `haproxy` and `python3`, no VM:
   the source address and port. It fails unless, for the IPv4 client, the
   source is `198.18.68.69` (in the IPv4 form, or as `::ffff:198.18.68.69`
   in the IPv6 form) with port 0, and for the IPv6 client `198.18.70.82`
-  likewise; and unless a client from an address the map lacks (bind the
-  frontend also on `127.0.0.2` after narrowing the first line to
-  `127.0.0.1/32`) gives `198.18.0.0`. It prints which family each header
-  had, since Task 3.4 and the collector's two forms rest on it.
+  likewise; and unless a client from an address the map lacks gives
+  `198.18.0.0`: the map's first line is narrowed to `127.0.0.1/32` and
+  the client binds its own source to `127.0.0.2` before it connects,
+  since a connection to `127.0.0.2` otherwise leaves from `127.0.0.1`.
+  Each client binds its source explicitly. The script prints which family
+  each header had, since Task 3.4 and the collector's two forms rest on
+  it.
 
 **If the check fails for the source address,** the part stops. Write the
 check's output in a note on the task's bead, and mail the liaison, as the
@@ -1385,7 +1485,12 @@ lowercase host name; no name is declared by another tenant, as a name or
 a country name; a name inside the host's zone is one of the tenant's own
 `names`. The pages grant in `os/host/metal-1/tenants.nix` names the
 site's four; the test grants in `tests/nixos/tenants.nix` name
-`site.example` and `docs.weforge.page` for pages.
+`site.example` alone for pages, so that `docs.weforge.page` stays a
+Pages name that carries no country. The field is read inside
+`os/lib/tenants.nix` for the rendering and the hash and is **not** added
+to the entries of the exported list (`testListFields` holds their exact
+fields, reading 10): every guest reads that list, Babbie among them, and
+a new field there could change another guest's system.
 
 **The rendering.** For each tenant with country names: a backend
 `<tenant>_country_tls`, in TCP mode, with Task 3.1's three lines, the map
@@ -1435,31 +1540,49 @@ Commit: `edge: send a country, and no address, for the names a grant lists`.
 Read the spec's "How it is proven", under "The country". Add to
 `tests/nixos/pages.nix` a third machine, `edge`: the real edge guest
 module with the test grants' rendering, its HAProxy configuration as
-generated and unchanged. So that the generated configuration's server
-lines and Caddy's `allow` hold as written, the edge machine has edge's
-address from the grants and the pages machine has pages' address from
-the grants as further addresses on the test's network, and the fixture
-no longer overrides `weforge.pages.statistics.edge`. Part 2's subtest 10
-then sends its hand-made headers from the edge machine. The seed machine
-is the visitor, through edge, by resolving the declared names to edge.
+generated and unchanged.
+
+**The setup, each point of which a first attempt is likely to miss:**
+
+- The edge module brings its own sops file; the machine needs a fixture
+  that overrides it, as `tests/nixos/guest-pages.nix` does for pages.
+- So that the generated server lines and Caddy's `allow` hold as written,
+  each machine has its address from the test grants as a further address
+  on the test's network, with a prefix that puts the three on one link:
+  edge's, pages', and the seed's, which is a named tenant. The fixture no
+  longer overrides `weforge.pages.statistics.edge`.
+- The test's network is given IPv6 addresses explicitly where the test
+  driver gives none.
+- Part 2's subtest 9 then sends its hand-made headers from the edge
+  machine.
+- The seed machine is the visitor, through edge, by resolving the
+  declared names to edge. For a listed address, the visitor takes as
+  further addresses one IPv4 and one IPv6 address of those fixed in Task
+  3.2's check, and edge has a route back to each through the visitor;
+  reverse-path filtering is relaxed where it would drop the answer.
 
 Subtests:
 
 1. **The address stops at edge.** A page of `site.example` fetched by
    the visitor through edge, over IPv4 and over IPv6, is served; the
-   visitor's two addresses are nowhere on the pages guest: not in the
-   journal of any unit, not in the store, not in any file under `/var`
-   or `/run`; and the row's client reads as the made-up range.
+   visitor's addresses are nowhere on the pages guest: not in the journal
+   of any unit, not in the store, not in any file under `/var` or
+   `/run`; and the row's client reads as the made-up range.
 2. **A known network reads its country,** and an unlisted one reads as
-   not known. The visitor's own test addresses are unlisted, so they give
-   the empty country. For a listed one, the visitor takes as a further
-   address one of the addresses fixed in Task 3.2's check, with a route
-   to edge, and the row's country is the one the database gives for it.
-3. **Others carry no header.** A connection through edge for
-   `pages.weforge.build` and for a Pages name that is not a country name
-   is served and makes no row; a named tenant of the test grants answers
-   as before.
-4. **Trust.** Part 2's subtest 10 holds from the edge machine; a made-up
+   not known. From the visitor's own test addresses, unlisted, a row has
+   the empty country. From its listed IPv4 address and from its listed
+   IPv6 address, the row's country is the one the database gives for
+   each.
+3. **Others carry no header.** Caddy takes a connection from edge with a
+   header or without one, so an answer alone shows nothing. From the
+   visitor's listed address, a page of `docs.weforge.page`, a declared
+   host that is no country name, makes a row with the empty country,
+   where the same request for `site.example` makes one with the country:
+   so edge sent no header for it. The seed's own name, a named tenant
+   with no wrapper, answers through edge, which it could not if a header
+   came before its TLS. `pages.weforge.build` through edge answers and
+   makes no row.
+4. **Trust.** Part 2's subtest 9 holds from the edge machine; a made-up
    address sent by the visitor directly to the guest, with a header,
    gives no country; the guest's direct probe without a header is served.
 5. **The order and its reverse.** With the pages guest as part 2 left it
@@ -1526,8 +1649,8 @@ Repository escapewheel.org, default branch `main`, rig `escapewheel.org`.
 One convoy over Tasks 4.1 to 4.5 in that order, slung beside part 2 and
 built against the shared fixture in `tools/frames/fixtures/counts/`,
 which this plan's commit holds. **Its patch is merged only at gate G2,**
-once collection is live: the Mayor holds the convoy's publish until
-then. Every public word it sets is a draft by the Parameters table; a
+once collection is live: the convoy is slung with publishing off, and
+the Mayor publishes its patch then, rebased on `main`. Every public word it sets is a draft by the Parameters table; a
 word the operator has changed by the build is taken from the Mayor's
 sling note. Before anything else, every task reads this plan's
 Parameters, Global Constraints, What the plan's reading settled, and
@@ -1638,9 +1761,12 @@ copy file.
 **The words,** one constant so that an answer changes one place:
 
 ```rust
-/// The Statistics page's words. Drafts until the operator approves them.
-const STATISTICS: (&str, &str) = ("/statistics/", "Statistics");
+/// The Statistics page's address.
+const STATISTICS: &str = "/statistics/";
+/// Its words. Drafts until the operator approves them.
 struct StatisticsWords {
+    label: &'static str, title: &'static str, foot: &'static str,
+    description: &'static str, listed: &'static str, counts_listed: &'static str,
     rotations: &'static str, witnesses: &'static str, by_day: &'static str,
     pages: &'static str, visitors: &'static str, sources: &'static str,
     countries: &'static str, languages: &'static str, devices: &'static str,
@@ -1648,6 +1774,10 @@ struct StatisticsWords {
     face: &'static str, credit: &'static str, credit_address: &'static str,
 }
 const STATISTICS_WORDS: StatisticsWords = StatisticsWords {
+    label: "Statistics", title: "Statistics", foot: "Witnesses",
+    description: "What the server counts for each page of the site: its rotations and its witnesses.",
+    listed: "what the server counts for each page, and where the counts are",
+    counts_listed: "every count of the site and of each page, as Markdown tables",
     rotations: "Rotations", witnesses: "Witnesses", by_day: "By day",
     pages: "Pages", visitors: "Visitors", sources: "Sources",
     countries: "Countries", languages: "Languages", devices: "Devices",
@@ -1657,13 +1787,27 @@ const STATISTICS_WORDS: StatisticsWords = StatisticsWords {
 };
 ```
 
-**The page.** The `emit` closure already sees every page; it now also
-gathers, for each page written through `page()` but the page for a
-missing address, its path, its title without the site's suffix, and its
+`label` is the navigation's word (Task 4.3) and `title` the page's; they
+are two fields so that one can change without the other. `foot` is Task
+4.3's.
+
+**The list of pages, and when the page is written** (reading 11). The
+render gathers, for each page it writes through `page()` that is not
+uncounted, its path, its title without the site's suffix, and its
 addresses: its own path and, for an entry whose face is kept, that
-face's own path (`face_path`). The Statistics page is emitted after
-every other page and before the sitemap, so that its list is whole, and
-lists itself. Its HTML, inside `<article class="statistics">`, in this
+face's own path (`face_path`). `Page` gains `uncounted: bool`, true for
+the page for a missing address and for the preview's specimen. The
+`emit` closure gathers each page it writes; the search page, which is
+written outside `emit` and after the search index, is added to the list
+by its path and title before the Statistics page is written, as the
+Statistics page itself is. The Statistics page is written after every
+page `emit` writes and **before** `assets/search.json` is written, so
+that its record is in the index. Its record is made from its copy
+alone, pushed by hand, and not from its whole content as `emit` makes
+one: the list of pages would otherwise put every page's title in its
+record.
+
+**The page.** Its HTML, inside `<article class="statistics">`, in this
 order:
 
 - `<h1>` with the title, then the copy.
@@ -1685,15 +1829,20 @@ order:
 - A paragraph holding the link `as_text` to `<counts>/index.md`.
 - One element, hidden until the script shows it, holding `none_yet`.
 - On the `<article>`, for the script that Task 4.4 writes and loads:
-  `data-counts` with the counts' path, and `data-not-known` and
-  `data-face` with those two words. This task writes no script tag.
+  `data-counts` with the counts' path, and `data-word-not-known` and
+  `data-word-face` with those two words (not `data-face`, which the
+  output check takes for an address). This task writes no script tag.
+
+The page's `description` is the constant's.
 
 **The twin:** the title, the copy, a link to `<counts>/index.md` under
 the words `as_text`, the two JSON files' addresses as a list, and the
 credit. `Frame.twins` gains the path. **`llms.txt`:** the twin's line
-with the other twins' under `## Optional`, after Approaches, and the
-counts' document on a line of its own after it, as a plain link to
-`<counts>/index.md`, since it is no twin. **The sitemap:** after
+with the other twins' under `## Optional`, after Approaches, as
+`- [<title>](<origin>/statistics/index.md): <listed>`, and the counts'
+document on a line of its own after it, as
+`- [<as_text>](<origin><counts>/index.md): <counts_listed>`, since it is
+no twin. **The sitemap:** after
 `/approaches/`. **The search index** takes the page from `emit`, from
 its copy. The colophon's list of pages is not changed.
 
@@ -1713,7 +1862,11 @@ the output check as the host's);
 page with `id="page-home"`, for an entry with its `id` and both its
 addresses where its face is kept and one where it is not, for the search
 page, for the Statistics page itself; none for the page for a missing
-address and none for a face's own page; the sitemap's order first);
+address, none for a face's own page, and none for the specimen in a
+preview; the sitemap's order first);
+`the_statistics_page_is_searched_by_its_copy_alone` (a record for
+`/statistics/` in `assets/search.json` that holds a phrase of the copy
+and no other page's title);
 `two_pages_with_one_row_id_are_refused`. In `tools/site/tests/check.rs`:
 `the_statistics_copy_keeps_the_copys_rules`. The exact sitemap and
 `llms.txt` strings in the existing tests are updated.
@@ -1741,8 +1894,8 @@ Commit: `Render the Statistics page with its copy, its places, and its list of p
 **Brief:**
 
 **The navigation.** `NAV` (`tools/site/src/render.rs`) becomes four
-links: The Wheel, Glossary, Statistics, Search, the third from the
-constant `STATISTICS` (draft `W1`). The footer's Explore group takes it
+links: The Wheel, Glossary, Statistics, Search, the third from
+`STATISTICS` and `STATISTICS_WORDS.label` (draft `W1`). The footer's Explore group takes it
 with no further change, since it repeats every `NAV` entry but the
 Wheel's. In `design/components/10-frame.css`, the header's row at
 720 px and below: the four links hold one row at 360 px and at 390 px,
@@ -1751,8 +1904,9 @@ size or the gap giving way, from the tokens. Where they cannot fit with
 any size the tokens hold, stop with a note for the Mayor: the choice of
 a shorter word is the operator's.
 
-**The foot's link.** `Page` gains `uncounted: bool`, true for the page
-for a missing address alone. `site/templates/page.html`'s foot line
+**The foot's link.** `Page` has `uncounted` from Task 4.2, true for the
+page for a missing address and the preview's specimen.
+`site/templates/page.html`'s foot line
 gains a placeholder `{{count}}` after the feed's link; `page()` fills it,
 for every page but an uncounted one, with
 
@@ -1762,7 +1916,8 @@ for every page but an uncounted one, with
 
 the `href` to the page's own row by Decision 15, the path from the
 setting, the addresses as Task 4.2 gathers them (one function gives
-both), and the word `W3`; and with nothing for an uncounted page. The
+both), and the word `STATISTICS_WORDS.foot` (draft `W3`); and with
+nothing for an uncounted page. The
 mock template in `render.rs`'s unit test gains the placeholder. A face's
 own page, from `face.html`, is unchanged. The output check then holds
 every foot's link to a row that exists.
@@ -1775,7 +1930,8 @@ navigation strings in `an_empty_site_renders` and
 `every_page_with_a_foot_links_to_its_own_row` (the home page, an entry
 with both addresses, the search page; the `href`'s fragment is an `id`
 on the rendered Statistics page; none on `404.html`; none on a face's
-own page). In `tools/frames/test-site.mjs`, the block that holds the
+own page; and in a preview none on `/design/`, whose render still passes
+the output check). In `tools/frames/test-site.mjs`, the block that holds the
 navigation to one row: the count becomes four, the Statistics page joins
 `stands`, and for each link its height is one line's (its box no taller
 than one and a half times its computed line height), so that no link's
@@ -1801,9 +1957,9 @@ Commit: `Set Statistics in the header and a link to its own counts in every page
 **Files:**
 - Create: `site/count.js`, `site/statistics.js`
 - Modify: `tools/site/src/render.rs` (the scripts' list, and the
-  Statistics page's script tag),
-  `site/templates/page.html`, `tools/frames/test-site.mjs`,
-  `design/components/87-statistics.css`
+  Statistics page's script tag), `site/templates/page.html`,
+  `tools/frames/test-site.mjs`, `tools/frames/serve.mjs` (the type of
+  `.md`), `design/components/87-statistics.css`
 
 **Brief:**
 
@@ -1832,7 +1988,9 @@ same way, each judged apart. From `site.json`: the two totals, the kinds
 (every kind the file gives, its rotations), the forms, the days with the
 newest first, and the five breakdowns, a country and a language shown by
 name from `Intl.DisplayNames` in English with the code where the browser
-has no name, and the empty one as the `not known` word. From
+has no name, and the empty one as the `not known` word; a kind, a form,
+a device's class, and a fixed source are shown as the file gives them
+(`W8`). From
 `pages.json`: for each row its two totals, its rotations by kind, and
 the parts that came by its twin and, for a row with a second address, by
 its face alone, summed over the row's addresses; zeros for a row the
@@ -1855,12 +2013,13 @@ a `check`, and each added to the file's opening list of claims:
 
 - The foot shows the page's number: the home page's; an entry's with its
   face's added; zero for a page the file lacks.
-- Without the file (no mount), with the fetch refused (a route that
-  returns a body that is not JSON), and with `contract` 2, the foot shows
-  the word alone and the page is whole.
-- The foot's request carries no `referer` and no `cookie` header, with a
-  cookie set for the origin by the test and a search query in the page's
-  address; after it `document.cookie` is as the test set it,
+- Without the file (no mount), with the fetch refused (Playwright's
+  `route.abort()` on the counts' address), with a 500, with a body that
+  is not JSON, and with `contract` 2, the foot shows the word alone and
+  the page is whole.
+- The foot's request carries no `referer` and no `cookie` header, read
+  from Playwright's `request.allHeaders()`, with a cookie set for the
+  origin by the test and a search query in the page's address; after it `document.cookie` is as the test set it,
   `localStorage` and `sessionStorage` are empty, and
   `indexedDB.databases()` is empty.
 - The Statistics page sets both totals, at one computed font size and one
@@ -1915,9 +2074,15 @@ with its date and its technical reason, and nothing else of them.
   that names ADR 0026; beside its sentences that the statistics are not
   yet designed, and that the colophon's words are the operator's to
   revisit, a dated line says what was since decided: the statistics are
-  ADR 0026's, and the colophon's sentence was removed on the date
-  `docs/site.md` gives. The earlier text stays.
-- **ADR 0020:** its Status and a dated section, with the reason: the
+  ADR 0026's, and the colophon's sentence was removed, as `docs/site.md`
+  records under "The colophon". The line gives no date of its own for
+  the removal, so this task needs nothing of part 1's patch. The earlier
+  text stays.
+- **ADR 0020:** its Status and a dated section, in the form
+  `tools/test/test-adr-index.sh` holds: a Status of
+  `Accepted, amended <dates>` needs, for each date it names, a paragraph
+  that begins `Amended <date>` at the start of a line, and the record's
+  section of 2026-12-07 is a heading today. With the reason: the
   header holds four links, The Wheel, Glossary, Statistics, and Search,
   and the footer's Explore holds Statistics, by the operator's decision
   of 2026-12-12 that the statistics have a first-class page in the main
@@ -1979,15 +2144,19 @@ collection is live, and G2 opens.
 **D3, the seeding and the kept logs** (the server part's last step; by
 `SEED`). Pending: nothing runs and the files stay. `yes`: on the guest,
 read the store's row count; run
-`zcat -f /var/log/caddy/access-*.log* | runuser -u pages-statistics -- pages-statistics seed --config <the unit's config>`;
+`zcat -f /var/log/caddy/access-*.log* | runuser -u pages-statistics -- pages-statistics seed --config <the unit's config>`
+(first list the directory and see that the pattern takes every kept
+file, rolled ones included);
 expect `done:` with its two numbers; run the counting once and read the
 totals and `since`, which is then the first kept hour; then remove
 `/var/log/caddy` and see it gone. `no`: remove `/var/log/caddy` and see
 it gone. Either removal is recorded with the ruling's date. This is the
 one step that removes the kept files.
 
-**D4, the country** (after part 3's merge). The full `tests/run`; the
-deploy, which restarts edge and so interrupts every tenant's ingress for
+**D4, the country** (after part 3's merge, and always a deploy of its
+own after D2: the host starts its guests in no order, so one deploy of
+both could let edge send the header before the guest accepts it). The
+full `tests/run`; the deploy, which restarts edge and so interrupts every tenant's ingress for
 the length of that restart. Then: every tenant's name answers; the
 site's four hosts answer; on the pages guest a request's row has a
 country; and at the next daily release `countries.since` is no longer
@@ -2010,37 +2179,41 @@ the pages guest's other state is proven.
 | 1 | The operator has approved `COLOPHON` | Built; D1 follows at once |
 | 2 | Now | Built; D2 waits for G1 |
 | 3 | Part 2 is merged | Built; D4 follows D2 |
-| 4 | Now | Built and G2 is open |
+| 4 | Now, with publishing off | Built and G2 is open; published apart then |
 
 ## Left to the Mayor
 
-- Clearing each rig for its convoy, and holding part 4's publish at G2.
-- Whether D4 shares D2's full `tests/run` and deploy: if part 3 is merged
-  before D2's run begins, one run and one deploy carry both, with the
-  guest and edge restarting together; the plan's default is two.
+- Clearing each rig for its convoy, and holding part 4 at G2: its convoy
+  is slung with publishing off, and its patch is published once D2 is
+  done.
+- **Task 3.1's check ahead of its part.** It needs nothing of part 2: a
+  hand can run that one check from a branch of weforge-infra while part 2
+  builds, so that the country's one unproven point is shown by a run
+  within minutes. The plan's own attempt in the plan phase did not get
+  the heavy-run lock. The task stays first in part 3 either way.
 - `tests/nixos/pages.nix` is the one VM test both weforge-infra parts
   change, so part 3 is slung on part 2's merge and not beside it.
 - Each deploy's place among the city's other work on weforge-infra's
-  `main`, so that no deploy restarts Babbie.
+  `main`, so that no deploy restarts Babbie. D2 and D4 are two deploys.
 - The record of the library's corrections, named under Library.
 
 ## The spec's proofs, mapped
 
 | The spec's proof | Where it is held |
 | --- | --- |
-| The generated configuration | Tasks 2.5 to 2.7, the check `pages-caddy` |
+| The generated configuration | Tasks 2.5 to 2.7, the check `pages-caddy-adapt` |
 | Collection: rows, forms, hours, admission | Tasks 2.1, 2.2; Task 2.8, subtests 1 and 2 |
 | Nothing of a request in the journal | Task 2.2 (the program's output); Task 2.8, subtests 1 and 3 |
 | Never in a page's path | Task 2.8, subtest 4 |
 | At most once; the drop count | Task 2.2; Task 2.8, subtests 4 and 5 |
 | No core dump | Task 2.8, subtest 6 |
 | The country: the header's content, first | Task 3.1 |
-| The country: networks, other names, trust, the order, memory | Task 2.8, subtest 10; Task 3.4 |
-| The ceiling and the counting at the ceiling | Tasks 2.2, 2.8 (subtest 8) |
+| The country: networks, other names, trust, the order, memory | Task 2.8, subtest 9; Task 3.4 |
+| The ceiling and the counting at the ceiling | Tasks 2.2, 2.8 (subtest 10) |
 | The public files, zeros, whole days, no string of a request | Task 2.3; Task 2.8, subtest 7 |
 | The rules | Task 2.3 |
-| The route | Task 2.6 (`pages-caddy`); Task 2.8, subtest 7 |
-| The backup and a restore | Task 2.8, subtest 9; the morning after D2 |
+| The route | Task 2.6 (`pages-caddy-adapt`); Task 2.8, subtest 7 |
+| The backup and a restore | Task 2.8, subtest 8; the morning after D2 |
 | The render | Tasks 4.1 to 4.3 |
 | The browser | Tasks 4.3, 4.4 |
 | `site check` reads the copy | Task 4.2 |
@@ -2078,4 +2251,31 @@ catalogue.
 
 ## The review's round
 
-To be written when the outside review has run.
+One review of the plan at commit `86d3e5af`, run read-only from the
+checkout on one brief, by a model of another family than the plan's
+author. The run's own record names the model: the Antigravity run's
+transcript names `gemini-4-neon-high` for every one of its 58 steps
+(agy 1.5.20, Orchestrator (Neon), planner Gemini 4 Neon at high effort).
+It gave 16 findings and confirmed the plan's eight readings of the
+sources against the sources. Each finding that cites a file was checked
+against that file before it was taken. None changes a decision of the
+operator's or a ruling of the envoy's.
+
+| | Finding | Taken? |
+| --- | --- | --- |
+| 1 | A reader of a database in WAL mode needs to write beside it; the counting's unit could not. | Taken: the counting's unit writes the store's directory and opens the store with `query_only`. |
+| 2 | Caddy matches a path after decoding it, so an encoded separator would be served. | Taken; verified in `matchers.go` and `replacer.go`. The route serves a file only by the address as sent (reading 8). |
+| 3 | The build's publish has no hold; parts 1 and 4 both edit `docs/site.md`; one deploy of the guest and edge together breaks the order. | Taken: part 4 is slung with publishing off and published at G2, after a rebase; Task 4.5 needs nothing of part 1's patch; D2 and D4 are two deploys, and the option to join them is gone. |
+| 4 | The collector's unit: not started at boot, not bound to its socket, hardening copied from a unit with a capability, readiness sent late, and a stopped unit started again by its socket. | Taken, each: the unit's wiring and its hardening are written out; readiness is sent before the first read; the VM test's states are restated (reading 9). |
+| 5 | The render: the search page is written outside `emit`; the search index is written before it; a preview's specimen comes after the sitemap; a search record takes the whole content; `data-face` is an address to the output check. | Taken, each; verified in `render.rs` (reading 11). The specimen is uncounted, the page is written before the search index with its record from its copy, and the attributes are renamed. Declined: making the Statistics page itself uncounted, since it has a foot and the spec gives every such page its number. |
+| 6 | Discarding the directory Caddy binds leaves Caddy on a deleted directory after a restore. | Taken; verified in `ops/src/cmd/backup_restore.rs`. The directories beneath it are discarded, and the counting makes them again. |
+| 7 | Task 3.4: a proof that cannot fail, a tenant with no address, no route back, no IPv6, no sops fixture. | Taken: the setup is listed, and the proof that others carry no header reads a country that is absent for one name and present for another. |
+| 8 | 60 KiB is under a datagram's size, so the proof never met the case. | Taken: 80 KiB, with no row. |
+| 9 | A vendor's page that cannot be opened would drop a name the spec gives; the ISO codes package's name; a page's kinds are ordered; a fileset of files not yet made; the config's keys. | Taken, each: no name is dropped, and a test says whether its request is quoted or built. |
+| 10 | Two ceilings in one VM, the WAL's size, the VM's disk, and the number of requests to overfill 8 MiB. | Taken in part: the health condition counts the WAL, the disk is raised, the fixture lowers the socket's buffer, and the ceiling's subtest runs last on one real ceiling. A lowered ceiling by a drop-in is declined: the program's own tests hold a small ceiling. |
+| 11 | Task 3.1: a connection to `127.0.0.2` leaves from `127.0.0.1`, and edge binds dual-stack. | Taken, both; the route was read on this host. |
+| 12 | Deploy step D3 calls a program that is not among the system's. | Taken. |
+| 13 | Exact lists in existing checks; the grant's field in the exported list; the form of an amended record. | Taken, each (reading 10): the field stays out of the exported list, which every guest reads. |
+| 14 | The parameters' places and reach; words no parameter held; dates on the page. | Taken in part: the label and the title are two fields, the foot's word and the title's and credit's reach are corrected, and `W8` and `W9` name the words the plan had left to a builder. Declined: slots on the page for `as_of`, `since`, and the breakdowns' dates. The spec gives the page no date and places those four in the two files and the counts' text. |
+| 15 | No test through Caddy of a host's case, port, or last dot; a fetch refused was only a bad body; the tests' server has no type for `.md`. | Taken, each. |
+| 16 | The one unproven point waits behind all of part 2. | Taken in part: the task stays first in part 3, as the plan's charge sets it, and the Mayor may have its one check run ahead by a hand (Left to the Mayor). |
