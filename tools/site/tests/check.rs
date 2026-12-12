@@ -2539,3 +2539,99 @@ fn a_reductions_letters_pass_and_the_same_capital_as_a_word_is_refused() {
             .any(|p| p.contains("breaks clause 3"))
     );
 }
+
+#[test]
+fn instructions_follow_the_shared_examples() {
+    let cases: Vec<(String, Vec<u8>, bool)> =
+        serde_json::from_str(include_str!("../../test/instructions.json")).unwrap();
+    let s = site();
+    let root = s.path();
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    let file = "entries/0-salt-and-void/instructions.md";
+    for (name, bytes, ok) in cases {
+        fs::write(root.join(file), &bytes).unwrap();
+        let found = problems(root);
+        assert_eq!(found.is_empty(), ok, "{name}: {found:?}");
+        if ok {
+            let checked = check(root).unwrap();
+            assert_eq!(
+                checked.entries[0]
+                    .0
+                    .instructions
+                    .as_deref()
+                    .unwrap()
+                    .as_bytes(),
+                bytes
+            );
+        } else {
+            assert!(found.iter().any(|e| e.contains(file)), "{name}: {found:?}");
+        }
+    }
+}
+
+#[test]
+fn instructions_are_optional_and_named_exactly() {
+    let s = site();
+    let root = s.path();
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    assert!(problems(root).is_empty());
+    write(
+        root,
+        "entries/0-salt-and-void/instruction.md",
+        "One\n\nTwo\n\nThree\n",
+    );
+    has(root, "instruction.md");
+}
+
+#[test]
+fn instructions_dates_distinguish_an_addition_from_its_writing() {
+    let slug = "0-salt-and-void";
+    let before = "2026-11-25";
+    let first = "2026-11-26";
+    let later = "2026-11-28";
+    for (present, added, written, error) in [
+        (false, "", "", ""),
+        (true, "", "", ""),
+        (false, later, "", "instructions_added"),
+        (true, before, "", "instructions_added"),
+        (true, first, "", ""),
+        (true, "", before, "instructions_written"),
+        (true, later, later, "instructions_written"),
+        (true, later, "2026-11-29", "instructions_written"),
+        (true, later, before, ""),
+        (true, "2026-11-28T00:00:00Z", "", "instructions_added"),
+        (true, "\"2026-11-28\"", "", "instructions_added"),
+        (true, later, "2026-11-25T00:00:00Z", "instructions_written"),
+        (true, later, "\"2026-11-25\"", "instructions_written"),
+    ] {
+        for song in [false, true] {
+            let s = site();
+            let root = s.path();
+            entry(root, 0, "salt-and-void", "Salt & Void");
+            if present {
+                write(
+                    root,
+                    "entries/0-salt-and-void/instructions.md",
+                    "One\n\nTwo\n\nThree\n",
+                );
+            }
+            common::fact(root, slug, "corrected = 2026-11-27");
+            for (key, value) in [
+                ("instructions_added", added),
+                ("instructions_written", written),
+            ] {
+                if !value.is_empty() {
+                    common::fact(root, slug, &format!("{key} = {value}"));
+                }
+            }
+            if song {
+                common::song(root, slug, Some("A word.\n"));
+            }
+            if error.is_empty() {
+                assert_eq!(problems(root), Vec::<String>::new());
+            } else {
+                has(root, error);
+            }
+        }
+    }
+}

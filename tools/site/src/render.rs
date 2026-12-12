@@ -4697,6 +4697,7 @@ mod tests {
                 .unwrap(),
                 sections: Vec::new(),
                 lyrics: None,
+                instructions: None,
                 apart: None,
             },
             Some(Face {

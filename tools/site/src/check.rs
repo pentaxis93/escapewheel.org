@@ -445,6 +445,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 _ => {}
             }
         }
+        check_instructions(&entry, &at, &mut problems);
         for (label, text) in &entry.sections {
             if let Err(e) = markdown::render(text) {
                 problems.push(format!("{at}: {label}: {e}"));
@@ -658,6 +659,65 @@ fn audio_path(path: &str) -> bool {
         && !path.contains("..")
         && !path.contains(['?', '#', ':'])
         && !written_at_top(rest.split('/').next().unwrap_or(""))
+}
+
+fn plain_instruction(line: &str) -> bool {
+    use unicode_properties::{GeneralCategoryGroup, UnicodeGeneralCategory};
+    let rest = line.trim_start_matches(|c: char| c.is_ascii_digit());
+    let lower = line.to_ascii_lowercase();
+    let numbered = rest.len() < line.len() && (rest.starts_with(". ") || rest.starts_with(") "));
+    !line.starts_with(' ')
+        && !line.ends_with(' ')
+        && !line.starts_with("- ")
+        && !line.starts_with("+ ")
+        && !numbered
+        && !["://", "www.", "mailto:"].iter().any(|x| lower.contains(x))
+        && !line
+            .chars()
+            .any(|c| c.is_control() || (c != ' ' && c.is_whitespace()) || "<>[]*_`\\#~".contains(c))
+        && line
+            .chars()
+            .any(|c| c.general_category_group() == GeneralCategoryGroup::Letter)
+}
+
+fn check_instructions(entry: &Entry, at: &str, problems: &mut Vec<String>) {
+    if let Some(text) = &entry.instructions {
+        let path = format!("{at}/{}", source::INSTRUCTIONS);
+        if text.starts_with('\u{feff}') || !text.ends_with('\n') {
+            problems.push(format!(
+                "{path}: expected UTF-8 without BOM and one final LF"
+            ));
+        } else if let Some(body) = text.strip_suffix('\n') {
+            if !(3..=5).contains(&body.split("\n\n").count()) {
+                problems.push(format!("{path}: expected three to five paragraphs"));
+            }
+            for (i, line) in body.split("\n\n").enumerate() {
+                if !plain_instruction(line) {
+                    problems.push(format!(
+                        "{path}: paragraph {} must be one plain line",
+                        i + 1
+                    ));
+                }
+            }
+        }
+    }
+    let f = &entry.facts;
+    let added = f.instructions_added.as_ref().and_then(date);
+    let written = f.instructions_written.as_ref().and_then(date);
+    if f.instructions_added.is_some()
+        && (entry.instructions.is_none() || added.is_none() || added < date(&f.published))
+    {
+        problems.push(format!(
+            "{at}/entry.toml: instructions_added needs a set and a date on or after publication"
+        ));
+    }
+    if f.instructions_written.is_some()
+        && (written.is_none() || added.is_none() || written >= added)
+    {
+        problems.push(format!(
+            "{at}/entry.toml: instructions_written needs a date before instructions_added"
+        ));
+    }
 }
 
 /// Whether rendered HTML shows any verse: any character outside its tags

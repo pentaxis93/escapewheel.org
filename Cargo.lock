@@ -659,6 +659,7 @@ dependencies = [
  "tokens",
  "toml",
  "unicode-normalization",
+ "unicode-properties",
 ]
 
 [[package]]
