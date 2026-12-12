@@ -2,6 +2,7 @@ number = 3
 name = "Diastole"
 face = "diastole"
 published = 2026-12-09
+instructions_added = 2026-12-12
 tags = [
   "condition:constriction",
   "condition:depletion",
