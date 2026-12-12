@@ -970,6 +970,7 @@ fn the_specimen_shows_the_song_and_the_morphologys_lists_open() {
             "<section class=\"section\" aria-labelledby=\"lyrics\"",
             "<h2 class=\"label\" id=\"lyrics\">Lyrics ",
             "<div class=\"lyrics\">",
+            "<blockquote class=\"instructions\">",
             "<nav class=\"section chord\" aria-labelledby=\"chord\"><h2 class=\"label\" id=\"chord\">Chord ",
             "<section class=\"section\" aria-labelledby=\"metadata\"><h2 class=\"label\" id=\"metadata\">Metadata ",
             "<dl class=\"data\">",

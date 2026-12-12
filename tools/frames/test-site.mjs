@@ -973,6 +973,42 @@ window.ready = true;
     const hash = createHash("sha256").update(await readFile(audio)).digest("hex");
     const heard = await serve(join(root, "target/check-chord"), { mounts: { [`/audio/${hash}.mp3`]: audio } });
     const entry = `${heard.origin}/entries/0-salt-and-void/`;
+    for (const width of [390, 1280]) {
+      for (const colorScheme of ["light", "dark"]) {
+        const p = await full.newPage({
+          viewport: { width, height: 900 }, colorScheme, javaScriptEnabled: false,
+        });
+        await p.goto(entry + "#cognitive-instructions");
+        await p.evaluate(() => document.fonts.ready);
+        const ok = await p.evaluate(scheme => {
+          if (matchMedia("(prefers-color-scheme: dark)").matches !== (scheme === "dark")) return false;
+          const h = document.querySelector("#cognitive-instructions");
+          const q = document.querySelector(".entry-face blockquote.instructions");
+          const intro = document.querySelector(".instructions-intro");
+          const date = document.querySelector(".instructions-date");
+          if (!h || !q || !intro || !date || q.children.length !== 3) return false;
+          const [a, b] = q.children;
+          const style = getComputedStyle(a);
+          const link = h.querySelector('a[href="#cognitive-instructions"]');
+          const box = el => el.getBoundingClientRect();
+          return link && box(link).width > 0 && getComputedStyle(link).opacity === "1" &&
+            box(h).height > 0 && box(h).top >= -1 && box(h).bottom <= innerHeight &&
+            box(intro).height > 0 && box(date).height > 0 &&
+            box(intro).bottom < box(date).top && box(date).bottom < box(q).top &&
+            getComputedStyle(date).color === getComputedStyle(document.querySelector(".published")).color &&
+            style.textTransform === "none" && style.fontFamily.includes("Source Serif 4") &&
+            box(a).bottom < box(b).top && box(document.querySelector('[aria-labelledby="lyrics"]')).bottom < box(h).top &&
+            box(q).bottom < box(document.querySelector("#statement-of-intent")).top &&
+            getComputedStyle(document.querySelector(".statement")).textTransform === "uppercase";
+        }, colorScheme);
+        check(ok && await sideways(p), `At ${width}px in ${colorScheme} the quotations keep their type, order, and space`);
+        await p.goto(heard.origin + "/entries/0-panthera/");
+        check(await p.locator('#cognitive-instructions, .instructions, .instructions-intro, .instructions-date').count() === 0,
+          `At ${width}px in ${colorScheme} the sibling leaves the whole section out`);
+        await p.close();
+      }
+    }
+
     for (const width of [1280, 360]) {
       const p = await full.newPage({ viewport: { width, height: 900 } });
       await p.goto(entry);
@@ -1004,7 +1040,7 @@ window.ready = true;
       check(await sideways(p), `at ${width} px the song's page does not scroll sideways`);
       await p.close();
     }
-    // On wide screens the left column holds the head, art, lyrics,
+    // On wide screens the left column holds the head, art, lyrics, instructions,
     // statement, facts, and date. The right opens with the standfirst and
     // Function and role, keeps the remaining prose in order, and ends with
     // the path. Long content scrolls normally.
@@ -1016,7 +1052,7 @@ window.ready = true;
       const places = await p.evaluate(() => {
         const box = s => document.querySelector(s).getBoundingClientRect();
         const head = box(".entry-head"), dial = box(".entry-face .dial"), forms = box(".entry-face .forms"), song = box(".song"), lyrics = box('[aria-labelledby="lyrics"]'), statement = document.querySelector('[aria-labelledby="statement-of-intent"]')?.getBoundingClientRect(), chord = document.querySelector("nav.chord")?.getBoundingClientRect(), metadata = box('[aria-labelledby="metadata"]'), date = box(".published"), prose = box(".entry-body"), lead = box(".standfirst"), first = box("#function"), path = box(".entry > .path-nav");
-        const left = [head, dial, forms, song, lyrics, statement, chord, metadata, date].filter(Boolean);
+        const left = [head, dial, forms, song, lyrics, box('[aria-labelledby="cognitive-instructions"]'), statement, chord, metadata, date].filter(Boolean);
         const label = box("#lyrics");
         return {
           order: left.every((r, i) => i === 0 || r.top >= left[i - 1].bottom - 1),
@@ -1027,7 +1063,7 @@ window.ready = true;
           flow: getComputedStyle(document.querySelector(".entry-face")).position === "static",
         };
       });
-      check(places.order && places.columns && places.prose && places.joined, `at ${width} px the song, lyrics, statement, facts, and date stand on the left, and the standfirst and prose on the right (${JSON.stringify(places)})`);
+      check(places.order && places.columns && places.prose && places.joined, `at ${width} px the song, lyrics, instructions, statement, facts, and date stand on the left, and the standfirst and prose on the right (${JSON.stringify(places)})`);
       check(places.lyrics, `at ${width} px the lyrics keep a named section and no visible heading`);
       check(places.flow, `at ${width} px the longer art column scrolls with the page`);
       await p.close();
@@ -1087,20 +1123,20 @@ window.ready = true;
           const style = getComputedStyle(h);
           return h.tagName === "H2" && ["font", "letterSpacing", "textTransform", "color"].every(k => style[k] === heading[k]) && h.getBoundingClientRect().height > 1 && h.querySelector(`a.anchor[href="#${h.id}"]`);
         };
-        const blocks = [document.querySelector('[aria-labelledby="statement-of-intent"]'), document.querySelector("nav.chord"), label.parentElement, document.querySelector(".published").parentElement].filter(Boolean);
-        const rules = blocks.length === 4 && blocks.every(block => {
+        const blocks = [document.querySelector('[aria-labelledby="cognitive-instructions"]'), document.querySelector('[aria-labelledby="statement-of-intent"]'), document.querySelector("nav.chord"), label.parentElement, document.querySelector(".published").parentElement].filter(Boolean);
+        const rules = blocks.length === 5 && blocks.every(block => {
           const style = getComputedStyle(block);
           return block.classList.contains("section") && style.borderTopWidth === "1px" && style.borderTopStyle === "solid" && style.borderTopColor === prose.borderTopColor;
         });
         const quote = document.querySelector(".entry-face .statement");
         const plain = !quote || ["borderTopWidth", "borderBottomWidth"].every(k => getComputedStyle(quote)[k] === "0px");
         const headings = blocks.flatMap(b => [...b.querySelectorAll(":scope > h2")]);
-        const labels = headings.length === 3 && headings.every(sameLabel) && headings.map(h => h.firstChild.textContent.trim()).join("|") === "Statement of intent|Chord|Metadata";
+        const labels = headings.length === 4 && headings.every(sameLabel) && headings.map(h => h.firstChild.textContent.trim()).join("|") === "Cognitive instructions|Statement of intent|Chord|Metadata";
         const share = getComputedStyle(document.querySelector(".share"));
         return { data: left(".facts .data dd"), tags: left(".facts .tags dd"), label: label.textContent.startsWith("Metadata") && first.top > label.getBoundingClientRect().bottom, rules, plain, labels, share: share.marginTop === "0px" && share.marginBottom === "0px" };
       });
       check(Math.abs(facts.data - facts.tags) < 1, `at ${width} px the data's values and the tags' values begin at one left edge (${facts.data} and ${facts.tags})`);
-      check(facts.label && facts.rules && facts.plain && facts.labels && facts.share, `at ${width} px Statement of intent, Chord, Metadata, and the date use the prose's format and Share keeps its spacing (${JSON.stringify(facts)})`);
+      check(facts.label && facts.rules && facts.plain && facts.labels && facts.share, `at ${width} px Cognitive instructions, Statement of intent, Chord, Metadata, and the date use the prose's format and Share keeps its spacing (${JSON.stringify(facts)})`);
       check(await sideways(p), `at ${width} px the entry with its song, its lyrics and its facts does not scroll sideways`);
       await p.close();
     }
@@ -1110,8 +1146,8 @@ window.ready = true;
       const p = await full.newPage({ viewport: { width, height: 900 } });
       await p.goto(entry);
       await p.waitForFunction(() => document.documentElement.dataset.faces === "settled");
-      const order = await p.evaluate(() => [".entry-head", ".entry-face .dial", ".entry-face .forms", "#song", ".song audio", ".song-credit", "#lyrics", ".entry-face .statement", ".standfirst", "#function", "#synthesis", "#formulation", "#crafting", "#reflections", "#field-notes", ".facts", ".published", ".entry > .path-nav"].filter(s => s !== ".entry-face .statement" || document.querySelector(s)).map(s => document.querySelector(s).getBoundingClientRect().top));
-      check(order.every((top, i) => i === 0 || top > order[i - 1]), `at ${width} px the title, face, song, lyrics, statement, prose, facts, date, and path stand in that order (${order.map(Math.round).join(", ")})`);
+      const order = await p.evaluate(() => [".entry-head", ".entry-face .dial", ".entry-face .forms", "#song", ".song audio", ".song-credit", '[aria-labelledby="lyrics"]', "#cognitive-instructions", ".entry-face .statement", ".standfirst", "#function", "#synthesis", "#formulation", "#crafting", "#reflections", "#field-notes", ".facts", ".published", ".entry > .path-nav"].filter(s => s !== ".entry-face .statement" || document.querySelector(s)).map(s => document.querySelector(s).getBoundingClientRect().top));
+      check(order.every((top, i) => i === 0 || top > order[i - 1]), `at ${width} px the title, face, song, lyrics, instructions, statement, prose, facts, date, and path stand in that order (${order.map(Math.round).join(", ")})`);
       await p.close();
     }
     {
@@ -1144,7 +1180,7 @@ window.ready = true;
   // arrives after the browser has scrolled would show as a heading out of view.
   {
     const entry = `${site.origin}/entries/0-salt-and-void/`;
-    const ids = ["song", "lyrics", "function", "synthesis", "formulation", "crafting", "reflections", "field-notes"];
+    const ids = ["song", "lyrics", "cognitive-instructions", "function", "synthesis", "formulation", "crafting", "reflections", "field-notes"];
     const arrivals = [];
     for (const javaScriptEnabled of [false, true]) {
       for (const [width, fontDelay] of [[1280, 0], [390, 0], [390, 600]]) {
