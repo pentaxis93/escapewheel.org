@@ -2,6 +2,7 @@ number = 4
 name = "Lamina"
 face = "lamina"
 published = 2026-12-10
+instructions_added = 2026-12-12
 tags = [
   "condition:rigidity",
   "condition:bracing",
