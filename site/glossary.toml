@@ -543,6 +543,19 @@ definition = "A division of the Wheel. There are five: the Hub at the center, an
 own = true
 
 [[term]]
+name = "Dub"
+forms = ["dub"]
+definition = "A form of music that arose in Jamaica in the 1970s, in which producers manipulate sound to create effects such as echoes and reverberation ([David Aarons, *Chanting up Zion*](https://digital.lib.washington.edu/server/api/core/bitstreams/e839f4ea-da90-4d6d-afd3-97c93d2c864a/content))."
+lineage = "music"
+sealed = "fe789217784d"
+
+[[term.source]]
+cite = "David Aarons, Chanting up Zion, University of Washington doctoral dissertation, 2017"
+url = "https://digital.lib.washington.edu/server/api/core/bitstreams/e839f4ea-da90-4d6d-afd3-97c93d2c864a/content"
+at = "chapter 1, the paragraph after Figure 1.4, beginning “In addition to individual songs”"
+rung = 2
+
+[[term]]
 name = "Earth"
 forms = ["earthing", "Chassis ground", "Ground"]
 definition = "In the law of electrical safety, a conductor is regarded as earthed when it is connected to the general mass of earth by conductors able to discharge electrical energy to earth ([Electricity at Work Regulations 1989 (UK), reg. 8, \"Earthing or other suitable precautions\"](https://www.legislation.gov.uk/uksi/1989/635/regulation/8)). The U.S. regulation calls the connection a ground: a conducting connection, intentional or accidental, between an electric circuit or equipment and the earth, or some conducting body that serves in place of the earth ([29 CFR 1910.399, \"Ground\"](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.399)). In Datum Zero's notes, Ground names the planetary reference to which its node is tied, and the chassis ground bus is the dial's copper bus at 6 o'clock."
@@ -879,6 +892,19 @@ at = "The entry \"meniscus\", first two sentences"
 rung = 2
 
 [[term]]
+name = "Modular arithmetic"
+forms = ["modular arithmetic", "modulo", "mod"]
+definition = "Arithmetic in which the count begins again at a fixed number, the modulus. Addition and multiplication keep the remainder on division by that number ([Wolfram MathWorld, “Modular Arithmetic”](https://mathworld.wolfram.com/ModularArithmetic.html))."
+lineage = "mathematics"
+sealed = "7934a55f6f26"
+
+[[term.source]]
+cite = "Wolfram MathWorld, “Modular Arithmetic”"
+url = "https://mathworld.wolfram.com/ModularArithmetic.html"
+at = "the opening definition and the paragraph on addition and multiplication"
+rung = 2
+
+[[term]]
 name = "Morphology"
 forms = ["Morphology", "morphology"]
 definition = "The section of an entry that specifies its making: the Engine, the statement's Symbolic Reduction, and the face's Horological Transmutation, with Sonic Transmutation where there is a song. The reduction gives counts under Spare Direct or the mark under the letter wheel; the transmutations say how the face and the song carry it."
@@ -959,6 +985,19 @@ sealed = "956a1aee5e04"
 cite = "U.S. Department of Energy, Office of Energy Efficiency and Renewable Energy, \"OLED Basics\""
 url = "https://www.energy.gov/eere/ssl/oled-basics"
 at = "the opening paragraph (\"OLEDs are organic LEDs\") and \"Structure of OLEDs\""
+rung = 2
+
+[[term]]
+name = "One-drop"
+forms = ["one-drop"]
+definition = "A reggae rhythm in which the bass drum sounds on the third beat of the measure and leaves the first silent. Other instruments can carry the accent on the third beat ([David Aarons, *Chanting up Zion*](https://digital.lib.washington.edu/server/api/core/bitstreams/e839f4ea-da90-4d6d-afd3-97c93d2c864a/content))."
+lineage = "music"
+sealed = "463a97b200c5"
+
+[[term.source]]
+cite = "David Aarons, Chanting up Zion, University of Washington doctoral dissertation, 2017"
+url = "https://digital.lib.washington.edu/server/api/core/bitstreams/e839f4ea-da90-4d6d-afd3-97c93d2c864a/content"
+at = "introduction, the paragraph beginning “Pinning down essences of reggae music”, across the break marked 22"
 rung = 2
 
 [[term]]
@@ -1086,6 +1125,19 @@ sealed = "53a2a35f9fe7"
 cite = "Cambridge Dictionary, \"preposition\""
 url = "https://dictionary.cambridge.org/dictionary/english/preposition"
 at = "the first definition, \"in grammar, a word that is used before a noun\", and its examples"
+rung = 2
+
+[[term]]
+name = "Privative"
+forms = ["privative suffix"]
+definition = "In grammar, changing a term from positive to negative. English *-less* is a privative suffix ([*The American Heritage Dictionary of the English Language*, “privative”](https://www.ahdictionary.com/word/search.html?q=privative))."
+lineage = "grammar"
+sealed = "58e950403954"
+
+[[term.source]]
+cite = "The American Heritage Dictionary of the English Language, “privative”"
+url = "https://www.ahdictionary.com/word/search.html?q=privative"
+at = "adjective, sense 2, and noun, both marked Grammar"
 rung = 2
 
 [[term]]
@@ -1226,6 +1278,19 @@ sealed = "04da6b6f845c"
 cite = "Arthur F. Buehler, \"Silsila,\" Encyclopedia of Islam and the Muslim World (Macmillan Reference USA)"
 url = "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/silsila"
 at = "the entry's opening sentence, \"Silsila, Arabic for chain…\""
+rung = 2
+
+[[term]]
+name = "Skank"
+forms = ["skank"]
+definition = "In reggae, an offbeat pattern played on guitar or keyboards, sometimes doubled ([David Aarons, *Chanting up Zion*](https://digital.lib.washington.edu/server/api/core/bitstreams/e839f4ea-da90-4d6d-afd3-97c93d2c864a/content))."
+lineage = "music"
+sealed = "bfa68bd2f63c"
+
+[[term.source]]
+cite = "David Aarons, Chanting up Zion, University of Washington doctoral dissertation, 2017"
+url = "https://digital.lib.washington.edu/server/api/core/bitstreams/e839f4ea-da90-4d6d-afd3-97c93d2c864a/content"
+at = "introduction, the paragraph beginning “The offbeat patterns in the guitar and keyboards”"
 rung = 2
 
 [[term]]

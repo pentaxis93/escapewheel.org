@@ -64,7 +64,7 @@ faces = ["tide-basin", "diastole"]
 name = "Apāna"
 seq = 5
 line = "Grounding downward, and full release."
-faces = ["nadir"]
+faces = ["nadir", "efflux"]
 
 [[set.station]]
 name = "Samāna"

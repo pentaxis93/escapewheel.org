@@ -883,3 +883,46 @@ Read on 2026-12-08 by a fresh subagent, Claude Sonnet 5.5.
 
 1. "In Éliphas Lévi's Transcendental Magic, in A. E. Waite's translation, 'the great work is, before all things, the creation of man by himself, that is to say, the full and entire conquest of his faculties and his future'": supported. "THE great work is, before all things, the creation of man by himself, that is to say, the full and entire conquest of his faculties and his future"
 2. "Lévi says that it 'is something more than a chemical operation'": supported. "Therefore the great work is something more than a chemical operation"
+
+## Dub (fe789217784d)
+
+Read on 2026-12-12 by a fresh session of Gemini 4 Neon (High).
+
+- David Aarons, Chanting up Zion, University of Washington doctoral dissertation, 2017, chapter 1, pp. 59–60, opened at the passage, names the term, is of its discipline, and stands on rung 2.
+
+1. “A form of music that arose in Jamaica in the 1970s, in which producers manipulate sound to create effects such as echoes and reverberation.” Supported by “manipulation of sounds” and “reverberation in dub.”
+
+## One-drop (463a97b200c5)
+
+Read on 2026-12-12 by a fresh session of Gemini 4 Neon (High).
+
+- David Aarons, Chanting up Zion, University of Washington doctoral dissertation, 2017, the introduction, pp. 22–23, opened at the passage, names the term, is of its discipline, and stands on rung 2.
+
+1. “A reggae rhythm in which the bass drum sounds on the third beat of the measure and leaves the first silent.” Supported by “only on beat three.”
+2. “Other instruments can carry the accent on the third beat.” Supported by “articulated in the snare or other instruments.”
+
+## Skank (bfa68bd2f63c)
+
+Read on 2026-12-12 by a fresh session of Gemini 4 Neon (High).
+
+- David Aarons, Chanting up Zion, University of Washington doctoral dissertation, 2017, the introduction, p. 23, opened at the passage, names the term, is of its discipline, and stands on rung 2.
+
+1. “In reggae, an offbeat pattern played on guitar or keyboards, sometimes doubled.” Supported by “in the guitar and keyboards” and “sometimes doubled.”
+
+## Privative (58e950403954)
+
+Read on 2026-12-12 by a fresh session of Gemini 4 Neon (High).
+
+- The American Heritage Dictionary of the English Language, “privative,” adjective sense 2 and noun, both marked Grammar, opened at the passage, names the term, is of its discipline, and stands on rung 2.
+
+1. “In grammar, changing a term from positive to negative.” Supported by “Altering the meaning of a term from positive to negative.”
+2. “English *-less* is a privative suffix.” Supported by “A privative prefix or suffix, such as a-, non-, un-, or -less.”
+
+## Modular arithmetic (7934a55f6f26)
+
+Read on 2026-12-12 by a fresh session of Gemini 4 Neon (High).
+
+- Wolfram MathWorld, “Modular Arithmetic,” at the opening definition and the paragraph on addition and multiplication, opened at the passage, names the term, is of its discipline, and stands on rung 2.
+
+1. “Arithmetic in which the count begins again at a fixed number, the modulus.” Supported by “numbers ‘wrap around’ upon reaching a given fixed quantity.”
+2. “Addition and multiplication keep the remainder on division by that number.” Supported by “computing the remainder, upon division by.”
