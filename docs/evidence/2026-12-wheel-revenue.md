@@ -22,3 +22,19 @@ without a purchase. The publication was `f506141e`, from source
 
 This check covers the free song. It exercises no checkout or download
 of the kit.
+
+## The guide
+
+On December 12, 2026, the seven track titles, credits, and entry
+addresses were checked against publication `f506141e` from source
+`7a0e2e51`. At 21:19 UTC the liaison confirmed that the operator
+had seen the exact guide and left its wording and attribution to
+the liaison, who accepted both unchanged.
+
+At 21:23 UTC `cmp` and `sha256sum` verified the seller's private
+copy of the reviewed UTF-8 file. The seller keeps it with its digest
+and dated review. The credits and addresses need another check
+against the publication used for assembly.
+
+This reading covers the guide and the offer that includes it.
+No upload, offer, or purchase was made in this check.
