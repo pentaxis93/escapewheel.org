@@ -8,6 +8,6 @@ publish.workspace = true
 
 [dependencies]
 site = { path = "../site" }
-
-[dev-dependencies]
 tempfile.workspace = true
+zip = { version = "=9.9.0", default-features = false }
+sha2.workspace = true

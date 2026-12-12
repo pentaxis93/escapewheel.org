@@ -76,8 +76,8 @@ fn recording(audio: &Path, expected: &Song) -> Result<Vec<u8>, String> {
         ErrorKind::NotFound => "missing recording",
         _ => "cannot inspect recording",
     })?;
-    if !metadata.is_file() {
-        return Err("expected a regular MP3 file".into());
+    if !crate::regular_input(&metadata) {
+        return Err("expected a regular MP3 file without links".into());
     }
     song::within_ceiling(metadata.len())?;
     if metadata.len() != expected.bytes {
