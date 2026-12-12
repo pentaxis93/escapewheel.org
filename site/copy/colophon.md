@@ -13,5 +13,4 @@ The Wheel borrows from traditions without belonging to them.
 The faces and their songs are not medical devices.
 
 The text is set in Source Serif 4 and IBM Plex Mono, both under the SIL Open
-Font License and served from this site. The site loads nothing from another
-host, sets no cookies, and runs no analytics.
+Font License and served from this site.

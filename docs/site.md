@@ -962,6 +962,15 @@ the home page, and no glossary entry for him. The rest of the colophon
 stands as it is. The line and its place are those the operator approved
 on 3 December 2026.
 
+On 12 December 2026 (07:51Z), the operator approved the removal of the
+colophon's sentence on other hosts, cookies, and analytics, which is taken out
+whole, with nothing set in its place. Its last clause stops being true when
+the server begins to count requests. Its first two clauses are a rule for
+builders, which [ADR 0012](adr/0012-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md)
+keeps, and the Statistics page says what is counted. The design is
+[docs/superpowers/specs/2026-12-12-wheel-statistics-design.md](superpowers/specs/2026-12-12-wheel-statistics-design.md).
+The decision records are amended in part 4 of that design's plan, with ADR 0026.
+
 ## The Installation page
 
 `/install/` tells a reader how a face reaches a watch of their own: by the
