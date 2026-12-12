@@ -80,3 +80,80 @@ plan review is none, since the plan was approved before the run.
 
 Revert the commit `20c18b16`, which restores the colophon's sentence and
 removes the paragraph added to `docs/site.md`.
+
+# Deploy step D1: the colophon published
+
+Run on Babbie on 12 December 2026, from a clean checkout of the seed's
+canonical `main` at `4531e1beb64b26f7e653baaeca262beee3f07a95`, by
+`docs/site.md`'s "Publishing". `T1` is `2026-12-12T11:51:33Z`.
+
+The plan's "The deploys" names weforge-infra's copy of this file as each
+step's record. The file has been on escapewheel.org's `main` since
+`4531e1be`, beside part 1's report, so D1 is recorded here, as its deploy
+charge directs.
+
+## What the publish carried
+
+The last published commit was `90154986` (`pages` at `55cd46fb`, 10
+December). Besides the colophon (`ac34df3d`), the site's sources changed
+between it and `main` in two merged changes:
+
+- wheel-page's Part 1 (`de84b3d4`, `53c9f401`, `f33fa5ff`): the
+  station-first names, the entry's head, and the Formulation said once.
+  Its plan lets each merged part be published before the next begins.
+- craft-public (`1263cf9b`, `42003728`): the check reads the voice's rules
+  from the tree it checks, and the glossary's source comments name where
+  the craft keeps the glossary pass. The rendered pages show neither.
+
+Neither change was being held back from publishing, so the publish went
+ahead.
+
+## Before
+
+At 11:30Z, `/colophon/` on each of the four hosts held the sentence
+(`grep -c 'runs no analytics'` gave 1 on each).
+
+## The publish
+
+```sh
+(cd tools/frames && corepack pnpm install --frozen-lockfile)
+sh tools/build-tool.sh site
+target/bin/site publish
+```
+
+The install and build ran from 11:27:22Z to 11:30:30Z. The publish ran
+from 11:30:46Z to 11:31:10Z and printed:
+
+```text
+published main at 4531e1beb64b26f7e653baaeca262beee3f07a95 as pages 02f3e61ea39539b322830dea0b942f4fcb64ffab
+```
+
+## The four hosts
+
+On each of `escapewheel.org`, `www.escapewheel.org`,
+`escapewheel.weforge.page`, and
+`z3qzbqqjpzaqnq1nrfuxxut7exnb6.weforge.page`, three addresses were
+fetched: the colophon's page `/colophon/`, its twin `/colophon/index.md`,
+and the search index named in that host's `llms.txt`. Each body's lines
+were counted against `loads nothing from another host|sets no cookies|runs
+no analytics`.
+
+`escapewheel.org` showed all three clear at 11:32:08Z. The watch that read
+the other three was faulty: it looked in `llms.txt` for an index address
+under each host's own name, but `llms.txt` names the canonical origin
+`https://escapewheel.org` on every host, so it never matched there. The
+four hosts were then read directly, each index fetched by its path from
+its own host:
+
+```text
+2026-12-12T11:51:32Z escapewheel.org | /colophon/ 200 0 | /colophon/index.md 200 0 | /assets/search-2f94c07c899c.json 200 0
+2026-12-12T11:51:32Z www.escapewheel.org | /colophon/ 200 0 | /colophon/index.md 200 0 | /assets/search-2f94c07c899c.json 200 0
+2026-12-12T11:51:32Z escapewheel.weforge.page | /colophon/ 200 0 | /colophon/index.md 200 0 | /assets/search-2f94c07c899c.json 200 0
+2026-12-12T11:51:33Z z3qzbqqjpzaqnq1nrfuxxut7exnb6.weforge.page | /colophon/ 200 0 | /colophon/index.md 200 0 | /assets/search-2f94c07c899c.json 200 0
+```
+
+Each column gives the path, the status, and the count of matching lines.
+`T1` is the time of the last host's reading, `2026-12-12T11:51:33Z`. The
+other three hosts may have been clear earlier, but no reading shows it, so
+`T1` is not set earlier. Gate G1 opens 61 minutes after it, at
+`2026-12-12T12:52:33Z`.
