@@ -22,6 +22,11 @@ liaison, as the operator's envoy, with those items open and one proof
 still to come: that the PROXY header edge sends carries the rewritten
 source ([The country, at edge](#the-country-at-edge)).
 
+Amended on 2026-12-12 by the hand counts-from-zero, to the operator's
+decision of 08:11Z that the public counts begin at zero once the country
+is read (decision 12). The earlier text stays; each place the decision
+changes carries a dated line beside it.
+
 ## Intent
 
 escapewheel.org gains statistics of its traffic. Its own server counts the
@@ -86,6 +91,27 @@ Given on 2026-12-12, each with its reason.
     being read, and not merely fetched.
 11. **The data's use** is to read who the site's readers are, so that later
     changes to the site rest on it.
+12. **The public counts begin at zero, at one moment, once the country is
+    read** (given at 08:11Z, after the design's approval, carried by the
+    liaison). No public count includes a request from before the country
+    was read, and no public file or page carries a count without a
+    country. So the kept logs seed nothing; the Statistics page carries
+    no date lines, and its copy gains one sentence saying that the
+    breakdowns cover whole days through yesterday; and the page is
+    published once the counts begin. Reason: every count has a country
+    from its first hour, so the page explains itself without dates; the
+    kept logs' six weeks would come with no country and would stand under
+    the not-known country in the cumulative breakdowns for good. Accepted
+    cost: those six weeks of history, and the page going public about a
+    day later, after the country step. It replaces item 14 of
+    [Answered from silence](#answered-from-silence) for what is public,
+    and settles the seeding question that was
+    [open with the operator](#open-with-the-operator). The plan sets how
+    the counts begin: collection runs from its deploy, privately; the
+    counting writes no public file until the beginning, a step run once
+    on the first UTC day that starts after edge's step is shown working,
+    which deletes every row before that day; and from then the counts are
+    drawn from that day on.
 
 ## What the envoy answered from the record
 
@@ -256,7 +282,8 @@ one in. This is the substance of weforge-infra's commit `aeaaf70`, which
 this change takes up; its other parts, on Caddy's error log and on
 git-pages' request lines, come with it. The files already kept are
 removed, after [the seeding](#open-with-the-operator) if the operator
-wants it.
+wants it. (2026-12-12, decision 12: nothing seeds the store, and the
+files are removed after collection goes live.)
 
 **The stream.** Caddy writes an access log for the requests to the site's
 four host names, and for no other site's. It is a stream of lines to a
@@ -537,6 +564,10 @@ site with few visits changes by one request at a time, and anyone who
 compares two releases of a detailed table can read one request's
 attributes together. So:
 
+- **Nothing before the counts' beginning** (2026-12-12, decision 12).
+  Until the store has begun, the counting writes no public file, and the
+  route answers each of the three with a 404 that is not cached. From the
+  beginning it draws the counts from the rows of the beginning's day on.
 - **Every five minutes:** the site's two totals and its rotations by
   kind, by form, and by day; and, for every page, its two totals, its
   rotations by kind, and the part of both that came by its twin. The
@@ -689,7 +720,9 @@ part of the two totals that came by `index.md`.
   known.
 - `countries.since` is the first hour a country was read, or `null`
   before edge's step lands, when every count stands under the empty
-  country.
+  country. (2026-12-12, decision 12: no file is public before edge's
+  step, so `countries.since` is null only until a request from a listed
+  network has come; the field stays, and the contract's number with it.)
 - `devices` counts the witnesses of the kinds the rules mark as browsers.
 - The sums hold within a file: the kinds sum to the total rotations, the
   readers' kinds to the witnesses, the forms to both, and the days to
@@ -825,6 +858,15 @@ The spec is revised to their word, and nothing below goes live before it.
   > count. The counts are of requests: they do not say how many people
   > came, or how often anyone returned.
 
+  Added 2026-12-12, by decision 12, as a fifth paragraph: one sentence
+  saying that the breakdowns cover whole days through yesterday. Its
+  draft, in the plan's parameter `W10`:
+
+  > The counts of visitors, sources, countries, languages, and devices
+  > cover whole days of Coordinated Universal Time, through yesterday.
+
+  The page shows no date line (decision 12).
+
 - **The page's labels:** Rotations, Witnesses, By day, Pages, Visitors,
   Sources, Countries, Languages, Devices; the kinds' names as the rules
   give them; "No counts yet." where the files are not there; and "The
@@ -858,6 +900,10 @@ answered: the liaison has asked the Mayor to keep the files, and to
 keep `aeaaf70` off `main`, until then. This is the operator's, through
 the liaison, whose pick to them is to seed.
 
+*Answered 2026-12-12 at 08:11Z by the operator: no.* The counts begin at
+zero once the country is read, and the kept files are removed without
+seeding (decision 12, with its reason).
+
 **How coarsely the breakdowns are released.** The design releases the
 breakdowns by source, country, language, device, and name once a day,
 for the site as a whole
@@ -875,14 +921,18 @@ moves.
 - The pages guest: no file log for any virtual host, with the rest of
   commit `aeaaf70`; the declaration of the site for statistics; Caddy's
   access stream for its hosts; the loopback socket; the collector, with
-  its counting mode and, if the operator wants it, its seeding mode; the
+  its counting mode and, if the operator wants it, its seeding mode
+  (2026-12-12, decision 12: a beginning mode in its place); the
   rules file; the store's directory, its ceiling, and its backup and
   restore; the public directory and the route for `/counts/`; the PROXY
   protocol's listener wrapper; and the health conditions, each a fixed
   word with no request's data: the collector runs, `pages.json` is
   younger than half an hour, and the store is under four fifths of its
-  ceiling. They join the guest's one health signal, so a fault in the
-  statistics shows there and is mended or the declaration taken out.
+  ceiling. (2026-12-12, decision 12: the second reads a stamp the
+  counting writes after each good run, since no `pages.json` exists
+  before the beginning.) They join the guest's one health signal, so a
+  fault in the statistics shows there and is mended or the declaration
+  taken out.
 - edge: the table of networks, built from the country database; a
   tenant's grant may name the TLS names whose connections carry a country
   in the PROXY protocol, with its validation and its place in the grants'
@@ -1026,7 +1076,9 @@ The design's other choices:
 14. **Collection goes live before the country.** The change to the
     ingress every tenant shares does not hold the first deploy back.
     Rows before it have an empty country, and the public files say since
-    when a country was read.
+    when a country was read. (2026-12-12: replaced for what is public by
+    decision 12. Collection still goes live first; its rows before the
+    beginning are deleted and never published.)
 15. **The counts are released every five minutes, with a cache of one.**
     The Pages poll already moves the site on a rhythm of five minutes.
 16. **A 304 is a rotation, and a `HEAD` is not.** A 304 answers a request
@@ -1065,6 +1117,7 @@ The design's other choices:
     plain text.
 27. **The Statistics page is published only once collection is live,**
     since its copy says in the present tense that the server counts.
+    (2026-12-12, decision 12: only once the counts have begun.)
 
 ## Library
 
@@ -1214,7 +1267,9 @@ hosts no longer hold the sentence, and 61 minutes have passed since; a
 page fetched with a marker in its user agent raises that page's count in
 `/counts/pages.json` above the count read just before, within ten
 minutes; and after edge's step, a request from a known country raises
-that country's count at the next daily release.
+that country's count at the next daily release. (2026-12-12, decision
+12: before the beginning, the files are a 404 and collection is read in
+the store on the guest; the public counts are read after it.)
 
 ## The outside reviews
 
@@ -1348,10 +1403,12 @@ a file was checked against that file before it was taken.
    the store, the rules, the counting, the route, the backup, the health
    conditions, the PROXY protocol's acceptance, and the tests. Then, by
    the operator's answer, the seeding, and the kept files' removal.
+   (2026-12-12, decision 12: no seeding; a beginning mode, run after
+   edge's step.)
 3. **edge's step,** in weforge-infra, after part 2: the table, the
    grant, the rewritten source sent for the site's names, and its tests,
    the header's content first.
 4. **The site,** in escapewheel.org, built beside parts 2 and 3 against
-   the fixture and merged once collection is live: the page, the
-   navigation, the foot's number, the scripts, the records, and the
-   documents.
+   the fixture and merged once collection is live (2026-12-12, decision
+   12: once the counts have begun): the page, the navigation, the foot's
+   number, the scripts, the records, and the documents.

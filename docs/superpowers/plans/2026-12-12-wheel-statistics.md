@@ -3,7 +3,10 @@
 Date: 2026-12-12. Status: planned by the hand wheel-statistics on
 2026-12-12, from the spec the liaison approved as the operator's envoy that
 day, and revised the same day to an outside review by Gemini 4 Neon (The
-review's round); awaiting the Mayor's merge. Slug: `wheel-statistics`. Home:
+review's round). Revised again the same day by the hand counts-from-zero to
+the operator's decision of 08:11Z that the public counts begin at zero once
+the country is read ([The counts' beginning](#the-counts-beginning)), with
+a second outside review. Slug: `wheel-statistics`. Home:
 escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`), which holds this plan,
 the spec, and the shared fixture. Parts 2 and 3 are built in weforge-infra,
 the city's rig of that name.
@@ -30,6 +33,9 @@ mode derives the public counts from the whole store by a rules file every
 five minutes; Caddy serves three files of counts at `/counts/` ahead of
 git-pages. edge reads a connection's country and passes on a made-up
 address that spells it, in the PROXY protocol, for the site's names alone.
+The counting writes no public file until a beginning mode has emptied the
+store of every row before the first UTC day that began with the country
+read.
 The site renders the Statistics page with its list of pages and a link in
 every foot, and two scripts of its own set the numbers from the counts'
 files.
@@ -53,13 +59,17 @@ alone.
    It depends on nothing else here and is slung the moment the operator
    approves `COLOPHON`.
 2. **Part 2, weforge-infra: the server, without the country.** Slung at
-   once, beside part 1.
+   once, beside part 1. (Revised 2026-12-12: its first convoy, still on
+   Task 2.1, is stopped, and the part is slung again from this revision,
+   whose Tasks 2.3, 2.4, 2.5, 2.6, 2.8, and 2.9 differ.)
 3. **Part 3, weforge-infra: edge's country step.** Slung when part 2 is
    merged, since its VM test stands edge in front of part 2's guest.
 4. **Part 4, escapewheel.org: the site.** Slung at once, beside part 2,
    and built against the shared fixture. Its patch is merged only at gate
    G2, and so always after part 1's; it is rebased on `main` then, where
    the two parts' edits to `docs/site.md` lie in different sections.
+   (Revised 2026-12-12: part 4 waits until this revision is merged, since
+   its copy and its records change.)
 
 Two gates hold the order the spec sets, and the Mayor keeps them:
 
@@ -75,6 +85,52 @@ Two gates hold the order the spec sets, and the Mayor keeps them:
   has no hold of its own, so part 4 is slung with publishing off and is
   published apart once G2 is open.
 
+  *Revised 2026-12-12, by the operator's decision of 08:11Z:* G2 opens
+  only once the counts have begun, which is D4's last act, and no longer
+  at D2. The page is published once the counts begin. Before then the
+  host serves no file of counts, and a page published earlier would show
+  "No counts yet." under copy that says the server counts. G1 holds as
+  written: collection begins at D2, privately, and that is what makes the
+  colophon's last clause untrue.
+
+## The counts' beginning
+
+The operator's decision, 2026-12-12 08:11Z, carried by the liaison and
+recorded on the change's epic: **the public counts begin at zero, at one
+moment, once the country is read.** No public count includes a request
+from before the country was read, and no public file or page carries a
+count without a country. So `SEED` is `no`: the kept logs seed nothing
+and are removed, the spec's "no" branch of D3. The Statistics page
+carries no date lines, and its copy gains one fixed sentence saying that
+the breakdowns cover whole days through yesterday (`W10`). The page is
+published once the counts begin. The operator's reason, as the option was
+put and chosen: every count has a country from its first hour, so the
+page explains itself without dates; seeding's six weeks would come with
+no country and would stand under the not-known country in the cumulative
+breakdowns for good. Accepted cost: those six weeks of history, and the
+page going public about a day later, after the country step. This
+replaces, for what is public, the spec's order of collection before the
+country (its item 14 of "Answered from silence") and settles its open
+question of seeding.
+
+How the plan meets it (Decisions 2 and 20):
+
+- **Collection runs from D2, as before, and is private until the
+  beginning.** The counting reads the store every five minutes but
+  writes no public file while the store has not begun, so the route
+  answers each of the three files with a 404 that is not cached.
+- **The beginning is one act on the guest, after D4.** A mode of the
+  program, `begin --day <YYYY-MM-DD>`, deletes every row of an hour
+  before that UTC day and every string no row then references, and
+  records the day. It refuses a second run, a day after today, and a
+  store in which no row before that day has a country. The deploy step
+  runs it on the first UTC day whose start came after edge was shown
+  sending, so every count is of a day that began with the country read.
+- **From the beginning, the counting counts only rows from that day,**
+  writes the three files, and the host serves them. The counts start
+  from zero, at a midnight, and every day they cover is whole, which is
+  what the copy's new sentence says of the breakdowns.
+
 ## Parameters
 
 What the operator still holds. Each is a value in one named place, so an
@@ -85,7 +141,7 @@ published.
 | Name | Value now | Where it lives | What an answer changes |
 | --- | --- | --- | --- |
 | `COLOPHON` | Draft: the sentence "The site loads nothing from another host, sets no cookies, and runs no analytics." is removed whole, with nothing in its place. | `site/copy/colophon.md` | Part 1 is slung only once this is approved; other words change Task 1.1's one edit. |
-| `SEED` | Pending. The design recommends `yes`. | Deploy step D3 | `yes`: D3 seeds, then removes the kept logs. `no`: D3 removes them without seeding. Pending: D3 does not run and the kept files stay. |
+| `SEED` | `no`, by the operator's decision of 2026-12-12 08:11Z ([The counts' beginning](#the-counts-beginning)). It was pending, with the design recommending `yes`. | Deploy step D3 | Answered: D3 removes the kept logs without seeding, and no seeding mode is built. |
 | `BREAKDOWNS` | Draft: `daily`. | The Nix option `weforge.pages.statistics.breakdowns`, an enumeration of `daily` and `each-run` | `each-run` releases the breakdowns at every counting, through the day of `as_of`. A wider reach (a page's breakdowns) is a later change. |
 | `W1` | Draft: `Statistics`, the header's and the footer's label. | `STATISTICS_WORDS.label` in `tools/site/src/render.rs`, which `NAV` reads | One string. |
 | `W2` | Draft: `Statistics`, the page's title. | `STATISTICS_WORDS.title`; `title` under `[words]` in the rules file; the first line of the fixture's `index.md` | Two strings, and the fixture's `index.md` with its digest in both repositories. |
@@ -96,12 +152,16 @@ published.
 | `W7` | Draft, added by this plan: `Not known`, the page's label for an empty country or language; and `face`, the page's label for the part of an entry's counts that came by its face alone. | `STATISTICS_WORDS` | Two strings. |
 | `W8` | The contract's own values, shown on the page as they are given: the kinds `human`, `agent`, `crawler`, `preview`, `feed`, `tool`, `unknown`; the forms `page` and `twin`; the device classes `phone`, `tablet`, `desktop`, `other`; the fixed sources `none`, `internal`, `other` and the sources' kinds `search`, `assistant`, `site`; and every visitor's and source's name. | The rules file, but the forms and the fixed sources, which are the spec's contract | Words in one data file; a change is a deploy of the guest. |
 | `W9` | Draft, added by this plan: the page's description for a search result, `What the server counts for each page of the site: its rotations and its witnesses.`; its line in `llms.txt`, `what the server counts for each page, and where the counts are`; and the counts' document's line there, `every count of the site and of each page, as Markdown tables`. | `STATISTICS_WORDS` | Three strings. |
+| `W10` | Draft, added by the revision of 2026-12-12 to the operator's decision of 08:11Z: the copy's fifth paragraph, the one sentence "The counts of visitors, sources, countries, languages, and devices cover whole days of Coordinated Universal Time, through yesterday." | `site/copy/statistics.md`, after `W4`'s four paragraphs | One sentence in one file. |
 
 The liaison carries each to the operator. `W7`, `W9`, and the showing of
 the contract's values as given (`W8`) are new with this plan and go to
-the liaison with the plan's closing mail. The page shows no date: the
-contract's `as_of`, `since`, `through`, and `countries.since` are in the
-counts' text and in the two files, as the spec places them.
+the liaison with the plan's closing mail; `W10` goes with the revision's.
+The page shows no date: the contract's `as_of`, `since`, `through`, and
+`countries.since` are in the counts' text and in the two files, as the
+spec places them. Since the operator's decision of 2026-12-12 08:11Z, the
+page carrying no date lines is the operator's ruling and no longer the
+plan's reading of the spec.
 
 ## Global Constraints
 
@@ -221,13 +281,13 @@ Choices the spec leaves to the plan. Each is the plan's own.
 1. **The program is a package of its own,**
    `os/guest/pages/statistics/`, named `pages-statistics`, as `audio-place`
    is, so that the change alters the pages guest and no other. One binary,
-   three modes: `collect`, `count`, and `seed`.
-2. **The seeding mode is built whatever `SEED` becomes,** as Task 2.4. It
-   is some sixty lines over the admission the collector already has, the
-   ruling may come after the build, and a mode that exists costs the
-   deploy nothing. The act of seeding is deploy step D3, the server part's
-   last step, and waits for the ruling. If the ruling is `no`, a later
-   quick fix removes the mode.
+   three modes: `collect`, `count`, and `begin`.
+2. **The beginning mode is built in place of a seeding mode,** as Task
+   2.4. The plan first built a seeding mode whatever `SEED` became. The
+   operator's decision of 2026-12-12 08:11Z made `SEED` `no` before part
+   2's build had reached that task, so no seeding mode is built, and the
+   task builds the mode that empties the store at the counts' beginning.
+   The act of beginning is D4's last step.
 3. **One site, declared by name.** `weforge.pages.statistics.sites` is an
    attribute set, as `weforge.pages.audio.sites` is, and an assertion holds
    it to at most one site in this change: a second needs a port of its
@@ -242,6 +302,7 @@ Choices the spec leaves to the plan. Each is the plan's own.
    | The store | `/var/lib/pages-statistics/<site>/store.db`, directory mode 0700 |
    | The public files | `/var/lib/pages-counts/site/<site>/` |
    | Where a public file is made | `/var/lib/pages-counts/staging/<site>/` |
+   | The counting's stamp, written after each run that ends well | `/var/lib/pages-statistics/<site>/counted` |
    | The ceiling | 268435456 bytes (256 MiB), the option `ceilingBytes` |
    | The counting's rhythm | at boot plus one minute, then every five minutes |
    | The collector's memory ceiling | 128 MiB; the counting's, 256 MiB |
@@ -342,12 +403,33 @@ Choices the spec leaves to the plan. Each is the plan's own.
 18. **The rollout is receiver first** (library record, 1): part 2's guest
     accepts the PROXY header before part 3's edge sends it, each state
     between is one the tests hold, and a rollback takes the two in
-    reverse. The same reasoning orders G1 and G2.
+    reverse. The same reasoning orders G1 and G2, and puts the counts'
+    beginning after edge's deploy: what is public follows the last step
+    it depends on.
 19. **Records in weforge-infra.** It has no series of decision records;
     its operations document and `AGENTS.md`'s "Where the work stands" are
     its record, and both cite the spec for the contract. The operator's
     decision of 2026-12-02 that no Pages site keeps an identifier of a
     visitor, which `aeaaf70` recorded, is written there with its date.
+20. **Collection runs before the country, and the counts begin at a UTC
+    midnight after it** (added 2026-12-12, to the operator's decision of
+    08:11Z, which left this to the revision). Collection does not wait for
+    D4: waiting would need collection switched off in the guest's
+    declaration and a further deploy of the pages guest to switch it on,
+    and D2 could then show nothing of the collector, the stream, or the
+    store working on the live guest. Running it from D2 shows them a day
+    early, and the rows it gathers before the beginning are deleted by
+    it, unpublished. The beginning is a UTC day's start, not the moment
+    of D4: the contract's days and its breakdowns are whole UTC days, and
+    a beginning within a day would leave the first day partial for good,
+    against the copy's sentence that the breakdowns cover whole days. The
+    cost is that the page goes public on the first UTC day after D4's
+    check, up to a day later than at D4 itself. The mode takes the day as
+    an argument, so that a person may run it at any time within that day,
+    and the deploy's record names the day. Its guard, a row with a
+    country before the day, holds mechanically that the
+    country was read before the counts began; that edge sent it all
+    through the day is D4's record (T4 earlier than the day's start).
 
 ## File structure
 
@@ -364,7 +446,7 @@ Choices the spec leaves to the plan. Each is the plan's own.
 | `…/src/rules.rs` | The rules file and the classification |
 | `…/src/count.rs` | The store's rows and the rules to `Counts`, as plain data |
 | `…/src/public.rs` | `Counts` to the three files, and putting each in place |
-| `…/src/seed.rs` | The seeding mode |
+| `…/src/begin.rs` | The beginning mode |
 | `…/rules.toml` | The rules |
 | `…/tests/fixture/` | The copy of the shared fixture |
 | `os/guest/pages/statistics.nix` | The guest's side: the declaration, the units, Caddy's settings, the health conditions, the backup |
@@ -460,7 +542,8 @@ One convoy over Tasks 2.1 to 2.9 in that order. It builds the program
 (2.1 to 2.4), the guest (2.5 to 2.7), the VM test (2.8), and the
 documents with the proof that only the pages guest changes (2.9). The
 part is done when its patch is merged; deploy steps D2 and D3 follow, by
-the deploy phase. Before anything else, every task reads this plan's
+the deploy phase, and the beginning, at D4's end, uses its mode. Before
+anything else, every task reads this plan's
 Parameters, Global Constraints, What the plan's reading settled, and
 Decisions, and the spec's sections its brief names. The kept logs under
 `/var/log/caddy` on the live guest are not this part's to remove.
@@ -476,23 +559,27 @@ Decisions, and the spec's sections its brief names. The kept logs under
    collector reads the socket systemd holds, writes at most once, counts
    what it could not store, and prints nothing of a request.
 3. The rules are one data file; the counting derives the public counts
-   from the whole store by them and writes the three files of the spec's
-   contract, each put in place in one step, with the breakdowns released
-   by `BREAKDOWNS`.
-4. A seeding mode reads kept lines once through the same admission, at
-   the hour each line gives, and refuses a second run.
+   from the store, from the day the counts began, by them and writes the
+   three files of the spec's contract, each put in place in one step, with
+   the breakdowns released by `BREAKDOWNS`; before the beginning it writes
+   no public file.
+4. A beginning mode deletes, once, every row before a UTC day and every
+   string no row then references, and records the day; it refuses a
+   second run, a day after today, and a store with no row of a country
+   before the day.
 5. No virtual host of the pages guest keeps an access log in a file and
    Caddy has no place to write one, while the files already kept stay;
    the stream carries the declared hosts' requests alone; nothing of a
    request reaches the journal; and the collector is never in a page's
    path.
 6. The counts are served at `/counts/` under each declared host as the
-   contract says; the counting runs every five minutes; the health
-   conditions and the backup hold the store.
+   contract says, once they exist; the counting runs every five minutes;
+   the health conditions and the backup hold the store.
 7. The guest accepts the PROXY protocol on port 443 from edge's address
    alone, and reads a country only from the made-up range.
 8. The VM test holds the spec's proofs for collection, the store, the
-   counting, the route, the backup, and the PROXY protocol's acceptance.
+   beginning, the counting, the route, the backup, and the PROXY
+   protocol's acceptance.
 9. The documents describe it, and the change is shown to alter the pages
    guest alone.
 
@@ -887,6 +974,19 @@ the store with `query_only` set, reads it in one read transaction, takes
 directory all the same: a reader of a database in WAL mode writes the
 `-shm` file beside it.
 
+**Nothing public before the beginning** ([The counts'
+beginning](#the-counts-beginning)). In the same read transaction the mode
+reads the `meta` row `begun`, which Task 2.4's mode writes as a UTC day,
+`YYYY-MM-DD`. Where it is absent, the mode writes no public file and
+removes any of the three from the public directory. Where it is present,
+the rows passed to `derive` are those of an hour at or after that day's
+start (`WHERE hour >= ?`), so that a row of an earlier hour is in no
+count, should one reach the store after the beginning. A value of another
+form is an error of the run. After each run that ends well, written or dark, the mode
+replaces the stamp `counted` in the store's directory (Decision 4), which
+the health condition of Task 2.6 reads. `derive` itself is unchanged: it
+counts what it is given.
+
 Tests. In `src/rules.rs`: each first kind by the request its vendor's
 page gives; a browser's user agent that carries an agent's word is the
 agent; a preview's name that holds `bot` is a preview; a navigation whose
@@ -896,8 +996,12 @@ user agent is `unknown`; `www.google.de` is Google and
 `gemini.google.com` is Gemini; a referrer of `.` is `internal`. In
 `tests/count.rs`: the fixture's digests; `public::write` given the
 fixture's two JSON files as data writes all three fixture files byte for
-byte; an empty store gives files of zeros with `since` null, `through`
-null, empty lists, and every kind and device at zero; the sums the
+byte; an empty store that has begun gives files of zeros with `since`
+null, `through` null, empty lists, and every kind and device at zero; a
+store that has not begun, with rows in it, gives no public file, removes
+a file of the three placed in the public directory beforehand, and
+writes the stamp; a store begun on a day counts none of the rows of an
+earlier hour written into it by hand after the beginning; the sums the
 contract states hold on a store of made-up rows that spans three days,
 both forms, a file, and a song; with `Daily`, a row added in the day of
 `as_of` moves the totals and leaves `breakdowns` byte for byte alike;
@@ -917,44 +1021,66 @@ Commit: `pages: draw the public counts from the store by a file of rules`.
 - [ ] **Step 3: run Verify**; expected: pass.
 - [ ] **Step 4: commit.**
 
-#### Task 2.4: the seeding mode
+#### Task 2.4: the beginning mode
 
 **Covers:** 4
 
 **Files:**
-- Create: `os/guest/pages/statistics/src/seed.rs`, `tests/seed.rs`
-- Modify: `os/guest/pages/statistics/src/main.rs`
+- Create: `os/guest/pages/statistics/src/begin.rs`, `tests/begin.rs`
+- Modify: `os/guest/pages/statistics/src/main.rs`,
+  `os/guest/pages/statistics/src/store.rs`
 
 **Brief:**
 
-Read the spec's "Open with the operator" and Decision 2. This task builds
-the mode; whether it ever runs is the parameter `SEED`, at deploy step
-D3. Nothing here touches a kept file.
+Read [The counts' beginning](#the-counts-beginning) and Decisions 2 and
+20. This task builds the mode; it is run once, by hand, at deploy step
+D4's end. Nothing here touches a kept file.
 
-The mode `seed --config <file>` reads lines on standard input, the kept
-files' lines as `zcat -f` gives them. Each goes through `line::read` and
-`admit::admit` exactly as a datagram does, at the hour its own `ts`
-gives; a kept line's client address is edge's, so every seeded row has
-the empty country. All rows are added in one transaction together with
-the `meta` row `seeded`, whose value is the count of rows read and
-admitted, as two numbers. Where `seeded` is already set, the mode writes
-nothing and exits 3 with `refused: the store is already seeded`. Where
-the ceiling stops it, nothing is written and it exits 1. On success it
-prints `done: read <n> lines, admitted <m>` and nothing of any line.
+The mode `begin --config <file> --day <YYYY-MM-DD>` opens the store as
+the collector does and, in one write transaction:
 
-Tests in `tests/seed.rs`: kept lines of two hosts, one declared, seed the
-declared host's pages at their own hours with no country; a second run is
-refused and changes no count; lines seeded and lines collected for one
-hour add up; a line that is not JSON is passed over and counted as read;
-a ceiling too low leaves the store as it was.
+1. Where the `meta` row `begun` is set, writes nothing and exits 3 with
+   `refused: the counts have already begun`.
+2. Where the day is after today's UTC day, writes nothing and exits 3
+   with `refused: the day has not begun`. A day not in the form
+   `YYYY-MM-DD` is a usage error, exit 2.
+3. Where no row of an hour before the day's start has a country, writes
+   nothing and exits 3 with `refused: no country was read before the
+   day`. This holds that edge was sending before the counts began.
+4. Deletes every `request` row of an hour before the day's start; then
+   every row of `description`, `fetch`, `referrer`, and `path` that no
+   `request` row references; and inserts the `meta` row `begun` with the
+   day.
+
+After the commit it runs `VACUUM` and then
+`PRAGMA wal_checkpoint(TRUNCATE)`, so that the deleted rows' bytes leave
+both the database file and its `-wal` file, and prints
+`done: begun <day>, kept <n> rows, deleted <m>`, fixed words and numbers
+with the day the person gave. `store.rs` gains the
+method that does the transaction (`Store::begin(&mut self, day_start_hour:
+i64, day: &str) -> Result<Begun, Error>`, where `Begun` holds the two
+counts or the refusal), so that the mode is argument handling and
+printing alone. The collector may write while it runs: the transaction
+waits on the store's busy timeout as any writer does, and a row of the
+day written meanwhile is kept.
+
+Tests in `tests/begin.rs`, on a store made in the test with rows written
+by `Store::add`: rows of yesterday with and without a country and rows of
+today; `begin` with today's day deletes yesterday's rows and keeps
+today's, and a user agent, a referrer, and a path that only yesterday's
+rows held are in neither the database file nor its `-wal` file, read as
+bytes after the run; the `meta` row holds the day; a second run is refused and changes no row; a
+day after today is refused; a store whose rows before the day have no
+country is refused and changed in nothing; a malformed day is a usage
+error; the output holds no string of any row.
 
 Verify: `flock /var/mnt/scratch/heavy-run.lock tests/run --check pages-statistics rust-format`
 passes.
 
-Commit: `pages: seed the statistics' store once from kept lines`.
+Commit: `pages: begin the statistics' counts on a day, emptying the store of what came before`.
 
 - [ ] **Step 1: write the tests**; expected: fail.
-- [ ] **Step 2: write `seed.rs` and the mode.**
+- [ ] **Step 2: write `begin.rs`, the store's method, and the mode.**
 - [ ] **Step 3: run Verify**; expected: pass.
 - [ ] **Step 4: commit.**
 
@@ -1027,12 +1153,15 @@ the kernel, clock, hostname, and control-group protections, and
 `RestrictAddressFamilies` of `AF_INET` and `AF_UNIX`; `/proc/net` stays
 readable, for Decision 7. Caddy neither requires nor orders itself after
 either unit. The package joins `environment.systemPackages`, so that
-deploy step D3 finds the program.
+the beginning, at D4's end, finds the program, and so does the pinned
+nixpkgs' `sqlite`, so that the deploy steps and the documented query
+read the store on the live guest (Revised 2026-12-12: before the
+beginning, the store is the only place collection shows).
 
 **Checks.** Policy checks in `os/checks.nix`, in the style of
 `pagesChecks`: `pages-statistics-stream` (the declaration, the socket,
-the unit's wiring and settings, the package among the system's, Caddy's
-`StandardError`, no `soft_start`) and the amended
+the unit's wiring and settings, the package and `sqlite` among the
+system's, Caddy's `StandardError`, no `soft_start`) and the amended
 `pages-keeps-no-visitor`. A new flake check `pages-caddy-adapt`
 (`tests/pages-caddy.nix`; the name `pages-caddy` is a policy check's
 already): a `runCommand` that runs the pinned
@@ -1098,9 +1227,12 @@ bare path and the path with a slash included, is a 404 with
 read-only.
 
 **The health conditions,** fixed words, added to
-`weforge.health.conditions`: the collector's unit is active; the site's
-`pages.json` is younger than 30 minutes; the store's file and its `-wal`
-file together are smaller than four fifths of the ceiling.
+`weforge.health.conditions`: the collector's unit is active; the
+counting's stamp `counted` (Decision 4) is younger than 30 minutes; the
+store's file and its `-wal` file together are smaller than four fifths of
+the ceiling. The second reads the stamp and not `pages.json`, since no
+public file exists before the beginning, from D2 until D4's end (Revised
+2026-12-12).
 
 **The backup.** `weforge.backup.paths` gains
 `/var/lib/pages-statistics`; `copies` gains the store as `sqlite`;
@@ -1232,11 +1364,21 @@ Subtests, each named for what it holds:
    short of the buffer: the sum of counts equals the requests sent.
 6. **No core.** The collector, frozen until its watchdog ends it, leaves
    no core file and no core entry in the journal, and is started again.
-7. **The counting and the route.** After a counting run the three files
+7. **The beginning, the counting, and the route.** First, before the
+   beginning: a counting run ends well, writes the stamp, and writes no
+   public file, and each of the three files under both declared hosts is
+   a 404 with `no-store`. Then the beginning, by the mode as D4 runs it:
+   with no row of a country in the store it is refused; made-up rows of
+   yesterday's hours, one with a country and one with a marker as its
+   user agent, are written by `sqlite3`; a day after today is refused;
+   today's day is taken, and afterwards yesterday's rows are gone, the
+   marker is in neither the store's file nor its `-wal`, the earlier
+   subtests' rows of today are there, and a second run is refused. Then,
+   after a counting run, the three files
    are served under both declared hosts with their types, `nosniff`, and
    `max-age=60`, hold the contract's opening fields, and their sums hold;
-   the pages' counts match the requests the test sent; before the first
-   run, and for the bare path, the path with a slash, an unknown name,
+   the pages' counts match the requests the test sent since the day's
+   start; for the bare path, the path with a slash, an unknown name,
    `/counts%2Fpages.json`, `/counts/%2e%2e/counts/pages.json`, and a
    staging file's name, the answer is a 404 with `no-store`; another
    method is a 405 naming `GET` and `HEAD`; no answer sets a cookie; an
@@ -1261,7 +1403,8 @@ Subtests, each named for what it holds:
    addresses, the two ports), wrapped by `ssl` after it.
 10. **The ceiling,** last, since it fills the disk. Made-up rows are
     written into the store by `sqlite3`, which the collector's ceiling
-    does not bind. Past four fifths of the ceiling the warning's
+    does not bind, at hours of the beginning's day, so that the counting
+    reads them. Past four fifths of the ceiling the warning's
     condition fails. At the ceiling the collector's rows stop being
     written, the `dropped:` line's `unwritten` rises, and the store's
     size holds; neither prints a marker. On that store, at its real
@@ -1303,10 +1446,15 @@ where to read them; the three files and their route; the rules file, and
 that a change of rules is a deploy of the guest; the query that lists the
 commonest descriptions and referrers no rule names, to be read on the
 guest and never published; the ceiling and what happens at it; the
-backup and a restore's steps; the seeding mode and that the kept logs
-are removed only by the deploy step that the operator's ruling opens;
-and the operator's decision of 2026-12-02, with its date, that no Pages
-site keeps an identifier of a visitor, with what holds it. In
+backup and a restore's steps, and that a restore of a backup made
+before the beginning brings back a store that has not begun, on which
+the beginning is run again with the same day; the beginning mode, that
+nothing is public before it, and the operator's decision of 2026-12-12,
+with its date and reason, that the public counts begin at zero once the
+country is read; that the kept logs seed nothing, by the same decision,
+and are removed by deploy step D3 alone; and the operator's decision of
+2026-12-02, with its date, that no Pages site keeps an identifier of a
+visitor, with what holds it. In
 `AGENTS.md`, under "Where the work stands", a paragraph for this change
 in the manner of the song-hosting paragraph, saying that its deploy has
 not run. Start `docs/evidence/2026-12-wheel-statistics.md` with the
@@ -1620,9 +1768,11 @@ In `docs/operations.md`: in the account of edge, that a grant's
 what that address is, that no visitor's address leaves edge, that the
 table comes from the pinned country database and ages with it, and the
 credit its license asks for where its data is shown; in "A site's
-statistics", that the country begins with this change's deploy. In
-`AGENTS.md`, the paragraph part 2 wrote says that the country's step is
-merged and not deployed.
+statistics", that the country begins with this change's deploy, and
+that the public counts begin on the first UTC day after it, by the
+beginning mode that deploy step D4 runs at its end. In `AGENTS.md`, the
+paragraph part 2 wrote says that the country's step is merged and not
+deployed, and that the counts have not begun.
 
 The proof, as Task 2.9's, from this convoy's worktree. Expected: the
 comparison names `edge` alone among the guests' systems; the host's dry
@@ -1649,7 +1799,7 @@ Repository escapewheel.org, default branch `main`, rig `escapewheel.org`.
 One convoy over Tasks 4.1 to 4.5 in that order, slung beside part 2 and
 built against the shared fixture in `tools/frames/fixtures/counts/`,
 which this plan's commit holds. **Its patch is merged only at gate G2,**
-once collection is live: the convoy is slung with publishing off, and
+once the counts have begun: the convoy is slung with publishing off, and
 the Mayor publishes its patch then, rebased on `main`. Every public word it sets is a draft by the Parameters table; a
 word the operator has changed by the build is taken from the Mayor's
 sling note. Before anything else, every task reads this plan's
@@ -1753,7 +1903,11 @@ constant, its `emit` block in `render()`, `twin::page`), how
 the model for this page's test.
 
 **The copy,** `site/copy/statistics.md`: the four paragraphs of the
-spec's "The public words", as given (draft `W4`). `check.rs`'s list of
+spec's "The public words", as given (draft `W4`), and after them, as a
+fifth paragraph, the one sentence of draft `W10`, which says that the
+breakdowns cover whole days through yesterday. The page shows no date
+anywhere else: no `as_of`, `since`, or `through` is set into it, by the
+operator's decision of 2026-12-12 08:11Z. `check.rs`'s list of
 copy pages gains `("statistics", "Statistics")`, so the copy sets no
 title of its own; `site check` reads it for the voice with every other
 copy file.
@@ -1855,7 +2009,7 @@ numbers.
 
 Tests in `tools/site/tests/render.rs`:
 `statistics_has_its_places_its_twin_and_is_listed` (the page's places
-and labels; the twin's content; the `llms.txt` lines and their order; the
+and labels; the copy's five paragraphs, the last of them `W10`'s; the twin's content; the `llms.txt` lines and their order; the
 sitemap's order; a search record; the link to the counts' text taken by
 the output check as the host's);
 `the_statistics_page_lists_every_page_with_a_foot` (a row for the home
@@ -2025,7 +2179,9 @@ a `check`, and each added to the file's opening list of claims:
 - The Statistics page sets both totals, at one computed font size and one
   top; the kinds', forms', and days' tables, the newest day first; each
   page's row; and a row at the list's end for `/gone/`, which the render
-  does not know.
+  does not know. It sets no date but the days' own in the By day table:
+  none of the fixture's `as_of`, `since`, `through`, and
+  `countries.since`, in any form, is in the page's text.
 - With scripts off, a page's foot link lands on its row (the row's `id`
   is the URL's fragment and the element exists) and the link to the
   counts' text is there.
@@ -2061,14 +2217,18 @@ Read the spec's "The records" and "The operator's decisions", and
 `AGENTS.md`'s "Writing here". Each record gives the operator's choice
 with its date and its technical reason, and nothing else of them.
 
-- **ADR 0026,** in the series' form: the eleven decisions of 2026-12-12
+- **ADR 0026,** in the series' form: the twelve decisions of 2026-12-12
   with their reasons as the spec gives them, that where the third meets
   the sixth or the seventh the third governs, and what follows for a
   later change (the counts are drawn from the store by rules and can be
   redrawn; nothing public holds a string of a request but a page's
   address; a finer public view is a later decision of the operator's).
-  It names the spec for the contract and weforge-infra for the server's
-  side. Its Status is `Accepted`.
+  The twelfth, of 08:11Z, is the spec's decision 12: the public counts
+  begin at zero once the country is read, so the kept logs seed nothing,
+  the page carries no date lines, and the page is published once the
+  counts begin; the record says that it replaces, for what is public, the
+  spec's order of collection before the country. It names the spec for the contract and weforge-infra for the
+  server's side. Its Status is `Accepted`.
 - **ADR 0012** keeps its decision. Its Status becomes
   `Accepted, amended 2026-12-12` with an `Amended 2026-12-12` paragraph
   that names ADR 0026; beside its sentences that the statistics are not
@@ -2093,8 +2253,9 @@ with its date and its technical reason, and nothing else of them.
 - **`docs/site.md`:** a section "Statistics" (the page, its list and the
   rows' `id`s, the foot's number and its script, the counts' path and
   that the host serves it, the contract's place in the spec, the fixture
-  and its digests' two homes, and that the page is published only once
-  collection is live); the navigation's account, where it says three
+  and its digests' two homes, that the counts began at zero on one UTC
+  day once the country was read, and that the page is published only once
+  they have begun); the navigation's account, where it says three
   links; the setting, beside the audio address; and "What follows a
   change here", that a renamed page's counts begin again under its new
   address.
@@ -2131,43 +2292,56 @@ index no longer hold the sentence. The time the last host shows it is
 **D2, collection** (after part 2's merge; gate G1: no sooner than `T1`
 plus 61 minutes). See that Babbie's system would not change, as the
 song-hosting plan's Task 1.12, Step 1; the full `tests/run`; the deploy.
-Then: the three files answer on each of the four hosts with their types
-and `max-age=60`, with zeros or small numbers; a page fetched once with a
-marker in its user agent raises that page's `rotations` in
+Then (revised 2026-12-12; nothing is public before the beginning): each
+of the three files under `/counts/` is a 404 with `no-store` on each of
+the four hosts; on the guest (its shell reached as `admin` with the
+operator key, as the song-hosting record did), a page fetched once with
+a marker in its user agent raises that page's sum of counts in the
+store, read with `sqlite3` as root, above the sum read just before,
+within a minute; the counting's stamp is younger than ten minutes; the
+journal since the deploy holds no marker; `/var/log/caddy` still holds
+its files and none has grown since the deploy; and the health check
+passes. The time is `T2`: collection is live, privately.
+
+**D3, the kept logs** (after D2's checks; `SEED` is `no`, by the
+operator's decision of 2026-12-12 08:11Z). On the guest, remove
+`/var/log/caddy` and see it gone. The removal is recorded with the
+decision's date. Nothing is seeded, and this is the one step that
+removes the kept files. (The plan's first text gave D3 a seeding branch
+and a pending one; the decision closed both.)
+
+**D4, the country and the beginning** (after part 3's merge, and always
+a deploy of its own after D2: the host starts its guests in no order, so
+one deploy of both could let edge send the header before the guest
+accepts it). The full `tests/run`; the deploy, which restarts edge and so
+interrupts every tenant's ingress for the length of that restart. Then:
+every tenant's name answers; the site's four hosts answer; on the pages
+guest, a request from outside to a page of the site makes a row with a
+country, read with `sqlite3`. The time of that reading is `T4`. A
+rollback before the beginning takes edge back first; the counts have not
+begun, so nothing public changes.
+
+**The beginning** is D4's last act, on the first UTC day `D` whose start
+came after `T4`, at any time within that day. On the guest:
+`TMPDIR=/var/tmp runuser -u pages-statistics -- pages-statistics begin --config <the unit's config> --day <D>`;
+expect `done: begun <D>` with its two numbers. Start
+`pages-statistics-count.service` once; then on each of the four hosts the
+three files answer with their types and `max-age=60`, `since` is at or
+after `D`'s start, and the totals are small. A page fetched with a
+marker in its user agent then raises that page's `rotations` in
 `/counts/pages.json` above the count read just before, within ten
-minutes; on the guest (its shell reached as `admin` with the operator
-key, as the song-hosting record did), the journal since the deploy holds
-no marker, `/var/log/caddy` still holds its files and none has grown
-since the deploy, and the health check passes. The time is `T2`:
-collection is live, and G2 opens.
+minutes. The time the first host serves the files is `T5`: the counts
+have begun, and G2 opens. At the first daily release after it,
+`breakdowns.through` is `D`, `countries.since` is not null, and a request
+from a known country has raised that country's count. After the
+beginning, edge is not rolled back without the operator's word: the rows
+that followed would have no country, and they would be public.
 
-**D3, the seeding and the kept logs** (the server part's last step; by
-`SEED`). Pending: nothing runs and the files stay. `yes`: on the guest,
-read the store's row count; run
-`zcat -f /var/log/caddy/access-*.log* | runuser -u pages-statistics -- pages-statistics seed --config <the unit's config>`
-(first list the directory and see that the pattern takes every kept
-file, rolled ones included);
-expect `done:` with its two numbers; run the counting once and read the
-totals and `since`, which is then the first kept hour; then remove
-`/var/log/caddy` and see it gone. `no`: remove `/var/log/caddy` and see
-it gone. Either removal is recorded with the ruling's date. This is the
-one step that removes the kept files.
-
-**D4, the country** (after part 3's merge, and always a deploy of its
-own after D2: the host starts its guests in no order, so one deploy of
-both could let edge send the header before the guest accepts it). The
-full `tests/run`; the deploy, which restarts edge and so interrupts every tenant's ingress for
-the length of that restart. Then: every tenant's name answers; the
-site's four hosts answer; on the pages guest a request's row has a
-country; and at the next daily release `countries.since` is no longer
-null and a request from a known country has raised that country's
-count. A rollback takes edge back first.
-
-**D5, the site** (after part 4's merge, which waits for G2).
-`target/bin/site publish`. Then on each of the four hosts: the
+**D5, the site** (after part 4's merge, which waits for G2, so after
+`T5`). `target/bin/site publish`. Then on each of the four hosts: the
 Statistics page and its twin are served; a page's foot shows a number
 that matches `/counts/pages.json`; `llms.txt` lists the twin and the
-counts' text.
+counts' text; and the page holds no date but the days' own.
 
 **The morning after D2:** the night's archive holds the store, read as
 the pages guest's other state is proven.
@@ -2177,20 +2351,21 @@ the pages guest's other state is proven.
 | Part | Slung when | Merged when |
 | --- | --- | --- |
 | 1 | The operator has approved `COLOPHON` | Built; D1 follows at once |
-| 2 | Now | Built; D2 waits for G1 |
-| 3 | Part 2 is merged | Built; D4 follows D2 |
-| 4 | Now, with publishing off | Built and G2 is open; published apart then |
+| 2 | Again, from this revision, once it is merged | Built; D2 waits for G1 |
+| 3 | Part 2 is merged | Built; D4 follows D2, and the beginning follows D4 on the next UTC day |
+| 4 | Once this revision is merged, with publishing off | Built and G2 is open (the counts have begun); published apart then |
 
 ## Left to the Mayor
 
 - Clearing each rig for its convoy, and holding part 4 at G2: its convoy
-  is slung with publishing off, and its patch is published once D2 is
-  done.
+  is slung with publishing off, and its patch is published once the
+  counts have begun (`T5`).
 - **Task 3.1's check ahead of its part.** It needs nothing of part 2: a
   hand can run that one check from a branch of weforge-infra while part 2
   builds, so that the country's one unproven point is shown by a run
   within minutes. The plan's own attempt in the plan phase did not get
-  the heavy-run lock. The task stays first in part 3 either way.
+  the heavy-run lock. The task stays first in part 3 either way. (Run
+  ahead on 2026-12-12, it passed.)
 - `tests/nixos/pages.nix` is the one VM test both weforge-infra parts
   change, so part 3 is slung on part 2's merge and not beside it.
 - Each deploy's place among the city's other work on weforge-infra's
@@ -2211,6 +2386,7 @@ the pages guest's other state is proven.
 | The country: networks, other names, trust, the order, memory | Task 2.8, subtest 9; Task 3.4 |
 | The ceiling and the counting at the ceiling | Tasks 2.2, 2.8 (subtest 10) |
 | The public files, zeros, whole days, no string of a request | Task 2.3; Task 2.8, subtest 7 |
+| The beginning: nothing public before it, nothing before its day after it | Tasks 2.3, 2.4; Task 2.8, subtest 7; D2 and D4 |
 | The rules | Task 2.3 |
 | The route | Task 2.6 (`pages-caddy-adapt`); Task 2.8, subtest 7 |
 | The backup and a restore | Task 2.8, subtest 8; the morning after D2 |
