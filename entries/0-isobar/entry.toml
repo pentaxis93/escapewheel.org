@@ -2,6 +2,7 @@ number = 0
 name = "Isobar"
 face = "isobar"
 published = 2026-12-06
+instructions_added = 2026-12-12
 tags = [
   "condition:mental-noise",
   "condition:obsession",
