@@ -157,3 +157,26 @@ A change after intake or in the checkout stopped retirement. After
 recovery and comparison with the matching copy, only the held file
 retired. A further sparse intake confirmed its absence. The sibling
 and private blobs stayed outside the checkout.
+
+## Published castings
+
+On December 12, 2026, the canonical `pages` commit
+`f506141e7a6b86103326f7c4023960ef4dafd492` named
+`7a0e2e5177283d582cc6367e8f36cc1474ca9e82` as its source.
+All 19 live entry pages matched that rendering byte for byte. The
+entries, faces, and Wheel were identical at the merge that supplied
+the [writing rule](../../craft/skills/archetypal-invocation/references/cognitive-instructions.md),
+`84b14a74da3da39ae83c24fd788f68285ee5d4e9`.
+
+The [inventory check](../superpowers/plans/2026-12-12-cognitive-instructions.md#task-31-fix-the-ordered-inventory-from-the-published-tree)
+matched the published directories to the source entries and the five
+domains plus the separate list. Efflux and Interval joined the second
+castings after the plan's count. All 19 predate the rule, have a
+statement, and needed a new set in this pass. None awaited recovery.
+Unison stands apart from Perfusion despite the nine in both addresses.
+
+| Casting | Due in order |
+| --- | --- |
+| Second | `0-isobar`, `1-marrow`, `2-calx`, `3-diastole`, `4-lamina`, `5-efflux`, `6-interval` |
+| First | `0-salt-and-void`, `1-panthera`, `2-datum-zero`, `3-tide-basin`, `4-meniscus`, `5-nadir`, `6-cupel`, `7-athanor`, `8-thermal`, `9-perfusion`, `10-diaphane` |
+| Apart | `9-unison` |
