@@ -12,8 +12,9 @@ of the operator's covers is in
 [Answered from silence](#answered-from-silence). Revised the same day to
 two outside reviews, by Gemini 4 Neon and by GPT-6.3 Astra, which gave 42
 findings between them ([The outside reviews](#the-outside-reviews)). The
-revision changed the design in seven places, which the liaison has been
-asked to confirm, and reopened one question that is the operator's
+revision changed the design in seven places. The liaison, as envoy,
+confirmed five of them as proposed and one with a change, and carried the
+seventh to the operator with a question the reviews reopened
 ([Open with the operator](#open-with-the-operator)). The words the public
 reads are drafts until the operator approves them
 ([The public words](#the-public-words)).
@@ -352,11 +353,16 @@ pages guest, written by the collector alone.
 
 **What is kept.** A successful `GET` (status 200 or 304) of a page, of a
 page's twin, or of one of four fixed files: `/feed.xml`, `/llms.txt`,
-`/sitemap.xml`, and `/robots.txt`. Every other request to the site's
+`/sitemap.xml`, and `/robots.txt`; and a successful `GET` (status 200 or
+206) of a song the site holds, at the audio path, by its name of 64 hex
+digits and `.mp3`. The songs are kept by the envoy's ruling, under
+decision 7, so that songs heard can be counted by a later change; no
+count is drawn from them in this one. Every other request to the site's
 hosts is dropped at the collector and leaves nothing: an asset, a file of
-a face's tree, a song, the counts' own files, a `HEAD`, a redirect, and a
-missing address. A missing address's path is a string its requester
-chose, and a scanner's invented paths would otherwise fill the store.
+a face's tree, the counts' own files, a `HEAD`, a redirect, and a missing
+address, a missing song's included. A missing address's path is a string
+its requester chose, and a scanner's invented paths would otherwise fill
+the store.
 
 **The grain is the hour.** A row is one distinct request within one hour
 of UTC, with a count: requests that agree in every field of the row's key
@@ -375,9 +381,9 @@ beside it.
 | --- | --- |
 | hour | The hour of UTC in which the request ended. |
 | host | Which of the four host names was asked. |
-| path | The page's address or the fixed file, by reference. |
-| form | `page`, `twin`, or `file`. |
-| status | 200 or 304. |
+| path | The page's address, the fixed file, or the song, by reference. |
+| form | `page`, `twin`, `file`, or `song`. |
+| status | 200, 206, or 304. |
 | protocol | The HTTP version. |
 | country | Two letters, or empty. |
 | language | A language, with its region where one was given, or empty. |
@@ -685,7 +691,8 @@ part of the two totals that came by `index.md`.
 - The sums hold within a file: the kinds sum to the total rotations, the
   readers' kinds to the witnesses, the forms to both, and the days to
   both. The pages' totals of one run sum to the site's: the four fixed
-  files are no page's, make no rotation, and are in no public count. The
+  files and the songs are no page's, make no rotation, and are in no
+  public count. The
   two JSON files may be one run apart, and each names its own `as_of`.
 
 **`index.md`** gives every number of both files under headings, each
@@ -844,7 +851,19 @@ begin at the deploy. The design recommends seeding, as the server
 part's last step; either way the kept files are then removed, since each
 line is a request to the second with its user agent, which the store's
 own grain rules out. Nothing removes them before the operator has
-answered. This is the operator's, through the liaison.
+answered: the liaison has asked the Mayor to keep the files, and to
+keep `aeaaf70` off `main`, until then. This is the operator's, through
+the liaison, whose pick to them is to seed.
+
+**How coarsely the breakdowns are released.** The design releases the
+breakdowns by source, country, language, device, and name once a day,
+for the site as a whole
+([The counting](#the-counting), and item 10 of
+[Answered from silence](#answered-from-silence)). It is a trade of detail
+and freshness for privacy, and the operator's. The liaison's pick to them
+is to take it. If they choose otherwise, the contract's `breakdowns`
+change their rhythm or their reach, and nothing else of the design
+moves.
 
 ## What changes, by repository
 
@@ -910,8 +929,9 @@ answered. This is the operator's, through the liaison.
 
 Answers the liaison gave as envoy, and choices the design made, that no
 decision, standing decision, or principle of the operator's covers. Each
-gives what was chosen and what it rests on. Items 7 to 13 changed in the
-revision to the outside reviews and await the liaison's word.
+gives what was chosen and what it rests on. Items 7 to 13 came of the
+revision to the outside reviews: the liaison confirmed each as envoy,
+item 9 with a change, and carried item 10 to the operator.
 
 The liaison's answers:
 
@@ -946,7 +966,8 @@ The liaison's answers:
    records under CC0, carries no credit, needs a pinned download of its
    own, and is less accurate.
 
-The design's choices, changed by the reviews:
+The design's choices, changed by the reviews and confirmed by the
+liaison:
 
 7. **The country is read at edge, and no visitor's address reaches the
    pages guest.** The first design brought the address to the pages
@@ -961,28 +982,37 @@ The design's choices, changed by the reviews:
    into a route (decision 3); a path on another site can name a person
    or a private document; and the rules read the host only. This is
    narrower than the envoy's first answer, which kept the path.
-9. **Only successful requests for pages, twins, and four fixed files are
-   kept,** and no byte totals. A scanner's invented paths would
-   otherwise fill the store; the backup doubles the database on the same
-   disk; and requests for assets beside a page's are further evidence of
-   which page was open. Given up: figures for bandwidth, for songs
-   played, and for missing addresses. This narrows decision 7 to what
-   decision 3 and the guest's size allow.
+9. **Only successful requests for pages, twins, four fixed files, and
+   the site's songs are kept,** and no byte totals. A scanner's invented
+   paths would otherwise fill the store; the backup doubles the database
+   on the same disk; and requests for assets beside a page's are further
+   evidence of which page was open. The songs are the liaison's change
+   to the design's proposal, by decision 7: a missing path is still
+   dropped, so the scanner's case does not reach them, and at the hour's
+   grain a song's request says no more than its page's. Given up:
+   figures for bandwidth and for missing addresses. This narrows
+   decision 7 to what decision 3 and the guest's size allow.
 10. **The breakdowns are released once a day, for the site as a whole and
     for whole days,** while the totals and the kinds are released every
     five minutes. Two releases of a detailed table, compared, give one
     request's attributes together on a site with few visits. What
     remains: a day with one visit shows that visit's attributes, and a
-    page's totals move one request at a time.
+    page's totals move one request at a time. It trades detail and
+    freshness for privacy, so the liaison carried it to the operator
+    ([Open with the operator](#open-with-the-operator)); the store keeps
+    the full grain either way, and a finer view can come later without
+    loss.
 11. **A face's own page counts toward its entry,** as a third form beside
     the page and the twin. It names its entry as its canonical address
     and has no foot, so every page that is counted shows its number
     (decision 10). The server counts by address, and the site adds the
     two.
 12. **The user agent is kept whole, cut at 512 bytes,** as decision 6
-    names it. What that leaves is stated in [Limits](#limits): a rare
-    user agent is itself a mark that recurs. The alternative, a reduced
-    description, would give up part of decision 6's redrawing.
+    names it, by the liaison's ruling. What that leaves is stated in
+    [Limits](#limits): a rare user agent is itself a mark that recurs,
+    so a rare client is visible in the store as returning. The
+    alternative, a reduced description, would give up part of
+    decision 6's redrawing.
 13. **Left out of the first release:** a figure of the counts by day (a
     table stands in), a command that lists unnamed strings (a documented
     query stands in), and a file for each page (the pages' counts are one
@@ -1078,8 +1108,10 @@ declared hosts alone, and keeps the guest's protocols.
   definitions say; a request to an undeclared host leaves nothing in the
   store or the journal.
 - A page, its `index.html`, and its twin count as one page; `/counts/`'s
-  own Markdown is no page; a `HEAD`, a redirect, a partial answer, a
-  missing address, an asset, and a counts file leave no row.
+  own Markdown is no page; a `HEAD`, a redirect, a partial answer of a
+  page, a missing address, an asset, and a counts file leave no row. A
+  song the site holds, asked for whole or in part, becomes a row of the
+  form `song` and no rotation; a missing song leaves none.
 - Requests alike within an hour are one row with their count; a request
   that ends after the hour turns is in the later hour; a missing header
   and an empty one make the same row.
@@ -1196,9 +1228,9 @@ a file was checked against that file before it was taken.
 | | Finding | Taken? |
 | --- | --- | --- |
 | 1 | Caddy already writes access logs. | Taken; verified in the pinned module and in weforge-infra's own design. The file logs stop, and the seeding question reopens. |
-| 2 | The store keeps personal identifiers. | Taken: `From` dropped, and every field admitted by a stated form. The user agent stays whole, by decision 6; its residual is stated and put to the liaison. |
+| 2 | The store keeps personal identifiers. | Taken: `From` dropped, and every field admitted by a stated form. The user agent stays whole, cut at a fixed length, by decision 6 and the envoy's ruling; its residual is stated. |
 | 3 | The hour does not prevent putting visits back together. | Taken in part: the referrer's path, the asset requests, and the order of arrival are gone. That a rare user agent recurs cannot be removed while decision 6 stands, and is stated. |
-| 4 | Public aggregates can disclose one request. | Taken: the breakdowns are daily and for the site alone; the residual is stated. |
+| 4 | Public aggregates can disclose one request. | Taken: the breakdowns are daily and for the site alone, and the residual is stated; the trade is with the operator. |
 | 5 | The mask covers a fraction of Caddy's disclosures. | Met another way: no address reaches the pages guest. The journal is still proven empty of a request's data. |
 | 6 | PROXY changes the client address for all of Pages and passes it on. | Met another way: edge sends it for the site's names alone, and what it sends is no visitor's address. |
 | 7 | The socket writer does not give the promised isolation. | Taken: a loopback datagram socket is named, with its failure cases and their proofs. |
@@ -1225,7 +1257,7 @@ a file was checked against that file before it was taken.
 | 28 | The colophon transition and the words overclaim. | Taken: the copy is redrafted, the order is colophon, server, site, and the cache's time is waited out. |
 | 29 | Records and the tests' language. | Taken in part: Status notes, the index, the third place in the bridges design, and ADR 0002 named for the browser tests. A shared record in another repository is left to weforge-infra's own rules, which the plan reads. |
 | 30 | Conclusions exceed the library's support. | Taken: the Library section separates the principles from the design's own judgments. |
-| 31 | The first release is larger than the decisions need. | Taken in most: assets, audio, missing paths, bytes, the command, the figure, and the per-page files are out. The declaration by site stays, since it is the form the guest's audio already has. |
+| 31 | The first release is larger than the decisions need. | Taken in most: assets, missing paths, bytes, the command, the figure, and the per-page files are out. The songs' requests stay, by the envoy's ruling under decision 7. The declaration by site stays, since it is the form the guest's audio already has. |
 
 **Gemini 4 Neon, 11 findings.**
 
@@ -1249,7 +1281,9 @@ a file was checked against that file before it was taken.
   (decision 3).
 - Statistics for any other Pages site, and logging on Pages beyond
   taking up `aeaaf70`.
-- Counts of assets, songs played, bandwidth, or missing addresses.
+- Counts of assets, bandwidth, or missing addresses, and any count of
+  songs heard: the songs' requests are kept, and a later change draws
+  them.
 - A page's breakdowns by source, country, language, or device, and a
   page's counts by day.
 - A figure of the counts over time.
