@@ -5,8 +5,8 @@ Date: 2026-12-12. Status: planned by the hand wheel-statistics on
 day, and revised the same day to an outside review by Gemini 4 Neon (The
 review's round). Revised again the same day by the hand counts-from-zero to
 the operator's decision of 08:11Z that the public counts begin at zero once
-the country is read ([The counts' beginning](#the-counts-beginning)), with
-a second outside review. Slug: `wheel-statistics`. Home:
+the country is read ([The counts' beginning](#the-counts-beginning)), and
+to a second outside review (The review's round). Slug: `wheel-statistics`. Home:
 escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`), which holds this plan,
 the spec, and the shared fixture. Parts 2 and 3 are built in weforge-infra,
 the city's rig of that name.
@@ -122,8 +122,9 @@ How the plan meets it (Decisions 2 and 20):
 - **The beginning is one act on the guest, after D4.** A mode of the
   program, `begin --day <YYYY-MM-DD>`, deletes every row of an hour
   before that UTC day and every string no row then references, and
-  records the day. It refuses a second run, a day after today, and a
-  store in which no row before that day has a country. The deploy step
+  records the day. It refuses another day once the counts have begun, a
+  day after today, and a store in which no row before that day has a
+  country. The deploy step
   runs it on the first UTC day whose start came after edge was shown
   sending, so every count is of a day that began with the country read.
 - **From the beginning, the counting counts only rows from that day,**
@@ -142,7 +143,7 @@ published.
 | --- | --- | --- | --- |
 | `COLOPHON` | Draft: the sentence "The site loads nothing from another host, sets no cookies, and runs no analytics." is removed whole, with nothing in its place. | `site/copy/colophon.md` | Part 1 is slung only once this is approved; other words change Task 1.1's one edit. |
 | `SEED` | `no`, by the operator's decision of 2026-12-12 08:11Z ([The counts' beginning](#the-counts-beginning)). It was pending, with the design recommending `yes`. | Deploy step D3 | Answered: D3 removes the kept logs without seeding, and no seeding mode is built. |
-| `BREAKDOWNS` | Draft: `daily`. | The Nix option `weforge.pages.statistics.breakdowns`, an enumeration of `daily` and `each-run` | `each-run` releases the breakdowns at every counting, through the day of `as_of`. A wider reach (a page's breakdowns) is a later change. |
+| `BREAKDOWNS` | Draft: `daily`. | The Nix option `weforge.pages.statistics.breakdowns`, an enumeration of `daily` and `each-run` | `each-run` releases the breakdowns at every counting, through the day of `as_of`, and would make `W10`'s "through yesterday" untrue, so `W10` changes with it. A wider reach (a page's breakdowns) is a later change. |
 | `W1` | Draft: `Statistics`, the header's and the footer's label. | `STATISTICS_WORDS.label` in `tools/site/src/render.rs`, which `NAV` reads | One string. |
 | `W2` | Draft: `Statistics`, the page's title. | `STATISTICS_WORDS.title`; `title` under `[words]` in the rules file; the first line of the fixture's `index.md` | Two strings, and the fixture's `index.md` with its digest in both repositories. |
 | `W3` | Draft: `Witnesses`, the foot's label. | `STATISTICS_WORDS.foot`, which `page()` writes | One string. |
@@ -302,7 +303,7 @@ Choices the spec leaves to the plan. Each is the plan's own.
    | The store | `/var/lib/pages-statistics/<site>/store.db`, directory mode 0700 |
    | The public files | `/var/lib/pages-counts/site/<site>/` |
    | Where a public file is made | `/var/lib/pages-counts/staging/<site>/` |
-   | The counting's stamp, written after each run that ends well | `/var/lib/pages-statistics/<site>/counted` |
+   | The counting's stamp, written after each run that ends well | `/var/lib/pages-counts/stamp/<site>/counted`, outside the directory Caddy binds and outside the backup |
    | The ceiling | 268435456 bytes (256 MiB), the option `ceilingBytes` |
    | The counting's rhythm | at boot plus one minute, then every five minutes |
    | The collector's memory ceiling | 128 MiB; the counting's, 256 MiB |
@@ -424,7 +425,12 @@ Choices the spec leaves to the plan. Each is the plan's own.
     a beginning within a day would leave the first day partial for good,
     against the copy's sentence that the breakdowns cover whole days. The
     cost is that the page goes public on the first UTC day after D4's
-    check, up to a day later than at D4 itself. The mode takes the day as
+    check, up to a day later than at D4 itself; that the requests with a
+    country between D4's check and that day's start are deleted with the
+    rest, so that the first day is whole; and that on the page's first
+    day its five breakdowns stand empty, since with `Daily` the first
+    release comes at the next midnight, about a day after the page and up
+    to two after D4. The mode takes the day as
     an argument, so that a person may run it at any time within that day,
     and the deploy's record names the day. Its guard, a row with a
     country before the day, holds mechanically that the
@@ -564,9 +570,10 @@ Decisions, and the spec's sections its brief names. The kept logs under
    the breakdowns released by `BREAKDOWNS`; before the beginning it writes
    no public file.
 4. A beginning mode deletes, once, every row before a UTC day and every
-   string no row then references, and records the day; it refuses a
-   second run, a day after today, and a store with no row of a country
-   before the day.
+   string no row then references, records the day, and leaves none of
+   their bytes in the store's files; it refuses another day once begun, a
+   day after today, and a store with no row of a country before the
+   day.
 5. No virtual host of the pages guest keeps an access log in a file and
    Caddy has no place to write one, while the files already kept stay;
    the stream carries the declared hosts' requests alone; nothing of a
@@ -642,7 +649,7 @@ pub struct Row {
     pub host: String,         // the declared name, normalized
     pub path: String,         // the page's address, the fixed file, or the song
     pub form: Form,
-    pub status: u16,          // 200, 206 or 304
+    pub status: u16,          // 200, 206, or 304
     pub protocol: String,
     pub country: String,      // two capital letters, or empty
     pub language: String,
@@ -959,7 +966,11 @@ kind the rules mark as a reader's. `since` is the first hour of any row,
 or null. With `Daily` the breakdowns cover the rows before the day of
 `as_of`, and `through` is the day before, or null where no row is older;
 with `EachRun` they cover every row and `through` is the day of `as_of`.
-`countries.since` is the first hour of a row with a country, or null. A
+`countries.since` is the first hour of a row with a country among the
+rows the breakdowns cover, or null; so with `Daily` it stays null until
+the first daily release after a country was read (revised 2026-12-12: an
+hour within the day of `as_of` would release one request's timing before
+the day's release, and the breakdowns hold the field). A
 classification is computed once for each distinct description and fetch
 together and kept for the run.
 
@@ -978,13 +989,16 @@ directory all the same: a reader of a database in WAL mode writes the
 beginning](#the-counts-beginning)). In the same read transaction the mode
 reads the `meta` row `begun`, which Task 2.4's mode writes as a UTC day,
 `YYYY-MM-DD`. Where it is absent, the mode writes no public file and
-removes any of the three from the public directory. Where it is present,
+removes any of the three from the public directory, a missing file or
+directory being no error. Where it is present,
 the rows passed to `derive` are those of an hour at or after that day's
 start (`WHERE hour >= ?`), so that a row of an earlier hour is in no
-count, should one reach the store after the beginning. A value of another
-form is an error of the run. After each run that ends well, written or dark, the mode
-replaces the stamp `counted` in the store's directory (Decision 4), which
-the health condition of Task 2.6 reads. `derive` itself is unchanged: it
+count, should one reach the store after the beginning. A value that is
+not a real calendar day in that form is an error of the run, which then
+writes no public file and leaves the stamp as it was. After each run that
+ends well, written or dark, the mode replaces the stamp `counted`
+(Decision 4), at the path of a config key this task adds, `stamp`, which
+the counting alone reads, making its directory where it is missing; the health condition of Task 2.6 reads it. `derive` itself is unchanged: it
 counts what it is given.
 
 Tests. In `src/rules.rs`: each first kind by the request its vendor's
@@ -1000,8 +1014,13 @@ byte; an empty store that has begun gives files of zeros with `since`
 null, `through` null, empty lists, and every kind and device at zero; a
 store that has not begun, with rows in it, gives no public file, removes
 a file of the three placed in the public directory beforehand, and
-writes the stamp; a store begun on a day counts none of the rows of an
-earlier hour written into it by hand after the beginning; the sums the
+writes the stamp, and does so with no public directory at all; a
+`begun` of `not-a-day` or `2026-02-30` fails the run, writes no public
+file, and leaves the stamp's time as it was; a run of a begun store
+replaces the stamp; a store begun on a day counts none of the rows of an
+earlier hour written into it by hand after the beginning; with `Daily`,
+a country read only within the day of `as_of` leaves `countries.since`
+null; the sums the
 contract states hold on a store of made-up rows that spans three days,
 both forms, a file, and a song; with `Daily`, a row added in the day of
 `as_of` moves the totals and leaves `breakdowns` byte for byte alike;
@@ -1036,14 +1055,24 @@ Read [The counts' beginning](#the-counts-beginning) and Decisions 2 and
 20. This task builds the mode; it is run once, by hand, at deploy step
 D4's end. Nothing here touches a kept file.
 
-The mode `begin --config <file> --day <YYYY-MM-DD>` opens the store as
-the collector does and, in one write transaction:
+The mode `begin --config <file> --day <YYYY-MM-DD>` reads the config's
+`store` and `ceiling_bytes`, takes today's UTC day from the clock, and
+opens the store as the collector does, the busy timeout set before any
+other statement. `store.rs` gains the method that does the work,
+`Store::begin(&mut self, day: Day, today: Day) -> Result<Begun, Error>`,
+with `today` given so that the tests need no clock, and the mode is
+argument handling and printing alone. A day that is not a real calendar
+day in the form `YYYY-MM-DD` (`2026-02-30`, `2026-1-5`) is a usage error,
+exit 2. In one transaction begun with `BEGIN IMMEDIATE`, so that the
+write lock is taken first and waits on the busy timeout as any writer's
+does, where a read lock upgraded later would fail at once:
 
-1. Where the `meta` row `begun` is set, writes nothing and exits 3 with
-   `refused: the counts have already begun`.
-2. Where the day is after today's UTC day, writes nothing and exits 3
-   with `refused: the day has not begun`. A day not in the form
-   `YYYY-MM-DD` is a usage error, exit 2.
+1. Where the `meta` row `begun` holds another day, writes nothing and
+   exits 3 with `refused: the counts have already begun`. Where it holds
+   this day, it skips to the compaction below: a run that committed and
+   then failed to compact is mended by running it again.
+2. Where the day is after `today`, writes nothing and exits 3 with
+   `refused: the day has not begun`.
 3. Where no row of an hour before the day's start has a country, writes
    nothing and exits 3 with `refused: no country was read before the
    day`. This holds that edge was sending before the counts began.
@@ -1052,27 +1081,35 @@ the collector does and, in one write transaction:
    `request` row references; and inserts the `meta` row `begun` with the
    day.
 
-After the commit it runs `VACUUM` and then
-`PRAGMA wal_checkpoint(TRUNCATE)`, so that the deleted rows' bytes leave
-both the database file and its `-wal` file, and prints
-`done: begun <day>, kept <n> rows, deleted <m>`, fixed words and numbers
-with the day the person gave. `store.rs` gains the
-method that does the transaction (`Store::begin(&mut self, day_start_hour:
-i64, day: &str) -> Result<Begun, Error>`, where `Begun` holds the two
-counts or the refusal), so that the mode is argument handling and
-printing alone. The collector may write while it runs: the transaction
-waits on the store's busy timeout as any writer does, and a row of the
-day written meanwhile is kept.
+**The compaction,** after the commit: `VACUUM`, then
+`PRAGMA wal_checkpoint(TRUNCATE)`, whose result row
+(`busy`, `log`, `checkpointed`) is read and the checkpoint tried again,
+for up to 30 seconds, until `busy` is 0 and the `-wal` file is empty.
+Only then does the mode print
+`done: begun <day>, kept <n> requests, deleted <m> requests`, the counts
+being of `request` rows, and exit 0. Where the compaction does not
+finish, it prints `begun <day>; not compacted: run again` and exits 1;
+the counts have begun, and a second run with the same day compacts. The
+deploy step stops the counting's timer around the run, so that no
+reader holds the checkpoint back. Every message is fixed words, numbers,
+and the day the person gave. The collector may write while the mode
+runs: its rows of the day are kept.
 
 Tests in `tests/begin.rs`, on a store made in the test with rows written
-by `Store::add`: rows of yesterday with and without a country and rows of
-today; `begin` with today's day deletes yesterday's rows and keeps
-today's, and a user agent, a referrer, and a path that only yesterday's
-rows held are in neither the database file nor its `-wal` file, read as
-bytes after the run; the `meta` row holds the day; a second run is refused and changes no row; a
-day after today is refused; a store whose rows before the day have no
-country is refused and changed in nothing; a malformed day is a usage
-error; the output holds no string of any row.
+by `Store::add`, with `today` given: rows of yesterday with and without a
+country and rows of today; `begin` with today deletes yesterday's rows
+and keeps today's, and a user agent, a referrer, and a path that only
+yesterday's rows held are in neither the database file nor its `-wal`
+file, read as bytes after the run; the `meta` row holds the day; a second
+run with another day is refused and changes no row; a second run with
+the same day compacts and changes no row; a day after `today` is
+refused; a store whose rows before the day have no country is refused
+and changed in nothing; a malformed or impossible day is a usage error;
+with a second connection holding a read transaction open, the mode
+waits, then compacts once it is closed, and with it held past 30 seconds
+the mode reports `not compacted` and a later run finishes; with a second
+connection writing rows of today meanwhile, every one of them is kept;
+the output holds no string of any row.
 
 Verify: `flock /var/mnt/scratch/heavy-run.lock tests/run --check pages-statistics rust-format`
 passes.
@@ -1140,7 +1177,8 @@ wanted by `sockets.target`. `pages-statistics.service`: wanted by
 `multi-user.target`, so that it runs from boot and not from the first
 request; requiring and ordered after its socket; `Type=notify`; the mode
 `collect` with the config file the module writes under `/etc`, holding
-every key Task 2.2 names, Decision 4's paths among them and `rules` as
+every key Task 2.2 names and the key `stamp` that Task 2.3 adds, Decision
+4's paths among them and `rules` as
 the package's installed `share/pages-statistics/rules.toml`; the account
 `pages-statistics`; `StateDirectory=pages-statistics` at mode 0700;
 `Restart=always` after 2 seconds; and Decision 4's watchdog, core,
@@ -1204,8 +1242,8 @@ unit, with write access to `/var/lib/pages-counts` as one path and to the
 store's directory (a reader in WAL mode writes beside the database), and
 the same written-out hardening; and its timer, at boot plus one minute
 and five minutes after each run. Directories by tmpfiles:
-`/var/lib/pages-counts`, `site`, `site/<site>`, and `staging/<site>`,
-the account's.
+`/var/lib/pages-counts`, `site`, `site/<site>`, `staging/<site>`, and
+`stamp/<site>`, the account's.
 
 **The route,** for each site, ahead of the audio route and the label
 route in the `https://` site, in the audio route's style. Under the
@@ -1228,7 +1266,7 @@ read-only.
 
 **The health conditions,** fixed words, added to
 `weforge.health.conditions`: the collector's unit is active; the
-counting's stamp `counted` (Decision 4) is younger than 30 minutes; the
+counting's stamp `counted` (Decision 4) exists and is younger than 30 minutes; the
 store's file and its `-wal` file together are smaller than four fifths of
 the ceiling. The second reads the stamp and not `pages.json`, since no
 public file exists before the beginning, from D2 until D4's end (Revised
@@ -1238,9 +1276,11 @@ public file exists before the beginning, from D2 until D4's end (Revised
 `/var/lib/pages-statistics`; `copies` gains the store as `sqlite`;
 `services` gains the socket, the collector, and the counting's timer;
 `stopped` gains the counting's service; `discard` gains
-`/var/lib/pages-counts/site/<site>` and `staging/<site>`, the directories
-beneath the one Caddy binds and never that one itself (reading 9), which
-the counting makes again. The pages guest's `weforge-backup-copies` unit
+`/var/lib/pages-counts/site/<site>`, `staging/<site>`, and
+`stamp/<site>`, the directories beneath the one Caddy binds and never
+that one itself (reading 9), which the counting makes again. The stamp is
+discarded so that, after a restore, the health condition fails until the
+first counting has run (revised 2026-12-12). The pages guest's `weforge-backup-copies` unit
 gets `TMPDIR=/var/tmp`, set here and not in the mixin.
 
 **Checks.** Policy checks `pages-statistics-counting` (the units, the
@@ -1319,7 +1359,10 @@ store with room under the guest's 90 percent condition. The existing
 subtest that lists `/var/lib` inside Caddy's namespace gains
 `pages-counts` (reading 10). Each subtest that searches for a string sends a marker made for
 it, and searches while the failure lasts as well as after it. A helper
-reads the store with `sqlite3` as root; a helper sends a request with
+reads the store with `sqlite3 -readonly`, and a helper writes into it
+with `sqlite3`, each as the account `pages-statistics` by `runuser`, so
+that no side file of the store is ever made by root, which the
+collector and the counting could then not open; a helper sends a request with
 markers in every header the admission table names, in `From`, in a
 cookie, and in the query.
 
@@ -1366,19 +1409,25 @@ Subtests, each named for what it holds:
    no core file and no core entry in the journal, and is started again.
 7. **The beginning, the counting, and the route.** First, before the
    beginning: a counting run ends well, writes the stamp, and writes no
-   public file, and each of the three files under both declared hosts is
-   a 404 with `no-store`. Then the beginning, by the mode as D4 runs it:
-   with no row of a country in the store it is refused; made-up rows of
-   yesterday's hours, one with a country and one with a marker as its
-   user agent, are written by `sqlite3`; a day after today is refused;
-   today's day is taken, and afterwards yesterday's rows are gone, the
-   marker is in neither the store's file nor its `-wal`, the earlier
-   subtests' rows of today are there, and a second run is refused. Then,
-   after a counting run, the three files
+   public file; each of the three files under both declared hosts is a
+   404 with `no-store`; and the guest's health check passes. The stamp
+   set back by 31 minutes fails the health check, and the next counting
+   run mends it. Then the beginning, by the mode as D4 runs it (the
+   counting's timer stopped, `env TMPDIR=/var/tmp` after `runuser`): the
+   subtest reads today's UTC day from the guest's clock and at once sends
+   a fresh set of requests, whose rows are the ones it holds to, so that
+   the subtest does not rest on the earlier subtests' day; with no row of
+   a country in the store the mode is refused; made-up rows of the hours
+   before today's start, one with a country and one with a marker as its
+   user agent, are written; a day after today is refused; today is taken,
+   and afterwards the earlier hours' rows are gone, the marker is in
+   neither the store's file nor its `-wal`, the fresh rows are there, a
+   run with another day is refused, and a run with the same day compacts
+   and changes nothing. Then, after a counting run, the three files
    are served under both declared hosts with their types, `nosniff`, and
    `max-age=60`, hold the contract's opening fields, and their sums hold;
-   the pages' counts match the requests the test sent since the day's
-   start; for the bare path, the path with a slash, an unknown name,
+   the fresh requests' pages have the counts the subtest sent; for the
+   bare path, the path with a slash, an unknown name,
    `/counts%2Fpages.json`, `/counts/%2e%2e/counts/pages.json`, and a
    staging file's name, the answer is a 404 with `no-store`; another
    method is a 405 naming `GET` and `HEAD`; no answer sets a cookie; an
@@ -1402,9 +1451,9 @@ Subtests, each named for what it holds:
    test (the 12-byte signature, `0x21`, `0x11`, the length, the two
    addresses, the two ports), wrapped by `ssl` after it.
 10. **The ceiling,** last, since it fills the disk. Made-up rows are
-    written into the store by `sqlite3`, which the collector's ceiling
-    does not bind, at hours of the beginning's day, so that the counting
-    reads them. Past four fifths of the ceiling the warning's
+    written into the store by the writing helper, which the collector's
+    ceiling does not bind, at hours of the beginning's day, so that the
+    counting reads them; its vacuum runs with `TMPDIR=/var/tmp`. Past four fifths of the ceiling the warning's
     condition fails. At the ceiling the collector's rows stop being
     written, the `dropped:` line's `unwritten` rises, and the store's
     size holds; neither prints a marker. On that store, at its real
@@ -1445,14 +1494,21 @@ escapewheel.org and its repository, for the contract); the units and
 where to read them; the three files and their route; the rules file, and
 that a change of rules is a deploy of the guest; the query that lists the
 commonest descriptions and referrers no rule names, to be read on the
-guest and never published; the ceiling and what happens at it; the
-backup and a restore's steps, and that a restore of a backup made
-before the beginning brings back a store that has not begun, on which
-the beginning is run again with the same day; the beginning mode, that
+guest as the account `pages-statistics` with `sqlite3 -readonly`, and
+never published; the ceiling and what happens at it; the
+backup and a restore's steps, and that once the counts have begun only a
+backup that holds the `meta` row `begun` is restored: one made before the
+beginning brings back a store that has not begun, and the beginning
+cannot be run on it again for that day; the beginning mode, its command
+as D4 runs it, that
 nothing is public before it, and the operator's decision of 2026-12-12,
 with its date and reason, that the public counts begin at zero once the
 country is read; that the kept logs seed nothing, by the same decision,
-and are removed by deploy step D3 alone; and the operator's decision of
+and are removed by deploy step D3 alone; that, once the counts have
+begun, edge is rolled back only after the collector's socket and unit
+are stopped on the pages guest, so that no row without a country enters
+the store, and that collection resumes only when edge sends again; and
+the operator's decision of
 2026-12-02, with its date, that no Pages site keeps an identifier of a
 visitor, with what holds it. In
 `AGENTS.md`, under "Where the work stands", a paragraph for this change
@@ -1654,6 +1710,13 @@ lists, the tenant receives an address that spells the country.
 
 **The policy hash** takes `countryNames` for a tenant that has any, as
 `fallback` is taken.
+
+**One list of names** (added 2026-12-12). A policy check in
+`os/checks.nix`, `pages-country-names`, holds that the pages grant's
+`countryNames` on metal-1 are exactly the hosts of every site the real
+pages guest declares under `weforge.pages.statistics.sites`: a host
+missing from the grant would be counted, and published after the
+beginning, without a country.
 
 **Tests,** in `os/lib/tenants-test.nix`: the validation's refusals, each;
 the rendered backend and the order of the `use_backend` lines, exactly;
@@ -2180,8 +2243,16 @@ a `check`, and each added to the file's opening list of claims:
   top; the kinds', forms', and days' tables, the newest day first; each
   page's row; and a row at the list's end for `/gone/`, which the render
   does not know. It sets no date but the days' own in the By day table:
-  none of the fixture's `as_of`, `since`, `through`, and
-  `countries.since`, in any form, is in the page's text.
+  outside `[data-list="days"]` the page's text holds nothing in the form
+  `YYYY-MM-DD`, and nowhere does it hold the fixture's full times
+  (`as_of`, `since`, `countries.since`). The fixture's days and
+  `through` are the same strings as the table's days, so the test reads
+  outside the table.
+- With `breakdowns.through` null and the breakdowns' lists empty, as on
+  the first day of the counts (a `route` returns the fixture's
+  `site.json` so changed), the totals, the kinds, the forms, the days,
+  and the list are set, the five sections stand with their headings and
+  empty tables, `none yet` is not shown, and the page is whole.
 - With scripts off, a page's foot link lands on its row (the row's `id`
   is the URL's fragment and the element exists) and the link to the
   counts' text is there.
@@ -2297,7 +2368,9 @@ of the three files under `/counts/` is a 404 with `no-store` on each of
 the four hosts; on the guest (its shell reached as `admin` with the
 operator key, as the song-hosting record did), a page fetched once with
 a marker in its user agent raises that page's sum of counts in the
-store, read with `sqlite3` as root, above the sum read just before,
+store, read with `runuser -u pages-statistics -- sqlite3 -readonly`
+(never as root, whose side files the services could not open), above
+the sum read just before,
 within a minute; the counting's stamp is younger than ten minutes; the
 journal since the deploy holds no marker; `/var/log/caddy` still holds
 its files and none has grown since the deploy; and the health check
@@ -2316,26 +2389,34 @@ one deploy of both could let edge send the header before the guest
 accepts it). The full `tests/run`; the deploy, which restarts edge and so
 interrupts every tenant's ingress for the length of that restart. Then:
 every tenant's name answers; the site's four hosts answer; on the pages
-guest, a request from outside to a page of the site makes a row with a
-country, read with `sqlite3`. The time of that reading is `T4`. A
-rollback before the beginning takes edge back first; the counts have not
-begun, so nothing public changes.
+guest, a request from outside to a page of each of the four hosts makes
+a row with a country, read as D2 reads the store. The time of the last
+reading is `T4`. A rollback of edge before the beginning takes edge back
+first; nothing public changes, since the counts have not begun, but a
+rollback after `T4` voids `T4`: a new `T4` is read after edge is
+deployed again, and the beginning's day moves with it.
 
 **The beginning** is D4's last act, on the first UTC day `D` whose start
-came after `T4`, at any time within that day. On the guest:
-`TMPDIR=/var/tmp runuser -u pages-statistics -- pages-statistics begin --config <the unit's config> --day <D>`;
-expect `done: begun <D>` with its two numbers. Start
-`pages-statistics-count.service` once; then on each of the four hosts the
-three files answer with their types and `max-age=60`, `since` is at or
-after `D`'s start, and the totals are small. A page fetched with a
-marker in its user agent then raises that page's `rotations` in
-`/counts/pages.json` above the count read just before, within ten
-minutes. The time the first host serves the files is `T5`: the counts
-have begun, and G2 opens. At the first daily release after it,
-`breakdowns.through` is `D`, `countries.since` is not null, and a request
-from a known country has raised that country's count. After the
-beginning, edge is not rolled back without the operator's word: the rows
-that followed would have no country, and they would be public.
+came after `T4`, at any time within that day. On the guest: first, a
+request from outside to a page of the site makes a row of day `D` with a
+country, so edge is still sending; then stop `pages-statistics-count.timer`;
+run
+`runuser -u pages-statistics -- env TMPDIR=/var/tmp pages-statistics begin --config <the config file the collector's unit names> --day <D>`;
+expect `done: begun <D>` with its two numbers (on `not compacted`, run
+it again with the same day); start `pages-statistics-count.service`
+once, and the timer again. Then on each of the four hosts the three files
+answer with their types and `max-age=60`, with `since` at or after `D`'s
+start and small totals. A page fetched with a marker in its user agent
+then raises that page's `rotations` in `/counts/pages.json` above the
+count read just before, within ten minutes. The time the first host
+serves the files is `T5`: the counts have begun, and G2 opens. At the
+first daily release after it, `breakdowns.through` is `D`,
+`countries.since` is not null, and a request from a known country has
+raised that country's count. The night's archive after the beginning
+holds the store with its `meta` row `begun`. After the beginning, edge is
+not rolled back without the operator's word, and then only once the
+collector's socket and unit are stopped on the pages guest: rows that
+followed without a country would be public.
 
 **D5, the site** (after part 4's merge, which waits for G2, so after
 `T5`). `target/bin/site publish`. Then on each of the four hosts: the
@@ -2423,7 +2504,7 @@ are the plan's own, and the VM tests carry them. The library holds
 nothing on SQLite's own versioning, on tests of a stalled or absent
 consumer, of dropped datagrams, or of a full store, or on tests of whole
 systems on virtual machines. The record lists three corrections to the
-catalogue.
+catalog.
 
 ## The review's round
 
@@ -2455,3 +2536,28 @@ operator's or a ruling of the envoy's.
 | 14 | The parameters' places and reach; words no parameter held; dates on the page. | Taken in part: the label and the title are two fields, the foot's word and the title's and credit's reach are corrected, and `W8` and `W9` name the words the plan had left to a builder. Declined: slots on the page for `as_of`, `since`, and the breakdowns' dates. The spec gives the page no date and places those four in the two files and the counts' text. |
 | 15 | No test through Caddy of a host's case, port, or last dot; a fetch refused was only a bad body; the tests' server has no type for `.md`. | Taken, each. |
 | 16 | The one unproven point waits behind all of part 2. | Taken in part: the task stays first in part 3, as the plan's charge sets it, and the Mayor may have its one check run ahead by a hand (Left to the Mayor). |
+
+## The second review's round
+
+One review of this revision at commit `cf459bc1`, run read-only from the
+checkout on one brief, by a model of another family than the revision's
+author. The run's own record names the model: the Antigravity run's
+transcript names `gemini-4-neon-high` for every one of its 12 steps
+(agy 1.5.20, Orchestrator (Neon), planner Gemini 4 Neon at high effort).
+It gave 10 findings, 7 of them called blocking, and found the public-text
+rules, the Library section and its record, and the cross-references
+clean. Each finding that cites a file was checked against that file
+before it was taken. None changes the operator's decision.
+
+| | Finding | Taken? |
+| --- | --- | --- |
+| 1 | The beginning's transaction would upgrade a read lock and fail at once under a writer; the checkpoint's result row was unread; a failure after the commit could not be mended by a second run; no test of a concurrent connection; `today` from the clock in the store's method. | Taken, each: `BEGIN IMMEDIATE`, the busy timeout first, the checkpoint read and retried, a run with the same day compacts, the counting's timer stopped around the run, `today` passed in, a real calendar day required, the counts named as requests', and tests with a second connection. |
+| 2 | The test that the page holds none of the fixture's dates would fail, since the fixture's days and `through` are the table's. | Taken: the test reads outside the days' table, and the full times nowhere. |
+| 3 | A rollback of edge after `T4` leaves the guard satisfied; one host checked of four; no containment for a rollback after the beginning. | Taken, each: a rollback voids `T4`, D4 reads a row of day `D` with a country before the beginning and a row for each host, a policy check holds the grant's names to the declared hosts (Task 3.3), and the collector is stopped before any later rollback. |
+| 4 | `sqlite3` run as root can leave side files the services cannot open; `TMPDIR` set before `runuser` may be dropped. | Taken: every reading and writing of the store is as the account, and `env TMPDIR` follows `runuser`. |
+| 5 | A backup made before D4 cannot be begun again for the same day; a stamp in the backed-up directory shows health green after a restore. | Taken: only a backup holding the beginning is restored once the counts have begun, the archive after the beginning is checked for it, and the stamp lies in a discarded directory. |
+| 6 | `countries.since` could release one request's hour within a day; a file's or a song's row could set `since`; a missing public directory and a malformed `begun` were not covered. | Taken in part: `countries.since` is read over the rows the breakdowns cover, and the dark run's edge cases are specified and tested. Declined: `since` stays the first hour the store holds, as the contract defines it; after the beginning it falls on the beginning's day either way. |
+| 7 | The health condition before the beginning was not tested; the subtest could fail across a UTC midnight; `since` is null right after a midnight beginning. | Taken, each: the subtest checks the health before the beginning and a stale stamp, holds to fresh requests sent after reading the day, and D4 reads `since` after a request. |
+| 8 | Two costs of a midnight beginning were not stated: empty breakdowns on the first day, and the requests between D4 and midnight deleted. | Taken: Decision 20 states both, and a browser test holds the first day's empty breakdowns. |
+| 9 | The spec lacked dated lines on the rollback's supported state, on a restore, and among its proofs. | Taken, each. |
+| 10 | The status line, `W10` against `each-run`, the keys the beginning reads, and two older slips of spelling and punctuation. | Taken, each, but one. Declined: a literal path for the config file. Task 2.5 chooses that path, and D4 names it as the one the collector's unit names. |

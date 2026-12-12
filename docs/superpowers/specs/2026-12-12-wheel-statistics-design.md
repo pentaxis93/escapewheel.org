@@ -374,7 +374,10 @@ Collection goes live with step 1, and until step 2 the country is empty.
 The country begins when step 2 lands, as the change's next step, so the
 change to the ingress every tenant shares does not hold the first deploy
 back. The order is the guest first and edge second, and a rollback takes
-them in reverse; the state between is a supported one.
+them in reverse; the state between is a supported one. (2026-12-12,
+decision 12: the counts begin after edge's step, so the state between is
+private. Once they have begun, edge is rolled back only after the
+collector is stopped, since rows without a country would be public.)
 
 ### The store
 
@@ -481,7 +484,10 @@ state directory declared so that the archive holds it. It contains what
 the store admits and nothing else. A restore stops the collector, its
 socket, and the counting, removes the database's side files and the
 public counts, brings the database back, and starts them; the first
-counting then writes the counts again.
+counting then writes the counts again. (2026-12-12, decision 12: once the
+counts have begun, only a backup holding the beginning is restored; one
+made before it brings back a store that has not begun, of which nothing
+is public.)
 
 **Its schema carries a version,** and a later change of shape migrates it
 in place.
@@ -1143,7 +1149,7 @@ derivation every five minutes is cheap, or how far rows can still be
 joined. Those are the design's own, and the proofs and the limits carry
 them. The library holds nothing on web analytics as such: on telling a
 browser from a program, on referrer spam, or on passing a country
-through a proxy. The record lists four corrections to the catalogue.
+through a proxy. The record lists four corrections to the catalog.
 
 ## How it is proven
 
@@ -1222,6 +1228,13 @@ configuration in front of the pages guest:
   whole days only and do not move within a day; no string of a made-up
   request but a page's address is in any public file, a language of a
   valid form that is in no list included.
+- (2026-12-12, decision 12.) Before the beginning, a counting run writes
+  no public file and the three are a 404 that is not cached, while the
+  health conditions hold. The beginning deletes every row before its day
+  and every string only those rows held, leaving none of their bytes in
+  the store's files, keeps the rows of its day, and refuses another day,
+  a day not yet begun, and a store in which no country was read before
+  the day.
 - The program's own tests hold the rules: each first kind by a request
   taken from its vendor's documentation; the order of the rules, with a
   browser's user agent that carries an agent's word, and a preview's
