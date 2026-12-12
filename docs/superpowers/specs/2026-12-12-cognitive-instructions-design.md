@@ -13,6 +13,23 @@ carried through. The studies keep the occasion at the center of the
 craft, and the independent trial before the first public merge protects
 the live circle.
 
+## Intent
+
+Give each casting a short work for attention alongside its face and
+any song. Make it at gathering, deliver the words during the wear,
+and carry them intact to the published entry. Let a part that waits
+follow the others. Give each earlier casting its own dated addition
+under the same craft.
+
+## Non-goals
+
+The mark, its two renderings, and the two operations stand. The
+instructions add no rule of reduction, stage, or requirement for
+publication. Keep the ceremony private and the live circle out of
+trials. Leave the interview, the voice of Field notes, the door,
+and the choice of writer alone. An addition leaves all earlier work
+and its record intact and initiates no send.
+
 ## What a working gives to attention
 
 A face can catch the eye many times in a day. A song can come back to
