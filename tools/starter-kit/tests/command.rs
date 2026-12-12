@@ -139,6 +139,7 @@ fn the_output_must_name_a_file_outside_the_checkout() {
     let guide = f.audio.join("private.txt");
     fs::write(&guide, GUIDE).unwrap();
     refused(build(&f, &guide, Path::new("private.zip")), "outside");
+    refused(build(&f, &guide, Path::new("")), "filename");
 }
 
 #[cfg(unix)]
@@ -167,4 +168,91 @@ fn the_external_files_cannot_be_hard_links_to_checked_in_files() {
     fs::hard_link(f.audio.join(format!("{}.mp3", sha256(&clip(3)))), other).unwrap();
     refused(build(&f, &guide, &out), "03 2-calx");
     assert!(!out.exists());
+}
+
+#[test]
+fn the_same_album_survives_a_rebuild_and_a_failed_replacement() {
+    use std::{
+        io::Read,
+        time::{Duration, UNIX_EPOCH},
+    };
+    let f = fixture();
+    let guide = f.audio.join("private.txt");
+    let first = f.audio.join("first.zip");
+    let second = f.audio.join("second.zip");
+    fs::write(&guide, GUIDE).unwrap();
+    let result = build(&f, &guide, &first);
+    assert!(result.status.success() && result.stderr.is_empty());
+    let bytes = fs::read(&first).unwrap();
+    assert_eq!(result.stdout, digests(&bytes).as_bytes());
+
+    // Recreate the seven files in reverse order, with unrelated files beside them.
+    let mut files = Vec::new();
+    for n in 1..=7 {
+        let data = clip(n);
+        let path = f.audio.join(format!("{}.mp3", sha256(&data)));
+        fs::remove_file(&path).unwrap();
+        files.push((path, data));
+    }
+    for (path, data) in files.into_iter().rev() {
+        fs::write(path, data).unwrap();
+    }
+    fs::write(f.audio.join("unrelated.mp3"), b"unrelated file").unwrap();
+    let then = UNIX_EPOCH + Duration::from_secs(900_000_000);
+    for entry in fs::read_dir(&f.audio).unwrap() {
+        fs::File::open(entry.unwrap().path())
+            .unwrap()
+            .set_modified(then)
+            .unwrap();
+    }
+    for entry in fs::read_dir(f.root.join("entries")).unwrap() {
+        fs::File::open(entry.unwrap().path().join("entry.toml"))
+            .unwrap()
+            .set_modified(then)
+            .unwrap();
+    }
+    let repeat = build(&f, &guide, &second);
+    assert!(repeat.status.success() && repeat.stderr.is_empty());
+    assert_eq!(repeat.stdout, result.stdout);
+    assert!(fs::read(&second).unwrap() == bytes);
+
+    let mut zip = zip::ZipArchive::new(fs::File::open(&second).unwrap()).unwrap();
+    assert_eq!(zip.len(), 9);
+    let mut playlist = String::new();
+    let mut names = String::new();
+    for i in 0..zip.len() {
+        let mut file = zip.by_index(i).unwrap();
+        let name = file.name().unwrap().into_owned();
+        assert!(!name.contains(['/', '\\']));
+        let mut data = Vec::new();
+        file.read_to_end(&mut data).unwrap();
+        match i {
+            0 => {
+                assert_eq!(name, "Guide.txt");
+                assert_eq!(data, GUIDE.as_bytes());
+            }
+            1 => {
+                assert_eq!(name, "Album.m3u8");
+                playlist = String::from_utf8(data).unwrap();
+            }
+            _ => {
+                assert_eq!(
+                    name,
+                    format!("{:02} {}.mp3", i - 1, common::TRACKS[i - 2].1)
+                );
+                names.push_str(&name);
+                names.push('\n');
+                assert!(data == clip(i - 1));
+            }
+        }
+    }
+    assert_eq!(playlist, names);
+
+    let at = f.root.join("entries/2-calx/entry.toml");
+    let facts = fs::read_to_string(&at).unwrap();
+    fs::write(at, facts.replace(&sha256(&clip(3)), &sha256(&clip(10)))).unwrap();
+    let replacement = f.audio.join("replacement.zip");
+    refused(build(&f, &guide, &replacement), "03 2-calx");
+    assert!(!replacement.exists());
+    assert!(fs::read(first).unwrap() == bytes);
 }

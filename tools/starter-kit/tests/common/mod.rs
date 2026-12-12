@@ -44,6 +44,16 @@ pub fn clip(n: usize) -> Vec<u8> {
     bytes
 }
 
+pub const TRACKS: [(&str, &str); 7] = [
+    ("Isobar", "After the Squall"),
+    ("Marrow", "Sun on the Hide"),
+    ("Calx", "White in the Kiln"),
+    ("Diastole", "First Taste of Morning"),
+    ("Lamina", "Where the Current Turns"),
+    ("Efflux", "The Easy Drop"),
+    ("Interval", "Clear Across the Room"),
+];
+
 pub fn fixture() -> Fixture {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path().join("source");
@@ -54,18 +64,10 @@ pub fn fixture() -> Fixture {
         root,
         audio,
     };
-    for (n, (name, title)) in [
-        ("Isobar", "After the Squall"),
-        ("Marrow", "Sun on the Hide"),
-        ("Calx", "White in the Kiln"),
-        ("Diastole", "First Taste of Morning"),
-        ("Lamina", "Where the Current Turns"),
-        ("Efflux", "The Easy Drop"),
-        ("Interval", "Clear Across the Room"),
-        ("Other", "Another song"),
-    ]
-    .into_iter()
-    .enumerate()
+    for (n, (name, title)) in TRACKS
+        .into_iter()
+        .chain([("Other", "Another song")])
+        .enumerate()
     {
         let station = if name == "Other" { 2 } else { n };
         f.recording(station, name, title, &clip(n + 1));
