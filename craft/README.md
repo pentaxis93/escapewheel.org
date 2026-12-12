@@ -1,9 +1,7 @@
 # sigil-craft
 
-The craft of the Wheel's archetypal invocation, as skills: calling a force
-into oneself by a worn face and a sung song, one working of the Wheel at a
-time, and the
-crafting circle in which every working is made.
+These skills hold the craft of the Wheel's archetypal invocation and
+the crafting circle in which each working is made.
 
 The craft is kept under `craft/` in escapewheel.org's public repository.
 The operator decided this on 9 December 2026, superseding their decision of
@@ -12,15 +10,26 @@ and each published commit names the rules that checked it.
 
 ## A working
 
-A working is one station of the Wheel, made into a watch face and a song.
-Its life has four acts. A statement of intent is formulated and locked. The
-statement is reduced to its mark, and rendered twice in one build: built
-into a face on the watch, and cast as a song. The face is worn, and the
-operator notes what the wear brings, asking, when they want, what something
-is. An interview follows the wear and writes the field notes, the private
-and the public, which finish the working's entry for escapewheel.org.
-Each act is a circle in `sigil-workings`, where
-the working's folder holds everything the circle makes.
+A statement of intent is formulated and locked. The same bare line
+begins the build. Its mark is rendered twice, in a face on the watch
+and in a song. When the validated face and its rule check out, the
+act gathers the work and writes the cognitive instructions for this
+casting. The face alone decides when the working is `built`.
+
+The build's act takes the locked line, its reading, and the finished forms.
+It saves `entry/instructions.md`, records the state and writing day
+in `working.toml`, and gives the words in full with the ready parts.
+A request to finish an outstanding set before publication brings back
+the act alone, with the same [rule for writing and saving the instructions](skills/archetypal-invocation/references/cognitive-instructions.md)
+and the stage unchanged. A request to send calls for step 4
+of `circle-closing` alone. For a published casting `circle-opening`
+gives the link to the instructions or says they are still due.
+
+The operator wears the face and notes what the wear brings, asking,
+when they want, what something is. An interview follows the wear and
+writes the private and public Field notes, which finish the entry for
+escapewheel.org. Each act is a circle in `sigil-workings`, where the
+working's folder holds everything the circle makes.
 
 ## The skills
 
@@ -32,7 +41,7 @@ The craft:
 | Skill | Its act |
 | --- | --- |
 | `archetypal-correspondences` | formulates the statement, from the archetype to the locked `THIS MY WISH`, and writes the entry's first three sections |
-| `archetypal-invocation` | holds what a formulation, a build and its renderers share; performs a build's act, reducing the locked statement to its mark and gathering what its two renderers make; reads the wear back |
+| `archetypal-invocation` | holds what a formulation, a build, and its renderers share, reduces the locked statement to its mark, gathers both renderings, writes and delivers the cognitive instructions, and reads the wear back |
 | `pujie-sigils` | the face's renderer: builds the face on the watch through Pujie, and writes its notes and its entry's Morphology and Reflections |
 | `suno-sigils` | the song's renderer: renders the statement as a song through Suno, keeps its audio, and writes its notes and its entry's Song and Sonic Transmutation |
 
@@ -41,7 +50,7 @@ The circle:
 | Skill | Its act |
 | --- | --- |
 | `circle-opening` | opens a circle: finds the working and the act, and loads what the act needs |
-| `circle-closing` | closes it: writes what the circle made, records a wear's close where no interview did, logs it, commits and pushes, and sends a finished song to the operator's phone |
+| `circle-closing` | writes what the circle made, records a wear's close where needed, logs the circle, commits and pushes, and sends the newly ready song, instructions, or both to the operator's phone |
 | `working-note` | keeps one observation from the wear, as the operator said it |
 | `wear-interview` | gathers, after the wear, what its Field notes still lack, and records the wear's close |
 | `field-notes` | writes the private and the public Field notes, as the interview's second half, and a published working's again; records the wear's close where nothing has |

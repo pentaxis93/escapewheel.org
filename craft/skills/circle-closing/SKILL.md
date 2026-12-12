@@ -1,17 +1,17 @@
 ---
 name: circle-closing
-description: Close the crafting circle. Use when the operator says the circle is done, says "close", "close the circle" or "seal", or ends a session in sigil-workings, and at once after a circle opened only to jot has kept its note. Writes into the working's folder what exists only in the conversation, logs the circle, commits and pushes the folder, and sends a working's finished song and its lyrics to the operator's phone.
+description: Close the crafting circle. Use when the operator says the circle is done, says "close", "close the circle", or "seal", or ends a session in sigil-workings, and at once after a circle opened only to jot has kept its note. Writes into the working's folder what exists only in the conversation, logs the circle, commits and pushes the folder, and sends the newly ready song, cognitive instructions, or both to the operator's phone. Use step 4 alone for an explicit send or repeat.
 ---
 # Circle Closing
 
 The circle did its work. Before it ends, everything it made is in the
 working's folder, the circle is logged, and the folder is committed and
-pushed. All of it stays in the folder. Where the circle brought a working
-to its face and its song both, the song then goes to the operator's phone.
+pushed. All of it stays in the folder. Send the parts this circle brought
+to readiness to the operator's phone.
 
-Say only what matters: what the circle left in the folder, a failure, the
-song sent, and that the circle is closed. A circle opened to jot says only
-that it is closed.
+Say what the circle left in the folder, what went to the phone, any
+failure, and that the circle is closed. A circle opened to jot says
+only that it is closed.
 
 A circle that waited on the operator's word and was never given an act has
 no working's folder. Its one act is to commit `.agents/escapewheel.org` where the
@@ -29,15 +29,15 @@ write now into the file where it belongs.
   candidates set aside and why, and the aesthetic and somatic seeds that
   surfaced, for the build to draw on.
 - After a build, `crafting-notes.md` holds the cues pointed out at delivery
-  and the operator's first reaction to the face, and `song-notes.md`, where
-  a song was cast, their first reaction to the song, each in their words;
-  the first reactions are for the interview to draw on.
+  and the operator's first reaction to the face. At the song's first
+  delivery, `song-notes.md` holds their first reaction to the song.
+  Keep both first reactions in their words for the interview to draw on.
 
 Bring `stage` in `working.toml` true:
 
 | What this circle did | `stage` |
 | --- | --- |
-| the face was validated and its notes written | `built` |
+| the validated face and its rule checked out for the first time | `built` |
 | the face was put on, or a first observation was noted | `wearing` |
 | an interview was recorded, of a working not published | `interviewed` |
 | a published working was interviewed, or its field notes were written again | unchanged: `published` |
@@ -63,8 +63,10 @@ only moment the log is written.
 - Craft: <the short commit of escapewheel.org this circle opened on>
 ```
 
-The next circle's opening reads `Waits:`. A rendering that waits, the face
-or the song, is named on the `Waits:` line, as is a song's cover not kept.
+The next circle's opening reads `Waits:`. Name each part still due on
+that line, whether face, song, audio, cover, or cognitive instructions.
+For the instructions say whether writing or recovery waits. Leave
+earlier builds with neither key to the work after publication.
 The log holds only the circle's act, what it left, what waits and the
 craft's commit; the statement, the observations and whatever is private to
 a person stay in the working's own files.
@@ -98,20 +100,48 @@ Both of the last two print nothing when the circle is closed. If the push
 fails, say that the circle is closed but not yet pushed to GitHub; the next
 opening seals it.
 
-## 4. Send the song to the phone
+## 4. Send the ready parts to the phone
 
 The operator hears a working's song first from their phone, so a crafting
 that reaches its end sends it there (the operator's decision of 11
-December 2026). Where this circle built the face or kept the song, and
-`working.toml` now holds both `face` and `[song]`, call the keeper's tool
-`send_song` with the working's folder, `<number>-<name>`, as its
-`working`. The keeper makes the two files from
-the folder, the song's MP3 and its lyrics, and sends those alone.
+December 2026). After the push step, even where the push itself waits,
+send once for just what this circle brought to readiness. Both parts
+require a validated face whose rule checks out. Each kept song is ready
+with its MP3 and lyrics, even when the face came last. The instructions
+are ready once saved and checked for that face. For a restored set
+take the send decision from **The instructions on a return** in
+`archetypal-invocation`.
 
-The send follows the push, so the circle is closed whatever it answers.
-Where the keeper answers that the song went, say so in a line. Where it
-answers with a failure, give its answer in a line, so that the operator can
-ask for the send again. A later circle asked for it makes this same call
-at once, as its act.
+Use the keeper's `send_working(working, parts)`. Give `working` the
+casting's folder name, including any suffix for a later casting.
 
-Say that the circle is closed.
+| Newly ready | Call | Files in order |
+| --- | --- | --- |
+| Both parts | `send_working(working, "both")` | MP3, lyrics, instructions |
+| Instructions alone | `send_working(working, "instructions")` | Instructions |
+| Song alone, including a late song | `send_working(working, "song")` | MP3, lyrics |
+| Neither | Skip the call | None |
+
+The instructions go as `<working> - instructions.txt`, the exact bytes
+of the saved file. An ordinary later close leaves earlier sends standing.
+
+On an explicit request to send or repeat, perform this step alone at
+once for the named casting and just the parts requested. Resolve the
+casting first by `circle-opening`, which answers a request for published
+instructions with a lookup. That leaves just the song for the phone
+on a combined request for published work.
+
+Count the MP3 and lyrics together as one part, even on a repeat.
+For a request for one file of that pair, offer the pair and wait
+for the operator's word. Where the parts meant are unclear, ask which.
+Use the table for the whole phone request. Where a requested part
+still waits, hold the phone request together and say what waits.
+Leave the sources and the check of all the files to the keeper.
+The earlier `send_song(working)` remains available for an explicit
+song request with the same meaning.
+
+Say which files went. On failure give the files sent, what remains,
+and why. Leave the close and the work intact. Take a repeat, even
+after an uncertain transfer, only at the operator's word.
+
+At the end of a closing, say that the circle is closed.

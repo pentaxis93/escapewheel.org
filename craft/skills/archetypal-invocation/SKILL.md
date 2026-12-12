@@ -1,20 +1,21 @@
 ---
 name: archetypal-invocation
-description: "The craft of the Wheel's archetypal invocation, calling a force into oneself by a worn face and a sung song. Loaded by circle-opening for a formulation (with archetypal-correspondences), for a build, for a reading of the wear, and for a request about a working's song; and by each of a build's two renderers. Holds what those acts share (the voice, the one sigil and its two renderings, the working's place on the Wheel, the published Wheel and orientation, the tagging rules, the entry's common rules), and performs a build's act: it reduces the locked statement to its mark, starts the face's and the song's renderers, checks each rendering against the mark, and gathers what they made. It also reads the wear back when the operator asks what something is."
+description: "The craft of the Wheel's archetypal invocation. Loaded by circle-opening for a formulation (with archetypal-correspondences), a build, a reading of the wear, a request about a song, or a return to finish cognitive instructions. Each renderer also loads it for the rules they share. In a build the act reduces the locked statement to its mark, starts the face's and the song's renderers, checks each rendering against the mark, gathers their work, and writes and delivers the cognitive instructions. It also reads the wear back when the operator asks what something is."
 ---
 # Archetypal Invocation
 
 Archetypal invocation is calling a force into oneself by a worn face and a
-sung song. A working goes wish, mark, face and song, wear. This skill holds
-what a formulation, a build and its renderers share, and the acts of its
-own: a build, which reduces the locked statement to its mark and gathers
-what its two renderers make, and reading the wear back.
+sung song. This skill holds what a formulation, a build, and its renderers
+share. The build's act gathers the two renderings and gives the working a
+third part, its cognitive instructions. The same skill reads the wear back.
 
 ## Reference
 
 - `references/site_entry_standard.md`: the entry's common rules. Every act
   that writes a section of the entry loads it by a step of its own, before
   it writes.
+- Load `references/cognitive-instructions.md` to compose, save, and
+  check the instructions for one casting.
 - `references/youtube-package.md`: the publishing package the act gathers
   for YouTube, its form, and its description.
 
@@ -252,8 +253,9 @@ A build is one act with two renderers. The act is the session the operator
 is in; each renderer is a subagent of it, in a context of its own:
 `face-renderer`, which follows `pujie-sigils`, and `song-renderer`, which
 follows `suno-sigils`. Every line of both renderings is its renderer's. The
-act alone writes `working.toml`, and it alone commits. Every tool of
-Pujie's, Suno's and the keeper's is its renderers' to call.
+act alone writes `working.toml`, and it alone commits. The renderers call
+Pujie's, Suno's, and the keeper's tools for the two renderings. The
+closing calls the keeper for the send.
 
 A renderer reads a file by its absolute path alone, and cannot list a
 folder. So the act hands a renderer the absolute path of the working's
@@ -293,10 +295,21 @@ files the opening read, and these alone.
    **Checking a rule** and **A row that differs**: a renderer's difference
    on the mark, the song's return before its cast, and a row that differs.
    Each concerns the mark and a rule's arithmetic alone.
-7. **Gather**, when each renderer has returned its rendering:
-   - Write `working.toml`: `face`, `tags` and `stage = "built"` from the
-     face's return; and from the song's, once its audio is kept, `[song]`,
-     whole or not at all:
+7. **Gather** each rendering as it returns. Check `working.toml` against
+   any `entry/instructions.md` by **The instructions on a return** below.
+   Keep the parts just brought to readiness for step 4 of
+   `circle-closing`.
+   - Check the face's rule by **Checking a rule** below, against the mark
+     and each row read back from the validated face. For a song cast under
+     a rule, confirm the lyric recorded as sent is the lyric checked before
+     the cast. Take from the song's return each row in which the kept
+     recording departs from the rule.
+   - The face alone decides `built`. At the first gathering where the
+     face is validated and its rule and every row agree, write `face`,
+     `tags`, `stage = "built"`, and `instructions = "pending"` in
+     `working.toml`, above every table. Gather the song whenever its audio
+     is kept, even if the face still waits. Write the whole `[song]` table
+     from its return.
 
      ```toml
      [song]
@@ -323,29 +336,25 @@ files the opening read, and these alone.
      language = "…"  # the lyric's language; absent for a wordless song
      ```
 
-     `stage` is untouched by the song: a working is `built` when its face
-     is validated.
    - Once `face`, `[song]`, `[song.cover]`, and `[song.youtube]` all stand,
      load `references/youtube-package.md` and write `release/youtube.json`
      by its rule, whole or not at all. Every value in it is one the
      renderers returned or the package's form fixes.
-   - Read each rendering once for the other. The lyric, the title, and
-     YouTube's tags take their words of a watch or of telling time from the
-     statement alone; the face's name and cues come wholly from the face's
-     own root; and every reason in either's notes names its own rendering's
-     root alone.
-   - Check each rendering against the mark. The face's return carries
-     its rule and the values read back from the validated face, in the
-     rows' order: check the rule, by **Checking a rule** below. Where a
-     song was cast under a rule, the rule was checked before the cast:
-     confirm that the lyric its notes record as sent is the lyric checked,
-     and take from its return each row in which the kept recording departs
-     from the rule. Deliver only when the face's rule stands and every row
-     of it agrees.
-   - Tell the operator in one delivery the face's name, its cues and the
-     offer to install it, and the song's title, where to hear it and its
-     reservation where it has one.
-   - Commit the folder and push it:
+   - Once both renderings stand, read each once for the other. The lyric,
+     the title, and YouTube's tags take their words of a watch or of
+     telling time from the statement alone. The face's name and cues come
+     wholly from the face's own root. Every reason in either's notes names
+     its own rendering's root alone.
+   - At the first successful gathering of the face, **make the
+     instructions** as below. Use a song already kept at that gathering.
+     A song still in the making can join the delivery when it stands.
+     While the face waits, keep the song for that gathering.
+   - Once the face stands, give the operator the ready parts together.
+     Name the face and its cues and offer to install it. For the song,
+     give its title, where to hear it, and any reservation. Give the
+     saved instructions in full from the file just checked.
+   - Say what waits and carry it to the closing's `Waits:` line.
+   - Commit the folder with all that stands and push it.
 
      ```bash
      git add workings/<number>-<name>
@@ -353,11 +362,55 @@ files the opening read, and these alone.
      git push
      ```
 
-8. **Gather again** after every lift, and when a renderer returns later
-   than the other: bring `working.toml` true, and write the package again
-   whenever the face's name, the song's title, its credit, its lyrics,
-   YouTube's tags, or the language has changed. Check the face against the
-   mark again after a lift. Read again what changed, commit, and push.
+8. **Gather again** after every lift and on a late return. Check the
+   face against the mark again after a lift. Follow step 7 for what
+   has changed. Keep the saved instructions as they stood at their
+   own gathering. Bring `working.toml` true, keeping the stage of a wear
+   already begun. Write the package again whenever the face's name,
+   the song's title, its credit, its lyrics, YouTube's tags, or the
+   language has changed. Read again what changed, deliver what is ready,
+   commit, and push.
+
+**Make the instructions.** The act alone loads
+`references/site_entry_standard.md` and `references/cognitive-instructions.md`
+for this work. Follow the latter from the locked line alone in `intent.md`
+through the reading of the whole saved file. Once the words and the file
+both check out, set these keys above every table in `working.toml` before
+delivery, using the actual writing day.
+
+```toml
+instructions = "saved"
+instructions_written = 2026-12-12
+```
+
+Where the set still needs work or the save failed, keep
+`instructions = "pending"` alone and deliver the parts that stand.
+
+**The instructions on a return.** Check the keys and the file together
+at gathering and on every return. Settle any conflict first. A request
+to finish the outstanding part of an unpublished casting calls for the
+act alone. Use the same sources even after an interview. Give the full
+saved words, name what waits, commit, and push as in step 7. Keep the
+stage as it stands. Take the checked details from the renderers'
+returns at gathering and from the finished forms recorded in the
+entry files on a later return. Use only what those sources bear out.
+
+Settle a doubtful writing day or delivery from the record of this file,
+then with the operator where needed. A seal dates the seal alone.
+Keep an unresolved date or missing original open for recovery.
+Preserve any possible final copy while the question stands. For recovery
+use the original from this file's history or the operator's copy.
+Restoring a finished set leaves its send to the operator's word.
+
+| What stands | What the act does |
+| --- | --- |
+| An earlier build with neither key | Keep that record. Its addition follows publication. |
+| Pending alone | On a request to finish, check and keep a complete draft sealed by the opening. Compose where the work is still to be written. Finish a draft that needs a repair once certain it is still a draft. Replace only a fragment known to be unfinished and undelivered. Follow **Make the instructions** through the check and the dating of the file. |
+| Saved, checked file, and writing date | Keep the words and date intact on a lift, a later song, or a request. After an interruption between saving and closing, report the gap. Send to the phone on the operator's explicit request, including where the earlier transfer is uncertain. |
+| Lost or damaged final text, or a conflict between keys and file | Recover the finished original or reconcile the record first. Treat every delivered set as final, even with an incomplete record. |
+
+For a published casting use the lookup in `circle-opening`. The site
+holds each part the city has retired.
 
 **Checking a rule.** Hold the rule first to the five requirements. One
 that leaves out a position of the wish or takes one out of order, carries
@@ -431,19 +484,22 @@ word alone.
 
 ## A song asked for in a later circle
 
-Four requests can name a working's song after its build: to cast a song
-that waits, to keep audio that is not yet kept, to keep the cover and
-gather the package of a song already cast, and to cast anew. Each is a
-return. Where a song is to be cast and the working's `intent.md` holds no
-mark, first reduce the statement and write the mark below the earlier
-reduction, under a heading of its own, `## The mark`; that reduction stays
-as it is, since the face was built from it. Only a request that casts
-writes a mark. The act starts the song's renderer alone, with what a build
-hands it and the request as the operator said it, checks a song before its
-cast as in a build, and gathers its return as in a build: `[song]`, written
-or replaced, `[song.cover]`, `[song.youtube]`, and `release/youtube.json`,
-by the gather's rules; the reading of each rendering for the other; the
-delivery; the commit. A new cast is started only at the operator's word.
+The operator can ask to cast a song that waits, to keep its audio, to
+keep the cover and gather the package of a song already cast, or to cast
+anew. Each is a return. Check the instructions for their state alone by
+**The instructions on a return**.
+
+Only a request to cast calls for a mark. Where the mark is still to
+be made, reduce the statement and write the mark in `intent.md` below
+the earlier reduction under its own heading, `## The mark`. Keep the
+earlier reduction intact, since the face was built from it.
+The act starts the song's renderer alone, with what a build hands it
+and the request as the operator said it. Check a song before its cast
+as in a build. Gather `[song]`,
+`[song.cover]`, `[song.youtube]`, and `release/youtube.json` by step 7.
+Read each rendering for the other. Once the face stands, deliver the
+newly ready song as in step 7. Commit and push.
+A new cast is started only at the operator's word.
 
 Where the working's draft is retired, read the published entry with the
 `read_escapewheel` tool, from the `entry` address in `working.toml` with

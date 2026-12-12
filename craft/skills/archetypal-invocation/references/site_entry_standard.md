@@ -3,11 +3,13 @@
 Every act that writes a section of a working's entry loads this before it
 writes.
 
-Every Escape Wheel working's entry is drafted in that working's folder in `sigil-workings`, under `entry/`, one Markdown file for each section (`function.md`, `synthesis.md`, `formulation.md`, `crafting.md` for Morphology, `reflections.md`, `song.md`, `song-crafting.md` for the song's group of Morphology, `field-notes.md`), with the working's tags in `working.toml`, obeying the rules below and each section's own rule, in the skill that writes it.
+Draft the entry under `entry/` in this casting's folder in
+`sigil-workings`. Keep one file for each part below and the tags in
+`working.toml`. Follow each part's own rule in the skill that writes it.
 
 ## The voice is the site's
 
-Write every section by the site's voice reference, which the opening read
+Write the site's prose by the voice reference, which the opening read
 from the craft's own copy, at `.agents/escapewheel.org/craft/voice/voice.md`, before this
 act began, and a build's renderer in its orientation: its stance, its
 general clauses, and the clauses of the section being written; and by the
@@ -16,6 +18,9 @@ passages of that section in its companion, read with it from
 stance and the rules of voice are stated in the reference and nowhere
 here.
 
+The site quotes the lyrics and the cognitive instructions in their
+own words. The introduction to the instructions is site prose.
+
 ## The timeless entry
 
 The `Site entry` is timeless: it speaks of the working, its face and its song as they stand, and every sentence is undated, whether by date, day of wear, time of day or publication timestamp.
@@ -23,12 +28,19 @@ The `Site entry` is timeless: it speaks of the working, its face and its song as
 ## The sections, in order (where they exist)
 
 - Header: the site draws `№ N Title · THE HUB / PASS N · ... / ARCHETYPE` and the subtitle from its own record of the Wheel.
+- `Cognitive instructions` (`instructions.md`) stand with the art,
+  after any lyrics. The act, `archetypal-invocation`, writes them at
+  gathering or on a return to finish them, by
+  `references/cognitive-instructions.md`. The act records their state
+  and writing day in `working.toml`. The face alone decides `built`.
 - `Function` (`function.md`), `Synthesis` (`synthesis.md`), and `Formulation` (`formulation.md`): written by `archetypal-correspondences`, at the lock.
 - `Morphology` (`crafting.md`) and `Reflections` (`reflections.md`): written by `pujie-sigils`, in its step 7.
 - `Song` (`song.md`) and the `Sonic Transmutation` of Morphology (`song-crafting.md`): written by `suno-sigils`, in its Step 7. The city's entry routine sets the song's group after the face's in Morphology.
 - `Field notes` (`field-notes.md`): written by `field-notes`, in the interview that follows the wear.
 
 An entry is **finished, and handed on,** only once `entry/field-notes.md` stands.
+Where the instructions still wait, hand on the entry. The city takes
+up the outstanding part after publication.
 
 ## Register
 

@@ -1,6 +1,6 @@
 ---
 name: circle-opening
-description: Open the crafting circle. Use at the start of every session in sigil-workings, before anything else, and whenever the operator says "open" or "open the circle". Brings the repository and the craft current, finds the working and the act, seals what an earlier circle left unsealed in that working's folder, and loads what the act needs.
+description: Open the crafting circle. Use at the start of every session in sigil-workings, before anything else, and whenever the operator says "open" or "open the circle". Brings the repository and the craft current, finds the casting and the act, seals what an earlier circle left unsealed in that folder, and loads what the act needs. Distinguishes a request to finish cognitive instructions from a request to send them, the song, or both.
 ---
 # Circle Opening
 
@@ -73,7 +73,9 @@ message only for what it is and which working it names.
 | "field notes" naming a working whose stage is `published`, or the re-pass named | the re-pass | the one named |
 | "open", "open the circle", or nothing more | waits on the operator's word | the next open place on the Wheel |
 | a request to cast a working's song, to keep its audio, to keep its cover and gather its package, or to cast it anew | a return | the one named |
-| a request to send a working's song to the phone | a send | the one named |
+| a request to finish outstanding cognitive instructions | a return to finish the instructions | the named unpublished casting |
+| a request to send the song, the cognitive instructions, or both to the phone, including a repeat | a send | the named casting |
+| a request for a published casting's cognitive instructions | a published lookup | the named casting |
 | anything else | a return | the one named |
 
 A session started inside `workings/<number>-<name>/` is on that working.
@@ -82,17 +84,24 @@ which working.
 
 **A working cast again.** A working the operator casts again has a folder
 for each casting, as `AGENTS.md` lays them out (`<number>-<name>`, then
-`<number>-<name>-2`). The re-pass, an interview, a request to keep a song's
-cover and gather its package, and a request to send its song to the phone,
-when of a published working, are of the published casting the operator
-names; where the name fits more than one
-published casting, ask which. For every other act, a working named, or
-found by its stage, is its casting not yet `published`. Either way,
-`workings/<number>-<name>` in every skill is that casting's folder, and
-another casting's folder is another working's. Where every casting of the
-working named is `published` and the act is none of these four, say so in
-one line: only the operator casts a working again, and the city lays its
-folder.
+`<number>-<name>-2`). A published casting admits the re-pass, an interview,
+keeping a song's cover and gathering its package, a send, and a lookup
+of its instructions. For every other act choose the unpublished casting.
+Where several castings fit the request, ask which before going on.
+`workings/<number>-<name>` in every skill means that casting's folder.
+Treat each other casting as another working. Where all castings are
+published and the act needs an unpublished one, say so in one line.
+The operator alone casts a working again, and the city lays its folder.
+
+**Published instructions.** Take any request for a published casting's
+instructions, including a send, as a lookup. Take the page address
+from `entry` in `working.toml`, ending in a single slash. With
+`read_escapewheel`, read its `index.md`. Where it holds the section
+Cognitive instructions, give the page address with
+`#cognitive-instructions` appended. Where the section still waits,
+say the instructions are due. Where the address or the page is out
+of reach, say what kept you from checking. Take the song part of a
+combined request through its usual act in each case.
 
 **A bare wish.** A held message that is a `THIS MY WISH ...` statement with
 nothing above or below it is how the operator begins a build. Read the
@@ -110,7 +119,7 @@ Wheel by it. A build's renderers read it, in their own contexts.
 The next open place on the Wheel is the first working, in the Wheel's
 order, with neither an entry on escapewheel.org nor a folder here.
 
-**The voice reference.** An act that writes a section of an entry is a
+**The voice reference.** An act that writes site prose for an entry is a
 formulation, a build, an interview, or the re-pass. For any of the four,
 read the site's voice reference now, from the craft's own copy in this
 folder's checkout of it, at `.agents/escapewheel.org/craft/voice/voice.md`, and hold its
@@ -124,7 +133,11 @@ them then, before anything else. A build's renderers, and the song's
 renderer in a request about a song, read them again in their own
 contexts, by `archetypal-invocation`'s orientation.
 
-Each of the four acts that write a section writes with the voice
+At gathering and on a return to finish the instructions the act
+writes the work itself. The site quotes it in its own voice. Follow
+**Make the instructions** in `archetypal-invocation`.
+
+Each of the four acts that write site prose writes with the voice
 reference in hand: where the tool is missing, or the reference cannot be
 read, the whole writing waits; say so in one line, and ask the operator
 whether to wait for it, or to open a new conversation where the tool was
@@ -158,10 +171,22 @@ git commit -m "Seal what an earlier circle left unsealed in <number>-<name>"
 git push
 ```
 
-Say in one line what you sealed. Keep all of it, and keep every
+Where the folder stands clean with commits still to push, push them
+as they stand. Say in one line what you sealed. Keep all of it, and keep every
 observation as written. Stage only this working's folder. If `git status
 --short` shows changes in another working's folder, name that folder in one
 line, and its own circle reads and seals it.
+
+Seal any `entry/instructions.md` as found, even a fragment. Preserve
+the keys in `working.toml` as found too. A return to finish the
+instructions checks both.
+
+For an unpublished casting, even on a clean checkout, compare the
+last close in `circles.md` with the commits that saved the parts.
+Use the commit history of `working.toml`, `entry/instructions.md`,
+and `entry/song.md` for their order alone. Where a save still awaits
+its close, even the first close, name the gap and the parts caught in
+it. Leave their send to the operator's word.
 
 ## 4. Load what the act needs, and begin
 
@@ -171,12 +196,14 @@ line, and its own circle reads and seals it.
 | --- | --- |
 | a formulation | `archetypal-invocation`, `archetypal-correspondences` |
 | a build | `archetypal-invocation` |
+| a return to finish the instructions | `archetypal-invocation`, the act alone |
 | an observation | `working-note` |
 | a reading | `working-note`, `archetypal-invocation` |
 | an interview | `wear-interview`, then `field-notes` and `field-notes-voice` |
 | the re-pass | `field-notes` and `field-notes-voice`; and `wear-interview` where the operator says "interview" within it |
 | waits on the operator's word | `archetypal-invocation`, to read the published Wheel |
 | a send | `circle-closing`, whose step 4 is the act |
+| a published lookup | the opening alone for the instructions, plus the song's own row where asked for together |
 | a return | whichever the request calls for; for a request about a song, `archetypal-invocation` |
 
 `pujie-sigils` and `suno-sigils` are loaded as `archetypal-invocation`
@@ -187,13 +214,24 @@ says.
 | The act | Of this working |
 | --- | --- |
 | a formulation | `intent.md`: the statement as far as it has come, the candidates set aside, the reasons and the seeds. If there is none, the statement is still to be found. |
-| a build | `intent.md` |
+| a build | `intent.md`, then the files below for the instructions at gathering |
+| a return to finish the instructions | the same files as at gathering, even after an interview |
 | an observation | nothing |
 | a reading | `intent.md`, and `entry/function.md` and `entry/synthesis.md` where they exist. From the site, with `read_escapewheel`: the working's line, from its domain's twin; and, where `entry/` lacks either section, the published entry at the address `entry` in `working.toml` gives. These are the whole of a reading's material, which draws on this working alone. |
 | an interview | `intent.md`, every file in `notes/`, `crafting-notes.md`, `song-notes.md` where it has one, every file in `interviews/`. The voice reference, which step 2 read: its stance, its general clauses, and its section for the Field notes; and its companion's passages of the Field notes, which step 2 read with it. Of a published working, also its Field notes as they stand: `entry/field-notes.md` where its folder has one, and else, with `read_escapewheel`, its published entry, at the address `entry` in `working.toml` gives; and, where it has no `notes/`, its `private-field-notes.md`. |
 | the re-pass | `intent.md`, `crafting-notes.md`, `song-notes.md` where it has one, and the wear's sources: every file in `notes/` and in `interviews/`; or, where the folder has no `notes/`, its `private-field-notes.md`, as the raw record of the wear, with every file in `interviews/` where it has any. The voice reference, which step 2 read: its stance, its general clauses, and its section for the Field notes; and its companion's passages of the Field notes, which step 2 read with it. |
-| a send | nothing; the keeper reads the folder |
-| a return | what the request calls for |
+| a send | the keeper reads just the requested parts |
+| a published lookup | the published entry for the instructions, plus the song's own row where asked for together |
+| a return | what the request calls for, with the instructions checked for their state alone |
+
+**At gathering and on a return** check `working.toml` and any
+`entry/instructions.md` together by `archetypal-invocation`'s return
+table. For composing or finishing the instructions alone, take the
+locked line from `intent.md`, `entry/function.md`, `entry/synthesis.md`,
+`entry/formulation.md`, `entry/crafting.md`, and the checked returns.
+Only a kept song adds `entry/song.md` and `entry/song-crafting.md`.
+An observation, interview, request about a song, or send keeps to
+its own row.
 
 **A new working's folder.** Where the act is a formulation and the working
 has no folder yet, lay it now; where the act waits on the operator's word,
@@ -222,12 +260,12 @@ circle is for.
 
 - One circle serves one working. If the operator turns to another working,
   say that this circle closes first.
-- Every act is written into the working's folder and committed when it is
-  performed. Stage only that folder.
+- Write each act into the working's folder and commit it when performed.
+  Stage only that folder. A lookup or send alone leaves the folder as
+  the opening sealed it. Give the answer and end there.
 - A commit message holds only what can be quoted anywhere.
 - A circle opened to jot closes itself: once `working-note` has kept and
   pushed the note, perform `circle-closing` and say only that the circle is
   closed. A circle opened for a reading was not opened only to jot, and
-  stays open. Every other circle ends with `circle-closing` when the
-  operator
-  says it is done.
+  stays open. For a lookup or send alone finish as above. Close every
+  other circle with `circle-closing` when the operator says it is done.
