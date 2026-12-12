@@ -1,0 +1,518 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="468" name="Ambient Frame" pivotX="0.5" pivotY="0.5" width="468" x="6" y="6">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="464" name="Ambient Frame - 0" width="464" x="2" y="2">
+            <Image resource="e5d55bb0b9b04c5a99cb977e5b3c4fee_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Minute Ticks Five" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="21" name="Minute Ticks Five - 0" width="14" x="124" y="41">
+            <Image resource="5234bca4316f48a8834317bf4b1785f8_d"/>
+         </PartImage>
+         <PartImage height="21" name="Minute Ticks Five - 1" width="14" x="342" y="41">
+            <Image resource="9093ab101b84454f80c1316e44fba6fa_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Ticks Five - 2" width="21" x="41" y="124">
+            <Image resource="b9e1ba9b21f643228bfac23704ad1835_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Ticks Five - 3" width="21" x="418" y="124">
+            <Image resource="d14de1ea90e344a39ce3c39491f603b7_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Ticks Five - 4" width="21" x="41" y="342">
+            <Image resource="f33f83cdd1d04d48acb6b2201b573587_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Ticks Five - 5" width="21" x="418" y="342">
+            <Image resource="df83bded2ff143529fbd81b5d06135ba_d"/>
+         </PartImage>
+         <PartImage height="21" name="Minute Ticks Five - 6" width="14" x="124" y="418">
+            <Image resource="51ae21c5f3e84ec780589c42388f8dce_d"/>
+         </PartImage>
+         <PartImage height="21" name="Minute Ticks Five - 7" width="14" x="342" y="418">
+            <Image resource="eea1115a366f4324a230a0295daba13c_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Minute Ticks Cardinal" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="25" name="Minute Ticks Cardinal - 0" width="4" x="238" y="9">
+            <Image resource="cbb99eb5bcba4c009ee4998fc52f66ae_d"/>
+         </PartImage>
+         <PartImage height="4" name="Minute Ticks Cardinal - 1" width="25" x="9" y="238">
+            <Image resource="7b77bf448c384da28ba37a43ade766a9_d"/>
+         </PartImage>
+         <PartImage height="4" name="Minute Ticks Cardinal - 2" width="25" x="446" y="238">
+            <Image resource="cccda07d9ec1404287fa2f4f0a208c27_d"/>
+         </PartImage>
+         <PartImage height="25" name="Minute Ticks Cardinal - 3" width="4" x="238" y="446">
+            <Image resource="b9439ed17aa64feeb1efed5c64ae3a97_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="404" name="Minute Numerals" pivotX="0.5" pivotY="0.5" width="370" x="55" y="38">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="14" name="Minute Numerals - 0" width="20" x="175" y="7">
+            <Image resource="7af9a02a3e7b47e2b7826eb7d5774540_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals - 1" width="19" x="12" y="101">
+            <Image resource="25895694200841b59cd3ade778919249_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals - 2" width="19" x="339" y="101">
+            <Image resource="3a4c5ba9171a4df0bae81a9136d66edf_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals - 3" width="19" x="12" y="289">
+            <Image resource="e2c86aeba3e8487fa1bc1c5cb0522347_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals - 4" width="20" x="338" y="289">
+            <Image resource="7684f160100d48078669991800dd7844_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals - 5" width="20" x="175" y="383">
+            <Image resource="c6ccaee57de44894a7b1cd9af0895ca4_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Hours Subdial Ticks" width="480" x="0" y="0">
+         <Transform mode="TO" target="x" value="-105.6"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="10" name="Hours Subdial Ticks - 0" width="2" x="239" y="182">
+            <Image resource="e5816f9943a94b88905a2dfe7fd1a416_d"/>
+         </PartImage>
+         <PartImage height="10" name="Hours Subdial Ticks - 1" width="7" x="210" y="189">
+            <Image resource="a9b60a1e8c2c4b6f9cddc065134f0d53_d"/>
+         </PartImage>
+         <PartImage height="10" name="Hours Subdial Ticks - 2" width="7" x="263" y="189">
+            <Image resource="9667e029718d409eaf5f82cf001ebb9c_d"/>
+         </PartImage>
+         <PartImage height="7" name="Hours Subdial Ticks - 3" width="10" x="189" y="210">
+            <Image resource="a0bc5ad931a046ada9a70cd00fa619d3_d"/>
+         </PartImage>
+         <PartImage height="7" name="Hours Subdial Ticks - 4" width="10" x="281" y="210">
+            <Image resource="40b236bb4ca5472b9d30667a347e4b28_d"/>
+         </PartImage>
+         <PartImage height="2" name="Hours Subdial Ticks - 5" width="11" x="181" y="239">
+            <Image resource="d20fccbe400e4c1bab640cd02f087654_d"/>
+         </PartImage>
+         <PartImage height="2" name="Hours Subdial Ticks - 6" width="11" x="288" y="239">
+            <Image resource="54f2cd7a51414d04b42c8c85d9fa863c_d"/>
+         </PartImage>
+         <PartImage height="7" name="Hours Subdial Ticks - 7" width="10" x="189" y="263">
+            <Image resource="59ff296aaf5d41cfa7bf0c4c297bc1a1_d"/>
+         </PartImage>
+         <PartImage height="7" name="Hours Subdial Ticks - 8" width="10" x="281" y="263">
+            <Image resource="7e4e06a8ede24adc89096cfc8a2d65eb_d"/>
+         </PartImage>
+         <PartImage height="10" name="Hours Subdial Ticks - 9" width="7" x="210" y="281">
+            <Image resource="937175b127f5495cb317e66940d236dd_d"/>
+         </PartImage>
+         <PartImage height="10" name="Hours Subdial Ticks - 10" width="7" x="263" y="281">
+            <Image resource="db91086a2d3f4f91b608aaa5ede7e8a9_d"/>
+         </PartImage>
+         <PartImage height="10" name="Hours Subdial Ticks - 11" width="2" x="239" y="288">
+            <Image resource="fe9c75f25dc24aefbcd9c33a14c3b6a2_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="72" name="Formula Staff" pivotX="0.5" pivotY="2.0416667" width="198" x="141" y="93">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="67" name="Formula Staff - 0" width="195" x="2" y="2">
+            <Image resource="50bf41baf6004239b755c01ec6793272_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="28" name="Wish Monochord" pivotX="0.5" pivotY="-3.9642856" width="266" x="107" y="351">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="24" name="Wish Monochord - 0" width="261" x="2" y="2">
+            <Image resource="35ca3cd261f242a68a3a99e2b0d81476_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="70" name="Hour Hand" pivotX="0.5" pivotY="0.71428573" width="16" x="232" y="190">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Transform mode="TO" target="x" value="126.4"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="67" name="Hour Hand - 0" width="13" x="2" y="2">
+            <Image resource="1548439d38a540529a2e211493835a2a_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="263" name="Minute Hand" pivotX="0.5" pivotY="0.8136882" width="26" x="227" y="26">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="259" name="Minute Hand - 0" width="22" x="2" y="2">
+            <Image resource="24a839eb0a3342cbbe391445616ff40b_d"/>
+         </PartImage>
+      </Group>
+      <Group height="484" name="Dial Ground" pivotX="0.5" pivotY="0.5" width="484" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="480" name="Dial Ground - 0" width="480" x="2" y="2">
+            <Image resource="c0eca10d464b4dcb88ff79cad77c0af9_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Minute Ticks Minor" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="452" name="Minute Ticks Minor - 0" width="452" x="14" y="14">
+            <Image resource="ff20ba71d7d5484c8b231b5341318725_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Minute Ticks Five" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="22" name="Minute Ticks Five - 0" width="14" x="124" y="40">
+            <Image resource="6c3918043a6b4aa7a1fdc2dafe12a8b3_d"/>
+         </PartImage>
+         <PartImage height="22" name="Minute Ticks Five - 1" width="14" x="342" y="40">
+            <Image resource="8b8bc8475ca14e12902ea1a1fd2f7381_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Ticks Five - 2" width="22" x="40" y="124">
+            <Image resource="d646b0d400254e44b906a2b3de3a0898_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Ticks Five - 3" width="22" x="418" y="124">
+            <Image resource="e29ec90704ab45efa1f1bc9c11282da6_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Ticks Five - 4" width="22" x="40" y="342">
+            <Image resource="c03e8ec8e6a8413a9988b075653c3f8c_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Ticks Five - 5" width="22" x="418" y="342">
+            <Image resource="fc1ab84565674a46a005edeb2a4fb387_d"/>
+         </PartImage>
+         <PartImage height="22" name="Minute Ticks Five - 6" width="14" x="124" y="418">
+            <Image resource="ada9ae1a3b6b4cc4affa9c250c193be9_d"/>
+         </PartImage>
+         <PartImage height="22" name="Minute Ticks Five - 7" width="14" x="342" y="418">
+            <Image resource="4fe794d52e124ca68614f4a2fab67b43_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Minute Ticks Cardinal" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="25" name="Minute Ticks Cardinal - 0" width="4" x="238" y="9">
+            <Image resource="d3ec7fc474954a55a3a79aa3b23868c5_d"/>
+         </PartImage>
+         <PartImage height="4" name="Minute Ticks Cardinal - 1" width="25" x="9" y="238">
+            <Image resource="ee436bd133b7474484a785dfd628f996_d"/>
+         </PartImage>
+         <PartImage height="4" name="Minute Ticks Cardinal - 2" width="25" x="446" y="238">
+            <Image resource="e2cb2de3b6c245f0ab669bc903b46702_d"/>
+         </PartImage>
+         <PartImage height="25" name="Minute Ticks Cardinal - 3" width="4" x="238" y="446">
+            <Image resource="0d1f96669efc4af7af08fb014fe6efa3_d"/>
+         </PartImage>
+      </Group>
+      <Group height="404" name="Minute Numerals" pivotX="0.5" pivotY="0.5" width="370" x="55" y="38">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="14" name="Minute Numerals - 0" width="20" x="175" y="7">
+            <Image resource="2656cd09a6ae4eac9344e0fa1664557a_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals - 1" width="19" x="12" y="101">
+            <Image resource="3e727b09ad2543049ec519d0709026d8_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals - 2" width="19" x="339" y="101">
+            <Image resource="468323b69f93483e87d9e0c29bd6c9c8_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals - 3" width="19" x="12" y="289">
+            <Image resource="ed9c4d0b0299442fbf9b673f264eb364_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals - 4" width="20" x="338" y="289">
+            <Image resource="9f4b73aa450845f795b2b0503e735934_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals - 5" width="20" x="175" y="383">
+            <Image resource="77379840de734d7c9676c25343a91350_d"/>
+         </PartImage>
+      </Group>
+      <Group height="135" name="Subdials Plate" pivotX="0.5" pivotY="0.4814815" width="346" x="67" y="175">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="121" name="Subdials Plate - 0" width="121" x="7" y="5">
+            <Image resource="ce70dc8bc37a46e7ad657c38e5b524d0_d"/>
+         </PartImage>
+         <PartImage height="121" name="Subdials Plate - 1" width="121" x="218" y="5">
+            <Image resource="cf835a8db2c04ce88d476bfb6883e0da_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Hours Subdial Ticks" width="480" x="0" y="0">
+         <Transform mode="TO" target="x" value="-105.6"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="10" name="Hours Subdial Ticks - 0" width="2" x="239" y="182">
+            <Image resource="d4727d1ec24748259229131138d12789_d"/>
+         </PartImage>
+         <PartImage height="10" name="Hours Subdial Ticks - 1" width="7" x="210" y="189">
+            <Image resource="86e3b77d62d442118ef48ee14deaa236_d"/>
+         </PartImage>
+         <PartImage height="10" name="Hours Subdial Ticks - 2" width="7" x="263" y="189">
+            <Image resource="8a226b48955e4e55959173baae608ae7_d"/>
+         </PartImage>
+         <PartImage height="7" name="Hours Subdial Ticks - 3" width="10" x="189" y="210">
+            <Image resource="338e941421f049fbb5750fd2250a25fa_d"/>
+         </PartImage>
+         <PartImage height="7" name="Hours Subdial Ticks - 4" width="10" x="281" y="210">
+            <Image resource="b1d7a77ca8784960b348bdb40b191fbf_d"/>
+         </PartImage>
+         <PartImage height="2" name="Hours Subdial Ticks - 5" width="11" x="181" y="239">
+            <Image resource="1a526b1858c24d59ba14883e44191880_d"/>
+         </PartImage>
+         <PartImage height="2" name="Hours Subdial Ticks - 6" width="11" x="288" y="239">
+            <Image resource="fdf622ade48a4456883f7e0381a546cf_d"/>
+         </PartImage>
+         <PartImage height="7" name="Hours Subdial Ticks - 7" width="10" x="189" y="263">
+            <Image resource="6e3477e576dd465687f771dc6fa1089f_d"/>
+         </PartImage>
+         <PartImage height="7" name="Hours Subdial Ticks - 8" width="10" x="281" y="263">
+            <Image resource="104fbe95fe2147feaafb1734e66ddec2_d"/>
+         </PartImage>
+         <PartImage height="10" name="Hours Subdial Ticks - 9" width="7" x="210" y="281">
+            <Image resource="022840b00d1a477fb0ff16b79fd885aa_d"/>
+         </PartImage>
+         <PartImage height="10" name="Hours Subdial Ticks - 10" width="7" x="263" y="281">
+            <Image resource="444f00de5edc436f8be0b8ec89757305_d"/>
+         </PartImage>
+         <PartImage height="10" name="Hours Subdial Ticks - 11" width="2" x="239" y="288">
+            <Image resource="19df50fd8a7b47ef8618270cf172aadd_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Seconds Subdial Ticks" width="480" x="0" y="0">
+         <Transform mode="TO" target="x" value="105.6"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="10" name="Seconds Subdial Ticks - 0" width="2" x="239" y="182">
+            <Image resource="d4727d1ec24748259229131138d12789_d"/>
+         </PartImage>
+         <PartImage height="10" name="Seconds Subdial Ticks - 1" width="7" x="210" y="189">
+            <Image resource="86e3b77d62d442118ef48ee14deaa236_d"/>
+         </PartImage>
+         <PartImage height="10" name="Seconds Subdial Ticks - 2" width="7" x="263" y="189">
+            <Image resource="8a226b48955e4e55959173baae608ae7_d"/>
+         </PartImage>
+         <PartImage height="7" name="Seconds Subdial Ticks - 3" width="10" x="189" y="210">
+            <Image resource="338e941421f049fbb5750fd2250a25fa_d"/>
+         </PartImage>
+         <PartImage height="7" name="Seconds Subdial Ticks - 4" width="10" x="281" y="210">
+            <Image resource="b1d7a77ca8784960b348bdb40b191fbf_d"/>
+         </PartImage>
+         <PartImage height="2" name="Seconds Subdial Ticks - 5" width="11" x="181" y="239">
+            <Image resource="1a526b1858c24d59ba14883e44191880_d"/>
+         </PartImage>
+         <PartImage height="2" name="Seconds Subdial Ticks - 6" width="11" x="288" y="239">
+            <Image resource="fdf622ade48a4456883f7e0381a546cf_d"/>
+         </PartImage>
+         <PartImage height="7" name="Seconds Subdial Ticks - 7" width="10" x="189" y="263">
+            <Image resource="6e3477e576dd465687f771dc6fa1089f_d"/>
+         </PartImage>
+         <PartImage height="7" name="Seconds Subdial Ticks - 8" width="10" x="281" y="263">
+            <Image resource="104fbe95fe2147feaafb1734e66ddec2_d"/>
+         </PartImage>
+         <PartImage height="10" name="Seconds Subdial Ticks - 9" width="7" x="210" y="281">
+            <Image resource="022840b00d1a477fb0ff16b79fd885aa_d"/>
+         </PartImage>
+         <PartImage height="10" name="Seconds Subdial Ticks - 10" width="7" x="263" y="281">
+            <Image resource="444f00de5edc436f8be0b8ec89757305_d"/>
+         </PartImage>
+         <PartImage height="10" name="Seconds Subdial Ticks - 11" width="2" x="239" y="288">
+            <Image resource="19df50fd8a7b47ef8618270cf172aadd_d"/>
+         </PartImage>
+      </Group>
+      <Group height="72" name="Formula Staff" pivotX="0.5" pivotY="2.0416667" width="198" x="141" y="93">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="67" name="Formula Staff - 0" width="195" x="2" y="2">
+            <Image resource="44ace0a68e7d468da44d7cf43ab48244_d"/>
+         </PartImage>
+      </Group>
+      <Group height="52" name="Formula Resonance" pivotX="0.5" pivotY="2.7884614" width="184" x="148" y="95">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="12" name="Resonance Ring 1 - automation" pivotX="0.50909144" pivotY="0.4833336" width="11" x="0" y="12">
+            <Group height="12" name="Resonance Ring 1" pivotX="0.5" pivotY="0.5" width="11" x="0" y="0">
+               <PartDraw alpha="0" height="12" width="11" x="0" y="0">
+                  <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 80.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 7000.0)) - 80.0))) / 840.0)))) : 0.0)) * 255"/>
+                  <Ellipse height="12.0" width="11.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-5.600006) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 80.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 80.0))) / 840.0))) : 0.95)) + 5.600006"/>
+                     <Transform target="width" value="((5.399994) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 80.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 80.0))) / 840.0))) : 0.95)) + 5.600006) - ((-5.600006) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 80.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 80.0))) / 840.0))) : 0.95)) + 5.600006)"/>
+                     <Transform target="y" value="(-5.800003) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 80.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 80.0))) / 840.0))) : 0.95)) + 5.800003"/>
+                     <Transform target="height" value="((6.199997) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 80.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 80.0))) / 840.0))) : 0.95)) + 5.800003) - ((-5.800003) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 80.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 80.0))) / 840.0))) : 0.95)) + 5.800003)"/>
+                     <Stroke cap="BUTT" color="#FFCC1D46" thickness="3.3000002"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="11" name="Resonance Ring 2 - automation" pivotX="0.49090993" pivotY="0.50909144" width="11" x="29" y="41">
+            <Group height="11" name="Resonance Ring 2" pivotX="0.5" pivotY="0.5" width="11" x="0" y="0">
+               <PartDraw alpha="0" height="11" width="11" x="0" y="0">
+                  <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 1080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 1920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 7000.0)) - 1080.0))) / 840.0)))) : 0.0)) * 255"/>
+                  <Ellipse height="11.0" width="11.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-5.400009) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 1080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 1920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 1080.0))) / 840.0))) : 0.95)) + 5.400009"/>
+                     <Transform target="width" value="((5.599991) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 1080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 1920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 1080.0))) / 840.0))) : 0.95)) + 5.400009) - ((-5.400009) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 1080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 1920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 1080.0))) / 840.0))) : 0.95)) + 5.400009)"/>
+                     <Transform target="y" value="(-5.600006) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 1080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 1920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 1080.0))) / 840.0))) : 0.95)) + 5.600006"/>
+                     <Transform target="height" value="((5.399994) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 1080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 1920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 1080.0))) / 840.0))) : 0.95)) + 5.600006) - ((-5.600006) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 1080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 1920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 1080.0))) / 840.0))) : 0.95)) + 5.600006)"/>
+                     <Stroke cap="BUTT" color="#FFCC1D46" thickness="3.3000002"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="12" name="Resonance Ring 3 - automation" pivotX="0.5166664" pivotY="0.5166664" width="12" x="57" y="38">
+            <Group height="12" name="Resonance Ring 3" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="0" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 2080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 2920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 7000.0)) - 2080.0))) / 840.0)))) : 0.0)) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.199997) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 2080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 2920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 2080.0))) / 840.0))) : 0.95)) + 6.199997"/>
+                     <Transform target="width" value="((5.800003) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 2080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 2920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 2080.0))) / 840.0))) : 0.95)) + 6.199997) - ((-6.199997) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 2080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 2920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 2080.0))) / 840.0))) : 0.95)) + 6.199997)"/>
+                     <Transform target="y" value="(-6.199997) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 2080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 2920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 2080.0))) / 840.0))) : 0.95)) + 6.199997"/>
+                     <Transform target="height" value="((5.800003) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 2080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 2920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 2080.0))) / 840.0))) : 0.95)) + 6.199997) - ((-6.199997) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 2080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 2920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 2080.0))) / 840.0))) : 0.95)) + 6.199997)"/>
+                     <Stroke cap="BUTT" color="#FFCC1D46" thickness="3.3000002"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="12" name="Resonance Ring 4 - automation" pivotX="0.5" pivotY="0.51666707" width="12" x="86" y="14">
+            <Group height="12" name="Resonance Ring 4" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="0" height="12" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 3080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 3920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 7000.0)) - 3080.0))) / 840.0)))) : 0.0)) * 255"/>
+                  <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-6.0) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 3080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 3920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 3080.0))) / 840.0))) : 0.95)) + 6.0"/>
+                     <Transform target="width" value="((6.0) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 3080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 3920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 3080.0))) / 840.0))) : 0.95)) + 6.0) - ((-6.0) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 3080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 3920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 3080.0))) / 840.0))) : 0.95)) + 6.0)"/>
+                     <Transform target="y" value="(-6.2000046) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 3080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 3920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 3080.0))) / 840.0))) : 0.95)) + 6.2000046"/>
+                     <Transform target="height" value="((5.7999954) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 3080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 3920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 3080.0))) / 840.0))) : 0.95)) + 6.2000046) - ((-6.2000046) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 3080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 3920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 3080.0))) / 840.0))) : 0.95)) + 6.2000046)"/>
+                     <Stroke cap="BUTT" color="#FFCC1D46" thickness="3.3000002"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="11" name="Resonance Ring 5 - automation" pivotX="0.4833323" pivotY="0.50909144" width="12" x="115" y="29">
+            <Group height="11" name="Resonance Ring 5" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+               <PartDraw alpha="0" height="11" width="12" x="0" y="0">
+                  <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 4080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 4920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 7000.0)) - 4080.0))) / 840.0)))) : 0.0)) * 255"/>
+                  <Ellipse height="11.0" width="12.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-5.799988) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 4080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 4920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 4080.0))) / 840.0))) : 0.95)) + 5.799988"/>
+                     <Transform target="width" value="((6.200012) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 4080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 4920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 4080.0))) / 840.0))) : 0.95)) + 5.799988) - ((-5.799988) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 4080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 4920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 4080.0))) / 840.0))) : 0.95)) + 5.799988)"/>
+                     <Transform target="y" value="(-5.600006) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 4080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 4920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 4080.0))) / 840.0))) : 0.95)) + 5.600006"/>
+                     <Transform target="height" value="((5.399994) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 4080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 4920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 4080.0))) / 840.0))) : 0.95)) + 5.600006) - ((-5.600006) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 4080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 4920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 4080.0))) / 840.0))) : 0.95)) + 5.600006)"/>
+                     <Stroke cap="BUTT" color="#FFCC1D46" thickness="3.3000002"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="12" name="Resonance Ring 6 - automation" pivotX="0.5090887" pivotY="0.4833336" width="11" x="144" y="0">
+            <Group height="12" name="Resonance Ring 6" pivotX="0.5" pivotY="0.5" width="11" x="0" y="0">
+               <PartDraw alpha="0" height="12" width="11" x="0" y="0">
+                  <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 5080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 5920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 7000.0)) - 5080.0))) / 840.0)))) : 0.0)) * 255"/>
+                  <Ellipse height="12.0" width="11.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-5.5999756) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 5080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 5920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 5080.0))) / 840.0))) : 0.95)) + 5.5999756"/>
+                     <Transform target="width" value="((5.4000244) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 5080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 5920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 5080.0))) / 840.0))) : 0.95)) + 5.5999756) - ((-5.5999756) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 5080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 5920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 5080.0))) / 840.0))) : 0.95)) + 5.5999756)"/>
+                     <Transform target="y" value="(-5.800003) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 5080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 5920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 5080.0))) / 840.0))) : 0.95)) + 5.800003"/>
+                     <Transform target="height" value="((6.199997) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 5080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 5920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 5080.0))) / 840.0))) : 0.95)) + 5.800003) - ((-5.800003) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 5080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 5920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 5080.0))) / 840.0))) : 0.95)) + 5.800003)"/>
+                     <Stroke cap="BUTT" color="#FFCC1D46" thickness="3.3000002"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="11" name="Resonance Ring 7 - automation" pivotX="0.4909113" pivotY="0.5090908" width="11" x="173" y="5">
+            <Group height="11" name="Resonance Ring 7" pivotX="0.5" pivotY="0.5" width="11" x="0" y="0">
+               <PartDraw alpha="58" height="11" width="11" x="0" y="0">
+                  <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 6080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 6920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 7000.0)) - 6080.0))) / 840.0)))) : 0.0)) * 255"/>
+                  <Ellipse height="11.0" width="11.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-5.4000244) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 6080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 6920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 6080.0))) / 840.0))) : 0.95)) + 5.4000244"/>
+                     <Transform target="width" value="((5.5999756) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 6080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 6920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 6080.0))) / 840.0))) : 0.95)) + 5.4000244) - ((-5.4000244) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 6080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 6920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 6080.0))) / 840.0))) : 0.95)) + 5.4000244)"/>
+                     <Transform target="y" value="(-5.5999985) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 6080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 6920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 6080.0))) / 840.0))) : 0.95)) + 5.5999985"/>
+                     <Transform target="height" value="((5.4000015) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 6080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 6920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 6080.0))) / 840.0))) : 0.95)) + 5.5999985) - ((-5.5999985) * ((((((([UTC_TIMESTAMP] % 7000.0)) &gt; 6080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 7000.0)) &lt; 6920.0))) ? ((0.95 + ((1.2 * (((([UTC_TIMESTAMP] % 7000.0)) - 6080.0))) / 840.0))) : 0.95)) + 5.5999985)"/>
+                     <Stroke cap="BUTT" color="#FFCC1D46" thickness="3.3000002"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="28" name="Wish Monochord" pivotX="0.5" pivotY="-3.9642856" width="266" x="107" y="351">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="24" name="Wish Monochord - 0" width="261" x="2" y="2">
+            <Image resource="a73814b4c45747ea93f92a9faf1f7fa4_d"/>
+         </PartImage>
+      </Group>
+      <Group height="10" name="Wish Articulation" pivotX="0.5" pivotY="-12.0" width="240" x="120" y="360">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="10" name="Pulse Bar 1" pivotX="0.5" pivotY="0.5" width="58" x="0" y="0">
+            <PartDraw alpha="0" height="10" width="58" x="0" y="0">
+               <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 9000.0)) &gt; 80.0) &amp;&amp; ((([UTC_TIMESTAMP] % 9000.0)) &lt; 920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 9000.0)) - 80.0))) / 840.0)))) : 0.0)) * 255"/>
+               <Rectangle height="10.0" width="58.0" x="0.0" y="0.0">
+                  <Fill color="#FF287CE6"/>
+               </Rectangle>
+            </PartDraw>
+         </Group>
+         <Group height="10" name="Pulse Bar 2" pivotX="0.5" pivotY="0.5" width="10" x="62" y="0">
+            <PartDraw alpha="58" height="10" width="10" x="0" y="0">
+               <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 9000.0)) &gt; 1080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 9000.0)) &lt; 1920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 9000.0)) - 1080.0))) / 840.0)))) : 0.0)) * 255"/>
+               <Rectangle height="10.0" width="10.0" x="0.0" y="0.0">
+                  <Fill color="#FF287CE6"/>
+               </Rectangle>
+            </PartDraw>
+         </Group>
+         <Group height="10" name="Pulse Bar 3" pivotX="0.5" pivotY="0.5" width="18" x="76" y="0">
+            <PartDraw alpha="0" height="10" width="18" x="0" y="0">
+               <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 9000.0)) &gt; 2080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 9000.0)) &lt; 2920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 9000.0)) - 2080.0))) / 840.0)))) : 0.0)) * 255"/>
+               <Rectangle height="10.0" width="18.0" x="0.0" y="0.0">
+                  <Fill color="#FF287CE6"/>
+               </Rectangle>
+            </PartDraw>
+         </Group>
+         <Group height="10" name="Pulse Bar 4" pivotX="0.5" pivotY="0.5" width="20" x="98" y="0">
+            <PartDraw alpha="0" height="10" width="20" x="0" y="0">
+               <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 9000.0)) &gt; 3080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 9000.0)) &lt; 3920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 9000.0)) - 3080.0))) / 840.0)))) : 0.0)) * 255"/>
+               <Rectangle height="10.0" width="20.0" x="0.0" y="0.0">
+                  <Fill color="#FF287CE6"/>
+               </Rectangle>
+            </PartDraw>
+         </Group>
+         <Group height="10" name="Pulse Bar 5" pivotX="0.5" pivotY="0.5" width="8" x="122" y="0">
+            <PartDraw alpha="0" height="10" width="8" x="0" y="0">
+               <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 9000.0)) &gt; 4080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 9000.0)) &lt; 4920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 9000.0)) - 4080.0))) / 840.0)))) : 0.0)) * 255"/>
+               <Rectangle height="10.0" width="8.0" x="0.0" y="0.0">
+                  <Fill color="#FF287CE6"/>
+               </Rectangle>
+            </PartDraw>
+         </Group>
+         <Group height="10" name="Pulse Bar 6" pivotX="0.5" pivotY="0.5" width="18" x="134" y="0">
+            <PartDraw alpha="0" height="10" width="18" x="0" y="0">
+               <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 9000.0)) &gt; 5080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 9000.0)) &lt; 5920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 9000.0)) - 5080.0))) / 840.0)))) : 0.0)) * 255"/>
+               <Rectangle height="10.0" width="18.0" x="0.0" y="0.0">
+                  <Fill color="#FF287CE6"/>
+               </Rectangle>
+            </PartDraw>
+         </Group>
+         <Group height="10" name="Pulse Bar 7" pivotX="0.5" pivotY="0.5" width="29" x="156" y="0">
+            <PartDraw alpha="0" height="10" width="29" x="0" y="0">
+               <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 9000.0)) &gt; 6080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 9000.0)) &lt; 6920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 9000.0)) - 6080.0))) / 840.0)))) : 0.0)) * 255"/>
+               <Rectangle height="10.0" width="29.0" x="0.0" y="0.0">
+                  <Fill color="#FF287CE6"/>
+               </Rectangle>
+            </PartDraw>
+         </Group>
+         <Group height="10" name="Pulse Bar 8" pivotX="0.5" pivotY="0.5" width="18" x="189" y="0">
+            <PartDraw alpha="0" height="10" width="18" x="0" y="0">
+               <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 9000.0)) &gt; 7080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 9000.0)) &lt; 7920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 9000.0)) - 7080.0))) / 840.0)))) : 0.0)) * 255"/>
+               <Rectangle height="10.0" width="18.0" x="0.0" y="0.0">
+                  <Fill color="#FF287CE6"/>
+               </Rectangle>
+            </PartDraw>
+         </Group>
+         <Group height="10" name="Pulse Bar 9" pivotX="0.5" pivotY="0.5" width="29" x="211" y="0">
+            <PartDraw alpha="0" height="10" width="29" x="0" y="0">
+               <Transform target="alpha" value="((((((([UTC_TIMESTAMP] % 9000.0)) &gt; 8080.0) &amp;&amp; ((([UTC_TIMESTAMP] % 9000.0)) &lt; 8920.0))) ? ((0.96 * sin(((3.141592653589793 * (((([UTC_TIMESTAMP] % 9000.0)) - 8080.0))) / 840.0)))) : 0.0)) * 255"/>
+               <Rectangle height="10.0" width="29.0" x="0.0" y="0.0">
+                  <Fill color="#FF287CE6"/>
+               </Rectangle>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="76" name="Hour Hand" pivotX="0.45454547" pivotY="0.67105263" width="22" x="230" y="189">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Transform mode="TO" target="x" value="124.4"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="71" name="Hour Hand - 0" width="20" x="1" y="3">
+            <Image resource="83e23889633641ce936452328bfc2001_d"/>
+         </PartImage>
+      </Group>
+      <Group height="76" name="Seconds Hand" pivotX="0.5" pivotY="0.69736844" width="14" x="233" y="187">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Transform mode="TO" target="x" value="338.6"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="72" name="Seconds Hand - 0" width="10" x="2" y="2">
+            <Image resource="158d3086aaa145e1b6065684ff2ddb44_d"/>
+         </PartImage>
+      </Group>
+      <Group height="269" name="Minute Hand" pivotX="0.4814815" pivotY="0.795539" width="27" x="227" y="26">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="263" name="Minute Hand - 0" width="24" x="2" y="3">
+            <Image resource="acd49c06ab94482d993f92704782ae7b_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>

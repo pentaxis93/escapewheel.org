@@ -1,0 +1,5 @@
+Cupel parts the well from the slag along a rim of gold. A single bead rises from the rim to the center of the dial, where the two gold dauphine hands turn on one axle. In Interval the parting reaches the hands themselves. The three axles of the regulator lie side by side across the silvered plate, hours at the left, minutes in the center, and seconds at the right.
+
+The horizontal line carries forward from Lamina. There the letters of the wish set the resting places of the strata. Here the distance forward on the letter wheel from one letter to the next sets the width of a bar on the monochord. A strip of bare ground parts each bar from its neighbor.
+
+The parting holds in time too. Above the hands the seven pins of the staff take their rings of red light in turn. Below them the nine bars take a pulse of blue. The two voices keep different measures, seven seconds and nine, and in each the light dies away before the next stroke. Cupel follows the one bead drawn out of the composite. Interval keeps every note.

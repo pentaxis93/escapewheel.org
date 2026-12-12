@@ -106,6 +106,7 @@ bears 9:
 | 5 | `faces/nadir/` | original |
 | 5 | `faces/efflux/` | original |
 | 6 | `faces/cupel/` | original |
+| 6 | `faces/interval/` | original |
 | 7 | `faces/athanor/` | original |
 | 8 | `faces/thermal/` | original |
 | 9 | `faces/unison/` | original |
@@ -214,7 +215,8 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
   Unison carries DM Serif Display and Albert Sans, Diaphane carries
   Manrope, Isobar carries IBM Plex Sans, Diastole carries Fraunces
   and Spectral, and Lamina carries Outfit. Efflux carries its hour numerals
-  as images in both modes and uses no font. The gap check finds no font
+  as images in both modes, and Interval carries all its numerals as images.
+  Neither uses a font. The gap check finds no font
   that a kept face names without carrying it. Babbie has no system
   fonts installed, so a face that named one would draw no text there.
 - **The licences are clear.** Roboto is under the Apache License 2.0, and

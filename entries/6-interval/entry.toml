@@ -1,0 +1,24 @@
+number = 6
+name = "Interval"
+face = "interval"
+published = 2026-12-12
+tags = [
+  "condition:mental-noise",
+  "condition:stagnation",
+  "condition:rumination",
+  "condition:reactivity",
+  "state:discernment",
+  "state:clarity",
+  "state:boundary",
+  "lineage:alchemy",
+  "lineage:spare",
+  "element:air",
+  "element:earth",
+  "body:nervous-system",
+]
+
+[song]
+title = "Clear Across the Room"
+credit = "A relaxed jazz swing song for female voice, guitar, upright bass, brushed drums, and sparse piano."
+sha256 = "6ce6282c1965001c7e15d7fda218ba524e29a208efbe958fd7e6d66ab21454f2"
+bytes = 4193088

@@ -47,7 +47,7 @@ faces = ["meniscus", "lamina"]
 name = "Separation"
 seq = 6
 line = "Discriminating clean signal from residual noise and stagnation."
-faces = ["cupel"]
+faces = ["cupel", "interval"]
 
 [[set]]
 group = "Pass 1 · The body"

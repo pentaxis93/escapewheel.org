@@ -20,6 +20,19 @@
 # reference is docs/site.md#the-glossary.
 
 [[term]]
+name = "AABA form"
+forms = ["AABA form"]
+definition = "A song form in which the first two sections and the last carry the principal melody. The third section, often called the bridge, supplies the contrast ([Hutchinson, *Music Theory for the 21st-Century Classroom*, “AABA Form”](https://musictheory.pugetsound.edu/mt21c/AABAForm.html))."
+lineage = "music"
+sealed = "24d1a06690f6"
+
+[[term.source]]
+cite = "Robert Hutchinson, Music Theory for the 21st-Century Classroom, “AABA Form”"
+url = "https://musictheory.pugetsound.edu/mt21c/AABAForm.html"
+at = "section 12.2, opening paragraph"
+rung = 2
+
+[[term]]
 name = "Ākāśa"
 forms = ["ākāśa", "ākāsa"]
 definition = "Sanskrit, from *ā* and *kāś*, literally 'shining forth', the illuminated space; in Pāli *ākāsa*, \"air, sky, atmosphere; space\" ([Pali Text Society, *Pali-English Dictionary*, s.v. *ākāsa*](https://dsal.uchicago.edu/cgi-bin/app/pali_query.py?qs=%C4%81k%C4%81sa&searchhws=yes&matchtype=exact)). According to the commentaries it is of two kinds: limited space, the space element, which delimits matter; and endless space, the object of the first immaterial absorption, the sphere of boundless space ([Nyanatiloka, *Buddhist Dictionary*, s.v. *ākāsa*](https://www.palikanon.com/english/wtb/a/akasa.htm)). Here Diaphane's formulation names it among the spatial metaphors of open sky, which it sets aside because they invite mental picturing."
@@ -405,6 +418,19 @@ definition = "The seal at the center of a dial, framed by its ward geometry and 
 own = true
 
 [[term]]
+name = "Cartesian coordinates"
+forms = ["Cartesian coordinates"]
+definition = "In the plane, a point's position given on two straight axes at right angles to each other, usually a horizontal *x* axis and a vertical *y* axis ([Weisstein, *MathWorld*, “Cartesian Coordinates”](https://mathworld.wolfram.com/CartesianCoordinates.html))."
+lineage = "mathematics"
+sealed = "d41175394b50"
+
+[[term.source]]
+cite = "Eric W. Weisstein, MathWorld, “Cartesian Coordinates”"
+url = "https://mathworld.wolfram.com/CartesianCoordinates.html"
+at = "opening paragraph, the two-dimensional system"
+rung = 2
+
+[[term]]
 name = "Chapter ring"
 forms = ["chapter ring"]
 definition = "The ring of hour numerals arranged on a dial, which [Berner's dictionary](https://dictionary.fhs.swiss/xhr/definition.php?id=3316&lang=en&i=0) gives as the technical term beside \"hour circle\". Here the term names Athanor's warm ivory outer ring, which frames the dial's concentric chambers."
@@ -459,6 +485,19 @@ name = "Consonant matrix"
 forms = ["Consonant matrix", "consonant matrix"]
 definition = "The consonants of a statement of intent, each kept once, taken as one set: Panthera's ten, which its tourbillon ring carries as ten segments."
 own = true
+
+[[term]]
+name = "Coprime"
+forms = ["coprime"]
+definition = "Two integers are coprime when the only positive integer that divides them both is 1 ([Weisstein, *MathWorld*, “Relatively Prime”](https://mathworld.wolfram.com/RelativelyPrime.html))."
+lineage = "mathematics"
+sealed = "10f5ec655d92"
+
+[[term.source]]
+cite = "Eric W. Weisstein, MathWorld, “Relatively Prime”"
+url = "https://mathworld.wolfram.com/RelativelyPrime.html"
+at = "opening paragraph, on the common divisor and the name coprime"
+rung = 2
 
 [[term]]
 name = "Core payload"
@@ -905,6 +944,19 @@ at = "the opening definition and the paragraph on addition and multiplication"
 rung = 2
 
 [[term]]
+name = "Monochord"
+forms = ["monochord"]
+definition = "From the Greek for “one string.” In its single-string form, an instrument with a string stretched across a soundbox and a movable bridge that divides the string at a point read on a scale ([*The Concise Oxford Dictionary of Music*, “monochord”](https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/monochord))."
+lineage = "music"
+sealed = "65548f318736"
+
+[[term.source]]
+cite = "The Concise Oxford Dictionary of Music, “monochord”, as reproduced by Encyclopedia.com"
+url = "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/monochord"
+at = "headword and first numbered sense"
+rung = 2
+
+[[term]]
 name = "Morphology"
 forms = ["Morphology", "morphology"]
 definition = "The section of an entry that specifies its making: the Engine, the statement's Symbolic Reduction, and the face's Horological Transmutation, with Sonic Transmutation where there is a song. The reduction gives counts under Spare Direct or the mark under the letter wheel; the transmutations say how the face and the song carry it."
@@ -1179,6 +1231,32 @@ at = "the entry's one definition, \"the person, thing, or idea that a word, phra
 rung = 2
 
 [[term]]
+name = "Refrain"
+forms = ["refrain", "refrains"]
+definition = "A phrase or one or more lines of verse that recur, often at the end of a stanza ([Academy of American Poets, *Glossary of Poetic Terms*, “Refrain”](https://poets.org/glossary))."
+lineage = "prosody"
+sealed = "76205775b5b8"
+
+[[term.source]]
+cite = "Academy of American Poets, Glossary of Poetic Terms, “Refrain”"
+url = "https://poets.org/glossary"
+at = "R, entry for Refrain"
+rung = 2
+
+[[term]]
+name = "Regulator"
+forms = ["regulator hands"]
+definition = "The astronomical regulator known as Graham No. 2 has an outer circle for minutes and separate subsidiary dials for hours and seconds ([Royal Museums Greenwich, Graham No. 2, ZBA2212](https://www.rmg.co.uk/collections/objects/rmgc-object-246038)). Here the term names that division of the indications on a watch face."
+lineage = "horology"
+sealed = "2be427cda286"
+
+[[term.source]]
+cite = "Royal Museums Greenwich, astronomical longcase regulator by George Graham, No. 675, ZBA2212"
+url = "https://www.rmg.co.uk/collections/objects/rmgc-object-246038"
+at = "description of the silvered dial"
+rung = 2
+
+[[term]]
 name = "Retrograde"
 forms = ["retrograde"]
 definition = "Of an analog display, an hour, minute, seconds, or calendar hand that moves across a scale and, at the end of its cycle, returns immediately to zero to begin again ([Fondation de la Haute Horlogerie, \"Retrograde\"](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/retrograde)); Berner has the hand move on an arc of a circle and instantly return to its initial position once it has finished its travel ([Berner, *retrograde*](https://dictionary.fhs.swiss/xhr/definition.php?id=2934&lang=en&i=0)). Here the entries draw such a track and hand on a screen, with no mechanism."
@@ -1295,7 +1373,7 @@ rung = 2
 
 [[term]]
 name = "Solve"
-forms = ["solve et coagula", "solve", "solutio", "balneum Mariae", "Separatio", "calcination"]
+forms = ["solve et coagula", "solve", "solutio", "balneum Mariae", "Separatio", "separatio", "segregatio", "calcination"]
 definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, 'that chemistry consists in solution and coagulation', which, he adds, 'refers chiefly to the mystery of the stone', and defines solution as 'the first part of Practical Chemistry, whereby the bonds of coagulated substances are dissolved and attenuated', of two kinds, 'Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution' ([Ruland, *Lexicon of Alchemy*, trans. Waite](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Calcination is 'Combustion, which takes place in a strong heat; or ... the solution of coagulated matters into Calx'. Separation (*segregatio*, *separatio*) is the 'Separation of a Composite Substance into its Elements', whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'. For Dissolution, the other of solution's kinds that Ruland names with Calcination, the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'. Here the term names the Hub's clearing strand of Pass 1, whose three workings are Calcination, Dissolution, and Separation."
 lineage = "alchemy"
 sealed = "73078033a301"
@@ -1313,6 +1391,12 @@ definition = "The charge the body is given at the Hub's apex, where Strength, Pa
 own = true
 
 [[term]]
+name = "Sonic transmutation"
+forms = ["Sonic Transmutation"]
+definition = "The song's part of the second operation of [the method](/method/). The reduction that takes form on the dial takes form in sound as well. In a letter-wheel song, the Parametric encoding states how the mark is carried in the song and where the recording departs from the rule."
+own = true
+
+[[term]]
 name = "Spanda"
 forms = ["spanda"]
 definition = "In these notes, *spanda* names the charge of the Hub's sixth pass, the pulse: the instant at which stillness pulses into movement, as the pass's three stations give it, will (*icchā*), knowing (*jñāna*), and action (*kriyā*). The account is the site's own."
@@ -1323,6 +1407,19 @@ name = "Spare Direct"
 forms = ["Spare Direct"]
 definition = "The Wheel's [method of reduction by counts](/method/#spare-direct): a statement is divided into clauses, each letter kept once within its clause, and the remaining letters counted by clause and as consonants and vowels. The face and the song carry those counts."
 own = true
+
+[[term]]
+name = "Staff"
+forms = ["staff"]
+definition = "The parallel lines, usually five, on and between which notes are written ([*The Concise Oxford Dictionary of Music*, “staff”](https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/staff))."
+lineage = "music"
+sealed = "ca3493da8862"
+
+[[term.source]]
+cite = "The Concise Oxford Dictionary of Music, “staff”, as reproduced by Encyclopedia.com"
+url = "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/staff"
+at = "first two sentences of the entry"
+rung = 2
 
 [[term]]
 name = "Statement of intent"
@@ -1372,6 +1469,19 @@ rung = 2
 cite = "Stanford Encyclopedia of Philosophy, \"Nāgārjuna\""
 url = "https://plato.stanford.edu/entries/nagarjuna/#EmptSvab"
 at = "2. Emptiness and svabhāva, the section's first paragraph"
+rung = 2
+
+[[term]]
+name = "Swing"
+forms = ["jazz swing", "swing pulse"]
+definition = "In jazz, a rhythmic feel associated with pairs of eighth notes in which the first lasts longer than the second ([Datseris and others, “Microtiming Deviations and Swing Feel in Jazz”](https://www.nature.com/articles/s41598-019-55981-3))."
+lineage = "music"
+sealed = "588a3355d9ad"
+
+[[term.source]]
+cite = "George Datseris and others, “Microtiming Deviations and Swing Feel in Jazz,” Scientific Reports"
+url = "https://www.nature.com/articles/s41598-019-55981-3"
+at = "introduction, on the swing ratio of consecutive eighth notes"
 rung = 2
 
 [[term]]
@@ -1514,6 +1624,19 @@ cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), \"A Su
 url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
 at = "the Supplement, s.v. CONVERT (\"All these terms refer to one only operation\"), and s.v. VASE (\"it is indeed properly the Philosophical Vase\")"
 rung = 1
+
+[[term]]
+name = "Vibrato"
+forms = ["vibrato"]
+definition = "In singing, a small, regular rise and fall in the pitch of a held note ([Bruder and others, “Perceptual (but not acoustic) features predict singing voice preferences”](https://www.nature.com/articles/s41598-024-58924-9))."
+lineage = "music"
+sealed = "24598530b6ac"
+
+[[term.source]]
+cite = "Camila Bruder and others, “Perceptual (but not acoustic) features predict singing voice preferences,” Scientific Reports"
+url = "https://www.nature.com/articles/s41598-024-58924-9"
+at = "methods, the rating item “Vibrato (not at all–a lot)”"
+rung = 2
 
 [[term]]
 name = "Vimokkhamukha"

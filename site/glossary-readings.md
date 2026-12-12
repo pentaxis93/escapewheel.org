@@ -926,3 +926,78 @@ Read on 2026-12-12 by a fresh session of Gemini 4 Neon (High).
 
 1. “Arithmetic in which the count begins again at a fixed number, the modulus.” Supported by “numbers ‘wrap around’ upon reaching a given fixed quantity.”
 2. “Addition and multiplication keep the remainder on division by that number.” Supported by “computing the remainder, upon division by.”
+
+## Cartesian coordinates (d41175394b50)
+
+Read on 2026-12-12 by a fresh session, Gemini 4 Neon (High).
+
+- Eric W. Weisstein, MathWorld, “Cartesian Coordinates”, at opening paragraph, the two-dimensional system. The reader opened the passage, found the term in its own discipline, and confirmed rung 2.
+
+1. “In the plane, a point's position given on two straight axes at right angles to each other, usually a horizontal x axis and a vertical y axis.” Supported by “linear and mutually perpendicular”, “horizontal axis”, “vertical axis”.
+
+## Coprime (10f5ec655d92)
+
+Read on 2026-12-12 by a fresh session, Gemini 4 Neon (High).
+
+- Eric W. Weisstein, MathWorld, “Relatively Prime”, at opening paragraph, on the common divisor and the name coprime. The reader opened the passage, found the term in its own discipline, and confirmed rung 2.
+
+1. “Two integers are coprime when the only positive integer that divides them both is 1.” Supported by “no common positive divisor except 1”, “also called strangers or coprime”.
+
+## AABA form (24d1a06690f6)
+
+Read on 2026-12-12 by a fresh session, Gemini 4 Neon (High).
+
+- Robert Hutchinson, Music Theory for the 21st-Century Classroom, “AABA Form”, at section 12.2, opening paragraph. The reader opened the passage, found the term in its own discipline, and confirmed rung 2.
+
+1. “A song form in which the first two sections and the last carry the principal melody.” Supported by “The A sections contain the primary melody” (A1, A2, B, A3 in table 12.2.1).
+2. “The third section, often called the bridge, supplies the contrast.” Supported by “B section provides contrast”, “often called the ‘bridge’”.
+
+## Monochord (65548f318736)
+
+Read on 2026-12-12 by a fresh session, Gemini 4 Neon (High). An earlier source could not be opened at the passage.
+
+- The Concise Oxford Dictionary of Music, “monochord”, as reproduced by Encyclopedia.com, at headword and first numbered sense. The reader opened the passage, found the term in its own discipline, and confirmed rung 2.
+
+1. “From the Greek for ‘one string.’” Supported by “monochord (Gr.). One string.”
+2. “In its single-string form, an instrument with a string stretched across a soundbox and a movable bridge that divides the string at a point read on a scale.” Supported by “stretched a single string”, “divided at any point by a movable bridge”, “scale of measurements”.
+
+## Regulator (2be427cda286)
+
+Read on 2026-12-12 by a fresh session, Gemini 4 Neon (High). The first reading refused the longer headword “Regulator dial.” The museum names the regulator and describes its dial.
+
+- Royal Museums Greenwich, astronomical longcase regulator by George Graham, No. 675, ZBA2212, at description of the silvered dial. The reader opened the passage, found the term in its own discipline, and confirmed rung 2.
+
+1. “The astronomical regulator known as Graham No. 2 has an outer circle for minutes and separate subsidiary dials for hours and seconds.” The title gives both No. 675 and “Graham No.2”. The description gives “outer minute circle”, “subsidiary seconds dial”, “recessed hour subsidiary dial”.
+2. “Here the term names that division of the indications on a watch face.” The site’s own usage, marked as such.
+
+## Staff (ca3493da8862)
+
+Read on 2026-12-12 by a fresh session, Gemini 4 Neon (High).
+
+- The Concise Oxford Dictionary of Music, “staff”, as reproduced by Encyclopedia.com, at first two sentences of the entry. The reader opened the passage, found the term in its own discipline, and confirmed rung 2.
+
+1. “The parallel lines, usually five, on and between which notes are written.” Supported by “parallel lines on and between”, “the notes are written”, “Normally of 5 lines”.
+
+## Refrain (76205775b5b8)
+
+Read on 2026-12-12 by a fresh session, Gemini 4 Neon (High).
+
+- Academy of American Poets, Glossary of Poetic Terms, “Refrain”, at R, entry for Refrain. The reader opened the passage, found the term in its own discipline, and confirmed rung 2.
+
+1. “A phrase or one or more lines of verse that recur, often at the end of a stanza.” Supported by “a phrase, line, or set of lines”, “usually appearing at the end of a stanza”, “repeated at intervals throughout a poem”.
+
+## Swing (588a3355d9ad)
+
+Read on 2026-12-12 by a fresh session, Gemini 4 Neon (High). An earlier reading declined a classroom lesson. The article summarizes earlier work on the swing ratio, so the reader placed it on rung 2.
+
+- George Datseris and others, “Microtiming Deviations and Swing Feel in Jazz,” Scientific Reports, at introduction, on the swing ratio of consecutive eighth notes. The reader opened the passage, found the term in its own discipline, and confirmed rung 2.
+
+1. “In jazz, a rhythmic feel associated with pairs of eighth notes in which the first lasts longer than the second.” Supported by “swing feel”, “consecutive 8th notes”, “typical long-short pattern”.
+
+## Vibrato (24598530b6ac)
+
+Read on 2026-12-12 by a fresh session, Gemini 4 Neon (High). An earlier reading declined draft course notes. The article defines the term for its listeners, so the reader placed it on rung 2.
+
+- Camila Bruder and others, “Perceptual (but not acoustic) features predict singing voice preferences,” Scientific Reports, at methods, the rating item “Vibrato (not at all–a lot)”. The reader opened the passage, found the term in its own discipline, and confirmed rung 2.
+
+1. “In singing, a small, regular rise and fall in the pitch of a held note.” Supported by “slight and periodic oscillation”, “pitch of a sustained note”.
