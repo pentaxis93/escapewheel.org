@@ -2,5 +2,6 @@ number = 9
 name = "Perfusion"
 face = "perfusion"
 published = 2026-12-02
+instructions_added = 2026-12-12
 corrected = 2026-12-05
 tags = ["condition:disembodiment", "condition:stagnation", "condition:rigidity", "condition:depletion", "state:equilibrium", "state:vitality", "state:fluidity", "state:physical-grace", "lineage:yoga", "lineage:spare", "lineage:chaos-magic", "element:air", "element:water", "body:cardiovascular", "body:fascia", "body:nervous-system"]
