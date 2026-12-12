@@ -184,6 +184,14 @@ pub fn texts(root: &Path) -> Vec<Text> {
                 add(format!("entries/{}/{file}", entry.slug), words, true, place);
             }
         }
+        if entry.instructions.is_some() {
+            add(
+                format!("entries/{}: instructions introduction", entry.slug),
+                &entry.instructions_intro(),
+                false,
+                Elsewhere,
+            );
+        }
         // A song's lyrics are verse, and are not read: only the words the
         // page sets about the song are.
         if let Some(song) = &entry.facts.song {

@@ -7066,3 +7066,277 @@ fn both_letter_wheel_forms_link_whole_and_mark_stays_bare() {
         "The mark, a mark."
     );
 }
+
+#[test]
+fn instructions_stand_before_the_statement_only_on_the_page() {
+    let s = site();
+    let root = s.path();
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    let dir = "entries/0-salt-and-void";
+    common::write(
+        root,
+        &format!("{dir}/formulation.md"),
+        "> ONE BELL\n\nIts source.\n",
+    );
+    common::write(
+        root,
+        &format!("{dir}/instructions.md"),
+        "A reed\n\nAn oar &amp; a sail\n\nA ripple\n",
+    );
+    common::fact(root, "0-salt-and-void", "instructions_added = 2026-11-28");
+    common::fact(root, "0-salt-and-void", "instructions_written = 2026-11-25");
+    common::fact(root, "0-salt-and-void", "corrected = 2026-11-27");
+    let out = root.join("out");
+    rendered(root, &out, false);
+    let read = |file: &str| fs::read_to_string(out.join(file)).unwrap();
+    let page = read(&format!("{dir}/index.html"));
+    assert_in_order(
+        &page,
+        &[
+            "id=\"cognitive-instructions\"",
+            "Salt &amp; Void and are",
+            "Written",
+            "2026-11-25",
+            "<blockquote class=\"instructions\">",
+            "A reed",
+            "An oar &amp;amp; a sail",
+            "A ripple",
+            "id=\"statement-of-intent\"",
+            "ONE BELL",
+            "Its source.",
+        ],
+    );
+    let twin = read(&format!("{dir}/index.md"));
+    assert_in_order(
+        &twin,
+        &[
+            "ONE BELL",
+            "## Cognitive instructions",
+            "Written 2026-11-25",
+            "> A reed\n>\n> An oar &amp;amp; a sail\n>\n> A ripple",
+            "Its source.",
+        ],
+    );
+    let feed = read("feed.xml");
+    let xml = roxmltree::Document::parse(&feed).unwrap();
+    let item = xml.descendants().find(|n| n.has_tag_name("entry")).unwrap();
+    let field = |key: &str| {
+        item.children()
+            .find(|n| n.has_tag_name(key))
+            .unwrap()
+            .text()
+            .unwrap()
+    };
+    assert_eq!(field("updated"), "2026-11-28T00:00:00Z");
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+    let record = index
+        .lines()
+        .find(|line| line.contains("/entries/0-salt-and-void/"))
+        .unwrap();
+    assert!(record.contains("A reed An oar &amp; a sail A ripple"));
+    assert!(!record.contains("2026-11-25"));
+    for surface in [page.as_str(), field("content"), twin.as_str()] {
+        assert!(surface.contains("These words belong to Salt &amp; Void and are for anyone who chooses to take up the working."));
+    }
+    assert_in_order(
+        field("content"),
+        &[
+            "ONE BELL",
+            "Cognitive instructions",
+            "Written",
+            "2026-11-25",
+            "A reed",
+            "An oar &amp;amp; a sail",
+            "A ripple",
+            "Its source.",
+        ],
+    );
+}
+
+#[test]
+fn instructions_keep_their_words_apart_from_the_account_and_the_song() {
+    let dir = "entries/0-salt-and-void";
+    let lines = [
+        "A turn at /assets/reeds",
+        "A zero point & an oar's edge",
+        "An écho of &amp;",
+    ];
+    for (song, quote) in [
+        (None, false),
+        (Some(None), true),
+        (Some(Some(LYRICS)), true),
+        (Some(Some("Ah\nO\n")), false),
+    ] {
+        let formulation = if quote {
+            "> ONE BELL\n\nIts source.\n"
+        } else {
+            "Its source.\n"
+        };
+        let s = entry_with(
+            Some(common::TWO_TERMS),
+            &[
+                ("formulation.md", formulation),
+                ("function.md", "At the zero point.\n"),
+            ],
+        );
+        let root = s.path();
+        if let Some(lyrics) = song {
+            common::song(root, "0-salt-and-void", lyrics);
+        }
+        let before = root.join("before");
+        rendered(root, &before, false);
+        let old_page = fs::read_to_string(before.join(dir).join("index.html")).unwrap();
+        assert!(!old_page.contains("cognitive-instructions"));
+        for file in ["entries/0-salt-and-void/index.md", "feed.xml"] {
+            assert!(
+                !fs::read_to_string(before.join(file))
+                    .unwrap()
+                    .contains("Cognitive instructions")
+            );
+        }
+        common::write(
+            root,
+            &format!("{dir}/instructions.md"),
+            &(lines.join("\n\n") + "\n"),
+        );
+        let out = root.join("out");
+        rendered(root, &out, false);
+        let page = fs::read_to_string(out.join(dir).join("index.html")).unwrap();
+        let twin = fs::read_to_string(out.join(dir).join("index.md")).unwrap();
+        let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+        let xml = roxmltree::Document::parse(&feed).unwrap();
+        let html = xml
+            .descendants()
+            .find(|n| n.has_tag_name("content"))
+            .unwrap()
+            .text()
+            .unwrap();
+        let mut md = String::new();
+        pulldown_cmark::html::push_html(
+            &mut md,
+            pulldown_cmark::Parser::new(twin.split_once("## Cognitive instructions").unwrap().1),
+        );
+        for (text, start) in [
+            (&page[..], "<blockquote class=\"instructions\">"),
+            (html, "<blockquote class=\"instructions\">"),
+            (&md, "<blockquote>"),
+        ] {
+            let body = text
+                .split_once(start)
+                .unwrap()
+                .1
+                .split_once("</blockquote>")
+                .unwrap()
+                .0;
+            let wrap = format!("<root>{body}</root>");
+            let parsed = roxmltree::Document::parse(&wrap).unwrap();
+            let paragraphs: Vec<_> = parsed
+                .root_element()
+                .children()
+                .filter(|n| n.has_tag_name("p"))
+                .map(|n| n.text().unwrap())
+                .collect();
+            assert_eq!(paragraphs, lines);
+            assert!(!text.contains("Written "));
+            assert_eq!(text.matches("An écho").count(), 1);
+        }
+        assert_eq!(
+            section_of(&page, "formulation"),
+            section_of(&old_page, "formulation")
+        );
+        assert!(section_of(&page, "function").contains("href=\"/glossary/#zero-point\""));
+        if quote {
+            assert_eq!(
+                section_of(&page, "statement-of-intent"),
+                section_of(&old_page, "statement-of-intent")
+            );
+        }
+        for text in [&page[..], &twin, html] {
+            assert_eq!(text.matches("ONE BELL").count(), usize::from(quote));
+            if song.is_some() {
+                assert_in_order(
+                    text,
+                    &["A made-up song", "Cognitive instructions", "Its source."],
+                );
+            }
+            if song.flatten().is_some() {
+                assert_in_order(text, &["Lyrics", "Cognitive instructions"]);
+            }
+            if quote && text != page {
+                assert_in_order(text, &["ONE BELL", "A made-up song"]);
+            }
+        }
+        let index: serde_json::Value =
+            serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
+                .unwrap();
+        let record = index
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["path"] == "/entries/0-salt-and-void/")
+            .unwrap();
+        let text = record["text"].as_str().unwrap();
+        assert_eq!(text.matches(&lines.join(" ")).count(), 1, "{text}");
+        for omit in [
+            "These words belong",
+            "Cognitive instructions",
+            "Written",
+            "2026-11-26",
+        ] {
+            assert!(!text.contains(omit), "{text}");
+        }
+    }
+}
+
+#[test]
+fn instructions_and_corrections_move_only_the_later_change_day() {
+    let slug = "0-salt-and-void";
+    for (added, corrected, expected) in [(26, 26, 26), (27, 28, 28), (28, 27, 28), (28, 28, 28)] {
+        let s = site();
+        let root = s.path();
+        common::two_parts(root);
+        entry(root, 0, "salt-and-void", "Salt & Void");
+        entry(root, 0, "panthera", "Panthera");
+        let before = root.join("before");
+        common::write(
+            root,
+            "entries/0-salt-and-void/instructions.md",
+            "One\n\nTwo\n\nThree\n",
+        );
+        common::fact(root, slug, &format!("instructions_added = 2026-11-{added}"));
+        rendered(root, &before, true);
+        common::fact(root, slug, &format!("corrected = 2026-11-{corrected}"));
+        let after = root.join("after");
+        rendered(root, &after, true);
+        assert_eq!(feed_order(&before), feed_order(&after));
+        let unchanged = fs::read_to_string(before.join("feed.xml")).unwrap();
+        let earlier = feed_items(&unchanged);
+        for (out, latest) in [(&before, added), (&after, expected)] {
+            let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+            let items = feed_items(&feed);
+            assert_eq!(
+                item_of(&items, "0-panthera"),
+                item_of(&earlier, "0-panthera")
+            );
+            let item = item_of(&items, slug);
+            assert!(item.contains("<id>https://escapewheel.org/entries/0-salt-and-void/</id>"));
+            assert!(item.contains("<published>2026-11-26T00:00:00Z</published>"));
+            let updated = format!("<updated>2026-11-{latest}T00:00:00Z</updated>");
+            assert!(item.contains(&updated));
+            assert!(feed.split_once("<entry>").unwrap().0.contains(&updated));
+            let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
+            for (name, day) in [(slug, latest), ("0-panthera", 26)] {
+                let url = sitemap
+                    .split_once(&format!("/entries/{name}/</loc>"))
+                    .unwrap()
+                    .1
+                    .split_once("</url>")
+                    .unwrap()
+                    .0;
+                assert!(url.contains(&format!("<lastmod>2026-11-{day}</lastmod>")));
+            }
+            let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+            assert!(twin.contains(&format!("Written 2026-11-{added}")));
+        }
+    }
+}

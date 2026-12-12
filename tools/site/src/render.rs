@@ -456,6 +456,8 @@ fn text_of(html: &str) -> String {
         ("<h1", "</h1>"),
         ("<h2 class=\"label\"", "</h2>"),
         ("<h2 class=\"label lyrics-label\"", "</h2>"),
+        ("<p class=\"instructions-intro\"", "</p>"),
+        ("<p class=\"instructions-date\"", "</p>"),
         ("<section class=\"package\"", "</section>"),
         ("<div class=\"station-id\"", "</div>"),
         ("<div class=\"published\"", "</div>"),
@@ -497,6 +499,7 @@ fn text_of(html: &str) -> String {
         .replace("&gt;", ">")
         .replace("&quot;", "\"")
         .replace("&#39;", "'")
+        .replace("&#47;", "/")
         .replace("&amp;", "&");
     text.split_whitespace().collect::<Vec<_>>().join(" ")
 }
@@ -530,7 +533,7 @@ fn search_index(records: &[Record]) -> String {
                 "{{\"path\":\"{}\",\"title\":\"{}\",\"text\":\"{}\"{tags}}}",
                 json_escape(&r.path),
                 json_escape(&r.title),
-                json_escape(&r.text)
+                json_escape(&r.text).replace("/assets/", r"\u002fassets\u002f")
             )
         })
         .collect();
@@ -2530,6 +2533,55 @@ fn lyrics_section(lyrics: &str) -> Result<String, String> {
     ))
 }
 
+/// The day the reader sees belongs to the writing. Only the day of
+/// publication or addition can put that work in front of a reader.
+fn written(entry: &Entry) -> Option<String> {
+    let f = &entry.facts;
+    f.instructions_written
+        .as_ref()
+        .or(f.instructions_added.as_ref())
+        .map(day)
+}
+
+/// Quote the work literally. Encode the slashes of an apparent asset path
+/// so the final pass over local dependencies leaves the reader's words alone.
+fn instructions_html(entry: &Entry, page: bool) -> String {
+    let Some(text) = &entry.instructions else {
+        return String::new();
+    };
+    let mut out = if page {
+        String::from(
+            r##"<section class="section" aria-labelledby="cognitive-instructions"><h2 class="label" id="cognitive-instructions">Cognitive instructions <a class="anchor" href="#cognitive-instructions" aria-label="Link to Cognitive instructions">#</a></h2>"##,
+        )
+    } else {
+        String::from("<h2>Cognitive instructions</h2>")
+    };
+    let _ = writeln!(
+        out,
+        "\n<p class=\"instructions-intro\">{}</p>",
+        escape(&entry.instructions_intro())
+    );
+    if let Some(d) = written(entry) {
+        let _ = writeln!(
+            out,
+            "<p class=\"instructions-date\">Written <time datetime=\"{d}\">{d}</time></p>"
+        );
+    }
+    out.push_str("<blockquote class=\"instructions\">\n");
+    for line in text.lines().step_by(2) {
+        let _ = writeln!(
+            out,
+            "<p>{}</p>",
+            escape(line).replace("/assets/", "&#47;assets&#47;")
+        );
+    }
+    out.push_str("</blockquote>\n");
+    if page {
+        out.push_str("</section>\n");
+    }
+    out
+}
+
 /// The face's data list: its code, its own page, its prayer, and the way to
 /// a watch. The way to put the face on one's own watch is its page in its
 /// public library, where the entry names one; its package is the record.
@@ -2663,6 +2715,7 @@ fn entry_page(
         _ => String::new(),
     };
     art.push_str(&lyrics);
+    art.push_str(&instructions_html(entry, true));
     if let Some(quote) = statement(entry)? {
         art.push_str(&quote);
     }
@@ -3104,7 +3157,7 @@ mod twin {
             }
             None => out.push_str("- Code: not kept yet\n"),
         }
-        // The statement, then the song, its lyrics, and the sections as the
+        // The statement, song, lyrics, instructions, and sections as the
         // entry holds them. The Song's heading is the word, with the title
         // under it: a reader of Markdown has no dial above the title to say
         // what it is the title of.
@@ -3123,6 +3176,34 @@ mod twin {
             );
             if let Some(lyrics) = &entry.lyrics {
                 let _ = write!(out, "\n## Lyrics\n\n{}", ensure_newline(lyrics));
+            }
+        }
+        if let Some(text) = &entry.instructions {
+            let mut intro = String::new();
+            for c in entry.instructions_intro().chars() {
+                match c {
+                    '&' => intro.push_str("&amp;"),
+                    '\\' | '<' | '>' | '[' | ']' | '*' | '_' | '`' | '~' => {
+                        intro.push('\\');
+                        intro.push(c);
+                    }
+                    _ => intro.push(c),
+                }
+            }
+            let _ = writeln!(out, "\n## Cognitive instructions\n\n{intro}\n");
+            if let Some(d) = super::written(entry) {
+                let _ = writeln!(out, "Written {d}\n");
+            }
+            for (i, line) in text.lines().step_by(2).enumerate() {
+                if i > 0 {
+                    out.push_str(">\n");
+                }
+                let _ = writeln!(
+                    out,
+                    "> {}",
+                    line.replace('&', "&amp;")
+                        .replace("/assets/", "&#47;assets&#47;")
+                );
             }
         }
         for (label, text) in &entry.sections {
@@ -3383,15 +3464,19 @@ fn instant(entry: &Entry) -> String {
     instant_of(&day(&entry.facts.published), entry.facts.number)
 }
 
-/// The instant an entry's item was last changed: the day it was
-/// corrected, where it has been, and else the instant it was published.
-/// A correction is meant to be seen, so it moves this and nothing else
-/// (the operator's decisions of 2 December 2026).
+/// Publication, a correction, and the addition of a new part can each
+/// change this item. Its position and identity follow publication alone.
+fn changed_day(entry: &Entry) -> String {
+    let f = &entry.facts;
+    f.corrected
+        .iter()
+        .chain(f.instructions_added.iter())
+        .map(day)
+        .fold(day(&f.published), String::max)
+}
+
 fn updated(entry: &Entry) -> String {
-    entry.facts.corrected.as_ref().map_or_else(
-        || instant(entry),
-        |c| instant_of(&day(c), entry.facts.number),
-    )
+    instant_of(&changed_day(entry), entry.facts.number)
 }
 
 /// An entry as the feed carries it: its statement, then its sections in the
@@ -3405,7 +3490,7 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
     // An entry in the feed stands as on a page of its own.
     let links = &links.page();
     let mut out = String::new();
-    // The statement, then the song, its lyrics, and the sections as the
+    // The statement, song, lyrics, instructions, and sections as the
     // entry holds them.
     if let Some(quote) = entry.statement() {
         out.push_str("<h2>Statement of intent</h2>\n");
@@ -3445,6 +3530,7 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
             );
         }
     }
+    out.push_str(&instructions_html(entry, false));
     for (label, text) in &entry.sections {
         let text = if *label == "Formulation" {
             let Some(text) = entry.commentary().filter(|text| !text.is_empty()) else {
@@ -3588,8 +3674,8 @@ fn robots(settings: &Settings) -> String {
 }
 
 /// `/sitemap.xml`: every page's address, in the path's order, with an
-/// entry's day corrected, or else its day published, as its last change. Nothing in it comes from the
-/// time of the build.
+/// entry's latest publication, correction, or addition as its last change.
+/// Nothing in it comes from the time of the build.
 fn sitemap(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     let origin = escape(&settings.origin);
     let mut out = String::from(
@@ -3610,12 +3696,7 @@ fn sitemap(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)
     url(METHOD.0, None);
     url(PHILOSOPHY.0, None);
     for (entry, _) in entries {
-        let changed = entry
-            .facts
-            .corrected
-            .as_ref()
-            .map_or_else(|| day(&entry.facts.published), day);
-        url(&entry_path(entry), Some(changed));
+        url(&entry_path(entry), Some(changed_day(entry)));
     }
     let tags = tags(entries);
     if !tags.is_empty() {

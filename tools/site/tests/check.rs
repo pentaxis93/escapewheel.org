@@ -2635,3 +2635,27 @@ fn instructions_dates_distinguish_an_addition_from_its_writing() {
         }
     }
 }
+
+#[test]
+fn the_voice_reads_only_the_instructions_introduction() {
+    for name in ["Salt & Void", "A zorp"] {
+        let s = site();
+        entry(s.path(), 0, "salt-and-void", name);
+        write(
+            s.path(),
+            "entries/0-salt-and-void/instructions.md",
+            "A zorp\n\nTwo\n\nThree\n",
+        );
+        let found = problems(s.path());
+        if name.contains("zorp") {
+            assert!(
+                found
+                    .iter()
+                    .any(|e| e.contains("instructions introduction") && e.contains("zorp")),
+                "{found:?}"
+            );
+        } else {
+            assert!(found.is_empty(), "{found:?}");
+        }
+    }
+}
