@@ -1,0 +1,201 @@
+{
+  "contract": 1,
+  "as_of": "2026-12-14T03:05:00Z",
+  "since": "2026-12-12T02:00:00Z",
+  "rules": "2026-12-12.1",
+  "totals": {
+    "rotations": 150,
+    "witnesses": 53
+  },
+  "kinds": [
+    {
+      "kind": "human",
+      "reader": true,
+      "rotations": 47
+    },
+    {
+      "kind": "agent",
+      "reader": true,
+      "rotations": 6
+    },
+    {
+      "kind": "crawler",
+      "reader": false,
+      "rotations": 88
+    },
+    {
+      "kind": "preview",
+      "reader": false,
+      "rotations": 0
+    },
+    {
+      "kind": "feed",
+      "reader": false,
+      "rotations": 0
+    },
+    {
+      "kind": "tool",
+      "reader": false,
+      "rotations": 0
+    },
+    {
+      "kind": "unknown",
+      "reader": false,
+      "rotations": 9
+    }
+  ],
+  "forms": [
+    {
+      "form": "page",
+      "rotations": 133,
+      "witnesses": 47
+    },
+    {
+      "form": "twin",
+      "rotations": 17,
+      "witnesses": 6
+    }
+  ],
+  "days": [
+    {
+      "day": "2026-12-12",
+      "rotations": 60,
+      "witnesses": 20
+    },
+    {
+      "day": "2026-12-13",
+      "rotations": 80,
+      "witnesses": 30
+    },
+    {
+      "day": "2026-12-14",
+      "rotations": 10,
+      "witnesses": 3
+    }
+  ],
+  "breakdowns": {
+    "through": "2026-12-13",
+    "totals": {
+      "rotations": 140,
+      "witnesses": 50
+    },
+    "names": [
+      {
+        "kind": "human",
+        "name": "Chrome",
+        "rotations": 20
+      },
+      {
+        "kind": "human",
+        "name": "Firefox",
+        "rotations": 14
+      },
+      {
+        "kind": "human",
+        "name": "Safari",
+        "rotations": 10
+      },
+      {
+        "kind": "agent",
+        "name": "Claude-User",
+        "rotations": 4
+      },
+      {
+        "kind": "agent",
+        "name": "ChatGPT-User",
+        "rotations": 2
+      },
+      {
+        "kind": "crawler",
+        "name": "Googlebot",
+        "rotations": 40
+      },
+      {
+        "kind": "crawler",
+        "name": "ClaudeBot",
+        "rotations": 25
+      },
+      {
+        "kind": "crawler",
+        "name": "GPTBot",
+        "rotations": 17
+      },
+      {
+        "kind": "unknown",
+        "name": "",
+        "rotations": 8
+      }
+    ],
+    "sources": [
+      {
+        "kind": "none",
+        "name": "",
+        "rotations": 90,
+        "witnesses": 22
+      },
+      {
+        "kind": "internal",
+        "name": "",
+        "rotations": 30,
+        "witnesses": 20
+      },
+      {
+        "kind": "search",
+        "name": "Google",
+        "rotations": 12,
+        "witnesses": 8
+      },
+      {
+        "kind": "other",
+        "name": "",
+        "rotations": 8,
+        "witnesses": 0
+      }
+    ],
+    "countries": {
+      "since": "2026-12-13T09:00:00Z",
+      "list": [
+        {
+          "country": "",
+          "rotations": 95,
+          "witnesses": 31
+        },
+        {
+          "country": "DE",
+          "rotations": 45,
+          "witnesses": 19
+        }
+      ]
+    },
+    "languages": [
+      {
+        "language": "",
+        "rotations": 88,
+        "witnesses": 2
+      },
+      {
+        "language": "en",
+        "rotations": 52,
+        "witnesses": 48
+      }
+    ],
+    "devices": [
+      {
+        "device": "phone",
+        "witnesses": 20
+      },
+      {
+        "device": "tablet",
+        "witnesses": 0
+      },
+      {
+        "device": "desktop",
+        "witnesses": 24
+      },
+      {
+        "device": "other",
+        "witnesses": 0
+      }
+    ]
+  }
+}

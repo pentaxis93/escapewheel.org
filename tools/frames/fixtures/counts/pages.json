@@ -1,0 +1,61 @@
+{
+  "contract": 1,
+  "as_of": "2026-12-14T03:05:00Z",
+  "since": "2026-12-12T02:00:00Z",
+  "rules": "2026-12-12.1",
+  "pages": {
+    "/": {
+      "rotations": 90,
+      "witnesses": 30,
+      "kinds": {
+        "human": 26,
+        "agent": 4,
+        "crawler": 52,
+        "unknown": 8
+      },
+      "twin": {
+        "rotations": 10,
+        "witnesses": 4
+      }
+    },
+    "/entries/9-unison/": {
+      "rotations": 30,
+      "witnesses": 12,
+      "kinds": {
+        "human": 11,
+        "agent": 1,
+        "crawler": 18
+      },
+      "twin": {
+        "rotations": 3,
+        "witnesses": 1
+      }
+    },
+    "/faces/unison/": {
+      "rotations": 18,
+      "witnesses": 7,
+      "kinds": {
+        "human": 7,
+        "crawler": 10,
+        "unknown": 1
+      },
+      "twin": {
+        "rotations": 0,
+        "witnesses": 0
+      }
+    },
+    "/gone/": {
+      "rotations": 12,
+      "witnesses": 4,
+      "kinds": {
+        "human": 3,
+        "agent": 1,
+        "crawler": 8
+      },
+      "twin": {
+        "rotations": 4,
+        "witnesses": 1
+      }
+    }
+  }
+}
