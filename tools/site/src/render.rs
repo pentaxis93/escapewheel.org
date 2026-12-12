@@ -7,6 +7,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use unicode_normalization::UnicodeNormalization;
+use unicode_normalization::char::is_combining_mark;
+
 use crate::check::{self, date};
 use crate::dial;
 use crate::html::{escape, fill};
@@ -441,6 +444,150 @@ fn without(html: &str, open: &str, close: &str) -> String {
     out
 }
 
+/// Whether the tag whose text follows its `<` sets its words within a line of
+/// text, so that the search record joins what stands on either side of it.
+fn is_inline_tag(after_open: &str) -> bool {
+    let name: String = after_open
+        .trim_start_matches('/')
+        .chars()
+        .take_while(char::is_ascii_alphanumeric)
+        .collect();
+    matches!(name.as_str(), "a" | "em" | "strong" | "code" | "time")
+}
+
+/// `html` without the tags that set words within a line of text, so that a
+/// word the page's markup splits stands whole, as the search record reads it,
+/// and with a hard line break a space.
+fn without_inline_tags(html: &str) -> String {
+    let mut out = String::with_capacity(html.len());
+    let mut rest = html;
+    while let Some(at) = rest.find('<') {
+        out.push_str(&rest[..at]);
+        let tail = &rest[at..];
+        let end = tail.find('>').map_or(tail.len(), |c| c + 1);
+        if is_line_break(&tail[1..]) {
+            out.push(' ');
+        } else if !is_inline_tag(&tail[1..]) {
+            out.push_str(&tail[..end]);
+        }
+        rest = &tail[end..];
+    }
+    out.push_str(rest);
+    out
+}
+
+/// Whether the tag whose text follows its `<` is a hard line break, which the
+/// search record reads as the space it sets between words.
+fn is_line_break(after_open: &str) -> bool {
+    let name: String = after_open
+        .chars()
+        .take_while(char::is_ascii_alphanumeric)
+        .collect();
+    name == "br"
+}
+
+/// `html` with each run of white space in its text a single space, as the
+/// search record reads it; its tags are left as they stand.
+fn with_single_spaces(html: &str) -> String {
+    let mut out = String::with_capacity(html.len());
+    let mut rest = html;
+    while !rest.is_empty() {
+        let (text, tail) = rest.split_at(rest.find('<').unwrap_or(rest.len()));
+        let mut spaced = false;
+        for c in text.chars() {
+            if c.is_whitespace() {
+                if !spaced {
+                    out.push(' ');
+                }
+                spaced = true;
+            } else {
+                out.push(c);
+                spaced = false;
+            }
+        }
+        let tag = tail.find('>').map_or(tail.len(), |c| c + 1);
+        out.push_str(&tail[..tag]);
+        rest = &tail[tag..];
+    }
+    out
+}
+
+/// A letter without its marks and in lowercase, as the search reads the text
+/// and what is asked of it (`site/search.js`), so that a name the record
+/// leaves is left in any case and with or without its marks.
+fn folded(c: char) -> char {
+    let c = std::iter::once(c).nfd().next().unwrap_or(c);
+    c.to_lowercase().next().unwrap_or(c)
+}
+
+/// `text` with the entities the page's markup sets for its own characters
+/// read as those characters, once, as the search record reads them.
+fn unescaped(text: &str) -> String {
+    text.replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&#47;", "/")
+        .replace("&amp;", "&")
+}
+
+/// `html` without each use of `name` in its text as a word of its own, not
+/// a part of a longer word, whatever its case and marks, with the marks it is
+/// set with, and whether the marks stand in its letters or apart from them;
+/// its tags are left as they stand. The text is read as the record reads it,
+/// its entities as the characters they stand for, so that the syntax of an
+/// entity is never part of a word, and `name` is such text too. The text and
+/// the name are read with one space between words, so `html` is one that
+/// `with_single_spaces` has set.
+fn without_word(html: &str, name: &str) -> String {
+    // A mark belongs to the letter it follows, so it is part of its word.
+    let word = |c: char| c.is_alphanumeric() || is_combining_mark(c);
+    let name: Vec<char> = name
+        .chars()
+        .filter(|&c| !is_combining_mark(c))
+        .map(folded)
+        .collect();
+    let mut out = String::with_capacity(html.len());
+    let mut rest = html;
+    while !rest.is_empty() {
+        let (text, tail) = rest.split_at(rest.find('<').unwrap_or(rest.len()));
+        let text: Vec<char> = unescaped(text).chars().collect();
+        // Each letter that is not a mark, with where it stands in the text.
+        let letters: Vec<(usize, char)> = text
+            .iter()
+            .enumerate()
+            .filter(|&(_, &c)| !is_combining_mark(c))
+            .map(|(at, &c)| (at, folded(c)))
+            .collect();
+        let mut last = 0;
+        let mut next = 0;
+        while !name.is_empty() && next + name.len() <= letters.len() {
+            let found = &letters[next..next + name.len()];
+            let from = found[0].0;
+            // The marks that stand after the name's last letter leave with it.
+            let mut to = found[found.len() - 1].0 + 1;
+            while text.get(to).is_some_and(|&c| is_combining_mark(c)) {
+                to += 1;
+            }
+            let before = from > 0 && word(text[from - 1]);
+            let after = text.get(to).is_some_and(|&c| word(c));
+            if found.iter().map(|&(_, c)| c).eq(name.iter().copied()) && !before && !after {
+                out.push_str(&escape(&text[last..from].iter().collect::<String>()));
+                out.push(' ');
+                last = to;
+                next += name.len();
+            } else {
+                next += 1;
+            }
+        }
+        out.push_str(&escape(&text[last..].iter().collect::<String>()));
+        let tag = tail.find('>').map_or(tail.len(), |c| c + 1);
+        out.push_str(&tail[..tag]);
+        rest = &tail[tag..];
+    }
+    out
+}
+
 /// The text of a page's HTML, for the search index: the words of its body
 /// alone, with one space between them. The page's title is left out, since
 /// its record carries it apart, as it carries an entry's tags; so are an
@@ -449,9 +596,91 @@ fn without(html: &str, open: &str, close: &str) -> String {
 /// lyrics under it already name. The page's navigation, the
 /// control of a face's forms, the data list and each heading's link to
 /// itself are left out too, since none is what a reader searches for; so
-/// is the Wheel's page's figure, whose words the map under it holds.
-fn text_of(html: &str) -> String {
+/// is the Wheel's page's figure, whose words its directory under it holds,
+/// and the arrow of each zone's link. The names of the frontier's station
+/// and of the faces with no station leave the Wheel's page's record, which
+/// keeps the directory's words, the heading of those faces and each face's
+/// sentence without the face's name and without the name of any station or
+/// face, which `known` lists, wherever the sentence sets it, linked or not,
+/// in any case, across a line break, and with or without its marks.
+fn text_of(html: &str, known: &[String]) -> String {
     let mut html = html.to_owned();
+    // The heading of the faces with no station yet is a label, but it is the
+    // words of the Wheel's page, which no other section's label is: it keeps
+    // its place in the record.
+    if let Some(at) = html.find("<section class=\"apart\"") {
+        if let Some(head) = html[at..].find("<h2 class=\"label\"") {
+            let head = at + head;
+            html.replace_range(head..head + "<h2 class=\"label\"".len(), "<h2");
+        }
+        // Each face's sentence keeps its words, and its name leaves them: the
+        // name stands in the caption under the face's small dial, which names
+        // the face to the record that leaves it out.
+        let end = html[at..].find("</section>").map_or(html.len(), |e| at + e);
+        let mut names = Vec::new();
+        let mut rest = &html[at..end];
+        while let Some(from) = rest.find("<figcaption>") {
+            let tail = &rest[from..];
+            let Some(close) = tail.find("</figcaption>") else {
+                break;
+            };
+            let link = &tail["<figcaption>".len()..close];
+            if let (Some(open), Some(end)) = (link.find('>'), link.rfind("</a>"))
+                && open < end
+            {
+                names.push(unescaped(link[open + 1..end].trim()));
+            }
+            rest = &tail[close..];
+        }
+        let mut section = without(&html[at..end], "<figure class=\"map-face\"", "</figure>");
+        // The longest names go first, so a name that holds another leaves
+        // whole.
+        let mut leaving: Vec<String> = names
+            .iter()
+            .chain(known)
+            .filter(|n| !n.is_empty())
+            .map(|n| n.split_whitespace().collect::<Vec<_>>().join(" "))
+            .collect();
+        leaving.sort_by_key(|n| std::cmp::Reverse(n.len()));
+        leaving.dedup();
+        // A name leaves wherever the sentence sets it, in a link's label or
+        // out of one: the page links only a name's first use, and the
+        // sentence's own formatting may split it across tags, as the record
+        // reads it whole. A link's other words, its authored label, stay.
+        // The section's heading is the Wheel's page's own words, not a
+        // sentence: it stays out of the filter, so a name it holds stays too.
+        let (head, prose) =
+            section.split_at(section.find("</h2>").map_or(0, |h| h + "</h2>".len()));
+        let mut prose = with_single_spaces(&without_inline_tags(prose));
+        for name in &leaving {
+            prose = without_word(&prose, name);
+        }
+        section = format!("{head}{prose}");
+        html.replace_range(at..end, &section);
+    }
+    // The frontier's station is told by its name, which the Wheel's page's
+    // record leaves to its domain's: its line keeps the rest.
+    let mut told = String::with_capacity(html.len());
+    let mut rest = html.as_str();
+    let line = "<p class=\"standing\">";
+    while let Some(at) = rest.find(line) {
+        let (before, tail) = rest.split_at(at + line.len());
+        told.push_str(before);
+        let link = tail.find("<a ").and_then(|from| {
+            tail[from..]
+                .find("</a>")
+                .map(|end| (from, from + end + "</a>".len()))
+        });
+        rest = match link {
+            Some((from, end)) => {
+                told.push_str(&tail[..from]);
+                &tail[end..]
+            }
+            None => tail,
+        };
+    }
+    told.push_str(rest);
+    let mut html = told;
     for (open, close) in [
         ("<h1", "</h1>"),
         ("<h2 class=\"label\"", "</h2>"),
@@ -473,6 +702,8 @@ fn text_of(html: &str) -> String {
         ("<a class=\"up\"", "</a>"),
         ("<span class=\"strand-of\"", "</span>"),
         ("<figure class=\"wheel-figure\"", "</figure>"),
+        ("<span class=\"zone-arrow\"", "</span>"),
+        ("<figure class=\"map-face\"", "</figure>"),
     ] {
         html = without(&html, open, close);
     }
@@ -483,24 +714,13 @@ fn text_of(html: &str) -> String {
     while let Some(at) = rest.find('<') {
         bare.push_str(&rest[..at]);
         let tail = &rest[at + 1..];
-        let name: String = tail
-            .trim_start_matches('/')
-            .chars()
-            .take_while(char::is_ascii_alphanumeric)
-            .collect();
-        if !matches!(name.as_str(), "a" | "em" | "strong" | "code" | "time") {
+        if !is_inline_tag(tail) {
             bare.push(' ');
         }
         rest = tail.find('>').map_or("", |end| &tail[end + 1..]);
     }
     bare.push_str(rest);
-    let text = bare
-        .replace("&lt;", "<")
-        .replace("&gt;", ">")
-        .replace("&quot;", "\"")
-        .replace("&#39;", "'")
-        .replace("&#47;", "/")
-        .replace("&amp;", "&");
+    let text = unescaped(&bare);
     text.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
@@ -835,14 +1055,11 @@ fn entries_of<'a>(station: &Station, entries: &'a [Kept]) -> Vec<&'a Kept> {
         .collect()
 }
 
-/// A station's faces by name after their one number, each name a link to
-/// its entry: `№ 9 Unison · Perfusion`, or `№ 3 Cupel` for one face.
+/// A station's faces by name, each a link to its entry, joined by ` · `:
+/// `Unison · Perfusion`, or `Cupel` for one face. The station's number
+/// stands with the station (see [`station_linked`]), not with them.
 fn faces_linked(of: &[&Kept]) -> String {
-    let Some((first, _)) = of.first() else {
-        return String::new();
-    };
-    let names: Vec<String> = of
-        .iter()
+    of.iter()
         .map(|(e, _)| {
             format!(
                 "<a href=\"{}\">{}</a>",
@@ -850,12 +1067,19 @@ fn faces_linked(of: &[&Kept]) -> String {
                 escape(&e.facts.name)
             )
         })
-        .collect();
-    format!(
-        "<span class=\"entry-link\"><span class=\"number\">{}</span> {}</span>",
-        escape(&number(first).unwrap_or_default()),
-        names.join(" · ")
-    )
+        .collect::<Vec<_>>()
+        .join(" · ")
+}
+
+/// A station as its place on its part's page names it, number first: the
+/// link `№ 10 Suññatā`, led by the number of its faces' entries.
+fn station_linked(place: &Place, of: &[&Kept]) -> String {
+    let name = escape(&place.station.name);
+    let text = match of.first().and_then(|(e, _)| number(e)) {
+        Some(n) => format!("{} {name}", escape(&n)),
+        None => name,
+    };
+    format!("<a href=\"{}\">{text}</a>", place.href())
 }
 
 /// A station's faces as Markdown, each name a link to its entry's twin:
@@ -871,6 +1095,16 @@ fn faces_linked_md(of: &[&Kept]) -> String {
             };
             format!("[{name}]({}index.md)", entry_path(e))
         })
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+/// A station's faces as Markdown, each name a link to its entry's twin:
+/// `[Unison](…), [Perfusion](…)`. The station's number stands with the
+/// station, not with them.
+fn faces_named_md(of: &[&Kept]) -> String {
+    of.iter()
+        .map(|(e, _)| format!("[{}]({}index.md)", e.facts.name, entry_path(e)))
         .collect::<Vec<_>>()
         .join(", ")
 }
@@ -1383,18 +1617,6 @@ fn code(face: &Face) -> String {
     format!("/faces/{}/{}", face.name, face.watchface)
 }
 
-/// An entry's number and name, as a link's text.
-fn numbered(entry: &Entry) -> String {
-    match number(entry) {
-        Some(n) => format!(
-            "<span class=\"number\">{}</span> {}",
-            escape(&n),
-            escape(&entry.facts.name)
-        ),
-        None => escape(&entry.facts.name),
-    }
-}
-
 /// An entry's name as a listing gives it: its station's number and name,
 /// then the face, as `№ 1 Strength · Marrow`; a face with no station by its
 /// name alone, as `Unison`. As HTML, the number in its own span, and as
@@ -1574,37 +1796,7 @@ fn door(copy: &str, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Result
     ))
 }
 
-/// The small faces of `published`, each over its number and name, linked to
-/// its entry.
-fn map_faces(published: &[&(Entry, Option<Face>)]) -> String {
-    let mut out = String::from("<div class=\"map-faces\">\n");
-    // The entries come in the Wheel's order, so one station's stand
-    // together, and share its number: each station is one unit.
-    for of in published.chunk_by(|(a, _), (b, _)| a.facts.number == b.facts.number) {
-        match of {
-            [(entry, face)] => {
-                let _ = writeln!(
-                    out,
-                    "<figure class=\"map-face\">\n{}<figcaption><a href=\"{}\">{}</a></figcaption>\n</figure>",
-                    small_linked(face.as_ref(), entry),
-                    entry_path(entry),
-                    numbered(entry),
-                );
-            }
-            _ => {
-                let (faces, link, _) = unit(of);
-                let _ = writeln!(
-                    out,
-                    "<figure class=\"map-face chord\">\n{faces}<figcaption>{link}</figcaption>\n</figure>"
-                );
-            }
-        }
-    }
-    out.push_str("</div>\n");
-    out
-}
-
-/// The Wheel's faces that have no station, under the Wheel's page's map and
+/// The Wheel's faces that have no station, under the Wheel's page's directory and
 /// outside its count of the domains: the heading, and for each face its
 /// sentence and its small face over its name, leading to its entry. No
 /// number stands with the name, and nothing here says where such a face
@@ -1662,37 +1854,6 @@ fn apart_section(
 
 /// The marker that stands where the faces that exist end.
 const SOON: &str = "<span class=\"soon\">Coming soon</span>";
-
-/// Where the faces that exist end. The faces come in the Wheel's order, so
-/// the last of them is the one with the highest number, and the map marks
-/// the first place after it: the next station, or the next group or part,
-/// so that a reader sees at once that more are coming.
-struct Soon {
-    last: Option<u32>,
-    due: bool,
-}
-
-impl Soon {
-    fn new(entries: &[(Entry, Option<Face>)]) -> Self {
-        Self {
-            last: stationed(entries).iter().map(|(e, _)| e.facts.number).max(),
-            due: false,
-        }
-    }
-
-    /// Notes the entries just set down.
-    fn after<'a>(&mut self, set: impl IntoIterator<Item = &'a Entry>) {
-        if set.into_iter().any(|e| Some(e.facts.number) == self.last) {
-            self.due = true;
-        }
-    }
-
-    /// Whether the marker stands here, the first place to ask after the
-    /// last face; it stands once.
-    fn here(&mut self) -> bool {
-        std::mem::take(&mut self.due)
-    }
-}
 
 /// A small count in words, as a heading gives it; a larger one in figures.
 fn count_word(count: usize) -> String {
@@ -1843,9 +2004,8 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
         keys.push_str(&key(
             "<line class=\"hand\" x1=\"1\" y1=\"7\" x2=\"19\" y2=\"7\"/>",
             &format!(
-                "Where the Wheel stands: <a href=\"{}\">{}</a>, in {} · {}",
-                place.href(),
-                escape(&place.station.name),
+                "Where the Wheel stands: {}, in {} · {}",
+                station_linked(&place, &of),
                 escape(&place.name()),
                 faces_linked(&of),
             ),
@@ -1856,101 +2016,45 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     )
 }
 
-/// The Wheel's page's map, under its figure: each domain under a heading that
-/// leads to its page, with what it holds named and the faces of its
-/// published entries, in the entries' order. A
-/// part in groups, as the Hub in its passes, sets each group as a row of
-/// its own. A pass of two strands is set as its page sets it, as a ledger
-/// (see [`ledger`]): its strands' headings, and, once it has a face, every
-/// station of it in its sequence, the made ones with their faces. A part's
-/// anchor seeds are named under it. The first place after the last face is
-/// marked as coming soon.
-fn domains(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
-    let mut soon = Soon::new(entries);
-    let mut out = String::from("<ol class=\"domains\">\n");
-    for part in parts {
+/// The Wheel's page's directory of its five zones, under its figure: the
+/// Hub in a row of its own, and under it the four Quarters in the Wheel's
+/// order. Each zone's heading is one link to its page, and holds its kicker
+/// (label and aspect), its name and an arrow; under it stand its theme and,
+/// where the Wheel stands in it, one line that links the frontier's station
+/// and its pass; then, while its sources still list them, its anchor seeds.
+/// No zone's passes, stations or faces are set here: each zone's page holds
+/// them.
+fn zones(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
+    let standing = stands(parts, entries);
+    let zone = |part: &Part, class: &str| -> String {
         let f = &part.facts;
         let path = part_path(part);
-        let aspect = f.aspect().map_or_else(String::new, |s| {
-            format!("<span class=\"aspect\">{}</span>", escape(&s))
-        });
-        let _ = write!(
-            out,
-            "<li>\n<h3 class=\"domain-head\"><a class=\"part\" href=\"{path}\"><span class=\"part-label\">{}{aspect}</span><span class=\"part-name\">{}</span></a></h3>\n<p class=\"theme\">{}</p>\n",
-            escape(&f.label),
+        let kicker = match f.aspect() {
+            Some(aspect) => format!("{} · {aspect}", f.label),
+            None => f.label.clone(),
+        };
+        let mut out = format!(
+            "<div class=\"{class}\">\n<h2 class=\"zone-head\"><a href=\"{path}\"><span class=\"zone-kicker\">{}</span><span class=\"zone-name\">{}</span><span class=\"zone-arrow\" aria-hidden=\"true\">→</span></a></h2>\n<p class=\"theme\">{}</p>\n",
+            escape(&kicker),
             escape(&f.name),
             escape(&f.theme),
         );
-        let groups = part.groups();
-        if in_rows(&groups) {
-            out.push_str("<ol class=\"groups\">\n");
-            for (group, sets) in &groups {
-                let published = published_of(sets, entries);
-                let open = !published.is_empty();
-                out.push_str(if open { "<li class=\"open\">" } else { "<li>" });
-                if let Some(name) = group {
-                    let _ = write!(
-                        out,
-                        "<a class=\"group-name\" href=\"{path}#{}\">{}</a>",
-                        source::anchor(name),
-                        escape(name)
-                    );
-                }
-                // A group with no name has no row to mark.
-                let marked = !open && group.is_some();
-                if source::braids(sets) {
-                    if marked && soon.here() {
-                        out.push_str(SOON);
-                    }
-                    out.push('\n');
-                    out.push_str(&ledger(
-                        sets,
-                        entries,
-                        Ledger::Map {
-                            path: &path,
-                            soon: &mut soon,
-                            open,
-                        },
-                    ));
-                } else if open {
-                    out.push('\n');
-                    out.push_str(&map_faces(&published));
-                    soon.after(published.iter().map(|(e, _)| e));
-                } else if marked && soon.here() {
-                    out.push_str(SOON);
-                }
-                out.push_str("</li>\n");
-            }
-            out.push_str("</ol>\n");
-        } else {
-            // A part in one list names its stations, but for those whose
-            // faces stand below.
-            let names: Vec<&Station> = f
-                .sets
-                .iter()
-                .flat_map(|s| &s.stations)
-                .filter(|w| entries_of(w, entries).is_empty())
-                .collect();
-            if soon.here() {
-                let _ = writeln!(out, "<p class=\"soon-line\">{SOON}</p>");
-            }
-            if !names.is_empty() {
-                out.push_str("<ul class=\"names\">");
-                for station in names {
-                    let _ = write!(
-                        out,
-                        "<li><a href=\"{path}#{}\">{}</a></li>",
-                        station.anchor(),
-                        escape(&station.name)
-                    );
-                }
-                out.push_str("</ul>\n");
-            }
-            let published = published(part, entries);
-            if !published.is_empty() {
-                out.push_str(&map_faces(&published));
-                soon.after(published.iter().map(|(e, _)| e));
-            }
+        if let Some((place, of)) = standing
+            .as_ref()
+            .filter(|(place, _)| place.part.slug == part.slug)
+        {
+            let pass = place.group.map_or_else(String::new, |group| {
+                format!(
+                    " · <a href=\"{path}#{}\">{}</a>",
+                    source::anchor(group),
+                    escape(group)
+                )
+            });
+            let _ = writeln!(
+                out,
+                "<p class=\"standing\">Standing at {}{pass}</p>",
+                station_linked(place, of)
+            );
         }
         if !f.seeds.is_empty() {
             out.push_str("<ul class=\"seeds\">");
@@ -1964,40 +2068,23 @@ fn domains(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
             }
             out.push_str("</ul>\n");
         }
-        out.push_str("</li>\n");
+        out.push_str("</div>\n");
+        out
+    };
+    let mut out = String::from("<section class=\"zones\">\n");
+    for part in parts.iter().filter(|p| p.center()) {
+        out.push_str(&zone(part, "zone-hub"));
     }
-    out.push_str("</ol>\n");
+    let mut quarters = parts.iter().filter(|p| !p.center()).peekable();
+    if quarters.peek().is_some() {
+        out.push_str("<div class=\"quarters\">\n");
+        for part in quarters {
+            out.push_str(&zone(part, "zone"));
+        }
+        out.push_str("</div>\n");
+    }
+    out.push_str("</section>\n");
     out
-}
-
-/// Whether a part's groups are set each as a row of its own, on the map and
-/// in its twin: a part in several groups, as the Hub in its passes, and a
-/// part with a pass of two strands, though it is its only group, as a
-/// Quarter's first pass is.
-fn in_rows(groups: &[(Option<&str>, Vec<&Set>)]) -> bool {
-    groups.len() > 1 || groups.iter().any(|(_, sets)| source::braids(sets))
-}
-
-/// Where a ledger stands, and so how much of a station it shows.
-enum Ledger<'a> {
-    /// On the Wheel's page's map: a station's name and its entry, with no
-    /// line. One not made yet leads to its place on its part's page, at
-    /// `path`, and the first of them after the last face is marked as
-    /// coming soon. A pass that is not `open`, having no face yet, shows its
-    /// strands' headings alone.
-    Map {
-        path: &'a str,
-        soon: &'a mut Soon,
-        open: bool,
-    },
-    /// On its part's page: each station as one cell under its anchor, with
-    /// its line. The strands' headings are headings, and link their terms
-    /// where each first stands on the page. `soon` is the station the marker
-    /// stands beside, if it stands on this page.
-    Page {
-        links: &'a Links,
-        soon: Option<&'a Station>,
-    },
 }
 
 /// A pass of two strands, as a ledger of its turns. Its first strand is its
@@ -2006,143 +2093,47 @@ enum Ledger<'a> {
 /// carries the same mark. The stations stand in one list in the Wheel's
 /// sequence, which is the markup's order; the stylesheet sets each in its
 /// strand's column, in the row of the station before it where it stands to
-/// that one's right and else in the row below, so that at every width the
+/// that one's right and else in the row below, so that on a wide screen the
 /// two strands stand side by side, seen as two groups, and are read across,
-/// turn by turn, in that same sequence. A cell is
-/// placed by its strand alone: nothing here assumes which strand a pass
-/// opens on, or which is the longer. A station carries its strand's heading
-/// as text that only a reader who cannot see its column is told.
-fn ledger(sets: &[&Set], entries: &[(Entry, Option<Face>)], mut mode: Ledger) -> String {
+/// turn by turn, in that same sequence; on a phone the list is one column in
+/// that sequence. A cell is placed by its strand alone: nothing here assumes
+/// which strand a pass opens on, or which is the longer. A station carries
+/// its strand's heading as text, which a wide screen shows to a reader who
+/// cannot see its column alone and a phone shows to all.
+fn ledger(
+    sets: &[&Set],
+    entries: &[(Entry, Option<Face>)],
+    soon: Option<&Station>,
+    links: &Links,
+) -> String {
     let headings: Vec<&str> = sets.iter().filter_map(|s| s.heading.as_deref()).collect();
     let sequence = woven(sets);
-    let turns = !sequence.is_empty() && !matches!(mode, Ledger::Map { open: false, .. });
-    // A pass with a face keeps a column for its faces, so that every name
-    // in it stands in one line with the others.
-    let faced = turns
-        && matches!(mode, Ledger::Map { .. })
-        && sequence
-            .iter()
-            .any(|(_, w)| !entries_of(w, entries).is_empty());
-    let mut out = String::from(if faced {
-        "<div class=\"ledger faced\">\n"
-    } else {
-        "<div class=\"ledger\">\n"
-    });
+    let mut out = String::from("<div class=\"ledger\">\n");
     for (heading, side) in headings.iter().zip(SIDES) {
-        let mark = breath(side);
-        let _ = match &mut mode {
-            Ledger::Map { .. } => writeln!(
-                out,
-                "<div class=\"strand-head {side}\">{mark}{}</div>",
-                escape(heading)
-            ),
-            Ledger::Page { links, .. } => writeln!(
-                out,
-                "<h3 class=\"strand-head {side}\">{mark}{}</h3>",
-                markdown::link_plain(heading, links)
-            ),
-        };
+        let _ = writeln!(
+            out,
+            "<h3 class=\"strand-head {side}\">{}{}</h3>",
+            breath(side),
+            markdown::link_plain(heading, links)
+        );
     }
-    if turns {
+    if !sequence.is_empty() {
         out.push_str("<ol class=\"turns\">\n");
         for (strand, station) in sequence {
-            let side = SIDES[strand];
-            let _ = match &mut mode {
-                Ledger::Map { path, soon, .. } => {
-                    let mark = breath(side);
-                    let strand_of = format!(
-                        "<span class=\"strand-of\">{}: </span>",
-                        escape(headings[strand])
-                    );
-                    let name = escape(&station.name);
-                    let of = entries_of(station, entries);
-                    let (face, link, class) = unit(&of);
-                    let what = if of.is_empty() {
-                        format!(
-                            "<a class=\"name\" href=\"{path}#{}\">{name}</a>{}",
-                            station.anchor(),
-                            if soon.here() { SOON } else { "" }
-                        )
-                    } else {
-                        soon.after(of.iter().map(|(e, _)| e));
-                        format!("<span class=\"name\">{name}</span>{link}")
-                    };
-                    writeln!(
-                        out,
-                        "<li class=\"turn {side}{class}\">{mark}{face}<div class=\"what\">{strand_of}{what}</div></li>"
-                    )
-                }
-                Ledger::Page { links, soon } => {
-                    let strand = Strand {
-                        side,
-                        heading: headings[strand],
-                    };
-                    writeln!(
-                        out,
-                        "{}",
-                        cell(station, Some(&strand), entries, *soon, links).trim_end()
-                    )
-                }
+            let strand = Strand {
+                side: SIDES[strand],
+                heading: headings[strand],
             };
+            let _ = writeln!(
+                out,
+                "{}",
+                cell(station, Some(&strand), entries, soon, links).trim_end()
+            );
         }
         out.push_str("</ol>\n");
     }
     out.push_str("</div>\n");
     out
-}
-
-/// What a station's entries make of it wherever it stands: its faces, its
-/// link and its class. A station with no face has none of them. One face is
-/// set as a station always was: the small face, linked, and the entry's
-/// number and name. A chord's faces stand together in one row, first cast
-/// first, each linked for a pointer, and after the number, once, each
-/// face's name is the link a keyboard meets.
-fn unit(of: &[&Kept]) -> (String, String, &'static str) {
-    match of {
-        [] => (String::new(), String::new(), ""),
-        [(entry, face)] => (
-            small_linked(face.as_ref(), entry).trim_end().to_owned(),
-            format!(
-                "<a class=\"entry-link\" href=\"{}\">{}</a>",
-                entry_path(entry),
-                numbered(entry)
-            ),
-            " made",
-        ),
-        _ => (
-            format!(
-                "<div class=\"faces\">{}</div>",
-                of.iter()
-                    .map(|(entry, face)| small_linked(face.as_ref(), entry).trim_end().to_owned())
-                    .collect::<String>()
-            ),
-            faces_linked(of),
-            " made chord",
-        ),
-    }
-}
-
-/// A part's published entries, in the entries' order.
-fn published<'a>(
-    part: &Part,
-    entries: &'a [(Entry, Option<Face>)],
-) -> Vec<&'a (Entry, Option<Face>)> {
-    published_of(&part.facts.sets.iter().collect::<Vec<_>>(), entries)
-}
-
-/// The published entries of `sets`, in the entries' order.
-fn published_of<'a>(
-    sets: &[&Set],
-    entries: &'a [(Entry, Option<Face>)],
-) -> Vec<&'a (Entry, Option<Face>)> {
-    let mut found: Vec<&(Entry, Option<Face>)> = sets
-        .iter()
-        .flat_map(|s| &s.stations)
-        .flat_map(|w| entries_of(w, entries))
-        .collect();
-    // A stable sort: a station's faces keep their casting order.
-    found.sort_by_key(|(e, _)| e.facts.number);
-    found
 }
 
 /// The strand a braided pass's station stands in: its side, `a` for the
@@ -2421,7 +2412,7 @@ fn part_page(
             }
         }
         if braid {
-            out.push_str(&ledger(&sets, entries, Ledger::Page { links, soon }));
+            out.push_str(&ledger(&sets, entries, soon, links));
         }
         out.push_str("</section>\n");
     }
@@ -2838,10 +2829,10 @@ mod twin {
 
     use super::{
         APPROACHES, Apart, Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part,
-        Settings, Soon, Station, TAGS, Tagged, Term, Use, Words, apart_step, as_typed, code,
-        common, count_word, day, describe, domains_heading, entries_of, entry_path, face_path,
-        faces_linked_md, facet_path, format_words, in_rows, named, number, package_link, part_path,
-        place, published, published_of, song_path, stands, tag_path, titled, woven,
+        Settings, Station, TAGS, Tagged, Term, Use, Words, apart_step, as_typed, code, common,
+        count_word, day, describe, domains_heading, entries_of, entry_path, face_path,
+        faces_linked_md, faces_named_md, facet_path, format_words, named, number, package_link,
+        part_path, place, song_path, stands, tag_path, titled, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -2906,26 +2897,30 @@ mod twin {
         )
     }
 
-    /// The Wheel's page's twin: the domains, with every face at its
-    /// station, and the faces with no station.
+    /// The Wheel's page's twin: where the Wheel stands, the five domains with
+    /// their links, aspects, themes and anchor seeds, and the faces with no
+    /// station. Each domain's twin holds its stations and faces.
     pub fn wheel_page(
         parts: &[Part],
         entries: &[(Entry, Option<Face>)],
         apart: Option<&Apart>,
     ) -> String {
         let mut out = format!("# The Wheel\n\n## {}\n\n", domains_heading(parts));
-        // What the page's figure shows: where the Wheel stands.
+        // What the page's figure shows: where the Wheel stands, the station
+        // first and then its faces.
         if let Some((place, of)) = stands(parts, entries) {
+            let number = of
+                .first()
+                .and_then(|(e, _)| number(e))
+                .map_or_else(String::new, |n| format!("{n} "));
             let _ = writeln!(
                 out,
-                "The Wheel stands at {}, in {}: {}.\n",
+                "The Wheel stands at {number}**{}**, in {}: {}.\n",
                 place.station.name,
                 place.name(),
-                faces_linked_md(&of)
+                faces_named_md(&of)
             );
         }
-        let mut soon = Soon::new(entries);
-        let mark = |soon: &mut Soon| if soon.here() { ": coming soon" } else { "" };
         for part in parts {
             let f = &part.facts;
             let _ = writeln!(
@@ -2940,77 +2935,6 @@ mod twin {
                 let names: Vec<&str> = f.seeds.iter().map(|s| s.name.as_str()).collect();
                 let _ = writeln!(out, "  - Anchor seeds: {}", names.join("; "));
             }
-            // A part in groups lists each group, with its entries under it,
-            // and a pass of two strands with a face every station, on its
-            // strand.
-            let groups = part.groups();
-            if in_rows(&groups) {
-                for (group, sets) in &groups {
-                    let published = published_of(sets, entries);
-                    let indent = if let Some(name) = group {
-                        let marked = if published.is_empty() {
-                            mark(&mut soon)
-                        } else {
-                            ""
-                        };
-                        let _ = writeln!(out, "  - {name}{marked}");
-                        "    "
-                    } else {
-                        "  "
-                    };
-                    if braids(sets) && !published.is_empty() {
-                        let headings: Vec<&str> =
-                            sets.iter().filter_map(|s| s.heading.as_deref()).collect();
-                        for (strand, station) in woven(sets) {
-                            let _ =
-                                write!(out, "{indent}- {} ({})", station.name, headings[strand]);
-                            let of = entries_of(station, entries);
-                            match of.first() {
-                                Some(_) => {
-                                    let _ = writeln!(out, " {}", faces_linked_md(&of));
-                                    soon.after(of.iter().map(|(e, _)| e));
-                                }
-                                None => {
-                                    let _ = writeln!(out, "{}", mark(&mut soon));
-                                }
-                            }
-                        }
-                        continue;
-                    }
-                    for (entry, _) in &published {
-                        let _ = writeln!(
-                            out,
-                            "{indent}- [{}]({}index.md)",
-                            titled(entry),
-                            entry_path(entry)
-                        );
-                    }
-                    soon.after(published.iter().map(|(e, _)| e));
-                }
-                continue;
-            }
-            if soon.here() {
-                out.push_str("  - Coming soon\n");
-            }
-            let names: Vec<&str> = f
-                .sets
-                .iter()
-                .flat_map(|s| &s.stations)
-                .map(|w| w.name.as_str())
-                .collect();
-            if !names.is_empty() {
-                let _ = writeln!(out, "  - In it: {}", names.join("; "));
-            }
-            let published = published(part, entries);
-            for (entry, _) in &published {
-                let _ = writeln!(
-                    out,
-                    "  - [{}]({}index.md)",
-                    titled(entry),
-                    entry_path(entry)
-                );
-            }
-            soon.after(published.iter().map(|(e, _)| e));
         }
         out.push_str(&apart_section(apart, entries));
         out
@@ -3466,7 +3390,7 @@ mod twin {
     pub fn llms(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
         let origin = &settings.origin;
         let mut out = format!(
-            "# escapewheel.org\n\n> {}. Each link below is a page's Markdown twin.\n\n## The Wheel\n\n- [Welcome]({origin}/index.md): the welcome, and three ways in\n- [The Wheel]({origin}/wheel/index.md): the Wheel's {} domains, with each face at its station\n",
+            "# escapewheel.org\n\n> {}. Each link below is a page's Markdown twin.\n\n## The Wheel\n\n- [Welcome]({origin}/index.md): the welcome, and three ways in\n- [The Wheel]({origin}/wheel/index.md): a map of the Wheel's {} domains, each leading to its page of stations and faces\n",
             settings.description,
             count_word(parts.len())
         );
@@ -4126,6 +4050,14 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // tags. The tags' pages, the specimen and a page kept out of search
     // results are not searched.
     let records: RefCell<Vec<Record>> = RefCell::new(Vec::new());
+    // The names of every station and every face, which the Wheel's page's
+    // record leaves to the pages that hold them.
+    let known: Vec<String> = parts
+        .iter()
+        .flat_map(|p| &p.facts.sets)
+        .flat_map(|set| set.stations.iter().map(|w| w.name.clone()))
+        .chain(entries.iter().map(|(e, _)| e.facts.name.clone()))
+        .collect();
     let emit = |meta: &Page, content: &str, twin: Option<&str>| {
         if !meta.hidden && !of_tags(meta.path) && meta.path != "/design/" {
             let title = meta.title.trim_end_matches(" · escapewheel.org");
@@ -4147,7 +4079,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             records.borrow_mut().push(Record {
                 path: meta.path.to_owned(),
                 title: if meta.path == "/" { &home_title } else { title }.to_owned(),
-                text: text_of(content),
+                text: text_of(content, &known),
                 tags,
             });
         }
@@ -4227,15 +4159,15 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     )?;
 
     let wheel = format!(
-        "<h1 class=\"label\">{}</h1>\n<h2 class=\"label\">{}</h2>\n{}{}{}",
-        WHEEL.1,
+        "<header class=\"part-head wheel-head\"><div class=\"part-label\">{}</div><h1>{}</h1></header>\n{}{}{}",
         escape(&domains_heading(parts)),
+        WHEEL.1,
         figure(parts, entries),
-        domains(parts, entries),
+        zones(parts, entries),
         apart_section(checked.apart.as_ref(), parts, entries, &links).map_err(one)?,
     );
     let wheel_description = format!(
-        "The Wheel's {} domains, the Hub at the center and the Quarters round it, with each face at its station.",
+        "A map of the Wheel's {} domains, the Hub at the center and the Quarters round it, each leading to its page, which holds its stations and faces.",
         count_word(parts.len())
     );
     emit(
@@ -4646,7 +4578,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         defined.push(Record {
             path: format!("/glossary/#{anchor}"),
             title: term.name.clone(),
-            text: text_of(&definition),
+            text: text_of(&definition, &[]),
             tags: Vec::new(),
         });
     }
@@ -4685,10 +4617,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     .map_err(one)?;
     write(out, "search/index.html", search.as_bytes()).map_err(one)?;
 
-    // A missing page leads back to the map.
+    // A missing page leads back to the directory of the Wheel's zones.
     let missing = format!(
         "<article class=\"colophon\">\n<h1>Not here</h1>\n<p>Nothing is kept at this address.</p>\n</article>\n<h2 class=\"label\">The Wheel</h2>\n{}",
-        domains(parts, entries)
+        zones(parts, entries)
     );
     let missing = page(
         &frame,

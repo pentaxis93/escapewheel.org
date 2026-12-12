@@ -1,5 +1,5 @@
-/* The Wheel: the Wheel's page's figure and its map of the domains, a part's
-   page and its workings, and the method. */
+/* The Wheel: the Wheel's page's figure and its directory of the five zones,
+   a part's page and its workings, and the method. */
 
 /* The two marks. A breath's mark is the Braid's alone: open for a clearing,
    as Chora's is in the opening, and closed for a charging, as Zoe's. An
@@ -45,47 +45,42 @@
   .wheel-figure { grid-template-columns: minmax(0, var(--geometry-figure)) minmax(0, 1fr); column-gap: var(--space-16); }
 }
 
-/* The map: each domain as a row, under a heading that leads to its page:
-   its label and aspect beside its name. */
-.domain-head { margin: 0; font: inherit; }
-.domains { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--color-ink-quiet); }
-.domains > li { padding-block: var(--space-8); border-bottom: 1px solid var(--color-hairline); }
-.domains .part { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; gap: var(--space-2) var(--space-4); text-decoration: none; color: var(--color-ink); }
+/* The directory: the Wheel's five zones, under the figure and a rule. The
+   Hub stands alone in a row of its own and the four Quarters under it, two
+   and two on a wide screen with a hairline between them, and one to a row
+   on a phone. A zone's heading is one link to its page: its kicker, its
+   name, and an arrow that takes the accent with the name when pointed at.
+   Under it stand its theme, the line that says where the Wheel stands where
+   it stands in the zone, and the anchor seeds its sources still list. */
 .part-label { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
 .aspect { display: block; margin-top: var(--space-1); font: var(--font-weight-regular) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-transform: none; }
-.part-name { font: var(--font-weight-bold) var(--type-part)/1.2 var(--font-text); text-wrap: balance; }
-.domains .part:hover .part-name { color: var(--color-accent); }
+.wheel-head { margin-top: var(--space-12); }
+.zones { margin-top: var(--space-3); border-top: 1px solid var(--color-ink-quiet); }
+.zone-hub, .zone { padding-block: var(--space-8); border-bottom: 1px solid var(--color-hairline); min-width: 0; }
+.quarters { display: grid; grid-template-columns: minmax(0, 1fr); }
+.zone-head { margin: 0; font: inherit; }
+.zone-head a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "kicker arrow" "name arrow"; align-items: baseline; column-gap: var(--space-4); row-gap: var(--space-2); text-decoration: none; color: var(--color-ink); }
+.zone-kicker { grid-area: kicker; font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); overflow-wrap: anywhere; }
+.zone-name { grid-area: name; font: var(--font-weight-bold) var(--type-part)/1.2 var(--font-text); text-wrap: balance; transition: color var(--tempo-beat) steps(1, end); }
+.zone-arrow { grid-area: arrow; align-self: center; font: var(--font-weight-regular) var(--type-part)/1 var(--font-data); color: var(--color-ink-quiet); transition: color var(--tempo-beat) steps(1, end); }
+.zone-head a:is(:hover, :focus-visible) :is(.zone-name, .zone-arrow) { color: var(--color-accent); }
 /* A part's theme is its name's subtitle, in the text's own face. */
 .theme { font: italic var(--font-weight-regular) var(--type-body)/1.4 var(--font-text); color: var(--color-ink-quiet); margin: var(--space-2) 0 0; }
-.domains .theme, .domains .names, .domains .seeds, .map-faces, .domains .groups { margin-left: calc(140px + var(--space-4)); }
-/* What a part in one list holds, by name: its workings still to be made.
-   A part's anchor seeds are named so too, each under its lozenge. */
-.names, .seeds { list-style: none; padding: 0; margin-top: var(--space-4); margin-bottom: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); font: var(--type-note)/1.5 var(--font-data); }
+.standing { margin: var(--space-3) 0 0; font: var(--type-note)/1.5 var(--font-data); letter-spacing: .04em; color: var(--color-ink-quiet); overflow-wrap: anywhere; }
+.standing a { color: var(--color-ink); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
+.standing a:hover { color: var(--color-accent); }
+/* A part's anchor seeds are named, each under its lozenge. */
+.seeds { list-style: none; padding: 0; margin-top: var(--space-4); margin-bottom: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); font: var(--type-note)/1.5 var(--font-data); }
 .seeds li { display: flex; align-items: center; gap: var(--space-2); }
-.names a, .seeds a, .passes a { color: var(--color-ink-quiet); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
-.names a:hover, .seeds a:hover, .passes a:hover { color: var(--color-accent); }
-/* A part in groups, as the Hub in its passes, sets each group as a row:
-   its name, and under it its strands' headings, and its workings once one
-   of them has a face. */
-.groups { list-style: none; padding: 0; margin-top: var(--space-4); margin-bottom: 0; border-top: 1px solid var(--color-hairline); }
-.groups > li { padding-block: var(--space-2); border-bottom: 1px solid var(--color-hairline); }
-.groups > li.open { padding-bottom: var(--space-6); }
-.group-name { font: var(--type-note)/1.5 var(--font-data); color: var(--color-ink-quiet); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
-.group-name:hover { color: var(--color-accent); }
-.groups > li.open > .group-name { color: var(--color-ink); }
-.groups > li.open > .group-name:hover { color: var(--color-accent); }
-.domains .groups .map-faces { margin-left: 0; margin-top: var(--space-4); }
+.seeds a, .passes a { color: var(--color-ink-quiet); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
+.seeds a:hover, .passes a:hover { color: var(--color-accent); }
 /* Where the faces that exist end, the first place after the last of them
-   says that more are coming. */
+   says that more are coming: on its zone's page. */
 .soon { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink); }
-.group-name + .soon { margin-left: var(--space-4); }
-.domains .soon-line { margin: var(--space-4) 0 0 calc(140px + var(--space-4)); }
-/* The faces stand on an even grid, each caption under its own dial. */
-.map-faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--well-size) + var(--space-6)), 1fr)); align-items: start; gap: var(--space-6); margin-top: var(--space-6); }
+/* A face with no station: its small face over its name. */
 .map-face { margin: 0; display: grid; justify-items: start; gap: var(--space-3); }
 .map-face figcaption { font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
 .map-face figcaption a, .entry-link { text-decoration: none; }
-.map-face .number { display: block; color: var(--color-ink-quiet); letter-spacing: .1em; }
 .map-face figcaption a:hover, .entry-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* A small face leads to its entry; pointed at, its bezel takes the accent. */
 .face-link { display: block; width: fit-content; border-radius: 50%; }
@@ -93,11 +88,11 @@
 .face-link:hover .dial-empty { box-shadow: inset 0 0 0 1px var(--color-hairline), 0 0 0 calc(var(--dial-ring, 8px) - 1px) var(--color-raised), 0 0 0 var(--dial-ring, 8px) var(--color-accent); }
 /* A small dial: its ring sits inside its well's own width, so the ring's
    edge, not the dial's, stands on the text's edge. It has no minute track. */
-.domains, .stations, .turns, .apart { --dial-size: var(--geometry-face-small); --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); }
-.domains .well, .stations .well, .turns .well, .apart .well { width: var(--well-size); padding: var(--dial-ring); }
-.domains .ticks, .stations .ticks, .turns .ticks, .apart .ticks { display: none; }
+.stations, .turns, .apart { --dial-size: var(--geometry-face-small); --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); }
+.stations .well, .turns .well, .apart .well { width: var(--well-size); padding: var(--dial-ring); }
+.stations .ticks, .turns .ticks, .apart .ticks { display: none; }
 
-/* The ledger: a pass of two strands, on the map and on its part's page. Its
+/* The ledger: a pass of two strands, on its part's page. Its
    strands' headings stand first, each under its breath's mark, and then its
    workings, one list in the Wheel's sequence. On a wide screen the list is
    set in two columns, the first strand's on the left and the second's on
@@ -109,9 +104,7 @@
    columns but a rule between them. On a part's page, a phone reads the list
    as one column in the Wheel's sequence, under the two headings stacked as
    a legend, and each station's strand is told at the right of its head (see
-   the cell, below). The map's ledger, which sets a working's face beside or
-   above its name, and its closed passes, which have no working to list, keep
-   their two columns on a phone until the map is retired. */
+   the cell, below). */
 .ledger { margin-top: var(--space-2); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .strand-head { display: block; margin: 0; padding-left: calc(9px + var(--space-2)); padding-block: var(--space-2); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); min-width: 0; overflow-wrap: anywhere; }
 .turns { list-style: none; margin: 0; padding: 0; display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -121,15 +114,9 @@
 .strand-head.b, .turn.b { grid-column: 2; padding-left: var(--space-3); border-left: 1px solid var(--color-hairline); margin-left: -1px; }
 .strand-head.b { padding-left: calc(var(--space-3) + 9px + var(--space-2)); }
 .turn > .breath { margin-top: .45em; margin-top: calc((1lh - 9px) / 2); }
-/* On the map, a made working stacks its face above its mark and name. */
-.ledger.faced .turn.made > .face-link { grid-area: 1 / 1 / 2 / -1; justify-self: start; }
-.ledger.faced .turn.made > .breath { grid-area: 2 / 1; }
-.ledger.faced .turn.made > .what { grid-area: 2 / 2; }
 .turn > .what, .station > .what { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; row-gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .turn .name, .station .name { font-weight: var(--font-weight-bold); }
 .turn .line, .station .line { color: var(--color-ink-quiet); }
-.turn .entry-link { margin-top: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
-.turn .entry-link .number { letter-spacing: .1em; }
 .turn .soon { margin-top: var(--space-1); }
 /* A station of a part's page is one cell, whether it holds no face, one, or
    a chord. Its head is one line: its number where it is made, in quiet mono
@@ -149,10 +136,6 @@
 .station-faces > li { display: grid; justify-items: center; align-content: start; gap: var(--space-2); width: var(--well-size); min-width: 0; margin: 0; padding: 0; }
 .face-name { font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
 .face-name:hover { text-decoration: underline; text-underline-offset: 4px; }
-/* On the map a working not made yet is named quietly, and leads to its
-   place on its part's page. */
-.turn a.name { color: var(--color-ink-quiet); font-weight: var(--font-weight-regular); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
-.turn a.name:hover { color: var(--color-accent); }
 /* A working's strand is told to a reader who cannot see its column. */
 .strand-of { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 /* A working one came for is marked by its name and its breath's mark. */
@@ -162,14 +145,13 @@
 @media (min-width: 721px) {
   .strand-head { display: flex; align-items: center; gap: var(--space-3); padding-left: 0; }
   .strand-head > .breath { margin-inline: 0; }
-  .ledger.faced .turn { grid-template-columns: 9px var(--well-size) minmax(0, 1fr); align-items: center; align-content: normal; }
-  .ledger.faced .turn > .breath { margin-top: 0; }
-  .ledger.faced .turn.made > .breath, .ledger.faced .turn.made > .face-link, .ledger.faced .turn.made > .what { grid-area: auto; }
-  .ledger.faced .turn:not(.made) > .what { grid-column: 3; }
+  .quarters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quarters > .zone:nth-child(odd) { padding-right: var(--space-8); border-right: 1px solid var(--color-hairline); }
+  .quarters > .zone:nth-child(even) { padding-left: var(--space-8); }
   .strand-head.a, .turn.a { padding-right: var(--space-6); }
   .strand-head.b, .turn.b { padding-left: var(--space-6); }
 }
-/* A part's page on a phone (the map's ledgers are not under `.part-page`): the pass is one column in the Wheel's sequence,
+/* A part's page on a phone: the pass is one column in the Wheel's sequence,
    every station on one left edge. The two strands' headings stand stacked
    above it, one to a line, as a legend; each station's strand is the tag at
    the right of its head, in quiet uppercase mono, which wraps under the name
@@ -240,8 +222,5 @@
 .method pre { max-width: 100%; overflow-x: auto; margin: 0 0 var(--space-4); }
 
 @media (max-width: 720px) {
-  .part-label, .soon, .strand-head, .method h2 { letter-spacing: .12em; }
-  .domains .part { grid-template-columns: 1fr; }
-  .domains .theme, .domains .names, .domains .seeds, .map-faces, .domains .groups, .domains .soon-line { margin-left: 0; }
-  .map-faces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); }
+  .part-label, .zone-kicker, .soon, .strand-head, .method h2 { letter-spacing: .12em; }
 }

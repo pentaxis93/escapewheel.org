@@ -399,6 +399,26 @@ pub fn chords(root: &Path) {
     );
 }
 
+/// The repository's four Quarters, with their layers, beside the Hub that
+/// `chords` or `parts` wrote: the Wheel's five domains, the Quarters unworked.
+/// Call it after either, which replace the whole of `site/wheel/`.
+pub fn quarters(root: &Path) {
+    let from = repo().join("site/wheel");
+    for name in [
+        "1-east.toml",
+        "2-south.toml",
+        "3-west.toml",
+        "4-north.toml",
+        "layers.toml",
+    ] {
+        write(
+            root,
+            &format!("site/wheel/{name}"),
+            &fs::read_to_string(from.join(name)).unwrap(),
+        );
+    }
+}
+
 /// The rendered address of a source asset, or an ordinary output path.
 pub fn asset(out: &Path, rel: &str) -> PathBuf {
     let addresses: site::assets::Addresses =

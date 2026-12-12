@@ -117,11 +117,12 @@ fn an_empty_site_renders() {
     assert!(card_of(&out, "index.html").1.starts_with("Home"));
     assert!(!out.join("card.png").exists(), "a card keeps only its name");
     let home = fs::read_to_string(out.join("index.html")).unwrap();
-    // The map stands on the Wheel's own page, which the navigation names.
+    // The directory of the zones stands on the Wheel's own page, which the
+    // navigation names.
     let wheel = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    assert!(wheel.contains("<a class=\"part\" href=\"/wheel/hub/\">"));
+    assert!(wheel.contains("<h2 class=\"zone-head\"><a href=\"/wheel/hub/\">"));
     for part in [
-        "<h1 class=\"label\">The Wheel</h1>\n<h2 class=\"label\">The five domains</h2>\n<figure class=\"wheel-figure\">",
+        "<header class=\"part-head wheel-head\"><div class=\"part-label\">The five domains</div><h1>The Wheel</h1></header>\n<figure class=\"wheel-figure\">",
         "<a href=\"/wheel/\" aria-current=\"page\">The Wheel</a>",
         "<title>The Wheel · escapewheel.org</title>",
     ] {
@@ -211,7 +212,7 @@ fn an_empty_site_renders() {
     let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
     for line in [
         "/index.md): the welcome, and three ways in\n",
-        "/wheel/index.md): the Wheel's five domains, with each face at its station\n",
+        "/wheel/index.md): a map of the Wheel's five domains, each leading to its page of stations and faces\n",
         "/method/index.md): the rule, the two operations, Spare Direct, and the letter wheel, with cognitive instructions beside the two renderings\n",
         "/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique\n",
         "/glossary/index.md): the technical vocabulary, with its sources in the traditions\n",
@@ -291,14 +292,15 @@ fn the_wheel_is_five_domains_drawn_as_one_dial() {
         assert!(!figure.contains(ink), "{ink:?} in {figure}");
     }
     for part in [
-        "<a class=\"part\" href=\"/wheel/east/\"><span class=\"part-label\">Quarter I<span class=\"aspect\">Air · Dawn</span></span><span class=\"part-name\">East</span></a></h3>\n<p class=\"theme\">Lucidity, craft, and discernment</p>\n<ul class=\"seeds\"><li><span class=\"seed-mark\" aria-hidden=\"true\"></span><a href=\"/wheel/east/#raphael\">Raphael</a></li>",
-        // Each domain's name is a heading, under the map's own, that leads
-        // to its page.
-        "<h3 class=\"domain-head\"><a class=\"part\" href=\"/wheel/hub/\"><span class=\"part-label\">The Hub<span class=\"aspect\">Spirit</span></span>",
-        // A pass with no face yet keeps its row, under its strands' headings.
-        "<li><a class=\"group-name\" href=\"/wheel/hub/#pass-8-the-bridge\">Pass 8 · The bridge</a>\n<div class=\"ledger\">\n<div class=\"strand-head a\"><span class=\"breath a\" aria-hidden=\"true\"></span>Clearing, by wu</div>\n<div class=\"strand-head b\"><span class=\"breath b\" aria-hidden=\"true\"></span>Charging, by sanbao</div>\n</div>\n</li>",
+        "<h2 class=\"zone-head\"><a href=\"/wheel/east/\"><span class=\"zone-kicker\">Quarter I · Air · Dawn</span><span class=\"zone-name\">East</span><span class=\"zone-arrow\" aria-hidden=\"true\">→</span></a></h2>\n<p class=\"theme\">Lucidity, craft, and discernment</p>\n<ul class=\"seeds\"><li><span class=\"seed-mark\" aria-hidden=\"true\"></span><a href=\"/wheel/east/#raphael\">Raphael</a></li>",
+        // Each domain's name is a heading that leads to its page.
+        "<h2 class=\"zone-head\"><a href=\"/wheel/hub/\"><span class=\"zone-kicker\">The Hub · Spirit</span>",
     ] {
         assert!(home.contains(part), "{part:?} in {home}");
+    }
+    // The directory sets no pass of the Hub: its page does.
+    for part in ["Pass 8", "The bridge", "class=\"ledger", "strand-head"] {
+        assert!(!home.contains(part), "{part:?} in {home}");
     }
     let east = fs::read_to_string(out.join("wheel/east/index.html")).unwrap();
     for part in [
@@ -398,16 +400,16 @@ fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
         "{twin}"
     );
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    // The map sets the Quarter's one pass as a row, and as a ledger, with
-    // the mark of what is coming on its first working not yet made.
+    // The Wheel's page sets no pass: the Quarter's cell says where the
+    // Wheel stands in it, with its pass, and leads to its page, which holds
+    // the pass and the mark of what is coming.
     assert!(
-        home.contains("<li class=\"open\"><a class=\"group-name\" href=\"/wheel/east/#pass-1-breath\">Pass 1 · Breath</a>\n<div class=\"ledger faced\">"),
+        home.contains("<p class=\"standing\">Standing at <a href=\"/wheel/east/#hush\">№ 2 Hush</a> · <a href=\"/wheel/east/#pass-1-breath\">Pass 1 · Breath</a></p>"),
         "{home}"
     );
-    assert!(
-        home.contains("<a class=\"name\" href=\"/wheel/east/#draw\">Draw</a><span class=\"soon\">Coming soon</span>"),
-        "{home}"
-    );
+    for part in ["class=\"ledger", "#draw", "Coming soon", "group-name"] {
+        assert!(!home.contains(part), "{part:?} in {home}");
+    }
     let figure = home
         .split("<figure class=\"wheel-figure\">")
         .nth(1)
@@ -423,12 +425,14 @@ fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
     );
     assert_eq!(figure.matches("class=\"seed\"").count(), 0, "{figure}");
     assert!(
-        figure.contains("Where the Wheel stands: <a href=\"/wheel/east/#hush\">Hush</a>, in Quarter I · Pass 1 · <span class=\"entry-link\"><span class=\"number\">№ 2</span> <a href=\"/entries/2-meniscus/\">Meniscus</a></span>"),
+        figure.contains("Where the Wheel stands: <a href=\"/wheel/east/#hush\">№ 2 Hush</a>, in Quarter I · Pass 1 · <a href=\"/entries/2-meniscus/\">Meniscus</a>"),
         "{figure}"
     );
     let home_twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
     assert!(
-        home_twin.contains("- [Quarter I · East](/wheel/east/index.md): Air · Dawn. T\n  - Anchor seeds: Raphael\n  - Pass 1 · Breath\n    - Hush (Clearing, by hush) [№ 2 Meniscus](/entries/2-meniscus/index.md)\n    - Draw (Charging, by draw): coming soon\n"),
+        home_twin.contains(
+            "- [Quarter I · East](/wheel/east/index.md): Air · Dawn. T\n  - Anchor seeds: Raphael\n"
+        ),
         "{home_twin}"
     );
 }
@@ -1059,28 +1063,32 @@ fn the_path_runs_from_the_map_to_the_method() {
 
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
     for part in [
-        "<a class=\"part\" href=\"/wheel/hub/\">",
-        "<a class=\"part\" href=\"/wheel/far/\">",
-        "data-face=\"/faces/salt-and-void/\"",
-        "<a href=\"/entries/0-salt-and-void/\"><span class=\"number\">№ 0</span> Salt &amp; Void</a>",
-        "<a href=\"/wheel/hub/#strength\">Strength</a>",
-        "<a href=\"/wheel/far/#water\">Water</a>",
-        // A face on the map leads to its entry, as its name does; the name
-        // is the link a keyboard and a screen reader meet.
-        "<figure class=\"map-face\">\n<a class=\"face-link\" href=\"/entries/0-salt-and-void/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\">",
+        "<h2 class=\"zone-head\"><a href=\"/wheel/hub/\">",
+        "<h2 class=\"zone-head\"><a href=\"/wheel/far/\">",
     ] {
         assert!(home.contains(part), "home: {part:?}");
     }
+    // The directory holds no station and no face: each zone's page does.
+    for part in [
+        "data-face=\"/faces/salt-and-void/\"",
+        "#strength\"",
+        "#water\"",
+        "map-face",
+    ] {
+        assert!(!home.contains(part), "home: {part:?}");
+    }
+    // The figure's key names where the Wheel stands: the station, number
+    // first, of the last face made, its place, and the face.
     assert!(
-        !home.contains("<li><a href=\"/wheel/hub/#clearing\">"),
-        "a made working is on the map once, as its face"
-    );
-    // The figure's key names where the Wheel stands: the last working made,
-    // and its place.
-    assert!(
-        home.contains("<span>Where the Wheel stands: <a href=\"/wheel/hub/#clearing\">Clearing</a>, in The Hub · The apex · <span class=\"entry-link\"><span class=\"number\">№ 0</span> <a href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a></span></span>"),
+        home.contains("<span>Where the Wheel stands: <a href=\"/wheel/hub/#clearing\">№ 0 Clearing</a>, in The Hub · The apex · <a href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a></span>"),
         "{home}"
     );
+    // And so does its zone, once, with the station's pass.
+    assert!(
+        home.contains("<p class=\"standing\">Standing at <a href=\"/wheel/hub/#clearing\">№ 0 Clearing</a> · <a href=\"/wheel/hub/#the-apex\">The apex</a></p>"),
+        "{home}"
+    );
+    assert_eq!(home.matches("class=\"standing\"").count(), 1, "{home}");
     assert_eq!(home.matches("class=\"tick made\"").count(), 2, "{home}");
     assert_eq!(home.matches("<line class=\"hand\"").count(), 2, "{home}");
     assert!(
@@ -1294,7 +1302,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
         "the path's order"
     );
     assert!(
-        llms.contains("- [Welcome](https://escapewheel.org/index.md): the welcome, and three ways in\n- [The Wheel](https://escapewheel.org/wheel/index.md): the Wheel's two domains, with each face at its station\n"),
+        llms.contains("- [Welcome](https://escapewheel.org/index.md): the welcome, and three ways in\n- [The Wheel](https://escapewheel.org/wheel/index.md): a map of the Wheel's two domains, each leading to its page of stations and faces\n"),
         "{llms}"
     );
     assert!(
@@ -1310,7 +1318,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     // The heading counts the domains the sources hold, and the twin says in
     // words what the page's figure shows: where the Wheel stands.
     assert!(
-        home.starts_with("# The Wheel\n\n## The two domains\n\nThe Wheel stands at Clearing, in The Hub · The apex: [№ 0 Salt & Void](/entries/0-salt-and-void/index.md).\n\n- [The Hub · The vessel]"),
+        home.starts_with("# The Wheel\n\n## The two domains\n\nThe Wheel stands at № 0 **Clearing**, in The Hub · The apex: [Salt & Void](/entries/0-salt-and-void/index.md).\n\n- [The Hub · The vessel]"),
         "{home}"
     );
 }
@@ -1419,7 +1427,7 @@ fn a_missing_page_leads_back_to_the_map_and_crawlers_have_a_sitemap() {
     for part in [
         "<h1>Not here</h1>",
         "<meta name=\"robots\" content=\"noindex\">",
-        "<a class=\"part\" href=\"/wheel/hub/\">",
+        "<h2 class=\"zone-head\"><a href=\"/wheel/hub/\">",
     ] {
         assert!(missing.contains(part), "{part:?} in {missing}");
     }
@@ -1784,9 +1792,10 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
         "{hub}"
     );
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    assert!(home.contains(
-        "<a href=\"/entries/1-meniscus/\"><span class=\"number\">№ 1</span> Meniscus</a>"
-    ));
+    assert!(
+        home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#melting\">№ 1 Melting</a>, in The Hub · <a href=\"/entries/1-meniscus/\">Meniscus</a>"),
+        "{home}"
+    );
     let twin = fs::read_to_string(out.join("entries/1-meniscus/index.md")).unwrap();
     assert!(twin.contains("- Code: not kept yet\n"), "{twin}");
     assert!(
@@ -2066,134 +2075,102 @@ fn a_copy_with_no_ideas_has_no_figure() {
 }
 
 #[test]
-fn the_map_sets_each_group_with_its_faces_under_it() {
+fn the_wheel_page_sets_no_group_but_says_which_pass_the_wheel_stands_in() {
     let s = site();
     braided(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    // A pass of two strands with a face is set as a ledger: its strands'
-    // headings, each under its breath's mark, then its workings in their
-    // sequence, with a column kept for their faces.
-    let pass = home
-        .find("<li class=\"open\"><a class=\"group-name\" href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a>\n<div class=\"ledger faced\">\n<div class=\"strand-head a\"><span class=\"breath a\" aria-hidden=\"true\"></span>Clearing</div>\n<div class=\"strand-head b\"><span class=\"breath b\" aria-hidden=\"true\"></span>Charging</div>\n<ol class=\"turns\">\n<li class=\"turn a made\"><span class=\"breath a\" aria-hidden=\"true\"></span><a class=\"face-link\" href=\"/entries/0-salt-and-void/\"")
-        .unwrap_or_else(|| panic!("{home}"));
-    // A group with no face keeps its row, its name alone; the first after
-    // the last face says that more are coming.
-    let after = home
-        .find("<li><a class=\"group-name\" href=\"/wheel/hub/#the-return\">The return</a><span class=\"soon\">Coming soon</span></li>")
-        .unwrap_or_else(|| panic!("{home}"));
-    // Every face of the pass stands under it.
-    for n in 0..4 {
-        let face = pass
-            + home[pass..]
-                .find(&format!("<span class=\"number\">№ {n}</span>"))
-                .unwrap();
-        assert!(face < after, "№ {n}: {home}");
+    // The Hub's cell says where the Wheel stands, and in which pass: the
+    // pass is the group's full name, linked to its place on the Hub's page.
+    assert!(
+        home.contains("<p class=\"standing\">Standing at <a href=\"/wheel/hub/#release\">№ 3 Release</a> · <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a></p>"),
+        "{home}"
+    );
+    // It sets no group, strand or face: the Hub's page holds each.
+    for part in [
+        "class=\"ledger",
+        "strand-head",
+        "group-name",
+        "#the-return",
+        "class=\"number\"",
+        "Coming soon",
+    ] {
+        assert!(!home.contains(part), "{part:?} in {home}");
     }
-    // Each working carries its breath's mark, open for the first strand and
-    // closed for the second, and names its strand to a reader who cannot
-    // see its column. The page draws nothing between two workings.
     assert!(
-        home.contains("<li class=\"turn b made\"><span class=\"breath b\" aria-hidden=\"true\"></span><a class=\"face-link\" href=\"/entries/1-panthera/\" tabindex=\"-1\" aria-hidden=\"true\">"),
-        "{home}"
+        !home.contains("<ul class=\"names\">"),
+        "no station is named: {home}"
     );
-    assert!(!home.contains("class=\"cross"), "{home}");
+    // The first group with no face after the last face says that more are
+    // coming, on the Hub's page, once.
+    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    assert_eq!(hub.matches("Coming soon").count(), 1, "{hub}");
     assert!(
-        home.contains("<div class=\"what\"><span class=\"strand-of\">Charging: </span><span class=\"name\">Intake</span><a class=\"entry-link\" href=\"/entries/1-panthera/\"><span class=\"number\">№ 1</span> Panthera</a></div></li>"),
-        "{home}"
+        cell_of(&hub, "still").contains("<span class=\"soon\">Coming soon</span>"),
+        "{hub}"
     );
-    assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
-    assert!(
-        !home.contains("<ul class=\"names\"><li><a href=\"/wheel/hub/"),
-        "{home}"
-    );
-
     let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
-    assert!(
-        twin.contains("  - Pass 1 · The body\n    - Burning (Clearing) [№ 0 Salt & Void](/entries/0-salt-and-void/index.md)\n    - Intake (Charging) [№ 1 Panthera](/entries/1-panthera/index.md)\n    - Melting (Clearing) [№ 2 Meniscus](/entries/2-meniscus/index.md)\n    - Release (Charging) [№ 3 Nadir](/entries/3-nadir/index.md)\n  - The return: coming soon\n"),
-        "{twin}"
-    );
+    assert!(!twin.contains("Pass 1 · The body"), "{twin}");
+    assert!(!twin.contains("coming soon"), "{twin}");
 }
 
 #[test]
-fn the_map_sets_a_pass_with_a_face_as_a_ledger_and_marks_where_the_faces_end() {
+fn the_marker_after_the_last_face_stands_on_its_domains_page_and_moves_on() {
     let s = site();
     first_pass(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    // The apex, one list, keeps its faces on their grid; the first pass,
-    // which has faces, is set as a ledger, every working of it in its
-    // sequence; the second, with none, keeps its row, under its strands'
-    // headings.
-    assert!(
-        home.contains("<li class=\"open\"><a class=\"group-name\" href=\"/wheel/hub/#the-apex\">The apex</a>\n<div class=\"map-faces\">"),
-        "{home}"
-    );
-    let from = home.find("<div class=\"ledger faced\">").unwrap();
-    let pass = &home[from..from + home[from..].find("</ol>").unwrap()];
-    let names: Vec<&str> = pass
-        .split("<li class=\"turn ")
-        .skip(1)
-        .map(|item| {
-            let name = &item[item.find("class=\"name\"").unwrap()..];
-            &name[name.find('>').unwrap() + 1..name.find('<').unwrap()]
-        })
-        .collect();
-    assert_eq!(
-        names,
-        [
-            "Calcination",
-            "Prana",
-            "Dissolution",
-            "Apana",
-            "Separation",
-            "Samana",
-            "Udana",
-            "Vyana"
-        ],
-        "{pass}"
-    );
-    // A working not made yet shows its name, leading to its place on the
-    // part's page; the first of them after the last face, Apana's, says
+    // The Wheel's page sets no pass and no marker: its directory leads to
+    // the Hub's page, which holds them.
+    for part in [
+        "class=\"ledger",
+        "map-faces",
+        "group-name",
+        "#separation",
+        "Coming soon",
+    ] {
+        assert!(!home.contains(part), "{part:?} in {home}");
+    }
+    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    // The first working not made after the last face, Separation's, says
     // that more are coming, and only it.
     assert!(
-        pass.contains("<li class=\"turn a\"><span class=\"breath a\" aria-hidden=\"true\"></span><div class=\"what\"><span class=\"strand-of\">Clearing, by solve: </span><a class=\"name\" href=\"/wheel/hub/#separation\">Separation</a><span class=\"soon\">Coming soon</span></div></li>"),
-        "{pass}"
+        cell_of(&hub, "separation").contains("<span class=\"name\">Separation</span><span class=\"soon\">Coming soon</span><span class=\"strand-of\">Clearing, by solve</span>"),
+        "{hub}"
     );
-    assert!(
-        pass.contains("<li class=\"turn b\"><span class=\"breath b\" aria-hidden=\"true\"></span><div class=\"what\"><span class=\"strand-of\">Charging, by the five winds: </span><a class=\"name\" href=\"/wheel/hub/#udana\">Udana</a></div></li>"),
-        "{pass}"
-    );
-    assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
-    assert!(
-        home.contains("<li><a class=\"group-name\" href=\"/wheel/hub/#pass-2\">Pass 2</a>\n<div class=\"ledger\">\n<div class=\"strand-head a\"><span class=\"breath a\" aria-hidden=\"true\"></span>Clearing, by the doors</div>\n<div class=\"strand-head b\"><span class=\"breath b\" aria-hidden=\"true\"></span>Charging, by the bases</div>\n</div>\n</li>"),
-        "{home}"
-    );
-    // The figure draws the same: a tick for each working, heavier for the
-    // six that are made, and the hand on the last of them.
+    assert_eq!(hub.matches("Coming soon").count(), 1, "{hub}");
+    // The figure draws a tick for each working, heavier for the six that
+    // are made, and the hand on the last of them, which the key names by
+    // its station, number first, and the Wheel's cell for the Hub says too.
     assert_eq!(home.matches("class=\"tick made\"").count(), 7, "{home}");
     assert!(
-        home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#apana\">Apana</a>, in The Hub · Pass 1 · <span class=\"entry-link\"><span class=\"number\">№ 5</span> <a href=\"/entries/5-nadir/\">Nadir</a></span>"),
+        home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#apana\">№ 5 Apana</a>, in The Hub · Pass 1 · <a href=\"/entries/5-nadir/\">Nadir</a>"),
+        "{home}"
+    );
+    assert!(
+        home.contains("<p class=\"standing\">Standing at <a href=\"/wheel/hub/#apana\">№ 5 Apana</a> · <a href=\"/wheel/hub/#pass-1\">Pass 1</a></p>"),
         "{home}"
     );
     let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
     assert!(
-        twin.contains("    - Separation (Clearing, by solve): coming soon\n    - Samana (Charging, by the five winds)\n    - Udana (Charging, by the five winds)\n    - Vyana (Charging, by the five winds)\n  - Pass 2\n"),
+        twin.contains("The Wheel stands at № 5 **Apana**, in The Hub · Pass 1: [Nadir](/entries/5-nadir/index.md).\n"),
         "{twin}"
     );
+    assert!(!twin.contains("coming soon"), "{twin}");
 
     // Once Separation's face is made, the mark moves on to the next.
     common::unkept_entry(s.path(), 6, "cupel", "Cupel");
     let out = s.path().join("out-2");
     rendered(s.path(), &out, true);
-    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     assert!(
-        home.contains("<li class=\"turn b\"><span class=\"breath b\" aria-hidden=\"true\"></span><div class=\"what\"><span class=\"strand-of\">Charging, by the five winds: </span><a class=\"name\" href=\"/wheel/hub/#samana\">Samana</a><span class=\"soon\">Coming soon</span></div></li>"),
-        "{home}"
+        cell_of(&hub, "samana")
+            .contains("<span class=\"name\">Samana</span><span class=\"soon\">Coming soon</span>"),
+        "{hub}"
     );
-    assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
+    assert_eq!(hub.matches("Coming soon").count(), 1, "{hub}");
 }
 
 /// A hub of one pass in two strands, as the Hub's passes are, and a group of
@@ -2215,27 +2192,31 @@ fn braided(root: &Path) {
 }
 
 #[test]
-fn a_pass_is_set_as_a_ledger_and_the_map_keeps_the_entries_order() {
+fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_entries_order() {
     let s = site();
     braided(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    // The map follows the figure, whose key names an entry of its own.
-    let map = &home[home.find("<ol class=\"domains\">").unwrap()..];
-    let at = |n: u32| {
-        map.find(&format!("<span class=\"number\">№ {n}</span>"))
-            .unwrap()
-    };
+    // The Wheel's page sets no pass: its directory names no face, and its
+    // twin lists the domains alone, after the line on where the Wheel stands.
+    let zones = elements(&home, "<section class=\"zones\"", "section");
+    assert_eq!(zones.len(), 1, "{home}");
     assert!(
-        at(0) < at(1) && at(1) < at(2) && at(2) < at(3),
-        "the map's faces are in the entries' order"
+        !zones[0].contains("class=\"number\"") && !zones[0].contains("/entries/"),
+        "{}",
+        zones[0]
     );
     let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
-    // The list of the domains, after the line on where the Wheel stands.
-    let twin = &twin[twin.find("\n- [").unwrap()..];
-    let at = |n: u32| twin.find(&format!("[№ {n} ")).unwrap();
-    assert!(at(0) < at(1) && at(1) < at(2) && at(2) < at(3), "{twin}");
+    let list = &twin[twin.find("\n- [").unwrap()..];
+    assert!(
+        !list.contains("/entries/") && !list.contains("[№ "),
+        "{twin}"
+    );
+    assert!(
+        twin.contains("The Wheel stands at № 3 **Release**, in The Hub · Pass 1: [Nadir](/entries/3-nadir/index.md).\n"),
+        "{twin}"
+    );
 
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     // A pass of two strands is set as a ledger; a group of one list is not.
@@ -2428,26 +2409,30 @@ fn a_pass_of_one_list_stands_between_two_ledgers_as_a_list() {
 
 #[test]
 fn the_mark_after_the_last_face_passes_on_to_the_next_part() {
-    // The hub's faces are all made, so the next part says that more are
-    // coming, on the map and in its twin.
+    // The hub's faces are all made, so the next part's page says that more
+    // are coming, beside its first station; the Wheel's page and its twin
+    // say nothing of it.
     let s = site();
     common::two_parts(s.path());
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     entry(s.path(), 1, "panthera", "Panthera");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
+    let far = fs::read_to_string(out.join("wheel/far/index.html")).unwrap();
+    assert!(
+        cell_of(&far, "water")
+            .contains("<span class=\"name\">Water</span><span class=\"soon\">Coming soon</span>"),
+        "{far}"
+    );
+    assert_eq!(far.matches("Coming soon").count(), 1, "{far}");
+    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    assert_eq!(hub.matches("Coming soon").count(), 0, "{hub}");
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    let far = home
-        .find("<span class=\"part-label\">Quarter I</span>")
-        .unwrap();
-    let mark = home
-        .find("<p class=\"soon-line\"><span class=\"soon\">Coming soon</span></p>\n<ul class=\"names\"><li><a href=\"/wheel/far/#water\">Water</a></li></ul>")
-        .unwrap_or_else(|| panic!("{home}"));
-    assert!(far < mark, "{home}");
-    assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
+    assert_eq!(home.matches("Coming soon").count(), 0, "{home}");
+    assert!(!home.contains("#water"), "{home}");
     let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
     assert!(
-        twin.contains("Made up\n  - Coming soon\n  - In it: Water\n"),
+        !twin.contains("oming soon") && !twin.contains("Water"),
         "{twin}"
     );
 }
@@ -4272,12 +4257,17 @@ fn the_station_it_was_cast_at_shows_nothing_of_it() {
         assert!(turn.contains(name), "{name} in {turn}");
     }
     assert!(!turn.contains("Athanor"), "{turn}");
-    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    let ledgers = elements(&home, "<div class=\"ledger", "div");
-    assert!(!ledgers.is_empty(), "{home}");
+    let ledgers = elements(&hub, "<div class=\"ledger", "div");
+    assert!(!ledgers.is_empty(), "{hub}");
     for ledger in ledgers {
         assert!(!ledger.contains("Athanor"), "{ledger}");
     }
+    // The Wheel's page names it in the section of the faces with no
+    // station alone, and not in its directory.
+    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    let zones = elements(&home, "<section class=\"zones\"", "section");
+    assert_eq!(zones.len(), 1, "{home}");
+    assert!(!zones[0].contains("Athanor"), "{}", zones[0]);
 }
 
 #[test]
@@ -4303,7 +4293,7 @@ fn apart_of(home: &str) -> &str {
 }
 
 #[test]
-fn the_faces_with_no_station_stand_apart_under_the_map() {
+fn the_faces_with_no_station_stand_apart_under_the_directory() {
     let s = site();
     common::chords(s.path());
     let out = s.path().join("out");
@@ -4321,11 +4311,11 @@ fn the_faces_with_no_station_stand_apart_under_the_map() {
         "{section}"
     );
     assert!(!section.contains("class=\"number\""), "{section}");
-    // Under the map, outside it, and before the page's foot.
-    let domains = elements(&home, "<ol class=\"domains\">", "ol");
-    assert_eq!(domains.len(), 1);
-    assert!(!domains[0].contains("class=\"apart\""));
-    let after = home.find(domains[0]).unwrap() + domains[0].len();
+    // Under the directory, outside it, and before the page's foot.
+    let zones = elements(&home, "<section class=\"zones\"", "section");
+    assert_eq!(zones.len(), 1);
+    assert!(!zones[0].contains("class=\"apart\""));
+    let after = home.find(zones[0]).unwrap() + zones[0].len();
     let at = home.find(section).unwrap();
     assert!(after <= at, "{home}");
     assert!(at < home.find("<footer").unwrap(), "{home}");
@@ -4560,14 +4550,15 @@ fn a_face_with_no_station_moves_no_frontier() {
     rendered(s.path(), &out, true);
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
     assert!(
-        stands_line(&home).starts_with("Where the Wheel stands: <a href=\"/wheel/hub/#prana\">Prāṇa</a>, in The Hub · Pass 1 · <span class=\"entry-link\"><span class=\"number\">№ 3</span> <a href=\"/entries/3-cupel/\">Cupel</a></span>"),
+        stands_line(&home).starts_with("Where the Wheel stands: <a href=\"/wheel/hub/#prana\">№ 3 Prāṇa</a>, in The Hub · Pass 1 · <a href=\"/entries/3-cupel/\">Cupel</a>"),
         "{}",
         stands_line(&home)
     );
-    assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
+    let hub_page = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    assert_eq!(hub_page.matches("Coming soon").count(), 1, "{hub_page}");
     assert!(
-        home.contains("<a class=\"name\" href=\"/wheel/hub/#dissolution\">Dissolution</a><span class=\"soon\">Coming soon</span>"),
-        "{home}"
+        cell_of(&hub_page, "dissolution").contains("<span class=\"soon\">Coming soon</span>"),
+        "{hub_page}"
     );
     // With Cupel gone, the frontier is Calcination's, though a face cast at
     // № 3 is kept.
@@ -4585,10 +4576,512 @@ fn a_face_with_no_station_moves_no_frontier() {
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
     assert!(
         stands_line(&home).starts_with(
-            "Where the Wheel stands: <a href=\"/wheel/hub/#calcination\">Calcination</a>"
+            "Where the Wheel stands: <a href=\"/wheel/hub/#calcination\">№ 2 Calcination</a>"
         ),
         "{}",
         stands_line(&home)
+    );
+}
+
+/// The Wheel's page is the head, the dial with its key, the five zones'
+/// directory, and `Station not yet known`: it holds no pass, no station and
+/// no face, which each domain's page holds.
+#[test]
+fn the_wheel_page_is_the_five_zones_directory_with_no_ledger() {
+    let s = site();
+    common::chords(s.path());
+    common::quarters(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    for map in [
+        "class=\"ledger",
+        "class=\"turn",
+        "map-faces",
+        "class=\"domains\"",
+        "class=\"strand-head",
+        "Coming soon",
+    ] {
+        assert!(!home.contains(map), "{map:?} in {home}");
+    }
+    assert!(
+        home.contains("<header class=\"part-head wheel-head\">"),
+        "{home}"
+    );
+    let zones_at = home.find("<section class=\"zones\">").expect(&home);
+    let apart_at = home.find("<section class=\"apart\"").expect(&home);
+    assert!(
+        home.find("<figure class=\"wheel-figure\">").unwrap() < zones_at && zones_at < apart_at,
+        "the figure, then the zones, then the faces with no station: {home}"
+    );
+    let zones = &home[zones_at..apart_at];
+    assert!(zones.contains("class=\"zone-hub\""), "{zones}");
+    assert!(zones.contains("<div class=\"quarters\">"), "{zones}");
+    // Five links to the zones' pages, each by its own address and not by a
+    // place on it, in the Wheel's order: the Hub, then East, South, West,
+    // North.
+    let mut found: Vec<(usize, &str)> = ["hub", "east", "south", "west", "north"]
+        .iter()
+        .map(|slug| {
+            let href = format!("href=\"/wheel/{slug}/\"");
+            assert_eq!(zones.matches(&href).count(), 1, "{href} in {zones}");
+            (zones.find(&href).unwrap(), *slug)
+        })
+        .collect();
+    found.sort();
+    let order: Vec<&str> = found.iter().map(|(_, slug)| *slug).collect();
+    assert_eq!(order, ["hub", "east", "south", "west", "north"], "{zones}");
+    // The Hub stands apart from the Quarters, above them.
+    assert!(
+        zones.find("class=\"zone-hub\"").unwrap() < zones.find("class=\"quarters\"").unwrap(),
+        "{zones}"
+    );
+    // A zone's page holds its stations, and the directory names none.
+    assert!(!zones.contains("Calcination"), "{zones}");
+    assert!(!zones.contains("/entries/"), "{zones}");
+}
+
+/// The Wheel's page is searched by the directory's words and the heading of
+/// the faces with no station; the names of stations and faces are searched
+/// under their own pages.
+#[test]
+fn the_wheel_pages_search_record_keeps_the_directory_and_leaves_the_names() {
+    let s = site();
+    common::chords(s.path());
+    common::quarters(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let index: serde_json::Value =
+        serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
+            .unwrap();
+    let text = |path: &str| -> String {
+        index
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["path"] == path)
+            .unwrap_or_else(|| panic!("no record for {path}"))["text"]
+            .as_str()
+            .unwrap()
+            .to_owned()
+    };
+    let wheel = text("/wheel/");
+    // The directory's words, the frontier's line without its station, and
+    // the heading and sentence of the faces with no station.
+    for word in [
+        "Lucidity, craft, and discernment",
+        "Standing at",
+        "Pass 1",
+        "Station not yet known",
+        "was cast at № 2 and proved to work something other than its station",
+    ] {
+        assert!(wheel.contains(word), "{word:?} not in {wheel}");
+    }
+    // No station's name and no face's name: not in its caption, and not in
+    // its sentence, which keeps its other words.
+    for name in ["Prāṇa", "Cupel", "Athanor"] {
+        assert!(!wheel.contains(name), "{name:?} in {wheel}");
+    }
+    // The domain's page holds them in its own record.
+    assert!(text("/wheel/hub/").contains("Prāṇa"));
+}
+
+/// A station or face an apart face's sentence names, linked on its first use
+/// and plain after, stays so in the page and leaves the Wheel's record
+/// wherever it stands, even where the sentence's own formatting splits it
+/// across tags, which keeps the sentence's other words and its formatting,
+/// and the words of an authored link into the same domain, even where its
+/// label holds a name beside them; the Hub's record
+/// holds the station and the face.
+#[test]
+fn a_station_the_apart_sentence_names_leaves_the_wheel_pages_search_record() {
+    let s = site();
+    common::chords(s.path());
+    common::quarters(s.path());
+    let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
+        .unwrap()
+        .replace(
+            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
+            "text = \"Athanor was cast at Calcination, but Calcination is distinct from the work of Cu**pel**. See [the full account](/wheel/hub/#calcination) for details, or [the full account of Calcination](/wheel/hub/#calcination) for more.\"",
+        );
+    common::apart(s.path(), &apart);
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    assert!(
+        apart_of(&home)
+            .contains("<a class=\"term\" href=\"/wheel/hub/#calcination\">Calcination</a>"),
+        "{}",
+        apart_of(&home)
+    );
+    // The page keeps the sentence's formatting.
+    assert!(
+        apart_of(&home).contains("Cu<strong>pel</strong>."),
+        "{}",
+        apart_of(&home)
+    );
+    // An authored link into the domain keeps its label on the page.
+    assert!(
+        apart_of(&home).contains("<a href=\"/wheel/hub/#calcination\">the full account</a>")
+            && apart_of(&home).contains(
+                "<a href=\"/wheel/hub/#calcination\">the full account of Calcination</a>"
+            ),
+        "{}",
+        apart_of(&home)
+    );
+    let index: serde_json::Value =
+        serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
+            .unwrap();
+    let text = |path: &str| -> String {
+        index
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["path"] == path)
+            .unwrap_or_else(|| panic!("no record for {path}"))["text"]
+            .as_str()
+            .unwrap()
+            .to_owned()
+    };
+    let wheel = text("/wheel/");
+    assert!(
+        wheel.contains("was cast at")
+            && wheel.contains("but")
+            && wheel.contains("is distinct from the work of")
+            && wheel.contains("See the full account for details, or the full account of for more."),
+        "{wheel}"
+    );
+    for name in ["Calcination", "Cupel", "Athanor", "Cu pel"] {
+        assert!(!wheel.contains(name), "{name:?} in {wheel}");
+    }
+    let hub = text("/wheel/hub/");
+    assert!(
+        hub.contains("Calcination") && hub.contains("Cupel"),
+        "{hub}"
+    );
+
+    // A name of several words leaves as it does of one, however the source
+    // spaces them: the record reads the words with one space between each.
+    let hub_toml = s.path().join("site/wheel/0-hub.toml");
+    let source = fs::read_to_string(&hub_toml).unwrap();
+    fs::write(
+        &hub_toml,
+        source.replace("name = \"Dissolution\"", "name = \"Ain Soph\""),
+    )
+    .unwrap();
+    let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
+        .unwrap()
+        .replace(
+            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
+            "text = \"Athanor was cast at № 2 and its work differs from Ain  Soph and Cu**pel**, as from Ain\\nSoph, from Ain  \\nSoph, and from ain soph.\"",
+        );
+    common::apart(s.path(), &apart);
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    // The page keeps the sentence as it was written.
+    assert!(
+        apart_of(&home).contains("Ain  Soph")
+            && apart_of(&home).contains("Ain<br />\nSoph")
+            && apart_of(&home).contains("ain soph")
+            && apart_of(&home).contains("Cu<strong>pel</strong>"),
+        "{}",
+        apart_of(&home)
+    );
+    let index: serde_json::Value =
+        serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
+            .unwrap();
+    let text = |path: &str| -> String {
+        index
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["path"] == path)
+            .unwrap_or_else(|| panic!("no record for {path}"))["text"]
+            .as_str()
+            .unwrap()
+            .to_owned()
+    };
+    let wheel = text("/wheel/");
+    assert!(
+        wheel.contains("its work differs from")
+            && wheel.contains("as from")
+            && wheel.contains("and from"),
+        "{wheel}"
+    );
+    // Neither a hard line break in the name nor a lowercase spelling lets it
+    // back in: the search folds case, so the record leaves it in any.
+    for name in ["Ain", "Soph", "Cupel", "Cu pel"] {
+        assert!(!wheel.contains(name), "{name:?} in {wheel}");
+    }
+    let folded = wheel.to_lowercase();
+    for name in [" ain ", "soph"] {
+        assert!(!folded.contains(name), "{name:?} in {wheel}");
+    }
+    assert!(text("/wheel/hub/").contains("Ain Soph"));
+}
+
+/// The heading over the faces with no station is the Wheel's page's own
+/// words, so a station named in a word of it, here `Station`, leaves the
+/// sentences under it and stays in the heading.
+#[test]
+fn a_station_named_in_the_apart_heading_stays_in_it_and_leaves_the_sentence() {
+    let s = site();
+    common::chords(s.path());
+    common::quarters(s.path());
+    let hub_toml = s.path().join("site/wheel/0-hub.toml");
+    let source = fs::read_to_string(&hub_toml).unwrap();
+    fs::write(
+        &hub_toml,
+        source.replace("name = \"Dissolution\"", "name = \"Station\""),
+    )
+    .unwrap();
+    let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
+        .unwrap()
+        .replace(
+            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
+            "text = \"Athanor was cast at № 2 and is no Station at all.\"",
+        );
+    common::apart(s.path(), &apart);
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    assert!(
+        apart_of(&home).contains("Station not yet known"),
+        "{}",
+        apart_of(&home)
+    );
+    let index: serde_json::Value =
+        serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
+            .unwrap();
+    let wheel = index
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["path"] == "/wheel/")
+        .unwrap()["text"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    // The heading keeps its words, the sentence keeps its others and loses
+    // the name.
+    assert!(wheel.contains("Station not yet known"), "{wheel}");
+    assert!(
+        wheel.contains("was cast at № 2 and is no") && wheel.contains("at all."),
+        "{wheel}"
+    );
+    assert!(!wheel.contains("no Station"), "{wheel}");
+    assert_eq!(wheel.matches("Station").count(), 1, "{wheel}");
+}
+
+/// The name is matched against the words the record reads, not the markup's
+/// entities, so a station named `Amp` leaves the sentence without taking the
+/// `amp` of an ampersand's entity with it, and a name set with its marks as
+/// separate letters leaves as a name set with them joined does.
+#[test]
+fn a_station_leaves_the_search_record_by_its_words_not_by_entities_or_marks() {
+    let s = site();
+    common::chords(s.path());
+    common::quarters(s.path());
+    let hub_toml = s.path().join("site/wheel/0-hub.toml");
+    let source = fs::read_to_string(&hub_toml).unwrap();
+    fs::write(
+        &hub_toml,
+        source.replace("name = \"Dissolution\"", "name = \"Amp\""),
+    )
+    .unwrap();
+    let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
+        .unwrap()
+        .replace(
+            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
+            "text = \"Athanor was cast at Amp. Research & development remain, and \\\"quoted\\\" stays.\"",
+        );
+    common::apart(s.path(), &apart);
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    assert!(
+        apart_of(&home).contains("Research &amp; development remain"),
+        "{}",
+        apart_of(&home)
+    );
+    let record = |out: &std::path::Path| -> String {
+        let index: serde_json::Value =
+            serde_json::from_slice(&fs::read(common::asset(out, "assets/search.json")).unwrap())
+                .unwrap();
+        index
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["path"] == "/wheel/")
+            .unwrap()["text"]
+            .as_str()
+            .unwrap()
+            .to_owned()
+    };
+    let wheel = record(&out);
+    assert!(
+        wheel.contains("was cast at") && wheel.contains("Research & development remain"),
+        "{wheel}"
+    );
+    assert!(!wheel.contains("Amp"), "{wheel}");
+    assert!(wheel.contains("\"quoted\""), "{wheel}");
+
+    // The Hub's station Prāṇa, set whole and set as letters and marks apart,
+    // leaves the record with every mark it was set with.
+    let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
+        .unwrap()
+        .replace(
+            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
+            "text = \"Athanor was cast at № 2, near Pr\u{101}\u{1e47}a and Pra\u{304}n\u{323}a, and PRA\u{304}N\u{323}A too, and Pra\u{304}n\u{323}ana stays.\"",
+        );
+    common::apart(s.path(), &apart);
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let wheel = record(&out);
+    assert!(wheel.contains("was cast at"), "{wheel}");
+    assert!(wheel.contains("stays."), "{wheel}");
+    // Only the longer word, which holds the name, keeps its marks.
+    let rest = wheel.replace("Pra\u{304}n\u{323}ana", "");
+    for left in [
+        "Pr\u{101}\u{1e47}a",
+        "Pra\u{304}n\u{323}a",
+        "PRA\u{304}N\u{323}A",
+        "\u{304}",
+        "\u{323}",
+    ] {
+        assert!(!rest.contains(left), "{left:?} in {wheel}");
+    }
+    // A longer word that holds the name stays.
+    assert!(wheel.contains("Pra\u{304}n\u{323}ana"), "{wheel}");
+}
+
+/// Where the Wheel stands is named by its station, number first, in the key
+/// and in the one zone it stands in, with that zone's pass.
+#[test]
+fn the_frontier_is_named_station_first_in_the_key_and_its_zone() {
+    let s = site();
+    common::chords(s.path());
+    common::quarters(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    assert!(
+        stands_line(&home).starts_with("Where the Wheel stands: <a href=\"/wheel/hub/#prana\">№ 3 Prāṇa</a>, in The Hub · Pass 1 · <a href=\"/entries/3-cupel/\">Cupel</a>"),
+        "{}",
+        stands_line(&home)
+    );
+    let zones = elements(&home, "<section class=\"zones\"", "section");
+    let zones = zones[0];
+    assert_eq!(zones.matches("class=\"standing\"").count(), 1, "{zones}");
+    let hub = &zones[..zones.find("<div class=\"quarters\">").unwrap()];
+    assert!(
+        hub.contains("<p class=\"standing\">Standing at <a href=\"/wheel/hub/#prana\">№ 3 Prāṇa</a> · <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a></p>"),
+        "{hub}"
+    );
+    // A chord at the frontier names each of its faces, joined by a dot.
+    fs::remove_dir_all(s.path().join("entries/3-cupel")).unwrap();
+    let prayer = format!("wheel/{}.xml", hash(s.path(), "cupel"));
+    fs::remove_file(s.path().join(prayer)).unwrap();
+    let hub_toml = s.path().join("site/wheel/0-hub.toml");
+    let text = fs::read_to_string(&hub_toml).unwrap();
+    fs::write(&hub_toml, text.replace("faces = [\"cupel\"]\n", "")).unwrap();
+    let faces: Vec<(&str, &str)> = vec![
+        ("salt-and-void", "Salt & Void"),
+        ("panthera", "Panthera"),
+        ("datum-zero", "Datum Zero"),
+        ("tide-basin", "Tide Basin"),
+        ("meniscus", "Meniscus"),
+        ("nadir", "Nadir"),
+        ("athanor", "Athanor"),
+    ];
+    common::manifest(s.path(), &faces);
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    assert!(
+        stands_line(&home).starts_with("Where the Wheel stands: <a href=\"/wheel/hub/#calcination\">№ 2 Calcination</a>, in The Hub · Pass 1 · <a href=\"/entries/2-tide-basin/\">Tide Basin</a> · <a href=\"/entries/2-meniscus/\">Meniscus</a> · <a href=\"/entries/2-nadir/\">Nadir</a>"),
+        "{}",
+        stands_line(&home)
+    );
+}
+
+/// A Quarter's cell lists its anchor seeds for as long as its sources do.
+#[test]
+fn a_quarter_shows_its_seeds_until_its_toml_drops_them() {
+    let s = site();
+    common::chords(s.path());
+    common::quarters(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let east = |out: &Path| {
+        let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+        let at = home
+            .find("<h2 class=\"zone-head\"><a href=\"/wheel/east/\">")
+            .expect(&home);
+        let cell = &home[at..];
+        cell[..cell.find("</div>").unwrap()].to_owned()
+    };
+    let cell = east(&out);
+    assert!(
+        cell.contains("<ul class=\"seeds\"><li><span class=\"seed-mark\" aria-hidden=\"true\"></span><a href=\"/wheel/east/#raphael\">Raphael</a></li>"),
+        "{cell}"
+    );
+    assert!(cell.contains("#sarasvati"), "{cell}");
+    let toml = s.path().join("site/wheel/1-east.toml");
+    let text = fs::read_to_string(&toml).unwrap();
+    let kept: String = text.split("[[seed]]").next().unwrap().to_owned();
+    fs::write(&toml, kept).unwrap();
+    let out = s.path().join("out-2");
+    rendered(s.path(), &out, true);
+    let cell = east(&out);
+    assert!(
+        !cell.contains("seeds") && !cell.contains("raphael"),
+        "{cell}"
+    );
+    assert!(cell.contains("class=\"theme\""), "{cell}");
+}
+
+/// The Wheel's twin holds what the directory does: where the Wheel stands,
+/// the five domains in order with their links, aspects, themes and seeds,
+/// and `Station not yet known` last.
+#[test]
+fn the_wheel_twin_mirrors_the_directory() {
+    let s = site();
+    common::chords(s.path());
+    common::quarters(s.path());
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
+    assert!(
+        twin.starts_with("# The Wheel\n\n## The five domains\n\nThe Wheel stands at № 3 **Prāṇa**, in The Hub · Pass 1: [Cupel](/entries/3-cupel/index.md).\n\n- [The Hub · The vessel and the engine](/wheel/hub/index.md): Spirit. Clearing and ignition\n- [Quarter I · East](/wheel/east/index.md): Air · Dawn. Lucidity, craft, and discernment\n  - Anchor seeds: Raphael; Sarasvatī\n"),
+        "{twin}"
+    );
+    let at = |slug: &str| twin.find(&format!("(/wheel/{slug}/index.md)")).unwrap();
+    assert!(
+        at("hub") < at("east")
+            && at("east") < at("south")
+            && at("south") < at("west")
+            && at("west") < at("north"),
+        "{twin}"
+    );
+    // No pass, station or face of a domain; and the section of the faces
+    // with no station closes it.
+    for part in [
+        "Pass 1 · The body",
+        "Calcination",
+        "coming soon",
+        "Dissolution",
+    ] {
+        assert!(!twin.contains(part), "{part:?} in {twin}");
+    }
+    assert!(twin.contains("\n## Station not yet known\n"), "{twin}");
+    assert!(
+        twin.rfind("\n## ")
+            .map(|i| &twin[i..])
+            .unwrap()
+            .starts_with("\n## Station not yet known\n"),
+        "{twin}"
     );
 }
 
@@ -4955,17 +5448,22 @@ fn a_face_cast_behind_the_frontier_moves_neither_the_hand_nor_coming_soon() {
         rendered(s.path(), &out, true);
         let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
         assert!(
-            home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#prana\">Prāṇa</a>, in The Hub · Pass 1 · <span class=\"entry-link\"><span class=\"number\">№ 3</span> <a href=\"/entries/3-cupel/\">Cupel</a></span>"),
+            home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#prana\">№ 3 Prāṇa</a>, in The Hub · Pass 1 · <a href=\"/entries/3-cupel/\">Cupel</a>"),
             "{home}"
         );
-        assert_eq!(home.matches("Coming soon").count(), 1, "{home}");
+        // The marker stands on the Hub's page alone, beside Dissolution.
+        assert_eq!(home.matches("Coming soon").count(), 0, "{home}");
+        let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+        assert_eq!(hub.matches("Coming soon").count(), 1, "{hub}");
         assert!(
-            home.contains("<a class=\"name\" href=\"/wheel/hub/#dissolution\">Dissolution</a><span class=\"soon\">Coming soon</span>"),
-            "{home}"
+            cell_of(&hub, "dissolution").contains(
+                "<span class=\"name\">Dissolution</span><span class=\"soon\">Coming soon</span>"
+            ),
+            "{hub}"
         );
         let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
         assert!(
-            twin.contains("The Wheel stands at Prāṇa, in The Hub · Pass 1: [№ 3 Cupel](/entries/3-cupel/index.md).\n"),
+            twin.contains("The Wheel stands at № 3 **Prāṇa**, in The Hub · Pass 1: [Cupel](/entries/3-cupel/index.md).\n"),
             "{twin}"
         );
     }
@@ -5007,12 +5505,6 @@ fn a_station_that_holds_a_chord_shows_its_faces_as_one_unit() {
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    let turn = |page: &str, open: &str| -> String {
-        let at = page
-            .find(open)
-            .unwrap_or_else(|| panic!("{open:?} in {page}"));
-        page[at..at + page[at..].find("</li>").unwrap()].to_owned()
-    };
     let calcination = cell_of(&hub, "calcination");
     let faces: Vec<&str> = calcination
         .split("<a class=\"face-name\" href=\"/entries/")
@@ -5042,27 +5534,21 @@ fn a_station_that_holds_a_chord_shows_its_faces_as_one_unit() {
         "{prana}"
     );
     assert!(!prana.contains("class=\"faces\""), "{prana}");
-    // The apex holds a chord of two, and the map sets both chords alike.
-    cell_of(&hub, "banishing");
-    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    let banishing = turn(
-        &home,
-        "<li class=\"turn a made chord\"><span class=\"breath a\" aria-hidden=\"true\"></span><div class=\"faces\">",
-    );
+    // The apex holds a chord of two, set in the same cell.
+    let banishing = cell_of(&hub, "banishing");
     assert_eq!(
-        entry_order(&banishing),
+        entry_order(banishing),
         ["0-salt-and-void", "0-panthera"],
         "{banishing}"
     );
-    assert_eq!(
-        home.matches("class=\"turn a made chord\"").count(),
-        2,
-        "{home}"
-    );
+    // The Wheel's page sets neither chord: it holds no station.
+    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    assert!(!home.contains("class=\"turn"), "{home}");
+    assert!(!home.contains("class=\"faces\""), "{home}");
 }
 
 #[test]
-fn a_list_and_a_grid_set_one_unit_to_a_station() {
+fn a_chord_is_one_cell_on_its_domains_page_and_the_wheels_page_sets_none() {
     let s = site();
     common::parts(
         s.path(),
@@ -5076,7 +5562,6 @@ fn a_list_and_a_grid_set_one_unit_to_a_station() {
     entry(s.path(), 0, "panthera", "Panthera");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let linked = "<span class=\"entry-link\"><span class=\"number\">№ 0</span> <a href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a> · <a href=\"/entries/0-panthera/\">Panthera</a></span>";
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     assert!(
         hub.contains("<li class=\"station made chord\" id=\"clearing\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Clearing</span></div>"),
@@ -5088,18 +5573,15 @@ fn a_list_and_a_grid_set_one_unit_to_a_station() {
             "{name} in {hub}"
         );
     }
+    // The Wheel's page names where the Wheel stands, and sets no face.
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
     assert_eq!(
         home.matches("<figure class=\"map-face").count(),
-        1,
+        0,
         "{home}"
     );
     assert!(
-        home.contains("<figure class=\"map-face chord\">\n<div class=\"faces\">"),
-        "{home}"
-    );
-    assert!(
-        home.contains(&format!("<figcaption>{linked}</figcaption>")),
+        home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#clearing\">№ 0 Clearing</a>, in The Hub · <a href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a> · <a href=\"/entries/0-panthera/\">Panthera</a>"),
         "{home}"
     );
 }
@@ -5428,10 +5910,9 @@ fn a_shared_number_stands_with_its_stations_name() {
     let hub = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(hub.contains(calcination), "{hub}");
     let home = fs::read_to_string(out.join("wheel/index.md")).unwrap();
-    assert!(
-        home.contains(&format!("Calcination (Clearing, by solve){calcination}\n")),
-        "{home}"
-    );
+    // The Wheel's twin names the station the Wheel stands at, number first,
+    // and lists no station of a domain: each domain's twin does.
+    assert!(!home.contains("Calcination"), "{home}");
 }
 
 /// The entry the entry's-page tests share: the made-up site, its parts, and

@@ -77,7 +77,7 @@ ${well("clock", "12-analog-clock", false)}${well("ambient", "15-ambient-mode", f
     // Two faces that move, one of which the test holds back.
     "/held.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><body style="margin:0">
 ${well("clock", "12-analog-clock", false)}${well("late", "late-clock", false)}<script type="module" src="/assets/face.js"></script>`],
-    // One face in two wells, as the home page's door and the Wheel's map
+    // One face in two wells, as the home page's door and a domain's page
     // draw the newest entry's.
     "/twice.html": async () => ["text/html; charset=utf-8", `<!doctype html><meta charset="utf-8"><body style="margin:0">
 ${well("clock", "12-analog-clock", false)}${well("again", "12-analog-clock", false)}<script type="module" src="/assets/face.js"></script>`],
@@ -95,6 +95,13 @@ let failed = 0;
 // host can take minutes, and the waits it bounds judge nothing by how long.
 const SETTLE_MS = 180_000;
 const check = (ok, what) => { console.log(`${ok ? "ok" : "FAIL"} ${what}`); if (!ok) failed++; };
+// The Wheel's five zones as the directory sets them: the Hub's row, the
+// Quarters' cells in source order, and each zone's link.
+const directory = p => p.evaluate(() => {
+  const box = e => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width }; };
+  const hub = document.querySelector(".zones .zone-hub");
+  return { hub: hub && box(hub), quarters: [...document.querySelectorAll(".zones .quarters > .zone")].map(box), links: [...document.querySelectorAll(".zones .zone-head a")].map(a => a.getAttribute("href")) };
+});
 const pixels = (p, id) => p.evaluate(i => document.querySelector(`#${i} canvas`).toDataURL(), id);
 // Shown: present and not hidden. Babbie has no system fonts, so text with no
 // web font has no width, and Playwright's isVisible would read it as hidden.
@@ -510,6 +517,7 @@ window.ready = true;
   // The frame, in the rendered site.
   const site = await serve(join(root, "target/check-a"));
   const entry = `/entries/${(await readdir(join(root, "target/check-a/entries")))[0]}/`;
+  const near = (a, b) => Math.abs(a - b) < 1;
   const box = (p, sel) => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height }; }, sel);
   const settled = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
   {
@@ -650,10 +658,9 @@ window.ready = true;
     // The door's face is half the dial, 213 px, in its own bezel, with no
     // minute track: beside the door's text on a wide screen, above it on a
     // phone.
-    // A chord's faces share one row and shrink to fit it, down to
-    // geometry.face-least, so a phone's 88 holds for every small face but
-    // those; the chord's own test holds their row.
-    const dials = (p, chord) => p.evaluate(chord => [...document.querySelectorAll(".domains .dial")].filter(d => !!d.closest(".turn.chord") === chord).map(d => d.getBoundingClientRect().width), chord);
+    // The Wheel's page holds a small face for each face with no station
+    // alone; a station's faces stand on its domain's page.
+    const dials = p => p.evaluate(() => [...document.querySelectorAll(".apart .dial")].map(d => d.getBoundingClientRect().width));
     const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
     await p.goto(`${site.origin}/`);
     await settled(p);
@@ -665,7 +672,7 @@ window.ready = true;
     // Its small faces stand on the Wheel's own page.
     await p.goto(`${site.origin}/wheel/`);
     await settled(p);
-    const wide = [...await dials(p, false), ...await dials(p, true)];
+    const wide = await dials(p);
     check(wide.length > 0 && wide.every(w => w === 112), `at 1280 px every small face on the Wheel's page is 112 wide (${[...new Set(wide)]})`);
     await p.close();
     const phone = await full.newPage({ viewport: { width: 390, height: 844 } });
@@ -677,8 +684,8 @@ window.ready = true;
     check(dial2.bottom <= copy2.top, `at 390 px the door's face stands above its text (face to ${dial2.bottom}, text from ${copy2.top})`);
     await phone.goto(`${site.origin}/wheel/`);
     await settled(phone);
-    const narrow = await dials(phone, false);
-    check(narrow.length > 0 && narrow.every(w => w === 88), `at 390 px every small face on the Wheel's page, a chord's apart, is 88 wide (${[...new Set(narrow)]})`);
+    const narrow = await dials(phone);
+    check(narrow.length > 0 && narrow.every(w => w === 88), `at 390 px every small face on the Wheel's page is 88 wide (${[...new Set(narrow)]})`);
     await phone.close();
   }
   {
@@ -688,6 +695,15 @@ window.ready = true;
     await settled(p);
     const figure = await box(p, ".wheel-figure .dial-figure");
     check(figure.right - figure.left === 560, `at 1280 px the Five Domains figure is 560 wide (${figure.right - figure.left})`);
+    // The directory under it: the Hub across the page, the Quarters in two
+    // columns of two rows, in the Wheel's order, every zone's link leading
+    // to its page.
+    const zones = await directory(p);
+    check(zones.hub && zones.quarters.length === 4 && zones.hub.width >= zones.quarters[1].right - zones.quarters[0].left - 1, `at 1280 px the Hub stands across the directory, above the Quarters (${JSON.stringify(zones.hub)})`);
+    check(zones.quarters.length === 4 && near(zones.quarters[0].left, zones.quarters[2].left) && near(zones.quarters[1].left, zones.quarters[3].left) && zones.quarters[1].left > zones.quarters[0].left + 1 && near(zones.quarters[0].top, zones.quarters[1].top) && near(zones.quarters[2].top, zones.quarters[3].top) && zones.quarters[2].top > zones.quarters[0].top + 1 && zones.hub.bottom <= zones.quarters[0].top + 1, `at 1280 px the four Quarters stand two by two, in order (${zones.quarters.map(q => `${q.left.toFixed(0)},${q.top.toFixed(0)}`).join(" ")})`);
+    check(zones.links.join() === ["/wheel/hub/", "/wheel/east/", "/wheel/south/", "/wheel/west/", "/wheel/north/"].join(), `the directory's five links lead to the five domains, in the Wheel's order (${zones.links})`);
+    const reached = await p.evaluate(async links => Promise.all(links.map(async href => (await fetch(href)).status)), zones.links);
+    check(reached.every(status => status === 200), `every zone link reaches its page (${reached})`);
     await p.close();
   }
   site.close();
@@ -759,7 +775,7 @@ window.ready = true;
         outside: texts.filter(t => { const r = t.getBoundingClientRect(); return r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom; }).map(t => t.textContent),
         upon: texts.flatMap((t, i) => texts.slice(i + 1).filter(u => { const [a, b] = [t.getBoundingClientRect(), u.getBoundingClientRect()]; return !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top); }).map(u => `${t.textContent} on ${u.textContent}`)),
         links: [...svg.querySelectorAll("a")].map(a => a.getAttribute("href")),
-        parts: [...document.querySelectorAll(".domains .part")].map(a => a.getAttribute("href")),
+        parts: [...document.querySelectorAll(".zones .zone-head a")].map(a => a.getAttribute("href")),
         // Asked last, since the focus scrolls the page to the figure.
         focused: (first.focus(), document.activeElement === first),
       };
@@ -769,11 +785,18 @@ window.ready = true;
     check(dial.outside.length === 0 && dial.upon.length === 0, `every label of the dial stands inside it, and clear of the others (${[...dial.outside, ...dial.upon].join("; ") || "all"})`);
     check(dial.links.length > 0 && dial.links.join() === dial.parts.join(), `each domain on the dial is a link to its page (${dial.links.length} of ${dial.parts.length})`);
     check(dial.focused, "and the keyboard reaches it");
-    // The map's passes, the closed ones too, keep their two columns and their
-    // headings side by side until the map is retired: the phone's one column
-    // is a part's page alone.
-    const mapped = await p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => ({ columns: getComputedStyle(ledger).gridTemplateColumns.split(" ").length, heads: [...ledger.querySelectorAll(".strand-head")].map(h => h.getBoundingClientRect().left) })));
-    check(mapped.length > 0 && mapped.every(l => l.columns === 2 && l.heads.length === 2 && l.heads[1] > l.heads[0] + 1), `at a phone's width every pass on the Wheel's page keeps its two columns, its headings side by side (${mapped.length} passes)`);
+    // The directory on a phone: the Hub, then the four Quarters, in one
+    // column, one under another in the Wheel's order, each zone's link a
+    // touch target as wide as its cell.
+    const zones = await directory(p);
+    const stacked = [zones.hub, ...zones.quarters];
+    check(zones.quarters.length === 4 && stacked.every((z, i) => near(z.left, stacked[0].left) && (i === 0 || z.top >= stacked[i - 1].bottom - 1)), `at 390 px the five zones stand in one column, in the Wheel's order (${stacked.map(z => `${z.left.toFixed(0)},${z.top.toFixed(0)}`).join(" ")})`);
+    const reached = await p.evaluate(async links => Promise.all(links.map(async href => (await fetch(href)).status)), zones.links);
+    check(zones.links.length === 5 && reached.every(status => status === 200), `at 390 px every zone link reaches its page (${reached})`);
+    const sideways = await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    check(sideways, "at 390 px the Wheel's page fits the screen");
+    // The Wheel's page sets no pass, station or ledger: each domain's page does.
+    check(await p.evaluate(() => !document.querySelector(".ledger, .turn, .map-faces, .domains")), "the Wheel's page holds no ledger, station or grid of faces");
     await p.goto(`${site.origin}${hub}`);
     await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
     await p.evaluate(() => document.fonts.ready);
@@ -909,10 +932,9 @@ window.ready = true;
       if (width === 390) check(await sideways(p), `at ${width} px ${path} fits the screen`);
       else check(await p.evaluate(() => [...document.querySelectorAll(".chord .station-faces, .chord-faces")].every(row => row.getBoundingClientRect().right <= document.documentElement.clientWidth + 0.5)), `at ${width} px every chord on ${path} stands inside the screen`);
       if (path === "/wheel/" && width === 390) {
-        // The Wheel's page's 88 holds for every small face but a chord's,
-        // which shrink to share their row, down to geometry.face-least.
-        const chorded = await p.evaluate(() => [...document.querySelectorAll(".domains .turn.chord .dial")].map(d => d.getBoundingClientRect().width));
-        check(chorded.length > 0 && chorded.every(w => w >= 64 && w <= 88), `at 390 px a chord's faces on the Wheel's page stay between face-least and 88 (${[...new Set(chorded)]})`);
+        // The Wheel's page holds no chord: its faces with no station stand
+        // alone, and a station's faces stand on its domain's page.
+        check(await p.evaluate(() => !document.querySelector(".chord, .faces, .turn")), "at 390 px the Wheel's page holds no chord of faces");
       }
       if (path === "/wheel/hub/") {
         const rows = await chords(p);
@@ -983,12 +1005,10 @@ window.ready = true;
     await p.close();
   }
   // The faces with no station, in that Wheel: Athanor's section stands under
-  // the map, within the page, its face the map's small size; the entry
-  // shows its note in its head; neither page scrolls sideways; and the
+  // the directory, within the page, its face the design's small size; the
+  // entry shows its note in its head; neither page scrolls sideways; and the
   // figure's dial is drawn as before, with the two chords' marks it held in
-  // target/base-chord and no element the stylesheet does not name. The
-  // made-up map sets its faces in its ledger's turns, so a turn's one face
-  // is the map's size to match.
+  // target/base-chord and no element the stylesheet does not name.
   for (const width of [1280, 390]) {
     const p = await full.newPage({ viewport: { width, height: 900 } });
     await p.goto(`${site.origin}/wheel/`);
@@ -997,7 +1017,11 @@ window.ready = true;
       const section = document.querySelector(".apart");
       if (!section) return null;
       const box = section.getBoundingClientRect();
-      const domains = document.querySelector(".domains").getBoundingClientRect();
+      const zones = document.querySelector(".zones").getBoundingClientRect();
+      const probe = Object.assign(document.createElement("div"), { style: "position:absolute;width:var(--geometry-face-small)" });
+      document.body.append(probe);
+      const small = probe.getBoundingClientRect().width;
+      probe.remove();
       const width = sel => document.querySelector(sel)?.getBoundingClientRect().width;
       const named = new Set();
       const gather = rules => { for (const r of rules) { if (r.selectorText) for (const c of r.selectorText.matchAll(/\.([\w-]+)/g)) named.add(c[1]); if (r.cssRules) gather(r.cssRules); } };
@@ -1005,16 +1029,17 @@ window.ready = true;
       const svg = document.querySelector(".wheel-figure svg.dial-figure");
       const classes = [...svg.querySelectorAll("[class]")].flatMap(e => [...e.classList]);
       return {
-        below: box.top >= domains.bottom - 0.5,
+        below: box.top >= zones.bottom - 0.5,
         within: box.left >= 0 && box.right <= document.documentElement.clientWidth + 0.5,
         well: width(".apart .map-face .well"),
-        map: width(".domains .turn:not(.chord) .well"),
+        dial: width(".apart .map-face .dial"),
+        small,
         marks: svg.querySelectorAll(".chord-mark").length,
         unnamed: [...new Set(classes)].filter(c => !named.has(c)),
       };
     });
-    check(home && home.below && home.within, `at ${width} px the faces with no station stand under the map, within the page`);
-    check(home && home.well > 0 && Math.abs(home.well - home.map) < 1, `at ${width} px a face with no station is the size of the map's faces (${home?.well} and ${home?.map})`);
+    check(home && home.below && home.within, `at ${width} px the faces with no station stand under the directory, within the page`);
+    check(home && home.well > 0 && home.small > 0 && Math.abs(home.dial - home.small) < 1, `at ${width} px a face with no station is the design's small face (${home?.dial} and ${home?.small})`);
     check(await sideways(p), `at ${width} px / fits the screen with the faces with no station`);
     check(home && home.marks === 2 && home.unnamed.length === 0, `at ${width} px the figure's dial holds its two chords' marks, as before, and nothing the stylesheet does not name (${home?.marks}, ${home?.unnamed})`);
     await p.goto(`${site.origin}/entries/2-athanor/`);
