@@ -55,6 +55,7 @@ pub enum StoreError {
     Database(Option<String>),
     InvalidPlace,
     RevisionExhausted,
+    RandomUnavailable,
 }
 
 impl From<sqlx::Error> for StoreError {
@@ -75,6 +76,7 @@ impl fmt::Display for StoreError {
             Self::Database(None) => out.write_str("course database error"),
             Self::InvalidPlace => out.write_str("course database holds an invalid place"),
             Self::RevisionExhausted => out.write_str("course place revision is exhausted"),
+            Self::RandomUnavailable => out.write_str("course secure randomness is unavailable"),
         }
     }
 }

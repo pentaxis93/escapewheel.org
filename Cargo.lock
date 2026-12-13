@@ -196,6 +196,7 @@ dependencies = [
  "base64 0.22.1",
  "chrono",
  "chrono-tz",
+ "getrandom 0.4.3",
  "hmac",
  "pulldown-cmark",
  "rustix",

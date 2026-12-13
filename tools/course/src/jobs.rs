@@ -88,6 +88,32 @@ pub struct Queue {
     cadence: Cadence,
 }
 
+pub struct Registration<'a> {
+    queue: &'a Queue,
+    polar: &'a Polar,
+}
+
+impl crate::auth::Purchases for Registration<'_> {
+    async fn exact(
+        &self,
+        mailbox: &str,
+        now: DateTime<Utc>,
+    ) -> Result<Option<Snapshot>, LookupError> {
+        if self.polar.environment() != self.queue.environment {
+            return Err(LookupError::Inconsistent);
+        }
+        let allowed = self
+            .queue
+            .reserve_registration(now)
+            .await
+            .map_err(|_| LookupError::Unavailable)?;
+        if !allowed {
+            return Err(LookupError::Unavailable);
+        }
+        self.polar.lookup_address(mailbox, now).await
+    }
+}
+
 #[derive(Debug)]
 pub struct Lease {
     key: CustomerKey,
@@ -225,6 +251,27 @@ impl Queue {
         Ok(())
     }
 
+    pub fn registration<'a>(&'a self, polar: &'a Polar) -> Registration<'a> {
+        Registration { queue: self, polar }
+    }
+
+    async fn reserve_registration(&self, now: DateTime<Utc>) -> Result<bool, Error> {
+        let budget = self.cadence.budget;
+        let expires_at = now
+            .checked_add_signed(TimeDelta::seconds(60))
+            .and_then(|end| end.checked_add_signed(budget.window))
+            .ok_or(Error::Inconsistent)?;
+        let mut tx = self.pool.begin().await?;
+        let (used, _) = call_usage(&mut tx, now).await?;
+        let cost = i64::from(MAX_LOOKUP_CALLS);
+        if used + cost > i64::from(budget.calls) {
+            return Ok(false);
+        }
+        reserve_calls(&mut tx, expires_at, cost, 0).await?;
+        tx.commit().await?;
+        Ok(true)
+    }
+
     pub async fn claim(
         &self,
         now: DateTime<Utc>,
@@ -244,19 +291,7 @@ impl Queue {
         // Reserve calls and lease the rows together so concurrent workers and crashes
         // cannot spend the same capacity. Keep the reservation through one full
         // window after the latest possible call start, even if a lease is superseded.
-        sqlx::query("LOCK TABLE course_call_reservation IN SHARE ROW EXCLUSIVE MODE")
-            .execute(&mut *tx)
-            .await?;
-        sqlx::query("DELETE FROM course_call_reservation WHERE expires_at <= $1")
-            .bind(now)
-            .execute(&mut *tx)
-            .await?;
-        let (used, routine_used): (i64, i64) = sqlx::query_as(
-            "SELECT COALESCE(sum(calls), 0), COALESCE(sum(routine_calls), 0)
-             FROM course_call_reservation",
-        )
-        .fetch_one(&mut *tx)
-        .await?;
+        let (used, routine_used) = call_usage(&mut tx, now).await?;
         let lookup_cost = i64::from(MAX_LOOKUP_CALLS);
         let batch = i64::from(batch).min(MAX_BATCH);
         let total_slots = (i64::from(budget.calls) - used).max(0) / lookup_cost;
@@ -269,14 +304,12 @@ impl Queue {
 
         let count = rows.len() as i64;
         if count > 0 {
-            sqlx::query(
-                "INSERT INTO course_call_reservation (expires_at, calls, routine_calls)
-                 VALUES ($1, $2, $3)",
+            reserve_calls(
+                &mut tx,
+                expires_at,
+                count * lookup_cost,
+                (count - priority_count) * lookup_cost,
             )
-            .bind(expires_at)
-            .bind((count * lookup_cost) as i32)
-            .bind(((count - priority_count) * lookup_cost) as i32)
-            .execute(&mut *tx)
             .await?;
         }
         let leases = rows
@@ -369,6 +402,9 @@ impl Queue {
         }
 
         let Some(member) = member else {
+            if let Ok(snapshot) = &result {
+                remember_invitation(&mut tx, snapshot, now).await?;
+            }
             // Leases have globally distinct generations, even after this key is reused.
             sqlx::query("DELETE FROM refresh WHERE seller = $1 AND customer = $2")
                 .bind(seller)
@@ -439,6 +475,38 @@ impl Queue {
         self.finish(&lease, result, clock).await?;
         Ok(true)
     }
+}
+
+async fn call_usage(db: &mut sqlx::PgConnection, now: DateTime<Utc>) -> Result<(i64, i64), Error> {
+    sqlx::query("LOCK TABLE course_call_reservation IN SHARE ROW EXCLUSIVE MODE")
+        .execute(&mut *db)
+        .await?;
+    sqlx::query("DELETE FROM course_call_reservation WHERE expires_at <= $1")
+        .bind(now)
+        .execute(&mut *db)
+        .await?;
+    Ok(sqlx::query_as(
+        "SELECT COALESCE(sum(calls), 0), COALESCE(sum(routine_calls), 0)
+         FROM course_call_reservation",
+    )
+    .fetch_one(db)
+    .await?)
+}
+
+async fn reserve_calls(
+    db: &mut sqlx::PgConnection,
+    expires_at: DateTime<Utc>,
+    calls: i64,
+    routine_calls: i64,
+) -> Result<(), Error> {
+    sqlx::query(
+        "INSERT INTO course_call_reservation (expires_at, calls, routine_calls) VALUES ($1, $2, $3)",
+    )
+    .bind(expires_at)
+    .bind(i32::try_from(calls).map_err(|_| Error::Inconsistent)?)
+    .bind(i32::try_from(routine_calls).map_err(|_| Error::Inconsistent)?)
+    .execute(db).await?;
+    Ok(())
 }
 
 async fn claim_due(
@@ -525,4 +593,36 @@ async fn apply_snapshot(
     .await?;
 
     Ok(grants.iter().map(|grant| grant.valid_until).min())
+}
+
+async fn remember_invitation(
+    db: &mut sqlx::PgConnection,
+    snapshot: &Snapshot,
+    now: DateTime<Utc>,
+) -> Result<(), Error> {
+    let key = snapshot.key();
+    let mailbox = snapshot
+        .mailbox()
+        .filter(|mailbox| crate::auth::address(mailbox) == Some(*mailbox));
+    let end = snapshot
+        .grants()
+        .iter()
+        .filter(|grant| grant.valid_until > now)
+        .map(|grant| grant.valid_until)
+        .max();
+    if let (Some(mailbox), Some(end)) = (mailbox, end) {
+        sqlx::query(
+            "INSERT INTO pending_login (seller, customer, mailbox, expires_at) VALUES ($1, $2, $3, $4)
+             ON CONFLICT (seller, customer) DO UPDATE SET mailbox = EXCLUDED.mailbox, expires_at = EXCLUDED.expires_at",
+        )
+        .bind(key.seller).bind(key.customer).bind(mailbox).bind(end.min(now + TimeDelta::hours(24)))
+        .execute(db).await?;
+    } else {
+        sqlx::query("DELETE FROM pending_login WHERE seller = $1 AND customer = $2")
+            .bind(key.seller)
+            .bind(key.customer)
+            .execute(db)
+            .await?;
+    }
+    Ok(())
 }

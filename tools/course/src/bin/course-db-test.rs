@@ -2,17 +2,22 @@ use std::error::Error;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use chrono::{DateTime, TimeDelta, Utc};
+use course::auth::{Login, Proof, Purchases};
 use course::edition::LessonNo;
 use course::jobs::{Cadence, CallBudget, Lease, Queue};
+use course::mail::{CodeMail, DeliveryFailure, Sender};
 use course::merchant::{CustomerKey, Environment, Snapshot};
 use course::place::{Action, Command, Place};
 use course::polar::{
-    API_VERSION, Config, Delivery, Headers, LookupError, SecretFormat, WebhookVerifier,
+    API_VERSION, Config, Delivery, Headers, LookupError, Polar, SecretFormat, WebhookVerifier,
 };
+use course::session::{Browser, Security, Write};
 use course::store::{self, Access, Outcome, Release, Session};
 use hmac::{Hmac, Mac};
 use serde_json::{Value, json};
@@ -260,6 +265,754 @@ async fn run(directory: &Path) -> TestResult {
         .await;
     assert_denied(jobs_update);
     println!("the constrained roles and session ownership enforced their boundaries");
+    login_sessions(&owner, &web).await?;
+    login_limits(&owner, &web).await?;
+    enrollment(&owner, &web, &jobs).await?;
+    registration_budget(&jobs).await?;
+    Ok(())
+}
+
+#[derive(Default)]
+struct RecordedMail {
+    deliveries: Mutex<Vec<(String, String)>>,
+}
+
+impl RecordedMail {
+    fn code(&self, mailbox: &str) -> String {
+        self.deliveries
+            .lock()
+            .unwrap()
+            .iter()
+            .rev()
+            .find_map(|(to, code)| (to == mailbox).then(|| code.clone()))
+            .expect("the fixture mailbox must receive a code")
+    }
+
+    fn count(&self) -> usize {
+        self.deliveries.lock().unwrap().len()
+    }
+}
+
+impl Sender for RecordedMail {
+    async fn send(&self, mail: &CodeMail<'_>) -> Result<(), DeliveryFailure> {
+        self.deliveries
+            .lock()
+            .unwrap()
+            .push((mail.mailbox.to_owned(), mail.code.to_owned()));
+        Ok(())
+    }
+
+    fn failed(&self, _: Uuid, _: DeliveryFailure) {
+        panic!("the recording sender does not fail")
+    }
+}
+
+struct TestPurchases {
+    calls: AtomicUsize,
+    terms: AtomicUsize,
+    key: CustomerKey,
+}
+
+impl TestPurchases {
+    fn new() -> Self {
+        Self {
+            calls: AtomicUsize::new(0),
+            terms: AtomicUsize::new(usize::MAX),
+            key: CustomerKey {
+                seller: POLAR_SELLER.parse().unwrap(),
+                customer: POLAR_CUSTOMER.parse().unwrap(),
+            },
+        }
+    }
+}
+
+impl Purchases for TestPurchases {
+    async fn exact(
+        &self,
+        mailbox: &str,
+        now: DateTime<Utc>,
+    ) -> Result<Option<Snapshot>, LookupError> {
+        self.calls.fetch_add(1, Ordering::Relaxed);
+        match (self.terms.load(Ordering::Relaxed), mailbox) {
+            (usize::MAX, _) => Err(LookupError::Unavailable),
+            (0..=3, "fixture@example.invalid") => {
+                let terms = self.terms.load(Ordering::Relaxed) as u8;
+                polar_fixture(self.key, terms, now).map(Some)
+            }
+            _ => Ok(None),
+        }
+    }
+}
+
+const COURSE_ORIGIN: &str = "https://course.example.invalid";
+
+fn form(browser: &Browser) -> Write<'_> {
+    Write {
+        handle: &browser.handle,
+        form_token: &browser.form_token,
+        origin: Some(COURSE_ORIGIN),
+    }
+}
+
+async fn login_sessions(owner: &PgPool, web: &PgPool) -> TestResult {
+    let existing = member(owner, 12).await?;
+    let purchases = TestPurchases::new();
+    let mail = RecordedMail::default();
+    let security = Security::new([67; 32], COURSE_ORIGIN).unwrap();
+    let now = || utc("2026-12-18T20:00:00Z");
+    sqlx::query("UPDATE members SET verified_until = NULL, confirmed_lapse = $2 WHERE id = $1")
+        .bind(existing.member_id)
+        .bind(now())
+        .execute(owner)
+        .await?;
+    let login = Login::new(
+        web.clone(),
+        security.clone(),
+        purchases.key.seller,
+        Environment::Sandbox,
+    )
+    .await?;
+    let browser = security.challenge()?;
+    let other = security.challenge()?;
+    let address = "fixture-12@example.invalid";
+    let reply = login
+        .request(
+            form(&browser),
+            address,
+            b"fixture returning",
+            &purchases,
+            &mail,
+            &now,
+        )
+        .await;
+    assert_eq!(
+        reply,
+        login
+            .request(
+                form(&other),
+                "unknown@example.invalid",
+                b"fixture unknown",
+                &purchases,
+                &mail,
+                &now
+            )
+            .await,
+        "an unavailable lookup must give the ordinary sign-in response"
+    );
+    assert_eq!(mail.count(), 1);
+    let code = mail.code(address);
+    let cross_origin = Write {
+        origin: Some("https://elsewhere.example.invalid"),
+        ..form(&browser)
+    };
+    assert!(
+        login
+            .complete(cross_origin, &code, &purchases, &now)
+            .await?
+            .is_none()
+    );
+    assert!(
+        login
+            .complete(form(&other), &code, &purchases, &now)
+            .await?
+            .is_none()
+    );
+
+    let (a, b) = tokio::join!(
+        login.complete(form(&browser), &code, &purchases, &now),
+        login.complete(form(&browser), &code, &purchases, &now),
+    );
+    let (a, b) = (a?, b?);
+    assert_ne!(
+        a.is_some(),
+        b.is_some(),
+        "exactly one concurrent submission must succeed"
+    );
+    let session = a.or(b).unwrap();
+    assert!(session.handle != browser.handle);
+    let signed_in = security
+        .read(web, &session.handle, &now, false)
+        .await?
+        .unwrap();
+    assert_eq!(
+        store::read_access(web, &signed_in, &now).await?,
+        Access::Lapsed
+    );
+    let count: i64 = sqlx::query_scalar("SELECT count(*) FROM sessions WHERE member_id = $1")
+        .bind(existing.member_id)
+        .fetch_one(owner)
+        .await?;
+    assert_eq!(count, 2, "one existing fixture session and one new session");
+    assert_eq!(
+        purchases.calls.load(Ordering::Relaxed),
+        1,
+        "returning owners sign in locally"
+    );
+
+    let no_origin = Write {
+        origin: None,
+        ..form(&session)
+    };
+    login
+        .request_proof(no_origin, Proof::Export, b"fixture returning", &mail, &now)
+        .await?;
+    let code = mail.code(address);
+    assert!(
+        login
+            .consume_proof(form(&session), Proof::Delete, &code, &now)
+            .await?
+            .is_none()
+    );
+    let (proved, tx) = login
+        .consume_proof(form(&session), Proof::Export, &code, &now)
+        .await?
+        .expect("the code proves the requested action");
+    assert_eq!(proved, existing.member_id);
+    tx.rollback().await?;
+    let (proved, tx) = login
+        .consume_proof(form(&session), Proof::Export, &code, &now)
+        .await?
+        .expect("rolling back the action restores the proof");
+    assert_eq!(proved, existing.member_id);
+    tx.commit().await?;
+    assert!(
+        login
+            .consume_proof(form(&session), Proof::Export, &code, &now)
+            .await?
+            .is_none()
+    );
+
+    login
+        .request_proof(
+            form(&session),
+            Proof::Delete,
+            b"fixture returning",
+            &mail,
+            &now,
+        )
+        .await?;
+    let code = mail.code(address);
+    let wrong = if code == "00000000" {
+        "00000001"
+    } else {
+        "00000000"
+    };
+    for _ in 0..5 {
+        assert!(
+            login
+                .consume_proof(form(&session), Proof::Delete, wrong, &now)
+                .await?
+                .is_none()
+        );
+    }
+    assert!(
+        login
+            .consume_proof(form(&session), Proof::Delete, &code, &now)
+            .await?
+            .is_none(),
+        "five rejected proof tries must exhaust the code without an action commit"
+    );
+    let other_member = member(owner, 14).await?;
+    let occupied = "fixture-14@example.invalid";
+    login
+        .request_login_change(form(&session), occupied, b"fixture returning", &mail, &now)
+        .await?;
+    assert!(
+        !login
+            .change_login(
+                form(&session),
+                &mail.code(address),
+                &mail.code(occupied),
+                &now
+            )
+            .await?,
+        "confirming both mailboxes cannot move a login onto another member"
+    );
+    assert!(
+        security
+            .read(web, &session.handle, &now, false)
+            .await?
+            .is_some()
+    );
+    let owner_of = |mailbox: &'static str| {
+        sqlx::query_scalar::<_, Uuid>("SELECT id FROM members WHERE login = $1")
+            .bind(mailbox)
+            .fetch_one(owner)
+    };
+    assert_eq!(owner_of(address).await?, existing.member_id);
+    assert_eq!(owner_of(occupied).await?, other_member.member_id);
+    let change_conflict: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM login_conflicts WHERE seller = $1 AND customer IS NULL AND mailbox = $2)",
+    )
+    .bind(purchases.key.seller)
+    .bind(occupied)
+    .fetch_one(owner)
+    .await?;
+    assert!(
+        change_conflict,
+        "a mailbox change collision requires private resolution"
+    );
+    let after_idle = || now() + TimeDelta::minutes(30);
+    let just_before_idle = || now() + TimeDelta::minutes(29);
+    assert!(
+        security
+            .read(web, &session.handle, &just_before_idle, false)
+            .await?
+            .is_some()
+    );
+    assert!(
+        security
+            .read(web, &session.handle, &after_idle, false)
+            .await?
+            .is_none()
+    );
+    assert!(security.logout(web, form(&session), &now).await?);
+    assert!(
+        security
+            .read(web, &session.handle, &now, false)
+            .await?
+            .is_none()
+    );
+    assert_revision(owner, &existing, 0).await?;
+    println!(
+        "single-use login, browser and origin binding, proof scope, idle expiry, and logout passed"
+    );
+    Ok(())
+}
+
+async fn login_limits(owner: &PgPool, web: &PgPool) -> TestResult {
+    member(owner, 13).await?;
+    let purchases = TestPurchases::new();
+    let mail = RecordedMail::default();
+    let security = Security::new([68; 32], COURSE_ORIGIN).unwrap();
+    let now = || utc("2026-12-18T20:00:00Z");
+    let later = || now() + TimeDelta::minutes(1);
+    let expired = || now() + TimeDelta::minutes(10);
+    let login = Login::new(
+        web.clone(),
+        security.clone(),
+        purchases.key.seller,
+        Environment::Sandbox,
+    )
+    .await?;
+    let browser = security.challenge()?;
+    let address = "fixture-13@example.invalid";
+
+    login
+        .request(
+            form(&browser),
+            address,
+            b"fixture expiry",
+            &purchases,
+            &mail,
+            &now,
+        )
+        .await;
+    let code = mail.code(address);
+    assert!(
+        login
+            .complete(form(&browser), &code, &purchases, &expired)
+            .await?
+            .is_none()
+    );
+    login
+        .request(
+            form(&browser),
+            address,
+            b"fixture expiry",
+            &purchases,
+            &mail,
+            &expired,
+        )
+        .await;
+    let old = mail.code(address);
+    login
+        .request(
+            form(&browser),
+            address,
+            b"fixture expiry",
+            &purchases,
+            &mail,
+            &expired,
+        )
+        .await;
+    let fresh = mail.code(address);
+    assert!(
+        login
+            .complete(form(&browser), &old, &purchases, &expired)
+            .await?
+            .is_none()
+    );
+    for _ in 0..4 {
+        assert!(
+            login
+                .complete(form(&browser), "", &purchases, &expired)
+                .await?
+                .is_none()
+        );
+    }
+    assert!(
+        login
+            .complete(form(&browser), &fresh, &purchases, &expired)
+            .await?
+            .is_none()
+    );
+
+    let new_device = security.challenge()?;
+    login
+        .request(
+            form(&new_device),
+            address,
+            b"fixture expiry",
+            &purchases,
+            &mail,
+            &expired,
+        )
+        .await;
+    let new_session = login
+        .complete(form(&new_device), &mail.code(address), &purchases, &expired)
+        .await?
+        .expect("a new request recovers from lost or late mail");
+    for tick in 1..36 {
+        let active = || expired() + TimeDelta::minutes(20 * tick);
+        assert!(
+            security
+                .read(web, &new_session.handle, &active, true)
+                .await?
+                .is_some()
+        );
+    }
+    let at_absolute = || expired() + TimeDelta::hours(12);
+    assert!(
+        security
+            .read(web, &new_session.handle, &at_absolute, true)
+            .await?
+            .is_none()
+    );
+
+    for _ in 0..6 {
+        let unknown = security.challenge()?;
+        login
+            .request(
+                form(&unknown),
+                "rate-miss@example.invalid",
+                b"fixture destination",
+                &purchases,
+                &mail,
+                &now,
+            )
+            .await;
+    }
+    assert_eq!(
+        purchases.calls.load(Ordering::Relaxed),
+        5,
+        "a miss is charged to its destination"
+    );
+    let unknown = security.challenge()?;
+    for index in 0..6 {
+        let address = format!("unknown-{index}@example.invalid");
+        login
+            .request(
+                form(&unknown),
+                &address,
+                b"fixture challenge",
+                &purchases,
+                &mail,
+                &now,
+            )
+            .await;
+    }
+    assert_eq!(
+        purchases.calls.load(Ordering::Relaxed),
+        10,
+        "a miss is charged to its challenge"
+    );
+    for index in 0..21 {
+        let unknown = security.challenge()?;
+        let address = format!("another-{index}@example.invalid");
+        login
+            .request(
+                form(&unknown),
+                &address,
+                b"fixture sender",
+                &purchases,
+                &mail,
+                &later,
+            )
+            .await;
+    }
+    assert_eq!(
+        purchases.calls.load(Ordering::Relaxed),
+        30,
+        "a miss is charged to its sender"
+    );
+    println!(
+        "resend, expiry, attempt and request limits, mail recovery, and absolute session expiry passed"
+    );
+    Ok(())
+}
+
+struct NoticeDuringLookup<'a> {
+    purchases: &'a TestPurchases,
+    queue: &'a Queue,
+}
+
+impl Purchases for NoticeDuringLookup<'_> {
+    async fn exact(
+        &self,
+        mailbox: &str,
+        now: DateTime<Utc>,
+    ) -> Result<Option<Snapshot>, LookupError> {
+        let reply = self.purchases.exact(mailbox, now).await;
+        let notice = signed_notice("notice-during-enrollment", now)
+            .unwrap()
+            .verify(now)
+            .unwrap();
+        assert!(self.queue.accept(notice).await.unwrap());
+        reply
+    }
+}
+
+async fn enrollment(owner: &PgPool, web: &PgPool, jobs: &PgPool) -> TestResult {
+    // The grant tests use this invented buyer first. Clear their membership
+    // so the enrollment cases exercise the same purchase from first use.
+    sqlx::query("DELETE FROM members WHERE seller = $1 AND customer = $2")
+        .bind(POLAR_SELLER)
+        .bind(POLAR_CUSTOMER)
+        .execute(owner)
+        .await?;
+    let purchases = TestPurchases::new();
+    purchases.terms.store(1, Ordering::Relaxed);
+    let mail = RecordedMail::default();
+    let security = Security::new([63; 32], COURSE_ORIGIN).unwrap();
+    let now = || utc("2026-12-18T20:00:00Z");
+    let login = Login::new(
+        web.clone(),
+        security.clone(),
+        purchases.key.seller,
+        Environment::Sandbox,
+    )
+    .await?;
+    let a = security.challenge()?;
+    let b = security.challenge()?;
+    let address = "fixture@example.invalid";
+    login
+        .request(
+            form(&a),
+            "fixture+alias@example.invalid",
+            b"fixture exact",
+            &purchases,
+            &mail,
+            &now,
+        )
+        .await;
+    assert_eq!(mail.count(), 0, "an alias does not identify a purchase");
+    login
+        .request(
+            form(&a),
+            " fixture@example.invalid ",
+            b"fixture exact",
+            &purchases,
+            &mail,
+            &now,
+        )
+        .await;
+    let first = mail.code(address);
+    purchases.terms.store(0, Ordering::Relaxed);
+    assert!(
+        login
+            .complete(form(&a), &first, &purchases, &now)
+            .await?
+            .is_none()
+    );
+    purchases.terms.store(1, Ordering::Relaxed);
+    // Another customer takes the mailbox after the registration code was sent.
+    let occupied = member(owner, 15).await?;
+    sqlx::query("UPDATE members SET login = $2 WHERE id = $1")
+        .bind(occupied.member_id)
+        .bind(address)
+        .execute(owner)
+        .await?;
+    assert!(
+        login
+            .complete(form(&a), &first, &purchases, &now)
+            .await?
+            .is_none(),
+        "the registration must not sign in as the other mailbox owner"
+    );
+    let conflict: Option<String> = sqlx::query_scalar(
+        "DELETE FROM login_conflicts
+         WHERE seller = $1 AND customer = $2 AND mailbox = $3 RETURNING mailbox",
+    )
+    .bind(purchases.key.seller)
+    .bind(purchases.key.customer)
+    .bind(address)
+    .fetch_optional(owner)
+    .await?;
+    assert_eq!(
+        conflict.as_deref(),
+        Some(address),
+        "a registration collision requires private resolution"
+    );
+    sqlx::query("DELETE FROM members WHERE id = $1")
+        .bind(occupied.member_id)
+        .execute(owner)
+        .await?;
+
+    login
+        .request(form(&a), address, b"fixture exact", &purchases, &mail, &now)
+        .await;
+    let code_a = mail.code(address);
+    let cadence = Cadence::new(
+        TimeDelta::hours(1),
+        TimeDelta::seconds(10),
+        TimeDelta::minutes(10),
+        CallBudget::new(TimeDelta::minutes(1), 1024, 64).unwrap(),
+    )
+    .unwrap();
+    let queue = Queue::initialize(jobs.clone(), Environment::Sandbox, cadence).await?;
+    queue.schedule(purchases.key, now()).await?;
+    let lease = queue
+        .claim(now(), TimeDelta::seconds(10), 32)
+        .await?
+        .into_iter()
+        .find(|lease| lease.key() == purchases.key)
+        .expect("the unbound customer has a due refresh");
+    assert!(
+        queue
+            .finish(&lease, polar_fixture(purchases.key, 1, now()), &now)
+            .await?
+    );
+    let lookups = purchases.calls.load(Ordering::Relaxed);
+    login
+        .request(form(&b), address, b"fixture exact", &purchases, &mail, &now)
+        .await;
+    let code_b = mail.code(address);
+    assert_eq!(
+        purchases.calls.load(Ordering::Relaxed),
+        lookups,
+        "the current verified invitation supplies the recorded mailbox"
+    );
+
+    let racing = NoticeDuringLookup {
+        purchases: &purchases,
+        queue: &queue,
+    };
+    assert!(
+        login
+            .complete(form(&a), &code_a, &racing, &now)
+            .await?
+            .is_none(),
+        "a notice received during verification must prevent a stale grant"
+    );
+    let pending: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM pending_login WHERE seller = $1 AND customer = $2)",
+    )
+    .bind(purchases.key.seller)
+    .bind(purchases.key.customer)
+    .fetch_one(owner)
+    .await?;
+    assert!(
+        !pending,
+        "a verified notice invalidates pending invitation evidence"
+    );
+
+    let (a, b) = tokio::join!(
+        login.complete(form(&a), &code_a, &purchases, &now),
+        login.complete(form(&b), &code_b, &purchases, &now),
+    );
+    let a = a?.expect("the first browser can register without a receipt");
+    let b = b?.expect("the second verified browser can sign in to the same account");
+    let a_session = security.read(web, &a.handle, &now, false).await?.unwrap();
+    let b_session = security.read(web, &b.handle, &now, false).await?.unwrap();
+    assert_eq!(a_session.member_id, b_session.member_id);
+    assert!(matches!(
+        store::read_access(web, &a_session, &now).await?,
+        Access::Available(_)
+    ));
+
+    let new_address = "new-fixture@example.invalid";
+    login
+        .request_login_change(form(&a), new_address, b"fixture exact", &mail, &now)
+        .await?;
+    let old_code = mail.code(address);
+    let new_code = mail.code(new_address);
+    assert!(!login.change_login(form(&a), &old_code, "", &now).await?);
+    assert!(
+        login
+            .change_login(form(&a), &old_code, &new_code, &now)
+            .await?
+    );
+    assert!(security.read(web, &a.handle, &now, false).await?.is_none());
+    assert!(security.read(web, &b.handle, &now, false).await?.is_none());
+    let saved: (String, String) =
+        sqlx::query_as("SELECT login, customer FROM members WHERE id = $1")
+            .bind(a_session.member_id)
+            .fetch_one(owner)
+            .await?;
+    assert_eq!(saved, (new_address.to_owned(), POLAR_CUSTOMER.to_owned()));
+    let other = security.challenge()?;
+    let deliveries = mail.count();
+    login
+        .request(
+            form(&other),
+            address,
+            b"fixture exact",
+            &purchases,
+            &mail,
+            &now,
+        )
+        .await;
+    assert_eq!(
+        mail.count(),
+        deliveries,
+        "billing still uses the former login address"
+    );
+    let conflict: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM login_conflicts WHERE seller = $1 AND customer = $2 AND mailbox = $3)",
+    ).bind(purchases.key.seller).bind(purchases.key.customer).bind(address).fetch_one(owner).await?;
+    assert!(
+        conflict,
+        "a customer already bound to another login requires private resolution"
+    );
+    assert_revision(owner, &a_session, 0).await?;
+    println!("first registration rechecked the purchase and concurrent enrollment converged");
+    Ok(())
+}
+
+async fn registration_budget(jobs: &PgPool) -> TestResult {
+    // Start after the earlier workers' reservations have expired.
+    let now: DateTime<Utc> =
+        sqlx::query_scalar("SELECT COALESCE(max(expires_at), $1) FROM course_call_reservation")
+            .bind(utc("2026-12-19T20:00:00Z"))
+            .fetch_one(jobs)
+            .await?;
+    let window = TimeDelta::minutes(1);
+    let cadence = Cadence::new(
+        TimeDelta::hours(1),
+        TimeDelta::seconds(10),
+        TimeDelta::minutes(10),
+        CallBudget::new(window, 64, 32).unwrap(),
+    )
+    .unwrap();
+    let queue = Queue::initialize(jobs.clone(), Environment::Sandbox, cadence).await?;
+    let polar = Polar::new(polar_config(POLAR_SELLER.parse()?), "fixture-token").unwrap();
+    let registration = queue.registration(&polar);
+    // The address decoder rejects an empty mailbox without using the network.
+    assert!(registration.exact("", now).await?.is_none());
+    assert!(registration.exact("", now).await?.is_none());
+    let expires = now + TimeDelta::seconds(60) + window;
+    for at in [now, expires - TimeDelta::seconds(1)] {
+        assert!(
+            matches!(
+                registration.exact("", at).await,
+                Err(LookupError::Unavailable)
+            ),
+            "registration must refuse a lookup while the shared budget is full"
+        );
+    }
+    assert!(registration.exact("", expires).await?.is_none());
+    println!("registration shared the merchant call cap and recovered after reservation expiry");
     Ok(())
 }
 
@@ -682,17 +1435,20 @@ fn signed_notice(id: &str, sent: DateTime<Utc>) -> TestResult<SignedNotice> {
     })
 }
 
-fn polar_fixture(key: CustomerKey, terms: u8, now: DateTime<Utc>) -> Result<Snapshot, LookupError> {
-    let config = Config::new(
+fn polar_config(seller: Uuid) -> Config {
+    Config::new(
         Environment::Sandbox,
-        key.seller,
+        seller,
         "10000000-0000-4000-8000-000000000003".parse().unwrap(),
         "10000000-0000-4000-8000-000000000004".parse().unwrap(),
         "10000000-0000-4000-8000-000000000006".parse().unwrap(),
         None,
     )
-    .unwrap();
-    config.lookup_with(key, now, |path, query| {
+    .unwrap()
+}
+
+fn polar_fixture(key: CustomerKey, terms: u8, now: DateTime<Utc>) -> Result<Snapshot, LookupError> {
+    polar_config(key.seller).lookup_with(key, now, |path, query| {
         let state = path.ends_with("/state");
         let grants = path == "/v1/benefit-grants/";
         let second = path.ends_with(SECOND_SUBSCRIPTION)

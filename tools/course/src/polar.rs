@@ -54,6 +54,40 @@ impl Config {
         })
     }
 
+    pub fn lookup_address_with(
+        &self,
+        mailbox: &str,
+        now: DateTime<Utc>,
+        mut get: impl FnMut(&str, &[(&str, String)]) -> Result<Vec<u8>, LookupError>,
+    ) -> Result<Option<Snapshot>, LookupError> {
+        if crate::auth::address(mailbox) != Some(mailbox) {
+            return Ok(None);
+        }
+        let buyers = read_pages::<ListedBuyer>(
+            &mut get,
+            "/v1/customers/",
+            &[
+                ("organization_id", self.seller.to_string()),
+                ("email", mailbox.to_owned()),
+            ],
+        )?;
+        let mut matches = buyers.into_iter().filter_map(|row| {
+            let key = CustomerKey {
+                seller: self.seller,
+                customer: row.buyer.id,
+            };
+            (row.buyer.matches(key) && row.email.as_deref() == Some(mailbox)).then_some(key)
+        });
+        let Some(key) = matches.next() else {
+            return Ok(None);
+        };
+        if matches.next().is_some() {
+            return Err(LookupError::Inconsistent);
+        }
+        let snapshot = self.lookup_with(key, now, get)?;
+        Ok((snapshot.mailbox() == Some(mailbox)).then_some(snapshot))
+    }
+
     /// Both the live client and invented response fixtures use this decoder.
     pub fn lookup_with(
         &self,
@@ -293,6 +327,14 @@ impl Polar {
         now: DateTime<Utc>,
         started: Instant,
     ) -> Result<Snapshot, LookupError> {
+        self.with_transport(started, |get| self.config.lookup_with(key, now, get))
+    }
+
+    fn with_transport<T>(
+        &self,
+        started: Instant,
+        lookup: impl FnOnce(&mut Transport<'_>) -> Result<T, LookupError>,
+    ) -> Result<T, LookupError> {
         let origin = match self.environment() {
             Environment::Sandbox => "https://sandbox-api.polar.sh",
             Environment::Production => "https://api.polar.sh",
@@ -300,7 +342,7 @@ impl Polar {
         let mut calls = 0;
         let mut stage = "evidence";
         let mut http_status = None;
-        let result = self.config.lookup_with(key, now, |path, query| {
+        let result = lookup(&mut |path, query| {
             calls += 1;
             if calls > MAX_LOOKUP_CALLS || started.elapsed() >= Duration::from_secs(45) {
                 stage = "lookup_limit";
@@ -349,6 +391,26 @@ impl Polar {
     }
 }
 
+type Transport<'a> = dyn FnMut(&str, &[(&str, String)]) -> Result<Vec<u8>, LookupError> + 'a;
+
+impl Polar {
+    pub(crate) async fn lookup_address(
+        &self,
+        mailbox: &str,
+        now: DateTime<Utc>,
+    ) -> Result<Option<Snapshot>, LookupError> {
+        let polar = self.clone();
+        let mailbox = mailbox.to_owned();
+        tokio::task::spawn_blocking(move || {
+            polar.with_transport(Instant::now(), |get| {
+                polar.config.lookup_address_with(&mailbox, now, get)
+            })
+        })
+        .await
+        .map_err(|_| LookupError::Unavailable)?
+    }
+}
+
 fn nullable<'de, T: Deserialize<'de>, D: Deserializer<'de>>(
     data: D,
 ) -> Result<Option<T>, D::Error> {
@@ -363,6 +425,13 @@ struct Buyer {
     kind: String,
     #[serde(deserialize_with = "nullable")]
     deleted_at: Option<DateTime<Utc>>,
+}
+
+#[derive(Deserialize)]
+struct ListedBuyer {
+    #[serde(flatten)]
+    buyer: Buyer,
+    email: Option<String>,
 }
 
 impl Buyer {
