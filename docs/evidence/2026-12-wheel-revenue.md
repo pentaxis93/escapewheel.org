@@ -104,3 +104,51 @@ in publication `7ed7442d`. Its reader predates the
 `instructions_added` field. The same kit source built at the
 publication's source revision, `8b23881d`, passed all 21 kit tests
 and read all seven entries without a change to the published files.
+
+## The finished ZIP in the sandbox
+
+On December 13, 2026, the site tool and kit tool at `8b23881d`
+read the source of publication `7ed7442d`. All 20 entries passed
+the site check. The seven live pages, Markdown twins, feed, and
+recordings matched that publication. The guide matched the reviewed
+copy and the seven entries. Calx played on request by keyboard with
+and without scripts, without preload or an off-site request.
+
+Two builds gave identical ZIPs. An independent reader extracted
+the guide, relative playlist, and seven recordings. The guide
+matched the reviewed copy, the playlist matched the archive's
+track order, and all seven recordings matched the entries' digests.
+The tracks decoded in playlist order from After the Squall to Clear
+Across the Room. The liaison waived a second listen because the
+operator had heard each finished song and an independent check
+matched all seven recordings.
+
+A separate sandbox product had no listing or shared checkout link.
+The seller created one checkout session tied to a single test account.
+The account bought the test file and the seller archived the product.
+Only that account held the grant. An unrelated account saw no
+download before or after the finished kit replaced the test file.
+The seller's checksum and the authorized download matched the
+finished ZIP.
+
+Removing the benefit and files ended access in fresh portal
+sessions. A rate limit interrupted the final inventory check.
+A repeat confirmed that the finished ZIP, the test file, the
+benefit, and its active grant were gone. Only the earlier synthetic
+trial checked copied links after file deletion.
+
+## The live draft
+
+On December 13, 2026, the seller's uploaded file had the
+same length and SHA-256 as the finished ZIP. The draft had one
+download benefit and one fixed price of US$0.93, plus applicable
+tax. The product description named the help address. The file
+had no public download URL.
+
+With checkout payments disabled, the seller staged one link
+without discounts and returned the product to draft. The link
+stayed in the seller's inventory at the same unpublished address.
+In a signed-out browser it redirected to Polar's home page
+without opening checkout. The signed-out catalog and portal
+showed no offer. There were no sessions or orders. Polar showed
+no review submission at the end of the check.
