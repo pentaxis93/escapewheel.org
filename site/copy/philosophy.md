@@ -7,51 +7,64 @@ The songs use sound to evoke a mood in ways that nothing but music can.
 # Chora, Zoe, and the Braid
 
 **Chora** is the receptacle of Plato's *Timaeus*, that in which whatever
-comes to be comes to be. It has no character of its own and retains
-nothing of what passes through it. Plato gives the
-example of the [perfumer](https://classics.mit.edu/Plato/timaeus.html),
-who takes pains to get the liquid that will carry the perfume as
-nearly odorless as possible.
+comes to be comes to be. Plato's
+[perfumer](https://classics.mit.edu/Plato/timaeus.html) takes pains
+to make the liquid that will carry a scent as nearly odorless as
+possible. If she wants to bottle the scent of the roses in her
+garden, even a trace of lavender in the liquid will come through
+with the roses. Chora is like the odorless liquid. Having no
+character of its own, it can receive any form.
 
 **Zoe** is the Greek *zōē*, the fact of living common to all that lives.
-The perfumer and the rosebush have that much in common. The life of a
-perfumer, a particular way of living, is *bios*.
+In the garden the perfumer bends over a rosebush to smell a flower.
+Both she and the bush are alive. Only one of them makes a living
+as a perfumer. That particular way of life is *bios*.
 
-**The Braid** is the Wheel's name for the alternation of Chora and Zoe,
-as of exhalation and inhalation. The vessel is cleared, then charged.
-Here the vessel is the field of attention, and the charge is the
-vitality of the living body.
+**The Braid** is the Escape Wheel's name for the alternation of
+Chora and Zoe, as of exhalation and inhalation. The vessel is cleared,
+then charged. Here the vessel is the field of attention. Yesterday's
+quarrel can linger in it as lavender lingers in a bottle. The charge
+is the vitality of the living body.
 
 Out of these three turns the Wheel, a sequence of workings. Each
 holds one archetype, an innate state such as the strength of a tiger.
 The wish for that state takes the form of a watch dial and, in many
 of the workings, a song.
 
-Its order is the order of the breath. The first two songs make it
-audible.
+Its order is borrowed from two traditions. In the *Bhagavad Gītā*,
+a teaching passes from teacher to teacher in a paramparā. In Sufism
+a silsila traces a chain of teachers back to the Prophet. The Wheel
+claims no place in either chain.
+
+On the [Escape Wheel](/wheel/) each place in the sequence is called
+a station. What one station hands on to the next is easiest to hear
+in the first two songs.
 
 ## The open window
 
-In *After the Squall* a sash goes up. The storm has passed, the ridge
-stands out sharply, and a breeze moves through an empty room. A single
-voice sings to a sparse accompaniment on guitar.
+The first two stations stand at the Hub, the center of the Wheel.
+Banishing is the clearing of the vessel. Strength is the charge.
 
-Then the bass and drums come in. In *Sun on the Hide* a broad back
-moves under the sun. A man's voice calls and other voices answer.
+At station zero, Banishing, the wish is *CLEAN ATMOSPHERE*. It
+takes the form of a watch face called Isobar and a folk ballad,
+[*After the Squall*](/entries/0-isobar/#song).
 
-Each song has its place at the Hub, the center of the [Escape Wheel](/wheel/).
-Station zero is Banishing, the clearing of the vessel. Station one is
-Strength, the charge. On a wrist the same two stations appear as
-the watch faces Isobar and Marrow.
+A single voice sings to a sparse accompaniment on guitar. The
+storm has passed. A ridge stands out sharply against the blue.
+In the second stanza a window opens and a breeze moves through
+the room.
 
-The Wheel borrows the form of a succession from two traditions. In the
-*Bhagavad Gītā*, a teaching passes from teacher to teacher in a
-paramparā. In Sufism a silsila traces a chain of teachers back to the
-Prophet. The Wheel claims no place in either chain.
+At station one, Strength, the wish is *ANIMAL VITALITY*. The watch
+face is Marrow. Its song is [*Sun on the Hide*](/entries/1-marrow/#song).
 
-At the open window, one station has already begun to hand something
-on to the next. There is room for a breath. In the next song there
-is a whole animal to take it.
+Now the bass and drums come in. A man's voice calls and other voices
+answer. A broad back moves under the sun. There is weight on the
+ground and a pulse under the hide.
+
+The two strands of the Braid have already crossed in the last
+stanza of *After the Squall*. The breeze that came in through the
+open window has become a breath in someone's chest. The charge
+begins while the clearing is still being sung.
 
 # The five domains
 

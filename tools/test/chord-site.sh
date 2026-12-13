@@ -2,8 +2,8 @@
 # Makes, in an empty directory, the source tree of the made-up Wheel with
 # chords that tools/test/chord/ describes, for the browser tests: the
 # repository's site, design system and renderer, its Hub replaced by the
-# made-up one, its eight entries with their faces and prayers, a door, and the
-# Philosophy page's essay alone.
+# made-up one, its eight entries with their faces and prayers, a door, and
+# the opening of the first Philosophy essay.
 # The Rust tests build the same Wheel with tests/common's chords().
 # Usage: sh tools/test/chord-site.sh <empty directory>
 set -eu
@@ -29,9 +29,8 @@ rm -f "$into/site/wheel/0-hub.md"
 printf '* -text\n' > "$into/wheel/.gitattributes"
 : > "$into/wheel/manifest"
 printf 'The Wheel is a sequence of watch faces.\n\n[The Wheel](/wheel/)\n' > "$into/site/copy/door.md"
-# The Philosophy page's discussion links entries the made-up Wheel lacks:
-# its copy keeps the first essay alone.
-awk '/^# / { n++; next } n == 1 { print }' "$repo/site/copy/philosophy.md" > "$into/site/copy/philosophy.md"
+# Keep the opening figure, before the essay links the first two songs.
+awk '/^# / { n++; next } n == 1 && /^## / { exit } n == 1 { print }' "$repo/site/copy/philosophy.md" > "$into/site/copy/philosophy.md"
 tab=$(printf '\t')
 # The first entry has all six sections, each a line made up for the tests, and
 # a song: the silent fixture, named by its bytes, with two stanzas of lyrics,

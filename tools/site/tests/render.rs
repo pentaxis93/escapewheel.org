@@ -1957,7 +1957,11 @@ fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
         assert_eq!(page.contains("rel=\"prev\""), i > 0);
         assert_eq!(page.contains("rel=\"next\""), i + 1 < paths.len());
     }
-    assert!(read("philosophy/chora-zoe-and-the-braid/index.html").contains("class=\"genesis\""));
+    let braid = read("philosophy/chora-zoe-and-the-braid/index.html");
+    assert!(braid.contains("class=\"genesis\""));
+    for entry in ["0-isobar", "1-marrow"] {
+        assert!(braid.contains(&format!("href=\"/entries/{entry}/#song\"")));
+    }
     let domains = read("philosophy/the-five-domains/index.html");
     assert!(domains.contains("class=\"dial-figure\""));
     assert_eq!(domains.matches("<span class=\"line\">").count(), 8);

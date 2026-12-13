@@ -49,12 +49,12 @@ pub fn site_in(dir: &Path) {
     // The repository's door is the operator's welcome, which a made-up site
     // sets as each test needs. A site with no door's copy has no door.
     let _ = fs::remove_file(dir.join("site/copy/door.md"));
-    // The repository's Philosophy page links an entry, which a site with no
-    // entries does not have: the made-up site keeps its essay alone.
+    // Keep the opening figure, before the essay links the first two songs.
     let philosophy = dir.join("site/copy/philosophy.md");
     let text = fs::read_to_string(&philosophy).unwrap();
     let essay = site::source::philosophy(&text).unwrap().1[0].body;
-    fs::write(&philosophy, format!("{essay}\n")).unwrap();
+    let opening = essay.split("\n## ").next().unwrap();
+    fs::write(&philosophy, format!("{opening}\n")).unwrap();
     // The repository's file of the faces with no station names a face a
     // made-up site lacks.
     let _ = fs::remove_file(dir.join("site/wheel/apart.toml"));
