@@ -1459,6 +1459,9 @@ window.ready = true;
       check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `at ${width} px the home page fits the screen`);
     }
     await p.goto(`${site.origin}/philosophy/`);
+    check(await p.locator(".essays > li").count() === 6, `at ${width} px Philosophy lists six essays`);
+    await p.locator("#the-five-domains").click();
+    check(await p.locator(".philosophy .dial-figure").count() === 1, `at ${width} px the five domains have their dial`);
     await p.evaluate(() => document.fonts.ready);
     const lines = await p.evaluate(() => [...document.querySelectorAll(".lead .lines")].map(block => {
       const left = block.getBoundingClientRect().left;
@@ -1492,7 +1495,7 @@ window.ready = true;
   const site = await serve(join(root, "target/check-a"));
   const p = await full.newPage({ viewport: { width: 390, height: 844 } });
   const pages = ["/", "/wheel/", "/glossary/", "/method/", "/philosophy/", "/colophon/", "/install/", "/search/", "/search/?q=the", "/404.html"];
-  for (const dir of ["wheel", "entries"]) {
+  for (const dir of ["wheel", "entries", "philosophy"]) {
     if (!existsSync(join(root, "target/check-a", dir))) continue;
     for (const item of await readdir(join(root, "target/check-a", dir), { withFileTypes: true })) if (item.isDirectory()) pages.push(`/${dir}/${item.name}/`);
   }

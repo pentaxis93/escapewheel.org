@@ -30,8 +30,8 @@ printf '* -text\n' > "$into/wheel/.gitattributes"
 : > "$into/wheel/manifest"
 printf 'The Wheel is a sequence of watch faces.\n\n[The Wheel](/wheel/)\n' > "$into/site/copy/door.md"
 # The Philosophy page's discussion links entries the made-up Wheel lacks:
-# its copy keeps the essay alone, up to the first heading.
-awk '/^#/ { exit } { print }' "$repo/site/copy/philosophy.md" > "$into/site/copy/philosophy.md"
+# its copy keeps the first essay alone.
+awk '/^# / { n++; next } n == 1 { print }' "$repo/site/copy/philosophy.md" > "$into/site/copy/philosophy.md"
 tab=$(printf '\t')
 # The first entry has all six sections, each a line made up for the tests, and
 # a song: the silent fixture, named by its bytes, with two stanzas of lyrics,

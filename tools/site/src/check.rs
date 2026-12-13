@@ -368,7 +368,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                     problems.push(format!("{rel}: {e}"));
                 }
                 if page == "philosophy"
-                    && let Err(e) = source::opening(&markdown::named(&text))
+                    && let Err(e) = source::philosophy(&text)
                 {
                     problems.push(e);
                 }
@@ -377,7 +377,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                         problems.push(format!(
                             "{rel}: its heading {title} is the page's own title, which the page sets"
                         ));
-                    } else if level == 1 {
+                    } else if level == 1 && page != "philosophy" {
                         problems.push(format!(
                             "{rel}: a level-1 heading, {}; the page sets its own title, and its copy's headings begin at level 2",
                             heading.trim()

@@ -923,6 +923,99 @@ impl Part {
     }
 }
 
+/// A heading's id: its words in lower case, with each run of characters
+/// that are not letters or digits made one hyphen.
+pub fn heading_anchor(words: &str) -> String {
+    let mut id = String::new();
+    for c in words.chars().flat_map(char::to_lowercase) {
+        if c.is_alphanumeric() {
+            id.push(c);
+        } else if !id.is_empty() && !id.ends_with('-') {
+            id.push('-');
+        }
+    }
+    id.trim_end_matches('-').to_owned()
+}
+
+/// One essay in the Philosophy manuscript. The title supplies its address
+/// and its entry in the index. The body keeps the author's Markdown.
+pub struct Essay<'a> {
+    pub title: String,
+    pub path: String,
+    pub body: &'a str,
+    pub sections: Vec<(String, String)>,
+}
+
+/// Split only at actual top-level titles, never at a # inside a quotation
+/// or a code block. All former section ids share the index's namespace.
+pub fn philosophy(text: &str) -> Result<(&str, Vec<Essay<'_>>), String> {
+    use pulldown_cmark::{Event, HeadingLevel, Parser, Tag};
+    use std::collections::BTreeSet;
+
+    let mut titles = Vec::new();
+    let mut depth = 0;
+    for (event, range) in Parser::new(text).into_offset_iter() {
+        match event {
+            Event::Start(tag) => {
+                if depth == 0
+                    && matches!(
+                        tag,
+                        Tag::Heading {
+                            level: HeadingLevel::H1,
+                            ..
+                        }
+                    )
+                {
+                    titles.push(range);
+                }
+                depth += 1;
+            }
+            Event::End(_) => depth -= 1,
+            _ => {}
+        }
+    }
+    let intro = &text[..titles.first().map_or(text.len(), |r| r.start)];
+    opening(&markdown::named(intro))?;
+    let mut ids = BTreeSet::from(["main".to_owned()]);
+    let mut essays = Vec::new();
+    for (i, range) in titles.iter().enumerate() {
+        let title = text[range.clone()].trim();
+        let body = text[range.end..titles.get(i + 1).map_or(text.len(), |r| r.start)].trim();
+        let Some(title) = title.strip_prefix("# ") else {
+            return Err("site/copy/philosophy.md: begin each essay with # and a title".into());
+        };
+        let slug = anchor(title);
+        if slug.is_empty()
+            || !ids.insert(slug.clone())
+            || body.is_empty()
+            || !crate::check::plain(title)
+            || title.contains(['[', ']', '#', '\\'])
+        {
+            return Err(format!(
+                "site/copy/philosophy.md: {title} needs a unique plain title and a body"
+            ));
+        }
+        opening(&markdown::named(body))?;
+        let mut sections = Vec::new();
+        for (level, name) in markdown::headings(body) {
+            let id = heading_anchor(&name);
+            if !(2..=3).contains(&level) || id.is_empty() || !ids.insert(id.clone()) {
+                return Err(format!(
+                    "site/copy/philosophy.md: {name} needs a unique level-2 or level-3 heading"
+                ));
+            }
+            sections.push((id, name));
+        }
+        essays.push(Essay {
+            title: title.to_owned(),
+            path: format!("/philosophy/{slug}/"),
+            body,
+            sections,
+        });
+    }
+    Ok((intro, essays))
+}
+
 /// Whether the Philosophy page's copy opens with its ideas, given which of its top-level
 /// blocks are paragraphs that open with a name in bold: the three ideas
 /// the Wheel rests on (two, and the third their alternation),

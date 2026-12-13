@@ -17,7 +17,8 @@ follow the making of Calx, read its field notes, or go on to Philosophy
 and the method. "Three ways in" closes the welcome with links to the
 Wheel's page, Installation, and Approaches.
 
-The door carries the links written into its copy. The renderer adds no
+The door carries the links written into its copy, following a Philosophy
+section to its own page as described [below](#the-philosophy-page). The renderer adds no
 glossary links. The home card and the home page's search record take
 their title from the heading, or from the first paragraph if the welcome
 opens without a heading.
@@ -130,6 +131,31 @@ station, leads to it. Its Markdown twin gives the domains and the faces
 with no station, as the home page's twin did.
 
 ## The Philosophy page
+
+On December 13, 2026, the operator chose an index and separate essays
+because the long page was difficult to read through. This supersedes the
+single page described below. The [design](superpowers/specs/2026-12-13-philosophy-pages-design.md)
+and [ADR 0019](adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)
+record the change.
+
+`site/copy/philosophy.md` holds the essays in reading order. Text before
+the first level-1 title appears above the index at `/philosophy/`. Each
+plain `# Title` begins a page at `/philosophy/<title>/`, using the same
+slug rule as a glossary term. Renaming a title changes the address.
+Level-2 and level-3 headings name sections within the essay. Each title
+and section has a unique anchor on the index, where a bookmark to the
+former page finds the link to the passage. The renderer follows the
+welcome's section link directly to `/philosophy/magic-as-technique/`
+in HTML and to its Markdown twin in the home page's twin.
+
+Each essay links to the index and its neighbors. It has its own search
+record, sitemap URL, Markdown twin, and line in `llms.txt`. A glossary
+term links on its first use in each essay and the glossary links back
+to that essay. The first essay keeps the opening figure described below.
+The five domains have the same dial and key as `/wheel/`, followed by
+the eight lines. Both figures are drawn from their existing sources.
+
+### The single page before December 13, 2026
 
 `/philosophy/` sets `site/copy/philosophy.md` under its title, Philosophy.
 Its copy opens on the essay that opened the home page until 6 December

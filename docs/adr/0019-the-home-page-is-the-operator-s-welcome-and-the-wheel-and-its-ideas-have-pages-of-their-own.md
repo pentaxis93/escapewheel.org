@@ -99,6 +99,16 @@ of seven songs. It links directly to the songs and to the making of Calx
 and its field notes. The newest face, the three ways in, and the review
 rule of 2026-12-07 (00:26Z) stand.
 
+Amended 2026-12-13 again. The operator chose separate pages for the
+parts of Philosophy because the single page was difficult to read through.
+This supersedes the placement of the essay and discussion together on
+December 6, 2026. One manuscript supplies the index and its essays.
+The welcome still leads directly to Magic as technique. Each old section
+anchor now names an index link to the corresponding passage. The five
+domains share the Wheel's dial, which places each Quarter on the compass
+at its hour. [The site reference](../site.md#the-philosophy-page) gives
+the routes.
+
 ## Context
 
 The home page opened with the door: "Three ancient ideas. One escape
@@ -145,6 +155,8 @@ showing the Wheel would break the navigation as kept. The liaison agreed
 to this on the operator's behalf, on 6 December 2026.
 
 ## Consequences
+
+The original consequences below precede the split of Philosophy on December 13, 2026.
 
 - Superseded as to the voice on 2026-12-07: `site/copy/door.md` holds
   the welcome, which opens on the home page's title. `site check` holds it

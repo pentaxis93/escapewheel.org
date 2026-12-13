@@ -624,6 +624,19 @@ fn the_philosophy_copy_names_its_ideas_in_the_figures_form() {
 }
 
 #[test]
+fn the_philosophy_index_and_its_essays_share_a_manuscript() {
+    let parse = site::source::philosophy;
+    let (intro, essays) = parse("Introduction.\n\n# A\n\nOne.\n\n# B\n\nTwo.\n").unwrap();
+    assert_eq!(intro.trim(), "Introduction.");
+    assert_eq!(essays[0].body, "One.");
+    assert_eq!(essays[1].path, "/philosophy/b/");
+    assert!(parse("# A\n\nOne.\n\n# A!\n\nTwo.").is_err());
+    assert!(parse("# A\n\nOne.\n\n## B\n\n# B\n\nTwo.").is_err());
+    assert!(parse("# A\n\n# B\n\nTwo.").is_err());
+    assert!(parse("# A\n\n**A** only.").is_err());
+}
+
+#[test]
 fn the_copy_does_not_set_its_pages_own_title() {
     let s = site();
     write(s.path(), "site/copy/colophon.md", "## Colophon\n\nText.\n");

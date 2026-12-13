@@ -53,7 +53,7 @@ pub fn site_in(dir: &Path) {
     // entries does not have: the made-up site keeps its essay alone.
     let philosophy = dir.join("site/copy/philosophy.md");
     let text = fs::read_to_string(&philosophy).unwrap();
-    let essay = text.split("\n#").next().unwrap().trim_end();
+    let essay = site::source::philosophy(&text).unwrap().1[0].body;
     fs::write(&philosophy, format!("{essay}\n")).unwrap();
     // The repository's file of the faces with no station names a face a
     // made-up site lacks.

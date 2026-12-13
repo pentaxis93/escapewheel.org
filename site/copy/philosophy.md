@@ -1,3 +1,5 @@
+# Chora, Zoe, and the Braid
+
 **Chora** is the receptacle of Plato's *Timaeus*: that in which whatever
 comes to be comes to be, itself without character, and retaining nothing of
 what passes through it.
@@ -15,6 +17,8 @@ Its order is borrowed from the paramparā and the silsila, each a chain of
 transmission from master to successor. The Wheel claims no place in either
 chain: it takes their forms and weaves them anew, in play and for use.
 
+# The five domains
+
 A mandala of five domains.\
 The Hub, at the center: the vessel is cleared, and the body is charged.\
 Four Quarters stand round it on the compass, and take up that strength clockwise.\
@@ -24,21 +28,25 @@ The West, in Water and at dusk: flow, yield, and relational resonance.\
 The North, in Earth and at midnight: structure, containment, and grounded stillness.\
 And the Wheel returns to its zero point.
 
-## Magic as technique
+# Magic as technique
 
 The welcome on the home page reads Clarke's law the other way around, and
 the maker's account takes the reading further. Magic, in that account, is
 a psychological technology, as old as the shamans', and a technology in
 the sense that a ceremony is one: a means made and handed on for a
-purpose. It gives no power. Whatever power there is lies already in the
+purpose.
+
+It gives no power. Whatever power there is lies already in the
 subconscious, and the technique only finds a way to speak to it, through
-playful symbols and transformations. The Wheel's means are ordinary ones,
+playful symbols and transformations.
+
+The Wheel's means are ordinary ones,
 watch faces and songs, which keep the technique in plain view: an idea is
 given a shape and a sound, and the form is set where it will be met in the
 course of an ordinary day. What follows sets out what the Wheel means by
 that, what it borrows, and what it leaves open.
 
-### An idea met again
+## An idea met again
 
 Compassion, clarity, and stillness are widely approved of, and approval
 comes easily while reading about them. The occasion that asks for one of
@@ -59,7 +67,7 @@ there is no data for such a claim. The account of the subconscious above
 is the maker's, and the practice asks no one to hold it: a form that
 recurs is a matter of where it is put.
 
-### Clarke, read backwards
+# Clarke, read backwards
 
 Arthur C. Clarke's third law reads: "Any sufficiently advanced technology
 is indistinguishable from magic." It first appeared in a letter to
@@ -82,13 +90,16 @@ written, and its letters are combined and simplified into a single form.
 Its example of a desire is the strength of a tiger, in the sentence "This
 my wish to obtain the strength of a tiger." The Wheel's
 [method](/method/) takes Spare's opening formula for every statement, and
-[Panthera](/entries/1-panthera/) takes his example for its archetype. Its
-statement, THIS MY WISH THE STRENGTH OF A TIGER, drops his verb. On its
-dial an ember at the center follows the wearer's heart rate, from faint
+[Panthera](/entries/1-panthera/) takes his example for its archetype.
+
+Its statement, THIS MY WISH THE STRENGTH OF A TIGER, drops his verb.
+
+On its dial
+an ember at the center follows the wearer's heart rate, from faint
 at 55 beats a minute to strong at 150. The step from Spare's sentence to
 a dial that reads a pulse is the Wheel's, and not Spare's.
 
-### Engineering
+# Engineering
 
 In the maker's account, magic is good engineering, and the engineering
 may be new. A technique for working with intention can be old, newly
@@ -105,7 +116,7 @@ passage from an inner change to an outer one can be seen. The site claims
 no such passage for any face. What a face has done for anyone who wore it
 is not known.
 
-### Its words
+## Its words
 
 The Wheel keeps magic's own vocabulary, and uses each word in one sense.
 
@@ -133,7 +144,7 @@ prayer. The prayer wheel is a form of the Tibetan tradition, and
 [Approaches](/approaches/) gives what that tradition says of its own
 wheels.
 
-### One mind
+# One mind
 
 The last account here is the maker's own, a metaphysical commitment, and
 it is given as theirs. No tradition is cited for it, and nothing else on
@@ -145,10 +156,13 @@ means something. Seen from inside either life, the timing can look like
 coincidence, or like something more.
 
 In the maker's view the universe is one, and so is mind: there is one
-mind, taking many roles and many standpoints. Reality taken whole is like
+mind, taking many roles and many standpoints.
+
+Reality taken whole is like
 a fixed figure in four dimensions, in which a life, from birth to death,
 is one extended shape. An object passed from hand to hand marks the
 places where its history meets the histories of the people who hold it.
+
 The making of a face, its wearing, and the moment of recognizing
 something in it are then parts of one figure: separate meetings at the
 scale of a day, and one shape at the scale of the whole. Coincidence and

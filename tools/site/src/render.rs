@@ -18,8 +18,8 @@ use crate::output;
 use crate::package;
 use crate::served;
 use crate::source::{
-    self, Apart, Entry, Face, Facet, Layers, Part, Set, Settings, Song, Station, Term, Words,
-    json_escape,
+    self, Apart, Entry, Essay, Face, Facet, Layers, Part, Set, Settings, Song, Station, Term,
+    Words, json_escape,
 };
 
 /// The file that marks a directory as one `site render` made.
@@ -1628,6 +1628,74 @@ fn breath(side: &str) -> String {
 /// An anchor seed's mark, which is no breath's: a lozenge.
 const SEED: &str = "<span class=\"seed-mark\" aria-hidden=\"true\"></span>";
 
+/// The old fragments still identify the corresponding links in the index.
+fn contents(essays: &[Essay<'_>]) -> (String, String) {
+    let mut html = String::from("<ol class=\"essays\">\n");
+    let mut md = String::new();
+    for essay in essays {
+        let path = &essay.path;
+        let _ = writeln!(
+            html,
+            "<li><a id=\"{}\" href=\"{path}\">{}<span class=\"zone-arrow\" aria-hidden=\"true\">→</span></a>",
+            source::anchor(&essay.title),
+            escape(&essay.title)
+        );
+        let _ = writeln!(md, "1. [{}]({path})", essay.title);
+        for (id, name) in &essay.sections {
+            let _ = writeln!(
+                html,
+                "<a class=\"essay-section\" id=\"{id}\" href=\"{path}#{id}\">{}</a>",
+                escape(name)
+            );
+            let _ = writeln!(md, "   - [{name}]({path}#{id})");
+        }
+        html.push_str("</li>\n");
+    }
+    html.push_str("</ol>\n");
+    (html, md)
+}
+
+fn essay_page(
+    essays: &[Essay<'_>],
+    i: usize,
+    links: &Links,
+    mark: &str,
+    dial: &str,
+) -> Result<(String, String), String> {
+    let essay = &essays[i];
+    let (before, after) = (essays[..i].last(), essays.get(i + 1));
+    let step = |e: &Essay<'_>| Step {
+        href: e.path.clone(),
+        name: escape(&e.title),
+    };
+    let up = Step {
+        href: PHILOSOPHY.0.to_owned(),
+        name: PHILOSOPHY.1.to_owned(),
+    };
+    let nav = path_nav(before.map(step), Some(up), after.map(step));
+    let body = if essay.body.starts_with("**") || !dial.is_empty() {
+        format!(
+            "<section class=\"lead\">\n{}</section>\n",
+            lead(essay.body, links, mark)?
+        )
+    } else {
+        markdown::render_linked(essay.body, links)?
+    };
+    let html = format!(
+        "<article class=\"philosophy\">\n<a class=\"up\" href=\"/philosophy/\">Philosophy</a>\n<h1>{}</h1>\n{dial}{}{nav}</article>\n",
+        escape(&essay.title),
+        headings_anchored(&body, essay.body)
+    );
+    let link = |e: &Essay<'_>| format!("[{}]({})", e.title, e.path);
+    let mut md = twin::page(&essay.title, essay.body);
+    md.push_str(&twin::path_line(
+        before.map(link),
+        Some("[Philosophy](/philosophy/)".into()),
+        after.map(link),
+    ));
+    Ok((html, md))
+}
+
 /// The Philosophy page: its title, then the essay that opens its copy, set
 /// in the lead's type as the home page set it until the operator's welcome
 /// took its place (their decision of 2026-12-06), and then the rest of the
@@ -1668,7 +1736,7 @@ fn headings_anchored(html: &str, text: &str) -> String {
         .into_iter()
         .filter(|(level, _)| matches!(level, 2 | 3))
         .map(|(_, words)| {
-            let id = anchor_of(&words);
+            let id = source::heading_anchor(&words);
             let id = if id.is_empty() {
                 "section".to_owned()
             } else {
@@ -1703,20 +1771,6 @@ fn headings_anchored(html: &str, text: &str) -> String {
     out
 }
 
-/// A heading's id: its words in lower case, with each run of characters
-/// that are not letters or digits made one hyphen.
-fn anchor_of(words: &str) -> String {
-    let mut id = String::new();
-    for c in words.chars().flat_map(char::to_lowercase) {
-        if c.is_alphanumeric() {
-            id.push(c);
-        } else if !id.is_empty() && !id.ends_with('-') {
-            id.push('-');
-        }
-    }
-    id.trim_end_matches('-').to_owned()
-}
-
 /// The essay that opens the Philosophy page. Where it opens with its ideas, they and the
 /// paragraph on what comes of them stand as one figure, drawn beside them
 /// in a pass's own grammar: one rule down the gutter, as between a pass's
@@ -1728,7 +1782,7 @@ fn anchor_of(words: &str) -> String {
 fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
     let blocks = markdown::render_linked_blocks(copy, links)?;
     if !source::opening(&markdown::named(copy))? {
-        return Ok(blocks.concat());
+        return Ok(blocks.iter().map(|block| markdown::lines(block)).collect());
     }
     let mark = without(mark, "<style>", "</style>");
     let (a, b) = (breath(SIDES[0]), breath(SIDES[1]));
@@ -2828,7 +2882,11 @@ mod twin {
 
     /// The path at a twin's foot, as the page's own: the neighbours by name,
     /// each a link with an arrow, and between them the page's place.
-    fn path_line(before: Option<String>, place: Option<String>, after: Option<String>) -> String {
+    pub(super) fn path_line(
+        before: Option<String>,
+        place: Option<String>,
+        after: Option<String>,
+    ) -> String {
         let steps: Vec<String> = [
             before.map(|s| format!("← {s}")),
             place,
@@ -3376,7 +3434,12 @@ mod twin {
     }
 
     /// `/llms.txt`: the site's own line, then the twins, in the path's order.
-    pub fn llms(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
+    pub fn llms(
+        settings: &Settings,
+        parts: &[Part],
+        entries: &[(Entry, Option<Face>)],
+        essays: &[super::Essay<'_>],
+    ) -> String {
         let origin = &settings.origin;
         let mut out = format!(
             "# escapewheel.org\n\n> {}. Each link below is a page's Markdown twin.\n\n## The Wheel\n\n- [Welcome]({origin}/index.md): the welcome, and three ways in\n- [The Wheel]({origin}/wheel/index.md): a map of the Wheel's {} domains, each leading to its page of stations and faces\n",
@@ -3401,6 +3464,9 @@ mod twin {
             out,
             "- [Philosophy]({origin}/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique"
         );
+        for essay in essays {
+            let _ = writeln!(out, "- [{}]({origin}{}index.md)", essay.title, essay.path);
+        }
         if !entries.is_empty() {
             out.push_str("\n## Entries\n\n");
             for (entry, _) in entries {
@@ -3661,7 +3727,12 @@ fn robots(settings: &Settings) -> String {
 /// `/sitemap.xml`: every page's address, in the path's order, with an
 /// entry's latest publication, correction, or addition as its last change.
 /// Nothing in it comes from the time of the build.
-fn sitemap(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
+fn sitemap(
+    settings: &Settings,
+    parts: &[Part],
+    entries: &[(Entry, Option<Face>)],
+    essays: &[Essay<'_>],
+) -> String {
     let origin = escape(&settings.origin);
     let mut out = String::from(
         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
@@ -3680,6 +3751,9 @@ fn sitemap(settings: &Settings, parts: &[Part], entries: &[(Entry, Option<Face>)
     }
     url(METHOD.0, None);
     url(PHILOSOPHY.0, None);
+    for essay in essays {
+        url(&essay.path, None);
+    }
     for (entry, _) in entries {
         url(&entry_path(entry), Some(changed_day(entry)));
     }
@@ -3993,7 +4067,17 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .flat_map(|t| t.forms.iter().map(|f| (f.clone(), t.anchor())))
         .collect();
     let links = Links::new(&forms);
-    let door_copy = source::door(root).map_err(one)?;
+    let manuscript = read(root, "site/copy/philosophy.md").map_err(one)?;
+    let (intro, essays) = source::philosophy(&manuscript).map_err(one)?;
+    // The welcome keeps its authored link to the section. Follow a section
+    // that now has its own page directly, in both HTML and Markdown.
+    let mut door_copy = source::door(root).map_err(one)?;
+    if let Some(copy) = &mut door_copy {
+        for essay in &essays {
+            let old = format!("](/philosophy/#{})", source::anchor(&essay.title));
+            *copy = copy.replace(&old, &format!("]({})", essay.path));
+        }
+    }
     let hook = match door_copy.as_deref() {
         Some(copy) => hook(copy, "site/copy/door.md").map_err(one)?,
         None => settings.description.clone(),
@@ -4023,6 +4107,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         ]
         .into_iter()
         .map(str::to_owned)
+        .chain(essays.iter().map(|e| e.path.clone()))
         .chain(parts.iter().map(part_path))
         .chain(entries.iter().map(|(e, _)| entry_path(e)))
         .chain(tags(entries).iter().flat_map(|(facet, values)| {
@@ -4252,8 +4337,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         terms: links.taken(),
     });
 
-    let philosophy_copy = read(root, "site/copy/philosophy.md").map_err(one)?;
-    let philosophy = philosophy_page(&philosophy_copy, &links, &frame.mark).map_err(one)?;
+    let mut philosophy = philosophy_page(intro, &links, &frame.mark).map_err(one)?;
+    let mut index_md = twin::page(PHILOSOPHY.1, intro);
+    if !essays.is_empty() {
+        let (list, md) = contents(&essays);
+        philosophy = philosophy.replace("</article>", &format!("{list}</article>"));
+        let _ = write!(index_md, "\n{md}");
+    }
     emit(
         &Page {
             path: PHILOSOPHY.0,
@@ -4264,13 +4354,39 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             ..Page::default()
         },
         &philosophy,
-        Some(&twin::page(PHILOSOPHY.1, &philosophy_copy)),
+        Some(&index_md),
     )?;
     uses.push(Use {
         path: PHILOSOPHY.0.to_owned(),
         name: PHILOSOPHY.1.to_owned(),
         terms: links.taken(),
     });
+
+    for (i, essay) in essays.iter().enumerate() {
+        let dial = if essay.path == "/philosophy/the-five-domains/" {
+            figure(parts, entries)
+        } else {
+            String::new()
+        };
+        let (html, md) = essay_page(&essays, i, &links, &frame.mark, &dial).map_err(one)?;
+        emit(
+            &Page {
+                path: &essay.path,
+                title: &format!("{} · escapewheel.org", essay.title),
+                description: &markdown::first_paragraph(essay.body),
+                card: home_card,
+                twin: true,
+                ..Page::default()
+            },
+            &html,
+            Some(&md),
+        )?;
+        uses.push(Use {
+            path: essay.path.clone(),
+            name: essay.title.clone(),
+            terms: links.taken(),
+        });
+    }
 
     let colophon_copy = read(root, "site/copy/colophon.md").map_err(one)?;
     let dedication = source::dedication(root).map_err(one)?;
@@ -4628,7 +4744,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     write(
         out,
         "sitemap.xml",
-        sitemap(settings, parts, entries).as_bytes(),
+        sitemap(settings, parts, entries, &essays).as_bytes(),
     )
     .map_err(one)?;
     write(out, "robots.txt", robots(settings).as_bytes()).map_err(one)?;
@@ -4645,7 +4761,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     write(
         out,
         "llms.txt",
-        twin::llms(settings, parts, entries).as_bytes(),
+        twin::llms(settings, parts, entries, &essays).as_bytes(),
     )
     .map_err(one)?;
 

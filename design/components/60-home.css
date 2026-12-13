@@ -56,12 +56,18 @@ main > .door:first-child { margin-top: var(--space-12); }
 .issue-mark { position: absolute; left: 0; top: var(--mark-y); width: var(--gutter); height: var(--gutter); }
 /* The mark sets its own ink for the head; here it takes the text's. */
 .issue-mark svg { display: block; width: 100%; height: 100%; color: var(--color-ink); }
-/* The Philosophy page: its essay in the lead's type, as the home page set
-   it, and the rest as the method's article. */
+/* Philosophy. Each essay has the same title as its row in the index.
+   The smaller links lead straight to sections within that essay. */
 .philosophy { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
 .philosophy h1 { margin: 0 0 var(--space-8); }
-.philosophy h2 { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); margin: var(--space-12) 0 var(--space-3); }
-.philosophy h3 { font: var(--font-weight-bold) var(--type-lead)/1.3 var(--font-text); margin: var(--space-8) 0 var(--space-3); }
+.philosophy .up { display: inline-block; margin-bottom: var(--space-3); font: var(--type-note)/1.4 var(--font-data); }
+.philosophy h2, .philosophy h3 { font: var(--font-weight-bold) var(--type-lead)/1.3 var(--font-text); margin: var(--space-8) 0 var(--space-3); text-wrap: balance; }
+.essays { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--color-ink-quiet); }
+.essays li { border-bottom: 1px solid var(--color-hairline); padding-block: var(--space-3); }
+.essays a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-1); text-decoration: none; color: var(--color-ink); font: var(--font-weight-bold) var(--type-lead)/1.3 var(--font-text); text-wrap: balance; }
+.essays .essay-section { width: fit-content; text-decoration: underline; font: var(--type-body)/1.4 var(--font-text); color: var(--color-ink-quiet); }
+.essays a:is(:hover, :focus-visible, :target), .essays a:is(:hover, :focus-visible, :target) .zone-arrow { color: var(--color-accent); text-decoration: underline; }
+.philosophy .wheel-figure { grid-template-columns: minmax(0, 1fr); justify-items: center; margin-bottom: var(--space-8); }
 .philosophy p { margin: 0 0 var(--space-4); }
 .philosophy .lead { margin-bottom: var(--space-12); }
 .colophon { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
@@ -73,5 +79,5 @@ main > .door:first-child { margin-top: var(--space-12); }
   .door > .face-link + .door-copy { margin-top: 0; }
   h1.label, main > .door:first-child { margin-top: var(--space-8); }
   .lead { margin-bottom: var(--space-12); }
-  .philosophy h2, .door-copy h2 { letter-spacing: .12em; }
+  .door-copy h2 { letter-spacing: .12em; }
 }

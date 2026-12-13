@@ -86,17 +86,6 @@ fn the_philosophy_pages_block_of_lines_is_set_line_by_line() {
     assert!(home.contains("<p>Last.</p>"), "{home}");
     let twin = fs::read_to_string(out.join("philosophy/index.md")).unwrap();
     assert!(twin.contains("First line.\\\nSecond line."), "{twin}");
-
-    // The repository's essay, which opens its Philosophy page.
-    let copy = fs::read_to_string(common::repo().join("site/copy/philosophy.md")).unwrap();
-    common::write(
-        s.path(),
-        "site/copy/philosophy.md",
-        copy.split("\n#").next().unwrap(),
-    );
-    rendered(s.path(), &out, false);
-    let home = fs::read_to_string(out.join("philosophy/index.html")).unwrap();
-    assert_eq!(home.matches("<span class=\"line\">").count(), 8, "{home}");
 }
 
 #[test]
@@ -1930,12 +1919,52 @@ fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
         "href=\"/entries/2-calx/\"",
         "href=\"/entries/2-calx/#crafting\"",
         "href=\"/entries/2-calx/#field-notes\"",
-        "href=\"/philosophy/#magic-as-technique\"",
+        "href=\"/philosophy/magic-as-technique/\"",
         "href=\"/method/\"",
         "<h2>Three ways in</h2>\n<ul>\n<li><strong><a href=\"/wheel/\">Explore the grimoire</a>.</strong> Browse the faces and listen to their music.</li>\n<li><strong><a href=\"/install/\">Wear a face</a>.</strong> Put it on your Wear OS watch.</li>\n<li><strong><a href=\"/approaches/\">Open a face full-screen</a>.</strong> Run it in a browser on any screen.</li>\n</ul>",
     ] {
         assert!(copy.contains(part), "{part:?} in {copy}");
     }
+    let read = |file: &str| fs::read_to_string(out.join(file)).unwrap();
+    let index = read("philosophy/index.html");
+    let md = read("philosophy/index.md");
+    let map = read("sitemap.xml");
+    let llms = read("llms.txt");
+    let search = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+    assert!(
+        read("index.md").contains("[practical magic](/philosophy/magic-as-technique/index.md)")
+    );
+    assert!(!index.contains("class=\"genesis\""));
+    let paths = [
+        "chora-zoe-and-the-braid",
+        "the-five-domains",
+        "magic-as-technique",
+        "clarke-read-backwards",
+        "engineering",
+        "one-mind",
+    ];
+    for (i, slug) in paths.iter().enumerate() {
+        let path = format!("philosophy/{slug}/");
+        let page = read(&format!("{path}index.html"));
+        let twin = read(&format!("{path}index.md"));
+        assert!(index.contains(&format!("id=\"{slug}\" href=\"/{path}\"")));
+        assert!(md.contains(&format!("](/{path}index.md)")));
+        assert!(map.contains(&format!("/{path}</loc>")));
+        assert!(llms.contains(&format!("/{path}index.md)")));
+        assert!(search.contains(&format!("\"/{path}\"")));
+        assert!(page.contains("rel=\"up\" href=\"/philosophy/\""));
+        assert!(twin.contains("[Philosophy](/philosophy/index.md)"));
+        assert_eq!(page.contains("rel=\"prev\""), i > 0);
+        assert_eq!(page.contains("rel=\"next\""), i + 1 < paths.len());
+    }
+    assert!(read("philosophy/chora-zoe-and-the-braid/index.html").contains("class=\"genesis\""));
+    let domains = read("philosophy/the-five-domains/index.html");
+    assert!(domains.contains("class=\"dial-figure\""));
+    assert_eq!(domains.matches("<span class=\"line\">").count(), 8);
+    assert!(index.contains(
+        "id=\"an-idea-met-again\" href=\"/philosophy/magic-as-technique/#an-idea-met-again\""
+    ));
+    assert!(index.contains("id=\"its-words\" href=\"/philosophy/engineering/#its-words\""));
     let songs: Vec<_> = copy
         .split("href=\"")
         .skip(1)
