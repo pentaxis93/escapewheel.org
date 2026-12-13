@@ -591,7 +591,7 @@ nor the benefit.
 | Interval | Suggested USD | Editable preset in cents | Minimum in cents |
 | --- | ---: | ---: | ---: |
 | Year | $93.00 | 9300 | 0 |
-| Month | $9.30 | 930 | 0 |
+| Month | $11.00 | 1100 | 0 |
 
 The [2026-10 schema](https://polar.sh/docs/openapi/2026-10.openapi.json)
 checked December 12 admits `ProductPriceCustomCreate` on
@@ -897,7 +897,7 @@ after the operator's 21:12 correction and 21:19 clarification.
 
 | Earlier answer and its reason | Disposition | What holds and why |
 | --- | --- | --- |
-| US$9.30 monthly reflects ten months to the suggested year. | Keep | Suggest it alongside US$93 annually. |
+| On December 12, 2026, at 19:45 UTC, the liaison suggested US$9.30 a month, one tenth of the annual suggestion. | The operator superseded the monthly suggestion on December 13, 2026, at 03:33 UTC. | Suggest US$11 a month and US$93 a year. The earlier monthly amount read as gimmicky. US$11 and US$93 are both odd, slightly unusual whole numbers. |
 | Begin with the album's seven second castings, wait for their public parts, repeat, and describe the limit. The album gave a whole circuit. | Keep the seven and readiness check. Drop repetition and its sales language. | They lead naturally from the album. Each now has its own authored lesson in an open-ended course. |
 | Add consecutive stations at a circuit boundary without a promised timetable so the reader can finish a circuit. | Keep the order and absence of promised dates. Drop the boundary. | Append new lessons to the same sequence for everyone. The operator writes ahead. |
 | Begin personally, preserve earlier days, and impose no report, penalty, or catch-up after a gap. | Keep with explicit completion. | Continuity matters. A simple acknowledgment preserves it without testing an experience. |
