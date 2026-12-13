@@ -327,41 +327,77 @@ impl Polar {
         now: DateTime<Utc>,
         started: Instant,
     ) -> Result<Snapshot, LookupError> {
-        self.with_transport(started, |get| self.config.lookup_with(key, now, get))
+        self.with_customer_lookup(started, |get| self.config.lookup_with(key, now, get))
     }
 
-    fn with_transport<T>(
+    fn with_customer_lookup<T>(
         &self,
         started: Instant,
         lookup: impl FnOnce(&mut Transport<'_>) -> Result<T, LookupError>,
     ) -> Result<T, LookupError> {
-        let origin = match self.environment() {
-            Environment::Sandbox => "https://sandbox-api.polar.sh",
-            Environment::Production => "https://api.polar.sh",
-        };
+        self.with_transport(
+            self.origin(),
+            started,
+            "Polar customer lookup failed",
+            |request| lookup(&mut |path, query| request(Request::Get, path, query)),
+        )
+    }
+
+    fn with_transport<T>(
+        &self,
+        origin: &str,
+        started: Instant,
+        failure_message: &str,
+        operation: impl FnOnce(&mut RequestFn<'_>) -> Result<T, LookupError>,
+    ) -> Result<T, LookupError> {
         let mut calls = 0;
         let mut stage = "evidence";
         let mut http_status = None;
-        let result = lookup(&mut |path, query| {
+        let result = operation(&mut |method, path, query| {
             calls += 1;
+            http_status = None;
             if calls > MAX_LOOKUP_CALLS || started.elapsed() >= Duration::from_secs(45) {
                 stage = "lookup_limit";
                 return Err(LookupError::Unavailable);
             }
-            stage = "transport";
-            let mut answer = self
-                .agent
-                .get(format!("{origin}{path}"))
+            let url = format!("{origin}{path}");
+            let request = match method {
+                Request::Get => {
+                    stage = "transport";
+                    self.agent.get(url)
+                }
+                Request::Revoke => {
+                    stage = "revoke";
+                    self.agent.delete(url)
+                }
+            };
+            let mut answer = request
                 .header("Authorization", format!("Bearer {}", self.token))
                 .header("Accept", "application/json")
                 .header("Polar-Version", API_VERSION)
                 .query_pairs(query.iter().map(|(name, value)| (*name, value.as_str())))
                 .call()
                 .map_err(|_| LookupError::Unavailable)?;
-            let status = answer.status().as_u16();
-            if status != 200 {
+            let status = answer.status();
+            if matches!(method, Request::Revoke) {
+                if status.is_success() {
+                    return Ok(Vec::new());
+                }
+                http_status = Some(status.as_u16());
+                // Both a denied request and an already-canceled subscription can return 403.
+                if status.as_u16() == 403
+                    && response_body(&mut answer).ok().is_some_and(|bytes| {
+                        serde_json::from_slice::<serde_json::Value>(&bytes)
+                            .is_ok_and(|value| value["error"] == "AlreadyCanceledSubscription")
+                    })
+                {
+                    return Ok(Vec::new());
+                }
+                return Err(LookupError::Unavailable);
+            }
+            if status.as_u16() != 200 {
                 stage = "http_status";
-                http_status = Some(status);
+                http_status = Some(status.as_u16());
                 return Err(LookupError::Unavailable);
             }
             stage = "api_version";
@@ -373,22 +409,130 @@ impl Polar {
             {
                 return Err(LookupError::Inconsistent);
             }
-            let mut bytes = Vec::new();
             stage = "response_body";
-            answer
-                .body_mut()
-                .as_reader()
-                .take(MAX_RESPONSE_BYTES + 1)
-                .read_to_end(&mut bytes)
-                .map_err(|_| LookupError::Unavailable)?;
+            let bytes = response_body(&mut answer)?;
             stage = "evidence";
             Ok(bytes)
         });
         if let Err(error) = &result {
-            tracing::warn!(stage, http_status, %error, "Polar customer lookup failed");
+            tracing::warn!(stage, http_status, ?error, "{failure_message}");
         }
         result
     }
+
+    fn origin(&self) -> &'static str {
+        match self.environment() {
+            Environment::Sandbox => "https://sandbox-api.polar.sh",
+            Environment::Production => "https://api.polar.sh",
+        }
+    }
+
+    fn revoke_subscription(
+        &self,
+        origin: &str,
+        reference: Uuid,
+        requested_at: DateTime<Utc>,
+        started: Instant,
+    ) -> Result<crate::merchant::Revocation, LookupError> {
+        use crate::merchant::Revocation;
+
+        let path = format!("/v1/subscriptions/{reference}");
+        self.with_transport(
+            origin,
+            started,
+            "Polar subscription revocation failed",
+            |request| {
+                let verify = |subscription: &Subscription| {
+                    if subscription.term.id != reference
+                        || subscription.product.id != subscription.term.product_id
+                        || subscription.product.organization_id != self.config.seller
+                        || self.config.interval(subscription.term.product_id).is_none()
+                        || subscription.customer.organization_id != self.config.seller
+                        || subscription.customer.id != subscription.customer_id
+                    {
+                        return Err(LookupError::Inconsistent);
+                    }
+                    Ok(subscription.term.status == "canceled" && subscription.ended_at.is_some())
+                };
+                let read_subscription = |request: &mut RequestFn<'_>| {
+                    read::<Subscription>(
+                        &mut |path, query| request(Request::Get, path, query),
+                        &path,
+                        &[],
+                    )
+                };
+                let mut subscription = read_subscription(request)?;
+                if !verify(&subscription)? {
+                    request(Request::Revoke, &path, &[])?;
+                    // A reply to DELETE alone does not establish termination.
+                    subscription = read_subscription(request)?;
+                    if !verify(&subscription)? {
+                        return Ok(Revocation::Pending);
+                    }
+                }
+
+                let filters = [
+                    ("organization_id", self.config.seller.to_string()),
+                    ("subscription_id", reference.to_string()),
+                ];
+                let orders = read_pages::<Order>(
+                    &mut |path, query| request(Request::Get, path, query),
+                    "/v1/orders/",
+                    &filters,
+                )?;
+                let mut further_charges = Vec::new();
+                for order in orders {
+                    if order.subscription_id != Some(reference)
+                        || order.product_id != Some(subscription.term.product_id)
+                        || order.customer_id != subscription.customer_id
+                        || order.customer.id != subscription.customer_id
+                        || order.customer.organization_id != self.config.seller
+                    {
+                        return Err(LookupError::Inconsistent);
+                    }
+                    if order.created_at >= requested_at && order.paid && order.total_amount > 0 {
+                        further_charges.push(order.id);
+                    }
+                }
+                Ok(Revocation::Confirmed { further_charges })
+            },
+        )
+    }
+}
+
+impl crate::merchant::Revoker for Polar {
+    async fn revoke(
+        &self,
+        subscription: Uuid,
+        requested_at: DateTime<Utc>,
+    ) -> Result<crate::merchant::Revocation, LookupError> {
+        let polar = self.clone();
+        let started = Instant::now();
+        tokio::task::spawn_blocking(move || {
+            polar.revoke_subscription(polar.origin(), subscription, requested_at, started)
+        })
+        .await
+        .map_err(|_| LookupError::Unavailable)?
+    }
+}
+
+enum Request {
+    Get,
+    Revoke,
+}
+
+type RequestFn<'a> =
+    dyn FnMut(Request, &str, &[(&str, String)]) -> Result<Vec<u8>, LookupError> + 'a;
+
+fn response_body(answer: &mut ureq::http::Response<ureq::Body>) -> Result<Vec<u8>, LookupError> {
+    let mut bytes = Vec::new();
+    answer
+        .body_mut()
+        .as_reader()
+        .take(MAX_RESPONSE_BYTES + 1)
+        .read_to_end(&mut bytes)
+        .map_err(|_| LookupError::Unavailable)?;
+    Ok(bytes)
 }
 
 type Transport<'a> = dyn FnMut(&str, &[(&str, String)]) -> Result<Vec<u8>, LookupError> + 'a;
@@ -402,7 +546,7 @@ impl Polar {
         let polar = self.clone();
         let mailbox = mailbox.to_owned();
         tokio::task::spawn_blocking(move || {
-            polar.with_transport(Instant::now(), |get| {
+            polar.with_customer_lookup(Instant::now(), |get| {
                 polar.config.lookup_address_with(&mailbox, now, get)
             })
         })
@@ -829,5 +973,133 @@ impl WebhookVerifier {
             id: headers.id.to_owned(),
             received: now,
         }))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::io::{BufRead, BufReader, Write};
+    use std::net::TcpListener;
+    use std::sync::{Arc, Mutex};
+
+    use serde_json::json;
+
+    use super::*;
+    use crate::merchant::Revocation;
+
+    #[test]
+    fn denied_revocation_reports_the_http_status_without_identifiers() {
+        let (result, warning) = revoke_with_reply(r#"{"error":"Forbidden"}"#, false);
+        assert!(matches!(result, Err(LookupError::Unavailable)));
+        assert!(
+            warning.contains("Polar subscription revocation failed"),
+            "{warning}"
+        );
+        assert!(
+            warning.contains("stage=\"revoke\"") && warning.contains("http_status=403"),
+            "{warning}"
+        );
+        assert!(!warning.contains("fixture-token"));
+        assert!(!warning.contains(&Uuid::from_u128(5).to_string()));
+    }
+
+    #[test]
+    fn already_canceled_reply_requires_confirmed_termination() {
+        let (result, _) = revoke_with_reply(r#"{"error":"AlreadyCanceledSubscription"}"#, true);
+        let Ok(Revocation::Confirmed { further_charges }) = result else {
+            panic!("a reread of the canceled subscription should confirm revocation");
+        };
+        assert!(further_charges.is_empty());
+    }
+
+    fn revoke_with_reply(reply: &str, ends: bool) -> (Result<Revocation, LookupError>, String) {
+        let seller = Uuid::from_u128(1);
+        let monthly = Uuid::from_u128(2);
+        let customer = Uuid::from_u128(4);
+        let subscription = Uuid::from_u128(5);
+        let config = Config::new(
+            Environment::Sandbox,
+            seller,
+            monthly,
+            Uuid::from_u128(3),
+            Uuid::from_u128(6),
+            None,
+        )
+        .unwrap();
+        let polar = Polar::new(config, "fixture-token").unwrap();
+        let date = "2026-12-01T00:00:00Z";
+        let mut term = json!({
+            "id": subscription, "product_id": monthly, "amount": 1000, "currency": "usd",
+            "recurring_interval": "month", "recurring_interval_count": 1, "status": "active",
+            "current_period_start": date, "current_period_end": date, "ends_at": null,
+            "ended_at": null, "customer_id": customer,
+            "customer": {"id": customer, "organization_id": seller, "type": "individual", "deleted_at": null},
+            "product": {"id": monthly, "organization_id": seller, "is_recurring": true}
+        });
+        let mut replies = vec![
+            ("GET", "200 OK", term.to_string()),
+            ("DELETE", "403 Forbidden", reply.into()),
+        ];
+        if ends {
+            term["status"] = json!("canceled");
+            term["ended_at"] = json!(date);
+            replies.push(("GET", "200 OK", term.to_string()));
+            replies.push((
+                "GET",
+                "200 OK",
+                json!({
+                    "items": [], "pagination": {"total_count": 0, "max_page": 1}
+                })
+                .to_string(),
+            ));
+        }
+
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let origin = format!("http://{}", listener.local_addr().unwrap());
+        std::thread::spawn(move || {
+            for (method, status, body) in replies {
+                let (mut stream, _) = listener.accept().unwrap();
+                stream
+                    .set_read_timeout(Some(Duration::from_secs(8)))
+                    .unwrap();
+                let mut reader = BufReader::new(&stream);
+                let mut line = String::new();
+                reader.read_line(&mut line).unwrap();
+                assert_eq!(line.split_whitespace().next(), Some(method));
+                while !line.is_empty() && line != "\r\n" {
+                    line.clear();
+                    reader.read_line(&mut line).unwrap();
+                }
+                write!(
+                    stream,
+                    "HTTP/1.1 {status}\r\nPolar-Version: {API_VERSION}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                    body.len()
+                )
+                .unwrap();
+            }
+        });
+        #[derive(Clone, Default)]
+        struct Warnings(Arc<Mutex<Vec<u8>>>);
+        impl Write for Warnings {
+            fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+                self.0.lock().unwrap().write(bytes)
+            }
+
+            fn flush(&mut self) -> std::io::Result<()> {
+                Ok(())
+            }
+        }
+
+        let warnings = Warnings::default();
+        let captured = warnings.clone();
+        let subscriber = tracing_subscriber::fmt()
+            .with_ansi(false)
+            .with_writer(move || captured.clone())
+            .finish();
+        let result = tracing::subscriber::with_default(subscriber, || {
+            polar.revoke_subscription(&origin, subscription, date.parse().unwrap(), Instant::now())
+        });
+        let warning = String::from_utf8(warnings.0.lock().unwrap().clone()).unwrap();
+        (result, warning)
     }
 }

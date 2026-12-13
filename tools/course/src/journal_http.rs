@@ -167,7 +167,7 @@ async fn index<P, S, C: Clock + Send + Sync>(
         content.push_str("</ul>");
     }
     content.push_str(
-        "<p><a href=\"/journal/export/\">Download journal</a> · <a href=\"/journal/erase/\">Erase journal</a></p>",
+        "<p><a href=\"/journal/export/\">Download journal</a> · <a href=\"/journal/erase/\">Erase journal</a> · <a href=\"/account/\">Your account</a></p>",
     );
     page(
         "Your journal",

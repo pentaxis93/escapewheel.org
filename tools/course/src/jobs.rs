@@ -5,7 +5,7 @@ use sqlx::{FromRow, PgPool, Postgres, Transaction};
 use uuid::Uuid;
 
 use crate::clock::Clock;
-use crate::merchant::{CustomerKey, Environment, Snapshot};
+use crate::merchant::{CustomerKey, Environment, Revocation, Revoker, Snapshot};
 use crate::polar::{
     Delivery, Headers, LookupError, MAX_LOOKUP_CALLS, Polar, WebhookError, WebhookVerifier,
 };
@@ -65,13 +65,7 @@ impl Cadence {
         let jitter =
             u64::from(lease.key.customer.as_u128() as u32).wrapping_add(lease.generation as u64);
         if failed {
-            let maximum = self.retry_max.num_seconds();
-            let minimum = self.retry_min.num_seconds();
-            let ceiling = minimum
-                .saturating_mul(1_i64 << lease.attempts.clamp(0, 20))
-                .min(maximum);
-            let floor = minimum.max(ceiling - ceiling / 5);
-            TimeDelta::seconds(floor + (jitter % (ceiling - floor + 1) as u64) as i64)
+            self.retry_delay(lease.attempts, jitter)
         } else {
             let seconds = self.interval.num_seconds();
             let variation = TimeDelta::seconds((jitter % (seconds / 10 + 1) as u64) as i64);
@@ -79,6 +73,15 @@ impl Cadence {
                 .checked_add(&variation)
                 .unwrap_or(self.interval)
         }
+    }
+
+    fn retry_delay(self, attempts: i32, jitter: u64) -> TimeDelta {
+        let minimum = self.retry_min.num_seconds();
+        let ceiling = minimum
+            .saturating_mul(1_i64 << attempts.clamp(0, 20))
+            .min(self.retry_max.num_seconds());
+        let floor = minimum.max(ceiling - ceiling / 5);
+        TimeDelta::seconds(floor + (jitter % (ceiling - floor + 1) as u64) as i64)
     }
 }
 
@@ -150,6 +153,13 @@ struct RefreshRow {
     lease_generation: i64,
     leased_until: Option<DateTime<Utc>>,
     term_end: Option<DateTime<Utc>>,
+}
+
+#[derive(FromRow)]
+struct PendingRevoke {
+    subscription_ref: String,
+    attempts: i32,
+    requested_at: DateTime<Utc>,
 }
 
 #[derive(Debug)]
@@ -364,6 +374,11 @@ impl Queue {
         let customer = lease.key.customer.to_string();
         let mut tx = self.pool.begin().await?;
 
+        sqlx::query("SELECT lock_course_login($1, $2)")
+            .bind(&seller)
+            .bind(&customer)
+            .execute(&mut *tx)
+            .await?;
         // Notice delivery and access mutations take the member before the queue.
         let member = sqlx::query_as::<_, Member>(
             "SELECT id, verified_until FROM members
@@ -416,6 +431,16 @@ impl Queue {
             return Ok(true);
         };
 
+        if sqlx::query_scalar("SELECT expire_course_member($1, $2)")
+            .bind(member.id)
+            .bind(now)
+            .fetch_one(&mut *tx)
+            .await?
+        {
+            tx.commit().await?;
+            return Ok(true);
+        }
+
         let failed = result.is_err();
         let delay = self.cadence.delay(lease, failed);
         let next = now.checked_add_signed(delay).ok_or(Error::Inconsistent)?;
@@ -452,6 +477,117 @@ impl Queue {
         Ok(true)
     }
 
+    pub async fn revoke_once(
+        &self,
+        merchant: &impl Revoker,
+        clock: &impl Clock,
+    ) -> Result<bool, Error> {
+        let now = clock.now();
+        let lease = now
+            .checked_add_signed(TimeDelta::seconds(60))
+            .ok_or(Error::Inconsistent)?;
+        let capacity_through = lease
+            .checked_add_signed(self.cadence.budget.window)
+            .ok_or(Error::Inconsistent)?;
+        let mut tx = self.pool.begin().await?;
+        let (used, _) = call_usage(&mut tx, now).await?;
+        let cost = i64::from(MAX_LOOKUP_CALLS);
+        if used + cost > i64::from(self.cadence.budget.calls) {
+            return Ok(false);
+        }
+        let Some(pending) = sqlx::query_as::<_, PendingRevoke>(
+            "WITH next AS (
+                SELECT subscription_ref FROM pending_revoke
+                WHERE due_at <= $1 AND (leased_until IS NULL OR leased_until <= $1)
+                ORDER BY due_at, subscription_ref LIMIT 1 FOR UPDATE SKIP LOCKED
+             )
+             UPDATE pending_revoke r SET leased_until = $2 FROM next
+             WHERE r.subscription_ref = next.subscription_ref
+             RETURNING r.subscription_ref, r.attempts, r.requested_at",
+        )
+        .bind(now)
+        .bind(lease)
+        .fetch_optional(&mut *tx)
+        .await?
+        else {
+            return Ok(false);
+        };
+        reserve_calls(&mut tx, capacity_through, cost, 0).await?;
+        tx.commit().await?;
+
+        let subscription: Uuid = pending
+            .subscription_ref
+            .parse()
+            .map_err(|_| Error::Inconsistent)?;
+        let result = tokio::time::timeout(
+            std::time::Duration::from_secs(55),
+            merchant.revoke(subscription, pending.requested_at),
+        )
+        .await;
+        let now = clock.now();
+        let mut tx = self.pool.begin().await?;
+        let kind = match result {
+            Ok(Ok(Revocation::Confirmed { further_charges })) => {
+                sqlx::query("SET LOCAL synchronous_commit = 'on'")
+                    .execute(&mut *tx)
+                    .await?;
+                let finished = sqlx::query(
+                    "DELETE FROM pending_revoke WHERE subscription_ref = $1 AND leased_until = $2
+                     AND leased_until > $3",
+                )
+                .bind(&pending.subscription_ref)
+                .bind(lease)
+                .bind(now)
+                .execute(&mut *tx)
+                .await?;
+                if finished.rows_affected() == 1 {
+                    sqlx::query("UPDATE course_revoke_epoch SET epoch = epoch + 1")
+                        .execute(&mut *tx)
+                        .await?;
+                    if !further_charges.is_empty() {
+                        sqlx::query(
+                            "INSERT INTO course_refund_review (order_ref, due_at)
+                             SELECT id, $2 FROM unnest($1::uuid[]) AS id ON CONFLICT DO NOTHING",
+                        )
+                        .bind(&further_charges)
+                        .bind(now)
+                        .execute(&mut *tx)
+                        .await?;
+                        tracing::warn!("a course charge after account closure needs a full remedy");
+                    }
+                }
+                tx.commit().await?;
+                return Ok(true);
+            }
+            Ok(Ok(Revocation::Pending)) => "pending",
+            Ok(Err(LookupError::Inconsistent)) => "inconsistent",
+            Ok(Err(LookupError::Unavailable)) => "unavailable",
+            Err(_) => "timeout",
+        };
+        let next = now
+            .checked_add_signed(
+                self.cadence
+                    .retry_delay(pending.attempts, subscription.as_u128() as u64),
+            )
+            .ok_or(Error::Inconsistent)?;
+        let attempt = (pending.attempts + 1).min(20);
+        let retry = sqlx::query(
+            "UPDATE pending_revoke SET attempts = $4, due_at = $3,
+             leased_until = NULL WHERE subscription_ref = $1 AND leased_until = $2",
+        )
+        .bind(&pending.subscription_ref)
+        .bind(lease)
+        .bind(next)
+        .bind(attempt)
+        .execute(&mut *tx)
+        .await?;
+        tx.commit().await?;
+        if retry.rows_affected() == 1 {
+            tracing::warn!(attempt, kind, "course subscription revocation will retry");
+        }
+        Ok(true)
+    }
+
     /// Do a bounded iteration without holding a database transaction across a merchant call.
     pub async fn run_once(&self, polar: &Polar, clock: &impl Clock) -> Result<bool, Error> {
         if polar.environment() != self.environment {
@@ -462,6 +598,9 @@ impl Queue {
         let started = Instant::now();
         let now = clock.now();
         self.prune_deliveries(now).await?;
+        if self.revoke_once(polar, clock).await? {
+            return Ok(true);
+        }
         let Some(lease) = self.claim(now, TimeDelta::seconds(60), 1).await?.pop() else {
             return Ok(false);
         };
@@ -544,11 +683,9 @@ async fn apply_snapshot(
     snapshot: Snapshot,
     now: DateTime<Utc>,
 ) -> Result<Option<DateTime<Utc>>, Error> {
-    let grants: Vec<_> = snapshot
-        .grants
-        .iter()
-        .filter(|grant| grant.valid_until > now)
-        .collect();
+    let mut grants = snapshot.grants;
+    crate::merchant::remove_pending(tx, &mut grants).await?;
+    grants.retain(|grant| grant.valid_until > now);
     let subscriptions: Vec<_> = grants.iter().map(|grant| grant.subscription).collect();
     sqlx::query(
         "UPDATE course_grants SET lost_at = LEAST(valid_until, $2)
@@ -605,11 +742,12 @@ async fn remember_invitation(
     let mailbox = snapshot
         .mailbox()
         .filter(|mailbox| crate::auth::address(mailbox) == Some(*mailbox));
-    let end = snapshot
-        .grants()
+    let mut grants = snapshot.grants.clone();
+    crate::merchant::remove_pending(db, &mut grants).await?;
+    let end = grants
         .iter()
-        .filter(|grant| grant.valid_until > now)
         .map(|grant| grant.valid_until)
+        .filter(|end| *end > now)
         .max();
     if let (Some(mailbox), Some(end)) = (mailbox, end) {
         sqlx::query(

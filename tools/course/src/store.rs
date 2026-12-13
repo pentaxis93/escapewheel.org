@@ -80,6 +80,7 @@ pub enum StoreError {
     InvalidPlace,
     RevisionExhausted,
     JournalVersionExhausted,
+    InvalidRemoval,
     RandomUnavailable,
 }
 
@@ -98,6 +99,7 @@ impl fmt::Display for StoreError {
     fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Database(Some(code)) => write!(out, "course database error ({code})"),
+            Self::InvalidRemoval => out.write_str("invalid course removal marker"),
             Self::Database(None) => out.write_str("course database error"),
             Self::InvalidPlace => out.write_str("course database holds an invalid place"),
             Self::RevisionExhausted => out.write_str("course place revision is exhausted"),
@@ -153,6 +155,12 @@ pub(crate) struct Grant {
 }
 
 impl Grant {
+    pub(crate) fn retained(&self, now: DateTime<Utc>) -> bool {
+        self.confirmed_lapse.is_none_or(|lapse| {
+            crate::account::retention_deadline(lapse).is_some_and(|deadline| now < deadline)
+        })
+    }
+
     pub(crate) fn available(&self, now: DateTime<Utc>) -> bool {
         !self.grant_uncertain
             && self.confirmed_lapse.is_none()
@@ -218,6 +226,7 @@ pub async fn read_access(
     .await?;
     match row {
         None => Ok(Access::SignedOut),
+        Some(row) if !row.grant.retained(now) => Ok(Access::SignedOut),
         Some(row) if row.grant.available(now) => Ok(Access::Available(row.place.try_into()?)),
         Some(row) if row.grant.confirmed_lapse.is_some() => Ok(Access::Lapsed),
         Some(_) => Ok(Access::Retry),

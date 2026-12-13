@@ -51,3 +51,32 @@ impl Snapshot {
         &self.grants
     }
 }
+
+pub enum Revocation {
+    Pending,
+    Confirmed { further_charges: Vec<Uuid> },
+}
+
+pub trait Revoker: Send + Sync {
+    fn revoke(
+        &self,
+        subscription: Uuid,
+        requested_at: DateTime<Utc>,
+    ) -> impl Future<Output = Result<Revocation, crate::polar::LookupError>> + Send;
+}
+
+pub(crate) async fn remove_pending(
+    database: &mut sqlx::PgConnection,
+    grants: &mut Vec<Grant>,
+) -> Result<(), sqlx::Error> {
+    let references: Vec<_> = grants
+        .iter()
+        .map(|grant| grant.subscription.to_string())
+        .collect();
+    let pending: Vec<String> = sqlx::query_scalar("SELECT course_pending_revoke_refs($1)")
+        .bind(&references)
+        .fetch_all(database)
+        .await?;
+    grants.retain(|grant| !pending.contains(&grant.subscription.to_string()));
+    Ok(())
+}

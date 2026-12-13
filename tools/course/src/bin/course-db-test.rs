@@ -8,11 +8,12 @@ use std::time::Duration;
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use chrono::{DateTime, TimeDelta, Utc};
+use course::account;
 use course::auth::{Login, Proof, Purchases};
 use course::edition::LessonNo;
 use course::jobs::{Cadence, CallBudget, Lease, Queue};
 use course::mail::{CodeMail, DeliveryFailure, Sender};
-use course::merchant::{CustomerKey, Environment, Snapshot};
+use course::merchant::{CustomerKey, Environment, Revocation, Revoker, Snapshot};
 use course::place::{Action, Command, Place};
 use course::polar::{
     API_VERSION, Config, Delivery, Headers, LookupError, Polar, SecretFormat, WebhookVerifier,
@@ -25,9 +26,39 @@ use sha2::{Digest, Sha256};
 use sqlx::postgres::{PgConnectOptions, PgPoolOptions, PgSslMode};
 use sqlx::{Connection, PgConnection, PgPool};
 use tokio::sync::Barrier;
+use tracing::instrument::WithSubscriber;
 use uuid::Uuid;
 
 type TestResult<T = ()> = Result<T, Box<dyn Error>>;
+
+#[derive(Clone, Default)]
+struct Warnings(Arc<Mutex<Vec<u8>>>);
+
+impl Warnings {
+    fn subscriber(&self) -> impl tracing::Subscriber + Send + Sync + 'static {
+        let warnings = self.clone();
+        tracing_subscriber::fmt()
+            .with_max_level(tracing::Level::WARN)
+            .with_ansi(false)
+            .with_writer(move || warnings.clone())
+            .finish()
+    }
+
+    fn text(&self) -> Result<String, std::string::FromUtf8Error> {
+        String::from_utf8(self.0.lock().unwrap().clone())
+    }
+}
+
+impl std::io::Write for Warnings {
+    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+        self.0.lock().unwrap().extend_from_slice(bytes);
+        Ok(bytes.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
 
 const DATABASE: &str = "course_db_test";
 const EDITION: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
@@ -274,6 +305,11 @@ async fn run(directory: &Path) -> TestResult {
     login_limits(&owner, &web).await?;
     enrollment(&owner, &web, &jobs).await?;
     registration_budget(&jobs).await?;
+    closed_account_rejects_pending_subscription(&owner, &web, &jobs).await?;
+    retention_boundary_applies_without_a_sweep(&owner, &web, &jobs).await?;
+    removal_replay_preserves_later_writing(&owner).await?;
+    entry_replay_preserves_other_and_later_writing(&owner).await?;
+    account_replay_erases_only_records_at_the_cutoff(&owner).await?;
     Ok(())
 }
 
@@ -982,6 +1018,621 @@ async fn enrollment(owner: &PgPool, web: &PgPool, jobs: &PgPool) -> TestResult {
     );
     assert_revision(owner, &a_session, 0).await?;
     println!("first registration rechecked the purchase and concurrent enrollment converged");
+    Ok(())
+}
+
+struct DelayedRevocation(AtomicUsize);
+
+impl Revoker for DelayedRevocation {
+    async fn revoke(
+        &self,
+        subscription: Uuid,
+        _requested_at: DateTime<Utc>,
+    ) -> Result<Revocation, LookupError> {
+        assert_eq!(subscription, FIRST_SUBSCRIPTION.parse::<Uuid>().unwrap());
+        Ok(if self.0.fetch_add(1, Ordering::Relaxed) == 0 {
+            Revocation::Pending
+        } else {
+            Revocation::Confirmed {
+                further_charges: vec![SECOND_ORDER.parse().unwrap()],
+            }
+        })
+    }
+}
+
+async fn closed_account_rejects_pending_subscription(
+    owner: &PgPool,
+    web: &PgPool,
+    jobs: &PgPool,
+) -> TestResult {
+    let now = || utc("2026-12-18T21:00:00Z");
+    let purchases = TestPurchases::new();
+    let cadence = Cadence::new(
+        TimeDelta::hours(1),
+        TimeDelta::seconds(10),
+        TimeDelta::minutes(10),
+        CallBudget::new(TimeDelta::minutes(1), 1024, 64).unwrap(),
+    )
+    .unwrap();
+    let queue = Queue::initialize(jobs.clone(), Environment::Sandbox, cadence).await?;
+    let security = Security::new([83; 32], COURSE_ORIGIN).unwrap();
+    let login = Login::new(
+        web.clone(),
+        security.clone(),
+        purchases.key.seller,
+        Environment::Sandbox,
+    )
+    .await?;
+
+    let challenge = security.challenge()?;
+    let mail = RecordedMail::default();
+    let owner_address = "new-fixture@example.invalid";
+    login
+        .request(
+            form(&challenge),
+            owner_address,
+            b"fixture closure",
+            &purchases,
+            &mail,
+            &now,
+        )
+        .await;
+    let browser = login
+        .complete(
+            form(&challenge),
+            &mail.code(owner_address),
+            &purchases,
+            &now,
+        )
+        .await?
+        .expect("an existing owner can sign in during an outage");
+    let session = security
+        .read(web, &browser.handle, &now, false)
+        .await?
+        .unwrap();
+    let lessons = [lesson(1)];
+    let release = Release::new(EDITION, &lessons).unwrap();
+    let Outcome::Changed(place) = store::apply(
+        web,
+        &session,
+        command(0, 1, Action::Begin(chrono_tz::UTC)),
+        Some(&release),
+        &now,
+    )
+    .await?
+    else {
+        return Err("the owner could not open lesson one before lapse".into());
+    };
+    for terms in [0, 1] {
+        queue.schedule(purchases.key, now()).await?;
+        let lease = queue
+            .claim(now(), TimeDelta::seconds(60), 32)
+            .await?
+            .into_iter()
+            .find(|lease| lease.key() == purchases.key)
+            .unwrap();
+        assert!(
+            queue
+                .finish(&lease, polar_fixture(purchases.key, terms, now()), &now)
+                .await?
+        );
+        if terms == 0 {
+            assert_eq!(
+                store::read_access(web, &session, &now).await?,
+                Access::Lapsed
+            );
+        }
+    }
+    assert_eq!(
+        store::read_access(web, &session, &now).await?,
+        Access::Available(place)
+    );
+
+    queue.schedule(purchases.key, now()).await?;
+    let stale = queue
+        .claim(now(), TimeDelta::seconds(60), 32)
+        .await?
+        .into_iter()
+        .find(|lease| lease.key() == purchases.key)
+        .unwrap();
+    login
+        .request_proof(
+            form(&browser),
+            Proof::Close,
+            b"fixture closure",
+            &mail,
+            &now,
+        )
+        .await?;
+    let code = mail.code(owner_address);
+    assert!(!account::close(&login, form(&browser), &code, false, &now).await?);
+    assert!(account::close(&login, form(&browser), &code, true, &now).await?);
+    assert!(
+        !queue
+            .finish(&stale, polar_fixture(purchases.key, 1, now()), &now)
+            .await?
+    );
+    assert!(!account::close(&login, form(&browser), &code, true, &now).await?);
+    assert!(
+        security
+            .read(web, &browser.handle, &now, false)
+            .await?
+            .is_none()
+    );
+    let pending: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM pending_revoke WHERE subscription_ref = $1)",
+    )
+    .bind(FIRST_SUBSCRIPTION)
+    .fetch_one(owner)
+    .await?;
+    assert!(
+        pending,
+        "closure must keep a subscription pending during the outage"
+    );
+
+    // The merchant is reachable again, but still reports the old term as active.
+    purchases.terms.store(1, Ordering::Relaxed);
+    let browser = security.challenge()?;
+    let mail = RecordedMail::default();
+    let address = "fixture@example.invalid";
+    login
+        .request(
+            form(&browser),
+            address,
+            b"fixture reopened account",
+            &purchases,
+            &mail,
+            &now,
+        )
+        .await;
+    if mail.count() > 0 {
+        assert!(
+            login
+                .complete(form(&browser), &mail.code(address), &purchases, &now)
+                .await?
+                .is_none(),
+            "an old grant awaiting revocation re-registered a closed account",
+        );
+    }
+    let recreated: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM members WHERE seller = $1 AND customer = $2)",
+    )
+    .bind(POLAR_SELLER)
+    .bind(POLAR_CUSTOMER)
+    .fetch_one(owner)
+    .await?;
+    assert!(!recreated, "the erased membership must stay erased");
+
+    let merchant = DelayedRevocation(AtomicUsize::new(0));
+    let warnings = Warnings::default();
+    assert!(
+        queue
+            .revoke_once(&merchant, &now)
+            .with_subscriber(warnings.subscriber())
+            .await?
+    );
+    let warning = warnings.text()?;
+    assert!(
+        warning.contains("course subscription revocation will retry")
+            && warning.contains("attempt=1")
+            && warning.contains("kind=\"pending\""),
+        "pending revocation must report its attempt and cause: {warning}"
+    );
+    assert!(!warning.contains(FIRST_SUBSCRIPTION));
+    assert!(!queue.revoke_once(&merchant, &now).await?);
+    let retry = || now() + TimeDelta::minutes(3);
+    assert!(queue.revoke_once(&merchant, &retry).await?);
+    let queued = sqlx::query_scalar::<_, String>("SELECT subscription_ref FROM pending_revoke")
+        .fetch_optional(owner)
+        .await?;
+    assert!(
+        queued.is_none(),
+        "confirmed termination must discard the reference"
+    );
+    let order: Uuid = sqlx::query_scalar("SELECT order_ref FROM course_refund_review")
+        .fetch_one(owner)
+        .await?;
+    assert_eq!(order, SECOND_ORDER.parse::<Uuid>().unwrap());
+
+    purchases.terms.store(2, Ordering::Relaxed);
+    let browser = security.challenge()?;
+    login
+        .request(
+            form(&browser),
+            address,
+            b"fixture next purchase",
+            &purchases,
+            &mail,
+            &retry,
+        )
+        .await;
+    let fresh = login
+        .complete(form(&browser), &mail.code(address), &purchases, &retry)
+        .await?
+        .expect("a new qualifying purchase can create a new account");
+    let fresh = security
+        .read(web, &fresh.handle, &retry, false)
+        .await?
+        .unwrap();
+    assert_ne!(fresh.member_id, session.member_id);
+    assert_eq!(
+        store::read_place(web, &fresh, &retry).await?,
+        Some(Place::default())
+    );
+    sqlx::query(
+        "UPDATE members SET login = $2, verified_until = NULL, confirmed_lapse = $3 WHERE id = $1",
+    )
+    .bind(fresh.member_id)
+    .bind("expired-login@example.invalid")
+    .bind(utc("2025-12-18T21:03:00Z"))
+    .execute(owner)
+    .await?;
+    assert_eq!(
+        store::read_access(web, &fresh, &retry).await?,
+        Access::SignedOut
+    );
+    let browser = security.challenge()?;
+    login
+        .request(
+            form(&browser),
+            address,
+            b"fixture return after expiry",
+            &purchases,
+            &mail,
+            &retry,
+        )
+        .await;
+    let returned = login
+        .complete(form(&browser), &mail.code(address), &purchases, &retry)
+        .await?
+        .expect("verified purchase evidence can start a new record after expiry");
+    let returned = security
+        .read(web, &returned.handle, &retry, false)
+        .await?
+        .unwrap();
+    assert_ne!(returned.member_id, fresh.member_id);
+    assert_eq!(
+        store::read_place(web, &returned, &retry).await?,
+        Some(Place::default())
+    );
+    println!(
+        "confirmed lapse, return, closure, stale grants, delayed termination, and fresh enrollment passed"
+    );
+    Ok(())
+}
+
+async fn retention_boundary_applies_without_a_sweep(
+    owner: &PgPool,
+    web: &PgPool,
+    jobs: &PgPool,
+) -> TestResult {
+    let member_id = member(owner, 88).await?.member_id;
+    let lapse = utc("2028-02-29T23:59:59.125678Z");
+    let deadline = account::retention_deadline(lapse).unwrap();
+    let (sql_deadline, incarnation): (DateTime<Utc>, Uuid) = sqlx::query_as(
+        "UPDATE members SET verified_until = NULL, confirmed_lapse = $2 WHERE id = $1
+         RETURNING course_retention_deadline(confirmed_lapse), removal_incarnation",
+    )
+    .bind(member_id)
+    .bind(lapse)
+    .fetch_one(owner)
+    .await?;
+    assert_eq!(deadline, utc("2029-02-28T23:59:59.125678Z"));
+    assert_eq!(
+        sql_deadline, deadline,
+        "SQL and Rust leap-day deadlines differ"
+    );
+
+    let before = || deadline - TimeDelta::microseconds(1);
+    let at = || deadline;
+    let purchases = TestPurchases::new();
+    let security = Security::new([88; 32], COURSE_ORIGIN).unwrap();
+    let login = Login::new(
+        web.clone(),
+        security.clone(),
+        purchases.key.seller,
+        Environment::Sandbox,
+    )
+    .await?;
+    let mail = RecordedMail::default();
+    let address = "fixture-88@example.invalid";
+    let challenge = security.challenge()?;
+    login
+        .request(
+            form(&challenge),
+            address,
+            b"fixture leap-day retention",
+            &purchases,
+            &mail,
+            &before,
+        )
+        .await;
+    let browser = login
+        .complete(form(&challenge), &mail.code(address), &purchases, &before)
+        .await?
+        .expect("an owner can sign in one microsecond before the deadline");
+    let session = security
+        .read(web, &browser.handle, &before, false)
+        .await?
+        .expect("the session must be readable before the deadline");
+    assert_eq!(session.member_id, member_id);
+    assert!(
+        security
+            .read(web, &browser.handle, &before, true)
+            .await?
+            .is_some()
+    );
+    assert_eq!(
+        store::read_access(web, &session, &before).await?,
+        Access::Lapsed
+    );
+    assert!(
+        course::journal::index(web, &session, &before)
+            .await?
+            .is_some()
+    );
+    let pending = security.challenge()?;
+    login
+        .request(
+            form(&pending),
+            address,
+            b"fixture leap-day retention",
+            &purchases,
+            &mail,
+            &before,
+        )
+        .await;
+    assert_eq!(
+        mail.count(),
+        2,
+        "owner sign-in must work until the deadline"
+    );
+    assert!(
+        login
+            .complete(form(&pending), &mail.code(address), &purchases, &at)
+            .await?
+            .is_none(),
+        "a code requested before the deadline must stop working at the deadline"
+    );
+    let expired = security.challenge()?;
+    login
+        .request(
+            form(&expired),
+            address,
+            b"fixture leap-day retention",
+            &purchases,
+            &mail,
+            &at,
+        )
+        .await;
+    assert_eq!(
+        mail.count(),
+        2,
+        "an expired owner must not get a sign-in code"
+    );
+    assert_eq!(purchases.calls.load(Ordering::Relaxed), 1);
+    for renew_idle in [false, true] {
+        assert!(
+            security
+                .read(web, &browser.handle, &at, renew_idle)
+                .await?
+                .is_none()
+        );
+    }
+    assert_eq!(
+        store::read_access(web, &session, &at).await?,
+        Access::SignedOut
+    );
+    assert!(course::journal::index(web, &session, &at).await?.is_none());
+    for (time, erased) in [(before(), false), (deadline, true), (deadline, false)] {
+        let removed: bool = sqlx::query_scalar("SELECT expire_course_member($1, $2)")
+            .bind(member_id)
+            .bind(time)
+            .fetch_one(jobs)
+            .await?;
+        assert_eq!(removed, erased);
+    }
+    let count = course::removal::ledger(owner)
+        .await?
+        .iter()
+        .filter(|marker| marker.incarnation == incarnation && marker.scope == "account")
+        .count();
+    assert_eq!(count, 1, "expiry must write exactly one account removal");
+    println!(
+        "retention access and owner recovery stopped at the exact leap-day deadline before expiry cleanup"
+    );
+    Ok(())
+}
+
+async fn removal_replay_preserves_later_writing(owner: &PgPool) -> TestResult {
+    use course::removal::{self, Marker};
+
+    let member = member(owner, 87).await?;
+    let incarnation: Uuid = sqlx::query_scalar(
+        "INSERT INTO journal_state (member_id, generation) VALUES ($1, 3) RETURNING incarnation",
+    )
+    .bind(member.member_id)
+    .fetch_one(owner)
+    .await?;
+    sqlx::query(
+        "INSERT INTO journal_entries (member_id, lesson, saved_at, revision, generation, body)
+         VALUES ($1, 1, CURRENT_TIMESTAMP, 1, 2, 'erased'),
+                ($1, 2, CURRENT_TIMESTAMP, 1, 3, 'later entry')",
+    )
+    .bind(member.member_id)
+    .execute(owner)
+    .await?;
+    let markers = [Marker {
+        id: 1,
+        incarnation,
+        scope: "journal".into(),
+        lesson: None,
+        generation_cutoff: 2,
+    }];
+    for _ in 0..2 {
+        removal::replay(owner, &markers).await?;
+        let bodies: Vec<String> = sqlx::query_scalar(
+            "SELECT body FROM journal_entries WHERE member_id = $1 ORDER BY lesson",
+        )
+        .bind(member.member_id)
+        .fetch_all(owner)
+        .await?;
+        assert_eq!(bodies, ["later entry"]);
+    }
+    println!("removal replay was repeatable and preserved later writing");
+    Ok(())
+}
+
+async fn entry_replay_preserves_other_and_later_writing(owner: &PgPool) -> TestResult {
+    use course::removal::{self, Marker};
+
+    let member = member(owner, 91).await?;
+    let incarnation: Uuid = sqlx::query_scalar(
+        "INSERT INTO journal_state (member_id, generation) VALUES ($1, 2) RETURNING incarnation",
+    )
+    .bind(member.member_id)
+    .fetch_one(owner)
+    .await?;
+    sqlx::query(
+        "INSERT INTO journal_entries (member_id, lesson, saved_at, revision, generation, body)
+         VALUES ($1, 1, CURRENT_TIMESTAMP, 1, 2, 'erased'),
+                ($1, 2, CURRENT_TIMESTAMP, 1, 2, 'other lesson')",
+    )
+    .bind(member.member_id)
+    .execute(owner)
+    .await?;
+    let markers = [Marker {
+        id: 1,
+        incarnation,
+        scope: "entry".into(),
+        lesson: Some(1),
+        generation_cutoff: 2,
+    }];
+    removal::replay(owner, &markers).await?;
+    let remaining: Vec<(i64, String)> = sqlx::query_as(
+        "SELECT lesson, body FROM journal_entries WHERE member_id = $1 ORDER BY lesson",
+    )
+    .bind(member.member_id)
+    .fetch_all(owner)
+    .await?;
+    assert_eq!(remaining, [(2, "other lesson".into())]);
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("SELECT generation FROM journal_state WHERE member_id = $1")
+            .bind(member.member_id)
+            .fetch_one(owner)
+            .await?,
+        3
+    );
+    sqlx::query(
+        "INSERT INTO journal_entries (member_id, lesson, saved_at, revision, generation, body)
+         SELECT member_id, 1, CURRENT_TIMESTAMP, 1, generation, 'later entry'
+         FROM journal_state WHERE member_id = $1",
+    )
+    .bind(member.member_id)
+    .execute(owner)
+    .await?;
+    for _ in 0..2 {
+        removal::replay(owner, &markers).await?;
+        let entries: Vec<(i64, String)> = sqlx::query_as(
+            "SELECT lesson, body FROM journal_entries WHERE member_id = $1 ORDER BY lesson",
+        )
+        .bind(member.member_id)
+        .fetch_all(owner)
+        .await?;
+        assert_eq!(
+            entries,
+            [(1, "later entry".into()), (2, "other lesson".into())]
+        );
+    }
+    println!("entry replay erased only the old version of the marked lesson");
+    Ok(())
+}
+
+async fn account_replay_erases_only_records_at_the_cutoff(owner: &PgPool) -> TestResult {
+    use course::removal::{self, Marker};
+
+    let seller = Uuid::from_u128(89).to_string();
+    let customer = Uuid::from_u128(90).to_string();
+    let erased = member_for(owner, 89, &seller, &customer).await?;
+    let kept = member(owner, 90).await?;
+    sqlx::query("INSERT INTO journal_state (member_id, generation) VALUES ($1, 2)")
+        .bind(kept.member_id)
+        .execute(owner)
+        .await?;
+    let ids = [erased.member_id, kept.member_id];
+    let incarnations: Vec<Uuid> =
+        sqlx::query_scalar("SELECT removal_incarnation FROM members WHERE id = ANY($1)")
+            .bind(&ids[..])
+            .fetch_all(owner)
+            .await?;
+
+    // Capture real closure markers, then return to the rows a backup would hold.
+    let mut closure = owner.begin().await?;
+    for id in ids {
+        assert!(
+            sqlx::query_scalar::<_, bool>("SELECT close_course_member($1, CURRENT_TIMESTAMP)")
+                .bind(id)
+                .fetch_one(&mut *closure)
+                .await?
+        );
+    }
+    let markers: Vec<Marker> = sqlx::query_as(
+        "SELECT id, incarnation, scope, lesson, generation_cutoff
+         FROM course_removals WHERE scope = 'account' AND incarnation = ANY($1) ORDER BY id",
+    )
+    .bind(&incarnations)
+    .fetch_all(&mut *closure)
+    .await?;
+    assert_eq!(
+        markers
+            .iter()
+            .map(|marker| marker.generation_cutoff)
+            .collect::<Vec<_>>(),
+        [0, 2]
+    );
+    closure.rollback().await?;
+
+    sqlx::query("UPDATE journal_state SET generation = 3 WHERE member_id = $1")
+        .bind(kept.member_id)
+        .execute(owner)
+        .await?;
+    sqlx::query(
+        "INSERT INTO journal_entries (member_id, lesson, saved_at, revision, generation, body)
+         VALUES ($1, 1, CURRENT_TIMESTAMP, 1, 3, 'later writing')",
+    )
+    .bind(kept.member_id)
+    .execute(owner)
+    .await?;
+
+    for pass in 0..=2 {
+        if pass > 0 {
+            removal::replay(owner, &markers).await?;
+        }
+        let present: (bool, bool, bool) = sqlx::query_as(
+            "SELECT EXISTS(SELECT 1 FROM members WHERE id = $1),
+                    EXISTS(SELECT 1 FROM sessions WHERE member_id = $1),
+                    EXISTS(SELECT 1 FROM refresh WHERE seller = $2 AND customer = $3)",
+        )
+        .bind(erased.member_id)
+        .bind(&seller)
+        .bind(&customer)
+        .fetch_one(owner)
+        .await?;
+        let expected = pass == 0;
+        assert_eq!(present, (expected, expected, expected));
+        assert_eq!(
+            sqlx::query_scalar::<_, String>(
+                "SELECT body FROM journal_entries WHERE member_id = $1"
+            )
+            .bind(kept.member_id)
+            .fetch_one(owner)
+            .await?,
+            "later writing"
+        );
+    }
+    println!(
+        "account replay twice purged the account, sessions, and refresh while preserving later writing"
+    );
     Ok(())
 }
 
@@ -1793,21 +2444,6 @@ async fn reader_journey(owner: &PgPool, web: &PgPool) -> TestResult {
     use course::inventory::{Inventory, VERSION, activate};
 
     use tower::ServiceExt;
-    use tracing::instrument::WithSubscriber;
-
-    #[derive(Clone, Default)]
-    struct Warnings(std::sync::Arc<Mutex<Vec<u8>>>);
-
-    impl std::io::Write for Warnings {
-        fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
-            self.0.lock().unwrap().extend_from_slice(bytes);
-            Ok(bytes.len())
-        }
-
-        fn flush(&mut self) -> std::io::Result<()> {
-            Ok(())
-        }
-    }
 
     fn package(parent: &Path, label: &str, count: u32) -> TestResult<(PathBuf, String)> {
         let path = parent.join(label);
@@ -2004,21 +2640,13 @@ async fn reader_journey(owner: &PgPool, web: &PgPool) -> TestResult {
     assert_eq!(to_bytes(response.into_body(), 100).await?.as_ref(), b"nven");
     let active_video = root.join(&digest).join("1/video.mp4");
     let warnings = Warnings::default();
-    let subscriber = tracing_subscriber::fmt()
-        .with_max_level(tracing::Level::WARN)
-        .with_ansi(false)
-        .with_writer({
-            let warnings = warnings.clone();
-            move || warnings.clone()
-        })
-        .finish();
     std::fs::set_permissions(&active_video, std::fs::Permissions::from_mode(0o000))?;
     let response = request(Method::GET, video, Some(1), None, None)
-        .with_subscriber(subscriber)
+        .with_subscriber(warnings.subscriber())
         .await;
     std::fs::set_permissions(&active_video, std::fs::Permissions::from_mode(0o440))?;
     assert_eq!(response?.status(), StatusCode::SERVICE_UNAVAILABLE);
-    let warning = String::from_utf8(warnings.0.lock().unwrap().clone())?;
+    let warning = warnings.text()?;
     assert!(
         warning.contains("course request failed operation=\"open lesson file\""),
         "unreadable lesson video did not emit an operation-specific warning: {warning}"
@@ -2301,11 +2929,28 @@ async fn journal_journey(
     advance?;
     assert!(matches!(save?, Save::SignedOut));
 
+    let mut lapse = owner.begin().await?;
     sqlx::query("UPDATE members SET confirmed_lapse = $2 WHERE id = $1")
         .bind(fixture.member_id)
         .bind(clock())
-        .execute(owner)
+        .execute(&mut *lapse)
         .await?;
+    let waiting_save = journal::save(
+        web,
+        &fixture,
+        lesson(1),
+        saved.version,
+        "after lapse",
+        &clock,
+    );
+    let confirm_lapse = async {
+        wait_for_web_locks(admin, 1).await?;
+        lapse.commit().await?;
+        Ok::<(), Box<dyn Error>>(())
+    };
+    let (save, confirmed) = tokio::join!(waiting_save, confirm_lapse);
+    confirmed?;
+    assert!(matches!(save?, Save::Unavailable));
     assert_eq!(
         edit(first, 0, 1, "lapsed").await?.status(),
         Status::FORBIDDEN

@@ -171,6 +171,9 @@ pub async fn index(
     clock: &impl Clock,
 ) -> Result<Option<Index>, StoreError> {
     let mut tx = pool.begin().await?;
+    let Some(grant) = member(&mut tx, session.member_id).await? else {
+        return Ok(None);
+    };
     let Some(times) = times(&mut tx, session).await? else {
         return Ok(None);
     };
@@ -184,8 +187,10 @@ pub async fn index(
     .bind(session.member_id)
     .fetch_all(&mut *tx)
     .await?;
+    let now = clock.now();
     let result = times
-        .expires(clock.now())
+        .expires(now)
+        .filter(|_| grant.retained(now))
         .map(|expires| Index { lessons, expires });
     tx.commit().await?;
     Ok(result)
@@ -226,7 +231,7 @@ pub async fn editor(
             .unwrap_or(0);
     let entry = read_entry(&mut tx, owner, lesson, false).await?;
     let now = clock.now();
-    let Some(expires) = times.expires(now) else {
+    let Some(expires) = times.expires(now).filter(|_| grant.retained(now)) else {
         return Ok(Read::SignedOut);
     };
     let writable = grant.available(now);
@@ -272,7 +277,7 @@ pub async fn save(
     let state = lock_state(&mut tx, owner).await?;
     let entry = read_entry(&mut tx, owner, lesson, true).await?;
     let now = clock.now();
-    let Some(expires) = times.expires(now) else {
+    let Some(expires) = times.expires(now).filter(|_| grant.retained(now)) else {
         return Ok(Save::SignedOut);
     };
     if !grant.available(now) {
@@ -316,8 +321,12 @@ pub async fn save(
     .execute(&mut *tx)
     .await?;
     // A session which expired while the database was writing cannot save.
-    if clock.now() >= expires {
+    let finished = clock.now();
+    if finished >= expires || !grant.retained(finished) {
         return Ok(Save::SignedOut);
+    }
+    if !grant.available(finished) {
+        return Ok(Save::Unavailable);
     }
     tx.commit().await?;
     Ok(Save::Saved(Editor {

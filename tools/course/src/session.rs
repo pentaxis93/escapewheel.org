@@ -129,6 +129,8 @@ impl Security {
             sqlx::query_scalar(
                 "UPDATE sessions SET idle_until = GREATEST(idle_until, LEAST(expires_at, $3))
                  WHERE digest = $1 AND revoked_at IS NULL AND idle_until > $2 AND expires_at > $2
+                 AND EXISTS (SELECT 1 FROM members WHERE id = sessions.member_id
+                   AND COALESCE(course_retention_deadline(confirmed_lapse) > $2, true))
                  RETURNING member_id",
             )
             .bind(&digest[..])
@@ -195,7 +197,9 @@ pub(crate) async fn active_member(
 ) -> Result<Option<Uuid>, StoreError> {
     Ok(sqlx::query_scalar(
         "SELECT member_id FROM sessions WHERE digest = $1 AND revoked_at IS NULL
-         AND idle_until > $2 AND expires_at > $2",
+         AND idle_until > $2 AND expires_at > $2
+         AND EXISTS (SELECT 1 FROM members WHERE id = sessions.member_id
+           AND COALESCE(course_retention_deadline(confirmed_lapse) > $2, true))",
     )
     .bind(&digest[..])
     .bind(now)

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account · Guided Practice</title>
+<link rel="stylesheet" href="/course/assets/course.css">
+<main>
+<h1>Your account</h1>
+{{retention}}
+<p>After course access ends, your place and writing are kept for one calendar year. You can read, download, or erase your writing during that time. A verified return before expiry keeps your place.</p>
+<h2>End renewal</h2>
+<p>Use your Polar receipt to manage renewal in the customer portal. Ending renewal keeps access until the term ends. Polar keeps its own billing records.</p>
+<h2>Erase writing</h2>
+<p><a href="/journal/erase/">Erase your journal</a> to remove your writing and keep your place and access. You can <a href="/journal/export/">download your journal</a> first.</p>
+<h2>Close your account</h2>
+<p>Closing ends course access immediately and erases your place and writing. The service keeps the subscription reference until it confirms termination. Erased records age out of backups within 30 days.</p>
+<p role="status">{{status}}</p>
+<form method="post" action="/account/">
+<input type="hidden" name="token" value="{{token}}">
+<button name="action" value="send">Send a confirmation code</button>
+</form>
+<form method="post" action="/account/">
+<input type="hidden" name="token" value="{{token}}">
+<p><label>Confirmation code <input name="code" inputmode="numeric" autocomplete="one-time-code" required></label></p>
+<p><label><input type="checkbox" name="confirm" value="yes" required> I understand that closing ends access immediately and erases my place and writing.</label></p>
+<button name="action" value="close">Close my account</button>
+</form>
+<p><a href="/journal/">Your journal</a> · <a href="/progress/">Your place</a> · <a href="{{help}}">Help</a></p>
+</main>
+</html>

@@ -137,7 +137,7 @@ impl Login {
             return Ok(());
         };
 
-        let recipient = if let Some((member_id, mailbox)) = self.owner(mailbox).await? {
+        let recipient = if let Some((member_id, mailbox)) = self.owner(mailbox, now).await? {
             Recipient {
                 mailbox,
                 member_id: Some(member_id),
@@ -166,21 +166,23 @@ impl Login {
                     return Ok(());
                 }
             };
-            let existing = sqlx::query_as::<_, (Uuid, String)>(
-                "SELECT id, login FROM members WHERE seller = $1 AND customer = $2",
+            let existing = sqlx::query_as::<_, (Uuid, String, bool)>(
+                "SELECT id, login, COALESCE(course_retention_deadline(confirmed_lapse) <= $3, false)
+                 FROM members WHERE seller = $1 AND customer = $2",
             )
             .bind(self.seller.to_string())
             .bind(customer.to_string())
+            .bind(now)
             .fetch_optional(&self.pool)
             .await?;
             match existing {
-                Some((member_id, login)) if login == mailbox => Recipient {
+                Some((member_id, login, false)) if login == mailbox => Recipient {
                     mailbox: login,
                     member_id: Some(member_id),
                     customer: None,
                     pair: None,
                 },
-                Some(_) => {
+                Some((_, _, false)) => {
                     self.conflict(
                         &mut *self.pool.acquire().await?,
                         &mailbox,
@@ -190,7 +192,7 @@ impl Login {
                     .await?;
                     return Ok(());
                 }
-                None => Recipient {
+                _ => Recipient {
                     mailbox,
                     member_id: None,
                     customer: Some(customer),
@@ -216,6 +218,9 @@ impl Login {
             return Ok(None);
         };
         let evidence = if let Some(customer) = attempt.customer {
+            let epoch: i64 = sqlx::query_scalar("SELECT course_purchase_epoch(false)")
+                .fetch_one(&self.pool)
+                .await?;
             let stamp =
                 notice_stamp(&mut *self.pool.acquire().await?, self.seller, customer).await?;
             let Some(snapshot) = self
@@ -234,42 +239,64 @@ impl Login {
                 .await?;
                 return Ok(None);
             }
-            Some((snapshot, stamp))
+            Some((snapshot, stamp, epoch))
         } else {
             None
         };
         let mut tx = self.pool.begin().await?;
-        let now = clock.now();
-        if !take(&mut tx, &attempt, now).await? {
-            return Ok(None);
-        }
-        let member = if let Some((snapshot, stamp)) = evidence {
+        let member = if let Some((snapshot, stamp, epoch)) = evidence {
             let key = snapshot.key;
             sqlx::query("SELECT lock_course_login($1, $2)")
                 .bind(key.seller.to_string())
                 .bind(key.customer.to_string())
                 .execute(&mut *tx)
                 .await?;
-            if notice_stamp(&mut tx, key.seller, key.customer).await? != stamp {
+            let current_epoch: i64 = sqlx::query_scalar("SELECT course_purchase_epoch(true)")
+                .fetch_one(&mut *tx)
+                .await?;
+            if current_epoch != epoch
+                || notice_stamp(&mut tx, key.seller, key.customer).await? != stamp
+                || !take(&mut tx, &attempt, clock.now()).await?
+            {
                 return Ok(None);
             }
             self.bind(&mut tx, &attempt.mailbox, snapshot, clock.now())
                 .await?
         } else {
-            sqlx::query_scalar(
-                "SELECT id FROM members WHERE id = $1 AND login = $2 FOR NO KEY UPDATE",
+            let member = sqlx::query_scalar(
+                "SELECT id FROM members WHERE id = $1 AND login = $2
+                 AND COALESCE(course_retention_deadline(confirmed_lapse) > $3, true)
+                 FOR NO KEY UPDATE",
             )
             .bind(attempt.member_id)
             .bind(&attempt.mailbox)
+            .bind(clock.now())
             .fetch_optional(&mut *tx)
-            .await?
+            .await?;
+            if !take(&mut tx, &attempt, clock.now()).await? {
+                return Ok(None);
+            }
+            member
         };
         let issued_at = clock.now();
         if issued_at >= attempt.expires_at {
             return Ok(None);
         }
         let session = match member {
-            Some(id) => Some(self.security.issue(&mut tx, id, issued_at).await?),
+            Some(id) => {
+                let retained: bool = sqlx::query_scalar(
+                    "SELECT COALESCE(course_retention_deadline(confirmed_lapse) > $2, true)
+                     FROM members WHERE id = $1",
+                )
+                .bind(id)
+                .bind(issued_at)
+                .fetch_one(&mut *tx)
+                .await?;
+                if !retained {
+                    return Ok(None);
+                }
+                Some(self.security.issue(&mut tx, id, issued_at).await?)
+            }
             None => None,
         };
         tx.commit().await?;
@@ -326,6 +353,21 @@ impl Login {
             return Ok(None);
         };
         let mut tx = self.pool.begin().await?;
+        if matches!(proof, Proof::Close) {
+            let key: Option<(String, String)> =
+                sqlx::query_as("SELECT seller, customer FROM members WHERE id = $1")
+                    .bind(attempt.member_id)
+                    .fetch_optional(&mut *tx)
+                    .await?;
+            let Some((seller, customer)) = key else {
+                return Ok(None);
+            };
+            sqlx::query("SELECT lock_course_login($1, $2)")
+                .bind(seller)
+                .bind(customer)
+                .execute(&mut *tx)
+                .await?;
+        }
         let Some((member, login)) = lock_owner(&mut tx, &browser, clock).await? else {
             return Ok(None);
         };
@@ -455,17 +497,24 @@ impl Login {
     ) -> Result<Option<(Uuid, String)>, StoreError> {
         Ok(sqlx::query_as(
             "SELECT m.id, m.login FROM members m JOIN sessions s ON s.member_id = m.id
-             WHERE s.digest = $1 AND s.revoked_at IS NULL AND s.idle_until > $2 AND s.expires_at > $2",
+             WHERE s.digest = $1 AND s.revoked_at IS NULL AND s.idle_until > $2 AND s.expires_at > $2
+             AND COALESCE(course_retention_deadline(m.confirmed_lapse) > $2, true)",
         ).bind(&browser[..]).bind(now).fetch_optional(&self.pool).await?)
     }
 
-    async fn owner(&self, mailbox: &str) -> Result<Option<(Uuid, String)>, StoreError> {
-        Ok(
-            sqlx::query_as("SELECT id, login FROM members WHERE login = $1")
-                .bind(mailbox)
-                .fetch_optional(&self.pool)
-                .await?,
+    async fn owner(
+        &self,
+        mailbox: &str,
+        now: DateTime<Utc>,
+    ) -> Result<Option<(Uuid, String)>, StoreError> {
+        Ok(sqlx::query_as(
+            "SELECT id, login FROM members WHERE login = $1
+             AND COALESCE(course_retention_deadline(confirmed_lapse) > $2, true)",
         )
+        .bind(mailbox)
+        .bind(now)
+        .fetch_optional(&self.pool)
+        .await?)
     }
 
     async fn request_bound(
@@ -698,14 +747,22 @@ impl Login {
         let key = snapshot.key;
         let seller = key.seller.to_string();
         let customer = key.customer.to_string();
-        let grants: Vec<_> = snapshot
-            .grants
-            .into_iter()
-            .filter(|grant| grant.valid_until > now)
-            .collect();
+        let mut grants = snapshot.grants;
+        crate::merchant::remove_pending(db, &mut grants).await?;
+        grants.retain(|grant| grant.valid_until > now);
         let Some(until) = grants.iter().map(|grant| grant.valid_until).max() else {
             return Ok(None);
         };
+        sqlx::query(
+            "SELECT expire_course_member(id, $3) FROM members
+             WHERE seller = $1 AND customer = $2
+             AND course_retention_deadline(confirmed_lapse) <= $3",
+        )
+        .bind(&seller)
+        .bind(&customer)
+        .bind(now)
+        .execute(&mut *db)
+        .await?;
         let inserted = sqlx::query_scalar::<_, Uuid>(
             "INSERT INTO members (seller, customer, login, verified_until) VALUES ($1, $2, $3, $4)
              ON CONFLICT DO NOTHING RETURNING id",

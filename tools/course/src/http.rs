@@ -76,6 +76,7 @@ pub fn router<P: Purchases + 'static, S: Sender + 'static, C: Clock + Send + Syn
             post(webhook).layer(DefaultBodyLimit::max(polar::MAX_WEBHOOK_BYTES)),
         )
         .merge(crate::journal_http::routes())
+        .merge(crate::account::routes())
         .fallback(missing_route)
         .layer(DefaultBodyLimit::max(8 * 1024))
         .layer(middleware::from_fn(protect))
