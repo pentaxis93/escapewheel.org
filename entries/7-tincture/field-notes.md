@@ -1,0 +1,1 @@
+Listening to *Kettle on the Hearth* during the wear, I felt awe. Beside Tincture, two images stood out: the smallest crumb holding gold, and crushed pepper and garlic waking quiet heat. In my reading of the second line, the heat was already there, asleep.

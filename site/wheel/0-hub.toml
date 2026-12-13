@@ -70,7 +70,7 @@ faces = ["nadir", "efflux"]
 name = "Samāna"
 seq = 7
 line = "Assimilation, equilibrium, and quiet internal repair."
-faces = ["athanor"]
+faces = ["athanor", "tincture"]
 
 [[set.station]]
 name = "Udāna"

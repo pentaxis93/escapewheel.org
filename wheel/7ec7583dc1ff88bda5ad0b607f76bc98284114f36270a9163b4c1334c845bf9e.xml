@@ -1,0 +1,508 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="430" name="Minute Disc" pivotX="0.5" pivotY="0.5" width="430" x="25" y="25">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="430" name="Minute Rotor - automation" pivotX="0.5" pivotY="0.5" width="430" x="0" y="0">
+            <Transform mode="TO" target="angle" value="(-(([MINUTE] * 6.0)))"/>
+            <Group height="430" name="Minute Rotor" pivotX="0.5" pivotY="0.5" width="430" x="0" y="0">
+               <PartImage height="13" name="Minute Rotor - 0" width="8" x="211" y="-6">
+                  <Image resource="5b61eef233d4440a92a592c38fde6d06_d"/>
+               </PartImage>
+               <PartImage height="22" name="Minute Rotor - 1" width="36" x="197" y="12">
+                  <Image resource="82ab64b0e6e0483bbb969d513b78f20a_d"/>
+               </PartImage>
+               <PartImage height="14" name="Minute Rotor - 2" width="13" x="101" y="22">
+                  <Image resource="8ef0d4e654e74284aec0a225fc93fe57_d"/>
+               </PartImage>
+               <PartImage height="14" name="Minute Rotor - 3" width="13" x="316" y="22">
+                  <Image resource="0f012a32222f473e8ce0db9e35905ba7_d"/>
+               </PartImage>
+               <PartImage height="34" name="Minute Rotor - 4" width="33" x="103" y="32">
+                  <Image resource="69244ee5c52a421b965bd8667181c6d5_d"/>
+               </PartImage>
+               <PartImage height="31" name="Minute Rotor - 5" width="36" x="293" y="33">
+                  <Image resource="ec1a5af0c82a4bd88d507ca221d41d36_d"/>
+               </PartImage>
+               <PartImage height="36" name="Minute Rotor - 6" width="42" x="22" y="101">
+                  <Image resource="00bd49d1f3544c86b1504b26d38aca91_d"/>
+               </PartImage>
+               <PartImage height="13" name="Minute Rotor - 7" width="14" x="394" y="101">
+                  <Image resource="affdf11ca70d416289caaf2d5a5e12bd_d"/>
+               </PartImage>
+               <PartImage height="35" name="Minute Rotor - 8" width="32" x="364" y="102">
+                  <Image resource="7e7f5d41812444248d5232d894892821_d"/>
+               </PartImage>
+               <PartImage height="34" name="Minute Rotor - 9" width="23" x="11" y="199">
+                  <Image resource="205154b3215d41f596d4a2bd07eed909_d"/>
+               </PartImage>
+               <PartImage height="14" name="Minute Rotor - 10" width="23" x="395" y="200">
+                  <Image resource="716c349ed2954eccaa242a41eb0eac02_d"/>
+               </PartImage>
+               <PartImage height="8" name="Minute Rotor - 11" width="14" x="-7" y="211">
+                  <Image resource="771e4b9f216e48718460e49c216a0c41_d"/>
+               </PartImage>
+               <PartImage height="8" name="Minute Rotor - 12" width="13" x="423" y="211">
+                  <Image resource="e0e29d683e734650b0092473634d5854_d"/>
+               </PartImage>
+               <PartImage height="14" name="Minute Rotor - 13" width="23" x="395" y="217">
+                  <Image resource="c792dda2cbd942cdaf2f1d82ab3ee3a4_d"/>
+               </PartImage>
+               <PartImage height="38" name="Minute Rotor - 14" width="43" x="365" y="291">
+                  <Image resource="473d8238c27c4b4cbd362279743b609d_d"/>
+               </PartImage>
+               <PartImage height="36" name="Minute Rotor - 15" width="42" x="22" y="293">
+                  <Image resource="20f3ac7888df4044923e261e8b5ce197_d"/>
+               </PartImage>
+               <PartImage height="44" name="Minute Rotor - 16" width="35" x="294" y="364">
+                  <Image resource="68390f1293bd44609eb1ea9a2a9a1338_d"/>
+               </PartImage>
+               <PartImage height="42" name="Minute Rotor - 17" width="37" x="101" y="366">
+                  <Image resource="c08f839a423f406c8725448611f4ebf0_d"/>
+               </PartImage>
+               <PartImage height="23" name="Minute Rotor - 18" width="34" x="197" y="395">
+                  <Image resource="e489d767798445d999780ad9cf45bbed_d"/>
+               </PartImage>
+               <PartImage height="13" name="Minute Rotor - 19" width="8" x="211" y="423">
+                  <Image resource="5f646900f3354704a2b514a64e857fdd_d"/>
+               </PartImage>
+            </Group>
+         </Group>
+      </Group>
+      <Group alpha="0" height="344" name="Hour Disc" pivotX="0.5" pivotY="0.5" width="344" x="68" y="68">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="344" name="Hour Rotor - automation" pivotX="0.5" pivotY="0.5" width="344" x="0" y="0">
+            <Transform mode="TO" target="angle" value="(-(((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)))"/>
+            <Group height="344" name="Hour Rotor" pivotX="0.5" pivotY="0.5" width="344" x="0" y="0">
+               <PartImage height="40" name="Hour Rotor - 0" width="41" x="153" y="-5">
+                  <Image resource="ec6e3f962009444dbb068244db19a4ba_d"/>
+               </PartImage>
+               <PartImage height="45" name="Hour Rotor - 1" width="44" x="76" y="17">
+                  <Image resource="aeacd201999746e1ab26cb45dcb472c6_d"/>
+               </PartImage>
+               <PartImage height="40" name="Hour Rotor - 2" width="30" x="234" y="17">
+                  <Image resource="d70d139343a14afd88262e1e708357c9_d"/>
+               </PartImage>
+               <PartImage height="43" name="Hour Rotor - 3" width="43" x="17" y="76">
+                  <Image resource="81c9294566cf4ba4a1f92b68baec49fd_d"/>
+               </PartImage>
+               <PartImage height="31" name="Hour Rotor - 4" width="40" x="287" y="80">
+                  <Image resource="dd7057aa1ef641ca9f8f0cb4e461668d_d"/>
+               </PartImage>
+               <PartImage height="20" name="Hour Rotor - 5" width="41" x="-6" y="161">
+                  <Image resource="7af937b12af14f1e9441864d922269f4_d"/>
+               </PartImage>
+               <PartImage height="18" name="Hour Rotor - 6" width="40" x="309" y="163">
+                  <Image resource="667399a06dfe4e31b678f78296b3eea2_d"/>
+               </PartImage>
+               <PartImage height="29" name="Hour Rotor - 7" width="38" x="17" y="234">
+                  <Image resource="665076b0c78c4517be1df27af11e72a8_d"/>
+               </PartImage>
+               <PartImage height="28" name="Hour Rotor - 8" width="41" x="286" y="235">
+                  <Image resource="bb5009e673314599a3104c7547e77dd2_d"/>
+               </PartImage>
+               <PartImage height="40" name="Hour Rotor - 9" width="27" x="236" y="287">
+                  <Image resource="14504bf15ada43aa910cfaf19e8eec83_d"/>
+               </PartImage>
+               <PartImage height="35" name="Hour Rotor - 10" width="28" x="80" y="292">
+                  <Image resource="7e39d8cc288e43f39e9b57f3abe1cb07_d"/>
+               </PartImage>
+               <PartImage height="40" name="Hour Rotor - 11" width="20" x="161" y="309">
+                  <Image resource="6bcab0fa7a4147a8bff0e412676a4492_d"/>
+               </PartImage>
+            </Group>
+         </Group>
+      </Group>
+      <Group alpha="0" height="489" name="Ambient Mask Plate" pivotX="0.4989775" pivotY="0.4989775" width="489" x="-4" y="-4">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="485" name="Ambient Mask Plate - 0" width="485" x="2" y="2">
+            <Image resource="970fcd4efb544b3b921e5d173611dfbe_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="255" name="Morsel Bezels" pivotX="0.515873" pivotY="0.36862746" width="252" x="110" y="146">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="45" name="Morsel Bezels - 0" width="45" x="107" y="2">
+            <Image resource="28f70a95d3164f4698eeea36186741de_d"/>
+         </PartImage>
+         <PartImage height="235" name="Morsel Bezels - 1" width="249" x="2" y="18">
+            <Image resource="1b7eeb2895284c41b567f5de742407ea_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Revolving Backing" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="480" name="Backing Disc" pivotX="0.5" pivotY="0.5" width="480" x="0" y="0">
+            <PartDraw alpha="255" height="480" width="480" x="0" y="0">
+               <Ellipse height="480.0" width="480.0" x="0.0" y="0.0">
+                  <Fill color="#FF19150E"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="448" name="Minute Disc" pivotX="0.5" pivotY="0.5" width="448" x="16" y="16">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="448" name="Minute Parchment Ring" pivotX="0.5" pivotY="0.5" width="448" x="0" y="0">
+            <PartDraw alpha="255" height="448" width="448" x="0" y="0">
+               <Ellipse height="448.0" width="448.0" x="0.0" y="0.0">
+                  <Fill color="#FFF6EEDB">
+                     <RadialGradient colors="#FFF6EEDB #FFF5EDD9 #FFF5ECD8 #FFF4EBD7 #FFF4EBD6 #FFF3EAD5 #FFF3E9D4 #FFF2E9D3 #FFF2E8D2 #FFF1E7D1 #FFF1E7D0 #FFF0E6CF #FFF0E5CE #FFEFE5CD #FFEFE4CC #FFEEE3CB #FFEEE2CA #FFEDE2C8 #FFEDE1C7 #FFECE0C6 #FFE9DCBF #FFE6D8B9 #FFE3D4B3 #FFE0D0AD" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="223.20001" centerY="223.20001" radius="223.20001"/>
+                  </Fill>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="430" name="Minute Rotor - automation" pivotX="0.5" pivotY="0.5" width="430" x="9" y="9">
+            <Transform mode="TO" target="angle" value="(-(((([MINUTE] + ([SECOND] / 60.0))) * 6.0)))"/>
+            <Group height="430" name="Minute Rotor" pivotX="0.5" pivotY="0.5" width="430" x="0" y="0">
+               <PartImage height="442" name="Minute Rotor - 0" width="443" x="-7" y="-6">
+                  <Image resource="fa05815b84974a7e8bb909cd83e05976_d"/>
+               </PartImage>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="356" name="Hour Disc" pivotX="0.5" pivotY="0.5" width="356" x="62" y="62">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="356" name="Hour Champagne Ring" pivotX="0.5" pivotY="0.5" width="356" x="0" y="0">
+            <PartDraw alpha="255" height="356" width="356" x="0" y="0">
+               <Ellipse height="356.0" width="356.0" x="0.0" y="0.0">
+                  <Fill color="#FFEFE1C0">
+                     <RadialGradient colors="#FFEFE1C0 #FFEEE0BE #FFEDDFBD #FEEDDEBB #FFECDDBA #FFECDCB8 #FFEBDBB7 #FFEADAB5 #FFEADAB4 #FFE9D9B2 #FFE9D8B1 #FFE8D7AF #FFE7D6AE #FFE7D5AC #FFE6D4AB #FFE6D3A9 #FFE5D3A8 #FFE4D2A7 #FFE4D1A5 #FFE1CEA1 #FFDEC99A #FFDAC594 #FFD7C08E #FFD4BC88" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="177.6" centerY="177.6" radius="177.6"/>
+                  </Fill>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="344" name="Hour Rotor - automation" pivotX="0.5" pivotY="0.5" width="344" x="6" y="6">
+            <Transform mode="TO" target="angle" value="(-(((((([HOUR_1_12] % 12.0)) + ([MINUTE] / 60.0))) * 30.0)))"/>
+            <Group height="344" name="Hour Rotor" pivotX="0.5" pivotY="0.5" width="344" x="0" y="0">
+               <PartImage height="40" name="Hour Rotor - 0" width="41" x="153" y="-5">
+                  <Image resource="875a20382dee48578c250e55109c4cff_d"/>
+               </PartImage>
+               <PartImage height="9" name="Hour Rotor - 1" width="7" x="124" y="2">
+                  <Image resource="9d4e2667c64f44e4b3a0062e55699e35_d"/>
+               </PartImage>
+               <PartImage height="9" name="Hour Rotor - 2" width="7" x="213" y="2">
+                  <Image resource="a973401e428b49c1a618ce398621603e_d"/>
+               </PartImage>
+               <PartImage height="45" name="Hour Rotor - 3" width="44" x="76" y="17">
+                  <Image resource="6027b8e5cf2a468e826aedf319c52325_d"/>
+               </PartImage>
+               <PartImage height="40" name="Hour Rotor - 4" width="30" x="234" y="17">
+                  <Image resource="7cdf152af418462498114cf515ad1259_d"/>
+               </PartImage>
+               <PartImage height="9" name="Hour Rotor - 5" width="9" x="46" y="46">
+                  <Image resource="3e01586d355f4dcc810fdce083d8f957_d"/>
+               </PartImage>
+               <PartImage height="9" name="Hour Rotor - 6" width="9" x="289" y="46">
+                  <Image resource="f010c6b398c6453a8d4106c67b3d8932_d"/>
+               </PartImage>
+               <PartImage height="43" name="Hour Rotor - 7" width="43" x="17" y="76">
+                  <Image resource="f67de3c477c04bb5b9ad7e7c0ac7e3f2_d"/>
+               </PartImage>
+               <PartImage height="31" name="Hour Rotor - 8" width="40" x="287" y="80">
+                  <Image resource="ba024cf14bbb46b78bdb81e87c25289b_d"/>
+               </PartImage>
+               <PartImage height="7" name="Hour Rotor - 9" width="9" x="2" y="124">
+                  <Image resource="c3cb0bd1b4f74b2095027e7ee0c1fad3_d"/>
+               </PartImage>
+               <PartImage height="7" name="Hour Rotor - 10" width="9" x="333" y="124">
+                  <Image resource="72bc9676ca314b76ab09513871f98b93_d"/>
+               </PartImage>
+               <PartImage height="20" name="Hour Rotor - 11" width="41" x="-6" y="161">
+                  <Image resource="1547db1c1cb5448aa2006de6fc516daa_d"/>
+               </PartImage>
+               <PartImage height="18" name="Hour Rotor - 12" width="40" x="309" y="163">
+                  <Image resource="e5dd7047f32f40808d53caf477f112ee_d"/>
+               </PartImage>
+               <PartImage height="7" name="Hour Rotor - 13" width="9" x="2" y="213">
+                  <Image resource="67db413b8e004312bc66d0b36d1d3bfc_d"/>
+               </PartImage>
+               <PartImage height="7" name="Hour Rotor - 14" width="9" x="333" y="213">
+                  <Image resource="31e629c9232f4232a1c448cc1a0b49a4_d"/>
+               </PartImage>
+               <PartImage height="29" name="Hour Rotor - 15" width="38" x="17" y="234">
+                  <Image resource="c50c83f5ddb04d99b6b16ec6dd06f590_d"/>
+               </PartImage>
+               <PartImage height="28" name="Hour Rotor - 16" width="41" x="286" y="235">
+                  <Image resource="4a5613b7c0ab4e19ad9f33b00a0821da_d"/>
+               </PartImage>
+               <PartImage height="40" name="Hour Rotor - 17" width="27" x="236" y="287">
+                  <Image resource="41260014f886418ebb1ffafadaa8869d_d"/>
+               </PartImage>
+               <PartImage height="9" name="Hour Rotor - 18" width="9" x="46" y="289">
+                  <Image resource="47e10c90b5eb454cbea48865fb831e38_d"/>
+               </PartImage>
+               <PartImage height="9" name="Hour Rotor - 19" width="9" x="289" y="289">
+                  <Image resource="fe3b0d57c6c54d8abe15bfad4e444c7a_d"/>
+               </PartImage>
+               <PartImage height="35" name="Hour Rotor - 20" width="28" x="80" y="292">
+                  <Image resource="303683d155984e57aa94216f07eb6833_d"/>
+               </PartImage>
+               <PartImage height="40" name="Hour Rotor - 21" width="20" x="161" y="309">
+                  <Image resource="0ca798a4e2904cc68fe675d04755e23f_d"/>
+               </PartImage>
+               <PartImage height="9" name="Hour Rotor - 22" width="7" x="124" y="333">
+                  <Image resource="8273471f6b2f40729f17003e6d8d091e_d"/>
+               </PartImage>
+               <PartImage height="9" name="Hour Rotor - 23" width="7" x="213" y="333">
+                  <Image resource="43e8f27f317443448e978f584b9ec90f_d"/>
+               </PartImage>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="503" name="Emerald Dial Plate" pivotX="0.49900597" pivotY="0.49304175" width="503" x="-11" y="-8">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="504" name="Emerald Dial Plate - 0" width="504" x="0" y="0">
+            <Image resource="0669dba244aa447bbc0bb01586f14233_d"/>
+         </PartImage>
+      </Group>
+      <Group height="252" name="Morsel Floors" pivotX="0.5140562" pivotY="0.36507937" width="249" x="112" y="148">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="248" name="Morsel Floors - 0" width="246" x="1" y="2">
+            <Image resource="a51e80bc922b4db2b495063d2dd9add3_d"/>
+         </PartImage>
+      </Group>
+      <Group height="248" name="Tincture Extraction" pivotX="0.51428574" pivotY="0.36290324" width="245" x="114" y="150">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="73" name="Battery Core - automation" pivotX="0.5" pivotY="0.49863005" width="72" x="90" y="92">
+            <Group height="73" name="Battery Core" pivotX="0.5" pivotY="0.5" width="72" x="0" y="0">
+               <PartDraw alpha="172" height="73" width="72" x="0" y="0">
+                  <Transform target="alpha" value="((0.48 + (0.4 * ((clamp(100.0, -1000000000000000000.0, (clamp(0.0, [BATTERY_PERCENT], 1000000000000000000.0))) / 100.0))))) * 255"/>
+                  <Ellipse height="73.0" width="72.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-36.0) * ((0.62 + (0.44 * ((clamp(100.0, -1000000000000000000.0, (clamp(0.0, [BATTERY_PERCENT], 1000000000000000000.0))) / 100.0))))) + 36.0"/>
+                     <Transform target="width" value="((36.0) * ((0.62 + (0.44 * ((clamp(100.0, -1000000000000000000.0, (clamp(0.0, [BATTERY_PERCENT], 1000000000000000000.0))) / 100.0))))) + 36.0) - ((-36.0) * ((0.62 + (0.44 * ((clamp(100.0, -1000000000000000000.0, (clamp(0.0, [BATTERY_PERCENT], 1000000000000000000.0))) / 100.0))))) + 36.0)"/>
+                     <Transform target="y" value="(-36.399994) * ((0.62 + (0.44 * ((clamp(100.0, -1000000000000000000.0, (clamp(0.0, [BATTERY_PERCENT], 1000000000000000000.0))) / 100.0))))) + 36.399994"/>
+                     <Transform target="height" value="((36.600006) * ((0.62 + (0.44 * ((clamp(100.0, -1000000000000000000.0, (clamp(0.0, [BATTERY_PERCENT], 1000000000000000000.0))) / 100.0))))) + 36.399994) - ((-36.399994) * ((0.62 + (0.44 * ((clamp(100.0, -1000000000000000000.0, (clamp(0.0, [BATTERY_PERCENT], 1000000000000000000.0))) / 100.0))))) + 36.399994)"/>
+                     <Fill color="#FFFFB824"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="51" name="Core Mid Glow - automation" pivotX="0.5" pivotY="0.4980391" width="52" x="100" y="103">
+            <Group height="51" name="Core Mid Glow" pivotX="0.5" pivotY="0.5" width="52" x="0" y="0">
+               <PartDraw alpha="119" height="51" width="52" x="0" y="0">
+                  <Transform target="alpha" value="((0.42 + (0.34 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) * 255"/>
+                  <Ellipse height="51.0" width="52.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-26.0) * ((0.92 + (0.1 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 26.0"/>
+                     <Transform target="width" value="((26.0) * ((0.92 + (0.1 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 26.0) - ((-26.0) * ((0.92 + (0.1 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 26.0)"/>
+                     <Transform target="y" value="(-25.399994) * ((0.92 + (0.1 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 25.399994"/>
+                     <Transform target="height" value="((25.600006) * ((0.92 + (0.1 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 25.399994) - ((-25.399994) * ((0.92 + (0.1 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 25.399994)"/>
+                     <Fill color="#FFFFDA63"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="29" name="Virtus Jewel - automation" pivotX="0.5" pivotY="0.49655256" width="30" x="111" y="114">
+            <Group height="29" name="Virtus Jewel" pivotX="0.5" pivotY="0.5" width="30" x="0" y="0">
+               <PartDraw alpha="170" height="29" width="30" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 + (0.34 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) * 255"/>
+                  <Ellipse height="29.0" width="30.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-15.0) * ((0.9 + (0.14 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 15.0"/>
+                     <Transform target="width" value="((15.0) * ((0.9 + (0.14 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 15.0) - ((-15.0) * ((0.9 + (0.14 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 15.0)"/>
+                     <Transform target="y" value="(-14.400024) * ((0.9 + (0.14 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 14.400024"/>
+                     <Transform target="height" value="((14.599976) * ((0.9 + (0.14 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 14.400024) - ((-14.400024) * ((0.9 + (0.14 * ((0.5 + (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 14.400024)"/>
+                     <Fill color="#FFFFF3BE"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="83" name="Core Breathing Halo - automation" pivotX="0.5" pivotY="0.49879512" width="82" x="85" y="87">
+            <Group height="83" name="Core Breathing Halo" pivotX="0.5" pivotY="0.5" width="82" x="0" y="0">
+               <PartDraw alpha="206" height="83" width="82" x="0" y="0">
+                  <Transform target="alpha" value="((0.28 + (0.62 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) * 255"/>
+                  <Ellipse height="83.0" width="82.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-41.0) * ((0.93 + (0.1 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 41.0"/>
+                     <Transform target="width" value="((41.0) * ((0.93 + (0.1 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 41.0) - ((-41.0) * ((0.93 + (0.1 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 41.0)"/>
+                     <Transform target="y" value="(-41.399994) * ((0.93 + (0.1 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 41.399994"/>
+                     <Transform target="height" value="((41.600006) * ((0.93 + (0.1 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 41.399994) - ((-41.399994) * ((0.93 + (0.1 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 6000.0)) / 6000.0)))))))))) + 41.399994)"/>
+                     <Stroke cap="BUTT" color="#FFFFDB70" thickness="2.6999998"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="41" name="Morsel Glow 1 - automation" pivotX="0.5000007" pivotY="0.49756083" width="42" x="105" y="0">
+            <Group height="41" name="Morsel Glow 1" pivotX="0.5" pivotY="0.5" width="42" x="0" y="0">
+               <PartDraw alpha="148" height="41" width="42" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="41.0" width="42.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-21.00003) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))))) + 21.00003"/>
+                     <Transform target="width" value="((20.99997) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))))) + 21.00003) - ((-21.00003) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))))) + 21.00003)"/>
+                     <Transform target="y" value="(-20.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))))) + 20.399994"/>
+                     <Transform target="height" value="((20.600006) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))))) + 20.399994) - ((-20.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))))) + 20.399994)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="37" name="Morsel Glow 2 - automation" pivotX="0.5" pivotY="0.5100543" width="36" x="162" y="16">
+            <Group height="37" name="Morsel Glow 2" pivotX="0.5" pivotY="0.5" width="36" x="0" y="0">
+               <PartDraw alpha="118" height="37" width="36" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 5000.0)) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="37.0" width="36.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-18.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 5000.0)) % 12000.0)) / 12000.0)))))))))) + 18.0"/>
+                     <Transform target="width" value="((18.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 5000.0)) % 12000.0)) / 12000.0)))))))))) + 18.0) - ((-18.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 5000.0)) % 12000.0)) / 12000.0)))))))))) + 18.0)"/>
+                     <Transform target="y" value="(-18.87201) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 5000.0)) % 12000.0)) / 12000.0)))))))))) + 18.87201"/>
+                     <Transform target="height" value="((18.12799) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 5000.0)) % 12000.0)) / 12000.0)))))))))) + 18.87201) - ((-18.87201) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 5000.0)) % 12000.0)) / 12000.0)))))))))) + 18.87201)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="47" name="Morsel Glow 3 - automation" pivotX="0.50059605" pivotY="0.4978722" width="47" x="196" y="51">
+            <Group height="47" name="Morsel Glow 3" pivotX="0.5" pivotY="0.5" width="47" x="0" y="0">
+               <PartDraw alpha="55" height="47" width="47" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 10000.0)) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="47.0" width="47.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-23.528015) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 10000.0)) % 12000.0)) / 12000.0)))))))))) + 23.528015"/>
+                     <Transform target="width" value="((23.471985) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 10000.0)) % 12000.0)) / 12000.0)))))))))) + 23.528015) - ((-23.528015) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 10000.0)) % 12000.0)) / 12000.0)))))))))) + 23.528015)"/>
+                     <Transform target="y" value="(-23.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 10000.0)) % 12000.0)) / 12000.0)))))))))) + 23.399994"/>
+                     <Transform target="height" value="((23.600006) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 10000.0)) % 12000.0)) / 12000.0)))))))))) + 23.399994) - ((-23.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 10000.0)) % 12000.0)) / 12000.0)))))))))) + 23.399994)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="23" name="Morsel Glow 4 - automation" pivotX="0.5" pivotY="0.49565324" width="22" x="223" y="117">
+            <Group height="23" name="Morsel Glow 4" pivotX="0.5" pivotY="0.5" width="22" x="0" y="0">
+               <PartDraw alpha="222" height="23" width="22" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 3000.0)) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="23.0" width="22.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-11.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 3000.0)) % 12000.0)) / 12000.0)))))))))) + 11.0"/>
+                     <Transform target="width" value="((11.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 3000.0)) % 12000.0)) / 12000.0)))))))))) + 11.0) - ((-11.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 3000.0)) % 12000.0)) / 12000.0)))))))))) + 11.0)"/>
+                     <Transform target="y" value="(-11.400024) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 3000.0)) % 12000.0)) / 12000.0)))))))))) + 11.400024"/>
+                     <Transform target="height" value="((11.599976) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 3000.0)) % 12000.0)) / 12000.0)))))))))) + 11.400024) - ((-11.400024) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 3000.0)) % 12000.0)) / 12000.0)))))))))) + 11.400024)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="23" name="Morsel Glow 5 - automation" pivotX="0.501218" pivotY="0.4956519" width="23" x="208" y="171">
+            <Group height="23" name="Morsel Glow 5" pivotX="0.5" pivotY="0.5" width="23" x="0" y="0">
+               <PartDraw alpha="40" height="23" width="23" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 8000.0)) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="23.0" width="23.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-11.528015) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 8000.0)) % 12000.0)) / 12000.0)))))))))) + 11.528015"/>
+                     <Transform target="width" value="((11.471985) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 8000.0)) % 12000.0)) / 12000.0)))))))))) + 11.528015) - ((-11.528015) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 8000.0)) % 12000.0)) / 12000.0)))))))))) + 11.528015)"/>
+                     <Transform target="y" value="(-11.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 8000.0)) % 12000.0)) / 12000.0)))))))))) + 11.399994"/>
+                     <Transform target="height" value="((11.600006) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 8000.0)) % 12000.0)) / 12000.0)))))))))) + 11.399994) - ((-11.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 8000.0)) % 12000.0)) / 12000.0)))))))))) + 11.399994)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="32" name="Morsel Glow 6 - automation" pivotX="0.5" pivotY="0.49775028" width="32" x="164" y="206">
+            <Group height="32" name="Morsel Glow 6" pivotX="0.5" pivotY="0.5" width="32" x="0" y="0">
+               <PartDraw alpha="203" height="32" width="32" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 1000.0)) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="32.0" width="32.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-16.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 1000.0)) % 12000.0)) / 12000.0)))))))))) + 16.0"/>
+                     <Transform target="width" value="((16.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 1000.0)) % 12000.0)) / 12000.0)))))))))) + 16.0) - ((-16.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 1000.0)) % 12000.0)) / 12000.0)))))))))) + 16.0)"/>
+                     <Transform target="y" value="(-15.928009) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 1000.0)) % 12000.0)) / 12000.0)))))))))) + 15.928009"/>
+                     <Transform target="height" value="((16.071991) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 1000.0)) % 12000.0)) / 12000.0)))))))))) + 15.928009) - ((-15.928009) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 1000.0)) % 12000.0)) / 12000.0)))))))))) + 15.928009)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="23" name="Morsel Glow 7 - automation" pivotX="0.5" pivotY="0.4956519" width="22" x="115" y="225">
+            <Group height="23" name="Morsel Glow 7" pivotX="0.5" pivotY="0.5" width="22" x="0" y="0">
+               <PartDraw alpha="70" height="23" width="22" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 6000.0)) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="23.0" width="22.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-11.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 6000.0)) % 12000.0)) / 12000.0)))))))))) + 11.0"/>
+                     <Transform target="width" value="((11.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 6000.0)) % 12000.0)) / 12000.0)))))))))) + 11.0) - ((-11.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 6000.0)) % 12000.0)) / 12000.0)))))))))) + 11.0)"/>
+                     <Transform target="y" value="(-11.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 6000.0)) % 12000.0)) / 12000.0)))))))))) + 11.399994"/>
+                     <Transform target="height" value="((11.600006) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 6000.0)) % 12000.0)) / 12000.0)))))))))) + 11.399994) - ((-11.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 6000.0)) % 12000.0)) / 12000.0)))))))))) + 11.399994)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="46" name="Morsel Glow 8 - automation" pivotX="0.5" pivotY="0.498435" width="46" x="49" y="199">
+            <Group height="46" name="Morsel Glow 8" pivotX="0.5" pivotY="0.5" width="46" x="0" y="0">
+               <PartDraw alpha="91" height="46" width="46" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 11000.0)) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="46.0" width="46.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-23.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 11000.0)) % 12000.0)) / 12000.0)))))))))) + 23.0"/>
+                     <Transform target="width" value="((23.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 11000.0)) % 12000.0)) / 12000.0)))))))))) + 23.0) - ((-23.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 11000.0)) % 12000.0)) / 12000.0)))))))))) + 23.0)"/>
+                     <Transform target="y" value="(-22.928009) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 11000.0)) % 12000.0)) / 12000.0)))))))))) + 22.928009"/>
+                     <Transform target="height" value="((23.071991) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 11000.0)) % 12000.0)) / 12000.0)))))))))) + 22.928009) - ((-22.928009) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 11000.0)) % 12000.0)) / 12000.0)))))))))) + 22.928009)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="32" name="Morsel Glow 9 - automation" pivotX="0.49915197" pivotY="0.5124998" width="33" x="16" y="166">
+            <Group height="32" name="Morsel Glow 9" pivotX="0.5" pivotY="0.5" width="33" x="0" y="0">
+               <PartDraw alpha="177" height="32" width="33" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 4000.0)) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="32.0" width="33.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-16.472015) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 4000.0)) % 12000.0)) / 12000.0)))))))))) + 16.472015"/>
+                     <Transform target="width" value="((16.527985) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 4000.0)) % 12000.0)) / 12000.0)))))))))) + 16.472015) - ((-16.472015) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 4000.0)) % 12000.0)) / 12000.0)))))))))) + 16.472015)"/>
+                     <Transform target="y" value="(-16.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 4000.0)) % 12000.0)) / 12000.0)))))))))) + 16.399994"/>
+                     <Transform target="height" value="((15.600006) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 4000.0)) % 12000.0)) / 12000.0)))))))))) + 16.399994) - ((-16.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 4000.0)) % 12000.0)) / 12000.0)))))))))) + 16.399994)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="37" name="Morsel Glow 10 - automation" pivotX="0.5" pivotY="0.49729794" width="36" x="0" y="110">
+            <Group height="37" name="Morsel Glow 10" pivotX="0.5" pivotY="0.5" width="36" x="0" y="0">
+               <PartDraw alpha="41" height="37" width="36" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="37.0" width="36.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-18.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 12000.0)) / 12000.0)))))))))) + 18.0"/>
+                     <Transform target="width" value="((18.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 12000.0)) / 12000.0)))))))))) + 18.0) - ((-18.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 12000.0)) / 12000.0)))))))))) + 18.0)"/>
+                     <Transform target="y" value="(-18.400024) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 12000.0)) / 12000.0)))))))))) + 18.400024"/>
+                     <Transform target="height" value="((18.599976) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 12000.0)) / 12000.0)))))))))) + 18.400024) - ((-18.400024) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 12000.0)) / 12000.0)))))))))) + 18.400024)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="27" name="Morsel Glow 11 - automation" pivotX="0.49896297" pivotY="0.49629608" width="27" x="19" y="61">
+            <Group height="27" name="Morsel Glow 11" pivotX="0.5" pivotY="0.5" width="27" x="0" y="0">
+               <PartDraw alpha="233" height="27" width="27" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 2000.0)) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="27.0" width="27.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-13.472) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 2000.0)) % 12000.0)) / 12000.0)))))))))) + 13.472"/>
+                     <Transform target="width" value="((13.528) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 2000.0)) % 12000.0)) / 12000.0)))))))))) + 13.472) - ((-13.472) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 2000.0)) % 12000.0)) / 12000.0)))))))))) + 13.472)"/>
+                     <Transform target="y" value="(-13.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 2000.0)) % 12000.0)) / 12000.0)))))))))) + 13.399994"/>
+                     <Transform target="height" value="((13.600006) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 2000.0)) % 12000.0)) / 12000.0)))))))))) + 13.399994) - ((-13.399994) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 2000.0)) % 12000.0)) / 12000.0)))))))))) + 13.399994)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="32" name="Morsel Glow 12 - automation" pivotX="0.5" pivotY="0.49599934" width="32" x="56" y="19">
+            <Group height="32" name="Morsel Glow 12" pivotX="0.5" pivotY="0.5" width="32" x="0" y="0">
+               <PartDraw alpha="45" height="32" width="32" x="0" y="0">
+                  <Transform target="alpha" value="((0.16 + (0.76 * pow((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 7000.0)) % 12000.0)) / 12000.0)))))), 1.6)))) * 255"/>
+                  <Ellipse height="32.0" width="32.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-16.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 7000.0)) % 12000.0)) / 12000.0)))))))))) + 16.0"/>
+                     <Transform target="width" value="((16.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 7000.0)) % 12000.0)) / 12000.0)))))))))) + 16.0) - ((-16.0) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 7000.0)) % 12000.0)) / 12000.0)))))))))) + 16.0)"/>
+                     <Transform target="y" value="(-15.871979) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 7000.0)) % 12000.0)) / 12000.0)))))))))) + 15.871979"/>
+                     <Transform target="height" value="((16.128021) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 7000.0)) % 12000.0)) / 12000.0)))))))))) + 15.871979) - ((-15.871979) * ((0.76 + (0.19 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 7000.0)) % 12000.0)) / 12000.0)))))))))) + 15.871979)"/>
+                     <Fill color="#FFFFC229"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="255" name="Morsel Bezels" pivotX="0.515873" pivotY="0.36862746" width="252" x="110" y="146">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="45" name="Morsel Bezels - 0" width="45" x="107" y="2">
+            <Image resource="6f547e1e0ff34fdbb701e7b4a1e3573e_d"/>
+         </PartImage>
+         <PartImage height="235" name="Morsel Bezels - 1" width="249" x="2" y="18">
+            <Image resource="1dd249e0cfe64172a0a70d4be1966bab_d"/>
+         </PartImage>
+      </Group>
+      <Group height="17" name="Perimeter Seconds Bead" pivotX="0.5" pivotY="14.058824" width="18" x="231" y="1">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="14" name="Perimeter Seconds Bead - 0" width="14" x="2" y="2">
+            <Image resource="f93738328d9141728359d6214706a858_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>
