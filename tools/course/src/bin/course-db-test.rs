@@ -21,7 +21,7 @@ use course::session::{Browser, Security, Write};
 use course::store::{self, Access, Outcome, Release, Session};
 use hmac::{Hmac, Mac};
 use serde_json::{Value, json};
-use sha2::Sha256;
+use sha2::{Digest, Sha256};
 use sqlx::postgres::{PgConnectOptions, PgPoolOptions, PgSslMode};
 use sqlx::{Connection, PgConnection, PgPool};
 use tokio::sync::Barrier;
@@ -110,9 +110,12 @@ async fn run(directory: &Path) -> TestResult {
         .execute(&mut admin)
         .await?;
     let owner = pool(directory, "course_owner").await?;
-    store::migrate(&owner).await?;
     let web = pool(directory, "course_web").await?;
+    assert!(!matches!(store::check_schema(&web).await, Ok(true)));
+    store::migrate(&owner).await?;
     let jobs = pool(directory, "course_jobs").await?;
+
+    reader_journey(&owner, &web).await?;
 
     let ids = [lesson(1), lesson(2), lesson(3)];
     let release = Release::new(EDITION, &ids).unwrap();
@@ -1624,4 +1627,345 @@ fn assert_denied(result: Result<sqlx::postgres::PgQueryResult, sqlx::Error>) {
             .as_deref(),
         Some("42501")
     );
+}
+
+async fn reader_journey(owner: &PgPool, web: &PgPool) -> TestResult {
+    use axum::body::{Body, to_bytes};
+    use axum::http::{Method, Request, StatusCode, header};
+    use course::edition::{Casting, Lesson, Source};
+    use course::http::{App, router};
+    use course::inventory::{Inventory, VERSION, activate};
+
+    use tower::ServiceExt;
+    use tracing::instrument::WithSubscriber;
+
+    #[derive(Clone, Default)]
+    struct Warnings(std::sync::Arc<Mutex<Vec<u8>>>);
+
+    impl std::io::Write for Warnings {
+        fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+            self.0.lock().unwrap().extend_from_slice(bytes);
+            Ok(bytes.len())
+        }
+
+        fn flush(&mut self) -> std::io::Result<()> {
+            Ok(())
+        }
+    }
+
+    fn package(parent: &Path, label: &str, count: u32) -> TestResult<(PathBuf, String)> {
+        let path = parent.join(label);
+        std::fs::create_dir(&path)?;
+        let mut files = std::collections::BTreeMap::new();
+        let mut lessons = Vec::new();
+        for n in 1..=count {
+            std::fs::create_dir(path.join(n.to_string()))?;
+            for (file, bytes) in [
+                ("index.html", b"<h1>Invented lesson text</h1>".as_slice()),
+                ("video.mp4", b"invented demonstration bytes".as_slice()),
+            ] {
+                let name = format!("{n}/{file}");
+                std::fs::write(path.join(&name), bytes)?;
+                files.insert(name, format!("{:x}", Sha256::digest(bytes)));
+            }
+            lessons.push(Lesson {
+                number: lesson(n),
+                source: Source::Station(Casting {
+                    seq: n - 1,
+                    slug: format!("{n}-invented"),
+                    position: 2,
+                }),
+                starts_new_pass: false,
+            });
+        }
+        let mut inventory = Inventory {
+            version: VERSION,
+            source_revision: "a".repeat(40),
+            review_digest: String::new(),
+            lessons,
+            reviewed_inputs: Default::default(),
+            files,
+        };
+        inventory.review_digest = inventory.digest()?;
+        std::fs::write(path.join("inventory.json"), serde_json::to_vec(&inventory)?)?;
+        Ok((path, inventory.review_digest))
+    }
+
+    assert!(store::check_schema(web).await?);
+    let temp = tempfile::tempdir()?;
+    let root = temp.path().join("editions");
+    std::fs::create_dir(&root)?;
+    let (release, digest) = package(temp.path(), "approved", 2)?;
+    assert!(
+        activate(owner, &release, &root, &"b".repeat(64))
+            .await
+            .is_err()
+    );
+    assert_eq!(store::active_digest(web).await?, None);
+    let (tampered, tampered_digest) = package(temp.path(), "tampered", 2)?;
+    std::fs::write(tampered.join("2/video.mp4"), b"changed")?;
+    assert!(
+        activate(owner, &tampered, &root, &tampered_digest)
+            .await
+            .is_err()
+    );
+    assert_eq!(store::active_digest(web).await?, None);
+    tokio::try_join!(
+        activate(owner, &release, &root, &digest),
+        activate(owner, &release, &root, &digest),
+    )
+    .map_err(|error| format!("concurrent activation of the same edition failed: {error}"))?;
+    assert_eq!(store::active_digest(web).await?, Some(digest.clone()));
+
+    let fixture = member(owner, 64).await?;
+    let security = Security::new([67; 32], COURSE_ORIGIN).unwrap();
+    let mail = RecordedMail::default();
+    let purchases = TestPurchases::new();
+    let clock = || utc("2026-12-18T20:00:00Z");
+    let login = Login::new(
+        web.clone(),
+        security.clone(),
+        purchases.key.seller,
+        Environment::Sandbox,
+    )
+    .await?;
+    let mut devices = Vec::new();
+    for scope in [b"reader device A", b"reader device B"] {
+        let browser = security.challenge()?;
+        let mailbox = "fixture-64@example.invalid";
+        login
+            .request(form(&browser), mailbox, scope, &purchases, &mail, &clock)
+            .await;
+        devices.push(
+            login
+                .complete(form(&browser), &mail.code(mailbox), &purchases, &clock)
+                .await?
+                .expect("fixture session"),
+        );
+    }
+    let app = router(App {
+        pool: web.clone(),
+        security,
+        login,
+        purchases,
+        sender: mail,
+        clock,
+        editions: root.clone(),
+        help: "https://course.example.invalid/help/".to_owned(),
+        webhook: None,
+    });
+    let request =
+        |method, path: &str, device: Option<usize>, range: Option<&str>, fields: Option<String>| {
+            let mut builder = Request::builder().method(method).uri(path);
+            if let Some(device) = device {
+                builder = builder.header(
+                    header::COOKIE,
+                    format!("__Host-course={}", devices[device].handle),
+                );
+            }
+            if let Some(range) = range {
+                builder = builder.header(header::RANGE, range);
+            }
+            if fields.is_some() {
+                builder = builder
+                    .header(header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+                    .header(header::ORIGIN, COURSE_ORIGIN);
+            }
+            app.clone().oneshot(
+                builder
+                    .body(Body::from(fields.unwrap_or_default()))
+                    .unwrap(),
+            )
+        };
+    for (method, path, range) in [
+        (Method::GET, "/course/lessons/2/", None),
+        (Method::GET, "/course/lessons/2/video.mp4", None),
+        (
+            Method::HEAD,
+            "/course/lessons/2/video.mp4",
+            Some("bytes=1-4"),
+        ),
+        (
+            Method::GET,
+            "/course/lessons/2/video.mp4",
+            Some("bytes=1-4"),
+        ),
+    ] {
+        let result = request(method, path, Some(0), range, None).await?;
+        assert_eq!(result.status(), StatusCode::FORBIDDEN);
+        assert_eq!(result.headers()[header::CACHE_CONTROL], "private, no-store");
+        assert_eq!(result.headers()[header::REFERRER_POLICY], "no-referrer");
+        assert!(!result.headers().contains_key(header::CONTENT_RANGE));
+        let body = to_bytes(result.into_body(), 100_000).await?;
+        assert!(!String::from_utf8_lossy(&body).contains("Invented lesson text"));
+        assert!(!String::from_utf8_lossy(&body).contains("invented demonstration"));
+    }
+    let home = request(Method::GET, "/course/", Some(0), None, None).await?;
+    assert_eq!(home.status(), StatusCode::OK);
+    let poll = request(Method::GET, "/progress/", Some(0), None, None).await?;
+    assert_eq!(poll.status(), StatusCode::OK);
+    let prefetch = Request::builder()
+        .uri("/course/lessons/1/")
+        .header("sec-purpose", "prefetch")
+        .header(
+            header::COOKIE,
+            format!("__Host-course={}", devices[0].handle),
+        )
+        .body(Body::empty())?;
+    assert_eq!(
+        app.clone().oneshot(prefetch).await?.status(),
+        StatusCode::FORBIDDEN
+    );
+    assert_revision(owner, &fixture, 0).await?;
+
+    let write = |path, n, revision, zone| {
+        let fields = format!(
+            "token={}&number={n}&revision={revision}{zone}",
+            devices[0].form_token
+        );
+        request(Method::POST, path, Some(0), None, Some(fields))
+    };
+    assert_eq!(
+        write("/progress/begin", 1, 0, "&zone=UTC").await?.status(),
+        StatusCode::SEE_OTHER
+    );
+    assert_eq!(
+        write("/progress/complete", 1, 1, "").await?.status(),
+        StatusCode::SEE_OTHER
+    );
+    assert_eq!(
+        write("/progress/next", 2, 2, "").await?.status(),
+        StatusCode::SEE_OTHER
+    );
+    assert_revision(owner, &fixture, 2).await?;
+
+    let video = "/course/lessons/1/video.mp4";
+    let response = request(Method::GET, video, None, Some("bytes=1-4"), None).await?;
+    assert_eq!(response.status(), StatusCode::SEE_OTHER);
+    assert!(!response.headers().contains_key(header::CONTENT_RANGE));
+    let response = request(Method::GET, video, Some(1), Some("bytes=1-4"), None).await?;
+    assert_eq!(response.status(), StatusCode::PARTIAL_CONTENT);
+    assert_eq!(to_bytes(response.into_body(), 100).await?.as_ref(), b"nven");
+    let active_video = root.join(&digest).join("1/video.mp4");
+    let warnings = Warnings::default();
+    let subscriber = tracing_subscriber::fmt()
+        .with_max_level(tracing::Level::WARN)
+        .with_ansi(false)
+        .with_writer({
+            let warnings = warnings.clone();
+            move || warnings.clone()
+        })
+        .finish();
+    std::fs::set_permissions(&active_video, std::fs::Permissions::from_mode(0o000))?;
+    let response = request(Method::GET, video, Some(1), None, None)
+        .with_subscriber(subscriber)
+        .await;
+    std::fs::set_permissions(&active_video, std::fs::Permissions::from_mode(0o440))?;
+    assert_eq!(response?.status(), StatusCode::SERVICE_UNAVAILABLE);
+    let warning = String::from_utf8(warnings.0.lock().unwrap().clone())?;
+    assert!(
+        warning.contains("course request failed operation=\"open lesson file\""),
+        "unreadable lesson video did not emit an operation-specific warning: {warning}"
+    );
+    let response = request(Method::GET, "/course/", Some(1), None, None).await?;
+    let html = to_bytes(response.into_body(), 100_000).await?;
+    assert!(String::from_utf8_lossy(&html).contains("Completed lessons: 1"));
+    let response = request(Method::GET, "/course/lessons/3/", Some(1), None, None).await?;
+    assert_eq!(response.status(), StatusCode::NOT_FOUND);
+
+    let (short, short_digest) = package(temp.path(), "short", 1)?;
+    assert!(activate(owner, &short, &root, &short_digest).await.is_err());
+    assert_eq!(store::active_digest(web).await?, Some(digest.clone()));
+    let (append, append_digest) = package(temp.path(), "append", 3)?;
+    // Simulate an interruption after promotion and before the pointer commits.
+    let (promoted, promoted_digest) = package(temp.path(), "promoted", 3)?;
+    assert_eq!(promoted_digest, append_digest);
+    let destination = root.join(&append_digest);
+    std::fs::rename(promoted, &destination)?;
+    let promoted_video = destination.join("3/video.mp4");
+    std::fs::write(&promoted_video, b"changed after promotion")?;
+    let mut edition_lock = owner.begin().await?;
+    sqlx::query("SELECT digest FROM active_edition WHERE singleton FOR UPDATE")
+        .execute(&mut *edition_lock)
+        .await?;
+    let error = tokio::time::timeout(
+        Duration::from_secs(3),
+        activate(owner, &append, &root, &append_digest),
+    )
+    .await
+    .expect("activation waited for the edition lock before rejecting corrupt files")
+    .expect_err("activation accepted changed bytes in a promoted edition");
+    edition_lock.rollback().await?;
+    assert_eq!(
+        error
+            .downcast_ref::<std::io::Error>()
+            .map(std::io::Error::kind),
+        Some(std::io::ErrorKind::InvalidData)
+    );
+    assert_eq!(store::active_digest(web).await?, Some(digest.clone()));
+
+    std::fs::copy(append.join("3/video.mp4"), promoted_video)?;
+    let ids = [lesson(1), lesson(2)];
+    let stale = Release::new(&digest, &ids).unwrap();
+    let tomorrow = || utc("2026-12-19T20:00:00Z");
+    let mut hold = owner.begin().await?;
+    sqlx::query("SELECT id FROM members WHERE id = $1 FOR NO KEY UPDATE")
+        .bind(fixture.member_id)
+        .execute(&mut *hold)
+        .await?;
+    let activate_before_opening = async {
+        activate(owner, &append, &root, &append_digest)
+            .await
+            .map_err(|error| format!("activation retry rejected intact promoted bytes: {error}"))?;
+        hold.commit().await?;
+        Ok::<(), Box<dyn Error>>(())
+    };
+    let (opening, activate) = tokio::join!(
+        store::apply(
+            web,
+            &fixture,
+            command(2, 2, Action::OpenNext),
+            Some(&stale),
+            &tomorrow
+        ),
+        activate_before_opening,
+    );
+    activate?;
+    assert_eq!(
+        store::active_digest(web).await?.as_deref(),
+        Some(append_digest.as_str())
+    );
+    assert!(matches!(opening?, Outcome::EditionUnavailable(_)));
+    assert_revision(owner, &fixture, 2).await?;
+    let response = request(Method::GET, "/course/lessons/1/", Some(1), None, None).await?;
+    assert_eq!(response.status(), StatusCode::OK);
+    let bundle = course::inventory::Bundle::active(&root, &append_digest)?;
+    assert!(matches!(
+        store::apply(
+            web,
+            &fixture,
+            command(2, 2, Action::OpenNext),
+            Some(&bundle.release()),
+            &tomorrow
+        )
+        .await?,
+        Outcome::Changed(_)
+    ));
+    sqlx::query("DELETE FROM members WHERE id = $1")
+        .bind(fixture.member_id)
+        .execute(owner)
+        .await?;
+    let watermark: i64 =
+        sqlx::query_scalar("SELECT number FROM course_opening_watermark WHERE singleton")
+            .fetch_one(owner)
+            .await?;
+    assert_eq!(watermark, 2);
+    println!(
+        "reader denied deep links and ranges before Begin, completed without writing, and returned on another device"
+    );
+    println!("activation refused unreviewed, damaged, shortened, and stale editions");
+    println!("activation retry rejected altered promoted bytes and accepted intact promoted bytes");
+    println!("corrupt retry returned before acquiring the edition lock");
+    println!("an unreadable lesson video returned 503 and logged the failed operation");
+    Ok(())
 }

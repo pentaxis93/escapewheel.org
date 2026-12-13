@@ -16,6 +16,30 @@ pub async fn migrate(owner: &PgPool) -> Result<(), sqlx::migrate::MigrateError> 
     MIGRATIONS.run(owner).await
 }
 
+/// Check the shipped migration versions and checksums without applying any change.
+pub async fn check_schema(pool: &PgPool) -> Result<bool, StoreError> {
+    let applied = sqlx::query_as::<_, (i64, bool, Vec<u8>)>(
+        "SELECT version, success, checksum FROM _sqlx_migrations ORDER BY version",
+    )
+    .fetch_all(pool)
+    .await?;
+    Ok(applied.len() == MIGRATIONS.migrations.len()
+        && applied
+            .iter()
+            .zip(MIGRATIONS.iter())
+            .all(|(row, expected)| {
+                row.0 == expected.version && row.1 && row.2 == expected.checksum.as_ref()
+            }))
+}
+
+pub async fn active_digest(pool: &PgPool) -> Result<Option<String>, StoreError> {
+    Ok(
+        sqlx::query_scalar("SELECT digest FROM active_edition WHERE singleton")
+            .fetch_one(pool)
+            .await?,
+    )
+}
+
 pub struct Session {
     pub member_id: Uuid,
     pub digest: [u8; 32],
@@ -293,6 +317,12 @@ async fn write_place(
         .bind(current.zone.name())
         .bind(i64::from(current.number.0.get()))
         .bind(current.opened)
+        .execute(&mut *connection)
+        .await?;
+        sqlx::query(
+            "UPDATE course_opening_watermark SET number = GREATEST(number, $1) WHERE singleton",
+        )
+        .bind(i64::from(current.number.0.get()))
         .execute(connection)
         .await?;
     }

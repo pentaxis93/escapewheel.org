@@ -82,6 +82,7 @@ impl Cadence {
     }
 }
 
+#[derive(Clone)]
 pub struct Queue {
     pool: PgPool,
     environment: Environment,

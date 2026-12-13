@@ -57,6 +57,11 @@ impl Security {
         })
     }
 
+    pub(crate) fn challenge_form_token(&self, handle: &str) -> Option<String> {
+        let raw = decode(handle)?;
+        Some(URL_SAFE_NO_PAD.encode(self.tag(b"form", &[b"challenge", &raw])))
+    }
+
     pub fn form_token(&self, handle: &str) -> Option<String> {
         let raw = decode(handle)?;
         Some(URL_SAFE_NO_PAD.encode(self.tag(b"form", &[b"session", &raw])))

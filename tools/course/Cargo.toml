@@ -7,10 +7,11 @@ rust-version.workspace = true
 publish.workspace = true
 
 [features]
-author = ["dep:pulldown-cmark", "dep:rustix", "dep:site", "dep:tempfile", "dep:toml"]
-db-test = ["tokio/macros", "tokio/rt-multi-thread", "tokio/sync", "tokio/time"]
+author = ["dep:pulldown-cmark", "dep:rustix", "dep:site", "dep:toml"]
+db-test = ["dep:tower", "tokio/macros", "tokio/rt-multi-thread", "tokio/sync", "tokio/time"]
 
 [dependencies]
+axum = "0.8"
 base64 = "0.22"
 chrono = { version = "0.4", features = ["serde"] }
 chrono-tz = "0.10"
@@ -23,10 +24,13 @@ serde_json.workspace = true
 sha2 = "0.10"
 site = { path = "../site", optional = true }
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres", "chrono", "uuid", "migrate", "macros"] }
-tempfile = { workspace = true, optional = true }
-tokio = { version = "1", features = ["rt"] }
+tempfile.workspace = true
+tokio = { version = "1", features = ["fs", "net", "rt-multi-thread", "time"] }
+tokio-util = { version = "0.7", features = ["io"] }
 toml = { workspace = true, optional = true }
+tower = { version = "0.5", features = ["util"], optional = true }
 tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std"] }
 ureq.workspace = true
 uuid = { version = "1", features = ["serde"] }
 

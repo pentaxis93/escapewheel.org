@@ -286,11 +286,28 @@ impl Author {
             result.push_str(&format!("Changes to {path}\n"));
             if path.ends_with(".html") {
                 if let Some(before) = before {
-                    for line in String::from_utf8_lossy(before).lines() {
+                    let number = path
+                        .split('/')
+                        .next()
+                        .and_then(parse_number)
+                        .ok_or(Error::Inventory)?;
+                    let number =
+                        crate::edition::LessonNo(number.try_into().map_err(|_| Error::Inventory)?);
+                    let page =
+                        crate::reader::lesson_document(number, &String::from_utf8_lossy(before));
+                    for line in page.lines() {
                         result.push_str(&format!("-{line}\n"));
                     }
                 }
-                for line in String::from_utf8_lossy(bytes).lines() {
+                let number = path
+                    .split('/')
+                    .next()
+                    .and_then(parse_number)
+                    .ok_or(Error::Inventory)?;
+                let number =
+                    crate::edition::LessonNo(number.try_into().map_err(|_| Error::Inventory)?);
+                let page = crate::reader::lesson_document(number, &String::from_utf8_lossy(bytes));
+                for line in page.lines() {
                     result.push_str(&format!("+{line}\n"));
                 }
             } else {
@@ -547,8 +564,7 @@ impl Author {
                 .map(|(path, bytes)| (path.clone(), sha256(bytes)))
                 .collect(),
         };
-        inventory.review_digest =
-            sha256(&serde_json::to_vec(&inventory).map_err(|_| Error::Inventory)?);
+        inventory.review_digest = inventory.digest().map_err(|_| Error::Inventory)?;
         Ok(Candidate {
             inventory,
             files,

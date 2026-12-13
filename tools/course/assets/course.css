@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light dark;
+  font: 1.125rem/1.6 system-ui, sans-serif;
+}
+
+body { margin: 0; }
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 5vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3 { line-height: 1.2; }
+
+form, section, nav, footer { margin-block: 1.5rem; }
+
+label { display: block; }
+
+input, select, button {
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: .3em .55em;
+}
+
+form button { margin-block: .4em; }
+
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 1rem;
+}
+
+:focus-visible { outline-offset: .2em; }

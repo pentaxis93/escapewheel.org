@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Guided Practice</title>
+  <link rel="stylesheet" href="/course/assets/course.css">
+</head>
+<body>
+  <main>
+    <h1>Sign in</h1>
+    {{message}}
+    <form method="post" action="/course/sign-in/request">
+      <input type="hidden" name="token" value="{{token}}">
+      <label for="mailbox">Email address</label>
+      <input type="email" name="mailbox" id="mailbox" autocomplete="email" required>
+      <button>Send code</button>
+    </form>
+    <form method="post" action="/course/sign-in/complete">
+      <input type="hidden" name="token" value="{{token}}">
+      <label for="code">Code</label>
+      <input type="text" name="code" id="code" autocomplete="one-time-code" inputmode="numeric" required>
+      <button>Sign in</button>
+    </form>
+    <footer><a href="{{help}}">Help</a></footer>
+  </main>
+</body>
+</html>
