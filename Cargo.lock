@@ -138,6 +138,7 @@ dependencies = [
  "iana-time-zone",
  "js-sys",
  "num-traits",
+ "serde",
  "wasm-bindgen",
  "windows-link",
 ]
@@ -192,18 +193,22 @@ dependencies = [
 name = "course"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "chrono",
  "chrono-tz",
+ "hmac",
  "pulldown-cmark",
  "rustix",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "site",
  "sqlx",
  "tempfile",
  "tokio",
  "toml",
  "tracing",
+ "ureq",
  "uuid",
 ]
 
@@ -2173,6 +2178,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
 dependencies = [
  "js-sys",
+ "serde_core",
  "wasm-bindgen",
 ]
 

@@ -121,6 +121,31 @@ impl TryFrom<PlaceRow> for Place {
 struct Grant {
     verified_until: Option<DateTime<Utc>>,
     confirmed_lapse: Option<DateTime<Utc>>,
+    grant_uncertain: bool,
+}
+
+impl Grant {
+    fn available(&self, now: DateTime<Utc>) -> bool {
+        !self.grant_uncertain
+            && self.confirmed_lapse.is_none()
+            && self.verified_until.is_some_and(|until| now < until)
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Access {
+    Available(Place),
+    Retry,
+    Lapsed,
+    SignedOut,
+}
+
+#[derive(FromRow)]
+struct PlaceAccess {
+    #[sqlx(flatten)]
+    place: PlaceRow,
+    #[sqlx(flatten)]
+    grant: Grant,
 }
 
 #[derive(FromRow)]
@@ -136,21 +161,39 @@ pub async fn read_place(
     session: &Session,
     clock: &impl Clock,
 ) -> Result<Option<Place>, StoreError> {
+    Ok(match read_access(pool, session, clock).await? {
+        Access::Available(place) => Some(place),
+        Access::Retry | Access::Lapsed | Access::SignedOut => None,
+    })
+}
+
+/// Distinguish a confirmed lapse from a pending check for a signed-in reader.
+pub async fn read_access(
+    pool: &PgPool,
+    session: &Session,
+    clock: &impl Clock,
+) -> Result<Access, StoreError> {
     let mut connection = pool.acquire().await?;
-    let row = sqlx::query_as::<_, PlaceRow>(
-        "SELECT p.revision, p.zone, p.number, p.opened, p.complete
+    let now = clock.now();
+    let row = sqlx::query_as::<_, PlaceAccess>(
+        "SELECT p.revision, p.zone, p.number, p.opened, p.complete,
+                m.verified_until, m.confirmed_lapse, m.grant_uncertain
          FROM members m JOIN places p ON p.member_id = m.id
          JOIN sessions s ON s.member_id = m.id
-         WHERE m.id = $1 AND s.digest = $2 AND m.verified_until > $3
-           AND m.confirmed_lapse IS NULL AND s.revoked_at IS NULL
+         WHERE m.id = $1 AND s.digest = $2 AND s.revoked_at IS NULL
            AND s.idle_until > $3 AND s.expires_at > $3",
     )
     .bind(session.member_id)
     .bind(&session.digest[..])
-    .bind(clock.now())
+    .bind(now)
     .fetch_optional(&mut *connection)
     .await?;
-    row.map(TryInto::try_into).transpose()
+    match row {
+        None => Ok(Access::SignedOut),
+        Some(row) if row.grant.available(now) => Ok(Access::Available(row.place.try_into()?)),
+        Some(row) if row.grant.confirmed_lapse.is_some() => Ok(Access::Lapsed),
+        Some(_) => Ok(Access::Retry),
+    }
 }
 
 /// Grant changes acquire the member lock before changing the access boundary.
@@ -164,7 +207,8 @@ pub async fn apply(
 ) -> Result<Outcome, StoreError> {
     let mut tx = pool.begin().await?;
     let Some(grant) = sqlx::query_as::<_, Grant>(
-        "SELECT verified_until, confirmed_lapse FROM members WHERE id = $1 FOR NO KEY UPDATE",
+        "SELECT verified_until, confirmed_lapse, grant_uncertain
+         FROM members WHERE id = $1 FOR NO KEY UPDATE",
     )
     .bind(session.member_id)
     .fetch_optional(&mut *tx)
@@ -198,8 +242,7 @@ pub async fn apply(
     .await?;
 
     let now = clock.now();
-    let access = grant.confirmed_lapse.is_none()
-        && grant.verified_until.is_some_and(|until| now < until)
+    let access = grant.available(now)
         && times.is_some_and(|times| {
             times.revoked_at.is_none() && now < times.idle_until && now < times.expires_at
         });

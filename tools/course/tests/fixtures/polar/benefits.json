@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "id": "10000000-0000-4000-8000-000000000007",
+      "customer_id": "10000000-0000-4000-8000-000000000002",
+      "customer": {
+        "id": "10000000-0000-4000-8000-000000000002",
+        "organization_id": "10000000-0000-4000-8000-000000000001",
+        "type": "individual",
+        "email": "fixture@example.invalid",
+        "deleted_at": null
+      },
+      "subscription_id": "10000000-0000-4000-8000-000000000005",
+      "order_id": null,
+      "member_id": null,
+      "benefit_id": "10000000-0000-4000-8000-000000000006",
+      "benefit": {
+        "id": "10000000-0000-4000-8000-000000000006",
+        "organization_id": "10000000-0000-4000-8000-000000000001",
+        "type": "custom"
+      },
+      "granted_at": "2026-12-01T00:00:00Z",
+      "is_granted": true,
+      "revoked_at": null,
+      "is_revoked": false,
+      "error": null
+    }
+  ],
+  "pagination": {
+    "total_count": 1,
+    "max_page": 1
+  }
+}

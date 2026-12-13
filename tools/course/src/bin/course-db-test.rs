@@ -4,10 +4,19 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::Duration;
 
-use chrono::{DateTime, Utc};
+use base64::{Engine as _, engine::general_purpose::STANDARD};
+use chrono::{DateTime, TimeDelta, Utc};
 use course::edition::LessonNo;
+use course::jobs::{Cadence, CallBudget, Lease, Queue};
+use course::merchant::{CustomerKey, Environment, Snapshot};
 use course::place::{Action, Command, Place};
-use course::store::{self, Outcome, Release, Session};
+use course::polar::{
+    API_VERSION, Config, Delivery, Headers, LookupError, SecretFormat, WebhookVerifier,
+};
+use course::store::{self, Access, Outcome, Release, Session};
+use hmac::{Hmac, Mac};
+use serde_json::{Value, json};
+use sha2::Sha256;
 use sqlx::postgres::{PgConnectOptions, PgPoolOptions, PgSslMode};
 use sqlx::{Connection, PgConnection, PgPool};
 use tokio::sync::Barrier;
@@ -175,6 +184,9 @@ async fn run(directory: &Path) -> TestResult {
     assert_revision(&owner, &revoked, completed.revision).await?;
     println!("revocation under the member lock denied the waiting opening");
 
+    stale_lookup_cannot_restore_revoked_access(&owner, &web, &jobs).await?;
+    routine_backlog_leaves_room_for_registration(&owner, &jobs).await?;
+
     let waiting = member(&owner, 3).await?;
     let completed = prepare(&web, &waiting, &release).await?;
     let request = command(completed.revision, 2, Action::OpenNext);
@@ -251,6 +263,490 @@ async fn run(directory: &Path) -> TestResult {
     Ok(())
 }
 
+const POLAR_SELLER: &str = "10000000-0000-4000-8000-000000000001";
+const POLAR_CUSTOMER: &str = "10000000-0000-4000-8000-000000000002";
+const FIRST_SUBSCRIPTION: &str = "10000000-0000-4000-8000-000000000005";
+const FIRST_GRANT: &str = "10000000-0000-4000-8000-000000000007";
+const FIRST_ORDER: &str = "10000000-0000-4000-8000-000000000008";
+const SECOND_SUBSCRIPTION: &str = "20000000-0000-4000-8000-000000000005";
+const SECOND_GRANT: &str = "20000000-0000-4000-8000-000000000007";
+const SECOND_ORDER: &str = "20000000-0000-4000-8000-000000000008";
+
+async fn stale_lookup_cannot_restore_revoked_access(
+    owner: &PgPool,
+    web: &PgPool,
+    jobs: &PgPool,
+) -> TestResult {
+    let session = member_for(owner, 5, POLAR_SELLER, POLAR_CUSTOMER).await?;
+    let queued: i64 = sqlx::query_scalar("SELECT count(*) FROM refresh WHERE customer = $1")
+        .bind(POLAR_CUSTOMER)
+        .fetch_one(jobs)
+        .await?;
+    assert_eq!(
+        queued, 1,
+        "binding a member also schedules its first reconciliation"
+    );
+    let key = CustomerKey {
+        seller: POLAR_SELLER.parse()?,
+        customer: POLAR_CUSTOMER.parse()?,
+    };
+    let cadence = Cadence::new(
+        TimeDelta::hours(1),
+        TimeDelta::seconds(10),
+        TimeDelta::minutes(10),
+        CallBudget::new(TimeDelta::minutes(1), 1024, 64).unwrap(),
+    )
+    .unwrap();
+    let queue = Queue::initialize(jobs.clone(), Environment::Sandbox, cadence).await?;
+    let inbox = Queue::initialize(web.clone(), Environment::Sandbox, cadence).await?;
+    let Err(wrong_environment) =
+        Queue::initialize(jobs.clone(), Environment::Production, cadence).await
+    else {
+        panic!("one database cannot bind both Polar environments");
+    };
+    let started = utc("2026-12-18T20:00:00Z");
+    let lease_duration = TimeDelta::seconds(10);
+
+    queue.schedule(key, started).await?;
+    let initial = claim_refresh(&queue, started, lease_duration).await?;
+    assert!(
+        queue
+            .finish(&initial, polar_fixture(key, 1, started), &|| started)
+            .await?
+    );
+    assert_eq!(
+        store::read_place(web, &session, &|| started).await?,
+        Some(Place::default())
+    );
+
+    queue.schedule(key, started).await?;
+    let crashed = claim_refresh(&queue, started, lease_duration).await?;
+    let started = started + lease_duration;
+    let replacement = claim_refresh(&queue, started, lease_duration).await?;
+    assert!(
+        !queue
+            .finish(&crashed, polar_fixture(key, 1, started), &|| started)
+            .await?,
+        "a reclaimed lease must reject the earlier generation without a new notice",
+    );
+    assert!(
+        queue
+            .finish(&replacement, polar_fixture(key, 1, started), &|| started)
+            .await?
+    );
+
+    queue.schedule(key, started).await?;
+    let before_recheck = claim_refresh(&queue, started, lease_duration).await?;
+    queue.schedule(key, started).await?;
+    assert!(
+        queue.claim(started, lease_duration, 1).await?.is_empty(),
+        "an explicit recheck must wait for the in-flight lookup",
+    );
+    assert!(
+        !queue
+            .finish(&before_recheck, polar_fixture(key, 0, started), &|| started)
+            .await?,
+        "an explicit recheck must fence out a lookup already in flight",
+    );
+    assert_eq!(
+        store::read_place(web, &session, &|| started).await?,
+        Some(Place::default()),
+    );
+    let recheck = claim_refresh(&queue, started, lease_duration).await?;
+    assert_eq!(recheck.key(), key);
+    assert!(
+        queue
+            .finish(&recheck, polar_fixture(key, 1, started), &|| started)
+            .await?
+    );
+    assert!(
+        wrong_environment.to_string().contains("P0001"),
+        "the database error should carry PostgreSQL's SQLSTATE: {wrong_environment}",
+    );
+
+    let mut rolled_back = web.begin().await?;
+    let queued: bool = sqlx::query_scalar("SELECT queue_course_notice($1, $2, $3, $4, $5)")
+        .bind("sandbox")
+        .bind("revocation")
+        .bind(POLAR_SELLER)
+        .bind(POLAR_CUSTOMER)
+        .bind(started)
+        .fetch_one(&mut *rolled_back)
+        .await?;
+    assert!(queued);
+    rolled_back.rollback().await?;
+    assert_eq!(
+        store::read_place(web, &session, &|| started).await?,
+        Some(Place::default()),
+        "a webhook rolled back before acknowledgment leaves access alone",
+    );
+
+    queue.schedule(key, started).await?;
+    let old = claim_refresh(&queue, started, lease_duration).await?;
+    let notice = signed_notice("revocation", started)?;
+    assert_eq!(
+        inbox
+            .receive_notice(&notice.verifier, notice.headers(), b"{}", started)
+            .await,
+        403,
+    );
+    assert_eq!(
+        inbox
+            .receive_notice(
+                &notice.verifier,
+                notice.headers(),
+                notice.body.as_bytes(),
+                started
+            )
+            .await,
+        202,
+    );
+    assert!(!inbox.accept(notice.verify(started)?).await?);
+    assert_eq!(store::read_place(web, &session, &|| started).await?, None);
+    assert_eq!(
+        store::read_access(web, &session, &|| started).await?,
+        Access::Retry
+    );
+    assert_eq!(confirmed_lapse(jobs, &session).await?, None);
+    assert!(queue.claim(started, lease_duration, 1).await?.is_empty());
+    assert!(
+        !queue
+            .finish(&old, polar_fixture(key, 1, started), &|| started)
+            .await?,
+        "a verified notice must fence out an otherwise unexpired lookup",
+    );
+
+    let reclaimed = started + lease_duration;
+    let current = claim_refresh(&queue, reclaimed, lease_duration).await?;
+    assert!(
+        queue
+            .finish(&current, polar_fixture(key, 0, reclaimed), &|| reclaimed)
+            .await?
+    );
+    assert!(
+        !queue
+            .finish(&old, polar_fixture(key, 1, started), &|| reclaimed)
+            .await?
+    );
+    assert_eq!(store::read_place(web, &session, &|| reclaimed).await?, None);
+    assert_eq!(
+        store::read_access(web, &session, &|| reclaimed).await?,
+        Access::Lapsed
+    );
+    assert_eq!(confirmed_lapse(jobs, &session).await?, Some(reclaimed));
+
+    let later = reclaimed + TimeDelta::seconds(1);
+    assert!(
+        inbox
+            .accept(signed_notice("older-notice", started)?.verify(later)?)
+            .await?
+    );
+    let delayed_notice = claim_refresh(&queue, later, lease_duration).await?;
+    assert!(
+        queue
+            .finish(&delayed_notice, polar_fixture(key, 0, later), &|| later)
+            .await?
+    );
+    assert_eq!(confirmed_lapse(jobs, &session).await?, Some(reclaimed));
+
+    // The independently scheduled poll recovers from missed recovery notices.
+    let routine = later + TimeDelta::hours(2);
+    let recovered = claim_refresh(&queue, routine, lease_duration).await?;
+    assert!(
+        queue
+            .finish(&recovered, polar_fixture(key, 3, routine), &|| routine)
+            .await?
+    );
+    assert_eq!(confirmed_lapse(jobs, &session).await?, None);
+    assert_eq!(
+        store::read_place(web, &session, &|| routine).await?,
+        Some(Place::default())
+    );
+
+    queue.schedule(key, routine).await?;
+    let renewal = claim_refresh(&queue, routine, lease_duration).await?;
+    assert!(
+        queue
+            .finish(&renewal, polar_fixture(key, 2, routine), &|| routine)
+            .await?
+    );
+    let (active, lost): (i64, i64) = sqlx::query_as(
+        "SELECT count(*) FILTER (WHERE lost_at IS NULL),
+                count(*) FILTER (WHERE lost_at IS NOT NULL)
+         FROM course_grants WHERE member_id = $1",
+    )
+    .bind(session.member_id)
+    .fetch_one(jobs)
+    .await?;
+    assert_eq!((active, lost), (1, 1));
+    assert_eq!(
+        store::read_place(web, &session, &|| routine).await?,
+        Some(Place::default())
+    );
+
+    queue.schedule(key, routine).await?;
+    let poll = claim_refresh(&queue, routine, lease_duration).await?;
+    assert!(
+        queue
+            .finish(&poll, Err(LookupError::Unavailable), &|| routine)
+            .await?
+    );
+    assert_eq!(
+        store::read_place(web, &session, &|| routine).await?,
+        Some(Place::default()),
+        "routine outage preserves the verified term",
+    );
+    let expiry = utc("2027-01-01T00:00:00Z");
+    sqlx::query("UPDATE sessions SET idle_until = '2027-02-01T00:00:00Z' WHERE member_id = $1")
+        .bind(session.member_id)
+        .execute(owner)
+        .await?;
+    let expired = claim_refresh(&queue, expiry, lease_duration).await?;
+    assert!(
+        queue
+            .finish(&expired, Err(LookupError::Unavailable), &|| expiry)
+            .await?
+    );
+    assert_eq!(
+        store::read_access(web, &session, &|| expiry).await?,
+        Access::Retry
+    );
+    assert_eq!(store::read_place(web, &session, &|| expiry).await?, None);
+    assert_eq!(confirmed_lapse(jobs, &session).await?, None);
+    let recovered_link = expiry + TimeDelta::minutes(11);
+    let checked = claim_refresh(&queue, recovered_link, lease_duration).await?;
+    assert!(
+        queue
+            .finish(&checked, polar_fixture(key, 0, recovered_link), &|| {
+                recovered_link
+            })
+            .await?
+    );
+    assert_eq!(confirmed_lapse(jobs, &session).await?, Some(expiry));
+
+    println!(
+        "Polar notices, lease reclamation, duplicate terms, and outage preserved grant boundaries"
+    );
+    Ok(())
+}
+
+async fn routine_backlog_leaves_room_for_registration(owner: &PgPool, jobs: &PgPool) -> TestResult {
+    let started = Utc::now() + TimeDelta::days(365);
+    let lease_duration = TimeDelta::seconds(10);
+    let window = TimeDelta::minutes(1);
+    let next_window = started + lease_duration + window;
+    let registration = "30000000-0000-4000-8000-000000000003";
+    let at_term_end = "30000000-0000-4000-8000-000000000004";
+    let explicit = CustomerKey {
+        seller: POLAR_SELLER.parse()?,
+        customer: "30000000-0000-4000-8000-000000000005".parse()?,
+    };
+    sqlx::query(
+        "INSERT INTO refresh (seller, customer, due_at, term_end) VALUES
+         ($1, '30000000-0000-4000-8000-000000000001', $2, NULL),
+         ($1, '30000000-0000-4000-8000-000000000002', $2, NULL),
+         ($1, $3, $4, $4)",
+    )
+    .bind(POLAR_SELLER)
+    .bind(utc("2000-01-01T00:00:00Z"))
+    .bind(at_term_end)
+    .bind(next_window)
+    .execute(owner)
+    .await?;
+    let cadence = Cadence::new(
+        TimeDelta::hours(1),
+        TimeDelta::seconds(10),
+        TimeDelta::minutes(10),
+        CallBudget::new(window, 64, 32).unwrap(),
+    )
+    .unwrap();
+    let first = Queue::initialize(jobs.clone(), Environment::Sandbox, cadence).await?;
+    let second = Queue::initialize(jobs.clone(), Environment::Sandbox, cadence).await?;
+    let (a, b) = tokio::try_join!(
+        first.claim(started, lease_duration, 2),
+        second.claim(started, lease_duration, 2),
+    )?;
+    assert_eq!(
+        a.len() + b.len(),
+        1,
+        "workers share the routine budget while overdue rows remain",
+    );
+
+    member_for(owner, 6, POLAR_SELLER, registration).await?;
+    let registered = claim_refresh(&second, started, lease_duration).await?;
+    assert_eq!(
+        registered.key().customer,
+        registration.parse::<Uuid>()?,
+        "an overdue routine row cannot take precedence over a new registration",
+    );
+    assert!(
+        second
+            .finish(
+                &registered,
+                polar_fixture(registered.key(), 0, started),
+                &|| started,
+            )
+            .await?
+    );
+
+    first
+        .schedule(explicit, next_window - TimeDelta::seconds(1))
+        .await?;
+    assert!(
+        second
+            .claim(next_window - TimeDelta::seconds(1), lease_duration, 3)
+            .await?
+            .is_empty(),
+        "the full budget stays charged after lease expiry and completion",
+    );
+    let ready = second.claim(next_window, lease_duration, 3).await?;
+    let keys: Vec<_> = ready.iter().map(|lease| lease.key().customer).collect();
+    assert_eq!(keys.len(), 2);
+    assert!(keys.contains(&explicit.customer));
+    assert!(keys.contains(&at_term_end.parse()?));
+    println!("Polar call capacity was shared across workers and reserved for priority checks");
+    Ok(())
+}
+
+async fn claim_refresh(
+    queue: &Queue,
+    now: DateTime<Utc>,
+    duration: TimeDelta,
+) -> TestResult<Lease> {
+    Ok(queue
+        .claim(now, duration, 1)
+        .await?
+        .pop()
+        .expect("a refresh was due"))
+}
+
+async fn confirmed_lapse(jobs: &PgPool, session: &Session) -> TestResult<Option<DateTime<Utc>>> {
+    Ok(
+        sqlx::query_scalar("SELECT confirmed_lapse FROM members WHERE id = $1")
+            .bind(session.member_id)
+            .fetch_one(jobs)
+            .await?,
+    )
+}
+
+struct SignedNotice {
+    verifier: WebhookVerifier,
+    id: String,
+    timestamp: String,
+    signature: String,
+    body: String,
+}
+
+impl SignedNotice {
+    fn headers(&self) -> Headers<'_> {
+        Headers {
+            id: &self.id,
+            timestamp: &self.timestamp,
+            signature: &self.signature,
+            api_version: API_VERSION,
+        }
+    }
+
+    fn verify(&self, received: DateTime<Utc>) -> TestResult<Delivery> {
+        Ok(self
+            .verifier
+            .verify(self.headers(), self.body.as_bytes(), received)?
+            .unwrap())
+    }
+}
+
+fn signed_notice(id: &str, sent: DateTime<Utc>) -> TestResult<SignedNotice> {
+    let key = [11; 32];
+    let verifier = WebhookVerifier::new(
+        Environment::Sandbox,
+        POLAR_SELLER.parse()?,
+        &format!("whsec_{}", STANDARD.encode(key)),
+        SecretFormat::Standard,
+    )
+    .unwrap();
+    let body = json!({
+        "type": "customer.state_changed", "api_version": API_VERSION,
+        "data": {"type": "individual", "organization_id": POLAR_SELLER, "id": POLAR_CUSTOMER},
+    })
+    .to_string();
+    let timestamp = sent.timestamp().to_string();
+    let mut mac = Hmac::<Sha256>::new_from_slice(&key).unwrap();
+    mac.update(format!("{id}.{timestamp}.{body}").as_bytes());
+    let signature = format!("v1,{}", STANDARD.encode(mac.finalize().into_bytes()));
+    Ok(SignedNotice {
+        verifier,
+        id: id.to_owned(),
+        timestamp,
+        signature,
+        body,
+    })
+}
+
+fn polar_fixture(key: CustomerKey, terms: u8, now: DateTime<Utc>) -> Result<Snapshot, LookupError> {
+    let config = Config::new(
+        Environment::Sandbox,
+        key.seller,
+        "10000000-0000-4000-8000-000000000003".parse().unwrap(),
+        "10000000-0000-4000-8000-000000000004".parse().unwrap(),
+        "10000000-0000-4000-8000-000000000006".parse().unwrap(),
+        None,
+    )
+    .unwrap();
+    config.lookup_with(key, now, |path, query| {
+        let state = path.ends_with("/state");
+        let grants = path == "/v1/benefit-grants/";
+        let second = path.ends_with(SECOND_SUBSCRIPTION)
+            || query
+                .iter()
+                .any(|(name, value)| *name == "subscription_id" && value == SECOND_SUBSCRIPTION);
+        let fixture = if state {
+            include_str!("../../tests/fixtures/polar/state.json")
+        } else if grants {
+            include_str!("../../tests/fixtures/polar/benefits.json")
+        } else if path.starts_with("/v1/subscriptions/") {
+            include_str!("../../tests/fixtures/polar/subscription.json")
+        } else {
+            assert_eq!(path, "/v1/orders/");
+            include_str!("../../tests/fixtures/polar/orders.json")
+        };
+        let mut value: Value = serde_json::from_str(fixture).unwrap();
+        if state {
+            value["id"] = json!(key.customer);
+            replace_fixture_items(&mut value["active_subscriptions"], terms);
+            replace_fixture_items(&mut value["granted_benefits"], terms);
+        } else if grants {
+            replace_fixture_items(&mut value["items"], terms);
+            value["pagination"]["total_count"] = json!(value["items"].as_array().unwrap().len());
+        } else if second {
+            value = second_fixture(&value);
+        }
+        Ok(serde_json::to_vec(&value).unwrap())
+    })
+}
+
+fn replace_fixture_items(value: &mut Value, terms: u8) {
+    let first = value[0].clone();
+    let second = second_fixture(&first);
+    *value = match terms {
+        0 => json!([]),
+        1 => json!([first]),
+        2 => json!([second]),
+        3 => json!([first, second]),
+        _ => unreachable!(),
+    };
+}
+
+fn second_fixture(value: &Value) -> Value {
+    serde_json::from_str(
+        &value
+            .to_string()
+            .replace(FIRST_SUBSCRIPTION, SECOND_SUBSCRIPTION)
+            .replace(FIRST_GRANT, SECOND_GRANT)
+            .replace(FIRST_ORDER, SECOND_ORDER),
+    )
+    .unwrap()
+}
+
 fn lesson(number: u32) -> LessonNo {
     LessonNo(number.try_into().unwrap())
 }
@@ -268,11 +764,27 @@ fn command(revision: i64, number: u32, action: Action) -> Command {
 }
 
 async fn member(owner: &PgPool, fixture: u8) -> TestResult<Session> {
+    member_for(
+        owner,
+        fixture,
+        "fixture-seller",
+        &format!("invented-{fixture}"),
+    )
+    .await
+}
+
+async fn member_for(
+    owner: &PgPool,
+    fixture: u8,
+    seller: &str,
+    customer: &str,
+) -> TestResult<Session> {
     let member_id: Uuid = sqlx::query_scalar(
         "INSERT INTO members (seller, customer, login, verified_until)
-         VALUES ('fixture-seller', $1, $2, '2027-02-01T00:00:00Z') RETURNING id",
+         VALUES ($1, $2, $3, '2027-02-01T00:00:00Z') RETURNING id",
     )
-    .bind(format!("invented-{fixture}"))
+    .bind(seller)
+    .bind(customer)
     .bind(format!("fixture-{fixture}@example.invalid"))
     .fetch_one(owner)
     .await?;

@@ -1,0 +1,29 @@
+{
+  "id": "10000000-0000-4000-8000-000000000002",
+  "organization_id": "10000000-0000-4000-8000-000000000001",
+  "type": "individual",
+  "email": "fixture@example.invalid",
+  "deleted_at": null,
+  "active_subscriptions": [
+    {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "status": "active",
+      "product_id": "10000000-0000-4000-8000-000000000003",
+      "amount": 0,
+      "currency": "usd",
+      "recurring_interval": "month",
+      "current_period_start": "2026-12-01T00:00:00Z",
+      "current_period_end": "2027-01-01T00:00:00Z",
+      "started_at": "2026-12-01T00:00:00Z",
+      "cancel_at_period_end": false,
+      "ends_at": null
+    }
+  ],
+  "granted_benefits": [
+    {
+      "id": "10000000-0000-4000-8000-000000000007",
+      "benefit_id": "10000000-0000-4000-8000-000000000006",
+      "benefit_type": "custom"
+    }
+  ]
+}
