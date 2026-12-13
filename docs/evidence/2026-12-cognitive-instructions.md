@@ -236,3 +236,67 @@ each entry's facts restored the exact prior bytes. The file list and
 modes left every other entry file, face, and Wheel record intact.
 The site source check passed for all 19 entries. The publication
 check takes this same list in the same order.
+
+## Publication
+
+Patch `d7e59058bab681a88090aa51c1732f4ae104e568` merged
+at `72cb3abf7df5f9edb064132babefbb0c80b2ede1`. An independent
+Gemini 4 Neon High review repeated the inventory and compared the
+39 changed files with the base above. Only the two files per entry
+and this record changed. On the tree that merged, `bin/check` passed,
+including 718 Rust tests, the craft and site checks, the paired
+renders, and the browser suites.
+
+The seed served `pages` at `45d0fc5ebe1ca411629f419b59077bb2452da7fc`,
+built from that source. At 2026-12-12T23:54:39Z all 44 responses from
+[escapewheel.org](https://escapewheel.org/) matched both the published
+files and the local rendering byte for byte. They covered each linked
+page below and its `index.md` twin, [Method](https://escapewheel.org/method/)
+and [its twin](https://escapewheel.org/method/index.md), `/feed.xml`,
+`/sitemap.xml`, `/llms.txt`, and the search index that `/llms.txt` named,
+`/assets/search-f39f64c23908.json`.
+
+All 61 acts were written and added on 2026-12-12. The page,
+twin, and Atom item for each entry gave the introduction, writing
+date, and acts in order. The statement followed them on the page
+and preceded them in the twin and Atom. Removing just the new
+section restored each original Atom body byte for byte. Item IDs,
+publication times, and order matched the earlier feed. The Atom
+update and sitemap date agreed with the day of addition. Each
+search record included the acts once and omitted the heading,
+introduction, and writing date. Removing the acts and normalizing
+the spaces recovered the earlier search text.
+
+By 2026-12-12T23:55:26Z each linked heading had also passed the
+browser checks on the live site. At widths of 390 and 1280 pixels,
+in light and dark themes with scripts off, the links landed on the
+headings, the paragraphs matched their sources and fit the page,
+and the statement followed them. The same 76 checks passed locally.
+
+Twelve of the first 16 pairs differed only at the heading's link
+mark. At 2026-12-13T00:05:55Z, with the mark
+fully visible, all 16 pairs of live and local screenshots matched
+byte for byte. They covered Isobar and its songless sibling Salt & Void,
+Interval, and Unison at both widths in both themes.
+
+| Entry | Acts | Page, twin, Atom, search, sitemap, and browser |
+| --- | ---: | --- |
+| [0-isobar](https://escapewheel.org/entries/0-isobar/#cognitive-instructions) | 3 | Pass |
+| [1-marrow](https://escapewheel.org/entries/1-marrow/#cognitive-instructions) | 4 | Pass |
+| [2-calx](https://escapewheel.org/entries/2-calx/#cognitive-instructions) | 3 | Pass |
+| [3-diastole](https://escapewheel.org/entries/3-diastole/#cognitive-instructions) | 3 | Pass |
+| [4-lamina](https://escapewheel.org/entries/4-lamina/#cognitive-instructions) | 4 | Pass |
+| [5-efflux](https://escapewheel.org/entries/5-efflux/#cognitive-instructions) | 3 | Pass |
+| [6-interval](https://escapewheel.org/entries/6-interval/#cognitive-instructions) | 3 | Pass |
+| [0-salt-and-void](https://escapewheel.org/entries/0-salt-and-void/#cognitive-instructions) | 4 | Pass |
+| [1-panthera](https://escapewheel.org/entries/1-panthera/#cognitive-instructions) | 3 | Pass |
+| [2-datum-zero](https://escapewheel.org/entries/2-datum-zero/#cognitive-instructions) | 4 | Pass |
+| [3-tide-basin](https://escapewheel.org/entries/3-tide-basin/#cognitive-instructions) | 3 | Pass |
+| [4-meniscus](https://escapewheel.org/entries/4-meniscus/#cognitive-instructions) | 3 | Pass |
+| [5-nadir](https://escapewheel.org/entries/5-nadir/#cognitive-instructions) | 3 | Pass |
+| [6-cupel](https://escapewheel.org/entries/6-cupel/#cognitive-instructions) | 3 | Pass |
+| [7-athanor](https://escapewheel.org/entries/7-athanor/#cognitive-instructions) | 3 | Pass |
+| [8-thermal](https://escapewheel.org/entries/8-thermal/#cognitive-instructions) | 3 | Pass |
+| [9-perfusion](https://escapewheel.org/entries/9-perfusion/#cognitive-instructions) | 3 | Pass |
+| [10-diaphane](https://escapewheel.org/entries/10-diaphane/#cognitive-instructions) | 3 | Pass |
+| [9-unison](https://escapewheel.org/entries/9-unison/#cognitive-instructions) | 3 | Pass |
