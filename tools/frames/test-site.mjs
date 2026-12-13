@@ -105,6 +105,13 @@ const directory = p => p.evaluate(() => {
   const hub = document.querySelector(".zones .zone-hub");
   return { hub: hub && box(hub), quarters: [...document.querySelectorAll(".zones .quarters > .zone")].map(box), links: [...document.querySelectorAll(".zones .zone-head a")].map(a => a.getAttribute("href")) };
 });
+// What the directory's zones measure at a wide screen: the Hub across the
+// page above the Quarters, which stand two by two in the Wheel's order; and
+// on a phone, all five in one column in that order.
+const edge = (a, b) => Math.abs(a - b) < 1;
+const hubAcross = z => !!z.hub && z.quarters.length === 4 && z.hub.width >= z.quarters[1].right - z.quarters[0].left - 1;
+const twoByTwo = z => z.quarters.length === 4 && edge(z.quarters[0].left, z.quarters[2].left) && edge(z.quarters[1].left, z.quarters[3].left) && z.quarters[1].left > z.quarters[0].left + 1 && edge(z.quarters[0].top, z.quarters[1].top) && edge(z.quarters[2].top, z.quarters[3].top) && z.quarters[2].top > z.quarters[0].top + 1 && z.hub.bottom <= z.quarters[0].top + 1;
+const oneColumnOf = z => z.quarters.length === 4 && [z.hub, ...z.quarters].every((c, i, all) => edge(c.left, all[0].left) && (i === 0 || c.top >= all[i - 1].bottom - 1));
 const pixels = (p, id) => p.evaluate(i => document.querySelector(`#${i} canvas`).toDataURL(), id);
 // Shown: present and not hidden. Babbie has no system fonts, so text with no
 // web font has no width, and Playwright's isVisible would read it as hidden.
@@ -702,8 +709,8 @@ window.ready = true;
     // columns of two rows, in the Wheel's order, every zone's link leading
     // to its page.
     const zones = await directory(p);
-    check(zones.hub && zones.quarters.length === 4 && zones.hub.width >= zones.quarters[1].right - zones.quarters[0].left - 1, `at 1280 px the Hub stands across the directory, above the Quarters (${JSON.stringify(zones.hub)})`);
-    check(zones.quarters.length === 4 && near(zones.quarters[0].left, zones.quarters[2].left) && near(zones.quarters[1].left, zones.quarters[3].left) && zones.quarters[1].left > zones.quarters[0].left + 1 && near(zones.quarters[0].top, zones.quarters[1].top) && near(zones.quarters[2].top, zones.quarters[3].top) && zones.quarters[2].top > zones.quarters[0].top + 1 && zones.hub.bottom <= zones.quarters[0].top + 1, `at 1280 px the four Quarters stand two by two, in order (${zones.quarters.map(q => `${q.left.toFixed(0)},${q.top.toFixed(0)}`).join(" ")})`);
+    check(hubAcross(zones), `at 1280 px the Hub stands across the directory, above the Quarters (${JSON.stringify(zones.hub)})`);
+    check(twoByTwo(zones), `at 1280 px the four Quarters stand two by two, in order (${zones.quarters.map(q => `${q.left.toFixed(0)},${q.top.toFixed(0)}`).join(" ")})`);
     check(zones.links.join() === ["/wheel/hub/", "/wheel/east/", "/wheel/south/", "/wheel/west/", "/wheel/north/"].join(), `the directory's five links lead to the five domains, in the Wheel's order (${zones.links})`);
     const reached = await p.evaluate(async links => Promise.all(links.map(async href => (await fetch(href)).status)), zones.links);
     check(reached.every(status => status === 200), `every zone link reaches its page (${reached})`);
@@ -793,7 +800,7 @@ window.ready = true;
     // touch target as wide as its cell.
     const zones = await directory(p);
     const stacked = [zones.hub, ...zones.quarters];
-    check(zones.quarters.length === 4 && stacked.every((z, i) => near(z.left, stacked[0].left) && (i === 0 || z.top >= stacked[i - 1].bottom - 1)), `at 390 px the five zones stand in one column, in the Wheel's order (${stacked.map(z => `${z.left.toFixed(0)},${z.top.toFixed(0)}`).join(" ")})`);
+    check(oneColumnOf(zones), `at 390 px the five zones stand in one column, in the Wheel's order (${stacked.map(z => `${z.left.toFixed(0)},${z.top.toFixed(0)}`).join(" ")})`);
     const reached = await p.evaluate(async links => Promise.all(links.map(async href => (await fetch(href)).status)), zones.links);
     check(zones.links.length === 5 && reached.every(status => status === 200), `at 390 px every zone link reaches its page (${reached})`);
     const sideways = await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
@@ -864,6 +871,34 @@ window.ready = true;
     check((await strands(p)).flatMap(l => l.turns).every(t => t.count === 1 && t.shown === 0), `wide at ${zoom}: a station's strand is told by its column, and its tag is kept for a screen reader alone`);
     await context.close();
   }
+  for (const [width, height] of [[1280, 900], [390, 844]]) {
+    // The directory and a pass's ledgers keep their layout in both themes: a
+    // theme's rules must not collapse the Quarters at a wide screen, nor leave
+    // a phone's ledger in two columns.
+    for (const colorScheme of ["light", "dark"]) {
+      const context = await full.newContext({ viewport: { width, height }, colorScheme });
+      const p = await context.newPage();
+      const where = `at ${width} px, in ${colorScheme}`;
+      await p.goto(`${site.origin}/wheel/`);
+      await p.evaluate(() => document.fonts.ready);
+      const zones = await directory(p);
+      if (width === 1280) {
+        check(hubAcross(zones) && twoByTwo(zones), `${where}, the Hub stands across the directory over the four Quarters, two by two in the Wheel's order (${zones.quarters.map(q => `${q.left.toFixed(0)},${q.top.toFixed(0)}`).join(" ")})`);
+      } else {
+        check(oneColumnOf(zones), `${where}, the five zones stand in one column, in the Wheel's order`);
+      }
+      await p.goto(`${site.origin}${hub}`);
+      await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
+      await p.evaluate(() => document.fonts.ready);
+      const ledgers = await turns(p);
+      if (width === 1280) {
+        check(ledgers.length > 0 && ledgers.every(columns) && ledgers.every(across) && ledgers.every(paired), `${where}, each strand of a pass is one column, its workings in order and a clearing and its charging in one row (${ledgers.length} passes)`);
+      } else {
+        check(ledgers.length > 0 && ledgers.every(oneColumn), `${where}, every station of a pass stands in one column, in the Wheel's sequence (${ledgers.length} passes)`);
+      }
+      await context.close();
+    }
+  }
   {
     // A ledger places a working by its strand alone: a pass that opens on
     // its second strand, and closes on two of its first.
@@ -904,26 +939,40 @@ window.ready = true;
     probe.remove();
     return { small, sizes: [...document.querySelectorAll(".station-faces .dial")].map(d => d.getBoundingClientRect().width) };
   });
-  {
-    const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
+  for (const colorScheme of ["light", "dark"]) {
+    const context = await full.newContext({ viewport: { width: 1280, height: 900 }, colorScheme });
+    const p = await context.newPage();
     await p.goto(`${site.origin}/wheel/hub/`);
     await settle(p);
     const rows = await chords(p);
-    check(rows.length === 2 && rows.every(even) && rows.every(ordered) && rows.every(row => row.every(w => Math.abs(w.top - row[0].top) < 1)), `wide, a station's faces stand in one row, of one size and in casting order (${rows.map(r => r.length).join(", ")})`);
-    check(rows.every(together), `wide, a station's faces stand together, a gap apart (${rows.map(r => r.map(w => w.left.toFixed(0)).join("/")).join(", ")})`);
+    check(rows.length === 2 && rows.every(even) && rows.every(ordered) && rows.every(row => row.every(w => Math.abs(w.top - row[0].top) < 1)), `wide, in ${colorScheme}, a station's faces stand in one row, of one size and in casting order (${rows.map(r => r.length).join(", ")})`);
+    check(rows.every(together), `wide, in ${colorScheme}, a station's faces stand together, a gap apart (${rows.map(r => r.map(w => w.left.toFixed(0)).join("/")).join(", ")})`);
     const single = await p.evaluate(() => {
       const one = document.querySelector("#prana .well").getBoundingClientRect().width;
       const turn = document.querySelector("#calcination .station-faces .well").getBoundingClientRect().width;
       return { one, turn };
     });
-    check(Math.abs(single.one - single.turn) < 1, `wide, a chord's face is the size of a station's one face (${single.turn.toFixed(0)} and ${single.one.toFixed(0)} px)`);
+    check(Math.abs(single.one - single.turn) < 1, `wide, in ${colorScheme}, a chord's face is the size of a station's one face (${single.turn.toFixed(0)} and ${single.one.toFixed(0)} px)`);
     // A chord's dials are the design's small face, as a station's one face is.
     const wideDials = await dials(p);
-    check(wideDials.sizes.length > 0 && wideDials.small > 0 && wideDials.sizes.every(w => Math.abs(w - wideDials.small) < 1), `wide, every dial of a station is the design's small face (${wideDials.small} px; ${[...new Set(wideDials.sizes)]})`);
+    check(wideDials.sizes.length > 0 && wideDials.small > 0 && wideDials.sizes.every(w => Math.abs(w - wideDials.small) < 1), `wide, in ${colorScheme}, every dial of a station is the design's small face (${wideDials.small} px; ${[...new Set(wideDials.sizes)]})`);
     // Each column's station heads, the strand's, begin on one line.
     const lined = await p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => ["a", "b"].map(side => [...ledger.querySelectorAll(`.turn.${side} .station-head`)].map(n => n.getBoundingClientRect().left))));
-    check(lined.length > 0 && lined.every(ledger => ledger.every(col => col.every(left => Math.abs(left - col[0]) < 1))), "wide, the station heads of each column of a ledger with chords begin on one line");
-    await p.close();
+    check(lined.length > 0 && lined.every(ledger => ledger.every(col => col.every(left => Math.abs(left - col[0]) < 1))), `wide, in ${colorScheme}, the station heads of each column of a ledger with chords begin on one line`);
+    await context.close();
+  }
+  for (const colorScheme of ["light", "dark"]) {
+    // On a phone, in each theme, a chord's faces keep one size in casting
+    // order, and the chord of two stands in one row.
+    const context = await full.newContext({ viewport: { width: 390, height: 844 }, colorScheme });
+    const p = await context.newPage();
+    await p.goto(`${site.origin}/wheel/hub/`);
+    await settle(p);
+    const rows = await chords(p);
+    check(rows.length > 0 && rows.every(even) && rows.every(ordered), `at 390 px, in ${colorScheme}, a chord's faces keep one size, in casting order (${rows.map(r => r.map(w => w.width.toFixed(0)).join("/")).join(", ")})`);
+    const [apex] = rows;
+    check(apex.length === 2 && Math.abs(apex[0].top - apex[1].top) < 1, `at 390 px, in ${colorScheme}, a chord of two stands in one row (tops ${apex.map(w => w.top.toFixed(0))})`);
+    await context.close();
   }
   for (const width of [390, 320]) {
     const p = await full.newPage({ viewport: { width, height: 844 } });
