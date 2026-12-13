@@ -2,8 +2,8 @@ use std::error::Error;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
@@ -115,7 +115,9 @@ async fn run(directory: &Path) -> TestResult {
     store::migrate(&owner).await?;
     let jobs = pool(directory, "course_jobs").await?;
 
+    journal_rows_are_owner_only(directory, &owner, &web).await?;
     reader_journey(&owner, &web).await?;
+    journal_journey(&owner, &web, &jobs, &mut admin).await?;
 
     let ids = [lesson(1), lesson(2), lesson(3)];
     let release = Release::new(EDITION, &ids).unwrap();
@@ -275,9 +277,9 @@ async fn run(directory: &Path) -> TestResult {
     Ok(())
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct RecordedMail {
-    deliveries: Mutex<Vec<(String, String)>>,
+    deliveries: Arc<Mutex<Vec<(String, String)>>>,
 }
 
 impl RecordedMail {
@@ -1522,6 +1524,160 @@ fn command(revision: i64, number: u32, action: Action) -> Command {
     }
 }
 
+async fn journal_rows_are_owner_only(directory: &Path, owner: &PgPool, web: &PgPool) -> TestResult {
+    let mut connection = web.acquire().await?;
+    for table in ["public.journal_entries", "public.journal_state"] {
+        let active: bool =
+            sqlx::query_scalar("SELECT COALESCE(row_security_active(to_regclass($1)), false)")
+                .bind(table)
+                .fetch_one(&mut *connection)
+                .await?;
+        assert!(
+            active,
+            "the web role must have active row security on {table}"
+        );
+    }
+
+    let first = member(owner, 70).await?;
+    let second = member(owner, 71).await?;
+    let mut admin =
+        PgConnection::connect_with(&options(directory, "course_db_test_admin", DATABASE)).await?;
+    for (member, body) in [(&first, "invented one"), (&second, "invented two")] {
+        sqlx::query("INSERT INTO journal_state (member_id) VALUES ($1) ON CONFLICT DO NOTHING")
+            .bind(member.member_id)
+            .execute(&mut admin)
+            .await?;
+        sqlx::query(
+            "INSERT INTO journal_entries (member_id, lesson, saved_at, revision, body)
+             VALUES ($1, 1, '2026-12-14T20:00:00Z', 1, $2)",
+        )
+        .bind(member.member_id)
+        .bind(body)
+        .execute(&mut admin)
+        .await?;
+    }
+
+    let second_entry_rows =
+        "SELECT to_jsonb(entry) FROM journal_entries AS entry WHERE member_id = $1 ORDER BY lesson";
+    let second_state_row =
+        "SELECT to_jsonb(state) FROM journal_state AS state WHERE member_id = $1";
+    let original_entries: Vec<Value> = sqlx::query_scalar(second_entry_rows)
+        .bind(second.member_id)
+        .fetch_all(&mut admin)
+        .await?;
+    let original_state: Value = sqlx::query_scalar(second_state_row)
+        .bind(second.member_id)
+        .fetch_one(&mut admin)
+        .await?;
+
+    for expected in [
+        None,
+        Some(first.member_id),
+        None,
+        Some(second.member_id),
+        None,
+    ] {
+        let mut transaction = sqlx::Connection::begin(&mut *connection).await?;
+        if let Some(member_id) = expected {
+            sqlx::query("SELECT set_config('course.member', $1, true)")
+                .bind(member_id.to_string())
+                .execute(&mut *transaction)
+                .await?;
+        }
+        let entries: Vec<Uuid> = sqlx::query_scalar(
+            "SELECT member_id FROM journal_entries WHERE lesson = 1 ORDER BY member_id",
+        )
+        .fetch_all(&mut *transaction)
+        .await?;
+        let states: Vec<Uuid> =
+            sqlx::query_scalar("SELECT member_id FROM journal_state ORDER BY member_id")
+                .fetch_all(&mut *transaction)
+                .await?;
+        let visible: Vec<_> = expected.into_iter().collect();
+        assert_eq!(
+            entries, visible,
+            "journal entries must be scoped to the owner"
+        );
+        assert_eq!(
+            states, visible,
+            "journal generations must be scoped to the owner"
+        );
+
+        if expected == Some(first.member_id) {
+            let other: bool = sqlx::query_scalar(
+                "SELECT EXISTS(SELECT 1 FROM journal_entries WHERE member_id = $1 AND lesson = 1)",
+            )
+            .bind(second.member_id)
+            .fetch_one(&mut *transaction)
+            .await?;
+            assert!(
+                !other,
+                "an explicit key cannot reveal a second owner's entry"
+            );
+            for (operation, statement) in [
+                (
+                    "replace an entry",
+                    "UPDATE journal_entries SET body = 'changed' WHERE member_id = $1 AND lesson = 1",
+                ),
+                (
+                    "delete an entry",
+                    "DELETE FROM journal_entries WHERE member_id = $1 AND lesson = 1",
+                ),
+                (
+                    "advance the journal generation",
+                    "UPDATE journal_state SET generation = generation + 1 WHERE member_id = $1",
+                ),
+            ] {
+                let result = sqlx::query(statement)
+                    .bind(second.member_id)
+                    .execute(&mut *transaction)
+                    .await?;
+                assert_eq!(
+                    result.rows_affected(),
+                    0,
+                    "the web role cannot {operation} for a second owner"
+                );
+            }
+
+            for statement in [
+                "INSERT INTO journal_entries (member_id, lesson, saved_at, revision, body)
+                 VALUES ($1, 2, '2026-12-14T20:00:00Z', 1, 'changed')",
+                "INSERT INTO journal_state (member_id) VALUES ($1) ON CONFLICT DO NOTHING",
+            ] {
+                // An expected denial aborts the savepoint without losing the owner's context.
+                let mut insert = sqlx::Acquire::begin(&mut transaction).await?;
+                assert_denied(
+                    sqlx::query(statement)
+                        .bind(second.member_id)
+                        .execute(&mut *insert)
+                        .await,
+                );
+                insert.rollback().await?;
+            }
+            transaction.commit().await?;
+        } else {
+            transaction.rollback().await?;
+        }
+    }
+
+    let entries: Vec<Value> = sqlx::query_scalar(second_entry_rows)
+        .bind(second.member_id)
+        .fetch_all(&mut admin)
+        .await?;
+    let state: Value = sqlx::query_scalar(second_state_row)
+        .bind(second.member_id)
+        .fetch_one(&mut admin)
+        .await?;
+    assert_eq!(entries, original_entries, "second owner's entries changed");
+    assert_eq!(
+        state, original_state,
+        "second owner's journal state changed"
+    );
+
+    println!("journal reads and writes were owner-only and context cleared on connection reuse");
+    Ok(())
+}
+
 async fn member(owner: &PgPool, fixture: u8) -> TestResult<Session> {
     member_for(
         owner,
@@ -1967,5 +2123,309 @@ async fn reader_journey(owner: &PgPool, web: &PgPool) -> TestResult {
     println!("activation retry rejected altered promoted bytes and accepted intact promoted bytes");
     println!("corrupt retry returned before acquiring the edition lock");
     println!("an unreadable lesson video returned 503 and logged the failed operation");
+    Ok(())
+}
+
+async fn journal_journey(
+    owner: &PgPool,
+    web: &PgPool,
+    jobs: &PgPool,
+    admin: &mut PgConnection,
+) -> TestResult {
+    use axum::body::{Body, to_bytes};
+    use axum::http::{Method, Request, StatusCode as Status, header};
+    use course::http::{App, router};
+    use course::journal::{self, Read, Save, Version};
+    use std::sync::atomic::AtomicBool;
+    use tower::ServiceExt;
+
+    assert!(journal::check_role(web).await?);
+    let worker_access: bool = sqlx::query_scalar(
+        "SELECT has_table_privilege('journal_entries', 'SELECT')
+             OR has_table_privilege('journal_state', 'SELECT')",
+    )
+    .fetch_one(jobs)
+    .await?;
+    assert!(!worker_access);
+
+    let fixture = member(owner, 72).await?;
+    let clock = || utc("2026-12-19T20:00:00Z");
+    let security = Security::new([72; 32], COURSE_ORIGIN).unwrap();
+    let mail = RecordedMail::default();
+    let purchases = TestPurchases::new();
+    let login = Login::new(
+        web.clone(),
+        security.clone(),
+        purchases.key.seller,
+        Environment::Sandbox,
+    )
+    .await?;
+    let mailbox = "fixture-72@example.invalid";
+    let challenge = security.challenge()?;
+    login
+        .request(
+            form(&challenge),
+            mailbox,
+            b"journal journey",
+            &purchases,
+            &mail,
+            &clock,
+        )
+        .await;
+    let browser = login
+        .complete(form(&challenge), &mail.code(mailbox), &purchases, &clock)
+        .await?
+        .expect("fixture session");
+    let app = router(App {
+        pool: web.clone(),
+        security: security.clone(),
+        login,
+        purchases,
+        sender: mail.clone(),
+        clock,
+        editions: PathBuf::new(),
+        help: "https://course.example.invalid/help/".to_owned(),
+        webhook: None,
+    });
+    let send = |method, path: &str, fields: Option<String>| {
+        let request = Request::builder()
+            .method(method)
+            .uri(path)
+            .header(header::COOKIE, format!("__Host-course={}", browser.handle))
+            .header(header::ORIGIN, COURSE_ORIGIN)
+            .header(header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .body(Body::from(fields.unwrap_or_default()))
+            .unwrap();
+        app.clone().oneshot(request)
+    };
+    let get = |path| send(Method::GET, path, None);
+    let post = |path, fields: String| {
+        send(
+            Method::POST,
+            path,
+            Some(format!("token={}&{fields}", browser.form_token)),
+        )
+    };
+    let edit = |path, generation, revision, body| {
+        post(
+            path,
+            format!("generation={generation}&revision={revision}&body={body}"),
+        )
+    };
+    let first = "/journal/1/";
+    let second = "/journal/2/";
+    let journal = "/journal/";
+    let export = "/journal/export/";
+    let erase_first = "/journal/1/erase/";
+    let erase_all = "/journal/erase/";
+    let text = "\n雪\n<words> & 🌕";
+    let encoded = "%0A%E9%9B%AA%0A%3Cwords%3E+%26+%F0%9F%8C%95";
+
+    assert_eq!(get(first).await?.status(), Status::FORBIDDEN);
+    assert_eq!(
+        edit(first, 0, 0, "unopened").await?.status(),
+        Status::FORBIDDEN
+    );
+    sqlx::query(
+        "UPDATE places SET zone = 'UTC', number = 2, opened = '2026-12-19' WHERE member_id = $1",
+    )
+    .bind(fixture.member_id)
+    .execute(owner)
+    .await?;
+    assert_eq!(get(first).await?.status(), Status::OK);
+    let too_large = "x".repeat(journal::MAX_BODY_BYTES + 1);
+    assert_eq!(
+        edit(first, 0, 0, &too_large).await?.status(),
+        Status::PAYLOAD_TOO_LARGE
+    );
+
+    assert_eq!(edit(second, 0, 0, "second").await?.status(), Status::OK);
+    // Drop the reply and resend the same form. Only one save may commit.
+    drop(edit(first, 0, 0, encoded).await?);
+    let retry = edit(first, 0, 0, encoded).await?;
+    assert_eq!(retry.status(), Status::CONFLICT);
+    assert_eq!(retry.headers()[header::CACHE_CONTROL], "private, no-store");
+    let large_draft = "x".repeat(9000);
+    assert_eq!(
+        edit(first, 0, 0, &large_draft).await?.status(),
+        Status::CONFLICT,
+    );
+    let conflict = edit(first, 0, 0, "%3Csubmitted%3E").await?;
+    let conflict_body = String::from_utf8(to_bytes(conflict.into_body(), 100_000).await?.to_vec())?;
+    assert!(conflict_body.contains("&lt;words&gt; &amp; 🌕"));
+    assert!(conflict_body.contains("&lt;submitted&gt;"));
+    assert!(!conflict_body.contains("<submitted>"));
+
+    // Make a real write fail inside PostgreSQL and confirm revision and body roll back.
+    sqlx::query("ALTER TABLE journal_entries ADD CHECK (body <> 'fixture-rollback')")
+        .execute(owner)
+        .await?;
+    assert_eq!(
+        edit(first, 0, 1, "fixture-rollback").await?.status(),
+        Status::SERVICE_UNAVAILABLE
+    );
+    let Read::Editor(saved) = journal::editor(web, &fixture, lesson(1), &clock).await? else {
+        return Err("the opened journal must remain available after rollback".into());
+    };
+    assert_eq!(saved.version.revision, Some(1));
+    assert_eq!(saved.entry.unwrap().body, text);
+
+    let mut gate = owner.begin().await?;
+    sqlx::query("SELECT id FROM members WHERE id = $1 FOR NO KEY UPDATE")
+        .bind(fixture.member_id)
+        .execute(&mut *gate)
+        .await?;
+    let elapsed = AtomicBool::new(false);
+    let waiting_clock = || {
+        if elapsed.load(Ordering::Acquire) {
+            utc("2027-01-02T00:00:00Z")
+        } else {
+            clock()
+        }
+    };
+    let save = journal::save(
+        web,
+        &fixture,
+        lesson(1),
+        saved.version,
+        "after expiry",
+        &waiting_clock,
+    );
+    let advance = async {
+        wait_for_web_locks(admin, 1).await?;
+        elapsed.store(true, Ordering::Release);
+        gate.commit().await?;
+        Ok::<(), Box<dyn Error>>(())
+    };
+    let (save, advance) = tokio::join!(save, advance);
+    advance?;
+    assert!(matches!(save?, Save::SignedOut));
+
+    sqlx::query("UPDATE members SET confirmed_lapse = $2 WHERE id = $1")
+        .bind(fixture.member_id)
+        .bind(clock())
+        .execute(owner)
+        .await?;
+    assert_eq!(
+        edit(first, 0, 1, "lapsed").await?.status(),
+        Status::FORBIDDEN
+    );
+    assert_eq!(get(first).await?.status(), Status::OK);
+    let index = get(journal).await?;
+    let index_body = String::from_utf8(to_bytes(index.into_body(), 100_000).await?.to_vec())?;
+    assert!(index_body.find("Lesson 1").unwrap() < index_body.find("Lesson 2").unwrap());
+    assert_eq!(
+        post(export, "operation=complete&code=invalid".to_owned())
+            .await?
+            .status(),
+        Status::FORBIDDEN
+    );
+    assert_eq!(
+        post(export, "operation=request".to_owned()).await?.status(),
+        Status::OK
+    );
+    let download = post(
+        export,
+        format!("operation=complete&code={}", mail.code(mailbox)),
+    )
+    .await?;
+    assert_eq!(download.status(), Status::OK);
+    assert_eq!(
+        download.headers()[header::CONTENT_TYPE],
+        "text/plain; charset=utf-8"
+    );
+    assert_eq!(
+        to_bytes(download.into_body(), 100_000).await?.as_ref(),
+        format!("Lesson 1 · 2026-12-19\n\n{text}\n\nLesson 2 · 2026-12-19\n\nsecond\n\n")
+            .as_bytes(),
+    );
+
+    assert_eq!(
+        post(erase_first, "operation=request".to_owned())
+            .await?
+            .status(),
+        Status::OK
+    );
+    let deletion = format!("operation=complete&code={}", mail.code(mailbox));
+    assert_eq!(
+        post(erase_first, deletion.clone()).await?.status(),
+        Status::BAD_REQUEST
+    );
+    assert_eq!(
+        post(erase_first, format!("{deletion}&confirm=erase"))
+            .await?
+            .status(),
+        Status::SEE_OTHER
+    );
+    sqlx::query("UPDATE members SET confirmed_lapse = NULL WHERE id = $1")
+        .bind(fixture.member_id)
+        .execute(owner)
+        .await?;
+    assert_eq!(
+        edit(first, 0, 0, "stale after erase").await?.status(),
+        Status::CONFLICT
+    );
+    assert_eq!(edit(first, 1, 0, "new entry").await?.status(), Status::OK);
+
+    assert_eq!(
+        post(erase_all, "operation=request".to_owned())
+            .await?
+            .status(),
+        Status::OK
+    );
+    let erase = format!(
+        "operation=complete&code={}&confirm=erase",
+        mail.code(mailbox)
+    );
+    assert_eq!(post(erase_all, erase).await?.status(), Status::SEE_OTHER);
+    assert_eq!(
+        edit(first, 1, 0, "stale after erase all").await?.status(),
+        Status::CONFLICT
+    );
+    assert_eq!(
+        edit(first, 2, 0, "another new entry").await?.status(),
+        Status::OK
+    );
+    let markers: Vec<(String, Option<i64>, i64)> =
+        sqlx::query_as("SELECT scope, lesson, generation_cutoff FROM course_removals ORDER BY id")
+            .fetch_all(owner)
+            .await?;
+    assert_eq!(
+        markers,
+        vec![
+            ("entry".to_owned(), Some(1), 0),
+            ("journal".to_owned(), None, 1)
+        ]
+    );
+    assert_revision(owner, &fixture, 0).await?;
+
+    assert!(security.logout(web, form(&browser), &clock).await?);
+    let expired = edit(first, 2, 1, "private expired draft marker").await?;
+    assert_eq!(expired.status(), Status::UNAUTHORIZED);
+    let body = String::from_utf8(to_bytes(expired.into_body(), 100_000).await?.to_vec())?;
+    assert!(!body.contains("private expired draft marker"));
+    assert!(!body.contains("another new entry"));
+
+    let forged = Session {
+        member_id: Uuid::nil(),
+        digest: fixture.digest,
+    };
+    assert!(matches!(
+        journal::save(
+            web,
+            &forged,
+            lesson(1),
+            Version {
+                generation: 0,
+                revision: None
+            },
+            "denied",
+            &clock,
+        )
+        .await?,
+        Save::SignedOut,
+    ));
+
+    println!("journal saves, conflicts, lapse recovery, export, erasures and expiry passed");
     Ok(())
 }

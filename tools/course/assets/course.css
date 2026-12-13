@@ -18,12 +18,16 @@ form, section, nav, footer { margin-block: 1.5rem; }
 
 label { display: block; }
 
-input, select, button {
+input, select, textarea, button {
   max-width: 100%;
   box-sizing: border-box;
   font: inherit;
   padding: .3em .55em;
 }
+
+#journal-body { width: 100%; }
+
+#journal-private pre { white-space: pre-wrap; }
 
 form button { margin-block: .4em; }
 

@@ -357,6 +357,9 @@ async fn serve(config: Web) -> Result<(), RunError> {
     .ok_or_else(|| invalid("invalid merchant webhook credential"))?;
     let pool = config.db.connect("course_web").await?;
     require_schema(&pool).await?;
+    if !course::journal::check_role(&pool).await? {
+        return Err(invalid("the course web role cannot isolate journal rows"));
+    }
     let login = Login::new(
         pool.clone(),
         security.clone(),

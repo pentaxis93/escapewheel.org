@@ -25,7 +25,7 @@ pub(crate) fn escape(value: &str) -> String {
     result
 }
 
-fn fill(template: &str, values: &[(&str, &str)]) -> String {
+pub(crate) fn fill(template: &str, values: &[(&str, &str)]) -> String {
     let mut html = String::new();
     for (index, piece) in template.split("{{").enumerate() {
         if index == 0 {
@@ -86,6 +86,7 @@ pub(crate) fn index(controls: &str, place: Place, token: &str, help: &str) -> St
         "<form method=\"post\" action=\"/course/sign-out\"><input type=\"hidden\" name=\"token\" value=\"{}\"><button>Sign out</button></form>",
         escape(token)
     );
+    earlier.push_str("<p><a href=\"/journal/\">Your journal</a></p>");
     fill(
         INDEX,
         &[

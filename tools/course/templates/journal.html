@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · Guided Practice</title>
+  <link rel="stylesheet" href="/course/assets/course.css">
+  <script src="/journal/journal.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>{{title}}</h1>
+    <p id="journal-status" role="status">{{status}}</p>
+    <div id="journal-session-status" role="status"></div>
+    <section id="journal-private" data-page="{{page}}" data-session="{{token}}" data-expires="{{expires_ms}}">
+      {{content}}
+      <p>Your sign-in expires at <time datetime="{{expires}}">{{expires}}</time> unless renewed by activity.</p>
+      <p>Only saved words survive leaving this page. Only you are allowed to read your journal. The service can decrypt your words to show them to you. Anyone using your unlocked session can see them, and a compromised service could read them. Keep copies you download in a place you trust.</p>
+      <form method="post" action="/course/sign-out">
+        <input type="hidden" name="token" value="{{token}}">
+        <button>Sign out</button>
+      </form>
+    </section>
+    <p><a href="/journal/">Your journal</a> · <a href="/course/">Your place</a> · <a href="{{help}}">Help</a></p>
+  </main>
+</body>
+</html>

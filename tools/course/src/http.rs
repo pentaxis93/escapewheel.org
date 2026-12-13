@@ -75,6 +75,7 @@ pub fn router<P: Purchases + 'static, S: Sender + 'static, C: Clock + Send + Syn
             "/course/webhooks/polar",
             post(webhook).layer(DefaultBodyLimit::max(polar::MAX_WEBHOOK_BYTES)),
         )
+        .merge(crate::journal_http::routes())
         .fallback(missing_route)
         .layer(DefaultBodyLimit::max(8 * 1024))
         .layer(middleware::from_fn(protect))
@@ -106,7 +107,7 @@ pub enum LessonRead {
     Allowed { number: LessonNo, video: bool },
 }
 
-fn lesson_number(value: &str) -> Option<LessonNo> {
+pub(crate) fn lesson_number(value: &str) -> Option<LessonNo> {
     if value.starts_with('0') || !value.bytes().all(|byte| byte.is_ascii_digit()) {
         return None;
     }
@@ -140,7 +141,7 @@ pub fn authorize_lesson_read(path: &str, access: Access, released: &[LessonNo]) 
     }
 }
 
-fn cookie_value<'a>(headers: &'a HeaderMap, key: &str) -> Option<&'a str> {
+pub(crate) fn cookie_value<'a>(headers: &'a HeaderMap, key: &str) -> Option<&'a str> {
     let mut values = headers
         .get_all(header::COOKIE)
         .iter()
@@ -158,7 +159,11 @@ fn one_header<'a>(headers: &'a HeaderMap, name: &'static str) -> Option<&'a str>
     values.next().is_none().then_some(value)
 }
 
-fn form_write<'a>(headers: &'a HeaderMap, cookie: &str, token: &'a str) -> Option<Write<'a>> {
+pub(crate) fn form_write<'a>(
+    headers: &'a HeaderMap,
+    cookie: &str,
+    token: &'a str,
+) -> Option<Write<'a>> {
     let origin = one_header(headers, "origin");
     if origin.is_none() && headers.contains_key(header::ORIGIN) {
         return None;
@@ -170,11 +175,11 @@ fn form_write<'a>(headers: &'a HeaderMap, cookie: &str, token: &'a str) -> Optio
     })
 }
 
-fn signed_out() -> Response {
+pub(crate) fn signed_out() -> Response {
     Redirect::to(SIGN_IN).into_response()
 }
 
-fn error(status: StatusCode, title: &str, message: &str, help: &str) -> Response {
+pub(crate) fn error(status: StatusCode, title: &str, message: &str, help: &str) -> Response {
     (status, Html(reader::document(title, message, help))).into_response()
 }
 
@@ -196,12 +201,12 @@ fn denied(help: &str) -> Response {
     error(
         StatusCode::FORBIDDEN,
         "Lesson unavailable",
-        "This reading is not available to your current session.",
+        "This reading is not available to your current session. <a href=\"/journal/\">Open your journal</a>.",
         help,
     )
 }
 
-fn missing(help: &str) -> Response {
+pub(crate) fn missing(help: &str) -> Response {
     error(
         StatusCode::NOT_FOUND,
         "Page not found",
@@ -215,7 +220,7 @@ async fn missing_route<P, S, C>(State(app): State<Arc<App<P, S, C>>>) -> Respons
 }
 
 impl<P, S, C: Clock + Send + Sync> App<P, S, C> {
-    async fn session(
+    pub(crate) async fn session(
         &self,
         headers: &HeaderMap,
         renew: bool,
@@ -251,7 +256,7 @@ impl<P, S, C: Clock + Send + Sync> App<P, S, C> {
     }
 }
 
-fn foreground(request: &Request) -> bool {
+pub(crate) fn foreground(request: &Request) -> bool {
     request.method() == Method::GET
         && !request.headers().contains_key("purpose")
         && !request.headers().contains_key("sec-purpose")

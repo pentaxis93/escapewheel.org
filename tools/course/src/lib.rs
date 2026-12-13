@@ -4,9 +4,12 @@ pub mod edition;
 pub mod auth;
 #[cfg(feature = "author")]
 pub mod author;
+pub mod export;
 pub mod http;
 pub mod inventory;
 pub mod jobs;
+pub mod journal;
+mod journal_http;
 pub mod mail;
 pub mod media;
 pub mod merchant;

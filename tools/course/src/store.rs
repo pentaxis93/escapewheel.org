@@ -79,6 +79,7 @@ pub enum StoreError {
     Database(Option<String>),
     InvalidPlace,
     RevisionExhausted,
+    JournalVersionExhausted,
     RandomUnavailable,
 }
 
@@ -100,6 +101,7 @@ impl fmt::Display for StoreError {
             Self::Database(None) => out.write_str("course database error"),
             Self::InvalidPlace => out.write_str("course database holds an invalid place"),
             Self::RevisionExhausted => out.write_str("course place revision is exhausted"),
+            Self::JournalVersionExhausted => out.write_str("course journal version is exhausted"),
             Self::RandomUnavailable => out.write_str("course secure randomness is unavailable"),
         }
     }
@@ -144,14 +146,14 @@ impl TryFrom<PlaceRow> for Place {
 }
 
 #[derive(FromRow)]
-struct Grant {
+pub(crate) struct Grant {
     verified_until: Option<DateTime<Utc>>,
     confirmed_lapse: Option<DateTime<Utc>>,
     grant_uncertain: bool,
 }
 
 impl Grant {
-    fn available(&self, now: DateTime<Utc>) -> bool {
+    pub(crate) fn available(&self, now: DateTime<Utc>) -> bool {
         !self.grant_uncertain
             && self.confirmed_lapse.is_none()
             && self.verified_until.is_some_and(|until| now < until)
