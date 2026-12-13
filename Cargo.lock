@@ -97,9 +97,13 @@ dependencies = [
 name = "course"
 version = "0.1.0"
 dependencies = [
+ "pulldown-cmark",
+ "rustix",
  "serde",
  "serde_json",
  "site",
+ "tempfile",
+ "toml",
 ]
 
 [[package]]

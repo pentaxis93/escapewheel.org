@@ -3510,7 +3510,7 @@ fn written(entry: &Entry) -> Option<String> {
 
 /// Quote the work literally. Encode the slashes of an apparent asset path
 /// so the final pass over local dependencies leaves the reader's words alone.
-fn instructions_html(entry: &Entry, page: bool) -> String {
+pub fn instructions_html(entry: &Entry, page: bool) -> String {
     let Some(text) = &entry.instructions else {
         return String::new();
     };
