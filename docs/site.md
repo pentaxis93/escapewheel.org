@@ -9,14 +9,18 @@ routes a person or a session follows. The design is
 
 The home page is the door: `site/copy/door.md`, the operator's welcome,
 beside the newest published entry's live face, which links to its entry.
-The welcome opens on its heading, "Welcome to the Escape Wheel", which is
-the page's title, and closes on "Three ways in": to the Wheel's page, to
-Installation, and to Approaches. Its two other links are "technical
-manual", to the Philosophy page's discussion of magic,
-`/philosophy/#magic-as-technique`, and "a Wheel", to the Wheel's page. Its
-text links no glossary term. The
-home card's words are the door's heading, or its first paragraph where it opens on
-none, and the home page's search record is titled by them.
+The heading, "Welcome to the Escape Wheel", is the page's title. The
+welcome offers the waltz *White in the Kiln* on the page for Calx, then
+seven songs in order from Isobar to Interval. The waltz comes third in
+that list. Each song's link lands on `#song` in its entry. The reader can
+follow the making of Calx, read its field notes, or go on to Philosophy
+and the method. "Three ways in" closes the welcome with links to the
+Wheel's page, Installation, and Approaches.
+
+The door carries the links written into its copy. The renderer adds no
+glossary links. The home card and the home page's search record take
+their title from the heading, or from the first paragraph if the welcome
+opens without a heading.
 
 Superseded on 7 December 2026: the welcome is the operator's own text,
 used as written, by their decision of 6 December 2026 (16:40Z): it is their
@@ -69,11 +73,20 @@ against naming a source, the voice reference does not change for it, and
 it answers a reading of that reference against the sentence, at the place
 where the maker speaks for themselves.
 
+On 13 December 2026 (16:29Z), the draft previewed on 12 December was
+chosen for publication as seen. It supersedes the welcome of 7 December
+(03:21Z), including the choice of how to describe the guard in that text.
+The review rule of 7 December (00:26Z) stands. The
+[render test](../tools/site/tests/render.rs) checks the song order against
+the full site because the two-entry test site lacks the songs and the
+sections the welcome links.
+
 `site check` holds the door to one level-1 heading, the one that opens it,
 and to a link to `/wheel/`. A door that opens on no heading of its own is
 set under the site's name, and a site with no door's copy has a home page
 of its name and a link to the Wheel's page. The home page's Markdown twin
-is the door's copy as written.
+keeps the door's words and points links to other pages at their Markdown
+twins, preserving section anchors.
 
 That the door leads to the Wheel's page, where the faces are browsed, is
 the operator's decision of 6 December 2026 (17:14Z): "Explore the grimoire"
@@ -133,7 +146,7 @@ first use on the page.
 The operator decided on 6 December 2026 (16:40Z) that the essay moves here
 unchanged, since that is exactly what belongs here, and that the page also
 holds a detailed discussion of magic, since the welcome's "technical
-manual" sends the reader here for the argument. The essay's closing
+manual" then sent the reader here for the argument. The essay's closing
 paragraph, on the architecture that "stands below" and the feed that
 follows it, did not move: nothing stands below it here, and every page's
 foot links the feed. The page is reached from the welcome, from a row in
@@ -142,8 +155,9 @@ not in the navigation.
 
 Each heading after the essay has an id made of its words, in lower case,
 with each run of other characters made one hyphen, so that a link can land
-on its section: the welcome's lands on `#magic-as-technique`. That
-section opens by carrying on from the welcome's paragraphs on Clarke, with
+on its section. The welcome's "practical magic" leads to
+`#magic-as-technique`. That section takes up the reading of Clarke's
+law from the welcome of 6 December 2026, with
 the maker's account of magic as a psychological technology that gives no
 power, the operator's decision of 6 December 2026 (21:26Z). Reason
 (theirs): the welcome names a mechanism, and the page as approved said the
@@ -996,11 +1010,7 @@ follow a change to them, and nothing checks these:
   every later entry, since an entry's number is its station's.
 - A domain added or taken away changes what the Philosophy page's copy
   says, `site/copy/philosophy.md`, which names the five domains and the
-  four Quarters in words, and what the welcome says, `site/copy/door.md`,
-  which names the Hub and the Four Quarters; a change to what the welcome
-  says goes to the operator, since it speaks as them. Its wording is
-  improved like any text, under the decision recorded
-  [above](#the-home-page-and-its-door).
+  four Quarters in words.
 - The layers' `title` in `layers.toml` states how many there are.
 
 ## The colophon

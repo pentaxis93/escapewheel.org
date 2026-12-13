@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted, amended 2026-12-06, 2026-12-07 and 2026-12-08.
+Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, and 2026-12-13.
 
 Recorded on 2026-12-06 from the brief of the change welcome-philosophy and
 the operator's reading of its Philosophy page, each decision with its time
@@ -90,6 +90,14 @@ complicated, and splitting the five zones onto their own pages under one
 high-level map makes the information digestible. The page's address, its
 anchors, and every domain's page stay where they were, and the navigation's
 first item still leads to it.
+
+Amended 2026-12-13: the [welcome](../../site/copy/door.md) previewed on
+2026-12-12 supersedes the text of 2026-12-07 (03:21Z). The choice at
+16:29Z was to publish that preview as seen, so its words carry over
+unchanged. The door offers *White in the Kiln* first and again as the third
+of seven songs. It links directly to the songs and to the making of Calx
+and its field notes. The newest face, the three ways in, and the review
+rule of 2026-12-07 (00:26Z) stand.
 
 ## Context
 

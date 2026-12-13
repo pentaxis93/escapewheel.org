@@ -1656,10 +1656,10 @@ fn philosophy_page(copy: &str, links: &Links, mark: &str) -> Result<String, Stri
 
 /// `html`, rendered from the Markdown `text`, with each `<h2>` and `<h3>`
 /// given an id made from its words, so that a link can land on a section of
-/// the Method or Philosophy page, as the welcome's "technical manual" lands
-/// on its discussion of magic: lower case, with each run of characters that are
-/// not letters or digits made one hyphen, as `Magic as technique` is
-/// `magic-as-technique`. An id that the page's `main` or an earlier heading
+/// the Method or Philosophy page. Lowercase the words and turn each run of
+/// characters other than letters and digits into one hyphen. The welcome's
+/// "practical magic" thus links to `Magic as technique` at
+/// `#magic-as-technique`. An id that the page's `main` or an earlier heading
 /// has taken takes a number after it, so that each heading's id is its own,
 /// and a heading with no letter or digit is a `section`.
 fn headings_anchored(html: &str, text: &str) -> String {
@@ -1761,9 +1761,9 @@ fn newest(entries: &[(Entry, Option<Face>)]) -> Option<&(Entry, Option<Face>)> {
 /// page's title and closes on where a reader goes next. The face follows the Wheel as
 /// entries go up, with no hand at each (the operator's decision of
 /// 2026-12-01). Nothing beside it names that entry, so the face is a link a
-/// keyboard and a screen reader meet too, named for its entry. No term in
-/// the copy is linked: the door's links are only the routes in. A site with
-/// no entry yet shows the copy alone.
+/// keyboard and a screen reader meet too, named for its entry. The door
+/// keeps the links in the copy and adds no glossary links. A site with no
+/// entry yet shows the copy alone.
 fn door(copy: &str, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Result<String, String> {
     let face = newest(entries).map_or_else(String::new, |(entry, face)| {
         format!(

@@ -620,13 +620,7 @@ fn the_home_card_carries_the_doors_heading_or_first_paragraph() {
     common::write(
         s.path(),
         "site/copy/door.md",
-        &fs::read_to_string(common::repo().join("site/copy/door.md")).unwrap(),
-    );
-    // The section its "technical manual" lands on.
-    common::write(
-        s.path(),
-        "site/copy/philosophy.md",
-        "## Magic as technique\n\nThe rest.\n",
+        "# Welcome to the Escape Wheel\n\n[The Wheel](/wheel/)\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
@@ -1877,13 +1871,7 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     common::write(
         s.path(),
         "site/copy/door.md",
-        &fs::read_to_string(common::repo().join("site/copy/door.md")).unwrap(),
-    );
-    // The page its "technical manual" lands on.
-    common::write(
-        s.path(),
-        "site/copy/philosophy.md",
-        &fs::read_to_string(common::repo().join("site/copy/philosophy.md")).unwrap(),
+        "# Welcome to the Escape Wheel\n\n[The Wheel](/wheel/) has a Hub.\n",
     );
     common::glossary(
         s.path(),
@@ -1912,41 +1900,8 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
         "{door}"
     );
     assert_eq!(door.matches("data-face=").count(), 1, "{door}");
-    // The welcome opens on its heading, and closes on its three ways in; its
-    // links are only those, the one to the Philosophy page's discussion of
-    // magic, and the one to the Wheel's page, and no term is linked in it.
-    let copy = &door[door.find("<div class=\"door-copy\">").unwrap()..];
-    for part in [
-        "<div class=\"door-copy\">\n<h1>Welcome to the Escape Wheel</h1>\n<p>The Escape Wheel is a grimoire whose pages are watch faces, each with its\nown song.",
-        "any grimoire is a\n<a href=\"/philosophy/#magic-as-technique\">technical manual</a>, and all of magic is\nyours to use. This one is laid out as <a href=\"/wheel/\">a Wheel</a> of archetypes, with\na Hub at the center and four Quarters around it, keyed to dawn, noon, dusk,\nand midnight.</p>",
-        "<h2>Three ways in</h2>\n<ul>\n<li><strong><a href=\"/wheel/\">Explore the grimoire</a>.</strong> Browse the faces and listen to their music.</li>\n<li><strong><a href=\"/install/\">Wear a face</a>.</strong> Put it on your Wear OS watch.</li>\n<li><strong><a href=\"/approaches/\">Open a face full-screen</a>.</strong> Run it in a browser on any screen.</li>\n</ul>",
-    ] {
-        assert!(copy.contains(part), "{part:?} in {copy}");
-    }
-    assert_eq!(copy.matches("<a ").count(), 5, "{copy}");
-    assert!(!copy.contains("class=\"term\""), "{copy}");
-    // The twin opens with it, its links led to the pages' twins.
-    let twin = fs::read_to_string(out.join("index.md")).unwrap();
-    assert!(
-        twin.starts_with("# Welcome to the Escape Wheel\n\nThe Escape Wheel is a grimoire whose pages are watch faces, each with its"),
-        "{twin}"
-    );
-    assert!(
-        twin.contains("- **[Explore the grimoire](/wheel/index.md).**"),
-        "{twin}"
-    );
-    // The card takes the welcome's heading, and the welcome is searched with
-    // the page.
-    let (_, card) = card_of(&out, "index.html");
-    assert!(
-        card.contains("Home { hook: \"Welcome to the Escape Wheel\" }"),
-        "{card}"
-    );
-    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
-    assert!(
-        index.contains("The Escape Wheel is a grimoire whose pages are watch faces, each with its"),
-        "{index}"
-    );
+    assert!(door.contains("<p><a href=\"/wheel/\">The Wheel</a> has a Hub.</p>"));
+    assert!(!door.contains("class=\"term\""), "{door}");
     // An entry published on a later day is the newest, whatever its number.
     let toml = s.path().join("entries/0-salt-and-void/entry.toml");
     let later = fs::read_to_string(&toml)
@@ -1959,6 +1914,67 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
         home.contains("<a class=\"face-link\" href=\"/entries/0-salt-and-void/\" aria-label=\"№ 0 Clearing · Salt &amp; Void, the newest entry\">"),
         "{home}"
     );
+}
+
+#[test]
+fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
+    // The welcome links real songs and sections that the two-entry site lacks.
+    let dir = tempfile::tempdir().unwrap();
+    let out = dir.path().join("out");
+    rendered(&common::repo(), &out, false);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let copy = elements(&home, "<div class=\"door-copy\">", "div")[0];
+    for part in [
+        "<h1>Welcome to the Escape Wheel</h1>\n<p>On December 7, Levent Alpöge",
+        "<a href=\"/entries/2-calx/#song\">Listen to White in the Kiln</a>",
+        "href=\"/entries/2-calx/\"",
+        "href=\"/entries/2-calx/#crafting\"",
+        "href=\"/entries/2-calx/#field-notes\"",
+        "href=\"/philosophy/#magic-as-technique\"",
+        "href=\"/method/\"",
+        "<h2>Three ways in</h2>\n<ul>\n<li><strong><a href=\"/wheel/\">Explore the grimoire</a>.</strong> Browse the faces and listen to their music.</li>\n<li><strong><a href=\"/install/\">Wear a face</a>.</strong> Put it on your Wear OS watch.</li>\n<li><strong><a href=\"/approaches/\">Open a face full-screen</a>.</strong> Run it in a browser on any screen.</li>\n</ul>",
+    ] {
+        assert!(copy.contains(part), "{part:?} in {copy}");
+    }
+    let songs: Vec<_> = copy
+        .split("href=\"")
+        .skip(1)
+        .filter_map(|link| link.split_once('"')?.0.strip_suffix("/#song"))
+        .collect();
+    assert_eq!(
+        songs,
+        [
+            "/entries/2-calx",
+            "/entries/0-isobar",
+            "/entries/1-marrow",
+            "/entries/2-calx",
+            "/entries/3-diastole",
+            "/entries/4-lamina",
+            "/entries/5-efflux",
+            "/entries/6-interval",
+        ]
+    );
+    assert!(!copy.contains("class=\"term\""), "{copy}");
+    // The twin opens with it, its links led to the pages' twins.
+    let twin = fs::read_to_string(out.join("index.md")).unwrap();
+    assert!(
+        twin.starts_with("# Welcome to the Escape Wheel\n\nOn December 7, Levent Alpöge"),
+        "{twin}"
+    );
+    assert!(
+        twin.contains("- **[Explore the grimoire](/wheel/index.md).**"),
+        "{twin}"
+    );
+    assert!(twin.contains("[Listen to White in the Kiln](/entries/2-calx/index.md#song)"));
+    // The card takes the welcome's heading, and the welcome is searched with
+    // the page.
+    let (_, card) = card_of(&out, "index.html");
+    assert!(
+        card.contains("Home { hook: \"Welcome to the Escape Wheel\" }"),
+        "{card}"
+    );
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+    assert!(index.contains("On December 7, Levent Alpöge"), "{index}");
 }
 
 #[test]
