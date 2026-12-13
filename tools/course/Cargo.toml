@@ -1,0 +1,17 @@
+[package]
+name = "course"
+description = "Keeps the released lesson sequence for Guided Practice"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+author = ["dep:site"]
+
+[dependencies]
+serde.workspace = true
+site = { path = "../site", optional = true }
+
+[dev-dependencies]
+serde_json.workspace = true
