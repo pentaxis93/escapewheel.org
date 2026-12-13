@@ -8,17 +8,29 @@ publish.workspace = true
 
 [features]
 author = ["dep:pulldown-cmark", "dep:rustix", "dep:site", "dep:tempfile", "dep:toml"]
+db-test = ["dep:tokio"]
 
 [dependencies]
+chrono = "0.4"
+chrono-tz = "0.10"
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"], optional = true }
 rustix = { version = "1.1", features = ["fs"], optional = true }
 serde.workspace = true
-site = { path = "../site", optional = true }
 serde_json.workspace = true
+site = { path = "../site", optional = true }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres", "chrono", "uuid", "migrate", "macros"] }
 tempfile = { workspace = true, optional = true }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"], optional = true }
 toml = { workspace = true, optional = true }
+tracing = "0.1"
+uuid = "1"
 
 [[bin]]
 name = "course-author"
 path = "src/bin/course-author.rs"
 required-features = ["author"]
+
+[[bin]]
+name = "course-db-test"
+path = "src/bin/course-db-test.rs"
+required-features = ["db-test"]

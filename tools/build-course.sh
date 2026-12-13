@@ -2,19 +2,30 @@
 # Build the course tool remotely or locally, then run the fetched binary here.
 
 set -eu
-if [ "$#" -ne 1 ] || [ "$1" != course-author ]; then
-	echo "usage: sh tools/build-course.sh course-author" >&2
+if [ "$#" -ne 1 ]; then
+	echo "usage: sh tools/build-course.sh {course|course-author|course-db-test}" >&2
 	exit 2
 fi
-cargo build --locked --release -p course --bin "$1" --features author
+binary=$1
+shift
+case "$binary" in
+	course) set -- --no-default-features ;;
+	course-author) set -- --features author ;;
+	course-db-test) set -- --features db-test ;;
+	*)
+		echo "usage: sh tools/build-course.sh {course|course-author|course-db-test}" >&2
+		exit 2
+		;;
+esac
+cargo build --locked --release -p course --bin "$binary" "$@"
 mkdir -p target/bin
-if [ -x "target/release/$1" ]; then
-	cp "target/release/$1" "target/bin/$1"
+if [ -x "target/release/$binary" ]; then
+	cp "target/release/$binary" "target/bin/$binary"
 else
 	client=$(readlink -f "$(command -v cargo)")
-	"$client" fetch "target/release/$1" "target/bin/$1"
+	"$client" fetch "target/release/$binary" "target/bin/$binary"
 fi
 status=0
-"target/bin/$1" >/dev/null 2>&1 || status=$?
+"target/bin/$binary" >/dev/null 2>&1 || status=$?
 [ "$status" -eq 2 ]
-echo "target/bin/$1"
+echo "target/bin/$binary"
