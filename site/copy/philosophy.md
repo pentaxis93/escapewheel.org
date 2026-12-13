@@ -1,3 +1,9 @@
+A watch is an odd place to keep a wish. It has one great advantage, though.
+Whoever wears it has a perfectly good reason to look at it a dozen times
+a day without giving the wish a thought.
+
+The songs use sound to evoke a mood in ways that nothing but music can.
+
 # Chora, Zoe, and the Braid
 
 **Chora** is the receptacle of Plato's *Timaeus*: that in which whatever
