@@ -86,10 +86,57 @@ and links separate from live ones.
    with purchases disabled and remains valid when reopened.
    Remove the test distribution and confirm access ends.
 
+### What the sandbox showed
+
+The [December 13 trial](evidence/2026-12-wheel-revenue.md#the-sandbox-sale)
+showed where closing a sale and ending access differ. Check the
+behavior again before each release.
+
+- **Staging a link.** Polar refused to create a link on a draft.
+  A private product sold through its link. Before creating that
+  link, verify the organization cannot take checkout payments and
+  no review can enable them during staging. Return the product to
+  draft and check for outstanding sessions. Confirm Polar can review
+  the draft. If review requires opening sales, keep the draft and
+  ask Polar for a private review.
+- **Closing sales.** Changing the product to draft blocked new
+  sessions and kept the link for reopening, though visitors saw an
+  error in draft. Check the public checkout address in a signed-out
+  browser. The dashboard address requires seller access.
+  Archiving removed the link. Restoring the product did not bring
+  that link back. Keep the benefit and files when withdrawing
+  a live offer. Deleting them ended access for prior buyers in
+  the sandbox.
+- **Open sessions.** An open checkout still took payment after
+  the switch to draft. Keep help and delivery available. After a
+  switch to draft or an archive, check each outstanding session
+  until it expires or payment settles. Match completed orders to
+  grants. Honor each purchase or refund it in full.
+  Revoking a grant stopped the portal from issuing new
+  downloads. A copied link still worked without a login after
+  revocation. Its expiry was not timed. A link issued under an
+  active grant failed after an hour. Test expiry before release
+  and treat a copied link as usable until it expires. No action
+  can recall a saved file.
+
+To restore a missing download, check the paid order, its grant, and
+the file enabled in the benefit. Re-enabling the file restored the
+same bytes in the trial. For a correction, enable only the checked
+replacement in the same benefit. Test recovery with an earlier
+sandbox purchase made by the seller. For a live correction, ask the
+buyer to confirm the download. If delivery cannot be restored, refund
+the full charge and revoke the benefit. In the trial, refunding the
+full price before tax returned the tax too. Verify that the total
+returned equals the original charge.
+
 ## Assemble from one publication
 
-In a clean checkout of the merged tool revision, build with the locked
-dependencies. Keep the absolute executable path in the same shell.
+Choose a merged tool revision that understands the published entry
+format. The kit uses the site's entry reader. If an older reader
+rejects a new field, build from a merged revision with the updated
+reader. Keep the published entries intact. In a clean checkout of
+the tool revision, build with the locked dependencies and keep the
+absolute executable path in the same shell.
 
 ```sh
 sh tools/build-tool.sh starter-kit

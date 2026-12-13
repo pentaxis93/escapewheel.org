@@ -38,3 +38,69 @@ against the publication used for assembly.
 
 This reading covers the guide and the offer that includes it.
 No upload, offer, or purchase was made in this check.
+
+## The sandbox sale
+
+On December 13, 2026, the Polar sandbox delivered test ZIPs made
+with the tool merged at `b759b17e`. Each held an invented guide,
+a playlist, and seven silent clips. No live payment was made.
+
+- The hosted checkout offered one kit for US$0.93 once, without
+  discounts. Both the taxable and zero-tax checkouts showed the
+  price, tax, total, and help address. Abandoning checkout gave
+  no access.
+- Two buyers each received one file matching the checked ZIP.
+  After the browsers closed, fresh portal sessions issued by the
+  seller showed the help address and delivered the same bytes.
+  An unrelated account saw no download.
+- At 17:19 UTC the operator confirmed a separate test purchase
+  and portal sign-in on another device using the emailed code.
+  The help page appeared. The ZIP extracted into a guide, a
+  playlist, and seven numbered MP3s. Only the two earlier portal
+  downloads were compared byte for byte.
+- Refunding the full amount before tax with benefit revocation
+  returned the price and the tax. That buyer could get no new
+  download link. The other buyer retained access. A link copied
+  before the refund still worked without a login. Its expiry was
+  not timed. For a buyer with an active grant, a copied download
+  link and its storage redirect both worked without a login and
+  refused access after one hour, with the file still in place.
+- Disabling and restoring the file interrupted delivery and
+  restored the original bytes. Replacing it in the same benefit
+  gave the earlier buyer the corrected ZIP in both an existing
+  and a fresh portal session.
+- The private product sold through its link. Neither the public
+  catalog nor the signed-out portal offered it. Archiving removed
+  a link that did not return on reactivation. A second link,
+  created while the product was private, gave an error in draft
+  and created no checkout. It worked again at the same address
+  when the product returned to private.
+- Polar refused to create a new link on a separate draft, both
+  before and after a download was attached. The test ended with
+  that draft archived and no checkout, link, benefit, or file.
+- A checkout opened before the switch to draft took payment
+  afterward. Both the earlier and the late buyer downloaded the
+  corrected ZIP while the product was in draft. The portal still
+  showed the help address. Archiving closed the public link and
+  preserved the earlier buyer's download. The trial did not
+  attempt payment on an open checkout after archiving.
+- The test product stayed archived with no checkout link. Removing
+  the benefit ended all active grants, including the operator's.
+  The seller's test accounts showed no file in the portal. Both
+  links copied just before file deletion refused access afterward.
+
+## Seller confirmation on December 13
+
+The seller confirmed identity verification, payout setup,
+distribution rights, and support email verification. Opening
+still requires checking live support, markets, seller terms and
+fees, product acceptance, the live seller's file, and the checkout
+route. Sales remain closed.
+
+## Reading the published entries
+
+On December 13, 2026, the tool at `b759b17e` refused the entries
+in publication `7ed7442d`. Its reader predates the
+`instructions_added` field. The same kit source built at the
+publication's source revision, `8b23881d`, passed all 21 kit tests
+and read all seven entries without a change to the published files.
