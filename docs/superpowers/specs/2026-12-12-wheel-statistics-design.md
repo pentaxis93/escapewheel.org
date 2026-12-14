@@ -1256,13 +1256,14 @@ configuration in front of the pages guest:
   without the file, with the fetch refused, and with another contract's
   number, it shows the word alone and the page is whole; the foot's
   request carries no referrer and no cookie, with a cookie set for the
-  test and a search query in the address, and the page stores nothing;
+  test and a search query in the address, and the count script stores
+  nothing;
   the Statistics page sets both totals at one size, the tables, and each
   page's row, and lists an address the render does not know; with
   scripts off, the foot's link lands on the page's row and the link to
   the text is there; the header's four links hold one row at 360 px and
-  at 390 px with no link's words wrapped; and no request leaves the
-  site's origin.
+  at 390 px with no link's words wrapped; and the two statistics scripts
+  request only the counts files on the site's origin.
 - `site check` reads the page's copy for the voice, as it reads every
   page's.
 
