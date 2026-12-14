@@ -1072,8 +1072,8 @@ stands as it is. The line and its place are those the operator approved
 on 3 December 2026.
 
 On 12 December 2026 (07:51Z), the operator approved the removal of the
-colophon's whole sentence on other hosts, cookies, and analytics because
-its last clause stops being true when the server begins counting requests.
+colophon's whole sentence on other hosts, cookies, and analytics. Its last
+clause stops being true when the server begins counting requests.
 The [statistics design](superpowers/specs/2026-12-12-wheel-statistics-design.md)
 calls for the Statistics page to say what is counted.
 
@@ -1082,7 +1082,7 @@ calls for the Statistics page to say what is counted.
 On 3 December 2026 (03:32Z), the operator decided that the site never
 shows a consent or privacy banner because it should not put off the
 people who come to it. The
-[Bridges design](superpowers/specs/2026-12-02-bridges-structure-design.md#the-operators-decisions)
+[bridges design](superpowers/specs/2026-12-02-bridges-structure-design.md#the-operators-decisions)
 records the decision.
 
 ## The Installation page

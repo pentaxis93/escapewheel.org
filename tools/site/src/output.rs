@@ -268,6 +268,12 @@ pub fn check(out: &Path, origin: &str, cards: bool, audio: &str) -> Result<(), V
             if !robots.contains(&("sitemap".to_owned(), named)) {
                 problems.push(format!("{rel}: robots.txt does not name it"));
             }
+        } else if rel.ends_with(".css") {
+            // A quoted import can bypass the asset rewriter's url() handling.
+            let css = fs::read_to_string(&path).unwrap_or_default();
+            if css.contains("@import") {
+                problems.push(format!("{rel}: @import is not allowed"));
+            }
         }
     }
     if problems.is_empty() {
@@ -324,10 +330,7 @@ mod tests {
         let dir = site(&[
             ("index.html", &page),
             ("b/index.html", CARD),
-            (
-                "s.css",
-                r#"@import "https://fonts.example/f.css"; a{background:url(https://x.example/i.png)}"#,
-            ),
+            ("s.css", "a{background:url(https://x.example/i.png)}"),
             ("f.js", r#"import x from "https://x.example/m.js";"#),
             ("card.png", ""),
             ("faces/f/resources.json", "{}"),
@@ -338,7 +341,11 @@ mod tests {
     #[test]
     fn names_each_problem() {
         let page = r#"<h1>t</h1><meta property="og:image" content="https://e.org/missing.png"><a href="/nowhere/">x</a>"#;
-        let dir = site(&[("index.html", page), ("b.html", "<h1>no card</h1>")]);
+        let dir = site(&[
+            ("index.html", page),
+            ("b.html", "<h1>no card</h1>"),
+            ("s.css", r#"@import "base.css";"#),
+        ]);
         let mut found = check(dir.path(), "https://e.org", true, "/audio").unwrap_err();
         found.sort();
         assert_eq!(
@@ -347,6 +354,7 @@ mod tests {
                 "b.html: names no card",
                 "index.html: /nowhere/ does not resolve",
                 "index.html: its card https://e.org/missing.png does not exist",
+                "s.css: @import is not allowed",
             ]
         );
     }
