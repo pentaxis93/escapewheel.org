@@ -41,9 +41,17 @@ pub fn texts(root: &Path) -> Vec<Text> {
     if let Ok(files) = source::listing(&root.join("site/copy")) {
         for (name, path) in files {
             if name.ends_with(".md")
-                && let Ok(words) = fs::read_to_string(path)
+                && let Ok(mut words) = fs::read_to_string(path)
             {
-                let place = if name == "door.md" { Door } else { Elsewhere };
+                let place = if name == "door.md" {
+                    words = words
+                        .split_inclusive('\n')
+                        .filter(|line| !line.trim_start().starts_with(crate::render::DOOR_CARD_ROW))
+                        .collect();
+                    Door
+                } else {
+                    Elsewhere
+                };
                 add(format!("site/copy/{name}"), &words, true, place);
             }
         }
@@ -186,14 +194,12 @@ pub fn texts(root: &Path) -> Vec<Text> {
         }
     }
     for entry in source::entries(root).0 {
-        if let Some(line) = &entry.facts.line {
-            add(
-                format!("entries/{}/entry.toml: line", entry.slug),
-                line,
-                false,
-                Elsewhere,
-            );
-        }
+        add(
+            format!("entries/{}/entry.toml: line", entry.slug),
+            &entry.facts.line,
+            false,
+            Elsewhere,
+        );
         for (file, label) in source::SECTIONS {
             if let Some((_, words)) = entry.sections.iter().find(|(name, _)| *name == label) {
                 let place = if matches!(file, "field-notes.md" | "reflections.md") {
@@ -461,7 +467,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 "{at}: a name is not empty, does not begin or end with a space, and holds no control character"
             ));
         }
-        if f.line.as_deref().is_some_and(|line| !plain(line)) {
+        if !plain(&f.line) {
             problems.push(format!(
                 "{at}/entry.toml: line must describe the working in one plain line"
             ));
@@ -574,6 +580,14 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             "site/copy/door.md: it holds no link to /wheel/, the Wheel's page, where the faces are browsed"
                 .to_owned(),
         );
+    }
+    if let Some(text) = &door
+        && text.contains(crate::render::DOOR_CARD_ROW)
+        && let Ok(copy) = fs::read_to_string(root.join("site/copy/philosophy.md"))
+        && let Ok((_, essays)) = source::philosophy(&copy)
+        && let Err(e) = crate::render::check_door_cards(text, &parts, &ready, &essays)
+    {
+        problems.push(e);
     }
     problems.extend(wheel(root, &ready));
     problems.extend(places(&parts, apart.as_ref(), &ready));

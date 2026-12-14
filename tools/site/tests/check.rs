@@ -311,6 +311,44 @@ fn entry_toml_holds_only_its_facts() {
 }
 
 #[test]
+fn each_working_needs_one_descriptive_line() {
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    amend(s.path(), "A quiet moment.", "Two\\nlines.");
+    has(s.path(), "line must describe the working");
+    amend(s.path(), "Two\\nlines.", "");
+    has(s.path(), "line must describe the working");
+    amend(s.path(), "line = \"\"\n", "");
+    has(s.path(), "missing field `line`");
+}
+
+#[test]
+fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
+    let s = site();
+    for (copy, error) in [
+        (
+            "{{cards: station 1}}",
+            "card rows belong after the second rule",
+        ),
+        (
+            "---\n\nMore workings\n\n---\n\n{{cards: station}}",
+            "invalid card row",
+        ),
+        (
+            "---\n\nMore workings\n\n---\n\n{{cards: station 900}}",
+            "no destination for Station(900)",
+        ),
+    ] {
+        write(
+            s.path(),
+            "site/copy/door.md",
+            &format!("# Welcome\n\n[The Wheel](/wheel/)\n\n{copy}\n"),
+        );
+        has(s.path(), error);
+    }
+}
+
+#[test]
 fn only_known_sections() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");

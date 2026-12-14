@@ -46,7 +46,7 @@ while IFS="$tab" read -r n face name day; do
   done
   e="$into/entries/$n-$face"
   mkdir -p "$e"
-  printf 'number = %s\nname = "%s"\nface = "%s"\npublished = %s\n' "$n" "$name" "$face" "$day" > "$e/entry.toml"
+  printf 'number = %s\nname = "%s"\nface = "%s"\nline = "A quiet moment."\npublished = %s\n' "$n" "$name" "$face" "$day" > "$e/entry.toml"
   printf 'Made up for the tests.\n\n> A statement\n' > "$e/formulation.md"
   if [ "$first" = yes ]; then
     first=no

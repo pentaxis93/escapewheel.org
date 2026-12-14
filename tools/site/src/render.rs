@@ -454,7 +454,10 @@ fn is_inline_tag(after_open: &str) -> bool {
         .chars()
         .take_while(char::is_ascii_alphanumeric)
         .collect();
-    matches!(name.as_str(), "a" | "em" | "strong" | "code" | "time")
+    matches!(
+        name.as_str(),
+        "a" | "em" | "strong" | "code" | "time" | "cite"
+    )
 }
 
 /// `html` without the tags that set words within a line of text, so that a
@@ -1248,7 +1251,7 @@ fn station_path(station: &Station) -> Option<String> {
 
 /// A selection held by the welcome. Its wording and route come from the
 /// selected page's own source in both editions.
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum DestinationId<'a> {
     Working(&'a str),
     Station(u32),
@@ -1260,6 +1263,7 @@ struct Destination<'a> {
     title: &'a str,
     path: String,
     line: &'a str,
+    aspect: Option<String>,
 }
 
 type Destinations<'a> = BTreeMap<DestinationId<'a>, Destination<'a>>;
@@ -1272,16 +1276,15 @@ fn destinations<'a>(
     use DestinationId::{Philosophy, Quarter, Station, Working};
     let mut pages = Destinations::new();
     for (entry, _) in entries {
-        if let Some(line) = entry.facts.line.as_deref() {
-            pages.insert(
-                Working(&entry.slug),
-                Destination {
-                    title: &entry.facts.name,
-                    path: entry_path(entry),
-                    line,
-                },
-            );
-        }
+        pages.insert(
+            Working(&entry.slug),
+            Destination {
+                title: &entry.facts.name,
+                path: entry_path(entry),
+                line: &entry.facts.line,
+                aspect: None,
+            },
+        );
     }
     for part in parts {
         if let Some(line) = part.facts.line.as_deref().filter(|_| !part.center()) {
@@ -1291,6 +1294,7 @@ fn destinations<'a>(
                     title: &part.facts.name,
                     path: part_path(part),
                     line,
+                    aspect: part.facts.aspect(),
                 },
             );
         }
@@ -1305,6 +1309,7 @@ fn destinations<'a>(
                         title: &station.name,
                         path,
                         line,
+                        aspect: None,
                     },
                 );
             }
@@ -1318,6 +1323,7 @@ fn destinations<'a>(
                     title: &essay.title,
                     path: essay.path.clone(),
                     line,
+                    aspect: None,
                 },
             );
         }
@@ -1984,37 +1990,257 @@ fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
     ))
 }
 
-/// The newest of `entries`: the one published on the latest day, and of
-/// several published that day the highest station, and of one station the
-/// later casting. The entries stand in the Wheel's order, and of equal keys
-/// `max_by_key` takes the last, so the later casting is taken.
-fn newest(entries: &[(Entry, Option<Face>)]) -> Option<&(Entry, Option<Face>)> {
-    entries
-        .iter()
-        .max_by_key(|(entry, _)| (day(&entry.facts.published), entry.facts.number))
+/// Publication order for the feed and the home page. On the same day
+/// the higher station comes first. The stable sort preserves Wheel order
+/// within a station, so reversing it gives the later casting first.
+/// A face outside the stations keeps its casting number and stands
+/// after the stations in Wheel order.
+fn publication_order(entries: &[Kept]) -> impl Iterator<Item = &Kept> {
+    let mut by_day: Vec<_> = entries.iter().collect();
+    by_day.sort_by_key(|(e, _)| (day(&e.facts.published), e.facts.number));
+    by_day.into_iter().rev()
 }
 
-/// The home page's door: the newest entry's face, small and leading to its
-/// entry, beside the door's copy, the operator's welcome, which opens on the
-/// page's title and closes on where a reader goes next. The face follows the Wheel as
-/// entries go up, with no hand at each (the operator's decision of
-/// 2026-12-01). Nothing beside it names that entry, so the face is a link a
-/// keyboard and a screen reader meet too, named for its entry. The door
-/// keeps the links in the copy and adds no glossary links. A site with no
-/// entry yet shows the copy alone.
-fn door(copy: &str, parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Result<String, String> {
-    let face = newest(entries).map_or_else(String::new, |(entry, face)| {
-        format!(
-            "<a class=\"face-link\" href=\"{}\" aria-label=\"{}, the newest entry\">{}</a>\n",
-            entry_path(entry),
-            escape(&named(entry, parts).1),
-            small(face.as_ref()).trim_end()
-        )
-    });
-    Ok(format!(
-        "<div class=\"door\">\n{face}<div class=\"door-copy\">\n{}</div>\n</div>\n",
-        markdown::render(copy)?
-    ))
+fn home_song(settings: &Settings, song: &Song) -> String {
+    let title = escape(&song.title);
+    format!(
+        r#"<audio controls preload="none" src="{}" aria-label="{title}"></audio>"#,
+        escape(&song_path(settings, song)),
+    )
+}
+
+fn door_destination<'a>(
+    destinations: &'a Destinations<'a>,
+    id: DestinationId<'a>,
+) -> Result<&'a Destination<'a>, String> {
+    destinations
+        .get(&id)
+        .ok_or_else(|| format!("site/copy/door.md: no destination for {id:?}"))
+}
+
+/// Escape a plain label or description for the Markdown twin.
+fn door_text(text: &str) -> String {
+    let mut out = String::new();
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        if matches!(c, '\\' | '`' | '*' | '_' | '[' | ']' | '<' | '>')
+            || (c == '&'
+                && chars
+                    .peek()
+                    .is_some_and(|c| c.is_ascii_alphanumeric() || *c == '#'))
+        {
+            out.push('\\');
+        }
+        out.push(c);
+    }
+    out
+}
+
+/// A description may begin with punctuation that starts a Markdown block.
+fn door_line(text: &str) -> String {
+    let after_digits = text.trim_start_matches(|c: char| c.is_ascii_digit());
+    if let Some(marker) = after_digits.chars().next()
+        && ((after_digits.len() == text.len() && matches!(marker, '#' | '-' | '+' | '='))
+            || (after_digits.len() < text.len() && matches!(marker, '.' | ')')))
+    {
+        let start = text.len() - after_digits.len();
+        return format!("{}\\{}", &text[..start], door_text(after_digits));
+    }
+    door_text(text)
+}
+
+pub(crate) const DOOR_CARD_ROW: &str = "{{cards:";
+
+fn door_blocks(copy: &str) -> Result<(&str, Option<&str>, Option<&str>), String> {
+    let mut blocks = copy.splitn(3, "\n\n---\n\n");
+    let greeting = blocks.next().unwrap_or_default();
+    let intro = blocks.next();
+    if std::iter::once(greeting)
+        .chain(intro)
+        .flat_map(str::lines)
+        .any(|line| line.trim_start().starts_with(DOOR_CARD_ROW))
+    {
+        return Err("site/copy/door.md: card rows belong after the second rule".to_owned());
+    }
+    Ok((greeting.trim(), intro, blocks.next()))
+}
+
+/// Find the authored destinations in the order selected in the welcome.
+/// Both editions take their wording and links from these records.
+fn door_row<'a>(
+    line: &'a str,
+    destinations: &'a Destinations<'a>,
+) -> Result<(&'a str, Vec<&'a Destination<'a>>), String> {
+    let invalid = || format!("site/copy/door.md: invalid card row {line}");
+    let row = line
+        .strip_prefix(DOOR_CARD_ROW)
+        .and_then(|row| row.strip_suffix("}}"))
+        .ok_or_else(invalid)?
+        .trim();
+    let (kind, ids) = row.split_once(char::is_whitespace).ok_or_else(invalid)?;
+    let cards = ids
+        .split_whitespace()
+        .map(|id| {
+            let id = match kind {
+                "station" => DestinationId::Station(id.parse().map_err(|_| invalid())?),
+                "quarter" => DestinationId::Quarter(id),
+                "philosophy" => DestinationId::Philosophy(id),
+                _ => return Err(invalid()),
+            };
+            door_destination(destinations, id)
+        })
+        .collect::<Result<_, _>>()?;
+    Ok((kind, cards))
+}
+
+pub(crate) fn check_door_cards(
+    copy: &str,
+    parts: &[Part],
+    entries: &[Kept],
+    essays: &[Essay<'_>],
+) -> Result<(), String> {
+    if let (_, _, Some(directory)) = door_blocks(copy)? {
+        let destinations = destinations(parts, entries, essays);
+        for line in directory
+            .lines()
+            .map(str::trim)
+            .filter(|line| line.starts_with(DOOR_CARD_ROW))
+        {
+            door_row(line, &destinations)?;
+        }
+    }
+    Ok(())
+}
+
+fn door_directory(
+    copy: &str,
+    destinations: &Destinations<'_>,
+    html: &mut String,
+    md: &mut String,
+) -> Result<(), String> {
+    let mut prose = String::new();
+    for line in copy.lines() {
+        let row = line.trim();
+        if !row.starts_with(DOOR_CARD_ROW) {
+            let _ = writeln!(prose, "{line}");
+            let _ = writeln!(md, "{line}");
+            continue;
+        }
+        html.push_str(&markdown::render(&prose)?);
+        prose.clear();
+        let (kind, cards) = door_row(row, destinations)?;
+        let _ = writeln!(html, "<ul class=\"{kind}-cards\">");
+        for card in cards {
+            let path = escape(&card.path);
+            let _ = writeln!(
+                html,
+                "<li><a href=\"{path}\">{}</a><br />",
+                escape(card.title)
+            );
+            let _ = write!(md, "- [{}]({})\\\n  ", door_text(card.title), card.path);
+            if let Some(aspect) = &card.aspect {
+                let _ = writeln!(html, "<em>{}</em><br />", escape(aspect));
+                let _ = write!(md, "*{}*\\\n  ", door_text(aspect));
+            }
+            let _ = writeln!(html, "{}</li>", escape(card.line));
+            let _ = writeln!(md, "{}", door_line(card.line));
+        }
+        html.push_str("</ul>\n");
+    }
+    html.push_str(&markdown::render(&prose)?);
+    Ok(())
+}
+
+/// The first part of the welcome stands beside the latest working. The
+/// second rule places up to three earlier workings with songs.
+fn door(
+    copy: &str,
+    settings: &Settings,
+    entries: &[Kept],
+    destinations: &Destinations<'_>,
+) -> Result<(String, String), String> {
+    let (greeting, intro, directory) = door_blocks(copy)?;
+    let welcome = markdown::render(greeting)?;
+    let mut html = format!("<div class=\"door\">\n<div class=\"door-copy\">\n{welcome}</div>\n");
+    let mut md = format!("{greeting}\n");
+    let mut recent = publication_order(entries);
+    if let Some((entry, face)) = recent.next() {
+        let page = door_destination(destinations, DestinationId::Working(&entry.slug))?;
+        let path = &page.path;
+        let name = page.title;
+        let _ = writeln!(
+            html,
+            r#"<section class="latest" aria-labelledby="latest">
+{}<h2 id="latest"><a href="{path}">{}</a> {}</h2>
+<p>{}</p>"#,
+            small_linked(face.as_ref(), entry),
+            escape(name),
+            time(&entry.facts.published),
+            escape(page.line),
+        );
+        let _ = writeln!(
+            md,
+            "\n## [{}]({path}) · {}\n\n{}",
+            door_text(name),
+            day(&entry.facts.published),
+            door_line(page.line),
+        );
+        if let Some(song) = &entry.facts.song {
+            let _ = writeln!(
+                html,
+                "<p>Press play for <cite>{}</cite>.</p>",
+                escape(&song.title)
+            );
+            let _ = writeln!(html, "{}", home_song(settings, song));
+            let _ = writeln!(
+                md,
+                "\n[Play {}]({})",
+                door_text(&song.title),
+                song_path(settings, song)
+            );
+        }
+        html.push_str("</section>\n");
+    }
+    html.push_str("</div>\n");
+    if let Some(intro) = intro {
+        html.push_str("<div class=\"home-rows\">\n");
+        html.push_str(&markdown::render(intro)?);
+        let _ = writeln!(md, "\n{}", intro.trim());
+        if let Some(directory) = directory {
+            let songs = recent.filter_map(|(entry, face)| {
+                entry.facts.song.as_ref().map(|song| (entry, face, song))
+            });
+            let mut cards = String::new();
+            for (entry, face, song) in songs.take(3) {
+                let page = door_destination(destinations, DestinationId::Working(&entry.slug))?;
+                let path = &page.path;
+                let _ = write!(
+                    cards,
+                    r#"<li>{}<h3><a href="{path}">{}</a></h3><p>{}</p>"#,
+                    small_linked(face.as_ref(), entry),
+                    escape(page.title),
+                    escape(page.line),
+                );
+                let _ = writeln!(cards, "{}</li>", home_song(settings, song));
+                let _ = write!(
+                    md,
+                    "\n- [{}]({path}) · {} · [Play {}]({})",
+                    door_text(page.title),
+                    door_text(page.line),
+                    door_text(&song.title),
+                    song_path(settings, song)
+                );
+            }
+            if !cards.is_empty() {
+                let _ = writeln!(html, "<ul class=\"workings\">\n{cards}</ul>");
+                html.push_str("<script type=\"module\" src=\"/assets/songs.js\"></script>\n");
+            }
+            md.push_str(if cards.is_empty() { "\n" } else { "\n\n" });
+            door_directory(directory.trim(), destinations, &mut html, &mut md)?;
+        }
+        html.push_str("</div>\n");
+    }
+    Ok((html, md))
 }
 
 /// The Wheel's faces that have no station, under the Wheel's page's directory and
@@ -3159,15 +3385,6 @@ mod twin {
         }
     }
 
-    /// The home page's twin: the door's copy, which opens on its own
-    /// title, or, with no door, the site's name and the way to the Wheel.
-    pub fn home(door: Option<&str>) -> String {
-        door.map_or_else(
-            || "# escapewheel.org\n\n[The Wheel](/wheel/index.md)\n".to_owned(),
-            ensure_newline,
-        )
-    }
-
     /// The Wheel's page's twin: where the Wheel stands, the five domains with
     /// their links, aspects, themes and anchor seeds, and the faces with no
     /// station. Each domain's twin holds its stations and faces.
@@ -3692,7 +3909,7 @@ mod twin {
     ) -> String {
         let origin = &settings.origin;
         let mut out = format!(
-            "# escapewheel.org\n\n> {}. Each link below is a page's Markdown twin.\n\n## The Wheel\n\n- [Welcome]({origin}/index.md): the welcome, and three ways in\n- [The Wheel]({origin}/wheel/index.md): a map of the Wheel's {} domains, each leading to its page of stations and faces\n",
+            "# escapewheel.org\n\n> {}. Each link below is a page's Markdown twin.\n\n## The Wheel\n\n- [Welcome]({origin}/index.md): the latest working and ways into the collection\n- [The Wheel]({origin}/wheel/index.md): a map of the Wheel's {} domains, each leading to its page of stations and faces\n",
             settings.description,
             count_word(parts.len())
         );
@@ -3931,13 +4148,7 @@ fn feed(
         origin = escape(&settings.origin)
     );
     let names = wheel_names(parts, entries);
-    // Publication's order, the newest first: the day, then the number, and
-    // of entries alike in both the Wheel's order, in which they already
-    // stand, so a stable sort is enough. A face with no station keeps the
-    // number it was cast at and stands last in the Wheel's order.
-    let mut by_day: Vec<&Kept> = entries.iter().collect();
-    by_day.sort_by_key(|(e, _)| (day(&e.facts.published), e.facts.number));
-    for (entry, _) in by_day.into_iter().rev() {
+    for (entry, _) in publication_order(entries) {
         let url = escape(&format!("{}/entries/{}/", settings.origin, entry.slug));
         let (at, changed) = (instant(entry), updated(entry));
         // A song's audio is the item's enclosure, at its whole address.
@@ -4307,7 +4518,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         stylesheet(root).map_err(one)?.as_bytes(),
     )
     .map_err(one)?;
-    for script in ["face.js", "alone.js", "search.js", "share.js"] {
+    for script in ["face.js", "alone.js", "search.js", "share.js", "songs.js"] {
         write(
             out,
             &format!("assets/{script}"),
@@ -4509,17 +4720,18 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .zip(addresses[1..].iter().map(String::as_str))
         .collect();
 
-    // The home page is the door: the operator's welcome, whose heading is
-    // the page's title, beside the newest face. A door that opens on no
-    // title stands under the site's name, and a site with no door's copy
-    // has its name and the way to the Wheel.
     let title = "<h1 class=\"label\">escapewheel.org</h1>\n";
-    let home = match &door_copy {
-        Some(copy) if copy.trim_start().starts_with("# ") => {
-            door(copy, parts, entries).map_err(one)?
+    let (home, home_md) = if let Some(copy) = &door_copy {
+        let (mut html, md) = door(copy, settings, entries, &destinations).map_err(one)?;
+        if !copy.trim_start().starts_with("# ") {
+            html.insert_str(0, title);
         }
-        Some(copy) => format!("{title}{}", door(copy, parts, entries).map_err(one)?),
-        None => format!("{title}<p><a href=\"{}\">{}</a></p>\n", WHEEL.0, WHEEL.1),
+        (html, md)
+    } else {
+        (
+            format!("{title}<p><a href=\"{}\">{}</a></p>\n", WHEEL.0, WHEEL.1),
+            "# escapewheel.org\n\n[The Wheel](/wheel/index.md)\n".to_owned(),
+        )
     };
     emit(
         &Page {
@@ -4531,7 +4743,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             ..Page::default()
         },
         &home,
-        Some(&twin::home(door_copy.as_deref())),
+        Some(&home_md),
     )?;
 
     let wheel = format!(
@@ -5262,7 +5474,7 @@ mod tests {
             Entry {
                 slug: format!("{n}-{face}"),
                 facts: toml::from_str(&format!(
-                    "number = {n}\nname = \"{face}\"\nface = \"{face}\"\npublished = 2026-11-26\n"
+                    "number = {n}\nname = \"{face}\"\nface = \"{face}\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n"
                 ))
                 .unwrap(),
                 sections: Vec::new(),

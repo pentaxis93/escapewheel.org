@@ -59,8 +59,8 @@ pub struct Settings {
 pub struct Facts {
     pub number: u32,
     pub name: String,
-    /// The working's own plain description, where the entry gives one.
-    pub line: Option<String>,
+    /// A short description of this working, in plain text.
+    pub line: String,
     pub face: String,
     pub published: toml::value::Datetime,
     /// The day its text or tags were last corrected, where they have been:
@@ -1342,7 +1342,7 @@ mod tests {
         Entry {
             slug: "0-made-up".to_string(),
             facts: toml::from_str(
-                "number = 0\nname = \"Made up\"\nface = \"made-up\"\npublished = 2026-12-02\n",
+                "number = 0\nname = \"Made up\"\nface = \"made-up\"\nline = \"A quiet moment.\"\npublished = 2026-12-02\n",
             )
             .unwrap(),
             sections: sections

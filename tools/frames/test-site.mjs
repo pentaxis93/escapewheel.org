@@ -29,9 +29,8 @@
 // (the host serves the audio; the test mounts the fixture); the type scale and the
 // sizes of a small face and of the figure are the design's, wide and at a
 // phone's width; a tag's comma stays on its tag's line, and a tag of two words stays whole, at a phone's width;
-// the specimen shows the nine type sizes, each captioned as it is set, and the door's face at 213 px;
-// the welcome's three ways in lead to the Wheel's page, Installation, and
-// Approaches, each link whole on one row, and the door links no term; the
+// the specimen shows the nine type sizes and the opening dial;
+// the welcome offers the latest working, earlier songs, and ways in, and links no term; the
 // Philosophy page's eight lines start at their block's left edge and do not
 // overlap, wide and at a phone's width; every face's link on Approaches answers; a link to each section of
 // an entry arrives at it, wide and at a phone's width, with script off and on,
@@ -672,9 +671,7 @@ window.ready = true;
     await p.close();
   }
   {
-    // The door's face is half the dial, 213 px, in its own bezel, with no
-    // minute track: beside the door's text on a wide screen, above it on a
-    // phone.
+    // The welcome precedes the dial, beside it on a wide screen and above it on a phone.
     // The Wheel's page holds a small face for each face with no station
     // alone; a station's faces stand on its domain's page.
     const dials = p => p.evaluate(() => [...document.querySelectorAll(".apart .dial")].map(d => d.getBoundingClientRect().width));
@@ -683,8 +680,8 @@ window.ready = true;
     await settled(p);
     await p.waitForFunction(() => document.querySelector(".door .well")?.dataset.state === "drawn", null, { timeout: SETTLE_MS });
     const [dial, copy] = [await box(p, ".door .dial"), await box(p, ".door-copy")];
-    check(dial.right - dial.left === 213 && dial.height === 213, `at 1280 px the door's face is 213 by 213 (${dial.right - dial.left} by ${dial.height})`);
-    check(dial.right <= copy.left && copy.top >= dial.top && copy.top < dial.bottom, `at 1280 px the door's face stands left of its text (face to ${dial.right}, text from ${copy.left}, its top ${copy.top} within ${dial.bottom})`);
+    check(near(dial.height, p.viewportSize().height * 0.36) && near(dial.right - dial.left, dial.height), "the opening dial takes 36% of the screen height, measured " + dial.height);
+    check(copy.right <= dial.left && copy.bottom >= dial.top && copy.top < dial.bottom, "the welcome stands to the left of the dial");
     check(await p.evaluate(() => document.querySelector(".door .dial .ticks") === null), "the door's face, once drawn, has no minute track");
     // Its small faces stand on the Wheel's own page.
     await p.goto(`${site.origin}/wheel/`);
@@ -697,8 +694,8 @@ window.ready = true;
     await settled(phone);
     await phone.waitForFunction(() => document.querySelector(".door .well")?.dataset.state === "drawn", null, { timeout: SETTLE_MS });
     const [dial2, copy2] = [await box(phone, ".door .dial"), await box(phone, ".door-copy")];
-    check(dial2.right - dial2.left === 213, `at 390 px the door's face is 213 wide (${dial2.right - dial2.left})`);
-    check(dial2.bottom <= copy2.top, `at 390 px the door's face stands above its text (face to ${dial2.bottom}, text from ${copy2.top})`);
+    check(Math.abs(dial2.height - 390 * 0.76) < 1, "the opening dial takes 76% of a 390 px phone's width");
+    check(copy2.bottom <= dial2.top, "on a phone the welcome stands above the dial");
     await phone.goto(`${site.origin}/wheel/`);
     await settled(phone);
     const narrow = await dials(phone);
@@ -1431,13 +1428,13 @@ window.ready = true;
   const off = Object.entries(wide).filter(([n, px]) => shown.sizes[n]?.stated !== px || shown.sizes[n]?.set !== px)
     .map(([n, px]) => `${n} is captioned ${shown.sizes[n]?.stated ?? "absent"} and set in ${shown.sizes[n]?.set ?? "absent"} for ${px}`);
   check(off.length === 0, `the specimen shows each of the nine type sizes, captioned as it is set${off.length ? ` (${off.join("; ")})` : ""}`);
-  check(shown.door?.[0] === 213 && shown.door?.[1] === 213, `the specimen shows the door's face at 213 px (${shown.door ? shown.door.join(" x ") : "absent"})`);
+  check(shown.door?.every(size => Math.abs(size - p.viewportSize().height * 0.36) < 1), "the specimen matches the opening dial, measured " + shown.door);
   await p.close();
   site.close();
 }
 {
   // The welcome's ways in, the Philosophy page, and the Approaches page, in
-  // the site bin/check rendered to target/check-a: the three ways in stay
+  // the site bin/check rendered to target/check-a: the cards stay
   // whole, and the essay's eight lines start at the block's left edge
   // without overlapping. On
   // Approaches, at 360 px, nothing scrolls sideways, and every face's link
@@ -1445,22 +1442,46 @@ window.ready = true;
   const site = await serve(join(root, "target/check-a"));
   const settle = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
   const p = await full.newPage({ viewport: { width: 360, height: 800 } });
-  for (const width of [1280, 390, 360]) {
-    await p.setViewportSize({ width, height: 900 });
+  await p.route("**/audio/*.mp3", route => route.fulfill({
+    path: join(root, "tools/test/song/silence.mp3"), contentType: "audio/mpeg",
+  }));
+  for (const [width, height] of [[768, 1024], [820, 1180]]) {
+    await p.setViewportSize({ width, height });
+    await p.goto(site.origin);
+    await settle(p);
+    check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+      "the home page fits a portrait tablet " + width + " px wide");
+    check(await p.locator(".quarter-cards").evaluate(row => getComputedStyle(row).gridTemplateColumns.split(" ").length) === 2,
+      "the Quarters fit in two columns on a portrait tablet");
+  }
+  for (const [width, height, quarters] of [[1280, 900, 4], [390, 844, 1], [360, 640, 1]]) {
+    await p.setViewportSize({ width, height });
     await p.goto(`${site.origin}/`);
     await settle(p);
     await p.evaluate(() => document.fonts.ready);
     const door = await p.evaluate(() => {
-      // The welcome closes on its three ways in, a list.
-      const list = document.querySelector(".door-copy ul");
+      const rows = document.querySelector(".home-rows");
       return {
-        links: [...(list?.querySelectorAll("a") ?? [])].map(a => ({ href: a.getAttribute("href"), rows: a.getClientRects().length })),
-        terms: document.querySelectorAll(".door a.term").length,
+        links: [...rows.querySelectorAll("a")].map(a => a.getAttribute("href")),
+        players: [...document.querySelectorAll("main audio")].every(a => a.paused && a.controls && a.preload === "none"),
+        terms: document.querySelectorAll("main a.term").length,
       };
     });
-    const routes = door.links.map(a => a.href);
-    check(JSON.stringify(routes) === JSON.stringify(["/wheel/", "/install/", "/approaches/"]), `at ${width} px the welcome's ways in lead to the Wheel's page, Installation, and Approaches (${routes.join(", ") || "no links"})`);
-    check(door.links.length === 3 && door.links.every(a => a.rows === 1), `at ${width} px each way in stays whole on one row (${door.links.map(a => a.rows).join(", ")})`);
+    check(["/wheel/", "/approaches/", "/install/", "/philosophy/"].every(path => door.links.includes(path)), "the welcome leads to the map, the essays, and ways to take a face along");
+    const first = p.locator(".latest audio");
+    const next = p.locator(".workings audio").first();
+    check(door.players && await first.count() === 1 && await p.locator(".workings audio").count() === 3,
+      "the featured song and three earlier songs wait for a tap");
+    check(await first.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight),
+      `at ${width} × ${height} the featured play control is in view`);
+    check(await p.locator(".quarter-cards").evaluate(row => getComputedStyle(row).gridTemplateColumns.split(" ").length) === quarters,
+      `at ${width} px the Quarters fit in ${quarters} columns`);
+    await first.evaluate(el => { el.muted = true; });
+    await first.click({ position: { x: 19, y: 27 } });
+    await p.waitForFunction(() => document.querySelector(".latest audio").currentTime > 0);
+    await next.evaluate(el => { el.muted = true; });
+    await next.click({ position: { x: 19, y: 27 } });
+    await p.waitForFunction(() => document.querySelector(".latest audio").paused && document.querySelector(".workings audio").currentTime > 0);
     check(door.terms === 0, `at ${width} px the door links no glossary term (${door.terms})`);
     if (width < 720) {
       check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `at ${width} px the home page fits the screen`);

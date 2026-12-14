@@ -200,7 +200,7 @@ fn an_empty_site_renders() {
     );
     let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
     for line in [
-        "/index.md): the welcome, and three ways in\n",
+        "/index.md): the latest working and ways into the collection\n",
         "/wheel/index.md): a map of the Wheel's five domains, each leading to its page of stations and faces\n",
         "/method/index.md): the rule, the two operations, Spare Direct, and the letter wheel, with cognitive instructions beside the two renderings\n",
         "/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique\n",
@@ -601,7 +601,7 @@ fn a_card_that_changes_takes_a_new_address_and_its_page_keeps_its_own() {
     common::write(
         s.path(),
         "entries/0-salt-and-void/entry.toml",
-        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\npublished = 2026-11-25\n",
+        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\nline = \"A quiet moment.\"\npublished = 2026-11-25\n",
     );
     let b = s.path().join("b");
     rendered(s.path(), &b, false);
@@ -722,7 +722,7 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
     common::write(
         s.path(),
         "entries/0-salt-and-void/entry.toml",
-        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\npublished = 2026-11-26\ntags = [\"lineage:chaos-magic\", \"lineage:spare\", \"condition:mental-noise\", \"state:vacuity\", \"condition:rumination\", \"state:clarity\", \"condition:stagnation\", \"condition:obsession\"]\n",
+        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\ntags = [\"lineage:chaos-magic\", \"lineage:spare\", \"condition:mental-noise\", \"state:vacuity\", \"condition:rumination\", \"state:clarity\", \"condition:stagnation\", \"condition:obsession\"]\n",
     );
     common::write(
         s.path(),
@@ -1330,11 +1330,11 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
         "the path's order"
     );
     assert!(
-        llms.contains("- [Welcome](https://escapewheel.org/index.md): the welcome, and three ways in\n- [The Wheel](https://escapewheel.org/wheel/index.md): a map of the Wheel's two domains, each leading to its page of stations and faces\n"),
+        llms.contains("- [Welcome](https://escapewheel.org/index.md): the latest working and ways into the collection\n- [The Wheel](https://escapewheel.org/wheel/index.md): a map of the Wheel's two domains, each leading to its page of stations and faces\n"),
         "{llms}"
     );
     assert!(
-        llms.contains("- [№ 0 Clearing · Salt & Void](https://escapewheel.org/entries/0-salt-and-void/index.md): The Hub, The apex: Clearing. A made-up line.\n"),
+        llms.contains("- [№ 0 Clearing · Salt & Void](https://escapewheel.org/entries/0-salt-and-void/index.md): A quiet moment.\n"),
         "{llms}"
     );
     assert!(llms.contains("- [Feed](https://escapewheel.org/feed.xml): "));
@@ -1925,11 +1925,11 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     assert!(!home.contains("<section class=\"lead\">"), "{home}");
     assert!(!home.contains("wheel-figure"), "{home}");
     assert_eq!(home.matches("<h1").count(), 1, "{home}");
-    // The newest entry's face, and no other, leads to its entry, named for
-    // it: of two published on one day, the higher numbered.
+    // The newest entry's face and name lead to its entry. The name is
+    // the keyboard stop. Of two published on one day, take the higher number.
     assert!(
         door.contains(
-            "<a class=\"face-link\" href=\"/entries/1-panthera/\" aria-label=\"№ 1 Strength · Panthera, the newest entry\"><div class=\"well\">\n<div class=\"dial\"><canvas data-face=\"/faces/panthera/\""
+            "<a class=\"face-link\" href=\"/entries/1-panthera/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\">\n<div class=\"dial\"><canvas data-face=\"/faces/panthera/\""
         ),
         "{door}"
     );
@@ -1945,7 +1945,9 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     rendered(s.path(), &out, false);
     let home = fs::read_to_string(out.join("index.html")).unwrap();
     assert!(
-        home.contains("<a class=\"face-link\" href=\"/entries/0-salt-and-void/\" aria-label=\"№ 0 Clearing · Salt &amp; Void, the newest entry\">"),
+        home.contains(
+            "<h2 id=\"latest\"><a href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a>"
+        ),
         "{home}"
     );
 }
@@ -1978,6 +1980,11 @@ text = "The work can begin."
     );
     common::entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::entry(s.path(), 0, "panthera", "Panthera");
+    common::write(
+        s.path(),
+        "site/copy/door.md",
+        "# The welcome\n\n[The Wheel](/wheel/)\n\n---\n\n## More workings\n\n---\n\n## Stations\n\n{{cards: station 0}}\n",
+    );
     let dir = tempfile::tempdir().unwrap();
     let out = dir.path().join("out");
     rendered(s.path(), &out, false);
@@ -2021,28 +2028,163 @@ text = "The work can begin."
     assert!(
         read("wheel/stations/1/index.md").contains("The body steadies.\n\nThe work can begin.")
     );
+    assert!(read("index.html").contains("href=\"/wheel/stations/0/\">Banishing</a>"));
+    assert!(read("index.html").contains("A clear room."));
+    assert!(read("index.md").contains("[Banishing](/wheel/stations/0/index.md)"));
+    assert!(read("index.md").contains("A clear room."));
+
+    let hub_source = s.path().join("site/wheel/0-hub.toml");
+    let text = fs::read_to_string(&hub_source).unwrap();
+    fs::write(
+        &hub_source,
+        text.replace("A clear room.", "# A window opens."),
+    )
+    .unwrap();
+    rendered(s.path(), &out, false);
+    let home = read("index.html");
+    assert!(home.contains(">Banishing</a><br />\n# A window opens.</li>"));
+    let twin = site::markdown::render(&read("index.md")).unwrap();
+    assert!(twin.contains("# A window opens."));
+    assert!(!home.contains("A clear room."));
+    assert!(!twin.contains("A clear room."));
+    assert!(!home.contains("class=\"workings\""));
+    assert!(!home.contains("/assets/songs-"));
 }
 
 #[test]
-fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
-    // The welcome links real songs and sections that the two-entry site lacks.
+fn the_door_can_lead_with_a_silent_face_and_one_earlier_song() {
+    let (s, out) = songful(None);
+    entry(s.path(), 1, "panthera", "Panthera");
+    common::write(
+        s.path(),
+        "site/copy/door.md",
+        "# A wish\n\n---\n\n## More workings\n\n---\n\n[The Wheel](/wheel/)\n",
+    );
+    rendered(s.path(), &out, false);
+    let home = fs::read_to_string(out.join("index.html")).unwrap();
+    let latest = elements(&home, "<section class=\"latest\"", "section")[0];
+    assert!(latest.contains("Panthera"), "{latest}");
+    assert!(latest.contains("<p>A quiet moment.</p>"), "{latest}");
+    assert!(!latest.contains("<audio"), "{latest}");
+    let songs = elements(&home, "<ul class=\"workings\">", "ul")[0];
+    assert_eq!(songs.matches("<audio").count(), 1, "{songs}");
+    assert!(songs.contains("Salt &amp; Void"), "{songs}");
+    let twin = fs::read_to_string(out.join("index.md")).unwrap();
+    assert_in_order(
+        &twin,
+        &[
+            "[Panthera](/entries/1-panthera/index.md)",
+            "[Salt & Void](/entries/0-salt-and-void/index.md)",
+            "[Play ",
+        ],
+    );
+}
+
+#[test]
+fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
     let dir = tempfile::tempdir().unwrap();
     let out = dir.path().join("out");
     rendered(&common::repo(), &out, false);
     let home = fs::read_to_string(out.join("index.html")).unwrap();
-    let copy = elements(&home, "<div class=\"door-copy\">", "div")[0];
-    for part in [
-        "<h1>Welcome to the Escape Wheel</h1>\n<p>On December 7, Levent Alpöge",
-        "<a href=\"/entries/2-calx/#song\">Listen to White in the Kiln</a>",
-        "href=\"/entries/2-calx/\"",
-        "href=\"/entries/2-calx/#crafting\"",
-        "href=\"/entries/2-calx/#field-notes\"",
-        "href=\"/philosophy/magic-as-technique/\"",
-        "href=\"/method/\"",
-        "<h2>Three ways in</h2>\n<ul>\n<li><strong><a href=\"/wheel/\">Explore the grimoire</a>.</strong> Browse the faces and listen to their music.</li>\n<li><strong><a href=\"/install/\">Wear a face</a>.</strong> Put it on your Wear OS watch.</li>\n<li><strong><a href=\"/approaches/\">Open a face full-screen</a>.</strong> Run it in a browser on any screen.</li>\n</ul>",
+    let main = elements(&home, "<main id=\"main\">", "main")[0];
+    assert!(main.contains("<h1>A wish you can wear</h1>"));
+    assert!(!main.contains("class=\"term\""));
+    assert_eq!(main.matches("href=\"/feed.xml\"").count(), 2);
+    assert_eq!(main.matches("data-face=").count(), 4);
+    assert_eq!(main.matches("Press play for <cite>").count(), 1);
+    let twin = fs::read_to_string(out.join("index.md")).unwrap();
+    assert!(twin.starts_with("# A wish you can wear\n"));
+    let twin_html = site::markdown::render(&twin).unwrap();
+    let paths = [
+        "/wheel/stations/1/",
+        "/wheel/stations/6/",
+        "/wheel/stations/7/",
+        "/wheel/east/",
+        "/wheel/south/",
+        "/wheel/west/",
+        "/wheel/north/",
+        "/philosophy/chora-zoe-and-the-braid/",
+        "/philosophy/the-five-domains/",
+        "/philosophy/magic-as-technique/",
+    ];
+    let html_links: Vec<String> = paths
+        .iter()
+        .map(|path| format!("href=\"{path}\""))
+        .collect();
+    let md_links: Vec<String> = paths
+        .iter()
+        .map(|path| format!("]({path}index.md)"))
+        .collect();
+    assert_in_order(
+        main,
+        &html_links.iter().map(String::as_str).collect::<Vec<_>>(),
+    );
+    assert_in_order(
+        &twin,
+        &md_links.iter().map(String::as_str).collect::<Vec<_>>(),
+    );
+    for aspect in [
+        "Air · Dawn",
+        "Fire · Noon",
+        "Water · Dusk",
+        "Earth · Midnight",
     ] {
-        assert!(copy.contains(part), "{part:?} in {copy}");
+        let span = format!("<em>{aspect}</em>");
+        assert!(main.contains(&span));
+        assert!(twin_html.contains(&span));
     }
+    let script = common::asset(&out, "assets/songs.js");
+    assert!(main.contains(&format!(
+        "src=\"/assets/{}\"",
+        script.file_name().unwrap().to_str().unwrap()
+    )));
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let items = feed_items(&feed);
+    let songs = items
+        .iter()
+        .skip(1)
+        .filter(|item| item.contains("rel=\"enclosure\""));
+    let expected = items.iter().take(1).chain(songs.take(3));
+    let entries = site::source::entries(&common::repo()).0;
+    let mut html_rest = main;
+    let mut md_rest = twin_html.as_str();
+    for (index, item) in expected.enumerate() {
+        let slug = &entry_order(item)[0];
+        let path = format!("/entries/{slug}/");
+        html_rest = html_rest.split_once(&format!("href=\"{path}\"")).unwrap().1;
+        md_rest = md_rest
+            .split_once(&format!("href=\"{path}index.md\""))
+            .unwrap()
+            .1;
+        let entry = entries.iter().find(|e| e.slug == *slug).unwrap();
+        let line = &entry.facts.line;
+        let caption = format!("<p>{}</p>", site::html::escape(line));
+        html_rest = html_rest.split_once(&caption).unwrap().1;
+        md_rest = md_rest.split_once(&site::html::escape(line)).unwrap().1;
+        if index == 0 {
+            let day = entry.facts.published.date.unwrap().to_string();
+            assert!(main.contains(&format!("<time datetime=\"{day}\">{day}</time>")));
+            assert!(twin.contains(&format!("]({path}index.md) · {day}")));
+        }
+        if let Some((_, audio)) = item.split_once("rel=\"enclosure\"") {
+            let (_, url) = audio.split_once("https://escapewheel.org").unwrap();
+            let (audio, _) = url.split_once('"').unwrap();
+            html_rest = html_rest.split_once(&format!("src=\"{audio}\"")).unwrap().1;
+            md_rest = md_rest.split_once(&format!("href=\"{audio}\"")).unwrap().1;
+        }
+    }
+    let (_, card) = card_of(&out, "index.html");
+    assert!(card.contains("Home { hook: \"A wish you can wear\" }"));
+    let search = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+    assert!(search.contains("The song gives it away."));
+    assert!(search.contains("Strength The poised strength of a living body."));
+}
+
+#[test]
+fn philosophy_and_wheel_destinations_have_their_own_pages() {
+    let dir = tempfile::tempdir().unwrap();
+    let out = dir.path().join("out");
+    rendered(&common::repo(), &out, false);
     let read = |file: &str| fs::read_to_string(out.join(file)).unwrap();
     let index = read("philosophy/index.html");
     let md = read("philosophy/index.md");
@@ -2079,9 +2221,6 @@ fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
             assert!(search.contains(&format!("\"/{path}\"")), "{seq}");
         }
     }
-    assert!(
-        read("index.md").contains("[practical magic](/philosophy/magic-as-technique/index.md)")
-    );
     assert!(!index.contains("class=\"genesis\""));
     let paths = [
         "chora-zoe-and-the-braid",
@@ -2154,45 +2293,6 @@ fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
             assert!(!listing.contains(&format!("/{path}")));
         }
     }
-    let songs: Vec<_> = copy
-        .split("href=\"")
-        .skip(1)
-        .filter_map(|link| link.split_once('"')?.0.strip_suffix("/#song"))
-        .collect();
-    assert_eq!(
-        songs,
-        [
-            "/entries/2-calx",
-            "/entries/0-isobar",
-            "/entries/1-marrow",
-            "/entries/2-calx",
-            "/entries/3-diastole",
-            "/entries/4-lamina",
-            "/entries/5-efflux",
-            "/entries/6-interval",
-        ]
-    );
-    assert!(!copy.contains("class=\"term\""), "{copy}");
-    // The twin opens with it, its links led to the pages' twins.
-    let twin = fs::read_to_string(out.join("index.md")).unwrap();
-    assert!(
-        twin.starts_with("# Welcome to the Escape Wheel\n\nOn December 7, Levent Alpöge"),
-        "{twin}"
-    );
-    assert!(
-        twin.contains("- **[Explore the grimoire](/wheel/index.md).**"),
-        "{twin}"
-    );
-    assert!(twin.contains("[Listen to White in the Kiln](/entries/2-calx/index.md#song)"));
-    // The card takes the welcome's heading, and the welcome is searched with
-    // the page.
-    let (_, card) = card_of(&out, "index.html");
-    assert!(
-        card.contains("Home { hook: \"Welcome to the Escape Wheel\" }"),
-        "{card}"
-    );
-    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
-    assert!(index.contains("On December 7, Levent Alpöge"), "{index}");
 }
 
 #[test]
@@ -4432,7 +4532,7 @@ fn a_feed_item_does_not_change_when_another_face_is_published() {
 /// The entry the door's face leads to.
 fn door_leads_to(out: &Path) -> String {
     let home = fs::read_to_string(out.join("index.html")).unwrap();
-    let door = &home[home.find("<div class=\"door\">").unwrap()..];
+    let door = &home[home.find("<section class=\"latest\"").unwrap()..];
     let at = door.find("href=\"").unwrap() + 6;
     door[at..at + door[at..].find('"').unwrap()].to_owned()
 }
@@ -4571,7 +4671,7 @@ fn the_door_names_a_face_with_no_station_by_its_name_alone() {
     assert_eq!(door_leads_to(&out), "/entries/2-athanor/");
     let home = fs::read_to_string(out.join("index.html")).unwrap();
     assert!(
-        home.contains("aria-label=\"Athanor, the newest entry\""),
+        home.contains("<h2 id=\"latest\"><a href=\"/entries/2-athanor/\">Athanor</a>"),
         "{home}"
     );
 }
@@ -6054,7 +6154,10 @@ fn an_entry_is_named_by_its_station_first_wherever_it_is_numbered() {
         );
         let home = fs::read_to_string(out.join("index.html")).unwrap();
         assert!(
-            home.contains(&format!("aria-label=\"{escaped}, the newest entry\"")),
+            home.contains(&format!(
+                "<h2 id=\"latest\"><a href=\"/entries/{slug}/\">{}</a>",
+                site::html::escape(name)
+            )),
             "{home}"
         );
         let tags = fs::read_to_string(out.join("tags/state/vitality/index.html")).unwrap();
@@ -6140,7 +6243,10 @@ fn a_face_with_no_station_is_named_alone_everywhere() {
             "faces/unison/index.html",
             "<h1 class=\"alone-name\"><a href=\"/entries/9-unison/\">Unison</a></h1>",
         ),
-        ("index.html", "aria-label=\"Unison, the newest entry\""),
+        (
+            "index.html",
+            "<h2 id=\"latest\"><a href=\"/entries/9-unison/\">Unison</a>",
+        ),
         (
             "tags/state/vitality/index.html",
             "<a class=\"entry-link name\" href=\"/entries/9-unison/\">Unison</a>",
@@ -6939,7 +7045,7 @@ fn a_face_not_kept_holds_its_song_under_its_empty_well() {
     fs::remove_dir_all(&out).unwrap();
     // Its crafting describes a song, which this entry no longer has.
     fs::remove_file(s.path().join("entries/1-meniscus/crafting.md")).unwrap();
-    fs::write(s.path().join("entries/1-meniscus/entry.toml"), "number = 1\nname = \"Meniscus\"\nface = \"meniscus\"\npublished = 2026-11-26\ntags = [\"element:water\"]\n").unwrap();
+    fs::write(s.path().join("entries/1-meniscus/entry.toml"), "number = 1\nname = \"Meniscus\"\nface = \"meniscus\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\ntags = [\"element:water\"]\n").unwrap();
     rendered(s.path(), &out, true);
     let page = fs::read_to_string(out.join("entries/1-meniscus/index.html")).unwrap();
     let metadata = section_of(&page, "metadata");

@@ -7,21 +7,38 @@ routes a person or a session follows. The design is
 
 ## The home page and its door
 
-The home page is the door: `site/copy/door.md`, the operator's welcome,
-beside the newest published entry's live face, which links to its entry.
-The heading, "Welcome to the Escape Wheel", is the page's title. The
-welcome offers the waltz *White in the Kiln* on the page for Calx, then
-seven songs in order from Isobar to Interval. The waltz comes third in
-that list. Each song's link lands on `#song` in its entry. The reader can
-follow the making of Calx, read its field notes, or go on to Philosophy
-and the method. "Three ways in" closes the welcome with links to the
-Wheel's page, Installation, and Approaches.
+The home page opens with the welcome in `site/copy/door.md`. Its heading
+is the page's title. The operator chose this arrangement on December 14,
+2026, superseding the song links chosen on December 13. Visitors can hear a
+working before leaving the page, and the publication date tells a returning
+visitor when the working appeared.
 
-The door carries the links written into its copy, following a Philosophy
-section to its own page as described [below](#the-philosophy-page). The renderer adds no
-glossary links. The home card and the home page's search record take
-their title from the heading, or from the first paragraph if the welcome
-opens without a heading.
+Two Markdown rules, each a line of three hyphens between blank lines,
+place the workings. The first sets the latest entry beside the greeting
+or below it on a phone. The second sets up to three earlier entries with
+songs. Both use the Atom feed's publication order. A day without
+an entry leaves the last date in view. Each working supplies its own
+short description from `line` in its `entry.toml`, even when the latest
+working has no song. The opening names the song in the invitation to play
+when there is one. The Markdown twin gives the same entries, descriptions,
+and MP3 links.
+
+The faces run on the visitor's clock. Play starts the song and pauses
+any other song on the page. A link to the Atom feed follows the opening
+and another closes the page.
+
+After the second rule, put each card row on a line of its own between
+blank lines. `{{cards: station 1 6 7}}` makes a row of three stations
+in that order. A `quarter` row takes domain slugs and a
+`philosophy` row takes manuscript IDs. Each card uses its destination's
+title, address, and authored description in both editions. A Quarter
+also brings its element and hour. `site check` checks each selection
+against the destination records. The list under “Take one along”
+carries the ways to listen, install, or open a face on another screen.
+
+The door carries the links written into its copy. The home card and
+the home page's search record take the title from the heading, or from
+the first paragraph if the welcome opens without a heading.
 
 Superseded on 7 December 2026: the welcome is the operator's own text,
 used as written, by their decision of 6 December 2026 (16:40Z): it is their
@@ -75,12 +92,13 @@ it answers a reading of that reference against the sentence, at the place
 where the maker speaks for themselves.
 
 On 13 December 2026 (16:29Z), the draft previewed on 12 December was
-chosen for publication as seen. It supersedes the welcome of 7 December
+chosen for publication as seen. It led with a link to the waltz on
+Calx and listed seven songs from Isobar to Interval, with three ways
+into the collection at the end. It supersedes the welcome of 7 December
 (03:21Z), including the choice of how to describe the guard in that text.
 The review rule of 7 December (00:26Z) stands. The
 [render test](../tools/site/tests/render.rs) checks the song order against
-the full site because the two-entry test site lacks the songs and the
-sections the welcome links.
+the full site's Atom feed.
 
 `site check` holds the door to one level-1 heading, the one that opens it,
 and to a link to `/wheel/`. A door that opens on no heading of its own is
@@ -261,6 +279,10 @@ An entry holds:
   library = "https://…"      # optional: the face's page in its public library
   corrected = 2026-12-03     # optional: the day it was last corrected or passed again
   ```
+
+  `line` describes this particular working in one short phrase of plain
+  text. The operator chose it on December 14, 2026, so a card can
+  introduce the working even to someone who has never heard its song.
 
   `corrected` is set when a published entry's text or tags are corrected,
   or when the entry is passed again against the voice, to the day the

@@ -502,9 +502,11 @@ reported under section 10.
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and
 `tags` from `working.toml`, in its order, and `[song]` as above, which
 stands last, after every top-level key, `library` included. Give it a
-short `line` in plain text so a visitor can tell what the working is
-about. The welcome can use it in the opening and on a card. A word of
-a tag shown otherwise than written gains its line in `site/tags.toml`.
+short `line` in plain text after `name`. It introduces the working on
+the welcome and gives the reader what distinguishes this working from
+the others at its station. Read it against the voice reference with
+the rest of the entry. A word of a tag shown otherwise than written
+gains its line in `site/tags.toml`.
 Then, in the same change and in this order, the face joins its station and
 the Escape Wheel:
 

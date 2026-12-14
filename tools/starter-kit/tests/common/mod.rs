@@ -21,6 +21,7 @@ impl Fixture {
                 r#"number = {n}
 name = "{face}"
 face = "{face}"
+line = "A quiet moment."
 published = 2026-12-12
 
 [song]

@@ -574,7 +574,7 @@ mod tests {
     /// An entry whose song is `bytes`, as `site song` would name it.
     fn entry_with(bytes: &[u8]) -> Entry {
         let facts: Facts = toml::from_str(&format!(
-            "number = 0\nname = \"Salt\"\nface = \"salt\"\npublished = 2026-11-25\n\
+            "number = 0\nname = \"Salt\"\nface = \"salt\"\nline = \"A quiet moment.\"\npublished = 2026-11-25\n\
              [song]\ntitle = \"Silence\"\nsha256 = \"{}\"\nbytes = {}\n",
             sha256(bytes),
             bytes.len()

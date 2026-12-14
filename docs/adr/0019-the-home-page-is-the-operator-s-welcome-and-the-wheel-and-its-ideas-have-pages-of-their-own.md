@@ -1,4 +1,4 @@
-# 19. The home page is the operator's welcome, and the Wheel and its ideas have pages of their own
+# 19. The home page opens with a playable working, and the Wheel and its ideas have pages of their own
 
 Date: 2026-12-06
 
@@ -128,6 +128,15 @@ corresponding ideas. Each destination supplies its own plain line
 to the card, in HTML and Markdown. The
 [station pages design](../superpowers/specs/2026-12-14-station-pages-design.md)
 gives the source records and the route choices.
+
+Amended again on December 14, 2026. The operator chose a working that
+can be played at the door, with its date, and short rows leading into
+the collection. This supersedes the December 13 arrangement of links
+to songs. A visitor can hear the music with the dial in view and go on
+to a working, a station, a Quarter, or an essay. The latest entry and
+the three earlier songs follow the order of the Atom feed, so publishing
+an entry also brings the home page up to date. The feed carries both
+the entries and their music and is the way to follow new workings.
 
 ## Context
 

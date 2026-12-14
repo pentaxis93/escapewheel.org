@@ -1,30 +1,91 @@
 /* The home page's opening, the Philosophy page, and the colophon. */
 h1.label { margin-top: var(--space-12); }
-/* The door opens the home page, where a title's room stands above it. */
-main > .door:first-child { margin-top: var(--space-12); }
-/* The door, under the title: the operator's welcome, beside the newest
-   entry's face, drawn at half the dial in its own bezel. */
-.door { --dial-size: calc(var(--geometry-dial) / 2); --dial-ring: 8px; display: flex; align-items: flex-start; gap: var(--space-8); margin-top: var(--space-6); }
-.door .well { width: calc(var(--dial-size) + 2 * var(--dial-ring)); padding: var(--dial-ring); }
-/* The door's face is a link a keyboard meets, so its focus ring is round. */
-.door .face-link:focus-visible { border-radius: 50%; }
-.door-copy { font: var(--type-lead)/1.5 var(--font-text); max-width: calc(var(--measure-text) * 1ch); text-wrap: pretty; }
-/* The copy starts beside the dial inside its bezel, even when it is taller. */
-.door > .face-link + .door-copy { margin-top: var(--dial-ring); }
+/* A greeting beside the latest working, above it on a phone. */
+.door {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 42%);
+  gap: var(--space-8);
+  align-items: center;
+  margin-block: var(--space-12);
+}
+.door:not(:has(.latest)) { grid-template-columns: minmax(0, 1fr); }
+.door-copy { font: var(--type-lead)/1.5 var(--font-text); max-width: 34ch; text-wrap: pretty; }
+.door-copy h1 { margin: 0 0 var(--space-4); font: var(--font-weight-bold) var(--type-opening)/1.25 var(--font-text); }
 .door-copy p { margin: 0; }
-.door-copy p:first-child { font-size: var(--type-opening); line-height: 1.35; }
 .door-copy p + p { margin-top: var(--space-4); }
-/* The welcome opens on its heading, set at the opening's size, and closes
-   on its ways in, under a label set as the map's are. */
-.door-copy h1 { margin: 0 0 var(--space-4); font: var(--font-weight-bold) var(--type-opening)/1.25 var(--font-text); text-wrap: balance; }
-.door-copy h2 { margin: var(--space-8) 0 var(--space-3); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
-.door-copy ul { margin: 0; padding-left: 1.15em; }
-.door-copy li { margin: 0 0 var(--space-2); padding-left: .15em; }
-.door-copy li::marker { color: var(--color-ink-quiet); }
-/* Where a reader goes next is set as a face's caption is on the map. */
-.door-copy p:last-child:not(:first-child) { margin-top: var(--space-2); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
-.door-copy p:last-child:not(:first-child) a { text-decoration: none; }
-.door-copy p:last-child:not(:first-child) a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.latest { text-align: center; }
+.latest .face-link { margin: auto; max-width: 100%; }
+.latest .well { --dial-size: min(76vw, 36svh, var(--geometry-dial)); padding: var(--space-3); }
+.latest h2 { margin: var(--space-3) 0 0; font: var(--font-weight-bold) var(--type-lead)/1.3 var(--font-text); }
+.latest time { margin-left: var(--space-2); color: var(--color-ink-quiet); font: var(--type-note)/1.4 var(--font-data); }
+.latest p { margin: var(--space-2) 0; text-wrap: balance; }
+.latest p:has(cite) { font-size: calc(var(--type-body) - 2px); }
+.latest audio { display: block; width: 100%; max-width: 22rem; margin-inline: auto; }
+.home-rows h2 {
+  margin: var(--space-12) 0 var(--space-3);
+  font: var(--font-weight-bold) var(--type-part)/1.2 var(--font-text);
+}
+.home-rows > p { max-width: 57ch; margin: var(--space-3) 0; text-wrap: pretty; }
+.home-rows > p:has(> a:only-child):not(:has(em)) { font: var(--type-note)/1.6 var(--font-data); }
+.home-rows > p:first-child, .home-rows > p:last-child {
+  border-block: 1px solid var(--color-hairline);
+  padding-block: var(--space-4);
+  max-width: none;
+  text-align: center;
+}
+.home-rows > p:last-child { margin-top: var(--space-12); }
+.home-rows ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  list-style: none;
+  margin: var(--space-6) 0 var(--space-4);
+  padding: 0;
+}
+.home-rows .quarter-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-rows li {
+  position: relative;
+  background: var(--color-raised);
+  border-top: 1px solid var(--color-ink-quiet);
+  padding: var(--space-4);
+  font-size: calc(var(--type-body) - 2px);
+  text-wrap: pretty;
+}
+.home-rows li > a:first-child:not(.face-link), .workings h3 {
+  display: block;
+  margin: 0 0 var(--space-2);
+  font: var(--font-weight-bold) var(--type-lead)/1.3 var(--font-text);
+  text-wrap: balance;
+}
+.home-rows li > br { display: none; }
+.home-rows li > a:only-of-type:not(.face-link)::after { content: ""; position: absolute; inset: 0; }
+.home-rows li:has(a:hover, a:focus-visible) { border-color: var(--color-accent); }
+.home-rows .quarter-cards em {
+  display: block;
+  margin: 0 0 var(--space-3);
+  font: var(--type-note)/1.5 var(--font-data);
+  color: var(--color-ink-quiet);
+}
+.workings li { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.workings .well { --dial-size: 10rem; padding: var(--space-3); }
+.workings h3 { margin-top: var(--space-3); }
+.workings p { margin: 0 0 var(--space-3); text-wrap: balance; }
+.workings audio { display: block; width: 100%; max-width: 22rem; margin-top: auto; }
+@media (max-width: 900px) {
+  .home-rows .quarter-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .home-rows ul, .home-rows .quarter-cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-4); }
+  .home-rows h2 { margin-top: var(--space-8); }
+  .home-rows li { padding: var(--space-3); }
+  .workings li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); text-align: left; }
+  .workings .face-link { grid-row: 1 / 3; }
+  .workings .well { --dial-size: min(22vw, 7rem); padding: var(--space-2); }
+  .workings h3, .workings p { margin: 0; }
+  .workings h3 { align-self: end; }
+  .workings p { align-self: start; }
+  .workings audio { grid-column: 1 / -1; margin: var(--space-3) auto 0; max-width: none; }
+}
 .lead { font: var(--type-lead)/1.5 var(--font-text); max-width: calc(var(--measure-text) * 1ch); margin: var(--space-6) 0 var(--space-16); text-wrap: pretty; }
 .lead p { margin: 0 0 var(--space-4); }
 /* The opening's figure: the three ideas and what comes of them, drawn in a
@@ -75,9 +136,18 @@ main > .door:first-child { margin-top: var(--space-12); }
 .colophon p { margin: 0 0 var(--space-4); }
 .colophon .data { margin-top: var(--space-8); }
 @media (max-width: 720px) {
-  .door { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
-  .door > .face-link + .door-copy { margin-top: 0; }
-  h1.label, main > .door:first-child { margin-top: var(--space-8); }
+  .door { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin-block: var(--space-4); }
+  .latest .well { --dial-size: min(76vw, clamp(6rem, 100svh - 34rem, var(--geometry-dial))); }
+  .door-copy { font-size: var(--type-body); max-width: none; }
+  .door-copy h1 { margin-bottom: var(--space-2); }
+  .door-copy p + p { margin-top: var(--space-2); }
+  h1.label { margin-top: var(--space-8); }
   .lead { margin-bottom: var(--space-12); }
-  .door-copy h2 { letter-spacing: .12em; }
+}
+/* On narrow screens the greeting takes an extra line. Keep Play in reach. */
+@media (max-width: 380px) {
+  .door { margin-top: var(--space-2); gap: var(--space-2); }
+  .latest .well { padding: var(--space-2); }
+  .latest h2 { margin-top: var(--space-2); }
+  .latest p { margin-block: var(--space-1); }
 }

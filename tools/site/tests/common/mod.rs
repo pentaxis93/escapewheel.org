@@ -184,7 +184,9 @@ pub fn entry(root: &Path, n: u32, face: &str, name: &str) {
     write(
         root,
         &format!("{dir}/entry.toml"),
-        &format!("number = {n}\nname = \"{name}\"\nface = \"{face}\"\npublished = 2026-11-26\n"),
+        &format!(
+            "number = {n}\nname = \"{name}\"\nface = \"{face}\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n"
+        ),
     );
     write(
         root,
@@ -301,7 +303,9 @@ pub fn unkept_entry(root: &Path, n: u32, face: &str, name: &str) {
     write(
         root,
         &format!("{dir}/entry.toml"),
-        &format!("number = {n}\nname = \"{name}\"\nface = \"{face}\"\npublished = 2026-11-26\n"),
+        &format!(
+            "number = {n}\nname = \"{name}\"\nface = \"{face}\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n"
+        ),
     );
     write(
         root,
