@@ -236,10 +236,10 @@ chair, and a song coming out of the speakers.
 Sometimes even the distinction between the music and the listener
 falls away. This is one taste of what is meant by *nonduality*.
 
-The maker of the Wheel takes the mind's ability to move between
-these two views of the world as a clue to the nature of the world
-itself. In the maker's view the universe is one mind, looking out
-from a great many places.
+The Wheel takes the mind's ability to move between these two
+views of the world as a clue to the nature of the world itself.
+In the Wheel's view the universe is one mind, looking out from
+a great many places.
 
 Erwin Schrödinger, writing about minds in
 [*Mind and Matter*](https://doi.org/10.1017/CBO9781139644129.015),
@@ -282,30 +282,12 @@ that reaches back to the hot, dense early universe of the
 
 ## The way through
 
-The maker's conviction goes further. The whole universe, extended
-through time, is literally one object. Every point in it is
-connected to every other. The mind that knows the weight of the
-watch settling into one palm knows the sudden lightness of the
-other.
+The whole universe, extended through time, is literally one object.
+Every point in it is connected to every other. The mind that knows
+the weight of the watch settling into one palm knows the sudden
+lightness of the other.
 
-This is why the maker thinks a sigil can work. The wish and the
-occasion for it already have their places in that one object.
-The connection is there. The magician's work is to find it and
-make a map small enough to wear on a wrist.
-
-In the middle of a quarrel the perfect retort can come to mind
-with astonishing speed. While the other person is still speaking,
-the retort is already so beautifully phrased that it takes some
-effort to hear the end of the sentence.
-
-One voice has drowned out the other without making a sound.
-
-*EACH NOTE DISTINCT* would be a fine wish for a musician. It
-might come in handy in a quarrel.
-
-The [method](/method/) shows exactly how the wish got onto the
-wrist. Whether it came to mind in time to hear the end of the
-sentence is a question for the person who was there. What brought
-it to mind is a different question.
-
-The magician would like to know what made it rain.
+This is why a sane person might think a sigil can work. The wish
+and the occasion for it already have their places in that one
+object. The connection is there. The magician's work is to find
+it and make a map small enough to wear on a wrist.
