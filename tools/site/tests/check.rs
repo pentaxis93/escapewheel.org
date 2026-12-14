@@ -2359,6 +2359,58 @@ fn the_audio_setting_is_a_path_the_site_writes_nothing_under() {
 }
 
 #[test]
+fn the_counts_setting_is_a_path_the_site_writes_nothing_under() {
+    let said = "site/site.toml: counts is a path under the site's origin, as /counts, which the site writes nothing under and which is not the audio path";
+    let s = site();
+    let path = s.path().join("site/site.toml");
+    let settings = fs::read_to_string(&path).unwrap();
+    let kept: String = settings
+        .lines()
+        .filter(|line| !line.starts_with("counts = ") && !line.starts_with("audio = "))
+        .map(|line| format!("{line}\n"))
+        .collect();
+    let set = |audio: &str, counts: &str| {
+        fs::write(
+            &path,
+            format!("{kept}audio = \"{audio}\"\ncounts = \"{counts}\"\n"),
+        )
+        .unwrap();
+        problems(s.path())
+    };
+
+    for (audio, counts) in [
+        ("/audio", "/counts"),
+        ("/media/audio", "/media/audio-counts"),
+    ] {
+        assert_eq!(set(audio, counts), Vec::<String>::new(), "{counts}");
+    }
+
+    for (audio, counts) in [
+        ("/audio", "https://x/counts"),
+        ("/audio", "counts"),
+        ("/audio", "/"),
+        ("/audio", "//counts"),
+        ("/audio", "/counts/"),
+        ("/audio", "/a/../counts"),
+        ("/audio", "/counts?query"),
+        ("/audio", "/counts#fragment"),
+        ("/audio", "/a:b"),
+        ("/audio", "/statistics"),
+        ("/audio", "/entries/counts"),
+        ("/audio", "/feed.xml"),
+        ("/audio", "/audio"),
+        ("/audio", "/audio/counts"),
+        ("/media/audio", "/media"),
+    ] {
+        let found = set(audio, counts);
+        assert!(
+            found.iter().any(|problem| problem == said),
+            "{counts}: {found:#?}"
+        );
+    }
+}
+
+#[test]
 fn the_dedication_is_one_paragraph_that_links_nothing() {
     let s = site();
     let path = "site/copy/dedication.md";

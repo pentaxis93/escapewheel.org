@@ -51,6 +51,9 @@ pub struct Settings {
     /// The path under the origin at which a song's audio is served, as
     /// `/audio`; a song's address is this, its hash, and `.mp3`.
     pub audio: String,
+    /// The path under the origin where the host serves the counts, as
+    /// `/counts`.
+    pub counts: String,
 }
 
 /// An entry's `entry.toml`.

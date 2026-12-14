@@ -8190,6 +8190,23 @@ fn the_render_writes_nothing_under_the_audio_path() {
 }
 
 #[test]
+fn the_render_writes_nothing_under_the_counts_path() {
+    let s = site();
+    let path = s.path().join("site/site.toml");
+    let settings = fs::read_to_string(&path).unwrap();
+    let kept: String = settings
+        .lines()
+        .filter(|line| !line.starts_with("counts = "))
+        .map(|line| format!("{line}\n"))
+        .collect();
+    fs::write(&path, format!("{kept}counts = \"/hosted/counts\"\n")).unwrap();
+
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    assert!(!out.join("hosted/counts").exists());
+}
+
+#[test]
 fn the_audio_path_may_begin_with_no_name_the_render_writes_at_the_top() {
     let (_s, out) = songful(Some(LYRICS));
     for item in fs::read_dir(&out).unwrap() {

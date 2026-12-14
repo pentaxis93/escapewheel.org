@@ -86,13 +86,13 @@ fn tags(html: &str) -> Vec<Tag> {
 /// share cards set it.
 pub const CARD_BYTES: usize = 300 * 1000;
 
-/// Whether the site path `url` is under `audio`, the path the host serves
-/// and the render writes nothing under, so that no file of `out` is to be
-/// found there.
-fn hosted(url: &str, audio: &str) -> bool {
+/// Whether the site path `url` is under a path the host serves.
+fn hosted(url: &str, hosted_paths: &[&str]) -> bool {
     let path = url.split(['#', '?']).next().unwrap_or("");
-    path.strip_prefix(audio)
-        .is_some_and(|rest| rest.starts_with('/'))
+    hosted_paths.iter().any(|&parent| {
+        path.strip_prefix(parent)
+            .is_some_and(|rest| rest.starts_with('/'))
+    })
 }
 
 /// Whether the site path `url` (from `/`) names a file in `out`.
@@ -162,13 +162,18 @@ fn robots(text: &str) -> Vec<(String, String)> {
 
 /// Every problem in the output at `out`. `cards` says whether each page's
 /// card must exist, as it must in a render for publishing. An address under
-/// `audio` is the host's to serve, so no file of `out` need hold it.
+/// any of `hosted_paths` is the host's to serve.
 ///
 /// # Errors
 ///
 /// Each problem, naming the file.
-pub fn check(out: &Path, origin: &str, cards: bool, audio: &str) -> Result<(), Vec<String>> {
-    let hosted = |url: &str| hosted(url, audio);
+pub fn check(
+    out: &Path,
+    origin: &str,
+    cards: bool,
+    hosted_paths: &[&str],
+) -> Result<(), Vec<String>> {
+    let hosted = |url: &str| hosted(url, hosted_paths);
     let mut all = Vec::new();
     files(out, out, &mut all).map_err(|e| vec![e])?;
     let mut problems = Vec::new();
@@ -335,7 +340,10 @@ mod tests {
             ("card.png", ""),
             ("faces/f/resources.json", "{}"),
         ]);
-        assert_eq!(check(dir.path(), "https://e.org", true, "/audio"), Ok(()));
+        assert_eq!(
+            check(dir.path(), "https://e.org", true, &["/audio"]),
+            Ok(())
+        );
     }
 
     #[test]
@@ -346,7 +354,7 @@ mod tests {
             ("b.html", "<h1>no card</h1>"),
             ("s.css", r#"@import "base.css";"#),
         ]);
-        let mut found = check(dir.path(), "https://e.org", true, "/audio").unwrap_err();
+        let mut found = check(dir.path(), "https://e.org", true, &["/audio"]).unwrap_err();
         found.sort();
         assert_eq!(
             found,
@@ -364,7 +372,7 @@ mod tests {
         let heavy = "x".repeat(CARD_BYTES + 1);
         let dir = site(&[("index.html", CARD), ("card.png", &heavy)]);
         assert_eq!(
-            check(dir.path(), "https://e.org", true, "/audio"),
+            check(dir.path(), "https://e.org", true, &["/audio"]),
             Err(vec![format!(
                 "index.html: its card https://e.org/card.png is {} bytes, over the {CARD_BYTES} a feed loads quickly",
                 CARD_BYTES + 1
@@ -383,7 +391,7 @@ mod tests {
             ),
         ]);
         assert_eq!(
-            check(dir.path(), "https://e.org", false, "/audio"),
+            check(dir.path(), "https://e.org", false, &["/audio"]),
             Err(vec!["llms.txt: /b/index.md does not resolve".to_owned()])
         );
     }
@@ -393,13 +401,13 @@ mod tests {
         const ROBOTS: &str = "User-agent: *\nAllow: /\n\nSitemap: https://e.org/sitemap.xml\n";
         let whole = site(&[("sitemap.xml", "<urlset/>"), ("robots.txt", ROBOTS)]);
         assert_eq!(
-            check(whole.path(), "https://e.org", false, "/audio"),
+            check(whole.path(), "https://e.org", false, &["/audio"]),
             Ok(())
         );
 
         let unnamed = site(&[("sitemap.xml", "<urlset/>")]);
         assert_eq!(
-            check(unnamed.path(), "https://e.org", false, "/audio"),
+            check(unnamed.path(), "https://e.org", false, &["/audio"]),
             Err(vec!["sitemap.xml: robots.txt does not name it".to_owned()])
         );
 
@@ -408,7 +416,7 @@ mod tests {
             "user-agent: *\nDisallow:\nDisallow: /entries/ # none\nsitemap: https://e.org/gone.xml\nSitemap: https://elsewhere.org/sitemap.xml\n",
         )]);
         assert_eq!(
-            check(astray.path(), "https://e.org", false, "/audio"),
+            check(astray.path(), "https://e.org", false, &["/audio"]),
             Err(vec![
                 "robots.txt: keeps crawlers out of /entries/".to_owned(),
                 "robots.txt: its sitemap https://e.org/gone.xml does not exist".to_owned(),
@@ -426,7 +434,7 @@ mod tests {
             ("g/index.html", &format!("{CARD}<dt id=\"here\">h</dt>")),
         ]);
         assert_eq!(
-            check(dir.path(), "https://e.org", false, "/audio"),
+            check(dir.path(), "https://e.org", false, &["/audio"]),
             Err(vec!["index.html: /g/#gone finds no anchor gone".to_owned()])
         );
     }
@@ -440,7 +448,7 @@ mod tests {
             ("c/index.html", CARD),
         ]);
         assert_eq!(
-            check(dir.path(), "https://e.org", false, "/audio"),
+            check(dir.path(), "https://e.org", false, &["/audio"]),
             Err(vec![
                 "b/index.html: 2 level-1 headings; a page has exactly one".to_owned(),
                 "index.html: 0 level-1 headings; a page has exactly one".to_owned(),
@@ -461,7 +469,7 @@ mod tests {
             ("faces/f/resources.json", "{}"),
         ]);
         assert_eq!(
-            check(dir.path(), "https://e.org", false, "/audio"),
+            check(dir.path(), "https://e.org", false, &["/audio"]),
             Err(vec![
                 "index.md: links to /method/, whose twin is /method/index.md".to_owned(),
                 "index.md: links to /method/#x, whose twin is /method/index.md".to_owned(),
@@ -476,8 +484,43 @@ mod tests {
             "index.html",
             r#"<h1>t</h1><meta property="og:image" content="https://e.org/card.png">"#,
         )]);
-        assert_eq!(check(dir.path(), "https://e.org", false, "/audio"), Ok(()));
-        assert!(check(dir.path(), "https://e.org", true, "/audio").is_err());
+        assert_eq!(
+            check(dir.path(), "https://e.org", false, &["/audio"]),
+            Ok(())
+        );
+        assert!(check(dir.path(), "https://e.org", true, &["/audio"]).is_err());
+    }
+
+    #[test]
+    fn the_output_check_leaves_the_counts_path_to_the_host() {
+        let page = format!(
+            r#"{CARD}<a href="/hosted/counts/index.md">Counts</a><audio src="/audio/a.mp3"></audio>"#
+        );
+        let dir = site(&[
+            ("index.html", &page),
+            ("index.md", "[Counts as text](/hosted/counts/index.md)"),
+            (
+                "llms.txt",
+                "- [Counts](https://e.org/hosted/counts/index.md)",
+            ),
+        ]);
+        let hosted_paths = ["/audio", "/hosted/counts"];
+        assert_eq!(
+            check(dir.path(), "https://e.org", false, &hosted_paths),
+            Ok(())
+        );
+
+        fs::write(
+            dir.path().join("index.html"),
+            format!(r#"{page}<a href="/hosted/counts-old/index.md">Old counts</a>"#),
+        )
+        .unwrap();
+        assert_eq!(
+            check(dir.path(), "https://e.org", false, &hosted_paths),
+            Err(vec![
+                "index.html: /hosted/counts-old/index.md does not resolve".to_owned()
+            ])
+        );
     }
 
     #[test]
@@ -490,7 +533,10 @@ mod tests {
             ("index.md", "[The audio, as MP3](/audio/abc.mp3)"),
             ("card.png", ""),
         ]);
-        assert_eq!(check(dir.path(), "https://e.org", false, "/audio"), Ok(()));
+        assert_eq!(
+            check(dir.path(), "https://e.org", false, &["/audio"]),
+            Ok(())
+        );
         // Only the audio path is the host's: any other address that does
         // not resolve is still refused.
         let astray = site(&[
@@ -502,7 +548,7 @@ mod tests {
             ),
             ("index.md", "[a](/songs/abc.mp3)"),
         ]);
-        let found = check(astray.path(), "https://e.org", false, "/audio").unwrap_err();
+        let found = check(astray.path(), "https://e.org", false, &["/audio"]).unwrap_err();
         assert_eq!(
             found,
             [

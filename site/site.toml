@@ -17,3 +17,7 @@ founded = 2026-11-25
 # <audio>/<its sha256>.mp3. WeForge's own server places, serves, and
 # backs up the files; the repository never holds one.
 audio = "/audio"
+# The host serves the counts at this path, and the site writes nothing
+# under it. The contract is in
+# docs/superpowers/specs/2026-12-12-wheel-statistics-design.md.
+counts = "/counts"

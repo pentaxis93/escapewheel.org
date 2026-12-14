@@ -5613,9 +5613,21 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             settings.audio
         )]);
     }
+    // The host serves the counts, so the render leaves its path empty.
+    if out.join(settings.counts.trim_start_matches('/')).exists() {
+        return Err(vec![format!(
+            "{}: the render writes nothing under the counts path, which the host serves",
+            settings.counts
+        )]);
+    }
     crate::assets::version(out).map_err(one)?;
     crate::assets::check(out)?;
-    output::check(out, &settings.origin, !mode.preview, &settings.audio)?;
+    output::check(
+        out,
+        &settings.origin,
+        !mode.preview,
+        &[&settings.audio, &settings.counts],
+    )?;
     if !mode.preview {
         weigh(out, CEILING).map_err(one)?;
     }
@@ -5706,7 +5718,7 @@ mod tests {
 
     fn settings() -> Settings {
         toml::from_str(
-            "origin = \"https://example.org\"\nrepository = \"https://example.org/repo\"\nraw = \"https://example.org/raw\"\ndescription = \"D\"\nsummary = \"S\"\nfounded = 2026-11-25\naudio = \"/audio\"\n",
+            "origin = \"https://example.org\"\nrepository = \"https://example.org/repo\"\nraw = \"https://example.org/raw\"\ndescription = \"D\"\nsummary = \"S\"\nfounded = 2026-11-25\naudio = \"/audio\"\ncounts = \"/counts\"\n",
         )
         .unwrap()
     }

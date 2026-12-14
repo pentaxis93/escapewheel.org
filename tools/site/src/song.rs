@@ -566,7 +566,7 @@ mod tests {
         toml::from_str(
             "origin = \"https://x.example\"\nrepository = \"https://r.example\"\n\
              raw = \"https://raw.example\"\ndescription = \"d\"\nsummary = \"s\"\n\
-             founded = 2026-11-25\naudio = \"/audio\"\n",
+             founded = 2026-11-25\naudio = \"/audio\"\ncounts = \"/counts\"\n",
         )
         .expect("made-up settings")
     }

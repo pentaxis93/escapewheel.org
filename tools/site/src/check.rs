@@ -441,9 +441,20 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                         .to_owned(),
                 );
             }
-            if !audio_path(&settings.audio) {
+            if !hosted_path(&settings.audio) {
                 problems.push(
                     "site/site.toml: audio is a path under the site's origin, as /audio, which the site writes nothing under"
+                        .to_owned(),
+                );
+            }
+            let audio = Path::new(&settings.audio);
+            let counts = Path::new(&settings.counts);
+            if !hosted_path(&settings.counts)
+                || counts.starts_with(audio)
+                || audio.starts_with(counts)
+            {
+                problems.push(
+                    "site/site.toml: counts is a path under the site's origin, as /counts, which the site writes nothing under and which is not the audio path"
                         .to_owned(),
                 );
             }
@@ -729,10 +740,10 @@ fn face_name(name: &str) -> bool {
 }
 
 /// The first segments of a path under the origin that the render writes,
-/// directories and top-level files alike, which the audio path may not begin
+/// directories and top-level files alike, which a hosted path may not begin
 /// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
 /// holds it to every top-level name of a rendering.
-const WRITTEN_FIRST: [&str; 22] = [
+const WRITTEN_FIRST: [&str; 23] = [
     "entries",
     "faces",
     "wheel",
@@ -745,6 +756,7 @@ const WRITTEN_FIRST: [&str; 22] = [
     "method",
     "tags",
     "search",
+    "statistics",
     "design",
     "404.html",
     "apple-touch-icon.png",
@@ -768,10 +780,10 @@ pub fn written_at_top(segment: &str) -> bool {
         || segment == crate::assets::MANIFEST
 }
 
-/// Whether `path` is where a song's audio may be served: under the origin,
-/// beginning with one `/`, ending in none, holding no `..`, `?`, `#`, or `:`,
-/// and beginning with no directory or file the render writes at the top.
-fn audio_path(path: &str) -> bool {
+/// Whether `path` is under the origin, beginning with one `/`, ending in
+/// none, holding no `..`, `?`, `#`, or `:`, and beginning with no directory
+/// or file the render writes at the top.
+fn hosted_path(path: &str) -> bool {
     let Some(rest) = path.strip_prefix('/') else {
         return false;
     };
