@@ -206,10 +206,55 @@ and two voices traveling side by side. There is room in the music
 for the soft scrape of a brush on a drumhead alongside the plucked
 notes of an upright bass.
 
+## Meeting the integers
+
+What has the width of the second bar on the dial of Interval to
+do with the length of the second line of the song?
+
+*Two china cups gleam clean and white.*
+
+The second and third letters of *EACH NOTE DISTINCT* are A and C.
+It takes two steps to get from A to C. On the dial those two steps
+give the bar its width. In the song they add two words to a minimum
+of five. There are [seven words in the line about the cups](/entries/6-interval/#crafting).
+
+On a strip of paper A and C are two places apart. With the alphabet
+written across the top of a sheet of graph paper and again down
+the side, the pair has a single address. Column A, row C.
+
+One more dimension, and two places have become one.
+
+Mathematicians do much the same thing with a curve. An ordered
+pair of points on the curve gives a single point on a surface,
+the product of the curve with itself. A curious mathematical
+object called a [shtuka](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf#page=11)
+can have two legs, one planted at each of those points.
+
+In an old [correspondence between geometry and arithmetic](https://bourbaki.fr/TEXTES/Exp1239-Caraiani.pdf),
+prime numbers take the place of points on a curve. What would it
+mean to have one foot on five and the other on seven?
+
+On December 7, 2026, Levent Alpöge
+[announced](https://www.alphaxiv.org/abs/2612.abc-vojta-announced-results)
+that he and a colleague had found proofs of the *abc* conjecture
+and several others in number theory. On the same list was
+“a plausible candidate notion of absolute shtuki.” That day's
+release gave the statements alone. The proofs and the definition
+were still to come.
+
+Alpöge wrote of “finally being able to meet the integers for the
+first time.”
+
+The Wheel sees a kinship here with the work of making a sigil.
+Two apparently separate things may be one thing seen in too few
+dimensions. The watchmaker traces the width of a bar back to the
+wish. The songwriter does the same with a line of verse. Their
+fingers meet on the same square of graph paper.
+
 ## A song all at once
 
 There are two equally good ways of writing down every sound in
-that recording.
+the recording of *Clear Across the Room*.
 
 In one, the sound wave is sampled thousands of times a second.
 A graph of the samples unrolls from left to right in time.
