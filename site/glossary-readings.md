@@ -1001,3 +1001,66 @@ Read on 2026-12-12 by a fresh session, Gemini 4 Neon (High). An earlier reading 
 - Camila Bruder and others, “Perceptual (but not acoustic) features predict singing voice preferences,” Scientific Reports, at methods, the rating item “Vibrato (not at all–a lot)”. The reader opened the passage, found the term in its own discipline, and confirmed rung 2.
 
 1. “In singing, a small, regular rise and fall in the pitch of a held note.” Supported by “slight and periodic oscillation”, “pitch of a sustained note”.
+
+## Bossa nova (557a2f860a0a)
+
+Read on 2026-12-14 by a fresh Claude Sonnet 5.5 session.
+
+- Arnaldo Érico Huff Júnior, “Bossa Nova as Existential Turn: No more blues!”, *Numen* 25, no. 2 (2022), at Section 4, pp. 71–72, from “A parallel can be found” through the paragraph on singing: opened at the passage; names the term; of its tradition; rung 2.
+
+1. "A style of Brazilian popular music.": supported. "the DNA of Brazilian popular music was altered".
+2. "Arnaldo Érico Huff Júnior describes João Gilberto’s singing and guitar as one act, a gently delivered vocal line against a syncopated guitar beat.": supported. "the beat is syncopated".
+
+## Grahaṇī (896489b479b4)
+
+Read on 2026-12-14 by a fresh Claude Sonnet 5.5 session.
+
+- *Carakasaṃhitā* with Cakrapāṇidatta’s *Āyurvedadīpikā*, Sanskrit text, Suśruta Project, at Cikitsāsthāna 15.56, beginning agnyadhiṣṭhānam: opened at the passage; names the term; of its tradition; rung 1.
+
+1. "Sanskrit, ‘holder’.": the site’s translation of the Sanskrit. "grahaṇād iti dhāraṇāt".
+2. "In Āyurveda the *Caraka Saṃhitā* gives the *grahaṇī* as the seat of the digestive fire above the navel and names it for its holding of food.": supported. "agnyadhiṣṭhānam annasya grahaṇād grahaṇī matā".
+
+## Gṛhṇāti (48f829105ffb)
+
+Read on 2026-12-14 by a fresh Claude Sonnet 5.5 session.
+
+- Vāgbhaṭa, *Aṣṭāṅgahṛdaya*, GRETIL Sanskrit text, at Sūtrasthāna 12.8: opened at the passage; names the term; of its tradition; rung 1.
+
+1. "Sanskrit, ‘takes in’.": the site’s translation of the Sanskrit. "annaṃ gṛhṇāti pacati vivecayati muñcati".
+2. "In Āyurveda the *Aṣṭāṅga Hṛdaya* names taking in food first among four acts of Samāna, before digesting, separating, and releasing it.": supported. "samāno 'gni-samīpa-sthaḥ".
+
+## Kiṭṭa (25bf55ae9f9e)
+
+Read on 2026-12-14 by a fresh Claude Sonnet 5.5 session.
+
+- Vāgbhaṭa, *Aṣṭāṅgahṛdaya*, GRETIL Sanskrit text, at Sūtrasthāna 12.11–12, ‘sāra-kiṭṭau’ and ‘pācakaṃ’: opened at the passage; names the term; of its tradition; rung 1.
+
+1. "Sanskrit, ‘waste’.": the site’s translation of the Sanskrit. "sāra-kiṭṭau".
+2. "In Āyurveda, the fraction separated from the essence (*sāra*) of food by the digesting pitta (*Aṣṭāṅga Hṛdaya*, Sūtrasthāna 12.11–12).": supported. "pacaty annaṃ vibhajate".
+
+## Pācaka pitta (88a0edc0af9d)
+
+Read on 2026-12-14 by a fresh Claude Sonnet 5.5 session.
+
+- Vāgbhaṭa, *Aṣṭāṅgahṛdaya*, GRETIL Sanskrit text, at Sūtrasthāna 12.10–12: opened at the passage; names the term; of its tradition; rung 1.
+
+1. "Sanskrit, ‘digesting pitta’.": the site’s translation of the Sanskrit. "pācakaṃ nāma tat smṛtam".
+2. "In Āyurveda, the *Aṣṭāṅga Hṛdaya* names the pitta that digests food and divides it into essence (*sāra*) and waste (*kiṭṭa*) *pācaka*.": supported. "pittaṃ pañcātmakaṃ".
+
+## Sāra (aada3b518a24)
+
+Read on 2026-12-14 by a fresh Claude Sonnet 5.5 session.
+
+- Vāgbhaṭa, *Aṣṭāṅgahṛdaya*, GRETIL Sanskrit text, at Sūtrasthāna 12.11–12, ‘sāra-kiṭṭau’ and ‘pācakaṃ’: opened at the passage; names the term; of its tradition; rung 1.
+
+1. "Sanskrit, ‘essence’.": the site’s translation of the Sanskrit. "sāra-kiṭṭau".
+2. "In Āyurveda, the fraction of digested food that the digesting pitta separates from waste (*kiṭṭa*) (*Aṣṭāṅga Hṛdaya*, Sūtrasthāna 12.11–12).": supported. "vibhajate sāra-kiṭṭau pṛthak".
+
+## Bolero (158b5e5ee7b6)
+
+Read on 2026-12-14 by a fresh Claude Sonnet 5.5 session.
+
+- Christa Bruckner-Haring, “The Cuban Bolero in Spanish Jazz,” *Revista Portuguesa de Musicologia*, n.s. 6/2 (2019), pp. 375–392, at p. 376, Introduction, first two paragraphs: opened at the passage; names the term; of its tradition; rung 2.
+
+1. "A Cuban tradition of sentimental song that spread across Latin America.": supported. "spread across Latin America from the 1940s onwards".
+2. "Christa Bruckner-Haring describes the guitar-accompanied singing of the *trovadores*, with love and longing at the center of the lyrics.": supported. "who accompanied themselves on the guitar".

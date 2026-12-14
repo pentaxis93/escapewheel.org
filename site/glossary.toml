@@ -355,6 +355,32 @@ at = "3. Politics, the paragraph beginning \"As provocative as it is, understand
 rung = 2
 
 [[term]]
+name = "Bolero"
+forms = ["bolero", "Bolero"]
+definition = "A Cuban tradition of sentimental song that spread across Latin America. [Christa Bruckner-Haring](https://rpm-ns.pt/index.php/rpm/article/download/383/679#page=2) describes the guitar-accompanied singing of the *trovadores*, with love and longing at the center of the lyrics."
+lineage = "music"
+sealed = "158b5e5ee7b6"
+
+[[term.source]]
+cite = "Christa Bruckner-Haring, “The Cuban Bolero in Spanish Jazz,” *Revista Portuguesa de Musicologia*, n.s. 6/2 (2019), pp. 375–392"
+url = "https://rpm-ns.pt/index.php/rpm/article/download/383/679#page=2"
+at = "p. 376, Introduction, first two paragraphs"
+rung = 2
+
+[[term]]
+name = "Bossa nova"
+forms = ["bossa nova", "Bossa nova"]
+definition = "A style of Brazilian popular music. [Arnaldo Érico Huff Júnior](https://periodicos.ufjf.br/index.php/numen/article/download/41354/25944/176305#page=13) describes João Gilberto’s singing and guitar as one act, a gently delivered vocal line against a syncopated guitar beat."
+lineage = "music"
+sealed = "557a2f860a0a"
+
+[[term.source]]
+cite = "Arnaldo Érico Huff Júnior, “Bossa Nova as Existential Turn: No more blues!”, *Numen* 25, no. 2 (2022)"
+url = "https://periodicos.ufjf.br/index.php/numen/article/download/41354/25944/176305#page=13"
+at = "Section 4, pp. 71–72, from “A parallel can be found” through the paragraph on singing"
+rung = 2
+
+[[term]]
 name = "The Brahmavihāras"
 forms = ["Brahmavihāras", "brahmavihāras", "Brahmavihāra", "brahmavihāra", "Brahmaviharas", "brahmaviharas", "Brahmavihara", "brahmavihara", "Upekkhā"]
 definition = "The four *brahmavihāras* (Pāli, 'divine abodes'; literally, Ṭhānissaro Bhikkhu says, the 'dwelling place of brahmās'), also called the *appamaññā*, the boundless states: *mettā*, goodwill; *karuṇā*, compassion; *muditā*, empathetic joy; *upekkhā*, equanimity (Nyanatiloka, [*Buddhist Dictionary*, s.v. *brahma-vihāra*](https://www.palikanon.com/english/wtb/b_f/brahma_vihaara.htm); Ṭhānissaro Bhikkhu, [*The Sublime Attitudes*, Introduction, I](https://www.dhammatalks.org/books/SublimeAttitudes/Section0003.html)). Goodwill is the most fundamental of the four, compassion and empathetic joy are applications of it, and equanimity \"acts as an aid to and a check on the other three\" (Ṭhānissaro Bhikkhu). Here *mettā*, *karuṇā*, and *muditā* are anchor seeds of the West, and *upekkhā* is an anchor seed of the North, the last of the Quarters."
@@ -696,6 +722,19 @@ definition = "The criterion of stealth: at a glance, a face reads as ordinary ho
 own = true
 
 [[term]]
+name = "Grahaṇī"
+forms = ["grahaṇī", "Grahaṇī"]
+definition = "Sanskrit, ‘holder’. In Āyurveda the [*Caraka Saṃhitā*](https://sushrutaproject.github.io/eTexts/eCaraka/cikitsasthanam/15-grahanidosacikitsitam/) gives the *grahaṇī* as the seat of the digestive fire above the navel and names it for its holding of food."
+lineage = "ayurveda"
+sealed = "896489b479b4"
+
+[[term.source]]
+cite = "*Carakasaṃhitā* with Cakrapāṇidatta’s *Āyurvedadīpikā*, Sanskrit text, Suśruta Project"
+url = "https://sushrutaproject.github.io/eTexts/eCaraka/cikitsasthanam/15-grahanidosacikitsitam/"
+at = "Cikitsāsthāna 15.56, beginning agnyadhiṣṭhānam"
+rung = 1
+
+[[term]]
 name = "Great Work"
 forms = ["Great Work"]
 definition = "In Éliphas Lévi's *Transcendental Magic*, in A. E. Waite's translation, 'the great work is, before all things, the creation of man by himself, that is to say, the full and entire conquest of his faculties and his future'. Lévi says that it 'is something more than a chemical operation' ([Lévi, *Transcendental Magic*, trans. Waite, Doctrine, ch. XII, \"The Great Work\"](https://archive.org/stream/transcendentalma00leviuoft/transcendentalma00leviuoft_djvu.txt))."
@@ -706,6 +745,19 @@ sealed = "a74ee3ffe9df"
 cite = "Éliphas Lévi, *Transcendental Magic: Its Doctrine and Ritual*, trans. A. E. Waite (1896)"
 url = "https://archive.org/stream/transcendentalma00leviuoft/transcendentalma00leviuoft_djvu.txt"
 at = "The Doctrine, chapter XII, \"The Great Work\" (\"The great work is, before all things\"; \"something more than a chemical operation\")"
+rung = 1
+
+[[term]]
+name = "Gṛhṇāti"
+forms = ["gṛhṇāti", "Gṛhṇāti"]
+definition = "Sanskrit, ‘takes in’. In Āyurveda the [*Aṣṭāṅga Hṛdaya*](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm) names taking in food first among four acts of Samāna, before digesting, separating, and releasing it."
+lineage = "ayurveda"
+sealed = "48f829105ffb"
+
+[[term.source]]
+cite = "Vāgbhaṭa, *Aṣṭāṅgahṛdaya*, GRETIL Sanskrit text"
+url = "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm"
+at = "Sūtrasthāna 12.8"
 rung = 1
 
 [[term]]
@@ -828,6 +880,19 @@ name = "Kinetic Watch-Mounted Sweep"
 forms = ["Kinetic Watch-Mounted Sweep", "The Sweep"]
 definition = "A Launch in which a sweeping hand passes the sigil nodes in turn."
 own = true
+
+[[term]]
+name = "Kiṭṭa"
+forms = ["kiṭṭa", "Kiṭṭa"]
+definition = "Sanskrit, ‘waste’. In Āyurveda, the fraction separated from the essence (*sāra*) of food by the digesting pitta ([*Aṣṭāṅga Hṛdaya*](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm), Sūtrasthāna 12.11–12)."
+lineage = "ayurveda"
+sealed = "25bf55ae9f9e"
+
+[[term.source]]
+cite = "Vāgbhaṭa, *Aṣṭāṅgahṛdaya*, GRETIL Sanskrit text"
+url = "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm"
+at = "Sūtrasthāna 12.11–12, ‘sāra-kiṭṭau’ and ‘pācakaṃ’"
+rung = 1
 
 [[term]]
 name = "Laminar flow"
@@ -1053,8 +1118,21 @@ at = "introduction, the paragraph beginning “Pinning down essences of reggae m
 rung = 2
 
 [[term]]
+name = "Pācaka pitta"
+forms = ["pācaka pitta", "Pācaka pitta"]
+definition = "Sanskrit, ‘digesting pitta’. In Āyurveda, the [*Aṣṭāṅga Hṛdaya*](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm) names the pitta that digests food and divides it into essence (*sāra*) and waste (*kiṭṭa*) *pācaka*."
+lineage = "ayurveda"
+sealed = "88a0edc0af9d"
+
+[[term.source]]
+cite = "Vāgbhaṭa, *Aṣṭāṅgahṛdaya*, GRETIL Sanskrit text"
+url = "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm"
+at = "Sūtrasthāna 12.10–12"
+rung = 1
+
+[[term]]
 name = "Pañca-kośa"
-forms = ["pañca-kośa", "kośa", "kośas", "five sheaths", "prāṇamaya-kośa", "prāṇamaya", "annamaya", "manomaya", "vijñānamaya", "ānandamaya", "vital sheath"]
+forms = ["pañca-kośa", "kośa", "kośas", "five sheaths", "prāṇamaya-kośa", "prāṇamaya", "annamaya", "manomaya", "manomaya-kośa", "vijñānamaya", "ānandamaya", "vital sheath"]
 definition = "Vedānta's five *kośas*, 'sheaths'. Swami Madhavananda's note to verse 209 of Śaṅkara's [*Vivekacūḍāmaṇi*](https://archive.org/stream/vivekachudamanio00sankrich/vivekachudamanio00sankrich_djvu.txt), in his translation, refers them to the second chapter of the *Taittirīya Upaniṣad*, where the five *kośas* are spoken of as similar in shape and one inside the other, the *annamaya* or material sheath the outermost and the *ānandamaya* the innermost; besides the material sheath, the verses name the vital sheath, the mental sheath, the *vijñānamaya-kośa* or knowledge sheath, and the blissful sheath. These notes give the five by their Sanskrit names, *annamaya*, *prāṇamaya*, *manomaya*, *vijñānamaya*, and *ānandamaya*. Sadānanda's [*Vedāntasāra*](https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt), in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath. Here Unison's five concentric rings are its five sheaths, which its statement FIVE SHEATHS ONE BELL has ring as one; these notes call the respiratory sheath the vital sheath, the *prāṇamaya-kośa*."
 lineage = "vedanta"
 sealed = "47d3c080f530"
@@ -1287,6 +1365,19 @@ cite = "Stanford Encyclopedia of Philosophy, \"Religious Daoism\""
 url = "https://plato.stanford.edu/entries/daoism-religion/"
 at = "4.2 Essence, Breath, Spirit; and 10.3 Neidan or Internal Alchemy"
 rung = 2
+
+[[term]]
+name = "Sāra"
+forms = ["sāra", "Sāra"]
+definition = "Sanskrit, ‘essence’. In Āyurveda, the fraction of digested food that the digesting pitta separates from waste (*kiṭṭa*) ([*Aṣṭāṅga Hṛdaya*](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm), Sūtrasthāna 12.11–12)."
+lineage = "ayurveda"
+sealed = "aada3b518a24"
+
+[[term.source]]
+cite = "Vāgbhaṭa, *Aṣṭāṅgahṛdaya*, GRETIL Sanskrit text"
+url = "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm"
+at = "Sūtrasthāna 12.11–12, ‘sāra-kiṭṭau’ and ‘pācakaṃ’"
+rung = 1
 
 [[term]]
 name = "Sense doors"

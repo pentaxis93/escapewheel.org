@@ -1,0 +1,128 @@
+{
+  "assets": [
+    {
+      "key": "0251922ed7b8414d8827cf8cce039f5c_d",
+      "path": "assets/drawable/0251922ed7b8414d8827cf8cce039f5c_d.png"
+    },
+    {
+      "key": "146575112e0740e2bff220c8187768a0_d",
+      "path": "assets/drawable/146575112e0740e2bff220c8187768a0_d.png"
+    },
+    {
+      "key": "14b4573f9ffc472495790c32a5d63664_d",
+      "path": "assets/drawable/14b4573f9ffc472495790c32a5d63664_d.png"
+    },
+    {
+      "key": "1f0d4e0ff798467eb571c322e61009a4_d",
+      "path": "assets/drawable/1f0d4e0ff798467eb571c322e61009a4_d.png"
+    },
+    {
+      "key": "2dd62afcbca1427b84454d7acc52507d_d",
+      "path": "assets/drawable/2dd62afcbca1427b84454d7acc52507d_d.png"
+    },
+    {
+      "key": "310f8dfaeba54d3d8792e5412f76133b_d",
+      "path": "assets/drawable/310f8dfaeba54d3d8792e5412f76133b_d.png"
+    },
+    {
+      "key": "36eaa54bbd254b2d9b7fd1818c5b0223_d",
+      "path": "assets/drawable/36eaa54bbd254b2d9b7fd1818c5b0223_d.png"
+    },
+    {
+      "key": "3c67164c433c46d39553ff2829fdd016_d",
+      "path": "assets/drawable/3c67164c433c46d39553ff2829fdd016_d.png"
+    },
+    {
+      "key": "401489b24f0348d6b6a9495592c1f158_d",
+      "path": "assets/drawable/401489b24f0348d6b6a9495592c1f158_d.png"
+    },
+    {
+      "key": "43253b357d3f40d1ba7f18b02aa587a5_d",
+      "path": "assets/drawable/43253b357d3f40d1ba7f18b02aa587a5_d.png"
+    },
+    {
+      "key": "4714fca1c1a1469eb8a75411c36e81c2_d",
+      "path": "assets/drawable/4714fca1c1a1469eb8a75411c36e81c2_d.png"
+    },
+    {
+      "key": "53fc7ade9f5344da9315596202c1443a_d",
+      "path": "assets/drawable/53fc7ade9f5344da9315596202c1443a_d.png"
+    },
+    {
+      "key": "565573e45a67498d842eb9fbf308f0c0_d",
+      "path": "assets/drawable/565573e45a67498d842eb9fbf308f0c0_d.png"
+    },
+    {
+      "key": "603d9d965f8a45309247cf242ffd4c53_d",
+      "path": "assets/drawable/603d9d965f8a45309247cf242ffd4c53_d.png"
+    },
+    {
+      "key": "6e5fb9c034d14bd38a60bccfc38cfc50_d",
+      "path": "assets/drawable/6e5fb9c034d14bd38a60bccfc38cfc50_d.png"
+    },
+    {
+      "key": "74e011b0c69a4e4ba42f8b42b278c6f5_d",
+      "path": "assets/drawable/74e011b0c69a4e4ba42f8b42b278c6f5_d.png"
+    },
+    {
+      "key": "7afd764105824f62a29bf1c51c1eb074_d",
+      "path": "assets/drawable/7afd764105824f62a29bf1c51c1eb074_d.png"
+    },
+    {
+      "key": "84577b148fac40efa61ad47a912b2479_d",
+      "path": "assets/drawable/84577b148fac40efa61ad47a912b2479_d.png"
+    },
+    {
+      "key": "84df6972922e42f9ae4398bcdec27886_d",
+      "path": "assets/drawable/84df6972922e42f9ae4398bcdec27886_d.png"
+    },
+    {
+      "key": "868b88be7e0b4d22bedb3236e0d38ee8_d",
+      "path": "assets/drawable/868b88be7e0b4d22bedb3236e0d38ee8_d.png"
+    },
+    {
+      "key": "a8399220166045f2a48d2f8e69bd8ee4_d",
+      "path": "assets/drawable/a8399220166045f2a48d2f8e69bd8ee4_d.png"
+    },
+    {
+      "key": "bodoni_moda_600_v28",
+      "path": "assets/font/bodoni_moda_600_v28.ttf"
+    },
+    {
+      "key": "c1c9e4474d7b4e6c88a984acb67ce3d1_d",
+      "path": "assets/drawable/c1c9e4474d7b4e6c88a984acb67ce3d1_d.png"
+    },
+    {
+      "key": "d12b75cbb21741b99a5964db4650bd80_d",
+      "path": "assets/drawable/d12b75cbb21741b99a5964db4650bd80_d.png"
+    },
+    {
+      "key": "d13fb7026010478580efa5387ba00693_d",
+      "path": "assets/drawable/d13fb7026010478580efa5387ba00693_d.png"
+    },
+    {
+      "key": "e533c86c88db415d9e5359395728103d_d",
+      "path": "assets/drawable/e533c86c88db415d9e5359395728103d_d.png"
+    },
+    {
+      "key": "e810db81ce514d958ad35c27091666f3_d",
+      "path": "assets/drawable/e810db81ce514d958ad35c27091666f3_d.png"
+    },
+    {
+      "key": "ecae7e03b6724ad987442a85a2dbf8d3_d",
+      "path": "assets/drawable/ecae7e03b6724ad987442a85a2dbf8d3_d.png"
+    },
+    {
+      "key": "f199593abe3843c895826eedba9af425_d",
+      "path": "assets/drawable/f199593abe3843c895826eedba9af425_d.png"
+    },
+    {
+      "key": "preview",
+      "path": "assets/drawable/preview.png"
+    }
+  ],
+  "strings": [
+    "res/values/strings.xml"
+  ],
+  "xml": "watchface.xml"
+}
