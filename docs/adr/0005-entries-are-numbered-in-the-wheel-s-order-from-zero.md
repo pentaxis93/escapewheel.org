@@ -64,6 +64,3 @@ record disagree, the record is right and the sources are corrected
 Since the number is the Wheel's, a working added before the last shifts
 the number, and with it the directory and the address, of every later
 entry.
-
-The site states no count of workings or of entries anywhere, so a number
-reads as a place in the Wheel and not as a tally.

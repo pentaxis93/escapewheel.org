@@ -67,8 +67,9 @@ unpacked tree, its manifest, and its evidence, in the form
 only by a new copy from the watch, and `face-unpack check` proves the tree
 faithful to the package.
 
-The renderer is wff_web, pinned to one commit in `vendor/wff_web/`. Moving
-it is one deliberate change, which compares the drawing again.
+The current renderer is wff_web. Its [vendor record](../../vendor/wff_web/README.md)
+identifies the upstream commit for the built bundle and the coverage derived
+from it, so a rendering comparison can be traced to the code that was tested.
 
 The site serves a face's tree, lighter but drawing the same, and one module,
 `site/face.js`, draws every face on every page. Without script, or when
