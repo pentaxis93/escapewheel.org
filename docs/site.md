@@ -1072,10 +1072,10 @@ stands as it is. The line and its place are those the operator approved
 on 3 December 2026.
 
 On 12 December 2026 (07:51Z), the operator approved the removal of the
-colophon's sentence on other hosts, cookies, and analytics. The server
-begins counting requests under the
-[statistics design](superpowers/specs/2026-12-12-wheel-statistics-design.md),
-and the Statistics page says what is counted.
+colophon's whole sentence on other hosts, cookies, and analytics because
+its last clause stops being true when the server begins counting requests.
+The [statistics design](superpowers/specs/2026-12-12-wheel-statistics-design.md)
+calls for the Statistics page to say what is counted.
 
 ## Consent and privacy banners
 

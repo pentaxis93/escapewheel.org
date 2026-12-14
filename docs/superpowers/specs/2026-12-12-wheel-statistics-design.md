@@ -50,8 +50,8 @@ Given on 2026-12-12, each with its reason.
    no script that tracks, no cookie, nothing stored on a visitor's device,
    and no third-party counter or analytics. The site's
    [decision on banners](../../site.md#consent-and-privacy-banners) applies.
-   The server sees every request, including requests from agents and
-   crawlers that a script on a page would miss
+   Counting at the server includes requests from agents and crawlers
+   that a script on a page would miss
    ([ADR 0009](../../adr/0009-agents-are-first-class-visitors-and-the-site-serves-them-at-full-depth.md)).
 3. **Nothing identifies a person, even for a day.** A request's address is
    read for its country and dropped at once. There is no visitor

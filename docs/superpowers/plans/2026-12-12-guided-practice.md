@@ -789,8 +789,8 @@ private service, database, or network.
 
 Add the next free numbered decision for the course under `docs/adr/`
 and index it. Coordinate with wheel-statistics and cognitive-instructions
-on numbering. Relate ADRs 0012, 0014, and 0020 and the statistics
-record to the separate origin, private generator, invitation, and
+on numbering. Relate ADRs 0014 and 0020 and the statistics record to
+the separate origin, private generator, invitation, and
 counting agreement. Document preview, approval digest, activation,
 the pre-publication source diff, D1–D11, and withdrawal. Explain
 what is free and where a stopped sale leaves existing members.

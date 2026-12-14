@@ -482,7 +482,7 @@ Choices the spec leaves to the plan. Each is the plan's own.
 | `site/statistics.js`, `site/count.js` | The two scripts |
 | `design/components/87-statistics.css`, `design/specimen/specimen.html` | The component and its specimen |
 | `tools/frames/test-site.mjs`, `tools/frames/fixtures/counts/` | The browser tests and the fixture |
-| `docs/adr/0026-…md`, `docs/adr/0012-…md`, `docs/adr/0020-…md`, `README.md`, `docs/site.md`, the bridges design | The records and the documents |
+| `docs/adr/0026-…md`, `docs/adr/0020-…md`, `README.md`, `docs/site.md`, the bridges design | The records and the documents |
 
 ## Parts, in order
 
