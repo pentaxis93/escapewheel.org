@@ -4,7 +4,7 @@ Date: 2026-11-22, 2026-11-24
 
 ## Status
 
-Accepted, amended 2026-11-26 and 2026-11-30.
+Accepted, amended 2026-11-26, 2026-11-30, and 2026-12-14.
 
 Recorded on 2026-12-01, after the fact, from the sigil-library design
 ([2026-11-25-sigil-library-design.md](../superpowers/specs/2026-11-25-sigil-library-design.md)),
@@ -17,6 +17,10 @@ grimoire", and no longer "lab notes".
 Amended 2026-11-30 by the crafting-circle design: the shaping of a working
 before its publication moved into `sigil-workings`, a private repository, so
 "no second archive" holds of published work.
+
+Amended 2026-12-14 when the operator withdrew the request of 2026-11-26 to
+keep "Notes from the escapement" in the footer, as recorded in
+[ADR 0027](0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
 
 ## Context
 

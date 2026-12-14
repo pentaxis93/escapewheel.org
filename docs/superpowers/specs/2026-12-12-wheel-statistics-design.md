@@ -134,8 +134,8 @@ repositories as they stand.
   repositories:** the routes, the data's shape, and the caching.
 - **Statistics get a record of their own,** by
   [ADR 0001](../../adr/0001-escapewheel-org-records-the-decisions-of-its-public-face-here.md).
-  [ADR 0020](../../adr/0020-the-footer-maps-every-page-and-repeats-the-header.md)
-  is amended for the header.
+- **The header and footer follow the
+  [navigation goal](../../adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).**
 - **The colophon's sentence changes no later than collection goes live**
   (ADR 0014), and its words are the operator's.
 - **If edge's change would hold the first deploy back, collection goes live
@@ -789,10 +789,11 @@ the twins and the counts' document under a line of its own, since it is
 no twin. So every number the page shows is served as text, and nothing
 built for the page comes at an agent's cost (ADR 0009).
 
-**The navigation.** The header gains Statistics as its third link: The
-Wheel, Glossary, Statistics, Search. The footer repeats it under Explore,
-where the render already repeats the header's links that are not the
-Wheel's. ADR 0020 is amended for both. The four links hold one row at
+**The navigation.** Statistics gains a link in the main navigation under
+the [navigation goal](../../adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
+On the current layout, the header gains Statistics as its third link,
+giving The Wheel, Glossary, Statistics, and Search, and the footer links
+to it under Explore. The four links hold one row at
 360 px and at 390 px, each link on one line of its own: the browser test
 that counts three counts four, and also holds that no link's words wrap.
 Where they do not fit, the type or the spacing gives way before the word
@@ -963,10 +964,9 @@ moves.
 - **A new record,
   `docs/adr/0026-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md`:**
   the operator's decisions above with their reasons, and what follows
-  from them for a later change.
-- **ADR 0020** is amended, in its Status and by a dated section, with the
-  reason: the header holds four links, and the footer's Explore holds
-  Statistics.
+  from them for a later change. This includes decision 9, which gives
+  Statistics a first-class public page in the main navigation. Its
+  placement follows the navigation goal.
 - **The bridges design**
   ([2026-12-02-bridges-structure-design.md](2026-12-02-bridges-structure-design.md)):
   its account of what is not settled and its non-goal on statistics each
@@ -1096,9 +1096,10 @@ The design's other choices:
     reads them. Reading them from the published site would let a rule
     change ship as a publish, at the cost of a server program that takes
     its instructions from a tenant's content; that is left for later.
-22. **Statistics stands third in the header, and under Explore in the
-    footer.** Search stays last, as the header's tool, and the render
-    already repeats the header's links under Explore.
+22. **On the current layout, Statistics stands third in the header and
+    under Explore in the footer.** This placement keeps Search last as the
+    header's tool and uses the existing footer group. The navigation goal
+    governs the choice of placement as the layout evolves.
 23. **No glossary term for rotation or witness,** for the reason given
     with [the public words](#the-public-words).
 24. **A page that is renamed or removed keeps its counts under the

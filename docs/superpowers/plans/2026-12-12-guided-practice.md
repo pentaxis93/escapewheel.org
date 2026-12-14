@@ -789,11 +789,13 @@ private service, database, or network.
 
 Add the next free numbered decision for the course under `docs/adr/`
 and index it. Coordinate with wheel-statistics and cognitive-instructions
-on numbering. Relate ADRs 0014 and 0020 and the statistics record to
-the separate origin, private generator, invitation, and
-counting agreement. Document preview, approval digest, activation,
-the pre-publication source diff, D1–D11, and withdrawal. Explain
-what is free and where a stopped sale leaves existing members.
+on numbering. Relate ADR 0014 and the statistics record to the separate
+origin, private generator, invitation, and counting agreement. Apply the
+[navigation goal](../../adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)
+to any changes to the public site's header and footer. Document preview,
+approval digest, activation, the pre-publication source diff, D1–D11, and
+withdrawal. Explain what is free and where a stopped sale leaves existing
+members.
 Keep real evidence private. Record only safe revisions, test
 conditions, and results.
 

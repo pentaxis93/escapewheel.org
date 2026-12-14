@@ -609,9 +609,10 @@ history) and `README.md`'s index is updated where statuses or dates change:
 
 No new ADR is required; ADR 0013 (faces with no station yet), ADR 0014 (voice
 re-pass authorization, satisfied by the explicit list of 15 entries above),
-ADR 0017 (the strand said once, before the station), ADR 0020 (header and
-grouped footer), and ADR 0022 (method sections and Engine links) remain in
-force as written. Each amended record's Status reads "Accepted, amended
+ADR 0017 (the strand said once, before the station), and ADR 0022 (method
+sections and Engine links) remain in force as written. The header and footer
+follow the [navigation goal](../../adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
+Each amended record's Status reads "Accepted, amended
 <date>" with an `Amended <date>` paragraph, as `tools/test/test-adr-index.sh`
 holds, and the README's index rows follow.
 

@@ -482,7 +482,7 @@ Choices the spec leaves to the plan. Each is the plan's own.
 | `site/statistics.js`, `site/count.js` | The two scripts |
 | `design/components/87-statistics.css`, `design/specimen/specimen.html` | The component and its specimen |
 | `tools/frames/test-site.mjs`, `tools/frames/fixtures/counts/` | The browser tests and the fixture |
-| `docs/adr/0026-…md`, `docs/adr/0020-…md`, `README.md`, `docs/site.md`, the bridges design | The records and the documents |
+| `docs/adr/0026-…md`, `README.md`, `docs/site.md`, the bridges design | The records and the documents |
 
 ## Parts, in order
 
@@ -1878,9 +1878,10 @@ words".
 2. The Statistics page is rendered at `/statistics/` with its copy, its
    places, its list of every page with a foot, its twin, and its lines in
    `llms.txt`, the sitemap, and the search index.
-3. The header holds Statistics as its third link and the footer repeats
-   it; every page with a foot but the page for a missing address holds in
-   its foot a link to its own row.
+3. Statistics has a link in the main navigation, and the header and footer
+   follow the [navigation goal](../../adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
+   Every page with a foot but the page for a missing address holds in its
+   foot a link to its own row.
 4. Two scripts of the site's own set the numbers from the counts' files,
    and say nothing of the page they run on; the browser tests hold the
    spec's proofs against the fixture.
@@ -2110,8 +2111,8 @@ Commit: `Render the Statistics page with its copy, its places, and its list of p
 
 **Brief:**
 
-**The navigation.** `NAV` (`tools/site/src/render.rs`) becomes four
-links: The Wheel, Glossary, Statistics, Search, the third from
+**The navigation.** On the current layout, `NAV` (`tools/site/src/render.rs`)
+becomes four links: The Wheel, Glossary, Statistics, Search, the third from
 `STATISTICS` and `STATISTICS_WORDS.label` (draft `W1`). The footer's Explore group takes it
 with no further change, since it repeats every `NAV` entry but the
 Wheel's. In `design/components/10-frame.css`, the header's row at
@@ -2277,7 +2278,6 @@ Commit: `Set the counts into the Statistics page and each page's foot from the h
 - Create:
   `docs/adr/0026-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md`
 - Modify:
-  `docs/adr/0020-the-footer-maps-every-page-and-repeats-the-header.md`,
   `docs/superpowers/specs/2026-12-02-bridges-structure-design.md`,
   `docs/site.md`, `README.md`
 
@@ -2293,21 +2293,14 @@ with its date and its technical reason, and nothing else of them.
   later change (the counts are drawn from the store by rules and can be
   redrawn; nothing public holds a string of a request but a page's
   address; a finer public view is a later decision of the operator's).
+  Record decision 9, which gives Statistics a first-class public page in
+  the main navigation. Its placement follows the navigation goal above.
   The twelfth, of 08:11Z, is the spec's decision 12: the public counts
   begin at zero once the country is read, so the kept logs seed nothing,
   the page carries no date lines, and the page is published once the
   counts begin; the record says that it replaces, for what is public, the
   spec's order of collection before the country. It names the spec for the contract and weforge-infra for the
   server's side. Its Status is `Accepted`.
-- **ADR 0020:** its Status and a dated section, in the form
-  `tools/test/test-adr-index.sh` holds: a Status of
-  `Accepted, amended <dates>` needs, for each date it names, a paragraph
-  that begins `Amended <date>` at the start of a line, and the record's
-  section of 2026-12-07 is a heading today. With the reason: the
-  header holds four links, The Wheel, Glossary, Statistics, and Search,
-  and the footer's Explore holds Statistics, by the operator's decision
-  of 2026-12-12 that the statistics have a first-class page in the main
-  navigation.
 - **The bridges design:** beside its account of what is not settled and
   its non-goal on statistics, a dated line each that points to ADR 0026.
   Its words stay.
@@ -2320,8 +2313,8 @@ with its date and its technical reason, and nothing else of them.
   links; the setting, beside the audio address; and "What follows a
   change here", that a renamed page's counts begin again under its new
   address.
-- **`README.md`:** the index's rows for 0026 and 0020, as
-  `tools/test/test-adr-index.sh` holds them, and the setting's mention
+- **`README.md`:** the index's row for 0026, as
+  `tools/test/test-adr-index.sh` checks, and the setting's mention
   where `site/` is described.
 
 Verify: `sh tools/test/test-adr-index.sh` passes; then

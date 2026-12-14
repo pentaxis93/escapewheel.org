@@ -1178,14 +1178,15 @@ quotation's link and Prayer Wheel's link are not checked by the site: after
 The page is listed as a page of text is: it has a twin at
 `/approaches/index.md`, a line in `llms.txt` and in the sitemap after
 Installation's, a record in the search index, and a row in the colophon's list
-and its twin. It is not in the top navigation, which is The Wheel, the glossary,
-and search.
+and its twin.
 
-The footer groups every site-wide path: The Wheel and its domains; the
-glossary, search, and Tags when the tags index is present; then the Colophon,
-The method, Philosophy, Installation, and Approaches. The feed remains in the
-footer's last line. Thus each of these pages is one link away from every page;
-the welcome and the pages' own links give their more specific routes.
+The [navigation goal](adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)
+governs changes to the header and footer. The current header links to The
+Wheel, Glossary, and Search. The current footer makes the Wheel and its
+domains, Glossary, Search, Tags when the tags index is present, Colophon,
+The method, Philosophy, Installation, and Approaches reachable from every
+page that has a footer. The Feed link is in the footer's last line. The
+welcome and the pages' own links give readers more specific routes.
 
 ## The method page and the Engine link
 

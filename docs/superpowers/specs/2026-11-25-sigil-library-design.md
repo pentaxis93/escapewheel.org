@@ -325,6 +325,8 @@ The ink-on-ground pairs the contrast check reads are declared in
 - **the page frame:** the mark and "escapewheel.org · a horological grimoire",
   the navigation, and the footer, whose last line reads "Notes from the
   escapement" beside the feed's sign, an inline drawing in the footer's ink.
+  On 2026-12-14 the operator withdrew the request to keep the line
+  ([ADR 0027](../../adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)).
   Below 720 px the name stands beside the mark with "a horological grimoire"
   on a line of its own under it, and the navigation takes the next row. The
   link past the head, which a keyboard meets first, shows at the page's top

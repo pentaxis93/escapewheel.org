@@ -4,7 +4,11 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted.
+Superseded
+
+On 2026-12-14,
+[ADR 0027](0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)
+replaced the decisions of 2026-12-06 and 2026-12-07 with the navigation goal.
 
 ## Context
 
