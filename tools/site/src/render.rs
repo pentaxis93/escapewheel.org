@@ -365,6 +365,8 @@ struct Page<'a> {
     /// Whether it is kept out of search results, as the page for a missing
     /// address is.
     hidden: bool,
+    /// The destination of a former address, including any section.
+    redirect: Option<&'a str>,
 }
 
 /// What every page is set in: the template, the settings, the mark, the
@@ -777,7 +779,13 @@ fn search_page(tags: bool) -> String {
 
 fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     let settings = &frame.settings;
-    let canonical = format!("{}{}", settings.origin, meta.path);
+    let canonical_path = meta
+        .redirect
+        .unwrap_or(meta.path)
+        .split('#')
+        .next()
+        .unwrap_or(meta.path);
+    let canonical = format!("{}{}", settings.origin, canonical_path);
     let card = format!("{}{}", settings.origin, meta.card);
     let twin = if meta.twin {
         format!(
@@ -795,6 +803,14 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     };
     let og = if meta.hidden {
         format!("<meta name=\"robots\" content=\"noindex\">\n{og}")
+    } else {
+        og
+    };
+    let og = if let Some(to) = meta.redirect {
+        format!(
+            "<meta http-equiv=\"refresh\" content=\"0; url={}\">\n{og}",
+            escape(to)
+        )
     } else {
         og
     };
@@ -4388,6 +4404,42 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         });
     }
 
+    // A saved link from the six-essay edition still reaches the argument.
+    // Only the current essays enter search, the sitemap, and the index.
+    if let Some(magic) = essays
+        .iter()
+        .find(|e| e.path == "/philosophy/magic-as-technique/")
+    {
+        for (old, section) in [
+            ("/philosophy/clarke-read-backwards/", ""),
+            ("/philosophy/engineering/", "an-idea-met-again"),
+            ("/philosophy/one-mind/", "one-mind"),
+        ] {
+            if essays.iter().any(|e| e.path == old) {
+                continue;
+            }
+            let mut to = magic.path.clone();
+            if magic.sections.iter().any(|(id, _)| id == section) {
+                to.push('#');
+                to.push_str(section);
+            }
+            emit(
+                &Page {
+                    path: old,
+                    title: "Magic as technique · escapewheel.org",
+                    description: "Magic as technique",
+                    card: home_card,
+                    hidden: true,
+                    redirect: Some(&to),
+                    twin: true,
+                    ..Page::default()
+                },
+                &format!("<h1><a href=\"{to}\">Magic as technique</a></h1>\n"),
+                Some(&format!("[Magic as technique]({to})\n")),
+            )?;
+        }
+    }
+
     let colophon_copy = read(root, "site/copy/colophon.md").map_err(one)?;
     let dedication = source::dedication(root).map_err(one)?;
     let dedication_html = match dedication.as_deref() {
@@ -4544,6 +4596,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 part: part.as_deref(),
                 published: Some(&published),
                 hidden: false,
+                redirect: None,
             },
             &content,
             Some(&twin::entry(

@@ -155,6 +155,15 @@ to that essay. The first essay keeps the opening figure described below.
 The five domains have the same dial and key as `/wheel/`, followed by
 the eight lines. Both figures are drawn from their existing sources.
 
+On December 14, 2026, the operator combined the reading of Clarke and
+the account of one mind with Magic as technique to keep the argument
+together. This supersedes the six-essay arrangement of December 13.
+The first two essays keep their addresses. The former pages for Clarke,
+Engineering, and One mind lead to the opening, the sigil example, and
+the section on one mind in the third essay. Each [former address](superpowers/specs/2026-12-14-philosophy-bookmarks-design.md)
+gives an immediate HTML redirect and a link, with a link in its Markdown
+twin. These addresses stay out of search, the sitemap, and `llms.txt`.
+
 ### The single page before December 13, 2026
 
 `/philosophy/` sets `site/copy/philosophy.md` under its title, Philosophy.

@@ -1459,7 +1459,7 @@ window.ready = true;
       check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `at ${width} px the home page fits the screen`);
     }
     await p.goto(`${site.origin}/philosophy/`);
-    check(await p.locator(".essays > li").count() === 6, `at ${width} px Philosophy lists six essays`);
+    check(await p.locator(".essays > li").count() === 3, `at ${width} px Philosophy lists three essays`);
     await p.locator("#the-five-domains").click();
     check(await p.locator(".philosophy .dial-figure").count() === 1, `at ${width} px the five domains have their dial`);
     await p.evaluate(() => document.fonts.ready);

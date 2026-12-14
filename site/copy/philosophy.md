@@ -160,55 +160,45 @@ another breath.
 
 # Magic as technique
 
-In the middle of a quarrel the perfect retort can come to mind with
-astonishing speed. Compassion, held in considerably higher esteem, may
-occur to both parties on the way home.
+On January 19, 1968, *Science* published a
+[letter from Arthur C. Clarke](https://sf-encyclopedia.com/entry/clarkes_laws)
+on the subject of flying saucers. In it he gave his third law.
 
-There is a smaller difficulty, quite early in the quarrel. While
-the other person is still speaking, the retort is already so
-beautifully phrased that it takes some effort to hear the end of
-the sentence.
+> Any sufficiently advanced technology is indistinguishable from magic.
 
-One voice has drowned out the other without making a sound.
+Quite a bit depends on which end of the wand is facing the audience.
+At the other end there's somebody who knows how to do it.
 
-The [Escape Wheel](/wheel/) is a grimoire, a book of practical magic.
-One of the wishes in it is *EACH NOTE DISTINCT*. Ordinarily that
-would be a fine wish for a musician. It might come in handy in a
-quarrel.
+The [Escape Wheel](/wheel/) reads Clarke backwards.
+
+*Any sufficiently well understood magic is indistinguishable from
+technology.*
+
+Magic is a mysterious way of making something happen. Once the way
+of making it happen is known, there's a technology. And if the
+magician knew how to do it in the first place, there never was any
+such thing as magic. It was technology all along.
+
+There remains the possibility that the magician knows exactly what
+he did and is quite mistaken about what made it rain.
 
 ## An idea met again
 
-The trouble with keeping a wish in a book is that most of the time
-the book is closed.
-
 In [*The Book of Pleasure*](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html),
-Austin Osman Spare describes a way of making a mark out of the
-letters of a wish. He called the mark a sigil. The trick was to
-make the mark easy to remember and its meaning easy to forget.
+Austin Osman Spare gives directions for making a mark out of the
+letters of a wish. He called the mark a sigil. The trick was to make
+the mark easy to remember and its meaning easy to forget. In this
+disguise, he thought, a desire could slip past the conscious mind
+and reach the subconscious.
 
-Spare thought that in this disguise a desire could slip past the
-conscious mind and reach the subconscious.
+The Escape Wheel is a grimoire, a book of such techniques. Its
+sigils tell time. Some of them sing.
 
-The maker of the Wheel understands magic as a psychological
-technology. Whatever power there is lies already in the subconscious.
-The ingenuity of the magician goes into finding a way to address it.
-
-There remains the delicate business of remembering to look at a
-mark whose meaning is best forgotten.
-
-The Wheel gives the sigil a job. It tells time.
-
-On the watch face [Interval](/entries/6-interval/) a row of dark
-bars runs across the lower half of a silver dial. The first bar
-is quite long. The second is very short.
-
-The wish begins E, A, C. With the alphabet written around a circle,
-it takes twenty-two steps forward from E to A, all the way around
-past Z. From A to C takes two. The bars on Interval give those
-distances a visible form. A fine line of silver separates each
-bar from the next.
-
-A glance at the time brings the whole sigil into view.
+One wish in the book is *EACH NOTE DISTINCT*. On the watch face
+[Interval](/entries/6-interval/) a fine line of silver separates
+each of nine dark bars from the next. The lengths of the bars
+come from the distances between letters of the wish on a circle
+of the alphabet.
 
 The same wish has a song, [*Clear Across the Room*](/entries/6-interval/#song).
 A woman sings of two white china cups, rain tapping on a windowpane,
@@ -216,237 +206,106 @@ and two voices traveling side by side. There is room in the music
 for the soft scrape of a brush on a drumhead alongside the plucked
 notes of an upright bass.
 
-Two sounds can be quite distinct and a pleasure to hear together.
+## A song all at once
 
-The watch gives the wish a place in an ordinary day. The music
-gives it a mood. Whether either has ever helped anyone hear the
-last few words of a sentence remains an open question.
+There are two equally good ways of writing down every sound in
+that recording.
 
-# Clarke, read backwards
+In one, the sound wave is sampled thousands of times a second.
+A graph of the samples unrolls from left to right in time.
 
-A little ember glows at the center of a watch dial. The woman
-wearing the watch has just climbed three flights of stairs. As she
-stands on the landing fishing for her keys, the ember slowly dims.
+A [Fourier transform](https://www.cs.cmu.edu/~15322/book/ch05/04.html)
+takes the whole recording apart into simple waves and lays them
+out in order of frequency. For each wave it gives an amplitude,
+how strong the wave is, and a phase, where in its cycle it begins.
 
-There is something uncanny about an ember that knows how hard
-her heart is beating. The information that her watch can take
-her pulse rather spoils the trick.
+Here is a still portrait of a song. Nothing moves. All the time
+in the song is there, down to the instant the brush touches the
+drumhead. With amplitude and phase the inverse transform can put
+every sample back in its place.
 
-Much of the pleasure of Arthur C. Clarke's third law lies in
-that moment just before the explanation.
+The ear has a freedom of its own. For a few bars it's possible
+to follow the bass alone, to hear the weight of each note and
+the space before the next. A moment later there's only the music.
 
-“Any sufficiently advanced technology is indistinguishable from magic.”
+## One mind
 
-The law first appeared in a
-[1968 letter to *Science*](https://sf-encyclopedia.com/entry/clarkes_laws).
-It took its place beside the other two in the 1973 edition of his
-*Profiles of the Future*.
+There is a chair, a pair of speakers, a person sitting in the
+chair, and a song coming out of the speakers.
 
-Clarke starts with a piece of technology and considers how it might
-appear to someone unfamiliar with it. There is a second piece of
-technology on that wrist. To find it takes a trip in the other
-direction, into the literature of magic.
+Sometimes even the distinction between the music and the listener
+falls away. This is one taste of what is meant by *nonduality*.
 
-## The strength of a tiger
+The maker of the Wheel takes the mind's ability to move between
+these two views of the world as a clue to the nature of the world
+itself. In the maker's view the universe is one mind, looking out
+from a great many places.
 
-Twelve gold fangs mark the hours on the dial. There are dark bronze
-stripes on a black ground. The tiger came out of a book.
+Erwin Schrödinger, writing about minds in
+[*Mind and Matter*](https://doi.org/10.1017/CBO9781139644129.015),
+put it this way.
 
-In 1913 Austin Osman Spare published
-[*The Book of Pleasure*](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html).
-In it he gives directions for making a sigil, a mark
-formed by combining and simplifying the letters of a wish. He even
-supplies a wish to practice on.
+> Their multiplicity is only apparent, in truth there is only one mind.
 
-> This my wish to obtain the strength of a tiger.
-
-The [Escape Wheel](/wheel/) is a grimoire, a book of magic in which
-the sigils tell time. For the watch face [Panthera](/entries/1-panthera/),
-the one with the ember, the Wheel takes over almost the whole of
-Spare's sentence.
-
-> THIS MY WISH THE STRENGTH OF A TIGER
-
-Two words have gone missing. *To obtain* puts the strength somewhere
-in the future. A tiger asleep in a patch of sunlight has the full
-use of its muscles the instant a twig snaps. That's the state the
-wish names.
-
-Spare combined the letters into a drawing. The Wheel has a
-[method](/method/) of drawing with numbers. One of the numbers
-for Panthera is the count of the different consonants in the wish,
-including the opening formula *THIS MY WISH*.
-
-With Y counted as a consonant, T, H, S, M, Y, W, R, N, G, and F
-make ten.
-
-A ring of ten amber segments turns around the ember once a minute.
-Inside it a golden pupil dilates and contracts every six seconds.
-So far the watch can manage quite well on its own.
-
-For the brightness of the ember it needs a reading from the wrist.
-At 55 beats a minute the glow is faint. At 150 it's bright.
-
-Spare supplied the tiger. The woman on the landing supplies its pulse.
-
-# Engineering
-
-A stone goes into a kiln. A good deal of heat goes in after it.
-By the time the stone comes out it has shed its coat of gray.
-
-In the folk waltz [*White in the Kiln*](/entries/2-calx/#song)
-the stone is limestone. What comes out of the kiln is quicklime.
-The wish that gave rise to the waltz is *ESSENCE BURNING FREE*.
-
-The same wish gave rise to a watch face called [Calx](/entries/2-calx/).
-A bright white center shows through a crust of charcoal gray.
-Around the center are ten arcs of unequal length.
-
-The waltz has three verses of three lines apiece, apart from the
-opening stanza and the refrain. The difference between ten and
-nine is worth accounting for.
-
-## Ten letters
-
-The [Escape Wheel](/wheel/) makes a mark out of the letters of a
-wish. For Calx the rule is to keep each letter the first time it
-occurs and skip it every time thereafter.
-Of the seven letters in *ESSENCE*, four survive. The second S
-goes, as do the second and third E. By the time the last word of
-*ESSENCE BURNING FREE* comes around, the only new letter is F.
-
-The ten letters are E S N C B U R I G F. There are nine intervals
-between them.
-
-The [method](/method/) puts the alphabet around a circle, with A
-at zero. On the watch, a letter's place on the circle determines
-how far its arc sweeps around the dial. Every arc gets 24 degrees
-to begin with, and another eight for each place beyond A. The
-first letter, E, is four places beyond A. The innermost arc on
-Calx sweeps through 56 degrees.
-
-For the waltz it matters how far it is from one letter to the next.
-From E to S is fourteen steps. Four goes into fourteen three times,
-with two left over. The rule for a line of verse is four words
-plus the remainder. The first line gets six words.
-
-> Dry heat climbs from far below,
-
-The arithmetic would be equally satisfied with *Cold rain falls
-on the roof*. Six words leave the songwriter a great deal to do.
-
-The maker of the Wheel holds that magic is good engineering.
-Part of the craft lies in deciding what to specify and what to
-leave to the songwriter.
-
-## Its words
-
-The vocabulary of magic gives a name to each part of the work.
-
-A book of practical magic is a *grimoire*. In this one each entry
-begins with a *wish*, a state put into words. Three more words
-complete the statement for Calx.
-
-> THIS MY WISH ESSENCE BURNING FREE
-
-The opening formula comes from Austin Osman Spare. He called the
-mark he made from the letters of a wish a *sigil*. On Calx those
-first three words have a place of their own. Seven different letters
-in *THIS MY WISH* set seven sparks in motion at different times.
-
-Calx and the waltz are two renderings of one sigil. The whole
-undertaking, from the statement of intent to the publication of
-the result, is a *working*. The entry for Calx gives both sets
-of rules and the code that draws the face.
-
-The code has a second occupation. The Escape Wheel is also a
-[prayer wheel](/approaches/), a form borrowed from the Tibetan
-tradition. A program turns each face's code as a prayer.
-
-## A matter of degree
-
-The same set of instructions will draw the same dial on a thousand
-watches. At the point where a watch goes onto a wrist, the engineer
-has a very different problem.
-
-The maker holds that an inner change can find its way into a
-biography by quite ordinary means. A detail catches a person's
-attention. An old quarrel looks a little different. This time,
-instead of rehearsing the argument, the person picks up the phone.
-
-A record of the call could give the date, the hour, and the length
-of the conversation. Even a very full account of that day might
-leave open what part, if any, a watch face played in it.
-
-The first arc of Calx, on the other hand, can be checked to the
-degree.
-
-# One mind
-
-A watch can change hands in the time it takes to undo a clasp.
-For a moment the two hands holding it belong to different people.
-
-There is a way of drawing the history of the watch in which that
-moment has a shape.
-
-The watch lies face up in a drawer. Its round rim is traced,
-actual size, on a sheet of thin paper. A fresh sheet goes over the
-first and the rim is traced again. At one drawing a second, a
-minute's worth of drawings makes a stack of sixty sheets. Held
-up to the light, the stack still shows a circle.
-
-Seen edge on, the stack has acquired a thickness. The sixty
-circles are the beginnings of a tube. Even a watch that spends
-a year in a drawer has a long history.
-
-When the watch comes out of the drawer, the circles begin to
-shift from sheet to sheet. The tube bends.
+Schrödinger was speaking here as a philosopher. In quantum physics
+the question of what counts as one thing can sometimes be put to
+an experimental test. Two [entangled particles](https://www.nobelprize.org/uploads/2022/10/press-physicsprize2022.pdf)
+can be miles apart. Even the fullest account of each particle
+taken separately leaves something out of the account of the pair.
 
 ## A meeting in time
 
-In the stack of drawings, the thickness of the paper does duty
-for time. It takes three dimensions to show the history of a
-two-dimensional circle. The watch itself has three
-dimensions to begin with. Its history takes four.
+There are even cases in physics where two complete accounts of
+the same events differ in the number of dimensions they need.
+In certain models of the universe, everything that happens in a
+region of space has an equivalent description on its boundary,
+in one fewer dimension. This is the idea behind
+[holography](https://www.quantamagazine.org/new-maps-of-the-bizarre-chaotic-space-time-inside-black-holes-20250224/).
 
-In four dimensions a person has a shape, too, extending from birth
-to death. Where the watch changes hands, its history touches the
-histories of two people at once.
+One dimension in particular is easy to overlook in a drawing
+of a watch, even though it's the one the watch measures.
 
-The maker of the Escape Wheel takes the whole of reality to be
-one such figure, complete in all four dimensions. From inside a
-life only a little of the figure is visible at a time.
+The watch lies in a drawer. Its round rim is traced on a fresh
+sheet of thin paper every second. After a minute there are sixty
+circles, one above the other. The paper has given time a thickness.
+The circles make a tube.
 
-The maker holds a further conviction. There is one mind in the
-universe, and it lives all these lives. At the instant the watch
-changes hands, it knows both the weight settling into one palm
-and the sudden lightness of the other.
+The watch comes out of the drawer. The tube bends. Where the watch
+changes hands, the histories of two people touch it at once.
 
-## A face without a watch
+The watch itself takes three dimensions. Its history takes four.
+In the [block universe](https://plato.stanford.edu/entries/time/)
+all of history stands complete, a single, motionless tableau.
+The two hands, the watch, and the distant stars share a history
+that reaches back to the hot, dense early universe of the
+[Big Bang](https://science.nasa.gov/mission/webb/big-bang-q-and-a/).
 
-The [Escape Wheel](/wheel/) is a book of watch faces. Each dial
-takes its form from the letters of a wish. A face can change hands
-without the two people ever meeting.
+## The way through
 
-For a face called [Lamina](/entries/4-lamina/) the maker took the
-wish *FLUID MOBILITY* and gave each of its ten distinct letters a
-place on the dial. Ten pale bands lie across a deep greenish blue,
-like layers of water in a stream.
+The maker's conviction goes further. The whole universe, extended
+through time, is literally one object. Every point in it is
+connected to every other. The mind that knows the weight of the
+watch settling into one palm knows the sudden lightness of the
+other.
 
-Years later a pianist might spend a morning trying to get her left
-hand to move easily through a troublesome bar of music. She knows every
-note. She can play the whole passage slowly. At the proper tempo
-her thumb gets in the way.
+This is why the maker thinks a sigil can work. The wish and the
+occasion for it already have their places in that one object.
+The connection is there. The magician's work is to find it and
+make a map small enough to wear on a wrist.
 
-At lunch she happens across Lamina on a screen. She likes the
-movement of the bands and scrolls down to read the wish. There,
-in two words, is what she has been after all morning.
+In the middle of a quarrel the perfect retort can come to mind
+with astonishing speed. While the other person is still speaking,
+the retort is already so beautifully phrased that it takes some
+effort to hear the end of the sentence.
 
-From inside that morning, the timing might look like coincidence
-or destiny. In the figure taken whole, the making of the dial and
-the moment of recognition have always had their places.
+One voice has drowned out the other without making a sound.
 
-There is room in a notebook for the date, the bar of music, and
-the two words. The conviction that one mind looked out of both
-pairs of eyes belongs to the maker. It need never have occurred
-to the pianist.
+*EACH NOTE DISTINCT* would be a fine wish for a musician. It
+might come in handy in a quarrel.
+
+The [method](/method/) shows exactly how the wish got onto the
+wrist. Whether it came to mind in time to hear the end of the
+sentence is a question for the person who was there. What brought
+it to mind is a different question.
+
+The magician would like to know what made it rain.

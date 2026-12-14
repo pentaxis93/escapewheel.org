@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, and 2026-12-13.
+Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-13, and 2026-12-14.
 
 Recorded on 2026-12-06 from the brief of the change welcome-philosophy and
 the operator's reading of its Philosophy page, each decision with its time
@@ -108,6 +108,14 @@ anchor now names an index link to the corresponding passage. The five
 domains share the Wheel's dial, which places each Quarter on the compass
 at its hour. [The site reference](../site.md#the-philosophy-page) gives
 the routes.
+
+Amended 2026-12-14. The operator joined the discussion of Clarke and
+the account of one mind to Magic as technique because they form one
+argument. Engineering leaves the index. This supersedes the division
+of the manuscript into six essays on 2026-12-13. The index and separate
+pages remain. The three former addresses lead to the combined essay so
+that bookmarks still work. The [design](../superpowers/specs/2026-12-14-philosophy-bookmarks-design.md)
+records the destinations.
 
 ## Context
 

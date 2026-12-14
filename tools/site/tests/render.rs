@@ -1939,9 +1939,6 @@ fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
         "chora-zoe-and-the-braid",
         "the-five-domains",
         "magic-as-technique",
-        "clarke-read-backwards",
-        "engineering",
-        "one-mind",
     ];
     for (i, slug) in paths.iter().enumerate() {
         let path = format!("philosophy/{slug}/");
@@ -1968,7 +1965,26 @@ fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
     assert!(index.contains(
         "id=\"an-idea-met-again\" href=\"/philosophy/magic-as-technique/#an-idea-met-again\""
     ));
-    assert!(index.contains("id=\"its-words\" href=\"/philosophy/engineering/#its-words\""));
+    assert!(index.contains("id=\"one-mind\" href=\"/philosophy/magic-as-technique/#one-mind\""));
+    for (old, section) in [
+        ("clarke-read-backwards", ""),
+        ("engineering", "#an-idea-met-again"),
+        ("one-mind", "#one-mind"),
+    ] {
+        let path = format!("philosophy/{old}/");
+        let page = read(&format!("{path}index.html"));
+        let to = format!("/philosophy/magic-as-technique/{section}");
+        assert!(page.contains(&format!("http-equiv=\"refresh\" content=\"0; url={to}\"")));
+        assert!(page.contains(&format!("href=\"{to}\"")));
+        assert!(page.contains("name=\"robots\" content=\"noindex\""));
+        assert!(
+            read(&format!("{path}index.md"))
+                .contains(&format!("/philosophy/magic-as-technique/index.md{section}"))
+        );
+        for listing in [&index, &md, &map, &llms, &search] {
+            assert!(!listing.contains(&format!("/{path}")));
+        }
+    }
     let songs: Vec<_> = copy
         .split("href=\"")
         .skip(1)
