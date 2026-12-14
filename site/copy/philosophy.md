@@ -31,11 +31,6 @@ holds one archetype, an innate state such as the strength of a tiger.
 The wish for that state takes the form of a watch dial and, in many
 of the workings, a song.
 
-Its order is borrowed from two traditions. In the *Bhagavad Gītā*,
-a teaching passes from teacher to teacher in a paramparā. In Sufism
-a silsila traces a chain of teachers back to the Prophet. The Wheel
-claims no place in either chain.
-
 On the [Escape Wheel](/wheel/) each place in the sequence is called
 a station. What one station hands on to the next is easiest to hear
 in the first two songs.

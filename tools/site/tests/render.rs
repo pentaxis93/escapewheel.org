@@ -1819,7 +1819,7 @@ fn the_philosophy_page_sets_its_three_ideas_and_what_comes_of_them_as_one_figure
         ),
         at("<div class=\"issue\">\n<span class=\"issue-mark\" aria-hidden=\"true\"><svg "),
         at("<p>Out of these three turns the Wheel"),
-        at("</div>\n</div>\n<p>Its order is "),
+        at("</div>\n</div>\n<p>"),
     ];
     assert!(order.is_sorted(), "{lead}");
     // The mark takes the figure's ink, not the head's own.
