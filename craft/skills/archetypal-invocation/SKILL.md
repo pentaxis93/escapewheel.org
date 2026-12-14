@@ -104,10 +104,34 @@ Past thirty published entries, read whole the entries of this working's own
 pass and the five most recent, and of every other entry its Formulation
 and its Crafting section.
 
+Last, a formulation reads the research into the Wheel's structure, by the
+section below.
+
 In a formulation, say the orientation in three to five lines: where this
 working stands in the Wheel, what came before it, the stations it relates
 to, and the standard the earlier work sets for it. Say what you understood,
 not what you read. A renderer returns its rendering alone.
+
+## The research into the Wheel's structure
+
+The circle keeps its research into the Wheel's nature and structure in
+`research/` of `sigil-workings`, and a formulation reads it and adds to it
+(the operator's decision of 14 December 2026), so that each formulation
+begins from what the workings before it showed of the Wheel's structure.
+Read every file there whole, and hold what bears on this working.
+
+Where the formulation finds what a file there asks after, add it to that
+file, in the form the file gives; where a finding bears on no file there,
+begin a file for it. Commit the addition at once, and the addition alone:
+
+```bash
+git add research
+git commit -m "Add to the research into the Wheel's structure" -- research
+```
+
+The closing's push carries it.
+
+The research stays in `sigil-workings`, as a working's notes do.
 
 ## Tags
 

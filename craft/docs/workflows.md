@@ -5,7 +5,7 @@ A working's stage, in its `working.toml`: `forming` → `built` → `wearing` �
 
 | Act | Begun by | Skills | Reads | Writes in the working's folder | Stage it leaves |
 | --- | --- | --- | --- | --- | --- |
-| a formulation | a statement to work on; a bare wish that is no working's locked statement; "formulate" | `archetypal-correspondences`, `archetypal-invocation` | the published Wheel, its method, glossary, and tag index, the earlier entries, and the site's voice reference and its companion; `intent.md` | `intent.md`; at the lock, `entry/function.md`, `entry/synthesis.md`, `entry/formulation.md` | `forming` |
+| a formulation | a statement to work on; a bare wish that is no working's locked statement; "formulate" | `archetypal-correspondences`, `archetypal-invocation` | the published Wheel, its method, glossary, and tag index, the earlier entries, and the site's voice reference and its companion; `research/`; `intent.md` | `intent.md`; at the lock, `entry/function.md`, `entry/synthesis.md`, `entry/formulation.md` | `forming` |
 | a build | the bare locked wish of the working at `forming`, "build," or "the face" | `archetypal-invocation` (the act), `face-renderer` with `pujie-sigils`, and `song-renderer` with `suno-sigils` | The act reads the site's voice reference and its companion, `intent.md`, and the sources below at gathering. Each renderer takes its orientation, the voice and companion, `intent.md`, and its rendering's files. | The act writes the mark in `intent.md`, any missing sections from the lock, `face`, `tags`, `stage`, `[song]`, `[song.cover]`, and `[song.youtube]` in `working.toml`, `release/youtube.json`, and the instructions as below. Each renderer records its rule and derivation. The face's renderer writes `crafting-notes.md`, `entry/crafting.md`, and `entry/reflections.md` where the craft shifted. The song's writes `song-notes.md`, `entry/song.md`, and `entry/song-crafting.md`. | `built` when the validated face and its rule check out |
 | a return to finish the instructions | a request to finish the outstanding set for an unpublished casting | `archetypal-invocation`, the act alone | as at gathering below, even after an interview | `entry/instructions.md` and its keys in `working.toml` | unchanged |
 | an observation | an observation that does not ask what it is; "note", "jot" | `working-note` | nothing | `notes/<moment>.md` | `wearing` |
@@ -30,6 +30,10 @@ work keeps the usual song act alongside the lookup. A lookup or send
 alone ends with the answer. For an unpublished casting, compare the
 commits that saved the parts with the logged close, even on a clean
 checkout.
+
+**The research.** A formulation also reads `research/`, the circle's
+research into the Wheel's structure, and adds to it, by
+`archetypal-invocation`.
 
 **The instructions.** At gathering and on every return the act checks
 `working.toml` against any `entry/instructions.md` for state. At the first

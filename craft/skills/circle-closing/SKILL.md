@@ -20,7 +20,9 @@ stands.
 
 ## 1. Write what exists only here
 
-Everything the circle made is in the working's folder. Look back over the
+Everything the circle made is in the working's folder, and a
+formulation's addition to the research is already committed in
+`research/`, by `archetypal-invocation`. Look back over the
 conversation: anything that belongs to the working and exists only here,
 write now into the file where it belongs.
 

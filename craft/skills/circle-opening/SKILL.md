@@ -23,8 +23,9 @@ circle is closed.
 These hold from the first step to the closing.
 
 - Write only inside this repository, and, once the working is found, only
-  in its folder. The keeper's tool alone writes outside it: it stores a
-  song's audio and cover in the keepers' store.
+  in its folder, and in `research/` for what a formulation adds there by
+  `archetypal-invocation`. The keeper's tool alone writes outside it: it
+  stores a song's audio and cover in the keepers' store.
 - Read only this working's `crafting-notes.md`, `song-notes.md`, `notes/`,
   `interviews/` and `private-field-notes.md`. Of another working, read only
   what step 4 gives the act.
@@ -261,7 +262,8 @@ circle is for.
 - One circle serves one working. If the operator turns to another working,
   say that this circle closes first.
 - Write each act into the working's folder and commit it when performed.
-  Stage only that folder. A lookup or send alone leaves the folder as
+  Stage only that folder; an addition to `research/` has its own commit, by
+  `archetypal-invocation`. A lookup or send alone leaves the folder as
   the opening sealed it. Give the answer and end there.
 - A commit message holds only what can be quoted anywhere.
 - A circle opened to jot closes itself: once `working-note` has kept and
