@@ -17,9 +17,7 @@ The Escape Wheel's songs can reach listeners on YouTube, where each is met
 as a song with its own name, cover, credit, and lyrics. Its depth and the
 working it belongs to wait on the site for whoever follows its link. The
 site already serves the MP3 itself, under
-[ADR 0011](0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md),
-and loads nothing from another host under
-[ADR 0012](0012-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md).
+[ADR 0011](0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md).
 YouTube's release must follow the entry being live without becoming a
 dependency of publishing the entry.
 

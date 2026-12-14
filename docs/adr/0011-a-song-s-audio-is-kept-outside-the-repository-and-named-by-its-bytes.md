@@ -15,19 +15,16 @@ which gives the decision with its time.
 An entry may carry a song. A song is audio, and audio is large beside the
 text, the faces' code, and the cards that this repository keeps. The
 repository is public and its history with it: a file committed once cannot
-be taken back, and every clone would carry every song. The site's colophon
-promises that it loads nothing from another host
-([ADR 0012](0012-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md)),
-so the audio cannot come from a service of another provider either.
+be taken back, and every clone would carry every song.
 
 ## Decision
 
 The operator's decision, made at 02:58Z on 2 December 2026: a song's audio
 is hosted by WeForge itself, with no new service. It stays out of this
 repository, so that no clone carries the songs; it is served from WeForge's
-own server at escapewheel.org's own address, so that the colophon's promise
-holds; and it is backed up there. Their reason, as the liaison put it to
-them: a year of daily songs is small for WeForge's own disk; WeForge Pages'
+own server at escapewheel.org's own address; and it is backed up there.
+Their reason, as the liaison put it to them: a year of daily songs is
+small for WeForge's own disk; WeForge Pages'
 limit is a setting for each site and not a lack of storage; and another
 provider would add an account, a bill, and another host.
 

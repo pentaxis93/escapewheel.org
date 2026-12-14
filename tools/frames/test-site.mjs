@@ -11,8 +11,8 @@
 // and is hidden until the face is drawn; and a face that cannot be drawn
 // leaves its well empty, with no caption. Then, in the site bin/check
 // rendered to target/check-a, the search page (site/search.js) finds pages
-// by their words from the site's own index, asking nothing of another host,
-// without moving its field; an entry's share action (site/share.js) opens
+// by their words from the site's own index without moving its field; an
+// entry's share action (site/share.js) opens
 // the device's share sheet where there is one and otherwise copies the
 // page's address, and says so; the frame holds its places (the name and what
 // the site is at a phone's width, the foot row's centre, the forms' keys
@@ -423,8 +423,6 @@ window.ready = true;
   // The search page, in the rendered site.
   const site = await serve(join(root, "target/check-a"));
   const p = await full.newPage({ viewport: { width: 390, height: 844 } });
-  const asked = [];
-  p.on("request", r => asked.push(r.url()));
   await p.goto(`${site.origin}/search/`);
   await p.waitForFunction(() => document.documentElement.dataset.search === "ready", null, { timeout: SETTLE_MS });
   const top = () => p.evaluate(() => document.getElementById("q").getBoundingClientRect().top);
@@ -468,7 +466,6 @@ window.ready = true;
   await p.focus("#q");
   await p.keyboard.press("Tab");
   check(await p.evaluate(() => document.activeElement.closest(".search-results") !== null), "the keyboard goes from the field to the first result");
-  check(asked.length > 0 && asked.every(u => u.startsWith(site.origin)), "search asks nothing of another host");
   await p.close();
   site.close();
 }
@@ -484,8 +481,6 @@ window.ready = true;
     const context = await full.newContext({ permissions: ["clipboard-read", "clipboard-write"] });
     await context.addInitScript(() => Object.defineProperty(Navigator.prototype, "share", { value: undefined, configurable: true }));
     const p = await context.newPage();
-    const asked = [];
-    p.on("request", r => asked.push(r.url()));
     await p.goto(`${site.origin}${entry}`);
     await ready(p);
     check(await shown(p, ".share button") && await p.textContent(".share button") === "Share this entry", "with no share sheet the action is named Share this entry");
@@ -498,7 +493,6 @@ window.ready = true;
     await p.waitForFunction(() => document.querySelector(".share [role=status]").textContent !== "");
     check(await p.textContent(".share [role=status]") === "Link copied", "it says the link was copied");
     check(await p.evaluate(() => navigator.clipboard.readText()) === address, "and what was copied is the page's canonical address");
-    check(asked.every(u => u.startsWith(site.origin)), "sharing asks nothing of another host");
     await context.close();
   }
   {

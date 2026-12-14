@@ -2277,7 +2277,6 @@ Commit: `Set the counts into the Statistics page and each page's foot from the h
 - Create:
   `docs/adr/0026-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md`
 - Modify:
-  `docs/adr/0012-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md`,
   `docs/adr/0020-the-footer-maps-every-page-and-repeats-the-header.md`,
   `docs/superpowers/specs/2026-12-02-bridges-structure-design.md`,
   `docs/site.md`, `README.md`
@@ -2300,15 +2299,6 @@ with its date and its technical reason, and nothing else of them.
   counts begin; the record says that it replaces, for what is public, the
   spec's order of collection before the country. It names the spec for the contract and weforge-infra for the
   server's side. Its Status is `Accepted`.
-- **ADR 0012** keeps its decision. Its Status becomes
-  `Accepted, amended 2026-12-12` with an `Amended 2026-12-12` paragraph
-  that names ADR 0026; beside its sentences that the statistics are not
-  yet designed, and that the colophon's words are the operator's to
-  revisit, a dated line says what was since decided: the statistics are
-  ADR 0026's, and the colophon's sentence was removed, as `docs/site.md`
-  records under "The colophon". The line gives no date of its own for
-  the removal, so this task needs nothing of part 1's patch. The earlier
-  text stays.
 - **ADR 0020:** its Status and a dated section, in the form
   `tools/test/test-adr-index.sh` holds: a Status of
   `Accepted, amended <dates>` needs, for each date it names, a paragraph
@@ -2318,9 +2308,9 @@ with its date and its technical reason, and nothing else of them.
   and the footer's Explore holds Statistics, by the operator's decision
   of 2026-12-12 that the statistics have a first-class page in the main
   navigation.
-- **The bridges design:** beside its fifth record, its account of what is
-  not settled, and its non-goal on statistics, a dated line each that
-  points to ADR 0026. Its words stay.
+- **The bridges design:** beside its account of what is not settled and
+  its non-goal on statistics, a dated line each that points to ADR 0026.
+  Its words stay.
 - **`docs/site.md`:** a section "Statistics" (the page, its list and the
   rows' `id`s, the foot's number and its script, the counts' path and
   that the host serves it, the contract's place in the spec, the fixture
@@ -2330,7 +2320,7 @@ with its date and its technical reason, and nothing else of them.
   links; the setting, beside the audio address; and "What follows a
   change here", that a renamed page's counts begin again under its new
   address.
-- **`README.md`:** the index's rows for 0026, 0012, and 0020, as
+- **`README.md`:** the index's rows for 0026 and 0020, as
   `tools/test/test-adr-index.sh` holds them, and the setting's mention
   where `site/` is described.
 

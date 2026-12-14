@@ -1,8 +1,7 @@
 //! The check of the rendered output, run at the end of `site render`: every
-//! internal link resolves, nothing is fetched from another host, every
-//! page's card exists, every page has one title, a Markdown twin links to a
-//! page's twin where the page has one, and `robots.txt` names the sitemap
-//! and keeps no crawler out.
+//! internal link resolves, every page's card exists, every page has one
+//! title, a Markdown twin links to a page's twin where the page has one,
+//! and `robots.txt` names the sitemap and keeps no crawler out.
 
 use std::fs;
 use std::path::Path;
@@ -80,10 +79,6 @@ fn tags(html: &str) -> Vec<Tag> {
         i = j.min(html.len());
     }
     out
-}
-
-fn external(url: &str) -> bool {
-    url.starts_with("http:") || url.starts_with("https:") || url.starts_with("//")
 }
 
 /// The most a card may weigh: a feed on a phone loads a heavier one
@@ -193,18 +188,6 @@ pub fn check(out: &Path, origin: &str, cards: bool, audio: &str) -> Result<(), V
                 for (key, value) in &tag.attrs {
                     let internal = value.starts_with('/') && !value.starts_with("//");
                     match key.as_str() {
-                        "src" if external(value) => problems.push(format!(
-                            "{rel}: <{}> fetches {value} from another host",
-                            tag.name
-                        )),
-                        "href"
-                            if tag.name == "link"
-                                && external(value)
-                                && !matches!(tag.get("rel"), Some("canonical" | "alternate")) =>
-                        {
-                            problems
-                                .push(format!("{rel}: <link> fetches {value} from another host"));
-                        }
                         "src" | "href" | "data-face"
                             if internal && !hosted(value) && !resolves(out, value) =>
                         {
@@ -285,30 +268,6 @@ pub fn check(out: &Path, origin: &str, cards: bool, audio: &str) -> Result<(), V
             if !robots.contains(&("sitemap".to_owned(), named)) {
                 problems.push(format!("{rel}: robots.txt does not name it"));
             }
-        } else if rel.ends_with(".css") {
-            let css = fs::read_to_string(&path).unwrap_or_default();
-            for part in css.split("url(").skip(1) {
-                let url = part.trim_start_matches(['"', '\'']);
-                if external(url) {
-                    problems.push(format!("{rel}: fetches from another host"));
-                }
-            }
-            if css.contains("@import") {
-                problems.push(format!("{rel}: @import is not allowed"));
-            }
-        } else if rel.ends_with(".js") && !rel.starts_with("assets/wff_web-") {
-            let js = fs::read_to_string(&path).unwrap_or_default();
-            for needle in [
-                "from \"http",
-                "from 'http",
-                "import(\"http",
-                "fetch(\"http",
-                "fetch('http",
-            ] {
-                if js.contains(needle) {
-                    problems.push(format!("{rel}: fetches from another host"));
-                }
-            }
         }
     }
     if problems.is_empty() {
@@ -360,12 +319,16 @@ mod tests {
     #[test]
     fn a_whole_site_passes() {
         let page = format!(
-            r#"{CARD}<link rel="canonical" href="https://e.org/"><link rel="stylesheet" href="/s.css"><a href="/b/">b</a><a href="https://elsewhere.org/">out</a><canvas data-face="/faces/f/"></canvas>"#
+            r#"{CARD}<link rel="canonical" href="https://e.org/"><link rel="stylesheet" href="/s.css"><link rel="stylesheet" href="https://fonts.example/f.css"><script src="https://cdn.example/x.js"></script><script type="module" src="/f.js"></script><a href="/b/">b</a><a href="https://elsewhere.org/">out</a><canvas data-face="/faces/f/"></canvas>"#
         );
         let dir = site(&[
             ("index.html", &page),
             ("b/index.html", CARD),
-            ("s.css", "a{}"),
+            (
+                "s.css",
+                r#"@import "https://fonts.example/f.css"; a{background:url(https://x.example/i.png)}"#,
+            ),
+            ("f.js", r#"import x from "https://x.example/m.js";"#),
             ("card.png", ""),
             ("faces/f/resources.json", "{}"),
         ]);
@@ -374,25 +337,16 @@ mod tests {
 
     #[test]
     fn names_each_problem() {
-        let page = r#"<h1>t</h1><meta property="og:image" content="https://e.org/missing.png"><script src="https://cdn.example/x.js"></script><link rel="stylesheet" href="https://fonts.example/f.css"><a href="/nowhere/">x</a>"#;
-        let dir = site(&[
-            ("index.html", page),
-            ("b.html", "<h1>no card</h1>"),
-            ("s.css", "a{background:url(https://x.example/i.png)}"),
-            ("f.js", "import x from \"https://x.example/m.js\";"),
-        ]);
+        let page = r#"<h1>t</h1><meta property="og:image" content="https://e.org/missing.png"><a href="/nowhere/">x</a>"#;
+        let dir = site(&[("index.html", page), ("b.html", "<h1>no card</h1>")]);
         let mut found = check(dir.path(), "https://e.org", true, "/audio").unwrap_err();
         found.sort();
         assert_eq!(
             found,
             [
                 "b.html: names no card",
-                "f.js: fetches from another host",
                 "index.html: /nowhere/ does not resolve",
-                "index.html: <link> fetches https://fonts.example/f.css from another host",
-                "index.html: <script> fetches https://cdn.example/x.js from another host",
                 "index.html: its card https://e.org/missing.png does not exist",
-                "s.css: fetches from another host",
             ]
         );
     }

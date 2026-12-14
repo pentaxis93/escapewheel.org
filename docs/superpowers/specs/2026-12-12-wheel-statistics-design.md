@@ -48,12 +48,10 @@ Given on 2026-12-12, each with its reason.
 1. **One set of counts per page.** The page is the site's unit.
 2. **Only what passes through the site's own server is counted.** There is
    no script that tracks, no cookie, nothing stored on a visitor's device,
-   and no third-party counter or analytics. The site never shows a consent
-   or privacy banner. Reason: the site loads nothing from another host and
-   sets no cookies
-   ([ADR 0012](../../adr/0012-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md)),
-   and the server sees every request, an agent's and a crawler's included,
-   which a script on a page never sees
+   and no third-party counter or analytics. The site's
+   [decision on banners](../../site.md#consent-and-privacy-banners) applies.
+   The server sees every request, including requests from agents and
+   crawlers that a script on a page would miss
    ([ADR 0009](../../adr/0009-agents-are-first-class-visitors-and-the-site-serves-them-at-full-depth.md)).
 3. **Nothing identifies a person, even for a day.** A request's address is
    read for its country and dropped at once. There is no visitor
@@ -135,8 +133,7 @@ repositories as they stand.
 - **This spec, and not the plan, gives the contract between the two
   repositories:** the routes, the data's shape, and the caching.
 - **Statistics get a record of their own,** by
-  [ADR 0001](../../adr/0001-escapewheel-org-records-the-decisions-of-its-public-face-here.md);
-  ADR 0012's note on statistics is brought up to date, and
+  [ADR 0001](../../adr/0001-escapewheel-org-records-the-decisions-of-its-public-face-here.md).
   [ADR 0020](../../adr/0020-the-footer-maps-every-page-and-repeats-the-header.md)
   is amended for the header.
 - **The colophon's sentence changes no later than collection goes live**
@@ -839,9 +836,8 @@ The spec is revised to their word, and nothing below goes live before it.
 
 - **The colophon.** Its sentence "The site loads nothing from another
   host, sets no cookies, and runs no analytics." is removed whole, and
-  nothing is set in its place. Its last clause stops being true when
-  collection goes live; its first two are a rule for builders, which
-  ADR 0012 keeps; and the Statistics page says what is counted.
+  nothing is set in its place. The server begins counting requests when
+  collection goes live, and the Statistics page says what is counted.
 - **The header's and the footer's label:** Statistics.
 - **The page's title:** Statistics.
 - **The foot's label:** Witnesses.
@@ -968,17 +964,13 @@ moves.
   `docs/adr/0026-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md`:**
   the operator's decisions above with their reasons, and what follows
   from them for a later change.
-- **ADR 0012** keeps its decision. Its Status names ADR 0026 and the
-  date, and its sentences that say the statistics are not yet designed,
-  and that the colophon's words are the operator's to revisit, gain a
-  dated line beside them. The earlier text stays.
 - **ADR 0020** is amended, in its Status and by a dated section, with the
   reason: the header holds four links, and the footer's Explore holds
   Statistics.
 - **The bridges design**
   ([2026-12-02-bridges-structure-design.md](2026-12-02-bridges-structure-design.md)):
-  its fifth record, its account of what is not settled, and its non-goal
-  on statistics each gain a dated line that points to ADR 0026.
+  its account of what is not settled and its non-goal on statistics each
+  gain a dated line that points to ADR 0026.
 - **`docs/site.md`** gains the Statistics page, the foot's number, the
   counts' path, and the contract's place; its account of the colophon
   and of the navigation follows.

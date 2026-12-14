@@ -43,9 +43,7 @@ Given to the liaison on 5 December 2026, each with its reason.
    song's YouTube page links to its entry, and the entry does not link to
    YouTube. Reason: YouTube as the home, embedded in the entry, would bring
    ads (YouTube may run them on any video, whether or not the channel is
-   monetized) and Google's scripts and cookies onto a practice page, which
-   the site's rule against loading anything from another host keeps out
-   ([ADR 0012](../../adr/0012-the-site-loads-nothing-from-another-host-and-sets-no-cookies.md)).
+   monetized) and Google's scripts and cookies onto a practice page.
    YouTube's part is to reach listeners and bring some to the site, so the
    entry needs nothing from it.
 2. **A publishing package is a facet of each working.** It holds all the
