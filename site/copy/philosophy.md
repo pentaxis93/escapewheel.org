@@ -4,7 +4,9 @@ a day without giving the wish a thought.
 
 The songs use sound to evoke a mood in ways that nothing but music can.
 
-# Chora, Zoe, and the Braid
+# Chora, Zoe, and the Braid {#chora-zoe-and-the-braid}
+
+> Room for life to come in.
 
 **Chora** is the receptacle of Plato's *Timaeus*, that in which whatever
 comes to be comes to be. Plato's
@@ -61,7 +63,9 @@ stanza of *After the Squall*. The breeze that came in through the
 open window has become a breath in someone's chest. The charge
 begins while the clearing is still being sung.
 
-# The five domains
+# The five domains {#the-five-domains}
+
+> Four ways to put a single breath to work.
 
 Four musicians sit down to play a string quartet. They tune their
 instruments, turn a page or two, and settle the music on the stands.
@@ -158,7 +162,9 @@ the North.
 At the end of the phrase, four bows lift. There is room for
 another breath.
 
-# Magic as technique
+# Magic as technique {#magic-as-technique}
+
+> What becomes of magic once you know how it works.
 
 On January 19, 1968, *Science* published a
 [letter from Arthur C. Clarke](https://sf-encyclopedia.com/entry/clarkes_laws)
@@ -182,7 +188,9 @@ such thing as magic. It was technology all along.
 There remains the possibility that the magician knows exactly what
 he did and is quite mistaken about what made it rain.
 
-## An idea met again
+# An idea met again {#magic-as-technique/an-idea-met-again}
+
+> A wish you can meet again in a watch dial and a song.
 
 In [*The Book of Pleasure*](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html),
 Austin Osman Spare gives directions for making a mark out of the
@@ -206,10 +214,17 @@ and two voices traveling side by side. There is room in the music
 for the soft scrape of a brush on a drumhead alongside the plucked
 notes of an upright bass.
 
-## Meeting the integers
+# Meeting the integers {#magic-as-technique/meeting-the-integers}
 
-What has the width of the second bar on the dial of Interval to
-do with the length of the second line of the song?
+> A line of verse and a bar on a dial share an address.
+
+On the watch face [Interval](/entries/6-interval/) there are nine
+dark bars. Two china cups appear in the second line of its song,
+[*Clear Across the Room*](/entries/6-interval/#song). The dial and
+the song were both made from the wish *EACH NOTE DISTINCT*.
+
+What has the width of the second bar to do with the length of
+the second line of the song?
 
 *Two china cups gleam clean and white.*
 
@@ -251,10 +266,13 @@ dimensions. The watchmaker traces the width of a bar back to the
 wish. The songwriter does the same with a line of verse. Their
 fingers meet on the same square of graph paper.
 
-## A song all at once
+# A song all at once {#magic-as-technique/a-song-all-at-once}
+
+> The sound of a whole song held in a still portrait.
 
 There are two equally good ways of writing down every sound in
-the recording of *Clear Across the Room*.
+the recording of
+[*Clear Across the Room*](/entries/6-interval/#song).
 
 In one, the sound wave is sampled thousands of times a second.
 A graph of the samples unrolls from left to right in time.
@@ -273,16 +291,20 @@ The ear has a freedom of its own. For a few bars it's possible
 to follow the bass alone, to hear the weight of each note and
 the space before the next. A moment later there's only the music.
 
-## One mind
+# One mind {#magic-as-technique/one-mind}
+
+> What listening can suggest about a mind shared by many.
 
 There is a chair, a pair of speakers, a person sitting in the
 chair, and a song coming out of the speakers.
 
-Sometimes even the distinction between the music and the listener
-falls away. This is one taste of what is meant by *nonduality*.
+Someone in the chair can listen for the bass or hear the whole
+song at once. There are moments when even the person in the chair
+seems to belong to what is heard. This is one taste of what is
+meant by *nonduality*.
 
-The Wheel takes the mind's ability to move between these two
-views of the world as a clue to the nature of the world itself.
+The Wheel takes this shift in listening as a clue to the nature
+of the world itself.
 In the Wheel's view the universe is one mind, looking out from
 a great many places.
 
@@ -298,10 +320,14 @@ an experimental test. Two [entangled particles](https://www.nobelprize.org/uploa
 can be miles apart. Even the fullest account of each particle
 taken separately leaves something out of the account of the pair.
 
-## A meeting in time
+# A meeting in time {#magic-as-technique/a-meeting-in-time}
 
-There are even cases in physics where two complete accounts of
-the same events differ in the number of dimensions they need.
+> Two lives touch the history of the same watch.
+
+A watch changes hands. How much room does that meeting take up?
+
+In physics, two complete accounts of the same events can differ
+in the number of dimensions they need.
 In certain models of the universe, everything that happens in a
 region of space has an equivalent description on its boundary,
 in one fewer dimension. This is the idea behind
@@ -325,14 +351,22 @@ The two hands, the watch, and the distant stars share a history
 that reaches back to the hot, dense early universe of the
 [Big Bang](https://science.nasa.gov/mission/webb/big-bang-q-and-a/).
 
-## The way through
+# The way through {#magic-as-technique/the-way-through}
 
-The whole universe, extended through time, is literally one object.
-Every point in it is connected to every other. The mind that knows
-the weight of the watch settling into one palm knows the sudden
-lightness of the other.
+> A sigil makes a map small enough to wear.
 
-This is why a sane person might think a sigil can work. The wish
-and the occasion for it already have their places in that one
-object. The connection is there. The magician's work is to find
-it and make a map small enough to wear on a wrist.
+A watch leaves one hand and settles in another. In the
+[block universe](/philosophy/magic-as-technique/a-meeting-in-time/),
+that exchange is part of one history that takes in both people,
+the watch, and everything around them.
+
+The Wheel takes the whole universe, extended through time, as one
+object. It takes the mind that knows the weight of the watch in one
+palm to be the [same mind](/philosophy/magic-as-technique/one-mind/)
+that knows the sudden lightness of the other.
+
+That is the picture behind the Wheel's use of a sigil, a mark
+made from a wish. The wish and the occasion for it both have a
+place in that one history. The magician's work is to find a way
+from one to the other and make a map small enough to wear on a
+wrist.

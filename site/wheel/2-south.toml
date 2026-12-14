@@ -3,13 +3,19 @@ name = "South"
 element = "Fire"
 hour = "Noon"
 theme = "Will, sovereignty, and threshold severance"
+line = "The strength to cross a threshold."
 
 [[seed]]
 name = "Michael"
 line = "Fire: sovereignty."
+source = { cite = "Placement in Liber O, IV", url = "https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf#page=10" }
 
 [[seed]]
 name = "Hanumān"
+line = "A leap across the sea in search of Sītā."
+source = { cite = "Rāmāyaṇa, Sundara Kāṇḍa 1", url = "https://sanskritdocuments.org/sites/valmikiramayan/sundara/sarga1/sundara_1_prose.htm" }
 
 [[seed]]
 name = "Mahākāla"
+line = "The fierceness of a guardian."
+source = { cite = "Jamyang Khyentse Chökyi Lodrö, Prayer to Mahākāla", url = "https://www.lotsawahouse.org/tibetan-masters/jamyang-khyentse-chokyi-lodro/offering-and-prayer-to-mahakala" }

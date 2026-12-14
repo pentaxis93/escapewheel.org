@@ -55,6 +55,10 @@ pub fn site_in(dir: &Path) {
     let essay = site::source::philosophy(&text).unwrap().1[0].body;
     let opening = essay.split("\n## ").next().unwrap();
     fs::write(&philosophy, format!("{opening}\n")).unwrap();
+    // A made-up site may substitute its own glossary.
+    for telling in ["1-east.md", "2-south.md", "3-west.md", "4-north.md"] {
+        let _ = fs::remove_file(dir.join("site/wheel").join(telling));
+    }
     // The repository's file of the faces with no station names a face a
     // made-up site lacks.
     let _ = fs::remove_file(dir.join("site/wheel/apart.toml"));
@@ -64,14 +68,25 @@ pub fn site_in(dir: &Path) {
     fs::create_dir_all(dir.join("wheel")).unwrap();
     fs::write(dir.join("wheel/manifest"), "").unwrap();
     fs::write(dir.join("wheel/.gitattributes"), "* -text\n").unwrap();
-    // The repository's stations list its published faces; a site with no
-    // entries lists none, and each test's entries list their own.
+    // Keep the Wheel's layout in the fixture, and let each test supply
+    // its station accounts and faces.
     for (name, path) in site::source::listing(&dir.join("site/wheel")).unwrap() {
         if name.ends_with(".toml") {
             let text = fs::read_to_string(&path).unwrap();
+            let mut in_account = false;
             let kept: String = text
                 .lines()
-                .filter(|l| !l.starts_with("faces = "))
+                .filter(|line| {
+                    if *line == "text = '''" {
+                        in_account = true;
+                        false
+                    } else if in_account {
+                        in_account = *line != "'''";
+                        false
+                    } else {
+                        !line.starts_with("faces = ")
+                    }
+                })
                 .map(|l| format!("{l}\n"))
                 .collect();
             fs::write(&path, kept).unwrap();

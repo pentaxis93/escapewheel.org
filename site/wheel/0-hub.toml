@@ -12,6 +12,19 @@ sign = "Spare · {}"
 name = "Banishing"
 seq = 0
 line = "The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns."
+caption = "A clear place for the work to begin."
+text = '''
+Aleister Crowley’s [*Liber O*,
+IV.4](https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf#page=17)
+places banishing at the opening of a ceremony. In [*The Book of Pleasure*,
+‘Definitions’](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html#definitions),
+Austin Osman Spare describes Kia as freedom unbound by belief.
+
+The Wheel brings the two ideas together at its first station. Banishing
+names a receptive space in which no old concern takes precedence. The Wheel
+calls that state [baseline vacuity](/glossary/#baseline-vacuity). It is the
+Wheel’s zero point at the beginning and again on its return.
+'''
 faces = ["salt-and-void", "isobar"]
 
 [[set]]
@@ -23,11 +36,21 @@ sign = "Spare · {}"
 name = "Strength"
 seq = 1
 line = "Embodied vitality and immediate presence. The fuel the four Quarters clarify, direct, flow, and ground."
+caption = "The poised strength of a living body."
+text = '''
+Austin Osman Spare takes the strength of a tiger as his example of a desire
+given form in a sigil in [*The Book of Pleasure*, ‘Sigils. Belief with
+Protection’](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html#sigils-belief-with-protection).
+The Wheel keeps the animal poise of that image and calls the wider vitality
+of the living body [Zoe](/glossary/#zoe). Strength gives that vitality its
+place beside Banishing at the Hub’s apex. The four Quarters take that
+strength into their different uses.
+'''
 faces = ["panthera", "marrow"]
 
 [[set]]
 group = "Pass 1 · The body"
-text = "Vitality, and the body's autonomic repair."
+text = "Vitality, and the body’s autonomic repair."
 heading = "Clearing, by solve"
 sign = "Solve · {}"
 
@@ -35,18 +58,45 @@ sign = "Solve · {}"
 name = "Calcination"
 seq = 2
 line = "Burning off excess heat, friction, and presiding obsession."
+caption = "The heat that burns through a fixation."
+text = '''
+In Martin Ruland’s [*Lexicon of Alchemy*,
+‘Calcinatio’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Calcination%20of%20Bodies%20is%20Combustion),
+strong heat reduces matter to calx. The Wheel borrows that image for the
+first station of [solve](/glossary/#solve). Calcination names an old
+fixation burning itself out and leaving whatever still has to be worked
+with.
+'''
 faces = ["datum-zero", "calx"]
 
 [[set.station]]
 name = "Dissolution"
 seq = 4
 line = "Melting chronic bracing, armor, and fixed structure."
+caption = "The softening of a long-held brace."
+text = '''
+Martin Ruland’s [*Lexicon of Alchemy*, ‘Balneum Maris or
+Mariae’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=BALNEUM%20MARIS%20or%20MARIAE)
+gives dissolution in warm water as one sense of the alchemist’s bath of
+Mary. That bath gives the Wheel its image for Dissolution in the body’s
+[solve](/glossary/#solve). The station names the quiet yielding of what has
+been held rigid.
+'''
 faces = ["meniscus", "lamina"]
 
 [[set.station]]
 name = "Separation"
 seq = 6
 line = "Discriminating clean signal from residual noise and stagnation."
+caption = "The useful part, drawn clear of the residue."
+text = '''
+In the entries for [‘Segregatio’ and ‘Separatio
+Elementorum’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Separation%20of%20a%20Composite%20Substance%20into%20its%20Elements),
+Martin Ruland’s *Lexicon of Alchemy* describes the portions of a mixture
+standing apart after separation. Separation closes the body’s
+[solve](/glossary/#solve) in the Wheel. The station names the parting of
+what is worth keeping from what is left over.
+'''
 faces = ["cupel", "interval"]
 
 [[set]]
@@ -58,30 +108,78 @@ sign = "{} vāyu"
 name = "Prāṇa"
 seq = 3
 line = "Clean intake: breath, and vitality restored."
+caption = "Breath and the ease of taking in."
+text = '''
+The yogic [*Śiva Saṃhitā*
+3.3–7](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt#:~:text=The%20seat%20of%20the%20Prana%20is%20the%20heart)
+gives Prāṇa its seat in the heart and numbers it among the five principal
+[vāyus](/glossary/#vayus), or winds. The Wheel opens the body’s charging
+strand with Prāṇa and gives it the sense of unforced intake, whether of a
+breath or of an impression through the senses.
+'''
 faces = ["tide-basin", "diastole"]
 
 [[set.station]]
 name = "Apāna"
 seq = 5
 line = "Grounding downward, and full release."
+caption = "A downward letting go."
+text = '''
+In the yogic [*Śiva Saṃhitā*
+3.3–7](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt#:~:text=The%20seat%20of%20the%20Prana%20is%20the%20heart),
+Apāna is the wind seated at the anus, one of the five principal
+[vāyus](/glossary/#vayus). The Wheel takes that downward orientation as the
+shape of release. Apāna names the full release of what is spent.
+'''
 faces = ["nadir", "efflux"]
 
 [[set.station]]
 name = "Samāna"
 seq = 7
 line = "Assimilation, equilibrium, and quiet internal repair."
+caption = "Nourishment gathered at the body’s center."
+text = '''
+The [*Praśna Upaniṣad*
+3.5](https://chinfo.org/wp-content/uploads/2024/05/08_Prashna_Upanishad-ac5cddcc-d84c-46be-9a4c-eb3a554e1fa5.pdf#page=47)
+gives Samāna the middle place and describes it as distributing the offered
+food evenly. The [*Śiva Saṃhitā*
+3.7](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt#:~:text=The%20seat%20of%20the%20Prana%20is%20the%20heart)
+places this member of the five [vāyus](/glossary/#vayus) around the navel.
+In the Wheel, Samāna takes its place between what the body receives and what
+it carries onward. It names the quiet work of making what has come in its
+own.
+'''
 faces = ["athanor", "tincture", "tryst"]
 
 [[set.station]]
 name = "Udāna"
 seq = 8
 line = "Effortless upward carriage, clear expression, and unforced projection."
+caption = "An easy rise into voice and gesture."
+text = '''
+The [*Śiva Saṃhitā*
+3.7](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt#:~:text=The%20seat%20of%20the%20Prana%20is%20the%20heart)
+places Udāna at the throat among the five principal
+[vāyus](/glossary/#vayus). The [*Praśna Upaniṣad*
+3.7](https://upanishads.vidhyamitra.com/prashna/3/7/) gives this wind an
+upward course. The Wheel takes that rise as an image of expression, such as
+a voice carrying clearly and without strain.
+'''
 faces = ["thermal"]
 
 [[set.station]]
 name = "Vyāna"
 seq = 9
 line = "Unobstructed pervasive circulation, whole-body coherence, and sustained homeostasis."
+caption = "Vitality through the whole body."
+text = '''
+The yogic [*Śiva Saṃhitā*
+3.7](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt#:~:text=The%20seat%20of%20the%20Prana%20is%20the%20heart)
+describes Vyāna as moving throughout the body. The Wheel closes its first
+pass with this last of the five principal [vāyus](/glossary/#vayus). Here
+Vyāna names a vitality present throughout the body, with its parts belonging
+to one whole.
+'''
 faces = ["perfusion"]
 
 [[set]]
@@ -93,17 +191,45 @@ heading = "Clearing, by the vimokkhamukha"
 name = "Suññatā"
 seq = 10
 line = "Emptiness: dissolving fixed identity and the ownership of the vessel."
+caption = "Experience without a fixed owner."
+text = '''
+In the Buddhist [*Suñña Sutta* (SN
+35.85)](https://www.dhammatalks.org/suttas/SN/SN35_85.html), the Buddha
+describes the senses and their objects as empty of a self or anything
+belonging to one. The Wheel borrows emptiness from the [three gateways to
+liberation](/glossary/#vimokkhamukha) to open the mind’s pass. Here Suññatā
+names experience with the claim of ownership set aside.
+'''
 faces = ["diaphane"]
 
 [[set.station]]
 name = "Animitta"
 seq = 12
 line = "Signlessness: dropping labels, narratives, and projections."
+caption = "Attention free of its usual labels."
+text = '''
+In the [*Mahā Vedalla Sutta* (MN
+43)](https://www.dhammatalks.org/suttas/MN/MN43.html#toc_11), Sāriputta
+describes the signless release in terms of leaving all signs unattended and
+attending to the signless. The Wheel borrows Animitta from the [three
+gateways to liberation](/glossary/#vimokkhamukha). Here signlessness names
+an impression left free of the label or story usually attached to it.
+'''
 
 [[set.station]]
 name = "Appaṇihita"
 seq = 14
 line = "Wishlessness: no grasping after a result."
+caption = "Room for an outcome to remain open."
+text = '''
+The Buddhist [*Linked Discourses*
+43.4](https://www.dhammatalks.org/suttas/SN/SN43.html#:~:text=Emptiness%20concentration)
+names undirected concentration among the ways to the unconditioned. The
+Wheel takes Appaṇihita from the [three gateways to
+liberation](/glossary/#vimokkhamukha) as wishlessness. It closes the mind’s
+clearing strand with attention that can stay with the work while the result
+remains open.
+'''
 
 [[set]]
 group = "Pass 2 · The mind"
@@ -113,21 +239,57 @@ heading = "Charging, by the iddhipāda"
 name = "Chanda"
 seq = 11
 line = "Will: the impulse before action."
+caption = "The willingness that begins an action."
+text = '''
+The Buddhist [*Chanda Sutta* (SN
+51.13)](https://www.dhammatalks.org/suttas/SN/SN51_13.html) gives desire or
+enthusiasm as one ground for concentration joined with effort, among the
+four [bases of power](/glossary/#iddhipada). Chanda opens the mind’s
+charging strand in the Wheel with the first willingness to act, before an
+action has taken shape.
+'''
 
 [[set.station]]
 name = "Viriya"
 seq = 13
 line = "Energy: raw drive."
+caption = "The energy behind an effort."
+text = '''
+The Buddhist [*Chanda Sutta* (SN
+51.13)](https://www.dhammatalks.org/suttas/SN/SN51_13.html#:~:text=singleness%20of%20mind%20founded%20on%20persistence)
+gives *viriya*, translated as persistence, as one ground for concentration
+joined with effort among the four [bases of power](/glossary/#iddhipada). In
+the Wheel’s pass of the mind, Viriya names the drive in an effort as it
+starts to take shape.
+'''
 
 [[set.station]]
 name = "Citta"
 seq = 15
 line = "Mind: unbroken attention that holds the charge."
+caption = "Attention gathered around one thing."
+text = '''
+The Buddhist [*Chanda Sutta* (SN
+51.13)](https://www.dhammatalks.org/suttas/SN/SN51_13.html#:~:text=singleness%20of%20mind%20founded%20on%20intent)
+gives *citta*, rendered as intent in this translation, as one ground for
+concentration joined with effort among the four [bases of
+power](/glossary/#iddhipada). The Wheel takes Citta as the mind in its power
+to stay with one thing. Its place is among the charges of the mind’s pass.
+'''
 
 [[set.station]]
 name = "Vīmaṃsā"
 seq = 16
 line = "Investigation: live discernment steering the force."
+caption = "Inquiry that guides the effort."
+text = '''
+The Buddhist [*Chanda Sutta* (SN
+51.13)](https://www.dhammatalks.org/suttas/SN/SN51_13.html#:~:text=singleness%20of%20mind%20founded%20on%20discrimination)
+gives *vīmaṃsā*, inquiry or discrimination, as one ground for concentration
+joined with effort among the four [bases of power](/glossary/#iddhipada). In
+the Wheel, Vīmaṃsā closes the pass of the mind. It names the investigation
+that gives steady attention a direction.
+'''
 
 [[set]]
 group = "Pass 3 · Agency"
@@ -138,16 +300,45 @@ heading = "Clearing, by the Stoics' calm"
 name = "Epochē"
 seq = 17
 line = "Withholding of assent: the reflex to interpret, arrested."
+caption = "A pause before an impression becomes a judgment."
+text = '''
+The Greek term *epochē* names [suspension of judgment for the Pyrrhonian
+Skeptics](https://plato.stanford.edu/entries/ethics-ancient/#PyrrSkep). The
+Wheel takes its bearing from the Stoic Epictetus, who describes suspension
+as the response to uncertainty in [*Discourses*
+1.18.1](https://thestoiclibrary.com/discourses/1/18). Epochē opens the
+[clearing](/glossary/#clearing) strand of agency with the interval in which
+assent is still withheld.
+'''
 
 [[set.station]]
 name = "Apatheia"
 seq = 19
 line = "Freedom from compulsive passion."
+caption = "Freedom from the pull of compulsive feeling."
+text = '''
+In Diogenes Laertius’s [account of the Stoics,
+7.116–17](https://topostext.org/work/221#7.116), the wise are free of
+irrational passions and still capable of joy, caution, and well-directed
+wishes. The Wheel takes Apatheia into the [clearing](/glossary/#clearing)
+strand of agency. The station names the space between a feeling and being
+carried away by it.
+'''
 
 [[set.station]]
 name = "Ataraxia"
 seq = 21
 line = "Imperturbability: a surface that pressure does not disturb."
+caption = "Composure amid disturbance."
+text = '''
+Ataraxia is tranquility, a term the [Epicureans also
+used](https://iep.utm.edu/stoicism/#H4). The Stoic Epictetus puts it beside
+freedom from passion in [*Enchiridion*
+12.2](https://dcc.dickinson.edu/epictetus-encheiridion/chapter-12), with
+spilled oil as a small example of what may disturb it. The Wheel gives
+Ataraxia the last place in the [clearing](/glossary/#clearing) strand of
+agency. It names the composure that holds while events continue around it.
+'''
 
 [[set]]
 group = "Pass 3 · Agency"
@@ -157,21 +348,60 @@ heading = "Charging, by tonos"
 name = "Prohairesis"
 seq = 18
 line = "Sovereign choice: the seat of agency no one else can take."
+caption = "The choice that remains one’s own."
+text = '''
+For the Stoic Epictetus, *prohairesis* is the [capacity for
+choice](https://plato.stanford.edu/entries/epictetus/#Vol). In [*Discourses*
+1.1](https://thestoiclibrary.com/discourses/1/1) he places the use of
+impressions within one’s own power. The Wheel sets Prohairesis at the head
+of the [charging](/glossary/#charging) strand of agency. The station names
+the choice that is still one’s own when circumstances have already set the
+terms.
+'''
 
 [[set.station]]
 name = "Tonos"
 seq = 20
 line = "Tensile vitality: living cohesion and strength."
+caption = "The tension that holds a living whole together."
+text = '''
+In *On Mixture* 216.14–16, [as quoted by Alberto
+Parisi](https://link.springer.com/article/10.1007/s11841-025-01095-5#:~:text=Chrysippus%E2%80%99%20theory%20of%20blending%20is%20as%20follows),
+Alexander of Aphrodisias reports Chrysippus’s account of a breath that
+pervades and holds matter together. [Tonos](/glossary/#tonos) names the
+tension of that breath in [Stoic
+physics](https://iep.utm.edu/stoicmind/#SH2b). The Wheel borrows it for the
+strength of a whole body holding together under load.
+'''
 
 [[set.station]]
 name = "Prosochē"
 seq = 22
 line = "Vigilant presence in the immediate instant."
+caption = "Attention to the act at hand."
+text = '''
+In [*Discourses* 4.12, ‘Of
+Attention’](https://thestoiclibrary.com/discourses/4/12), the Stoic
+Epictetus speaks of keeping moral principles present in ordinary activities.
+His examples include the attention of a carpenter at work. Prosochē is the
+Wheel’s place for that quality of attention in the
+[charging](/glossary/#charging) strand of agency. Its concern is the act
+already at hand.
+'''
 
 [[set.station]]
 name = "Andreia"
 seq = 23
 line = "Courage: stepping into friction without flinching."
+caption = "Courage to act when the choice is difficult."
+text = '''
+Diogenes Laertius names courage among the primary Stoic virtues in [*Lives
+of the Eminent Philosophers* 7.92](https://topostext.org/work/221#7.92). His
+account makes it a kind of knowledge about what to choose, what to beware
+of, and what is indifferent. The Wheel closes the
+[charging](/glossary/#charging) strand of agency with Andreia, the courage
+to act on a choice when it meets resistance.
+'''
 
 [[set]]
 group = "Pass 4 · The heart-will"
@@ -182,21 +412,66 @@ heading = "Clearing, by takhliya"
 name = "Tawba"
 seq = 24
 line = "Turning: dropping stale momentum and reorienting."
+caption = "The turn away from an old course."
+text = '''
+Al-Qushayrī places *tawba*, repentance, first among the Sufi stations. In
+his account it is a return to God, from conduct the divine law censures to
+conduct it commends ([*Epistle on Sufism*, “Repentance,”
+Arabic](https://www.islamweb.net/ar/library/content/1087/117/%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%AA%D9%88%D8%A8%D8%A9)).
+
+The Wheel borrows the change of direction for Tawba, the first station of
+[takhliya](/glossary/#takhliya), the fourth pass’s clearing strand.
+'''
 
 [[set.station]]
 name = "Zuhd"
 seq = 26
 line = "Renunciation: loosening the grip on outcomes."
+caption = "A looser hold on outcomes."
+text = '''
+Al-Qushayrī’s account of *zuhd*, renunciation, preserves al-Junayd’s
+distinction between releasing a possession and freeing the heart from it
+([*Epistle on Sufism*, “Renunciation,”
+Arabic](https://www.islamweb.net/ar/library/content/1087/122/%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%B2%D9%87%D8%AF)).
+
+The Hub takes that inward release into its fourth pass. On the
+[takhliya](/glossary/#takhliya) strand, Zuhd names a loosening of the hold
+that outcomes have on the heart.
+'''
 
 [[set.station]]
 name = "Ṣamt"
 seq = 28
 line = "Inner silence."
+caption = "The quiet of heart and mind."
+text = '''
+In al-Qushayrī’s account of *ṣamt*, the Sufi discipline of silence
+encompasses both silence in speech and an inward silence. He describes the
+latter through trust in God and acceptance of what God decrees ([*Epistle on
+Sufism*, “Silence,”
+Arabic](https://www.islamweb.net/ar/library/content/1087/123/%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%B5%D9%85%D8%AA)).
+
+The Hub borrows the inward sense for its [takhliya](/glossary/#takhliya)
+strand. Ṣamt gives the fourth pass its station of quiet before the clearing
+closes at Fanāʼ.
+'''
 
 [[set.station]]
 name = "Fanāʼ"
 seq = 30
 line = "Annihilation: the extinction of the false self."
+caption = "The old sense of self falling away."
+text = '''
+Al-Qushayrī treats *fanāʼ*, annihilation, alongside *baqāʼ*, subsistence in
+God. He describes the passing away of blameworthy qualities and, further
+along the Sufi way, the passing away of self-awareness in contemplation of
+God ([*Epistle on Sufism*, “Annihilation and subsistence,”
+Arabic](https://www.islamweb.net/ar/library/content/1087/97/%D8%A7%D9%84%D9%81%D9%86%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%A8%D9%82%D8%A7%D8%A1)).
+
+Fanāʼ closes the fourth pass’s [takhliya](/glossary/#takhliya) strand. In
+the Hub, the borrowed name stands for the falling away of a false sense of
+self.
+'''
 
 [[set]]
 group = "Pass 4 · The heart-will"
@@ -206,21 +481,65 @@ heading = "Charging, by taḥliya"
 name = "Himma"
 seq = 25
 line = "The heart's creative will."
+caption = "The heart’s resolve taking shape."
+text = '''
+In William Chittick’s account of Sufism, *himma* is the high aspiration of
+lovers whose striving is directed toward God, the Beloved ([*Sufism*,
+“Aspiration and discernment,” pp.
+154–55](https://www.simonandschuster.com/books/Sufism/William-C-Chittick/Beginners-Guides/9781851685479)).
+
+For the Wheel, the name comes to stand for the heart’s creative will. Himma
+opens the Hub’s [taḥliya](/glossary/#tahliya), the charging strand of Pass
+4. Its place just after Tawba gives the heart’s change of direction a
+station of resolve.
+'''
 
 [[set.station]]
 name = "Dhikr"
 seq = 27
 line = "Unbroken, rhythmic remembrance."
+caption = "Remembrance kept alive."
+text = '''
+Al-Qushayrī places *dhikr*, the remembrance of God, at the heart of the Sufi
+way. He describes remembrance by the tongue and remembrance by the heart
+([*Epistle on Sufism*, “Remembrance,”
+Arabic](https://www.islamweb.net/ar/library/content/1087/146/%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%B0%D9%83%D8%B1)).
+
+The Hub takes the constancy of remembrance into its
+[taḥliya](/glossary/#tahliya) strand. In the fourth pass, Dhikr names
+remembrance held in a recurring rhythm.
+'''
 
 [[set.station]]
 name = "Ṣabr"
 seq = 29
 line = "Steadfastness: holding high voltage under load."
+caption = "Steadiness through hardship."
+text = '''
+Al-Qushayrī’s Sufi account of *ṣabr*, patience, includes keeping to what God
+commands, refraining from what God forbids, and bearing hardships as they
+come ([*Epistle on Sufism*, “Patience,”
+Arabic](https://www.islamweb.net/ar/library/content/1087/136/%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%B5%D8%A8%D8%B1)).
+
+The fourth pass borrows that endurance as steadfastness. Ṣabr stands on the
+[taḥliya](/glossary/#tahliya) strand between remembrance and certainty.
+'''
 
 [[set.station]]
 name = "Yaqīn"
 seq = 31
 line = "Certainty."
+caption = "Certainty that holds steady."
+text = '''
+In al-Qushayrī’s account of *yaqīn*, the Sufi al-Junayd describes certainty
+as knowledge that remains present in the heart without wavering ([*Epistle
+on Sufism*, “Certainty,”
+Arabic](https://www.islamweb.net/ar/library/content/1087/135/%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D9%8A%D9%82%D9%8A%D9%86)).
+
+The Hub borrows that steadiness for the end of its fourth pass. Yaqīn closes
+the [taḥliya](/glossary/#tahliya) strand as the certainty of the heart’s
+will.
+'''
 
 [[set]]
 group = "Pass 5 · Unshakable power"
@@ -231,26 +550,77 @@ heading = "Clearing, by abandoning the nīvaraṇa"
 name = "Kāmacchanda"
 seq = 32
 line = "Sensual desire: the appetite that draws attention out through the senses, relinquished."
+caption = "The pull of sensual desire loosening."
+text = '''
+In the Buddhist discourse to Saṅgārava, the Buddha likens the mind overtaken
+by *kāmacchanda*, sensual desire, to dyed water that obscures a reflection
+([*Linked Discourses* 46.55,
+§4](https://suttacentral.net/sn46.55/en/sujato)).
+
+With Kāmacchanda, the Hub begins the fifth pass’s clearing strand. Its first
+station names the release of the first of the five
+[hindrances](/glossary/#nivarana).
+'''
 
 [[set.station]]
 name = "Byāpāda"
 seq = 34
 line = "Ill will: aversion, resentment, and the bracing against what is present, let go."
+caption = "The release of ill will."
+text = '''
+The Buddha’s discourse to Saṅgārava likens *byāpāda*, ill will, to boiling
+water in which a face is hard to make out ([*Linked Discourses* 46.55,
+§6](https://suttacentral.net/sn46.55/en/sujato)).
+
+In the Hub, Byāpāda names the release of hostility, the second of the five
+[hindrances](/glossary/#nivarana) relinquished on the fifth pass’s clearing
+strand.
+'''
 
 [[set.station]]
 name = "Thīna-middha"
 seq = 36
 line = "Sloth and torpor: the mind's dullness and the body's heaviness, dispelled."
+caption = "Dullness and drowsiness lifting."
+text = '''
+In the Buddhist discourse to Saṅgārava, *thīna-middha*, sloth and torpor, is
+pictured as water covered with moss and plants, its surface hidden where a
+reflection would appear ([*Linked Discourses* 46.55,
+§8](https://suttacentral.net/sn46.55/en/sujato)).
+
+In the Hub, the third of the five [hindrances](/glossary/#nivarana) to be
+relinquished is this combination of mental dullness and bodily heaviness.
+'''
 
 [[set.station]]
 name = "Uddhacca-kukkucca"
 seq = 38
 line = "Restlessness and worry: agitation and circling remorse, stilled."
+caption = "Agitation and remorse settling."
+text = '''
+The Buddhist discourse to Saṅgārava pictures *uddhacca-kukkucca*,
+restlessness and remorse, as wind stirring water until a reflection breaks
+into ripples ([*Linked Discourses* 46.55,
+§10](https://suttacentral.net/sn46.55/en/sujato)).
+
+On the fifth pass’s clearing strand, the Hub takes the settling of agitation
+and remorse as the release of the fourth [hindrance](/glossary/#nivarana).
+'''
 
 [[set.station]]
 name = "Vicikicchā"
 seq = 40
 line = "Doubt: the wavering that will not commit, cut through."
+caption = "The wavering of doubt at rest."
+text = '''
+The Buddhist discourse to Saṅgārava compares a mind overtaken by
+*vicikicchā*, doubt, to a bowl of muddy water set in the dark ([*Linked
+Discourses* 46.55, §12](https://suttacentral.net/sn46.55/en/sujato)).
+
+Vicikicchā is the last of the five [hindrances](/glossary/#nivarana). The
+Hub closes the fifth pass’s clearing strand with the letting go of its
+wavering.
+'''
 
 [[set]]
 group = "Pass 5 · Unshakable power"
@@ -260,27 +630,79 @@ heading = "Charging, by the bala"
 name = "Saddhā"
 seq = 33
 line = "Confidence: verified trust, which neither believes blindly nor wavers."
+caption = "Confidence that holds firm."
+text = '''
+The Buddhist discourse on the five powers defines *saddhā* as faith in the
+awakening of the Buddha ([*Numbered Discourses* 5.14,
+§2](https://suttacentral.net/an5.14/en/sujato)).
+
+The Hub borrows the term for confidence, the first of the five
+[powers](/glossary/#bala) on the fifth pass’s charging strand.
+'''
 
 [[set.station]]
 name = "Viriya"
 anchor = "viriya-bala"
 seq = 35
 line = "Vigor: sustained effort that renews itself, and that no torpor brings down."
+caption = "Effort that keeps its strength."
+text = '''
+In the Buddhist discourse on the five powers, *viriya* is the energy to give
+up unskillful qualities and develop skillful ones. Its mark is sustained
+effort ([*Numbered Discourses* 5.14,
+§3](https://suttacentral.net/an5.14/en/sujato)).
+
+The Wheel takes *viriya* as a base of power in the second pass. It returns
+as vigor in the fifth pass, one of the five [powers](/glossary/#bala) on its
+charging strand.
+'''
 
 [[set.station]]
 name = "Sati"
 seq = 37
 line = "Mindfulness: unbroken presence at the sense doors, meeting attraction and aversion before they bind."
+caption = "Steady attention at the senses."
+text = '''
+The Buddhist discourse on the five powers describes *sati*, mindfulness,
+through alertness and the ability to recall what was said and done long ago
+([*Numbered Discourses* 5.14,
+§4](https://suttacentral.net/an5.14/en/sujato)).
+
+The Wheel places Sati among the charging [powers](/glossary/#bala) of the
+fifth pass. Here the borrowed term names attention that stays with what is
+sensed as attraction or aversion arises.
+'''
 
 [[set.station]]
 name = "Samādhi"
 seq = 39
 line = "Collectedness: the mind unified and tranquil, which nothing scatters."
+caption = "The mind gathered and still."
+text = '''
+The Buddhist discourse on the five powers describes *samādhi*,
+concentration, through the four [jhānas](/glossary/#jhana), or meditative
+absorptions. Its description of the second absorption includes the mind
+coming into unity ([*Numbered Discourses* 5.14,
+§5](https://suttacentral.net/an5.14/en/sujato)).
+
+The Wheel borrows Samādhi as collectedness, the fourth of the five
+[powers](/glossary/#bala) on the fifth pass’s charging strand.
+'''
 
 [[set.station]]
 name = "Paññā"
 seq = 41
 line = "Wisdom: direct discernment, which cuts distortion at its root."
+caption = "Direct discernment."
+text = '''
+The Buddhist discourse on the five powers describes *paññā*, wisdom, as
+discernment of what arises and passes away ([*Numbered Discourses* 5.14,
+§6](https://suttacentral.net/an5.14/en/sujato)).
+
+In the Hub, Paññā is the discernment that sees through distortion. It
+completes the fifth pass and its charging strand of five
+[powers](/glossary/#bala).
+'''
 
 [[set]]
 group = "Pass 6 · The pulse"
@@ -291,16 +713,50 @@ heading = "Clearing, by madhya"
 name = "The gap between breaths"
 seq = 42
 line = "The pause at the turn between inhaling and exhaling."
+caption = "The pause where the breath turns."
+text = '''
+In the *Vijñānabhairava*, a Tantra of Kashmir Śaivism, Bhairava describes
+the two pauses where the breath changes direction. The text presents both as
+places where his nature is disclosed ([*Vijñānabhairava*, verses 24–26,
+translated by Christopher
+Wallis](https://hareesh.org/blog/2022/11/30/vijana-bhairava-tantra-verses-22-27-the-foundational-practice)).
+
+The Wheel takes the turn of the breath as its first instance of
+[*madhya*](/glossary/#madhya), the interval between movements.
+'''
 
 [[set.station]]
 name = "The gap between thoughts"
 seq = 44
 line = "The silent interval before the next thought forms."
+caption = "The hush before the next thought."
+text = '''
+The *Vijñānabhairava*, a Tantra of Kashmir Śaivism, describes a middle state
+after attention leaves one object and before it takes up another. The text
+says deeper contemplation opens there ([*Vijñānabhairava*, verse 62,
+translated by Christopher
+Wallis](https://hareesh.org/blog/2026/11/29/vijaana-bhairava-tantra-verses-61-62-the-space-between)).
+
+The Wheel sets that interval between one thought and the next, its second
+instance of [*madhya*](/glossary/#madhya).
+'''
 
 [[set.station]]
 name = "The gap between actions"
 seq = 46
 line = "The hinge of no momentum before movement begins."
+caption = "The still point before movement."
+text = '''
+The Kashmir Śaiva *Spanda-kārikā* puts the question “What am I to do?”
+beside intense joy and running. The verse treats each as an occasion for
+recognizing the pulse of awareness ([*Spanda-kārikā*, verse 22, translated
+by Christopher
+Wallis](https://hareesh.org/blog/2018/6/28/the-stanzas-on-pulsation-spanda-karika-t5e9c#:~:text=Enraged%20or%20overjoyed)).
+
+The Wheel places its last [*madhya*](/glossary/#madhya) just before the
+answer becomes an act. One movement has come to rest, and the next has yet
+to begin.
+'''
 
 [[set]]
 group = "Pass 6 · The pulse"
@@ -310,16 +766,46 @@ heading = "Charging, by spanda"
 name = "Icchā"
 seq = 43
 line = "Pure impulse: the first unforced stirring of will."
+caption = "The first stirring of will."
+text = '''
+In Abhinavagupta’s account of Kashmir Śaivism, *icchā* is the power of will,
+one of the powers of divine consciousness ([*Tantrasāra*, chapter 1,
+translated by Christopher
+Wallis](https://hareesh.org/blog/2018/8/4/the-modes-of-realization-tantrasaara-chapter-1)).
+
+The Wheel borrows the name for the first stirring of will before a move
+takes shape. Here the Hub’s [pulse](/glossary/#spanda) begins.
+'''
 
 [[set.station]]
 name = "Jñāna"
 seq = 45
 line = "Direct knowing, prior to language."
+caption = "Knowing before words."
+text = '''
+For the Kashmir Śaiva author Abhinavagupta, *jñāna* is the power of knowing
+through which divine consciousness knows itself ([*Tantrasāra*, chapter 1,
+translated by Christopher
+Wallis](https://hareesh.org/blog/2018/8/4/the-modes-of-realization-tantrasaara-chapter-1)).
+
+The Wheel gives knowing a place between will and action. In its account of
+the [pulse](/glossary/#spanda), this is knowing before words give it a form.
+'''
 
 [[set.station]]
 name = "Kriyā"
 seq = 47
 line = "Action that flows from that knowing."
+caption = "An act that follows from knowing."
+text = '''
+In Kashmir Śaivism, Abhinavagupta calls *kriyā* the power through which
+divine consciousness takes form ([*Tantrasāra*, chapter 1, translated by
+Christopher
+Wallis](https://hareesh.org/blog/2018/8/4/the-modes-of-realization-tantrasaara-chapter-1)).
+
+At the end of the Wheel’s [pulse](/glossary/#spanda), Kriyā names the act in
+which the knowing of Jñāna takes form.
+'''
 
 [[set]]
 group = "Pass 7 · Emergence"
@@ -330,16 +816,51 @@ heading = "Clearing, by the three veils of negative existence"
 name = "Ain"
 seq = 48
 line = "Nothingness: the zero point before anything is distinguished."
+caption = "Nothing yet set apart."
+text = '''
+S. L. MacGregor Mathers calls *Ain* Negativity, the first veil in his
+account of Western occult cabala. His three veils hold the hidden ideas of
+the *sefirot*, the emanations yet to appear ([*The Kabbalah Unveiled*,
+introduction, §38](https://archive.org/details/b24884443/page/20/mode/1up)).
+
+The Wheel begins its passage through the [three
+veils](/glossary/#three-veils-of-negative-existence) with nothing yet
+distinguished.
+'''
 
 [[set.station]]
 name = "Ain Soph"
 seq = 50
 line = "Limitlessness: a field without edge."
+caption = "A field without an edge."
+text = '''
+In the Western occult cabala of S. L. MacGregor Mathers, *Ain Soph* is the
+second veil. He calls it the Limitless and reads its six Hebrew letters as a
+hint of the first six emanations before they are manifest ([*The Kabbalah
+Unveiled*, introduction,
+§38](https://archive.org/details/b24884443/page/20/mode/1up)).
+
+The Wheel takes the second of the [three
+veils](/glossary/#three-veils-of-negative-existence) as a field with no
+edge.
+'''
 
 [[set.station]]
 name = "Ain Soph Aur"
 seq = 52
 line = "Limitless light: potential before form."
+caption = "Limitless light before form."
+text = '''
+In S. L. MacGregor Mathers’s Western occult cabala, *Ain Soph Aur*, the
+Limitless Light, is the third veil. Mathers likens it to a sea of light
+without a center that forms a center in Kether, the first manifest emanation
+([*The Kabbalah Unveiled*, introduction,
+§38](https://archive.org/details/b24884443/page/20/mode/1up)).
+
+The Wheel ends its passage through the [three
+veils](/glossary/#three-veils-of-negative-existence) with light on the verge
+of taking form.
+'''
 
 [[set]]
 group = "Pass 7 · Emergence"
@@ -349,16 +870,49 @@ heading = "Charging, by tzimtzum and inflow"
 name = "Tzimtzum"
 seq = 49
 line = "Deliberate contraction, making room for a new form."
+caption = "A withdrawal that makes room."
+text = '''
+In Ḥayyim Vital’s account of Lurianic Jewish Kabbalah, the light of the
+infinite, *Ein Sof*, fills all existence. At the contraction its light
+withdraws from a central point, leaving open the space where worlds can
+arise ([*Etz Chaim* 1:2, Hebrew and
+English](https://www.sefaria.org/Sefer_Etz_Chaim.1.2.2-5?lang=bi)).
+
+The Wheel borrows [*tzimtzum*](/glossary/#tzimtzum), Hebrew for contraction,
+for the space that withdrawal leaves for a new form.
+'''
 
 [[set.station]]
 name = "Shefa"
 seq = 51
 line = "Inflow: current into the prepared space."
+caption = "A current entering open space."
+text = '''
+In Lurianic Jewish Kabbalah, Ḥayyim Vital describes a thin line of light
+entering the space left by the contraction. It carries *shefa*, the divine
+abundance, to the worlds that arise there ([*Etz Chaim* 1:2, Hebrew and
+English](https://www.sefaria.org/Sefer_Etz_Chaim.1.2.2-5?lang=bi)).
+
+The Wheel follows its station of [contraction](/glossary/#tzimtzum) with
+this image of a current entering the room that has been made.
+'''
 
 [[set.station]]
 name = "Yesod"
 seq = 53
 line = "Foundation: carrying subtle current into concrete reality."
+caption = "A channel from the subtle to the concrete."
+text = '''
+In Jewish Kabbalah, *Yesod*, Hebrew for foundation, is one of the *sefirot*,
+or divine emanations. Joseph Gikatilla compares it to the foundation of a
+house and describes life flowing through it to *Malkhut*, the emanation it
+supports ([*Sha’arei Orah*, Second Gate,
+§§5–13](https://www.sefaria.org/Sha%27arei_Orah%2C_Second_Gate%2C_Ninth_Sefirah.5-13?lang=bi)).
+
+The Wheel borrows the channel as an image for a subtle current carried into
+concrete form. Yesod closes the Hub’s [contraction and
+inflow](/glossary/#tzimtzum) sequence.
+'''
 
 [[set]]
 group = "Pass 8 · The bridge"
@@ -369,6 +923,16 @@ heading = "Clearing, by wu"
 name = "Wu"
 seq = 54
 line = "Generative emptiness: the cauldron's space that holds the current."
+caption = "Room inside the vessel."
+text = '''
+The Daoist *Daodejing* speaks of the hollow of a clay vessel and the opening
+for an axle in the hub of a wheel. In each, use depends on the empty space,
+*wu* ([*Daodejing*, chapter 11, translated by James
+Legge](https://www.gutenberg.org/files/216/216-h/216-h.htm#:~:text=The%20thirty%20spokes%20unite%20in%20the%20one%20nave)).
+
+The Wheel takes [*wu*](/glossary/#wu) as the space within its own vessel,
+the hollow that allows it to hold the current.
+'''
 
 [[set]]
 group = "Pass 8 · The bridge"
@@ -378,13 +942,43 @@ heading = "Charging, by sanbao"
 name = "Jing"
 seq = 55
 line = "Essence: the body's dense reserve."
+caption = "Essence in the body."
+text = '''
+In religious Daoism, *jing*, or Essence, is one of the three treasures. It
+is the principle of material things and takes bodily forms such as tears and
+saliva ([Fabrizio Pregadio, “Religious Daoism,”
+§4.2](https://plato.stanford.edu/archives/sum2025/entries/daoism-religion/#EsseBreaSpir)).
+
+The Wheel starts its passage through the [three
+treasures](/glossary/#sanbao) with Essence as the body’s reserve.
+'''
 
 [[set.station]]
 name = "Qi"
 seq = 56
 line = "Vitality: flow and breath."
+caption = "The current in breath."
+text = '''
+In religious Daoism, *qi*, or Breath, sustains the cosmos through its
+changes and appears in a human being as the breath ([Fabrizio Pregadio,
+“Religious Daoism,”
+§4.2](https://plato.stanford.edu/archives/sum2025/entries/daoism-religion/#EsseBreaSpir)).
+
+Between bodily Essence and Spirit, the Wheel takes the second of the [three
+treasures](/glossary/#sanbao) as vitality in motion.
+'''
 
 [[set.station]]
 name = "Shen"
 seq = 57
 line = "Spirit: clear, luminous awareness."
+caption = "The clear light of awareness."
+text = '''
+In religious Daoism, *shen*, or Spirit, presides over what is immaterial,
+including the gods. In the human being it appears as the mind ([Fabrizio
+Pregadio, “Religious Daoism,”
+§4.2](https://plato.stanford.edu/archives/sum2025/entries/daoism-religion/#EsseBreaSpir)).
+
+The Wheel takes the last of the [three treasures](/glossary/#sanbao) as
+clear awareness. Shen closes the Hub at the threshold of the East.
+'''

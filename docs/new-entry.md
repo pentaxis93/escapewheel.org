@@ -501,7 +501,9 @@ reported under section 10.
 
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and
 `tags` from `working.toml`, in its order, and `[song]` as above, which
-stands last, after every top-level key, `library` included. A word of
+stands last, after every top-level key, `library` included. Give it a
+short `line` in plain text so a visitor can tell what the working is
+about. The welcome can use it in the opening and on a card. A word of
 a tag shown otherwise than written gains its line in `site/tags.toml`.
 Then, in the same change and in this order, the face joins its station and
 the Escape Wheel:

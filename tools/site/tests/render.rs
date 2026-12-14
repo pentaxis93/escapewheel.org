@@ -230,6 +230,41 @@ fn an_empty_site_renders() {
     assert!(!out.join("design").exists());
 }
 
+#[test]
+fn a_quarter_shares_its_line_and_cites_a_seed_beside_its_bookmark() {
+    let s = site();
+    common::write(
+        s.path(),
+        "site/wheel/1-east.toml",
+        r#"label = "Quarter I"
+name = "East"
+element = "Air"
+hour = "Dawn"
+theme = "Lucidity"
+line = "Sound coming into focus."
+
+[[seed]]
+name = "Raphael"
+line = "Air: precision."
+source = { cite = "Liber O, IV", url = "https://example.org/liber-o#iv" }
+"#,
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let html = fs::read_to_string(out.join("wheel/east/index.html")).unwrap();
+    let twin = fs::read_to_string(out.join("wheel/east/index.md")).unwrap();
+    let guide = fs::read_to_string(out.join("llms.txt")).unwrap();
+    assert!(html.contains("name=\"description\" content=\"Sound coming into focus.\""));
+    assert!(html.contains("id=\"raphael\""));
+    assert!(
+        html.contains(
+            "Air: precision. (<a href=\"https://example.org/liber-o#iv\">Liber O, IV</a>)"
+        )
+    );
+    assert!(twin.contains("<a id=\"raphael\"></a>**Raphael**: Air: precision. ([Liber O, IV](<https://example.org/liber-o#iv>))"));
+    assert!(guide.contains("wheel/east/index.md): Sound coming into focus."));
+}
+
 /// The Wheel as the sources have it: the Hub at the center and four
 /// Quarters round it. The home page draws them as one dial, with a tick for
 /// each of the Hub's workings and a lozenge for each anchor seed, and names
@@ -238,6 +273,8 @@ fn an_empty_site_renders() {
 #[test]
 fn the_wheel_is_five_domains_drawn_as_one_dial() {
     let s = site();
+    let telling = "site/wheel/1-east.md";
+    fs::copy(common::repo().join(telling), s.path().join(telling)).unwrap();
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
@@ -294,22 +331,30 @@ fn the_wheel_is_five_domains_drawn_as_one_dial() {
     let east = fs::read_to_string(out.join("wheel/east/index.html")).unwrap();
     for part in [
         "<title>Quarter I · East · escapewheel.org</title>",
-        "<header class=\"part-head\"><div class=\"part-label\">Quarter I · Air · Dawn</div><h1>East</h1>\n<p class=\"theme\">Lucidity, craft, and discernment</p></header>\n<section class=\"seeds-of\">\n<h2 class=\"label\">Anchor seeds</h2>",
-        "<li id=\"raphael\"><span class=\"seed-mark\" aria-hidden=\"true\"></span><div class=\"what\"><span class=\"name\">Raphael</span><span class=\"line\">Air: precision.</span></div></li>",
-        "<li id=\"sarasvati\"><span class=\"seed-mark\" aria-hidden=\"true\"></span><div class=\"what\"><span class=\"name\">Sarasvatī</span></div></li>",
+        "<header class=\"part-head\"><div class=\"part-label\">Quarter I · Air · Dawn</div><h1>East</h1>\n<p class=\"theme\">Lucidity, craft, and discernment</p></header>",
+        "<div class=\"telling\">\n<p>In the first light, the outlines come back.",
+        "<section class=\"seeds-of\">\n<h2 class=\"label\">Anchor seeds</h2>",
+        "id=\"raphael\"",
+        "Air: precision. (<a href=\"https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf#page=10\">Placement in Liber O, IV</a>)",
+        "id=\"sarasvati\"",
+        "Rig Veda 1.3.10–12</a>)",
         "<section class=\"layers-of\">\n<h2 class=\"label\">The four layers</h2>",
         "<p class=\"pending\"><a class=\"term\" href=\"/glossary/#pass\">Its passes</a> are worked out when the Wheel reaches it.</p>\n<ol class=\"layers\">\n<li><div class=\"what\"><span class=\"name\">Somatic and material</span>",
         "<a rel=\"prev\" href=\"/wheel/hub/\"><span class=\"dir\">←</span> The Hub</a><a rel=\"up\" href=\"/wheel/\">The Wheel</a><a rel=\"next\" href=\"/wheel/south/\">Quarter II <span class=\"dir\">→</span></a>",
     ] {
         assert!(east.contains(part), "{part:?} in {east}");
     }
-    // A Quarter has no telling, and its page leaves no place for one.
-    assert!(!east.contains("class=\"telling\""), "{east}");
     let twin = fs::read_to_string(out.join("wheel/east/index.md")).unwrap();
+    assert!(twin.starts_with(
+        "# Quarter I · East\n\nAir · Dawn. Lucidity, craft, and discernment\n\nIn the first light"
+    ));
     assert!(
-        twin.starts_with("# Quarter I · East\n\nAir · Dawn. Lucidity, craft, and discernment\n\n## Anchor seeds\n\n- **Raphael**: Air: precision.\n- **Sarasvatī**\n\n## The four layers\n\n"),
-        "{twin}"
+        twin.contains("## Anchor seeds\n\n- <a id=\"raphael\"></a>**Raphael**: Air: precision.")
     );
+    assert!(twin.contains(
+        "<a id=\"sarasvati\"></a>**Sarasvatī**: The thought that finds its voice in song."
+    ));
+    assert!(twin.contains("\n## The four layers\n"));
     assert!(
         twin.contains("\nIts passes are worked out when the Wheel reaches it.\n\n1. **Somatic and material**: The element"),
         "{twin}"
@@ -1906,6 +1951,79 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
 }
 
 #[test]
+fn a_station_account_keeps_the_ledger_bookmark_and_links_its_workings() {
+    let s = common::site();
+    common::write(
+        s.path(),
+        "site/wheel/0-hub.toml",
+        r#"label = "The Hub"
+name = "The vessel"
+theme = "Clearing"
+
+[[set]]
+[[set.station]]
+name = "Banishing"
+anchor = "banishing-at-the-hub"
+seq = 0
+line = "The clearing of the vessel."
+caption = "A clear room."
+text = "The window opens."
+
+[[set.station]]
+name = "Strength"
+seq = 1
+line = "The body steadies."
+text = "The work can begin."
+"#,
+    );
+    common::entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::entry(s.path(), 0, "panthera", "Panthera");
+    let dir = tempfile::tempdir().unwrap();
+    let out = dir.path().join("out");
+    rendered(s.path(), &out, false);
+    let read = |file: &str| fs::read_to_string(out.join(file)).unwrap();
+    let hub = read("wheel/hub/index.html");
+    assert!(hub.contains("id=\"banishing-at-the-hub\""));
+    assert!(hub.contains("href=\"/wheel/stations/0/\">Banishing</a>"));
+    assert!(hub.contains("The clearing of the vessel."));
+    let ledger_md = read("wheel/hub/index.md");
+    assert!(ledger_md.contains("<a id=\"banishing-at-the-hub\"></a>"));
+    assert!(ledger_md.contains("[Banishing](/wheel/stations/0/index.md)"));
+    assert!(ledger_md.contains("The clearing of the vessel."));
+    let working = read("entries/0-salt-and-void/index.html");
+    assert!(working.contains("name=\"description\" content=\"The clearing of the vessel.\""));
+    let html = read("wheel/stations/0/index.html");
+    for expected in [
+        "<title>№ 0 Banishing · escapewheel.org</title>",
+        "<h1>Banishing</h1>",
+        "property=\"og:description\" content=\"A clear room.\"",
+        "A clear room.",
+        "<p>The window opens.</p>",
+        "href=\"/wheel/hub/#banishing-at-the-hub\"",
+        "href=\"/entries/0-salt-and-void/\"",
+    ] {
+        assert!(html.contains(expected), "{expected} in {html}");
+    }
+    let md = read("wheel/stations/0/index.md");
+    assert!(md.contains("A clear room.\n\nThe window opens."));
+    assert!(md.contains("[The Hub](/wheel/hub/index.md#banishing-at-the-hub)"));
+    assert!(md.contains("- [Salt & Void](/entries/0-salt-and-void/index.md)\n- [Panthera](/entries/0-panthera/index.md)"));
+    assert!(
+        html.find("href=\"/entries/0-salt-and-void/\"").unwrap()
+            < html.find("href=\"/entries/0-panthera/\"").unwrap()
+    );
+    assert!(read("sitemap.xml").contains("/wheel/stations/0/</loc>"));
+    assert!(
+        read("llms.txt").contains(
+            "[Banishing](https://escapewheel.org/wheel/stations/0/index.md): A clear room."
+        )
+    );
+    assert!(
+        read("wheel/stations/1/index.md").contains("The body steadies.\n\nThe work can begin.")
+    );
+}
+
+#[test]
 fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
     // The welcome links real songs and sections that the two-entry site lacks.
     let dir = tempfile::tempdir().unwrap();
@@ -1931,6 +2049,36 @@ fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
     let map = read("sitemap.xml");
     let llms = read("llms.txt");
     let search = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+    let (parts, problems) = site::source::parts(&common::repo());
+    assert!(problems.is_empty(), "{problems:?}");
+    for part in &parts {
+        if !part.center() {
+            assert!(part.facts.line.is_some() && !part.telling.trim().is_empty());
+            let html = read(&format!("wheel/{}/index.html", part.slug));
+            let twin = read(&format!("wheel/{}/index.md", part.slug));
+            for seed in &part.facts.seeds {
+                let source = seed.source.as_ref().unwrap();
+                assert!(html.contains(&format!(">{}</a>)", source.cite)));
+                assert!(twin.contains(&format!("[{}](<{}>)", source.cite, source.url)));
+            }
+        }
+        for station in part.facts.sets.iter().flat_map(|set| &set.stations) {
+            let seq = station.seq.unwrap();
+            let path = format!("wheel/stations/{seq}/");
+            let html = read(&format!("{path}index.html"));
+            let twin = read(&format!("{path}index.md"));
+            assert!(twin.contains(station.caption.as_deref().unwrap()), "{seq}");
+            assert!(
+                station.text.as_deref().unwrap().contains("https://"),
+                "{seq}"
+            );
+            assert!(html.contains("href=\"/glossary/#"), "{seq}");
+            assert!(twin.contains("](/glossary/index.md#"), "{seq}");
+            assert!(map.contains(&format!("/{path}</loc>")), "{seq}");
+            assert!(llms.contains(&format!("/{path}index.md)")), "{seq}");
+            assert!(search.contains(&format!("\"/{path}\"")), "{seq}");
+        }
+    }
     assert!(
         read("index.md").contains("[practical magic](/philosophy/magic-as-technique/index.md)")
     );
@@ -1939,20 +2087,46 @@ fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
         "chora-zoe-and-the-braid",
         "the-five-domains",
         "magic-as-technique",
+        "magic-as-technique/an-idea-met-again",
+        "magic-as-technique/meeting-the-integers",
+        "magic-as-technique/a-song-all-at-once",
+        "magic-as-technique/one-mind",
+        "magic-as-technique/a-meeting-in-time",
+        "magic-as-technique/the-way-through",
     ];
+    let opening = read("philosophy/magic-as-technique/index.html");
+    let integer_md = read("philosophy/magic-as-technique/meeting-the-integers/index.md");
+    assert!(integer_md.contains("](/entries/6-interval/index.md#crafting)"));
+    assert!(
+        read("entries/6-interval/index.md").contains("<a id=\"crafting\"></a>\n\n## Morphology")
+    );
+    let opening_md = read("philosophy/magic-as-technique/index.md");
     for (i, slug) in paths.iter().enumerate() {
         let path = format!("philosophy/{slug}/");
         let page = read(&format!("{path}index.html"));
         let twin = read(&format!("{path}index.md"));
-        assert!(index.contains(&format!("id=\"{slug}\" href=\"/{path}\"")));
+        let id = slug.rsplit('/').next().unwrap();
+        assert!(index.contains(&format!("id=\"{id}\" href=\"/{path}\"")));
         assert!(md.contains(&format!("](/{path}index.md)")));
         assert!(map.contains(&format!("/{path}</loc>")));
         assert!(llms.contains(&format!("/{path}index.md)")));
         assert!(search.contains(&format!("\"/{path}\"")));
         assert!(page.contains("rel=\"up\" href=\"/philosophy/\""));
         assert!(twin.contains("[Philosophy](/philosophy/index.md)"));
-        assert_eq!(page.contains("rel=\"prev\""), i > 0);
-        assert_eq!(page.contains("rel=\"next\""), i + 1 < paths.len());
+        if i > 0 {
+            assert!(page.contains(&format!(
+                "rel=\"prev\" href=\"/philosophy/{}/\"",
+                paths[i - 1]
+            )));
+        }
+        if let Some(after) = paths.get(i + 1) {
+            assert!(page.contains(&format!("rel=\"next\" href=\"/philosophy/{after}/\"")));
+        }
+        if i > 2 {
+            assert!(opening.contains(&format!("id=\"{id}\" href=\"/{path}\"")));
+            assert!(opening_md.contains(&format!("<a id=\"{id}\"></a>")));
+            assert!(opening_md.contains(&format!("](/{path}index.md)")));
+        }
     }
     let braid = read("philosophy/chora-zoe-and-the-braid/index.html");
     assert!(braid.contains("class=\"genesis\""));
@@ -1962,25 +2136,20 @@ fn the_welcome_offers_the_waltz_then_the_seven_songs_in_order() {
     let domains = read("philosophy/the-five-domains/index.html");
     assert!(domains.contains("class=\"dial-figure\""));
     assert_eq!(domains.matches("<span class=\"line\">").count(), 8);
-    assert!(index.contains(
-        "id=\"an-idea-met-again\" href=\"/philosophy/magic-as-technique/#an-idea-met-again\""
-    ));
-    assert!(index.contains("id=\"one-mind\" href=\"/philosophy/magic-as-technique/#one-mind\""));
-    for (old, section) in [
-        ("clarke-read-backwards", ""),
-        ("engineering", "#an-idea-met-again"),
-        ("one-mind", "#one-mind"),
+    for (old, to) in [
+        ("clarke-read-backwards", "magic-as-technique"),
+        ("engineering", "magic-as-technique/an-idea-met-again"),
+        ("one-mind", "magic-as-technique/one-mind"),
     ] {
         let path = format!("philosophy/{old}/");
+        assert!(index.contains(&format!("id=\"{old}\"")));
+        assert!(md.contains(&format!("id=\"{old}\"")));
         let page = read(&format!("{path}index.html"));
-        let to = format!("/philosophy/magic-as-technique/{section}");
+        let to = format!("/philosophy/{to}/");
         assert!(page.contains(&format!("http-equiv=\"refresh\" content=\"0; url={to}\"")));
         assert!(page.contains(&format!("href=\"{to}\"")));
         assert!(page.contains("name=\"robots\" content=\"noindex\""));
-        assert!(
-            read(&format!("{path}index.md"))
-                .contains(&format!("/philosophy/magic-as-technique/index.md{section}"))
-        );
+        assert!(read(&format!("{path}index.md")).contains(&format!("{to}index.md")));
         for listing in [&index, &md, &map, &llms, &search] {
             assert!(!listing.contains(&format!("/{path}")));
         }
@@ -6870,7 +7039,7 @@ fn an_entry_without_a_song_keeps_its_content_and_its_twin_unchanged() {
     // place line, the statement where there is one, the sections, and the path.
     assert_eq!(
         twin,
-        "# Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / № 0 Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- [Installation](/install/index.md): [package.apk](https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head/faces/salt-and-void/package.apk), kept as the record\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n## Morphology\n\nThe name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
+        "# Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / № 0 Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- [Installation](/install/index.md): [package.apk](https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head/faces/salt-and-void/package.apk), kept as the record\n\n<a id=\"function\"></a>\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n<a id=\"crafting\"></a>\n\n## Morphology\n\nThe name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
     );
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     for marker in ["enclosure", "audio", "Song"] {

@@ -637,6 +637,21 @@ fn the_philosophy_index_and_its_essays_share_a_manuscript() {
 }
 
 #[test]
+fn the_philosophy_manuscript_keeps_card_ids_when_titles_change() {
+    let parse = site::source::philosophy;
+    let input = "# A different title {#a}\n\n> A short line.\n\nAn account.\n\n# B {#a/b}\n\n> Another line.\n\nA concept.\n";
+    let (_, essays) = parse(input).unwrap();
+    assert_eq!(essays[0].title, "A different title");
+    assert_eq!(essays[0].path, "/philosophy/a/");
+    assert_eq!(essays[0].body, "An account.");
+    assert_eq!(essays[1].path, "/philosophy/a/b/");
+    assert!(parse(&input.replace("> A short line.", "")).is_err());
+    assert!(parse(&input.replace("line.\n\nAn account", "line.\nAn account")).is_err());
+    assert!(parse(&input.replace("{#a/b}", "{#a/b/c}")).is_err());
+    assert!(parse(&input.replace("{#a/b}", "{#missing/b}")).is_err());
+}
+
+#[test]
 fn the_copy_does_not_set_its_pages_own_title() {
     let s = site();
     write(s.path(), "site/copy/colophon.md", "## Colophon\n\nText.\n");

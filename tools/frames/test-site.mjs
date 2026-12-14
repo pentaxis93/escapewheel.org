@@ -46,7 +46,7 @@
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { serve } from "./serve.mjs";
@@ -571,9 +571,14 @@ window.ready = true;
     }
     // The foot row: the place at the row's centre, whatever stands beside it.
     const rows = [entry, "/method/"];
-    // The Wheel's page stands beside its domains' folders: each folder is a
-    // domain's page.
-    for (const item of await readdir(join(root, "target/check-a/wheel"), { withFileTypes: true })) if (item.isDirectory()) rows.push(`/wheel/${item.name}/`);
+    // The domains have an index beside the Wheel's page. The directory
+    // containing the individual station pages has no index of its own.
+    const wheel = join(root, "target/check-a/wheel");
+    for (const item of await readdir(wheel, { withFileTypes: true })) {
+      if (item.isDirectory() && existsSync(join(wheel, item.name, "index.html"))) {
+        rows.push(`/wheel/${item.name}/`);
+      }
+    }
     for (const path of rows) {
       await p.goto(`${site.origin}${path}`);
       await settled(p);
@@ -1461,7 +1466,8 @@ window.ready = true;
       check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `at ${width} px the home page fits the screen`);
     }
     await p.goto(`${site.origin}/philosophy/`);
-    check(await p.locator(".essays > li").count() === 3, `at ${width} px Philosophy lists three essays`);
+    check(await p.locator(".essays > li").count() === 3, `at ${width} px Philosophy lists three top-level pages`);
+    check(await p.locator(".essays .essay-section[data-moved-fragment]").count() === 6, `at ${width} px Philosophy links all six concepts`);
     await p.locator("#the-five-domains").click();
     check(await p.locator(".philosophy .dial-figure").count() === 1, `at ${width} px the five domains have their dial`);
     await p.evaluate(() => document.fonts.ready);
@@ -1492,28 +1498,68 @@ window.ready = true;
   site.close();
 }
 {
+  const site = await serve(join(root, "target/check-a"));
+  const opening = "/philosophy/magic-as-technique/";
+  for (const [from, to] of [
+    [`${opening}#one-mind`, `${opening}one-mind/`],
+    ["/philosophy/#meeting-the-integers", `${opening}meeting-the-integers/`],
+    ["/philosophy/#engineering", `${opening}an-idea-met-again/`],
+    ["/philosophy/#clarke-read-backwards", opening],
+    ["/philosophy/clarke-read-backwards/", opening],
+    ["/philosophy/engineering/", `${opening}an-idea-met-again/`],
+    ["/philosophy/one-mind/", `${opening}one-mind/`],
+  ]) {
+    const p = await full.newPage();
+    await p.goto(`${site.origin}${from}`);
+    await p.waitForURL(`${site.origin}${to}`, { timeout: SETTLE_MS });
+    check(new URL(p.url()).pathname === to, `${from} reaches ${to}`);
+    await p.close();
+  }
+  const plain = await full.newPage({ javaScriptEnabled: false });
+  for (const [from, link, to] of [
+    [`${opening}#one-mind`, "a#one-mind", `${opening}one-mind/`],
+    ["/philosophy/#engineering", "a:has(#engineering)", `${opening}an-idea-met-again/`],
+    ["/philosophy/#clarke-read-backwards", "a:has(#clarke-read-backwards)", opening],
+  ]) {
+    await plain.goto(`${site.origin}${from}`);
+    await plain.locator(link).click();
+    await plain.waitForURL(`${site.origin}${to}`, { timeout: SETTLE_MS });
+    check(new URL(plain.url()).pathname === to, `${from} has a link without scripting`);
+  }
+  await plain.close();
+  site.close();
+}
+{
   // Every page of the rendered site, at a phone's width: none is wider than
   // the screen, the face on an entry included.
   const site = await serve(join(root, "target/check-a"));
   const p = await full.newPage({ viewport: { width: 390, height: 844 } });
-  const pages = ["/", "/wheel/", "/glossary/", "/method/", "/philosophy/", "/colophon/", "/install/", "/search/", "/search/?q=the", "/404.html"];
+  const pages = new Set(["/", "/wheel/", "/glossary/", "/method/", "/philosophy/", "/colophon/", "/install/", "/search/", "/search/?q=the", "/404.html"]);
+  const output = join(root, "target/check-a");
   for (const dir of ["wheel", "entries", "philosophy"]) {
-    if (!existsSync(join(root, "target/check-a", dir))) continue;
-    for (const item of await readdir(join(root, "target/check-a", dir), { withFileTypes: true })) if (item.isDirectory()) pages.push(`/${dir}/${item.name}/`);
+    const subtree = join(output, dir);
+    if (!existsSync(subtree)) continue;
+    for (const item of await readdir(subtree, { recursive: true, withFileTypes: true })) {
+      if (item.isFile() && item.name === "index.html") {
+        pages.add(`/${relative(output, item.parentPath)}/`);
+      }
+    }
   }
   // The tags' index, each facet's page and each tag's.
   if (existsSync(join(root, "target/check-a/tags"))) {
-    pages.push("/tags/", "/search/?q=rumination");
+    pages.add("/tags/");
+    pages.add("/search/?q=rumination");
     for (const facet of await readdir(join(root, "target/check-a/tags"), { withFileTypes: true })) {
       if (!facet.isDirectory()) continue;
-      pages.push(`/tags/${facet.name}/`);
+      pages.add(`/tags/${facet.name}/`);
       for (const value of await readdir(join(root, "target/check-a/tags", facet.name), { withFileTypes: true })) {
-        if (value.isDirectory()) pages.push(`/tags/${facet.name}/${value.name}/`);
+        if (value.isDirectory()) pages.add(`/tags/${facet.name}/${value.name}/`);
       }
     }
   }
   for (const path of pages) {
-    await p.goto(`${site.origin}${path}`);
+    const response = await p.goto(`${site.origin}${path}`);
+    if (path !== "/404.html") check(response?.ok(), `${path} answers successfully`);
     await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
     if (path.startsWith("/search/")) await p.waitForFunction(() => document.documentElement.dataset.search === "ready", null, { timeout: SETTLE_MS });
     const [wide, screen] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);

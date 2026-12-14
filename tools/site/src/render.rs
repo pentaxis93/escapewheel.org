@@ -1140,20 +1140,22 @@ impl Place<'_> {
 
 /// The place of the station whose face is `face`.
 fn place<'a>(parts: &'a [Part], face: &str) -> Option<Place<'a>> {
-    parts.iter().find_map(|part| {
-        part.groups().into_iter().find_map(|(group, sets)| {
-            let braid = source::braids(&sets);
-            sets.into_iter().find_map(|set| {
-                set.stations
-                    .iter()
-                    .find(|s| s.faces.iter().any(|f| f == face))
-                    .map(|station| Place {
-                        part,
-                        group,
-                        set,
-                        strand: set.heading.as_deref().filter(|_| braid),
-                        station,
-                    })
+    parts
+        .iter()
+        .flat_map(places_in)
+        .find(|place| place.station.faces.iter().any(|f| f == face))
+}
+
+fn places_in(part: &Part) -> impl Iterator<Item = Place<'_>> {
+    part.groups().into_iter().flat_map(move |(group, sets)| {
+        let braid = source::braids(&sets);
+        sets.into_iter().flat_map(move |set| {
+            set.stations.iter().map(move |station| Place {
+                part,
+                group,
+                set,
+                strand: set.heading.as_deref().filter(|_| braid),
+                station,
             })
         })
     })
@@ -1237,6 +1239,90 @@ fn part_path(part: &Part) -> String {
 
 fn entry_path(entry: &Entry) -> String {
     format!("/entries/{}/", entry.slug)
+}
+
+fn station_path(station: &Station) -> Option<String> {
+    station.text.as_ref()?;
+    station.seq.map(|seq| format!("/wheel/stations/{seq}/"))
+}
+
+/// A selection held by the welcome. Its wording and route come from the
+/// selected page's own source in both editions.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum DestinationId<'a> {
+    Working(&'a str),
+    Station(u32),
+    Quarter(&'a str),
+    Philosophy(&'a str),
+}
+
+struct Destination<'a> {
+    title: &'a str,
+    path: String,
+    line: &'a str,
+}
+
+type Destinations<'a> = BTreeMap<DestinationId<'a>, Destination<'a>>;
+
+fn destinations<'a>(
+    parts: &'a [Part],
+    entries: &'a [Kept],
+    essays: &'a [Essay<'a>],
+) -> Destinations<'a> {
+    use DestinationId::{Philosophy, Quarter, Station, Working};
+    let mut pages = Destinations::new();
+    for (entry, _) in entries {
+        if let Some(line) = entry.facts.line.as_deref() {
+            pages.insert(
+                Working(&entry.slug),
+                Destination {
+                    title: &entry.facts.name,
+                    path: entry_path(entry),
+                    line,
+                },
+            );
+        }
+    }
+    for part in parts {
+        if let Some(line) = part.facts.line.as_deref().filter(|_| !part.center()) {
+            pages.insert(
+                Quarter(&part.slug),
+                Destination {
+                    title: &part.facts.name,
+                    path: part_path(part),
+                    line,
+                },
+            );
+        }
+        for place in places_in(part) {
+            let station = place.station;
+            let line = station.caption.as_deref().or(station.line.as_deref());
+            if let (Some(seq), Some(path), Some(line)) = (station.seq, station_path(station), line)
+            {
+                pages.insert(
+                    Station(seq),
+                    Destination {
+                        title: &station.name,
+                        path,
+                        line,
+                    },
+                );
+            }
+        }
+    }
+    for essay in essays {
+        if let Some(line) = essay.line {
+            pages.insert(
+                Philosophy(&essay.id),
+                Destination {
+                    title: &essay.title,
+                    path: essay.path.clone(),
+                    line,
+                },
+            );
+        }
+    }
+    pages
 }
 
 /// The names an entry's sections link, each with its page: every station's
@@ -1644,31 +1730,94 @@ fn breath(side: &str) -> String {
 /// An anchor seed's mark, which is no breath's: a lozenge.
 const SEED: &str = "<span class=\"seed-mark\" aria-hidden=\"true\"></span>";
 
+const MAGIC: &str = "magic-as-technique";
+const PHILOSOPHY_ALIASES: [(&str, &str); 3] = [
+    ("clarke-read-backwards", ""),
+    ("engineering", "an-idea-met-again"),
+    ("one-mind", "one-mind"),
+];
+
+fn index_bookmarks(essay: &Essay<'_>, essays: &[Essay<'_>]) -> String {
+    let mut anchors = String::new();
+    for (old, section) in PHILOSOPHY_ALIASES {
+        let matches = if section.is_empty() {
+            essay.id == MAGIC
+        } else {
+            essay.parent() == Some(MAGIC) && essay.fragment() == section
+        };
+        if matches
+            && !essays
+                .iter()
+                .any(|e| e.fragment() == old || e.sections.iter().any(|(id, _)| id == old))
+        {
+            let _ = write!(anchors, "<span id=\"{old}\" data-moved-fragment></span>");
+        }
+    }
+    anchors
+}
+
 /// The old fragments still identify the corresponding links in the index.
 fn contents(essays: &[Essay<'_>]) -> (String, String) {
     let mut html = String::from("<ol class=\"essays\">\n");
     let mut md = String::new();
-    for essay in essays {
+    for essay in essays.iter().filter(|e| e.parent().is_none()) {
         let path = &essay.path;
+        let aliases = index_bookmarks(essay, essays);
         let _ = writeln!(
             html,
-            "<li><a id=\"{}\" href=\"{path}\">{}<span class=\"zone-arrow\" aria-hidden=\"true\">→</span></a>",
-            source::anchor(&essay.title),
+            "<li><a id=\"{}\" href=\"{path}\"><span>{aliases}{}</span><span class=\"zone-arrow\" aria-hidden=\"true\">→</span></a>",
+            essay.fragment(),
             escape(&essay.title)
         );
-        let _ = writeln!(md, "1. [{}]({path})", essay.title);
+        md.push_str("1. ");
+        if essay.line.is_some() {
+            let _ = write!(md, "<a id=\"{}\"></a>", essay.fragment());
+        }
+        md.push_str(&aliases);
+        let _ = writeln!(md, "[{}]({path})", essay.title);
         for (id, name) in &essay.sections {
             let _ = writeln!(
                 html,
                 "<a class=\"essay-section\" id=\"{id}\" href=\"{path}#{id}\">{}</a>",
                 escape(name)
             );
-            let _ = writeln!(md, "   - [{name}]({path}#{id})");
+            let _ = writeln!(md, "   - <a id=\"{id}\"></a>[{name}]({path}#{id})");
         }
+        chapter_links(essay, essays, &mut html, &mut md, "   ");
         html.push_str("</li>\n");
     }
     html.push_str("</ol>\n");
+    if essays.iter().any(|e| e.parent().is_some()) {
+        html.push_str(PHILOSOPHY_BOOKMARKS);
+    }
     (html, md)
+}
+
+const PHILOSOPHY_BOOKMARKS: &str =
+    "<script type=\"module\" src=\"/assets/philosophy-bookmarks.js\"></script>\n";
+
+fn chapter_links(
+    essay: &Essay<'_>,
+    essays: &[Essay<'_>],
+    html: &mut String,
+    md: &mut String,
+    indent: &str,
+) {
+    for chapter in essays.iter().filter(|e| e.parent() == Some(&essay.id)) {
+        let id = chapter.fragment();
+        let aliases = index_bookmarks(chapter, essays);
+        let _ = writeln!(
+            html,
+            "<a class=\"essay-section\" id=\"{id}\" href=\"{}\" data-moved-fragment><span>{aliases}{}</span></a>",
+            chapter.path,
+            escape(&chapter.title)
+        );
+        let _ = writeln!(
+            md,
+            "{indent}- <a id=\"{id}\"></a>{aliases}[{}]({})",
+            chapter.title, chapter.path
+        );
+    }
 }
 
 fn essay_page(
@@ -1697,13 +1846,32 @@ fn essay_page(
     } else {
         markdown::render_linked(essay.body, links)?
     };
+    let mut chapters = String::new();
+    let mut chapters_md = String::new();
+    chapter_links(essay, essays, &mut chapters, &mut chapters_md, "");
+    if !chapters.is_empty() {
+        chapters = format!(
+            "<nav class=\"essays\" aria-label=\"In this argument\">\n{chapters}</nav>\n{PHILOSOPHY_BOOKMARKS}"
+        );
+    }
+    let line = essay.line.map_or_else(String::new, |line| {
+        format!("<p class=\"theme\">{}</p>\n", escape(line))
+    });
     let html = format!(
-        "<article class=\"philosophy\">\n<a class=\"up\" href=\"/philosophy/\">Philosophy</a>\n<h1>{}</h1>\n{dial}{}{nav}</article>\n",
+        "<article class=\"philosophy\">\n<a class=\"up\" href=\"/philosophy/\">Philosophy</a>\n<h1 id=\"{}\">{}</h1>\n{line}{dial}{}{chapters}{nav}</article>\n",
+        essay.fragment(),
         escape(&essay.title),
         headings_anchored(&body, essay.body)
     );
     let link = |e: &Essay<'_>| format!("[{}]({})", e.title, e.path);
-    let mut md = twin::page(&essay.title, essay.body);
+    let copy = essay.line.map_or_else(
+        || essay.body.to_owned(),
+        |line| format!("{line}\n\n{}", essay.body),
+    );
+    let mut md = twin::page(&essay.title, &copy);
+    if !chapters_md.is_empty() {
+        let _ = write!(md, "\n{chapters_md}");
+    }
     md.push_str(&twin::path_line(
         before.map(link),
         Some("[Philosophy](/philosophy/)".into()),
@@ -2253,10 +2421,12 @@ fn cell(
             .collect();
         format!("<ul class=\"station-faces\">{items}</ul>")
     };
-    let head = format!(
-        "<div class=\"station-head\">{num}<span class=\"name\">{}</span>{marker}{strand_of}</div>",
-        escape(&station.name)
+    let name = escape(&station.name);
+    let name = station_path(station).map_or_else(
+        || format!("<span class=\"name\">{name}</span>"),
+        |path| format!("<a class=\"name\" href=\"{path}\">{name}</a>"),
     );
+    let head = format!("<div class=\"station-head\">{num}{name}{marker}{strand_of}</div>");
     let anchor = station.anchor();
     match strand {
         Some(s) => format!(
@@ -2312,8 +2482,15 @@ fn seeds_of(part: &Part, links: &Links) -> String {
     );
     for seed in &part.facts.seeds {
         let line = seed.line.as_deref().map_or_else(String::new, |l| {
+            let source = seed.source.as_ref().map_or_else(String::new, |source| {
+                format!(
+                    " (<a href=\"{}\">{}</a>)",
+                    escape(&source.url),
+                    escape(&source.cite)
+                )
+            });
             format!(
-                "<span class=\"line\">{}</span>",
+                "<span class=\"line\">{}{source}</span>",
                 markdown::link_plain(l, links)
             )
         });
@@ -2478,6 +2655,43 @@ fn part_page(
     ));
     out.push_str("</article>\n");
     Ok(out)
+}
+
+fn station_page(
+    place: &Place<'_>,
+    destination: &Destination<'_>,
+    text: &str,
+    entries: &[Kept],
+    links: &Links,
+) -> Result<(String, String), String> {
+    let up = place.href();
+    let label = place.name();
+    let title = destination.title;
+    let line = destination.line;
+    let body = markdown::render_linked(text, links)
+        .map_err(|e| format!("site/wheel/{}.toml: {title}: {e}", place.part.stem))?;
+    let mut html = format!(
+        "<article class=\"part-page\">\n<header class=\"part-head\"><a class=\"up\" href=\"{up}\">{}</a><h1>{}</h1>\n<p class=\"theme\">{}</p></header>\n<div class=\"telling\">\n{}</div>\n",
+        escape(&label),
+        escape(title),
+        escape(line),
+        headings_anchored(&body, text),
+    );
+    let mut md = twin::page(title, &format!("[{label}]({up})\n\n{line}\n\n{text}"));
+    let workings = entries_of(place.station, entries);
+    if !workings.is_empty() {
+        html.push_str("<section class=\"telling\"><h2>Workings</h2>\n<ul>\n");
+        md.push_str("\n## Workings\n\n");
+        for (entry, _) in workings {
+            let path = entry_path(entry);
+            let name = &entry.facts.name;
+            let _ = writeln!(html, "<li><a href=\"{path}\">{}</a></li>", escape(name));
+            let _ = writeln!(md, "- [{name}]({path})");
+        }
+        html.push_str("</ul></section>\n");
+    }
+    html.push_str("</article>\n");
+    Ok((html, md))
 }
 
 /// An empty dial: a face whose code is not kept yet, with no picture in its
@@ -2881,11 +3095,11 @@ mod twin {
     use std::fmt::Write as _;
 
     use super::{
-        APPROACHES, Apart, Entry, Face, Facet, Faceted, INSTALL, Kept, Layers, METHOD, Part,
-        Settings, Station, TAGS, Tagged, Term, Use, Words, apart_step, as_typed, code, common,
-        count_word, day, describe, domains_heading, entries_of, entry_path, face_path,
-        faces_named_md, facet_path, format_words, named, number, package_link, part_path, place,
-        song_path, stands, tag_path, titled, woven,
+        APPROACHES, Apart, DestinationId, Destinations, Entry, Face, Facet, Faceted, INSTALL, Kept,
+        Layers, METHOD, Part, Settings, Station, TAGS, Tagged, Term, Use, Words, apart_step,
+        as_typed, code, common, count_word, day, describe, domains_heading, entries_of, entry_path,
+        face_path, faces_named_md, facet_path, format_words, named, number, package_link,
+        part_path, place, song_path, stands, station_path, tag_path, titled, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -3037,10 +3251,16 @@ mod twin {
         if !f.seeds.is_empty() {
             out.push_str("\n## Anchor seeds\n\n");
             for seed in &f.seeds {
-                let _ = match &seed.line {
-                    Some(line) => writeln!(out, "- **{}**: {line}", seed.name),
-                    None => writeln!(out, "- **{}**", seed.name),
-                };
+                out.push_str("- ");
+                let _ = write!(out, "<a id=\"{}\"></a>", crate::source::anchor(&seed.name));
+                let _ = write!(out, "**{}**", seed.name);
+                if let Some(line) = &seed.line {
+                    let _ = write!(out, ": {line}");
+                }
+                if let Some(source) = &seed.source {
+                    let _ = write!(out, " ([{}](<{}>))", source.cite, source.url);
+                }
+                out.push('\n');
             }
         }
         if let Some(layers) = layers.filter(|_| !part.center()) {
@@ -3062,9 +3282,18 @@ mod twin {
         // number stands with the station, never with a face, and is there
         // for a reader that must find the next open place.
         let station_line = |station: &Station, strand: Option<&str>| {
+            let (name, bookmark) = station_path(station).map_or_else(
+                || (format!("**{}**", station.name), String::new()),
+                |path| {
+                    (
+                        format!("[{}]({path})", station.name),
+                        format!("<a id=\"{}\"></a>", station.anchor()),
+                    )
+                },
+            );
             let mut out = match station.seq {
-                Some(seq) => format!("№ {seq} **{}**", station.name),
-                None => format!("**{}**", station.name),
+                Some(seq) => format!("{bookmark}№ {seq} {name}"),
+                None => name,
             };
             if let Some(strand) = strand {
                 let _ = write!(out, " ({strand})");
@@ -3279,6 +3508,10 @@ mod twin {
             } else {
                 text.to_owned()
             };
+            let id = super::section_anchor(label);
+            if crate::source::heading_anchor(label) != id {
+                let _ = write!(out, "\n<a id=\"{id}\"></a>\n");
+            }
             let _ = write!(out, "\n## {label}\n\n{}", ensure_newline(&text));
         }
         let link = |e: &Entry| format!("[{}]({}index.md)", e.facts.name, entry_path(e));
@@ -3455,6 +3688,7 @@ mod twin {
         parts: &[Part],
         entries: &[(Entry, Option<Face>)],
         essays: &[super::Essay<'_>],
+        destinations: &Destinations<'_>,
     ) -> String {
         let origin = &settings.origin;
         let mut out = format!(
@@ -3463,13 +3697,16 @@ mod twin {
             count_word(parts.len())
         );
         for part in parts {
+            let line = destinations
+                .get(&DestinationId::Quarter(&part.slug))
+                .map_or(part.facts.theme.as_str(), |page| page.line);
             let _ = writeln!(
                 out,
                 "- [{} · {}]({origin}{}index.md): {}",
                 part.facts.label,
                 part.facts.name,
                 part_path(part),
-                part.facts.theme
+                line
             );
         }
         let _ = writeln!(
@@ -3481,17 +3718,38 @@ mod twin {
             "- [Philosophy]({origin}/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique"
         );
         for essay in essays {
-            let _ = writeln!(out, "- [{}]({origin}{}index.md)", essay.title, essay.path);
+            let _ = write!(out, "- [{}]({origin}{}index.md)", essay.title, essay.path);
+            if let Some(page) = destinations.get(&DestinationId::Philosophy(&essay.id)) {
+                let _ = write!(out, ": {}", page.line);
+            }
+            out.push('\n');
+        }
+        let mut stations = destinations
+            .iter()
+            .filter_map(|(id, page)| matches!(id, DestinationId::Station(_)).then_some(page))
+            .peekable();
+        if stations.peek().is_some() {
+            out.push_str("\n## Stations\n\n");
+            for page in stations {
+                let _ = writeln!(
+                    out,
+                    "- [{}]({origin}{}index.md): {}",
+                    page.title, page.path, page.line
+                );
+            }
         }
         if !entries.is_empty() {
             out.push_str("\n## Entries\n\n");
             for (entry, _) in entries {
+                let line = destinations
+                    .get(&DestinationId::Working(&entry.slug))
+                    .map_or_else(|| describe(entry, parts), |page| page.line.to_owned());
                 let _ = writeln!(
                     out,
                     "- [{}]({origin}{}index.md): {}",
                     named(entry, parts).1,
                     entry_path(entry),
-                    describe(entry, parts)
+                    line
                 );
             }
         }
@@ -3748,6 +4006,7 @@ fn sitemap(
     parts: &[Part],
     entries: &[(Entry, Option<Face>)],
     essays: &[Essay<'_>],
+    destinations: &Destinations<'_>,
 ) -> String {
     let origin = escape(&settings.origin);
     let mut out = String::from(
@@ -3764,6 +4023,11 @@ fn sitemap(
     url(WHEEL.0, None);
     for part in parts {
         url(&part_path(part), None);
+    }
+    for (id, page) in destinations {
+        if matches!(id, DestinationId::Station(_)) {
+            url(&page.path, None);
+        }
     }
     url(METHOD.0, None);
     url(PHILOSOPHY.0, None);
@@ -4085,12 +4349,24 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let links = Links::new(&forms);
     let manuscript = read(root, "site/copy/philosophy.md").map_err(one)?;
     let (intro, essays) = source::philosophy(&manuscript).map_err(one)?;
+    let destinations = destinations(parts, entries, &essays);
+    if essays.iter().any(|e| e.parent().is_some()) {
+        let script = "philosophy-bookmarks.js";
+        write(
+            out,
+            &format!("assets/{script}"),
+            read(root, &format!("site/{script}"))
+                .map_err(one)?
+                .as_bytes(),
+        )
+        .map_err(one)?;
+    }
     // The welcome keeps its authored link to the section. Follow a section
     // that now has its own page directly, in both HTML and Markdown.
     let mut door_copy = source::door(root).map_err(one)?;
     if let Some(copy) = &mut door_copy {
         for essay in &essays {
-            let old = format!("](/philosophy/#{})", source::anchor(&essay.title));
+            let old = format!("](/philosophy/#{})", essay.fragment());
             *copy = copy.replace(&old, &format!("]({})", essay.path));
         }
     }
@@ -4124,6 +4400,16 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .into_iter()
         .map(str::to_owned)
         .chain(essays.iter().map(|e| e.path.clone()))
+        .chain(
+            PHILOSOPHY_ALIASES
+                .into_iter()
+                .filter(|_| essays.iter().any(|e| e.id == MAGIC))
+                .map(|(alias, _)| format!("/philosophy/{alias}/")),
+        )
+        .chain(destinations.iter().filter_map(|(id, page)| match id {
+            DestinationId::Station(_) => Some(page.path.clone()),
+            _ => None,
+        }))
         .chain(parts.iter().map(part_path))
         .chain(entries.iter().map(|(e, _)| entry_path(e)))
         .chain(tags(entries).iter().flat_map(|(facet, values)| {
@@ -4295,10 +4581,17 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             "{} · {} · escapewheel.org",
             part.facts.label, part.facts.name
         );
-        let description = format!(
-            "{} · {}. {}.",
-            part.facts.label, part.facts.name, part.facts.theme
-        );
+        let description = destinations
+            .get(&DestinationId::Quarter(&part.slug))
+            .map_or_else(
+                || {
+                    format!(
+                        "{} · {}. {}.",
+                        part.facts.label, part.facts.name, part.facts.theme
+                    )
+                },
+                |page| page.line.to_owned(),
+            );
         emit(
             &Page {
                 path: &path,
@@ -4322,6 +4615,35 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             name: part.facts.label.clone(),
             terms: links.taken(),
         });
+        for place in places_in(part) {
+            let station = place.station;
+            let Some((seq, text)) = station.seq.zip(station.text.as_deref()) else {
+                continue;
+            };
+            let destination = destinations
+                .get(&DestinationId::Station(seq))
+                .ok_or_else(|| one(format!("{} needs a station page's data", station.name)))?;
+            let (html, md) =
+                station_page(&place, destination, text, entries, &links).map_err(one)?;
+            emit(
+                &Page {
+                    path: &destination.path,
+                    title: &format!("№ {seq} {} · escapewheel.org", destination.title),
+                    description: destination.line,
+                    card: home_card,
+                    twin: true,
+                    part: Some(&part_path(part)),
+                    ..Page::default()
+                },
+                &html,
+                Some(&md),
+            )?;
+            uses.push(Use {
+                path: destination.path.clone(),
+                name: format!("№ {seq} {}", destination.title),
+                terms: links.taken(),
+            });
+        }
     }
 
     let method_copy = read(root, "site/copy/method.md").map_err(one)?;
@@ -4389,7 +4711,9 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             &Page {
                 path: &essay.path,
                 title: &format!("{} · escapewheel.org", essay.title),
-                description: &markdown::first_paragraph(essay.body),
+                description: &essay
+                    .line
+                    .map_or_else(|| markdown::first_paragraph(essay.body), str::to_owned),
                 card: home_card,
                 twin: true,
                 ..Page::default()
@@ -4406,36 +4730,38 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
 
     // A saved link from the six-essay edition still reaches the argument.
     // Only the current essays enter search, the sitemap, and the index.
-    if let Some(magic) = essays
-        .iter()
-        .find(|e| e.path == "/philosophy/magic-as-technique/")
-    {
-        for (old, section) in [
-            ("/philosophy/clarke-read-backwards/", ""),
-            ("/philosophy/engineering/", "an-idea-met-again"),
-            ("/philosophy/one-mind/", "one-mind"),
-        ] {
+    if let Some(magic) = essays.iter().find(|e| e.id == MAGIC) {
+        for (alias, section) in PHILOSOPHY_ALIASES {
+            let old = format!("/philosophy/{alias}/");
             if essays.iter().any(|e| e.path == old) {
                 continue;
             }
-            let mut to = magic.path.clone();
-            if magic.sections.iter().any(|(id, _)| id == section) {
-                to.push('#');
-                to.push_str(section);
-            }
+            let chapter = essays
+                .iter()
+                .find(|e| e.parent() == Some(magic.id.as_str()) && e.fragment() == section);
+            let (to, title) = chapter.map_or_else(
+                || {
+                    let mut path = magic.path.clone();
+                    if magic.sections.iter().any(|(id, _)| id == section) {
+                        let _ = write!(path, "#{section}");
+                    }
+                    (path, magic.title.as_str())
+                },
+                |chapter| (chapter.path.clone(), chapter.title.as_str()),
+            );
             emit(
                 &Page {
-                    path: old,
-                    title: "Magic as technique · escapewheel.org",
-                    description: "Magic as technique",
+                    path: &old,
+                    title: &format!("{title} · escapewheel.org"),
+                    description: title,
                     card: home_card,
                     hidden: true,
                     redirect: Some(&to),
                     twin: true,
                     ..Page::default()
                 },
-                &format!("<h1><a href=\"{to}\">Magic as technique</a></h1>\n"),
-                Some(&format!("[Magic as technique]({to})\n")),
+                &format!("<h1><a href=\"{to}\">{}</a></h1>\n", escape(title)),
+                Some(&format!("[{title}]({to})\n")),
             )?;
         }
     }
@@ -4797,7 +5123,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     write(
         out,
         "sitemap.xml",
-        sitemap(settings, parts, entries, &essays).as_bytes(),
+        sitemap(settings, parts, entries, &essays, &destinations).as_bytes(),
     )
     .map_err(one)?;
     write(out, "robots.txt", robots(settings).as_bytes()).map_err(one)?;
@@ -4814,7 +5140,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     write(
         out,
         "llms.txt",
-        twin::llms(settings, parts, entries, &essays).as_bytes(),
+        twin::llms(settings, parts, entries, &essays, &destinations).as_bytes(),
     )
     .map_err(one)?;
 

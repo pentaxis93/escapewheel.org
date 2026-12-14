@@ -3,24 +3,34 @@ name = "West"
 element = "Water"
 hour = "Dusk"
 theme = "Flow, yield, and relational resonance"
+line = "The strength that yields and finds its way."
 
 [[seed]]
 name = "Shui"
 line = "Water, yielding yet irresistible: the lowest path round every obstacle, without force."
+source = { cite = "Daodejing 8 and 78", url = "https://www.gutenberg.org/files/216/216-h/216-h.htm#:~:text=The%20highest%20excellence%20is%20like" }
 
 [[seed]]
 name = "Wu Wei"
 line = "Action without friction, where effort and outcome move as one wave."
+source = { cite = "Nonaction in the Daodejing, ch. 37", url = "https://www.gutenberg.org/files/216/216-h/216-h.htm#:~:text=The%20Tao%20in%20its%20regular%20course%20does%20nothing" }
 
 [[seed]]
 name = "Gabriel"
 line = "Water: intuition and dream."
+source = { cite = "Placement in Liber O, IV", url = "https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf#page=10" }
 
 [[seed]]
 name = "Mettā"
+line = "Goodwill that reaches in every direction."
+source = { cite = "AN 4.125", url = "https://www.dhammatalks.org/suttas/AN/AN4_125.html" }
 
 [[seed]]
 name = "Karuṇā"
+line = "Care for someone who is hurting."
+source = { cite = "AN 4.125", url = "https://www.dhammatalks.org/suttas/AN/AN4_125.html" }
 
 [[seed]]
 name = "Muditā"
+line = "Delight in another person’s happiness."
+source = { cite = "AN 4.125", url = "https://www.dhammatalks.org/suttas/AN/AN4_125.html" }

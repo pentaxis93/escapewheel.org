@@ -138,31 +138,38 @@ single page described below. The [design](superpowers/specs/2026-12-13-philosoph
 and [ADR 0019](adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)
 record the change.
 
-`site/copy/philosophy.md` holds the essays in reading order. Text before
-the first level-1 title appears above the index at `/philosophy/`. Each
-plain `# Title` begins a page at `/philosophy/<title>/`, using the same
-slug rule as a glossary term. Renaming a title changes the address.
-Level-2 and level-3 headings name sections within the essay. Each title
-and section has a unique anchor on the index, where a bookmark to the
-former page finds the link to the passage. The renderer follows the
-welcome's section link directly to `/philosophy/magic-as-technique/`
-in HTML and to its Markdown twin in the home page's twin.
+`site/copy/philosophy.md` holds the pages in reading order. Text before
+the first level-1 title appears above the index at `/philosophy/`. A page
+starts with `# Title {#id}`, then a blank line, a blockquote with its one
+plain descriptive line, another blank line, and its body. The title is
+free to change while the explicit ID keeps the address
+`/philosophy/<id>/`. An ID of the form `parent/concept` gives a concept a
+page under an earlier one. Level-2 and level-3 headings name sections
+within one page.
 
-Each essay links to the index and its neighbors. It has its own search
+Each page links to the index and its neighbors. It has its own search
 record, sitemap URL, Markdown twin, and line in `llms.txt`. A glossary
 term links on its first use in each essay and the glossary links back
-to that essay. The first essay keeps the opening figure described below.
-The five domains have the same dial and key as `/wheel/`, followed by
-the eight lines. Both figures are drawn from their existing sources.
+to that essay. The first essay keeps its opening figure. The five
+domains share the dial and key on `/wheel/`, followed by the eight lines.
 
 On December 14, 2026, the operator combined the reading of Clarke and
 the account of one mind with Magic as technique to keep the argument
-together. This supersedes the six-essay arrangement of December 13.
-The first two essays keep their addresses. The former pages for Clarke,
-Engineering, and One mind lead to the opening, the sigil example, and
-the section on one mind in the third essay. Each [former address](superpowers/specs/2026-12-14-philosophy-bookmarks-design.md)
-gives an immediate HTML redirect and a link, with a link in its Markdown
-twin. These addresses stay out of search, the sitemap, and `llms.txt`.
+together. Later that day they divided it into concept pages so each
+idea can have its own card. The
+[bookmark design](superpowers/specs/2026-12-14-philosophy-bookmarks-design.md)
+records the earlier choice and its successor. Magic as technique keeps
+its opening at `/philosophy/magic-as-technique/`, the address the welcome
+uses in both editions. Its six former sections follow in order. The
+opening and the index give each concept a visible link at its former
+fragment. In a browser with scripting enabled, a moved fragment on
+either page leads straight to its concept. The Markdown twins give
+the corresponding links at those anchors.
+
+The former Clarke, Engineering, and One mind pages redirect to the
+opening, the sigil example, and the concept of one mind. Their
+Markdown twins give the same links. The former addresses stay out of
+search, the sitemap, and `llms.txt`.
 
 ### The single page before December 13, 2026
 
@@ -247,6 +254,7 @@ An entry holds:
   ```toml
   number = 1                 # its station's seq in site/wheel/
   name = "Panthera"          # the face's name, as its manifest gives it
+  line = "The strength of a tiger in midstride."
   face = "panthera"
   published = 2026-11-30     # the day the entry goes up
   tags = ["condition:bracing", "state:vitality"]  # optional: the operator's tags
@@ -853,6 +861,39 @@ change to the renderer or the stylesheet.
 The design gives the forms:
 [The dial](superpowers/specs/2026-11-25-sigil-library-design.md#the-dial)
 and [The ledger](superpowers/specs/2026-11-25-sigil-library-design.md#the-ledger).
+
+### Station pages and card data
+
+A station's `seq` gives its card ID and its address
+`/wheel/stations/<seq>/`. Its `caption` is the short description used on
+the station page and cards. Its `line` still describes the station in the
+domain ledger and on the pages of its workings. Its `text` is the Markdown
+account set under the caption. The station page links back to the station's
+anchor on its domain page. The domain keeps that anchor and links the
+station name to its page.
+The browser title and search result include the number so stations
+with the same name can be told apart. The page heading and card keep
+the name from the record, and the caption gives it context.
+Each station's published workings are linked in casting order.
+Both editions follow the same routes. A record without a `caption` uses
+its `line` for the station page and card. A record without an account
+has just its place in the domain ledger.
+
+A Quarter's file keeps its card `line` alongside its `theme`. Its
+telling in `site/wheel/<n>-<name>.md` holds the fuller account. The anchor
+seeds keep their places on the Quarter page and their own anchors.
+Each uses `source = { cite = "Passage", url = "https://…" }` to link a
+public source beside its line. Station and Quarter copy links the
+glossary where it takes up a term and cites the passage it draws on.
+
+The renderer looks up a card by its kind and ID. A working uses its
+entry slug, a station its number, a Quarter its domain slug, and a
+Philosophy page its manuscript ID. The lookup supplies the source's
+title, canonical path, and plain line. For example, station `1`
+selects Strength and Philosophy's `magic-as-technique/one-mind` selects
+One mind. A page can link to these routes in either edition from the
+same metadata. The Markdown renderer turns an HTML route into its
+sibling `index.md` when the destination has a twin.
 
 ### A station's faces
 

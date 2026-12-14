@@ -64,6 +64,9 @@ pub fn texts(root: &Path) -> Vec<Text> {
             false,
             Elsewhere,
         );
+        if let Some(line) = &part.facts.line {
+            add(format!("{at}: its line"), line, false, Elsewhere);
+        }
         for (i, set) in part.facts.sets.iter().enumerate() {
             if let Some(words) = &set.group {
                 add(
@@ -90,9 +93,18 @@ pub fn texts(root: &Path) -> Vec<Text> {
                 );
             }
             for station in &set.stations {
-                if let Some(words) = &station.line {
+                if let Some(text) = &station.text {
                     add(
-                        format!("{at}: the line of {}", station.name),
+                        format!("{at}: the account of {}", station.name),
+                        text,
+                        true,
+                        Elsewhere,
+                    );
+                }
+                for (field, words) in [("line", &station.line), ("caption", &station.caption)] {
+                    let Some(words) = words else { continue };
+                    add(
+                        format!("{at}: the {field} of {}", station.name),
                         words,
                         false,
                         Elsewhere,
@@ -174,6 +186,14 @@ pub fn texts(root: &Path) -> Vec<Text> {
         }
     }
     for entry in source::entries(root).0 {
+        if let Some(line) = &entry.facts.line {
+            add(
+                format!("entries/{}/entry.toml: line", entry.slug),
+                line,
+                false,
+                Elsewhere,
+            );
+        }
         for (file, label) in source::SECTIONS {
             if let Some((_, words)) = entry.sections.iter().find(|(name, _)| *name == label) {
                 let place = if matches!(file, "field-notes.md" | "reflections.md") {
@@ -439,6 +459,11 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         if f.name.is_empty() || f.name != f.name.trim() || f.name.chars().any(char::is_control) {
             problems.push(format!(
                 "{at}: a name is not empty, does not begin or end with a space, and holds no control character"
+            ));
+        }
+        if f.line.as_deref().is_some_and(|line| !plain(line)) {
+            problems.push(format!(
+                "{at}/entry.toml: line must describe the working in one plain line"
             ));
         }
         if date(&f.published).is_none() {
@@ -1114,6 +1139,7 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
             ("label", Some(&f.label)),
             ("name", Some(&f.name)),
             ("theme", Some(&f.theme)),
+            ("line", f.line.as_ref()),
             ("element", f.element.as_ref()),
             ("hour", f.hour.as_ref()),
         ] {
@@ -1164,6 +1190,17 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
             if seed.line.as_deref().is_some_and(|l| !plain(l)) {
                 problems.push(format!("{at}: {}'s line is not plain", seed.name));
             }
+            if let Some(source) = &seed.source
+                && (seed.line.is_none()
+                    || !plain(&source.cite)
+                    || source.cite.contains(['[', ']', '\\'])
+                    || !https(&source.url))
+            {
+                problems.push(format!(
+                    "{at}: {}'s source needs a plain citation, an HTTPS link, and a seed line",
+                    seed.name
+                ));
+            }
             anchored(&seed.name, source::anchor(&seed.name), &mut problems);
         }
         for set in &f.sets {
@@ -1191,10 +1228,29 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
                         station.name
                     ));
                 }
-                if let Some(line) = &station.line
-                    && !plain(line)
-                {
-                    problems.push(format!("{at}: {}'s line is not plain", station.name));
+                for (field, words) in [("line", &station.line), ("caption", &station.caption)] {
+                    if words.as_deref().is_some_and(|words| !plain(words)) {
+                        problems.push(format!("{at}: {}'s {field} is not plain", station.name));
+                    }
+                }
+                if let Some(text) = &station.text {
+                    if text.trim().is_empty()
+                        || (station.caption.is_none() && station.line.is_none())
+                    {
+                        problems.push(format!(
+                            "{at}: {} needs a caption or line, and a nonempty account for its page",
+                            station.name
+                        ));
+                    }
+                    if let Err(e) = markdown::render(text) {
+                        problems.push(format!("{at}: {}'s account: {e}", station.name));
+                    }
+                    if markdown::headings(text)
+                        .iter()
+                        .any(|(level, _)| *level == 1)
+                    {
+                        problems.push(format!("{at}: {}'s page sets its own title", station.name));
+                    }
                 }
                 for face in &station.faces {
                     if !faces.insert(face.as_str()) {

@@ -59,6 +59,8 @@ pub struct Settings {
 pub struct Facts {
     pub number: u32,
     pub name: String,
+    /// The working's own plain description, where the entry gives one.
+    pub line: Option<String>,
     pub face: String,
     pub published: toml::value::Datetime,
     /// The day its text or tags were last corrected, where they have been:
@@ -671,6 +673,8 @@ pub struct PartFacts {
     /// Its hour, as `Dawn`.
     pub hour: Option<String>,
     pub theme: String,
+    /// The Quarter's short description in plain language.
+    pub line: Option<String>,
     /// Its anchor seeds, in order: what stands in it before its passes are
     /// worked out. A seed is not a station, and carries no number.
     #[serde(default, rename = "seed")]
@@ -699,6 +703,16 @@ pub struct Seed {
     pub name: String,
     /// One line on what it holds, as plain text.
     pub line: Option<String>,
+    /// The public passage the line draws on.
+    pub source: Option<SeedSource>,
+}
+
+/// A citation shown beside a Quarter's anchor seed.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SeedSource {
+    pub cite: String,
+    pub url: String,
 }
 
 /// `site/wheel/layers.toml`: the layers every Quarter is worked out in,
@@ -828,8 +842,12 @@ pub struct Station {
     /// each entry of a face cast here. The sequence is settled here, at the
     /// operator's word; nothing derives it.
     pub seq: Option<u32>,
-    /// One line on what it holds, as plain text.
+    /// What it holds, in the ledger and on the pages of its workings.
     pub line: Option<String>,
+    /// A short, plain description on its own page and its card.
+    pub caption: Option<String>,
+    /// A short, sourced account in Markdown for the station's own page.
+    pub text: Option<String>,
     /// The faces cast here, by their directories under `faces/`, first
     /// cast first. A station holds a chord where it lists more than one. A
     /// face joins the list in the change that publishes its entry.
@@ -937,13 +955,27 @@ pub fn heading_anchor(words: &str) -> String {
     id.trim_end_matches('-').to_owned()
 }
 
-/// One essay in the Philosophy manuscript. The title supplies its address
-/// and its entry in the index. The body keeps the author's Markdown.
+/// One page in the Philosophy manuscript, with its own address and copy.
 pub struct Essay<'a> {
+    pub id: String,
     pub title: String,
     pub path: String,
+    pub line: Option<&'a str>,
     pub body: &'a str,
     pub sections: Vec<(String, String)>,
+}
+
+impl Essay<'_> {
+    /// The bookmark for this page in the index and, for a concept, the opening.
+    #[must_use]
+    pub fn fragment(&self) -> &str {
+        self.id.rsplit('/').next().unwrap_or(&self.id)
+    }
+
+    #[must_use]
+    pub fn parent(&self) -> Option<&str> {
+        self.id.split_once('/').map(|(parent, _)| parent)
+    }
 }
 
 /// Split only at actual top-level titles, never at a # inside a quotation
@@ -977,16 +1009,43 @@ pub fn philosophy(text: &str) -> Result<(&str, Vec<Essay<'_>>), String> {
     let intro = &text[..titles.first().map_or(text.len(), |r| r.start)];
     opening(&markdown::named(intro))?;
     let mut ids = BTreeSet::from(["main".to_owned()]);
-    let mut essays = Vec::new();
+    let mut essays: Vec<Essay<'_>> = Vec::new();
     for (i, range) in titles.iter().enumerate() {
         let title = text[range.clone()].trim();
         let body = text[range.end..titles.get(i + 1).map_or(text.len(), |r| r.start)].trim();
         let Some(title) = title.strip_prefix("# ") else {
             return Err("site/copy/philosophy.md: begin each essay with # and a title".into());
         };
-        let slug = anchor(title);
-        if slug.is_empty()
-            || !ids.insert(slug.clone())
+        let explicit = title.strip_suffix('}').and_then(|t| t.rsplit_once(" {#"));
+        let (title, id, line, body) = if let Some((title, id)) = explicit {
+            let (line, body) = body.split_once('\n').unwrap_or((body, ""));
+            let line = line.trim_end_matches('\r').strip_prefix("> ");
+            let Some(line) = line.filter(|line| crate::check::plain(line)) else {
+                return Err(format!(
+                    "site/copy/philosophy.md: {title} needs a plain line after its title"
+                ));
+            };
+            if body.lines().next() != Some("") {
+                return Err(format!(
+                    "site/copy/philosophy.md: leave a blank line after {title}'s line"
+                ));
+            }
+            if id.split('/').any(|part| !essay_slug(part))
+                || id.split_once('/').is_some_and(|(parent, concept)| {
+                    concept.contains('/') || !essays.iter().any(|e| e.id == parent)
+                })
+            {
+                return Err(format!(
+                    "site/copy/philosophy.md: {title} needs a plain slug or a parent/concept ID with the parent first"
+                ));
+            }
+            (title, id.to_owned(), Some(line), body.trim())
+        } else {
+            (title, anchor(title), None, body)
+        };
+        let fragment = id.rsplit('/').next().unwrap_or(&id);
+        if fragment.is_empty()
+            || !ids.insert(fragment.to_owned())
             || body.is_empty()
             || !crate::check::plain(title)
             || title.contains(['[', ']', '#', '\\'])
@@ -1007,13 +1066,24 @@ pub fn philosophy(text: &str) -> Result<(&str, Vec<Essay<'_>>), String> {
             sections.push((id, name));
         }
         essays.push(Essay {
+            path: format!("/philosophy/{id}/"),
+            id,
             title: title.to_owned(),
-            path: format!("/philosophy/{slug}/"),
+            line,
             body,
             sections,
         });
     }
     Ok((intro, essays))
+}
+
+fn essay_slug(part: &str) -> bool {
+    part.split('-').all(|word| {
+        !word.is_empty()
+            && word
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
+    })
 }
 
 /// Whether the Philosophy page's copy opens with its ideas, given which of its top-level

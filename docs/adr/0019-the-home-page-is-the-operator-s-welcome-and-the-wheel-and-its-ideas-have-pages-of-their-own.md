@@ -117,6 +117,18 @@ pages remain. The three former addresses lead to the combined essay so
 that bookmarks still work. The [design](../superpowers/specs/2026-12-14-philosophy-bookmarks-design.md)
 records the destinations.
 
+Amended again on December 14, 2026. The operator chose to give each
+station a short page, give the Quarters fuller accounts, and divide
+Magic as technique into concept pages, so each destination can be
+chosen for the welcome and be understood on its own. This supersedes
+the combined Philosophy page of the preceding amendment. Its opening
+keeps the welcome's address and the concepts keep the argument's
+order. The older address and fragment links still lead to the
+corresponding ideas. Each destination supplies its own plain line
+to the card, in HTML and Markdown. The
+[station pages design](../superpowers/specs/2026-12-14-station-pages-design.md)
+gives the source records and the route choices.
+
 ## Context
 
 The home page opened with the door: "Three ancient ideas. One escape

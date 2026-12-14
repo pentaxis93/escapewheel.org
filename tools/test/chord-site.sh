@@ -30,7 +30,7 @@ printf '* -text\n' > "$into/wheel/.gitattributes"
 : > "$into/wheel/manifest"
 printf 'The Wheel is a sequence of watch faces.\n\n[The Wheel](/wheel/)\n' > "$into/site/copy/door.md"
 # Keep the opening figure, before the essay links the first two songs.
-awk '/^# / { n++; next } n == 1 && /^## / { exit } n == 1 { print }' "$repo/site/copy/philosophy.md" > "$into/site/copy/philosophy.md"
+awk '/^# / { n++; next } n == 1 && /^## / { exit } n == 1 && !/^> / { print }' "$repo/site/copy/philosophy.md" > "$into/site/copy/philosophy.md"
 tab=$(printf '\t')
 # The first entry has all six sections, each a line made up for the tests, and
 # a song: the silent fixture, named by its bytes, with two stanzas of lyrics,

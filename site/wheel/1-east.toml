@@ -3,10 +3,14 @@ name = "East"
 element = "Air"
 hour = "Dawn"
 theme = "Lucidity, craft, and discernment"
+line = "The first clear look at what is there."
 
 [[seed]]
 name = "Raphael"
 line = "Air: precision."
+source = { cite = "Placement in Liber O, IV", url = "https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf#page=10" }
 
 [[seed]]
 name = "Sarasvatī"
+line = "The thought that finds its voice in song."
+source = { cite = "Rig Veda 1.3.10–12", url = "https://www.vedicsamhita.in/vedas/rigveda/1/3" }

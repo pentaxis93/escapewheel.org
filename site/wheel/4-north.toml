@@ -3,17 +3,24 @@ name = "North"
 element = "Earth"
 hour = "Midnight"
 theme = "Structure, containment, and grounded stillness"
+line = "A firm place to stand when things come to rest."
 
 [[seed]]
 name = "Pu"
 line = "The uncarved block, original simplicity: the superfluous stripped away before action begins."
+source = { cite = "Uncarved wood in the Daodejing, ch. 28", url = "https://www.gutenberg.org/files/216/216-h/216-h.htm#:~:text=The%20unwrought%20material%2C%20when%20divided%20and%20distributed" }
 
 [[seed]]
 name = "Uriel"
 line = "Earth: grounding."
+source = { cite = "Placement in Liber O, IV", url = "https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf#page=10" }
 
 [[seed]]
 name = "Gaṇeśa"
+line = "The one who clears obstacles from the way."
+source = { cite = "Gaṇapati Atharvaśīrṣa 5 and 10", url = "https://sanskritdocuments.org/doc_ganesha/saarthaatharva.html" }
 
 [[seed]]
 name = "Upekkhā"
+line = "An even heart that can stay with what is here."
+source = { cite = "AN 4.125", url = "https://www.dhammatalks.org/suttas/AN/AN4_125.html" }
