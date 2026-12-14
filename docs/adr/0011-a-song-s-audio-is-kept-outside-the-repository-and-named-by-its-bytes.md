@@ -24,9 +24,9 @@ is hosted by WeForge itself, with no new service. It stays out of this
 repository, so that no clone carries the songs; it is served from WeForge's
 own server at escapewheel.org's own address; and it is backed up there.
 Their reason, as the liaison put it to them: a year of daily songs is
-small for WeForge's own disk; WeForge Pages'
-limit is a setting for each site and not a lack of storage; and another
-provider would add an account, a bill, and another host.
+small for WeForge's own disk; WeForge Pages' limit is a setting for each
+site and not a lack of storage; and another provider would add an account,
+a bill, and another host.
 
 The site's half of it:
 

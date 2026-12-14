@@ -11,10 +11,10 @@
 // and is hidden until the face is drawn; and a face that cannot be drawn
 // leaves its well empty, with no caption. Then, in the site bin/check
 // rendered to target/check-a, the search page (site/search.js) finds pages
-// by their words from the site's own index without moving its field; an
-// entry's share action (site/share.js) opens
-// the device's share sheet where there is one and otherwise copies the
-// page's address, and says so; the frame holds its places (the name and what
+// by their words from the site's own index without sending the words or
+// moving the field; an entry's share action (site/share.js) opens the device's
+// share sheet where there is one and otherwise copies the page's address
+// locally and says so; the frame holds its places (the name and what
 // the site is at a phone's width, the foot row's centre, the forms' keys
 // under a finger, and the focused link past the head clear of the mark); the
 // Wheel's figure reads at a phone's width, every label of it, and each
@@ -456,10 +456,13 @@ window.ready = true;
   await p.fill("#q", "sunnata");
   await settle("sunnata");
   check((await found()).includes("/wheel/hub/"), "a word typed plainly finds its transliteration");
+  const searchRequests = [];
+  p.on("request", request => searchRequests.push(request));
   await p.fill("#q", "banishing qqzzxx");
   await settle("banishing qqzzxx");
   check((await found()).length === 0 && (await status()) !== "", "every word asked must be there, and the status says when none is");
   check(new URL(p.url()).searchParams.get("q") === "banishing qqzzxx", "the address carries what was asked");
+  check(searchRequests.every(request => !request.url().includes("qqzzxx") && !request.postData()?.includes("qqzzxx")), "the typed search stays in the browser");
   await p.goto(`${site.origin}/search/?q=vessel`);
   await settle("vessel");
   check((await found()).length > 0 && await p.inputValue("#q") === "vessel", "an address that asks is answered");
@@ -489,10 +492,15 @@ window.ready = true;
     check(await height(p) === tall, "its line is as tall with the button hidden, so nothing moves when it shows");
     await p.evaluate(() => { document.querySelector(".share button").hidden = false; });
     await p.focus(".share button");
+    const sent = [];
+    p.on("request", request => {
+      if (new URL(request.url()).origin !== site.origin) sent.push(request.url());
+    });
     await p.keyboard.press("Enter");
     await p.waitForFunction(() => document.querySelector(".share [role=status]").textContent !== "");
     check(await p.textContent(".share [role=status]") === "Link copied", "it says the link was copied");
     check(await p.evaluate(() => navigator.clipboard.readText()) === address, "and what was copied is the page's canonical address");
+    check(sent.length === 0, "copying the link contacts no share service");
     await context.close();
   }
   {

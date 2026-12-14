@@ -2256,8 +2256,8 @@ a `check`, and each added to the file's opening list of claims:
 - With scripts off, a page's foot link lands on its row (the row's `id`
   is the URL's fragment and the element exists) and the link to the
   counts' text is there.
-- On every page visited in this block, every request went to the site's
-  own origin.
+- Requests made by `count.js` and `statistics.js` are limited to their
+  counts files on the site's own origin.
 
 Verify: `flock /var/mnt/scratch/heavy-run.lock bin/check` ends with
 `bin/check: everything passes`.
