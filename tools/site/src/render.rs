@@ -486,9 +486,10 @@ const STATIONS: (&str, &str) = (STATION_INDEX, "Stations");
 const STATIONS_DESCRIPTION: &str = "The Wheel's stations in sequence.";
 
 /// The main navigation's pages.
-const NAV: [(&str, &str); 3] = [
+const NAV: [(&str, &str); 4] = [
     (WHEEL.0, WHEEL.1),
     ("/glossary/", "Glossary"),
+    (STATISTICS, STATISTICS_WORDS.label),
     (SEARCH, "Search"),
 ];
 
@@ -1127,6 +1128,17 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     }
     foot.push_str("</ul></section>");
     foot.push_str("</nav>\n");
+    let count = if meta.uncounted {
+        String::new()
+    } else {
+        format!(
+            "<a class=\"count\" href=\"{STATISTICS}#{}\" data-counts=\"{}\" data-addresses=\"{}\">{}</a>",
+            escape(&statistics_row_id(meta.path)),
+            escape(&settings.counts),
+            escape(&meta.counted_addresses()),
+            escape(STATISTICS_WORDS.foot),
+        )
+    };
     fill(
         &frame.template,
         &[
@@ -1145,6 +1157,7 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
             ("nav", &nav),
             ("content", content),
             ("foot", &foot),
+            ("count", &count),
         ],
     )
 }
@@ -5943,7 +5956,7 @@ mod tests {
     #[test]
     fn footer_repeats_the_header_and_maps_every_standalone_page() {
         let frame = Frame {
-            template: "{{title}}{{shared}}{{description}}{{card_alt}}{{canonical}}{{card}}{{twin}}{{og}}{{mark}}{{nav}}{{content}}{{foot}}".to_owned(),
+            template: "{{title}}{{shared}}{{description}}{{card_alt}}{{canonical}}{{card}}{{twin}}{{og}}{{mark}}{{nav}}{{content}}{{foot}}{{count}}".to_owned(),
             settings: settings(),
             mark: String::new(),
             card_alt: String::new(),
@@ -5960,7 +5973,13 @@ mod tests {
             "",
         )
         .unwrap();
-        let nav = html.split("<nav class=\"foot-path\"").nth(1).unwrap();
+        let nav = html
+            .split_once("<nav class=\"foot-path\"")
+            .unwrap()
+            .1
+            .split_once("</nav>")
+            .unwrap()
+            .0;
         for (href, _) in NAV {
             assert!(
                 nav.contains(&format!("href=\"{href}\"")),
@@ -5976,6 +5995,11 @@ mod tests {
         assert!(nav.contains("href=\"/philosophy/\" aria-current=\"page\""));
         let groups = nav.split("<section ").skip(1).collect::<Vec<_>>();
         assert_eq!(groups.len(), 3, "footer groups: {nav}");
+        let explore = groups
+            .iter()
+            .find(|group| group.starts_with("aria-labelledby=\"foot-explore\""))
+            .unwrap();
+        assert!(explore.contains("<li><a href=\"/statistics/\">Statistics</a></li>"));
         for group in groups {
             let heading = group.find("<h2 ").unwrap();
             let list = group.find("<ul>").unwrap();

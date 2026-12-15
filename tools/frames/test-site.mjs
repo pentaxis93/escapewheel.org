@@ -611,7 +611,7 @@ window.ready = true;
   {
     // On a phone the navigation's four words hold one row, and no page
     // scrolls sideways.
-    const stands = ["/", entry, "/glossary/", "/install/", "/wheel/stations/", "/wheel/stations/0/"];
+    const stands = ["/", entry, "/glossary/", "/install/", "/wheel/stations/", "/wheel/stations/0/", "/statistics/"];
     for (const [width, height] of [[360, 740], [390, 844]]) {
       const p = await full.newPage({ viewport: { width, height } });
       for (const path of stands) {
@@ -619,11 +619,17 @@ window.ready = true;
         await settled(p);
         await p.evaluate(() => document.fonts.ready);
         const row = await p.evaluate(() => ({
-          tops: [...document.querySelectorAll(".frame-head nav a")].map(a => a.getBoundingClientRect().top),
+          links: [...document.querySelectorAll(".frame-head nav a")].map(a => {
+            const box = a.getBoundingClientRect();
+            const style = getComputedStyle(a);
+            const height = box.height - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+            return { top: box.top, lines: height / parseFloat(style.lineHeight) };
+          }),
           scroll: document.documentElement.scrollWidth,
           inner: innerWidth,
         }));
-        check(row.tops.length === 3 && row.tops.every(t => t === row.tops[0]), `${path} at ${width} px: the navigation's three links share one row (${row.tops})`);
+        check(row.links.length === 4 && row.links.every(link => link.top === row.links[0].top), `${path} at ${width} px: the navigation's four links share one row (${row.links.map(link => link.top)})`);
+        check(row.links.every(link => link.lines <= 1.5), `${path} at ${width} px: each navigation label fits on one line (${row.links.map(link => link.lines)})`);
         check(row.scroll <= row.inner, `${path} at ${width} px: the page does not scroll sideways (${row.scroll} in ${row.inner})`);
       }
       await p.close();

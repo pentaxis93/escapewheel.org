@@ -121,7 +121,7 @@ fn an_empty_site_renders() {
         // A site with no door's copy has its name, and the way to the Wheel.
         "<main id=\"main\">\n<h1 class=\"label\">escapewheel.org</h1>\n<p><a href=\"/wheel/\">The Wheel</a></p>\n\n</main>",
         "<meta property=\"og:type\" content=\"website\">",
-        "<nav aria-label=\"Site\"><a href=\"/wheel/\">The Wheel</a>",
+        "<nav aria-label=\"Site\"><a href=\"/wheel/\">The Wheel</a><a href=\"/glossary/\">Glossary</a><a href=\"/statistics/\">Statistics</a><a href=\"/search/\">Search</a></nav>",
         "<title>escapewheel.org · a horological grimoire</title>",
         // The description tells a stranger what is inside, and does not
         // repeat the title.
@@ -515,7 +515,7 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
         "<meta property=\"og:type\" content=\"article\">\n<meta property=\"article:published_time\" content=\"2026-11-26\">",
         "<a class=\"skip\" href=\"#main\">Skip to the text</a>",
         "<main id=\"main\">",
-        "<nav aria-label=\"Site\"><a href=\"/wheel/\" aria-current=\"true\">The Wheel</a><a href=\"/glossary/\">Glossary</a><a href=\"/search/\">Search</a></nav>",
+        "<nav aria-label=\"Site\"><a href=\"/wheel/\" aria-current=\"true\">The Wheel</a><a href=\"/glossary/\">Glossary</a><a href=\"/statistics/\">Statistics</a><a href=\"/search/\">Search</a></nav>",
         // The feed is found from the head, and named in the footer.
         "<link rel=\"alternate\" type=\"application/atom+xml\" title=\"escapewheel.org\" href=\"/feed.xml\">",
         "<a class=\"feed\" href=\"/feed.xml\" type=\"application/atom+xml\"><svg ",
@@ -3874,9 +3874,11 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         "tags/condition/index.md",
     ] {
         let page = read(page);
+        // The footer's Witnesses link is outside the tag listing.
+        let listing = page.split("</main>").next().unwrap();
         assert!(
-            !page.contains("class=\"count\"") && !page.contains("(2)"),
-            "{page}"
+            !listing.contains("class=\"count\"") && !listing.contains("(2)"),
+            "{listing}"
         );
     }
     // A closed facet's values stand in the facet's own order.
@@ -4847,6 +4849,61 @@ fn the_statistics_page_lists_every_page_with_a_foot() {
     assert!(out.join("404.html").is_file());
     assert!(out.join("design/index.html").is_file());
     assert!(out.join("faces/salt-and-void/index.html").is_file());
+}
+
+#[test]
+fn every_page_with_a_foot_links_to_its_own_row() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let settings = s.path().join("site/site.toml");
+    let text = fs::read_to_string(&settings).unwrap();
+    assert!(text.contains("counts = \"/counts\""));
+    fs::write(
+        &settings,
+        text.replace("counts = \"/counts\"", "counts = \"/hosted/counts\""),
+    )
+    .unwrap();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+
+    let read = |file| fs::read_to_string(out.join(file)).unwrap();
+    let statistics = fs::read_to_string(out.join("statistics/index.html")).unwrap();
+    for (file, id, addresses) in [
+        ("index.html", "page-home", "/"),
+        (
+            "entries/0-salt-and-void/index.html",
+            "page-entries-0-salt-and-void",
+            "/entries/0-salt-and-void/ /faces/salt-and-void/",
+        ),
+        ("search/index.html", "page-search", "/search/"),
+        ("statistics/index.html", "page-statistics", "/statistics/"),
+    ] {
+        assert!(
+            statistics.contains(&format!("<tr id=\"{id}\"")),
+            "missing row {id}"
+        );
+        let html = read(file);
+        let foot = html.split_once("<div class=\"foot-line\">").unwrap().1;
+        let after_feed = foot
+            .split_once("</a>")
+            .unwrap()
+            .1
+            .split_once("</div>")
+            .unwrap()
+            .0;
+        let link = format!(
+            "<a class=\"count\" href=\"/statistics/#{id}\" data-counts=\"/hosted/counts\" data-addresses=\"{addresses}\">Witnesses</a>"
+        );
+        assert_eq!(after_feed.trim(), link, "{file}");
+    }
+    for file in [
+        "404.html",
+        "faces/salt-and-void/index.html",
+        "design/index.html",
+    ] {
+        assert!(!read(file).contains("<a class=\"count\""), "{file}");
+    }
 }
 
 #[test]
