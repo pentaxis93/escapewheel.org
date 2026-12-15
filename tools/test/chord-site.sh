@@ -29,6 +29,10 @@ rm -f "$into/site/wheel/0-hub.md"
 printf '* -text\n' > "$into/wheel/.gitattributes"
 : > "$into/wheel/manifest"
 printf 'The Wheel is a sequence of watch faces.\n\n[The Wheel](/wheel/)\n' > "$into/site/copy/door.md"
+# The starter kit invitation links to Calx, a face this fixture omits.
+awk 'BEGIN { RS = ""; ORS = "" }
+     !/^\*\*As a listener\.\*\*/ { if (printed++) print "\n"; print $0 "\n" }' \
+  "$repo/site/copy/approaches.md" > "$into/site/copy/approaches.md"
 # Keep the opening figure, before the essay links the first two songs.
 awk '/^# / { n++; next } n == 1 && /^## / { exit } n == 1 && !/^> / { print }' "$repo/site/copy/philosophy.md" > "$into/site/copy/philosophy.md"
 tab=$(printf '\t')
