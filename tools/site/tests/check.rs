@@ -325,27 +325,121 @@ fn each_working_needs_one_descriptive_line() {
 #[test]
 fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
     let s = site();
-    for (copy, error) in [
+    let root = s.path();
+    common::parts(
+        root,
+        &[(
+            "0-hub",
+            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\n\n[[set.station]]\nname = \"Clearing\"\nseq = 0\n\n[[set.station]]\nname = \"Strength\"\nseq = 1\ncaption = \"Its caption.\"\ntext = \"Its account.\"\n\n[[set.station]]\nname = \"Water\"\nseq = 2\n",
+            "",
+        )],
+    );
+    common::quarters(root);
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    let manuscript = root.join("site/copy/philosophy.md");
+    let opening = fs::read_to_string(&manuscript).unwrap();
+    let essays = format!(
+        "{opening}\n# Magic as technique {{#magic-as-technique}}\n\nBody.\n\n# Meeting the integers {{#magic-as-technique/meeting-the-integers}}\n\nAnother paragraph.\n"
+    );
+    fs::write(&manuscript, &essays).unwrap();
+    write(
+        root,
+        "site/copy/philosophy.toml",
+        "[magic-as-technique]\nline = \"First.\"\n[\"magic-as-technique/meeting-the-integers\"]\nline = \"Second.\"\n",
+    );
+    let at = "site/copy/door.md";
+    let greeting = "# Welcome\n\n[The Wheel](/wheel/)\n\n";
+    let rules = "---\n\nMore workings\n\n---\n\n";
+    let welcome = |row: &str| write(root, at, &format!("{greeting}{rules}{row}"));
+    for row in [
+        "{{cards: station 1}}",
+        "{{cards: quarter east south west north}}\n\n{{cards: domain hub east}}",
+        "{{cards: mix working:0-salt-and-void philosophy:magic-as-technique/meeting-the-integers domain:hub}}",
+        "{{cards: station 1}}\n \n{{cards: station 01}}",
+    ] {
+        welcome(row);
+        check(root).unwrap_or_else(|errors| panic!("{row}: {errors:?}"));
+    }
+    write(
+        root,
+        at,
+        &format!("{greeting}{rules}{{{{cards: station 1}}}}").replace('\n', "\r\n"),
+    );
+    check(root).unwrap();
+    for (row, error) in [
+        ("{{cards: station}}", "invalid card row"),
+        ("{{cards: none 1}}", "invalid card row"),
+        ("{{cards: mix none:1}}", "invalid card row"),
+        ("{{cards: mix east}}", "invalid card row"),
+        ("{{cards: mix domain:}}", "invalid card row"),
+        ("{{cards: station 1}} extra", "invalid card row"),
+        ("Prose {{cards: station 1}}", "invalid card row"),
+        ("Prose\n{{cards: station 1}}", "blank lines"),
+        ("{{cards: station 1}}\nProse", "blank lines"),
+        ("{{cards: station 1}}\n{{cards: station 1}}", "blank lines"),
+        ("{{cards: station 2}}", "no destination for Station(2)"),
+        ("{{cards: station 1 01}}", "duplicate destination"),
         (
-            "{{cards: station 1}}",
-            "card rows belong after the second rule",
+            "{{cards: mix quarter:east domain:east}}",
+            "duplicate destination",
         ),
+        ("{{cards: quarter hub}}", "quarter rows cannot name the Hub"),
         (
-            "---\n\nMore workings\n\n---\n\n{{cards: station}}",
-            "invalid card row",
-        ),
-        (
-            "---\n\nMore workings\n\n---\n\n{{cards: station 900}}",
-            "no destination for Station(900)",
+            "{{cards: mix quarter:hub}}",
+            "quarter rows cannot name the Hub",
         ),
     ] {
-        write(
-            s.path(),
-            "site/copy/door.md",
-            &format!("# Welcome\n\n[The Wheel](/wheel/)\n\n{copy}\n"),
+        welcome(row);
+        let problems = check(root)
+            .err()
+            .unwrap_or_else(|| panic!("{row} accepted"));
+        assert!(
+            problems
+                .iter()
+                .any(|problem| (problem.starts_with("site/copy/door.md:11:")
+                    || problem.starts_with("site/copy/door.md:12:"))
+                    && problem.contains(error)),
+            "{row}: {problems:?}",
         );
-        has(s.path(), error);
     }
+    for between in ["", "---\n\nMore workings\n\n"] {
+        write(
+            root,
+            at,
+            &format!("{greeting}{between}{{{{cards: station 1}}}}"),
+        );
+        has(root, "card rows belong after the second rule");
+    }
+    write(
+        root,
+        at,
+        &format!("---\n\n[The Wheel](/wheel/)\n\n{rules}{{{{cards: station 1}}}}"),
+    );
+    check(root).unwrap();
+
+    write(
+        root,
+        "site/concept-gaps.toml",
+        "[[gap]]\npath = \"/philosophy/magic-as-technique/\"\ncandidate = \"A candidate term\"\n",
+    );
+    fs::remove_file(manuscript).unwrap();
+    welcome("{{cards: station 900}}\n\n{{cards: philosophy a}} {{cards: philosophy b}}");
+    let problems = check(root).err().unwrap();
+    for error in [
+        "site/copy/philosophy.md: cannot be read",
+        "site/copy/door.md:11: no destination for Station(900)",
+        "site/copy/door.md:13: invalid card row",
+    ] {
+        assert!(
+            problems.iter().any(|problem| problem.contains(error)),
+            "{problems:?}"
+        );
+    }
+    assert!(
+        problems
+            .iter()
+            .all(|problem| !problem.contains("unknown destination path"))
+    );
 }
 
 #[test]
@@ -3062,7 +3156,7 @@ fn destination_metadata_notices_and_errors_are_distinct() {
     fs::remove_file(root.join(at)).unwrap();
     write(root, hub_path, &hub);
     for (row, why) in [
-        ("{{cards: quarter hub}}", "no destination"),
+        ("{{cards: quarter hub}}", "quarter rows cannot name the Hub"),
         ("{{cards: quarter nowhere}}", "no destination"),
         ("{{cards: station 0}}", "no destination"),
         ("{{cards: stations 0}}", "invalid card row"),

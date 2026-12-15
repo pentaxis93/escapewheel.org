@@ -661,7 +661,7 @@ pub(crate) fn gaps(root: &Path) -> Result<Vec<Gap>, String> {
         .map_err(|e| format!("{GAPS}: {}", source::one_line(&e.to_string())))
 }
 
-pub(crate) fn check_gaps(root: &Path, resolved: &mut Resolved) {
+pub(crate) fn check_gaps(root: &Path, resolved: &mut Resolved, philosophy_loaded: bool) {
     let gaps = match gaps(root) {
         Ok(gaps) => gaps,
         Err(e) => {
@@ -685,7 +685,7 @@ pub(crate) fn check_gaps(root: &Path, resolved: &mut Resolved) {
             &mut resolved.problems,
         );
         let addressable = paths.contains(gap.path.as_str());
-        if !addressable {
+        if !addressable && (philosophy_loaded || !gap.path.starts_with("/philosophy/")) {
             resolved
                 .problems
                 .push(format!("{at}: unknown destination path {:?}", gap.path));

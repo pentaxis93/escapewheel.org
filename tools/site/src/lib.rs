@@ -5,6 +5,7 @@ pub mod assets;
 pub mod check;
 pub mod destination;
 pub mod dial;
+mod door;
 pub mod git;
 pub mod glossary;
 pub mod html;

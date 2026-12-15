@@ -7,6 +7,7 @@ use std::path::Path;
 use pulldown_cmark::{Event, Parser, Tag, TagEnd};
 
 use crate::destination::{self, Authored, Destinations};
+use crate::door::Welcome;
 use crate::glossary;
 use crate::markdown;
 use crate::song::CEILING;
@@ -45,10 +46,7 @@ pub fn texts(root: &Path) -> Vec<Text> {
                 && let Ok(mut words) = fs::read_to_string(path)
             {
                 let place = if name == "door.md" {
-                    words = words
-                        .split_inclusive('\n')
-                        .filter(|line| !line.trim_start().starts_with(crate::render::DOOR_CARD_ROW))
-                        .collect();
+                    words = Welcome::parse(words).0.prose();
                     Door
                 } else {
                     Elsewhere
@@ -395,6 +393,7 @@ pub struct Checked {
     pub apart: Option<Apart>,
     pub philosophy: source::Philosophy,
     pub destinations: Destinations,
+    pub(crate) welcome: Option<Welcome>,
     pub notices: Vec<String>,
 }
 
@@ -650,6 +649,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         );
     }
     let (philosophy, philosophy_problems) = source::load_philosophy(root);
+    let philosophy_loaded = philosophy_problems.is_empty();
     problems.extend(philosophy_problems);
     problems.extend(wheel(root, &ready));
     problems.extend(places(&parts, apart.as_ref(), &ready));
@@ -683,14 +683,14 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         }
     };
     let mut resolved = destination::resolve(&parts, &ready, &philosophy, terms.as_deref());
-    destination::check_gaps(root, &mut resolved);
+    destination::check_gaps(root, &mut resolved, philosophy_loaded);
     problems.append(&mut resolved.problems);
-    if let Some(text) = &door
-        && text.contains(crate::render::DOOR_CARD_ROW)
-        && let Err(e) = crate::render::check_door_cards(text, &resolved.destinations)
-    {
-        problems.push(e);
-    }
+    let welcome = door.map(|copy| {
+        let (welcome, mut syntax) = Welcome::parse(copy);
+        problems.append(&mut syntax);
+        welcome.check(&resolved.destinations, philosophy_loaded, &mut problems);
+        welcome
+    });
     let words = match source::words(root) {
         Ok(words) => {
             problems.extend(shown(&words, &ready));
@@ -711,6 +711,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             apart,
             philosophy,
             destinations: resolved.destinations,
+            welcome,
             notices: resolved.notices,
         })
     } else {

@@ -2164,6 +2164,55 @@ fn the_door_can_lead_with_a_silent_face_and_one_earlier_song() {
 }
 
 #[test]
+fn the_welcome_keeps_prose_links_beside_mixed_cards() {
+    let s = site();
+    let root = s.path();
+    common::two_parts(root);
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    let manuscript = root.join("site/copy/philosophy.md");
+    let opening = fs::read_to_string(&manuscript).unwrap();
+    fs::write(
+        manuscript,
+        format!("{opening}\n# Magic as technique {{#magic-as-technique}}\n\nBody.\n\n# Meeting the integers {{#magic-as-technique/meeting-the-integers}}\n\nAnother paragraph.\n"),
+    ).unwrap();
+    common::write(
+        root,
+        "site/copy/philosophy.toml",
+        "[magic-as-technique]\nline = \"First.\"\n[\"magic-as-technique/meeting-the-integers\"]\nline = \"Second.\"\n",
+    );
+    common::write(
+        root,
+        "site/copy/door.md",
+        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore workings\n\n---\n\n[An old route](/philosophy/#meeting-the-integers)\n\n{{cards: mix working:0-salt-and-void philosophy:magic-as-technique/meeting-the-integers domain:hub}}\n\n---\n\nAfter the row.\n",
+    );
+    let out = s.path().join("out");
+    rendered(root, &out, false);
+    for (name, suffix) in [("index.html", ""), ("index.md", "index.md")] {
+        let copy = fs::read_to_string(out.join(name)).unwrap();
+        let html = if suffix.is_empty() {
+            copy
+        } else {
+            site::markdown::render(&copy).unwrap()
+        };
+        assert_in_order(
+            &html,
+            &[
+                &format!(
+                    "href=\"/philosophy/magic-as-technique/meeting-the-integers/{suffix}\">An old route"
+                ),
+                &format!("href=\"/entries/0-salt-and-void/{suffix}\">Salt"),
+                &format!(
+                    "href=\"/philosophy/magic-as-technique/meeting-the-integers/{suffix}\">Meeting"
+                ),
+                &format!("href=\"/wheel/hub/{suffix}\""),
+                "<hr />",
+                "After the row.",
+            ],
+        );
+    }
+}
+
+#[test]
 fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
     let dir = tempfile::tempdir().unwrap();
     let out = dir.path().join("out");

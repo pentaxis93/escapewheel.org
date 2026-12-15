@@ -16,6 +16,7 @@ use crate::destination::{
     part_path, station_path,
 };
 use crate::dial;
+use crate::door::{Block, Welcome};
 use crate::html::{escape, fill};
 use crate::markdown::{self, Links};
 use crate::output;
@@ -1937,7 +1938,6 @@ fn door_destination(
 ) -> Result<&Destination, String> {
     destinations
         .get(&id)
-        .filter(|page| !matches!(&page.kind, DestinationKind::Domain(domain) if domain.center))
         .ok_or_else(|| format!("site/copy/door.md: no destination for {id:?}"))
 }
 
@@ -1972,82 +1972,37 @@ fn door_line(text: &str) -> String {
     door_text(text)
 }
 
-pub(crate) const DOOR_CARD_ROW: &str = "{{cards:";
-
-fn door_blocks(copy: &str) -> Result<(&str, Option<&str>, Option<&str>), String> {
-    let mut blocks = copy.splitn(3, "\n\n---\n\n");
-    let greeting = blocks.next().unwrap_or_default();
-    let intro = blocks.next();
-    if std::iter::once(greeting)
-        .chain(intro)
-        .flat_map(str::lines)
-        .any(|line| line.trim_start().starts_with(DOOR_CARD_ROW))
-    {
-        return Err("site/copy/door.md: card rows belong after the second rule".to_owned());
+/// Follow former bookmarks to the essay that now holds them.
+fn door_links(copy: &str, essays: &[Essay]) -> String {
+    let mut copy = copy.to_owned();
+    for essay in essays {
+        let old = format!("](/philosophy/#{})", essay.fragment());
+        copy = copy.replace(&old, &format!("]({})", essay.path));
     }
-    Ok((greeting.trim(), intro, blocks.next()))
-}
-
-/// Find the authored destinations in the order selected in the welcome.
-/// Both editions take their wording and links from these records.
-fn door_row<'a>(
-    line: &'a str,
-    destinations: &'a Destinations,
-) -> Result<(&'a str, Vec<&'a Destination>), String> {
-    let invalid = || format!("site/copy/door.md: invalid card row {line}");
-    let row = line
-        .strip_prefix(DOOR_CARD_ROW)
-        .and_then(|row| row.strip_suffix("}}"))
-        .ok_or_else(invalid)?
-        .trim();
-    let (kind, ids) = row.split_once(char::is_whitespace).ok_or_else(invalid)?;
-    let cards = ids
-        .split_whitespace()
-        .map(|id| {
-            let id = match kind {
-                "station" => DestinationId::Station(id.parse().map_err(|_| invalid())?),
-                "quarter" => DestinationId::Quarter(id.to_owned()),
-                "philosophy" => DestinationId::Philosophy(id.to_owned()),
-                _ => return Err(invalid()),
-            };
-            door_destination(destinations, id)
-        })
-        .collect::<Result<_, _>>()?;
-    Ok((kind, cards))
-}
-
-pub(crate) fn check_door_cards(copy: &str, destinations: &Destinations) -> Result<(), String> {
-    if let (_, _, Some(directory)) = door_blocks(copy)? {
-        for line in directory
-            .lines()
-            .map(str::trim)
-            .filter(|line| line.starts_with(DOOR_CARD_ROW))
-        {
-            door_row(line, destinations)?;
-        }
-    }
-    Ok(())
+    copy
 }
 
 fn door_directory(
     copy: &str,
+    directory: &[Block],
+    essays: &[Essay],
     destinations: &Destinations,
     html: &mut String,
     md: &mut String,
 ) -> Result<(), String> {
-    let mut prose = String::new();
-    for line in copy.lines() {
-        let row = line.trim();
-        if !row.starts_with(DOOR_CARD_ROW) {
-            let _ = writeln!(prose, "{line}");
-            let _ = writeln!(md, "{line}");
-            continue;
-        }
-        html.push_str(&markdown::render(&prose)?);
-        prose.clear();
-        let (kind, cards) = door_row(row, destinations)?;
-        let _ = writeln!(html, "<ul class=\"{kind}-cards\">");
-        for card in cards {
+    for block in directory {
+        let row = match block {
+            Block::Prose(span) => {
+                let prose = door_links(&copy[span.clone()], essays);
+                html.push_str(&markdown::render(&prose)?);
+                md.push_str(&prose);
+                continue;
+            }
+            Block::Cards(row) => row,
+        };
+        let _ = writeln!(html, "<ul class=\"{}-cards\">", row.kind.name());
+        for id in &row.ids {
+            let card = &destinations.pages[id];
             let path = escape(&card.path);
             let _ = writeln!(
                 html,
@@ -2066,20 +2021,20 @@ fn door_directory(
         }
         html.push_str("</ul>\n");
     }
-    html.push_str(&markdown::render(&prose)?);
     Ok(())
 }
 
 /// The first part of the welcome stands beside the latest working. The
 /// second rule places up to three earlier workings with songs.
 fn door(
-    copy: &str,
+    copy: &Welcome,
+    essays: &[Essay],
     settings: &Settings,
     entries: &[Kept],
     destinations: &Destinations,
 ) -> Result<(String, String), String> {
-    let (greeting, intro, directory) = door_blocks(copy)?;
-    let welcome = markdown::render(greeting)?;
+    let greeting = door_links(copy.source[copy.greeting.clone()].trim(), essays);
+    let welcome = markdown::render(&greeting)?;
     let mut html = format!("<div class=\"door\">\n<div class=\"door-copy\">\n{welcome}</div>\n");
     let mut md = format!("{greeting}\n");
     let mut recent = publication_order(entries);
@@ -2121,11 +2076,12 @@ fn door(
         html.push_str("</section>\n");
     }
     html.push_str("</div>\n");
-    if let Some(intro) = intro {
+    if let Some(intro) = &copy.intro {
+        let intro = door_links(&copy.source[intro.clone()], essays);
         html.push_str("<div class=\"home-rows\">\n");
-        html.push_str(&markdown::render(intro)?);
+        html.push_str(&markdown::render(&intro)?);
         let _ = writeln!(md, "\n{}", intro.trim());
-        if let Some(directory) = directory {
+        if let Some(directory) = &copy.directory {
             let songs = recent.filter_map(|(entry, face)| {
                 entry.facts.song.as_ref().map(|song| (entry, face, song))
             });
@@ -2156,7 +2112,14 @@ fn door(
                 html.push_str("<script type=\"module\" src=\"/assets/songs.js\"></script>\n");
             }
             md.push_str(if cards.is_empty() { "\n" } else { "\n\n" });
-            door_directory(directory.trim(), destinations, &mut html, &mut md)?;
+            door_directory(
+                &copy.source,
+                directory,
+                essays,
+                destinations,
+                &mut html,
+                &mut md,
+            )?;
         }
         html.push_str("</div>\n");
     }
@@ -4575,17 +4538,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         )
         .map_err(one)?;
     }
-    // The welcome keeps its authored link to the section. Follow a section
-    // that now has its own page directly, in both HTML and Markdown.
-    let mut door_copy = source::door(root).map_err(one)?;
-    if let Some(copy) = &mut door_copy {
-        for essay in essays {
-            let old = format!("](/philosophy/#{})", essay.fragment());
-            *copy = copy.replace(&old, &format!("]({})", essay.path));
-        }
-    }
-    let hook = match door_copy.as_deref() {
-        Some(copy) => hook(copy, "site/copy/door.md").map_err(one)?,
+    let hook = match &checked.welcome {
+        Some(copy) => hook(&door_links(&copy.source, essays), "site/copy/door.md").map_err(one)?,
         None => settings.description.clone(),
     };
     // The home page is searched under the words its card carries.
@@ -4722,9 +4676,9 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .collect();
 
     let title = "<h1 class=\"label\">escapewheel.org</h1>\n";
-    let (home, home_md) = if let Some(copy) = &door_copy {
-        let (mut html, md) = door(copy, settings, entries, destinations).map_err(one)?;
-        if !copy.trim_start().starts_with("# ") {
+    let (home, home_md) = if let Some(copy) = &checked.welcome {
+        let (mut html, md) = door(copy, essays, settings, entries, destinations).map_err(one)?;
+        if !copy.source.trim_start().starts_with("# ") {
             html.insert_str(0, title);
         }
         (html, md)
