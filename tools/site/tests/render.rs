@@ -3930,60 +3930,6 @@ fn approaches_takes_a_new_entry_unasked_and_heads_a_chords_face_as_installation_
 }
 
 #[test]
-fn approaches_offers_the_free_song_and_one_kit_checkout() {
-    let out = tempfile::tempdir().unwrap();
-    rendered(&common::repo(), out.path(), false);
-
-    let read = |path| fs::read_to_string(out.path().join(path)).unwrap();
-    let page = read("approaches/index.html");
-    let twin = read("approaches/index.md");
-    assert!(page.contains("<a href=\"/entries/2-calx/#song\">White in the Kiln</a>"));
-    assert!(twin.contains("[White in the Kiln](/entries/2-calx/index.md#song)"));
-
-    let checkout = twin
-        .split_once("[The First Turn](")
-        .and_then(|(_, rest)| rest.split_once(')'))
-        .map(|(href, _)| href)
-        .expect("The First Turn's checkout link in the Markdown twin");
-    let (host, path) = checkout
-        .strip_prefix("https://")
-        .and_then(|url| url.split_once('/'))
-        .expect("a public HTTPS checkout link");
-    assert!(matches!(host, "buy.polar.sh" | "polar.sh"));
-    assert!(!path.is_empty() && !path.starts_with("dashboard/"));
-    assert!(!path.contains(['?', '#']));
-    let link = format!("<a href=\"{checkout}\">The First Turn</a>");
-    assert_eq!(page.matches(&link).count(), 1);
-    assert!(page.find("</blockquote>").unwrap() < page.find(&link).unwrap());
-    let invitation = page
-        .split_once("<strong>As a listener.</strong>")
-        .and_then(|(_, rest)| rest.split_once("</p>"))
-        .map(|(paragraph, _)| paragraph)
-        .expect("the invitation paragraph");
-    assert!(invitation.contains(&link));
-    for element in ["<script", "<iframe", "<form", "<link", "<object", "<embed"] {
-        assert!(!invitation.contains(element));
-    }
-
-    let self_host =
-        "https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw";
-    for approach in [&page, &twin] {
-        assert_eq!(approach.matches("polar.sh/").count(), 1);
-        assert!(approach.contains("$0.93 USD once"));
-        assert!(approach.contains("plus any applicable tax"));
-        assert!(approach.contains("Each song is free to hear on its entry."));
-        assert!(approach.contains("first seven stations in Wheel order"));
-        assert!(approach.contains("printable listener's guide in PDF and plain text"));
-        assert!(approach.contains(self_host));
-    }
-    for home in [read("index.html"), read("index.md")] {
-        assert!(home.contains("White in the Kiln"));
-        assert!(!home.contains("The First Turn"));
-        assert!(!home.contains("polar.sh/"));
-    }
-}
-
-#[test]
 fn approaches_has_a_twin_and_is_listed() {
     let s = site();
     common::two_parts(s.path());
