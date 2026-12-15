@@ -169,18 +169,26 @@ merges, publishes, and verifies it.
   Store station facts for every station in a separate collection keyed by part and station anchor,
   including when `text` is absent. The existing sequence check requires `seq`. Traverse each set
   with `Part::groups()` and `source::braids()`, retaining domain, group, strand, ledger line,
-  caption, sequence, and
-  working identities in casting order. The page destination joins to that station record only when
-  it has `text` and a valid `seq`. The current station source check already requires a line or
+  caption, sequence, and working identities in casting order. The station record exposes
+  `strand_position: Option<StrandPosition>`. `StrandPosition::First` and
+  `StrandPosition::Second` follow the set’s position in the two-set group accepted by
+  `source::braids()`. The first clears and the second charges, as in `render::woven()`.
+  An unbraided set gives its stations no position. The page destination joins to that station
+  record when it has `text` and a valid `seq`. The current station source check requires a line or
   caption alongside the page. A working record carries its original publication date and song and an
   optional station key computed by matching the entry's `facts.face` to the station's `faces`.
   Domain and strand follow through the station key. An apart entry has no key, even when its casting
-  number coincides with a station's `seq`. Domain records carry label, theme, seeds, aspect, station
-  count, and count of published faces from station memberships. Proof-only entries without kept
+  number coincides with a station's `seq`. Domain records carry label, theme, seeds,
+  station count, and count of published faces from station memberships. Expose the
+  domain’s `aspect: Option<String>` from `PartFacts::aspect()` so a domain can have both
+  values, just its element or hour, or no aspect. Proof-only entries without kept
   faces are absent from the published-face count. Essays carry the parent from `Essay::parent()` and
   their position in manuscript order. Assert these relationships in a fixture with a chord, a
   page-less station, an apart entry cast at that station number, an uncast station, an unworked
-  Quarter, and an essay with a child.
+  Quarter, and an essay with a child. Assert both strand positions across stations whose
+  sequence interleaves them, including one without a page, and assert absence outside a
+  braid. Assert the aspect strings `Air · Dawn`, `Air`, and `Dawn`, plus `None` for a
+  domain with neither source field and `Some("Spirit")` for the Hub fixture.
 
 - [ ] Move only the canonical path constructors for workings, domains, and stations in this
   task. Leave the existing render-only lookup and consumers in place while the check moves to
@@ -200,9 +208,17 @@ merges, publishes, and verifies it.
   `site check` and `site publish` entry points use the same voice inventory.
 
 - [ ] Index the glossary's exact canonical names. Resolve to a typed term reference with its
-      canonical name, `Term::anchor()`, and optional lineage. Use anchors to detect a repeated
-      identity and retain authored order in the projected concept lists. Keep the resolved
-      references out of `markdown::Links`.
+      canonical name, `Term::anchor()`, optional lineage, and whether `Term::own == Some(true)`.
+      Use anchors to detect a repeated identity and retain authored order in the projected
+      concept lists. Keep the resolved references out of `markdown::Links`.
+- [ ] Expose `Destination::lineages()` as a computed view of resolved concepts, returning the
+  distinct lineage identifiers in `glossary::LINEAGES` order. Terms marked as the site’s own
+  retain that fact on their concept reference and contribute no lineage identifier. Operation
+  references and entry tags do not contribute to this result. The destination source structs
+  keep rejecting authored `lineage` and `tradition` keys. Test a concept list whose terms are
+  from yoga, Spare, yoga again, and the site’s own. Expect `["spare", "yoga"]` and the last
+  reference’s own-term flag. Also test a single lineage and an empty result from a list of
+  own terms.
 - [ ] Check an operation only within a braid. After exact canonical lookup, read the operation
   phrase at the start of the set's heading using `Clearing, by ` or `Charging, by `. First
   translate whole-phrase matches for “the five vāyus” → “Vāyus,” “abandoning the nīvaraṇa” →
@@ -215,6 +231,11 @@ merges, publishes, and verifies it.
 - [ ] Collect notices distinct from validation errors. Emit one notice per missing operation in
   a numbered braid, identified by a group of the form `Pass <digits>` with optional
   ` · <name>`, and one per referenced operation term without lineage, identifying the set.
+  For each working with a nonempty concept list that resolves completely, compare the
+  computed lineage set with its existing `lineage:` tag values using `source::faceted`.
+  On a difference, report the entry and both sets in a notice. Leave its tags as authored.
+  Test that equal sets in different orders give no notice, a populated mismatch gives a
+  notice and exit 0, and an entry awaiting concept population gives no mismatch notice.
   For passes that record concept gaps in the tree, accept an optional strict
   `site/concept-gaps.toml` with `[[gap]]` tables containing `path` (an exact projected canonical
   path) and `candidate` (a plain name under consideration). Use the same plain text and NFC
@@ -275,8 +296,8 @@ merges, publishes, and verifies it.
 ## 5. Carry the fields through the entry routine
 
 **Files** `docs/new-entry.md`, `docs/site.md`, `craft/skills/suno-sigils/SKILL.md`,
-`craft/docs/workflows.md`, the new ADR in `docs/adr/`, ADR 0019, `README.md`, and
-`docs/superpowers/specs/2026-12-15-destination-metadata-schema-design.md`.
+`craft/docs/workflows.md`, the [draft decision record](2026-12-15-destination-metadata-schema-adr-draft.md),
+ADR 0019, `README.md`, and `docs/superpowers/specs/2026-12-15-destination-metadata-schema-design.md`.
 
 - [ ] Read the source schema, the current entry routine, and the craft's instructions before
   editing. In `docs/new-entry.md` step 5, use the public draft and sealed face to write
@@ -298,15 +319,15 @@ merges, publishes, and verifies it.
   about the city's assembly of the song Morphology. Keep `working.toml`'s present schema
   and keep generation prompts private.
 - [ ] In `docs/site.md`, document the field owners, fallbacks, metadata bounds, operation and gap
-  notices, page availability, and Philosophy's two sources. Link the entry assembly steps for
+  notices, page availability, and Philosophy's two sources. Document lineage derivation and the
+  informational tag comparison alongside the concept rules. Link the entry assembly steps for
   editorial decisions. Describe the entry enrichment and correction rule beside the existing
   Atom policy.
-- [ ] Install the accepted decision record supplied with the charge, titled “Every destination
-  carries multi-resolution metadata in TOML, and its structural facts come from the graph.”
-  Assign it the next free number, use the filename stem
-  `every-destination-carries-multi-resolution-metadata-in-toml`, and update the status pointer
-  and outputs in the spec to match. Add its index row. Date the amendment to ADR 0019 in its
-  Status and in the amendment paragraph with the new ADR backlink. Update the date in ADR
+- [ ] Move the draft decision record to `docs/adr/` with the next free number and the filename
+  stem `every-destination-carries-multi-resolution-metadata-in-toml`. Put the number in its
+  heading and set its Status to Accepted. Update its links for the new directory, the spec’s
+  status and outputs, and this plan’s link to the record. Add its index row. Date ADR 0019’s
+  amendment in its Status and in the amendment paragraph with the new ADR backlink. Update the date in ADR
   0019's README row. Confirm that the metadata ADR's technical statement about `llms.txt`
   agrees with the summary choice.
 - [ ] Run `python3 craft/bin/check`, `sh tools/test/test-adr-index.sh`, and `git diff --check`.

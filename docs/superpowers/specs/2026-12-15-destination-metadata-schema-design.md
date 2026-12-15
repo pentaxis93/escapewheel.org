@@ -6,9 +6,8 @@ Home: escapewheel.org
 
 Date: 2026-12-15
 
-Status: Approved design. Its decision record is “Every destination carries
-multi-resolution metadata in TOML, and its structural facts come from the
-graph.”
+Status: Approved design. See the
+[destination metadata decision record](../plans/2026-12-15-destination-metadata-schema-adr-draft.md).
 
 ## Intent
 
@@ -55,12 +54,15 @@ A fresh builder must keep these apart:
    projection unchanged: a working's `published` date and `[song]` (with its
    `sha256` and `bytes`, ADR 0011), a station's `seq` (settled at the
    operator's word; nothing derives it), its `line` and `caption`, a domain's
-   label, theme, and seeds, an essay's title and reading order.
+   label, element, hour, theme, and seeds, and an essay's title and reading
+   order.
 3. **Relationships computed from those facts** and never typed again: a
-   station's domain, group, strand, and faces; a working's station, domain,
-   and strand (none for a working apart from the Wheel, per ADR 0013); an
-   essay's parent and place in its series (`Essay::parent()` already derives
-   the parent from the ID); a domain's station and published-face counts.
+   station's domain, group, strand, position within its braid, and faces; a
+   working's station, domain, and strand (none for a working apart from
+   the Wheel, per ADR 0013); an essay's parent and place in its series
+   (`Essay::parent()` already derives the parent from the ID); a domain's
+   aspect, station count, and published-face count; and a destination's
+   lineages from its concepts.
 
 ## Authored descriptions
 
@@ -109,6 +111,26 @@ reference is valid.
   unsourced `own = true` term, and it never delays publication.
 - Concept references add no link to any page's prose and do not touch
   first-use accounting or the glossary's locators. A test holds this.
+
+### Lineage flows through concepts
+
+A destination's lineages are computed from its concepts: the set of the
+`lineage` values of the glossary terms it names, in `LINEAGES` order, with
+each term the site marks as its own (`own = true`) noted as such. The set may
+hold several lineages, one, or none. No destination carries a lineage or
+tradition field. Tryst’s existing tags name yoga and Spare. The projection
+can represent both when its selected concepts establish them.
+
+- "Lineage" is the site's inclusive word, as `docs/site.md` already defines
+  it: the tradition or the discipline. Whether a lineage is a tradition or a
+  discipline, and its display name, wait for the first view that needs them.
+- A glossary term keeps its one lineage: where its definition is sourced
+  from. If a term is found to belong to two, the glossary's shape changes
+  then, by its own decision.
+- An entry's hand-written `lineage:` tags stay as they are. Once concepts are
+  populated, `site check` reports differences between an entry's tags and
+  its computed lineages as notices. Method can account for a difference.
+  Every working uses Spare's method.
 
 ### A strand's operation
 
@@ -193,7 +215,10 @@ reading order, and the parent stays derived from the ID.
 One typed projection resolves every destination to its ID, title, path,
 compact phrase, summary (with fallback), resolved concepts, images, and its
 kind's carried facts and computed relationships. The existing `Quarter` ID
-admits the Hub as a domain. Module and type names are the builder's.
+admits the Hub as a domain. A domain’s aspect comes from `PartFacts::aspect()`.
+Each station in a braid follows its set’s order in that braid: first for
+clearing, second for charging. Stations outside a braid have no strand
+position. Module and type names are the builder's.
 
 Validation does not depend on a consumer. Every destination and every
 supplied reference is resolved and checked, including those no page shows,
@@ -231,8 +256,9 @@ the home page design's.
    one to one between `philosophy.toml` and `philosophy.md`; every card
    directive in `door.md` resolves.
 4. Reported apart from errors: numbered sets with no operation reference,
-   referenced terms with no lineage, and concept gaps where a pass records
-   them.
+   referenced operation terms with no lineage, concept gaps where a pass
+   records them, and differences between an entry’s lineage tags and the lineages
+   computed from its populated concepts.
 5. Voice: every authored string reads clean against `craft/voice/voice.md`.
 6. Feed: enrichment of a published entry leaves every Atom item's identity,
    order, `<published>`, and `<updated>` unchanged, as adding `line` did in
