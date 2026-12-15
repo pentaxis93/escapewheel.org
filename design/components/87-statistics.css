@@ -1,0 +1,13 @@
+/* The Statistics page, with its two totals on one line and tables in
+   the data list's type. */
+.statistics { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
+.statistics h1 { margin: 0 0 var(--space-6); }
+.statistics-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-8) 0 var(--space-4); }
+.statistics-total { font: var(--font-weight-medium) var(--type-data)/1.4 var(--font-data); }
+.statistics-total span { display: block; font-size: var(--type-part); font-variant-numeric: tabular-nums; }
+.statistics table { width: 100%; margin: var(--space-4) 0; border-collapse: collapse; font: var(--type-data)/1.4 var(--font-data); font-variant-numeric: tabular-nums; }
+.statistics th, .statistics td { padding: var(--space-2); border-bottom: 1px solid var(--color-hairline); text-align: start; overflow-wrap: anywhere; }
+.statistics thead th { font: var(--font-weight-medium) var(--type-label)/1.6 var(--font-data); color: var(--color-ink-quiet); }
+.statistics th:not(:first-child), .statistics td:not(:first-child) { text-align: end; }
+.statistics tbody th { font-weight: var(--font-weight-medium); }
+.statistics tr:target { box-shadow: inset 3px 0 0 var(--color-accent); }

@@ -469,6 +469,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         ("colophon", "Colophon"),
         ("install", "Installation"),
         ("approaches", "Approaches"),
+        ("statistics", "Statistics"),
     ] {
         let rel = format!("site/copy/{page}.md");
         match fs::read_to_string(root.join(&rel)) {

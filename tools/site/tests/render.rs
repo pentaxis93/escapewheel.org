@@ -1475,7 +1475,7 @@ fn a_missing_page_leads_back_to_the_map_and_crawlers_have_a_sitemap() {
     let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
     assert_eq!(
         sitemap,
-        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://escapewheel.org/</loc></url>\n<url><loc>https://escapewheel.org/wheel/</loc></url>\n<url><loc>https://escapewheel.org/wheel/hub/</loc></url>\n<url><loc>https://escapewheel.org/wheel/far/</loc></url>\n<url><loc>https://escapewheel.org/method/</loc></url>\n<url><loc>https://escapewheel.org/philosophy/</loc></url>\n<url><loc>https://escapewheel.org/entries/0-salt-and-void/</loc><lastmod>2026-11-26</lastmod></url>\n<url><loc>https://escapewheel.org/glossary/</loc></url>\n<url><loc>https://escapewheel.org/colophon/</loc></url>\n<url><loc>https://escapewheel.org/install/</loc></url>\n<url><loc>https://escapewheel.org/approaches/</loc></url>\n</urlset>\n"
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://escapewheel.org/</loc></url>\n<url><loc>https://escapewheel.org/wheel/</loc></url>\n<url><loc>https://escapewheel.org/wheel/hub/</loc></url>\n<url><loc>https://escapewheel.org/wheel/far/</loc></url>\n<url><loc>https://escapewheel.org/method/</loc></url>\n<url><loc>https://escapewheel.org/philosophy/</loc></url>\n<url><loc>https://escapewheel.org/entries/0-salt-and-void/</loc><lastmod>2026-11-26</lastmod></url>\n<url><loc>https://escapewheel.org/glossary/</loc></url>\n<url><loc>https://escapewheel.org/colophon/</loc></url>\n<url><loc>https://escapewheel.org/install/</loc></url>\n<url><loc>https://escapewheel.org/approaches/</loc></url>\n<url><loc>https://escapewheel.org/statistics/</loc></url>\n</urlset>\n"
     );
 }
 
@@ -4114,6 +4114,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
             "/entries/0-salt-and-void/",
             "/glossary/#hub",
             "/glossary/#zero-point",
+            "/statistics/",
         ]
     );
     assert!(
@@ -4682,6 +4683,198 @@ fn approaches_has_a_twin_and_is_listed() {
     let nav = &home[home.find("<nav aria-label=\"Site\">").unwrap()..];
     let nav = &nav[..nav.find("</nav>").unwrap()];
     assert!(!nav.contains("/approaches/"), "{nav}");
+}
+
+#[test]
+fn statistics_has_its_places_its_twin_and_is_listed() {
+    let s = site();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
+
+    let page = fs::read_to_string(out.join("statistics/index.html"))
+        .expect("render writes statistics/index.html");
+    let article = page.split_once("<article class=\"statistics\"").unwrap().1;
+    let (article, _) = article.split_once("</article>").unwrap();
+    let through_yesterday = "<p>The counts of visitors, sources, countries, languages, and devices cover whole days of Coordinated Universal Time, through yesterday.</p>";
+    let normalized = article.replace('\n', " ");
+    let (earlier, _) = normalized
+        .split_once(through_yesterday)
+        .unwrap_or_else(|| panic!("missing fifth paragraph in {article}"));
+    assert_eq!(earlier.matches("<p>").count(), 4, "{article}");
+    for place in [
+        "data-counts=\"/counts\"",
+        "data-word-not-known=\"Not known\"",
+        "data-word-face=\"face\"",
+        "<h1>Statistics</h1>",
+        "data-count=\"rotations\"",
+        "data-count=\"witnesses\"",
+        "data-list=\"kinds\"",
+        "data-list=\"forms\"",
+        "<h2>By day</h2>",
+        "data-list=\"days\"",
+        "<h2 id=\"pages\">Pages</h2>",
+        "<h2>Visitors</h2>",
+        "data-list=\"names\"",
+        "<h2>Sources</h2>",
+        "data-list=\"sources\"",
+        "<h2>Countries</h2>",
+        "data-list=\"countries\"",
+        "<h2>Languages</h2>",
+        "data-list=\"languages\"",
+        "<h2>Devices</h2>",
+        "data-list=\"devices\"",
+        "href=\"https://db-ip.com\">IP geolocation by DB-IP</a>",
+        "href=\"/counts/index.md\">The counts as text</a>",
+        "No counts yet.",
+    ] {
+        assert!(article.contains(place), "missing {place} in {article}");
+    }
+    assert!(!out.join("counts").exists());
+
+    let copy = fs::read_to_string(s.path().join("site/copy/statistics.md")).unwrap();
+    let twin = read("statistics/index.md");
+    assert!(
+        twin.starts_with(&format!("# Statistics\n\n{}", copy.trim_end())),
+        "{twin}"
+    );
+    for link in [
+        "[The counts as text](/counts/index.md)",
+        "/counts/pages.json",
+        "/counts/site.json",
+        "[IP geolocation by DB-IP](https://db-ip.com)",
+    ] {
+        assert!(twin.contains(link), "missing {link} in {twin}");
+    }
+
+    let llms = read("llms.txt");
+    let optional = llms.split_once("## Optional\n").unwrap().1;
+    let mut lines = optional
+        .lines()
+        .skip_while(|line| !line.starts_with("- [Approaches]"));
+    assert!(lines.next().is_some(), "{optional}");
+    assert_eq!(
+        lines.next(),
+        Some(
+            "- [Statistics](https://escapewheel.org/statistics/index.md): what the server counts for each page, and where the counts are"
+        )
+    );
+    assert_eq!(
+        lines.next(),
+        Some(
+            "- [The counts as text](https://escapewheel.org/counts/index.md): every count of the site and of each page, as Markdown tables"
+        )
+    );
+
+    let sitemap = read("sitemap.xml");
+    assert!(
+        sitemap.contains("<url><loc>https://escapewheel.org/approaches/</loc></url>\n<url><loc>https://escapewheel.org/statistics/</loc></url>"),
+        "{sitemap}"
+    );
+
+    let index: serde_json::Value = serde_json::from_str(&read("assets/search.json")).unwrap();
+    assert!(
+        index
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|record| { record["path"] == "/statistics/" && record["title"] == "Statistics" }),
+        "{index}"
+    );
+}
+
+#[test]
+fn the_statistics_page_lists_every_page_with_a_foot() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    common::unkept_entry(s.path(), 2, "meniscus", "Meniscus");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+
+    let page = fs::read_to_string(out.join("statistics/index.html")).unwrap();
+    let rows: Vec<_> = page
+        .split("<tr id=\"page-")
+        .skip(1)
+        .map(|row| row.split_once("</tr>").unwrap().0)
+        .collect();
+    for (id, addresses, link) in [
+        ("home", "/", "/"),
+        (
+            "entries-0-salt-and-void",
+            "/entries/0-salt-and-void/ /faces/salt-and-void/",
+            "/entries/0-salt-and-void/",
+        ),
+        (
+            "entries-2-meniscus",
+            "/entries/2-meniscus/",
+            "/entries/2-meniscus/",
+        ),
+        ("statistics", "/statistics/", "/statistics/"),
+        ("search", "/search/", "/search/"),
+    ] {
+        let row = rows
+            .iter()
+            .find(|row| row.starts_with(&format!("{id}\"")))
+            .unwrap_or_else(|| panic!("missing page-{id} in {rows:?}"));
+        assert!(
+            row.contains(&format!("data-addresses=\"{addresses}\"")),
+            "{row}"
+        );
+        assert!(row.contains(&format!("href=\"{link}\"")), "{row}");
+    }
+    let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
+    let sitemap_paths: Vec<_> = sitemap
+        .split("<loc>https://escapewheel.org")
+        .skip(1)
+        .map(|url| url.split_once("</loc>").unwrap().0)
+        .collect();
+    let row_paths: Vec<_> = rows
+        .iter()
+        .map(|row| {
+            row.split_once("href=\"")
+                .unwrap()
+                .1
+                .split_once('"')
+                .unwrap()
+                .0
+        })
+        .collect();
+    assert_eq!(
+        row_paths,
+        [sitemap_paths.as_slice(), &["/search/"]].concat()
+    );
+    assert!(out.join("404.html").is_file());
+    assert!(out.join("design/index.html").is_file());
+    assert!(out.join("faces/salt-and-void/index.html").is_file());
+}
+
+#[test]
+fn the_statistics_page_is_searched_by_its_copy_alone() {
+    let s = site();
+    common::two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+
+    let index: serde_json::Value =
+        serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
+            .unwrap();
+    let record = index
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|record| record["path"] == "/statistics/")
+        .expect("search index holds a Statistics record");
+    let text = record["text"].as_str().unwrap();
+    assert!(
+        text.contains("Two counts are kept for each page, side by side."),
+        "{text}"
+    );
+    assert!(
+        !text.contains("Salt & Void") && !text.contains("Approaches"),
+        "{text}"
+    );
 }
 
 /// The page names no maker of the faces' app: the Installation page is the

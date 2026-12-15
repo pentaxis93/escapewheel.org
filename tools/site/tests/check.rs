@@ -2025,6 +2025,26 @@ fn the_installation_pages_copy_keeps_the_copys_rules() {
 }
 
 #[test]
+fn the_statistics_copy_keeps_the_copys_rules() {
+    let s = site();
+    for (copy, error) in [
+        (
+            "## Statistics\n\nText.\n",
+            "its heading Statistics is the page's own title, which the page sets",
+        ),
+        (
+            "# Counts\n\nText.\n",
+            "a level-1 heading, Counts; the page sets its own title, and its copy's headings begin at level 2",
+        ),
+    ] {
+        write(s.path(), "site/copy/statistics.md", copy);
+        has(s.path(), &format!("site/copy/statistics.md: {error}"));
+    }
+    fs::remove_file(s.path().join("site/copy/statistics.md")).unwrap();
+    has(s.path(), "site/copy/statistics.md: cannot be read");
+}
+
+#[test]
 fn the_approaches_copy_holds_the_sentence_checked() {
     let refused = "site/copy/approaches.md: its quotation is not the sentence checked against its source on 2026-12-02; read https://www.lamayeshe.com/advice/benefits-prayer-wheels again, and change the check with the copy";
     let s = site();

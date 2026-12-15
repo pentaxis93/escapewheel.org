@@ -373,6 +373,20 @@ struct Page<'a> {
     hidden: bool,
     /// The destination of a former address, including any section.
     redirect: Option<&'a str>,
+    /// Whether this page has no row on the Statistics page.
+    uncounted: bool,
+    /// The kept face's own address, for an entry.
+    face_path: Option<&'a str>,
+}
+
+impl Page<'_> {
+    /// The addresses whose counts are this page's.
+    fn counted_addresses(&self) -> String {
+        self.face_path.map_or_else(
+            || self.path.to_owned(),
+            |face| format!("{} {face}", self.path),
+        )
+    }
 }
 
 /// What every page is set in: the template, the settings, the mark, the
@@ -409,6 +423,60 @@ const APPROACHES: (&str, &str) = ("/approaches/", "Approaches");
 
 /// What the colophon says of the Approaches page, where it leads to it.
 const APPROACHES_LEADS: &str = "Each face on any screen, as a prayer wheel, and on a watch";
+
+/// The Statistics page's address.
+const STATISTICS: &str = "/statistics/";
+
+/// Its words. Drafts until the operator approves them.
+struct StatisticsWords {
+    #[allow(dead_code, reason = "The navigation is added in Task 4.3")]
+    label: &'static str,
+    title: &'static str,
+    #[allow(dead_code, reason = "The foot link is added in Task 4.3")]
+    foot: &'static str,
+    description: &'static str,
+    listed: &'static str,
+    counts_listed: &'static str,
+    rotations: &'static str,
+    witnesses: &'static str,
+    by_day: &'static str,
+    pages: &'static str,
+    visitors: &'static str,
+    sources: &'static str,
+    countries: &'static str,
+    languages: &'static str,
+    devices: &'static str,
+    none_yet: &'static str,
+    as_text: &'static str,
+    not_known: &'static str,
+    face: &'static str,
+    credit: &'static str,
+    credit_address: &'static str,
+}
+
+const STATISTICS_WORDS: StatisticsWords = StatisticsWords {
+    label: "Statistics",
+    title: "Statistics",
+    foot: "Witnesses",
+    description: "What the server counts for each page of the site: its rotations and its witnesses.",
+    listed: "what the server counts for each page, and where the counts are",
+    counts_listed: "every count of the site and of each page, as Markdown tables",
+    rotations: "Rotations",
+    witnesses: "Witnesses",
+    by_day: "By day",
+    pages: "Pages",
+    visitors: "Visitors",
+    sources: "Sources",
+    countries: "Countries",
+    languages: "Languages",
+    devices: "Devices",
+    none_yet: "No counts yet.",
+    as_text: "The counts as text",
+    not_known: "Not known",
+    face: "face",
+    credit: "IP geolocation by DB-IP",
+    credit_address: "https://db-ip.com",
+};
 
 /// The Wheel's own page: its dial, its domains with their faces, and the
 /// faces with no station, which the home page held until the operator's
@@ -786,6 +854,136 @@ fn search_page(tags: bool) -> String {
     format!(
         "<article class=\"search\">\n<form class=\"search-form\" role=\"search\" action=\"{SEARCH}\" method=\"get\">\n<h1><label for=\"q\">Search</label></h1>\n<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" enterkeyhint=\"search\">\n</form>\n<p class=\"search-status\" role=\"status\"></p>\n<ol class=\"search-results\"></ol>\n<noscript><p class=\"search-note\">Search runs by script. Without it, <a href=\"/wheel/\">the Wheel</a> and <a href=\"/glossary/\">the glossary</a> lead to every page.</p></noscript>\n{tags}</article>\n<script type=\"module\" src=\"/assets/search.js\"></script>\n"
     )
+}
+
+/// A page and the addresses counted together in its Statistics row.
+struct StatisticsRow {
+    path: String,
+    title: String,
+    addresses: String,
+}
+
+impl From<&Page<'_>> for StatisticsRow {
+    fn from(page: &Page<'_>) -> Self {
+        Self {
+            path: page.path.to_owned(),
+            title: page.title.trim_end_matches(" · escapewheel.org").to_owned(),
+            addresses: page.counted_addresses(),
+        }
+    }
+}
+
+/// The fragment the page's foot links to.
+fn statistics_row_id(path: &str) -> String {
+    if path == "/" {
+        "page-home".to_owned()
+    } else {
+        format!("page-{}", path.trim_matches('/').replace('/', "-"))
+    }
+}
+
+/// The heading shared by the counts tables, with a column for the row's label.
+fn statistics_table_head(out: &mut String, columns: &[&str]) {
+    out.push_str("<thead><tr><td></td>");
+    for column in columns {
+        let _ = write!(out, "<th scope=\"col\">{}</th>", escape(column));
+    }
+    out.push_str("</tr></thead>\n");
+}
+
+fn statistics_table(out: &mut String, list: &str, columns: &[&str]) {
+    let _ = writeln!(out, "<table data-list=\"{list}\">");
+    statistics_table_head(out, columns);
+    out.push_str("<tbody></tbody>\n</table>\n");
+}
+
+fn statistics_rows(out: &mut String, pages: &[StatisticsRow]) -> Result<(), String> {
+    let mut ids = BTreeMap::new();
+    for row in pages {
+        let id = statistics_row_id(&row.path);
+        if let Some(first) = ids.insert(id.clone(), &row.path) {
+            return Err(format!(
+                "Statistics: {first} and {} have the same row id {id}",
+                row.path
+            ));
+        }
+        let _ = writeln!(
+            out,
+            "<tr id=\"{}\" data-addresses=\"{}\"><th scope=\"row\"><a href=\"{}\">{}</a></th><td data-count=\"rotations\"></td><td data-count=\"witnesses\"></td></tr>",
+            escape(&id),
+            escape(&row.addresses),
+            escape(&row.path),
+            escape(&row.title),
+        );
+    }
+    Ok(())
+}
+
+fn statistics_page(copy: &str, counts: &str, pages: &[StatisticsRow]) -> Result<String, String> {
+    let words = &STATISTICS_WORDS;
+    let counts = escape(counts);
+    let mut out = format!(
+        "<article class=\"statistics\" data-counts=\"{counts}\" data-word-not-known=\"{}\" data-word-face=\"{}\">\n<h1>{}</h1>\n{copy}<div class=\"statistics-totals\">\n",
+        escape(words.not_known),
+        escape(words.face),
+        escape(words.title),
+    );
+    for (count, label) in [
+        ("rotations", words.rotations),
+        ("witnesses", words.witnesses),
+    ] {
+        let _ = writeln!(
+            out,
+            "<div class=\"statistics-total\">{} <span data-count=\"{count}\"></span></div>",
+            escape(label)
+        );
+    }
+    out.push_str("</div>\n");
+
+    let rotations = [words.rotations];
+    let witnesses = [words.witnesses];
+    let both = [words.rotations, words.witnesses];
+    statistics_table(&mut out, "kinds", &rotations);
+    statistics_table(&mut out, "forms", &both);
+    let _ = writeln!(out, "<h2>{}</h2>", escape(words.by_day));
+    statistics_table(&mut out, "days", &both);
+
+    let _ = writeln!(
+        out,
+        "<h2 id=\"pages\">{}</h2>\n<table data-list=\"pages\">",
+        escape(words.pages)
+    );
+    statistics_table_head(&mut out, &both);
+    out.push_str("<tbody>\n");
+    statistics_rows(&mut out, pages)?;
+    out.push_str("</tbody>\n</table>\n");
+
+    for (list, heading, columns) in [
+        ("names", words.visitors, rotations.as_slice()),
+        ("sources", words.sources, both.as_slice()),
+        ("countries", words.countries, both.as_slice()),
+        ("languages", words.languages, both.as_slice()),
+        ("devices", words.devices, witnesses.as_slice()),
+    ] {
+        let _ = writeln!(out, "<section>\n<h2>{}</h2>", escape(heading));
+        statistics_table(&mut out, list, columns);
+        if list == "countries" {
+            let _ = writeln!(
+                out,
+                "<p><a href=\"{}\">{}</a></p>",
+                escape(words.credit_address),
+                escape(words.credit)
+            );
+        }
+        out.push_str("</section>\n");
+    }
+    let _ = writeln!(
+        out,
+        "<p><a href=\"{counts}/index.md\">{}</a></p>\n<p hidden>{}</p>\n</article>",
+        escape(words.as_text),
+        escape(words.none_yet)
+    );
+    Ok(out)
 }
 
 fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
@@ -3529,11 +3727,11 @@ mod twin {
 
     use super::{
         APPROACHES, Apart, DestinationId, Destinations, Entry, Face, Facet, Faceted, INSTALL, Kept,
-        Layers, METHOD, Part, STATIONS, Settings, Station, TAGS, Tagged, Term, Use, Words,
-        apart_step, as_typed, code, common, count_word, day, describe, domains_heading, entries_of,
-        entry_path, face_path, faces_named_md, facet_path, format_words, named, number,
-        package_link, part_path, place, song_path, stands, station_md, station_path, station_title,
-        tag_path, titled, woven,
+        Layers, METHOD, Part, STATIONS, STATISTICS, STATISTICS_WORDS, Settings, Station, TAGS,
+        Tagged, Term, Use, Words, apart_step, as_typed, code, common, count_word, day, describe,
+        domains_heading, entries_of, entry_path, face_path, faces_named_md, facet_path, format_words,
+        named, number, package_link, part_path, place, song_path, stands, station_md, station_path,
+        station_title, tag_path, titled, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -4122,6 +4320,17 @@ mod twin {
         out
     }
 
+    pub fn statistics(copy: &str, counts: &str) -> String {
+        let words = &STATISTICS_WORDS;
+        let mut out = page(words.title, copy);
+        let _ = write!(
+            out,
+            "\n[{}]({counts}/index.md)\n\n- [{counts}/pages.json]({counts}/pages.json)\n- [{counts}/site.json]({counts}/site.json)\n\n[{}]({})\n",
+            words.as_text, words.credit, words.credit_address,
+        );
+        out
+    }
+
     /// `/llms.txt`: the site's own line, then the twins, in the path's order.
     pub fn llms(
         settings: &Settings,
@@ -4189,6 +4398,13 @@ mod twin {
         let _ = write!(
             out,
             "\n## Optional\n\n- [Glossary]({origin}/glossary/index.md): the technical vocabulary, with its sources in the traditions\n- [Colophon]({origin}/colophon/index.md): how the faces are kept and drawn\n- [Installation]({origin}/install/index.md): how a face reaches a watch, and each face's package\n- [Approaches]({origin}/approaches/index.md): each face's own address, the prayer wheel, and the route to a watch\n"
+        );
+        let words = &STATISTICS_WORDS;
+        let counts = &settings.counts;
+        let _ = writeln!(
+            out,
+            "- [{}]({origin}{STATISTICS}index.md): {}\n- [{}]({origin}{counts}/index.md): {}",
+            words.title, words.listed, words.as_text, words.counts_listed,
         );
         if entries.iter().any(|(e, _)| !e.facts.tags.is_empty()) {
             let _ = writeln!(
@@ -4428,24 +4644,15 @@ fn robots(settings: &Settings) -> String {
 /// `/sitemap.xml`: every page's address, in the path's order, with an
 /// entry's latest publication, correction, or addition as its last change.
 /// Nothing in it comes from the time of the build.
-fn sitemap(
-    settings: &Settings,
+/// The published addresses in sitemap order, with the days the entries changed.
+fn sitemap_pages(
     parts: &[Part],
     entries: &[(Entry, Option<Face>)],
     essays: &[Essay],
     stations: &StationPages<'_>,
-) -> String {
-    let origin = escape(&settings.origin);
-    let mut out = String::from(
-        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
-    );
-    let mut url = |path: &str, changed: Option<String>| {
-        let _ = write!(out, "<url><loc>{origin}{}</loc>", escape(path));
-        if let Some(day) = changed {
-            let _ = write!(out, "<lastmod>{day}</lastmod>");
-        }
-        out.push_str("</url>\n");
-    };
+) -> Vec<(String, Option<String>)> {
+    let mut pages = Vec::new();
+    let mut url = |path: &str, changed| pages.push((path.to_owned(), changed));
     url("/", None);
     url(WHEEL.0, None);
     if !stations.is_empty() {
@@ -4479,6 +4686,22 @@ fn sitemap(
     url("/colophon/", None);
     url(INSTALL.0, None);
     url(APPROACHES.0, None);
+    url(STATISTICS, None);
+    pages
+}
+
+fn sitemap(settings: &Settings, pages: &[(String, Option<String>)]) -> String {
+    let origin = escape(&settings.origin);
+    let mut out = String::from(
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
+    );
+    for (path, changed) in pages {
+        let _ = write!(out, "<url><loc>{origin}{}</loc>", escape(path));
+        if let Some(day) = changed {
+            let _ = write!(out, "<lastmod>{day}</lastmod>");
+        }
+        out.push_str("</url>\n");
+    }
     out.push_str("</urlset>\n");
     out
 }
@@ -4520,7 +4743,7 @@ fn to_twins(text: &str, twins: &BTreeSet<String>) -> String {
 }
 
 /// Writes a page and, when it has one, its twin.
-fn emit(
+fn write_page_and_twin(
     out: &Path,
     frame: &Frame,
     meta: &Page,
@@ -4816,6 +5039,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             "/colophon/",
             INSTALL.0,
             APPROACHES.0,
+            STATISTICS,
             "/glossary/",
         ]
         .into_iter()
@@ -4845,6 +5069,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // tags. The tags' pages, the specimen and a page kept out of search
     // results are not searched.
     let records: RefCell<Vec<Record>> = RefCell::new(Vec::new());
+    let statistics_rows = RefCell::new(Vec::new());
     // The names of every station and every face, which the Wheel's page's
     // record leaves to the pages that hold them.
     let known: Vec<String> = parts
@@ -4854,6 +5079,9 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .chain(entries.iter().map(|(e, _)| e.facts.name.clone()))
         .collect();
     let emit = |meta: &Page, content: &str, twin: Option<&str>| {
+        if !meta.uncounted {
+            statistics_rows.borrow_mut().push(StatisticsRow::from(meta));
+        }
         if !meta.hidden && !of_tags(meta.path) && meta.path != "/design/" {
             let title = meta.title.trim_end_matches(" · escapewheel.org");
             let tags = entries
@@ -4878,7 +5106,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 tags,
             });
         }
-        emit(out, &frame, meta, content, twin).map_err(one)
+        write_page_and_twin(out, &frame, meta, content, twin).map_err(one)
     };
 
     // Which terms each page uses, in the path's order: the glossary's
@@ -5348,6 +5576,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         let alt = face_alt(entry);
         let part = place.as_ref().map(|p| part_path(p.part));
         let published = day(&entry.facts.published);
+        let kept_face = face.map(face_path);
         emit(
             &Page {
                 path: &path,
@@ -5360,8 +5589,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 twin: true,
                 part: part.as_deref(),
                 published: Some(&published),
-                hidden: false,
-                redirect: None,
+                face_path: kept_face.as_deref(),
+                ..Page::default()
             },
             &content,
             Some(&twin::entry(
@@ -5518,26 +5747,87 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         &glossary,
         Some(&twin::glossary(&terms, &uses)),
     )?;
-    let mut records = {
-        let mut gathered = records.borrow_mut();
-        gathered.retain(|r| r.path != "/glossary/");
-        std::mem::take(&mut *gathered)
+    if mode.preview {
+        let specimen = read(root, "design/specimen/specimen.html").map_err(one)?;
+        emit(
+            &Page {
+                path: "/design/",
+                title: "Specimen · escapewheel.org",
+                description: "The design system's specimen, for review.",
+                card: home_card,
+                uncounted: true,
+                ..Page::default()
+            },
+            &specimen,
+            None,
+        )?;
+        for line in read(root, "design/specimen/faces.txt")
+            .map_err(one)?
+            .lines()
+        {
+            let name = line.trim();
+            if !name.is_empty() && !out.join("faces").join(name).exists() {
+                copy_face(root, name, out).map_err(one)?;
+            }
+        }
+    }
+    let search_meta = Page {
+        path: SEARCH,
+        title: "Search · escapewheel.org",
+        description: "Search the grimoire.",
+        card: home_card,
+        hidden: true,
+        ..Page::default()
     };
-    records.append(&mut defined);
-    write(out, "assets/search.json", search_index(&records).as_bytes()).map_err(one)?;
-    let search = page(
+    let statistics_title = format!("{} · escapewheel.org", STATISTICS_WORDS.title);
+    let statistics_meta = Page {
+        path: STATISTICS,
+        title: &statistics_title,
+        description: STATISTICS_WORDS.description,
+        card: home_card,
+        twin: true,
+        ..Page::default()
+    };
+    let mut statistics_rows = statistics_rows.into_inner();
+    statistics_rows.push(StatisticsRow::from(&statistics_meta));
+    statistics_rows.push(StatisticsRow::from(&search_meta));
+    let sitemap_pages = sitemap_pages(parts, entries, essays, &stations);
+    let sitemap_order: BTreeMap<_, _> = sitemap_pages
+        .iter()
+        .enumerate()
+        .map(|(i, (path, _))| (path.as_str(), i))
+        .collect();
+    statistics_rows.sort_by_key(|row| {
+        sitemap_order
+            .get(row.path.as_str())
+            .copied()
+            .unwrap_or(usize::MAX)
+    });
+
+    let copy = read(root, "site/copy/statistics.md").map_err(one)?;
+    let copy_html = markdown::render(&copy).map_err(one)?;
+    let statistics =
+        statistics_page(&copy_html, &settings.counts, &statistics_rows).map_err(one)?;
+    write_page_and_twin(
+        out,
         &frame,
-        &Page {
-            path: SEARCH,
-            title: "Search · escapewheel.org",
-            description: "Search the grimoire.",
-            card: home_card,
-            hidden: true,
-            ..Page::default()
-        },
-        &search_page(!tagged.is_empty()),
+        &statistics_meta,
+        &statistics,
+        Some(&twin::statistics(&copy, &settings.counts)),
     )
     .map_err(one)?;
+
+    let mut records = records.into_inner();
+    records.retain(|r| r.path != "/glossary/");
+    records.append(&mut defined);
+    records.push(Record {
+        path: STATISTICS.to_owned(),
+        title: STATISTICS_WORDS.title.to_owned(),
+        text: text_of(&copy_html, &[]),
+        tags: Vec::new(),
+    });
+    write(out, "assets/search.json", search_index(&records).as_bytes()).map_err(one)?;
+    let search = page(&frame, &search_meta, &search_page(!tagged.is_empty())).map_err(one)?;
     write(out, "search/index.html", search.as_bytes()).map_err(one)?;
 
     // A missing page leads back to the directory of the Wheel's zones.
@@ -5553,6 +5843,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             description: "Nothing is kept at this address.",
             card: home_card,
             hidden: true,
+            uncounted: true,
             ..Page::default()
         },
         &missing,
@@ -5562,7 +5853,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     write(
         out,
         "sitemap.xml",
-        sitemap(settings, parts, entries, essays, &stations).as_bytes(),
+        sitemap(settings, &sitemap_pages).as_bytes(),
     )
     .map_err(one)?;
     write(out, "robots.txt", robots(settings).as_bytes()).map_err(one)?;
@@ -5583,29 +5874,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     )
     .map_err(one)?;
 
-    if mode.preview {
-        let specimen = read(root, "design/specimen/specimen.html").map_err(one)?;
-        emit(
-            &Page {
-                path: "/design/",
-                title: "Specimen · escapewheel.org",
-                description: "The design system's specimen, for review.",
-                card: home_card,
-                ..Page::default()
-            },
-            &specimen,
-            None,
-        )?;
-        for line in read(root, "design/specimen/faces.txt")
-            .map_err(one)?
-            .lines()
-        {
-            let name = line.trim();
-            if !name.is_empty() && !out.join("faces").join(name).exists() {
-                copy_face(root, name, out).map_err(one)?;
-            }
-        }
-    }
     // The host serves the audio; the render writes nothing under its path.
     if out.join(settings.audio.trim_start_matches('/')).exists() {
         return Err(vec![format!(
@@ -5654,6 +5922,22 @@ mod tests {
         assert_eq!(home_count(1, "station"), "1 station");
         assert_eq!(home_count(0, "published face"), "0 published faces");
         assert_eq!(home_count(1, "published face"), "1 published face");
+    }
+
+    #[test]
+    fn two_pages_with_one_row_id_are_refused() {
+        let pages = ["/one/two/", "/one-two/"].map(|path| {
+            StatisticsRow::from(&Page {
+                path,
+                title: "Test page",
+                ..Page::default()
+            })
+        });
+        let error = statistics_rows(&mut String::new(), &pages).unwrap_err();
+        assert_eq!(
+            error,
+            "Statistics: /one/two/ and /one-two/ have the same row id page-one-two"
+        );
     }
 
     #[test]
