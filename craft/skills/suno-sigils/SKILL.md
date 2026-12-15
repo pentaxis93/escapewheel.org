@@ -521,6 +521,9 @@ exact title case, with four items beneath it:
 
 - *Lineage and voice:* the grammar the song stands in, its form, its voice,
   and what accompanies the voice.
+  Where the audited keeper makes its genre or form clear, name what is
+  heard in this item so the entry assembler can give the recording its
+  short genre label.
 - *Parametric encoding:* the mark's rule, in the terms of the published
   lyric: its reading, its carrier, and the form the formula takes, so that
   a reader holding the mark from the `Symbolic Reduction` can work it

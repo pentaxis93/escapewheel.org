@@ -158,8 +158,10 @@ record the change.
 
 `site/copy/philosophy.md` holds the pages in reading order. Text before
 the first level-1 title appears above the index at `/philosophy/`. A page
-starts with `# Title {#id}`, then a blank line, a blockquote with its one
-plain descriptive line, another blank line, and its body. The title is
+starts with `# Title {#id}`, then a blank line and its body. The
+companion `site/copy/philosophy.toml` holds a table for each essay ID,
+including a required plain `line` used as its subtitle. `site check`
+requires the essay and table IDs to match exactly. The title is
 free to change while the explicit ID keeps the address
 `/philosophy/<id>/`. An ID of the form `parent/concept` gives a concept a
 page under an earlier one. Level-2 and level-3 headings name sections
@@ -921,14 +923,51 @@ Each uses `source = { cite = "Passage", url = "https://…" }` to link a
 public source beside its line. Station and Quarter copy links the
 glossary where it takes up a term and cites the passage it draws on.
 
-The renderer looks up a card by its kind and ID. A working uses its
-entry slug, a station its number, a Quarter its domain slug, and a
-Philosophy page its manuscript ID. The lookup supplies the source's
-title, canonical path, and plain line. For example, station `1`
-selects Strength and Philosophy's `magic-as-technique/one-mind` selects
-One mind. A page can link to these routes in either edition from the
-same metadata. The Markdown renderer turns an HTML route into its
-sibling `index.md` when the destination has a twin.
+### Destination metadata
+
+The welcome, page descriptions, and `llms.txt` read from the same
+checked destination records. A working uses its entry slug, a station
+its number, a domain its slug, and a Philosophy essay its manuscript
+ID. The welcome's `quarter` rows select the four Quarters.
+
+| Destination | File | Compact phrase |
+| --- | --- | --- |
+| Working | `entries/<n>-<face>/entry.toml` | `line` |
+| Station with an account | Its station table in `site/wheel/` | `caption`, or `line` if absent |
+| Hub or Quarter | Its domain's TOML in `site/wheel/` | `line`, or `theme` if absent |
+| Philosophy essay | Its ID table in `site/copy/philosophy.toml` | Required `line` |
+
+Each record can supply `summary` for `llms.txt` and the page's
+description. It falls back to the compact phrase. A working's page
+description still uses the station introduction. The welcome cards
+and page subtitles use compact phrases. The station ledger keeps its
+own `line`. A station without an account has its metadata and
+relationships checked even while its page and index entry are absent.
+
+`concepts` lists the exact canonical names from `site/glossary.toml`
+that the destination develops, embodies, or depends on. A reference
+gives the term's glossary anchor and leaves the prose's first-use links
+and locators alone. A destination's lineages are the source lineages
+of these terms in glossary order. A term marked as the site's own
+carries that fact. Once a working names concepts, a difference between
+their lineages and its `lineage:` tags appears as a notice. `images`
+lists concrete touchstones for the destination. Both lists may be
+empty.
+
+A braided set can name its `operation` by canonical glossary name.
+The term must agree with the heading. `site check` reports a notice
+for each numbered strand awaiting a reference and each referenced
+operation that has no lineage. A population pass can keep unsettled
+concepts in optional `site/concept-gaps.toml` with a `[[gap]]` table
+for each exact destination `path` and plain `candidate`. A valid gap
+is a notice until the pass resolves it.
+
+`site check` checks all supplied metadata, including records absent
+from the welcome. Text is plain NFC on one nonempty line, with no
+duplicate list items or concept identities. A summary holds at most
+280 characters. A song's optional `style` holds at most 48 characters
+and describes the finished recording. The [entry routine](new-entry.md#5-write-the-entry)
+gives the drafting and glossary steps.
 
 ### A station's faces
 
@@ -1110,6 +1149,9 @@ syndicated. A second correction on the day of the first does not move
 A face published at a station that already held one opens its item with a
 line naming its chord. A change of arrangement, as a new order of an
 entry's sections, is not a correction and moves no `<updated>`.
+Adding a summary, concepts, images, or a song style to a published
+entry keeps its feed item and its dates. Correct a false claim in this
+metadata by the [entry correction routine](new-entry.md#correcting-a-published-entry).
 
 ### What follows a change here
 

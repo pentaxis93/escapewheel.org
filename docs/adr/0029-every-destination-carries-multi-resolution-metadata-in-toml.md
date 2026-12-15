@@ -1,12 +1,12 @@
-# Every destination carries multi-resolution metadata in TOML, and its structural facts come from the graph
+# 29. Every destination carries multi-resolution metadata in TOML, and its structural facts come from the graph
 
 Date: 2026-12-15
 
 ## Status
 
-Accepted with the design. This draft takes its number in the ADR sequence at integration.
+Accepted.
 
-Amends [ADR 0019](../../adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md):
+Amends [ADR 0019](0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md):
 a Philosophy essay's line and its other metadata move from the manuscript
 into a companion TOML file, and every addressable destination carries
 multi-resolution metadata projected through one typed destination model
@@ -24,7 +24,7 @@ anything placed wrongly.
 On December 14, 2026, the site introduced destination-owned card metadata so
 that a working, a station, a Quarter, or a Philosophy essay supplies its own
 title, canonical path, and short description wherever the site links to it
-([station pages design](../specs/2026-12-14-station-pages-design.md)).
+([station pages design](../superpowers/specs/2026-12-14-station-pages-design.md)).
 In `tools/site/src/render.rs`, that lookup collapsed all four kinds of
 destination into one flat record (`title`, `path`, `line`, and an optional
 `aspect`).
@@ -39,11 +39,9 @@ than typed TOML. And nothing recorded which concepts a destination is about,
 so the connections among destinations, which the site exists to discover,
 were invisible to its structure.
 
-The operator chose, on 2026-12-15, to design this metadata as the site's own
-layer before the home page is redesigned on top of it as its first consumer.
-Reason: the site's structure is how its knowledge is found and kept honest,
-so it is designed first and populated incrementally, and pages are views onto
-it.
+On 2026-12-15, the metadata schema was placed ahead of the welcome's card
+design so that pages can read from a common checked source while the
+descriptions are populated in passes.
 
 ## Decision
 
@@ -56,8 +54,9 @@ facts through and computing its relationships from them.
 - **Authored description has two scales, each with one job.** A compact
   phrase (a station's `caption`, a working's or domain's or essay's `line`)
   for subtitles and tight lists, and a `summary` of one or two concrete
-  sentences that introduce the destination to a visitor who has not opened
-  it, for cards, `<meta>` descriptions, and `llms.txt`.
+  sentences to introduce the destination. The current welcome uses the
+  compact phrase. `llms.txt` and the page descriptions for stations, domains,
+  and essays use the summary, with the compact phrase as a fallback.
 - **A destination names the concepts it is about by the glossary.**
   `concepts` lists glossary terms by their canonical `name`, so that two
   destinations about one concept are linked in the graph and `site check`
@@ -68,13 +67,11 @@ facts through and computing its relationships from them.
 - **Lineage flows through concepts.** A destination's lineages are computed
   from the glossary terms it names: several, one, or none, never typed. No
   destination carries a lineage or tradition field, since a working may hold
-  several lineages at once and one field would force them into one box. The
-  operator decided this on 2026-12-15. Reason: the meeting of lineages in a
-  working is part of what the site's graph exists to show, and computing it
-  from concepts keeps it true and typed once. The existing entry lineage
-  tags remain authoritative for what they say. Once an entry names concepts,
-  differences between its tags and the lineages drawn from those concepts
-  appear as notices. The first view that needs a lineage’s kind and display
+  several lineages at once. Computing them from concepts keeps each
+  definition's source in the glossary, where it is already recorded. An
+  entry's lineage tags retain their own meaning. Once an entry names
+  concepts, differences between its tags and the lineages drawn from those
+  concepts appear as notices. The first view that needs a lineage’s kind and display
   name will define them.
 - **A destination may carry images, which are not concepts.** `images` is an
   optional short list of concrete touchstones, such as a figure, a scene, or
@@ -92,8 +89,8 @@ facts through and computing its relationships from them.
   domain, strand, position within its braid, and faces follow from the
   Wheel. A working's station and an essay's place in its series follow
   from their sources. The projection computes these relationships, consistent with
-  [ADR 0013](../../adr/0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md)
-  and [ADR 0017](../../adr/0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md).
+  [ADR 0013](0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md)
+  and [ADR 0017](0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md).
 - **Philosophy takes a companion TOML file** keyed by essay ID, holding each
   essay's line and new metadata. The manuscript stays the authority for
   titles and reading order.
@@ -107,12 +104,12 @@ facts through and computing its relationships from them.
   its structural claims intact, does not set `corrected` and does not move
   Atom instants, as adding `line` to every published entry did on 2026-12-14.
   Correcting a false claim a working's metadata makes remains a correction
-  under [ADR 0014](../../adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md).
+  under [ADR 0014](0014-the-site-keeps-nothing-that-is-no-longer-true.md).
 
 ## Consequences
 
 - `tools/site` gains one typed destination projection, written in Rust by
-  [ADR 0002](../../adr/0002-machinery-built-for-escapewheel-org-is-written-in-rust.md),
+  [ADR 0002](0002-machinery-built-for-escapewheel-org-is-written-in-rust.md),
   replacing the flat lookup in `render.rs`.
 - The glossary becomes the graph's vocabulary as well as the entries'. Until
   the glossary pass is extended beyond an entry, concepts are drawn from the
@@ -120,11 +117,12 @@ facts through and computing its relationships from them.
   than written as a free string or an unsourced term.
 - A station's membership in the Wheel and the existence of its page stay
   distinct: every station's facts resolve, and only a station with a page is
-  a destination ([ADR 0018](../../adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md),
-  [ADR 0027](../../adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)).
+  a destination ([ADR 0018](0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md),
+  [ADR 0027](0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)).
   A working apart from the Wheel has no station, domain, or strand.
-- The Hub becomes addressable as a domain alongside the four Quarters, and
-  workings become selectable alongside stations, domains, and essays.
+- The projection exposes the Hub alongside the four Quarters and gives
+  views one lookup for workings, stations, domains, and essays. The
+  welcome's existing Quarter rows continue to select the four Quarters.
 - Existing URLs, station page routes, Philosophy redirects, moved fragment
   bookmarks, share cards, and feed instants remain unchanged.
 - Page layouts, starting with the home page's cards, are specified separately

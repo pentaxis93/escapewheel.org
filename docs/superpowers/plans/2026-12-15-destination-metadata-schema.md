@@ -21,12 +21,11 @@ and Playwright fixtures.
 The plan has one delivery part in escapewheel.org. Tasks 1–5 prepare the patch, and task 6
 merges, publishes, and verifies it.
 
-## 1. Establish the baseline after Statistics part 4
+## 1. Establish the baseline on canonical main
 
-- [ ] Start the build from canonical `main` after Statistics part 4 has merged. Reapply the plan and
-      spec commit to that base. Read the updated sites of the functions below, particularly
-      `check::check`, the part and Philosophy render loops, and the site templates. Check the
-      current ADR index. Use the first free ADR number at integration.
+- [ ] Start the build from canonical `main`. Reapply the plan and spec commits if needed. Read
+      `check::check`, the domain and Philosophy render loops, and the site templates. Reserve
+      ADR 0029 for this change and ADR 0028 for the Statistics decision.
 - [ ] Run `cargo test -p site` and `bin/check` from the physical repository root. Prepare Node 24,
       corepack, Chromium and Chromium headless shell for the pinned Playwright version, and ffmpeg
       and ffprobe according to `AGENTS.md`. Keep the baseline report and render under the change's
@@ -296,7 +295,7 @@ merges, publishes, and verifies it.
 ## 5. Carry the fields through the entry routine
 
 **Files** `docs/new-entry.md`, `docs/site.md`, `craft/skills/suno-sigils/SKILL.md`,
-`craft/docs/workflows.md`, the [draft decision record](2026-12-15-destination-metadata-schema-adr-draft.md),
+`craft/docs/workflows.md`, [ADR 0029](../../adr/0029-every-destination-carries-multi-resolution-metadata-in-toml.md),
 ADR 0019, `README.md`, and `docs/superpowers/specs/2026-12-15-destination-metadata-schema-design.md`.
 
 - [ ] Read the source schema, the current entry routine, and the craft's instructions before
@@ -323,12 +322,9 @@ ADR 0019, `README.md`, and `docs/superpowers/specs/2026-12-15-destination-metada
   informational tag comparison alongside the concept rules. Link the entry assembly steps for
   editorial decisions. Describe the entry enrichment and correction rule beside the existing
   Atom policy.
-- [ ] Move the draft decision record to `docs/adr/` with the next free number and the filename
-  stem `every-destination-carries-multi-resolution-metadata-in-toml`. Put the number in its
-  heading and set its Status to Accepted. Update its links for the new directory, the spec’s
-  status and outputs, and this plan’s link to the record. Add its index row. Date ADR 0019’s
-  amendment in its Status and in the amendment paragraph with the new ADR backlink. Update the date in ADR
-  0019's README row. Confirm that the metadata ADR's technical statement about `llms.txt`
+- [ ] File the decision as ADR 0029 and index it in the README. Date ADR 0019's amendment
+  in its Status and in the amendment paragraph with the new ADR backlink. Update the date
+  in ADR 0019's README row. Confirm that the metadata ADR's technical statement about `llms.txt`
   agrees with the summary choice.
 - [ ] Run `python3 craft/bin/check`, `sh tools/test/test-adr-index.sh`, and `git diff --check`.
   Read the updated procedure from draft handoff to publication. Check that the genre label
@@ -350,7 +346,7 @@ ADR 0019, `README.md`, and `docs/superpowers/specs/2026-12-15-destination-metada
       whole diff reviewed read-only by Gemini through `agy`. Ask the reviewer to check the design
       coverage, the source/check/render dependency direction, privacy, output diffs, and evidence
       from `bin/check`. Confirm the model family from the actual run transcript. Resolve findings
-      and recheck the final revision. Confirm the final ADR number against canonical main and merge
+      and recheck the final revision. Confirm ADR 0029 against canonical main and merge
       outside the crafting circle's hours.
 - [ ] From the seed's canonical main, run the publishing procedure in [the site
       reference](../../site.md#publishing). Check the publication's main commit and served state. On

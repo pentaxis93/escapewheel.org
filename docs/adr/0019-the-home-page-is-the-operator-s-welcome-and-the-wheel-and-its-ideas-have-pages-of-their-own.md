@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-13, and 2026-12-14.
+Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-13, 2026-12-14, and 2026-12-15.
 
 Recorded on 2026-12-06 from the brief of the change welcome-philosophy and
 the operator's reading of its Philosophy page, each decision with its time
@@ -137,6 +137,11 @@ to a working, a station, a Quarter, or an essay. The latest entry and
 the three earlier songs follow the order of the Atom feed, so publishing
 an entry also brings the home page up to date. The feed carries both
 the entries and their music and is the way to follow new workings.
+
+Amended 2026-12-15 by [ADR 0029](0029-every-destination-carries-multi-resolution-metadata-in-toml.md). Philosophy's manuscript
+keeps essay titles and their reading order. Its companion TOML holds the
+lines and other descriptions, so the welcome, the essay page, and the
+Markdown directory can read checked metadata by the same essay ID.
 
 ## Context
 

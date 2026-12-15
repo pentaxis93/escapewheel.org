@@ -679,7 +679,7 @@ pub struct PartFacts {
     /// Its hour, as `Dawn`.
     pub hour: Option<String>,
     pub theme: String,
-    /// The Quarter's short description in plain language.
+    /// The domain's compact phrase in plain language.
     pub line: Option<String>,
     /// Its anchor seeds, in order: what stands in it before its passes are
     /// worked out. A seed is not a station, and carries no number.

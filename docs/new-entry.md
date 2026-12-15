@@ -503,10 +503,27 @@ reported under section 10.
 `tags` from `working.toml`, in its order, and `[song]` as above, which
 stands last, after every top-level key, `library` included. Give it a
 short `line` in plain text after `name`. It introduces the working on
-the welcome and gives the reader what distinguishes this working from
-the others at its station. Read it against the voice reference with
-the rest of the entry. A word of a tag shown otherwise than written
-gains its line in `site/tags.toml`.
+the welcome and distinguishes it from the others at its station. From
+the public draft and sealed face, give it a `summary` of one or two
+sentences for a visitor opening it for the first time, and list concrete
+touchstones in `images`. Put these after `line`, and read them against
+the voice reference with the rest of the entry.
+
+Keep candidate concepts for step 7. A working names what it develops,
+embodies, or depends on. Unison, for example, discusses the vāyus to
+explain the reach of its synthesis beyond them, so they stay out of its
+concepts.
+
+For a song, read the recording-derived *Lineage and voice* in
+`entry/song-crafting.md` and the public credit carried by `working.toml`.
+Where the finished keeper's genre is clear from those sources, give
+`[song]` a `style` of two to four words after `title`. Keep the existing
+credit. When the evidence leaves the genre unsettled, omit `style` and
+report the gap in step 10. The generation style stays in the working's
+private record.
+
+A word of a tag shown otherwise than written gains its line in
+`site/tags.toml`.
 Then, in the same change and in this order, the face joins its station and
 the Escape Wheel:
 
@@ -658,6 +675,13 @@ every term that is read by then; a term still unread follows as a quick
 revision, and the closing mail names it. The pass's report goes into the
 patch's description and into that mail.
 
+Confirm the candidates from step 5 against the glossary after this
+pass. Write their exact canonical names in the top-level `concepts`
+list before `[song]`. Report a candidate without a settled glossary
+term as a gap. A pass that keeps a gap in the tree uses the
+[destination metadata format](site.md#destination-metadata).
+An unsettled concept leaves publication free to proceed.
+
 ## 8. Check, look, and patch
 
 Repeat the comparison after the glossary pass and after the final voice
@@ -782,6 +806,10 @@ calls itself a revision, correction, fix, or update of an earlier face of
 its station), mail the liaison once, listing
 each gap with what the site took instead, so that it is carried back into
 the skills that write the folder.
+
+Include candidates the glossary could not settle and a song genre the
+keeper's handoff could not establish. Describe the missing evidence
+in public terms.
 
 For missing instructions include the casting, the missing part, and
 whether it needs recovery or composition. Give no private text. After

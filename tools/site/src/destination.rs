@@ -15,6 +15,7 @@ use crate::source::{self, Entry, Face, Part, Philosophy, Seed, Set, Song, Statio
 pub enum DestinationId {
     Working(String),
     Station(u32),
+    /// A domain slug, including the Hub.
     Quarter(String),
     Philosophy(String),
 }
@@ -56,6 +57,7 @@ pub enum DestinationKind {
     Domain(Domain),
     Philosophy {
         parent: Option<String>,
+        /// Zero-based position in the manuscript's reading order.
         position: usize,
     },
 }
@@ -86,6 +88,7 @@ pub struct StationFacts {
     pub strand_position: Option<StrandPosition>,
     pub line: Option<String>,
     pub caption: Option<String>,
+    /// Working identities in casting order.
     pub faces: Vec<DestinationId>,
 }
 

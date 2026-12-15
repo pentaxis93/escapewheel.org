@@ -75,3 +75,7 @@ The rules every section shares are in `archetypal-invocation`'s
 `archetypal-invocation`. `archetypal-correspondences` seeds the tags,
 `pujie-sigils` refines them, and the build's act writes them. The city's
 entry routine sets the song's group of Morphology after the face's.
+
+The song's *Lineage and voice* handoff names the genre or form heard in
+the audited keeper when it is clear. The city reads that handoff and
+the keeper's credit when it assembles the entry's short genre label.

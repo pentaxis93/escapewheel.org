@@ -7,7 +7,7 @@ Home: escapewheel.org
 Date: 2026-12-15
 
 Status: Approved design. See the
-[destination metadata decision record](../plans/2026-12-15-destination-metadata-schema-adr-draft.md).
+[destination metadata decision record](../../adr/0029-every-destination-carries-multi-resolution-metadata-in-toml.md).
 
 ## Intent
 
@@ -233,8 +233,8 @@ the home page design's.
 
 - `<meta name="description">` on station, Quarter, Hub, and Philosophy pages
   uses the summary with its fallback. Entry pages keep `introduce()`.
-- `llms.txt` (ADR 0009) reads the projection. Whether it lists the compact
-  phrase or the summary is the builder's, held by a test.
+- `llms.txt` (ADR 0009) reads the projection. Its listings use the effective
+  summary.
 - The current home page renders through the projection with no visual change
   beyond the one Philosophy line above.
 - The craft's entry routine composes a new working's public `summary`,
