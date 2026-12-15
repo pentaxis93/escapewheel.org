@@ -429,10 +429,8 @@ const STATISTICS: &str = "/statistics/";
 
 /// Its words. Drafts until the operator approves them.
 struct StatisticsWords {
-    #[allow(dead_code, reason = "The navigation is added in Task 4.3")]
     label: &'static str,
     title: &'static str,
-    #[allow(dead_code, reason = "The foot link is added in Task 4.3")]
     foot: &'static str,
     description: &'static str,
     listed: &'static str,
