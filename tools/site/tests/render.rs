@@ -2802,6 +2802,7 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
     let domains = read("philosophy/the-five-domains/index.html");
     assert!(domains.contains("class=\"dial-figure\""));
     assert_eq!(domains.matches("<span class=\"line\">").count(), 8);
+    let statistics = read("statistics/index.html");
     for (old, to) in [
         ("clarke-read-backwards", "magic-as-technique"),
         ("engineering", "magic-as-technique/an-idea-met-again"),
@@ -2815,9 +2816,13 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
         assert!(page.contains(&format!("http-equiv=\"refresh\" content=\"0; url={to}\"")));
         assert!(page.contains(&format!("href=\"{to}\"")));
         assert!(page.contains("name=\"robots\" content=\"noindex\""));
+        assert!(
+            !page.contains("class=\"count\""),
+            "{path} has a witness link"
+        );
         assert!(read(&format!("{path}index.md")).contains(&format!("{to}index.md")));
-        for listing in [&index, &md, &map, &llms, &search] {
-            assert!(!listing.contains(&format!("/{path}")));
+        for listing in [&index, &md, &map, &llms, &search, &statistics] {
+            assert!(!listing.contains(&format!("/{path}")), "{path} is listed");
         }
     }
 }

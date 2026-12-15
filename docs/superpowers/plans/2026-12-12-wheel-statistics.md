@@ -482,7 +482,7 @@ Choices the spec leaves to the plan. Each is the plan's own.
 | `site/statistics.js`, `site/count.js` | The two scripts |
 | `design/components/87-statistics.css`, `design/specimen/specimen.html` | The component and its specimen |
 | `tools/frames/test-site.mjs`, `tools/frames/fixtures/counts/` | The browser tests and the fixture |
-| `docs/adr/0026-…md`, `README.md`, `docs/site.md`, the bridges design | The records and the documents |
+| `docs/adr/0028-…md`, `README.md`, `docs/site.md`, the bridges design | The records and the documents |
 
 ## Parts, in order
 
@@ -527,7 +527,7 @@ whole, with the reason: its last clause stops being true when the server
 begins to count requests, its first two are a rule for builders that
 ADR 0012 keeps, and the Statistics page says what is counted. Name the
 spec by its path. The decision records are amended in part 4, with
-ADR 0026.
+ADR 0028.
 
 Verify: `grep -rn 'runs no analytics' site tools` prints nothing;
 `cargo test -p site` passes; `target/bin/site check` passes after
@@ -1870,6 +1870,13 @@ Parameters, Global Constraints, What the plan's reading settled, and
 Decisions, and the spec's "The site", "The contract", and "The public
 words".
 
+Integration note, 2026-12-15. The
+[Philosophy bookmarks](../specs/2026-12-14-philosophy-bookmarks-design.md)
+landed after this plan. Extend the exceptions in Decision 15 and Tasks
+4.2 and 4.3 to their redirect pages so each essay has one named row.
+The Statistics script still lists counts for former addresses by their
+paths if the host serves them.
+
 **Requirements**
 
 1. The site's settings name the counts' path; the render writes nothing
@@ -2276,7 +2283,7 @@ Commit: `Set the counts into the Statistics page and each page's foot from the h
 
 **Files:**
 - Create:
-  `docs/adr/0026-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md`
+  `docs/adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md`
 - Modify:
   `docs/superpowers/specs/2026-12-02-bridges-structure-design.md`,
   `docs/site.md`, `README.md`
@@ -2287,7 +2294,7 @@ Read the spec's "The records" and "The operator's decisions", and
 `AGENTS.md`'s "Writing here". Each record gives the operator's choice
 with its date and its technical reason, and nothing else of them.
 
-- **ADR 0026,** in the series' form: the twelve decisions of 2026-12-12
+- **ADR 0028,** in the series' form: the twelve decisions of 2026-12-12
   with their reasons as the spec gives them, that where the third meets
   the sixth or the seventh the third governs, and what follows for a
   later change (the counts are drawn from the store by rules and can be
@@ -2302,7 +2309,7 @@ with its date and its technical reason, and nothing else of them.
   spec's order of collection before the country. It names the spec for the contract and weforge-infra for the
   server's side. Its Status is `Accepted`.
 - **The bridges design:** beside its account of what is not settled and
-  its non-goal on statistics, a dated line each that points to ADR 0026.
+  its non-goal on statistics, a dated line each that points to ADR 0028.
   Its words stay.
 - **`docs/site.md`:** a section "Statistics" (the page, its list and the
   rows' `id`s, the foot's number and its script, the counts' path and
@@ -2313,7 +2320,7 @@ with its date and its technical reason, and nothing else of them.
   links; the setting, beside the audio address; and "What follows a
   change here", that a renamed page's counts begin again under its new
   address.
-- **`README.md`:** the index's row for 0026, as
+- **`README.md`:** the index's row for 0028, as
   `tools/test/test-adr-index.sh` checks, and the setting's mention
   where `site/` is described.
 

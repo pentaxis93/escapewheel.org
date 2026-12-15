@@ -25,7 +25,7 @@ change, or report a problem, with a patch or an issue on Radicle.
 | `wheel/` | The Escape Wheel, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
 | `design/` | The design system: its tokens, components, fonts, mark, icons and specimen ([design/README.md](design/README.md)). |
 | `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
-| `site/` | The site's settings, page template, copy, and its scripts: the face module, search and share. `site/wheel/` is the Wheel's topology: its five domains, the Hub and the four Quarters, with their anchor seeds, passes and stations in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. |
+| `site/` | The site's settings, page template, copy, and scripts for the faces, search, sharing, and statistics. `site.toml` names the host-served audio and [counts](docs/site.md#statistics) paths. `site/wheel/` is the Wheel's topology: its five domains, the Hub and the four Quarters, with their anchor seeds, passes and stations in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. |
 | `tools/` | `tokens`, `site`, `song-release`, and `starter-kit` (Rust), the take tools `take-entry.sh` and `take-release.sh`, the frames driver, and face-code's tools. |
 | `craft/` | The craft that makes the workings and the site's text: its skills, the voice reference, the glossary pass, and its own rules and check ([craft/README.md](craft/README.md), [ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)). |
 | `proof/`, `vendor/wff_web/` | face-code's proof page, and the pinned renderer. |
@@ -76,6 +76,7 @@ numbers.
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
 | [0029](docs/adr/0029-every-destination-carries-multi-resolution-metadata-in-toml.md) | Every destination carries typed metadata and takes its structural facts from the graph | 2026-12-15 | Accepted |
+| [0028](docs/adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md) | The site's statistics are drawn from its own server's requests and identify no visitor | 2026-12-12 | Accepted |
 | [0027](docs/adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md) | Navigation is a priority throughout the site | 2026-12-14; amended 2026-12-15 | Accepted, amended |
 | [0026](docs/adr/0026-the-starter-kit-is-built-outside-the-public-site.md) | The starter kit is built outside the public site | 2026-12-12; amended 2026-12-15 | Accepted, amended |
 | [0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md) | The craft is kept in this repository, and a commit is checked by the rules it holds | 2026-12-09 | Accepted |

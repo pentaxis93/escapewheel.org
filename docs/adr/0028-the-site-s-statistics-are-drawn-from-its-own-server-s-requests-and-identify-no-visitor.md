@@ -1,0 +1,77 @@
+# 28. The site's statistics are drawn from its own server's requests and identify no visitor
+
+Date: 2026-12-12
+
+## Status
+
+Accepted.
+
+## Context
+
+Server requests give the site a way to measure its reach and readership.
+The [statistics design](../superpowers/specs/2026-12-12-wheel-statistics-design.md)
+gives the contract between this repository and weforge-infra, which owns
+collection, counting, and serving the public files.
+
+## Decision
+
+The operator made these decisions on 2026-12-12. Decisions 4 and 9
+have no separate reason recorded.
+
+1. **One set of counts per page.** The page is the site's unit. Its
+   Markdown twin counts toward the same page.
+2. **Count requests that reach the site's server.** This includes requests
+   from agents and crawlers that a page script would miss
+   ([ADR 0009](0009-agents-are-first-class-visitors-and-the-site-serves-them-at-full-depth.md)).
+   Collection uses no tracking script, cookie, storage on a visitor's
+   device, or third-party analytics.
+3. **Keep no visitor identifier.** Edge reads the country and drops the
+   address at once. The site keeps no fingerprint or daily hash. This
+   keeps trackers out of the system, avoids the need for a privacy notice
+   for this collection, and is the fastest design to build. Unique
+   visitors, return visits, and paths cannot be counted or recovered.
+4. **Keep the request's page and time, visitor kind and name, source,
+   country, language, and device class.** The store keeps the fields from
+   which those dimensions are drawn, within the privacy rule above.
+5. **Count rotations and witnesses separately and give them equal
+   standing.** Rotations measure reach and include crawler loads and
+   reloads. Witnesses measure readership and include browser reads and
+   requests by agents fetching for a conversation. A reload that meets
+   the witness rules counts again because the site cannot distinguish it
+   from another read.
+6. **Classify requests when the store is read.** Keep the request's
+   descriptions of itself, including user agent and referrer, on the
+   server in the form allowed by decision 3. Visitor kinds change, and a
+   classification fixed at collection would lose what it did not foresee.
+7. **Keep as much as the data structure allows within decision 3.** A
+   small relational database supports analysis over time. The server
+   uses SQLite.
+8. **Keep the data in the site's own store.** The dashboard is on the site,
+   and a third-party counter would add an integration and a privacy
+   notice.
+9. **Give Statistics a first-class public page in the main navigation.**
+   Its place in the header and footer follows
+   [ADR 0027](0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
+10. **Show one number at each counted page's foot.** It is the page's
+    witness count, linked to that page's row on Statistics, so the number
+    describes the reading of the page at hand.
+11. **Use the counts to understand the site's readership.** Later changes
+    to the site can rest on what is learned.
+12. **Begin public counts at zero on one UTC day after country collection
+    is verified.** This decision of 08:11Z supersedes the design's
+    earlier collection-before-country order for public counts. Collection
+    can run privately before the start. The public counts use requests from
+    the start day forward, so every count has country data from the first
+    hour. The kept logs seed nothing. Statistics has no start-date lines,
+    and its copy says that breakdowns cover whole days through yesterday.
+    Publish the page once the counts begin. The operator accepted losing
+    six weeks of history without country data and publishing about a day
+    later to keep that history out of the unknown-country totals.
+
+## Consequences
+
+Decision 3 governs wherever it meets decisions 6 and 7. The store holds
+request descriptions within that limit. The site publishes aggregates,
+and a page's address is the only request string that can appear in the
+public files. The counting rules can redraw the whole retained history.
+A finer public view requires a later decision by the operator.

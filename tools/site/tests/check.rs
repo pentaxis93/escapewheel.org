@@ -2405,6 +2405,16 @@ fn the_counts_setting_is_a_path_the_site_writes_nothing_under() {
         assert_eq!(set(audio, counts), Vec::<String>::new(), "{counts}");
     }
 
+    for audio in ["", "/"] {
+        let found = set(audio, "/counts");
+        assert_eq!(
+            found,
+            [
+                "site/site.toml: audio is a path under the site's origin, as /audio, which the site writes nothing under"
+            ]
+        );
+    }
+
     for (audio, counts) in [
         ("/audio", "https://x/counts"),
         ("/audio", "counts"),

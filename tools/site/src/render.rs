@@ -3740,9 +3740,9 @@ mod twin {
         APPROACHES, Apart, DestinationId, Destinations, Entry, Face, Facet, Faceted, INSTALL, Kept,
         Layers, METHOD, Part, STATIONS, STATISTICS, STATISTICS_WORDS, Settings, Station, TAGS,
         Tagged, Term, Use, Words, apart_step, as_typed, code, common, count_word, day, describe,
-        domains_heading, entries_of, entry_path, face_path, faces_named_md, facet_path, format_words,
-        named, number, package_link, part_path, place, song_path, stands, station_md, station_path,
-        station_title, tag_path, titled, woven,
+        domains_heading, entries_of, entry_path, face_path, faces_named_md, facet_path,
+        format_words, named, number, package_link, part_path, place, song_path, stands, station_md,
+        station_path, station_title, tag_path, titled, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -5444,6 +5444,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                     hidden: true,
                     redirect: Some(&to),
                     twin: true,
+                    uncounted: true,
                     ..Page::default()
                 },
                 &format!("<h1><a href=\"{to}\">{}</a></h1>\n", escape(title)),

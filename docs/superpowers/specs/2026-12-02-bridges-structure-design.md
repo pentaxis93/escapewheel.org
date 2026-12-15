@@ -210,6 +210,10 @@ left open beside it.
   design decides neither, and [the fifth record](#the-records) states only
   what is settled.
 
+  On 2026-12-12 the operator settled that question in the statistics design.
+  [ADR 0028](../../adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md)
+  records the decisions about collection and public counts.
+
 ## The envoy's answers
 
 These the liaison gave as the operator's envoy, each from the decisions and
@@ -926,6 +930,8 @@ song's part needs neither to land, since it builds only the site's side.
 - Placing, serving, and backing up audio, which are weforge-infra's.
 - The site's statistics, and what the site or its server keeps about a
   visitor.
+  The separate statistics design settled this on 2026-12-12
+  ([ADR 0028](../../adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md)).
 - An installer for Prayer Wheel, or any step of its install on this site.
 - A still of a face anywhere but an entry's share card.
 - A physical keepsake.

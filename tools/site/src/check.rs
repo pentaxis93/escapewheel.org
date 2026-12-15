@@ -441,7 +441,8 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                         .to_owned(),
                 );
             }
-            if !hosted_path(&settings.audio) {
+            let audio_valid = hosted_path(&settings.audio);
+            if !audio_valid {
                 problems.push(
                     "site/site.toml: audio is a path under the site's origin, as /audio, which the site writes nothing under"
                         .to_owned(),
@@ -450,8 +451,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             let audio = Path::new(&settings.audio);
             let counts = Path::new(&settings.counts);
             if !hosted_path(&settings.counts)
-                || counts.starts_with(audio)
-                || audio.starts_with(counts)
+                || (audio_valid && (counts.starts_with(audio) || audio.starts_with(counts)))
             {
                 problems.push(
                     "site/site.toml: counts is a path under the site's origin, as /counts, which the site writes nothing under and which is not the audio path"

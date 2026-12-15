@@ -635,6 +635,18 @@ window.ready = true;
   const set = await settled(p, "statistics", "set");
   await settled(p, "count", "set");
   await p.evaluate(() => document.fonts.ready.then(() => undefined));
+  const width = await p.evaluate(() => {
+    const root = document.documentElement;
+    return { scroll: root.scrollWidth, viewport: root.clientWidth };
+  });
+  check(width.scroll <= width.viewport,
+    `the populated Statistics page fits a phone's width (${width.scroll} of ${width.viewport} px)`);
+  const title = await p.locator(".statistics h1").evaluate(h1 => {
+    const style = getComputedStyle(h1);
+    return style.fontSize === style.getPropertyValue("--type-title").trim() &&
+      style.fontWeight === style.getPropertyValue("--font-weight-bold").trim();
+  });
+  check(title, "Statistics uses the shared page title's type");
   const metrics = await p.locator(".statistics-total [data-count]").evaluateAll(elements => elements.map(el =>
     [getComputedStyle(el).fontSize, el.getBoundingClientRect().top]));
   check(set && (await totals(p)).join() === "150,53" && metrics.length === 2 &&

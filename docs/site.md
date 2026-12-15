@@ -740,6 +740,9 @@ serves, and backs up the files; those are weforge-infra's and not this
 repository's. A file at an address never changes, so a corrected song is a new
 address.
 
+The same settings file names the host-served [statistics files](#statistics)
+with `counts = "/counts"`.
+
 **The page.** The song stands in two places, by the operator's decision of
 2026-12-05
 ([ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)).
@@ -1176,8 +1179,8 @@ metadata by the [entry correction routine](new-entry.md#correcting-a-published-e
 
 ### What follows a change here
 
-`target/bin/site check` proves these files. Three things outside them
-follow a change to them, and nothing checks these:
+`target/bin/site check` proves these files. Some effects of a change reach
+beyond that check.
 
 - A station added before the Wheel's last shifts the `seq` of every station
   after it, and with it the `number`, and so the directory and address, of
@@ -1186,6 +1189,8 @@ follow a change to them, and nothing checks these:
   says, `site/copy/philosophy.md`, which names the five domains and the
   four Quarters in words.
 - The layers' `title` in `layers.toml` states how many there are.
+- A page whose address changes begins its counts again under the new
+  address. The server keys the counts by page address.
 
 ## The colophon
 
@@ -1321,12 +1326,48 @@ and its twin.
 
 The [navigation goal](adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)
 governs the links within pages and in the header and footer. The current
-header links to The Wheel, Glossary, and Search. The current footer makes
+header links to The Wheel, Glossary, Statistics, and Search. The footer makes
 the Wheel, Stations, the domains, Glossary, Search, Tags when the tags
-index is present, Colophon,
-The method, Philosophy, Installation, and Approaches reachable from every
-page that has a footer. The Feed link is in the footer's last line. The
+index is present, Colophon, The method, Philosophy, Installation,
+Approaches, and Statistics reachable from every page that has a footer. The Feed link is in the footer's last line. The
 welcome and the pages' own links give readers more specific routes.
+
+## Statistics
+
+`/statistics/` explains what the server counts and shows rotations and
+witnesses for the site and for each page. The render writes the page list
+and each row's `id`. The home row is `page-home`. Other rows start with
+`page-`, followed by the page path without its outer slashes and with its
+inner slashes replaced by hyphens. The list follows sitemap order, with
+counted pages outside the sitemap at the end. Old Philosophy addresses
+that redirect to essays are left out of the generated list. If the
+counts file contains an address outside the list, the script adds a row
+labeled with that address.
+
+`site/statistics.js` fills the tables from the public JSON. The link in a
+counted page's footer points to that page's row. `site/count.js` fetches
+`pages.json` and fills the link with the witness total. A page and its
+Markdown twin contribute to the same row. For an entry with a kept face,
+the row also includes the face's own address.
+
+The host serves `pages.json`, `site.json`, and `index.md` under the
+`counts` path in `site/site.toml`, normally `/counts`. The site render
+leaves that path to the host. The Statistics twin and the page link to the
+hosted data, including its Markdown rendition. The
+[statistics design](superpowers/specs/2026-12-12-wheel-statistics-design.md#the-contract)
+sets the routes, data shape, and caching.
+
+The browser tests serve a shared fixture from `tools/frames/fixtures/counts/`.
+weforge-infra holds the same three files at
+`os/guest/pages/statistics/tests/fixture/`. The digest lists live in
+`tools/site/tests/counts_fixture.rs` here and
+`os/guest/pages/statistics/tests/count.rs` there. Change both copies and
+both digest lists together when the contract's example changes.
+
+The public counts begin at zero on one UTC day after country collection
+is verified. The Statistics page is published once the counts have begun.
+[ADR 0028](adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md)
+records the decision and its reason.
 
 ## The method page and the Engine link
 

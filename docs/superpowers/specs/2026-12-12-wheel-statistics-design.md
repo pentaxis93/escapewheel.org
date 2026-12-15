@@ -813,6 +813,13 @@ the page it was made from and sends no cookie a browser may hold for a
 parent domain; the script stores nothing on the device. A face's own
 page has no foot and is unchanged: its loads show in its entry's number.
 
+On 2026-12-15, integration with the
+[Philosophy bookmarks](2026-12-14-philosophy-bookmarks-design.md)
+extended the list and footer exceptions above to redirect pages. The
+destination essay gets the named row and its footer link. Any counts
+served for a redirected address still appear in a row named by that
+address.
+
 **The page is a page of text,** listed as one: a twin, a line in
 `llms.txt`, a place in the sitemap, and a record in the search index,
 from its copy.
@@ -962,7 +969,7 @@ moves.
 ## The records
 
 - **A new record,
-  `docs/adr/0026-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md`:**
+  `docs/adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md`:**
   the operator's decisions above with their reasons, and what follows
   from them for a later change. This includes decision 9, which gives
   Statistics a first-class public page in the main navigation. Its
@@ -970,7 +977,7 @@ moves.
 - **The bridges design**
   ([2026-12-02-bridges-structure-design.md](2026-12-02-bridges-structure-design.md)):
   its account of what is not settled and its non-goal on statistics each
-  gain a dated line that points to ADR 0026.
+  gain a dated line that points to ADR 0028.
 - **`docs/site.md`** gains the Statistics page, the foot's number, the
   counts' path, and the contract's place; its account of the colophon
   and of the navigation follows.
