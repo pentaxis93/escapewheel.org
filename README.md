@@ -6,6 +6,16 @@ Watch Face Format code and drawn live from that code in the browser. The same
 repository keeps the Escape Wheel, a prayer wheel whose prayers are those
 faces' code, and documents the Wheel itself.
 
+## Source
+
+This repository's source is on Radicle, at `rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`;
+read it at
+<https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6>.
+GitHub holds a read-only mirror of its main branch and tags at
+<https://github.com/pentaxis93/escapewheel.org>. GitHub is not the forge this
+repository is developed with: it takes no issues or pull requests. Propose a
+change, or report a problem, with a patch or an issue on Radicle.
+
 ## Layout
 
 | Path | What it holds |
