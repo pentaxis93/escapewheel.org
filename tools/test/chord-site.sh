@@ -35,6 +35,7 @@ awk 'BEGIN { RS = ""; ORS = "" }
   "$repo/site/copy/approaches.md" > "$into/site/copy/approaches.md"
 # Keep the opening figure, before the essay links the first two songs.
 awk '/^# / { n++; next } n == 1 && /^## / { exit } n == 1 && !/^> / { print }' "$repo/site/copy/philosophy.md" > "$into/site/copy/philosophy.md"
+: > "$into/site/copy/philosophy.toml"
 tab=$(printf '\t')
 # The first entry has all six sections, each a line made up for the tests, and
 # a song: the silent fixture, named by its bytes, with two stanzas of lyrics,

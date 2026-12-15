@@ -323,6 +323,7 @@ pub struct Checked {
     pub words: Words,
     /// The Wheel's faces that have no station, as written.
     pub apart: Option<Apart>,
+    pub philosophy: source::Philosophy,
 }
 
 /// Every rule on the sources.
@@ -392,11 +393,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             Ok(text) => {
                 if let Err(e) = markdown::render(&text) {
                     problems.push(format!("{rel}: {e}"));
-                }
-                if page == "philosophy"
-                    && let Err(e) = source::philosophy(&text)
-                {
-                    problems.push(e);
                 }
                 for (level, heading) in markdown::headings(&text) {
                     if heading.trim() == title {
@@ -581,11 +577,11 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 .to_owned(),
         );
     }
+    let philosophy = source::load_philosophy(root).map_err(|errors| problems.extend(errors));
     if let Some(text) = &door
         && text.contains(crate::render::DOOR_CARD_ROW)
-        && let Ok(copy) = fs::read_to_string(root.join("site/copy/philosophy.md"))
-        && let Ok((_, essays)) = source::philosophy(&copy)
-        && let Err(e) = crate::render::check_door_cards(text, &parts, &ready, &essays)
+        && let Ok(philosophy) = &philosophy
+        && let Err(e) = crate::render::check_door_cards(text, &parts, &ready, philosophy)
     {
         problems.push(e);
     }
@@ -630,7 +626,9 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             Words::default()
         }
     };
-    if problems.is_empty() {
+    if problems.is_empty()
+        && let Ok(philosophy) = philosophy
+    {
         Ok(Checked {
             entries: ready,
             parts,
@@ -638,6 +636,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             terms,
             words,
             apart,
+            philosophy,
         })
     } else {
         Err(problems)

@@ -6,8 +6,6 @@ The songs use sound to evoke a mood in ways that nothing but music can.
 
 # Chora, Zoe, and the Braid {#chora-zoe-and-the-braid}
 
-> Room for life to come in.
-
 **Chora** is the receptacle of Plato's *Timaeus*, that in which whatever
 comes to be comes to be. Plato's
 [perfumer](https://classics.mit.edu/Plato/timaeus.html) takes pains
@@ -64,8 +62,6 @@ open window has become a breath in someone's chest. The charge
 begins while the clearing is still being sung.
 
 # The five domains {#the-five-domains}
-
-> Four ways to put a single breath to work.
 
 Four musicians sit down to play a string quartet. They tune their
 instruments, turn a page or two, and settle the music on the stands.
@@ -164,8 +160,6 @@ another breath.
 
 # Magic as technique {#magic-as-technique}
 
-> What becomes of magic once you know how it works.
-
 On January 19, 1968, *Science* published a
 [letter from Arthur C. Clarke](https://sf-encyclopedia.com/entry/clarkes_laws)
 on the subject of flying saucers. In it he gave his third law.
@@ -190,8 +184,6 @@ he did and is quite mistaken about what made it rain.
 
 # An idea met again {#magic-as-technique/an-idea-met-again}
 
-> A wish you can meet again in a watch dial and a song.
-
 In [*The Book of Pleasure*](https://www.tarrdaniel.com/documents/Thelemagick/zos/english/AOS_Book_of_Pleasure.html),
 Austin Osman Spare gives directions for making a mark out of the
 letters of a wish. He called the mark a sigil. The trick was to make
@@ -215,8 +207,6 @@ for the soft scrape of a brush on a drumhead alongside the plucked
 notes of an upright bass.
 
 # Meeting the integers {#magic-as-technique/meeting-the-integers}
-
-> A line of verse and a bar on a dial share an address.
 
 On the watch face [Interval](/entries/6-interval/) there are nine
 dark bars. Two china cups appear in the second line of its song,
@@ -268,8 +258,6 @@ fingers meet on the same square of graph paper.
 
 # A song all at once {#magic-as-technique/a-song-all-at-once}
 
-> The sound of a whole song held in a still portrait.
-
 There are two equally good ways of writing down every sound in
 the recording of
 [*Clear Across the Room*](/entries/6-interval/#song).
@@ -292,8 +280,6 @@ to follow the bass alone, to hear the weight of each note and
 the space before the next. A moment later there's only the music.
 
 # One mind {#magic-as-technique/one-mind}
-
-> What listening can suggest about a mind shared by many.
 
 There is a chair, a pair of speakers, a person sitting in the
 chair, and a song coming out of the speakers.
@@ -321,8 +307,6 @@ can be miles apart. Even the fullest account of each particle
 taken separately leaves something out of the account of the pair.
 
 # A meeting in time {#magic-as-technique/a-meeting-in-time}
-
-> Two lives touch the history of the same watch.
 
 A watch changes hands. How much room does that meeting take up?
 
@@ -352,8 +336,6 @@ that reaches back to the hot, dense early universe of the
 [Big Bang](https://science.nasa.gov/mission/webb/big-bang-q-and-a/).
 
 # The way through {#magic-as-technique/the-way-through}
-
-> A sigil makes a map small enough to wear.
 
 A watch leaves one hand and settles in another. In the
 [block universe](/philosophy/magic-as-technique/a-meeting-in-time/),

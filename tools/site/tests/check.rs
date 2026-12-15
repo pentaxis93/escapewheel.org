@@ -662,10 +662,61 @@ fn the_philosophy_copy_names_its_ideas_in_the_figures_form() {
 }
 
 #[test]
+fn philosophy_metadata() {
+    let site = site();
+    let root = site.path();
+    let copy = "Opening.\n\n# The first argument {#first}\n\n> A quotation belonging to the body.\n\n# A further idea {#first/further}\n\nA paragraph.\n";
+    let parent = "[first]\nline = \"An opening argument.\"\n";
+    let child = "[\"first/further\"]\nline = \"A further idea.\"\n";
+    write(root, "site/copy/philosophy.md", copy);
+    let at = "site/copy/philosophy.toml";
+    write(root, at, &format!("{parent}{child}"));
+    assert_eq!(problems(root), Vec::<String>::new());
+
+    for (second, diagnostic) in [
+        ("", "missing table for first/further"),
+        (
+            "[\"first/furthr\"]\nline = \"A further idea.\"\n",
+            "no essay with ID first/furthr",
+        ),
+        ("[\"first/further\"]\n", "missing field `line`"),
+        (
+            "[\"first/further\"]\nline = \"A line.\"\ntitle = \"Title\"\n",
+            "unknown field `title`",
+        ),
+        ("[\"first/further\"]\nline = \"\"\n", "first/further: line"),
+        (
+            "[\"first/further\"]\nline = \"Two\\nlines.\"\n",
+            "first/further: line",
+        ),
+    ] {
+        write(root, at, &format!("{parent}{second}"));
+        let errors = problems(root);
+        assert!(
+            errors
+                .iter()
+                .any(|e| e.contains(at) && e.contains(diagnostic)),
+            "{errors:?}"
+        );
+    }
+    write(root, at, &format!("{parent}{child}"));
+    write(
+        root,
+        "site/copy/philosophy.md",
+        &format!("{copy}\n## Further\n\nA section.\n"),
+    );
+    has(
+        root,
+        "site/copy/philosophy.md: Further needs a unique level-2 or level-3 heading",
+    );
+}
+
+#[test]
 fn the_philosophy_index_and_its_essays_share_a_manuscript() {
     let parse = site::source::philosophy;
-    let (intro, essays) = parse("Introduction.\n\n# A\n\nOne.\n\n# B\n\nTwo.\n").unwrap();
-    assert_eq!(intro.trim(), "Introduction.");
+    let manuscript = parse("Introduction.\n\n# A\n\nOne.\n\n# B\n\nTwo.\n").unwrap();
+    let essays = manuscript.essays;
+    assert_eq!(manuscript.intro.trim(), "Introduction.");
     assert_eq!(essays[0].body, "One.");
     assert_eq!(essays[1].path, "/philosophy/b/");
     assert!(parse("# A\n\nOne.\n\n# A!\n\nTwo.").is_err());
@@ -677,14 +728,13 @@ fn the_philosophy_index_and_its_essays_share_a_manuscript() {
 #[test]
 fn the_philosophy_manuscript_keeps_card_ids_when_titles_change() {
     let parse = site::source::philosophy;
-    let input = "# A different title {#a}\n\n> A short line.\n\nAn account.\n\n# B {#a/b}\n\n> Another line.\n\nA concept.\n";
-    let (_, essays) = parse(input).unwrap();
+    let input = "# A different title {#a}\n\nAn account.\n\n# B {#a/b}\n\nA concept.\n";
+    let essays = parse(input).unwrap().essays;
     assert_eq!(essays[0].title, "A different title");
     assert_eq!(essays[0].path, "/philosophy/a/");
     assert_eq!(essays[0].body, "An account.");
     assert_eq!(essays[1].path, "/philosophy/a/b/");
-    assert!(parse(&input.replace("> A short line.", "")).is_err());
-    assert!(parse(&input.replace("line.\n\nAn account", "line.\nAn account")).is_err());
+    assert!(essays[0].explicit_id);
     assert!(parse(&input.replace("{#a/b}", "{#a/b/c}")).is_err());
     assert!(parse(&input.replace("{#a/b}", "{#missing/b}")).is_err());
 }

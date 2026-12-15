@@ -2,6 +2,7 @@ label = "The Hub"
 name = "The vessel and the engine"
 element = "Spirit"
 theme = "Clearing and ignition"
+line = "Clearing and ignition"
 
 [[set]]
 group = "The apex"

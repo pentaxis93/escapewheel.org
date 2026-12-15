@@ -60,9 +60,10 @@ pub fn site_in(dir: &Path) {
     // Keep the opening figure, before the essay links the first two songs.
     let philosophy = dir.join("site/copy/philosophy.md");
     let text = fs::read_to_string(&philosophy).unwrap();
-    let essay = site::source::philosophy(&text).unwrap().1[0].body;
-    let opening = essay.split("\n## ").next().unwrap();
+    let manuscript = site::source::philosophy(&text).unwrap();
+    let opening = manuscript.essays[0].body.split("\n## ").next().unwrap();
     fs::write(&philosophy, format!("{opening}\n")).unwrap();
+    fs::write(philosophy.with_extension("toml"), "").unwrap();
     // A made-up site may substitute its own glossary.
     for telling in ["1-east.md", "2-south.md", "3-west.md", "4-north.md"] {
         let _ = fs::remove_file(dir.join("site/wheel").join(telling));

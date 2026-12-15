@@ -79,6 +79,11 @@ pub struct Facts {
     pub library: Option<String>,
     /// Its song, where it has one.
     pub song: Option<Song>,
+    pub summary: Option<String>,
+    #[serde(default)]
+    pub concepts: Vec<String>,
+    #[serde(default)]
+    pub images: Vec<String>,
 }
 
 /// An entry's song: its title and credit as shown, and its audio named by
@@ -87,6 +92,7 @@ pub struct Facts {
 #[serde(deny_unknown_fields)]
 pub struct Song {
     pub title: String,
+    pub style: Option<String>,
     /// Shown as given, one line, where present.
     pub credit: Option<String>,
     pub sha256: String,
@@ -682,6 +688,11 @@ pub struct PartFacts {
     /// Its stations, in sets, in order.
     #[serde(default, rename = "set")]
     pub sets: Vec<Set>,
+    pub summary: Option<String>,
+    #[serde(default)]
+    pub concepts: Vec<String>,
+    #[serde(default)]
+    pub images: Vec<String>,
 }
 
 impl PartFacts {
@@ -814,6 +825,7 @@ pub fn apart(root: &Path) -> Result<Option<Apart>, String> {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Set {
+    pub operation: Option<String>,
     /// A heading over this set and the sets after it, until the next group.
     pub group: Option<String>,
     /// This set's own heading.
@@ -853,6 +865,11 @@ pub struct Station {
     /// face joins the list in the change that publishes its entry.
     #[serde(default)]
     pub faces: Vec<String>,
+    pub summary: Option<String>,
+    #[serde(default)]
+    pub concepts: Vec<String>,
+    #[serde(default)]
+    pub images: Vec<String>,
 }
 
 impl Station {
@@ -956,16 +973,17 @@ pub fn heading_anchor(words: &str) -> String {
 }
 
 /// One page in the Philosophy manuscript, with its own address and copy.
-pub struct Essay<'a> {
+#[derive(Debug)]
+pub struct Essay {
     pub id: String,
     pub title: String,
     pub path: String,
-    pub line: Option<&'a str>,
-    pub body: &'a str,
+    pub explicit_id: bool,
+    pub body: String,
     pub sections: Vec<(String, String)>,
 }
 
-impl Essay<'_> {
+impl Essay {
     /// The bookmark for this page in the index and, for a concept, the opening.
     #[must_use]
     pub fn fragment(&self) -> &str {
@@ -978,9 +996,78 @@ impl Essay<'_> {
     }
 }
 
+/// Philosophy copy with essays in manuscript order.
+#[derive(Debug)]
+pub struct Manuscript {
+    pub intro: String,
+    pub essays: Vec<Essay>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct EssayFacts {
+    pub line: String,
+    pub summary: Option<String>,
+    #[serde(default)]
+    pub concepts: Vec<String>,
+    #[serde(default)]
+    pub images: Vec<String>,
+}
+
+#[derive(Debug)]
+pub struct Philosophy {
+    pub manuscript: Manuscript,
+    pub facts: BTreeMap<String, EssayFacts>,
+}
+
+const PHILOSOPHY_FACTS: &str = "site/copy/philosophy.toml";
+
+/// Read the companion file independently of the manuscript's IDs.
+pub fn philosophy_facts(root: &Path) -> Result<BTreeMap<String, EssayFacts>, String> {
+    let source = match fs::read_to_string(root.join(PHILOSOPHY_FACTS)) {
+        Ok(source) => source,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(BTreeMap::new()),
+        Err(e) => return Err(format!("{PHILOSOPHY_FACTS}: cannot be read: {e}")),
+    };
+    toml::from_str(&source).map_err(|e| format!("{PHILOSOPHY_FACTS}: {}", one_line(&e.to_string())))
+}
+
+/// Pair the manuscript's essays with exactly one companion table apiece.
+pub fn load_philosophy(root: &Path) -> Result<Philosophy, Vec<String>> {
+    let at = "site/copy/philosophy.md";
+    let text = fs::read_to_string(root.join(at))
+        .map_err(|e| vec![format!("{at}: cannot be read: {e}")])?;
+    let manuscript = philosophy(&text).map_err(|e| vec![e])?;
+    let facts = philosophy_facts(root).map_err(|e| vec![e])?;
+    let mut problems = Vec::new();
+    for essay in &manuscript.essays {
+        if !facts.contains_key(&essay.id) {
+            problems.push(format!(
+                "{PHILOSOPHY_FACTS}: missing table for {}",
+                essay.id
+            ));
+        }
+    }
+    for (id, fields) in &facts {
+        if !manuscript.essays.iter().any(|essay| essay.id == *id) {
+            problems.push(format!("{PHILOSOPHY_FACTS}: no essay with ID {id}"));
+        }
+        if !crate::check::plain(&fields.line) {
+            problems.push(format!(
+                "{PHILOSOPHY_FACTS}: {id}: line must be plain and nonempty"
+            ));
+        }
+    }
+    if problems.is_empty() {
+        Ok(Philosophy { manuscript, facts })
+    } else {
+        Err(problems)
+    }
+}
+
 /// Split only at actual top-level titles, never at a # inside a quotation
 /// or a code block. All former section ids share the index's namespace.
-pub fn philosophy(text: &str) -> Result<(&str, Vec<Essay<'_>>), String> {
+pub fn philosophy(text: &str) -> Result<Manuscript, String> {
     use pulldown_cmark::{Event, HeadingLevel, Parser, Tag};
     use std::collections::BTreeSet;
 
@@ -1009,7 +1096,7 @@ pub fn philosophy(text: &str) -> Result<(&str, Vec<Essay<'_>>), String> {
     let intro = &text[..titles.first().map_or(text.len(), |r| r.start)];
     opening(&markdown::named(intro))?;
     let mut ids = BTreeSet::from(["main".to_owned()]);
-    let mut essays: Vec<Essay<'_>> = Vec::new();
+    let mut essays: Vec<Essay> = Vec::new();
     for (i, range) in titles.iter().enumerate() {
         let title = text[range.clone()].trim();
         let body = text[range.end..titles.get(i + 1).map_or(text.len(), |r| r.start)].trim();
@@ -1017,19 +1104,7 @@ pub fn philosophy(text: &str) -> Result<(&str, Vec<Essay<'_>>), String> {
             return Err("site/copy/philosophy.md: begin each essay with # and a title".into());
         };
         let explicit = title.strip_suffix('}').and_then(|t| t.rsplit_once(" {#"));
-        let (title, id, line, body) = if let Some((title, id)) = explicit {
-            let (line, body) = body.split_once('\n').unwrap_or((body, ""));
-            let line = line.trim_end_matches('\r').strip_prefix("> ");
-            let Some(line) = line.filter(|line| crate::check::plain(line)) else {
-                return Err(format!(
-                    "site/copy/philosophy.md: {title} needs a plain line after its title"
-                ));
-            };
-            if body.lines().next() != Some("") {
-                return Err(format!(
-                    "site/copy/philosophy.md: leave a blank line after {title}'s line"
-                ));
-            }
+        let (title, id) = if let Some((title, id)) = explicit {
             if id.split('/').any(|part| !essay_slug(part))
                 || id.split_once('/').is_some_and(|(parent, concept)| {
                     concept.contains('/') || !essays.iter().any(|e| e.id == parent)
@@ -1039,9 +1114,9 @@ pub fn philosophy(text: &str) -> Result<(&str, Vec<Essay<'_>>), String> {
                     "site/copy/philosophy.md: {title} needs a plain slug or a parent/concept ID with the parent first"
                 ));
             }
-            (title, id.to_owned(), Some(line), body.trim())
+            (title, id.to_owned())
         } else {
-            (title, anchor(title), None, body)
+            (title, anchor(title))
         };
         let fragment = id.rsplit('/').next().unwrap_or(&id);
         if fragment.is_empty()
@@ -1069,12 +1144,15 @@ pub fn philosophy(text: &str) -> Result<(&str, Vec<Essay<'_>>), String> {
             path: format!("/philosophy/{id}/"),
             id,
             title: title.to_owned(),
-            line,
-            body,
+            explicit_id: explicit.is_some(),
+            body: body.to_owned(),
             sections,
         });
     }
-    Ok((intro, essays))
+    Ok(Manuscript {
+        intro: intro.to_owned(),
+        essays,
+    })
 }
 
 fn essay_slug(part: &str) -> bool {

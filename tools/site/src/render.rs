@@ -1288,7 +1288,7 @@ fn station_title(seq: u32, title: &str) -> String {
 fn destinations<'a>(
     parts: &'a [Part],
     entries: &'a [Kept],
-    essays: &'a [Essay<'a>],
+    philosophy: &'a source::Philosophy,
 ) -> Destinations<'a> {
     use DestinationId::{Philosophy, Quarter, Station, Working};
     let mut pages = Destinations::new();
@@ -1332,14 +1332,14 @@ fn destinations<'a>(
             }
         }
     }
-    for essay in essays {
-        if let Some(line) = essay.line {
+    for essay in &philosophy.manuscript.essays {
+        if let Some(facts) = philosophy.facts.get(&essay.id) {
             pages.insert(
                 Philosophy(&essay.id),
                 Destination {
                     title: &essay.title,
                     path: essay.path.clone(),
-                    line,
+                    line: &facts.line,
                     aspect: None,
                 },
             );
@@ -1760,7 +1760,7 @@ const PHILOSOPHY_ALIASES: [(&str, &str); 3] = [
     ("one-mind", "one-mind"),
 ];
 
-fn index_bookmarks(essay: &Essay<'_>, essays: &[Essay<'_>]) -> String {
+fn index_bookmarks(essay: &Essay, essays: &[Essay]) -> String {
     let mut anchors = String::new();
     for (old, section) in PHILOSOPHY_ALIASES {
         let matches = if section.is_empty() {
@@ -1780,7 +1780,7 @@ fn index_bookmarks(essay: &Essay<'_>, essays: &[Essay<'_>]) -> String {
 }
 
 /// The old fragments still identify the corresponding links in the index.
-fn contents(essays: &[Essay<'_>]) -> (String, String) {
+fn contents(essays: &[Essay]) -> (String, String) {
     let mut html = String::from("<ol class=\"essays\">\n");
     let mut md = String::new();
     for essay in essays.iter().filter(|e| e.parent().is_none()) {
@@ -1793,7 +1793,7 @@ fn contents(essays: &[Essay<'_>]) -> (String, String) {
             escape(&essay.title)
         );
         md.push_str("1. ");
-        if essay.line.is_some() {
+        if essay.explicit_id {
             let _ = write!(md, "<a id=\"{}\"></a>", essay.fragment());
         }
         md.push_str(&aliases);
@@ -1820,8 +1820,8 @@ const PHILOSOPHY_BOOKMARKS: &str =
     "<script type=\"module\" src=\"/assets/philosophy-bookmarks.js\"></script>\n";
 
 fn chapter_links(
-    essay: &Essay<'_>,
-    essays: &[Essay<'_>],
+    essay: &Essay,
+    essays: &[Essay],
     html: &mut String,
     md: &mut String,
     indent: &str,
@@ -1844,15 +1844,16 @@ fn chapter_links(
 }
 
 fn essay_page(
-    essays: &[Essay<'_>],
+    essays: &[Essay],
     i: usize,
+    compact: &str,
     links: &Links,
     mark: &str,
     dial: &str,
 ) -> Result<(String, String), String> {
     let essay = &essays[i];
     let (before, after) = (essays[..i].last(), essays.get(i + 1));
-    let step = |e: &Essay<'_>| Step {
+    let step = |e: &Essay| Step {
         href: e.path.clone(),
         name: escape(&e.title),
     };
@@ -1864,10 +1865,10 @@ fn essay_page(
     let body = if essay.body.starts_with("**") || !dial.is_empty() {
         format!(
             "<section class=\"lead\">\n{}</section>\n",
-            lead(essay.body, links, mark)?
+            lead(&essay.body, links, mark)?
         )
     } else {
-        markdown::render_linked(essay.body, links)?
+        markdown::render_linked(&essay.body, links)?
     };
     let mut chapters = String::new();
     let mut chapters_md = String::new();
@@ -1877,20 +1878,15 @@ fn essay_page(
             "<nav class=\"essays\" aria-label=\"In this argument\">\n{chapters}</nav>\n{PHILOSOPHY_BOOKMARKS}"
         );
     }
-    let line = essay.line.map_or_else(String::new, |line| {
-        format!("<p class=\"theme\">{}</p>\n", escape(line))
-    });
+    let line = format!("<p class=\"theme\">{}</p>\n", escape(compact));
     let html = format!(
         "<article class=\"philosophy\">\n<a class=\"up\" href=\"/philosophy/\">Philosophy</a>\n<h1 id=\"{}\">{}</h1>\n{line}{dial}{}{chapters}{nav}</article>\n",
         essay.fragment(),
         escape(&essay.title),
-        headings_anchored(&body, essay.body)
+        headings_anchored(&body, &essay.body)
     );
-    let link = |e: &Essay<'_>| format!("[{}]({})", e.title, e.path);
-    let copy = essay.line.map_or_else(
-        || essay.body.to_owned(),
-        |line| format!("{line}\n\n{}", essay.body),
-    );
+    let link = |e: &Essay| format!("[{}]({})", e.title, e.path);
+    let copy = format!("{compact}\n\n{}", essay.body);
     let mut md = twin::page(&essay.title, &copy);
     if !chapters_md.is_empty() {
         let _ = write!(md, "\n{chapters_md}");
@@ -2114,10 +2110,10 @@ pub(crate) fn check_door_cards(
     copy: &str,
     parts: &[Part],
     entries: &[Kept],
-    essays: &[Essay<'_>],
+    philosophy: &source::Philosophy,
 ) -> Result<(), String> {
     if let (_, _, Some(directory)) = door_blocks(copy)? {
-        let destinations = destinations(parts, entries, essays);
+        let destinations = destinations(parts, entries, philosophy);
         for line in directory
             .lines()
             .map(str::trim)
@@ -4008,7 +4004,7 @@ mod twin {
         settings: &Settings,
         parts: &[Part],
         entries: &[(Entry, Option<Face>)],
-        essays: &[super::Essay<'_>],
+        essays: &[super::Essay],
         destinations: &Destinations<'_>,
     ) -> String {
         let origin = &settings.origin;
@@ -4325,7 +4321,7 @@ fn sitemap(
     settings: &Settings,
     parts: &[Part],
     entries: &[(Entry, Option<Face>)],
-    essays: &[Essay<'_>],
+    essays: &[Essay],
     stations: &StationPages<'_>,
 ) -> String {
     let origin = escape(&settings.origin);
@@ -4668,9 +4664,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .flat_map(|t| t.forms.iter().map(|f| (f.clone(), t.anchor())))
         .collect();
     let links = Links::new(&forms);
-    let manuscript = read(root, "site/copy/philosophy.md").map_err(one)?;
-    let (intro, essays) = source::philosophy(&manuscript).map_err(one)?;
-    let destinations = destinations(parts, entries, &essays);
+    let philosophy = &checked.philosophy;
+    let intro = &philosophy.manuscript.intro;
+    let essays = philosophy.manuscript.essays.as_slice();
+    let destinations = destinations(parts, entries, philosophy);
     let stations: StationPages<'_> = destinations
         .iter()
         .filter_map(|(id, page)| match id {
@@ -4693,7 +4690,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // that now has its own page directly, in both HTML and Markdown.
     let mut door_copy = source::door(root).map_err(one)?;
     if let Some(copy) = &mut door_copy {
-        for essay in &essays {
+        for essay in essays {
             let old = format!("](/philosophy/#{})", essay.fragment());
             *copy = copy.replace(&old, &format!("]({})", essay.path));
         }
@@ -5037,7 +5034,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let mut philosophy = philosophy_page(intro, &links, &frame.mark).map_err(one)?;
     let mut index_md = twin::page(PHILOSOPHY.1, intro);
     if !essays.is_empty() {
-        let (list, md) = contents(&essays);
+        let (list, md) = contents(essays);
         philosophy = philosophy.replace("</article>", &format!("{list}</article>"));
         let _ = write!(index_md, "\n{md}");
     }
@@ -5065,14 +5062,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         } else {
             String::new()
         };
-        let (html, md) = essay_page(&essays, i, &links, &frame.mark, &dial).map_err(one)?;
+        let compact = &checked.philosophy.facts[&essay.id].line;
+        let (html, md) = essay_page(essays, i, compact, &links, &frame.mark, &dial).map_err(one)?;
         emit(
             &Page {
                 path: &essay.path,
                 title: &format!("{} · escapewheel.org", essay.title),
-                description: &essay
-                    .line
-                    .map_or_else(|| markdown::first_paragraph(essay.body), str::to_owned),
+                description: compact,
                 card: home_card,
                 twin: true,
                 ..Page::default()
@@ -5482,7 +5478,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     write(
         out,
         "sitemap.xml",
-        sitemap(settings, parts, entries, &essays, &stations).as_bytes(),
+        sitemap(settings, parts, entries, essays, &stations).as_bytes(),
     )
     .map_err(one)?;
     write(out, "robots.txt", robots(settings).as_bytes()).map_err(one)?;
@@ -5499,7 +5495,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     write(
         out,
         "llms.txt",
-        twin::llms(settings, parts, entries, &essays, &destinations).as_bytes(),
+        twin::llms(settings, parts, entries, essays, &destinations).as_bytes(),
     )
     .map_err(one)?;
 
