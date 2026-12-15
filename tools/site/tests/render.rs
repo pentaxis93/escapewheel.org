@@ -2337,7 +2337,7 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     common::glossary(
         root,
         &format!(
-            "{}\n[[term]]\nname = \"SALT & VOID\"\nforms = [\"salt and void\"]\ndefinition = \"A made-up definition.\"\nown = true\n",
+            "{}\n[[term]]\nname = \"SALT & VOID\"\nforms = [\"salt and void\"]\ndefinition = \"A made-up definition.\"\nown = true\n\n[[term]]\nname = \"Meter\"\nforms = [\"meter\"]\ndefinition = \"The measure of a verse.\"\nown = true\n",
             common::TWO_TERMS,
         ),
     );
@@ -2352,7 +2352,7 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
             )
             .replace(
                 "seq = 4",
-                "seq = 4\ncaption = \"An uncast station.\"\ntext = \"Its account.\"",
+                "seq = 4\ncaption = \"1. A [literal] *mark* with an _edge_.\"\ntext = \"Its account.\"",
             ),
     )
     .unwrap();
@@ -2441,7 +2441,12 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
             "/entries/2-athanor/",
         ],
     );
+    assert!(mixed.contains(">Working</p>\n<h3><a href=\"/entries/2-athanor/\">Athanor"));
+    assert!(before.contains(">Essay</p>\n<h3><a href=\"/philosophy/an-essay/\">An essay"));
+    assert!(before_md.contains(">Working<br />\n<a href=\"/entries/2-athanor/index.md\">Athanor"));
+    assert!(before_md.contains(">Essay<br />\n<a href=\"/philosophy/an-essay/index.md\">An essay"));
     for page in [&before, &before_md] {
+        assert!(page.contains("1. A [literal] *mark* with an _edge_."));
         assert!(page.contains("Magic as technique · 2 of 6"));
         assert!(page.contains("Essay · 6 pages"));
         assert!(page.contains("4 faces · Tide Basin, Meniscus, Nadir, Cupel"));
@@ -2477,10 +2482,10 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     let entry = root.join("entries/0-salt-and-void/entry.toml");
     let fields = fs::read_to_string(&entry).unwrap();
     fs::write(
-        entry,
+        &entry,
         fields.replace(
             "[song]",
-            "summary = \"A dial & a song.\"\nimages = [\"Hour marks\", \"Pitch pins\"]\nconcepts = [\"SALT & VOID\", \"Zero point\", \"Hub\"]\n[song]\nstyle = \"Chamber duet\"",
+            "summary = \"A dial & a song.\"\nimages = [\"Hour marks\", \"Pitch pins\"]\nconcepts = [\"SALT & VOID\", \"Zero point\", \"Hub\", \"Meter\"]\n[song]\nstyle = \"Chamber duet\"",
         ),
     ).unwrap();
     let (after, after_md) = output();
@@ -2523,6 +2528,15 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
         .next()
         .unwrap();
     assert!(after_md.contains(&format!("href=\"/audio/{audio}\"")));
+    let no_images = fs::read_to_string(&entry)
+        .unwrap()
+        .replace("images = [\"Hour marks\", \"Pitch pins\"]\n", "");
+    fs::write(&entry, no_images).unwrap();
+    let (concepts, concepts_md) = output();
+    for page in [&concepts, &concepts_md] {
+        assert!(page.contains("Zero point · Hub · Meter"));
+        assert!(!page.contains("Hour marks · Pitch pins"));
+    }
 }
 
 #[test]

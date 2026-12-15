@@ -423,12 +423,16 @@ fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
         "[[gap]]\npath = \"/philosophy/magic-as-technique/\"\ncandidate = \"A candidate term\"\n",
     );
     fs::remove_file(manuscript).unwrap();
-    welcome("{{cards: station 900}}\n\n{{cards: philosophy a}} {{cards: philosophy b}}");
+    welcome(
+        "{{cards: station 900 0900}}\n\n{{cards: philosophy a}} {{cards: philosophy b}}\n\n{{cards: philosophy a a}}",
+    );
     let problems = check(root).err().unwrap();
     for error in [
         "site/copy/philosophy.md: cannot be read",
         "site/copy/door.md:11: no destination for Station(900)",
+        "site/copy/door.md:11: duplicate destination Station(900)",
         "site/copy/door.md:13: invalid card row",
+        "site/copy/door.md:15: duplicate destination Philosophy",
     ] {
         assert!(
             problems.iter().any(|problem| problem.contains(error)),
@@ -440,6 +444,12 @@ fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
             .iter()
             .all(|problem| !problem.contains("unknown destination path"))
     );
+    let hub = root.join("site/wheel/0-hub.toml");
+    fs::rename(hub, root.join("site/wheel/0-center.toml")).unwrap();
+    for row in ["{{cards: quarter center}}", "{{cards: mix quarter:center}}"] {
+        welcome(row);
+        has(root, "quarter rows cannot name the Hub");
+    }
 }
 
 #[test]

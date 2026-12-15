@@ -91,9 +91,8 @@ The preview specimen shows each destination kind and a mixed row.
 The examples show a long station locator, a complete list of siblings,
 a domain’s seeds, a Philosophy page’s place in its series, and a working
 with a dial, touchstones, and a sample song label. Each example uses the
-same components as the welcome. The site reference explains the row
-syntax and the evidence the cards draw from each destination.
-[The home page and its door](../docs/site.md#the-home-page-and-its-door)
+same components as the welcome. For the row syntax and the card fields,
+see [The home page and its door](../docs/site.md#the-home-page-and-its-door).
 
 ## An entry's head
 

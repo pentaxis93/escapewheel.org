@@ -3,7 +3,7 @@
 use std::collections::BTreeSet;
 use std::ops::Range;
 
-use crate::destination::{DestinationId, Destinations};
+use crate::destination::{DestinationId, DestinationKind, Destinations};
 
 const MARKER: &str = "{{cards:";
 const PATH: &str = "site/copy/door.md";
@@ -42,7 +42,7 @@ impl RowKind {
         }
     }
 
-    fn destination(self, token: &str) -> Result<DestinationId, &'static str> {
+    fn destination(self, token: &str) -> Result<Selection, &'static str> {
         const BAD_ID: &str = "invalid destination token";
         if token.is_empty() {
             return Err(BAD_ID);
@@ -56,20 +56,26 @@ impl RowKind {
         if id.is_empty() {
             return Err(BAD_ID);
         }
-        Ok(match kind {
+        let id = match kind {
             Self::Station => DestinationId::Station(id.parse().map_err(|_| BAD_ID)?),
             Self::Quarter if id == "hub" => return Err("quarter rows cannot name the Hub"),
             Self::Quarter | Self::Domain => DestinationId::Quarter(id.to_owned()),
             Self::Working => DestinationId::Working(id.to_owned()),
             Self::Philosophy => DestinationId::Philosophy(id.to_owned()),
             Self::Mix => return Err(BAD_ID),
-        })
+        };
+        Ok(Selection { id, kind })
     }
+}
+
+struct Selection {
+    id: DestinationId,
+    kind: RowKind,
 }
 
 pub(crate) struct Row {
     pub(crate) kind: RowKind,
-    pub(crate) ids: Vec<DestinationId>,
+    selections: Vec<Selection>,
     span: Range<usize>,
     line: usize,
 }
@@ -88,18 +94,22 @@ impl Row {
             .next()
             .and_then(RowKind::parse)
             .ok_or("unknown row kind")?;
-        let ids = tokens
+        let selections = tokens
             .map(|token| kind.destination(token))
             .collect::<Result<Vec<_>, _>>()?;
-        if ids.is_empty() {
+        if selections.is_empty() {
             return Err("expected at least one destination");
         }
         Ok(Self {
             kind,
-            ids,
+            selections,
             span,
             line,
         })
+    }
+
+    pub(crate) fn ids(&self) -> impl Iterator<Item = &DestinationId> {
+        self.selections.iter().map(|selection| &selection.id)
     }
 }
 
@@ -205,13 +215,26 @@ impl Welcome {
                 continue;
             };
             let mut seen = BTreeSet::new();
-            for id in &row.ids {
-                if destinations.get(id).is_none() {
-                    if philosophy_loaded || !matches!(id, DestinationId::Philosophy(_)) {
+            for selection in &row.selections {
+                let id = &selection.id;
+                if !seen.insert(id) {
+                    problems.push(format!("{PATH}:{}: duplicate destination {id:?}", row.line));
+                    continue;
+                }
+                match destinations.get(id) {
+                    Some(page)
+                        if selection.kind == RowKind::Quarter
+                            && matches!(&page.kind, DestinationKind::Domain(domain) if domain.center) =>
+                    {
+                        problems.push(format!(
+                            "{PATH}:{}: quarter rows cannot name the Hub",
+                            row.line
+                        ));
+                    }
+                    None if philosophy_loaded || !matches!(id, DestinationId::Philosophy(_)) => {
                         problems.push(format!("{PATH}:{}: no destination for {id:?}", row.line));
                     }
-                } else if !seen.insert(id) {
-                    problems.push(format!("{PATH}:{}: duplicate destination {id:?}", row.line));
+                    _ => {}
                 }
             }
         }

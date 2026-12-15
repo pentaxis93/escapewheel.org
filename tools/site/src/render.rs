@@ -2178,9 +2178,9 @@ impl<'a> HomeCards<'a> {
         card
     }
 
-    fn row(
+    fn row<'id>(
         &self,
-        ids: &[DestinationId],
+        ids: impl IntoIterator<Item = &'id DestinationId>,
         class: &str,
         mixed: bool,
         html: &mut String,
@@ -2348,10 +2348,9 @@ fn door(
                 .take(3)
                 .map(|(entry, _)| DestinationId::Working(entry.slug.clone()))
                 .collect();
-            md.push('\n');
             if !earlier.is_empty() {
-                has_audio |= cards.row(&earlier, "workings", false, &mut html, &mut md);
                 md.push('\n');
+                has_audio |= cards.row(&earlier, "workings", false, &mut html, &mut md);
             }
             for block in directory {
                 match block {
@@ -2362,7 +2361,7 @@ fn door(
                     }
                     Block::Cards(row) => {
                         has_audio |= cards.row(
-                            &row.ids,
+                            row.ids(),
                             &format!("{}-cards", row.kind.name()),
                             row.kind == RowKind::Mix,
                             &mut html,
@@ -5635,6 +5634,14 @@ mod tests {
         assert_eq!(folded_name("Samāna"), folded_name("SAMANA"));
         assert_eq!(folded_name("Sama\u{304}na"), folded_name("SAMANA"));
         assert_eq!(folded_name("Straße"), folded_name("STRASSE"));
+    }
+
+    #[test]
+    fn home_cards_name_zero_and_singular_counts() {
+        assert_eq!(home_count(0, "station"), "0 stations");
+        assert_eq!(home_count(1, "station"), "1 station");
+        assert_eq!(home_count(0, "published face"), "0 published faces");
+        assert_eq!(home_count(1, "published face"), "1 published face");
     }
 
     #[test]
