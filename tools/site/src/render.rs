@@ -7,16 +7,17 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use unicase::UniCase;
 use unicode_normalization::UnicodeNormalization;
 use unicode_normalization::char::is_combining_mark;
 
 use crate::check::{self, date};
 use crate::destination::{
-    Destination, DestinationId, DestinationKind, Destinations, STATION_INDEX, entry_path,
-    part_path, station_path,
+    Destination, DestinationId, DestinationKind, Destinations, STATION_INDEX, StrandPosition,
+    entry_path, part_path, station_path,
 };
 use crate::dial;
-use crate::door::{Block, Welcome};
+use crate::door::{Block, RowKind, Welcome};
 use crate::html::{escape, fill};
 use crate::markdown::{self, Links};
 use crate::output;
@@ -1982,46 +1983,290 @@ fn door_links(copy: &str, essays: &[Essay]) -> String {
     copy
 }
 
-fn door_directory(
-    copy: &str,
-    directory: &[Block],
-    essays: &[Essay],
-    destinations: &Destinations,
-    html: &mut String,
-    md: &mut String,
-) -> Result<(), String> {
-    for block in directory {
-        let row = match block {
-            Block::Prose(span) => {
-                let prose = door_links(&copy[span.clone()], essays);
-                html.push_str(&markdown::render(&prose)?);
-                md.push_str(&prose);
-                continue;
-            }
-            Block::Cards(row) => row,
+struct HomeCard<'a> {
+    title: &'a str,
+    path: &'a str,
+    dial: Option<(&'a Entry, &'a Face)>,
+    kicker: Option<String>,
+    breath_class: Option<&'static str>,
+    theme: Option<&'a str>,
+    summary: Option<&'a str>,
+    footing: Vec<String>,
+    song: Option<HomeCardSong>,
+}
+
+struct HomeCardSong {
+    label: String,
+    path: String,
+}
+
+struct HomeCards<'a> {
+    settings: &'a Settings,
+    destinations: &'a Destinations,
+    faces: BTreeMap<&'a str, (&'a Entry, &'a Face)>,
+}
+
+fn folded_name(text: &str) -> String {
+    let unmarked: String = text.nfd().filter(|&ch| !is_combining_mark(ch)).collect();
+    UniCase::unicode(unmarked).to_folded_case()
+}
+
+fn home_touchstones(page: &Destination) -> Option<String> {
+    let title = folded_name(&page.title);
+    let touchstones: Vec<_> = page
+        .images
+        .iter()
+        .map(String::as_str)
+        .chain(
+            page.concepts
+                .iter()
+                .map(|term| term.name.as_str())
+                .filter(|name| folded_name(name) != title),
+        )
+        .take(3)
+        .collect();
+    (!touchstones.is_empty()).then(|| touchstones.join(" · "))
+}
+
+fn home_breath(position: Option<StrandPosition>) -> Option<(&'static str, &'static str)> {
+    match position? {
+        StrandPosition::First => Some((SIDES[0], "Clearing")),
+        StrandPosition::Second => Some((SIDES[1], "Charging")),
+    }
+}
+
+fn home_count(n: usize, noun: &str) -> String {
+    format!("{n} {noun}{}", if n == 1 { "" } else { "s" })
+}
+
+impl<'a> HomeCards<'a> {
+    fn card(&self, id: &DestinationId, mixed: bool) -> HomeCard<'a> {
+        let pages = &self.destinations.pages;
+        let page = &pages[id];
+        let mut card = HomeCard {
+            title: &page.title,
+            path: &page.path,
+            dial: None,
+            kicker: None,
+            breath_class: None,
+            theme: None,
+            summary: Some(page.summary.as_str()).filter(|summary| !summary.is_empty()),
+            footing: Vec::new(),
+            song: None,
         };
-        let _ = writeln!(html, "<ul class=\"{}-cards\">", row.kind.name());
-        for id in &row.ids {
-            let card = &destinations.pages[id];
-            let path = escape(&card.path);
-            let _ = writeln!(
-                html,
-                "<li><a href=\"{path}\">{}</a><br />",
-                escape(&card.title)
-            );
-            let _ = write!(md, "- [{}]({})\\\n  ", door_text(&card.title), card.path);
-            if let DestinationKind::Domain(domain) = &card.kind
-                && let Some(aspect) = &domain.aspect
-            {
-                let _ = writeln!(html, "<em>{}</em><br />", escape(aspect));
-                let _ = write!(md, "*{}*\\\n  ", door_text(aspect));
+        let touchstones = home_touchstones(page);
+        match (id, &page.kind) {
+            (DestinationId::Working(slug), DestinationKind::Working { song, station, .. }) => {
+                card.dial = self.faces.get(slug.as_str()).copied();
+                let mut kicker = Vec::new();
+                if mixed {
+                    kicker.push("Working".to_owned());
+                }
+                if let Some(facts) = station.as_ref().map(|key| &self.destinations.stations[key])
+                    && let Some(seq) = facts.seq
+                {
+                    kicker.push(format!("№ {seq} {}", facts.name));
+                    if let Some((class, word)) = home_breath(facts.strand_position) {
+                        kicker.push(word.to_owned());
+                        card.breath_class = Some(class);
+                    }
+                }
+                card.kicker = (!kicker.is_empty()).then(|| kicker.join(" · "));
+                card.footing.extend(touchstones);
+                card.song = song.as_ref().map(|song| HomeCardSong {
+                    label: match &song.style {
+                        Some(style) => format!("{} · {style}", song.title),
+                        None => song.title.clone(),
+                    },
+                    path: song_path(self.settings, song),
+                });
             }
-            let _ = writeln!(html, "{}</li>", escape(&card.compact));
-            let _ = writeln!(md, "{}", door_line(&card.compact));
+            (DestinationId::Station(seq), DestinationKind::Station(key)) => {
+                let facts = &self.destinations.stations[key];
+                let kind = if mixed { "Station · " } else { "" };
+                let mut kicker = format!("{kind}№ {seq}");
+                if let Some(key) = &facts.strand {
+                    let heading = &self.destinations.strands[key].heading;
+                    if !heading.is_empty() {
+                        let _ = write!(kicker, " · {heading}");
+                    }
+                    if let Some((class, word)) = home_breath(facts.strand_position)
+                        && heading
+                            .split(|ch: char| !ch.is_alphabetic())
+                            .any(|part| part.eq_ignore_ascii_case(word))
+                    {
+                        card.breath_class = Some(class);
+                    }
+                }
+                card.kicker = Some(kicker);
+                card.footing.extend(touchstones);
+                let names: Vec<_> = facts
+                    .faces
+                    .iter()
+                    .filter_map(|id| match id {
+                        DestinationId::Working(slug) if self.faces.contains_key(slug.as_str()) => {
+                            Some(pages[id].title.as_str())
+                        }
+                        _ => None,
+                    })
+                    .collect();
+                if !names.is_empty() {
+                    card.footing.push(format!(
+                        "{} · {}",
+                        home_count(names.len(), "face"),
+                        names.join(", ")
+                    ));
+                }
+            }
+            (DestinationId::Quarter(_), DestinationKind::Domain(domain)) => {
+                card.kicker = Some(match &domain.aspect {
+                    Some(aspect) => format!("{} · {aspect}", domain.label),
+                    None => domain.label.clone(),
+                });
+                card.theme = Some(&domain.theme);
+                card.summary = card
+                    .summary
+                    .filter(|summary| *summary != domain.theme.as_str());
+                card.footing.push(if domain.seeds.is_empty() {
+                    format!(
+                        "{} · {}",
+                        home_count(domain.station_count, "station"),
+                        home_count(domain.published_face_count, "published face"),
+                    )
+                } else {
+                    domain
+                        .seeds
+                        .iter()
+                        .map(|seed| seed.name.as_str())
+                        .collect::<Vec<_>>()
+                        .join(" · ")
+                });
+                card.footing.extend(touchstones);
+            }
+            (
+                DestinationId::Philosophy(essay),
+                DestinationKind::Philosophy { parent, position },
+            ) => {
+                let parent_id = parent.as_ref().unwrap_or(essay);
+                let mut count = 0;
+                let mut before = 0;
+                for child in pages.values() {
+                    if let DestinationKind::Philosophy {
+                        parent: Some(parent),
+                        position: child_position,
+                    } = &child.kind
+                        && parent == parent_id
+                    {
+                        count += 1;
+                        before += usize::from(child_position < position);
+                    }
+                }
+                card.kicker = Some(if let Some(parent) = parent {
+                    let title = &pages[&DestinationId::Philosophy(parent.clone())].title;
+                    let kind = if mixed { "Philosophy · " } else { "" };
+                    let place = before + 1;
+                    format!("{kind}{title} · {place} of {count}")
+                } else if count == 0 {
+                    "Essay".to_owned()
+                } else {
+                    format!("Essay · {}", home_count(count, "page"))
+                });
+                card.footing.extend(touchstones);
+            }
+            _ => unreachable!("a projected destination has an identity of its own kind"),
+        }
+        card
+    }
+
+    fn row(
+        &self,
+        ids: &[DestinationId],
+        class: &str,
+        mixed: bool,
+        html: &mut String,
+        md: &mut String,
+    ) {
+        let _ = writeln!(html, "<ul class=\"card-row {class}\">");
+        for id in ids {
+            let card = self.card(id, mixed);
+            card.write(matches!(id, DestinationId::Working(_)), html, md);
         }
         html.push_str("</ul>\n");
     }
-    Ok(())
+}
+
+impl HomeCard<'_> {
+    fn write(&self, working: bool, html: &mut String, md: &mut String) {
+        let class = if working {
+            "home-card home-card--working"
+        } else {
+            "home-card"
+        };
+        let _ = writeln!(html, "<li class=\"{class}\">");
+        if let Some((entry, face)) = self.dial {
+            html.push_str(&small_linked(Some(face), entry));
+        }
+        if working {
+            html.push_str("<div class=\"home-card-copy\">\n");
+        }
+        let mut lines = Vec::new();
+        if let Some(kicker) = &self.kicker {
+            let mark = self
+                .breath_class
+                .map_or_else(String::new, |side| format!("{} ", breath(side)));
+            let _ = writeln!(
+                html,
+                "<p class=\"home-card-kicker\">{mark}{}</p>",
+                escape(kicker)
+            );
+            lines.push(door_line(kicker));
+        }
+        let _ = writeln!(
+            html,
+            "<h3><a href=\"{}\">{}</a></h3>",
+            escape(self.path),
+            escape(self.title),
+        );
+        lines.push(format!("[{}]({})", door_text(self.title), self.path));
+        if let Some(theme) = self.theme {
+            let _ = writeln!(
+                html,
+                "<p class=\"home-card-theme\"><em>{}</em></p>",
+                escape(theme)
+            );
+            lines.push(format!("*{}*", door_text(theme)));
+        }
+        if let Some(summary) = self.summary {
+            let _ = writeln!(
+                html,
+                "<p class=\"home-card-summary\">{}</p>",
+                escape(summary)
+            );
+            lines.push(door_line(summary));
+        }
+        if working {
+            html.push_str("</div>\n");
+        }
+        if !self.footing.is_empty() {
+            html.push_str("<div class=\"home-card-footing\">\n");
+            for line in &self.footing {
+                let _ = writeln!(html, "<p>{}</p>", escape(line));
+                lines.push(door_line(line));
+            }
+            html.push_str("</div>\n");
+        }
+        if let Some(song) = &self.song {
+            let label = escape(&song.label);
+            let _ = writeln!(
+                html,
+                "<div class=\"home-card-song\">\n<p>{label}</p>\n<audio controls preload=\"none\" src=\"{}\" aria-label=\"{label}\"></audio>\n</div>",
+                escape(&song.path),
+            );
+            lines.push(format!("[Play {}]({})", door_text(&song.label), song.path));
+        }
+        html.push_str("</li>\n");
+        let _ = writeln!(md, "- {}", lines.join("\\\n  "));
+    }
 }
 
 /// The first part of the welcome stands beside the latest working. The
@@ -2082,44 +2327,44 @@ fn door(
         html.push_str(&markdown::render(&intro)?);
         let _ = writeln!(md, "\n{}", intro.trim());
         if let Some(directory) = &copy.directory {
-            let songs = recent.filter_map(|(entry, face)| {
-                entry.facts.song.as_ref().map(|song| (entry, face, song))
-            });
-            let mut cards = String::new();
-            for (entry, face, song) in songs.take(3) {
-                let page =
-                    door_destination(destinations, DestinationId::Working(entry.slug.clone()))?;
-                let path = &page.path;
-                let _ = write!(
-                    cards,
-                    r#"<li>{}<h3><a href="{path}">{}</a></h3><p>{}</p>"#,
-                    small_linked(face.as_ref(), entry),
-                    escape(&page.title),
-                    escape(&page.compact),
-                );
-                let _ = writeln!(cards, "{}</li>", home_song(settings, song));
-                let _ = write!(
-                    md,
-                    "\n- [{}]({path}) · {} · [Play {}]({})",
-                    door_text(&page.title),
-                    door_text(&page.compact),
-                    door_text(&song.title),
-                    song_path(settings, song)
-                );
-            }
-            if !cards.is_empty() {
-                let _ = writeln!(html, "<ul class=\"workings\">\n{cards}</ul>");
-                html.push_str("<script type=\"module\" src=\"/assets/songs.js\"></script>\n");
-            }
-            md.push_str(if cards.is_empty() { "\n" } else { "\n\n" });
-            door_directory(
-                &copy.source,
-                directory,
-                essays,
+            let cards = HomeCards {
+                settings,
                 destinations,
-                &mut html,
-                &mut md,
-            )?;
+                faces: entries
+                    .iter()
+                    .filter_map(|(entry, face)| {
+                        face.as_ref()
+                            .map(|face| (entry.slug.as_str(), (entry, face)))
+                    })
+                    .collect(),
+            };
+            let earlier: Vec<_> = recent
+                .filter(|(entry, _)| entry.facts.song.is_some())
+                .take(3)
+                .map(|(entry, _)| DestinationId::Working(entry.slug.clone()))
+                .collect();
+            md.push('\n');
+            if !earlier.is_empty() {
+                cards.row(&earlier, "workings", false, &mut html, &mut md);
+                html.push_str("<script type=\"module\" src=\"/assets/songs.js\"></script>\n");
+                md.push('\n');
+            }
+            for block in directory {
+                match block {
+                    Block::Prose(span) => {
+                        let prose = door_links(&copy.source[span.clone()], essays);
+                        html.push_str(&markdown::render(&prose)?);
+                        md.push_str(&prose);
+                    }
+                    Block::Cards(row) => cards.row(
+                        &row.ids,
+                        &format!("{}-cards", row.kind.name()),
+                        row.kind == RowKind::Mix,
+                        &mut html,
+                        &mut md,
+                    ),
+                }
+            }
         }
         html.push_str("</div>\n");
     }
@@ -5375,6 +5620,13 @@ mod tests {
 
     use super::*;
     use crate::package::Package;
+
+    #[test]
+    fn home_cards_fold_canonical_names_only_for_comparison() {
+        assert_eq!(folded_name("Samāna"), folded_name("SAMANA"));
+        assert_eq!(folded_name("Sama\u{304}na"), folded_name("SAMANA"));
+        assert_eq!(folded_name("Straße"), folded_name("STRASSE"));
+    }
 
     #[test]
     fn footer_repeats_the_header_and_maps_every_standalone_page() {

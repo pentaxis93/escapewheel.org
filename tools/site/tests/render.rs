@@ -2125,12 +2125,13 @@ text = "The room is quiet."
     .unwrap();
     rendered(s.path(), &out, false);
     let home = read("index.html");
-    assert!(home.contains(">Banishing</a><br />\n# A window opens.</li>"));
+    assert!(home.contains("<h3><a href=\"/wheel/stations/0/\">Banishing</a></h3>"));
+    assert!(home.contains("<p class=\"home-card-summary\"># A window opens.</p>"));
     let twin = site::markdown::render(&read("index.md")).unwrap();
     assert!(twin.contains("# A window opens."));
     assert!(!home.contains("A clear room."));
     assert!(!twin.contains("A clear room."));
-    assert!(!home.contains("class=\"workings\""));
+    assert!(!home.contains("class=\"card-row workings\""));
     assert!(!home.contains("/assets/songs-"));
 }
 
@@ -2149,7 +2150,7 @@ fn the_door_can_lead_with_a_silent_face_and_one_earlier_song() {
     assert!(latest.contains("Panthera"), "{latest}");
     assert!(latest.contains("<p>A quiet moment.</p>"), "{latest}");
     assert!(!latest.contains("<audio"), "{latest}");
-    let songs = elements(&home, "<ul class=\"workings\">", "ul")[0];
+    let songs = elements(&home, "<ul class=\"card-row workings\">", "ul")[0];
     assert_eq!(songs.matches("<audio").count(), 1, "{songs}");
     assert!(songs.contains("Salt &amp; Void"), "{songs}");
     let twin = fs::read_to_string(out.join("index.md")).unwrap();
@@ -2261,9 +2262,8 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
         "Water · Dusk",
         "Earth · Midnight",
     ] {
-        let span = format!("<em>{aspect}</em>");
-        assert!(main.contains(&span));
-        assert!(twin_html.contains(&span));
+        assert!(main.contains(&format!(" · {aspect}</p>")));
+        assert!(twin_html.contains(&format!(" · {aspect}<br />")));
     }
     let script = common::asset(&out, "assets/songs.js");
     assert!(main.contains(&format!(
@@ -2289,8 +2289,17 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
             .unwrap()
             .1;
         let entry = entries.iter().find(|e| e.slug == *slug).unwrap();
-        let line = &entry.facts.line;
-        let caption = format!("<p>{}</p>", site::html::escape(line));
+        let line = if index == 0 {
+            &entry.facts.line
+        } else {
+            entry.facts.summary.as_ref().unwrap_or(&entry.facts.line)
+        };
+        let class = if index == 0 {
+            ""
+        } else {
+            " class=\"home-card-summary\""
+        };
+        let caption = format!("<p{class}>{}</p>", site::html::escape(line));
         html_rest = html_rest.split_once(&caption).unwrap().1;
         md_rest = md_rest.split_once(&site::html::escape(line)).unwrap().1;
         if index == 0 {
@@ -2307,9 +2316,213 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
     }
     let (_, card) = card_of(&out, "index.html");
     assert!(card.contains("Home { hook: \"A wish you can wear\" }"));
-    let search = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
-    assert!(search.contains("The song gives it away."));
-    assert!(search.contains("Strength The poised strength of a living body."));
+    let search: Vec<serde_json::Value> =
+        serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
+            .unwrap();
+    let home = search.iter().find(|record| record["path"] == "/").unwrap();
+    let text = home["text"].as_str().unwrap();
+    assert!(text.contains("The song gives it away."));
+    assert!(text.contains("Strength"));
+    assert!(text.contains("The poised strength of a living body."));
+}
+
+#[test]
+fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
+    let s = site();
+    let root = s.path();
+    common::chords(root);
+    common::quarters(root);
+    common::song(root, "0-salt-and-void", None);
+    common::published(root, "0-salt-and-void", "2026-12-01");
+    common::glossary(
+        root,
+        &format!(
+            "{}\n[[term]]\nname = \"SALT & VOID\"\nforms = [\"salt and void\"]\ndefinition = \"A made-up definition.\"\nown = true\n",
+            common::TWO_TERMS,
+        ),
+    );
+    let hub = root.join("site/wheel/0-hub.toml");
+    let hub_facts = fs::read_to_string(&hub).unwrap();
+    fs::write(
+        hub,
+        hub_facts
+            .replace(
+                "seq = 2",
+                "seq = 2\ncaption = \"A caption for this station.\"\ntext = \"Its account.\"",
+            )
+            .replace(
+                "seq = 4",
+                "seq = 4\ncaption = \"An uncast station.\"\ntext = \"Its account.\"",
+            ),
+    )
+    .unwrap();
+    let hub = root.join("site/wheel/0-hub.toml");
+    let hub_facts = fs::read_to_string(&hub).unwrap();
+    // Give Calcination a fourth sibling, with the manifest still in casting order.
+    fs::write(
+        hub,
+        hub_facts.replace("faces = [\"cupel\"]", "").replace(
+            "\"meniscus\", \"nadir\"",
+            "\"meniscus\", \"nadir\", \"cupel\"",
+        ),
+    )
+    .unwrap();
+    fs::rename(root.join("entries/3-cupel"), root.join("entries/2-cupel")).unwrap();
+    let cupel = root.join("entries/2-cupel/entry.toml");
+    let cupel_facts = fs::read_to_string(&cupel).unwrap();
+    fs::write(cupel, cupel_facts.replace("number = 3", "number = 2")).unwrap();
+    let east = root.join("site/wheel/1-east.toml");
+    let east_facts = fs::read_to_string(&east).unwrap();
+    fs::write(
+        &east,
+        east_facts.replace("line = \"The first clear look at what is there.\"\n", "")
+            + "\n[[set]]\nheading = \"A heading outside a braid\"\n\n[[set.station]]\nname = \"An unbraided station\"\nseq = 5\ncaption = \"Its caption.\"\ntext = \"Its account.\"\n",
+    ).unwrap();
+    common::keep(root, "calx");
+    entry(root, 5, "calx", "Calx");
+    common::manifest(
+        root,
+        &[
+            ("salt-and-void", "Salt & Void"),
+            ("panthera", "Panthera"),
+            ("datum-zero", "Datum Zero"),
+            ("tide-basin", "Tide Basin"),
+            ("meniscus", "Meniscus"),
+            ("nadir", "Nadir"),
+            ("cupel", "Cupel"),
+            ("calx", "Calx"),
+            ("athanor", "Athanor"),
+        ],
+    );
+    let manuscript = root.join("site/copy/philosophy.md");
+    let mut essays = fs::read_to_string(&manuscript).unwrap();
+    essays.push_str("\n# Magic as technique {#magic-as-technique}\n\nBody.\n\n# An essay {#an-essay}\n\nAnother body.\n");
+    let mut facts = String::from(
+        "[magic-as-technique]\nline = \"A means of working.\"\n[an-essay]\nline = \"A separate thought.\"\n",
+    );
+    for i in 1..=6 {
+        let id = format!("magic-as-technique/page-{i}");
+        essays.push_str(&format!("\n# Page {i} {{#{id}}}\n\nA child page.\n"));
+        facts.push_str(&format!("[\"{id}\"]\nline = \"A child account.\"\n"));
+    }
+    fs::write(manuscript, essays).unwrap();
+    common::write(root, "site/copy/philosophy.toml", &facts);
+    common::write(
+        root,
+        "site/copy/door.md",
+        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore workings\n\n---\n\n{{cards: mix working:0-salt-and-void station:2 domain:hub philosophy:magic-as-technique/page-2 working:2-athanor}}\n\n{{cards: station 4 5}}\n\n{{cards: working 2-athanor 5-calx}}\n\n{{cards: philosophy magic-as-technique an-essay}}\n\n{{cards: quarter east}}\n",
+    );
+    let out = s.path().join("out");
+    let output = || {
+        rendered(root, &out, false);
+        let html = fs::read_to_string(out.join("index.html")).unwrap();
+        let twin = fs::read_to_string(out.join("index.md")).unwrap();
+        (html, site::markdown::render(&twin).unwrap())
+    };
+    let (before, before_md) = output();
+    let mixed = elements(&before, "<ul class=\"card-row mix-cards\">", "ul")[0];
+    assert_in_order(
+        mixed,
+        &[
+            "Working · № 0 Banishing · Clearing",
+            "/entries/0-salt-and-void/",
+            "A quiet moment.",
+            "Station · № 2 · Clearing, by solve",
+            "/wheel/stations/2/",
+            "A caption for this station.",
+            "4 faces · Tide Basin, Meniscus, Nadir, Cupel",
+            "The Hub · Spirit",
+            "/wheel/hub/",
+            "Clearing and ignition",
+            "5 stations · 7 published faces",
+            "Philosophy · Magic as technique · 2 of 6",
+            "/philosophy/magic-as-technique/page-2/",
+            "A child account.",
+            "/entries/2-athanor/",
+        ],
+    );
+    for page in [&before, &before_md] {
+        assert!(page.contains("Magic as technique · 2 of 6"));
+        assert!(page.contains("Essay · 6 pages"));
+        assert!(page.contains("4 faces · Tide Basin, Meniscus, Nadir, Cupel"));
+    }
+    let stations = elements(&before, "<ul class=\"card-row station-cards\">", "ul")[0];
+    let stations = elements(stations, "<li class=\"home-card", "li");
+    assert!(!stations[0].contains("home-card-footing"));
+    assert!(stations[1].contains(">№ 5</p>"));
+    assert!(!stations[1].contains("class=\"breath"));
+    let workings = elements(&before, "<ul class=\"card-row working-cards\">", "ul")[0];
+    let workings = elements(workings, "<li class=\"home-card", "li");
+    assert!(!workings[0].contains("home-card-kicker"));
+    assert!(!workings[0].contains("home-card-footing"));
+    assert!(!workings[0].contains("<audio"));
+    assert!(workings[1].contains(">№ 5 An unbraided station</p>"));
+    assert!(!workings[1].contains("class=\"breath"));
+    assert!(!before.contains("A heading outside a braid"));
+    for page in [&before, &before_md] {
+        assert_eq!(page.matches("Lucidity, craft, and discernment").count(), 1);
+        assert!(page.contains("<em>Lucidity, craft, and discernment</em>"));
+        assert!(page.contains("Raphael · Sarasvatī"));
+    }
+    let east_facts = fs::read_to_string(&east).unwrap();
+    fs::write(
+        east,
+        east_facts.replacen(
+            "[[seed]]",
+            "summary = \"A distinct account of East.\"\nimages = [\"A morning sky\"]\n\n[[seed]]",
+            1,
+        ),
+    )
+    .unwrap();
+    let entry = root.join("entries/0-salt-and-void/entry.toml");
+    let fields = fs::read_to_string(&entry).unwrap();
+    fs::write(
+        entry,
+        fields.replace(
+            "[song]",
+            "summary = \"A dial & a song.\"\nimages = [\"Hour marks\", \"Pitch pins\"]\nconcepts = [\"SALT & VOID\", \"Zero point\", \"Hub\"]\n[song]\nstyle = \"Chamber duet\"",
+        ),
+    ).unwrap();
+    let (after, after_md) = output();
+    let latest = |page: &str| elements(page, "<section class=\"latest\"", "section")[0].to_owned();
+    assert_eq!(latest(&before), latest(&after));
+    assert!(latest(&after).contains("A quiet moment."));
+    assert!(latest(&after).contains("Press play for <cite>A made-up song</cite>."));
+    assert!(latest(&after).contains("<time datetime=\"2026-12-01\">"));
+    for page in [&after, &after_md] {
+        assert_in_order(
+            page,
+            &[
+                "A dial &amp; a song.",
+                "Hour marks · Pitch pins · Zero point",
+                "A made-up song · Chamber duet",
+            ],
+        );
+        assert!(!page.contains("Hour marks · Pitch pins · Hub"));
+        assert_in_order(
+            page,
+            &[
+                "<em>Lucidity, craft, and discernment</em>",
+                "A distinct account of East.",
+                "Raphael · Sarasvatī",
+                "A morning sky",
+            ],
+        );
+    }
+    let cards = elements(&after, "<ul class=\"card-row mix-cards\">", "ul");
+    let working = elements(cards[0], "<li class=\"home-card", "li")[0];
+    assert_eq!(working.matches("/entries/0-salt-and-void/").count(), 2);
+    assert!(working.contains("tabindex=\"-1\" aria-hidden=\"true\""));
+    assert!(working.contains("home-card-footing"));
+    assert!(!working.contains("class=\"term\""));
+    let audio = working
+        .split_once("src=\"/audio/")
+        .unwrap()
+        .1
+        .split('"')
+        .next()
+        .unwrap();
+    assert!(after_md.contains(&format!("href=\"/audio/{audio}\"")));
 }
 
 #[test]
@@ -2395,16 +2608,16 @@ fn destination_metadata_drives_descriptions_and_listings() {
         let welcome = read(path);
         for phrase in [
             "A quiet moment.",
-            "Station caption.",
-            "Ledger phrase.",
-            "Quarter phrase.",
-            "Essay phrase.",
+            "Station summary.",
+            "Further station summary.",
+            "Quarter summary.",
+            "Essay summary.",
         ] {
             assert!(welcome.contains(phrase), "{path}: {phrase}");
         }
         assert!(!welcome.contains("/wheel/stations/1/"));
         assert!(!welcome.contains("Working summary."));
-        assert!(!welcome.contains("Essay summary."));
+        assert!(!welcome.contains("Essay phrase."));
         assert!(read(&format!("philosophy/an-essay/{path}")).contains("Essay phrase."));
     }
     assert!(

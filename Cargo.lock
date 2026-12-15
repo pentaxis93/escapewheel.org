@@ -658,6 +658,7 @@ dependencies = [
  "tempfile",
  "tokens",
  "toml",
+ "unicase",
  "unicode-normalization",
  "unicode-properties",
 ]

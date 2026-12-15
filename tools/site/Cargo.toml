@@ -24,6 +24,7 @@ serde.workspace = true
 sha2.workspace = true
 toml.workspace = true
 tempfile.workspace = true
+unicase = "2.10.0"
 unicode-normalization = "0.1.24"
 unicode-properties = { version = "0.1.5", default-features = false, features = ["general-category"] }
 
