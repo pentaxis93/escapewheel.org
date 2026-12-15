@@ -10,4 +10,5 @@
 .statistics thead th { font: var(--font-weight-medium) var(--type-label)/1.6 var(--font-data); color: var(--color-ink-quiet); }
 .statistics th:not(:first-child), .statistics td:not(:first-child) { text-align: end; }
 .statistics tbody th { font-weight: var(--font-weight-medium); }
+.statistics-part { display: block; color: var(--color-ink-quiet); font-size: var(--type-label); }
 .statistics tr:target { box-shadow: inset 3px 0 0 var(--color-accent); }

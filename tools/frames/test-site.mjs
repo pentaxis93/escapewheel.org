@@ -14,7 +14,17 @@
 // by their words from the site's own index without sending the words or
 // moving the field; an entry's share action (site/share.js) opens the device's
 // share sheet where there is one and otherwise copies the page's address
-// locally and says so; the frame holds its places (the name and what
+// locally and says so; the foot shows the home page's witnesses, an entry's
+// with its face's added, and zero where no count is kept; when the file is
+// missing, refused, broken, or of another contract the foot's word and page
+// stand; its request carries no referrer or cookie and leaves no stored
+// state; Statistics sets its two totals side by side, the kinds, forms,
+// newest day first, the five breakdowns, and pages including an address
+// outside the list, with dates only in the days table; on the first day
+// the five breakdowns stand empty; each file can fail on its own; without
+// a script the foot lands on its row and the counts' text is linked; the
+// two counts scripts request only the counts files on the site's own origin;
+// the frame holds its places (the name and what
 // the site is at a phone's width, the foot row's centre, the forms' keys
 // under a finger, and the focused link past the head clear of the mark); the
 // Wheel's figure reads at a phone's width, every label of it, and each
@@ -523,6 +533,201 @@ window.ready = true;
     await p.close();
   }
   site.close();
+}
+{
+  // The counts, as served by the host.
+  const rendered = join(root, "target/check-a");
+  const fixture = join(root, "tools/frames/fixtures/counts");
+  const pages = JSON.parse(await readFile(join(fixture, "pages.json"), "utf8"));
+  const counts = JSON.parse(await readFile(join(fixture, "site.json"), "utf8"));
+  const entry = `/entries/${(await readdir(join(rendered, "entries")))[0]}/`;
+  const mounts = Object.fromEntries(["pages.json", "site.json", "index.md"].map(file => [`/counts/${file}`, join(fixture, file)]));
+  const settled = async (p, module, state) => {
+    if (siteAssets[`assets/${module}.js`]) {
+      await p.waitForFunction(key => document.documentElement.dataset[key], module, { timeout: SETTLE_MS });
+    }
+    return await p.evaluate(key => document.documentElement.dataset[key], module) === state;
+  };
+  const number = p => p.evaluate(() => document.querySelector("a.count > span")?.textContent.trim());
+  const whole = p => p.evaluate(() =>
+    !!document.querySelector(".frame-head") && !!document.querySelector("main h1") &&
+    !!document.querySelector(".frame-foot a.count[href^='/statistics/#']"));
+  const table = (p, list) => p.locator(`[data-list="${list}"] tbody tr`).evaluateAll(rows =>
+    rows.map(row => [...row.cells].map(cell => cell.textContent.trim())));
+  const totals = p => p.locator(".statistics-total [data-count]").allTextContents();
+  const breakdowns = ["names", "sources", "countries", "languages", "devices"];
+  const fallback = p => shown(p, "[data-no-counts]");
+  const textLink = ".statistics a[href='/counts/index.md']";
+  const pagesUrl = "/counts/pages.json";
+  const statisticsUrl = "/statistics/";
+  const mounted = await serve(rendered, { mounts });
+  const unmounted = await serve(rendered);
+
+  const home = await full.newPage();
+  await home.context().addCookies([{ name: "test", value: "kept", url: mounted.origin }]);
+  const sent = [];
+  home.on("request", request => {
+    if (request.url() === mounted.origin + pagesUrl) sent.push(request);
+  });
+  await home.goto(`${mounted.origin}/?from=the-test`);
+  await settled(home, "count", "set");
+  const homeNumber = await number(home);
+  check(homeNumber === "30", `the home page's foot shows its 30 witnesses (${homeNumber ?? "no number"})`);
+  const headers = sent.length === 1 ? await sent[0].allHeaders() : null;
+  check(headers && !("referer" in headers) && !("cookie" in headers), "the foot's request carries no referrer or cookie");
+  check(await home.evaluate(async () => document.cookie === "test=kept" &&
+    localStorage.length === 0 && sessionStorage.length === 0 && (await indexedDB.databases()).length === 0),
+  "the foot leaves the browser's cookie and storage as they were");
+  await home.close();
+
+  const first = await full.newPage();
+  await first.goto(mounted.origin + entry);
+  const face = await first.locator("a.count").evaluate(a => a.dataset.addresses.split(" ")[1]);
+  await first.close();
+  const rekeyed = structuredClone(pages);
+  rekeyed.pages[entry] = rekeyed.pages["/entries/9-unison/"];
+  rekeyed.pages[face] = rekeyed.pages["/faces/unison/"];
+  if (entry !== "/entries/9-unison/") delete rekeyed.pages["/entries/9-unison/"];
+  if (face !== "/faces/unison/") delete rekeyed.pages["/faces/unison/"];
+  const site = await serve(rendered, {
+    mounts,
+    routes: { [pagesUrl]: () => ["application/json", JSON.stringify(rekeyed)] },
+  });
+
+  for (const [address, expected] of [[entry, "19"], ["/search/", "0"]]) {
+    const p = await full.newPage();
+    await p.goto(site.origin + address);
+    const set = await settled(p, "count", "set");
+    check(set && await number(p) === expected, `the foot shows ${expected} witnesses at ${address}`);
+    await p.close();
+  }
+
+  for (const [what, handle] of [
+    ["file missing", null],
+    ["fetch refused", route => route.abort()],
+    ["status 500", route => route.fulfill({ status: 500 })],
+    ["invalid JSON", route => route.fulfill({ body: "{" })],
+    ["contract 2", route => route.fulfill({ json: { ...pages, contract: 2 } })],
+  ]) {
+    const p = await full.newPage();
+    if (handle) await p.route(`**${pagesUrl}`, handle);
+    await p.goto((handle ? mounted.origin : unmounted.origin) + "/");
+    const none = await settled(p, "count", "none");
+    check(none && await p.locator("a.count").textContent() === "Witnesses" && await whole(p),
+      `with ${what}, the foot's word and page stand`);
+    await p.close();
+  }
+
+  const p = await full.newPage({ viewport: { width: 390, height: 844 } });
+  // Chromium records the script's initiating URL even for a request off origin.
+  const requests = [];
+  const network = await p.context().newCDPSession(p);
+  await network.send("Network.enable");
+  network.on("Network.requestWillBeSent", event => {
+    const frames = event.initiator.stack?.callFrames ?? [];
+    for (const module of ["count", "statistics"]) {
+      if (frames.some(frame => frame.url === `${site.origin}/${siteAssets[`assets/${module}.js`]}`)) {
+        requests.push([module, event.request.url]);
+      }
+    }
+  });
+  await p.goto(site.origin + statisticsUrl);
+  const set = await settled(p, "statistics", "set");
+  await settled(p, "count", "set");
+  await p.evaluate(() => document.fonts.ready.then(() => undefined));
+  const metrics = await p.locator(".statistics-total [data-count]").evaluateAll(elements => elements.map(el =>
+    [getComputedStyle(el).fontSize, el.getBoundingClientRect().top]));
+  check(set && (await totals(p)).join() === "150,53" && metrics.length === 2 &&
+    metrics[0][0] === metrics[1][0] && edge(metrics[0][1], metrics[1][1]),
+  "Statistics shows both totals at one size and one top");
+  check(JSON.stringify(await table(p, "kinds")) === JSON.stringify(counts.kinds.map(row => [row.kind, String(row.rotations)])),
+    "Statistics shows every kind and its rotations");
+  check(JSON.stringify(await table(p, "forms")) === JSON.stringify(counts.forms.map(row => [row.form, String(row.rotations), String(row.witnesses)])),
+    "Statistics shows the two forms and their counts");
+  check(JSON.stringify(await table(p, "days")) === JSON.stringify(counts.days.toReversed().map(row => [row.day, String(row.rotations), String(row.witnesses)])),
+    "Statistics shows the days newest first");
+  const dates = await p.evaluate(() => {
+    const outsideDays = document.body.cloneNode(true);
+    outsideDays.querySelector('[data-list="days"]').remove();
+    return { outside: outsideDays.textContent, all: document.body.textContent };
+  });
+  check(!/\b\d{4}-\d{2}-\d{2}\b/.test(dates.outside) &&
+    [counts.as_of, counts.since, counts.breakdowns.countries.since].every(time => !dates.all.includes(time)),
+  "Statistics shows dates only in the days table, with no full times");
+  const rowCounts = await p.locator('[data-list="pages"] tbody tr').evaluateAll(rows => Object.fromEntries(rows.map(row => [
+    row.dataset.addresses?.split(" ")[0] ?? row.cells[0].textContent.trim(),
+    [...row.querySelectorAll("td[data-count]")].map(cell => cell.firstChild?.textContent.trim()),
+  ])));
+  const examples = { "/": "90,30", [entry]: "48,19", "/gone/": "12,4" };
+  check(Object.keys(examples).every(address => address in rowCounts) && Object.hasOwn(rowCounts, "/search/") &&
+    Object.entries(rowCounts).every(([address, values]) => values.join() === (examples[address] ?? "0,0")),
+  "Statistics fills each page row with the counts of its addresses");
+  const entryRow = p.locator(`[data-list="pages"] tr[data-addresses^="${entry} "]`);
+  const parts = await entryRow.locator(".statistics-part").allTextContents();
+  check(["human 18", "agent 1", "crawler 28", "unknown 1", "twin 3", "twin 1", "face 18", "face 7"]
+    .every(part => parts.includes(part)), "the entry's row gives its kinds, twin, and face parts");
+  const last = p.locator('[data-list="pages"] tbody tr').last();
+  check(await last.getAttribute("id") === "page-gone" && await last.locator("th").textContent() === "/gone/",
+    "Statistics appends an address outside its list under its own fragment");
+  check((await table(p, "names")).length === counts.breakdowns.names.length &&
+    (await table(p, "sources")).map(row => row[0]).join() === "none,internal,search · Google,other" &&
+    (await table(p, "countries")).map(row => row[0]).join() === "Not known,Germany" &&
+    (await table(p, "languages")).map(row => row[0]).join() === "Not known,English" &&
+    (await table(p, "devices")).map(row => row[0]).join() === "phone,tablet,desktop,other",
+  "Statistics fills the five breakdowns with their names, kinds, or codes");
+  check(JSON.stringify(requests.sort()) === JSON.stringify([
+    ["count", site.origin + pagesUrl],
+    ["statistics", site.origin + pagesUrl],
+    ["statistics", site.origin + "/counts/site.json"],
+  ]), "the counts modules request only their files on this origin");
+  await p.close();
+
+  const firstDay = await full.newPage();
+  const fresh = structuredClone(counts);
+  fresh.breakdowns.through = null;
+  fresh.breakdowns.totals = { rotations: 0, witnesses: 0 };
+  for (const list of ["names", "sources", "languages", "devices"]) fresh.breakdowns[list] = [];
+  fresh.breakdowns.countries = { since: null, list: [] };
+  await firstDay.route("**/counts/site.json", route => route.fulfill({ json: fresh }));
+  await firstDay.goto(site.origin + statisticsUrl);
+  const firstDaySet = await settled(firstDay, "statistics", "set");
+  check(firstDaySet && (await totals(firstDay)).join() === "150,53" &&
+    await firstDay.locator('[data-list="pages"] #page-home [data-count="witnesses"]').evaluate(cell => cell.firstChild.textContent.trim()) === "30" &&
+    (await table(firstDay, "kinds")).length === counts.kinds.length &&
+    (await table(firstDay, "forms")).length === counts.forms.length &&
+    (await table(firstDay, "days")).length === counts.days.length &&
+    (await firstDay.locator(".statistics section h2").allTextContents()).join() === "Visitors,Sources,Countries,Languages,Devices" &&
+    (await Promise.all(breakdowns.map(list => table(firstDay, list)))).every(rows => rows.length === 0) &&
+    !await fallback(firstDay) && await whole(firstDay),
+  "on the first day the five breakdowns stand empty while the rest of the counts are shown");
+  await firstDay.close();
+
+  for (const missing of ["site", "pages"]) {
+    const partial = await full.newPage();
+    await partial.route(`**/counts/${missing}.json`, route => route.fulfill({ json: { contract: 2 } }));
+    await partial.goto(site.origin + statisticsUrl);
+    const none = await settled(partial, "statistics", "none");
+    const homeCount = await partial.locator('#page-home [data-count="witnesses"]').evaluate(cell => cell.firstChild?.textContent.trim() ?? "");
+    check(none && await fallback(partial) && await shown(partial, textLink) &&
+      (await totals(partial)).join() === (missing === "site" ? "," : "150,53") &&
+      homeCount === (missing === "pages" ? "" : "30"),
+    `Statistics keeps the available counts and the text link when ${missing}.json cannot be used`);
+    await partial.close();
+  }
+
+  const plain = await full.newPage({ javaScriptEnabled: false });
+  await plain.goto(site.origin + "/");
+  await plain.locator("a.count").click();
+  const target = new URL(plain.url());
+  const linkedText = await plain.request.get(site.origin + "/counts/index.md");
+  check(target.pathname === statisticsUrl && target.hash === "#page-home" &&
+    await plain.locator(target.hash).count() === 1 && await shown(plain, textLink) &&
+    linkedText.ok() && linkedText.headers()["content-type"] === "text/markdown; charset=utf-8",
+  "without scripts the foot lands on its row and the counts' Markdown is linked");
+  await plain.close();
+  site.close();
+  unmounted.close();
+  mounted.close();
 }
 {
   // The frame, in the rendered site.

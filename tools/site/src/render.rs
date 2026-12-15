@@ -978,7 +978,7 @@ fn statistics_page(copy: &str, counts: &str, pages: &[StatisticsRow]) -> Result<
     }
     let _ = writeln!(
         out,
-        "<p><a href=\"{counts}/index.md\">{}</a></p>\n<p hidden>{}</p>\n</article>",
+        "<p><a href=\"{counts}/index.md\">{}</a></p>\n<p data-no-counts hidden>{}</p>\n</article>\n<script type=\"module\" src=\"/assets/statistics.js\"></script>",
         escape(words.as_text),
         escape(words.none_yet)
     );
@@ -4969,7 +4969,15 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         stylesheet(root).map_err(one)?.as_bytes(),
     )
     .map_err(one)?;
-    for script in ["face.js", "alone.js", "search.js", "share.js", "songs.js"] {
+    for script in [
+        "face.js",
+        "alone.js",
+        "search.js",
+        "share.js",
+        "songs.js",
+        "count.js",
+        "statistics.js",
+    ] {
         write(
             out,
             &format!("assets/{script}"),
