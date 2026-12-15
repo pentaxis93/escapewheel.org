@@ -35,7 +35,8 @@ async function exportGuide(destination) {
   let browser;
   try {
     server = await serve(empty, { routes });
-    browser = await chromium.launch();
+    // The full Chromium build loads the guide's web fonts for printing.
+    browser = await chromium.launch({ channel: "chromium" });
     const context = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: "block" });
     let failed = false;
     await context.route("**/*", route => {
