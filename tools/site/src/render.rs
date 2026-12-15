@@ -2185,13 +2185,16 @@ impl<'a> HomeCards<'a> {
         mixed: bool,
         html: &mut String,
         md: &mut String,
-    ) {
+    ) -> bool {
+        let mut has_audio = false;
         let _ = writeln!(html, "<ul class=\"card-row {class}\">");
         for id in ids {
             let card = self.card(id, mixed);
+            has_audio |= card.song.is_some();
             card.write(matches!(id, DestinationId::Working(_)), html, md);
         }
         html.push_str("</ul>\n");
+        has_audio
     }
 }
 
@@ -2283,6 +2286,7 @@ fn door(
     let mut html = format!("<div class=\"door\">\n<div class=\"door-copy\">\n{welcome}</div>\n");
     let mut md = format!("{greeting}\n");
     let mut recent = publication_order(entries);
+    let mut has_audio = false;
     if let Some((entry, face)) = recent.next() {
         let page = door_destination(destinations, DestinationId::Working(entry.slug.clone()))?;
         let path = &page.path;
@@ -2305,6 +2309,7 @@ fn door(
             door_line(&page.compact),
         );
         if let Some(song) = &entry.facts.song {
+            has_audio = true;
             let _ = writeln!(
                 html,
                 "<p>Press play for <cite>{}</cite>.</p>",
@@ -2345,8 +2350,7 @@ fn door(
                 .collect();
             md.push('\n');
             if !earlier.is_empty() {
-                cards.row(&earlier, "workings", false, &mut html, &mut md);
-                html.push_str("<script type=\"module\" src=\"/assets/songs.js\"></script>\n");
+                has_audio |= cards.row(&earlier, "workings", false, &mut html, &mut md);
                 md.push('\n');
             }
             for block in directory {
@@ -2356,17 +2360,22 @@ fn door(
                         html.push_str(&markdown::render(&prose)?);
                         md.push_str(&prose);
                     }
-                    Block::Cards(row) => cards.row(
-                        &row.ids,
-                        &format!("{}-cards", row.kind.name()),
-                        row.kind == RowKind::Mix,
-                        &mut html,
-                        &mut md,
-                    ),
+                    Block::Cards(row) => {
+                        has_audio |= cards.row(
+                            &row.ids,
+                            &format!("{}-cards", row.kind.name()),
+                            row.kind == RowKind::Mix,
+                            &mut html,
+                            &mut md,
+                        )
+                    }
                 }
             }
         }
         html.push_str("</div>\n");
+    }
+    if has_audio {
+        html.push_str("<script type=\"module\" src=\"/assets/songs.js\"></script>\n");
     }
     Ok((html, md))
 }

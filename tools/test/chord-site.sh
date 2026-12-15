@@ -21,21 +21,52 @@ cp -R "$repo/site" "$repo/design" "$into/"
 cp "$repo/vendor/wff_web/COMMIT" "$into/vendor/wff_web/"
 cp -R "$repo/vendor/wff_web/dist" "$into/vendor/wff_web/"
 rm -f "$into/site/tags.toml"
-cp "$chord/0-hub.toml" "$into/site/wheel/0-hub.toml"
+awk '{
+  print
+  if ($0 == "seq = 3") {
+    print "caption = \"A caption for Prāṇa.\""
+    print "text = \"An account of the station.\""
+  }
+}' "$chord/0-hub.toml" > "$into/site/wheel/0-hub.toml"
 # The made-up Wheel's own file of the faces with no station, in place of
 # the Wheel's: Athanor, cast at № 2, is at no station.
 cp "$chord/apart.toml" "$into/site/wheel/apart.toml"
 rm -f "$into/site/wheel/0-hub.md"
 printf '* -text\n' > "$into/wheel/.gitattributes"
 : > "$into/wheel/manifest"
-printf 'The Wheel is a sequence of watch faces.\n\n[The Wheel](/wheel/)\n' > "$into/site/copy/door.md"
+cat > "$into/site/copy/door.md" <<'DOOR'
+The Wheel is a sequence of watch faces.
+
+[The Wheel](/wheel/)
+
+---
+
+## More workings
+
+---
+
+{{cards: mix working:0-salt-and-void domain:hub philosophy:an-essay}}
+
+{{cards: working 0-salt-and-void 0-panthera}}
+
+{{cards: station 3}}
+DOOR
 # The starter kit invitation links to Calx, a face this fixture omits.
 awk 'BEGIN { RS = ""; ORS = "" }
      !/^\*\*As a listener\.\*\*/ { if (printed++) print "\n"; print $0 "\n" }' \
   "$repo/site/copy/approaches.md" > "$into/site/copy/approaches.md"
 # Keep the opening figure, before the essay links the first two songs.
 awk '/^# / { n++; next } n == 1 && /^## / { exit } n == 1 && !/^> / { print }' "$repo/site/copy/philosophy.md" > "$into/site/copy/philosophy.md"
-: > "$into/site/copy/philosophy.toml"
+cat >> "$into/site/copy/philosophy.md" <<'ESSAY'
+
+# An essay {#an-essay}
+
+A made-up essay.
+ESSAY
+cat > "$into/site/copy/philosophy.toml" <<'FACTS'
+[an-essay]
+line = "A thought about turning."
+FACTS
 tab=$(printf '\t')
 # The first entry has all six sections, each a line made up for the tests, and
 # a song: the silent fixture, named by its bytes, with two stanzas of lyrics,
@@ -51,6 +82,7 @@ while IFS="$tab" read -r n face name day; do
   done
   e="$into/entries/$n-$face"
   mkdir -p "$e"
+  if [ "$first" = yes ]; then day=2026-12-01; fi
   printf 'number = %s\nname = "%s"\nface = "%s"\nline = "A quiet moment."\npublished = %s\n' "$n" "$name" "$face" "$day" > "$e/entry.toml"
   printf 'Made up for the tests.\n\n> A statement\n' > "$e/formulation.md"
   if [ "$first" = yes ]; then
@@ -60,7 +92,8 @@ while IFS="$tab" read -r n face name day; do
     # Its tags stand before the table, which ends the file's own keys; one
     # value is of two words, and the credit is long enough to turn.
     printf 'tags = ["condition:made-up", "state:diffused-awareness", "element:void"]\n' >> "$e/entry.toml"
-    printf 'instructions_added = 2026-11-28\n' >> "$e/entry.toml"
+    printf 'images = ["Minute graduations around the outer rim and a narrow aperture beside the hour hand"]\n' >> "$e/entry.toml"
+    printf 'instructions_added = 2026-12-03\n' >> "$e/entry.toml"
     printf 'At a turn, imagine a reed.\n\nWhen a word returns, picture a ripple.\n\nIn a pause, hold the arc of a wave in thought.\n' > "$e/instructions.md"
     printf '\n[song]\ntitle = "Silence"\ncredit = "Made up for the tests, and long enough to turn onto a second line."\nsha256 = "%s"\nbytes = %s\n' "$song_sha" "$song_bytes" >> "$e/entry.toml"
     printf 'A line of silence\nand another\n\nA second stanza\n' > "$e/song.md"

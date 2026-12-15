@@ -2526,6 +2526,62 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
 }
 
 #[test]
+fn home_cards_load_the_player_module_for_each_possible_source() {
+    let welcome = "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore workings\n\n---\n\n";
+    for (opening, silent_newest, curated) in [
+        (true, false, false),
+        (true, true, false),
+        (true, false, true),
+        (false, false, false),
+    ] {
+        let (s, out) = if opening {
+            songful(None)
+        } else {
+            let s = site();
+            entry(s.path(), 0, "salt-and-void", "Salt & Void");
+            let out = s.path().join("out");
+            (s, out)
+        };
+        let root = s.path();
+        if silent_newest {
+            entry(root, 1, "panthera", "Panthera");
+        }
+        let row = if curated {
+            "{{cards: working 0-salt-and-void}}\n"
+        } else {
+            ""
+        };
+        common::write(root, "site/copy/door.md", &format!("{welcome}{row}"));
+        rendered(root, &out, false);
+        let html = fs::read_to_string(out.join("index.html")).unwrap();
+        assert_eq!(
+            html.matches("/assets/songs-").count(),
+            usize::from(opening),
+            "opening={opening}, silent_newest={silent_newest}, curated={curated}",
+        );
+        assert_eq!(
+            html.matches("<audio ").count(),
+            usize::from(opening) + usize::from(curated)
+        );
+        assert_eq!(html.contains("class=\"card-row workings\""), silent_newest);
+        if curated {
+            let row = elements(&html, "<ul class=\"card-row working-cards\">", "ul")[0];
+            assert!(row.contains("preload=\"none\""));
+            assert!(row.contains("aria-label=\"A made-up song\""));
+            let audio = row
+                .split_once("src=\"/audio/")
+                .unwrap()
+                .1
+                .split('"')
+                .next()
+                .unwrap();
+            let twin = fs::read_to_string(out.join("index.md")).unwrap();
+            assert_eq!(twin.matches(&format!("](/audio/{audio})")).count(), 2);
+        }
+    }
+}
+
+#[test]
 fn destination_metadata_drives_descriptions_and_listings() {
     let site = site();
     let root = site.path();

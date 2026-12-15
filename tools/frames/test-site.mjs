@@ -1471,7 +1471,7 @@ window.ready = true;
     check(await p.locator(".quarter-cards").evaluate(row => getComputedStyle(row).gridTemplateColumns.split(" ").length) === 2,
       "the Quarters fit in two columns on a portrait tablet");
   }
-  for (const [width, height, quarters] of [[1280, 900, 4], [390, 844, 1], [360, 640, 1]]) {
+  for (const [width, height, quarters] of [[1280, 900, 2], [390, 844, 1], [360, 640, 1]]) {
     await p.setViewportSize({ width, height });
     await p.goto(`${site.origin}/`);
     await settle(p);
@@ -1535,6 +1535,80 @@ window.ready = true;
   await p.close();
   site.close();
 }
+{
+  // The fixture puts its sole song in the opening and repeats it in
+  // two curated rows. With no earlier row, all three players still cooperate.
+  const site = await serve(join(root, "target/check-chord"));
+  const players = [".latest audio", ".mix-cards audio", ".working-cards audio"];
+  for (const colorScheme of ["light", "dark"]) {
+    const context = await full.newContext({ colorScheme });
+    const p = await context.newPage();
+    await p.route("**/audio/*.mp3", route => route.fulfill({
+      path: join(root, "tools/test/song/silence.mp3"), contentType: "audio/mpeg",
+    }));
+    for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1280, 900]]) {
+      await p.setViewportSize({ width, height });
+      await p.goto(site.origin);
+      await p.evaluate(() => document.fonts.ready);
+      const layout = await p.evaluate(() => {
+        const columns = selector => getComputedStyle(document.querySelector(selector)).gridTemplateColumns.split(" ").length;
+        const fits = e => {
+          const box = e.getBoundingClientRect();
+          return box.left >= 0 && box.right <= innerWidth && e.scrollWidth <= e.clientWidth + 1;
+        };
+        return {
+          noEarlier: !document.querySelector(".workings"),
+          mixed: columns(".mix-cards"),
+          workings: columns(".working-cards"),
+          fits: [...document.querySelectorAll(".home-card, .home-card-kicker, .home-card-footing, main audio")].every(fits),
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+          dialFits: [...document.querySelectorAll(".home-card .dial")].every(dial => {
+            const box = dial.getBoundingClientRect();
+            const card = dial.closest(".home-card").getBoundingClientRect();
+            return box.width > 0 && Math.abs(box.width - box.height) < 1 && box.left >= card.left && box.right <= card.right;
+          }),
+        };
+      });
+      const profile = `${width} px in ${colorScheme}`;
+      check(layout.noEarlier, `${profile}, the fixture selects no automatic earlier row`);
+      check(layout.mixed === (width > 720 ? 3 : 1) && layout.workings === (width > 720 ? 2 : 1),
+        `${profile}, the mixed and two-working rows use their expected columns`);
+      check(layout.fits && !layout.overflow && layout.dialFits, `${profile}, cards, long text, dials, and native players fit`);
+      check(await p.locator(".station-cards .home-card-kicker").textContent().then(text => text.includes("Charging, by the five vāyus")),
+        `${profile}, the station card carries the full strand heading`);
+      check(await p.locator(".mix-cards .home-card-footing").first().textContent().then(text => text.includes("a narrow aperture")),
+        `${profile}, the song card carries the long touchstone`);
+      const initiallyPaused = await p.locator("main audio").evaluateAll(els =>
+        els.length === 3 && els.every(el => el.paused && el.controls && el.preload === "none"));
+      check(initiallyPaused, `${profile}, opening and curated players wait for a tap`);
+      await p.locator("main audio").evaluateAll(els => els.forEach(el => { el.muted = true; el.loop = true; }));
+      for (const [index, selector] of players.entries()) {
+        await p.locator(selector).click({ position: { x: 19, y: 27 } });
+        await p.waitForFunction(selector => {
+          const el = document.querySelector(selector);
+          return !el.paused && el.currentTime > 0;
+        }, selector);
+        if (index > 0) {
+          const previous = players[index - 1];
+          await p.waitForFunction(selector => document.querySelector(selector).paused, previous);
+        }
+      }
+      check(true, `${profile}, pressing Play pauses the previous player across all three positions`);
+      await p.locator(".mix-cards").evaluate(row => {
+        const before = document.createElement("span");
+        before.tabIndex = -1;
+        row.before(before);
+        before.focus();
+      });
+      await p.keyboard.press("Tab");
+      check(await p.evaluate(() => document.activeElement.matches(".mix-cards h3 a")),
+        `${profile}, Tab visits the working title directly past its dial`);
+    }
+    await context.close();
+  }
+  site.close();
+}
+
 {
   const site = await serve(join(root, "target/check-a"));
   const opening = "/philosophy/magic-as-technique/";
