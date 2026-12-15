@@ -15,26 +15,47 @@ visitor when the working appeared.
 
 Two Markdown rules, each a line of three hyphens between blank lines,
 place the workings. The first sets the latest entry beside the greeting
-or below it on a phone. The second sets up to three earlier entries with
-songs. Both use the Atom feed's publication order. A day without
-an entry leaves the last date in view. Each working supplies its own
-short description from `line` in its `entry.toml`, even when the latest
-working has no song. The opening names the song in the invitation to play
-when there is one. The Markdown twin gives the same entries, descriptions,
-and MP3 links.
-
-The faces run on the visitor's clock. Play starts the song and pauses
-any other song on the page. A link to the Atom feed follows the opening
-and another closes the page.
+or below it on a phone. The second adds a row of up to three earlier
+entries with songs. Both use the Atom feed's publication order. A day
+without an entry leaves the last date in view. The opening uses the
+latest working's compact `line` from `entry.toml`, even when that working
+has no song. When it has one, the opening names it and invites a tap
+on Play. Any player on the welcome pauses the others when it starts.
+The Markdown twin gives the same opening and links to the MP3.
+A link to the Atom feed follows the opening, and another closes the page.
 
 After the second rule, put each card row on a line of its own between
-blank lines. `{{cards: station 1 6 7}}` makes a row of three stations
-in that order. A `quarter` row takes domain slugs and a
-`philosophy` row takes manuscript IDs. Each card uses its destination's
-title, address, and authored description in both editions. A Quarter
-also brings its element and hour. `site check` checks each selection
-against the destination records. The list under “Take one along”
-carries the ways to listen, install, or open a face on another screen.
+blank lines. `{{cards: station 1 6 7}}` selects three stations in that
+order. A mixed row can pair a working with its station and a Philosophy
+page using `{{cards: mix working:6-interval station:6 philosophy:magic-as-technique/meeting-the-integers}}`.
+
+| Row kind | Token | Destinations |
+| --- | --- | --- |
+| `station` | Station number | Stations with their own page |
+| `quarter` | Domain slug | The four Quarters |
+| `domain` | Domain slug | The Hub and the Quarters |
+| `working` | Entry slug | A working, including one apart from the Wheel |
+| `philosophy` | Manuscript ID | Essays and their child pages, with the slash in a child's ID |
+| `mix` | `kind:id` | Each item uses one of the five kinds above |
+
+`site check` resolves every token to a destination and reports invalid
+rows by source line. A destination can appear across rows, including the
+earlier songs. Within a row, spellings such as `quarter:east` and
+`domain:east` identify the same destination and count as a duplicate.
+
+The earlier songs and the curated rows use the same cards. Each card
+gives the destination's title, link, and full effective summary. Until
+a destination has a summary, an entry or essay uses its `line`, a station
+uses its caption or ledger line, and a domain uses its line or theme.
+A domain shows its theme once and gives its seeds, or its station and
+published-face counts when it has none. Stations name all their published
+faces in casting order. The card adds up to three touchstones, taking
+authored images first and filling from canonical glossary terms, with
+terms that repeat the title omitted. A working with a song names it
+and adds its style when supplied. Each card keeps its available evidence
+in both editions, with live dials and native players in HTML and MP3
+links in Markdown. The list under “Take one along” carries the ways
+to listen, install, or open a face on another screen.
 
 The door carries the links written into its copy. The home card and
 the home page's search record take the title from the heading, or from

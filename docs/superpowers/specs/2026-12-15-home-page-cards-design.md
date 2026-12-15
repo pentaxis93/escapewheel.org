@@ -8,7 +8,7 @@ Date: 2026-12-15
 
 Status: Approved design. Builds on the destination metadata schema
 (`2026-12-15-destination-metadata-schema-design.md`) and its decision record,
-"the destination metadata record", whose number is assigned at its merge.
+[ADR 0029](../../adr/0029-every-destination-carries-multi-resolution-metadata-in-toml.md).
 
 ## Intent
 

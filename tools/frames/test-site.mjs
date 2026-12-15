@@ -1780,8 +1780,14 @@ window.ready = true;
     await p.goto(`${specimen.origin}/design/`);
     await p.evaluate(() => document.fonts.ready);
     const shown = await p.evaluate(() => {
+      const welcome = [...document.querySelectorAll(".spec-home-cards > .card-row")];
       const chord = document.querySelector(".turns .turn.made.chord");
       return {
+        welcomeKinds: welcome.map(row => row.classList[1]),
+        welcomeColumns: welcome.map(row => getComputedStyle(row).gridTemplateColumns.split(" ").length),
+        welcomeFits: welcome.flatMap(row => [...row.querySelectorAll(".home-card, .home-card-kicker, .home-card-footing, audio")]).every(el =>
+          el.getBoundingClientRect().right <= innerWidth && el.scrollWidth <= el.clientWidth + 1),
+        welcomeDials: document.querySelectorAll(".spec-home-cards .home-card canvas").length,
         hub: document.querySelectorAll(".zones .zone-hub").length,
         quarters: [...document.querySelectorAll(".zones .quarters > .zone .zone-kicker")].map(e => e.textContent.trim().replace(/^The (\w+) ·.*$/, "$1")),
         heads: [...document.querySelectorAll(".zones .zone-hub, .zones .quarters > .zone")].length === 5 && [...document.querySelectorAll(".zones .zone-hub, .zones .quarters > .zone")].every(z => z.querySelectorAll(".zone-head a").length === 1 && [...z.querySelectorAll(".zone-head a")].every(a => a.querySelector(".zone-kicker") && a.querySelector(".zone-name") && a.querySelector(".zone-arrow"))),
@@ -1792,6 +1798,11 @@ window.ready = true;
         wide: Math.max(0, ...[...document.querySelectorAll(".zones, .turns")].map(e => e.scrollWidth - e.clientWidth), ...[...document.querySelectorAll(".zones, .turns")].map(e => e.getBoundingClientRect().right - document.documentElement.clientWidth)),
       };
     });
+    check(shown.welcomeKinds.join(",") === "working-cards,station-cards,domain-cards,philosophy-cards,mix-cards"
+      && shown.welcomeDials === 2, `at ${width} px the specimen shows every destination kind and a mixed row with live dials`);
+    check(shown.welcomeFits && shown.welcomeColumns.every(count => count === (width > 720 ? 3 : 1)),
+      `at ${width} px the welcome card specimens fit their columns`);
+
     check(shown.hub === 1 && shown.quarters.join() === "East,South,West,North" && shown.heads, `at ${width} px the specimen shows the directory: the Hub's row over the four Quarters in the Wheel's order, each zone's head a kicker, a name and an arrow (${shown.hub}, ${shown.quarters}, ${shown.heads})`);
     check(shown.single >= 1 && shown.chordFaces.length === 2 && shown.chordFaces.every(Boolean), `at ${width} px the specimen shows a made station and a chord, each face named under its dial (${shown.single} made, ${shown.chordFaces.length} in the chord)`);
     check(shown.unmade.length >= 1 && shown.unmade.every(t => t === "Coming soon"), `at ${width} px the specimen shows a station not yet made, marked Coming soon (${shown.unmade.join(", ") || "none"})`);

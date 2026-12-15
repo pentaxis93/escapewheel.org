@@ -79,6 +79,22 @@ long line turn under itself, indented by `space.6`. The component hides the
 `<br>` elements. The specimen shows three lines, one long enough to turn
 at a phone's width.
 
+## Welcome cards
+
+`components/60-home.css` sets the welcome’s card rows in three columns,
+with two for a pair or the Quarters. At 720 px and below, the cards sit
+in one column, and a working’s dial sits beside its text with the player
+beneath. Each card’s heading is its destination link. A live dial also
+takes a pointer to the working. The native player has its own controls.
+
+The preview specimen shows each destination kind and a mixed row.
+The examples show a long station locator, a complete list of siblings,
+a domain’s seeds, a Philosophy page’s place in its series, and a working
+with a dial, touchstones, and a sample song label. Each example uses the
+same components as the welcome. The site reference explains the row
+syntax and the evidence the cards draw from each destination.
+[The home page and its door](../docs/site.md#the-home-page-and-its-door)
+
 ## An entry's head
 
 The entry's components are shown in `specimen/specimen.html`, which only
