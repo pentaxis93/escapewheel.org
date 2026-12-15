@@ -1145,6 +1145,9 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
     let mut faces = BTreeSet::new();
     for part in parts {
         let at = format!("site/wheel/{}.toml", part.stem);
+        if part.slug == "stations" {
+            problems.push(format!("{at}: /wheel/stations/ is the station index"));
+        }
         if !slugs.insert(part.slug.as_str()) {
             problems.push(format!("{at}: another part is named {}", part.slug));
         }

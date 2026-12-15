@@ -1955,10 +1955,12 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
 #[test]
 fn a_station_account_keeps_the_ledger_bookmark_and_links_its_workings() {
     let s = common::site();
-    common::write(
+    common::parts(
         s.path(),
-        "site/wheel/0-hub.toml",
-        r#"label = "The Hub"
+        &[
+            (
+                "0-hub",
+                r#"label = "The Hub"
 name = "The vessel"
 theme = "Clearing"
 
@@ -1967,7 +1969,7 @@ theme = "Clearing"
 name = "Banishing"
 anchor = "banishing-at-the-hub"
 seq = 0
-line = "The clearing of the vessel."
+line = "The shutters stand open."
 caption = "A clear room."
 text = "The window opens."
 
@@ -1976,10 +1978,34 @@ name = "Strength"
 seq = 1
 line = "The body steadies."
 text = "The work can begin."
+
+[[set.station]]
+name = "Breath"
+seq = 2
 "#,
+                "",
+            ),
+            (
+                "1-far",
+                r#"label = "Quarter I"
+name = "Far currents"
+theme = "Made up"
+
+[[set]]
+[[set.station]]
+name = "Banishing"
+seq = 3
+line = "The room clears."
+text = "The room is quiet."
+"#,
+                "",
+            ),
+        ],
     );
     common::entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::entry(s.path(), 0, "panthera", "Panthera");
+    common::keep(s.path(), "marrow");
+    common::entry(s.path(), 2, "marrow", "Marrow");
     common::write(
         s.path(),
         "site/copy/door.md",
@@ -1992,13 +2018,19 @@ text = "The work can begin."
     let hub = read("wheel/hub/index.html");
     assert!(hub.contains("id=\"banishing-at-the-hub\""));
     assert!(hub.contains("href=\"/wheel/stations/0/\">Banishing</a>"));
-    assert!(hub.contains("The clearing of the vessel."));
+    assert!(hub.contains("The shutters stand open."));
     let ledger_md = read("wheel/hub/index.md");
     assert!(ledger_md.contains("<a id=\"banishing-at-the-hub\"></a>"));
     assert!(ledger_md.contains("[Banishing](/wheel/stations/0/index.md)"));
-    assert!(ledger_md.contains("The clearing of the vessel."));
+    assert!(ledger_md.contains("The shutters stand open."));
     let working = read("entries/0-salt-and-void/index.html");
-    assert!(working.contains("name=\"description\" content=\"The clearing of the vessel.\""));
+    assert!(working.contains("name=\"description\" content=\"The shutters stand open.\""));
+    assert!(entry_head(&working).contains("href=\"/wheel/stations/0/\">Banishing</a>"));
+    assert!(working.contains("rel=\"up\" href=\"/wheel/stations/0/\""));
+    assert!(
+        read("entries/0-salt-and-void/index.md")
+            .contains("[№ 0 Banishing](/wheel/stations/0/index.md)")
+    );
     let html = read("wheel/stations/0/index.html");
     for expected in [
         "<title>№ 0 Banishing · escapewheel.org</title>",
@@ -2008,10 +2040,16 @@ text = "The work can begin."
         "<p>The window opens.</p>",
         "href=\"/wheel/hub/#banishing-at-the-hub\"",
         "href=\"/entries/0-salt-and-void/\"",
+        "rel=\"up\" href=\"/wheel/stations/\"",
+        "rel=\"next\" href=\"/wheel/stations/1/\"",
     ] {
         assert!(html.contains(expected), "{expected} in {html}");
     }
     let md = read("wheel/stations/0/index.md");
+    assert!(!html.contains("rel=\"prev\""));
+    assert!(md.contains(
+        "[Stations](/wheel/stations/index.md) · [№ 1 Strength](/wheel/stations/1/index.md) →"
+    ));
     assert!(md.contains("A clear room.\n\nThe window opens."));
     assert!(md.contains("[The Hub](/wheel/hub/index.md#banishing-at-the-hub)"));
     assert!(md.contains("- [Salt & Void](/entries/0-salt-and-void/index.md)\n- [Panthera](/entries/0-panthera/index.md)"));
@@ -2019,12 +2057,57 @@ text = "The work can begin."
         html.find("href=\"/entries/0-salt-and-void/\"").unwrap()
             < html.find("href=\"/entries/0-panthera/\"").unwrap()
     );
-    assert!(read("sitemap.xml").contains("/wheel/stations/0/</loc>"));
+    let middle = read("wheel/stations/1/index.html");
+    assert!(middle.contains("rel=\"prev\" href=\"/wheel/stations/0/\""));
+    assert!(middle.contains("rel=\"next\" href=\"/wheel/stations/3/\""));
+    let last = read("wheel/stations/3/index.html");
+    assert!(last.contains("rel=\"prev\" href=\"/wheel/stations/1/\""));
+    assert!(!last.contains("rel=\"next\""));
+    let ledger_working = read("entries/2-marrow/index.html");
+    assert!(entry_head(&ledger_working).contains("href=\"/wheel/hub/#breath\">Breath</a>"));
+    assert!(ledger_working.contains("rel=\"up\" href=\"/wheel/hub/#breath\""));
     assert!(
-        read("llms.txt").contains(
-            "[Banishing](https://escapewheel.org/wheel/stations/0/index.md): A clear room."
-        )
+        read("entries/2-marrow/index.md").contains("[The Hub](/wheel/hub/index.md) / № 2 Breath")
     );
+    let wheel = read("wheel/index.html");
+    assert!(
+        wheel
+            .split("</main>")
+            .next()
+            .unwrap()
+            .contains("href=\"/wheel/stations/\">Stations</a>")
+    );
+    assert!(read("wheel/index.md").contains("[Stations](/wheel/stations/index.md)"));
+    let index = read("wheel/stations/index.html");
+    assert!(index.contains("<h1>Stations</h1>"));
+    assert!(index.contains("<a class=\"up\" href=\"/wheel/\">The Wheel</a>"));
+    assert!(index.contains("<a href=\"/wheel/\" aria-current=\"true\">The Wheel</a>"));
+    assert!(index.contains("<a href=\"/wheel/stations/\" aria-current=\"page\">Stations</a>"));
+    let search: serde_json::Value =
+        serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
+            .unwrap();
+    assert!(search.as_array().unwrap().iter().any(|record| {
+        record["path"] == "/wheel/stations/"
+            && record["text"].as_str().is_some_and(|text| !text.is_empty())
+    }));
+    let directory = read("wheel/stations/index.md");
+    let mut at = 0;
+    for (number, name) in [(0, "Banishing"), (1, "Strength"), (3, "Banishing")] {
+        assert!(index.contains(&format!(
+            "href=\"/wheel/stations/{number}/\">№ {number} {name}</a>"
+        )));
+        let link = format!("[№ {number} {name}](/wheel/stations/{number}/index.md)");
+        at += directory[at..].find(&link).unwrap() + link.len();
+    }
+    let sitemap = read("sitemap.xml");
+    assert!(sitemap.contains("/wheel/stations/0/</loc>"));
+    assert!(sitemap.contains("/wheel/stations/</loc>"));
+    assert!(
+        read("llms.txt").contains("[Stations](https://escapewheel.org/wheel/stations/index.md)")
+    );
+    assert!(read("llms.txt").contains(
+        "[№ 0 Banishing](https://escapewheel.org/wheel/stations/0/index.md): A clear room."
+    ));
     assert!(
         read("wheel/stations/1/index.md").contains("The body steadies.\n\nThe work can begin.")
     );

@@ -123,7 +123,8 @@ domains, which is now the Philosophy page's.
 
 `/wheel/`, titled The Wheel, is the map of the five domains. It holds, in
 order, its head, the dial of the five domains with its key, a directory of
-the five zones, and the section of the faces with no station. The directory
+the five zones, the link to Stations, and the section of the faces with
+no station. The directory
 sets the Hub in a row of its own, and under it the four Quarters in the
 Wheel's order, two across on a wide screen and one column below 721 px.
 Each zone's heading is one link to its page, holding its kicker (its label
@@ -139,14 +140,13 @@ link then has a clean place to point to. The operator's decision of
 passes and stations to the pages of their domains, since the page as it
 stood was far too complicated
 ([ADR 0019](adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)).
-It stands at the head of the domains' pages, `/wheel/<name>/`.
-The navigation's first item, The Wheel, leads to it, and is the current
-item on it, on each domain's page, and on the entry of each face with a
-station; the entry of a face with no station stands in no domain, and marks
-no item. A page whose path leads up
-to the Wheel, a domain's page, the method, or the entry of a face with no
-station, leads to it. Its Markdown twin gives the domains and the faces
-with no station, as the home page's twin did.
+It stands at the head of the domains' pages, `/wheel/<name>/`, and the
+Stations index. The header marks The Wheel as current on the Wheel's
+pages, including the entry of each face with a station. The footer marks
+Stations as the current page on the index. The entry of a face with no
+station marks no item.
+The Markdown twin gives the domain directory, the link to Stations,
+and the faces with no station.
 
 ## The Philosophy page
 
@@ -252,16 +252,19 @@ station lists its faces.
 An entry's head opens with its place breadcrumb, linking the domain and
 pass and ending with the strand as plain text. Where there is no braid,
 it ends at the pass, or at the domain. Below it, `.station-id` sets
-`№ <n> · <Station>`, the station's name linked to its anchor on the
-domain's page; the face's
-name alone is the `h1`. This is the operator's decision of 2026-12-08,
+`№ <n> · <Station>`, with the station's name linking to its station
+page, or to its domain ledger anchor where it has no account. The face's
+name alone is the `h1`. The layout is the operator's decision of 2026-12-08,
 recorded in
 [ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md).
 It supersedes the separate number line and the station's name at the end
 of the breadcrumb, kept here as history. Reason: the earlier layout made
 the number read as the face's rather than the station's. The strand still
-precedes the station, as ADR 0017 requires. The twin opens with `# <Face>`
-and keeps `№ <n> <Station>` after the strand in its place line. A face with
+precedes the station, as ADR 0017 requires. The link to the station page
+follows the navigation decision of 2026-12-15 in
+[ADR 0027](adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
+The twin opens with `# <Face>` and gives the station after the strand in
+its place line, linked to the station twin where it has one. A face with
 no station has no station line, and its breadcrumb leads to
 `/wheel/#station-not-yet-known`.
 
@@ -533,9 +536,9 @@ An entry holds:
   a use in one is no first use for another, is superseded by the decision of
   2026-12-03. A name matches whole and as written, case and diacritics and
   all, so a draft names a station as the Wheel does (`Samāna`, `Prāṇa`) and a
-  face by its name (`Athanor`). An entry links neither its own station nor itself, a
-  name two stations bear links to neither, and a name that is also a term's
-  form links to the term.
+  face by its name (`Athanor`). Automatic links in the prose skip the
+  entry and its own station, and names shared by two stations. A name
+  that is also a term's form links to the term.
 
 - `instructions.md`, optional, holds the act's words for this casting.
   The [craft's file rule](../craft/skills/archetypal-invocation/references/cognitive-instructions.md#save-the-work-alone)
@@ -886,6 +889,14 @@ and [The ledger](superpowers/specs/2026-11-25-sigil-library-design.md#the-ledger
 
 ### Station pages and card data
 
+When the Wheel has station pages, its own page and the footer lead to
+Stations at `/wheel/stations/`.
+The index reserves `/wheel/stations/` among the Wheel's routes and lists
+station pages by number in the Wheel's sequence. Each
+station page links to the index and to its neighbors in that sequence,
+including across passes and domains. Each previous or next link appears
+when there is a neighboring page in that direction.
+
 A station's `seq` gives its card ID and its address
 `/wheel/stations/<seq>/`. Its `caption` is the short description used on
 the station page and cards. Its `line` still describes the station in the
@@ -896,10 +907,12 @@ station name to its page.
 The browser title and search result include the number so stations
 with the same name can be told apart. The page heading and card keep
 the name from the record, and the caption gives it context.
-Each station's published workings are linked in casting order.
-Both editions follow the same routes. A record without a `caption` uses
-its `line` for the station page and card. A record without an account
-has just its place in the domain ledger.
+Each station's published workings are linked in casting order, and a
+working links back to its station. Both editions follow these routes.
+A record without a `caption` uses its `line` for the station page and card.
+A record without an account has its place in the domain ledger. The
+station path follows the pages that exist, and a working at a station
+without an account keeps its ledger link.
 
 A Quarter's file keeps its card `line` alongside its `theme`. Its
 telling in `site/wheel/<n>-<name>.md` holds the fuller account. The anchor
@@ -1244,9 +1257,10 @@ Installation's, a record in the search index, and a row in the colophon's list
 and its twin.
 
 The [navigation goal](adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)
-governs changes to the header and footer. The current header links to The
-Wheel, Glossary, and Search. The current footer makes the Wheel and its
-domains, Glossary, Search, Tags when the tags index is present, Colophon,
+governs the links within pages and in the header and footer. The current
+header links to The Wheel, Glossary, and Search. The current footer makes
+the Wheel, Stations, the domains, Glossary, Search, Tags when the tags
+index is present, Colophon,
 The method, Philosophy, Installation, and Approaches reachable from every
 page that has a footer. The Feed link is in the footer's last line. The
 welcome and the pages' own links give readers more specific routes.

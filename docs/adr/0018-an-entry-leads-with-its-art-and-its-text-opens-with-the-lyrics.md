@@ -4,7 +4,7 @@ Date: 2026-12-05
 
 ## Status
 
-Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, and 2026-12-12.
+Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-12, and 2026-12-15.
 
 Amended 2026-12-06: the song and data stand beside the prose.
 
@@ -269,6 +269,14 @@ station, as
 requires. The twin opens with `# <Face>` and keeps `№ <n> <Station>` in its
 place line, after the strand. A face with no station has no station line;
 its breadcrumb still leads to `Station not yet known`.
+
+Amended 2026-12-15 under
+[ADR 0027](0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
+The station name and the upward step at the foot of a working lead to
+the station's page in both editions, so a reader can move directly
+between a working and its station. This supersedes the earlier ledger
+destination for stations with pages. The ledger route serves a station
+without an account.
 
 The opening quote stays in `formulation.md`, the statement's one source.
 The HTML page, twin, and feed extract it for Statement of intent and set

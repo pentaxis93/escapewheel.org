@@ -37,8 +37,8 @@
 // and no page holds a disclosure; no page scrolls sideways at a phone's
 // width; and the Wheel's pages are proven whole: the home page, the map, a
 // domain's page and an entry fit a phone's and a wide screen, in light and
-// dark, every entry's station link arrives at its id on its domain's page, and
-// the specimen shows the directory and the station's cell.
+// dark, entries reach their stations, the Stations index follows the Wheel's
+// order, and the specimen shows the directory and the station's cell.
 //
 // Usage: node tools/frames/test-site.mjs
 
@@ -570,13 +570,30 @@ window.ready = true;
     }
     // The foot row: the place at the row's centre, whatever stands beside it.
     const rows = [entry, "/method/"];
-    // The domains have an index beside the Wheel's page. The directory
-    // containing the individual station pages has no index of its own.
+    // Domain and station pages have a path at their foot.
     const wheel = join(root, "target/check-a/wheel");
     for (const item of await readdir(wheel, { withFileTypes: true })) {
-      if (item.isDirectory() && existsSync(join(wheel, item.name, "index.html"))) {
+      if (item.isDirectory() && item.name !== "stations" && existsSync(join(wheel, item.name, "index.html"))) {
         rows.push(`/wheel/${item.name}/`);
       }
+    }
+    await p.goto(`${site.origin}/wheel/stations/`);
+    const stations = await p.locator("main ol.stations > li > a").evaluateAll(links => links.map(a => a.getAttribute("href")));
+    const stationDir = join(wheel, "stations");
+    const stationPages = (await readdir(stationDir, { withFileTypes: true }))
+      .filter(item => item.isDirectory() && existsSync(join(stationDir, item.name, "index.html")))
+      .map(item => item.name)
+      .sort((a, b) => Number(a) - Number(b));
+    check(stations.length > 0 && stations.length === stationPages.length &&
+      stations.every((path, i) => path === `/wheel/stations/${stationPages[i]}/`),
+    "the Stations index lists every station page in sequence");
+    for (const i of new Set([0, Math.floor(stations.length / 2), stations.length - 1])) {
+      if (!stations[i]) continue;
+      const path = stations[i];
+      rows.push(path);
+      await p.goto(`${site.origin}${path}`);
+      const links = await p.locator(".path-nav a").evaluateAll(links => Object.fromEntries(links.map(a => [a.rel, a.getAttribute("href")])));
+      check(links.prev === stations[i - 1] && links.next === stations[i + 1] && links.up === "/wheel/stations/", `${path}: the path follows the sequence and leads up to Stations`);
     }
     for (const path of rows) {
       await p.goto(`${site.origin}${path}`);
@@ -594,7 +611,7 @@ window.ready = true;
   {
     // On a phone the navigation's four words hold one row, and no page
     // scrolls sideways.
-    const stands = ["/", entry, "/glossary/", "/install/"];
+    const stands = ["/", entry, "/glossary/", "/install/", "/wheel/stations/", "/wheel/stations/0/"];
     for (const [width, height] of [[360, 740], [390, 844]]) {
       const p = await full.newPage({ viewport: { width, height } });
       for (const path of stands) {
@@ -1619,7 +1636,7 @@ window.ready = true;
     // names its domain's page in its place line and links its station in
     // `.station-id`; a face with no station links the Wheel's section of such
     // faces and has no station link. So the entry sets which links are due,
-    // and the domain's page is held to hold that station, listing that face.
+    // and the station's domain ledger must still list that face.
     const heard = await serve(join(root, dir));
     const names = (await readdir(join(root, dir, "entries"), { withFileTypes: true })).filter(item => item.isDirectory()).map(item => item.name);
     for (const [width, height] of [[390, 844], [1280, 900]]) {
@@ -1642,7 +1659,24 @@ window.ready = true;
         const wanted = new Map();
         for (const e of staged) {
           if (e.station === null) { problems.push(`${e.name} has a station and no link to it`); continue; }
-          const [path, id] = e.station.split("#");
+          let ledger = e.station;
+          // A stationed working's entry number is its station's sequence.
+          const seq = e.name.split("-", 1)[0];
+          const stationPage = `/wheel/stations/${seq}/`;
+          if (existsSync(join(root, dir, stationPage, "index.html"))) {
+            if (e.station !== stationPage) {
+              problems.push(`${e.name} links ${e.station} instead of its station page`);
+              continue;
+            }
+            await p.goto(`${heard.origin}${e.station}`);
+            const station = await p.evaluate(name => ({
+              ledger: document.querySelector("main .part-head .up")?.getAttribute("href"),
+              working: [...document.querySelectorAll("main .telling li a")].some(a => a.getAttribute("href") === `/entries/${name}/`),
+            }), e.name);
+            if (!station.working) problems.push(`${e.station} does not list ${e.name}`);
+            ledger = station.ledger ?? "";
+          }
+          const [path, id] = ledger.split("#");
           if (path !== e.place) problems.push(`${e.name} places itself at ${e.place} but links ${e.station}`);
           if (!id) { problems.push(`${e.name} links ${e.station} with no station id`); continue; }
           if (!wanted.has(path)) wanted.set(path, []);
@@ -1660,7 +1694,7 @@ window.ready = true;
         for (const e of apart) {
           if (!await p.evaluate(id => !!document.getElementById(id), e.place.split("#")[1])) problems.push(`${e.name} to ${e.place}, which is not on the Wheel's page`);
         }
-        check(staged.length > 0 && staged.length + apart.length === names.length && problems.length === 0, `at ${width} px, in ${colorScheme}, in ${dir} every entry with a station links its place on its domain's page, and each face with none says so (${staged.length} stations, ${apart.length} with none of ${names.length}${problems.length ? `; ${problems.join("; ")}` : ""})`);
+        check(staged.length > 0 && staged.length + apart.length === names.length && problems.length === 0, `at ${width} px, in ${colorScheme}, in ${dir} the station and ledger routes identify every stationed working, and each face with none says so (${staged.length} stationed, ${apart.length} with none of ${names.length}${problems.length ? `; ${problems.join("; ")}` : ""})`);
         await context.close();
       }
     }

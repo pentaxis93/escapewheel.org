@@ -921,6 +921,19 @@ fn every_station_has_a_number() {
 }
 
 #[test]
+fn a_domain_cannot_take_the_station_index_address() {
+    let s = site();
+    common::two_parts(s.path());
+    let wheel = s.path().join("site/wheel");
+    fs::rename(wheel.join("1-far.toml"), wheel.join("1-stations.toml")).unwrap();
+    fs::rename(wheel.join("1-far.md"), wheel.join("1-stations.md")).unwrap();
+    assert_eq!(
+        problems(s.path()),
+        ["site/wheel/1-stations.toml: /wheel/stations/ is the station index"]
+    );
+}
+
+#[test]
 fn no_two_stations_share_a_number() {
     let s = site();
     numbered(s.path(), &[("seq = 8", "seq = 7")], &[]);

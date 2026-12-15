@@ -1,10 +1,13 @@
-# 27. Best-practice navigation in the header and footer is the top priority
+# 27. Navigation is a priority throughout the site
 
 Date: 2026-12-14
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-15.
+
+The 2026-12-15 decision extends the navigation goal
+to the entire site. The 2026-12-14 decisions are recorded below.
 
 ## Context
 
@@ -30,3 +33,18 @@ serves the footer under the same goal.
 
 Judge future changes to the header and footer by current best practice for
 helping readers find and follow links across the site.
+
+## Amended 2026-12-15
+
+Amended 2026-12-15. The operator made navigation a critical capability throughout the site,
+from the shared header and footer to the links within a page. A change
+that introduces a kind of page gives it its place in the site in the
+same change. Its links show where it stands, how to reach neighboring
+pages, and how to move up or down the structure where those routes exist.
+The links follow the subject's structure and use the site's spare voice.
+
+For the Wheel, moving through the pages is how a reader learns how the
+Wheel is arranged. Station pages therefore link to their neighbors in the
+Wheel's sequence, across passes and domains. The Stations index lists the
+pages in that order. A station leads back to its place in its domain
+ledger and down to its workings. A working leads back to its station.
