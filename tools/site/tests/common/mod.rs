@@ -49,6 +49,14 @@ pub fn site_in(dir: &Path) {
     // The repository's door is the operator's welcome, which a made-up site
     // sets as each test needs. A site with no door's copy has no door.
     let _ = fs::remove_file(dir.join("site/copy/door.md"));
+    // The starter kit invitation links to Calx, a face this fixture omits.
+    let approaches = dir.join("site/copy/approaches.md");
+    let text = fs::read_to_string(&approaches).unwrap();
+    let copy: String = text
+        .split_inclusive("\n\n")
+        .filter(|paragraph| !paragraph.starts_with("**As a listener.**"))
+        .collect();
+    fs::write(approaches, format!("{}\n", copy.trim_end())).unwrap();
     // Keep the opening figure, before the essay links the first two songs.
     let philosophy = dir.join("site/copy/philosophy.md");
     let text = fs::read_to_string(&philosophy).unwrap();
