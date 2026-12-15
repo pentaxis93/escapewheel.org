@@ -2919,6 +2919,15 @@ fn destination_metadata_projects_wheel_relationships() {
     assert_eq!(first.strand_position, Some(StrandPosition::First));
     assert_eq!(second.strand_position, Some(StrandPosition::Second));
     assert_eq!(chord.strand_position, Some(StrandPosition::First));
+    let (_, charging) = station(3);
+    let (uncast_key, uncast) = station(4);
+    assert_eq!(charging.strand_position, Some(StrandPosition::Second));
+    assert_eq!(uncast.strand_position, Some(StrandPosition::First));
+    assert_eq!(chord.strand, uncast.strand);
+    assert_ne!(chord.strand, charging.strand);
+    assert!(uncast.faces.is_empty());
+    assert!(destinations.get(&DestinationId::Station(3)).is_none());
+    assert!(destinations.get(&DestinationId::Station(4)).is_none());
     let page = destinations.get(&DestinationId::Station(0)).unwrap();
     assert!(matches!(&page.kind, DestinationKind::Station(key) if key == zero));
     let membership = |slug: &str| {
@@ -2945,12 +2954,32 @@ fn destination_metadata_projects_wheel_relationships() {
     assert_eq!(east.aspect.as_deref(), Some("Air · Dawn"));
     assert_eq!(east.station_count, 0);
     assert_eq!(east.published_face_count, 0);
+    assert_eq!(domain("hub").station_count, 5);
     assert_eq!(domain("hub").published_face_count, 7);
     let essay = destinations
         .get(&DestinationId::Philosophy("an-essay/another".into()))
         .unwrap();
     assert!(
         matches!(&essay.kind, DestinationKind::Philosophy { parent: Some(parent), position: 1 } if parent == "an-essay")
+    );
+
+    common::unkept_entry(root, 4, "uncast-proof", "Uncast proof");
+    let with_proof = check(root).unwrap();
+    let proof = DestinationId::Working("4-uncast-proof".into());
+    assert_eq!(
+        with_proof.destinations.stations[uncast_key].faces,
+        std::slice::from_ref(&proof)
+    );
+    assert!(matches!(
+        &with_proof.destinations.get(&proof).unwrap().kind,
+        DestinationKind::Working { station: Some(station), .. } if station == uncast_key
+    ));
+    let hub = with_proof
+        .destinations
+        .get(&DestinationId::Quarter("hub".into()))
+        .unwrap();
+    assert!(
+        matches!(&hub.kind, DestinationKind::Domain(domain) if domain.published_face_count == 7)
     );
 
     let mut parts = checked.parts;
@@ -3045,6 +3074,59 @@ fn destination_metadata_notices_and_errors_are_distinct() {
         );
         has(root, why);
     }
+}
+
+#[test]
+fn destination_metadata_checks_unshown_records_when_glossary_parsing_fails() {
+    let site = site();
+    let root = site.path();
+    let quarter = "site/wheel/1-east.toml";
+    let text = fs::read_to_string(root.join(quarter)).unwrap();
+    write(
+        root,
+        quarter,
+        &format!("summary = \"*Marked up.*\"\n{text}"),
+    );
+    let philosophy = "site/copy/philosophy.toml";
+    write(
+        root,
+        "site/copy/philosophy.md",
+        "# An essay {#an-essay}\n\nIts body.\n",
+    );
+    write(
+        root,
+        philosophy,
+        "[an-essay]\nline = \"An essay's line.\"\nconcepts = [\"A missing concept\"]\nimages = [\"\"]\n",
+    );
+    write(
+        root,
+        "site/concept-gaps.toml",
+        "[[gap]]\npath = \"/no-destination/\"\ncandidate = \"A candidate term\"\n",
+    );
+    has(
+        root,
+        "site/copy/philosophy.toml: an-essay: concepts: unknown canonical term",
+    );
+
+    write(root, "site/glossary.toml", "[[term]\n");
+    let errors = problems(root);
+    for wanted in [
+        "site/glossary.toml:",
+        "site/wheel/1-east.toml: summary: must be plain text",
+        "site/copy/philosophy.toml: an-essay: images: must be plain text",
+        "site/concept-gaps.toml: gap 1: unknown destination path",
+    ] {
+        assert!(
+            errors.iter().any(|error| error.contains(wanted)),
+            "{errors:#?}"
+        );
+    }
+    assert!(
+        !errors
+            .iter()
+            .any(|error| error.contains("unknown canonical term")),
+        "{errors:#?}"
+    );
 }
 
 #[test]

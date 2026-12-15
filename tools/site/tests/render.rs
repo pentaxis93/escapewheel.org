@@ -2345,6 +2345,7 @@ fn destination_metadata_drives_descriptions_and_listings() {
     for path in ["index.html", "index.md"] {
         let welcome = read(path);
         for phrase in [
+            "A quiet moment.",
             "Station caption.",
             "Ledger phrase.",
             "Quarter phrase.",
@@ -2353,6 +2354,7 @@ fn destination_metadata_drives_descriptions_and_listings() {
             assert!(welcome.contains(phrase), "{path}: {phrase}");
         }
         assert!(!welcome.contains("/wheel/stations/1/"));
+        assert!(!welcome.contains("Working summary."));
         assert!(!welcome.contains("Essay summary."));
         assert!(read(&format!("philosophy/an-essay/{path}")).contains("Essay phrase."));
     }
@@ -2362,8 +2364,15 @@ fn destination_metadata_drives_descriptions_and_listings() {
     assert!(!read("wheel/stations/index.html").contains("/wheel/stations/1/"));
     assert!(!llms.contains("/wheel/stations/1/"));
     edit(essay, "summary = \"Essay summary.\"\n", "");
+    edit(
+        quarter,
+        "line = \"Quarter phrase.\"\nsummary = \"Quarter summary.\"\n",
+        "",
+    );
     rendered(root, &out, false);
     assert!(read("llms.txt").contains("/philosophy/an-essay/index.md): Essay phrase."));
+    assert!(read("llms.txt").contains("/wheel/far/index.md): Made up"));
+    assert!(read("wheel/far/index.html").contains("name=\"description\" content=\"Made up\""));
 }
 
 #[test]
