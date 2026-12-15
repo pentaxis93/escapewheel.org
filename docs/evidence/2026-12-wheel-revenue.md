@@ -178,3 +178,29 @@ single authorized test buyer. Its download matched the checked
 archive byte for byte. An unrelated test account had no download.
 Removing the benefit and test files ended access and both copied
 download URLs refused access.
+
+## The First Turn opens
+
+On December 15, 2026, Polar verified the size and SHA-256 of
+`The First Turn.zip` while the product was a draft. The ZIP was
+its sole download. After the same product became unlisted, the
+live checkout showed one kit for US$0.93, the applicable tax,
+the total, and the support address. The operator reviewed the
+live checkout and approved the revised description before the
+site linked to it.
+
+Publication `b2d38460`, from source `1a96456e`, put the invitation
+on Approaches. The hosts `escapewheel.org`, `www.escapewheel.org`, and
+`escapewheel.weforge.page` served the same HTML and Markdown. Both formats
+linked to the checkout and to the free song on Calx and kept the Prayer
+Wheel route.
+The home page carried no kit link. Loading Approaches with or
+without scripts made no request to Polar.
+
+Following the apex invitation in a signed-out browser opened the
+approved checkout, including the final description and payment
+button. The live check stopped before payment. The download checks
+above were in the sandbox. On all three hosts, Calx played and
+paused by keyboard with and without scripts, and fetched the
+recording only on request. The seven live recordings matched the
+retained ZIP.
