@@ -11,7 +11,10 @@ use unicode_normalization::UnicodeNormalization;
 use unicode_normalization::char::is_combining_mark;
 
 use crate::check::{self, date};
-use crate::destination::{self, entry_path, part_path, station_path};
+use crate::destination::{
+    Destination, DestinationId, DestinationKind, Destinations, STATION_INDEX, entry_path,
+    part_path, station_path,
+};
 use crate::dial;
 use crate::html::{escape, fill};
 use crate::markdown::{self, Links};
@@ -409,7 +412,7 @@ const APPROACHES_LEADS: &str = "Each face on any screen, as a prayer wheel, and 
 /// faces with no station, which the home page held until the operator's
 /// welcome took its place (their decision of 2026-12-06).
 const WHEEL: (&str, &str) = ("/wheel/", "The Wheel");
-const STATIONS: (&str, &str) = ("/wheel/stations/", "Stations");
+const STATIONS: (&str, &str) = (STATION_INDEX, "Stations");
 const STATIONS_DESCRIPTION: &str = "The Wheel's stations in sequence.";
 
 /// The main navigation's pages.
@@ -1248,92 +1251,10 @@ fn home_step() -> Step {
     }
 }
 
-/// A selection held by the welcome. Its wording and route come from the
-/// selected page's own source in both editions.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-enum DestinationId<'a> {
-    Working(&'a str),
-    Station(u32),
-    Quarter(&'a str),
-    Philosophy(&'a str),
-}
-
-struct Destination<'a> {
-    title: &'a str,
-    path: String,
-    line: &'a str,
-    aspect: Option<String>,
-}
-
-type Destinations<'a> = BTreeMap<DestinationId<'a>, Destination<'a>>;
-
-type StationPages<'a> = BTreeMap<u32, &'a Destination<'a>>;
+type StationPages<'a> = BTreeMap<u32, &'a Destination>;
 
 fn station_title(seq: u32, title: &str) -> String {
     format!("№ {seq} {title}")
-}
-
-fn destinations<'a>(
-    parts: &'a [Part],
-    entries: &'a [Kept],
-    philosophy: &'a source::Philosophy,
-) -> Destinations<'a> {
-    use DestinationId::{Philosophy, Quarter, Station, Working};
-    let mut pages = Destinations::new();
-    for (entry, _) in entries {
-        pages.insert(
-            Working(&entry.slug),
-            Destination {
-                title: &entry.facts.name,
-                path: entry_path(entry),
-                line: &entry.facts.line,
-                aspect: None,
-            },
-        );
-    }
-    for part in parts {
-        if let Some(line) = part.facts.line.as_deref().filter(|_| !part.center()) {
-            pages.insert(
-                Quarter(&part.slug),
-                Destination {
-                    title: &part.facts.name,
-                    path: part_path(part),
-                    line,
-                    aspect: part.facts.aspect(),
-                },
-            );
-        }
-        for place in places_in(part) {
-            let station = place.station;
-            let line = station.caption.as_deref().or(station.line.as_deref());
-            if let (Some(seq), Some(path), Some(line)) = (station.seq, station_path(station), line)
-            {
-                pages.insert(
-                    Station(seq),
-                    Destination {
-                        title: &station.name,
-                        path,
-                        line,
-                        aspect: None,
-                    },
-                );
-            }
-        }
-    }
-    for essay in &philosophy.manuscript.essays {
-        if let Some(facts) = philosophy.facts.get(&essay.id) {
-            pages.insert(
-                Philosophy(&essay.id),
-                Destination {
-                    title: &essay.title,
-                    path: essay.path.clone(),
-                    line: &facts.line,
-                    aspect: None,
-                },
-            );
-        }
-    }
-    pages
 }
 
 /// The names an entry's sections link, each with its page: every station's
@@ -2010,12 +1931,13 @@ fn home_song(settings: &Settings, song: &Song) -> String {
     )
 }
 
-fn door_destination<'a>(
-    destinations: &'a Destinations<'a>,
-    id: DestinationId<'a>,
-) -> Result<&'a Destination<'a>, String> {
+fn door_destination(
+    destinations: &Destinations,
+    id: DestinationId,
+) -> Result<&Destination, String> {
     destinations
         .get(&id)
+        .filter(|page| !matches!(&page.kind, DestinationKind::Domain(domain) if domain.center))
         .ok_or_else(|| format!("site/copy/door.md: no destination for {id:?}"))
 }
 
@@ -2068,7 +1990,10 @@ fn door_blocks(copy: &str) -> Result<(&str, Option<&str>, Option<&str>), String>
 
 /// Find the authored destinations in the order selected in the welcome.
 /// Both editions take their wording and links from these records.
-fn door_ids(line: &str) -> Result<(&str, Vec<DestinationId<'_>>), String> {
+fn door_row<'a>(
+    line: &'a str,
+    destinations: &'a Destinations,
+) -> Result<(&'a str, Vec<&'a Destination>), String> {
     let invalid = || format!("site/copy/door.md: invalid card row {line}");
     let row = line
         .strip_prefix(DOOR_CARD_ROW)
@@ -2081,60 +2006,24 @@ fn door_ids(line: &str) -> Result<(&str, Vec<DestinationId<'_>>), String> {
         .map(|id| {
             let id = match kind {
                 "station" => DestinationId::Station(id.parse().map_err(|_| invalid())?),
-                "quarter" => DestinationId::Quarter(id),
-                "philosophy" => DestinationId::Philosophy(id),
+                "quarter" => DestinationId::Quarter(id.to_owned()),
+                "philosophy" => DestinationId::Philosophy(id.to_owned()),
                 _ => return Err(invalid()),
             };
-            Ok(id)
+            door_destination(destinations, id)
         })
         .collect::<Result<_, _>>()?;
     Ok((kind, cards))
 }
 
-fn door_row<'a>(
-    line: &'a str,
-    destinations: &'a Destinations<'a>,
-) -> Result<(&'a str, Vec<&'a Destination<'a>>), String> {
-    let (kind, ids) = door_ids(line)?;
-    let cards = ids
-        .into_iter()
-        .map(|id| door_destination(destinations, id))
-        .collect::<Result<_, _>>()?;
-    Ok((kind, cards))
-}
-
-pub(crate) fn check_door_cards(
-    copy: &str,
-    destinations: &destination::Destinations,
-) -> Result<(), String> {
+pub(crate) fn check_door_cards(copy: &str, destinations: &Destinations) -> Result<(), String> {
     if let (_, _, Some(directory)) = door_blocks(copy)? {
         for line in directory
             .lines()
             .map(str::trim)
             .filter(|line| line.starts_with(DOOR_CARD_ROW))
         {
-            let (_, ids) = door_ids(line)?;
-            for id in ids {
-                let key = match id {
-                    DestinationId::Station(seq) => destination::DestinationId::Station(seq),
-                    DestinationId::Quarter(slug) => {
-                        destination::DestinationId::Quarter(slug.to_owned())
-                    }
-                    DestinationId::Philosophy(id) => {
-                        destination::DestinationId::Philosophy(id.to_owned())
-                    }
-                    DestinationId::Working(slug) => {
-                        destination::DestinationId::Working(slug.to_owned())
-                    }
-                };
-                if !destinations.get(&key).is_some_and(|page| {
-                    !matches!(
-                        &page.kind, destination::DestinationKind::Domain(domain) if domain.center
-                    )
-                }) {
-                    return Err(format!("site/copy/door.md: no destination for {id:?}"));
-                }
-            }
+            door_row(line, destinations)?;
         }
     }
     Ok(())
@@ -2142,7 +2031,7 @@ pub(crate) fn check_door_cards(
 
 fn door_directory(
     copy: &str,
-    destinations: &Destinations<'_>,
+    destinations: &Destinations,
     html: &mut String,
     md: &mut String,
 ) -> Result<(), String> {
@@ -2163,15 +2052,17 @@ fn door_directory(
             let _ = writeln!(
                 html,
                 "<li><a href=\"{path}\">{}</a><br />",
-                escape(card.title)
+                escape(&card.title)
             );
-            let _ = write!(md, "- [{}]({})\\\n  ", door_text(card.title), card.path);
-            if let Some(aspect) = &card.aspect {
+            let _ = write!(md, "- [{}]({})\\\n  ", door_text(&card.title), card.path);
+            if let DestinationKind::Domain(domain) = &card.kind
+                && let Some(aspect) = &domain.aspect
+            {
                 let _ = writeln!(html, "<em>{}</em><br />", escape(aspect));
                 let _ = write!(md, "*{}*\\\n  ", door_text(aspect));
             }
-            let _ = writeln!(html, "{}</li>", escape(card.line));
-            let _ = writeln!(md, "{}", door_line(card.line));
+            let _ = writeln!(html, "{}</li>", escape(&card.compact));
+            let _ = writeln!(md, "{}", door_line(&card.compact));
         }
         html.push_str("</ul>\n");
     }
@@ -2185,7 +2076,7 @@ fn door(
     copy: &str,
     settings: &Settings,
     entries: &[Kept],
-    destinations: &Destinations<'_>,
+    destinations: &Destinations,
 ) -> Result<(String, String), String> {
     let (greeting, intro, directory) = door_blocks(copy)?;
     let welcome = markdown::render(greeting)?;
@@ -2193,9 +2084,9 @@ fn door(
     let mut md = format!("{greeting}\n");
     let mut recent = publication_order(entries);
     if let Some((entry, face)) = recent.next() {
-        let page = door_destination(destinations, DestinationId::Working(&entry.slug))?;
+        let page = door_destination(destinations, DestinationId::Working(entry.slug.clone()))?;
         let path = &page.path;
-        let name = page.title;
+        let name = &page.title;
         let _ = writeln!(
             html,
             r#"<section class="latest" aria-labelledby="latest">
@@ -2204,14 +2095,14 @@ fn door(
             small_linked(face.as_ref(), entry),
             escape(name),
             time(&entry.facts.published),
-            escape(page.line),
+            escape(&page.compact),
         );
         let _ = writeln!(
             md,
             "\n## [{}]({path}) · {}\n\n{}",
             door_text(name),
             day(&entry.facts.published),
-            door_line(page.line),
+            door_line(&page.compact),
         );
         if let Some(song) = &entry.facts.song {
             let _ = writeln!(
@@ -2240,21 +2131,22 @@ fn door(
             });
             let mut cards = String::new();
             for (entry, face, song) in songs.take(3) {
-                let page = door_destination(destinations, DestinationId::Working(&entry.slug))?;
+                let page =
+                    door_destination(destinations, DestinationId::Working(entry.slug.clone()))?;
                 let path = &page.path;
                 let _ = write!(
                     cards,
                     r#"<li>{}<h3><a href="{path}">{}</a></h3><p>{}</p>"#,
                     small_linked(face.as_ref(), entry),
-                    escape(page.title),
-                    escape(page.line),
+                    escape(&page.title),
+                    escape(&page.compact),
                 );
                 let _ = writeln!(cards, "{}</li>", home_song(settings, song));
                 let _ = write!(
                     md,
                     "\n- [{}]({path}) · {} · [Play {}]({})",
-                    door_text(page.title),
-                    door_text(page.line),
+                    door_text(&page.title),
+                    door_text(&page.compact),
                     door_text(&song.title),
                     song_path(settings, song)
                 );
@@ -2923,7 +2815,7 @@ fn station_index(stations: &StationPages<'_>) -> (String, String) {
     );
     md.push('\n');
     for (&seq, page) in stations {
-        let label = station_title(seq, page.title);
+        let label = station_title(seq, &page.title);
         let path = &page.path;
         let _ = writeln!(
             html,
@@ -2953,7 +2845,7 @@ fn station_md(label: &str, path: &str) -> String {
 
 fn station_page(
     place: &Place<'_>,
-    (seq, destination): (u32, &Destination<'_>),
+    (seq, destination): (u32, &Destination),
     text: &str,
     entries: &[Kept],
     links: &Links,
@@ -2961,8 +2853,8 @@ fn station_page(
 ) -> Result<(String, String), String> {
     let up = place.href();
     let label = place.name();
-    let title = destination.title;
-    let line = destination.line;
+    let title = &destination.title;
+    let line = &destination.compact;
     let body = markdown::render_linked(text, links)
         .map_err(|e| format!("site/wheel/{}.toml: {title}: {e}", place.part.stem))?;
     let mut html = format!(
@@ -2987,9 +2879,9 @@ fn station_page(
     }
     let before = stations.range(..seq).next_back();
     let after = stations.range(seq..).nth(1);
-    let step = |(&seq, &page): (&u32, &&Destination<'_>)| Step {
+    let step = |(&seq, &page): (&u32, &&Destination)| Step {
         href: page.path.clone(),
-        name: escape(&station_title(seq, page.title)),
+        name: escape(&station_title(seq, &page.title)),
     };
     let (index, label) = STATIONS;
     html.push_str(&path_nav(
@@ -3000,8 +2892,8 @@ fn station_page(
         }),
         after.map(step),
     ));
-    let link = |(&seq, &page): (&u32, &&Destination<'_>)| {
-        station_md(&station_title(seq, page.title), &page.path)
+    let link = |(&seq, &page): (&u32, &&Destination)| {
+        station_md(&station_title(seq, &page.title), &page.path)
     };
     md.push_str(&twin::path_line(
         before.map(link),
@@ -4020,7 +3912,7 @@ mod twin {
         parts: &[Part],
         entries: &[(Entry, Option<Face>)],
         essays: &[super::Essay],
-        destinations: &Destinations<'_>,
+        destinations: &Destinations,
     ) -> String {
         let origin = &settings.origin;
         let mut out = format!(
@@ -4029,16 +3921,11 @@ mod twin {
             count_word(parts.len())
         );
         for part in parts {
-            let line = destinations
-                .get(&DestinationId::Quarter(&part.slug))
-                .map_or(part.facts.theme.as_str(), |page| page.line);
+            let page = &destinations.pages[&DestinationId::Quarter(part.slug.clone())];
             let _ = writeln!(
                 out,
                 "- [{} · {}]({origin}{}index.md): {}",
-                part.facts.label,
-                part.facts.name,
-                part_path(part),
-                line
+                part.facts.label, page.title, page.path, page.summary
             );
         }
         let _ = writeln!(
@@ -4050,19 +3937,14 @@ mod twin {
             "- [Philosophy]({origin}/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique"
         );
         for essay in essays {
-            let _ = write!(out, "- [{}]({origin}{}index.md)", essay.title, essay.path);
-            if let Some(page) = destinations.get(&DestinationId::Philosophy(&essay.id)) {
-                let _ = write!(out, ": {}", page.line);
-            }
-            out.push('\n');
+            let page = &destinations.pages[&DestinationId::Philosophy(essay.id.clone())];
+            let _ = writeln!(
+                out,
+                "- [{}]({origin}{}index.md): {}",
+                page.title, page.path, page.summary
+            );
         }
-        let mut stations = destinations
-            .iter()
-            .filter_map(|(id, page)| match id {
-                DestinationId::Station(seq) => Some((*seq, page)),
-                _ => None,
-            })
-            .peekable();
+        let mut stations = destinations.station_pages().peekable();
         if stations.peek().is_some() {
             let (path, label) = STATIONS;
             let _ = writeln!(
@@ -4071,22 +3953,20 @@ mod twin {
             );
             for (seq, page) in stations {
                 let path = format!("{origin}{}index.md", page.path);
-                let link = station_md(&station_title(seq, page.title), &path);
-                let _ = writeln!(out, "- {link}: {}", page.line);
+                let link = station_md(&station_title(seq, &page.title), &path);
+                let _ = writeln!(out, "- {link}: {}", page.summary);
             }
         }
         if !entries.is_empty() {
             out.push_str("\n## Entries\n\n");
             for (entry, _) in entries {
-                let line = destinations
-                    .get(&DestinationId::Working(&entry.slug))
-                    .map_or_else(|| describe(entry, parts), |page| page.line.to_owned());
+                let page = &destinations.pages[&DestinationId::Working(entry.slug.clone())];
                 let _ = writeln!(
                     out,
                     "- [{}]({origin}{}index.md): {}",
                     named(entry, parts).1,
-                    entry_path(entry),
-                    line
+                    page.path,
+                    page.summary
                 );
             }
         }
@@ -4682,14 +4562,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let philosophy = &checked.philosophy;
     let intro = &philosophy.manuscript.intro;
     let essays = philosophy.manuscript.essays.as_slice();
-    let destinations = destinations(parts, entries, philosophy);
-    let stations: StationPages<'_> = destinations
-        .iter()
-        .filter_map(|(id, page)| match id {
-            DestinationId::Station(seq) => Some((*seq, page)),
-            _ => None,
-        })
-        .collect();
+    let destinations = &checked.destinations;
+    let stations: StationPages<'_> = destinations.station_pages().collect();
     if essays.iter().any(|e| e.parent().is_some()) {
         let script = "philosophy-bookmarks.js";
         write(
@@ -4849,7 +4723,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
 
     let title = "<h1 class=\"label\">escapewheel.org</h1>\n";
     let (home, home_md) = if let Some(copy) = &door_copy {
-        let (mut html, md) = door(copy, settings, entries, &destinations).map_err(one)?;
+        let (mut html, md) = door(copy, settings, entries, destinations).map_err(one)?;
         if !copy.trim_start().starts_with("# ") {
             html.insert_str(0, title);
         }
@@ -4943,30 +4817,17 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             &links,
         )
         .map_err(one)?;
-        let path = part_path(part);
-        let title = format!(
-            "{} · {} · escapewheel.org",
-            part.facts.label, part.facts.name
-        );
-        let description = destinations
-            .get(&DestinationId::Quarter(&part.slug))
-            .map_or_else(
-                || {
-                    format!(
-                        "{} · {}. {}.",
-                        part.facts.label, part.facts.name, part.facts.theme
-                    )
-                },
-                |page| page.line.to_owned(),
-            );
+        let page = &destinations.pages[&DestinationId::Quarter(part.slug.clone())];
+        let path = &page.path;
+        let title = format!("{} · {} · escapewheel.org", part.facts.label, page.title);
         emit(
             &Page {
-                path: &path,
+                path,
                 title: &title,
-                description: &description,
+                description: &page.summary,
                 card: home_card,
                 twin: true,
-                part: Some(&path),
+                part: Some(path),
                 ..Page::default()
             },
             &content,
@@ -4978,7 +4839,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             )),
         )?;
         uses.push(Use {
-            path,
+            path: path.clone(),
             name: part.facts.label.clone(),
             terms: links.taken(),
         });
@@ -4998,9 +4859,9 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                     path: &destination.path,
                     title: &format!(
                         "{} · escapewheel.org",
-                        station_title(seq, destination.title)
+                        station_title(seq, &destination.title)
                     ),
-                    description: destination.line,
+                    description: &destination.summary,
                     card: home_card,
                     twin: true,
                     part: Some(&part_path(part)),
@@ -5011,7 +4872,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             )?;
             uses.push(Use {
                 path: destination.path.clone(),
-                name: station_title(seq, destination.title),
+                name: station_title(seq, &destination.title),
                 terms: links.taken(),
             });
         }
@@ -5077,13 +4938,14 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         } else {
             String::new()
         };
-        let compact = &checked.philosophy.facts[&essay.id].line;
-        let (html, md) = essay_page(essays, i, compact, &links, &frame.mark, &dial).map_err(one)?;
+        let page = &destinations.pages[&DestinationId::Philosophy(essay.id.clone())];
+        let (html, md) =
+            essay_page(essays, i, &page.compact, &links, &frame.mark, &dial).map_err(one)?;
         emit(
             &Page {
-                path: &essay.path,
-                title: &format!("{} · escapewheel.org", essay.title),
-                description: compact,
+                path: &page.path,
+                title: &format!("{} · escapewheel.org", page.title),
+                description: &page.summary,
                 card: home_card,
                 twin: true,
                 ..Page::default()
@@ -5510,7 +5372,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     write(
         out,
         "llms.txt",
-        twin::llms(settings, parts, entries, essays, &destinations).as_bytes(),
+        twin::llms(settings, parts, entries, essays, destinations).as_bytes(),
     )
     .map_err(one)?;
 

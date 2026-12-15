@@ -182,7 +182,7 @@ fn an_empty_site_renders() {
     for part in [
         "<a href=\"/wheel/\" aria-current=\"true\">The Wheel</a>",
         "<a href=\"/wheel/hub/\" aria-current=\"page\">The Hub</a>",
-        "<meta name=\"description\" content=\"The Hub · The vessel and the engine. Clearing and ignition.\">",
+        "<meta name=\"description\" content=\"Clearing and ignition\">",
     ] {
         assert!(hub.contains(part), "{part:?} in {hub}");
     }
@@ -2261,6 +2261,109 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
     let search = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     assert!(search.contains("The song gives it away."));
     assert!(search.contains("Strength The poised strength of a living body."));
+}
+
+#[test]
+fn destination_metadata_drives_descriptions_and_listings() {
+    let site = site();
+    let root = site.path();
+    common::two_parts(root);
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    let edit = |path: &str, old: &str, new: &str| {
+        let text = fs::read_to_string(root.join(path)).unwrap();
+        assert!(text.contains(old), "{path}: {old}");
+        common::write(root, path, &text.replacen(old, new, 1));
+    };
+    let hub = "site/wheel/0-hub.toml";
+    edit(
+        hub,
+        "theme = \"Made up\"",
+        "theme = \"Made up\"\nline = \"Hub phrase.\"\nsummary = \"Hub summary.\"",
+    );
+    edit(
+        hub,
+        "seq = 0",
+        "seq = 0\ncaption = \"Station caption.\"\nsummary = \"Station summary.\"\ntext = \"A station account.\"",
+    );
+    let quarter = "site/wheel/1-far.toml";
+    edit(
+        quarter,
+        "theme = \"Made up\"",
+        "theme = \"Made up\"\nline = \"Quarter phrase.\"\nsummary = \"Quarter summary.\"",
+    );
+    edit(
+        quarter,
+        "seq = 2",
+        "seq = 2\nline = \"Ledger phrase.\"\nsummary = \"Further station summary.\"\ntext = \"Another station account.\"",
+    );
+    let essay = "site/copy/philosophy.toml";
+    common::write(
+        root,
+        "site/copy/philosophy.md",
+        "Opening.\n\n# An essay {#an-essay}\n\nA paragraph.\n",
+    );
+    common::write(
+        root,
+        essay,
+        "[an-essay]\nline = \"Essay phrase.\"\nsummary = \"Essay summary.\"\n",
+    );
+    common::write(
+        root,
+        "site/copy/door.md",
+        "# Welcome\n\nThe opening.\n\n---\n\n[The Wheel](/wheel/)\n\n---\n\n{{cards: station 0 2}}\n\n{{cards: quarter far}}\n\n{{cards: philosophy an-essay}}\n",
+    );
+    edit(
+        "entries/0-salt-and-void/entry.toml",
+        "line =",
+        "summary = \"Working summary.\"\nline =",
+    );
+    let out = root.join("out");
+    rendered(root, &out, false);
+    let read = |path: &str| fs::read_to_string(out.join(path)).unwrap();
+    let llms = read("llms.txt");
+    for (path, summary) in [
+        ("wheel/hub/", "Hub summary."),
+        ("wheel/far/", "Quarter summary."),
+        ("wheel/stations/0/", "Station summary."),
+        ("wheel/stations/2/", "Further station summary."),
+        ("philosophy/an-essay/", "Essay summary."),
+    ] {
+        let html = read(&format!("{path}index.html"));
+        assert!(
+            html.contains(&format!("name=\"description\" content=\"{summary}\"")),
+            "{path}"
+        );
+        assert!(
+            llms.contains(&format!("{path}index.md): {summary}")),
+            "{path}"
+        );
+    }
+    let working = read("entries/0-salt-and-void/index.html");
+    assert!(working.contains("A made-up line."));
+    assert!(!working.contains("Working summary."));
+    assert!(llms.contains("/entries/0-salt-and-void/index.md): Working summary."));
+    for path in ["index.html", "index.md"] {
+        let welcome = read(path);
+        for phrase in [
+            "Station caption.",
+            "Ledger phrase.",
+            "Quarter phrase.",
+            "Essay phrase.",
+        ] {
+            assert!(welcome.contains(phrase), "{path}: {phrase}");
+        }
+        assert!(!welcome.contains("/wheel/stations/1/"));
+        assert!(!welcome.contains("Essay summary."));
+        assert!(read(&format!("philosophy/an-essay/{path}")).contains("Essay phrase."));
+    }
+    assert!(
+        read("wheel/stations/0/index.html").contains("rel=\"next\" href=\"/wheel/stations/2/\"")
+    );
+    assert!(!read("wheel/stations/index.html").contains("/wheel/stations/1/"));
+    assert!(!llms.contains("/wheel/stations/1/"));
+    edit(essay, "summary = \"Essay summary.\"\n", "");
+    rendered(root, &out, false);
+    assert!(read("llms.txt").contains("/philosophy/an-essay/index.md): Essay phrase."));
 }
 
 #[test]
@@ -8645,4 +8748,71 @@ fn no_station_is_marked_when_none_carries_the_next_sequence() {
     for (name, page) in pages {
         assert!(!page.contains("Coming soon"), "{name}: {page}");
     }
+}
+#[test]
+fn destination_metadata_preserves_the_feed_and_glossary_prose_links() {
+    let site = site();
+    let root = site.path();
+    common::two_parts(root);
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    entry(root, 1, "panthera", "Panthera");
+    common::song(root, "0-salt-and-void", Some("The keeper sings.\n"));
+    common::glossary(
+        root,
+        r#"
+[[term]]
+name = "Dial carrier"
+forms = ["dial carrier"]
+definition = "A carrier on the dial."
+own = true
+
+[[term]]
+name = "Second voice"
+forms = ["second voice"]
+definition = "A voice heard in turn."
+own = true
+"#,
+    );
+    common::write(
+        root,
+        "entries/0-salt-and-void/function.md",
+        "The dial carrier holds a pulse. A dial carrier can turn.",
+    );
+    common::write(root, "site/copy/method.md", "The second voice enters.");
+    let before = root.join("before");
+    let after = root.join("after");
+    rendered(root, &before, false);
+    let path = "entries/0-salt-and-void/entry.toml";
+    let entry = fs::read_to_string(root.join(path)).unwrap();
+    let (facts, song) = entry.split_once("[song]\n").unwrap();
+    common::write(
+        root,
+        path,
+        &format!(
+            "{facts}summary = \"A pulse carried on the dial.\"\nconcepts = [\"Dial carrier\", \"Second voice\"]\nimages = [\"Copper hands\"]\n[song]\n{song}style = \"Two voice round\"\n"
+        ),
+    );
+    rendered(root, &after, false);
+    for path in ["feed.xml", "glossary/index.html", "glossary/index.md"] {
+        assert_eq!(
+            fs::read(before.join(path)).unwrap(),
+            fs::read(after.join(path)).unwrap(),
+            "{path}"
+        );
+    }
+    let working = |out: &Path| {
+        let html = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+        let start = html.find("<main").unwrap();
+        let end = html.find("</main>").unwrap();
+        html[start..end].to_owned()
+    };
+    let prose = working(&after);
+    assert_eq!(working(&before), prose);
+    assert_eq!(prose.matches("href=\"/glossary/#dial-carrier\"").count(), 1);
+    assert!(!prose.contains("/glossary/#second-voice"));
+    assert!(
+        fs::read_to_string(after.join("llms.txt"))
+            .unwrap()
+            .contains("/entries/0-salt-and-void/index.md): A pulse carried on the dial.")
+    );
 }
