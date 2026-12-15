@@ -1,9 +1,10 @@
-# Release the Escape Wheel starter kit
+# Release The First Turn
 
 [White in the Kiln](https://escapewheel.org/entries/2-calx/#song)
 plays for free on Calx. All seven songs remain free on their entries.
-For US$0.93 once, the buyer gets a short guide and the album in order
-as one ZIP. A purchase is optional. Make no claim of an effect.
+For US$0.93 once, the buyer gets a listener's guide in PDF and plain
+text, and the album in order as one ZIP. A purchase is optional. Make
+no claim of an effect.
 
 The seller releases the kit separately from the site
 ([ADR 0026](adr/0026-the-starter-kit-is-built-outside-the-public-site.md)).
@@ -37,18 +38,25 @@ and Atom enclosure against the same publication. From the published
 source checkout prepared [below](#assemble-from-one-publication),
 run `target/bin/site song --served 2-calx` to check the live bytes.
 
-Write the guide privately on the operator's behalf. Follow the
-[site's voice](../craft/voice/voice.md), its
-[companion passages](../craft/voice/voice-passages.md), and the
-[entry rules](new-entry.md#what-holds-for-every-entry).
-Give a reader a way to begin, how to extract and play the album, the
-seven tracks, entries, and credits, and the route to Approaches.
-Say that practice requires no purchase. Promise no effect.
-Have the liaison show the exact wording and
-attribution to the operator before any upload or offer. Apply corrections
-and show revised text again. Save the reviewed UTF-8 bytes with their
-date and SHA-256. Use plain text of at most 64 KiB. Only tabs and line
-breaks may be control characters.
+Keep the operator's final editable source at `guides/the-first-turn.html`
+and its fonts under `design/fonts/`. From a checkout at the merged
+guide revision, set `editions` to a new directory outside the checkout
+and run the export. It reads the HTML and fonts from one Git revision
+and prints that revision for the release record.
+
+```sh
+(cd tools/frames && corepack pnpm install --frozen-lockfile)
+node tools/frames/first-turn-guide.mjs "$editions"
+```
+
+Inspect the PDF for the cover, running footer, and page numbers. Use
+`pdfinfo` to confirm US Letter pages and `pdffonts` to confirm that
+the guide's fonts are embedded. Compare the PDF and text with the
+committed source, including the credits and links to the live entries.
+For the first release, compare the operator's supplied PDF and text
+with this independent export and keep the supplied bytes for packaging.
+Keep the checked editions, source revision, date, and SHA-256 digests
+with the seller.
 
 ## Prove the sale with test files
 
@@ -173,29 +181,35 @@ face at the same station or a recording awaiting publication.
 | `5-efflux` | `06 The Easy Drop.mp3` |
 | `6-interval` | `07 Clear Across the Room.mp3` |
 
-Set `audio` to that directory, `guide` to the reviewed file, and
-`first` and `second` to two unused ZIP paths in an existing private
-directory. Use absolute paths outside both trees and ordinary files
-without links. Check the guide digest against the review. From the
+Set `audio` to that directory and `editions` to the directory holding
+the two files exported from the committed HTML. Set `first` to a new
+`The First Turn.zip` and
+`second` to another unused ZIP path. Use absolute paths outside both
+trees, existing private output directories, and ordinary files
+without links. Check both guide digests against the review. From the
 published source root run each command, stopping on failure.
 
 ```sh
-sha256sum "$guide"
-"$kit" --audio "$audio" --guide "$guide" --out "$first"
-"$kit" --audio "$audio" --guide "$guide" --out "$second"
+sha256sum "$editions/Guide.txt" "$editions/Guide.pdf"
+"$kit" --audio "$audio" --guide "$editions/Guide.txt" --guide-pdf "$editions/Guide.pdf" --out "$first"
+"$kit" --audio "$audio" --guide "$editions/Guide.txt" --guide-pdf "$editions/Guide.pdf" --out "$second"
 cmp "$first" "$second"
 sha256sum "$first" "$second"
 ```
 
 The command works offline. It checks the seven bare MP3s against
 the entries and reads every ZIP member back before saving. It never
-overwrites an existing release. Exit 2 means incorrect usage and
-exit 1 a refused build. On success it exits 0 and prints two lines
+overwrites an existing release. The text guide is bounded at 64 KiB.
+The PDF input is bounded at 8 MiB and needs a PDF header and end marker.
+For a text-only trial, omit `--guide-pdf` and its path. Exit 2 means
+incorrect usage and exit 1 a refused build. On success the command
+exits 0 and prints the guide and archive digests
 with lowercase SHA-256 values. Compare both runs to the independent
 digests above.
 
 ```text
 guide <sha256>
+guide-pdf <sha256>
 archive <sha256>
 ```
 
@@ -203,7 +217,7 @@ archive <sha256>
 
 Use Info-ZIP's `unzip` for an independent check. Set `unpacked` to a
 new private directory name outside both trees. Check the listing
-before extracting. Expect exactly `Guide.txt`,
+before extracting. Expect exactly `Guide.pdf`, `Guide.txt`,
 `Album.m3u8`, then the seven names above in order, without directories.
 
 ```sh
@@ -212,7 +226,8 @@ unzip -t "$first"
 unzip -Z1 "$first"
 mkdir "$unpacked"
 unzip -q "$first" -d "$unpacked"
-cmp "$guide" "$unpacked/Guide.txt"
+cmp "$editions/Guide.pdf" "$unpacked/Guide.pdf"
+cmp "$editions/Guide.txt" "$unpacked/Guide.txt"
 (cd "$unpacked" && printf '%s\n' *.mp3 | cmp - Album.m3u8)
 (cd "$unpacked" && sha256sum -- *.mp3)
 ```
@@ -233,7 +248,8 @@ file and verify access ends.
 
 ## Open, correct, or withdraw
 
-Stage the live product with sales disabled. Verify the seller's
+Stage The First Turn with sales disabled. Name the download benefit
+The First Turn ZIP. Verify the seller's
 uploaded bytes, price, benefit, help address, and stable public HTTPS
 link. Check every route is closed. Review the invitation in Approaches
 and its Markdown twin before enabling sales. Keep the invitation apart

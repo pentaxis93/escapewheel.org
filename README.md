@@ -14,6 +14,7 @@ faces' code, and documents the Wheel itself.
 | `faces/<face>/` | A kept face: its package, its unpacked tree, its manifest and its evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting. |
 | `wheel/` | The Escape Wheel, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
 | `design/` | The design system: its tokens, components, fonts, mark, icons and specimen ([design/README.md](design/README.md)). |
+| `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
 | `site/` | The site's settings, page template, copy, and its scripts: the face module, search and share. `site/wheel/` is the Wheel's topology: its five domains, the Hub and the four Quarters, with their anchor seeds, passes and stations in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. |
 | `tools/` | `tokens`, `site`, `song-release`, and `starter-kit` (Rust), the take tools `take-entry.sh` and `take-release.sh`, the frames driver, and face-code's tools. |
 | `craft/` | The craft that makes the workings and the site's text: its skills, the voice reference, the glossary pass, and its own rules and check ([craft/README.md](craft/README.md), [ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)). |
@@ -65,7 +66,7 @@ numbers.
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
 | [0027](docs/adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md) | Best-practice navigation in the header and footer is the top priority | 2026-12-14 | Accepted |
-| [0026](docs/adr/0026-the-starter-kit-is-built-outside-the-public-site.md) | The starter kit is built outside the public site | 2026-12-12 | Accepted |
+| [0026](docs/adr/0026-the-starter-kit-is-built-outside-the-public-site.md) | The starter kit is built outside the public site | 2026-12-12; amended 2026-12-15 | Accepted, amended |
 | [0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md) | The craft is kept in this repository, and a commit is checked by the rules it holds | 2026-12-09 | Accepted |
 | [0024](docs/adr/0024-the-craft-s-rules-are-kept-privately.md) | The craft's rules are kept privately | 2026-12-08 | Superseded |
 | [0023](docs/adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md) | A song goes up on YouTube by a job that reads the live site | 2026-12-05, 2026-12-06 | Accepted |

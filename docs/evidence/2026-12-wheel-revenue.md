@@ -39,6 +39,11 @@ against the publication used for assembly.
 This reading covers the guide and the offer that includes it.
 No upload, offer, or purchase was made in this check.
 
+On December 15 the liaison corrected the December 12 account. The
+operator read the staged guide on December 14 and chose to supply their
+own printable listener's guide for The First Turn. The earlier checks
+describe the staged guide.
+
 ## The sandbox sale
 
 On December 13, 2026, the Polar sandbox delivered test ZIPs made
@@ -152,3 +157,24 @@ In a signed-out browser it redirected to Polar's home page
 without opening checkout. The signed-out catalog and portal
 showed no offer. There were no sessions or orders. Polar showed
 no review submission at the end of the check.
+
+## The First Turn release candidate
+
+On December 15, 2026, the operator supplied the final HTML, PDF, and
+plain-text guide. The repository keeps the editable HTML and the full
+Source Serif 4 and IBM Plex Mono faces from their releases. An
+independent export from the same source confirmed the five US Letter
+pages, the embedded fonts, and the guide's text and live destinations.
+Both supplied editions matched the source's seven Statements of
+Intent, song descriptions, and ten destinations.
+
+The seven recordings matched publication `83cb22d0` from source
+`cf43777f`. Two builds of `The First Turn.zip` gave identical bytes.
+Independent extraction recovered the operator's two guide files
+unchanged, the relative playlist, and the seven numbered tracks.
+
+A separate archived sandbox product gave the finished ZIP to the
+single authorized test buyer. Its download matched the checked
+archive byte for byte. An unrelated test account had no download.
+Removing the benefit and test files ended access and both copied
+download URLs refused access.

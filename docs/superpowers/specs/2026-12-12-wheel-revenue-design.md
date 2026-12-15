@@ -1,4 +1,4 @@
-# White in the Kiln and the Escape Wheel starter kit
+# White in the Kiln and The First Turn
 
 Design for `wheel-revenue` on escapewheel.org, December 12, 2026.
 
@@ -8,14 +8,14 @@ Design for `wheel-revenue` on escapewheel.org, December 12, 2026.
 is track 03 of the second casting. A visitor can go straight to it,
 play it, and read its words for free.
 
-**Buy the starter kit for US$0.93 once.** The buyer receives a short
-guide to working with the materials and a digital album of seven songs
+**Buy The First Turn for US$0.93 once.** The buyer receives a listener's
+guide in printable PDF and plain text, and a digital album of seven songs
 in sequence, from Isobar through Interval. The same songs remain free
 on their entries. What the purchase supplies is the assembled album
 and the guide. It carries no continuing charge or promise of an effect.
 
 The free song already works. The kit can open when all seven tracks
-are published, the guide has been shown to the operator, and the
+are published, the operator has supplied the final guide, and the
 merchant can deliver the checked download. A failure at checkout
 must leave the free site usable.
 
@@ -23,7 +23,8 @@ must leave the free site usable.
 
 Leave the home page and the entry players alone. This change creates
 no new entry, hosted service, account system, mobile app, or course.
-It does not publish the guide or the recordings in the repository.
+The repository keeps the editable guide source and its fonts. The
+recordings and the finished ZIP stay outside the repository.
 
 ## Decisions of December 12, 2026
 
@@ -77,6 +78,25 @@ practice does not require. The Escape Wheel remains free and open
 source. The course can draw on the growing site independently of
 this first sale.
 
+## Decisions of December 15, 2026
+
+At 01:07 UTC the operator named the kit **The First Turn** because the
+album begins at the Wheel's first seven stations, before the rest of
+the Wheel. Use the name on Approaches, on the merchant's product and
+download, and in the filename `The First Turn.zip`.
+
+After reading the staged guide on December 14, the operator chose to
+write a printable listener's guide. This supersedes the guide prepared
+under the December 12 decision. Release waits for the finished guide.
+
+At 01:27 UTC the operator chose PDF and UTF-8 text for the download.
+Each can be used on its own. They chose to keep the open-licensed HTML
+and its fonts in the repository so the guide can be revised and
+expanded. This supersedes the December 12 rule that kept the guide
+source outside public history and the intervening PDF-only release
+choice. Generate both editions from the HTML and fonts at the same
+committed revision so changes to the source reach both editions.
+
 ## The song and the kit
 
 Use the existing song anchor, native player, credit, lyrics where
@@ -105,19 +125,18 @@ Never take a recording from an unpublished working to fill a gap.
 
 Offer one ZIP download. A numbered MP3 for each track keeps the files
 in order when sorted by name. A UTF-8 playlist with relative names
-plays the extracted album in order. A short UTF-8 text guide names the
+plays the extracted album in order. The printable listener's guide names the
 tracks and credits, links to the entries, gives a way to begin with the
 materials, and points to Approaches for turning the Wheel. It explains
 what to do without attributing an effect to it or implying that buying
 is necessary to practice. Tell the buyer that the same songs are free
 on their entries. The purchase supplies the assembled album and guide.
 
-Draft the guide outside public history, using the site's voice and
-its [rules for entries](../../new-entry.md#what-holds-for-every-entry).
-Have the liaison show the proposed wording and attribution to the
-operator before uploading the kit or publishing the offer.
-Use the version shown, incorporating any corrections. Show changed
-authored text again. Keep the reviewed release input with the seller.
+Use the operator's final HTML at `guides/the-first-turn.html` as the
+source for the first release. Generate a PDF with the US Letter layout,
+cover, running footer, and embedded fonts, and derive the text with its
+entry addresses from the same source. Keep finished editions with the
+seller outside public history.
 Build and review the tool with an invented guide. No draft, full
 album, or merchant file belongs in this repository or the public site.
 

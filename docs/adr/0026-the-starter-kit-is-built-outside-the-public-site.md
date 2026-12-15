@@ -4,7 +4,7 @@ Date: 2026-12-12
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-15.
 
 ## Context
 
@@ -35,6 +35,14 @@ entry and keep its bytes unchanged. Write the reviewed guide, a
 relative playlist, and the numbered tracks to a reproducible ZIP.
 Read it back before releasing it under a new name. The seller keeps
 the guide, recordings, archive, and release record privately.
+
+Amended 2026-12-15. The operator chose to include PDF and text editions
+of their guide so each can be used on its own. This supersedes the
+December 12 decision that kept the editable source with the seller.
+The repository keeps the HTML and fonts for future revision. Generate
+both editions from the same committed source before packing. The seller
+keeps the exported editions and archive privately. The packer still
+accepts text alone for the earlier build procedure and synthetic trials.
 
 The operator chose a merchant of record to handle sales tax and VAT,
 and Approaches for the invitation so that the home page remains the

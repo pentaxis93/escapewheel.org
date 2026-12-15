@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Escape Wheel: The First Turn (Listener's Guide)</title>
+  <style>
+    /* Full extended-Latin font files (covering ā, Ā, ṇ, Ṇ without fallback) */
+    @font-face {
+      font-family: 'Source Serif 4';
+      font-style: normal;
+      font-weight: 400;
+      src: url('../design/fonts/SourceSerif4-Regular.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Source Serif 4';
+      font-style: italic;
+      font-weight: 400;
+      src: url('../design/fonts/SourceSerif4-It.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Source Serif 4';
+      font-style: normal;
+      font-weight: 600;
+      src: url('../design/fonts/SourceSerif4-Semibold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      font-style: normal;
+      font-weight: 400;
+      src: url('../design/fonts/IBMPlexMono-Regular.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      font-style: normal;
+      font-weight: 500;
+      src: url('../design/fonts/IBMPlexMono-Medium.ttf') format('truetype');
+    }
+
+    :root {
+      --bg: #f4f1ea;
+      --surface: #ece8de;
+      --ink: #1c1d1f;
+      --muted: #5c5a55;
+      --hairline: #c9c3b6;
+      --accent: #2c4f86;
+      --solve: #7c4a2d;
+      --meta: #2e604c;
+    }
+
+    @page {
+      size: letter;
+      margin: 17mm 19mm 19mm;
+      background: var(--bg);
+      @bottom-left {
+        content: "The First Turn · escapewheel.org";
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 9pt;
+        color: #5c5a55;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 9pt;
+        white-space: nowrap;
+        color: #5c5a55;
+      }
+    }
+    @page :first {
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: transparent; }
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 11pt;
+      line-height: 1.54;
+      color: var(--ink);
+    }
+    @media screen {
+      html, body { background: var(--bg); }
+      body { max-width: 820px; margin: 0 auto; padding: 32px 40px; }
+    }
+
+    main.document-flow { width: 100%; }
+
+    /* PAGE 1: COVER PAGE */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 26mm 10mm 14mm 10mm;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      background: #faf8f3;
+      min-height: 236mm;
+      gap: 18px;
+      break-after: page;
+      page-break-after: always;
+    }
+    .cover-series {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10pt;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .cover-mark {
+      color: var(--ink);
+      margin: 6px 0 8px 0;
+    }
+    .cover-title {
+      font-size: 36pt;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--ink);
+    }
+    .cover-stations {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11pt;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
+    .cover-rule {
+      width: 68px;
+      height: 1.5px;
+      background: var(--accent);
+      margin: 10px 0 6px 0;
+    }
+    .cover-deck {
+      font-size: 13pt;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+    .cover-blurb {
+      max-width: 440px;
+      font-size: 11.5pt;
+      line-height: 1.65;
+      color: var(--ink);
+      margin: 0;
+    }
+    .cover-footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      width: 240px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5pt;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Interior Header (Quick Start) */
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 11px;
+      margin-bottom: 18px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9pt;
+      white-space: nowrap;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    h1 {
+      font-size: 21pt;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+    .header-meta {
+      text-align: right;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5pt;
+      color: var(--muted);
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    .lead {
+      font-size: 11.5pt;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0 0 18px 0;
+    }
+
+    h2 {
+      font-size: 15.5pt;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 18px 0 8px 0;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h2.page-start {
+      margin-top: 0;
+      break-before: page;
+      page-break-before: always;
+    }
+    h2 .sec-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10pt;
+      font-weight: 500;
+      color: var(--accent);
+      margin-right: 8px;
+      vertical-align: 1px;
+    }
+    h3 {
+      font-size: 12pt;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 14px 0 5px 0;
+      color: var(--ink);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p { margin: 0 0 9px 0; }
+    ul { margin: 0 0 8px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2.5px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Quick Start 3-step strip */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0 20px 0;
+    }
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 5px;
+      padding: 13px 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .quick-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9pt;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .quick-card p {
+      font-size: 10pt;
+      line-height: 1.48;
+      margin: 0;
+    }
+
+    /* Visual Sequence Map */
+    figure.map-figure {
+      margin: 18px 0 18px 0;
+      padding: 15px 14px 11px 14px;
+      background: #faf8f3;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    figure.map-figure figcaption {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9pt;
+      color: var(--muted);
+      margin-top: 9px;
+      text-align: center;
+    }
+
+    /* Callout (at most 1 per page) */
+    .callout {
+      background: var(--surface);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 4px;
+      padding: 13px 16px;
+      margin: 18px 0 0 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .callout-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5pt;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .callout p { margin: 0; font-size: 10.5pt; line-height: 1.52; }
+
+    /* Group blocks */
+    .group-block {
+      margin: 11px 0;
+      padding-left: 14px;
+      border-left: 2.5px solid var(--hairline);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .group-block.g-apex { border-left-color: var(--accent); }
+    .group-block.g-solve { border-left-color: var(--solve); }
+    .group-block.g-meta { border-left-color: var(--meta); }
+    .group-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9pt;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .group-block h3 { margin-top: 0; margin-bottom: 4px; }
+    .group-block p { margin-bottom: 6px; font-size: 10.5pt; line-height: 1.5; }
+    .group-block p:last-child { margin-bottom: 0; }
+
+    .ponder-block {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Station Reference Rows */
+    .station {
+      padding: 7.5px 0;
+      border-bottom: 1px solid var(--hairline);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .station:last-of-type { border-bottom: none; }
+    .station-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 3px;
+    }
+    .station-title {
+      font-size: 12pt;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .track-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5pt;
+      font-weight: 500;
+      color: var(--accent);
+      margin-right: 7px;
+    }
+    .station-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9pt;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .tag-apex { color: var(--accent); }
+    .tag-solve { color: var(--solve); }
+    .tag-meta { color: var(--meta); }
+
+    .soi {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5pt;
+      color: var(--ink);
+      margin: 2px 0 5px 0;
+    }
+    .station p {
+      font-size: 10.5pt;
+      line-height: 1.5;
+      margin: 0 0 4px 0;
+    }
+    .station-link {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9pt;
+      color: var(--muted);
+    }
+
+    /* Closing section */
+    .closing-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+      font-size: 10pt;
+      color: var(--muted);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5pt;
+    }
+  </style>
+</head>
+<body>
+  <main class="document-flow">
+
+    <!-- PAGE 1: COVER PAGE -->
+    <section class="cover-page">
+      <div class="cover-series">The Escape Wheel</div>
+      <svg class="cover-mark" width="108" height="108" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M 50.00 12.00 L 57.84 5.89 L 59.56 5.01 L 60.99 8.64 L 59.14 13.12 A 38 38 0 0 1 65.46 15.29 L 65.46 15.29 L 75.10 12.89 L 77.04 12.79 L 76.87 16.68 L 73.35 20.02 A 38 38 0 0 1 78.24 24.57 L 78.24 24.57 L 88.03 26.31 L 89.84 27.00 L 88.09 30.49 L 83.53 32.11 A 38 38 0 0 1 86.14 38.26 L 86.14 38.26 L 94.37 43.83 L 95.75 45.19 L 92.74 47.67 L 87.90 47.30 A 38 38 0 0 1 87.79 53.97 L 87.79 53.97 L 93.05 62.41 L 93.75 64.21 L 89.99 65.25 L 85.73 62.95 A 38 38 0 0 1 82.91 69.00 L 82.91 69.00 L 84.28 78.84 L 84.18 80.78 L 80.33 80.20 L 77.37 76.36 A 38 38 0 0 1 72.34 80.74 L 72.34 80.74 L 69.58 90.29 L 68.71 92.02 L 65.42 89.93 L 64.28 85.21 A 38 38 0 0 1 57.90 87.17 L 57.90 87.17 L 51.50 94.77 L 50.00 96.00 L 47.85 92.75 L 48.73 87.98 A 38 38 0 0 1 42.10 87.17 L 42.10 87.17 L 33.16 91.51 L 31.29 92.02 L 30.65 88.18 L 33.39 84.18 A 38 38 0 0 1 27.66 80.74 L 27.66 80.74 L 17.73 81.08 L 15.82 80.78 L 16.79 77.00 L 20.92 74.47 A 38 38 0 0 1 17.09 69.00 L 17.09 69.00 L 7.88 65.26 L 6.25 64.21 L 8.68 61.16 L 13.49 60.53 A 38 38 0 0 1 12.21 53.97 L 12.21 53.97 L 5.31 46.81 L 4.25 45.19 L 7.71 43.39 L 12.36 44.76 A 38 38 0 0 1 13.86 38.26 L 13.86 38.26 L 10.47 28.91 L 10.16 27.00 L 14.06 26.76 L 17.75 29.91 A 38 38 0 0 1 21.76 24.57 L 21.76 24.57 L 22.47 14.66 L 22.96 12.79 L 26.61 14.15 L 28.71 18.53 A 38 38 0 0 1 34.54 15.29 L 34.54 15.29 L 39.22 6.52 L 40.44 5.01 L 43.22 7.74 L 43.35 12.59 A 38 38 0 0 1 50.00 12.00 Z"/><circle cx="50" cy="50" r="33"/><circle cx="50" cy="50" r="29"/><path d="M 52.95 43.65 L 68.58 27.73 M 56.35 47.05 L 72.27 31.42"/><path d="M 56.35 52.95 L 72.27 68.58 M 52.95 56.35 L 68.58 72.27"/><path d="M 47.05 56.35 L 31.42 72.27 M 43.65 52.95 L 27.73 68.58"/><path d="M 43.65 47.05 L 27.73 31.42 M 47.05 43.65 L 31.42 27.73"/><circle cx="50" cy="50" r="7"/><circle cx="50" cy="50" r="2.2"/></svg>
+      <h1 class="cover-title">The First Turn</h1>
+      <div class="cover-stations">Stations 0–6 · Listener's Guide</div>
+      <div class="cover-rule"></div>
+      <p class="cover-deck">Seven songs. Three interlocking groups.</p>
+      <p class="cover-blurb">
+        Before you explore the rest of the Wheel, start here: a seven-song listening circuit that attends to clearing the atmosphere, softening what has gone rigid, and taking up basic intake and release. Play it straight through on a walk, or dip into a single group whenever you want a shorter listen.
+      </p>
+      <div class="cover-footer">
+        escapewheel.org
+      </div>
+    </section>
+
+    <!-- PAGE 2: QUICK START -->
+    <header class="doc-header">
+      <div class="header-left">
+        <svg class="brand-mark" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M 50.00 12.00 L 57.84 5.89 L 59.56 5.01 L 60.99 8.64 L 59.14 13.12 A 38 38 0 0 1 65.46 15.29 L 65.46 15.29 L 75.10 12.89 L 77.04 12.79 L 76.87 16.68 L 73.35 20.02 A 38 38 0 0 1 78.24 24.57 L 78.24 24.57 L 88.03 26.31 L 89.84 27.00 L 88.09 30.49 L 83.53 32.11 A 38 38 0 0 1 86.14 38.26 L 86.14 38.26 L 94.37 43.83 L 95.75 45.19 L 92.74 47.67 L 87.90 47.30 A 38 38 0 0 1 87.79 53.97 L 87.79 53.97 L 93.05 62.41 L 93.75 64.21 L 89.99 65.25 L 85.73 62.95 A 38 38 0 0 1 82.91 69.00 L 82.91 69.00 L 84.28 78.84 L 84.18 80.78 L 80.33 80.20 L 77.37 76.36 A 38 38 0 0 1 72.34 80.74 L 72.34 80.74 L 69.58 90.29 L 68.71 92.02 L 65.42 89.93 L 64.28 85.21 A 38 38 0 0 1 57.90 87.17 L 57.90 87.17 L 51.50 94.77 L 50.00 96.00 L 47.85 92.75 L 48.73 87.98 A 38 38 0 0 1 42.10 87.17 L 42.10 87.17 L 33.16 91.51 L 31.29 92.02 L 30.65 88.18 L 33.39 84.18 A 38 38 0 0 1 27.66 80.74 L 27.66 80.74 L 17.73 81.08 L 15.82 80.78 L 16.79 77.00 L 20.92 74.47 A 38 38 0 0 1 17.09 69.00 L 17.09 69.00 L 7.88 65.26 L 6.25 64.21 L 8.68 61.16 L 13.49 60.53 A 38 38 0 0 1 12.21 53.97 L 12.21 53.97 L 5.31 46.81 L 4.25 45.19 L 7.71 43.39 L 12.36 44.76 A 38 38 0 0 1 13.86 38.26 L 13.86 38.26 L 10.47 28.91 L 10.16 27.00 L 14.06 26.76 L 17.75 29.91 A 38 38 0 0 1 21.76 24.57 L 21.76 24.57 L 22.47 14.66 L 22.96 12.79 L 26.61 14.15 L 28.71 18.53 A 38 38 0 0 1 34.54 15.29 L 34.54 15.29 L 39.22 6.52 L 40.44 5.01 L 43.22 7.74 L 43.35 12.59 A 38 38 0 0 1 50.00 12.00 Z"/><circle cx="50" cy="50" r="33"/><circle cx="50" cy="50" r="29"/><path d="M 52.95 43.65 L 68.58 27.73 M 56.35 47.05 L 72.27 31.42"/><path d="M 56.35 52.95 L 72.27 68.58 M 52.95 56.35 L 68.58 72.27"/><path d="M 47.05 56.35 L 31.42 72.27 M 43.65 52.95 L 27.73 68.58"/><path d="M 43.65 47.05 L 27.73 31.42 M 47.05 43.65 L 31.42 27.73"/><circle cx="50" cy="50" r="7"/><circle cx="50" cy="50" r="2.2"/></svg>
+        <div>
+          <div class="kicker">The Escape Wheel · Quick Start</div>
+          <h1>The First Turn</h1>
+        </div>
+      </div>
+      <div class="header-meta">
+        Stations 0–6<br>
+        escapewheel.org
+      </div>
+    </header>
+
+    <p class="lead">
+      Thank you for picking up <em>The First Turn</em>. These seven songs follow the opening seven stations of the Escape Wheel, arranged in three groups so you can play them straight through, listen to one group at a time, or return to a single track.
+    </p>
+
+    <div class="quick-grid">
+      <div class="quick-card">
+        <div class="quick-label">1 · Press Play</div>
+        <p>Unzip the download and open <span class="mono">Album.m3u8</span> in any music player, or play tracks <span class="mono">01</span> through <span class="mono">07</span> in order.</p>
+      </div>
+      <div class="quick-card">
+        <div class="quick-label">2 · Anywhere Counts</div>
+        <p>Eyes closed on the couch, stereo up on the highway, or headphones on a walk. Short, unhurried listens fit easily into ordinary days.</p>
+      </div>
+      <div class="quick-card">
+        <div class="quick-label">3 · Listen &amp; Ponder</div>
+        <p>No special posture or effort required. Hear the words, notice what lands in your body, and let the ideas turn over quietly.</p>
+      </div>
+    </div>
+
+    <figure class="map-figure">
+      <svg viewBox="0 0 680 266" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visual map of the seven songs in three groups">
+        <!-- Group 1 Header -->
+        <text x="14" y="20" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#2c4f86">GROUP 1 · THE PRIMORDIAL PAIR (BANISHING &amp; STRENGTH)</text>
+
+        <!-- Group 1 boxes -->
+        <rect x="14" y="30" width="292" height="58" rx="6" fill="#ece8de" stroke="#2c4f86" stroke-width="1.5"/>
+        <text x="26" y="51" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#2c4f86">01 · STATION 0 · BANISHING (−)</text>
+        <text x="26" y="70" font-family="Source Serif 4, Georgia, serif" font-size="13" font-weight="600" fill="#1c1d1f">After the Squall</text>
+
+        <!-- Arrow 01 -> 02 -->
+        <line x1="306" y1="59" x2="366" y2="59" stroke="#2c4f86" stroke-width="1.5"/>
+        <polygon points="366,54.5 374,59 366,63.5" fill="#2c4f86"/>
+
+        <rect x="374" y="30" width="292" height="58" rx="6" fill="#ece8de" stroke="#2c4f86" stroke-width="1.5"/>
+        <text x="386" y="51" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#2c4f86">02 · STATION 1 · STRENGTH (+)</text>
+        <text x="386" y="70" font-family="Source Serif 4, Georgia, serif" font-size="13" font-weight="600" fill="#1c1d1f">Sun on the Hide</text>
+
+        <!-- Divider -->
+        <line x1="14" y1="106" x2="666" y2="106" stroke="#c9c3b6" stroke-width="1" stroke-dasharray="4 3"/>
+
+        <!-- Braid Headers -->
+        <text x="14" y="126" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#7c4a2d">GROUP 2 · ALCHEMICAL SOLVE (03, 05, 07)</text>
+        <text x="666" y="126" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#2e604c">GROUP 3 · INTAKE &amp; RELEASE (04, 06)</text>
+
+        <!-- Upper row: Solve Trio (03, 05, 07) -->
+        <rect x="14" y="138" width="194" height="52" rx="6" fill="#f4efe9" stroke="#7c4a2d" stroke-width="1.4"/>
+        <text x="24" y="156" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="500" fill="#7c4a2d">03 · STATION 2 · CALCINATION</text>
+        <text x="24" y="175" font-family="Source Serif 4, Georgia, serif" font-size="12" font-weight="600" fill="#1c1d1f">White in the Kiln</text>
+
+        <rect x="243" y="138" width="194" height="52" rx="6" fill="#f4efe9" stroke="#7c4a2d" stroke-width="1.4"/>
+        <text x="253" y="156" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="500" fill="#7c4a2d">05 · STATION 4 · DISSOLUTION</text>
+        <text x="253" y="175" font-family="Source Serif 4, Georgia, serif" font-size="12" font-weight="600" fill="#1c1d1f">Where the Current Turns</text>
+
+        <rect x="472" y="138" width="194" height="52" rx="6" fill="#f4efe9" stroke="#7c4a2d" stroke-width="1.4"/>
+        <text x="482" y="156" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="500" fill="#7c4a2d">07 · STATION 6 · SEPARATION</text>
+        <text x="482" y="175" font-family="Source Serif 4, Georgia, serif" font-size="12" font-weight="600" fill="#1c1d1f">Clear Across the Room</text>
+
+        <!-- Lower row: Intake & Release (04, 06) -->
+        <rect x="128" y="210" width="194" height="50" rx="6" fill="#ebf1ee" stroke="#2e604c" stroke-width="1.4"/>
+        <text x="138" y="228" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="500" fill="#2e604c">04 · STATION 3 · PRĀṆA</text>
+        <text x="138" y="246" font-family="Source Serif 4, Georgia, serif" font-size="12" font-weight="600" fill="#1c1d1f">First Taste of Morning</text>
+
+        <rect x="357" y="210" width="194" height="50" rx="6" fill="#ebf1ee" stroke="#2e604c" stroke-width="1.4"/>
+        <text x="367" y="228" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="500" fill="#2e604c">06 · STATION 5 · APĀNA</text>
+        <text x="367" y="246" font-family="Source Serif 4, Georgia, serif" font-size="12" font-weight="600" fill="#1c1d1f">The Easy Drop</text>
+
+        <!-- Symmetrical braid connectors 03 -> 04 -> 05 -> 06 -> 07 -->
+        <path d="M 168 190 L 168 204" fill="none" stroke="#5c5a55" stroke-width="1.3"/>
+        <polygon points="164.5,204 168,210 171.5,204" fill="#5c5a55"/>
+
+        <path d="M 282 210 L 282 196" fill="none" stroke="#5c5a55" stroke-width="1.3"/>
+        <polygon points="278.5,196 282,190 285.5,196" fill="#5c5a55"/>
+
+        <path d="M 397 190 L 397 204" fill="none" stroke="#5c5a55" stroke-width="1.3"/>
+        <polygon points="393.5,204 397,210 400.5,204" fill="#5c5a55"/>
+
+        <path d="M 511 210 L 511 196" fill="none" stroke="#5c5a55" stroke-width="1.3"/>
+        <polygon points="507.5,196 511,190 514.5,196" fill="#5c5a55"/>
+      </svg>
+      <figcaption>Play all seven tracks in order (01 → 07) to follow the full braid, or play any one of the three groups on its own.</figcaption>
+    </figure>
+
+    <div class="callout">
+      <div class="callout-title">Want the simplest possible start?</div>
+      <p>Play just <strong>01 After the Squall</strong> and <strong>02 Sun on the Hide</strong> back to back. The first is for a clean atmosphere; the second is for animal vitality. These two stand on their own.</p>
+    </div>
+
+    <!-- PAGE 3: HOW THE SEVEN WORK TOGETHER -->
+    <h2 class="page-start"><span class="sec-num">01</span>How the Seven Work Together</h2>
+
+    <p>
+      Underneath the melodies, these seven songs correspond to seven stations arranged in <strong>three groups</strong>. Each group takes up a different side of the opening sequence, and you can listen to any single group by itself, any single song that calls to you, or all seven in order.
+    </p>
+
+    <div class="group-block g-apex">
+      <div class="group-meta">Tracks 01 &amp; 02 · Stations 0 &amp; 1 · Banishing &amp; Strength</div>
+      <h3>1. The Primordial Pair: Banishing and Strength</h3>
+      <p>
+        The first two songs hold the simplest polarity on the Wheel: yin and yang, minus and plus, receptive and forceful (<em>Chora</em> and <em>Zoe</em>). Track 01 is for a clean atmosphere, clear of mental static and residue; Track 02 is for animal vitality, presence, and strength. If you only have a few minutes, these two stations stand well on their own.
+      </p>
+    </div>
+
+    <div class="group-block g-solve">
+      <div class="group-meta">Tracks 03, 05 &amp; 07 · Stations 2, 4 &amp; 6 · Calcination, Dissolution &amp; Separation</div>
+      <h3>2. The Alchemical Solve Trio: Softening What Is Rigid</h3>
+      <p>
+        Three of the remaining five songs form the alchemical <em>solve</em>, concerned with breaking down calcified, rigid patterns in body and psyche. Rigidity is brittle, immobile, and tired; this trio invites loosening the old before welcoming the new, and moving with the flexibility of water.
+      </p>
+      <p>
+        In <em>The Human Biological Machine as a Transformational Apparatus</em> (ch. 11, "The Repair of the Machine," p. 97), E.J. Gold describes repair work that releases charge stored in the muscles and nervous system, writing that "blockages in the neuro-muscular system also disappear, allowing the whole neural network to flow more freely." This guide reads the three <em>solve</em> songs along a related line, as an invitation to notice where body and attention have gone rigid. Fire burns off the crust (03), warm water melts chronic bracing (05), and clean space parts clear signal from leftover noise (07).
+      </p>
+    </div>
+
+    <div class="group-block g-meta">
+      <div class="group-meta">Tracks 04 &amp; 06 · Stations 3 &amp; 5 · Prāṇa &amp; Apāna</div>
+      <h3>3. Intake and Release: Prāṇa and Apāna</h3>
+      <p>
+        The other two songs take up <em>Prāṇa</em> and <em>Apāna</em>, the first two of the five <em>vāyus</em> in yogic physiology (the rest of that strand continues further along the Wheel). Together they hold basic metabolic intake and release: Track 04 looks to the heart drinking life, and Track 06 to effortless downward elimination without gripping or pushing.
+      </p>
+    </div>
+
+    <p>
+      <strong>Why the tracks alternate from 03 to 07:</strong> On the album, the <em>solve</em> trio and the intake/release pair are braided together, alternating clearing and charging like exhaling and inhaling. Listening straight through from 01 to 07 lets each softening stand beside fresh intake, and each release lead into quiet clarity at the close.
+    </p>
+
+    <!-- PAGE 4: PONDERING + STATIONS -->
+    <div class="ponder-block">
+      <h2><span class="sec-num">02</span>How to Listen: The Art of Pondering</h2>
+
+      <p>
+        Most of us don't ponder much anymore. We skim, optimize, or try to solve things on the spot. <strong>To ponder</strong> is slower and kinder than that: it means holding an image, a line of lyrics, or a feeling lightly in mind and letting it turn over at its own pace, without forcing a takeaway or checking whether you are "doing it right."
+      </p>
+
+      <p>
+        That is the whole invitation here. Listen to the words. Notice how a phrase in one song echoes another, or how your shoulders, breath, or attention respond. Play the album in the car, on a walk, while doing the dishes, or in a quiet room with your eyes closed. Small, repeated listens leave room to notice what happens on its own.
+      </p>
+    </div>
+
+    <h2><span class="sec-num">03</span>The Seven Stations</h2>
+
+    <p>
+      Each track corresponds to a station on the Escape Wheel and grows out of a single-line Statement of Intent. Use this list as a light reference whenever a song catches your ear and you want to see what it is pointing toward.
+    </p>
+
+    <div class="station">
+      <div class="station-head">
+        <div class="station-title"><span class="track-num">01</span>After the Squall</div>
+        <div class="station-tag tag-apex">Station 0 · Banishing (−)</div>
+      </div>
+      <div class="soi">THIS MY WISH CLEAN ATMOSPHERE</div>
+      <p>
+        The zero point of the sequence. Rather than fighting thoughts or building a wall, it opens onto clear surrounding air, like raising a window after a storm passes so nothing stale or leftover presides.
+      </p>
+      <div class="station-link">Entry &amp; lyrics: <a href="https://escapewheel.org/entries/0-isobar/#song">escapewheel.org/entries/0-isobar/#song</a></div>
+    </div>
+
+    <div class="station">
+      <div class="station-head">
+        <div class="station-title"><span class="track-num">02</span>Sun on the Hide</div>
+        <div class="station-tag tag-apex">Station 1 · Strength (+)</div>
+      </div>
+      <div class="soi">THIS MY WISH ANIMAL VITALITY</div>
+      <p>
+        Warm, full-blooded physical life, prior to biography, plans, or self-consciousness. Not forced willpower or nervous tension, just the grounded, unhurried vitality of a living body in the sun.
+      </p>
+      <div class="station-link">Entry &amp; lyrics: <a href="https://escapewheel.org/entries/1-marrow/#song">escapewheel.org/entries/1-marrow/#song</a></div>
+    </div>
+
+    <div class="station">
+      <div class="station-head">
+        <div class="station-title"><span class="track-num">03</span>White in the Kiln</div>
+        <div class="station-tag tag-solve">Station 2 · Solve: Calcination</div>
+      </div>
+      <div class="soi">THIS MY WISH ESSENCE BURNING FREE</div>
+      <p>
+        The opening of the <em>solve</em> trio. In alchemy, calcination uses steady dry heat to shed what is crusted over so what is essential stands bare: a waltz for loosening reactivity and armor without drama.
+      </p>
+      <div class="station-link">Entry &amp; lyrics: <a href="https://escapewheel.org/entries/2-calx/#song">escapewheel.org/entries/2-calx/#song</a></div>
+    </div>
+
+    <div class="station">
+      <div class="station-head">
+        <div class="station-title"><span class="track-num">04</span>First Taste of Morning</div>
+        <div class="station-tag tag-meta">Station 3 · Intake (Prāṇa)</div>
+      </div>
+      <div class="soi">THIS MY WISH THE HEART DRINKING LIFE</div>
+      <p>
+        The first half of the intake and release pair. In yogic physiology, <em>Prāṇa Vāyu</em> is seated in the heart: not just breathing air, but the whole organism taking in nourishment, light, and fresh vitality.
+      </p>
+      <div class="station-link">Entry &amp; lyrics: <a href="https://escapewheel.org/entries/3-diastole/#song">escapewheel.org/entries/3-diastole/#song</a></div>
+    </div>
+
+    <div class="station">
+      <div class="station-head">
+        <div class="station-title"><span class="track-num">05</span>Where the Current Turns</div>
+        <div class="station-tag tag-solve">Station 4 · Solve: Dissolution</div>
+      </div>
+      <div class="soi">THIS MY WISH FLUID MOBILITY</div>
+      <p>
+        The wet counterpart to the kiln: warm water softening chronic bracing and tight fascia while keeping your structure intact. Yielding without collapsing, and moving smoothly with the current instead of fighting it.
+      </p>
+      <div class="station-link">Entry &amp; lyrics: <a href="https://escapewheel.org/entries/4-lamina/#song">escapewheel.org/entries/4-lamina/#song</a></div>
+    </div>
+
+    <div class="station">
+      <div class="station-head">
+        <div class="station-title"><span class="track-num">06</span>The Easy Drop</div>
+        <div class="station-tag tag-meta">Station 5 · Release (Apāna)</div>
+      </div>
+      <div class="soi">THIS MY WISH EFFORTLESS ELIMINATION</div>
+      <p>
+        The second half of the intake and release pair. <em>Apāna Vāyu</em> is concerned with downward discharge and full release: boots off by the door, weight settling toward the floor, letting spent material leave on its own without pushing or holding on.
+      </p>
+      <div class="station-link">Entry &amp; lyrics: <a href="https://escapewheel.org/entries/5-efflux/#song">escapewheel.org/entries/5-efflux/#song</a></div>
+    </div>
+
+    <div class="station">
+      <div class="station-head">
+        <div class="station-title"><span class="track-num">07</span>Clear Across the Room</div>
+        <div class="station-tag tag-solve">Station 6 · Solve: Separation</div>
+      </div>
+      <div class="soi">THIS MY WISH EACH NOTE DISTINCT</div>
+      <p>
+        The close of the <em>solve</em> trio. Separation parts a crowded, blurred field into clean elements that stand intact in their own space: quiet perceptual clarity, like one crisp note hanging in a bright room.
+      </p>
+      <div class="station-link">Entry &amp; lyrics: <a href="https://escapewheel.org/entries/6-interval/#song">escapewheel.org/entries/6-interval/#song</a></div>
+    </div>
+
+    <!-- SECTION 4: ANOTHER WINDOW -->
+    <h2><span class="sec-num">04</span>Another Window: The Watch Faces</h2>
+
+    <p>
+      Each song's entry on <a href="https://escapewheel.org">escapewheel.org</a> shows a watch face beside the song (and each station on the Wheel holds more than one face). You do not need the watch faces to listen to the music, and you do not need to combine them; think of the songs and the faces as <strong>two different windows looking at the same thing</strong>.
+    </p>
+
+    <p>
+      If you ever want to work with these same archetypes in a visual way (on a Wear OS watch, full-screen on a spare phone or monitor, or turning on a computer), you will find full instructions and the complete map of the Wheel on the site:
+    </p>
+
+    <ul>
+      <li><strong>Ways to use the watch faces:</strong> <a href="https://escapewheel.org/approaches/">https://escapewheel.org/approaches/</a></li>
+      <li><strong>The full map of the Wheel:</strong> <a href="https://escapewheel.org/wheel/">https://escapewheel.org/wheel/</a></li>
+    </ul>
+
+    <div class="closing-note">
+      <strong>About this download:</strong> Extracting the ZIP puts all seven MP3s alongside <span class="mono">Album.m3u8</span> (which plays them in order from Station 0 to Station 6; sorting by filename gives the same order). Every song also remains free to stream on its page at <span class="mono">escapewheel.org</span>. The practice is open to anyone, with or without the album.
+    </div>
+
+  </main>
+</body>
+</html>

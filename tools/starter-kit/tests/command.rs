@@ -27,6 +27,20 @@ fn build(f: &Fixture, guide: &Path, out: &Path) -> Output {
         .unwrap()
 }
 
+fn build_pair(f: &Fixture, guide: &Path, pdf: &Path, out: &Path) -> Output {
+    command(f)
+        .arg("--audio")
+        .arg(&f.audio)
+        .arg("--guide")
+        .arg(guide)
+        .arg("--guide-pdf")
+        .arg(pdf)
+        .arg("--out")
+        .arg(out)
+        .output()
+        .unwrap()
+}
+
 fn refused(output: Output, reason: &str) {
     let message = String::from_utf8(output.stderr).unwrap();
     assert_eq!(output.status.code(), Some(1), "{message}");
@@ -57,6 +71,116 @@ fn the_only_output_is_two_digests_after_success() {
     fs::remove_file(&guide).unwrap();
     refused(build(&f, &guide, &out), "exists");
     assert!(fs::read(&out).unwrap() == bytes);
+}
+
+fn one_letter_page() -> Vec<u8> {
+    use std::io::Write;
+
+    let mut pdf = b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n".to_vec();
+    let mut offsets = Vec::new();
+    for (index, object) in [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] >>",
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        offsets.push(pdf.len());
+        writeln!(pdf, "{} 0 obj\n{object}\nendobj", index + 1).unwrap();
+    }
+    let cross_reference = pdf.len();
+    write!(pdf, "xref\n0 4\n0000000000 65535 f \n").unwrap();
+    for offset in offsets {
+        writeln!(pdf, "{offset:010} 00000 n ").unwrap();
+    }
+    writeln!(
+        pdf,
+        "trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n{cross_reference}\n%%EOF"
+    )
+    .unwrap();
+    pdf
+}
+
+#[test]
+fn both_guide_formats_are_kept_before_the_album_without_rewriting() {
+    use std::io::Read;
+
+    let f = fixture();
+    let guide = f.audio.join("private.txt");
+    let guide_pdf = f.audio.join("private.pdf");
+    let out = f.audio.join("The First Turn.zip");
+    let pdf = one_letter_page();
+    fs::write(&guide, GUIDE).unwrap();
+    fs::write(&guide_pdf, &pdf).unwrap();
+    let result = build_pair(&f, &guide, &guide_pdf, &out);
+    assert!(result.status.success(), "{:?}", result.stderr);
+    assert!(result.stderr.is_empty());
+    let bytes = fs::read(&out).unwrap();
+    assert_eq!(
+        result.stdout,
+        format!(
+            "guide {}\nguide-pdf {}\narchive {}\n",
+            sha256(GUIDE.as_bytes()),
+            sha256(&pdf),
+            sha256(&bytes)
+        )
+        .as_bytes()
+    );
+
+    let mut archive = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
+    assert_eq!(archive.len(), 10);
+    for (index, (name, expected)) in [
+        ("Guide.pdf", pdf.as_slice()),
+        ("Guide.txt", GUIDE.as_bytes()),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let mut member = archive.by_index(index).unwrap();
+        assert_eq!(member.name().unwrap(), name);
+        let mut guide_bytes = Vec::new();
+        member.read_to_end(&mut guide_bytes).unwrap();
+        assert_eq!(guide_bytes, expected);
+    }
+    let mut playlist = String::new();
+    archive
+        .by_index(2)
+        .unwrap()
+        .read_to_string(&mut playlist)
+        .unwrap();
+    assert_eq!(archive.by_index(2).unwrap().name().unwrap(), "Album.m3u8");
+    let expected_names = common::TRACKS.map(|(_, title)| title);
+    for (index, title) in expected_names.into_iter().enumerate() {
+        let name = format!("{:02} {title}.mp3", index + 1);
+        assert_eq!(archive.by_index(index + 3).unwrap().name().unwrap(), name);
+        assert_eq!(playlist.lines().nth(index).unwrap(), name);
+    }
+
+    let second = f.audio.join("repeat.zip");
+    assert!(build_pair(&f, &guide, &guide_pdf, &second).status.success());
+    assert!(fs::read(second).unwrap() == bytes);
+}
+
+#[test]
+fn a_mislabeled_truncated_or_oversized_pdf_leaves_no_release() {
+    let f = fixture();
+    let guide = f.audio.join("private.txt");
+    let guide_pdf = f.audio.join("private.pdf");
+    let out = f.audio.join("The First Turn.zip");
+    let pdf = one_letter_page();
+    fs::write(&guide, GUIDE).unwrap();
+    for bytes in [GUIDE.as_bytes(), &pdf[..pdf.len() - 6]] {
+        fs::write(&guide_pdf, bytes).unwrap();
+        refused(build_pair(&f, &guide, &guide_pdf, &out), "PDF guide");
+        assert!(!out.exists());
+    }
+    fs::File::create(&guide_pdf)
+        .unwrap()
+        .set_len(8 * 1024 * 1024 + 1)
+        .unwrap();
+    refused(build_pair(&f, &guide, &guide_pdf, &out), "guide");
+    assert!(!out.exists());
 }
 
 #[test]

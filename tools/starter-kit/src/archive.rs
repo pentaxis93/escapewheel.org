@@ -8,6 +8,7 @@ use std::{
 use zip::{CompressionMethod, ZipWriter, write::SimpleFileOptions};
 
 pub const MAX_GUIDE: u64 = 64 * 1024;
+pub const MAX_GUIDE_PDF: u64 = 8 * 1024 * 1024;
 
 struct Member {
     name: String,
@@ -18,12 +19,26 @@ struct Member {
 pub struct Kit(Vec<Member>);
 
 impl Kit {
-    /// Read all inputs before creating a release candidate.
+    /// Read a plain-text guide and the recordings before creating a release candidate.
     ///
     /// # Errors
     ///
     /// Refuses a bad guide, selection, or recording.
     pub fn load(root: &Path, audio: &Path, guide: Vec<u8>) -> Result<Self, String> {
+        Self::load_with_pdf(root, audio, guide, None)
+    }
+
+    /// Read the text guide, its printable companion, and the recordings.
+    ///
+    /// # Errors
+    ///
+    /// Refuses a bad guide, selection, or recording.
+    pub fn load_with_pdf(
+        root: &Path,
+        audio: &Path,
+        guide: Vec<u8>,
+        pdf: Option<Vec<u8>>,
+    ) -> Result<Self, String> {
         let text = std::str::from_utf8(&guide).map_err(|_| "expected a UTF-8 guide")?;
         if guide.len() as u64 > MAX_GUIDE
             || text.trim().is_empty()
@@ -33,11 +48,30 @@ impl Kit {
         {
             return Err("expected a short plain-text guide".into());
         }
-        let tracks = album::load(root, audio)?;
-        let mut members = vec![Member {
+        let mut members = Vec::new();
+        if let Some(pdf) = pdf {
+            if pdf.len() as u64 > MAX_GUIDE_PDF
+                || !matches!(
+                    pdf.strip_prefix(b"%PDF-"),
+                    Some([b'1' | b'2', b'.', b'0'..=b'9', b'\r' | b'\n', ..])
+                )
+                || !pdf.trim_ascii_end().ends_with(b"%%EOF")
+            {
+                return Err(
+                    "expected a PDF guide within its size limit with a header and end marker"
+                        .into(),
+                );
+            }
+            members.push(Member {
+                name: "Guide.pdf".into(),
+                bytes: pdf,
+            });
+        }
+        members.push(Member {
             name: "Guide.txt".into(),
             bytes: guide,
-        }];
+        });
+        let tracks = album::load(root, audio)?;
         let songs: Vec<_> = tracks
             .into_iter()
             .enumerate()

@@ -1,4 +1,4 @@
-# White in the Kiln and the Escape Wheel Starter Kit Implementation Plan
+# Implementation plan for White in the Kiln and The First Turn
 
 > **For agentic workers:** Use `superpowers:executing-plans` or
 > `superpowers:subagent-driven-development` within the assigned task.
@@ -50,6 +50,14 @@ the operator's reading of the guide, account verification, or merchant
 review. A sale requires all three. No build task needs them. Publication
 `f506141e` supplies the last entry for D4. Verify the served files again
 at release.
+
+The operator named the kit **The First Turn** on December 15 and will
+supply its listener's guide as HTML. Generate PDF and text from the same
+committed HTML and fonts. Both replace the text guide in the staged
+ZIP. Assemble and verify `The First Turn.zip` with the
+finished pair, then replace the download while the Polar product is
+still a draft. Use the name on the product, its download benefit, and
+the Approaches link. See the [design decision](../specs/2026-12-12-wheel-revenue-design.md#decisions-of-december-15-2026).
 
 | Work | Earliest start | Result |
 | --- | --- | --- |
@@ -324,6 +332,13 @@ Done when the operator has seen the version to be used. Recheck
 credits and addresses against the final publication in D4. This
 reading holds only the guide and the offer that includes it.
 
+On December 15 the operator took up the guide. The steps above
+describe the staged text. For release, receive and commit their
+completed HTML. Inspect the cover, US Letter pages, running footer,
+page numbers, and fonts in the generated PDF. Compare headings,
+text, and links in both editions with the committed source. Save
+the checked pair and their digests with the seller.
+
 ### D3 · escapewheel.org · deploy · Prove the one-time offer with the merchant
 
 - [ ] The operator opens and verifies the merchant account. Present
@@ -362,6 +377,15 @@ into the site. Its only handoff is an ordinary link.
 
 ### D4 · escapewheel.org · deploy · Assemble the reviewed album and verify delivery
 
+- [ ] Export the PDF and text from one committed guide source and its
+  local fonts. With an invented guide, verify the exported headings,
+  link targets, print layout, and font embedding. Check that edits
+  in the working tree leave that revision's export untouched.
+- [ ] Add PDF input beside text in the packer. Write a CLI test for
+  both files first. Verify both byte for byte, PDF then text, followed
+  by the playlist and the seven tracks. Reject a mislabeled, incomplete,
+  or oversized PDF. Keep the old text-only invocation and its 64 KiB
+  limit. Bound a PDF read at 8 MiB and check its header and end marker.
 - [ ] Build `starter-kit` at the merged tool revision with
   `sh tools/build-tool.sh starter-kit`. Keep the absolute binary path.
   Separately use a clean checkout of the source named by canonical
@@ -378,7 +402,7 @@ into the site. Its only handoff is an ordinary link.
   from 1.2 twice from the published source root, using the absolute
   binary path and fresh destinations. Compare the results. Keep
   inputs and output outside both trees.
-- [ ] Extract the ZIP independently. Compare all nine names and files,
+- [ ] Extract the ZIP independently. Compare all ten names and files,
   including hashes of all recordings. Open the guide and the relative
   playlist in the extracted directory. Listen in order from After the
   Squall through Clear Across the Room. Record the source, publication,
@@ -395,7 +419,7 @@ into the site. Its only handoff is an ordinary link.
   link. Confirm no channel offers the product yet. If this cannot
   be verified, resolve with the merchant before D5.
 
-Done when the approved text and published recordings survive delivery
+Done when the two guide editions and published recordings survive delivery
 unchanged. A correction starts from the new publication, repeats the
 affected reviews and comparisons, and preserves earlier buyers' access.
 

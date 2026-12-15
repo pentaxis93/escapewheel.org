@@ -1,5 +1,5 @@
 use sha2::{Digest, Sha256};
-use starter_kit::archive::{Kit, MAX_GUIDE};
+use starter_kit::archive::{Kit, MAX_GUIDE, MAX_GUIDE_PDF};
 use std::{
     env, fs,
     io::{ErrorKind, Read},
@@ -10,24 +10,36 @@ use tempfile::NamedTempFile;
 
 fn main() -> ExitCode {
     let args: Vec<_> = env::args_os().skip(1).collect();
-    if let [a, audio, g, guide, o, out] = args.as_slice()
-        && a == "--audio"
-        && g == "--guide"
-        && o == "--out"
-    {
-        return match build(audio.as_ref(), guide.as_ref(), out.as_ref()) {
-            Ok((guide, archive)) => {
-                println!("guide {guide}\narchive {archive}");
-                ExitCode::SUCCESS
+    let (audio, guide, pdf, out) = match args.as_slice() {
+        [a, audio, g, guide, o, out] if a == "--audio" && g == "--guide" && o == "--out" => {
+            (audio, guide, None, out)
+        }
+        [a, audio, g, guide, p, pdf, o, out]
+            if a == "--audio" && g == "--guide" && p == "--guide-pdf" && o == "--out" =>
+        {
+            (audio, guide, Some(pdf.as_ref()), out)
+        }
+        _ => {
+            eprintln!(
+                "usage: starter-kit --audio <directory> --guide <text file> [--guide-pdf <PDF file>] --out <new ZIP>"
+            );
+            return ExitCode::from(2);
+        }
+    };
+    match build(audio.as_ref(), guide.as_ref(), pdf, out.as_ref()) {
+        Ok(digests) => {
+            println!("guide {}", digests.guide);
+            if let Some(pdf) = digests.pdf {
+                println!("guide-pdf {pdf}");
             }
-            Err(why) => {
-                eprintln!("starter-kit: {why}");
-                ExitCode::FAILURE
-            }
-        };
+            println!("archive {}", digests.archive);
+            ExitCode::SUCCESS
+        }
+        Err(why) => {
+            eprintln!("starter-kit: {why}");
+            ExitCode::FAILURE
+        }
     }
-    eprintln!("usage: starter-kit --audio <directory> --guide <file> --out <new ZIP>");
-    ExitCode::from(2)
 }
 
 fn outside(root: &Path, path: &Path, what: &str) -> Result<PathBuf, String> {
@@ -60,22 +72,30 @@ fn destination(root: &Path, out: &Path) -> Result<PathBuf, String> {
     }
 }
 
-fn read_guide(root: &Path, guide: &Path) -> Result<Vec<u8>, String> {
+fn read_guide(root: &Path, guide: &Path, limit: u64) -> Result<Vec<u8>, String> {
     let meta = guide
         .symlink_metadata()
         .map_err(|_| "cannot inspect guide")?;
-    if !starter_kit::regular_input(&meta) || meta.len() > MAX_GUIDE {
-        return Err("expected a regular guide file without links, at most 64 KiB".into());
+    if !starter_kit::regular_input(&meta) || meta.len() > limit {
+        return Err(format!(
+            "expected a regular guide file without links, at most {limit} bytes"
+        ));
     }
     let path = outside(root, guide, "guide")?;
     let mut bytes = Vec::new();
     fs::File::open(path)
-        .and_then(|f| f.take(MAX_GUIDE + 1).read_to_end(&mut bytes))
+        .and_then(|f| f.take(limit + 1).read_to_end(&mut bytes))
         .map_err(|_| "cannot read guide")?;
     Ok(bytes)
 }
 
-fn build(audio: &Path, guide: &Path, out: &Path) -> Result<(String, String), String> {
+struct Digests {
+    guide: String,
+    pdf: Option<String>,
+    archive: String,
+}
+
+fn build(audio: &Path, guide: &Path, pdf: Option<&Path>, out: &Path) -> Result<Digests, String> {
     let root = env::current_dir()
         .and_then(fs::canonicalize)
         .map_err(|_| "cannot locate source checkout")?;
@@ -84,9 +104,13 @@ fn build(audio: &Path, guide: &Path, out: &Path) -> Result<(String, String), Str
         return Err("expected an audio directory".into());
     }
     let audio = outside(&root, audio, "audio")?;
-    let bytes = read_guide(&root, guide)?;
+    let bytes = read_guide(&root, guide, MAX_GUIDE)?;
+    let pdf = pdf
+        .map(|path| read_guide(&root, path, MAX_GUIDE_PDF))
+        .transpose()?;
     let guide_hash = site::source::sha256(&bytes);
-    let kit = Kit::load(&root, &audio, bytes)?;
+    let pdf_hash = pdf.as_deref().map(site::source::sha256);
+    let kit = Kit::load_with_pdf(&root, &audio, bytes, pdf)?;
     let mut candidate =
         NamedTempFile::new_in(dest.parent().unwrap()).map_err(|_| "cannot create temporary ZIP")?;
     kit.write(candidate.as_file_mut())?;
@@ -108,7 +132,11 @@ fn build(audio: &Path, guide: &Path, out: &Path) -> Result<(String, String), Str
     }
     let archive_hash = hash.finalize().iter().map(|b| format!("{b:02x}")).collect();
     release(candidate, &dest)?;
-    Ok((guide_hash, archive_hash))
+    Ok(Digests {
+        guide: guide_hash,
+        pdf: pdf_hash,
+        archive: archive_hash,
+    })
 }
 
 fn release(candidate: NamedTempFile, out: &Path) -> Result<(), String> {
