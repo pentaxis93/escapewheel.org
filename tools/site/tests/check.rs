@@ -662,6 +662,86 @@ fn the_philosophy_copy_names_its_ideas_in_the_figures_form() {
 }
 
 #[test]
+fn destination_metadata_checks_stations_without_pages() {
+    let site = site();
+    let root = site.path();
+    common::glossary(
+        root,
+        r#"
+[[term]]
+name = "Bolero"
+forms = ["bolero"]
+definition = "A song form."
+own = true
+"#,
+    );
+    let at = "site/wheel/0-hub.toml";
+    let hub = std::fs::read_to_string(root.join(at)).unwrap();
+    let station = "seq = 0";
+    assert!(hub.contains(station));
+    for (fields, field, reason) in [
+        (
+            "concepts = [\"bolero\"]",
+            "concepts",
+            "unknown canonical term",
+        ),
+        (
+            "concepts = [\"Bolero\", \"Bolero\"]",
+            "concepts",
+            "duplicate",
+        ),
+        (
+            "images = [\"Copper hands\", \"Copper hands\"]",
+            "images",
+            "duplicate",
+        ),
+        ("images = [\"\"]", "images", "plain"),
+        ("images = [\"Two\\u2028lines\"]", "images", "plain"),
+        ("images = [\"Two\\u2029lines\"]", "images", "plain"),
+        ("images = [\"*emphasis*\"]", "images", "plain"),
+        ("images = [\"Cafe\\u0301\"]", "images", "NFC"),
+    ] {
+        write(
+            root,
+            at,
+            &hub.replacen(station, &format!("{station}\n{fields}"), 1),
+        );
+        let errors = problems(root);
+        assert!(
+            errors
+                .iter()
+                .any(|e| e.contains(at) && e.contains(field) && e.contains(reason)),
+            "{errors:?}"
+        );
+    }
+    for count in [280, 281] {
+        let summary = "é".repeat(count);
+        write(
+            root,
+            at,
+            &hub.replacen(
+                station,
+                &format!(
+                    "{station}\nsummary = \"{summary}\"\nconcepts = [\"Bolero\"]\nimages = []"
+                ),
+                1,
+            ),
+        );
+        let errors = problems(root);
+        if count == 280 {
+            assert!(errors.is_empty(), "{errors:?}");
+        } else {
+            assert!(
+                errors
+                    .iter()
+                    .any(|e| e.contains(at) && e.contains("summary") && e.contains("280")),
+                "{errors:?}"
+            );
+        }
+    }
+}
+
+#[test]
 fn philosophy_metadata() {
     let site = site();
     let root = site.path();
@@ -2787,4 +2867,387 @@ fn the_voice_reads_only_the_instructions_introduction() {
             assert!(found.is_empty(), "{found:?}");
         }
     }
+}
+
+#[test]
+fn destination_metadata_projects_wheel_relationships() {
+    use site::destination::{DestinationId, DestinationKind, StationKey, StrandPosition};
+    let site = site();
+    let root = site.path();
+    common::chords(root);
+    common::quarters(root);
+    let at = "site/wheel/0-hub.toml";
+    let hub = fs::read_to_string(root.join(at)).unwrap();
+    // Keep the chord fixture's interleaving and give only one station a page.
+    write(
+        root,
+        at,
+        &hub.replace("seq = 0", "seq = 0\ntext = \"A station account.\""),
+    );
+    write(
+        root,
+        "site/copy/philosophy.md",
+        "# An essay {#an-essay}\n\nBody.\n\n# Another {#an-essay/another}\n\nAnother paragraph.\n",
+    );
+    write(
+        root,
+        "site/copy/philosophy.toml",
+        "[an-essay]\nline = \"First.\"\n[\"an-essay/another\"]\nline = \"Second.\"\n",
+    );
+    let checked = check(root).unwrap();
+    let destinations = &checked.destinations;
+    let station = |seq| {
+        destinations
+            .stations
+            .iter()
+            .find(|(_, station)| station.seq == Some(seq))
+            .unwrap()
+    };
+    let (key, chord) = station(2);
+    assert_eq!(key.domain, "hub");
+    assert_eq!(
+        chord.faces,
+        [
+            DestinationId::Working("2-tide-basin".into()),
+            DestinationId::Working("2-meniscus".into()),
+            DestinationId::Working("2-nadir".into()),
+        ]
+    );
+    assert!(destinations.get(&DestinationId::Station(2)).is_none());
+    let (zero, first) = station(0);
+    let (_, second) = station(1);
+    assert_eq!(first.strand_position, Some(StrandPosition::First));
+    assert_eq!(second.strand_position, Some(StrandPosition::Second));
+    assert_eq!(chord.strand_position, Some(StrandPosition::First));
+    let page = destinations.get(&DestinationId::Station(0)).unwrap();
+    assert!(matches!(&page.kind, DestinationKind::Station(key) if key == zero));
+    let membership = |slug: &str| {
+        let working = destinations
+            .get(&DestinationId::Working(slug.into()))
+            .unwrap();
+        let DestinationKind::Working { station, .. } = &working.kind else {
+            panic!("working record")
+        };
+        station.as_ref()
+    };
+    assert_eq!(membership("2-tide-basin"), Some(key));
+    assert_eq!(membership("2-athanor"), None);
+    let domain = |slug: &str| {
+        let page = destinations
+            .get(&DestinationId::Quarter(slug.into()))
+            .unwrap();
+        let DestinationKind::Domain(domain) = &page.kind else {
+            panic!("domain record")
+        };
+        domain
+    };
+    let east = domain("east");
+    assert_eq!(east.aspect.as_deref(), Some("Air · Dawn"));
+    assert_eq!(east.station_count, 0);
+    assert_eq!(east.published_face_count, 0);
+    assert_eq!(domain("hub").published_face_count, 7);
+    let essay = destinations
+        .get(&DestinationId::Philosophy("an-essay/another".into()))
+        .unwrap();
+    assert!(
+        matches!(&essay.kind, DestinationKind::Philosophy { parent: Some(parent), position: 1 } if parent == "an-essay")
+    );
+
+    let mut parts = checked.parts;
+    let hub = &mut parts[0];
+    hub.facts.element = Some("Spirit".into());
+    let standalone = hub.facts.sets.last_mut().unwrap();
+    standalone.group = Some("A standalone set".into());
+    let standalone_anchor = standalone.stations[0].anchor();
+    for (element, hour, expected) in [
+        (Some("Air"), None, Some("Air")),
+        (None, Some("Dawn"), Some("Dawn")),
+        (None, None, None),
+    ] {
+        parts[1].facts.element = element.map(str::to_owned);
+        parts[1].facts.hour = hour.map(str::to_owned);
+        let got = site::destination::resolve(
+            &parts,
+            &checked.entries,
+            &checked.philosophy,
+            Some(&checked.terms),
+        );
+        let destinations = got.destinations;
+        for (slug, expected) in [("east", expected), ("hub", Some("Spirit"))] {
+            let DestinationKind::Domain(domain) = &destinations
+                .get(&DestinationId::Quarter(slug.into()))
+                .unwrap()
+                .kind
+            else {
+                panic!("domain record")
+            };
+            assert_eq!(domain.aspect.as_deref(), expected);
+        }
+        let key = StationKey {
+            domain: "hub".into(),
+            anchor: standalone_anchor.clone(),
+        };
+        assert_eq!(destinations.stations[&key].strand_position, None);
+    }
+}
+
+#[test]
+fn destination_metadata_notices_and_errors_are_distinct() {
+    let site = site();
+    let root = site.path();
+    let invoke = || {
+        std::process::Command::new(env!("CARGO_BIN_EXE_site"))
+            .arg("check")
+            .current_dir(root)
+            .output()
+            .unwrap()
+    };
+    let at = "site/concept-gaps.toml";
+    let gap = "[[gap]]\npath = \"/wheel/hub/\"\ncandidate = \"A candidate term\"\n";
+    write(root, at, gap);
+    let output = invoke();
+    assert!(output.status.success(), "{:?}", output);
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert!(stdout.contains(
+        "site check: notice: site/concept-gaps.toml: gap 1: /wheel/hub/ has a concept gap"
+    ));
+    assert!(stdout.contains("every rule holds"));
+    assert!(output.stderr.is_empty());
+
+    write(root, at, &format!("{gap}{gap}"));
+    has(root, "duplicate gap");
+    write(root, at, &gap.replace("/wheel/hub/", "/elsewhere/"));
+    let hub_path = "site/wheel/0-hub.toml";
+    let hub = fs::read_to_string(root.join(hub_path)).unwrap();
+    write(
+        root,
+        hub_path,
+        &format!("concepts = [\"A missing concept\"]\n{hub}"),
+    );
+    let output = invoke();
+    assert_eq!(output.status.code(), Some(1));
+    let stderr = String::from_utf8(output.stderr).unwrap();
+    assert!(stderr.contains("unknown destination path"), "{stderr}");
+    assert!(stderr.contains("unknown canonical term"), "{stderr}");
+
+    fs::remove_file(root.join(at)).unwrap();
+    write(root, hub_path, &hub);
+    for (row, why) in [
+        ("{{cards: quarter hub}}", "no destination"),
+        ("{{cards: quarter nowhere}}", "no destination"),
+        ("{{cards: station 0}}", "no destination"),
+        ("{{cards: stations 0}}", "invalid card row"),
+    ] {
+        write(
+            root,
+            "site/copy/door.md",
+            &format!("# Welcome\n\nA paragraph.\n\n---\n\n[The Wheel](/wheel/)\n\n---\n\n{row}\n"),
+        );
+        has(root, why);
+    }
+}
+
+#[test]
+fn destination_metadata_style_and_unshown_text_take_the_voice_check() {
+    let site = site();
+    let root = site.path();
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    common::fact(
+        root,
+        "0-salt-and-void",
+        "summary = \"A zorps.\"\nimages = [\"A zorps.\"]",
+    );
+    common::song(root, "0-salt-and-void", None);
+    let at = "entries/0-salt-and-void/entry.toml";
+    let entry = fs::read_to_string(root.join(at)).unwrap();
+    write(root, at, &format!("{entry}style = \"A zorps.\"\n"));
+    write(
+        root,
+        "site/copy/philosophy.md",
+        "# An essay {#an-essay}\n\nBody.\n",
+    );
+    write(
+        root,
+        "site/copy/philosophy.toml",
+        "[an-essay]\nline = \"A zorps.\"\n",
+    );
+    let errors = problems(root);
+    for field in ["summary", "images", "song.style", "an-essay: line"] {
+        assert!(
+            errors
+                .iter()
+                .any(|e| e.contains(field) && e.contains("clause 1") && e.contains("zorps")),
+            "{errors:?}"
+        );
+    }
+    for count in [48, 49] {
+        let style = "é".repeat(count);
+        write(root, at, &format!("{entry}style = \"{style}\"\n"));
+        let errors = problems(root);
+        assert_eq!(
+            errors
+                .iter()
+                .any(|e| e.contains("song.style") && e.contains("48")),
+            count == 49
+        );
+    }
+}
+
+#[test]
+fn destination_metadata_lineage_follows_resolved_concepts_in_glossary_order() {
+    use site::destination::DestinationId;
+    let site = site();
+    let root = site.path();
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    let path = "entries/0-salt-and-void/entry.toml";
+    let entry = fs::read_to_string(root.join(path)).unwrap();
+    let terms = site::source::glossary(&common::repo()).unwrap();
+    let yoga: Vec<_> = terms
+        .iter()
+        .filter(|term| term.lineage.as_deref() == Some("yoga"))
+        .take(2)
+        .collect();
+    let spare = terms
+        .iter()
+        .find(|term| term.lineage.as_deref() == Some("spare"))
+        .unwrap();
+    let own = terms.iter().find(|term| term.own == Some(true)).unwrap();
+    for (concepts, tags, expected, mismatch) in [
+        (
+            vec![&yoga[0].name, &spare.name, &yoga[1].name, &own.name],
+            "tags = [\"lineage:yoga\", \"lineage:spare\"]\n",
+            vec!["spare", "yoga"],
+            false,
+        ),
+        (
+            vec![&spare.name],
+            "tags = [\"lineage:yoga\"]\n",
+            vec!["spare"],
+            true,
+        ),
+        (vec![&own.name], "", vec![], false),
+        (vec![], "tags = [\"lineage:spare\"]\n", vec![], false),
+    ] {
+        write(
+            root,
+            path,
+            &format!(
+                "{entry}{tags}concepts = {}\n",
+                serde_json::to_string(&concepts).unwrap()
+            ),
+        );
+        let got = check(root).unwrap();
+        let page = got
+            .destinations
+            .get(&DestinationId::Working("0-salt-and-void".into()))
+            .unwrap();
+        assert_eq!(page.lineages(), expected);
+        for (record, name) in page.concepts.iter().zip(&concepts) {
+            let term = terms.iter().find(|term| &term.name == *name).unwrap();
+            assert_eq!(record.anchor, term.anchor());
+            assert_eq!(record.own, term.own == Some(true));
+        }
+        assert_eq!(
+            got.notices
+                .iter()
+                .any(|notice| notice.contains("differ from concept lineages")),
+            mismatch
+        );
+        if mismatch {
+            let output = std::process::Command::new(env!("CARGO_BIN_EXE_site"))
+                .arg("check")
+                .current_dir(root)
+                .output()
+                .unwrap();
+            assert!(output.status.success());
+            let stdout = String::from_utf8(output.stdout).unwrap();
+            assert!(stdout.contains("differ from concept lineages"));
+        }
+    }
+}
+#[test]
+fn destination_metadata_operations_follow_the_braided_headings() {
+    use site::destination;
+    let repo = common::repo();
+    let mut parts = site::source::parts(&repo).0;
+    let terms = site::source::glossary(&repo).unwrap();
+    let philosophy = site::source::Philosophy::default();
+    let numbered = [
+        Some("Solve"),
+        Some("Vāyus"),
+        Some("Vimokkhamukha"),
+        Some("Iddhipāda"),
+        None,
+        Some("Tonos"),
+        Some("Takhliya"),
+        Some("Taḥliya"),
+        Some("Nīvaraṇa"),
+        Some("Bala"),
+        Some("Madhya"),
+        Some("Spanda"),
+        Some("Three veils of negative existence"),
+        Some("Tzimtzum"),
+        Some("Wu"),
+        Some("Sanbao"),
+    ];
+    let hub = &mut parts[0];
+    assert_eq!(hub.facts.sets.len(), numbered.len() + 2);
+    for (set, canonical) in hub.facts.sets.iter_mut().skip(2).zip(numbered) {
+        set.operation = canonical.map(str::to_owned);
+    }
+    let got = destination::resolve(&parts, &[], &philosophy, Some(&terms));
+    assert!(got.problems.is_empty(), "{:?}", got.problems);
+    assert_eq!(
+        got.notices
+            .iter()
+            .filter(|n| n.contains("operation has no reference"))
+            .count(),
+        1
+    );
+    assert_eq!(
+        got.notices
+            .iter()
+            .filter(|n| n.contains("has no lineage"))
+            .count(),
+        2
+    );
+    let operations: Vec<_> = got
+        .destinations
+        .strands
+        .values()
+        .filter_map(|strand| strand.operation.as_ref())
+        .collect();
+    assert_eq!(operations.len(), 15);
+    let madhya = operations
+        .iter()
+        .find(|term| term.name == "Madhya")
+        .unwrap();
+    assert_eq!(madhya.lineage, None);
+    assert!(madhya.own);
+
+    for (set, name, reason) in [
+        (0, "Solve", "disagrees with heading"),
+        (6, "Stoics' calm", "unknown canonical term"),
+        (12, "madhya", "unknown canonical term"),
+        (12, "Bolero", "disagrees with heading"),
+    ] {
+        let changes = &mut parts[0].facts.sets[set];
+        let saved = changes.operation.replace(name.to_owned());
+        let got = destination::resolve(&parts, &[], &philosophy, Some(&terms));
+        assert!(
+            got.problems
+                .iter()
+                .any(|e| e.contains("operation") && e.contains(reason)),
+            "{:?}",
+            got.problems
+        );
+        parts[0].facts.sets[set].operation = saved;
+    }
+    parts[0].facts.sets[12].group = Some("A standalone set".into());
+    let got = destination::resolve(&parts, &[], &philosophy, Some(&terms));
+    assert!(
+        got.problems
+            .iter()
+            .any(|e| e.contains("only a braided set"))
+    );
 }

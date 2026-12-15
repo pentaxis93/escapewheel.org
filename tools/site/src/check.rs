@@ -6,6 +6,7 @@ use std::path::Path;
 
 use pulldown_cmark::{Event, Parser, Tag, TagEnd};
 
+use crate::destination::{self, Authored, Destinations};
 use crate::glossary;
 use crate::markdown;
 use crate::song::CEILING;
@@ -56,6 +57,30 @@ pub fn texts(root: &Path) -> Vec<Text> {
             }
         }
     }
+    if let Ok(essays) = source::philosophy_facts(root) {
+        for (id, facts) in essays {
+            let at = format!("site/copy/philosophy.toml: {id}");
+            add(format!("{at}: line"), &facts.line, false, Elsewhere);
+            let authored = Authored {
+                summary: facts.summary.as_deref(),
+                concepts: &facts.concepts,
+                images: &facts.images,
+            };
+            for (field, value) in authored.fields() {
+                add(format!("{at}: {field}"), value, false, Elsewhere);
+            }
+        }
+    }
+    if let Ok(gaps) = destination::gaps(root) {
+        for (i, gap) in gaps.iter().enumerate() {
+            add(
+                format!("{}: gap {}: candidate", destination::GAPS, i + 1),
+                &gap.candidate,
+                false,
+                Elsewhere,
+            );
+        }
+    }
     for part in source::parts(root).0 {
         let at = format!("site/wheel/{}", part.stem);
         add(format!("{at}.md"), &part.telling, true, Elsewhere);
@@ -75,7 +100,23 @@ pub fn texts(root: &Path) -> Vec<Text> {
         if let Some(line) = &part.facts.line {
             add(format!("{at}: its line"), line, false, Elsewhere);
         }
+        let authored = Authored {
+            summary: part.facts.summary.as_deref(),
+            concepts: &part.facts.concepts,
+            images: &part.facts.images,
+        };
+        for (field, value) in authored.fields() {
+            add(format!("{at}: {field}"), value, false, Elsewhere);
+        }
         for (i, set) in part.facts.sets.iter().enumerate() {
+            if let Some(operation) = &set.operation {
+                add(
+                    format!("{at}: set {}: operation", i + 1),
+                    operation,
+                    false,
+                    Elsewhere,
+                );
+            }
             if let Some(words) = &set.group {
                 add(
                     format!("{at}: set {}'s group", i + 1),
@@ -101,6 +142,19 @@ pub fn texts(root: &Path) -> Vec<Text> {
                 );
             }
             for station in &set.stations {
+                let authored = Authored {
+                    summary: station.summary.as_deref(),
+                    concepts: &station.concepts,
+                    images: &station.images,
+                };
+                for (field, value) in authored.fields() {
+                    add(
+                        format!("{at}: station {}: {field}", station.name),
+                        value,
+                        false,
+                        Elsewhere,
+                    );
+                }
                 if let Some(text) = &station.text {
                     add(
                         format!("{at}: the account of {}", station.name),
@@ -194,6 +248,19 @@ pub fn texts(root: &Path) -> Vec<Text> {
         }
     }
     for entry in source::entries(root).0 {
+        let authored = Authored {
+            summary: entry.facts.summary.as_deref(),
+            concepts: &entry.facts.concepts,
+            images: &entry.facts.images,
+        };
+        for (field, value) in authored.fields() {
+            add(
+                format!("entries/{}/entry.toml: {field}", entry.slug),
+                value,
+                false,
+                Elsewhere,
+            );
+        }
         add(
             format!("entries/{}/entry.toml: line", entry.slug),
             &entry.facts.line,
@@ -228,6 +295,9 @@ pub fn texts(root: &Path) -> Vec<Text> {
                 false,
                 Elsewhere,
             );
+            if let Some(style) = &song.style {
+                add(format!("{at}: song.style"), style, false, Elsewhere);
+            }
             if let Some(credit) = &song.credit {
                 add(format!("{at}: its song's credit"), credit, false, Elsewhere);
             }
@@ -324,6 +394,8 @@ pub struct Checked {
     /// The Wheel's faces that have no station, as written.
     pub apart: Option<Apart>,
     pub philosophy: source::Philosophy,
+    pub destinations: Destinations,
+    pub notices: Vec<String>,
 }
 
 /// Every rule on the sources.
@@ -577,14 +649,8 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 .to_owned(),
         );
     }
-    let philosophy = source::load_philosophy(root).map_err(|errors| problems.extend(errors));
-    if let Some(text) = &door
-        && text.contains(crate::render::DOOR_CARD_ROW)
-        && let Ok(philosophy) = &philosophy
-        && let Err(e) = crate::render::check_door_cards(text, &parts, &ready, philosophy)
-    {
-        problems.push(e);
-    }
+    let (philosophy, philosophy_problems) = source::load_philosophy(root);
+    problems.extend(philosophy_problems);
     problems.extend(wheel(root, &ready));
     problems.extend(places(&parts, apart.as_ref(), &ready));
     problems.extend(sequence(&parts, apart.as_ref(), &ready));
@@ -609,13 +675,22 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         Ok(terms) => {
             problems.extend(glossary(&terms, &readings));
             problems.extend(glossary::readings_answered(&terms, &readings));
-            terms
+            Some(terms)
         }
         Err(e) => {
             problems.push(e);
-            Vec::new()
+            None
         }
     };
+    let mut resolved = destination::resolve(&parts, &ready, &philosophy, terms.as_deref());
+    destination::check_gaps(root, &mut resolved);
+    problems.append(&mut resolved.problems);
+    if let Some(text) = &door
+        && text.contains(crate::render::DOOR_CARD_ROW)
+        && let Err(e) = crate::render::check_door_cards(text, &resolved.destinations)
+    {
+        problems.push(e);
+    }
     let words = match source::words(root) {
         Ok(words) => {
             problems.extend(shown(&words, &ready));
@@ -626,17 +701,17 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             Words::default()
         }
     };
-    if problems.is_empty()
-        && let Ok(philosophy) = philosophy
-    {
+    if problems.is_empty() {
         Ok(Checked {
             entries: ready,
             parts,
             layers,
-            terms,
+            terms: terms.unwrap_or_default(),
             words,
             apart,
             philosophy,
+            destinations: resolved.destinations,
+            notices: resolved.notices,
         })
     } else {
         Err(problems)

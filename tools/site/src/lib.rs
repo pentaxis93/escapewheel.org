@@ -3,6 +3,7 @@
 
 pub mod assets;
 pub mod check;
+pub mod destination;
 pub mod dial;
 pub mod git;
 pub mod glossary;

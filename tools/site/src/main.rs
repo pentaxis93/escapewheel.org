@@ -47,10 +47,18 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             let checked = check::check(root);
             let mut problems = check::voice(root);
             match checked {
-                Ok(checked) if problems.is_empty() => Ok(vec![format!(
-                    "site check: {} entries, every rule holds",
-                    checked.entries.len()
-                )]),
+                Ok(checked) if problems.is_empty() => {
+                    let mut lines: Vec<_> = checked
+                        .notices
+                        .iter()
+                        .map(|notice| format!("site check: notice: {notice}"))
+                        .collect();
+                    lines.push(format!(
+                        "site check: {} entries, every rule holds",
+                        checked.entries.len()
+                    ));
+                    Ok(lines)
+                }
                 Ok(_) => Err((1, problems)),
                 Err(mut found) => {
                     found.append(&mut problems);

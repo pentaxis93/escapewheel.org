@@ -997,7 +997,7 @@ impl Essay {
 }
 
 /// Philosophy copy with essays in manuscript order.
-#[derive(Debug)]
+#[derive(Debug, Default)]
 pub struct Manuscript {
     pub intro: String,
     pub essays: Vec<Essay>,
@@ -1014,7 +1014,7 @@ pub struct EssayFacts {
     pub images: Vec<String>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Default)]
 pub struct Philosophy {
     pub manuscript: Manuscript,
     pub facts: BTreeMap<String, EssayFacts>,
@@ -1033,36 +1033,37 @@ pub fn philosophy_facts(root: &Path) -> Result<BTreeMap<String, EssayFacts>, Str
 }
 
 /// Pair the manuscript's essays with exactly one companion table apiece.
-pub fn load_philosophy(root: &Path) -> Result<Philosophy, Vec<String>> {
+pub fn load_philosophy(root: &Path) -> (Philosophy, Vec<String>) {
     let at = "site/copy/philosophy.md";
-    let text = fs::read_to_string(root.join(at))
-        .map_err(|e| vec![format!("{at}: cannot be read: {e}")])?;
-    let manuscript = philosophy(&text).map_err(|e| vec![e])?;
-    let facts = philosophy_facts(root).map_err(|e| vec![e])?;
+    let manuscript = fs::read_to_string(root.join(at))
+        .map_err(|e| format!("{at}: cannot be read: {e}"))
+        .and_then(|text| philosophy(&text));
+    let facts = philosophy_facts(root);
     let mut problems = Vec::new();
-    for essay in &manuscript.essays {
-        if !facts.contains_key(&essay.id) {
-            problems.push(format!(
-                "{PHILOSOPHY_FACTS}: missing table for {}",
-                essay.id
-            ));
+    if let (Ok(manuscript), Ok(facts)) = (&manuscript, &facts) {
+        for essay in &manuscript.essays {
+            if !facts.contains_key(&essay.id) {
+                problems.push(format!(
+                    "{PHILOSOPHY_FACTS}: missing table for {}",
+                    essay.id
+                ));
+            }
+        }
+        for id in facts.keys() {
+            if !manuscript.essays.iter().any(|essay| essay.id == *id) {
+                problems.push(format!("{PHILOSOPHY_FACTS}: no essay with ID {id}"));
+            }
         }
     }
-    for (id, fields) in &facts {
-        if !manuscript.essays.iter().any(|essay| essay.id == *id) {
-            problems.push(format!("{PHILOSOPHY_FACTS}: no essay with ID {id}"));
-        }
-        if !crate::check::plain(&fields.line) {
-            problems.push(format!(
-                "{PHILOSOPHY_FACTS}: {id}: line must be plain and nonempty"
-            ));
-        }
-    }
-    if problems.is_empty() {
-        Ok(Philosophy { manuscript, facts })
-    } else {
-        Err(problems)
-    }
+    let manuscript = manuscript.unwrap_or_else(|e| {
+        problems.push(e);
+        Manuscript::default()
+    });
+    let facts = facts.unwrap_or_else(|e| {
+        problems.push(e);
+        BTreeMap::new()
+    });
+    (Philosophy { manuscript, facts }, problems)
 }
 
 /// Split only at actual top-level titles, never at a # inside a quotation

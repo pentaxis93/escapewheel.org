@@ -11,6 +11,7 @@ use unicode_normalization::UnicodeNormalization;
 use unicode_normalization::char::is_combining_mark;
 
 use crate::check::{self, date};
+use crate::destination::{self, entry_path, part_path, station_path};
 use crate::dial;
 use crate::html::{escape, fill};
 use crate::markdown::{self, Links};
@@ -1247,19 +1248,6 @@ fn home_step() -> Step {
     }
 }
 
-fn part_path(part: &Part) -> String {
-    format!("/wheel/{}/", part.slug)
-}
-
-fn entry_path(entry: &Entry) -> String {
-    format!("/entries/{}/", entry.slug)
-}
-
-fn station_path(station: &Station) -> Option<String> {
-    station.text.as_ref()?;
-    station.seq.map(|seq| format!("{}{seq}/", STATIONS.0))
-}
-
 /// A selection held by the welcome. Its wording and route come from the
 /// selected page's own source in both editions.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -2080,10 +2068,7 @@ fn door_blocks(copy: &str) -> Result<(&str, Option<&str>, Option<&str>), String>
 
 /// Find the authored destinations in the order selected in the welcome.
 /// Both editions take their wording and links from these records.
-fn door_row<'a>(
-    line: &'a str,
-    destinations: &'a Destinations<'a>,
-) -> Result<(&'a str, Vec<&'a Destination<'a>>), String> {
+fn door_ids(line: &str) -> Result<(&str, Vec<DestinationId<'_>>), String> {
     let invalid = || format!("site/copy/door.md: invalid card row {line}");
     let row = line
         .strip_prefix(DOOR_CARD_ROW)
@@ -2100,26 +2085,56 @@ fn door_row<'a>(
                 "philosophy" => DestinationId::Philosophy(id),
                 _ => return Err(invalid()),
             };
-            door_destination(destinations, id)
+            Ok(id)
         })
+        .collect::<Result<_, _>>()?;
+    Ok((kind, cards))
+}
+
+fn door_row<'a>(
+    line: &'a str,
+    destinations: &'a Destinations<'a>,
+) -> Result<(&'a str, Vec<&'a Destination<'a>>), String> {
+    let (kind, ids) = door_ids(line)?;
+    let cards = ids
+        .into_iter()
+        .map(|id| door_destination(destinations, id))
         .collect::<Result<_, _>>()?;
     Ok((kind, cards))
 }
 
 pub(crate) fn check_door_cards(
     copy: &str,
-    parts: &[Part],
-    entries: &[Kept],
-    philosophy: &source::Philosophy,
+    destinations: &destination::Destinations,
 ) -> Result<(), String> {
     if let (_, _, Some(directory)) = door_blocks(copy)? {
-        let destinations = destinations(parts, entries, philosophy);
         for line in directory
             .lines()
             .map(str::trim)
             .filter(|line| line.starts_with(DOOR_CARD_ROW))
         {
-            door_row(line, &destinations)?;
+            let (_, ids) = door_ids(line)?;
+            for id in ids {
+                let key = match id {
+                    DestinationId::Station(seq) => destination::DestinationId::Station(seq),
+                    DestinationId::Quarter(slug) => {
+                        destination::DestinationId::Quarter(slug.to_owned())
+                    }
+                    DestinationId::Philosophy(id) => {
+                        destination::DestinationId::Philosophy(id.to_owned())
+                    }
+                    DestinationId::Working(slug) => {
+                        destination::DestinationId::Working(slug.to_owned())
+                    }
+                };
+                if !destinations.get(&key).is_some_and(|page| {
+                    !matches!(
+                        &page.kind, destination::DestinationKind::Domain(domain) if domain.center
+                    )
+                }) {
+                    return Err(format!("site/copy/door.md: no destination for {id:?}"));
+                }
+            }
         }
     }
     Ok(())
