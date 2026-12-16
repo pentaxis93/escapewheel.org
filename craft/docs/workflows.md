@@ -5,14 +5,14 @@ A working's stage, in its `working.toml`: `forming` → `built` → `wearing` �
 
 | Act | Begun by | Skills | Reads | Writes in the working's folder | Stage it leaves |
 | --- | --- | --- | --- | --- | --- |
-| a formulation | a statement to work on; a bare wish that is no working's locked statement; "formulate" | `archetypal-correspondences`, `archetypal-invocation` | the published Wheel, its method, glossary, and tag index, the earlier entries, and the site's voice reference and its companion; `research/`; `intent.md` | `intent.md`; at the lock, `entry/function.md`, `entry/synthesis.md`, `entry/formulation.md` | `forming` |
-| a build | the bare locked wish of the working at `forming`, "build," or "the face" | `archetypal-invocation` (the act), `face-renderer` with `pujie-sigils`, and `song-renderer` with `suno-sigils` | The act reads the site's voice reference and its companion, `intent.md`, and the sources below at gathering. Each renderer takes its orientation, the voice and companion, `intent.md`, and its rendering's files. | The act writes the mark in `intent.md`, any missing sections from the lock, `face`, `tags`, `stage`, `[song]`, `[song.cover]`, and `[song.youtube]` in `working.toml`, `release/youtube.json`, and the instructions as below. Each renderer records its rule and derivation. The face's renderer writes `crafting-notes.md`, `entry/crafting.md`, and `entry/reflections.md` where the craft shifted. The song's writes `song-notes.md`, `entry/song.md`, and `entry/song-crafting.md`. | `built` when the validated face and its rule check out |
+| a formulation | a statement to work on; a bare wish that is no working's locked statement; "formulate" | `archetypal-correspondences`, `archetypal-invocation` | the published Wheel, its method, glossary, and tag index, the earlier entries, and the site's voice reference and its companion; `research/`; `intent.md`; the graph, by the placement's reference; `placement-notes.md` | `intent.md` and `placement-notes.md`; at the lock, `entry/function.md`, `entry/synthesis.md`, `entry/formulation.md` | `forming` |
+| a build | the bare locked wish of the working at `forming`, "build," or "the face" | `archetypal-invocation` (the act), `face-renderer` with `pujie-sigils`, and `song-renderer` with `suno-sigils` | The act reads the site's voice reference and its companion, `intent.md`, and the sources below at gathering. Each renderer takes its orientation, the voice and companion, `intent.md`, and its rendering's files. | The act writes the mark in `intent.md`, any missing sections from the lock, `face`, `tags`, `stage`, `[song]`, `[song.cover]`, and `[song.youtube]` in `working.toml`, `release/youtube.json`, the instructions as below, `entry/placement.toml`, and `placement-notes.md` finished. Each renderer records its rule and derivation. The face's renderer writes `crafting-notes.md`, `entry/crafting.md`, and `entry/reflections.md` where the craft shifted. The song's writes `song-notes.md`, `entry/song.md`, and `entry/song-crafting.md`. | `built` when the validated face and its rule check out |
 | a return to finish the instructions | a request to finish the outstanding set for an unpublished casting | `archetypal-invocation`, the act alone | as at gathering below, even after an interview | `entry/instructions.md` and its keys in `working.toml` | unchanged |
 | an observation | an observation that does not ask what it is; "note", "jot" | `working-note` | nothing | `notes/<moment>.md` | `wearing` |
 | a reading | an observation that asks what it is | `working-note`, `archetypal-invocation` | `intent.md`, `entry/function.md`, `entry/synthesis.md`, or the published entry; the working's line on the Wheel | `notes/<moment>.md`, then `notes/<moment>-reading.md` | `wearing` |
 | an interview | "interview"; "field notes", naming no published working | `wear-interview`, then `field-notes`, which words the public text by `field-notes-voice` | the site's voice reference and its companion; `intent.md`, `notes/`, `crafting-notes.md`, `song-notes.md`, `interviews/`; of a published working, also its Field notes as they stand, and, where it has no `notes/`, `private-field-notes.md` | `interviews/<date>.md`, `private-field-notes.md`, `entry/field-notes.md`; `wear_closed` in `working.toml`, where it is missing; of a published working, `interviews/<date>.md` and `entry/field-notes.md` alone | `interviewed`, the wear closed; unchanged where the working is published |
 | the re-pass | "field notes" naming a published working; the re-pass named | `field-notes`, with `field-notes-voice`; `wear-interview` where the operator asks for an interview within it | the site's voice reference and its companion; `intent.md`, `crafting-notes.md`, `song-notes.md`; `notes/` and `interviews/`, or, where the folder has no `notes/`, `private-field-notes.md` with `interviews/` | `entry/field-notes.md`; `interviews/<date>.md`, where the operator adds to the wear, or releases what was held back, at the showing | unchanged |
-| a request about a song | a request to cast a working's song that waits, to keep its audio, to keep its cover and gather its package, or to cast it anew; of these requests, only keeping the cover and gathering the package is admitted on a published working | `archetypal-invocation` (the act); then `song-renderer` alone, with `suno-sigils` | as a build's song's renderer; where the draft is retired, the published entry for its song's title, credit, and lyrics | `song-notes.md`; on a cast, `entry/song.md` and `entry/song-crafting.md` (the song's renderer); the mark in `intent.md`, where a song is cast on a working that has none, `[song]`, `[song.cover]`, and `[song.youtube]` in `working.toml`, and `release/youtube.json` (the act) | unchanged |
+| a request about a song | a request to cast a working's song that waits, to keep its audio, to keep its cover and gather its package, or to cast it anew; of these requests, only keeping the cover and gathering the package is admitted on a published working | `archetypal-invocation` (the act); then `song-renderer` alone, with `suno-sigils` | as a build's song's renderer; where the draft is retired, the published entry for its song's title, credit, and lyrics; for an unpublished casting whose face stands, the site's voice reference and its companion, `placement-notes.md`, and `entry/placement.toml` (the act) | `song-notes.md`; on a cast, `entry/song.md` and `entry/song-crafting.md` (the song's renderer); the mark in `intent.md`, where a song is cast on a working that has none, `[song]`, `[song.cover]`, and `[song.youtube]` in `working.toml`, and `release/youtube.json` (the act); the placement brought true for such a casting (the act) | unchanged |
 | a send | a request to send or repeat the song, instructions, or both for a named casting | `circle-closing`, step 4 alone | the keeper reads just the requested parts | nothing | unchanged |
 | a published lookup | any request for a published casting's instructions, including a send | `circle-opening` | the published entry for the link to `#cognitive-instructions` or word they are still due | nothing | unchanged |
 | a return | anything else, naming a working | whichever the request calls for | what it calls for and the state below | what it calls for | unchanged |
@@ -48,6 +48,14 @@ it saves `entry/instructions.md`, checks it, sets `instructions` to
 full text with the other ready parts. Each part can finish in its own
 time.
 
+**The placement.** Following the
+[rule for placement](../skills/archetypal-invocation/references/placement.md),
+the formulation reads the graph, finds the ground, and writes it to
+`placement-notes.md` at the lock. At the first successful gathering the
+act reads the notes, the glossary's names, and the lines of the other
+workings at its station. It completes the placement and saves
+`entry/placement.toml`, which the city's entry routine carries to the site.
+
 **The closing.** `circle-closing` writes into the folder what exists
 only in the conversation, brings the stage true, records
 a wear the operator says closed where no interview recorded it, and logs
@@ -69,6 +77,10 @@ A push that still waits leaves the send in place.
 | Reflections | `reflections.md` | `pujie-sigils`, step 7 |
 | Song | `song.md` | `suno-sigils`, Step 7 |
 | Field notes | `field-notes.md` | `field-notes-voice`, for `field-notes`, in the interview |
+
+The act writes the working's line, summary, concepts, and images at
+gathering in the separate `entry/placement.toml`. The city's entry
+routine carries them into the entry's record.
 
 The rules every section shares are in `archetypal-invocation`'s
 `references/site_entry_standard.md`, and the tagging rules in

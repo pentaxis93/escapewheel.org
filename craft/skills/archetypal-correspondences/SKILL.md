@@ -121,6 +121,8 @@ Once the statement passes the Verification Gate, seed its tags by
 `archetypal-invocation`'s tagging rules. Verify that adjacent nodes in the
 same set each hold their own `condition:` and `state:` clusters; where two
 share identical ones, sharpen the semantic spread before locking.
+Weigh the placement's concepts with the tags, by
+`archetypal-invocation`'s `references/placement.md`.
 
 ### 7. Lock
 
@@ -129,13 +131,15 @@ The statement is locked when the operator says so. Write it then, first, in
 
 ### 8. Write What a Formulation Writes
 
-A formulation and its build may be days and models apart: what is not in
-`intent.md` is lost to the build.
+A formulation and its build may be days and models apart. The build
+reads the statement and its reading in `intent.md` and the placement's
+ground in `placement-notes.md`.
 
 - **While the statement is forming**, `intent.md` holds the reading, the
   candidates and the reasons so far, and no locked statement. That is how
   the opening tells a statement still being worked on from one ready to
-  build.
+  build. The working's `placement-notes.md` holds the ground so far and
+  what the operator said of the place.
 - **Once it is locked**, `intent.md` holds the locked statement first, then
   the reading, why the statement is worded so, with what each term renders
   in the reading and any crossing named, the candidates set aside and why,
@@ -145,7 +149,9 @@ A formulation and its build may be days and models apart: what is not in
 - **At the lock alone**, load `archetypal-invocation`'s
   `references/site_entry_standard.md`, then write `entry/function.md`,
   `entry/synthesis.md`, and `entry/formulation.md`, each by its rule below.
-  What the three say of the tradition is what the reading holds.
+  What the three say of the tradition is what the reading holds. Write
+  the ground into `placement-notes.md` by `archetypal-invocation`'s
+  `references/placement.md`.
 
 #### Function
 

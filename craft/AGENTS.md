@@ -46,8 +46,9 @@ folders.
   acts: orienting to the published Wheel, formulating and locking the
   wish, reducing it to a mark, building and delivering the face, casting
   the song, keeping its audio, composing and delivering the cognitive
-  instructions, sending the ready parts to the operator's phone,
-  tagging and writing the notes and the entry, interviewing, and reading
+  instructions, placing the working in the Wheel's graph, sending the
+  ready parts to the operator's phone, tagging and writing the notes and
+  the entry, interviewing, and reading
   the wear back. The line is drawn by actor, not by word. Doctrine that
   tells the practitioner how to conduct a rite or manage their own
   attention goes. Mechanics built into the wish, the face or the song
@@ -77,6 +78,8 @@ folders.
   skill that writes it (see `craft/docs/workflows.md`). The rule for
   composing and saving cognitive instructions is in
   `archetypal-invocation`'s `references/cognitive-instructions.md`.
+  The rule for placing a working, from reading the graph to saving its
+  placement, is in `archetypal-invocation`'s `references/placement.md`.
   Two copies of a rule drift apart, and a model follows whichever it
   reads.
 - **A skill encourages.** Each line names the act or the quality it means

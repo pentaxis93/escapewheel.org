@@ -1,6 +1,6 @@
 ---
 name: archetypal-invocation
-description: "The craft of the Wheel's archetypal invocation. Loaded by circle-opening for a formulation (with archetypal-correspondences), a build, a reading of the wear, a request about a song, or a return to finish cognitive instructions. Each renderer also loads it for the rules they share. In a build the act reduces the locked statement to its mark, starts the face's and the song's renderers, checks each rendering against the mark, gathers their work, and writes and delivers the cognitive instructions. It also reads the wear back when the operator asks what something is."
+description: "The craft of the Wheel's archetypal invocation. Loaded by circle-opening for a formulation (with archetypal-correspondences), a build, a reading of the wear, a request about a song, or a return to finish cognitive instructions. Each renderer also loads it for the rules they share. In a build the act reduces the locked statement to its mark, starts the face's and the song's renderers, checks each rendering against the mark, gathers their work, writes and delivers the cognitive instructions, and completes the working's placement in the Wheel's graph. It also reads the wear back when the operator asks what something is."
 ---
 # Archetypal Invocation
 
@@ -16,6 +16,8 @@ third part, its cognitive instructions. The same skill reads the wear back.
   it writes.
 - Load `references/cognitive-instructions.md` to compose, save, and
   check the instructions for one casting.
+- Load `references/placement.md` to read the graph and to find, complete,
+  and save the working's placement.
 - `references/youtube-package.md`: the publishing package the act gathers
   for YouTube, its form, and its description.
 
@@ -113,12 +115,16 @@ pass and the five most recent, and of every other entry its Formulation
 and its Morphology, from that checkout.
 
 Last, a formulation reads the research into the Wheel's structure, by the
-section below.
+section below. The formulation then reads the graph by
+`references/placement.md`, with any `placement-notes.md` an earlier
+formulation of this working left.
 
 In a formulation, say the orientation in three to five lines: where this
 working stands in the Wheel, what came before it, the stations it relates
-to, and the standard the earlier work sets for it. Say what you understood,
-not what you read. A renderer returns its rendering alone.
+to, and the standard the earlier work sets for it. Those lines also say
+which destinations the working meets and through which concept, by
+`references/placement.md`. Say what you understood, not what you read.
+A renderer returns its rendering alone.
 
 ## The research into the Wheel's structure
 
@@ -381,10 +387,13 @@ files the opening read, and these alone.
      instructions** as below. Use a song already kept at that gathering.
      A song still in the making can join the delivery when it stands.
      While the face waits, keep the song for that gathering.
+   - Then **complete the placement** by `references/placement.md`, from
+     `placement-notes.md` and the sources read for the instructions.
    - Once the face stands, give the operator the ready parts together.
      Name the face and its cues and offer to install it. For the song,
      give its title, where to hear it, and any reservation. Give the
-     saved instructions in full from the file just checked.
+     saved instructions in full from the file just checked, and the
+     placement in full, with one line on what the working meets.
    - Say what waits and carry it to the closing's `Waits:` line.
    - Commit the folder with all that stands and push it.
 
@@ -395,8 +404,9 @@ files the opening read, and these alone.
      ```
 
 8. **Gather again** after every lift and on a late return. Check the
-   face against the mark again after a lift. Follow step 7 for what
-   has changed. Keep the saved instructions as they stood at their
+   face against the mark again after a lift. Read the placement again
+   against what changed, by `references/placement.md`. Follow step 7 for
+   what has changed. Keep the saved instructions as they stood at their
    own gathering. Bring `working.toml` true, keeping the stage of a wear
    already begun. Write the package again whenever the face's name,
    the song's title, its credit, its lyrics, YouTube's tags, or the
@@ -530,7 +540,9 @@ and the request as the operator said it. Check a song before its cast
 as in a build. Gather `[song]`,
 `[song.cover]`, `[song.youtube]`, and `release/youtube.json` by step 7.
 Read each rendering for the other. Once the face stands, deliver the
-newly ready song as in step 7. Commit and push.
+newly ready song as in step 7. Then, for an unpublished casting whose
+face stands, read the placement again by `references/placement.md`,
+with the voice reference the opening read. Commit and push.
 A new cast is started only at the operator's word.
 
 Where the working's draft is retired, read the published entry with the
