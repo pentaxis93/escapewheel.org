@@ -947,10 +947,9 @@ could have been:
 
 ## Outside review
 
-A Claude model, of another family than the design's author, reviewed the
-design and its draft record on 2026-12-16 against the live tree at
-`931a2982`. The review's own heading names Sonnet 5.5 and the change's
-record names Opus 5.5. The review found the diagnosis, the rule of first
+Claude Sonnet 5.5, a model of another family than the design's author,
+reviewed the design and its draft record on 2026-12-16 against the live
+tree at `931a2982`. The review found the diagnosis, the rule of first
 home, the lens as a shelf, the one claim unit, the computed concepts, and
 the allowance for what is not yet known sound. The liaison triaged its
 fifteen findings as the operator's envoy.
