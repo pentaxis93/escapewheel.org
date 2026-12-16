@@ -6,6 +6,8 @@ Date: 2026-12-05; further decisions on 2026-12-06
 
 Accepted, amended 2026-12-16.
 
+Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). The ledger still uses the feed ID. The feed names the Markdown twin separately so due songs can reach their source after an address change.
+
 Amended 2026-12-16 by [ADR 0031](0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md).
 The entry no longer shows how the song was made. New video descriptions
 name the working the song belongs to. The job recognizes either exact

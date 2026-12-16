@@ -6,6 +6,8 @@ Date: 2026-12-15
 
 Accepted, amended 2026-12-16.
 
+Amended 2026-12-16 by [ADR 0035](0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md). The graph supplies a station’s pass and track. A pass has an array of operation references.
+
 Amended 2026-12-16 by
 [ADR 0033](0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md),
 on the operator's decision of that day to pay the cost of changing this

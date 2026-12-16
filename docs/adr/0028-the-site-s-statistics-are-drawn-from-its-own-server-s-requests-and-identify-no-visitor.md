@@ -4,7 +4,9 @@ Date: 2026-12-12
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-16.
+
+Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). A canonical Statistics row claims its retired paths, so the counts follow the page.
 
 ## Context
 

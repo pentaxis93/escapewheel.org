@@ -4,7 +4,9 @@ Date: 2026-12-16
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-16.
+
+Amended 2026-12-16 by [ADR 0035](0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md). Station claims live under `[[pass.station.claim]]`. The graph supplies pass and track as structural facts.
 
 Amends [ADR 0029](0029-every-destination-carries-multi-resolution-metadata-in-toml.md):
 a destination's authored `summary`, `concepts`, and `images` are retired

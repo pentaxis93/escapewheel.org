@@ -4,7 +4,9 @@ Date: 2026-12-14
 
 ## Status
 
-Accepted, amended 2026-12-15.
+Accepted, amended 2026-12-15 and 2026-12-16.
+
+Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). The Wheel and its footer link to the Thread alongside Stations.
 
 The 2026-12-15 decision extends the navigation goal
 to the entire site. The 2026-12-14 decisions are recorded below.

@@ -4,7 +4,9 @@ Date: 2026-12-05
 
 ## Status
 
-Accepted
+Superseded in part
+
+Amended 2026-12-16 by [ADR 0035](0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md). The track belongs to the station once. Three tracks across one ordered pass supersede the interleaved sets.
 
 ## Context
 

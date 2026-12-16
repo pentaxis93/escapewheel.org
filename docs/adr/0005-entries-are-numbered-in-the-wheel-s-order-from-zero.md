@@ -4,7 +4,9 @@ Date: 2026-11-24
 
 ## Status
 
-Accepted, amended 2026-12-01.
+Superseded in part
+
+Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). Thread numbers identify workings. Stable slugs name entry directories and addresses.
 
 Recorded on 2026-12-01, after the fact, from the sigil-library design
 ([2026-11-25-sigil-library-design.md](../superpowers/specs/2026-11-25-sigil-library-design.md)),

@@ -4,7 +4,9 @@ Date: 2026-12-06
 
 ## Status
 
-Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-13, 2026-12-14, and 2026-12-15.
+Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-13, 2026-12-14, 2026-12-15, and 2026-12-16.
+
+Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). Stations use slug addresses and the Wheel links to its chronological Thread.
 
 Recorded on 2026-12-06 from the brief of the change welcome-philosophy and
 the operator's reading of its Philosophy page, each decision with its time

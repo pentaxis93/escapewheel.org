@@ -6,6 +6,8 @@ Date: 2026-12-02
 
 Accepted, amended 2026-12-05, 2026-12-09, 2026-12-12, and 2026-12-16.
 
+Amended 2026-12-16 by [ADR 0036](0036-published-entries-are-revised-under-change-warrant.md). Change-warranted editing and the empirical guard supersede the 17:23Z limit and the separate voice re-pass exception.
+
 Amended 2026-12-05: the operator decided (17:12Z, and 17:41Z on the
 design) that a published entry may change in a second way beside the
 correction below: a re-pass of voice, which reads the entry against
