@@ -117,7 +117,12 @@ Each destination the population passes fill adds up to about half a
 kilobyte, so the reading comes to about 100 kB once they are done. A
 formulation already reads every published entry whole, about 220 kB.
 The design's view of the cost still holds. The reading needs no program,
-and it prints every list whole by construction.
+and it prints every list whole by construction. A gathering that has its
+ground reads only the glossary's lines and its own station's workings,
+a few kilobytes. The reading grows with the accounts the domain files
+hold. If those accounts grow so far that the reading outweighs the
+entries the formulation reads, the published view of the graph the
+design leaves for later is the road to a smaller one.
 
 ## Where the work lives
 
@@ -243,12 +248,12 @@ The circle reads the graph with three commands, run from the root of
 `.agents/escapewheel.org`. Task 2.2's reference gives them:
 
 ```bash
-(cd .agents/escapewheel.org && tail -n +1 -- entries/*/entry.toml site/wheel/[0-9]*-*.toml site/copy/philosophy.toml)
-tail -n +1 -- workings/*/entry/placement.toml
+(cd .agents/escapewheel.org && tail -v -n +1 -- entries/*/entry.toml site/wheel/[0-9]*-*.toml site/copy/philosophy.toml)
+tail -v -n +1 -- workings/*/entry/placement.toml
 grep -E '^(name|lineage|own) = ' .agents/escapewheel.org/site/glossary.toml
 ```
 
-`tail -n +1` prints each file it names whole, under a `==> <path> <==`
+`tail -v -n +1` prints each file it names whole, under a `==> <path> <==`
 line, so every list stands as written, a list set over several lines
 included. The glob `site/wheel/[0-9]*-*.toml` is the site's own rule for
 a domain's file: `parts` in `tools/site/src/source.rs` reads every
@@ -267,8 +272,8 @@ record its output in `docs/evidence/2026-12-working-placement.md` under
 ls site/wheel/ | grep -v -E '^(layers|apart)\.toml$' | grep '\.toml$'
 ls site/wheel/[0-9]*-*.toml
 # The destination sources, whole: their size and their file count.
-tail -n +1 -- entries/*/entry.toml site/wheel/[0-9]*-*.toml site/copy/philosophy.toml | wc -c
-tail -n +1 -- entries/*/entry.toml site/wheel/[0-9]*-*.toml site/copy/philosophy.toml | grep -c '^==> '
+tail -v -n +1 -- entries/*/entry.toml site/wheel/[0-9]*-*.toml site/copy/philosophy.toml | wc -c
+tail -v -n +1 -- entries/*/entry.toml site/wheel/[0-9]*-*.toml site/copy/philosophy.toml | grep -c '^==> '
 # Each term gives one name, and one lineage or own.
 grep -c '^\[\[term\]\]' site/glossary.toml
 grep -c -E '^name = ' site/glossary.toml
@@ -285,9 +290,12 @@ about 6 kB.
 - [ ] Prove a list over several lines is printed whole.
 
 In a scratch copy, give one entry and one station a `concepts` list set
-over three lines and an `images` list on one line, then read them back:
+over three lines and an `images` list on one line, then read them back.
+Build the site tool in this checkout first, with
+`sh tools/build-tool.sh site`, since the copy has no `target/`.
 
 ```sh
+repo=$(pwd)
 copy=$(mktemp -d)
 git archive HEAD | tar -x -C "$copy"
 cd "$copy"
@@ -295,14 +303,18 @@ awk '{ print } /^line = / && !done { print "concepts = [\n  \"Banishing\",\n  \"
   entries/0-isobar/entry.toml > t && mv t entries/0-isobar/entry.toml
 awk '{ print } /^caption = / && !done { print "concepts = [\n  \"Banishing\",\n]"; done = 1 }' \
   site/wheel/0-hub.toml > t && mv t site/wheel/0-hub.toml
-tail -n +1 -- entries/*/entry.toml site/wheel/[0-9]*-*.toml site/copy/philosophy.toml | grep -A4 -E '^concepts = \['
+tail -v -n +1 -- entries/*/entry.toml site/wheel/[0-9]*-*.toml site/copy/philosophy.toml | grep -A4 -E '^concepts = \['
+tail -v -n +1 -- entries/0-isobar/entry.toml | head -n 1
+"$repo/target/bin/site" check
 ```
 
 Expect every line of both lists in the output, each closing `]`
-included. The names are the glossary's own canonical names, so
-`target/bin/site check` from the copy still passes, as it did on
-December 16. Build the tool with
-`sh tools/build-tool.sh site` if it is missing. Delete the copy.
+included, and the `==> entries/0-isobar/entry.toml <==` line that
+`tail -v` prints for a single file too. The names are the glossary's own
+canonical names, so `site check` from the copy passes, as it did on
+December 16. If a population pass has already given that entry or that
+station `concepts` or `images`, pick an entry and a station that have
+none. Delete the copy.
 
 - [ ] Commit the evidence's first section.
 
@@ -345,8 +357,8 @@ finished forms.
 From this repository's root, read the graph:
 
 ```bash
-(cd .agents/escapewheel.org && tail -n +1 -- entries/*/entry.toml site/wheel/[0-9]*-*.toml site/copy/philosophy.toml)
-tail -n +1 -- workings/*/entry/placement.toml
+(cd .agents/escapewheel.org && tail -v -n +1 -- entries/*/entry.toml site/wheel/[0-9]*-*.toml site/copy/philosophy.toml)
+tail -v -n +1 -- workings/*/entry/placement.toml
 grep -E '^(name|lineage|own) = ' .agents/escapewheel.org/site/glossary.toml
 ```
 
@@ -447,9 +459,15 @@ stays in the ground; its edge appears when another destination names it.
 ## Complete it, at the gathering
 
 At the first gathering where the validated face and its rule check out,
-once the instructions are made, read `placement-notes.md`, read the
-glossary's names again, and read the lines of the other workings at this
-station, published and not, by the commands above. Where no notes
+once the instructions are made, read `placement-notes.md` and the
+glossary's names again, by the third command above. Read the other
+workings at this station, `<n>`, published and not:
+
+```bash
+(cd .agents/escapewheel.org && tail -v -n +1 -- entries/<n>-*/entry.toml)
+tail -v -n +1 -- workings/<n>-*/entry/placement.toml
+```
+ Where no notes
 stand, read the whole graph and find the ground first, as above.
 
 1. Read the concepts again against what the face and any kept song
@@ -528,8 +546,7 @@ the passage named, in that passage's own voice.
 
 - **Description.** After "writes and delivers the cognitive
   instructions", add "and completes the working's placement in the
-  Wheel's graph". Add "a return to place" to the acts `circle-opening`
-  loads it for.
+  Wheel's graph".
 - **Reference.** Add one item: "Load `references/placement.md` to read
   the graph and to find, complete, and save the working's placement."
 - **Orientation.** Add two sentences. The first goes after "Last, a
@@ -628,9 +645,9 @@ Edit `craft/skills/circle-opening/SKILL.md`.
   named unpublished casting".
 - **The voice reference.** Add a return to place, and a request about a
   song for an unpublished casting whose face stands, to the acts that
-  write site prose for an entry. Bring each count of those acts level:
-  "any of the four", "turns to one of the four", and "Each of the four
-  acts".
+  write site prose for an entry, which makes them six. Bring each count
+  of those acts to six: "any of the four", "turns to one of the four",
+  and "Each of the four acts".
 - **3. Seal what an earlier circle left unsealed.** Add one sentence after
   the one on `entry/instructions.md`: "Seal any `entry/placement.toml` as
   found; the act reads it against its form."
@@ -678,7 +695,9 @@ add "places the working in the graph" to the act of
 
 - [ ] Give the act its return to place.
 
-Edit `craft/skills/archetypal-invocation/SKILL.md`. Add a short passage
+Edit `craft/skills/archetypal-invocation/SKILL.md`. In its description,
+add "a return to place" to the acts `circle-opening` loads it for. Add a
+short passage
 beside **The instructions on a return**, titled **A return to place**. A
 request to make a placement that waits, or the operator's word amending
 one, for an unpublished casting, calls for the act alone. It loads
@@ -873,25 +892,32 @@ entries, a station from each pass, and two essays.
 Build the scratch tree from `git archive HEAD` of this branch. Leave
 `docs/superpowers/` and `docs/evidence/` out of it, and keep
 `docs/site.md`, which the reference names. Write the scratch graph's
-concepts into its TOML, and run `target/bin/site check` from it. Then
-make one copy for each fixture, with that fixture's own entry taken out,
-so that no run reads its own answer. In F3's copy take its central term
-out of `site/glossary.toml`, with its heading in
-`site/glossary-readings.md`, and run `site check` on that copy. Draw a
+concepts into its TOML, and run `"$repo/target/bin/site" check` from
+it, where `repo` is this checkout, built as in Task 2.1. For F3, make a
+checking copy of the base with its central term taken out of
+`site/glossary.toml`, with its heading in `site/glossary-readings.md`,
+where no other destination of the scratch graph names that term, and
+run `site check` on it. Then make one workspace copy for each fixture,
+with that fixture's own entry directory taken out, so that no run reads
+its own answer. A workspace copy is for the writer alone: it fails
+`site check`, since its station still names the face. Draw a
 fixture from the repository's history where a later change has moved
 its text.
 
 Make each published fixture's working folder from its entry, as the
 circle would have it before its gathering. `working.toml` holds
-`number`, `working` (the entry's `name`), `stage = "forming"` for a
-formulation or `"built"` for a gathering, `face`, and `tags`, and none of
-`line`, `summary`, `concepts`, and `images`. `intent.md` holds the locked
+`number`, `working` (the station's name, as `site/wheel/` writes it),
+`stage = "forming"` for a formulation or `"built"` for a gathering,
+`face` (the entry's `name`), and `tags`, and none of `line`, `summary`,
+`concepts`, and `images`. `intent.md` holds the locked
 statement, taken from the block quote that opens `entry/formulation.md`.
 `entry/function.md`, `entry/synthesis.md`, and `entry/formulation.md`
 are the entry's own. At a gathering, `entry/crafting.md` and any song
 files stand too, and the entry's `crafting.md` stands for the checked
-returns. F6's folder holds the invented `intent.md` and the three
-lock-time files the known-answer reader writes for it.
+returns. F6's folder holds the invented `intent.md`, the three
+lock-time files the known-answer reader writes for it, and a
+`working.toml` with its `number`, `working`, `stage = "forming"`, and the
+tag seed with its `lineage:` tags.
 
 - [ ] Fix the known answers before any run.
 
@@ -939,7 +965,11 @@ and the formulation's steps in
 `.agents/escapewheel.org/craft/skills/archetypal-correspondences/SKILL.md`.
 It asks the writer to say the orientation's lines and to write
 `placement-notes.md` as at the lock. At a gathering, it asks the writer to
-complete the placement and save `entry/placement.toml` by the reference.
+read `.agents/escapewheel.org/craft/voice/voice.md` and
+`.agents/escapewheel.org/craft/voice/voice-passages.md`, as the opening
+would, and `references/site_entry_standard.md`. It then asks the writer
+to complete the placement and save `entry/placement.toml` by the
+reference.
 A gathering with no ground first finds the ground. The prompt names no
 fixture's answer and shows no other fixture. After the first run, check
 that the writer ran the reading's commands and wrote its files. If it
@@ -954,8 +984,11 @@ orientation's lines where the stage gives them, and the files' shape.
 Report each fixture's agreement across its three runs. Report each known
 concept as held or missed, and each excluded one as left out or taken.
 Keep them per item and never as one score (library record, 6). Carry
-each `entry/placement.toml` a run wrote into its fixture's entry in a
-copy of the scratch tree. `target/bin/site check` must pass on it. A
+the `line`, `summary`, `concepts`, and `images` of each
+`entry/placement.toml` a run wrote into its fixture's own `entry.toml` in
+a copy of the base scratch tree, F3's checking copy for F3, leaving
+`candidates` out, as the entry routine does. `"$repo/target/bin/site"
+check` must pass on it. A
 second reader of another family reads each orientation of F5 and F6 and
 finds its lines still three to five, with the connections inside them.
 
@@ -1075,8 +1108,8 @@ file and the mail reports that the routine composed none of them.
 ## Outside review
 
 Gemini 4 Neon (High) reviewed this plan on December 16, 2026, through the
-city's Gemini harness. The run's transcript confirms the model. The
-review ran the first draft's listing and its test, found the structure,
+city's Gemini harness. Each run's transcript confirms the model. The
+first round ran the first draft's listing and its test, found the structure,
 the public-repository rules, the amendment's form, and the Library
 section correct, and made eight findings. All were accepted after
 checking against the tree.
@@ -1091,6 +1124,21 @@ checking against the tree.
 | 6. The map's "The opening." names no returns, and an orientation sentence was placed after the renderers' line. | Accepted. That edit is dropped, and the return to place, the act's passage and the map's row, moves to Task 2.3 with its trigger. The sentences' places are named. |
 | 7. The reference lacked the notes' guard and restated the site's form; the routine restated the file's keys; the fallback pointed to removed text. | Accepted. The reference names the notes as this working's own record and points to `docs/site.md` for the form. The routine points to the reference for the keys, and step 5 keeps its composing instructions as the fallback's. |
 | 8. D2 compared a retired file; a fallback-replaced file's retirement, step 5's table, and the index's date were missing. | Accepted. D2 uses the intake's scratch copy kept by the publishing hand. Step 9 retires a replaced file, step 5's table gains a row, and the index's date gives the amendment. |
+
+A second round by the same model on the revision, the same day, found
+all eight dispositions carried out. It checked the three commands against
+the tree and term by term against a TOML parser, and found no requirement
+of the design left without a task. It made six further findings, all
+accepted.
+
+| Finding | Disposition |
+| --- | --- |
+| 1. `tail -n +1` prints no `==> <path> <==` line for a single file, so one unpublished placement would come without its working. | Accepted. Every `tail` is `tail -v -n +1`, and Task 2.1's proof reads the line for a single file. |
+| 2. A copy with a fixture's entry taken out fails `site check`, and a carried file's `candidates` and F3's trimmed glossary were unstated. | Accepted. `site check` runs on the base scratch tree and on F3's checking copy, each with its entries in place. The writer's copies are its alone. The carrying leaves `candidates` out and checks F3 against its trimmed glossary. |
+| 3. The proof ran `target/bin/site` inside a copy with no `target/`, and its insertion would double a key a population pass had written. | Accepted. The proof runs the checkout's tool by its path and picks an entry and a station that hold no metadata yet. |
+| 4. A gathering with its ground read the whole graph again, and the size left out the growth of the domains' accounts. | Accepted. A gathering with its ground reads the glossary's lines and its own station's workings. The size names the accounts' growth and the published view as the road past it. |
+| 5. The trial's gathering ran without the voice reference, `working` held the face's name, and F6 had no `working.toml`. | Accepted. The gathering's prompt reads the voice reference, its companion, and the entry standard. `working` holds the station's name and `face` the face's. F6 has its `working.toml` with its tag seed. |
+| 6. The act's description named the return to place one commit before its trigger, and the count of acts was left unnamed. | Accepted. The description's clause moves to Task 2.3, and the count is six. |
 
 ## Library
 
