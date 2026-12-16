@@ -13,7 +13,9 @@ forms with them. Keep to these sources alone.
 - For a later addition, take the locked line from the published entry's
   Formulation. Read the same three sections, the finished face and its
   Morphology, and any song, its lyrics where given, and its group in
-  Morphology. Where the line is in doubt, settle its source first.
+  Morphology; the Morphology from
+  `.agents/escapewheel.org/entries/<n>-<face>/crafting.md`, since the site
+  shows none. Where the line is in doubt, settle its source first.
 
 Choose a correspondence that bears this particular wish. Find the
 relation in it that can be put in ordinary words. Let a tag give a clue.

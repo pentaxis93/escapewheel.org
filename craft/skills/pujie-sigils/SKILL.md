@@ -34,7 +34,7 @@ The bare trace, the wheel lettered round with the mark's positions joined chord 
 
 ## Seven Expressive Dimensions & Rotation
 
-When conceiving a face, hold every prior Wheel face by its published entry on `escapewheel.org` (for a face not yet published, its `entry/crafting.md` and `entry/reflections.md` in `sigil-workings`), which the orientation read, and by those alone: each other working's private crafting notes stay private to that working. They are the standard of craft this face must meet, and its form is its own. Consciously choose across all seven dimensions so consecutive workings keep moving, each in a posture of its own:
+When conceiving a face, hold every prior Wheel face by its published entry on `escapewheel.org` and its Morphology at `.agents/escapewheel.org/entries/<n>-<face>/crafting.md` (for a face not yet published, its `entry/crafting.md` and `entry/reflections.md` in `sigil-workings`), which the orientation read, and by those alone: each other working's private crafting notes stay private to that working. They are the standard of craft this face must meet, and its form is its own. Consciously choose across all seven dimensions so consecutive workings keep moving, each in a posture of its own:
 
 1. **Visual Lineage:** An era, culture, or craft of clocks and watches, from the atlas's lineages (`references/style_atlas.md`).
 2. **Timekeeping Topology:** Rotate intentionally across the atlas's timekeeping topologies.

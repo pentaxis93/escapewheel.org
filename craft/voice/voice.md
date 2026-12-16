@@ -357,13 +357,18 @@ the method is taught.
 
 **Morphology.** A specification, true to the face's code in every fact of
 form. Where the entry has a song, the Morphology tells the song's making as
-well, true to the recording in every fact of sound.
+well, true to the recording in every fact of sound. The entry keeps it in
+its source as the record of the making, and no surface of the site shows it
+(the operator's decision of 16 December 2026: the section is very long and
+adds nothing for the reader).
 
 - Reason: a fact of form rests on the face's code, by clause 8, and a fact
   of sound on the song's recording. The Morphology holds the song's making
   beside the face's because the two are renderings of one sigil, from one
-  reduction, and later songs read the earlier songs' sound from the
-  published entries (the operator's decision of 2 December 2026, its reason
+  reduction, and later songs read the earlier songs' sound from it, in
+  each entry's `crafting.md` in this repository, where they read it from the
+  published entries until the decision of 16 December 2026 (the operator's
+  decision of 2 December 2026, its reason
   given in the words of their decision of 6 December 2026, that the face
   and the song are one sigil).
 - Passes: Datum Zero: "Full unique consonants (10): T, H, S, M, Y, W, N,

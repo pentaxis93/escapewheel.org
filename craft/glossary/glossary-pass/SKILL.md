@@ -63,18 +63,17 @@ Not candidates:
 - a working's bare name and a face's name, which the Wheel links;
 - the words of a statement of intent, which stays bare;
 - a proper name that is no term, as a typeface's;
-- the method name in an Engine item: the render links it directly to the
-  Method page, so it is already linked. This ordinary link does not consume
-  the glossary's first use; a prose use elsewhere can still link to its
-  definition. `Spare Direct, letter wheel` is one full name, not a use of
-  Spare Direct followed by another term.
+- any word of the Morphology, `crafting.md`, which the entry keeps in its
+  source and no page shows (the operator's decision of 2026-12-16), so the
+  glossary has no use of it to link.
 
-Both reductions supply candidates: the counts of Spare Direct and the
-letter wheel's clauses, positions, and stated rules. Their method names
-are the site's own terms. A bare `mark` is withheld because it also names
-ordinary marks and the site's logo; the Method page defines the reduction's
-mark in context. Every Morphology list stands open, and the whole page has
-one first-use count.
+Both reductions supply candidates where the Method page and the shown
+sections name them: the counts of Spare Direct and the letter wheel's
+clauses, positions, and stated rules. Their method names are the site's
+own terms; `Spare Direct, letter wheel` is one full name, not a use of
+Spare Direct followed by another term. A bare `mark` is withheld because
+it also names ordinary marks and the site's logo; the Method page defines
+the reduction's mark in context. The whole page has one first-use count.
 
 ## The two shapes of a term
 
@@ -204,7 +203,7 @@ session has opened it and found the term.
 
 ## The steps
 
-1. **Gather.** Read every section of the entry, and list what it links now
+1. **Gather.** Read every section the entry's page shows, and list what it links now
    with the link helper: `sh tools/glossary-links.sh list <page>`, the page
    as `/entries/9-unison/`. Make the table of candidates (see
    [What a candidate is](#what-a-candidate-is)).

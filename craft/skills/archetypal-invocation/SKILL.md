@@ -95,6 +95,9 @@ before it, its pass, its pair, its strand-mates and its counterparts.
 Then read all the previous craft, because that is the standard this working
 must meet: every published entry, whole, in the Wheel's order. `llms.txt`
 lists them, each as `https://escapewheel.org/entries/<n>-<face>/index.md`.
+The site shows no entry's Morphology, so read each published entry's
+Morphology beside it, from the circle's checkout of escapewheel.org, at
+`.agents/escapewheel.org/entries/<n>-<face>/crafting.md`.
 For a working made and not yet published, read its `entry/function.md`,
 `entry/synthesis.md` and `entry/formulation.md`, or, where it has no
 `entry/` yet, its `intent.md`. A formulation also reads its `working.toml`,
@@ -102,7 +105,7 @@ for its tags. A renderer reads them in the folders the act handed it, and
 beyond them only what its own skill names.
 Past thirty published entries, read whole the entries of this working's own
 pass and the five most recent, and of every other entry its Formulation
-and its Crafting section.
+and its Morphology, from that checkout.
 
 Last, a formulation reads the research into the Wheel's structure, by the
 section below.
