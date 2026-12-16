@@ -441,6 +441,17 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                         .to_owned(),
                 );
             }
+            if let Some(course) = &settings.course {
+                if !course_origin(&course.origin, &settings.origin) {
+                    problems.push(
+                        "site/site.toml: course.origin must be an HTTPS origin on a host distinct from the site and its aliases"
+                            .to_owned(),
+                    );
+                }
+                if course.rows == 0 {
+                    problems.push("site/site.toml: course.rows must be positive".to_owned());
+                }
+            }
             let audio_valid = hosted_path(&settings.audio);
             if !audio_valid {
                 problems.push(
@@ -744,7 +755,7 @@ fn face_name(name: &str) -> bool {
 /// directories and top-level files alike, which a hosted path may not begin
 /// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
 /// holds it to every top-level name of a rendering.
-const WRITTEN_FIRST: [&str; 23] = [
+const WRITTEN_FIRST: [&str; 25] = [
     "entries",
     "faces",
     "wheel",
@@ -758,6 +769,8 @@ const WRITTEN_FIRST: [&str; 23] = [
     "tags",
     "search",
     "statistics",
+    "course",
+    "practice",
     "design",
     "404.html",
     "apple-touch-icon.png",
@@ -781,6 +794,39 @@ pub fn written_at_top(segment: &str) -> bool {
         || segment == crate::assets::MANIFEST
 }
 
+fn course_origin(value: &str, site_origin: &str) -> bool {
+    const SITE_HOSTS: [&str; 4] = [
+        "escapewheel.org",
+        "www.escapewheel.org",
+        "escapewheel.weforge.page",
+        "z3qzbqqjpzaqnq1nrfuxxut7exnb6.weforge.page",
+    ];
+    let Some(authority) = value.strip_prefix("https://") else {
+        return false;
+    };
+    let authority = authority.strip_suffix('/').unwrap_or(authority);
+    if authority.contains(['/', '\\', '?', '#', '@'])
+        || authority
+            .chars()
+            .any(|c| c.is_whitespace() || c.is_control())
+    {
+        return false;
+    }
+    let Ok(url) = url::Url::parse(value) else {
+        return false;
+    };
+    let site = url::Url::parse(site_origin).ok();
+    url.host_str().is_some_and(|host| {
+        let host = host.trim_end_matches('.');
+        !SITE_HOSTS.contains(&host)
+            && site
+                .as_ref()
+                .and_then(url::Url::host_str)
+                .map(|name| name.trim_end_matches('.'))
+                != Some(host)
+    })
+}
+
 /// Whether `path` is under the origin, beginning with one `/`, ending in
 /// none, holding no `..`, `?`, `#`, or `:`, and beginning with no directory
 /// or file the render writes at the top.
@@ -792,7 +838,10 @@ fn hosted_path(path: &str) -> bool {
         && !rest.starts_with('/')
         && !path.ends_with('/')
         && !path.contains("..")
-        && !path.contains(['?', '#', ':'])
+        && !path.contains(['?', '#', ':', '%', '\\'])
+        && rest
+            .split('/')
+            .all(|segment| !segment.is_empty() && segment != ".")
         && !written_at_top(rest.split('/').next().unwrap_or(""))
 }
 

@@ -112,3 +112,53 @@ fn the_counts_fixture_keeps_the_contracts_sums() {
         "page twins"
     );
 }
+
+#[test]
+fn the_course_requests_agree_with_the_published_page_keys() {
+    use std::collections::BTreeMap;
+
+    let requests: Vec<Value> = serde_json::from_str(include_str!(
+        "../../frames/fixtures/course-counts/requests.json"
+    ))
+    .unwrap();
+    let extension: Value = serde_json::from_str(include_str!(
+        "../../frames/fixtures/course-counts/pages.json"
+    ))
+    .unwrap();
+    let markdown = include_str!("../../frames/fixtures/course-counts/index.md");
+    let since = extension["since"].as_str().unwrap();
+    let mut admitted: BTreeMap<&str, [u64; 2]> = BTreeMap::new();
+    for request in &requests {
+        assert_eq!(request["kind"], "human");
+        assert_eq!(request.as_object().unwrap().len(), 7);
+        if request["at"].as_str().unwrap() < since
+            || request["method"] != "GET"
+            || !matches!(request["status"].as_u64(), Some(200 | 304))
+        {
+            continue;
+        }
+        let path = request["path"].as_str().unwrap();
+        let (key, twin) = match (request["host"].as_str().unwrap(), path) {
+            ("course.example.org", "/course/" | "/course/lessons/1/") => (path, false),
+            ("escapewheel.org", "/practice/index.md") => ("/practice/", true),
+            ("escapewheel.org", "/practice/" | "/faces/isobar/" | "/entries/0-isobar/") => {
+                (path, false)
+            }
+            _ => continue,
+        };
+        let row = admitted.entry(key).or_default();
+        row[0] += 1;
+        row[1] += u64::from(twin);
+    }
+    let pages = extension["pages"].as_object().unwrap();
+    assert_eq!(pages.len(), admitted.len());
+    for (key, [total, twin]) in admitted {
+        let row = &pages[key];
+        assert_eq!(counts(row), [total, total], "{key}");
+        assert_eq!(counts(&row["twin"]), [twin, twin], "{key}");
+        assert_eq!(row["kinds"]["human"], total);
+        assert!(markdown.contains(&format!(
+            "| {key} | {total} | {total} | {total} | 0 | 0 | 0 | 0 | 0 | 0 | {twin} | {twin} |"
+        )));
+    }
+}

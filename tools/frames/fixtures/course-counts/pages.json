@@ -1,0 +1,63 @@
+{
+  "contract": 1,
+  "as_of": "2026-12-12T03:05:00Z",
+  "since": "2026-12-12T02:00:00Z",
+  "rules": "2026-12-12.1",
+  "pages": {
+    "/course/": {
+      "rotations": 1,
+      "witnesses": 1,
+      "kinds": {
+        "human": 1
+      },
+      "twin": {
+        "rotations": 0,
+        "witnesses": 0
+      }
+    },
+    "/course/lessons/1/": {
+      "rotations": 3,
+      "witnesses": 3,
+      "kinds": {
+        "human": 3
+      },
+      "twin": {
+        "rotations": 0,
+        "witnesses": 0
+      }
+    },
+    "/practice/": {
+      "rotations": 2,
+      "witnesses": 2,
+      "kinds": {
+        "human": 2
+      },
+      "twin": {
+        "rotations": 1,
+        "witnesses": 1
+      }
+    },
+    "/faces/isobar/": {
+      "rotations": 1,
+      "witnesses": 1,
+      "kinds": {
+        "human": 1
+      },
+      "twin": {
+        "rotations": 0,
+        "witnesses": 0
+      }
+    },
+    "/entries/0-isobar/": {
+      "rotations": 1,
+      "witnesses": 1,
+      "kinds": {
+        "human": 1
+      },
+      "twin": {
+        "rotations": 0,
+        "witnesses": 0
+      }
+    }
+  }
+}

@@ -21,3 +21,6 @@ audio = "/audio"
 # under it. The contract is in
 # docs/superpowers/specs/2026-12-12-wheel-statistics-design.md.
 counts = "/counts"
+
+# At deployment, [course] names a separate HTTPS origin and the highest
+# lesson number with a Statistics row. Omit it until those rows are ready.

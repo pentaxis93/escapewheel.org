@@ -69,6 +69,15 @@ pub fn router<P: Purchases + 'static, S: Sender + 'static, C: Clock + Send + Syn
                 )
             }),
         )
+        .route(
+            "/course/assets/count.js",
+            get(async || {
+                (
+                    [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+                    include_str!("../../../site/count.js"),
+                )
+            }),
+        )
         .route("/progress/", get(progress))
         .route("/progress/{action}", post(change_place))
         .route(

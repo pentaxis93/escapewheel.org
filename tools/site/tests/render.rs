@@ -9429,3 +9429,40 @@ own = true
             .contains("/entries/0-salt-and-void/index.md): A pulse carried on the dial.")
     );
 }
+
+#[test]
+fn course_counts_rows_link_to_the_course_without_advertising_lessons() {
+    let s = site();
+    let settings = s.path().join("site/site.toml");
+    let copy = fs::read_to_string(&settings).unwrap();
+    fs::write(
+        settings,
+        format!("{copy}\n[course]\norigin = \"https://course.example.org/\"\nrows = 2\n"),
+    )
+    .unwrap();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let read = |file| fs::read_to_string(out.join(file)).unwrap();
+    let page = read("statistics/index.html");
+    let twin = read("statistics/index.md");
+    assert!(page.contains("data-course-origin=\"https://course.example.org\""));
+    for (id, path, title) in [
+        ("page-course", "/course/", "Guided Practice"),
+        ("page-course-lessons-1", "/course/lessons/1/", "Lesson 1"),
+        ("page-course-lessons-2", "/course/lessons/2/", "Lesson 2"),
+    ] {
+        let address = format!("https://course.example.org{path}");
+        assert!(page.contains(&format!(
+            "id=\"{id}\" data-addresses=\"{path}\"><th scope=\"row\"><a href=\"{address}\">{title}</a>"
+        )));
+        assert!(twin.contains(&format!("[{title}]({address})")));
+    }
+    assert!(!page.contains("page-course-lessons-3"));
+    assert!(!out.join("course").exists());
+    assert!(!out.join("practice").exists());
+    for file in ["sitemap.xml", "llms.txt"] {
+        assert!(!read(file).contains("course.example.org"), "{file}");
+    }
+    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+    assert!(!index.contains("course.example.org"));
+}

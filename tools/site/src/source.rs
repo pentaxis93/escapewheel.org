@@ -54,6 +54,24 @@ pub struct Settings {
     /// The path under the origin where the host serves the counts, as
     /// `/counts`.
     pub counts: String,
+    /// A separate origin for course readings, once their rows are published.
+    pub course: Option<Course>,
+}
+
+/// The public course origin and its highest prepared Statistics row.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Course {
+    pub origin: String,
+    pub rows: u32,
+}
+
+impl Course {
+    /// The origin with its optional trailing slash removed for joining paths.
+    #[must_use]
+    pub fn origin(&self) -> &str {
+        self.origin.trim_end_matches('/')
+    }
 }
 
 /// An entry's `entry.toml`.

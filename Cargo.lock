@@ -1707,6 +1707,7 @@ dependencies = [
  "unicase",
  "unicode-normalization",
  "unicode-properties",
+ "url",
 ]
 
 [[package]]

@@ -177,6 +177,9 @@ pub fn check(
     let mut all = Vec::new();
     files(out, out, &mut all).map_err(|e| vec![e])?;
     let mut problems = Vec::new();
+    if out.join("course").exists() {
+        problems.push("course: this path is reserved for the separate course origin".to_owned());
+    }
     for rel in &all {
         let path = out.join(rel);
         if rel.ends_with(".html") {

@@ -1,0 +1,218 @@
+[
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/course/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/course/lessons/1/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/course/lessons/1/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/course/lessons/1/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "escapewheel.org",
+    "method": "GET",
+    "path": "/practice/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "escapewheel.org",
+    "method": "GET",
+    "path": "/practice/index.md",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "escapewheel.org",
+    "method": "GET",
+    "path": "/faces/isobar/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "escapewheel.org",
+    "method": "GET",
+    "path": "/entries/0-isobar/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": "course.example.org"
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/course/lessons/1/",
+    "status": 303,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/course/lessons/9/",
+    "status": 404,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/course/lessons/01/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "HEAD",
+    "path": "/course/lessons/1/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "POST",
+    "path": "/progress/complete",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/progress/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/receipt/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "POST",
+    "path": "/course/sign-in/request",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/journal/1/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/journal/export",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "POST",
+    "path": "/course/webhooks/polar",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/course/lessons/1/video.mp4",
+    "status": 206,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/counts/pages.json",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "escapewheel.org",
+    "method": "GET",
+    "path": "/course/lessons/1/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T02:05:00Z",
+    "host": "other.example.org",
+    "method": "GET",
+    "path": "/course/lessons/1/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  },
+  {
+    "at": "2026-12-12T01:59:59Z",
+    "host": "course.example.org",
+    "method": "GET",
+    "path": "/course/lessons/1/",
+    "status": 200,
+    "kind": "human",
+    "referrer_host": ""
+  }
+]

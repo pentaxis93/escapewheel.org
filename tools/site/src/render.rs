@@ -860,6 +860,7 @@ struct StatisticsRow {
     path: String,
     title: String,
     addresses: String,
+    href: String,
 }
 
 impl From<&Page<'_>> for StatisticsRow {
@@ -868,8 +869,28 @@ impl From<&Page<'_>> for StatisticsRow {
             path: page.path.to_owned(),
             title: page.title.trim_end_matches(" · escapewheel.org").to_owned(),
             addresses: page.counted_addresses(),
+            href: page.path.to_owned(),
         }
     }
+}
+
+fn course_rows(course: &source::Course) -> impl Iterator<Item = StatisticsRow> + '_ {
+    (0..=course.rows).map(|number| {
+        let (path, title) = if number == 0 {
+            ("/course/".to_owned(), "Guided Practice".to_owned())
+        } else {
+            (
+                format!("/course/lessons/{number}/"),
+                format!("Lesson {number}"),
+            )
+        };
+        StatisticsRow {
+            addresses: path.clone(),
+            href: format!("{}{path}", course.origin()),
+            path,
+            title,
+        }
+    })
 }
 
 /// The fragment the page's foot links to.
@@ -911,18 +932,25 @@ fn statistics_rows(out: &mut String, pages: &[StatisticsRow]) -> Result<(), Stri
             "<tr id=\"{}\" data-addresses=\"{}\"><th scope=\"row\"><a href=\"{}\">{}</a></th><td data-count=\"rotations\"></td><td data-count=\"witnesses\"></td></tr>",
             escape(&id),
             escape(&row.addresses),
-            escape(&row.path),
+            escape(&row.href),
             escape(&row.title),
         );
     }
     Ok(())
 }
 
-fn statistics_page(copy: &str, counts: &str, pages: &[StatisticsRow]) -> Result<String, String> {
+fn statistics_page(
+    copy: &str,
+    settings: &Settings,
+    pages: &[StatisticsRow],
+) -> Result<String, String> {
     let words = &STATISTICS_WORDS;
-    let counts = escape(counts);
+    let counts = escape(&settings.counts);
+    let course = settings.course.as_ref().map_or_else(String::new, |course| {
+        format!(" data-course-origin=\"{}\"", escape(course.origin()))
+    });
     let mut out = format!(
-        "<article class=\"statistics\" data-counts=\"{counts}\" data-word-not-known=\"{}\" data-word-face=\"{}\">\n<h1>{}</h1>\n{copy}<div class=\"statistics-totals\">\n",
+        "<article class=\"statistics\" data-counts=\"{counts}\"{course} data-word-not-known=\"{}\" data-word-face=\"{}\">\n<h1>{}</h1>\n{copy}<div class=\"statistics-totals\">\n",
         escape(words.not_known),
         escape(words.face),
         escape(words.title),
@@ -4331,14 +4359,22 @@ mod twin {
         out
     }
 
-    pub fn statistics(copy: &str, counts: &str) -> String {
+    pub fn statistics(copy: &str, settings: &Settings) -> String {
         let words = &STATISTICS_WORDS;
+        let counts = &settings.counts;
         let mut out = page(words.title, copy);
         let _ = write!(
             out,
             "\n[{}]({counts}/index.md)\n\n- [{counts}/pages.json]({counts}/pages.json)\n- [{counts}/site.json]({counts}/site.json)\n\n[{}]({})\n",
             words.as_text, words.credit, words.credit_address,
         );
+        if let Some(course) = &settings.course {
+            out.push_str("\n## Guided Practice\n\n");
+            for row in super::course_rows(course) {
+                let id = super::statistics_row_id(&row.path);
+                let _ = writeln!(out, "- <a id=\"{id}\"></a>[{}]({})", row.title, row.href);
+            }
+        }
         out
     }
 
@@ -5824,16 +5860,18 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             .unwrap_or(usize::MAX)
     });
 
+    if let Some(course) = &settings.course {
+        statistics_rows.extend(course_rows(course));
+    }
     let copy = read(root, "site/copy/statistics.md").map_err(one)?;
     let copy_html = markdown::render(&copy).map_err(one)?;
-    let statistics =
-        statistics_page(&copy_html, &settings.counts, &statistics_rows).map_err(one)?;
+    let statistics = statistics_page(&copy_html, settings, &statistics_rows).map_err(one)?;
     write_page_and_twin(
         out,
         &frame,
         &statistics_meta,
         &statistics,
-        Some(&twin::statistics(&copy, &settings.counts)),
+        Some(&twin::statistics(&copy, settings)),
     )
     .map_err(one)?;
 
@@ -5907,6 +5945,11 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             "{}: the render writes nothing under the counts path, which the host serves",
             settings.counts
         )]);
+    }
+    if out.join("practice").exists() {
+        return Err(vec![
+            "practice: this path is reserved for the public offer".to_owned(),
+        ]);
     }
     crate::assets::version(out).map_err(one)?;
     crate::assets::check(out)?;

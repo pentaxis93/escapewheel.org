@@ -6,6 +6,7 @@
   <title>Guided Practice</title>
   <link rel="stylesheet" href="/course/assets/course.css">
   <script src="/course/assets/place.js" defer></script>
+  <script type="module" src="/course/assets/count.js"></script>
 </head>
 <body>
   <main>
@@ -15,7 +16,10 @@
     </section>
     {{earlier}}
     {{logout}}
-    <footer><a href="{{help}}">Help</a></footer>
+    <footer>
+      <p>The public totals include successful reading requests. A low count can show that someone visited a rarely read lesson.</p>
+      <p>{{witnesses}} · <a href="{{help}}">Help</a></p>
+    </footer>
   </main>
 </body>
 </html>

@@ -2426,6 +2426,10 @@ fn the_counts_setting_is_a_path_the_site_writes_nothing_under() {
         ("/audio", "/counts#fragment"),
         ("/audio", "/a:b"),
         ("/audio", "/statistics"),
+        ("/audio", "/course"),
+        ("/audio", "/practice/counts"),
+        ("/audio", "/./course/counts"),
+        ("/audio", "/%63ourse/counts"),
         ("/audio", "/entries/counts"),
         ("/audio", "/feed.xml"),
         ("/audio", "/audio"),
@@ -3518,4 +3522,41 @@ fn destination_metadata_operations_follow_the_braided_headings() {
             .iter()
             .any(|e| e.contains("only a braided set"))
     );
+}
+
+#[test]
+fn course_counts_require_a_distinct_https_origin_and_positive_rows() {
+    let s = site();
+    let path = s.path().join("site/site.toml");
+    let settings = fs::read_to_string(&path).unwrap();
+    let set = |origin: &str, rows: u32| {
+        fs::write(
+            &path,
+            format!("{settings}\n[course]\norigin = \"{origin}\"\nrows = {rows}\n"),
+        )
+        .unwrap();
+        problems(s.path())
+    };
+    assert!(set("https://course.example.org/", 16).is_empty());
+    assert!(
+        set("https://course.example.org", 0)
+            .iter()
+            .any(|e| e.contains("course.rows"))
+    );
+    for origin in [
+        "http://course.example.org",
+        "https://escapewheel.org",
+        "https://WWW.escapewheel.org.:8443",
+        "https://escapewheel.weforge.page",
+        "https://z3qzbqqjpzaqnq1nrfuxxut7exnb6.weforge.page",
+        "https://key@course.example.org",
+        "https://course.example.org/other",
+        "https://course.example.org/?",
+        "https://course.example.org/#",
+    ] {
+        assert!(
+            set(origin, 16).iter().any(|e| e.contains("course.origin")),
+            "{origin}"
+        );
+    }
 }
