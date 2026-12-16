@@ -9466,3 +9466,69 @@ fn course_counts_rows_link_to_the_course_without_advertising_lessons() {
     let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     assert!(!index.contains("course.example.org"));
 }
+
+#[test]
+fn practice_can_be_absent_paused_or_open_without_changing_the_open_wheel() {
+    let s = site();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let read = |file| {
+        let source = if file == "assets/search.json" {
+            common::asset(&out, file)
+        } else {
+            out.join(file)
+        };
+        fs::read_to_string(source).unwrap()
+    };
+    let unchanged = ["index.html", "index.md", "feed.xml"].map(read);
+    assert!(!out.join("practice").exists());
+    for file in [
+        "llms.txt",
+        "sitemap.xml",
+        "colophon/index.html",
+        "colophon/index.md",
+        "assets/search.json",
+        "statistics/index.html",
+    ] {
+        assert!(!read(file).contains("/practice/"), "{file}");
+    }
+
+    for open in [false, true] {
+        common::practice(s.path(), if open { common::PRACTICE_SALE } else { "" });
+        rendered(s.path(), &out, false);
+        assert_eq!(["index.html", "index.md", "feed.xml"].map(read), unchanged);
+        let page = read("practice/index.html");
+        let twin = read("practice/index.md");
+        assert!(
+            page.contains("href=\"https://course.example.org/course/sign-in/\" rel=\"noreferrer\"")
+        );
+        assert!(page.contains("href=\"https://help.example.org/support\" rel=\"noreferrer\""));
+        assert!(page.contains("href=\"/statistics/#page-practice\""));
+        assert!(page.contains("The invented practice follows the open Wheel."));
+        assert!(twin.contains("The invented practice follows the open Wheel."));
+        assert!(twin.contains("https://course.example.org/course/sign-in/"));
+        assert!(read("approaches/index.html").contains("href=\"/practice/\""));
+        assert!(read("approaches/index.md").contains("](/practice/index.md)"));
+        for file in [
+            "llms.txt",
+            "sitemap.xml",
+            "colophon/index.html",
+            "colophon/index.md",
+            "assets/search.json",
+            "statistics/index.html",
+        ] {
+            let output = read(file);
+            assert!(output.contains("/practice/"), "{file}");
+            assert!(!output.contains("checkout.example.org"), "{file}");
+        }
+        for destination in [
+            "https://checkout.example.org/monthly",
+            "https://checkout.example.org/annual",
+        ] {
+            assert_eq!(page.contains(destination), open);
+            assert_eq!(twin.contains(destination), open);
+        }
+        assert!(!page.contains("<iframe"));
+        assert!(!page.contains("<script src=\"https://"));
+    }
+}

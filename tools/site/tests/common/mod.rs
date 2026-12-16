@@ -500,3 +500,28 @@ pub fn voice_in(root: &Path) {
     write(root, site::check::REFERENCE, REFERENCE);
     write(root, site::check::COMPANION, COMPANION);
 }
+
+#[allow(dead_code)]
+pub const PRACTICE_SALE: &str = "monthly = \"https://checkout.example.org/monthly\"\nannual = \"https://checkout.example.org/annual\"\nterms = \"https://help.example.org/membership\"\n";
+
+#[allow(dead_code)]
+pub fn practice(root: &Path, sale: &str) {
+    let path = root.join("site/site.toml");
+    let settings = fs::read_to_string(&path).unwrap();
+    let base = settings.split("\n[course]\n").next().unwrap();
+    fs::write(&path, format!("{base}\n[course]\norigin = \"https://course.example.org\"\nrows = 2\n\n[practice]\nsign_in = \"/course/sign-in/\"\nhelp = \"https://help.example.org/support\"\n{sale}")).unwrap();
+    let path = root.join("site/copy/approaches.md");
+    let copy = fs::read_to_string(&path).unwrap();
+    if !copy.contains("](/practice/)") {
+        fs::write(
+            &path,
+            format!("{copy}\n[Guided Practice](/practice/) follows the Wheel.\n"),
+        )
+        .unwrap();
+    }
+    write(
+        root,
+        "site/copy/practice.md",
+        "The invented practice follows the open Wheel.\n",
+    );
+}

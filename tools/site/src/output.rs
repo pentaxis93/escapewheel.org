@@ -173,6 +173,27 @@ pub fn check(
     cards: bool,
     hosted_paths: &[&str],
 ) -> Result<(), Vec<String>> {
+    check_with_offer(out, origin, cards, hosted_paths, None)
+}
+
+fn checkout_link(value: &str, offer: Option<&crate::check::PracticeSale>) -> bool {
+    let Some(offer) = offer else {
+        return false;
+    };
+    url::Url::parse(value).is_ok_and(|url| {
+        [&offer.monthly, &offer.annual]
+            .iter()
+            .any(|checkout| url.host() == checkout.host() && url.path() == checkout.path())
+    })
+}
+
+pub(crate) fn check_with_offer(
+    out: &Path,
+    origin: &str,
+    cards: bool,
+    hosted_paths: &[&str],
+    offer: Option<&crate::check::PracticeSale>,
+) -> Result<(), Vec<String>> {
     let hosted = |url: &str| hosted(url, hosted_paths);
     let mut all = Vec::new();
     files(out, out, &mut all).map_err(|e| vec![e])?;
@@ -194,6 +215,12 @@ pub fn check(
                     titles += 1;
                 }
                 for (key, value) in &tag.attrs {
+                    if key == "href" && rel != "practice/index.html" && checkout_link(value, offer)
+                    {
+                        problems.push(format!(
+                            "{rel}: a course checkout link belongs on the public offer"
+                        ));
+                    }
                     let internal = value.starts_with('/') && !value.starts_with("//");
                     match key.as_str() {
                         "src" | "href" | "data-face"
@@ -242,6 +269,11 @@ pub fn check(
             let text = fs::read_to_string(&path).unwrap_or_default();
             for part in text.split("](").skip(1) {
                 let url = part.split(')').next().unwrap_or("");
+                if rel != "practice/index.md" && checkout_link(url, offer) {
+                    problems.push(format!(
+                        "{rel}: a course checkout link belongs on the public offer's twin"
+                    ));
+                }
                 let site = url.strip_prefix(origin).unwrap_or(url);
                 if !site.starts_with('/') || site.starts_with("//") {
                     continue;

@@ -1,0 +1,7 @@
+.practice-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  padding-inline-start: 0;
+  list-style: none;
+}

@@ -1,6 +1,8 @@
 //! `site links`, on made-up renderings.
 #![allow(clippy::unwrap_used)]
 
+mod common;
+
 use std::fs;
 use std::path::Path;
 
@@ -142,4 +144,34 @@ fn a_class_that_only_contains_term_is_not_a_term_link() {
         r#"<a class="terms" href="/x/">x</a><a class="determine" href="/y/">y</a>"#,
     )]);
     assert_eq!(lines(dir.path(), None), Vec::<String>::new());
+}
+
+#[test]
+fn a_course_checkout_can_appear_only_on_the_offer_and_its_twin() {
+    let source = common::site();
+    common::practice(source.path(), common::PRACTICE_SALE);
+    let path = source.path().join("site/copy/method.md");
+    let copy = fs::read_to_string(&path).unwrap();
+    fs::write(
+        path,
+        format!("{copy}\n[Buy](https://checkout.example.org/monthly?from=method)\n"),
+    )
+    .unwrap();
+    let problems = site::render::render(
+        source.path(),
+        &source.path().join("out"),
+        &site::render::Mode {
+            preview: false,
+            cards: &common::FakeCards,
+        },
+    )
+    .unwrap_err();
+    for file in ["method/index.html", "method/index.md"] {
+        assert!(
+            problems
+                .iter()
+                .any(|e| e.starts_with(file) && e.contains("a course checkout link")),
+            "{problems:?}"
+        );
+    }
 }

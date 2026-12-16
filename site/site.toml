@@ -24,3 +24,5 @@ counts = "/counts"
 
 # At deployment, [course] names a separate HTTPS origin and the highest
 # lesson number with a Statistics row. Omit it until those rows are ready.
+# The optional [practice] supplies public links for site/copy/practice.md.
+# Publish that copy and its Approaches link only when the offer is ready.

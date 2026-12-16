@@ -420,6 +420,8 @@ const INSTALL: (&str, &str) = ("/install/", "Installation");
 
 /// The page that gathers the ways to have a face.
 const APPROACHES: (&str, &str) = ("/approaches/", "Approaches");
+const PRACTICE: (&str, &str) = ("/practice/", "Guided Practice");
+const PRACTICE_DESCRIPTION: &str = "A guided course through the stations of the Escape Wheel.";
 
 /// What the colophon says of the Approaches page, where it leads to it.
 const APPROACHES_LEADS: &str = "Each face on any screen, as a prayer wheel, and on a watch";
@@ -1816,6 +1818,50 @@ fn install_page(
 
 /// Approaches: its copy, then every published face's own address, in the
 /// Wheel's order, computed so that a new entry joins it unasked.
+fn practice_page(
+    offer: &check::PracticeOffer,
+    links: &markdown::Links,
+) -> Result<(String, String), String> {
+    let body = markdown::render_linked(&offer.copy, links)?.replace(
+        "<a href=\"https://",
+        "<a rel=\"noreferrer\" href=\"https://",
+    );
+    let mut html = format!(
+        "<article class=\"practice\">\n<h1>{}</h1>\n{body}",
+        PRACTICE.1
+    );
+    let mut twin = twin::page(PRACTICE.1, &offer.copy);
+    let returns = [
+        ("Sign in", offer.sign_in.as_str()),
+        ("Help", offer.help.as_str()),
+    ];
+    if let Some(sale) = &offer.sale {
+        let choices = [
+            ("Choose a monthly amount", sale.monthly.as_str()),
+            ("Choose an annual amount", sale.annual.as_str()),
+            ("Membership terms", sale.terms.as_str()),
+        ];
+        practice_links(&mut html, &mut twin, &choices);
+    }
+    practice_links(&mut html, &mut twin, &returns);
+    html.push_str("</article>\n");
+    Ok((html, twin))
+}
+
+fn practice_links(html: &mut String, twin: &mut String, links: &[(&str, &str)]) {
+    html.push_str("<ul class=\"practice-links\">\n");
+    twin.push('\n');
+    for (label, href) in links {
+        let _ = writeln!(
+            html,
+            "<li><a href=\"{}\" rel=\"noreferrer\">{label}</a></li>",
+            escape(href)
+        );
+        let _ = writeln!(twin, "- [{label}]({href})");
+    }
+    html.push_str("</ul>\n");
+}
+
 fn approaches_page(copy: &str, parts: &[Part], entries: &[Kept]) -> String {
     let mut out = format!(
         "<article class=\"approaches\">\n<h1>{}</h1>\n{copy}",
@@ -4385,6 +4431,7 @@ mod twin {
         entries: &[(Entry, Option<Face>)],
         essays: &[super::Essay],
         destinations: &Destinations,
+        practice: bool,
     ) -> String {
         let origin = &settings.origin;
         let mut out = format!(
@@ -4446,6 +4493,14 @@ mod twin {
             out,
             "\n## Optional\n\n- [Glossary]({origin}/glossary/index.md): the technical vocabulary, with its sources in the traditions\n- [Colophon]({origin}/colophon/index.md): how the faces are kept and drawn\n- [Installation]({origin}/install/index.md): how a face reaches a watch, and each face's package\n- [Approaches]({origin}/approaches/index.md): each face's own address, the prayer wheel, and the route to a watch\n"
         );
+        if practice {
+            let (path, title) = super::PRACTICE;
+            let _ = writeln!(
+                out,
+                "- [{title}]({origin}{path}index.md): {}",
+                super::PRACTICE_DESCRIPTION
+            );
+        }
         let words = &STATISTICS_WORDS;
         let counts = &settings.counts;
         let _ = writeln!(
@@ -5075,6 +5130,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     };
     // The home page is searched under the words its card carries.
     let home_title = hook.clone();
+    let practice = checked.practice.as_ref();
     let frame = Frame {
         template,
         settings,
@@ -5099,6 +5155,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         ]
         .into_iter()
         .map(str::to_owned)
+        .chain(practice.map(|_| PRACTICE.0.to_owned()))
         .chain((!stations.is_empty()).then(|| STATIONS.0.to_owned()))
         .chain(essays.iter().map(|e| e.path.clone()))
         .chain(
@@ -5499,8 +5556,12 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         }
         None => String::new(),
     };
+    let practice_listing = practice.map_or_else(String::new, |_| {
+        let (path, title) = PRACTICE;
+        format!("<dt>{title}</dt><dd><a href=\"{path}\">{PRACTICE_DESCRIPTION}</a></dd>\n")
+    });
     let colophon = format!(
-        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{dedication_html}{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and each face's package</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{APPROACHES_LEADS}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{PHILOSOPHY_LEADS}</a></dd>\n</dl>\n</article>\n",
+        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{dedication_html}{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and each face's package</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{APPROACHES_LEADS}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{PHILOSOPHY_LEADS}</a></dd>\n{practice_listing}</dl>\n</article>\n",
         markdown::render_linked(&colophon_copy, &links).map_err(one)?,
         escape(&renderer),
         INSTALL.1,
@@ -5515,7 +5576,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         Some(text) => format!("{}\n\n{colophon_copy}", text.trim_end()),
         None => colophon_copy,
     };
-    let colophon_twin = format!(
+    let mut colophon_twin = format!(
         "{}\n- Repository: [escapewheel.org on WeForge]({repo})\n- The Wheel: [site/wheel/ in the repository]({repo}/tree/site/wheel)\n- Drawn by: wff_web at {renderer}\n- {}: [The public library, and each face's package]({}index.md)\n- {}: [{APPROACHES_LEADS}]({}index.md)\n- {}: [{PHILOSOPHY_LEADS}]({}index.md)\n",
         twin::page("Colophon", &colophon_twin_copy),
         INSTALL.1,
@@ -5526,6 +5587,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         PHILOSOPHY.0,
         repo = settings.repository,
     );
+    if practice.is_some() {
+        let (path, title) = PRACTICE;
+        let _ = writeln!(
+            colophon_twin,
+            "- {title}: [{PRACTICE_DESCRIPTION}]({path}index.md)"
+        );
+    }
     emit(
         &Page {
             path: "/colophon/",
@@ -5591,6 +5659,27 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         name: APPROACHES.1.to_owned(),
         terms: links.taken(),
     };
+
+    if let Some(offer) = practice {
+        let (html, twin) = practice_page(offer, &links).map_err(one)?;
+        emit(
+            &Page {
+                path: PRACTICE.0,
+                title: "Guided Practice · escapewheel.org",
+                description: PRACTICE_DESCRIPTION,
+                card: home_card,
+                twin: true,
+                ..Page::default()
+            },
+            &html,
+            Some(&twin),
+        )?;
+        uses.push(Use {
+            path: PRACTICE.0.to_owned(),
+            name: PRACTICE.1.to_owned(),
+            terms: links.taken(),
+        });
+    }
 
     let names = wheel_names(parts, entries);
     // The path runs through the stationed faces alone; a face with none has
@@ -5847,7 +5936,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let mut statistics_rows = statistics_rows.into_inner();
     statistics_rows.push(StatisticsRow::from(&statistics_meta));
     statistics_rows.push(StatisticsRow::from(&search_meta));
-    let sitemap_pages = sitemap_pages(parts, entries, essays, &stations);
+    let mut sitemap_pages = sitemap_pages(parts, entries, essays, &stations);
+    if practice.is_some() {
+        sitemap_pages.push((PRACTICE.0.to_owned(), None));
+    }
     let sitemap_order: BTreeMap<_, _> = sitemap_pages
         .iter()
         .enumerate()
@@ -5928,7 +6020,15 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     write(
         out,
         "llms.txt",
-        twin::llms(settings, parts, entries, essays, destinations).as_bytes(),
+        twin::llms(
+            settings,
+            parts,
+            entries,
+            essays,
+            destinations,
+            practice.is_some(),
+        )
+        .as_bytes(),
     )
     .map_err(one)?;
 
@@ -5946,18 +6046,19 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             settings.counts
         )]);
     }
-    if out.join("practice").exists() {
+    if practice.is_none() && out.join("practice").exists() {
         return Err(vec![
             "practice: this path is reserved for the public offer".to_owned(),
         ]);
     }
     crate::assets::version(out).map_err(one)?;
     crate::assets::check(out)?;
-    output::check(
+    output::check_with_offer(
         out,
         &settings.origin,
         !mode.preview,
         &[&settings.audio, &settings.counts],
+        practice.and_then(|offer| offer.sale.as_ref()),
     )?;
     if !mode.preview {
         weigh(out, CEILING).map_err(one)?;

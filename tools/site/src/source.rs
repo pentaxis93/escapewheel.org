@@ -56,6 +56,8 @@ pub struct Settings {
     pub counts: String,
     /// A separate origin for course readings, once their rows are published.
     pub course: Option<Course>,
+    /// Links for the public invitation, once its copy is installed.
+    pub practice: Option<Practice>,
 }
 
 /// The public course origin and its highest prepared Statistics row.
@@ -72,6 +74,17 @@ impl Course {
     pub fn origin(&self) -> &str {
         self.origin.trim_end_matches('/')
     }
+}
+
+/// The public invitation's return routes and optional sale.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Practice {
+    pub sign_in: String,
+    pub help: String,
+    pub monthly: Option<String>,
+    pub annual: Option<String>,
+    pub terms: Option<String>,
 }
 
 /// An entry's `entry.toml`.

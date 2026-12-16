@@ -3560,3 +3560,54 @@ fn course_counts_require_a_distinct_https_origin_and_positive_rows() {
         );
     }
 }
+
+#[test]
+fn a_practice_sale_requires_two_distinct_checkout_links_and_reviewed_terms() {
+    let s = site();
+    let set = |extra: &str| common::practice(s.path(), extra);
+    let monthly = "https://checkout.example.org/monthly";
+    let annual = "https://checkout.example.org/annual";
+    let terms = "https://help.example.org/membership";
+    set(&format!("monthly = \"{monthly}\"\n"));
+    has(
+        s.path(),
+        "practice.monthly, practice.annual, and practice.terms",
+    );
+    set(&format!("monthly = \"{monthly}\"\nannual = \"{annual}\"\n"));
+    has(
+        s.path(),
+        "practice.monthly, practice.annual, and practice.terms",
+    );
+    set(&format!(
+        "monthly = \"{monthly}\"\nannual = \"{annual}\"\nterms = \"{terms}\"\n"
+    ));
+    assert!(problems(s.path()).is_empty());
+    for invalid in [
+        "https://checkout.example.org/monthly?utm_source=trial",
+        "https://redacted@checkout.example.org/annual",
+        "https://checkout.example.org/annual#purchase",
+        "http://checkout.example.org/annual",
+        monthly,
+    ] {
+        set(&format!(
+            "monthly = \"{monthly}\"\nannual = \"{invalid}\"\nterms = \"{terms}\"\n"
+        ));
+        has(s.path(), "practice checkout links");
+    }
+}
+
+#[test]
+fn no_practice_invitation_can_be_left_without_the_public_offer() {
+    let s = site();
+    let path = s.path().join("site/copy/approaches.md");
+    let approaches = fs::read_to_string(&path).unwrap();
+    fs::write(
+        &path,
+        format!("{approaches}\n[Guided Practice](/practice/)\n"),
+    )
+    .unwrap();
+    has(
+        s.path(),
+        "site/copy/approaches.md: a practice link needs the public offer",
+    );
+}
