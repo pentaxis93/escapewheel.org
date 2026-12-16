@@ -13,11 +13,13 @@ joins the two, checks them against each other, and publishes the result.
 The operator's hands come in once: at the sealing, when they run `seal` on
 Oreb, which copies the face's code off the watch and sends it to Babbie.
 The sealing is also their word to publish. Once its archive is taken and
-the face kept, and the working's entry is finished in its folder, the session publishes the entry, with no preview, and a fix found
-afterward is made as a quick revision. This is the operator's decision of
-27 November 2026: the preview was needed while the site was unpublished
-and its form, content, and style were unsettled, and these are now
-established. Everything else is the session's.
+the face kept, and the working's entry is finished in its folder, the
+session checks the rendered entry in step 8 and carries it to
+publication. A fix found afterward is made as a quick revision. This is
+the operator's decision of 27 November 2026: they reviewed a preview
+while the site was unpublished and its form, content, and style were
+unsettled. Once those were established, the sealing became their word
+to publish. Everything else is the session's.
 
 [site.md](site.md) is the reference for what an entry is; this page is the
 order of work. No 6 Cupel was the first entry carried this way.
@@ -403,7 +405,7 @@ working's `entry/` into `entries/<n>-<face>/`.
 
 | The draft's file | The entry's file |
 |---|---|
-| none | none: `site/wheel/` gives the head; check that the station's `line` there is the one the liaison's mail names |
+| none | For a face with a station, check the station's `line` in `site/wheel/` against the liaison's mail. For a face with no station, use the operator's `apart.toml` record described below. |
 | `entry/placement.toml` | `line`, `summary`, and `images` go to the top-level keys of `entry.toml`. `concepts` and `candidates` go to step 7. |
 | `entry/instructions.md`, ready by step 2 | `instructions.md`, byte for byte |
 | `entry/function.md` | `function.md` |
@@ -516,19 +518,19 @@ Read every string in the placement against the voice reference with
 the rest of the entry. Rewrite a string that fails that reading or the
 checked form of [site.md](site.md#destination-metadata), keeping its
 sense, and report it in step 10. Where the operator sets the face apart
-from the Wheel, read the line and summary for a claim of a station,
-and rewrite and report any such claim.
+from the Wheel, read the line and summary for a claim that the face
+stands at a station, and rewrite and report any such claim.
 
 **Fallback.** Where the draft holds no placement or its file fails its
 shape, make the placement here and report it in step 10. This also
 carries workings built before the craft placed them.
 
 Give the entry a short `line` in plain text after `name`. It introduces
-the working on the welcome and distinguishes it from the others at its
-station. From the public draft and sealed face, give it a `summary` of
-one or two sentences for a visitor opening it for the first time, and
-list concrete touchstones in `images`. Put these after `line` and give
-them the same reading as a carried placement.
+the working on the welcome. Where the face has a station, distinguish it
+from the others there. From the public draft and sealed face, give it a
+`summary` of one or two sentences for a visitor opening it for the first
+time, and list concrete touchstones in `images`. Put these after `line`
+and give them the same reading as a carried placement.
 
 Keep candidate concepts for step 7. A working names what it develops,
 embodies, or depends on. Unison, for example, discusses the vāyus to
@@ -545,8 +547,8 @@ private record.
 
 A word of a tag shown otherwise than written gains its line in
 `site/tags.toml`.
-Then, in the same change and in this order, the face joins its station and
-the Escape Wheel:
+For a face with a station, update the Wheel in this order in the same
+change.
 
 1. Place the face's name in its station's `faces` in `site/wheel/` by
    casting order: after the faces of earlier castings, and before any face
@@ -558,19 +560,20 @@ the Escape Wheel:
    face after the lines of every station before it, and a later casting
    after the lines of its station's earlier castings; either goes before
    the lines of the faces with no station, which stand last.
-3. Run `target/bin/site check`, which refuses a list, an entry, or a manifest
-   that do not agree.
 
 At a return, the line numbers of the prayers after the one placed move by
 one. Nothing reads those numbers but Prayer Wheel's own log.
 
 A new face has a station unless the operator says otherwise. Should the
-operator ever say that a new face is of the Wheel with no station yet, its
-record goes in `site/wheel/apart.toml` in place of a station's `faces`
+operator ever say that a new face is of the Wheel with no station yet, add its
+record at the end of `site/wheel/apart.toml` in place of a station's `faces`
 ([site.md](site.md#a-face-with-no-station)), with its `at`, `line`,
 `text`, and `note` in the operator's words, and its prayer's line at the
 end of the manifest. That is done at the operator's word alone: the
 routine never puts a face there by its own judgment.
+
+Run `target/bin/site check` once the face and its prayer are placed. It
+checks that the Wheel's records, the entry, and the manifest agree.
 
 ### The song's audio
 
@@ -747,13 +750,16 @@ the statement of intent as a block quote, since the entry's head sets that
 quote and rests on it. A draft whose Formulation opens otherwise is reported
 among [the gaps](#10-the-gaps), and the entry is not held back for it: the
 head has no statement, as the site renders it, and no words of the draft are
-made into one. Look at the rendered entry yourself, as a reader meets it:
-shoot the review pack ([site.md](site.md#the-preview)) and read the entry's stills, wide and
-narrow, light and dark, with its station's turn on its domain's page and
-its tags' pages. Where its station holds a chord, read the chord on the
-entry's page and on the pages of its station's other faces: every face of
-the station there, in casting order, at one size, and the page's own face
-no link. Commit, push the branch, and open the patch (the radicle skill).
+made into one. Shoot the review pack ([site.md](site.md#the-preview))
+and read the entry's stills, wide and narrow, light and dark, with its
+tags' pages. For a face with a station, read its station's turn on its
+domain's page. For a face with no station, read its record in the Wheel's
+section for those faces and follow the entry's head link back there
+([site.md](site.md#a-face-with-no-station)). Where its station holds a
+chord, read the chord on the entry's page and on the pages of its station's
+other faces: every face of the station there, in casting order, at one size,
+and the page's own face no link. Commit, push the branch, and open the
+patch (the radicle skill).
 
 ## 9. Merge and publish
 

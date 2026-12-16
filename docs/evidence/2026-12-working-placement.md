@@ -931,20 +931,33 @@ The shared-method fixture ran three times again, and the others ran once.
 
 ## The entry routine walked on invented drafts
 
-The drafts exercise the placement decisions in the routine. The checks
-of the glossary forms and the dial's cadence use the repository's
-public sources. The gap case also runs the site check on a scratch tree.
+On December 16, 2026, a fresh read-only reader walked all twelve drafts
+through the routine in the checkout. Its run record names Claude Sonnet 5.5.
+The reader checked the glossary forms and the dial's cadence against the
+public sources. The gap case also ran the site check on a scratch tree.
+
+The walk found that the entry's field list omitted its destination
+metadata and that the routine's station checks assumed a station.
+The [field list](../site.md#an-entry) now points to the metadata.
+[Write the entry](../new-entry.md#5-write-the-entry) and
+[Check, look, and patch](../new-entry.md#8-check-look-and-patch) give a
+face with no station its own record and preview. A fresh Claude Sonnet 5.5
+reader rewalked the valid placement, the fallback, and the face with no
+station, and found a route for each. The routine's opening now connects
+the session's rendered check to the operator's November 27 decision
+that the sealing gives their word to publish.
 
 | Draft | Passage and result |
 | --- | --- |
 | A placed draft gives a dial line, a short summary, one image, and a glossary name. | [Read the working's folder](../new-entry.md#2-read-the-workings-folder) checks the shape of `entry/placement.toml`. [Write the entry](../new-entry.md#5-write-the-entry) takes `line`, `summary`, and `images` into `entry.toml`. [The glossary pass](../new-entry.md#7-the-glossary-pass) writes the canonical name in `concepts`. |
 | An older draft has no placement. | [Read the working's folder](../new-entry.md#2-read-the-workings-folder) sends it to the [fallback](../new-entry.md#5-write-the-entry). The sealed face and public draft supply the new placement. [The gaps](../new-entry.md#10-the-gaps) reports the missing file and what the routine made. |
-| A placement gives `images` as a string. | The [file contract](../../craft/skills/archetypal-invocation/references/placement.md#the-file) asks for a list. [Intake](../new-entry.md#2-read-the-workings-folder) chooses the [fallback](../new-entry.md#5-write-the-entry), and the [gap report](../new-entry.md#10-the-gaps) names the failed shape. |
-| A placement's summary is a string with a line break. | The types pass intake. [Write the entry](../new-entry.md#5-write-the-entry) gives the sentence one line, keeps its sense, and carries the remaining fields. [The gaps](../new-entry.md#10-the-gaps) reports the rewrite. |
+| A placement gives `images` as a string. | The [file contract](../../craft/skills/archetypal-invocation/references/placement.md#the-file) asks for a list. [Intake](../new-entry.md#2-read-the-workings-folder) chooses the [fallback](../new-entry.md#5-write-the-entry) for the whole placement, and the [gap report](../new-entry.md#10-the-gaps) names the failed shape. |
+| A valid TOML summary string contains a line break. | The types pass intake. [Write the entry](../new-entry.md#5-write-the-entry) gives the sentence one line, keeps its sense, and carries the remaining fields. [The gaps](../new-entry.md#10-the-gaps) reports the rewrite. |
 | A candidate reads `balance cock` after the glossary pass. | The form is present under `Balance-cock` in [the glossary](../../site/glossary.toml). [The glossary pass](../new-entry.md#7-the-glossary-pass) carries `Balance-cock` into `entry.toml` as a concept. |
-| A concept reads `archetypes`. | [The glossary pass](../new-entry.md#7-the-glossary-pass) resolves the form to `Archetype` in [the glossary](../../site/glossary.toml). When the list supplies both spellings, it writes `Archetype` once. |
+| A concept reads `archetypes`. | [The glossary pass](../new-entry.md#7-the-glossary-pass) resolves the form to `Archetype` in [the glossary](../../site/glossary.toml). [The gaps](../new-entry.md#10-the-gaps) reports the renamed concept. |
+| The list gives both `archetypes` and `Archetype`. | [The glossary pass](../new-entry.md#7-the-glossary-pass) writes `Archetype` once. [The gaps](../new-entry.md#10-the-gaps) reports the renamed form. |
 | An invented image describes Cupel's arc turning every ten seconds. | [Check every fact of form against the code](../new-entry.md#6-check-every-fact-of-form-against-the-code) reads `[SECOND] % 15.0` from [the face's code](../../faces/cupel/face/watchface.xml) and gives the arc its fifteen-second period. An unsupported image of a square is dropped. [The gaps](../new-entry.md#10-the-gaps) reports both changes. |
-| The operator sets a face apart from the Wheel, and its draft line names a station. | [Write the entry](../new-entry.md#5-write-the-entry) gives the line the face's own matter and reads the summary for the same claim. [The gaps](../new-entry.md#10-the-gaps) reports the rewrite. |
+| The operator sets a face apart from the Wheel, and its draft line names a station. | [Write the entry](../new-entry.md#5-write-the-entry) gives the line the face's own matter and reads the summary for the same claim. The operator's record in `site/wheel/apart.toml` gives the entry its standfirst, and the prayer goes at the end of the manifest. [The gaps](../new-entry.md#10-the-gaps) reports the rewrite. |
 | A draft is taken a second time before publication with a well-formed amended line. | [Merge and publish](../new-entry.md#9-merge-and-publish) sends the newer placement through steps 5 to 8. The amended line goes live. If the change is first found at retirement, the intake comparison stops the removal and sends the amendment through as an enrichment. |
 | A verified live entry has carried the placement and the draft is ready to retire. | [Merge and publish](../new-entry.md#9-merge-and-publish) compares the intake and current draft with canonical `main`, then includes `entry/placement.toml` in the individually reviewed retirement paths. This also applies to a malformed draft file replaced by the fallback. The public fields have their home in `entry.toml`, and the gap has its home in `site/concept-gaps.toml`. |
 
@@ -976,13 +989,22 @@ A fresh Claude reader walked the cases from opening to closing on
 December 16, 2026. Its run record names Claude Sonnet 5.5. The walk
 identified gaps in the opening's file grants, resumed-build routing,
 repair of an interrupted placement, the home for an amending word, and
-handling a request that names a published casting. The reader rewalked the repaired cases in a second session. That pass
-found overlap in the routing of named published castings and found that
-the opening's close comparison omitted the placement file. The passages
-below include the resulting repairs. A focused rewalk confirmed the
-routes for a resumed build, an interrupted save, and a named published
-casting. The opening now names the private files whose reads stay with
-the working and points to the specific grants for other castings.
+handling a request that names a published casting. The reader rewalked
+the repaired cases in a second session. That pass found overlap in the
+routing of named published castings and found that the opening's close
+comparison omitted the placement file. A later pass identified a
+conflict between the opening's read limit and the files its steps direct
+the act to read.
+
+A fresh read-only Claude Sonnet 5.5 reader then opened the committed craft
+files and traced the opening's read grants, the resumed build and late
+song return, the recovery of an interrupted save, and the stop on a
+named published casting. Each case reached its close or intentional stop
+without a blocking contradiction. The reader found that the opening's
+read grant could name the skills it loads as the source for orientation's
+reads of earlier castings. The opening now points to those skills. A fresh
+Claude Sonnet 5.5 rewalk confirmed the formulation and gathering could
+read those sources while keeping each working's private notes with it.
 
 The paths in the table are relative to the working's folder unless
 they name the site tree. [The opening][opening] reads the act's voice

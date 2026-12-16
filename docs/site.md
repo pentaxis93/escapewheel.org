@@ -572,9 +572,9 @@ An entry holds:
   vocalise, as Markdown text. It stands beside a `[song]` table in `entry.toml`, and
   [A song](#a-song) gives both.
 
-`entry.toml` has those fields, and the `[song]` table of
-[A song](#a-song), and no other, and `site check` refuses a field or a file
-outside these lists.
+`entry.toml` holds the fields above, the fields for workings under
+[Destination metadata](#destination-metadata), and the `[song]` table of
+[A song](#a-song). `site check` refuses a field or a file outside those lists.
 
 An entry's `number` is its station's number in the Wheel's canonical
 sequence: the `seq` of the station in `site/wheel/` that lists its face.
@@ -992,7 +992,8 @@ ID. The welcome's `quarter` rows select the four Quarters.
 
 Each record can supply `summary` for `llms.txt` and the page's
 description. It falls back to the compact phrase. A working's page
-description still uses the station introduction. The welcome cards
+description uses its station's introduction or, for a face with no
+station, the `line` from its `apart.toml` record. The welcome cards
 and page subtitles use compact phrases. The station ledger keeps its
 own `line`. A station without an account has its metadata and
 relationships checked even while its page and index entry are absent.
@@ -1768,8 +1769,8 @@ An entry is drafted as any content site's is:
    patch. Nothing the operator would withhold is drafted.
 2. The patch merges, and `target/bin/site publish` runs. The operator's
    sitting, which copies the entry's face off the watch, is their word to
-   publish; there is no preview, and a fix found afterward is a quick
-   revision.
+   publish. The session checks the rendered entry before opening the
+   patch. A fix found after publication is a quick revision.
 
 An entry goes up only after its working's 24-hour wear has closed, once its
 face is kept and its entry is finished in its working's folder.

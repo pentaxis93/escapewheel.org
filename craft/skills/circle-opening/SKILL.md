@@ -28,8 +28,8 @@ These hold from the first step to the closing.
   stores a song's audio and cover in the keepers' store.
 - Keep reads of `crafting-notes.md`, `song-notes.md`,
   `placement-notes.md`, `notes/`, `interviews/`, and
-  `private-field-notes.md` to this working. Read the other workings'
-  files as steps 2 and 4 give them.
+  `private-field-notes.md` to this working. For other workings' files,
+  follow steps 2 and 4 and the skills they load.
 - Load only the skills the act calls for.
 - Every write stays in this repository, so that a public place, the
   operator's own record, the city's beads and mail, and other repositories
