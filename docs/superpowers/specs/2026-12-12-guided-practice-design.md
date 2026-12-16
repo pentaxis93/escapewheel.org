@@ -388,8 +388,6 @@ for this page. With the offer absent, omit it from all those places.
 When sales pause, keep a route for existing members and omit checkout.
 Leave Atom, the welcome, and the prayer wheel manifest alone.
 
-The site takes no details and makes no merchant or course request
-for the visitor.
 Use ordinary links with no referrer and no tracking parameters.
 A separate course origin serves all authenticated pages and their
 resources, including video. Keep guidance, prompts, and private
