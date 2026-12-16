@@ -65,14 +65,14 @@ message only for what it is and which working it names.
 | The held message | The act | The working |
 | --- | --- | --- |
 | a bare wish that is the locked statement of the working at stage `forming` | a build | that one |
-| a statement to work on, any other wish, "formulate" | a formulation | the one named; else the one at stage `forming`; else the next open place on the Wheel |
+| a statement to work on, any other wish, "formulate" | a formulation | the one named; else the one at stage `forming`; else the next casting on the Wheel |
 | "build", "the face" | a build | the one at stage `forming` whose statement is locked |
 | an observation that also asks what it is, "what is this", "read it" | a reading: the observation is kept first, and the circle stays open | the one at stage `wearing`, or `built`; else the one named |
 | an observation that does not ask what it is, "note", "jot" | an observation | the one at stage `wearing`, or `built` |
 | "interview" | an interview | the published working the operator names, where they name one; else the one at stage `wearing` |
 | "field notes", naming no published working | an interview | the one at stage `interviewed`; else the one at stage `wearing` |
 | "field notes" naming a working whose stage is `published`, or the re-pass named | the re-pass | the one named |
-| "open", "open the circle", or nothing more | waits on the operator's word | the next open place on the Wheel |
+| "open", "open the circle", or nothing more | waits on the operator's word | the next casting on the Wheel |
 | a request to cast a working's song, to keep its audio, to keep its cover and gather its package, or to cast it anew | a return | the one named |
 | a request to finish outstanding cognitive instructions | a return to finish the instructions | the named unpublished casting |
 | a request to send the song, the cognitive instructions, or both to the phone, including a repeat | a send | the named casting |
@@ -83,7 +83,7 @@ A session started inside `workings/<number>-<name>/` is on that working.
 Where the message fits two workings or none, ask the operator one question:
 which working.
 
-**A working cast again.** A working the operator casts again has a folder
+**A working cast again.** A station cast again has a folder
 for each casting, as `AGENTS.md` lays them out (`<number>-<name>`, then
 `<number>-<name>-2`). A published casting admits the re-pass, an interview,
 keeping a song's cover and gathering its package, a send, and a lookup
@@ -92,7 +92,7 @@ Where several castings fit the request, ask which before going on.
 `workings/<number>-<name>` in every skill means that casting's folder.
 Treat each other casting as another working. Where all castings are
 published and the act needs an unpublished one, say so in one line.
-The operator alone casts a working again, and the city lays its folder.
+The city lays each further casting's folder before its circle.
 
 **Published instructions.** Take any request for a published casting's
 instructions, including a send, as a lookup. Take the page address
@@ -113,12 +113,36 @@ spacing or closing punctuation, the act is that working's build. Otherwise,
 where `intent.md` is missing, holds no locked statement, or holds another,
 the wish is a statement to work on and the act is a formulation.
 
-**The published Wheel.** Where the act must name the next open place, or
+**The published Wheel.** Where the act must name the next casting, or
 is a formulation, load `archetypal-invocation` now and read the published
 Wheel by it. A build's renderers read it, in their own contexts.
 
-The next open place on the Wheel is the first working, in the Wheel's
-order, with neither an entry on escapewheel.org nor a folder here.
+**The next casting.** The circle rides the Wheel in sequence, and each
+station is cast again in its turn, whatever castings it already holds:
+the sequence itself is the circle's course, so a station's place on the
+Wheel alone sets its turn (the operator's decision of 16 December 2026).
+The next casting is at the station after the one last cast, in the
+Wheel's order.
+
+The station last cast is read from the folders here. This, run from the
+repository's root, lists them by the commit that laid each, newest first:
+
+```bash
+git log --no-renames --diff-filter=A --format= --name-only -- 'workings/*/working.toml'
+```
+
+Take the first path it lists whose folder stands here with its `stage`
+past `forming`; that folder's `number` is the station last cast. The
+station after it is the next the published Wheel lists, numbered as
+`archetypal-invocation` numbers them. After the Wheel's last station the
+sequence turns to the Hub's first, № 0.
+
+At that station, a casting at stage `forming` is the next casting. A
+station with no folder here is cast for the first time, and step 4 lays
+its folder. Where every casting of the station is past `forming`, the
+next is a further casting, whose folder the city lays, as **A working
+cast again** says; until it is laid, name the casting due in one line,
+and the circle waits for its folder.
 
 **The voice reference.** An act that writes site prose for an entry is a
 formulation, a build, an interview, or the re-pass. For any of the four,
@@ -234,9 +258,9 @@ Only a kept song adds `entry/song.md` and `entry/song-crafting.md`.
 An observation, interview, request about a song, or send keeps to
 its own row.
 
-**A new working's folder.** Where the act is a formulation and the working
-has no folder yet, lay it now; where the act waits on the operator's word,
-lay it once that word makes the act a formulation. Make
+**A new working's folder.** Where the act is a formulation and its station
+has no folder here yet, lay it now, or, where the act waits on the
+operator's word, once that word makes the act a formulation. Make
 `workings/<number>-<name>/`, the number unpadded and the name in lowercase
 kebab case with diacritics dropped (`10-sunnata`), with this
 `working.toml`, and commit it:

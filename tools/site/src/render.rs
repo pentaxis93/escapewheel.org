@@ -3993,7 +3993,7 @@ mod twin {
         // its strand in a braid, then, where it holds a face, its faces by
         // name alone, each a link to its entry, and its line after them. The
         // number stands with the station, never with a face, and is there
-        // for a reader that must find the next open place.
+        // for a reader that must count its way to the next station.
         let station_line = |station: &Station, strand: Option<&str>| {
             let (name, bookmark) = station_path(station).map_or_else(
                 || (format!("**{}**", station.name), String::new()),
