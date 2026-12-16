@@ -37,6 +37,11 @@ reason names that root alone. So the two are made apart, each by a renderer
 in a context of its own, and the structure is the guard: any rule of
 conduct is only a check on top of it.
 
+By the operator's decision of 16 December 2026, choose each rendering's
+form from the possibilities its atlas opens. Draw on its lineages and the
+full range of the medium to evoke this working's archetype and give its
+form room to emerge.
+
 A seed in `intent.md` is root material for both renderings: images,
 sensations and the archetype's physics. It holds root material alone, since
 `intent.md` is the one file both renderers read, and a plan for a dial or

@@ -80,10 +80,6 @@ transmuted: a statement sung outright wakes the censor at every hearing.
   Choose the rule so that the atlas's craft standards hold: a reading that
   would give answering lines very unlike lengths is folded, or given
   another carrier.
-- **The arc.** The working's strand sets it, the strand its station
-  stands in on the published Wheel. A working in a clearing strand
-  releases: it descends, thins and resolves into silence. A working in a
-  charging strand gathers: it builds, and its refrain returns stronger.
 - **Words of a watch from the statement alone.** The lyric and the title hold a word of a watch or
   of telling time (a dial, a rim, a hand, a sweep, a tick) only where the
   statement itself holds it.
@@ -116,7 +112,8 @@ its `song-notes.md` is private to it. Choose consciously across seven dimensions
 atlas's axes, so that consecutive songs keep moving, each in a posture of its own:
 
 1. **Lineage.**
-2. **Form.**
+2. **Form.** Draw on the atlas's grammars for ways the song can unfold
+   and end.
 3. **Voice.**
 4. **Rhythm, meter and tempo.**
 5. **Harmony and mode.**
@@ -127,9 +124,6 @@ atlas's axes, so that consecutive songs keep moving, each in a posture of its ow
    each recent song made under the mark, the form it gave the formula,
    write those forms into `song-notes.md` beside your own rule, and give
    the formula a reading, a carrier or a form none of them did.
-
-The arc is not an eighth choice. The strand sets it, and each of the seven
-is chosen so that the arc can be carried.
 
 ## Suno's Degrees of Freedom
 
@@ -230,8 +224,8 @@ seconds; one tune for every verse, for strophic; a short figure that
 repeats, for an ostinato; unhurried, flexible time, for rubato. A mode is
 carried by a genre that implies it, or held in the plan alone.
 
-Wording for the arc or the ending may stand in `style` at any notch above
-the core: it is not taken to be what stops a clip short.
+The song's movement or ending may be named in `style` at any notch above
+the core.
 
 ## Execution Workflow
 
@@ -263,8 +257,7 @@ the core: it is not taken to be what stops a clip short.
    tag seed; then work the mark again and compare it with the mark
    `intent.md` records, as `archetypal-invocation` says. Either way,
    orient in the published Wheel by `archetypal-invocation`, holding the
-   earlier songs and the strand the working's station stands in, which
-   sets the arc.
+   earlier songs.
 3. **Concept, Name & Transmute:** Load `references/sound_atlas.md`. Choose
    across the seven dimensions, contrasting the recent songs. State the mark's
    rule, by `archetypal-invocation`'s five requirements, and write to it the
@@ -406,7 +399,8 @@ a closing JSON block:
 
 - *The words:* which lines, by number, are not sung as written, and how
   each departs.
-- *The arc:* whether the song moves as its strand asks, and how it ends.
+- For *Movement and ending*, describe how the arrangement unfolds and
+  ends, and where it departs from the concept's choices about either.
 - *The listening test:* a line a listener could hum after one hearing; and
   anything theatrical, ceremonial or like a spell.
 - *The fit:* what in the recording departs from the concept: an
@@ -536,7 +530,8 @@ exact title case, with four items beneath it:
   both clauses, each with its letters and their positions.
 - *Tempo, meter, and key:* as measured, with the pulse as felt where the
   two differ.
-- *Arc and ending:* how the song moves for its strand, and how it ends.
+- Under *Arc and ending*, describe how the arrangement unfolds and ends in
+  the keeper.
 
 The whole group is held true to the recording by the entry's common rules.
 
