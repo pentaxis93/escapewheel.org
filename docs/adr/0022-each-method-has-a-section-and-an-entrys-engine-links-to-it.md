@@ -4,7 +4,13 @@ Date: 2026-12-07
 
 ## Status
 
-Accepted.
+Superseded in part
+
+[ADR 0031](0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md) supersedes this record on 16 December 2026 as to the Engine's link
+and its check: no surface shows an entry's Morphology, which holds the Engine
+item, so the item links nowhere and `tools/site/src/method.rs` is removed.
+What stands is each method's own section on the Method page, with its
+anchor. The text below is kept as it was decided.
 
 ## Context
 

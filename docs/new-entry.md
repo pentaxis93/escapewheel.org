@@ -138,7 +138,9 @@ Babbie, and not its repository on GitHub.
   `wear_closed`; and, where the working has a song, its `[song]` table.
 - `entry/`: one Markdown file for each section the operator publishes, named
   as this repository names them, and in this site's own form. `crafting.md`
-  is the section the operator's craft calls Morphology. Where the working
+  is the section the operator's craft calls Morphology, which the entry keeps
+  in its source and no surface shows
+  ([docs/site.md](site.md#the-morphology-stays-in-the-source)). Where the working
   has a song, `entry/` also holds `song.md`, its words or wordless vocalise
   where supplied, and `song-crafting.md`, the song's making, which is not a
   section of its own: section 5 joins it into `crafting.md`.
@@ -410,9 +412,9 @@ The draft is written in this site's own form, so the copy converts
 nothing: the Formulation opens with the statement of intent as a block
 quote (`> …`), and `crafting.md` is the name's line as a paragraph, then a
 list whose groups are named "Symbolic Reduction" and "Horological
-Transmutation" and, where the draft has a song, "Sonic Transmutation". The
-lists under the groups stand open on the page, and `site check` and the unit
-tests hold the two names.
+Transmutation" and, where the draft has a song, "Sonic Transmutation". No
+surface shows it, since the operator's decision of 2026-12-16: the file is
+the record of the making, which the craft reads back from this repository.
 
 An entry made under the letter wheel names `Engine: Spare Direct, letter
 wheel, single-sigil and archetypal, with <its launch>.` Its Symbolic
@@ -423,7 +425,7 @@ vowel counts. The Parametric encoding under each Transmutation states its
 rule, reading and carrier, including the origin, forward direction, scale,
 and form of the formula. Each rule takes every wish position in order and
 carries the formula whole, in a stated part, or by its count; its statement
-must suffice to work the values again from the published mark and find
+must suffice to work the values again from the mark and find
 them in the rendering. A song's item names any departure of the recording
 from the rule as stated. The rule and a wordless vocalise are given as
 made; other facts of sound remain the recording's.
@@ -441,12 +443,10 @@ Symbolic Reduction lacks, the song's Parametric encoding gives both
 clauses, letters and positions, before its rule, without changing the
 face's record.
 
-An entry writes no link on its Engine name: the site draws it from the
-name, by [the method mapping](site.md#the-method-page-and-the-engine-link).
-Read the Engine name against that mapping; `site check` refuses an Engine
-item naming no supported method with a section on the Method page. The
-ordinary Markdown check accepts both reduction forms; it does not verify
-their arithmetic. Read the kept letters, their order, and the positions
+An entry writes no link on its Engine name, and the site draws none, since
+no surface shows the Morphology
+([docs/site.md](site.md#the-method-page-and-the-engine-link)); nothing
+checks the name or the arithmetic. Read the kept letters, their order, and the positions
 against the statement and the Method page, then work each stated rule
 again. The glossary pass reads the new method's terms as well as the old.
 
@@ -478,9 +478,8 @@ rewritten until the entry is published. The joined `crafting.md` holds:
 Both are copied word for word, and nothing between them is written or
 reworded here. A `song-crafting.md` that is not a paragraph and that one
 item, or a `crafting.md` that has no list to set the item after, is a gap
-(section 10); the entry waits for it. `site check` holds the join to the
-format: an entry with a `[song]` holds the Sonic Transmutation once, and an
-entry without one holds none.
+(section 10); the entry waits for it. No check holds the join, since no
+surface shows it: read it.
 
 For a ready set, set `entry` to the public entry directory and run
 the following from this repository's root. At first publication omit

@@ -11,7 +11,6 @@ pub mod glossary;
 pub mod html;
 pub mod links;
 pub mod markdown;
-pub mod method;
 pub mod output;
 pub mod package;
 pub mod preview;

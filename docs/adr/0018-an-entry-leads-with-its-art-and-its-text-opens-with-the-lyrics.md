@@ -4,7 +4,7 @@ Date: 2026-12-05
 
 ## Status
 
-Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-12, and 2026-12-15.
+Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-12, 2026-12-15, and 2026-12-16.
 
 Amended 2026-12-06: the song and data stand beside the prose.
 
@@ -40,6 +40,10 @@ in part: as to the Song's place after Function and role, its clause that
 the Song's lyrics stand open under it, and its sentence that `SECTIONS`
 alone sets the order of the page, the twin, and the feed. What stands of
 ADR 0016 is below.
+
+Amended 2026-12-16 by [ADR 0031](0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md): the text's sections after the lyrics are
+Function and role, Operational synthesis, Formulation, Reflections, and Field
+notes. The Morphology stays in the source and no surface shows it.
 
 ## Context
 

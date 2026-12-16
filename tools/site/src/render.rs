@@ -3491,16 +3491,10 @@ fn chord_nav(entry: &Entry, of: &[&Kept], links: &Links) -> String {
 fn section(entry: &Entry, label: &str, text: &str, links: &Links) -> Result<String, String> {
     // A section's heading is its anchor, and carries a quiet link to
     // itself, so the section can be linked. A label the glossary
-    // defines, as Morphology, links to its term, unless its region has
-    // already linked it.
+    // defines links to its term, unless its region has already linked it.
     let named = links.named(&source::anchor(label), label);
     let anchor = section_anchor(label);
-    let text = if label == "Morphology" {
-        crate::method::linked(text)
-    } else {
-        text.to_owned()
-    };
-    let body = markdown::render_linked(&text, links)
+    let body = markdown::render_linked(text, links)
         .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
     Ok(format!(
         "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{named} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {}\">#</a></h2>\n{body}</section>\n",
@@ -3774,9 +3768,9 @@ fn entry_page(
             if face.is_some() { SHARE } else { "" },
         )
     };
-    // Then the sections, in their files' order.
+    // Then the sections it shows, in their files' order.
     let mut sections = String::new();
-    for (label, text) in &entry.sections {
+    for (label, text) in entry.shown() {
         let text = if *label == "Formulation" {
             let Some(text) = entry.commentary().filter(|text| !text.is_empty()) else {
                 continue;
@@ -4212,7 +4206,7 @@ mod twin {
                 );
             }
         }
-        for (label, text) in &entry.sections {
+        for (label, text) in entry.shown() {
             let text = if *label == "Formulation" {
                 let Some(text) = entry.commentary().filter(|text| !text.is_empty()) else {
                     continue;
@@ -4221,16 +4215,11 @@ mod twin {
             } else {
                 text.as_str()
             };
-            let text = if *label == "Morphology" {
-                crate::method::linked(text)
-            } else {
-                text.to_owned()
-            };
             let id = super::section_anchor(label);
             if crate::source::heading_anchor(label) != id {
                 let _ = write!(out, "\n<a id=\"{id}\"></a>\n");
             }
-            let _ = write!(out, "\n## {label}\n\n{}", ensure_newline(&text));
+            let _ = write!(out, "\n## {label}\n\n{}", ensure_newline(text));
         }
         let link = |e: &Entry| format!("[{}]({}index.md)", e.facts.name, entry_path(e));
         // A face with no station goes up to the Wheel, whose twin gives the
@@ -4576,12 +4565,7 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
         );
     }
     let section = |out: &mut String, label: &str, text: &str| -> Result<(), String> {
-        let text = if label == "Morphology" {
-            crate::method::linked(text)
-        } else {
-            text.to_owned()
-        };
-        let body = markdown::render_linked(&text, links)
+        let body = markdown::render_linked(text, links)
             .map_err(|e| format!("entries/{}: {label}: {e}", entry.slug))?;
         let _ = write!(out, "<h2>{}</h2>\n{body}", escape(label));
         Ok(())
@@ -4607,7 +4591,7 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
         }
     }
     out.push_str(&instructions_html(entry, false));
-    for (label, text) in &entry.sections {
+    for (label, text) in entry.shown() {
         let text = if *label == "Formulation" {
             let Some(text) = entry.commentary().filter(|text| !text.is_empty()) else {
                 continue;

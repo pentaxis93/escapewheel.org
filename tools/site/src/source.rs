@@ -13,7 +13,7 @@ use crate::package::{self, Package};
 
 /// The kinds of section an entry may hold, in their fixed order, each
 /// with its file name and its label. The order is the page's, the twin's,
-/// and the feed's.
+/// and the feed's, for the sections they show ([`Entry::shown`]).
 pub const SECTIONS: [(&str, &str); 6] = [
     ("function.md", "Function and role"),
     ("synthesis.md", "Operational synthesis"),
@@ -22,6 +22,11 @@ pub const SECTIONS: [(&str, &str); 6] = [
     ("reflections.md", "Reflections"),
     ("field-notes.md", "Field notes"),
 ];
+
+/// The section an entry keeps in its source and no surface shows: its
+/// Morphology, the record of its making, which the craft reads from the
+/// repository (the operator's decision of 2026-12-16).
+pub const RECORD: &str = "Morphology";
 
 /// The file beside an entry's `entry.toml` that holds its song's lyrics.
 pub const LYRICS: &str = "song.md";
@@ -328,6 +333,12 @@ pub struct Entry {
 }
 
 impl Entry {
+    /// The sections its page, twin and feed show, in their fixed order:
+    /// every one it holds but its [`RECORD`].
+    pub fn shown(&self) -> impl Iterator<Item = &(&'static str, String)> {
+        self.sections.iter().filter(|(label, _)| *label != RECORD)
+    }
+
     /// The site's own words before the quoted work on all three surfaces.
     #[must_use]
     pub fn instructions_intro(&self) -> String {

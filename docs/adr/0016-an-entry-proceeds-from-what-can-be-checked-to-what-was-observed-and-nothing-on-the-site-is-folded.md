@@ -17,6 +17,10 @@ that nothing on the site is folded; what it kept of ADR 0010; and the
 decision of 25 November 2026 on a section's anchor, for the six sections.
 The text below is kept as it was decided.
 
+[ADR 0031](0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md) supersedes it on 16 December 2026 as to the Morphology: the
+source keeps it and no surface shows it, so five of the six sections stand
+on the page, in the same order.
+
 Recorded on 2026-12-04 from the design of 3 December 2026, which gave
 the operator's decisions with their times and reasons and is no longer in
 the current tree.

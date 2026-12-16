@@ -84,6 +84,12 @@ Every decision below is the operator's of 2026-12-08, recorded with its reason
   follow it (meta level). Reason: the current Morphology sections are far too
   long and look machine-generated; they should read as short, pithy, and
   written with heart.
+  The operator's decision of 2026-12-16 supersedes the published half of
+  this: no surface shows an entry's Morphology, so the rewrite of every
+  published Morphology no longer serves the page. Reason: the section is very
+  long and adds nothing for the reader. The Morphology stays in the source as
+  the record of the making, and whether its form changes is not settled
+  there ([docs/site.md](../../site.md#the-morphology-stays-in-the-source)).
 - **Home page welcome (`site/copy/door.md`), paragraph 2.** The operator
   approved the revised second paragraph below, removing the hedging ("As I
   understand it"). Reason: to make the voice more confident and a little more

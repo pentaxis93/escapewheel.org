@@ -70,7 +70,8 @@ FACTS
 tab=$(printf '\t')
 # The first entry has all six sections, each a line made up for the tests, and
 # a song: the silent fixture, named by its bytes, with two stanzas of lyrics,
-# and the Morphology a song's entry holds.
+# and in its source the Morphology a song's entry holds, which no surface
+# shows.
 audio="$repo/tools/test/song/silence.mp3"
 song_sha=$(sha256sum "$audio" | cut -d' ' -f1)
 song_bytes=$(wc -c < "$audio" | tr -d ' ')

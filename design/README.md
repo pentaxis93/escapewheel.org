@@ -181,7 +181,7 @@ closed `<details>` and each of the Morphology's two lists in a fold of
 its own. The decision of 2026-12-03, that nothing on the site is folded, superseded the folds, and the decision of 2026-12-05
 the section's place.
 
-The Morphology of an entry with a song holds two lists, the Horological
-Transmutation's and the Sonic Transmutation's, open beside the list under the
-Symbolic Reduction, set alike, and the specimen shows both. None of this needs a script, and it takes its color and
-type from the tokens.
+No entry's page shows its Morphology, by the operator's decision of
+2026-12-16 ([the site's reference](../docs/site.md#the-morphology-stays-in-the-source)),
+so the specimen shows none. The lyrics and the instructions need no
+script, and take their color and type from the tokens.

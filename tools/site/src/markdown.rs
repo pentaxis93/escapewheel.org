@@ -317,51 +317,6 @@ pub fn lines(block: &str) -> String {
     )
 }
 
-/// The items of an entry's Morphology that name a making, each with the
-/// list of its specification under it: the face's, and the song's, its
-/// sibling from the same reduction. They stand open, as the Symbolic
-/// Reduction does (the operator's decision of 2026-12-03).
-pub const GROUPS: [&str; 2] = ["Horological Transmutation", "Sonic Transmutation"];
-
-/// The song's making, which an entry's Morphology holds exactly when the
-/// entry has a song.
-pub const SONIC: &str = GROUPS[1];
-
-/// The names of `groups` that `text` holds, in the text's order: each a
-/// top-level item so named with a list under it.
-#[must_use]
-pub fn grouped<'a>(text: &str, groups: &[&'a str]) -> Vec<&'a str> {
-    let Ok(events) = checked(text) else {
-        return Vec::new();
-    };
-    let mut lists = 0usize;
-    let mut found = Vec::new();
-    // The name of the top-level item that is open and whose list is not yet
-    // begun.
-    let mut armed: Option<&'a str> = None;
-    for event in merged(events) {
-        match &event {
-            Event::Start(Tag::List(_)) => {
-                lists += 1;
-                if lists == 2
-                    && let Some(name) = armed.take()
-                {
-                    found.push(name);
-                }
-            }
-            Event::End(TagEnd::List(_)) => lists = lists.saturating_sub(1),
-            Event::Start(Tag::Item) if lists == 1 => armed = None,
-            Event::Text(text) | Event::Code(text) if lists == 1 => {
-                if let Some(name) = groups.iter().find(|name| text.trim() == **name) {
-                    armed = Some(name);
-                }
-            }
-            _ => {}
-        }
-    }
-    found
-}
-
 /// `events` with each run of text events made one.
 fn merged(events: Vec<Event<'_>>) -> Vec<Event<'_>> {
     let mut merged: Vec<Event> = Vec::new();
@@ -757,65 +712,6 @@ mod tests {
         assert!(blocks[0].contains("href=\"/glossary/#hub\""));
         assert!(!blocks[1].contains("href="));
         assert_eq!(named(text), [true, false, false]);
-    }
-
-    #[test]
-    fn a_group_is_a_top_level_item_named_exactly_with_a_list_under_it() {
-        let groups = ["Transmutation", "Sonic"];
-        assert_eq!(
-            grouped(
-                "- Reduction\n  - Clauses: one.\n- Transmutation\n  - Palette: two.\n- Sonic\n  - Voice: three.\n",
-                &groups
-            ),
-            ["Transmutation", "Sonic"]
-        );
-        assert_eq!(
-            grouped("- Transmutation\n  - Palette: one.\n- Sonic\n", &groups),
-            ["Transmutation"],
-            "an item with no list is none"
-        );
-        assert_eq!(
-            grouped("- Reduction\n  - Clauses: one.\n", &groups),
-            Vec::<&str>::new()
-        );
-        assert_eq!(
-            grouped("Transmutation\n\n  - Palette: one.\n", &groups),
-            Vec::<&str>::new(),
-            "a name in a paragraph is none"
-        );
-        assert_eq!(
-            grouped(
-                "- Reduction\n  - Transmutation\n    - Palette: one.\n",
-                &groups
-            ),
-            Vec::<&str>::new(),
-            "a name below the top level is none"
-        );
-        assert_eq!(
-            grouped("- Transmutation and more\n  - Palette: one.\n", &groups),
-            Vec::<&str>::new(),
-            "a name is named exactly"
-        );
-    }
-
-    #[test]
-    fn every_published_morphology_names_its_horological_transmutation() {
-        let entries = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../entries");
-        let mut count = 0;
-        for dir in std::fs::read_dir(&entries).unwrap() {
-            let path = dir.unwrap().path().join("crafting.md");
-            if let Ok(text) = std::fs::read_to_string(&path) {
-                // Whether it holds `SONIC` follows the entry's `[song]`,
-                // which the check holds; the Horological stands in each.
-                assert!(
-                    grouped(&text, &GROUPS).contains(&GROUPS[0]),
-                    "{}",
-                    path.display()
-                );
-                count += 1;
-            }
-        }
-        assert!(count > 0);
     }
 
     #[test]

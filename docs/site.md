@@ -379,6 +379,9 @@ An entry holds:
   as Statement of intent), `crafting.md`, `reflections.md`, `field-notes.md`.
   An entry holds only the sections the operator chooses to publish: a
   section it does not hold has no file, and the page leaves no gap.
+  `crafting.md`, the Morphology, is held in the source alone, and no
+  surface shows it
+  ([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
   The Markdown is text alone:
   no raw HTML and no images.
 
@@ -390,8 +393,10 @@ An entry holds:
   station holds one, the face's data, the tags, and the Share key; then the
   sections in the order of the list above, from what can be checked to what
   was only observed, each open under its heading and anchor: Function and
-  role, Operational synthesis, Formulation, Morphology, Reflections, and
-  Field notes. On a wide screen the art stands in a column of its own, to the
+  role, Operational synthesis, Formulation, Reflections, and Field notes.
+  The Morphology stood between the Formulation and the Reflections until
+  the operator's decision of 2026-12-16, which takes it off every surface
+  ([The Morphology stays in the source](#the-morphology-stays-in-the-source)). On a wide screen the art stands in a column of its own, to the
   left, and is held in view while the text scrolls; the head and the text
   stand beside it. Every entry has this one layout: an entry without a song
   has its face alone in the art, and its text opens with its facts.
@@ -509,13 +514,15 @@ An entry holds:
   the reason of the second, that no field note becomes testimony, stands. A
   list that reads badly on a small screen is mended by editing it.
 
-  The Morphology's lists stand open: under "Symbolic Reduction", under
+  The Morphology's lists stood open: under "Symbolic Reduction", under
   "Horological Transmutation", and, for an entry with a song, under "Sonic
-  Transmutation" ([The song's making](#the-songs-making) gives it). The two
-  groups' names are written exactly so, and `site check` and the unit tests
-  hold them.
+  Transmutation" ([The song's making](#the-songs-making) gives it), and
+  `site check` and the unit tests held the two groups' names. The
+  operator's decision of 2026-12-16 takes the Morphology off every surface,
+  and the rule and its check go with it
+  ([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
 
-  A link to a section, as `/entries/9-unison/#crafting`, arrives by the
+  A link to a section, as `/entries/9-unison/#formulation`, arrives by the
   browser alone. `site/unfold.js`, the script that opened a closed disclosure
   for a link, was the operator's decision of 2026-12-02, and the decision of
   2026-12-03 supersedes it: the script is removed with the disclosures.
@@ -535,7 +542,8 @@ An entry holds:
   `updated` follow its entry ([The two orders](#the-two-orders)).
   Search is one record for the entry. It holds the song's title and
   credit, its lyrics, the instructions once, the Statement of intent,
-  and the rendered prose sections in the page's order. It omits the
+  and the rendered prose sections in the page's order, which hold no
+  Morphology (the operator's decision of 2026-12-16). It omits the
   instructions' heading, introduction, and date. The statement enters
   once from under the art, and Formulation contributes its commentary. The earlier rule,
   that the head's statement was left out because Formulation held it, is
@@ -657,6 +665,42 @@ by hand. Every later prayer's number, its
 line's position, then moves by one, which nothing reads but Prayer Wheel's
 own log.
 `target/bin/site check` proves all of this.
+
+### The Morphology stays in the source
+
+An entry's Morphology, its `crafting.md`, is kept in the source and shown
+on no surface: not on the entry's page, in its Markdown twin, in the feed,
+or in search, which reads the page. This is the operator's decision of
+2026-12-16 (11:12Z), with their reason: the section is very long and adds
+nothing for the reader, and it draws the eye from what matters on each page.
+
+The file stays the record of the working's making, as the circle writes
+it: the Engine, the Symbolic Reduction, the Horological Transmutation, and,
+for an entry with a song, the Sonic Transmutation joined into it from
+`song-crafting.md`. The craft reads the earlier makings there, in the
+circle's checkout of this repository at
+`.agents/escapewheel.org/entries/<n>-<face>/crafting.md`, where it read them
+from the published entries before. Whether the circle keeps writing a
+Morphology is not part of this decision.
+
+`source::RECORD` names the section, and `Entry::shown` gives every other
+section an entry holds, which the page, the twin and the feed render in
+the order of the list above. The page holds no `#crafting` anchor. The rules
+that held the published section go with it: the Engine's link to the Method
+page and its check, the Sonic Transmutation that a song's entry had to hold,
+the voice's check, and the check that the Markdown is text alone. A
+`crafting.md` is still a file an entry may hold.
+
+It supersedes the published half of the operator's decisions of 2026-12-02
+(05:39Z), that the record shows the face's and the song's makings side by
+side ([The song's making](#the-songs-making)), and of 2026-12-03, that the
+Morphology's lists stand open on the page; and the rewrite of every
+published Morphology to be short and pithy, which the
+[wheel-page design](superpowers/specs/2026-12-08-wheel-page-design.md) set
+on 2026-12-08. The record half of the decision of 2026-12-02 stands: later
+songs read the earlier songs' sound, now from `crafting.md`.
+[ADR 0031](adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md)
+records the decision.
 
 ### A face's own page
 
@@ -807,6 +851,15 @@ site is folded, supersedes both. The twin and the feed carry them as the page
 does. An entry without a song holds neither the song's block nor a Sonic
 Transmutation.
 
+The operator's decision of 2026-12-16 takes the Morphology off every
+surface ([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
+It supersedes the published half of the decisions of 2026-12-02 and
+2026-12-03 above: the three groups stand side by side in `crafting.md`
+still, and the circle still writes the song's group there, but no page,
+twin, feed or search shows them. The record half stands: the craft reads
+the earlier songs' sound from `crafting.md` in its checkout of this
+repository, in place of the published entries.
+
 #### What `site check` and the commands prove
 
 `target/bin/site check` refuses:
@@ -815,14 +868,17 @@ Transmutation.
   is not 64 lowercase hex digits, or a size of 0 or above 20 MiB;
 - a `song.md` with no `[song]`, and a `song.md` that renders no verse,
   whether words or vowel lines; blank files and invisible Markdown fail;
-- an entry with a `[song]` whose Morphology does not hold a Sonic
-  Transmutation with its list, once, and an entry with no `[song]` whose
-  Morphology holds one, so that every published song says how it was made,
-  and an entry with a song may not leave its Morphology out;
 - an audio file anywhere under `entries/`, by its extension (`.mp3`, `.m4a`,
   `.aac`, `.ogg`, `.oga`, `.opus`, `.flac`, `.wav`, `.aif`, `.aiff`) or by
   an MP3 or ID3 start; and
 - an audio setting that is not a path of the form above.
+
+It refused an entry with a `[song]` whose Morphology did not hold a Sonic
+Transmutation with its list, once, and an entry with no `[song]` whose
+Morphology held one, so that every published song said how it was made.
+The rule held the page, and the operator's decision of 2026-12-16, that no
+surface shows the Morphology, removes it
+([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
 
 Before a file is placed, `target/bin/site song <file>` reads an MP3 that is
 in no repository, by the rule the host holds at its own door, so that a file
@@ -1385,6 +1441,15 @@ lessons are independent of this render. The [course procedure](course.md)
 covers opening, pausing, and withdrawing the offer.
 
 ## The method page and the Engine link
+
+The operator's decision of 2026-12-16 takes the Morphology, which holds
+the Engine item, off every surface
+([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
+The Method page keeps its sections and anchors. The Engine's link, the
+check of its name against the Method page, `tools/site/src/method.rs`, and
+the glossary's Engine and Morphology terms go with the section; the page
+no longer says that an entry records its reduction, its Engine or its
+rule. What follows records the link as it stood.
 
 `site/copy/method.md` gives the shared rule and the two operations once,
 distinguishes the two renderings of the mark from the cognitive

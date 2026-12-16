@@ -4,7 +4,11 @@ Date: 2026-12-02
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-16.
+
+Amended 2026-12-16 by [ADR 0031](0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md): no surface shows an entry's Morphology, so
+`site check` no longer holds a Sonic Transmutation beside a `[song]`. The
+song's making stays in `crafting.md`, where later songs read it.
 
 Recorded on 2026-12-03 from the bridges design
 ([2026-12-02-bridges-structure-design.md](../superpowers/specs/2026-12-02-bridges-structure-design.md)),

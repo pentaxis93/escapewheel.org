@@ -659,12 +659,6 @@ at = "The entry \"electric potential\", the sentence beginning \"Physically\""
 rung = 2
 
 [[term]]
-name = "Engine"
-forms = ["Engine"]
-definition = "The pairing an entry's Morphology names: its method of reduction, *Spare Direct* or *Spare Direct, letter wheel*, with single-sigil and archetypal as qualifiers, and its launch, such as the Kinetic Watch-Mounted Sweep. The method's name links to its section on [the Method page](/method/)."
-own = true
-
-[[term]]
 name = "Equipotential"
 forms = ["equipotential"]
 definition = "A place where the electric potential is constant: an equipotential surface in three dimensions, an equipotential line in two, and, used as a noun, that line or surface itself; no work is required to move a charge along one ([OpenStax, *University Physics Volume 2*, 7.5](https://openstax.org/books/university-physics-volume-2/pages/7-5-equipotential-surfaces-and-conductors)). Here Thermal's notes use the word figuratively, for a state of practice with no pull in either direction."
@@ -776,7 +770,7 @@ rung = 2
 [[term]]
 name = "Horological transmutation"
 forms = ["Horological Transmutation", "Horological transmutation", "horological transmutation", "Transmutation Gate", "transmutation", "Transmute"]
-definition = "The face's part of the second operation of [the method](/method/): the reduction takes form in a dial's geometry, rings, hands, counts, and motion, until the face passes the Glance Test. Spare Direct carries letter counts; the letter wheel carries the mark by the entry's stated rule. A song has its own Sonic Transmutation."
+definition = "The face's part of the second operation of [the method](/method/): the reduction takes form in a dial's geometry, rings, hands, counts, and motion, until the face passes the Glance Test. Spare Direct carries letter counts; the letter wheel carries the mark by a stated rule. A song has its own Sonic Transmutation."
 own = true
 
 [[term]]
@@ -1022,12 +1016,6 @@ at = "headword and first numbered sense"
 rung = 2
 
 [[term]]
-name = "Morphology"
-forms = ["Morphology", "morphology"]
-definition = "The section of an entry that specifies its making: the Engine, the statement's Symbolic Reduction, and the face's Horological Transmutation, with Sonic Transmutation where there is a song. The reduction gives counts under Spare Direct or the mark under the letter wheel; the transmutations say how the face and the song carry it."
-own = true
-
-[[term]]
 name = "Mysterious clock or watch"
 forms = ["mystery hour and minute hands", "mystery hands"]
 definition = "A clock or watch whose hands appear to float in mid-air over a transparent dial, since they are painted or fixed on two crystal or sapphire discs whose edges are moved by a chain or an invisible wheel connected to the movement in the base or the case middle ([Berner's dictionary, \"mysterious\"](https://dictionary.fhs.swiss/xhr/definition.php?id=2305&lang=en&i=0)). Its invention was attributed to the conjurer Jean-Eugène Robert-Houdin, who is said to have made it in 1840, and Cartier took it into its collection from 1912. The [Fondation de la Haute Horlogerie](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/mysterious-clock-or-watch) gives it as a system patented by Armand Schwob et Frères on January 24, 1889, inspired by Robert-Houdin's clocks, in which transparent crystal discs carry the hands and are driven by pinions concealed inside the case frame. Here Diaphane's hour and minute hands are drawn so, orbiting the outer field with no central pinion or shaft, and its notes call them mystery hands."
@@ -1165,7 +1153,7 @@ rung = 1
 [[term]]
 name = "Parametric encoding"
 forms = ["Parametric encoding", "parametric encoding"]
-definition = "The mapping from a reduction to the features that carry it. Under [Spare Direct](/method/#spare-direct), letter counts enter a dial's segments, notches, rungs, or pins, or a song's structure. Under [the letter wheel](/method/#the-letter-wheel), a fixed rule joins a reading of the mark's positions to a carrier in the face or the song; each transmutation states its rule in an item of this name."
+definition = "The mapping from a reduction to the features that carry it. Under [Spare Direct](/method/#spare-direct), letter counts enter a dial's segments, notches, rungs, or pins, or a song's structure. Under [the letter wheel](/method/#the-letter-wheel), a fixed rule joins a reading of the mark's positions to a carrier in the face or the song."
 own = true
 
 [[term]]
@@ -1484,7 +1472,7 @@ own = true
 [[term]]
 name = "Sonic transmutation"
 forms = ["Sonic Transmutation"]
-definition = "The song's part of the second operation of [the method](/method/). The reduction that takes form on the dial takes form in sound as well. In a letter-wheel song, the Parametric encoding states how the mark is carried in the song and where the recording departs from the rule."
+definition = "The song's part of the second operation of [the method](/method/). The reduction that takes form on the dial takes form in sound as well. In a letter-wheel song, a parametric encoding of its own carries the mark in the song."
 own = true
 
 [[term]]

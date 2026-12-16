@@ -555,16 +555,16 @@ fn sections_are_text_alone() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     write(
         s.path(),
-        "entries/0-salt-and-void/crafting.md",
+        "entries/0-salt-and-void/reflections.md",
         "![the face](face.png)\n",
     );
-    has(s.path(), "Morphology: it holds an image");
+    has(s.path(), "Reflections: it holds an image");
     write(
         s.path(),
-        "entries/0-salt-and-void/crafting.md",
+        "entries/0-salt-and-void/reflections.md",
         "<div>x</div>\n",
     );
-    has(s.path(), "Morphology: it holds raw HTML");
+    has(s.path(), "Reflections: it holds raw HTML");
 }
 
 #[test]
@@ -2181,48 +2181,56 @@ fn an_entry_may_have_a_song() {
 }
 
 #[test]
-fn a_songs_making_stands_beside_its_song_alone() {
-    let said = format!(
-        "entries/{SALT}/crafting.md: an entry with a song says how it was made, once, in its Morphology's Sonic Transmutation with its list"
-    );
-    let group = "- Sonic Transmutation\n  - Made up: for the tests.\n";
-    let base = "- Symbolic Reduction\n  - Clauses: made up.\n- Horological Transmutation\n  - Palette: made up.\n";
-    for (case, crafting) in [
-        ("no Sonic Transmutation", Some(base.to_owned())),
-        (
-            "a Sonic Transmutation with no list",
-            Some(format!("{base}- Sonic Transmutation\n")),
-        ),
-        (
-            "a Sonic Transmutation twice",
-            Some(format!("{base}{group}{group}")),
-        ),
-        ("no crafting.md", None),
+fn the_morphology_is_held_by_no_rule_of_the_page() {
+    // No surface shows the Morphology, so what the page asks of a section
+    // is not asked of it: its Markdown, its Engine, the song's making in
+    // it, and the voice.
+    let file = format!("entries/{SALT}/crafting.md");
+    for crafting in [
+        "![the face](face.png)\n",
+        "<div>x</div>\n",
+        "- Engine: Another method.\n",
+        "- Symbolic Reduction\n  - Clauses: made up.\n",
+        "K chose copper for the hands.\n",
     ] {
         let s = sung();
-        match crafting {
-            Some(text) => write(s.path(), &format!("entries/{SALT}/crafting.md"), &text),
-            None => fs::remove_file(s.path().join(format!("entries/{SALT}/crafting.md"))).unwrap(),
-        }
-        let found = problems(s.path());
-        assert!(
-            found.iter().any(|p| p.contains(&said)),
-            "{case}: {found:#?}"
+        write(s.path(), &file, crafting);
+        assert_eq!(problems(s.path()), Vec::<String>::new(), "{crafting}");
+        assert_eq!(
+            site::check::voice(s.path()),
+            Vec::<String>::new(),
+            "{crafting}"
         );
     }
-
+    let s = sung();
+    fs::remove_file(s.path().join(&file)).ok();
+    assert_eq!(
+        problems(s.path()),
+        Vec::<String>::new(),
+        "a song needs no Morphology"
+    );
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     write(
         s.path(),
-        &format!("entries/{SALT}/crafting.md"),
-        &format!("{base}{group}"),
+        &file,
+        "- Sonic Transmutation\n  - Made up: for the tests.\n",
     );
-    has(
+    assert_eq!(
+        problems(s.path()),
+        Vec::<String>::new(),
+        "nor its absence one"
+    );
+    write(
         s.path(),
-        &format!(
-            "entries/{SALT}/crafting.md: a Sonic Transmutation stands beside a [song] in entry.toml, and this entry has none"
-        ),
+        &format!("entries/{SALT}/function.md"),
+        "K chose copper for the hands.\n",
+    );
+    assert!(
+        site::check::voice(s.path())
+            .iter()
+            .any(|p| p.contains("breaks clause 3")),
+        "a shown section is still held"
     );
 }
 
@@ -2709,7 +2717,10 @@ fn the_facets_notes_are_read_and_judged_as_any_text() {
 fn the_notes_and_the_reflections_are_read_as_a_witness() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    for (file, _) in site::source::SECTIONS {
+    for (file, label) in site::source::SECTIONS {
+        if label == site::source::RECORD {
+            continue;
+        }
         let rel = format!("entries/0-salt-and-void/{file}");
         let witness = matches!(file, "field-notes.md" | "reflections.md");
         write(s.path(), &rel, "K watched the second hand.\n");
@@ -2882,61 +2893,6 @@ fn a_wordless_vocalise_is_a_lyric_and_keeps_its_song() {
         "Ah oh\nEe ah\n\nOo\n",
     );
     assert_eq!(problems(s.path()), Vec::<String>::new());
-}
-
-#[test]
-fn an_engine_names_a_method_with_a_section_and_no_authored_link() {
-    let s = site();
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let file = "entries/0-salt-and-void/crafting.md";
-    for engine in [
-        "Spare Direct on a verbless archetype, with a Kinetic Watch-Mounted Sweep.",
-        "Spare Direct, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.",
-        "Spare Direct, letter wheel, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.",
-    ] {
-        write(s.path(), file, &format!("- Engine: {engine}\n"));
-        assert_eq!(problems(s.path()), Vec::<String>::new(), "{engine}");
-    }
-    for engine in [
-        "Another method.",
-        "Spare Directly.",
-        "Spare Direct, letter wheels.",
-        "[Spare Direct](/method/#spare-direct).",
-        "[Spare Direct](/method/#spare-direct) and Spare Direct.",
-        "`Spare Direct`.",
-        "",
-    ] {
-        write(s.path(), file, &format!("- Engine: {engine}\n"));
-        has(s.path(), "an Engine item must name a supported method");
-    }
-    write(s.path(), file, "- Engine: Spare Direct, letter wheel.\n");
-    let copy = fs::read_to_string(s.path().join("site/copy/method.md")).unwrap();
-    write(
-        s.path(),
-        "site/copy/method.md",
-        &copy.replace("## The letter wheel", "## Another method"),
-    );
-    has(s.path(), "an Engine item must name a supported method");
-}
-
-#[test]
-fn a_reductions_letters_pass_and_the_same_capital_as_a_word_is_refused() {
-    let s = site();
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let file = "entries/0-salt-and-void/crafting.md";
-    for reduction in [
-        "- Symbolic Reduction\n  - Clauses: SEEK K NOW (S E K N O W, 6).\n",
-        "- Symbolic Reduction\n  - SOI: SEEK K NOW.\n  - The mark:\n    - SEEK K NOW → S 18 · E 4 · K 10 · N 13 · O 14 · W 22.\n",
-    ] {
-        write(s.path(), file, reduction);
-        assert_eq!(site::check::voice(s.path()), Vec::<String>::new());
-    }
-    write(s.path(), file, "K chose copper for the hands.\n");
-    assert!(
-        site::check::voice(s.path())
-            .iter()
-            .any(|p| p.contains("breaks clause 3"))
-    );
 }
 
 #[test]

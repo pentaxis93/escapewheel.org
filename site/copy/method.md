@@ -32,11 +32,11 @@ Three consequences follow.
    its form for ambient mode is a further reduction. A song's making is
    Sonic Transmutation.
 
-Each entry is a worked example: the statement, its reduction, and the form
-that carries it. In *The Book of Pleasure* (1913), Spare asks that the
-sigil's form, whenever it comes to mind outside the magical act, be met
-with "a deliberate striving to forget it"; the Wheel publishes every
-encoding.
+Each entry is a worked example: the statement and the forms that carry
+it. In *The Book of Pleasure* (1913), Spare asks that the sigil's form,
+whenever it comes to mind outside the magical act, be met with "a
+deliberate striving to forget it"; the Wheel publishes every face and
+song.
 
 The face and the song are two renderings of the same mark.
 The cognitive instructions are a third part of the working. They draw
@@ -49,19 +49,16 @@ act of attention may be to imagine four paws gathering under one back.
 Spare Direct is the Wheel's method of reduction by counts. The statement
 is divided into clauses, and each letter is kept once within its clause.
 The remaining letters are counted by clause and as consonants and vowels;
-these counts are the symbolic primitive encoded in the dial. The entry's
-Symbolic Reduction also records the core payload, the statement without
-its formula, and the full unique set, the letters kept once across the
-whole statement. A song made from this reduction takes its counts too.
-
-Entries made by this method keep its name in their Engine item. Their
-Morphologies give the counts and the forms that carry them.
+these counts are the symbolic primitive encoded in the dial. The
+reduction also records the core payload, the statement without its
+formula, and the full unique set, the letters kept once across the whole
+statement. A song made from this reduction takes its counts too.
 
 ## The letter wheel
 
 The letter wheel is the Wheel's method in which reduction ends in the
 mark: two sequences of positions, one for the formula and one for the
-wish. Its Engine is named *Spare Direct, letter wheel*.
+wish.
 
 The alphabet stands in order on a circle of 26 positions, A at 0 and Z at
 25. Forward runs from A toward Z, then from Z on to A. This order fixes no
@@ -95,8 +92,7 @@ For example, the wish THE STRENGTH OF A TIGER gives:
 THE STRENGTH OF A TIGER → T 19 · H 7 · E 4 · S 18 · R 17 · N 13 · G 6 · O 14 · F 5 · A 0 · I 8
 ```
 
-The mark is the two sequences of positions alone. The entry gives their
-letters beside them so that each position can be checked. Clause counts,
+The mark is the two sequences of positions alone. Clause counts,
 the core payload, the full unique set, and consonant and vowel counts are
 no longer separate results of reduction. Each clause's length remains
 visible as its number of positions.
@@ -104,9 +100,7 @@ visible as its number of positions.
 ### The rendering's rule
 
 The second operation is no longer a dial's alone. The face and the song
-each carry the mark by a rule stated in their own *Parametric encoding*
-item: under Horological Transmutation for the face, and under Sonic
-Transmutation for the song.
+each carry the mark by a rule of their own, its parametric encoding.
 
 A rule joins a reading to a carrier. The reading draws numbers from the
 positions: a position itself, the step forward between neighbors, a
@@ -118,15 +112,16 @@ Every position of the wish enters the rule, in the mark's order. The
 formula is also carried, whole, in a stated part, or by its count. The
 rule is fixed: once its origin, direction, scale, and treatment of the
 formula are stated, every value follows. A reading by neighboring pairs
-says whether the last returns to the first. The entry states enough to
-work the rule again from the mark and find its values in the face or the
-song. This makes the rendering checkable; it need not allow the letters
-to be recovered from it.
+says whether the last returns to the first. The rule is stated fully
+enough to be worked again from the mark, and its values found in the face
+or the song. This makes the rendering checkable; it need not allow the
+letters to be recovered from it.
 
 A wordless song gives its vocalise as its lyric: the open-vowel lines,
 line by line and stanza by stanza, as they were sent to be sung. Its rule
 rests on those lines, which listening alone cannot establish. Where the
-recording departs from a song's stated rule, the entry names the departure.
+recording departs from a song's stated rule, the departure is named with
+the rule.
 
 ### Figures and their attributions
 

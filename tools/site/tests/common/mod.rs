@@ -331,8 +331,7 @@ pub fn fact(root: &Path, entry: &str, line: &str) {
 }
 
 /// Gives an entry the silent fixture as its song, with these lyrics
-/// where given: its `[song]` table and its `song.md`, and its
-/// Morphology's Sonic Transmutation, made up, after its other groups.
+/// where given: its `[song]` table and its `song.md`.
 /// It appends `[song]` to `entry.toml`, so call it after the entry's other
 /// facts: a later `fact` would land inside the table.
 pub fn song(root: &Path, entry: &str, lyrics: Option<&str>) {
@@ -349,16 +348,6 @@ pub fn song(root: &Path, entry: &str, lyrics: Option<&str>) {
     if let Some(lyrics) = lyrics {
         write(root, &format!("entries/{entry}/song.md"), lyrics);
     }
-    let crafting = root.join(format!("entries/{entry}/crafting.md"));
-    let mut text = fs::read_to_string(&crafting).unwrap_or_else(|_| {
-        "- Symbolic Reduction\n  - Clauses: made up.\n- Horological Transmutation\n  - Palette: made up.\n"
-            .to_owned()
-    });
-    if !text.ends_with('\n') {
-        text.push('\n');
-    }
-    text.push_str("- Sonic Transmutation\n  - Made up: for the tests.\n");
-    fs::write(crafting, text).unwrap();
 }
 
 /// Replaces `site/tags.toml` with `toml`.

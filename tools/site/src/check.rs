@@ -266,7 +266,7 @@ pub fn texts(root: &Path) -> Vec<Text> {
             Elsewhere,
         );
         for (file, label) in source::SECTIONS {
-            if let Some((_, words)) = entry.sections.iter().find(|(name, _)| *name == label) {
+            if let Some((_, words)) = entry.shown().find(|(name, _)| *name == label) {
                 let place = if matches!(file, "field-notes.md" | "reflections.md") {
                     Witness
                 } else {
@@ -547,7 +547,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     // Each tag's page, with the tag that first took it.
     let mut pages: BTreeMap<String, String> = BTreeMap::new();
     let mut ready = Vec::new();
-    let method_copy = fs::read_to_string(root.join("site/copy/method.md")).unwrap_or_default();
     for entry in entries {
         let at = format!("entries/{}", entry.slug);
         let f = &entry.facts;
@@ -580,18 +579,9 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             }
         }
         check_instructions(&entry, &at, &mut problems);
-        for (label, text) in &entry.sections {
+        for (label, text) in entry.shown() {
             if let Err(e) = markdown::render(text) {
                 problems.push(format!("{at}: {label}: {e}"));
-            }
-        }
-        for (label, text) in &entry.sections {
-            if *label == "Morphology" {
-                problems.extend(
-                    crate::method::problems(text, &method_copy)
-                        .into_iter()
-                        .map(|problem| format!("{at}/crafting.md: {problem}")),
-                );
             }
         }
         problems.extend(song(&at, &entry));
@@ -1094,9 +1084,8 @@ fn shows_verse(html: &str) -> bool {
     })
 }
 
-/// What an entry's song, its lyrics, and its making must hold: the table's
-/// fields, the lyrics beside a `[song]` alone and never empty, and a Sonic
-/// Transmutation in its Morphology exactly when it has a song.
+/// What an entry's song and its lyrics must hold: the table's fields, and
+/// the lyrics beside a `[song]` alone and never empty.
 fn song(at: &str, entry: &Entry) -> Vec<String> {
     let mut out = Vec::new();
     if let Some(lyrics) = &entry.lyrics {
@@ -1143,24 +1132,6 @@ fn song(at: &str, entry: &Entry) -> Vec<String> {
                 "{at}: a song's bytes are its file's size, above nothing and at most 20 MiB"
             ));
         }
-    }
-    let crafting = entry
-        .sections
-        .iter()
-        .find(|(label, _)| *label == "Morphology")
-        .map_or("", |(_, text)| text.as_str());
-    let sonic = markdown::grouped(crafting, &markdown::GROUPS)
-        .into_iter()
-        .filter(|label| *label == markdown::SONIC)
-        .count();
-    match (&entry.facts.song, sonic) {
-        (Some(_), 1) | (None, 0) => {}
-        (Some(_), _) => out.push(format!(
-            "{at}/crafting.md: an entry with a song says how it was made, once, in its Morphology's Sonic Transmutation with its list"
-        )),
-        (None, _) => out.push(format!(
-            "{at}/crafting.md: a Sonic Transmutation stands beside a [song] in entry.toml, and this entry has none"
-        )),
     }
     out
 }

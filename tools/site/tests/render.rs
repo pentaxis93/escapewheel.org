@@ -966,7 +966,7 @@ fn the_specimen_shows_the_named_statement_and_no_disclosure() {
 }
 
 #[test]
-fn the_specimen_shows_the_song_and_the_morphologys_lists_open() {
+fn the_specimen_shows_the_song_and_no_morphology() {
     let s = site();
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
@@ -1014,26 +1014,8 @@ fn the_specimen_shows_the_song_and_the_morphologys_lists_open() {
         !specimen.contains("<details") && !specimen.contains("<summary"),
         "{specimen}"
     );
-    // The Morphology shows both makings' lists open, as the list under
-    // "Symbolic Reduction" is. The lists are judged inside the Morphology's
-    // section alone.
-    let at = specimen
-        .find("<h2 class=\"label\">Morphology</h2>")
-        .unwrap_or_else(|| panic!("the specimen lacks the Morphology: {specimen}"));
-    let morphology = &specimen[at..];
-    let morphology = &morphology[..morphology
-        .find("</section>")
-        .expect("the Morphology's section ends")];
-    assert!(
-        !morphology.contains("<details") && !morphology.contains("<summary"),
-        "{morphology}"
-    );
-    for making in ["Horological Transmutation", "Sonic Transmutation"] {
-        assert!(
-            morphology.contains(&format!("<li>{making}\n<ul>\n<li>")),
-            "the {making}'s list is not open: {morphology}"
-        );
-    }
+    // No entry's page shows its Morphology, so the specimen shows none.
+    assert!(!specimen.contains("Morphology"), "{specimen}");
 }
 
 #[test]
@@ -1355,7 +1337,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
 /// 2026-12-02): an entry's twin carries every section it holds, each
 /// under its label, whole, whatever the page folds.
 #[test]
-fn an_entrys_twin_holds_every_section_it_holds() {
+fn an_entrys_twin_holds_every_section_it_shows() {
     let s = site();
     common::two_parts(s.path());
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
@@ -1370,6 +1352,11 @@ fn an_entrys_twin_holds_every_section_it_holds() {
     rendered(s.path(), &out, true);
     let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
     for (file, label) in site::source::SECTIONS {
+        if label == site::source::RECORD {
+            assert!(!twin.contains(label), "{label} is not shown: {twin}");
+            assert!(!twin.contains(file), "{file} is not shown: {twin}");
+            continue;
+        }
         assert!(
             twin.contains(&format!("\n## {label}\n")),
             "{label} is a heading: {twin}"
@@ -1605,7 +1592,7 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
 }
 
 #[test]
-fn the_morphologys_lists_stand_open() {
+fn the_morphology_stays_in_the_source_and_no_surface_shows_it() {
     let s = site();
     common::two_parts(s.path());
     common::glossary(s.path(), common::TWO_TERMS);
@@ -1613,28 +1600,42 @@ fn the_morphologys_lists_stand_open() {
     common::write(
         s.path(),
         "entries/0-salt-and-void/crafting.md",
-        "The name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n  - Kinetic choreography: a turn.\n",
+        "The name's referent.\n\n- Engine: Spare Direct.\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: obsidianwork.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    let crafting = section_of(&page, "crafting");
-    assert!(
-        crafting.contains("<li>Symbolic Reduction\n<ul>\n<li>Clauses: A B.</li>"),
-        "the reduction stands open in a plain list: {crafting}"
-    );
-    assert!(
-        crafting.contains("<li>Horological Transmutation\n<ul>\n<li>Palette and material: black (#000000).</li>\n<li>Kinetic choreography: a turn.</li>"),
-        "the transmutation stands open in a plain list: {crafting}"
-    );
-    for marker in ["<details", "<summary"] {
-        assert!(
-            !crafting.contains(marker),
-            "{marker} is in the Morphology: {crafting}"
-        );
+    for file in [
+        out.join("entries/0-salt-and-void/index.html"),
+        out.join("entries/0-salt-and-void/index.md"),
+        out.join("feed.xml"),
+        common::asset(&out, "assets/search.json"),
+        out.join("llms.txt"),
+    ] {
+        let mut text = fs::read_to_string(&file).unwrap();
+        // The search index's record of the entry; its other records are
+        // the site's other pages, as the Method, which names the groups.
+        if let Some(record) = text
+            .lines()
+            .find(|l| l.contains("\"/entries/0-salt-and-void/\""))
+            .filter(|_| file.extension().is_some_and(|e| e == "json"))
+        {
+            text = record.to_owned();
+        }
+        let file = file.display();
+        for word in [
+            "Morphology",
+            "obsidianwork",
+            "id=\"crafting\"",
+            "Horological Transmutation",
+        ] {
+            assert!(!text.contains(word), "{file} shows {word:?}: {text}");
+        }
     }
-    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
-    assert!(!feed.contains("details"), "the feed keeps the record open");
+    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    assert!(
+        page.contains("id=\"formulation\""),
+        "the other sections stand: {page}"
+    );
 }
 
 #[test]
@@ -1644,27 +1645,27 @@ fn a_sections_label_links_to_its_term_where_the_glossary_has_one() {
     common::glossary(
         s.path(),
         &format!(
-            "{}\n[[term]]\nname = \"Morphology\"\nforms = [\"Morphology\"]\ndefinition = \"A face's form.\"\nown = true\n",
+            "{}\n[[term]]\nname = \"Reflections\"\nforms = [\"Reflections\"]\ndefinition = \"A reading of the craft.\"\nown = true\n",
             common::TWO_TERMS
         ),
     );
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/crafting.md",
+        "entries/0-salt-and-void/reflections.md",
         "Made up.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
     for part in [
-        "<h2 class=\"label\" id=\"crafting\"><a class=\"term\" href=\"/glossary/#morphology\">Morphology</a> <a class=\"anchor\" href=\"#crafting\" aria-label=\"Link to Morphology\">#</a></h2>",
+        "<h2 class=\"label\" id=\"reflections\"><a class=\"term\" href=\"/glossary/#reflections\">Reflections</a> <a class=\"anchor\" href=\"#reflections\" aria-label=\"Link to Reflections\">#</a></h2>",
         "<h2 class=\"label\" id=\"formulation\">Formulation <a class=\"anchor\" href=\"#formulation\" aria-label=\"Link to Formulation\">#</a></h2>",
     ] {
         assert!(page.contains(part), "{part:?} in {page}");
     }
     let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
-    let at = glossary.find("<dt id=\"morphology\">").unwrap();
+    let at = glossary.find("<dt id=\"reflections\">").unwrap();
     assert!(
         glossary[at..].contains("<p class=\"locators\"><a href=\"/entries/0-salt-and-void/\">"),
         "the label's use is among the term's locators: {glossary}"
@@ -2762,10 +2763,8 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
     ];
     let opening = read("philosophy/magic-as-technique/index.html");
     let integer_md = read("philosophy/magic-as-technique/meeting-the-integers/index.md");
-    assert!(integer_md.contains("](/entries/6-interval/index.md#crafting)"));
-    assert!(
-        read("entries/6-interval/index.md").contains("<a id=\"crafting\"></a>\n\n## Morphology")
-    );
+    assert!(integer_md.contains("](/entries/6-interval/index.md#lyrics)"));
+    assert!(read("entries/6-interval/index.md").contains("\n## Lyrics\n"));
     let opening_md = read("philosophy/magic-as-technique/index.md");
     for (i, slug) in paths.iter().enumerate() {
         let path = format!("philosophy/{slug}/");
@@ -7347,7 +7346,6 @@ fn an_entrys_sections_stand_in_their_files_order_each_open() {
         "id=\"function\"",
         "id=\"synthesis\"",
         "id=\"formulation\"",
-        "id=\"crafting\"",
         "id=\"reflections\"",
         "id=\"field-notes\"",
     ];
@@ -7360,23 +7358,21 @@ fn an_entrys_sections_stand_in_their_files_order_each_open() {
     }
     assert!(!page.contains("class=\"provenance\""), "{page}");
     assert!(!page.contains("<details"), "{page}");
-    // Each section's markup is as it was: the site's glossary defines
-    // Morphology, so its label links to the term, as it always has.
+    // The Morphology stays in the source; the page shows it nowhere.
+    assert!(
+        !page.contains("id=\"crafting\"") && !page.contains("The morphology."),
+        "{page}"
+    );
+    // Each section's markup is as it was.
     for (anchor, label, body) in [
         ("field-notes", "Field notes", "The notes."),
         ("function", "Function and role", "The function."),
         ("synthesis", "Operational synthesis", "The synthesis."),
         ("formulation", "Formulation", "The derivation."),
-        ("crafting", "Morphology", "The morphology."),
         ("reflections", "Reflections", "The reflections."),
     ] {
-        let named = if anchor == "crafting" {
-            format!("<a class=\"term\" href=\"/glossary/#morphology\">{label}</a>")
-        } else {
-            label.to_owned()
-        };
         let whole = format!(
-            "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{named} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {label}\">#</a></h2>\n<p>{body}</p>\n</section>\n"
+            "<section class=\"section\" aria-labelledby=\"{anchor}\"><h2 class=\"label\" id=\"{anchor}\">{label} <a class=\"anchor\" href=\"#{anchor}\" aria-label=\"Link to {label}\">#</a></h2>\n<p>{body}</p>\n</section>\n"
         );
         assert!(page.contains(&whole), "{whole:?} in {page}");
     }
@@ -7424,7 +7420,7 @@ fn a_term_links_once_on_an_entrys_page() {
     let body = &page[page.find("<div class=\"entry-body\">").unwrap()..];
     assert_eq!(body.matches(href).count(), 1, "{body}");
     assert!(section_of(&page, "function").contains(href), "{page}");
-    for anchor in ["crafting", "field-notes"] {
+    for anchor in ["field-notes"] {
         let section = section_of(&page, anchor);
         assert!(!section.contains(href), "{section}");
         assert!(section.contains("<p>The carrier seal.</p>"), "{section}");
@@ -7432,7 +7428,7 @@ fn a_term_links_once_on_an_entrys_page() {
 }
 
 #[test]
-fn an_entrys_search_text_keeps_every_sections_words_and_the_statement() {
+fn an_entrys_search_text_keeps_every_shown_sections_words_and_the_statement() {
     let s = entry_with(
         None,
         &[
@@ -7467,8 +7463,6 @@ fn an_entrys_search_text_keeps_every_sections_words_and_the_statement() {
         "Betafunction.",
         "Gammasynthesis.",
         "Deltaderivation.",
-        "Epsilonmorphology.",
-        "zetafold.",
         "Etareflections.",
         "Alphanotes.",
     ] {
@@ -7477,8 +7471,11 @@ fn an_entrys_search_text_keeps_every_sections_words_and_the_statement() {
             .unwrap_or_else(|| panic!("{word:?} after byte {from} in {text:?}"));
         from += at + word.len();
     }
-    // The item's lead and the statement under the art each stand once.
-    assert_eq!(text.matches("Palette and material").count(), 1, "{text:?}");
+    // The Morphology is not searched, since the page does not show it; the
+    // statement under the art stands once.
+    for word in ["Epsilonmorphology.", "zetafold.", "Palette and material"] {
+        assert!(!text.contains(word), "{word:?} in {text:?}");
+    }
     assert!(!text.contains("Provenance"), "{text:?}");
     assert_eq!(text.matches("THIS MY WISH ONE BELL").count(), 1, "{text:?}");
 }
@@ -7528,11 +7525,11 @@ fn the_twin_takes_the_pages_order_whole() {
             "\n## Function and role\n",
             "\n## Operational synthesis\n",
             "\n## Formulation\n",
-            "\n## Morphology\n",
             "\n## Reflections\n",
             "\n## Field notes\n",
         ],
     );
+    assert!(!twin.contains("Morphology"), "{twin}");
     // Nothing is folded, and no line names a fold's sections.
     assert!(!twin.contains("Provenance"), "{twin}");
     assert!(!twin.contains("details"), "{twin}");
@@ -7562,11 +7559,11 @@ fn the_feed_takes_the_same_order_and_keeps_each_items_id_and_dates() {
             "<h2>Function and role</h2>",
             "<h2>Operational synthesis</h2>",
             "<h2>Formulation</h2>",
-            "<h2>Morphology</h2>",
             "<h2>Reflections</h2>",
             "<h2>Field notes</h2>",
         ],
     );
+    assert!(!content.contains("Morphology"), "{content}");
     assert!(!content.contains("Provenance"), "{content}");
     assert!(
         content.starts_with("<h2>Statement of intent</h2>\n<blockquote>"),
@@ -7607,6 +7604,12 @@ fn songful(lyrics: Option<&str>) -> (tempfile::TempDir, std::path::PathBuf) {
         s.path(),
         "entries/0-salt-and-void/synthesis.md",
         "The synthesis.\n",
+    );
+    // The record of both makings, which no surface shows.
+    common::write(
+        s.path(),
+        "entries/0-salt-and-void/crafting.md",
+        "- Symbolic Reduction\n  - Clauses: made up.\n- Horological Transmutation\n  - Palette: made up.\n- Sonic Transmutation\n  - Made up: thetasound.\n",
     );
     common::song(s.path(), "0-salt-and-void", lyrics);
     let out = s.path().join("out");
@@ -7707,7 +7710,6 @@ fn the_pages_headings_keep_the_lyrics_named_and_the_facts_after_the_sections() {
             "<h2 class=\"label\" id=\"function\">",
             "<h2 class=\"label\" id=\"synthesis\">",
             "<h2 class=\"label\" id=\"formulation\">",
-            "<h2 class=\"label\" id=\"crafting\">",
             "<h2 class=\"label\" id=\"metadata\">",
         ],
         "{article}"
@@ -7965,12 +7967,7 @@ fn an_entry_without_a_song_keeps_its_content_and_its_twin_unchanged() {
     rendered(s.path(), &out, false);
     let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
     assert!(!page.contains("class=\"provenance\""), "{page}");
-    assert!(
-        page.contains(
-            "<li>Horological Transmutation\n<ul>\n<li>Palette and material: black (#000000).</li>"
-        ),
-        "the transmutation's list stands open: {page}"
-    );
+    assert!(!page.contains("Horological Transmutation"), "{page}");
     assert!(!page.contains("<details"), "{page}");
     for marker in ["song", "<audio", "Lyrics"] {
         assert!(!page.contains(marker), "{marker} is on the page: {page}");
@@ -7980,7 +7977,7 @@ fn an_entry_without_a_song_keeps_its_content_and_its_twin_unchanged() {
     // place line, the statement where there is one, the sections, and the path.
     assert_eq!(
         twin,
-        "# Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / № 0 Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- [Installation](/install/index.md): [package.apk](https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head/faces/salt-and-void/package.apk), kept as the record\n\n<a id=\"function\"></a>\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n<a id=\"crafting\"></a>\n\n## Morphology\n\nThe name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
+        "# Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / № 0 Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- [Installation](/install/index.md): [package.apk](https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head/faces/salt-and-void/package.apk), kept as the record\n\n<a id=\"function\"></a>\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
     );
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     for marker in ["enclosure", "audio", "Song"] {
@@ -8036,7 +8033,6 @@ fn an_entry_with_a_song_a_chord_tags_and_every_section_holds_one_order() {
             "id=\"function\"",
             "id=\"synthesis\"",
             "id=\"formulation\"",
-            "id=\"crafting\"",
             "id=\"reflections\"",
             "id=\"field-notes\"",
             "<div class=\"entry-end\">",
@@ -8111,54 +8107,30 @@ fn an_entry_with_a_song_a_chord_tags_and_every_section_holds_one_order() {
 }
 
 #[test]
-fn a_songs_making_stands_open_beside_the_faces() {
-    let (s, out) = songful(Some(LYRICS));
+fn a_songs_making_stays_in_the_source_on_every_surface() {
+    let (_s, out) = songful(Some(LYRICS));
     let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    let crafting = section_of(&page, "crafting");
-    for marker in ["<details", "<summary"] {
-        assert!(
-            !crafting.contains(marker),
-            "{marker} is in the Morphology: {crafting}"
-        );
-    }
-    let reduction = crafting
-        .find("<li>Symbolic Reduction\n<ul>\n<li>Clauses: made up.</li>")
-        .unwrap_or_else(|| panic!("the reduction does not stand open: {crafting}"));
-    let horological = crafting
-        .find("<li>Horological Transmutation\n<ul>\n<li>Palette: made up.</li>")
-        .unwrap_or_else(|| panic!("the Horological group does not stand open: {crafting}"));
-    let sonic = crafting
-        .find("<li>Sonic Transmutation\n<ul>\n<li>Made up: for the tests.</li>")
-        .unwrap_or_else(|| panic!("the Sonic group does not stand open: {crafting}"));
-    assert!(reduction < horological && horological < sonic, "{crafting}");
+    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
-    assert!(
-        index.contains("for the tests"),
-        "the search text keeps the Sonic group's words: {index}"
-    );
-    // A term used in all three groups links in the first and in neither of
-    // the others: the page is one region.
-    common::write(
-        s.path(),
-        "entries/0-salt-and-void/crafting.md",
-        "- Symbolic Reduction\n  - Clauses: the Hub.\n- Horological Transmutation\n  - Palette: the Hub.\n- Sonic Transmutation\n  - Made up: the Hub.\n",
-    );
-    let again = s.path().join("again");
-    rendered(s.path(), &again, false);
-    let page = fs::read_to_string(again.join("entries/0-salt-and-void/index.html")).unwrap();
-    let crafting = section_of(&page, "crafting");
-    let hub = "<a class=\"term\" href=\"/glossary/#hub\">Hub</a>";
-    assert!(
-        crafting.contains(&format!("<li>Clauses: the {hub}.</li>")),
-        "the first group links the term: {crafting}"
-    );
-    for at in ["<li>Palette: the Hub.</li>", "<li>Made up: the Hub.</li>"] {
-        assert!(
-            crafting.contains(at),
-            "a later group leaves the term bare: {crafting}"
-        );
+    let record = index
+        .lines()
+        .find(|l| l.contains("\"/entries/0-salt-and-void/\""))
+        .unwrap();
+    for (surface, text) in [
+        ("page", page.as_str()),
+        ("twin", &twin),
+        ("feed", &feed),
+        ("search", record),
+    ] {
+        for word in [
+            "Sonic Transmutation",
+            "Horological Transmutation",
+            "thetasound",
+        ] {
+            assert!(!text.contains(word), "the {surface} shows {word:?}: {text}");
+        }
     }
-    assert_eq!(crafting.matches(hub).count(), 1, "{crafting}");
 }
 
 #[test]
@@ -8181,8 +8153,6 @@ fn no_page_of_the_site_renders_a_details_element() {
     ] {
         common::write(s.path(), &format!("entries/0-salt-and-void/{file}"), text);
     }
-    // The song adds the Sonic group to the crafting, so the page holds the
-    // three groups.
     common::song(s.path(), "0-salt-and-void", Some(LYRICS));
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
@@ -8206,27 +8176,6 @@ fn no_page_of_the_site_renders_a_details_element() {
     }
 }
 
-#[test]
-fn a_songs_making_is_whole_in_the_twin_and_the_feed() {
-    let (_s, out) = songful(Some(LYRICS));
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
-    assert!(
-        twin.contains("- Sonic Transmutation\n  - Made up: for the tests.\n"),
-        "{twin}"
-    );
-    assert!(!twin.contains("details"), "{twin}");
-    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
-    let item = feed_items(&feed)
-        .into_iter()
-        .find(|i| i.contains("<id>https://escapewheel.org/entries/0-salt-and-void/</id>"))
-        .unwrap();
-    assert!(
-        item.contains("Sonic Transmutation\n&lt;ul&gt;\n&lt;li&gt;Made up: for the tests."),
-        "the feed's item holds the group's list, open: {item}"
-    );
-    assert!(!item.contains("details"), "{item}");
-}
-
 /// Which of `markers` stand in `text`, by their names, in the order they
 /// stand.
 fn order_on(text: &str, markers: &[(&'static str, &str)]) -> Vec<&'static str> {
@@ -8242,18 +8191,15 @@ fn order_on(text: &str, markers: &[(&'static str, &str)]) -> Vec<&'static str> {
 fn the_page_the_twin_and_the_feed_set_one_order() {
     // With a song and its lyric, with a song without a lyric file, and
     // without a song: the song, its lyrics, and the sections stand in one order on
-    // all three. Where the facts stand is each surface's own.
+    // all three, and none shows the Morphology the song's entry holds. Where
+    // the facts stand is each surface's own.
     for (lyrics, song, expected) in [
         (
             Some(LYRICS),
             true,
-            vec!["song", "lyrics", "function", "synthesis", "crafting"],
+            vec!["song", "lyrics", "function", "synthesis"],
         ),
-        (
-            None,
-            true,
-            vec!["song", "function", "synthesis", "crafting"],
-        ),
+        (None, true, vec!["song", "function", "synthesis"]),
         (None, false, vec!["function", "synthesis"]),
     ] {
         let (_s, out) = if song {
@@ -8675,101 +8621,6 @@ fn the_method_has_two_anchored_methods_and_sourced_lineage() {
     }
     let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
     assert!(llms.contains("the rule, the two operations, Spare Direct, and the letter wheel, with cognitive instructions beside the two renderings"));
-}
-
-#[test]
-fn an_earlier_engine_links_to_its_method_and_keeps_its_words() {
-    let s = site();
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let crafting =
-        fs::read_to_string(common::repo().join("entries/0-salt-and-void/crafting.md")).unwrap();
-    common::write(s.path(), "entries/0-salt-and-void/crafting.md", &crafting);
-    let out = s.path().join("out");
-    rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    assert!(
-        page.contains("<a href=\"/method/#spare-direct\">Spare Direct</a> on a <a class=\"term\" href=\"/glossary/#verbless\">verbless</a> <a class=\"term\" href=\"/glossary/#archetype\">archetype</a>"),
-        "{page}"
-    );
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
-    let linked = crafting.replacen(
-        "Spare Direct",
-        "[Spare Direct](/method/index.md#spare-direct)",
-        1,
-    );
-    assert!(twin.contains(&linked), "{twin}");
-    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
-    assert!(feed.contains("href=&quot;https://escapewheel.org/method/#spare-direct&quot;&gt;Spare Direct&lt;/a&gt;"), "{feed}");
-    // Every published source differs only by its method's generated link,
-    // whichever method its Engine names.
-    for dir in fs::read_dir(common::repo().join("entries")).unwrap() {
-        let crafting = fs::read_to_string(dir.unwrap().path().join("crafting.md")).unwrap();
-        let expected = if crafting.contains("Engine: Spare Direct, letter wheel") {
-            crafting.replacen(
-                "Spare Direct, letter wheel",
-                "[Spare Direct, letter wheel](/method/#the-letter-wheel)",
-                1,
-            )
-        } else {
-            crafting.replacen("Spare Direct", "[Spare Direct](/method/#spare-direct)", 1)
-        };
-        assert_eq!(site::method::linked(&crafting), expected);
-    }
-}
-
-#[test]
-fn a_letter_wheel_entry_links_its_engine_and_the_glossary_independently() {
-    let s = site();
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    // A made-up entry: its mark is real arithmetic, its rendering no claim
-    // about the kept face the test borrows for its page.
-    common::write(
-        s.path(),
-        "entries/0-salt-and-void/formulation.md",
-        "> THIS MY WISH THE STRENGTH OF A TIGER\n",
-    );
-    common::write(
-        s.path(),
-        "entries/0-salt-and-void/crafting.md",
-        concat!(
-            "A made-up specification.\n\n",
-            "- Engine: Spare Direct, letter wheel, single-sigil and archetypal, with a Passive Kinetic Somatic Loop.\n",
-            "- Symbolic Reduction\n  - SOI: THIS MY WISH THE STRENGTH OF A TIGER.\n",
-            "  - The mark:\n    - THIS MY WISH → T 19 · H 7 · I 8 · S 18 · M 12 · Y 24 · W 22.\n",
-            "    - THE STRENGTH OF A TIGER → T 19 · H 7 · E 4 · S 18 · R 17 · N 13 · G 6 · O 14 · F 5 · A 0 · I 8.\n",
-            "- Horological Transmutation\n  - Parametric encoding: the wish gives one station per position, in order, at position × 360/26 degrees clockwise from twelve; seven inner stations carry the formula by its count.\n",
-            "\nThe letter wheel carries the mark; the letter wheel is named again. Spare Direct, letter wheel names the same method.\n",
-            "\nThe mark stands beside a mark on the dial.\n",
-        ),
-    );
-    let out = s.path().join("out");
-    rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    let crafting = page
-        .split("id=\"crafting\"")
-        .nth(1)
-        .unwrap()
-        .split("</section>")
-        .next()
-        .unwrap();
-    assert!(crafting.contains("<a href=\"/method/#the-letter-wheel\">Spare Direct, letter wheel</a>, single-<a class=\"term\" href=\"/glossary/#sigil\">sigil</a> and <a class=\"term\" href=\"/glossary/#archetype\">archetypal</a>"), "{crafting}");
-    assert_eq!(
-        crafting.matches("href=\"/glossary/#letter-wheel\"").count(),
-        1,
-        "{crafting}"
-    );
-    assert!(
-        !crafting.contains("href=\"/glossary/#spare-direct\""),
-        "{crafting}"
-    );
-    assert!(crafting.contains("The mark stands beside a mark on the dial."));
-    assert!(!crafting.contains("<a href=\"/method/#the-letter-wheel\"><a"));
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
-    assert!(twin.contains("Engine: [Spare Direct, letter wheel](/method/index.md#the-letter-wheel), single-sigil and archetypal"), "{twin}");
-    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
-    assert!(feed.contains("href=&quot;https://escapewheel.org/method/#the-letter-wheel&quot;&gt;Spare Direct, letter wheel&lt;/a&gt;"), "{feed}");
-    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
-    assert!(glossary.contains("href=\"/method/#the-letter-wheel\""));
 }
 
 #[test]

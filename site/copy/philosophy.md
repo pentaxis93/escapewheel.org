@@ -221,7 +221,7 @@ the second line of the song?
 The second and third letters of *EACH NOTE DISTINCT* are A and C.
 It takes two steps to get from A to C. On the dial those two steps
 give the bar its width. In the song they add two words to a minimum
-of five. There are [seven words in the line about the cups](/entries/6-interval/#crafting).
+of five. There are [seven words in the line about the cups](/entries/6-interval/#lyrics).
 
 On a strip of paper A and C are two places apart. With the alphabet
 written across the top of a sheet of graph paper and again down

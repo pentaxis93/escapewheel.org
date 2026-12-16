@@ -1615,14 +1615,15 @@ window.ready = true;
   // first entry, which holds all six sections, a song and its lyrics, each's
   // address opens the page with its heading or first lyric stanza in view,
   // wide and at a phone's width, with script off and on, and at a phone's width again with
-  // every font answering late; no page holds a disclosure; and the entry does
-  // not scroll sideways at 360 or 390 px, the Morphology's lists open. The
+  // every font answering late; no page holds a disclosure; the page shows
+  // no Morphology, which the entry keeps in its source; and the entry does
+  // not scroll sideways at 360 or 390 px. The
   // heading is measured once the fonts have settled and its place has held
   // for a quarter second, with no scroll of the test's own, so a font that
   // arrives after the browser has scrolled would show as a heading out of view.
   {
     const entry = `${site.origin}/entries/0-salt-and-void/`;
-    const ids = ["song", "lyrics", "cognitive-instructions", "function", "synthesis", "formulation", "crafting", "reflections", "field-notes"];
+    const ids = ["song", "lyrics", "cognitive-instructions", "function", "synthesis", "formulation", "reflections", "field-notes"];
     const arrivals = [];
     for (const javaScriptEnabled of [false, true]) {
       for (const [width, fontDelay] of [[1280, 0], [390, 0], [390, 600]]) {
@@ -1662,6 +1663,7 @@ window.ready = true;
         if (at) at.held = held >= 5;
         check(at && at.held && at.top >= -1 && at.bottom <= at.height + 1, `at ${width} px, script ${script}${late}, /entries/0-salt-and-void/#${id} arrives with its section in view${at ? ` (${Math.round(at.top)} to ${Math.round(at.bottom)} of ${at.height}${at.held ? "" : ", not settled"})` : " (no such element)"}`);
         if (id === "function" && !fontDelay) check(await p.evaluate(() => document.querySelector("details") === null), `at ${width} px, script ${script}, the entry's page holds no details element`);
+        if (id === "function" && !fontDelay) check(await p.evaluate(() => document.getElementById("crafting") === null && !document.body.textContent.includes("Morphology")), `at ${width} px, script ${script}, the entry's page shows no Morphology`);
         await p.close();
       }
       await context.close();
@@ -1669,7 +1671,7 @@ window.ready = true;
     for (const width of [360, 390]) {
       const p = await full.newPage({ viewport: { width, height: 800 } });
       await p.goto(entry);
-      check(await sideways(p), `at ${width} px the entry, its sections and the Morphology's lists open, does not scroll sideways`);
+      check(await sideways(p), `at ${width} px the entry and its sections do not scroll sideways`);
       await p.close();
     }
     for (const path of ["/", "/wheel/", "/colophon/", "/wheel/hub/", "/glossary/"]) {
