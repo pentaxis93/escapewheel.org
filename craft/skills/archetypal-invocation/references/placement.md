@@ -52,6 +52,12 @@ ground every working stands on alike. Such a term joins this working's
 concepts where this working develops it in particular, where the wish
 works on that term itself.
 
+Keep a scheme that gives the operation its meaning in the wish, even
+where the reading names it in one line. A felt or visible change can
+show the operation taking hold. Give that change to the prose or the
+images when it shows the result, and give it a concept when the working
+takes the change itself as its matter.
+
 Take up to four concepts. The list may stay empty while the judgment is
 unsettled. A term this working rests on that the glossary lacks is a
 candidate. Name it in plain words for the city's glossary pass to take
