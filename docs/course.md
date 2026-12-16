@@ -1,6 +1,6 @@
 # Guided Practice
 
-The Escape Wheel, its faces, songs, instructions, and sequence are open on
+The Escape Wheel, its faces, songs, and sequence are open on
 escapewheel.org. Guided Practice is a membership that adds a paced course,
 activities and demonstrations, each member's place, and an owner-only
 journal. The First Turn is a separate one-time purchase. Either purchase can
@@ -45,7 +45,7 @@ approval. Save the approved preview digest as `approved.sha256` in the
 private authoring directory.
 
 `verify` checks the live publication against the source revision, including the
-chosen face, the song, and the cognitive instructions. It fetches the complete
+chosen face and song. It fetches the complete
 audio to verify its size and digest. `pack` repeats these checks and promotes a
 complete edition into a new immutable directory. Its inventory includes the
 source revision, the reviewed-file hashes, and the release digest. Keep the
@@ -53,7 +53,7 @@ source revision and the two digest checks with the private edition record.
 
 Before each public site publication, compare the affected public sources
 against the references in the last private inventory. Review a proposed change
-to a referenced face, song, or instructions before publication and reverify the
+to a referenced face or song before publication and reverify the
 edition against the new live revision. A missing or incomplete casting holds
 release of its lesson.
 

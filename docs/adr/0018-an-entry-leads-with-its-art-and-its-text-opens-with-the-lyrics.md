@@ -45,6 +45,10 @@ Amended 2026-12-16 by [ADR 0031](0031-an-entry-s-morphology-stays-in-its-source-
 Function and role, Operational synthesis, Formulation, Reflections, and Field
 notes. The Morphology stays in the source and no surface shows it.
 
+Amended 2026-12-16 by
+[ADR 0032](0032-cognitive-instructions-are-removed-from-published-pages.md),
+which supersedes the part of this decision that places the instructions on the page.
+
 ## Context
 
 A working's crafted works are two: its watch face and its song. The operator

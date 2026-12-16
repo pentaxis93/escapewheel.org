@@ -4,7 +4,6 @@
 <ul>
 <li>{{face_link}}</li>
 <li>{{song_link}}</li>
-<li>{{instructions_link}}</li>
 </ul>
 <h2>Activity</h2>
 {{activity}}

@@ -339,15 +339,6 @@ impl Entry {
         self.sections.iter().filter(|(label, _)| *label != RECORD)
     }
 
-    /// The site's own words before the quoted work on all three surfaces.
-    #[must_use]
-    pub fn instructions_intro(&self) -> String {
-        format!(
-            "These words belong to {} and are for anyone who chooses to take up the working.",
-            self.facts.name
-        )
-    }
-
     /// The working's statement of intent: the block quote that opens its
     /// Formulation, as Markdown, where the Formulation opens with one.
     #[must_use]

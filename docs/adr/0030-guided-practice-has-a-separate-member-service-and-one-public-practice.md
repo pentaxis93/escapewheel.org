@@ -4,7 +4,11 @@ Date: 2026-12-16
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-16.
+
+Amended 2026-12-16 by
+[ADR 0032](0032-cognitive-instructions-are-removed-from-published-pages.md),
+which updates the public sources a course edition links to and verifies.
 
 ## Context
 

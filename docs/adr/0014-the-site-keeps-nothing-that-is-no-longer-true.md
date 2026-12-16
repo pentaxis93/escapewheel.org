@@ -4,7 +4,7 @@ Date: 2026-12-02
 
 ## Status
 
-Accepted, amended 2026-12-05, 2026-12-09, and 2026-12-12.
+Accepted, amended 2026-12-05, 2026-12-09, 2026-12-12, and 2026-12-16.
 
 Amended 2026-12-05: the operator decided (17:12Z, and 17:41Z on the
 design) that a published entry may change in a second way beside the
@@ -62,6 +62,10 @@ dates, leaving all earlier parts intact. A set already given is recovered
 verbatim. The writing day tells the reader when the words were made.
 The addition day tells the feed and sitemap when they became available.
 The two can differ. The entry keeps its publication and correction dates.
+
+Amended 2026-12-16 by
+[ADR 0032](0032-cognitive-instructions-are-removed-from-published-pages.md),
+which supersedes the part of this decision that publishes the instructions.
 
 ## Context
 

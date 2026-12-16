@@ -70,22 +70,11 @@ fn commit_fixture(root: &Path) {
     );
 }
 
-fn instructions(root: &Path, slug: &str) {
-    common::fact(root, slug, "instructions_added = 2026-11-28");
-    common::fact(root, slug, "instructions_written = 2026-11-25");
-    common::write(
-        root,
-        &format!("entries/{slug}/instructions.md"),
-        "A first line\n\nAnother line\n\nA third line\n",
-    );
-}
-
 fn sources() -> TempDir {
     let site = common::site();
     let root = site.path();
     common::entry(root, 0, "salt-and-void", "Salt & Void");
     common::entry(root, 0, "panthera", "Panthera");
-    instructions(root, "0-panthera");
     common::song(root, "0-panthera", Some("A made-up song line.\n"));
     commit_fixture(root);
     site
@@ -171,7 +160,6 @@ fn an_unready_casting_at_the_right_position_is_refused() {
         Face,
         Lyrics,
         Song,
-        Instructions,
     }
 
     let private = private();
@@ -179,12 +167,7 @@ fn an_unready_casting_at_the_right_position_is_refused() {
     common::write(private.path(), "lessons/1.md", &lesson);
     let slug = "0-panthera";
 
-    for missing in [
-        Missing::Face,
-        Missing::Lyrics,
-        Missing::Song,
-        Missing::Instructions,
-    ] {
+    for missing in [Missing::Face, Missing::Lyrics, Missing::Song] {
         let site = common::site();
         let root = site.path();
         common::entry(root, 0, "salt-and-void", "Salt & Void");
@@ -193,9 +176,6 @@ fn an_unready_casting_at_the_right_position_is_refused() {
             common::unkept_entry(root, 0, "panthera", "Panthera");
         } else {
             common::entry(root, 0, "panthera", "Panthera");
-        }
-        if !matches!(missing, Missing::Instructions) {
-            instructions(root, slug);
         }
         // The site check requires song metadata whenever lyrics are present.
         if !matches!(missing, Missing::Song) {
@@ -308,7 +288,6 @@ fn the_approved_seven_and_one_invented_lesson_follow_station_sequence() {
             common::entry(site.path(), seq as u32, face, name);
         }
         let slug = format!("{seq}-{}", faces.last().unwrap().0);
-        instructions(site.path(), &slug);
         common::song(site.path(), &slug, Some("A made-up song line.\n"));
         let lesson = LESSON
             .replace("number = 1", &format!("number = {}", seq + 1))
@@ -333,11 +312,11 @@ fn the_approved_seven_and_one_invented_lesson_follow_station_sequence() {
     commit_fixture(site.path());
     let author = Author::open(private.path(), site.path()).unwrap();
     let preview = author.preview().unwrap();
+    assert!(!preview.contains("cognitive-instructions"));
     let mut previous = 0;
     for (index, pair) in selections.iter().enumerate() {
         let face = pair[1].0;
-        let marker =
-            format!("https://escapewheel.org/entries/{index}-{face}/#cognitive-instructions");
+        let marker = format!("https://escapewheel.org/entries/{index}-{face}/#song");
         let found = preview.find(&marker).unwrap();
         assert!(found > previous);
         previous = found;
@@ -424,17 +403,9 @@ fn live_pages_and_source_revision_must_match() {
     let expected = Published::new(site.path());
     let entry = served.root.path().join("entries/0-panthera/index.html");
     let original = fs::read_to_string(&entry).unwrap();
-    for change in [
-        ("id=\"song\"", "id=\"gone\""),
-        ("id=\"cognitive-instructions\"", "id=\"gone\""),
-        ("A first line", "A changed line"),
-        ("2026-11-25", "2026-11-24"),
-        ("These words belong", "These lines belong"),
-    ] {
-        fs::write(&entry, original.replace(change.0, change.1)).unwrap();
-        assert_eq!(author.verify(&expected, &served).unwrap_err(), Error::Page);
-        assert_eq!(author.verify(&served, &served).unwrap_err(), Error::Page);
-    }
+    fs::write(&entry, original.replace("id=\"song\"", "id=\"gone\"")).unwrap();
+    assert_eq!(author.verify(&expected, &served).unwrap_err(), Error::Page);
+    assert_eq!(author.verify(&served, &served).unwrap_err(), Error::Page);
     served.revision = "0".repeat(40);
     assert_eq!(
         author.verify(&served, &served).unwrap_err(),

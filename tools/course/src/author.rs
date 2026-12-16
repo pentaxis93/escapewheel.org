@@ -62,9 +62,7 @@ impl fmt::Display for Error {
             }
             Self::Markup => "A lesson contains unsafe markup or an unapproved link.",
             Self::Casting => "The entry does not match the selected station and casting.",
-            Self::Readiness => {
-                "The casting needs a kept face, a song with lyrics, and checked instructions."
-            }
+            Self::Readiness => "The casting needs a kept face and a song with lyrics.",
             Self::Sequence => {
                 "The edition changes the released prefix or skips a lesson or station."
             }
@@ -403,10 +401,6 @@ impl Author {
                 .as_deref()
                 .is_none_or(|value| value.trim().is_empty())
             || entry.facts.song.is_none()
-            || entry
-                .instructions
-                .as_deref()
-                .is_none_or(|value| value.trim().is_empty())
         {
             return Err(Error::Readiness);
         }
@@ -483,11 +477,7 @@ impl Author {
                 .iter()
                 .map(|(route, _)| (*route).to_owned())
                 .collect();
-            allowed.extend([
-                face.clone(),
-                format!("{page}#song"),
-                format!("{page}#cognitive-instructions"),
-            ]);
+            allowed.extend([face.clone(), format!("{page}#song")]);
             let render = |text: &str| markdown(text, &self.settings.origin, &allowed);
             let mut video_html = String::new();
             if let Some(video) = header.video {
@@ -522,13 +512,6 @@ impl Author {
                     ("casting", &escape(&entry.facts.name)),
                     ("face_link", &link(&face, "Live face")),
                     ("song_link", &link(&format!("{page}#song"), song)),
-                    (
-                        "instructions_link",
-                        &link(
-                            &format!("{page}#cognitive-instructions"),
-                            "Cognitive instructions",
-                        ),
-                    ),
                     ("activity", &render(sections[0])?),
                     ("journal", &render(sections[1])?),
                     ("teaching", &render(sections[2])?),
@@ -623,14 +606,10 @@ impl Author {
             // A standalone face's canonical URL is its entry.
             page(&selected.face, &selected.page)?;
             let entry_page = page(&selected.page, &selected.page)?;
-            let instructions = site::render::instructions_html(selected.entry, true);
             let song = selected.entry.facts.song.as_ref().ok_or(Error::Readiness)?;
             let anchor = format!("id=\"song\">{} ", escape(&song.title));
             let media = escape(&format!("{}/{}.mp3", self.settings.audio, song.sha256));
-            if !entry_page.contains(&anchor)
-                || !entry_page.contains(&format!("src=\"{media}\""))
-                || !entry_page.contains(&instructions)
-            {
+            if !entry_page.contains(&anchor) || !entry_page.contains(&format!("src=\"{media}\"")) {
                 return Err(Error::Page);
             }
             for source in &selected.sources {

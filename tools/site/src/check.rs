@@ -275,14 +275,6 @@ pub fn texts(root: &Path) -> Vec<Text> {
                 add(format!("entries/{}/{file}", entry.slug), words, true, place);
             }
         }
-        if entry.instructions.is_some() {
-            add(
-                format!("entries/{}: instructions introduction", entry.slug),
-                &entry.instructions_intro(),
-                false,
-                Elsewhere,
-            );
-        }
         // A song's lyrics are verse, and are not read: only the words the
         // page sets about the song are.
         if let Some(song) = &entry.facts.song {
@@ -578,7 +570,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 _ => {}
             }
         }
-        check_instructions(&entry, &at, &mut problems);
+        check_instruction_dates(&entry, &at, &mut problems);
         for (label, text) in entry.shown() {
             if let Err(e) = markdown::render(text) {
                 problems.push(format!("{at}: {label}: {e}"));
@@ -1008,46 +1000,7 @@ fn hosted_path(path: &str) -> bool {
         && !written_at_top(rest.split('/').next().unwrap_or(""))
 }
 
-fn plain_instruction(line: &str) -> bool {
-    use unicode_properties::{GeneralCategoryGroup, UnicodeGeneralCategory};
-    let rest = line.trim_start_matches(|c: char| c.is_ascii_digit());
-    let lower = line.to_ascii_lowercase();
-    let numbered = rest.len() < line.len() && (rest.starts_with(". ") || rest.starts_with(") "));
-    !line.starts_with(' ')
-        && !line.ends_with(' ')
-        && !line.starts_with("- ")
-        && !line.starts_with("+ ")
-        && !numbered
-        && !["://", "www.", "mailto:"].iter().any(|x| lower.contains(x))
-        && !line
-            .chars()
-            .any(|c| c.is_control() || (c != ' ' && c.is_whitespace()) || "<>[]*_`\\#~".contains(c))
-        && line
-            .chars()
-            .any(|c| c.general_category_group() == GeneralCategoryGroup::Letter)
-}
-
-fn check_instructions(entry: &Entry, at: &str, problems: &mut Vec<String>) {
-    if let Some(text) = &entry.instructions {
-        let path = format!("{at}/{}", source::INSTRUCTIONS);
-        if text.starts_with('\u{feff}') || !text.ends_with('\n') {
-            problems.push(format!(
-                "{path}: expected UTF-8 without BOM and one final LF"
-            ));
-        } else if let Some(body) = text.strip_suffix('\n') {
-            if !(3..=5).contains(&body.split("\n\n").count()) {
-                problems.push(format!("{path}: expected three to five paragraphs"));
-            }
-            for (i, line) in body.split("\n\n").enumerate() {
-                if !plain_instruction(line) {
-                    problems.push(format!(
-                        "{path}: paragraph {} must be one plain line",
-                        i + 1
-                    ));
-                }
-            }
-        }
-    }
+fn check_instruction_dates(entry: &Entry, at: &str, problems: &mut Vec<String>) {
     let f = &entry.facts;
     let added = f.instructions_added.as_ref().and_then(date);
     let written = f.instructions_written.as_ref().and_then(date);

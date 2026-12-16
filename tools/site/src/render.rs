@@ -767,8 +767,6 @@ fn text_of(html: &str, known: &[String]) -> String {
         ("<h1", "</h1>"),
         ("<h2 class=\"label\"", "</h2>"),
         ("<h2 class=\"label lyrics-label\"", "</h2>"),
-        ("<p class=\"instructions-intro\"", "</p>"),
-        ("<p class=\"instructions-date\"", "</p>"),
         ("<section class=\"package\"", "</section>"),
         ("<div class=\"station-id\"", "</div>"),
         ("<div class=\"published\"", "</div>"),
@@ -3566,55 +3564,6 @@ fn lyrics_section(lyrics: &str) -> Result<String, String> {
     ))
 }
 
-/// The day the reader sees belongs to the writing. Only the day of
-/// publication or addition can put that work in front of a reader.
-fn written(entry: &Entry) -> Option<String> {
-    let f = &entry.facts;
-    f.instructions_written
-        .as_ref()
-        .or(f.instructions_added.as_ref())
-        .map(day)
-}
-
-/// Quote the work literally. Encode the slashes of an apparent asset path
-/// so the final pass over local dependencies leaves the reader's words alone.
-pub fn instructions_html(entry: &Entry, page: bool) -> String {
-    let Some(text) = &entry.instructions else {
-        return String::new();
-    };
-    let mut out = if page {
-        String::from(
-            r##"<section class="section" aria-labelledby="cognitive-instructions"><h2 class="label" id="cognitive-instructions">Cognitive instructions <a class="anchor" href="#cognitive-instructions" aria-label="Link to Cognitive instructions">#</a></h2>"##,
-        )
-    } else {
-        String::from("<h2>Cognitive instructions</h2>")
-    };
-    let _ = writeln!(
-        out,
-        "\n<p class=\"instructions-intro\">{}</p>",
-        escape(&entry.instructions_intro())
-    );
-    if let Some(d) = written(entry) {
-        let _ = writeln!(
-            out,
-            "<p class=\"instructions-date\">Written <time datetime=\"{d}\">{d}</time></p>"
-        );
-    }
-    out.push_str("<blockquote class=\"instructions\">\n");
-    for line in text.lines().step_by(2) {
-        let _ = writeln!(
-            out,
-            "<p>{}</p>",
-            escape(line).replace("/assets/", "&#47;assets&#47;")
-        );
-    }
-    out.push_str("</blockquote>\n");
-    if page {
-        out.push_str("</section>\n");
-    }
-    out
-}
-
 /// The face's data list: its code, its own page, its prayer, and the way to
 /// a watch. The way to put the face on one's own watch is its page in its
 /// public library, where the entry names one; its package is the record.
@@ -3751,7 +3700,6 @@ fn entry_page(
         _ => String::new(),
     };
     art.push_str(&lyrics);
-    art.push_str(&instructions_html(entry, true));
     if let Some(quote) = statement(entry)? {
         art.push_str(&quote);
     }
@@ -4157,7 +4105,7 @@ mod twin {
             }
             None => out.push_str("- Code: not kept yet\n"),
         }
-        // The statement, song, lyrics, instructions, and sections as the
+        // The statement, song, lyrics, and sections as the
         // entry holds them. The Song's heading is the word, with the title
         // under it: a reader of Markdown has no dial above the title to say
         // what it is the title of.
@@ -4176,34 +4124,6 @@ mod twin {
             );
             if let Some(lyrics) = &entry.lyrics {
                 let _ = write!(out, "\n## Lyrics\n\n{}", ensure_newline(lyrics));
-            }
-        }
-        if let Some(text) = &entry.instructions {
-            let mut intro = String::new();
-            for c in entry.instructions_intro().chars() {
-                match c {
-                    '&' => intro.push_str("&amp;"),
-                    '\\' | '<' | '>' | '[' | ']' | '*' | '_' | '`' | '~' => {
-                        intro.push('\\');
-                        intro.push(c);
-                    }
-                    _ => intro.push(c),
-                }
-            }
-            let _ = writeln!(out, "\n## Cognitive instructions\n\n{intro}\n");
-            if let Some(d) = super::written(entry) {
-                let _ = writeln!(out, "Written {d}\n");
-            }
-            for (i, line) in text.lines().step_by(2).enumerate() {
-                if i > 0 {
-                    out.push_str(">\n");
-                }
-                let _ = writeln!(
-                    out,
-                    "> {}",
-                    line.replace('&', "&amp;")
-                        .replace("/assets/", "&#47;assets&#47;")
-                );
             }
         }
         for (label, text) in entry.shown() {
@@ -4438,7 +4358,7 @@ mod twin {
         }
         let _ = writeln!(
             out,
-            "- [The method]({origin}/method/index.md): the rule, the two operations, Spare Direct, and the letter wheel, with cognitive instructions beside the two renderings"
+            "- [The method]({origin}/method/index.md): the rule, the two operations, Spare Direct, the letter wheel, and the two renderings"
         );
         let _ = writeln!(
             out,
@@ -4529,8 +4449,8 @@ fn instant(entry: &Entry) -> String {
     instant_of(&day(&entry.facts.published), entry.facts.number)
 }
 
-/// Publication, a correction, and the addition of a new part can each
-/// change this item. Its position and identity follow publication alone.
+/// Keep the change date of an earlier instructions addition alongside
+/// publication and correction dates. Position and identity follow publication.
 fn changed_day(entry: &Entry) -> String {
     let f = &entry.facts;
     f.corrected
@@ -4555,7 +4475,7 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
     // An entry in the feed stands as on a page of its own.
     let links = &links.page();
     let mut out = String::new();
-    // The statement, song, lyrics, instructions, and sections as the
+    // The statement, song, lyrics, and sections as the
     // entry holds them.
     if let Some(quote) = entry.statement() {
         out.push_str("<h2>Statement of intent</h2>\n");
@@ -4590,7 +4510,6 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
             );
         }
     }
-    out.push_str(&instructions_html(entry, false));
     for (label, text) in entry.shown() {
         let text = if *label == "Formulation" {
             let Some(text) = entry.commentary().filter(|text| !text.is_empty()) else {
@@ -5424,7 +5343,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         &Page {
             path: "/method/",
             title: "The method · escapewheel.org",
-            description: "How the Wheel makes a sigil in two operations, renders it in a face and a song, and gives each working its cognitive instructions.",
+            description: "How the Wheel makes a sigil in two operations and renders it in a face and a song.",
             card: home_card,
             twin: true,
             ..Page::default()

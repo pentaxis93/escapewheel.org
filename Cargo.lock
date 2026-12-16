@@ -1706,7 +1706,6 @@ dependencies = [
  "toml",
  "unicase",
  "unicode-normalization",
- "unicode-properties",
  "url",
 ]
 

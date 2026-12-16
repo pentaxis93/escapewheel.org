@@ -162,19 +162,10 @@ class="facts">` grid for the data, tags, and unchanged Share key, with the
 lists' shared label column. Optional blocks bring no empty divider or
 heading. The earlier rules above are kept as history.
 
-The [December 12 amendment to ADR 0018](../docs/adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
-places Cognitive instructions in the left column after any song and
-lyrics, before the Statement of intent, at both widths. The ruled
-heading links to `#cognitive-instructions`. The introduction and any
-quiet Written line stand above the quotation. Without a set the
-whole section drops out.
-
 The specimen keeps the statement in Entry head. Its art example shows
-the fixture's title without audio, the lyrics, the instructions, and
-the facts. The statement and Formulation keep the dial's capitals.
-The instructions in `blockquote.instructions` keep the body's serif,
-case, and paragraph spacing so the two kinds of quotation read
-differently even on a phone.
+the fixture's title without audio and the lyrics. The statement and
+Formulation keep the dial's capitals. The lyrics take their color and
+type from the tokens and need no script.
 
 The song was one section after Function and role, with its lyrics in a
 closed `<details>` and each of the Morphology's two lists in a fold of
@@ -183,5 +174,6 @@ the section's place.
 
 No entry's page shows its Morphology, by the operator's decision of
 2026-12-16 ([the site's reference](../docs/site.md#the-morphology-stays-in-the-source)),
-so the specimen shows none. The lyrics and the instructions need no
-script, and take their color and type from the tokens.
+so the specimen shows none.
+[ADR 0032](../docs/adr/0032-cognitive-instructions-are-removed-from-published-pages.md)
+removes the Cognitive instructions example from the specimen.

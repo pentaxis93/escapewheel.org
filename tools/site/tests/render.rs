@@ -190,7 +190,7 @@ fn an_empty_site_renders() {
     // nothing is described by how or when a face is made.
     let method = fs::read_to_string(out.join("method/index.html")).unwrap();
     assert!(
-        method.contains("<meta name=\"description\" content=\"How the Wheel makes a sigil in two operations, renders it in a face and a song, and gives each working its cognitive instructions.\">"),
+        method.contains("<meta name=\"description\" content=\"How the Wheel makes a sigil in two operations and renders it in a face and a song.\">"),
         "{method}"
     );
     let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
@@ -202,7 +202,7 @@ fn an_empty_site_renders() {
     for line in [
         "/index.md): the latest working and ways into the collection\n",
         "/wheel/index.md): a map of the Wheel's five domains, each leading to its page of stations and faces\n",
-        "/method/index.md): the rule, the two operations, Spare Direct, and the letter wheel, with cognitive instructions beside the two renderings\n",
+        "/method/index.md): the rule, the two operations, Spare Direct, the letter wheel, and the two renderings\n",
         "/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique\n",
         "/glossary/index.md): the technical vocabulary, with its sources in the traditions\n",
         "/colophon/index.md): how the faces are kept and drawn\n",
@@ -1002,7 +1002,6 @@ fn the_specimen_shows_the_song_and_no_morphology() {
             "<section class=\"section\" aria-labelledby=\"lyrics\"",
             "<h2 class=\"label\" id=\"lyrics\">Lyrics ",
             "<div class=\"lyrics\">",
-            "<blockquote class=\"instructions\">",
             "<nav class=\"section chord\" aria-labelledby=\"chord\"><h2 class=\"label\" id=\"chord\">Chord ",
             "<section class=\"section\" aria-labelledby=\"metadata\"><h2 class=\"label\" id=\"metadata\">Metadata ",
             "<dl class=\"data\">",
@@ -1010,6 +1009,7 @@ fn the_specimen_shows_the_song_and_no_morphology() {
             "<p class=\"share\">",
         ],
     );
+    assert!(!specimen.contains("cognitive-instructions"));
     assert!(
         !specimen.contains("<details") && !specimen.contains("<summary"),
         "{specimen}"
@@ -8612,13 +8612,17 @@ fn the_method_has_two_anchored_methods_and_sourced_lineage() {
     let twin = fs::read_to_string(out.join("method/index.md")).unwrap();
     assert!(twin.contains("## Spare Direct\n"));
     assert!(twin.contains("## The letter wheel\n"));
-    assert!(page.contains("How the Wheel makes a sigil in two operations, renders it in a face and a song, and gives each working its cognitive instructions."));
+    assert!(page.contains(
+        "How the Wheel makes a sigil in two operations and renders it in a face and a song."
+    ));
     for surface in [&page, &twin] {
-        assert!(surface.contains("The cognitive instructions are a third part of the working."));
-        assert!(surface.contains("the pause before a word"));
+        assert!(surface.contains("The face and the song are two renderings of the same mark."));
+        assert!(!surface.to_lowercase().contains("cognitive instructions"));
     }
     let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
-    assert!(llms.contains("the rule, the two operations, Spare Direct, and the letter wheel, with cognitive instructions beside the two renderings"));
+    assert!(llms.contains(
+        "the rule, the two operations, Spare Direct, the letter wheel, and the two renderings"
+    ));
 }
 
 #[test]
@@ -8661,223 +8665,40 @@ fn both_letter_wheel_forms_link_whole_and_mark_stays_bare() {
 }
 
 #[test]
-fn instructions_stand_before_the_statement_only_on_the_page() {
-    let s = site();
-    let root = s.path();
-    entry(root, 0, "salt-and-void", "Salt & Void");
+fn kept_instructions_do_not_change_any_reader_surface() {
     let dir = "entries/0-salt-and-void";
-    common::write(
-        root,
-        &format!("{dir}/formulation.md"),
-        "> ONE BELL\n\nIts source.\n",
-    );
-    common::write(
-        root,
-        &format!("{dir}/instructions.md"),
-        "A reed\n\nAn oar &amp; a sail\n\nA ripple\n",
-    );
-    common::fact(root, "0-salt-and-void", "instructions_added = 2026-11-28");
-    common::fact(root, "0-salt-and-void", "instructions_written = 2026-11-25");
-    common::fact(root, "0-salt-and-void", "corrected = 2026-11-27");
-    let out = root.join("out");
-    rendered(root, &out, false);
-    let read = |file: &str| fs::read_to_string(out.join(file)).unwrap();
-    let page = read(&format!("{dir}/index.html"));
-    assert_in_order(
-        &page,
-        &[
-            "id=\"cognitive-instructions\"",
-            "Salt &amp; Void and are",
-            "Written",
-            "2026-11-25",
-            "<blockquote class=\"instructions\">",
-            "A reed",
-            "An oar &amp;amp; a sail",
-            "A ripple",
-            "id=\"statement-of-intent\"",
-            "ONE BELL",
-            "Its source.",
-        ],
-    );
-    let twin = read(&format!("{dir}/index.md"));
-    assert_in_order(
-        &twin,
-        &[
-            "ONE BELL",
-            "## Cognitive instructions",
-            "Written 2026-11-25",
-            "> A reed\n>\n> An oar &amp;amp; a sail\n>\n> A ripple",
-            "Its source.",
-        ],
-    );
-    let feed = read("feed.xml");
-    let xml = roxmltree::Document::parse(&feed).unwrap();
-    let item = xml.descendants().find(|n| n.has_tag_name("entry")).unwrap();
-    let field = |key: &str| {
-        item.children()
-            .find(|n| n.has_tag_name(key))
-            .unwrap()
-            .text()
-            .unwrap()
-    };
-    assert_eq!(field("updated"), "2026-11-28T00:00:00Z");
-    let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
-    let record = index
-        .lines()
-        .find(|line| line.contains("/entries/0-salt-and-void/"))
-        .unwrap();
-    assert!(record.contains("A reed An oar &amp; a sail A ripple"));
-    assert!(!record.contains("2026-11-25"));
-    for surface in [page.as_str(), field("content"), twin.as_str()] {
-        assert!(surface.contains("These words belong to Salt &amp; Void and are for anyone who chooses to take up the working."));
-    }
-    assert_in_order(
-        field("content"),
-        &[
-            "ONE BELL",
-            "Cognitive instructions",
-            "Written",
-            "2026-11-25",
-            "A reed",
-            "An oar &amp;amp; a sail",
-            "A ripple",
-            "Its source.",
-        ],
-    );
-}
-
-#[test]
-fn instructions_keep_their_words_apart_from_the_account_and_the_song() {
-    let dir = "entries/0-salt-and-void";
-    let lines = [
-        "A turn at /assets/reeds",
-        "A zero point & an oar's edge",
-        "An écho of &amp;",
-    ];
-    for (song, quote) in [
-        (None, false),
-        (Some(None), true),
-        (Some(Some(LYRICS)), true),
-        (Some(Some("Ah\nO\n")), false),
-    ] {
-        let formulation = if quote {
-            "> ONE BELL\n\nIts source.\n"
-        } else {
-            "Its source.\n"
-        };
+    for lyrics in [None, Some(LYRICS)] {
         let s = entry_with(
             Some(common::TWO_TERMS),
             &[
-                ("formulation.md", formulation),
+                ("formulation.md", "> ONE BELL\n\nIts source.\n"),
                 ("function.md", "At the zero point.\n"),
             ],
         );
         let root = s.path();
-        if let Some(lyrics) = song {
-            common::song(root, "0-salt-and-void", lyrics);
+        if let Some(lyrics) = lyrics {
+            common::song(root, "0-salt-and-void", Some(lyrics));
         }
         let before = root.join("before");
         rendered(root, &before, false);
-        let old_page = fs::read_to_string(before.join(dir).join("index.html")).unwrap();
-        assert!(!old_page.contains("cognitive-instructions"));
-        for file in ["entries/0-salt-and-void/index.md", "feed.xml"] {
-            assert!(
-                !fs::read_to_string(before.join(file))
-                    .unwrap()
-                    .contains("Cognitive instructions")
-            );
-        }
         common::write(
             root,
             &format!("{dir}/instructions.md"),
-            &(lines.join("\n\n") + "\n"),
+            "A turn at /assets/reeds\n\nA zero point & an oar's edge\n\nAn écho of &amp;\n",
         );
-        let out = root.join("out");
-        rendered(root, &out, false);
-        let page = fs::read_to_string(out.join(dir).join("index.html")).unwrap();
-        let twin = fs::read_to_string(out.join(dir).join("index.md")).unwrap();
-        let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
-        let xml = roxmltree::Document::parse(&feed).unwrap();
-        let html = xml
-            .descendants()
-            .find(|n| n.has_tag_name("content"))
-            .unwrap()
-            .text()
-            .unwrap();
-        let mut md = String::new();
-        pulldown_cmark::html::push_html(
-            &mut md,
-            pulldown_cmark::Parser::new(twin.split_once("## Cognitive instructions").unwrap().1),
-        );
-        for (text, start) in [
-            (&page[..], "<blockquote class=\"instructions\">"),
-            (html, "<blockquote class=\"instructions\">"),
-            (&md, "<blockquote>"),
+        let after = root.join("after");
+        rendered(root, &after, false);
+        for file in [
+            format!("{dir}/index.html"),
+            format!("{dir}/index.md"),
+            "feed.xml".to_owned(),
         ] {
-            let body = text
-                .split_once(start)
-                .unwrap()
-                .1
-                .split_once("</blockquote>")
-                .unwrap()
-                .0;
-            let wrap = format!("<root>{body}</root>");
-            let parsed = roxmltree::Document::parse(&wrap).unwrap();
-            let paragraphs: Vec<_> = parsed
-                .root_element()
-                .children()
-                .filter(|n| n.has_tag_name("p"))
-                .map(|n| n.text().unwrap())
-                .collect();
-            assert_eq!(paragraphs, lines);
-            assert!(!text.contains("Written "));
-            assert_eq!(text.matches("An écho").count(), 1);
+            let old = fs::read_to_string(before.join(&file)).unwrap();
+            let new = fs::read_to_string(after.join(&file)).unwrap();
+            assert!(old == new, "{file} changed when instructions.md was added");
         }
-        assert_eq!(
-            section_of(&page, "formulation"),
-            section_of(&old_page, "formulation")
-        );
-        assert!(section_of(&page, "function").contains("href=\"/glossary/#zero-point\""));
-        if quote {
-            assert_eq!(
-                section_of(&page, "statement-of-intent"),
-                section_of(&old_page, "statement-of-intent")
-            );
-        }
-        for text in [&page[..], &twin, html] {
-            assert_eq!(text.matches("ONE BELL").count(), usize::from(quote));
-            if song.is_some() {
-                assert_in_order(
-                    text,
-                    &["A made-up song", "Cognitive instructions", "Its source."],
-                );
-            }
-            if song.flatten().is_some() {
-                assert_in_order(text, &["Lyrics", "Cognitive instructions"]);
-            }
-            if quote && text != page {
-                assert_in_order(text, &["ONE BELL", "A made-up song"]);
-            }
-        }
-        let index: serde_json::Value =
-            serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
-                .unwrap();
-        let record = index
-            .as_array()
-            .unwrap()
-            .iter()
-            .find(|r| r["path"] == "/entries/0-salt-and-void/")
-            .unwrap();
-        let text = record["text"].as_str().unwrap();
-        assert_eq!(text.matches(&lines.join(" ")).count(), 1, "{text}");
-        for omit in [
-            "These words belong",
-            "Cognitive instructions",
-            "Written",
-            "2026-11-26",
-        ] {
-            assert!(!text.contains(omit), "{text}");
-        }
+        let search = |out| fs::read(common::asset(out, "assets/search.json")).unwrap();
+        assert_eq!(search(&before), search(&after));
     }
 }
 
@@ -8929,7 +8750,8 @@ fn instructions_and_corrections_move_only_the_later_change_day() {
                 assert!(url.contains(&format!("<lastmod>2026-11-{day}</lastmod>")));
             }
             let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
-            assert!(twin.contains(&format!("Written 2026-11-{added}")));
+            assert!(!twin.contains("Cognitive instructions"));
+            assert!(!twin.contains("Written 2026-11-"));
         }
     }
 }

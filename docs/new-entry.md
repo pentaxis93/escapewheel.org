@@ -2,7 +2,7 @@
 
 Each of the Wheel's workings that the operator completes gets an entry on
 escapewheel.org. The entry brings together the face drawn from its kept
-code, any song and cognitive instructions, and the account of the working.
+code, any song, and the account of the working.
 This page is the routine a session follows to carry one entry from the
 liaison's mail to the published site. Nothing in it is designed
 anew for each entry: the working's folder in
@@ -33,10 +33,9 @@ order of work. No 6 Cupel was the first entry carried this way.
   Set the instructions apart for the check below. An unfinished
   account waits, and the liaison hears what it lacks.
 - **The instructions can follow.** Take a finished set verbatim. Where
-  the instructions are missing or in doubt, publish the rest and report
-  the gap in step 10. Preserve a possible original until it is verified
-  live. The [addition](#adding-cognitive-instructions) belongs to this
-  casting alone.
+  the instructions are missing or in doubt, publish the entry and preserve
+  any possible original. Instructions are kept in the source by
+  [ADR 0032](adr/0032-cognitive-instructions-are-removed-from-published-pages.md).
 - **Field notes are optional.** An entry has Field notes where its
   working's `entry/field-notes.md` exists, and has none where it does not.
   Nothing waits on them, and the liaison's mail says nothing of them. This
@@ -91,8 +90,7 @@ order of work. No 6 Cupel was the first entry carried this way.
   [Correcting a published entry](#correcting-a-published-entry) gives the
   routine. A published entry is also changed by a re-pass of voice, which
   [Passing a published entry again against the voice](#passing-a-published-entry-again-against-the-voice)
-  gives. The separate permission to supply cognitive instructions
-  leaves both limits in place. Whoever corrects an entry keeps this
+  gives. Whoever corrects an entry keeps this
   rule, since `site check` cannot tell whether a text is true.
 
 ## 1. The mail
@@ -491,7 +489,7 @@ cp "$scratch/draft/$w/entry/instructions.md" "$entry/instructions.md" || exit 1
 cmp "$scratch/draft/$w/entry/instructions.md" "$entry/instructions.md" || exit 1
 ```
 
-The site supplies the introduction. Leave the quoted words intact.
+Leave the copied words intact.
 Read the copied prose against the voice reference (`craft/voice/voice.md`),
 clause by clause, with its companion (`craft/voice/voice-passages.md`)
 beside it. A sentence that fails that reading is left out, or rewritten
@@ -658,9 +656,8 @@ the liaison and hold the set for recovery. For Cupel every fact held.
 
 ## 7. The glossary pass
 
-Compare any instructions again with the `cmp` of step 5. The quotation
-and introduction take no glossary links. Find the first use in the
-account as usual.
+Compare any instructions again with the `cmp` of step 5. Find the first
+use of each glossary term in the published account.
 
 Run the glossary pass on the entry, now that its facts of form stand: it
 finds the terms of art the entry uses and the render leaves bare, defines
@@ -683,9 +680,9 @@ An unsettled concept leaves publication free to proceed.
 
 ## 8. Check, look, and patch
 
-Repeat the comparison after the glossary pass and after the final voice
-reading. Verify the complete words in order on the page, in the Markdown
-twin, and in the Atom item. A difference calls for the saved file again.
+Repeat the step 5 comparison of any kept `instructions.md` after the
+glossary pass and the final voice reading. A difference calls for the
+saved file again.
 
 ```sh
 target/bin/site check
@@ -749,10 +746,7 @@ Where the change touched the sitting's files, pack the new kit from `main`
 (step 3) and mail its SHA-256 with the next sealing's mail.
 
 Before retiring any instructions, compare the public source byte for
-byte with the draft and read the complete quotation at the live entry's
-`#cognitive-instructions` anchor. Verify the same paragraphs in its
-twin and feed item, decoding the presentation escapes. A stale page
-leaves retirement waiting.
+byte with the draft. Confirm the copy is in canonical `main`.
 
 From the root of the same sparse clone, with `w` as in step 2, check
 the intake again. If the record or its commit is unavailable, retake
@@ -768,12 +762,13 @@ git diff --cached --quiet HEAD -- "$w/working.toml" "$w/entry" || exit 1
 ```
 
 If a check stops, repeat step 2 on the new state and compare the files
-with what went live before selecting anything. Name each reviewed path
+with canonical `main` before selecting anything. Name each reviewed path
 explicitly. For a draft with just Function and a withheld set, use
 `git rm -- "$w/entry/function.md"`. Include `"$w/entry/instructions.md"`
-only after live verification or for the confirmed fragment of step 2.
+only after confirming the matching bytes in canonical `main` or for the
+confirmed fragment of step 2.
 Keep a withheld file, even malformed, in place for a fresh sparse
-checkout. Check the selection against the live entry.
+checkout. Check the selected paths against the reviewed intake.
 
 At the first retirement alone, record the published stage and address.
 The address goes first so it stays above any table.
@@ -812,47 +807,15 @@ in public terms.
 
 For missing instructions include the casting, the missing part, and
 whether it needs recovery or composition. Give no private text. After
-publication take up the addition or record it for the next hand.
+publication preserve any original for the next hand.
 
 ## Adding cognitive instructions
 
 The December 12, 2026 [design](superpowers/specs/2026-12-12-cognitive-instructions-design.md)
-authorizes this one addition so the earlier record can stand intact.
-It changes neither the limits of a correction nor the permission for
-a voice pass. Work outside the circle. An addition initiates no send.
-
-1. Check the published entry by full slug. Keep the first finished set.
-   For a reported gap, repeat step 2 before deciding to write. An entry
-   known to predate this craft needs only its public sources.
-2. Recover a finished set verbatim by the sparse route. Verify its
-   writing day against the saved record. A private hand recovers missing
-   or damaged bytes from the history of that file alone. Refer a lost
-   original, a date that cannot be reconciled, or a conflict with the
-   file contract to the liaison and leave the addition open.
-3. Where composition is due, use the
-   [same craft](../craft/skills/archetypal-invocation/references/cognitive-instructions.md)
-   with this entry's own locked statement and finished forms. Resolve a
-   missing or ambiguous statement before writing. Give an independent
-   reader of another model family the sources and the text alone. For
-   each paragraph ask for the occasion, the act, the correspondence,
-   what warrants it, and what the reader must supply. Try a sibling's
-   wish. Apply the [independent reading](superpowers/specs/2026-12-12-cognitive-instructions-design.md#reading-the-craft-outside-the-circle)
-   to a recovered set too. Revise only a new draft and repeat its reading.
-   If a recovered set fails, preserve the original, refer the failure
-   to the liaison, and leave the addition open.
-4. Add only `instructions.md` and the top-level dates in `entry.toml`.
-   Put `instructions_added` above any table with the actual day of the
-   addition, on or after `published`. Give `instructions_written` only
-   for an earlier writing day, which may precede publication. Use bare
-   dates. Preserve every previous byte, including `corrected` where set.
-5. Check the diff against the current base with a second reader. Repeat
-   steps 8 and 9 for the addition, checking the publication day and
-   whether another set has landed immediately before merge. Withdraw
-   a duplicate. Recheck a reported gap against a fresh intake before
-   merge so a draft cannot displace an original. Verify the displayed
-   writing day, the unchanged item identity and publication order, and
-   the latest change day in Atom
-   and the sitemap. Retire a held original only by step 9.
+records the former procedure for adding instructions to the published entry.
+[ADR 0032](adr/0032-cognitive-instructions-are-removed-from-published-pages.md)
+supersedes publication of the instructions. Step 5 still carries a
+finished set into the entry's source.
 
 ## Correcting a published entry
 

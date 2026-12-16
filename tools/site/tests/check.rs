@@ -2896,35 +2896,6 @@ fn a_wordless_vocalise_is_a_lyric_and_keeps_its_song() {
 }
 
 #[test]
-fn instructions_follow_the_shared_examples() {
-    let cases: Vec<(String, Vec<u8>, bool)> =
-        serde_json::from_str(include_str!("../../test/instructions.json")).unwrap();
-    let s = site();
-    let root = s.path();
-    entry(root, 0, "salt-and-void", "Salt & Void");
-    let file = "entries/0-salt-and-void/instructions.md";
-    for (name, bytes, ok) in cases {
-        fs::write(root.join(file), &bytes).unwrap();
-        let found = problems(root);
-        assert_eq!(found.is_empty(), ok, "{name}: {found:?}");
-        if ok {
-            let checked = check(root).unwrap();
-            assert_eq!(
-                checked.entries[0]
-                    .0
-                    .instructions
-                    .as_deref()
-                    .unwrap()
-                    .as_bytes(),
-                bytes
-            );
-        } else {
-            assert!(found.iter().any(|e| e.contains(file)), "{name}: {found:?}");
-        }
-    }
-}
-
-#[test]
 fn instructions_are_optional_and_named_exactly() {
     let s = site();
     let root = s.path();
@@ -2987,30 +2958,6 @@ fn instructions_dates_distinguish_an_addition_from_its_writing() {
             } else {
                 has(root, error);
             }
-        }
-    }
-}
-
-#[test]
-fn the_voice_reads_only_the_instructions_introduction() {
-    for name in ["Salt & Void", "A zorp"] {
-        let s = site();
-        entry(s.path(), 0, "salt-and-void", name);
-        write(
-            s.path(),
-            "entries/0-salt-and-void/instructions.md",
-            "A zorp\n\nTwo\n\nThree\n",
-        );
-        let found = problems(s.path());
-        if name.contains("zorp") {
-            assert!(
-                found
-                    .iter()
-                    .any(|e| e.contains("instructions introduction") && e.contains("zorp")),
-                "{found:?}"
-            );
-        } else {
-            assert!(found.is_empty(), "{found:?}");
         }
     }
 }
