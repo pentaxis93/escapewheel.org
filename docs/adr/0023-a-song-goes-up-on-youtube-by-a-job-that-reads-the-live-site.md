@@ -114,3 +114,10 @@ recovery are described in [docs/song-release.md](../song-release.md).
   song cannot hold the others.
 - The operator gives and, if revoked, restores the grant. Routine uploads
   and the backlog need no hand, and failures that need one reach the Mayor.
+
+On **2026-12-16**, [ADR 0031](0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md)
+took the account of the song's making off its entry. New video descriptions
+name the working the song belongs to. The job recognizes either exact
+closing line on the channel, so it can still reconcile earlier releases.
+When a kept package uses the former line, only the upload request takes
+the new wording.

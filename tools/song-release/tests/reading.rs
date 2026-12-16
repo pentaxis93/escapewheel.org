@@ -311,24 +311,28 @@ fn the_song_is_read_from_the_twin() {
 fn the_description_is_in_its_normal_form() {
     let song = entry::song(TWIN).unwrap();
     let p = package::read(JSON).unwrap();
-    assert_eq!(package::description(&song, OLD_ENTRY), p.description);
+    let expected = p.description.replace(
+        "How this song was made, and the working it belongs to:",
+        "The working this song belongs to:",
+    );
+    assert_eq!(package::description(&song, OLD_ENTRY), expected);
     let messy = TWIN
         .replace("First made-up line.\n", "First made-up line.  \n")
         .replace("\n\nAnother", "\n  \n\n\nAnother");
     assert_eq!(
         package::description(&entry::song(&messy).unwrap(), OLD_ENTRY),
-        p.description
+        expected
     );
     let mut no_credit = song;
     no_credit.credit = None;
     assert_eq!(
         package::description(&no_credit, OLD_ENTRY),
-        p.description.strip_prefix("A made-up credit.\n\n").unwrap()
+        expected.strip_prefix("A made-up credit.\n\n").unwrap()
     );
     let wordless = entry::song(WORDLESS).unwrap();
     assert_eq!(
         package::description(&wordless, OLD_ENTRY),
-        format!("How this song was made, and the working it belongs to: {OLD_ENTRY}")
+        format!("The working this song belongs to: {OLD_ENTRY}")
     );
 }
 

@@ -295,11 +295,12 @@ fn check_song<'a>(
             check: "entry",
             why,
         })?;
-        package::level(&package, &song, &live.entry)?;
-        working::kept(&settings.places.store, working)
+        let description = package::level(&package, &song, &live.entry)?;
+        let kept = working::kept(&settings.places.store, working)?;
+        Ok((kept, package::for_upload(bytes, &package, description)?))
     })();
-    let (cover, master) = match checked {
-        Ok(kept) => kept,
+    let ((cover, master), upload) = match checked {
+        Ok(ready) => ready,
         Err(why) => {
             wait(outside, settings, ledger, &live.entry, why, now)?;
             return Ok(None);
@@ -311,7 +312,7 @@ fn check_song<'a>(
     save(ledger, &settings.places)?;
     Ok(Some(Ready {
         live,
-        package: bytes.clone(),
+        package: upload,
         cover,
         master,
     }))

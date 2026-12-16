@@ -111,6 +111,18 @@ pub fn limits(package: &Package) -> Result<(), Wait> {
 }
 
 pub fn description(song: &entry::Song, entry: &str) -> String {
+    description_with(song, closing_line(entry))
+}
+
+pub(crate) fn closing_line(entry: &str) -> String {
+    format!("The working this song belongs to: {entry}")
+}
+
+pub(crate) fn legacy_closing_line(entry: &str) -> String {
+    format!("How this song was made, and the working it belongs to: {entry}")
+}
+
+fn description_with(song: &entry::Song, closing: String) -> String {
     let mut parts = Vec::new();
     for text in [&song.credit, &song.lyrics].into_iter().flatten() {
         let text = entry::normal(text);
@@ -118,24 +130,47 @@ pub fn description(song: &entry::Song, entry: &str) -> String {
             parts.push(text);
         }
     }
-    parts.push(format!(
-        "How this song was made, and the working it belongs to: {entry}"
-    ));
+    parts.push(closing);
     parts.join("\n\n")
 }
 
-pub fn level(package: &Package, song: &entry::Song, entry: &str) -> Result<(), Wait> {
+pub fn level(package: &Package, song: &entry::Song, entry: &str) -> Result<String, Wait> {
+    let expected = description(song, entry);
     let why = if package.title != song.title {
         "The package's title differs from the live entry."
-    } else if package.description != description(song, entry) {
+    } else if package.description != expected
+        && package.description != description_with(song, legacy_closing_line(entry))
+    {
         "The package's description differs from the live entry."
     } else if package.sung.is_some() != song.lyrics.is_some() {
         "The package's sung language differs from the live entry."
     } else {
-        return Ok(());
+        return Ok(expected);
     };
     Err(Wait {
         check: "entry",
         why: why.into(),
     })
+}
+
+pub(crate) fn for_upload(
+    json: &str,
+    package: &Package,
+    description: String,
+) -> Result<String, Wait> {
+    if package.description == description {
+        return Ok(json.to_owned());
+    }
+
+    // Retain every other field in the checked package when replacing the
+    // closing line of a package gathered under the earlier wording.
+    let invalid = || Wait {
+        check: "package",
+        why: "The package does not have the required form.".into(),
+    };
+    let mut document: serde_json::Value = serde_json::from_str(json).map_err(|_| invalid())?;
+    *document
+        .pointer_mut("/snippet/description")
+        .ok_or_else(invalid)? = description.into();
+    Ok(document.to_string())
 }

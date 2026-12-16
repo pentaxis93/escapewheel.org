@@ -145,7 +145,9 @@ Each due song must match exactly one working and have a complete package
 at `release/youtube.json`. The title, credit, lyrics, and closing entry
 link must agree with the live entry's Markdown twin. The job checks the
 cover and master in the store against their recorded names and sizes.
-It does not rewrite a package that differs.
+An earlier package can use the former closing line shown below. The job
+substitutes the current line in the upload request and keeps the package
+as gathered. A difference elsewhere stops that song's upload.
 
 A package has Music category `10`, text language `en`, three to eight tags,
 and a sung language only where the song has lyrics. Its status requests
@@ -156,8 +158,14 @@ in the title and 5,000 UTF-8 bytes in the description. Tags together allow
 tag with spaces; each tag has 2 to 100 characters, with none repeated.
 Title, description, and tags contain no angle brackets.
 
-Before a new upload the job lists the channel's uploads and matches the
-entry's address as the exact closing line of a video's description:
+New uploads close the description with the working's entry:
+
+```text
+The working this song belongs to: <entry's address>
+```
+
+Before a new upload the job lists the channel's uploads. It matches either
+the current closing line or the former one, with the exact entry address:
 
 ```text
 How this song was made, and the working it belongs to: <entry's address>

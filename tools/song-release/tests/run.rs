@@ -3,7 +3,7 @@ mod common;
 use common::fakes::*;
 use song_release::{
     ledger::{Attempt, Ledger, Lock, Outcome, Song, State},
-    ports::{Google, Video},
+    ports::Google,
     run::{self, Ended, Outside},
 };
 use std::{fs, path::PathBuf};
@@ -61,6 +61,13 @@ fn a_live_song_goes_up_once_and_the_liaison_hears_once() {
     assert!(matches!(run(&mut r), Ended::Ran));
     assert!(matches!(run(&mut r), Ended::Ran));
     assert_eq!(r.channel.videos.len(), 1);
+    assert_eq!(
+        r.channel.videos[0].description,
+        format!(
+            "Made-up lyrics 1.\n\nThe working this song belongs to: {}",
+            address(1)
+        )
+    );
     assert_eq!(r.mail.sent.borrow().len(), 1);
     let l = r.ledger();
     let s = &l.songs[&address(1)];
@@ -72,6 +79,29 @@ fn a_live_song_goes_up_once_and_the_liaison_hears_once() {
     assert!(lines.contains("Renewed the grant."));
     assert!(lines.contains(&format!("Opened the upload for {}.", address(1))));
     assert!(lines.contains(&format!("Sent the video for {}.", address(1))));
+}
+#[test]
+fn a_kept_package_with_the_old_closing_sends_the_current_line() {
+    let mut r = Rig::new(1);
+    r.package(1, |package| {
+        package["snippet"]["description"] = format!(
+            "Made-up lyrics 1.\n\n{}",
+            video(1, Some("public")).description
+        )
+        .into();
+    });
+    let path = PathBuf::from("workings/1/release/youtube.json");
+    let mut expected: serde_json::Value = serde_json::from_slice(&r.take.files[&path]).unwrap();
+    expected["snippet"]["description"] = format!(
+        "Made-up lyrics 1.\n\nThe working this song belongs to: {}",
+        address(1)
+    )
+    .into();
+    run(&mut r);
+    assert_eq!(
+        serde_json::from_str::<serde_json::Value>(&r.channel.opened[0]).unwrap(),
+        expected
+    );
 }
 #[test]
 fn the_ledger_says_in_doubt_before_the_session_is_opened() {
@@ -217,31 +247,24 @@ fn a_song_the_channel_holds_other_than_public_is_parked() {
 #[test]
 fn a_closing_line_is_matched_whole() {
     use song_release::decide::held;
-    let mut v = video(1, Some("public"));
-    for text in [
-        format!("prefix {}", v.description),
-        format!("{}suffix", v.description),
-        format!("{}\nmore", v.description),
-        v.description.replace("1-song/", "1-song-2/"),
+    for closing in [
+        video(1, Some("public")).description,
+        format!("The working this song belongs to: {}", address(1)),
     ] {
-        v.description = text;
-        assert!(
-            held(
-                &[
-                    video(2, Some("public")),
-                    Video {
-                        id: v.id.clone(),
-                        title: v.title.clone(),
-                        description: v.description.clone(),
-                        privacy: None
-                    }
-                ],
-                &address(1)
-            )
-            .is_none()
-        );
+        let mut v = video(1, Some("public"));
+        v.description = format!("Credit\n\n{closing}");
+        assert!(held(&[v], &address(1)).is_some());
+        for text in [
+            format!("prefix {closing}"),
+            format!("{closing}suffix"),
+            format!("{closing}\nmore"),
+            closing.replace("1-song/", "1-song-2/"),
+        ] {
+            let mut v = video(1, Some("public"));
+            v.description = text;
+            assert!(held(&[video(2, Some("public")), v], &address(1)).is_none());
+        }
     }
-    assert!(held(&[video(1, Some("public"))], &address(1)).is_some());
 }
 #[test]
 fn ffmpeg_failing_leaves_the_song_waiting_and_the_others_going_on() {

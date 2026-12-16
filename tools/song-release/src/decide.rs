@@ -1,6 +1,7 @@
 use crate::{
     feed::Live,
     ledger::{Ledger, State},
+    package::{closing_line, legacy_closing_line},
     ports::Video,
     time::Moment,
 };
@@ -44,10 +45,12 @@ pub fn untold(ledger: &Ledger) -> Vec<String> {
     songs.into_iter().map(|(entry, _)| entry.clone()).collect()
 }
 pub fn held<'a>(uploads: &'a [Video], entry: &str) -> Option<&'a Video> {
-    let closing = format!("How this song was made, and the working it belongs to: {entry}");
-    uploads
-        .iter()
-        .find(|video| video.description.split('\n').next_back() == Some(closing.as_str()))
+    let closing = closing_line(entry);
+    let legacy = legacy_closing_line(entry);
+    uploads.iter().find(|video| {
+        let last = video.description.rsplit('\n').next();
+        last == Some(closing.as_str()) || last == Some(legacy.as_str())
+    })
 }
 pub fn tell_wait(ledger: &Ledger, entry: &str, check: &str) -> bool {
     !ledger
