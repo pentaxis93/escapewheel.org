@@ -714,18 +714,47 @@ window.ready = true;
   "on the first day the five breakdowns stand empty while the rest of the counts are shown");
   await firstDay.close();
 
-  for (const missing of ["site", "pages"]) {
+  const invalidPages = structuredClone(rekeyed);
+  invalidPages.pages[face].witnesses = null;
+  const invalidTwinCounts = structuredClone(rekeyed);
+  invalidTwinCounts.pages[face].twin.rotations = -1;
+  const invalidKinds = structuredClone(rekeyed);
+  invalidKinds.pages["/"].kinds = [10];
+  const invalidList = structuredClone(counts);
+  invalidList.breakdowns.names = "";
+  const invalidLabel = structuredClone(counts);
+  delete invalidLabel.breakdowns.sources[0].kind;
+  for (const [file, invalid, reason] of [
+    ["site", { contract: 2 }, "another contract"],
+    ["pages", { contract: 2 }, "another contract"],
+    ["pages", invalidPages, "a null count"],
+    ["pages", invalidTwinCounts, "a negative count that would cancel another count"],
+    ["pages", invalidKinds, "an array for a page's kinds"],
+    ["site", invalidList, "a string where it needs a list"],
+    ["site", invalidLabel, "an incomplete row label"],
+  ]) {
     const partial = await full.newPage();
-    await partial.route(`**/counts/${missing}.json`, route => route.fulfill({ json: { contract: 2 } }));
+    await partial.route(`**/counts/${file}.json`, route => route.fulfill({ json: invalid }));
     await partial.goto(site.origin + statisticsUrl);
     const none = await settled(partial, "statistics", "none");
     const homeCount = await partial.locator('#page-home [data-count="witnesses"]').evaluate(cell => cell.firstChild?.textContent.trim() ?? "");
     check(none && await fallback(partial) && await shown(partial, textLink) &&
-      (await totals(partial)).join() === (missing === "site" ? "," : "150,53") &&
-      homeCount === (missing === "pages" ? "" : "30"),
-    `Statistics keeps the available counts and the text link when ${missing}.json cannot be used`);
+      (await totals(partial)).join() === (file === "site" ? "," : "150,53") &&
+      homeCount === (file === "pages" ? "" : "30"),
+    `Statistics keeps the available counts and the text link when ${file}.json has ${reason}`);
     await partial.close();
   }
+
+  const historical = structuredClone(rekeyed);
+  historical.pages["/home/"] = historical.pages["/gone/"];
+  const collision = await full.newPage();
+  await collision.route(`**${pagesUrl}`, route => route.fulfill({ json: historical }));
+  await collision.goto(site.origin + statisticsUrl);
+  check(await settled(collision, "statistics", "set") &&
+    await collision.locator("#page-home").count() === 1 &&
+    await collision.locator('[data-list="pages"] tr[data-addresses="/home/"] th').textContent() === "/home/",
+  "Statistics includes an older address without duplicating the home fragment");
+  await collision.close();
 
   const plain = await full.newPage({ javaScriptEnabled: false });
   await plain.goto(site.origin + "/");

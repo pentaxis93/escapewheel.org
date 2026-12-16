@@ -3,9 +3,18 @@ const article = document.querySelector(".statistics[data-counts]");
 const number = new Intl.NumberFormat("en-US");
 const fields = ["rotations", "witnesses"];
 
-function countText(value) {
+function count(value) {
   if (!Number.isInteger(value) || value < 0) throw new TypeError("Invalid count");
-  return number.format(value);
+  return value;
+}
+
+function countText(value) {
+  return number.format(count(value));
+}
+
+function labelText(value) {
+  if (typeof value !== "string") throw new TypeError("Invalid label");
+  return value;
 }
 
 function tableBody(list) {
@@ -15,11 +24,12 @@ function tableBody(list) {
 function labelCell(label) {
   const cell = document.createElement("th");
   cell.scope = "row";
-  cell.textContent = label;
+  cell.textContent = labelText(label);
   return cell;
 }
 
 function tableRows(rows, label, columns) {
+  if (!Array.isArray(rows)) throw new TypeError("Invalid list");
   const fragment = document.createDocumentFragment();
   for (const row of rows) {
     const tr = document.createElement("tr");
@@ -39,7 +49,7 @@ function displayName(type) {
     ? new Intl.DisplayNames("en", { type, fallback: "none" })
     : null;
   return code => {
-    if (code === "") return article.dataset.wordNotKnown;
+    if (labelText(code) === "") return article.dataset.wordNotKnown;
     try {
       return names?.of(code) ?? code;
     } catch {
@@ -49,7 +59,8 @@ function displayName(type) {
 }
 
 function named({ kind, name }) {
-  return name ? `${kind} · ${name}` : kind;
+  const category = labelText(kind);
+  return labelText(name) === "" ? category : `${category} · ${name}`;
 }
 
 function setSite(data) {
@@ -59,6 +70,7 @@ function setSite(data) {
   const witnesses = ["witnesses"];
   const countryName = displayName("region");
   const languageName = displayName("language");
+  if (!Array.isArray(days)) throw new TypeError("Invalid days");
   const newestFirst = [...days].sort((a, b) => b.day.localeCompare(a.day));
   const tables = [
     ["kinds", kinds, row => row.kind, rotations],
@@ -88,20 +100,23 @@ function pageNumbers(addresses, pages) {
   const records = addresses.filter(address => Object.hasOwn(pages, address)).map(address => pages[address]);
   const kinds = new Map();
   for (const record of records) {
-    for (const [kind, rotations] of Object.entries(record.kinds)) {
-      kinds.set(kind, (kinds.get(kind) ?? 0) + rotations);
+    const listed = record.kinds;
+    if (!listed || typeof listed !== "object" || Array.isArray(listed)) throw new TypeError("Invalid kinds");
+    for (const [kind, rotations] of Object.entries(listed)) {
+      kinds.set(kind, (kinds.get(kind) ?? 0) + count(rotations));
     }
   }
   return fields.map(field => {
-    const total = records.reduce((sum, record) => sum + record[field], 0);
-    const twin = records.reduce((sum, record) => sum + record.twin[field], 0);
+    const total = records.reduce((sum, record) => sum + count(record[field]), 0);
+    const twin = records.reduce((sum, record) => sum + count(record.twin[field]), 0);
     const values = [countText(total)];
     if (field === "rotations") {
       for (const [kind, rotations] of kinds) values.push(part(kind, rotations));
     }
     values.push(part("twin", twin));
     if (addresses.length > 1) {
-      values.push(part(article.dataset.wordFace, pages[addresses[1]]?.[field] ?? 0));
+      const face = addresses[1];
+      values.push(part(article.dataset.wordFace, Object.hasOwn(pages, face) ? pages[face][field] : 0));
     }
     return values;
   });
@@ -122,16 +137,22 @@ function setPages({ pages }) {
   if (!pages || typeof pages !== "object" || Array.isArray(pages)) throw new TypeError("Invalid pages");
   const body = tableBody("pages");
   const kept = new Set();
+  const ids = new Set();
   const updates = Array.from(body.rows, row => {
     const addresses = row.dataset.addresses.split(" ");
     for (const address of addresses) kept.add(address);
+    ids.add(row.id);
     return [row, pageNumbers(addresses, pages)];
   });
   const added = document.createDocumentFragment();
   for (const address of Object.keys(pages)) {
     if (kept.has(address)) continue;
     const row = document.createElement("tr");
-    row.id = rowId(address);
+    const id = rowId(address);
+    if (!ids.has(id)) {
+      row.id = id;
+      ids.add(id);
+    }
     row.dataset.addresses = address;
     row.append(labelCell(address));
     for (const field of fields) row.insertCell().dataset.count = field;
