@@ -571,7 +571,7 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
     let formulation = page.find("id=\"formulation\"").unwrap();
     assert!(function < formulation, "sections keep their fixed order");
     assert!(
-        !page.contains("Morphology"),
+        !page.contains("id=\"reflections\"") && !page.contains("Reflections"),
         "a section with no file leaves no gap"
     );
     assert!(!page.contains("Worn") && !page.contains("class=\"worn\""));
@@ -7420,11 +7420,9 @@ fn a_term_links_once_on_an_entrys_page() {
     let body = &page[page.find("<div class=\"entry-body\">").unwrap()..];
     assert_eq!(body.matches(href).count(), 1, "{body}");
     assert!(section_of(&page, "function").contains(href), "{page}");
-    for anchor in ["field-notes"] {
-        let section = section_of(&page, anchor);
-        assert!(!section.contains(href), "{section}");
-        assert!(section.contains("<p>The carrier seal.</p>"), "{section}");
-    }
+    let section = section_of(&page, "field-notes");
+    assert!(!section.contains(href), "{section}");
+    assert!(section.contains("<p>The carrier seal.</p>"), "{section}");
 }
 
 #[test]

@@ -382,7 +382,7 @@ An entry holds:
   `crafting.md`, the Morphology, is held in the source alone, and no
   surface shows it
   ([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
-  The Markdown is text alone:
+  The Markdown of a section the page shows is text alone:
   no raw HTML and no images.
 
   The page leads with its art. In its source, and on one column, an entry's
@@ -1753,7 +1753,8 @@ copy, including the operator's welcome at the door
 ([The home page and its door](#the-home-page-and-its-door)), the Wheel's
 tellings, its domains' text and groups, its layers, the faces set apart, the
 site's description and summary, the facets' notes in the program, the
-glossary's definitions, and each entry's section files. Of an entry's song
+glossary's definitions, and each entry's section files but its Morphology,
+which no page shows. Of an entry's song
 it reads the title and the credit. It reads the introduction to Cognitive
 instructions. Both the lyrics and the quoted instructions pass unread. A
 glossary source's `cite` and `at` are the source's own words and are not

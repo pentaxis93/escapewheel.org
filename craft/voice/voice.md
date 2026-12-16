@@ -540,7 +540,7 @@ It reads every text a page shows, where it is written: the pages' copy,
 including the welcome at the door, the Wheel's tellings, its domains'
 lines and groups, its layers, the faces set apart, the site's description
 and summary, the facets' notes, each glossary term's definition, and each
-section of each entry. It reads a song's title and credit and the
+section of each entry that a page shows, which leaves out the Morphology. It reads a song's title and credit and the
 introduction to the cognitive instructions as site prose. The lyrics
 and the quoted instructions pass unread. The site checks the file
 format of the instructions separately.

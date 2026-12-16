@@ -1588,7 +1588,7 @@ window.ready = true;
       const p = await full.newPage({ viewport: { width, height: 900 } });
       await p.goto(entry);
       await p.waitForFunction(() => document.documentElement.dataset.faces === "settled");
-      const order = await p.evaluate(() => [".entry-head", ".entry-face .dial", ".entry-face .forms", "#song", ".song audio", ".song-credit", '[aria-labelledby="lyrics"]', "#cognitive-instructions", ".entry-face .statement", ".standfirst", "#function", "#synthesis", "#formulation", "#crafting", "#reflections", "#field-notes", ".facts", ".published", ".entry > .path-nav"].filter(s => s !== ".entry-face .statement" || document.querySelector(s)).map(s => document.querySelector(s).getBoundingClientRect().top));
+      const order = await p.evaluate(() => [".entry-head", ".entry-face .dial", ".entry-face .forms", "#song", ".song audio", ".song-credit", '[aria-labelledby="lyrics"]', "#cognitive-instructions", ".entry-face .statement", ".standfirst", "#function", "#synthesis", "#formulation", "#reflections", "#field-notes", ".facts", ".published", ".entry > .path-nav"].filter(s => s !== ".entry-face .statement" || document.querySelector(s)).map(s => document.querySelector(s).getBoundingClientRect().top));
       check(order.every((top, i) => i === 0 || top > order[i - 1]), `at ${width} px the title, face, song, lyrics, instructions, statement, prose, facts, date, and path stand in that order (${order.map(Math.round).join(", ")})`);
       await p.close();
     }

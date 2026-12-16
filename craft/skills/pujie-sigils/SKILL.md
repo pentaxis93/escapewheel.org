@@ -75,7 +75,7 @@ One sentence on the name's referent, then `Engine`, `Symbolic Reduction` (SOI, t
 
 The section's third group, `Sonic Transmutation`, is the song's: it is written by `suno-sigils`, in a file of its own.
 
-The `Engine` line names the engine as the pairing the site's glossary names. Its method of reduction is always `Spare Direct, letter wheel`, single-sigil and archetypal. Its mode of launch is the face's own, named by a term the glossary already has where one fits, as a tag is reused before one is coined.
+The `Engine` line names the engine: the pairing of the method of reduction, with its qualifiers, and the mode of launch. Its method of reduction is always `Spare Direct, letter wheel`, single-sigil and archetypal. Its mode of launch is the face's own, named by a term the glossary already has where one fits, as a tag is reused before one is coined.
 
 ### Reflections
 
