@@ -6,8 +6,8 @@ Home: escapewheel.org
 
 Date: 2026-12-16
 
-Status: Draft, revised after one outside review. It awaits the approval of
-the liaison as the operator's envoy.
+Status: Approved December 16, 2026, by the liaison as the operator's
+envoy, after one outside review and the disposition of its findings.
 
 ## Intent
 
@@ -71,7 +71,8 @@ ADR 0029 gives the test: a concept is listed because the working
 develops, embodies, or depends on it. A term the working only mentions,
 compares itself with, or discusses in order to reach beyond it stays out.
 
-This design adds one boundary the test leaves open. Every working of the
+This design adds one boundary the test leaves open, on the liaison's
+answer ([Answered from silence](#answered-from-silence)). Every working of the
 Wheel rests alike on the shared method and on the Wheel's own structure:
 the sigil, the letter wheel, the braid, clearing and charging, the
 transmutations. A term of that kind would join every working to every
@@ -575,6 +576,7 @@ decisions left a choice open.
 | --- | --- |
 | Find the placement's ground in the formulation, with its candidate concepts, and complete it at the gathering, with the line, the summary, and the images. | The decision describes a process of finding the working's place, integral to its crafting. A placement made only at the gathering describes a working already made. The forms it describes exist only after the build. |
 | Keep the orientation short: the connections stand inside its three to five lines, and are no second list read out at the lock. | The circle is a conversation the operator is present in, and what it says there should read as understanding. |
+| Admit a term of the shared method or of the Wheel's own structure among a working's concepts only where that working develops it in particular. | ADR 0029's test, read to the letter, would admit the sigil and the letter wheel for every working. A term every working rests on alike joins every working to every other and sets none apart. |
 
 ## Outside review
 
