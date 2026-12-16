@@ -1595,7 +1595,13 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
 fn the_morphology_stays_in_the_source_and_no_surface_shows_it() {
     let s = site();
     common::two_parts(s.path());
-    common::glossary(s.path(), common::TWO_TERMS);
+    common::glossary(
+        s.path(),
+        &format!(
+            "{}\n[[term]]\nname = \"Obsidianwork\"\nforms = [\"obsidianwork\"]\ndefinition = \"Work in obsidian.\"\nown = true\n",
+            common::TWO_TERMS
+        ),
+    );
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
@@ -1635,6 +1641,19 @@ fn the_morphology_stays_in_the_source_and_no_surface_shows_it() {
     assert!(
         page.contains("id=\"formulation\""),
         "the other sections stand: {page}"
+    );
+    let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
+    assert!(
+        glossary.contains(
+            "<dt id=\"obsidianwork\"><a href=\"#obsidianwork\">Obsidianwork</a></dt><dd><p>Work in obsidian.</p>\n</dd>"
+        ),
+        "the definition stands without a locator: {glossary}"
+    );
+    let twin = fs::read_to_string(out.join("glossary/index.md")).unwrap();
+    let term = twin.split_once("## Obsidianwork\n").unwrap().1;
+    assert_eq!(
+        term.split("\n## ").next().unwrap().trim(),
+        "Work in obsidian."
     );
 }
 

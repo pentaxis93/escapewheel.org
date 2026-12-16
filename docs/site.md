@@ -1504,6 +1504,10 @@ linked, and then its source. This section is the reference that governs the
 file, and [the glossary pass](#the-glossary-pass) is the procedure that
 writes to it.
 
+The glossary links back to the pages that use each term. Where no page
+links a term, its definition and any sources stand alone, including
+terms whose only use is in an entry's kept Morphology.
+
 ### A term
 
 A term keeps `name`, `forms` (the exact forms that link to it, case and marks

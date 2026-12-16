@@ -54,7 +54,9 @@ with a song had to hold; and the voice's and the Markdown's checks of the
 Morphology's text. The Method page keeps both methods' sections and anchors,
 and no longer says that an entry records its reduction, its Engine, or its
 rule. The glossary's Engine and Morphology terms are removed; the terms the
-Morphologies alone used stay, with no locator on an entry. A link to
+Morphologies alone used stay. A glossary locator follows a use on the
+published page. Where a term has no such use, its definition and any
+sources stand alone. A link to
 `#crafting` reaches the entry's page and no section. The design specimen
 shows no Morphology. Whether the circle keeps writing a Morphology, and in
 what form, is not part of this decision.
