@@ -6,8 +6,9 @@ Home: escapewheel.org
 
 Date: 2026-12-16
 
-Status: The operator's design of 2026-12-16, revised after its outside
-review. It awaits the liaison's approval as the operator's envoy.
+Status: Approved on 2026-12-16 at 14:47Z by the liaison as the operator's
+envoy. It is the operator's design of that day, revised after two outside
+reviews and the disposition of their findings.
 
 Amends the
 [destination metadata schema](2026-12-15-destination-metadata-schema-design.md),
