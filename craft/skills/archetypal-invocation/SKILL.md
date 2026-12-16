@@ -1,6 +1,6 @@
 ---
 name: archetypal-invocation
-description: "The craft of the Wheel's archetypal invocation. Loaded by circle-opening for a formulation (with archetypal-correspondences), a build, a reading of the wear, a request about a song, or a return to finish cognitive instructions. Each renderer also loads it for the rules they share. In a build the act reduces the locked statement to its mark, starts the face's and the song's renderers, checks each rendering against the mark, gathers their work, writes and delivers the cognitive instructions, and completes the working's placement in the Wheel's graph. It also reads the wear back when the operator asks what something is."
+description: "The craft of the Wheel's archetypal invocation. Loaded by circle-opening for a formulation (with archetypal-correspondences), a build, a reading of the wear, a request about a song, a return to finish cognitive instructions, or a return to place. Each renderer also loads it for the rules they share. In a build the act reduces the locked statement to its mark, starts the face's and the song's renderers, checks each rendering against the mark, gathers their work, writes and delivers the cognitive instructions, and completes the working's placement in the Wheel's graph. It also reads the wear back when the operator asks what something is."
 ---
 # Archetypal Invocation
 
@@ -453,6 +453,13 @@ Restoring a finished set leaves its send to the operator's word.
 
 For a published casting use the lookup in `circle-opening`. The site
 holds each part the city has retired.
+
+**A return to place.** A request to make a placement that waits, or the
+operator's word amending one, for an unpublished casting calls for the
+act alone. Load `references/placement.md` and
+`references/site_entry_standard.md`. Follow **Bring it true later** in
+the placement reference. Give the placement in full, commit, and push
+as in step 7. Keep the stage as it stands.
 
 **Checking a rule.** Hold the rule first to the five requirements. One
 that leaves out a position of the wish or takes one out of order, carries

@@ -14,7 +14,9 @@ A statement of intent is formulated and locked. The same bare line
 begins the build. Its mark is rendered twice, in a face on the watch
 and in a song. When the validated face and its rule check out, the
 act gathers the work and writes the cognitive instructions for this
-casting. The face alone decides when the working is `built`.
+casting. At the same gathering it completes the working's placement in
+the Wheel's graph, whose ground the formulation found, and saves it in
+`entry/placement.toml`. The face alone decides when the working is `built`.
 
 The build's act takes the locked line, its reading, and the finished forms.
 It saves `entry/instructions.md`, records the state and writing day
@@ -41,7 +43,7 @@ The craft:
 | Skill | Its act |
 | --- | --- |
 | `archetypal-correspondences` | formulates the statement, from the archetype to the locked `THIS MY WISH`, and writes the entry's first three sections |
-| `archetypal-invocation` | holds what a formulation, a build, and its renderers share, reduces the locked statement to its mark, gathers both renderings, writes and delivers the cognitive instructions, and reads the wear back |
+| `archetypal-invocation` | holds what a formulation, a build, and its renderers share, reduces the locked statement to its mark, gathers both renderings, writes and delivers the cognitive instructions, places the working in the graph, and reads the wear back |
 | `pujie-sigils` | the face's renderer: builds the face on the watch through Pujie, and writes its notes and its entry's Morphology and Reflections |
 | `suno-sigils` | the song's renderer: renders the statement as a song through Suno, keeps its audio, and writes its notes and its entry's Song and Sonic Transmutation |
 

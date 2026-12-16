@@ -28,6 +28,10 @@ The `Site entry` is timeless: it speaks of the working, its face and its song as
 ## The sections, in order (where they exist)
 
 - Header: the site draws `№ N Title · THE HUB / PASS N · ... / ARCHETYPE` and the subtitle from its own record of the Wheel.
+- `entry/placement.toml` holds the working's line, summary, concepts,
+  and images. The act, `archetypal-invocation`, writes it at gathering by
+  `references/placement.md`. The city carries it into the entry's
+  record as metadata.
 - `Cognitive instructions` (`instructions.md`) stand with the art,
   after any lyrics. The act, `archetypal-invocation`, writes them at
   gathering or on a return to finish them, by
@@ -40,7 +44,8 @@ The `Site entry` is timeless: it speaks of the working, its face and its song as
 
 An entry is **finished, and handed on,** only once `entry/field-notes.md` stands.
 Where the instructions still wait, hand on the entry. The city takes
-up the outstanding part after publication.
+up the outstanding part after publication. Hand on the entry where the
+placement waits too. The city's routine makes it.
 
 ## Register
 

@@ -1,6 +1,6 @@
 ---
 name: circle-opening
-description: Open the crafting circle. Use at the start of every session in sigil-workings, before anything else, and whenever the operator says "open" or "open the circle". Brings the repository and the craft current, finds the casting and the act, seals what an earlier circle left unsealed in that folder, and loads what the act needs. Distinguishes a request to finish cognitive instructions from a request to send them, the song, or both.
+description: Open the crafting circle. Use at the start of every session in sigil-workings, before anything else, and whenever the operator says "open" or "open the circle". Brings the repository and the craft current, finds the casting and the act, seals what an earlier circle left unsealed in that folder, and loads what the act needs. Distinguishes a request to finish cognitive instructions from a request to send them, the song, or both. Tells a return to place from the other returns.
 ---
 # Circle Opening
 
@@ -26,9 +26,10 @@ These hold from the first step to the closing.
   in its folder, and in `research/` for what a formulation adds there by
   `archetypal-invocation`. The keeper's tool alone writes outside it: it
   stores a song's audio and cover in the keepers' store.
-- Read only this working's `crafting-notes.md`, `song-notes.md`, `notes/`,
-  `interviews/` and `private-field-notes.md`. Of another working, read only
-  what step 4 gives the act.
+- Read only this working's `crafting-notes.md`, `song-notes.md`,
+  `placement-notes.md`, `notes/`, `interviews/`, and
+  `private-field-notes.md`. Of another working, read only what step 4
+  gives the act.
 - Load only the skills the act calls for.
 - Every write stays in this repository, so that a public place, the
   operator's own record, the city's beads and mail, and other repositories
@@ -77,6 +78,7 @@ message only for what it is and which working it names.
 | a request to finish outstanding cognitive instructions | a return to finish the instructions | the named unpublished casting |
 | a request to send the song, the cognitive instructions, or both to the phone, including a repeat | a send | the named casting |
 | a request for a published casting's cognitive instructions | a published lookup | the named casting |
+| a request to make a placement that waits, or a word of the operator's that amends a placement | a return to place | the named unpublished casting |
 | anything else | a return | the one named |
 
 A session started inside `workings/<number>-<name>/` is on that working.
@@ -149,15 +151,17 @@ The opening ends there, and the circle opens on it once its folder
 stands, or on another casting the operator chooses.
 
 **The voice reference.** An act that writes site prose for an entry is a
-formulation, a build, an interview, or the re-pass. For any of the four,
-read the site's voice reference now, from the craft's own copy in this
-folder's checkout of it, at `.agents/escapewheel.org/craft/voice/voice.md`, and hold its
-stance, its general clauses, and the sections for the surfaces the act
-writes. Read with it its companion, at
-`.agents/escapewheel.org/craft/voice/voice-passages.md`, and hold its passages of
-those sections, where it holds any. Writing begins once the reference is
-read. Where the act waits on the operator's word, or an open
-circle turns to one of the four, as from a reading to an interview, read
+formulation, a build, an interview, the re-pass, a return to place, or a
+request about a song for an unpublished casting whose face stands.
+For any of the six, read the site's voice reference now, from the
+craft's own copy in this folder's checkout of it, at
+`.agents/escapewheel.org/craft/voice/voice.md`, and hold its stance, its
+general clauses, and the sections for the surfaces the act writes.
+Read with it its companion, at
+`.agents/escapewheel.org/craft/voice/voice-passages.md`, and hold its
+passages of those sections, where it holds any. Writing begins once the
+reference is read. Where the act waits on the operator's word, or an open
+circle turns to one of the six, as from a reading to an interview, read
 them then, before anything else. A build's renderers, and the song's
 renderer in a request about a song, read them again in their own
 contexts, by `archetypal-invocation`'s orientation.
@@ -166,7 +170,7 @@ At gathering and on a return to finish the instructions the act
 writes the work itself. The site quotes it in its own voice. Follow
 **Make the instructions** in `archetypal-invocation`.
 
-Each of the four acts that write site prose writes with the voice
+Each of the six acts that write site prose writes with the voice
 reference in hand: where the tool is missing, or the reference cannot be
 read, the whole writing waits; say so in one line, and ask the operator
 whether to wait for it, or to open a new conversation where the tool was
@@ -206,9 +210,10 @@ observation as written. Stage only this working's folder. If `git status
 --short` shows changes in another working's folder, name that folder in one
 line, and its own circle reads and seals it.
 
-Seal any `entry/instructions.md` as found, even a fragment. Preserve
-the keys in `working.toml` as found too. A return to finish the
-instructions checks both.
+Seal any `entry/instructions.md` as found, even a fragment. Seal any
+`entry/placement.toml` as found. The act reads it against its form.
+Preserve the keys in `working.toml` as found too. A return to finish the
+instructions checks its file and keys together.
 
 For an unpublished casting, even on a clean checkout, compare the
 last close in `circles.md` with the commits that saved the parts.
@@ -226,6 +231,7 @@ it. Leave their send to the operator's word.
 | a formulation | `archetypal-invocation`, `archetypal-correspondences` |
 | a build | `archetypal-invocation` |
 | a return to finish the instructions | `archetypal-invocation`, the act alone |
+| a return to place | `archetypal-invocation`, the act alone |
 | an observation | `working-note` |
 | a reading | `working-note`, `archetypal-invocation` |
 | an interview | `wear-interview`, then `field-notes` and `field-notes-voice` |
@@ -242,16 +248,17 @@ says.
 
 | The act | Of this working |
 | --- | --- |
-| a formulation | `intent.md`: the statement as far as it has come, the candidates set aside, the reasons and the seeds. If there is none, the statement is still to be found. |
-| a build | `intent.md`, then the files below for the instructions at gathering |
+| a formulation | `intent.md`: the statement as far as it has come, the candidates set aside, the reasons and the seeds. If there is none, the statement is still to be found. Read `placement-notes.md` where an earlier formulation left one. |
+| a build | `intent.md`, then `placement-notes.md` and the files below for the instructions at gathering |
 | a return to finish the instructions | the same files as at gathering, even after an interview |
+| a return to place | `placement-notes.md`, any `entry/placement.toml`, and the same files as at gathering |
 | an observation | nothing |
 | a reading | `intent.md`, and `entry/function.md` and `entry/synthesis.md` where they exist. From the site, with `read_escapewheel`: the working's line, from its domain's twin; and, where `entry/` lacks either section, the published entry at the address `entry` in `working.toml` gives. These are the whole of a reading's material, which draws on this working alone. |
 | an interview | `intent.md`, every file in `notes/`, `crafting-notes.md`, `song-notes.md` where it has one, every file in `interviews/`. The voice reference, which step 2 read: its stance, its general clauses, and its section for the Field notes; and its companion's passages of the Field notes, which step 2 read with it. Of a published working, also its Field notes as they stand: `entry/field-notes.md` where its folder has one, and else, with `read_escapewheel`, its published entry, at the address `entry` in `working.toml` gives; and, where it has no `notes/`, its `private-field-notes.md`. |
 | the re-pass | `intent.md`, `crafting-notes.md`, `song-notes.md` where it has one, and the wear's sources: every file in `notes/` and in `interviews/`; or, where the folder has no `notes/`, its `private-field-notes.md`, as the raw record of the wear, with every file in `interviews/` where it has any. The voice reference, which step 2 read: its stance, its general clauses, and its section for the Field notes; and its companion's passages of the Field notes, which step 2 read with it. |
 | a send | the keeper reads just the requested parts |
 | a published lookup | the published entry for the instructions, plus the song's own row where asked for together |
-| a return | what the request calls for, with the instructions checked for their state alone |
+| a return | what the request calls for, with the instructions checked for their state alone. For a request about a song for an unpublished casting whose face stands, also read `placement-notes.md` and `entry/placement.toml`. |
 
 **At gathering and on a return** check `working.toml` and any
 `entry/instructions.md` together by `archetypal-invocation`'s return
@@ -259,8 +266,11 @@ table. For composing or finishing the instructions alone, take the
 locked line from `intent.md`, `entry/function.md`, `entry/synthesis.md`,
 `entry/formulation.md`, `entry/crafting.md`, and the checked returns.
 Only a kept song adds `entry/song.md` and `entry/song-crafting.md`.
+The act completes or brings true the placement from `placement-notes.md`
+and the same files, by `archetypal-invocation`'s `references/placement.md`.
 An observation, interview, request about a song, or send keeps to
-its own row.
+its own row. The song request's row includes the placement's files for
+an unpublished casting whose face stands.
 
 **A new working's folder.** Where the act is a formulation and its station
 has no folder here yet, lay it now, or, where the act waits on the

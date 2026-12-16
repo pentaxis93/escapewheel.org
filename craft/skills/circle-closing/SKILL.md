@@ -29,7 +29,9 @@ write now into the file where it belongs.
 - After a formulation, `intent.md` holds the reading of the set in its
   tradition, the statement as far as it came, why it is worded so, the
   candidates set aside and why, and the aesthetic and somatic seeds that
-  surfaced, for the build to draw on.
+  surfaced, for the build to draw on. `placement-notes.md` holds
+  the placement's ground as far as it came, with what the operator said
+  of the place.
 - After a build, `crafting-notes.md` holds the cues pointed out at delivery
   and the operator's first reaction to the face. At the song's first
   delivery, `song-notes.md` holds their first reaction to the song.
@@ -66,7 +68,8 @@ only moment the log is written.
 ```
 
 The next circle's opening reads `Waits:`. Name each part still due on
-that line, whether face, song, audio, cover, or cognitive instructions.
+that line, whether face, song, audio, cover, cognitive instructions, or
+placement.
 For the instructions say whether writing or recovery waits. Leave
 earlier builds with neither key to the work after publication.
 The log holds only the circle's act, what it left, what waits and the
