@@ -1369,6 +1369,21 @@ is verified. The Statistics page is published once the counts have begun.
 [ADR 0028](adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md)
 records the decision and its reason.
 
+## Guided Practice
+
+The optional `[course]` table in `site/site.toml` names the course's separate
+HTTPS origin and its highest prepared lesson row. The site reserves `course`
+for the course origin and links to the neutral rows from Statistics and its
+twin. See [the course counts procedure](course-counts.md) for anchors and
+activation order.
+
+The site renders `/practice/` and its Markdown twin when `site/copy/practice.md`
+and `[practice]` are present, with a matching link in Approaches. The offer
+lists sign-in and help and carries checkout links when both destinations and
+the reviewed terms are configured. The course service, database, and private
+lessons are independent of this render. The [course procedure](course.md)
+covers opening, pausing, and withdrawing the offer.
+
 ## The method page and the Engine link
 
 `site/copy/method.md` gives the shared rule and the two operations once,

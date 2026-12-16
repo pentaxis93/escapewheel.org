@@ -17,8 +17,10 @@ commit pinned in `tools/song-release/ffmpeg-pin`.
 Where `PLAYWRIGHT_BROWSERS_PATH` does not already provide them, install them
 once in `tools/frames/` with
 `corepack pnpm exec playwright install chromium chromium-headless-shell`.
-It also needs Python 3, for the craft's own check. It needs nothing outside
-the repository but those tools.
+It also needs Python 3 for the craft's own check and PostgreSQL for the
+loopback course fixture. Use `initdb` and `pg_ctl` from `PATH` or let the
+runner use PostgreSQL from the same Nix pin. Run `sh tools/test/course-db.sh`
+separately for the isolated course database checks.
 
 Delivery: Radicle patches to `main` of `rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`, by
 the WeForge pack's radicle skill. A change is done once its patch is merged.

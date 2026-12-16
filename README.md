@@ -27,6 +27,7 @@ change, or report a problem, with a patch or an issue on Radicle.
 | `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
 | `site/` | The site's settings, page template, copy, and scripts for the faces, search, sharing, and statistics. `site.toml` names the host-served audio and [counts](docs/site.md#statistics) paths. `site/wheel/` is the Wheel's topology: its five domains, the Hub and the four Quarters, with their anchor seeds, passes and stations in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. |
 | `tools/` | `tokens`, `site`, `song-release`, and `starter-kit` (Rust), the take tools `take-entry.sh` and `take-release.sh`, the frames driver, and face-code's tools. |
+| `tools/course/` | The Guided Practice service, private edition tool, migrations, and test fixture. [docs/course.md](docs/course.md) gives the release procedure. |
 | `craft/` | The craft that makes the workings and the site's text: its skills, the voice reference, the glossary pass, and its own rules and check ([craft/README.md](craft/README.md), [ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)). |
 | `proof/`, `vendor/wff_web/` | face-code's proof page, and the pinned renderer. |
 
@@ -50,7 +51,8 @@ target/bin/site song <file>            # whether a song may be placed, and its h
 target/bin/site song --served <entry>  # whether the live site serves an entry's song
 target/bin/site render --out <dir>     # the site, with its cards
 target/bin/site publish                # canonical main's rendering, to pages
-bin/check                              # every check and test
+bin/check                              # repository checks and the loopback browser fixture
+sh tools/test/course-db.sh              # isolated PostgreSQL transaction checks
 ```
 
 [docs/site.md](docs/site.md) gives the routes: drafting an entry, the
@@ -75,6 +77,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0030](docs/adr/0030-guided-practice-has-a-separate-member-service-and-one-public-practice.md) | Guided Practice has a separate member service and one public practice | 2026-12-16 | Accepted |
 | [0029](docs/adr/0029-every-destination-carries-multi-resolution-metadata-in-toml.md) | Every destination carries typed metadata and takes its structural facts from the graph | 2026-12-15 | Accepted |
 | [0028](docs/adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md) | The site's statistics are drawn from its own server's requests and identify no visitor | 2026-12-12 | Accepted |
 | [0027](docs/adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md) | Navigation is a priority throughout the site | 2026-12-14; amended 2026-12-15 | Accepted, amended |

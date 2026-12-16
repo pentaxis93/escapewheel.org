@@ -13,7 +13,9 @@ set -eu
 cd "$(dirname "$0")/.."
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
+cargo clippy -p course --all-targets --all-features -- -D warnings
 cargo test
+cargo test -p course --all-features
 sh tools/test/test-sitting.sh
 sh tools/test/test-take-entry.sh
 sh tools/test/test-take-release.sh
@@ -21,6 +23,8 @@ sh tools/test/test-take-release.sh
 sh tools/build-tool.sh tokens > /dev/null
 sh tools/build-tool.sh site > /dev/null
 sh tools/build-tool.sh song-release > /dev/null
+sh tools/build-course.sh course > /dev/null
+sh tools/build-course.sh course-fixture > /dev/null
 if command -v ffmpeg > /dev/null 2>&1 && command -v ffprobe > /dev/null 2>&1; then
     target/bin/song-release prove
 elif command -v nix > /dev/null 2>&1; then

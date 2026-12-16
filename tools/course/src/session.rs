@@ -45,6 +45,15 @@ impl Security {
         })
     }
 
+    #[cfg(feature = "fixtures")]
+    pub fn fixture(key: [u8; 32], origin: &str) -> Option<Self> {
+        let address: std::net::SocketAddr = origin.strip_prefix("http://")?.parse().ok()?;
+        (address.ip().is_loopback() && address.port() != 0).then(|| Self {
+            key,
+            origin: origin.to_owned(),
+        })
+    }
+
     pub fn challenge(&self) -> Result<Browser, StoreError> {
         self.browser(b"challenge")
     }

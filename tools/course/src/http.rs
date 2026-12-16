@@ -174,10 +174,15 @@ pub(crate) fn form_write<'a>(
     cookie: &str,
     token: &'a str,
 ) -> Option<Write<'a>> {
-    let origin = one_header(headers, "origin");
-    if origin.is_none() && headers.contains_key(header::ORIGIN) {
-        return None;
-    }
+    let origin = match one_header(headers, "origin") {
+        // A form navigation under no-referrer can carry an opaque Origin.
+        // Fetch Metadata identifies the same-origin browser submission, and
+        // the caller still verifies the cookie-bound form token.
+        Some("null") if one_header(headers, "sec-fetch-site") == Some("same-origin") => None,
+        Some("null") => return None,
+        None if headers.contains_key(header::ORIGIN) => return None,
+        origin => origin,
+    };
     Some(Write {
         handle: cookie_value(headers, cookie)?,
         form_token: token,
@@ -583,4 +588,34 @@ async fn webhook<P, S, C: Clock + Send + Sync>(
     StatusCode::from_u16(status)
         .unwrap_or(StatusCode::INTERNAL_SERVER_ERROR)
         .into_response()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn forms_with_a_null_origin_require_same_origin_fetch_metadata() {
+        let mut headers = HeaderMap::new();
+        headers.insert(header::COOKIE, HeaderValue::from_static("form=example"));
+        headers.insert(header::ORIGIN, HeaderValue::from_static("null"));
+        assert!(form_write(&headers, "form", "token").is_none());
+
+        headers.insert("sec-fetch-site", HeaderValue::from_static("cross-site"));
+        assert!(form_write(&headers, "form", "token").is_none());
+
+        headers.insert("sec-fetch-site", HeaderValue::from_static("same-origin"));
+        let write = form_write(&headers, "form", "token").expect("same-origin form");
+        assert_eq!(write.origin, None);
+        assert_eq!(write.handle, "example");
+        assert_eq!(write.form_token, "token");
+
+        headers.insert(
+            header::ORIGIN,
+            HeaderValue::from_static("https://other.example.org"),
+        );
+        let write = form_write(&headers, "form", "token")
+            .expect("explicit origin is passed for validation");
+        assert_eq!(write.origin, Some("https://other.example.org"));
+    }
 }

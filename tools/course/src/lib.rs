@@ -6,6 +6,8 @@ pub mod auth;
 #[cfg(feature = "author")]
 pub mod author;
 pub mod export;
+#[cfg(feature = "fixtures")]
+pub mod fixture;
 pub mod http;
 pub mod inventory;
 pub mod jobs;

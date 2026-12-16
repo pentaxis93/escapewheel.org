@@ -3,7 +3,7 @@
 
 set -eu
 if [ "$#" -ne 1 ]; then
-	echo "usage: sh tools/build-course.sh {course|course-author|course-db-test}" >&2
+	echo "usage: sh tools/build-course.sh {course|course-author|course-db-test|course-fixture}" >&2
 	exit 2
 fi
 binary=$1
@@ -12,8 +12,9 @@ case "$binary" in
 	course) set -- --no-default-features ;;
 	course-author) set -- --features author ;;
 	course-db-test) set -- --features db-test ;;
+	course-fixture) set -- --features fixtures ;;
 	*)
-		echo "usage: sh tools/build-course.sh {course|course-author|course-db-test}" >&2
+		echo "usage: sh tools/build-course.sh {course|course-author|course-db-test|course-fixture}" >&2
 		exit 2
 		;;
 esac

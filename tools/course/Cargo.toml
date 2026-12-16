@@ -9,6 +9,7 @@ publish.workspace = true
 [features]
 author = ["dep:pulldown-cmark", "dep:rustix", "dep:site", "dep:toml"]
 db-test = ["dep:tower", "tokio/macros", "tokio/rt-multi-thread", "tokio/sync", "tokio/time"]
+fixtures = ["tokio/macros", "tokio/sync"]
 
 [dependencies]
 axum = "0.8"
@@ -43,3 +44,13 @@ required-features = ["author"]
 name = "course-db-test"
 path = "src/bin/course-db-test.rs"
 required-features = ["db-test"]
+
+[[bin]]
+name = "course-fixture"
+path = "src/bin/course-fixture.rs"
+required-features = ["fixtures"]
+
+[[test]]
+name = "journey"
+path = "tests/journey.rs"
+required-features = ["fixtures"]

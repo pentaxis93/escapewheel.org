@@ -1,0 +1,37 @@
+# Guided Practice Part 1 evidence
+
+Part 1 supplies the private edition tool, member service, and integration
+fixture that Part 2 packages. The site defaults to no public invitation.
+Course Statistics rows require a configured origin and row ceiling, and
+checkout requires the two checked destinations and reviewed terms. D5 prepares
+the live rows, D6 activates a reviewed private edition, and D7 publishes the
+opening offer.
+
+## Checks on invented inputs
+
+The existing public counts fixture retains its three committed file digests.
+The [separate course fixture](../../tools/frames/fixtures/course-counts/)
+exercises admitted readings and exclusions using synthetic paths and hosts.
+The rendered offer tests cover absent, paused, and open states, with the
+welcome and Atom bytes equal across those states. The Wheel manifest matches
+the target branch.
+
+The course browser fixture uses the real HTTP handlers and a socket-only
+PostgreSQL cluster with an invented seller, mailboxes, and lesson edition.
+It checks sign-in and return, explicit completion, no-script writing, stale
+writes, isolation, failed media and edition handling, and privacy after logout.
+The browser exposed a conflict between `no-referrer` and same-origin form
+navigation. Chromium supplied a null Origin. The handler now requires
+same-origin Fetch Metadata for that case and retains the bound form-token check.
+
+On December 16, 2026, the loopback Chromium journey and
+`sh tools/test/course-db.sh` both passed. The PostgreSQL run also exercised
+competing openings, grant and login races, isolation across pooled
+connections, retention boundaries, and repeatable removal replay. The
+browser scan found no invented private markers in the public rendering,
+request URLs, errors, or fixture logs.
+
+Run `bin/check` for the public renders, course feature builds, and browser
+checks. Run `sh tools/test/course-db.sh` separately for the isolated database
+suite. The [release procedure](../course.md) gives the checks that still
+belong to deployment, including live checkout and real member material.

@@ -59,6 +59,7 @@ import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { serve } from "./serve.mjs";
+import { testCourse } from "./test-course.mjs";
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const siteAssets = JSON.parse(await readFile(join(root, "target/check-a/.site-assets.json"), "utf8"));
@@ -755,6 +756,31 @@ window.ready = true;
     await collision.locator('[data-list="pages"] tr[data-addresses="/home/"] th').textContent() === "/home/",
   "Statistics includes an older address without duplicating the home fragment");
   await collision.close();
+
+  const coursePages = JSON.parse(await readFile(join(root, "tools/frames/fixtures/course-counts/pages.json"), "utf8"));
+  const extended = structuredClone(rekeyed);
+  Object.assign(extended.pages, coursePages.pages);
+  extended.pages["/course/lessons/01/"] = coursePages.pages["/course/lessons/1/"];
+  const courseRows = await full.newPage();
+  await courseRows.route(site.origin + statisticsUrl, async route => {
+    const response = await route.fetch();
+    const html = (await response.text())
+      .replace('<article class="statistics"', '<article class="statistics" data-course-origin="https://course.example.org"')
+      .replace(/(<table data-list="pages">[\s\S]*?<tbody>)/, '$1<tr id="page-course-lessons-2" data-addresses="/course/lessons/2/"><th scope="row"><a href="https://course.example.org/course/lessons/2/">Lesson 2</a></th><td data-count="rotations"></td><td data-count="witnesses"></td></tr>');
+    await route.fulfill({ contentType: "text/html; charset=utf-8", body: html });
+  });
+  await courseRows.route(`**${pagesUrl}`, route => route.fulfill({ json: extended }));
+  await courseRows.goto(site.origin + statisticsUrl);
+  const oldLesson = courseRows.locator("#page-course-lessons-1");
+  const unusedLesson = courseRows.locator("#page-course-lessons-2");
+  check(await settled(courseRows, "statistics", "set") &&
+    await oldLesson.locator("a").getAttribute("href") === "https://course.example.org/course/lessons/1/" &&
+    (await oldLesson.locator('[data-count="witnesses"]').textContent()).startsWith("3") &&
+    (await unusedLesson.locator('[data-count="witnesses"]').textContent()).startsWith("0") &&
+    await courseRows.locator("#page-course-lessons-01").count() === 0 &&
+    (await totals(courseRows)).join() === "150,53",
+  "Statistics preserves public totals, fills unused course rows, and links historical canonical lessons to the course origin");
+  await courseRows.close();
 
   const plain = await full.newPage({ javaScriptEnabled: false });
   await plain.goto(site.origin + "/");
@@ -2063,6 +2089,7 @@ window.ready = true;
   }
   specimen.close();
 }
+await testCourse(full, root, check, SETTLE_MS);
 await browser.close();
 await full.close();
 server.close();
