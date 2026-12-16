@@ -118,9 +118,12 @@ is a formulation, load `archetypal-invocation` now and read the published
 Wheel by it. A build's renderers read it, in their own contexts.
 
 **The next casting.** The circle rides the Wheel in sequence, and each
-station is cast again in its turn, whatever castings it already holds:
-the sequence itself is the circle's course, so a station's place on the
-Wheel alone sets its turn (the operator's decision of 16 December 2026).
+station is cast again in its turn, whatever castings it already holds.
+Where the operator's discernment calls for another casting, they choose
+it, and the circle casts what they chose; the sequence then goes on from
+the one last cast. This is the operator's decision of 16 December 2026:
+the sequence is the practice itself, so it stays the default, and the
+Wheel's structural redesign makes discernment the guide to its threading.
 The next casting is at the station after the one last cast, in the
 Wheel's order.
 
@@ -141,9 +144,9 @@ At that station, a casting at stage `forming` is the next casting. A
 station with no folder here is cast for the first time, and step 4 lays
 its folder. Where every casting of the station is past `forming`, the
 next is a further casting, whose folder the city lays, as **A working
-cast again** says; until it is laid, name the casting due in one line,
-and end the opening there, for the circle to open on it once its folder
-stands.
+cast again** says; until it is laid, name the casting due in one line.
+The opening ends there, and the circle opens on it once its folder
+stands, or on another casting the operator chooses.
 
 **The voice reference.** An act that writes site prose for an entry is a
 formulation, a build, an interview, or the re-pass. For any of the four,
