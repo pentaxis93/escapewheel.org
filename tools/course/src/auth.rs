@@ -760,14 +760,22 @@ impl Login {
         now: DateTime<Utc>,
     ) -> Result<Option<Snapshot>, StoreError> {
         match purchases.exact(mailbox, now).await {
-            Ok(Some(snapshot))
+            Ok(Some(mut snapshot))
                 if snapshot.environment == self.environment
                     && snapshot.key.seller == self.seller
                     && !snapshot.key.customer.is_nil()
-                    && snapshot.mailbox.as_deref() == Some(mailbox)
-                    && snapshot.grants.iter().any(|grant| grant.valid_until > now) =>
+                    && snapshot.mailbox.as_deref() == Some(mailbox) =>
             {
-                Ok(Some(snapshot))
+                crate::merchant::remove_pending(
+                    &mut *self.pool.acquire().await?,
+                    &mut snapshot.grants,
+                )
+                .await?;
+                Ok(snapshot
+                    .grants
+                    .iter()
+                    .any(|grant| grant.valid_until > now)
+                    .then_some(snapshot))
             }
             Err(LookupError::Inconsistent) => {
                 self.conflict(&mut *self.pool.acquire().await?, mailbox, None, now)

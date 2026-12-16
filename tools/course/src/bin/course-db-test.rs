@@ -1202,15 +1202,11 @@ async fn closed_account_rejects_pending_subscription(
             &now,
         )
         .await;
-    if mail.count() > 0 {
-        assert!(
-            login
-                .complete(form(&browser), &mail.code(address), &purchases, &now)
-                .await?
-                .is_none(),
-            "an old grant awaiting revocation re-registered a closed account",
-        );
-    }
+    assert_eq!(
+        mail.count(),
+        0,
+        "a grant awaiting revocation cannot send a registration code"
+    );
     let recreated: bool = sqlx::query_scalar(
         "SELECT EXISTS(SELECT 1 FROM members WHERE seller = $1 AND customer = $2)",
     )
@@ -1238,7 +1234,43 @@ async fn closed_account_rejects_pending_subscription(
     assert!(!warning.contains(FIRST_SUBSCRIPTION));
     assert!(!queue.revoke_once(&merchant, &now).await?);
     let retry = || now() + TimeDelta::minutes(3);
+    queue
+        .schedule(purchases.key, retry() - TimeDelta::days(1))
+        .await?;
+    let in_flight = queue
+        .claim(retry(), TimeDelta::seconds(60), 32)
+        .await?
+        .into_iter()
+        .find(|lease| lease.key() == purchases.key)
+        .unwrap();
+    let prior_purchase = polar_fixture(purchases.key, 1, retry())?;
     assert!(queue.revoke_once(&merchant, &retry).await?);
+    assert!(
+        !queue.finish(&in_flight, Ok(prior_purchase), &retry).await?,
+        "a confirmed revocation must fence out a purchase refresh already in flight"
+    );
+    let invited: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM pending_login WHERE seller = $1 AND customer = $2)",
+    )
+    .bind(purchases.key.seller)
+    .bind(purchases.key.customer)
+    .fetch_one(owner)
+    .await?;
+    assert!(
+        !invited,
+        "an old purchase refresh must not restore a pending invitation"
+    );
+    let fresh = queue
+        .claim(retry(), TimeDelta::seconds(60), 32)
+        .await?
+        .into_iter()
+        .find(|lease| lease.key() == purchases.key)
+        .expect("a discarded refresh must release its lease immediately");
+    assert!(
+        queue
+            .finish(&fresh, polar_fixture(purchases.key, 0, retry()), &retry)
+            .await?
+    );
     let queued = sqlx::query_scalar::<_, String>("SELECT subscription_ref FROM pending_revoke")
         .fetch_optional(owner)
         .await?;

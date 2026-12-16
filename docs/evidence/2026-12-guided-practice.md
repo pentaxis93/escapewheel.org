@@ -35,8 +35,12 @@ The follow-up browser run completed a lesson from its page, changed the
 member mailbox with two codes, and resumed the same place. Saving during
 active writing renewed idle time even with the browser clock advanced. The
 PostgreSQL suite verified the separate owner proof allowance and mailbox
-reuse after retention expiry. The author command prints a private lesson
-template for a ready casting and leaves the authoring directory untouched.
+reuse after retention expiry. It also checked that a purchase lookup in
+flight during a confirmed revocation cannot restore the invitation, and
+that the worker can immediately claim a fresh lookup. The sign-in request
+sends no code when the only grant awaits revocation. The author command
+prints a private lesson template for a ready casting and leaves the
+authoring directory untouched.
 
 Run `bin/check` for the public renders, course feature builds, and browser
 checks. Run `sh tools/test/course-db.sh` separately for the isolated database

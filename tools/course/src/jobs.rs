@@ -123,6 +123,7 @@ pub struct Lease {
     key: CustomerKey,
     revision: i64,
     generation: i64,
+    revoke_epoch: i64,
     attempts: i32,
 }
 
@@ -314,15 +315,20 @@ impl Queue {
         rows.extend(claim_due(&mut tx, now, until, false, routine_limit).await?);
 
         let count = rows.len() as i64;
-        if count > 0 {
-            reserve_calls(
-                &mut tx,
-                expires_at,
-                count * lookup_cost,
-                (count - priority_count) * lookup_cost,
-            )
-            .await?;
+        if count == 0 {
+            tx.commit().await?;
+            return Ok(Vec::new());
         }
+        reserve_calls(
+            &mut tx,
+            expires_at,
+            count * lookup_cost,
+            (count - priority_count) * lookup_cost,
+        )
+        .await?;
+        let revoke_epoch: i64 = sqlx::query_scalar("SELECT course_purchase_epoch(false)")
+            .fetch_one(&mut *tx)
+            .await?;
         let leases = rows
             .into_iter()
             .map(|row| {
@@ -333,6 +339,7 @@ impl Queue {
                     },
                     revision: row.revision,
                     generation: row.lease_generation,
+                    revoke_epoch,
                     attempts: row.attempts,
                 })
             })
@@ -379,6 +386,11 @@ impl Queue {
             .bind(&customer)
             .execute(&mut *tx)
             .await?;
+        // Match enrollment's lock order. The shared epoch lock holds through
+        // the grant or invitation commit, after which a revocation can advance it.
+        let revoke_epoch: i64 = sqlx::query_scalar("SELECT course_purchase_epoch(true)")
+            .fetch_one(&mut *tx)
+            .await?;
         // Notice delivery and access mutations take the member before the queue.
         let member = sqlx::query_as::<_, Member>(
             "SELECT id, verified_until FROM members
@@ -403,9 +415,9 @@ impl Queue {
         }) else {
             return Ok(false);
         };
-        if row.revision != lease.revision {
-            // This lookup has ended. Let the newer revision run without waiting
-            // for expiry, and leave its scheduling and grant state intact.
+        if row.revision != lease.revision || revoke_epoch != lease.revoke_epoch {
+            // A newer notice or revocation invalidated the lookup. Release its
+            // lease without changing the schedule or applying stale evidence.
             sqlx::query(
                 "UPDATE refresh SET leased_until = NULL WHERE seller = $1 AND customer = $2",
             )
