@@ -69,11 +69,10 @@ async function checkSession() {
 function schedule() {
   clearTimeout(expiryTimer)
   clearTimeout(refreshTimer)
-  const expires = Number(region.dataset.expires)
+  const remaining = Number(region.dataset.expiresAfter)
   const warn = () => {
     notice.textContent = "Your sign-in is due to expire soon. Save your words before it ends."
   }
-  const remaining = expires - Date.now()
   if (remaining > 0) {
     if (remaining <= 120000) warn()
     else refreshTimer = setTimeout(warn, remaining - 120000)

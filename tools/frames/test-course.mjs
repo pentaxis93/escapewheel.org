@@ -68,8 +68,8 @@ export async function testCourse(browser, root, check, timeout) {
     };
     const signIn = async (context, who) => {
       const page = await context.newPage();
-      const response = await page.goto(`${origin}/course/lessons/1/`);
-      assert.equal(response.url(), `${origin}/course/sign-in/`, "an unopened lesson cannot serve a signed-out reader");
+      const response = await page.goto(`${origin}/course/sign-in/`);
+      assert.equal(response.status(), 200, "the sign-in form is available");
       await page.getByLabel("Email address").fill(`${who}-reader@example.invalid`);
       await page.getByRole("button", { name: "Send code" }).click();
       const code = (await command(`code ${who}`)).match(/^code (\d{8})$/)?.[1];
@@ -88,8 +88,18 @@ export async function testCourse(browser, root, check, timeout) {
       await page.getByRole("link", { name: "Lesson 1", exact: true }).waitFor({ timeout });
     };
     const first = await open({ width: 360, height: 800 });
+    const denied = await first.newPage();
+    await denied.goto(`${origin}/course/lessons/1/`);
+    assert.equal(denied.url(), `${origin}/course/sign-in/`, "a signed-out reader cannot open a lesson");
+    await denied.close();
     const reader = await signIn(first, "first");
+    const account = await first.newPage();
+    await account.goto(`${origin}/account/`);
+    assert.equal(await account.getByRole("link", { name: "Your place" }).getAttribute("href"), "/course/");
+    assert.equal(await account.getByLabel("New email address").count(), 1);
+    await account.close();
     await begin(reader);
+    await reader.getByRole("link", { name: "Lesson 1", exact: true }).click();
     await reader.getByRole("button", { name: "Mark complete" }).click();
     await reader.getByText("Completed lessons: 1", { exact: true }).waitFor({ timeout });
     assert.equal(await reader.getByRole("button", { name: "Open next lesson" }).count(), 0);
@@ -129,10 +139,17 @@ export async function testCourse(browser, root, check, timeout) {
     await sameOwner.waitForFunction(() => document.documentElement.dataset.count === "none", null, { timeout });
     check(await sameOwner.locator("a.count").textContent() === "Witnesses", "the course index keeps its public link when counts are unavailable");
     await sameOwner.goto(`${origin}/journal/1/`);
+    await reader.addInitScript(() => {
+      const now = Date.now.bind(Date);
+      Date.now = () => now() + 3_600_000;
+    });
     await reader.getByRole("link", { name: "Open your journal" }).click();
+    assert.equal(await command("pass twenty minutes"), "ok");
     await reader.getByLabel("Your words").fill(draft);
     await reader.getByRole("button", { name: "Save", exact: true }).click();
     await reader.getByText("Saved.", { exact: true }).waitFor({ timeout });
+    check(Number(await reader.locator("#journal-private").getAttribute("data-expires-after")) >= 29 * 60_000,
+      "an explicit save renews idle time on a browser with a fast clock");
     await sameOwner.getByLabel("Your words").fill(stale);
     await sameOwner.getByRole("button", { name: "Save", exact: true }).click();
     await sameOwner.getByRole("heading", { name: "Currently saved" }).waitFor({ timeout });
@@ -173,7 +190,22 @@ export async function testCourse(browser, root, check, timeout) {
     await tomorrow.getByRole("link", { name: "Lesson 2", exact: true }).waitFor({ timeout });
     check(true, "the returning member can open the successor once the local date advances");
 
-    const missing = await tomorrow.evaluate(async paths => Promise.all(paths.map(async path => {
+    await tomorrow.goto(`${origin}/account/`);
+    await tomorrow.getByLabel("New email address").fill("changed-reader@example.invalid");
+    await tomorrow.getByRole("button", { name: "Send both confirmation codes" }).click();
+    const oldCode = (await command("code first")).match(/^code (\d{8})$/)?.[1];
+    const newCode = (await command("code changed")).match(/^code (\d{8})$/)?.[1];
+    assert(oldCode && newCode, "a mailbox change must confirm both mailboxes");
+    codes.push(oldCode, newCode);
+    await tomorrow.getByLabel("Code from the current address").fill(oldCode);
+    await tomorrow.getByLabel("Code from the new address").fill(newCode);
+    await tomorrow.getByRole("button", { name: "Change login email" }).click();
+    await tomorrow.waitForURL(`${origin}/course/sign-in/`, { timeout });
+    const changed = await signIn(first, "changed");
+    check(await changed.getByRole("link", { name: "Lesson 2", exact: true }).count() === 1,
+      "a member can change their login mailbox and resume the same course place");
+
+    const missing = await changed.evaluate(async paths => Promise.all(paths.map(async path => {
       const response = await fetch(path, { redirect: "manual" });
       return { status: response.status, text: await response.text() };
     })), ["/course/fixture", "/editions/", "/inventory.json", "/course/lessons/1/inventory.json"]);

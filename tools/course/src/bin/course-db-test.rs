@@ -1,4 +1,5 @@
 use std::error::Error;
+use std::num::NonZeroU16;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -9,7 +10,7 @@ use std::time::Duration;
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use chrono::{DateTime, TimeDelta, Utc};
 use course::account;
-use course::auth::{Login, Proof, Purchases};
+use course::auth::{Login, Proof, Purchases, SenderBudget};
 use course::edition::LessonNo;
 use course::jobs::{Cadence, CallBudget, Lease, Queue};
 use course::mail::{CodeMail, DeliveryFailure, Sender};
@@ -250,6 +251,7 @@ async fn run(directory: &Path) -> TestResult {
     println!("the constrained roles and session ownership enforced their boundaries");
     login_sessions(&owner, &web).await?;
     login_limits(&owner, &web).await?;
+    proof_mail_has_its_own_allowance(&owner, &web).await?;
     enrollment(&owner, &web, &jobs).await?;
     registration_budget(&jobs).await?;
     closed_account_rejects_pending_subscription(&owner, &web, &jobs).await?;
@@ -565,6 +567,59 @@ async fn login_sessions(owner: &PgPool, web: &PgPool) -> TestResult {
     println!(
         "single-use login, browser and origin binding, proof scope, idle expiry, and logout passed"
     );
+    Ok(())
+}
+
+async fn proof_mail_has_its_own_allowance(owner: &PgPool, web: &PgPool) -> TestResult {
+    let existing = member(owner, 95).await?;
+    member(owner, 96).await?;
+    let mail = RecordedMail::default();
+    let purchases = TestPurchases::new();
+    let security = Security::new([95; 32], COURSE_ORIGIN).unwrap();
+    let now = || utc("2026-12-18T20:00:00Z");
+    let login = Login::new(
+        web.clone(),
+        security.clone(),
+        purchases.key.seller,
+        Environment::Sandbox,
+    )
+    .await?
+    .with_sender_budget(SenderBudget {
+        sign_in: NonZeroU16::new(1).unwrap(),
+        account: NonZeroU16::new(2).unwrap(),
+    });
+    let address = "fixture-95@example.invalid";
+    let browser = security.challenge()?;
+    login
+        .request(form(&browser), address, b"course", &purchases, &mail, &now)
+        .await;
+    let session = login
+        .complete(form(&browser), &mail.code(address), &purchases, &now)
+        .await?
+        .expect("sign in within its allowance");
+    let other = security.challenge()?;
+    login
+        .request(
+            form(&other),
+            "fixture-96@example.invalid",
+            b"course",
+            &purchases,
+            &mail,
+            &now,
+        )
+        .await;
+    assert_eq!(mail.count(), 1, "the shared public allowance is spent");
+    login
+        .request_proof(form(&session), Proof::Export, b"course", &mail, &now)
+        .await?;
+    assert_eq!(mail.count(), 2, "an owner still receives their proof");
+    let (member, transaction) = login
+        .consume_proof(form(&session), Proof::Export, &mail.code(address), &now)
+        .await?
+        .expect("verify the owner proof");
+    assert_eq!(member, existing.member_id);
+    transaction.rollback().await?;
+    println!("sign-in limits left the independent owner proof allowance available");
     Ok(())
 }
 
@@ -920,6 +975,15 @@ async fn enrollment(owner: &PgPool, web: &PgPool, jobs: &PgPool) -> TestResult {
     ));
 
     let new_address = "new-fixture@example.invalid";
+    let expired = member(owner, 97).await?;
+    sqlx::query(
+        "UPDATE members SET login = $2, verified_until = NULL, confirmed_lapse = $3 WHERE id = $1",
+    )
+    .bind(expired.member_id)
+    .bind(new_address)
+    .bind(now() - TimeDelta::days(370))
+    .execute(owner)
+    .await?;
     login
         .request_login_change(form(&a), new_address, b"fixture exact", &mail, &now)
         .await?;
@@ -939,6 +1003,12 @@ async fn enrollment(owner: &PgPool, web: &PgPool, jobs: &PgPool) -> TestResult {
             .fetch_one(owner)
             .await?;
     assert_eq!(saved, (new_address.to_owned(), POLAR_CUSTOMER.to_owned()));
+    assert!(
+        !sqlx::query_scalar::<_, bool>("SELECT EXISTS(SELECT 1 FROM members WHERE id = $1)")
+            .bind(expired.member_id)
+            .fetch_one(owner)
+            .await?
+    );
     let other = security.challenge()?;
     let deliveries = mail.count();
     login
@@ -1218,6 +1288,16 @@ async fn closed_account_rejects_pending_subscription(
         store::read_access(web, &fresh, &retry).await?,
         Access::SignedOut
     );
+    let expired_mailbox =
+        member_for(owner, 98, POLAR_SELLER, &Uuid::from_u128(9800).to_string()).await?;
+    sqlx::query(
+        "UPDATE members SET login = $2, verified_until = NULL, confirmed_lapse = $3 WHERE id = $1",
+    )
+    .bind(expired_mailbox.member_id)
+    .bind(address)
+    .bind(retry() - TimeDelta::days(370))
+    .execute(owner)
+    .await?;
     let browser = security.challenge()?;
     login
         .request(
@@ -1238,6 +1318,14 @@ async fn closed_account_rejects_pending_subscription(
         .await?
         .unwrap();
     assert_ne!(returned.member_id, fresh.member_id);
+    for expired in [fresh.member_id, expired_mailbox.member_id] {
+        assert!(
+            !sqlx::query_scalar::<_, bool>("SELECT EXISTS(SELECT 1 FROM members WHERE id = $1)")
+                .bind(expired)
+                .fetch_one(owner)
+                .await?
+        );
+    }
     assert_eq!(
         store::read_place(web, &returned, &retry).await?,
         Some(Place::default())

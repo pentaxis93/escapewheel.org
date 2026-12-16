@@ -50,12 +50,17 @@ fn witnesses(path: &str, row: &str) -> String {
 }
 
 pub fn lesson_document(number: LessonNo, lesson: &str) -> String {
+    reading_document(number, lesson, "")
+}
+
+pub(crate) fn reading_document(number: LessonNo, lesson: &str, completion: &str) -> String {
     let number = number.0.to_string();
     fill(
         LESSON,
         &[
             ("number", &number),
             ("lesson", lesson),
+            ("completion", completion),
             (
                 "witnesses",
                 &witnesses(
@@ -116,6 +121,39 @@ pub(crate) fn index(controls: &str, place: Place, token: &str, help: &str) -> St
     )
 }
 
+fn progress_form(
+    name: &str,
+    label: &str,
+    number: LessonNo,
+    extra: &str,
+    token: &str,
+    revision: i64,
+) -> String {
+    format!(
+        "<form method=\"post\" action=\"/progress/{name}\"><input type=\"hidden\" name=\"token\" value=\"{}\"><input type=\"hidden\" name=\"number\" value=\"{}\"><input type=\"hidden\" name=\"revision\" value=\"{revision}\">{extra}<button id=\"{name}\">{label}</button></form>",
+        escape(token),
+        number.0,
+    )
+}
+
+pub(crate) fn lesson_completion(place: Place, number: LessonNo, token: &str) -> String {
+    if place
+        .current
+        .is_some_and(|opening| opening.number == number && !opening.complete)
+    {
+        progress_form(
+            "complete",
+            "Mark complete",
+            number,
+            "",
+            token,
+            place.revision,
+        )
+    } else {
+        String::new()
+    }
+}
+
 pub(crate) fn controls(
     place: Place,
     numbers: &[LessonNo],
@@ -124,13 +162,8 @@ pub(crate) fn controls(
     help: &str,
 ) -> String {
     let mut html = String::new();
-    let action = |name, label, n: LessonNo, extra: &str| {
-        format!(
-            "<form method=\"post\" action=\"/progress/{name}\"><input type=\"hidden\" name=\"token\" value=\"{}\"><input type=\"hidden\" name=\"number\" value=\"{}\"><input type=\"hidden\" name=\"revision\" value=\"{}\">{extra}<button id=\"{name}\">{label}</button></form>",
-            escape(token),
-            n.0,
-            place.revision
-        )
+    let action = |name, label, number, extra: &str| {
+        progress_form(name, label, number, extra, token, place.revision)
     };
     if let Some(current) = place.current {
         let local = now.with_timezone(&current.zone);

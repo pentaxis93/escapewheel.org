@@ -34,8 +34,10 @@ target/bin/course-author verify --root "$PRIVATE" --site "$SITE"
 target/bin/course-author pack --root "$PRIVATE" --site "$SITE"
 ```
 
-`new` supplies the next template without replacing an existing file. Write the
-activity, journal prompt, and teaching in that template. Keep equivalent text
+`new` prints the next number, available castings, and a Markdown template
+prefilled with the first ready choice. Copy the fenced Markdown into the
+named file under `lessons/`, adjust the casting if needed, and fill in the
+activity, journal prompt, teaching, and teaching sources. Keep equivalent text
 with the demonstration. `preview` shows the member page, the changes since the
 previous edition, and the digest of the bytes reviewed. Inspect the pages in
 order and approve that digest. A later edit requires a fresh preview and
@@ -61,7 +63,11 @@ The deployment owns service configuration, database roles, protected storage,
 sender, merchant credentials, session key, and backups. Build the production
 service with `sh tools/build-course.sh course`. Apply the migrations with
 `course migrate CONFIG` under the database owner. The service and worker have
-their own configurations and limited database roles.
+their own configurations and limited database roles. The web configuration's
+optional `sender_budget` sets independent `sign_in` and `account` code request
+allowances per ten minutes. The defaults are 20 and 10, respectively. Size them
+against the sender's tested limit at deployment so sign-in demand leaves room
+for exports, erasure, closure, and mailbox changes.
 
 Follow [the course counts procedure](course-counts.md) before activating a
 batch. Confirm the live index anchor and every lesson anchor through the

@@ -61,11 +61,13 @@ fn page(
     title: &str,
     path: &str,
     token: &str,
-    expires: DateTime<Utc>,
+    validity: std::ops::Range<DateTime<Utc>>,
     help: &str,
     status: &str,
     content: &str,
 ) -> Html<String> {
+    let expires = validity.end;
+    let remaining = (expires - validity.start).num_milliseconds().max(0);
     Html(fill(
         DOCUMENT,
         &[
@@ -73,7 +75,7 @@ fn page(
             ("page", &escape(path)),
             ("token", &escape(token)),
             ("expires", &expires.to_rfc3339()),
-            ("expires_ms", &expires.timestamp_millis().to_string()),
+            ("expires_after", &remaining.to_string()),
             ("status", &escape(status)),
             ("content", content),
             ("help", &escape(help)),
@@ -173,7 +175,7 @@ async fn index<P, S, C: Clock + Send + Sync>(
         "Your journal",
         "/journal/",
         &token(&app, headers),
-        index.expires,
+        app.clock.now()..index.expires,
         &app.help,
         "",
         &content,
@@ -202,6 +204,7 @@ fn editor_page(
     editor: Editor,
     token: &str,
     view: View<'_>,
+    now: DateTime<Utc>,
     help: &str,
 ) -> Html<String> {
     let number = number.0;
@@ -274,7 +277,7 @@ fn editor_page(
         &format!("Journal for lesson {number}"),
         &path,
         token,
-        editor.expires,
+        now..editor.expires,
         help,
         view.status,
         &content,
@@ -300,6 +303,7 @@ async fn editor<P, S, C: Clock + Send + Sync>(
             editor,
             &token(&app, headers),
             View::normal(""),
+            app.clock.now(),
             &app.help,
         )
         .into_response(),
@@ -339,7 +343,7 @@ async fn save<P, S, C: Clock + Send + Sync>(
     {
         return expired(&app.help);
     }
-    let session = match app.session(&headers, false).await {
+    let session = match app.session(&headers, true).await {
         Ok(Some(session)) => session,
         Ok(None) => return expired(&app.help),
         Err(_) => return store_failure(&app.help),
@@ -358,6 +362,7 @@ async fn save<P, S, C: Clock + Send + Sync>(
             editor,
             &form.token,
             View::normal("Saved."),
+            app.clock.now(),
             &app.help,
         )
         .into_response(),
@@ -378,6 +383,7 @@ async fn save<P, S, C: Clock + Send + Sync>(
                         submitted: Some(&form.body),
                         erased,
                     },
+                    app.clock.now(),
                     &app.help,
                 ),
             )

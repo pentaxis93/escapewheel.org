@@ -481,7 +481,15 @@ fn new_and_preview_use_the_actual_local_command() {
     };
     let new = run("new");
     assert!(new.status.success());
-    assert!(String::from_utf8_lossy(&new.stdout).contains("2: Panthera"));
+    let suggestion = String::from_utf8(new.stdout).unwrap();
+    assert!(suggestion.contains("2: Panthera"));
+    let (_, template) = suggestion.split_once("```markdown\n").unwrap();
+    assert!(template.starts_with(
+        "+++\nnumber = 1\nkind = \"station\"\nseq = 0\nslug = \"0-panthera\"\nposition = 2\n"
+    ));
+    for heading in ["## Activity", "## Journal", "## Teaching"] {
+        assert!(template.contains(heading));
+    }
     assert_eq!(fs::read_dir(private.path()).unwrap().count(), 0);
     common::write(private.path(), "lessons/1.md", LESSON);
     let preview = run("preview");

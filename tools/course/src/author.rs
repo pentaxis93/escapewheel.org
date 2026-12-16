@@ -248,6 +248,7 @@ impl Author {
             .lessons
             .iter()
             .any(|l| l.starts_new_pass);
+        let mut first_ready = None;
         for (index, face) in station.faces.iter().enumerate() {
             let position = index + 1;
             if first_pass && seq < 7 && position != 2 {
@@ -263,7 +264,20 @@ impl Author {
                     "{position}: {} ({})\n",
                     entry.facts.name, entry.slug
                 ));
+                first_ready.get_or_insert(casting);
             }
+        }
+        if let Some(casting) = first_ready {
+            let slug = casting.slug;
+            let position = casting.position;
+            lines.push_str(&format!(
+                "\nCopy the Markdown inside the fence into lessons/{number}.md.\n\n\
+                 ```markdown\n+++\nnumber = {number}\nkind = \"station\"\n\
+                 seq = {seq}\nslug = \"{slug}\"\nposition = {position}\nsources = []\n+++\n\n\
+                 ## Activity\n\n## Journal\n\n## Teaching\n```\n"
+            ));
+        } else {
+            lines.push_str("No casting is ready for this lesson.\n");
         }
         Ok(lines)
     }

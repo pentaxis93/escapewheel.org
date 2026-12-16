@@ -111,6 +111,15 @@ async fn run(directory: &Path) -> cluster::TestResult {
                     });
                     println!("{}", if preserved { "unchanged" } else { "failed" });
                 }
+                "code changed" => println!(
+                    "code {}",
+                    mail.take_code("changed-reader@example.invalid")
+                        .unwrap_or_default()
+                ),
+                "pass twenty minutes" => {
+                    clock.advance(TimeDelta::minutes(20));
+                    println!("ok");
+                }
                 "next day" => {
                     clock.advance(TimeDelta::days(1));
                     println!("ok");

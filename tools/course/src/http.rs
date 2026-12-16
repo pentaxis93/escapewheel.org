@@ -328,23 +328,24 @@ async fn lesson<P, S, C: Clock + Send + Sync>(
 ) -> Response {
     let path = request.uri().path();
     let renew = path.ends_with('/') && foreground(&request);
-    let access = match app.access(request.headers(), renew).await {
+    let place = match app.access(request.headers(), renew).await {
         Ok(Access::SignedOut) => return signed_out(),
         Ok(Access::Lapsed) => return denied(&app.help),
         Ok(Access::Retry) => return unavailable(&app.help),
         Err(_) => return unavailable_after_failure(&app.help, "read lesson access"),
-        Ok(access) => access,
+        Ok(Access::Available(place)) => place,
     };
     let bundle = match app.bundle().await {
         Ok(Some(bundle)) => bundle,
         Ok(None) => return unavailable(&app.help),
         Err(_) => return unavailable_after_failure(&app.help, "look up active edition for lesson"),
     };
-    let (number, video) = match authorize_lesson_read(path, access, bundle.numbers()) {
-        LessonRead::Allowed { number, video } => (number, video),
-        LessonRead::Forbidden => return denied(&app.help),
-        _ => return missing(&app.help),
-    };
+    let (number, video) =
+        match authorize_lesson_read(path, Access::Available(place), bundle.numbers()) {
+            LessonRead::Allowed { number, video } => (number, video),
+            LessonRead::Forbidden => return denied(&app.help),
+            _ => return missing(&app.help),
+        };
     let head = request.method() == Method::HEAD;
     let file = match bundle.lesson_file(number, video) {
         Ok(Some(file)) => file,
@@ -356,13 +357,17 @@ async fn lesson<P, S, C: Clock + Send + Sync>(
             .await
             .unwrap_or_else(|_| unavailable_after_failure(&app.help, "prepare lesson video"));
     }
+    let token = cookie_value(request.headers(), session::COOKIE_NAME)
+        .and_then(|handle| app.security.form_token(handle))
+        .unwrap_or_default();
+    let completion = reader::lesson_completion(place, number, &token);
     let html = tokio::task::spawn_blocking(move || {
         let mut body = String::new();
         file.take(4 * 1024 * 1024 + 1).read_to_string(&mut body)?;
         if body.len() > 4 * 1024 * 1024 {
             return Err(std::io::Error::other("lesson is too large"));
         }
-        Ok(reader::lesson_document(number, &body))
+        Ok(reader::reading_document(number, &body, &completion))
     })
     .await;
     match html {

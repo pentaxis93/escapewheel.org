@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use axum::extract::{Form, Request, State};
 use axum::http::{HeaderMap, StatusCode, header};
-use axum::response::{Html, IntoResponse, Response};
+use axum::response::{Html, IntoResponse, Redirect, Response};
 use axum::{Router, routing::get};
 use chrono::{DateTime, Months, Utc};
 use chrono_tz::Tz;
@@ -149,6 +149,9 @@ struct Action {
     token: String,
     code: Option<String>,
     confirm: Option<String>,
+    mailbox: Option<String>,
+    old_code: Option<String>,
+    new_code: Option<String>,
 }
 
 async fn submit<P, S: Sender, C: Clock + Send + Sync>(
@@ -160,6 +163,48 @@ async fn submit<P, S: Sender, C: Clock + Send + Sync>(
         return http::signed_out();
     };
     match (form.action.as_str(), form.code.as_deref()) {
+        ("request-login-change", None) => {
+            let Some(mailbox) = form.mailbox.as_deref() else {
+                return StatusCode::BAD_REQUEST.into_response();
+            };
+            match app
+                .login
+                .request_login_change(write, mailbox, b"course", &app.sender, &app.clock)
+                .await
+            {
+                Ok(_) => {
+                    page(
+                        &app,
+                        &headers,
+                        false,
+                        "Check both mailboxes for their confirmation codes.",
+                    )
+                    .await
+                }
+                Err(_) => unavailable(&app.help),
+            }
+        }
+        ("complete-login-change", None) => {
+            let (Some(old), Some(new)) = (form.old_code.as_deref(), form.new_code.as_deref())
+            else {
+                return StatusCode::BAD_REQUEST.into_response();
+            };
+            match app.login.change_login(write, old, new, &app.clock).await {
+                Ok(true) => (
+                    [(header::SET_COOKIE, clear_cookie())],
+                    Redirect::to("/course/sign-in/"),
+                )
+                    .into_response(),
+                Ok(false) => page(
+                    &app,
+                    &headers,
+                    false,
+                    "Enter both current codes from the same request to change your login address.",
+                )
+                .await,
+                Err(_) => unavailable(&app.help),
+            }
+        }
         ("send", None) => match app
             .login
             .request_proof(write, Proof::Close, b"course", &app.sender, &app.clock)

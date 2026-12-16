@@ -31,6 +31,13 @@ connections, retention boundaries, and repeatable removal replay. The
 browser scan found no invented private markers in the public rendering,
 request URLs, errors, or fixture logs.
 
+The follow-up browser run completed a lesson from its page, changed the
+member mailbox with two codes, and resumed the same place. Saving during
+active writing renewed idle time even with the browser clock advanced. The
+PostgreSQL suite verified the separate owner proof allowance and mailbox
+reuse after retention expiry. The author command prints a private lesson
+template for a ready casting and leaves the authoring directory untouched.
+
 Run `bin/check` for the public renders, course feature builds, and browser
 checks. Run `sh tools/test/course-db.sh` separately for the isolated database
 suite. The [release procedure](../course.md) gives the checks that still

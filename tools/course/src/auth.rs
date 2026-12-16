@@ -1,4 +1,5 @@
 use std::future::Future;
+use std::num::NonZeroU16;
 
 use chrono::{DateTime, TimeDelta, Utc};
 use sqlx::{FromRow, PgConnection, PgPool, Postgres, Transaction};
@@ -46,11 +47,29 @@ impl Proof {
     }
 }
 
+/// Independent sender allowances per ten minutes.
+#[derive(Clone, Copy, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SenderBudget {
+    pub sign_in: NonZeroU16,
+    pub account: NonZeroU16,
+}
+
+impl Default for SenderBudget {
+    fn default() -> Self {
+        Self {
+            sign_in: NonZeroU16::new(20).expect("nonzero sign-in allowance"),
+            account: NonZeroU16::new(10).expect("nonzero account allowance"),
+        }
+    }
+}
+
 pub struct Login {
     pool: PgPool,
     security: Security,
     seller: Uuid,
     environment: Environment,
+    sender_budget: SenderBudget,
 }
 
 #[derive(FromRow)]
@@ -92,7 +111,13 @@ impl Login {
             security,
             seller,
             environment,
+            sender_budget: SenderBudget::default(),
         })
+    }
+
+    pub fn with_sender_budget(mut self, sender_budget: SenderBudget) -> Self {
+        self.sender_budget = sender_budget;
+        self
     }
 
     pub async fn request(
@@ -457,6 +482,14 @@ impl Login {
         if !take(&mut tx, &old, clock.now()).await? || !take(&mut tx, &new, clock.now()).await? {
             return Ok(false);
         }
+        sqlx::query(
+            "SELECT expire_course_member(id, $2) FROM members WHERE login = $1
+             AND course_retention_deadline(confirmed_lapse) <= $2",
+        )
+        .bind(&new.mailbox)
+        .bind(now)
+        .execute(&mut *tx)
+        .await?;
         sqlx::query("SAVEPOINT change_course_login")
             .execute(&mut *tx)
             .await?;
@@ -554,21 +587,29 @@ impl Login {
             return Ok(None);
         }
         let mut tx = self.pool.begin().await?;
+        let (class, sender_limit) = if purpose == "sign-in" {
+            (b"sign-in".as_slice(), self.sender_budget.sign_in)
+        } else {
+            (b"account".as_slice(), self.sender_budget.account)
+        };
         let mut allowed = true;
         for (scope, value, limit) in [
             ("browser", browser.as_slice(), 5),
             ("destination", mailbox.as_bytes(), 5),
-            ("sender", sender_scope, 20),
+            ("sender", sender_scope, i32::from(sender_limit.get())),
         ] {
-            let tag = self.security.tag(b"rate", &[scope.as_bytes(), value]);
+            // Sign-in traffic cannot consume the owner-only proof allowance.
+            let tag = self
+                .security
+                .tag(b"rate", &[class, scope.as_bytes(), value]);
             let requests: i32 = sqlx::query_scalar(
                 "INSERT INTO login_rates (scope, key, expires_at, requests) VALUES ($1, $2, $3, 1)
                  ON CONFLICT (scope, key) DO UPDATE SET
                     requests = CASE WHEN login_rates.expires_at <= $4 THEN 1
-                                    ELSE LEAST(login_rates.requests + 1, 21) END,
+                                    ELSE LEAST(login_rates.requests + 1, $5) END,
                     expires_at = CASE WHEN login_rates.expires_at <= $4 THEN $3 ELSE login_rates.expires_at END
                  RETURNING requests",
-            ).bind(scope).bind(&tag[..]).bind(now + RATE_WINDOW).bind(now).fetch_one(&mut *tx).await?;
+            ).bind(scope).bind(&tag[..]).bind(now + RATE_WINDOW).bind(now).bind(limit + 1).fetch_one(&mut *tx).await?;
             allowed &= requests <= limit;
         }
         let reservation = if allowed {
@@ -754,13 +795,15 @@ impl Login {
             return Ok(None);
         };
         sqlx::query(
-            "SELECT expire_course_member(id, $3) FROM members
-             WHERE seller = $1 AND customer = $2
-             AND course_retention_deadline(confirmed_lapse) <= $3",
+            "SELECT expire_course_member(id, $3) FROM (
+                SELECT id FROM members WHERE ((seller = $1 AND customer = $2) OR login = $4)
+                AND course_retention_deadline(confirmed_lapse) <= $3 ORDER BY id FOR UPDATE
+             ) AS expired",
         )
         .bind(&seller)
         .bind(&customer)
         .bind(now)
+        .bind(mailbox)
         .execute(&mut *db)
         .await?;
         let inserted = sqlx::query_scalar::<_, Uuid>(

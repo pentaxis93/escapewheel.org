@@ -9,7 +9,7 @@ use std::time::Duration;
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use chrono::{DateTime, TimeDelta, Utc};
-use course::auth::{Login, Purchases};
+use course::auth::{Login, Purchases, SenderBudget};
 use course::clock::UtcClock;
 use course::http::App;
 use course::inventory;
@@ -146,6 +146,8 @@ struct Web {
     webhook_secret_file: PathBuf,
     webhook_secret_format: String,
     sender: RelayConfig,
+    #[serde(default)]
+    sender_budget: SenderBudget,
 }
 
 #[derive(Deserialize)]
@@ -366,7 +368,8 @@ async fn serve(config: Web) -> Result<(), RunError> {
         config.merchant.seller,
         environment,
     )
-    .await?;
+    .await?
+    .with_sender_budget(config.sender_budget);
     let queue = Queue::initialize(pool.clone(), environment, cadence).await?;
     let purchases = Registration {
         queue: queue.clone(),
