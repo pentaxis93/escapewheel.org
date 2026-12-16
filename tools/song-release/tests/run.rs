@@ -82,26 +82,40 @@ fn a_live_song_goes_up_once_and_the_liaison_hears_once() {
 }
 #[test]
 fn a_kept_package_with_the_old_closing_sends_the_current_line() {
-    let mut r = Rig::new(1);
-    r.package(1, |package| {
-        package["snippet"]["description"] = format!(
-            "Made-up lyrics 1.\n\n{}",
-            video(1, Some("public")).description
-        )
-        .into();
-    });
-    let path = PathBuf::from("workings/1/release/youtube.json");
-    let mut expected: serde_json::Value = serde_json::from_slice(&r.take.files[&path]).unwrap();
-    expected["snippet"]["description"] = format!(
-        "Made-up lyrics 1.\n\nThe working this song belongs to: {}",
-        address(1)
-    )
-    .into();
-    run(&mut r);
-    assert_eq!(
-        serde_json::from_str::<serde_json::Value>(&r.channel.opened[0]).unwrap(),
-        expected
-    );
+    let entry = address(1);
+    let old = video(1, Some("public")).description;
+    for (credit, lyrics, prefix) in [
+        (
+            "Made-up credit.\n\n",
+            "## Lyrics\n\nMade-up lyrics.\n",
+            "Made-up credit.\n\nMade-up lyrics.\n\n",
+        ),
+        ("", "", ""),
+    ] {
+        let mut r = Rig::new(1);
+        r.site.twins.insert(
+            format!("{entry}index.md"),
+            format!("## Song\n\nSong 1\n\n{credit}[The audio, as MP3](song.mp3)\n\n{lyrics}"),
+        );
+        r.package(1, |package| {
+            if lyrics.is_empty() {
+                package["snippet"]
+                    .as_object_mut()
+                    .unwrap()
+                    .remove("defaultAudioLanguage");
+            }
+            package["snippet"]["description"] = format!("{prefix}{old}").into();
+        });
+        let path = PathBuf::from("workings/1/release/youtube.json");
+        let mut expected: serde_json::Value = serde_json::from_slice(&r.take.files[&path]).unwrap();
+        expected["snippet"]["description"] =
+            format!("{prefix}The working this song belongs to: {entry}").into();
+        run(&mut r);
+        assert_eq!(
+            serde_json::from_str::<serde_json::Value>(&r.channel.opened[0]).unwrap(),
+            expected
+        );
+    }
 }
 #[test]
 fn the_ledger_says_in_doubt_before_the_session_is_opened() {
@@ -222,16 +236,23 @@ fn a_song_that_waited_and_passed_is_told_anew_when_it_waits_again() {
 }
 #[test]
 fn a_song_the_channel_holds_is_settled_and_not_uploaded_and_the_liaison_hears_in_that_run_once() {
-    let mut r = Rig::new(1);
-    r.channel.videos.push(video(1, Some("public")));
-    run(&mut r);
-    run(&mut r);
-    assert!(r.channel.opened.is_empty());
-    assert_eq!(r.mail.sent.borrow().len(), 1);
-    assert_eq!(
-        r.ledger().songs[&address(1)].video.as_deref(),
-        Some("madeup-1")
-    );
+    for closing in [
+        video(1, Some("public")).description,
+        format!("The working this song belongs to: {}", address(1)),
+    ] {
+        let mut r = Rig::new(1);
+        let mut published = video(1, Some("public"));
+        published.description = closing;
+        r.channel.videos.push(published);
+        run(&mut r);
+        run(&mut r);
+        assert!(r.channel.opened.is_empty());
+        assert_eq!(r.mail.sent.borrow().len(), 1);
+        assert_eq!(
+            r.ledger().songs[&address(1)].video.as_deref(),
+            Some("madeup-1")
+        );
+    }
 }
 #[test]
 fn a_song_the_channel_holds_other_than_public_is_parked() {

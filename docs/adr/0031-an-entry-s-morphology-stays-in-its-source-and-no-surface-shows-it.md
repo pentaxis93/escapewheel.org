@@ -12,6 +12,8 @@ as to the Engine's link and its check, and amends
 [ADR 0016](0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md)
 and [ADR 0018](0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md)
 as to the Morphology on an entry's page.
+Amends [ADR 0023](0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md)
+as to the closing line of a song's video description.
 
 ## Context
 

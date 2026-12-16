@@ -338,14 +338,29 @@ fn the_description_is_in_its_normal_form() {
 
 #[test]
 fn a_package_level_with_its_entry_passes() {
-    let s = entry::song(TWIN).unwrap();
-    assert!(package::level(&package::read(JSON).unwrap(), &s, OLD_ENTRY).is_ok());
-    let s = entry::song(WORDLESS).unwrap();
-    let p = package::read(include_str!(
-        "fixtures/working/workings/made-up-two/release/youtube.json"
-    ))
-    .unwrap();
-    assert!(package::level(&p, &s, "https://songs.example/entries/4-new-song/").is_ok());
+    for (json, twin, entry) in [
+        (JSON, TWIN, OLD_ENTRY),
+        (
+            include_str!("fixtures/working/workings/made-up-two/release/youtube.json"),
+            WORDLESS,
+            "https://songs.example/entries/4-new-song/",
+        ),
+    ] {
+        let song = entry::song(twin).unwrap();
+        let mut package = package::read(json).unwrap();
+        let expected = package.description.replace(
+            "How this song was made, and the working it belongs to:",
+            "The working this song belongs to:",
+        );
+        assert_eq!(package::level(&package, &song, entry).unwrap(), expected);
+        package.description = expected.clone();
+        assert_eq!(package::level(&package, &song, entry).unwrap(), expected);
+        package.description = expected.replace(
+            "The working this song belongs to:",
+            "The working it belongs to:",
+        );
+        assert!(wait(package::level(&package, &song, entry), "entry").contains("description"));
+    }
 }
 
 #[test]

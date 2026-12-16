@@ -4,7 +4,14 @@ Date: 2026-12-05; further decisions on 2026-12-06
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-16.
+
+Amended 2026-12-16 by [ADR 0031](0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md).
+The entry no longer shows how the song was made. New video descriptions
+name the working the song belongs to. The job recognizes either exact
+closing line on the channel, so it can still reconcile earlier releases.
+When a kept package uses the former line, only the upload request takes
+the new wording.
 
 Recorded on 2026-12-07 from the operator's decisions given through the
 liaison on 5 and 6 December 2026, and the liaison's answers as envoy in the
@@ -114,10 +121,3 @@ recovery are described in [docs/song-release.md](../song-release.md).
   song cannot hold the others.
 - The operator gives and, if revoked, restores the grant. Routine uploads
   and the backlog need no hand, and failures that need one reach the Mayor.
-
-On **2026-12-16**, [ADR 0031](0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md)
-took the account of the song's making off its entry. New video descriptions
-name the working the song belongs to. The job recognizes either exact
-closing line on the channel, so it can still reconcile earlier releases.
-When a kept package uses the former line, only the upload request takes
-the new wording.

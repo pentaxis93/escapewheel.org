@@ -247,6 +247,9 @@ can rebuild the public upload record: `channel` inspects it, and a later
 run reconciles against it before uploading. This does not restore old
 attempts or notice history, so a rebuilt ledger may send success mail
 again. Keep the closing entry link on each video intact.
+After a video uses the current closing line, use a build that recognizes
+both lines to reconcile the channel. A build that knows only the former
+line can miss a release during ledger recovery and upload it again.
 
 ## Mail and the hand it asks for
 
