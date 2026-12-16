@@ -17,8 +17,10 @@ decision record is
 [ADR 0033](../../adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md),
 which amends
 [ADR 0029](../../adr/0029-every-destination-carries-multi-resolution-metadata-in-toml.md).
-The design's [outside review](2026-12-16-metadata-emergence-design-review.md)
-is kept beside it.
+The design's two outside reviews, the
+[first](2026-12-16-metadata-emergence-design-review.md) and the
+[second](2026-12-16-metadata-emergence-design-review-2.md), are kept beside
+it.
 
 ## Intent
 
@@ -58,7 +60,9 @@ sites, and concrete figures that the Wheel owns. Three things follow.
 
 The schema, its checks, the composition, and the craft's texts are built
 here. No destination's metadata is written by this change:
-metadata-population waits on it.
+metadata-population waits on it. The change's one edit of data is a
+removal: where an entry already holds the retired fields, they are taken
+out ([Fields already written](#fields-already-written)).
 
 ## Non-goals
 
@@ -145,7 +149,9 @@ that the schema be improved and not replaced.
     no identifier and no hand-wired edge to another destination.
 
 **At 13:11Z: the workings drop their Cognitive instructions.** The decision
-belongs to another change, whose record gives its reason. It bears here on
+belongs to another change, and
+[ADR 0032](../../adr/0032-cognitive-instructions-are-removed-from-published-pages.md)
+records its first part, their removal from the pages. It bears here on
 what a claim may rest on
 ([What a claim rests on](#what-a-claim-rests-on)).
 
@@ -176,13 +182,11 @@ only for a gap.
 | Enrichment | Sets no `corrected` and moves no Atom instant | Unchanged |
 | What is not yet known | An empty list or an absent field | Unchanged: no claim, no lens, or a gap in the queue |
 
-No file in `entries/`, `site/wheel/`, or `site/copy/philosophy.toml` holds
-a `summary`, a `concepts`, or an `images` today. The three fields leave the
-program and the documents in one step, with no interval in which both forms
-are accepted, because the craft's texts that would write them change in the
-same patch (library record, 8). The one case of data to carry over is a
-working published between working-placement's landing and this change's,
-which [The placement's contract](#the-placements-contract) covers.
+The three fields leave the program and the documents in one step, with no
+interval in which both forms are accepted, because the craft's texts that
+would write them change in the same patch (library record, 8).
+[Fields already written](#fields-already-written) says what becomes of the
+fields an entry holds by then.
 
 ## The design
 
@@ -271,7 +275,9 @@ text = "In the Aṣṭāṅga Hṛdaya, pācaka pitta digests food and divides i
   twice.
 - A term the site marks as its own may carry claims too. They are the
   site's own statements, read as its definition is, and take no seal, since
-  the term takes none.
+  the term takes none. Such a claim carries no lens, and the check refuses
+  one that does: a lens there would stand under no seal, and a change to
+  its `line` would reach the claim unread.
 
 A term's claim is the glossary pass's to write and to have read. The second
 reader returns, for each claim, the verdict a definition's sentence gets,
@@ -279,14 +285,31 @@ and for each lens on it whether the passage states what the lens's `line`
 names. The reading is written under the term's heading in
 `site/glossary-readings.md` with the rest of the term's reading.
 
+A sealed term that gains a claim, or carries a lens whose `line` changes,
+is read again, since its seal no longer holds. Where that is all that
+changed, the reading gives fresh verdicts on the term's claims and their
+lenses, and carries the definition's verdicts forward as long as the
+definition and its sources are unchanged. The guard is that nothing reaches
+a page unread, and reading a whole definition again for a one-word change
+to a lens's `line` would cost much and guard nothing more.
+
+A lens needs a term to carry it. Where no term's source states a figure or
+a site that is wanted as a lens, a term is added to ground it. That is a
+glossary pass like any other: the new term's forms link in prose as any
+term's do, and its patch names the pages on which a link is made, from the
+link helper's `diff`.
+
 #### The seal
 
 `glossary::seal()` hashes a term's name, definition, and lineage, then each
 source's four fields. After the last source it now adds, for each claim in
 authored order: the claim's `text`; the number of its lenses; and each of
-its lenses in the order of their `id`s, as the lens's `id` and then its
+its lenses, sorted by `id` in byte order, as the lens's `id` and then its
 `line` from `site/lenses.toml`. Each is a field like the others, with its
-line endings made line feeds and U+001F after it.
+line endings made line feeds and U+001F after it. The lenses are sorted
+because the order a claim lists them in carries no meaning, so changing it
+should break no seal. `site seal` fails, naming the lens, for a claim whose
+lens the file lacks.
 
 A term with no claim adds nothing, so every seal in the glossary today
 stands unchanged. The addition is a loop after the sources and never a
@@ -297,6 +320,9 @@ Whether the bytes still mean what they did is something only a pinned
 value can show (library record, 5), so two tests hold it: every sealed term
 of the live glossary still verifies with no edit to its `sealed`, and the
 fixed vector in the glossary pass (Tonos, `92e4626f94fa`) still computes.
+A second fixed vector stands beside Tonos, in the glossary pass and in the
+tests: a term with a claim whose lenses are listed out of order. It pins
+the new fields' layout and their sorting.
 
 ### Destination claims
 
@@ -307,7 +333,7 @@ Each destination's file may hold claims, in place of the three fields:
 | A working | `[[claim]]` in `entries/<n>-<face>/entry.toml` |
 | A station | `[[set.station.claim]]` under its station in `site/wheel/*.toml` |
 | A domain | `[[claim]]` in its `site/wheel/<n>-<name>.toml` |
-| An essay | `[[<id>.claim]]` in `site/copy/philosophy.toml` |
+| An essay | `[["<id>".claim]]` in `site/copy/philosophy.toml`, the id quoted where it holds a slash, as `[["magic-as-technique/one-mind".claim]]` |
 
 A destination with no claim is valid, and stays so for as long as its
 placement is unsettled.
@@ -327,7 +353,7 @@ url = "https://…"          # optional; left out for a work in print alone
 
 A claim's source table is named under its claim: `[claim.source]` in a
 working's or a domain's file, `[set.station.claim.source]` at a station,
-and `[<id>.claim.source]` for an essay. Two more keys, `own` and `form`,
+and `["<id>".claim.source]` for an essay. Two more keys, `own` and `form`,
 are given below with the stance that takes them. A claim, a term's claim,
 and a lens take these keys and no other: each new table refuses a key it
 does not know, as every table of the site's sources does, so a misspelled
@@ -389,23 +415,31 @@ reaches the home page, so the guard is carried to it by two rules.
    claim. A `takes` claim on a station, a domain, or an essay gets the same
    reading before its patch, in the pass that writes it.
 
+A destination's claim has no seal, so two moments are held by rule. A
+`takes` claim not read by the sealing stays out of `entry.toml` and
+follows as a quick revision, as an unread term does. A change to a
+published `takes` claim's `text` or `terms` runs the pass's reading of it
+again.
+
 A lens that a destination's `extends`, `sets-aside`, or `figures` claim
 carries need not be on its terms: the claim is the Wheel's own, or a
 touchstone, and says so. The lens must still be one the file holds.
 
 This is the decision of 12:36Z applied to the layer a reader meets: every
-connection that emerges is grounded in a source, and stands apart from what
-the Wheel asserts.
+connection that emerges is either grounded in a source or marked as the
+Wheel's own.
 
 #### What a claim rests on
 
-A claim rests on the face, the recording, a section of the entry that its
-page shows, a cited text, or a sealed term. Three files stay out of every
-claim:
+A claim rests on the face, the recording, text that its destination's own
+page shows (a section of an entry, a station's account, a domain's telling,
+an essay), a cited text, a sealed term, or the Wheel's own word, marked
+`own`. Three files stay out of every claim:
 
 - `crafting.md`, the Morphology, which no surface shows
   ([ADR 0031](../../adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md));
-- `instructions.md`, by the decision of 13:11Z;
+- `instructions.md`, by the decision of 13:11Z, which no page shows
+  ([ADR 0032](../../adr/0032-cognitive-instructions-are-removed-from-published-pages.md));
 - `field-notes.md`, since a field note stays in its frame (voice clause
   11).
 
@@ -428,8 +462,12 @@ phrase, still surfaces the Morphology.
   thing in plain words first and gives the tradition's term after it, so a
   reader who knows none of the traditions can follow it. It opens with what
   it is about and never with its stance's verb, since the stance is a field.
-  It repeats nothing the card already shows: the title, the number, the
+  It repeats nothing the card already shows: the compact phrase it
+  follows, a domain's theme, the touchstones, the title, the number, the
   strand, the element and hour, the seeds, the faces, or the song's title.
+  It holds no word that points to another claim, such as "that act" or
+  "this division", since a view may set any claim alone in the lead's
+  place and the lens report prints each on a line of its own.
 - **The author chooses the lead.** A destination's lead claim is its first
   substantive claim in authored order.
 - **No claim names another destination.** Pairs emerge from shared lenses,
@@ -464,7 +502,8 @@ claims name resolved.
 
 Every station's claims resolve and are checked, a station without an
 account included, as its metadata is today. Only a station with a page is a
-destination and has a card.
+destination: it alone has a card, appears in the lens report, counts in a
+notice, and can be named by a gap.
 
 Nothing computed is stored. The projection is rebuilt from the files at
 every check and every render, and a later graph database would be loaded
@@ -489,8 +528,9 @@ The [home page's card](2026-12-15-home-page-cards-design.md#card-anatomy)
 keeps its anatomy. Its body and its touchstones change source.
 
 - **Body.** The destination's compact phrase, then its lead claim where it
-  has one. A domain's card keeps its `theme` in the quiet italic, and
-  leaves the compact phrase out where it only repeats the theme.
+  has one, as one paragraph composed as the description below is. A
+  domain's card keeps its `theme` in the quiet italic, and leaves the
+  compact phrase out where it only repeats the theme.
 - **Touchstones.** Up to three, as plain text joined by middots and never
   links: the `figures` claims' texts in authored order, then the names of
   `concepts()`, passing over a name that matches the card's title. With
@@ -513,10 +553,12 @@ The lead claim is chosen in one place. A later discovery view sets there
 the claim that matched its question (decision 7). No such view is built
 here.
 
-A destination that holds none of the three fields when this change lands,
-which today is every one, is published the same before and after it: its
-page, its twin, its card, its feed item, its place in the search index, and
-its line of `llms.txt`. A test holds that.
+A destination that holds none of the three fields when this change lands
+is published the same before and after it: its page, its twin, its card,
+its feed item, its place in the search index, and its line of `llms.txt`.
+The plan holds that by comparing a rendering of `main` with a rendering of
+the branch, as the link helper's `diff` compares two renderings. It is no
+unit test.
 
 ### The tags and the seeds stay
 
@@ -546,9 +588,11 @@ seal, and it holds to three rules:
 - the patch names every page on which a link's target changes, from the
   link helper's `diff`.
 
-A split is the one way this design moves a prose link. No split is made by
-this change: the splits that the first lenses need are metadata-population's
-work, done before the batch that needs them.
+A split, and a term added to ground a lens, are the two ways this design
+changes a prose link, and each is a glossary pass whose patch names the
+pages. Neither is made by this change: the splits and the terms that the
+first lenses need are metadata-population's work, done before the batch
+that needs them.
 
 ### The gap queue
 
@@ -567,8 +611,9 @@ candidate = "…"
 - `split`: a member that needs a term of its own.
 
 Every gap names the destination it was needed for, whatever its kind. A
-valid gap is a notice and never an error. The file does not exist yet, so
-`kind` is required and nothing is migrated.
+valid gap is a notice and never an error. `kind` is required
+([Fields already written](#fields-already-written) says what becomes of a
+gap written before it was).
 
 ### A specimen
 
@@ -625,7 +670,7 @@ text = "The Aṣṭāṅga Hṛdaya has the digestive fire divide food into a no
 stance = "extends"
 own = true
 terms = ["Sāra"]
-text = "The working carries that division down to a single morsel."
+text = "The working carries the division of food into essence and waste down to a single morsel."
 
 # entries/7-tryst/entry.toml
 [[claim]]
@@ -639,7 +684,7 @@ stance = "extends"
 own = true
 terms = ["Pañca-kośa"]
 lenses = ["taking-in"]
-text = "The working sets a teaching's figure of food as a lover beside that act, a crossing from the vital sheath to the mental one."
+text = "The working sets a teaching's figure of food as a lover beside the taking in of food, a crossing from the vital sheath to the mental one."
 
 [claim.source]
 cite = "…"
@@ -723,25 +768,45 @@ whichever lands second carries the contract.
 - **The entry routine** carries the claims to `entry.toml`, checks each
   `form = true` figure against the code or the recording, and runs the
   glossary pass, which now has each `takes` claim read. A candidate the
-  pass resolves is written by its name. One it cannot resolve goes to the
-  gap queue with its kind, and never holds the entry back. Where a draft
-  holds no placement, or one that fails its shape, the routine's fallback
-  makes the placement as claims. A draft in flight with a file of the first
-  contract's shape is such a draft.
-- **A working published in between** holds `summary`, `concepts`, and
-  `images` in its `entry.toml`, which the program will no longer read. The
-  patch that lands this change rewrites each such entry's three fields as
-  claims, by the routine's fallback, keeping their sense: each image as a
-  `figures` claim, each concept named by a `takes` or an `extends` claim,
-  and what the summary said carried by the lead claim. Its `takes` claims
-  are read as any are. This is the one writing of metadata the change
-  does, and only the order of the two builds asks for it. It enriches a
-  published entry under ADR 0029, corrects nothing, and moves no instant.
+  pass resolves is attached only where exactly one claim of the working
+  can take it: a term to the one claim that names none, a lens to the one
+  `takes` claim whose term now carries it, a member's own term in place of
+  its family's on the one claim that names the family. Otherwise it waits
+  for the Attach step of [Population](#population), so that no routine
+  guesses. One the pass cannot resolve goes to the gap queue with its kind,
+  and never holds the entry back. Where a draft holds no placement, or one
+  that fails its shape, the routine's fallback makes the placement as
+  claims. A draft in flight with a file of the first contract's shape is
+  such a draft.
 
 The plan amends working-placement's texts to this contract: its design and
 plan by a dated amendment that keeps the earlier text, and the craft's
 placement reference, the skills, and `docs/new-entry.md` as they stand when
 this change is built.
+
+### Fields already written
+
+working-placement lands first, so by the time this change is built a
+published working may hold `summary`, `concepts`, and `images` in its
+`entry.toml`, and `site/concept-gaps.toml` may hold gaps in today's form,
+with no `kind`. The program will read neither. The landing patch makes two
+mechanical edits, and writes no claim:
+
+- it removes the three fields from every `entry.toml` that holds any of
+  them when the build runs;
+- it gives every gap the file holds then `kind = "concept"`, which is what
+  a gap written under the first contract is.
+
+Each such working's card and its line of `llms.txt` then show its compact
+phrase, as every other destination's do. The removed values are listed in
+the patch's description and in the build's closing mail, and
+metadata-population's first batch writes those entries' claims under the
+guard every claim meets. No lens exists when this change lands, so nothing
+is seeded to stand in for what was removed. The removal sets no `corrected`
+and moves no Atom instant, as the fields' adding did not.
+
+Which entries and gaps these are is known only when the build runs. The
+plan finds them then.
 
 ## Validation
 
@@ -755,7 +820,8 @@ page shows it.
 2. **The lenses.** Each `id` is unique, well formed, and at most 40
    characters. `kind` is one of the three. `own` is `true`. Every lens is
    carried by at least one claim of a sealed term. Every lens a claim names
-   is in the file, once per claim.
+   is in the file, once per claim. A claim of a term the site marks as its
+   own names no lens.
 3. **The terms.** Every term a claim names resolves by its exact canonical
    name, and no claim names one term twice, by name or by identity.
 4. **The seal.** A sealed term's `sealed` is the seal of its text with its
@@ -780,7 +846,9 @@ page shows it.
    - a lens that more than a quarter of the destinations with claims carry,
      once twenty destinations have claims. The notice gives the share, so
      that whoever reads it can judge whether the lens has drifted toward a
-     bucket;
+     bucket. In both notices a destination carries a lens when its
+     `lenses()` holds it, so a lens on a `sets-aside` claim alone does not
+     count;
    - a claim source, by its `cite` and `url`, that stands on two or more
      destinations.
 
@@ -794,8 +862,9 @@ measured share beside it (library record, 12).
 The tests, beside the check's own cases:
 
 - the specimen's cluster, as above;
-- the two seal tests, and one that a claim, and a change to a lens's
-  `line`, each change a term's seal;
+- the two seal tests and the second fixed vector, one test that a claim
+  and a change to a lens's `line` each change a term's seal, and one that
+  reordering a claim's lenses changes none;
 - no glossary link made from a claim or a touchstone, and the glossary's
   locators unchanged;
 - no drift in any Atom item's identity, order, `<published>`, or
@@ -803,8 +872,8 @@ The tests, beside the check's own cases:
 - a card, its twin, a page description, and an `llms.txt` listing, each on
   a fixture with no claim and on one with claims, including a compact
   phrase with no closing stop;
-- every destination of the live tree that held none of the three fields,
-  rendered the same before and after.
+- outside `cargo test`, the comparison of two renderings under
+  [Composing a card](#composing-a-card).
 
 `bin/check` and `python3 craft/bin/check` pass.
 
@@ -832,9 +901,11 @@ lenses are seeded with their term claims and the splits it needs are made.
 
 ## The tree today
 
-The design was drawn from a packet of the repository at `989ab75d`, and
-its review read the live tree at `931a2982`. These are the facts a plan
-needs, as the review found them and this revision confirmed them.
+The design was drawn from a packet of the repository at `989ab75d`. Its
+first review read the tree at `931a2982`, and its second read `main` at
+`d4899dce`, which is the base a plan starts from. These are the facts a
+plan needs, as the two reviews found them. The second corrected the first
+on the tests.
 
 | Subject | What the tree holds |
 | --- | --- |
@@ -847,9 +918,10 @@ needs, as the review found them and this revision confirmed them.
 | The gap queue | `destination.rs` reads `site/concept-gaps.toml` into `Gap { path, candidate }` and treats an absent file as empty. The file does not exist |
 | The lineage notice | `lineage_notice()` returns early unless the resolved concepts number as many as the authored list |
 | A tag's value | `value_plain()` and `VALUE_LENGTH = 40` in `check.rs` |
-| The commands | `site sources [<lineage>]` in `main.rs` is the model for `site lenses` |
-| Tests | The fields' tests are in `tools/site/tests/check.rs`. `tests/render.rs` depends on none of the three |
-| The documents | `docs/site.md` (Destination metadata, and the glossary's file and seal); `docs/new-entry.md` steps 5 and 7; the specimen at `design/specimen/specimen.html`, with `.home-card-summary` in `design/components/60-home.css` |
+| The commands | `site sources [<lineage>]` in `main.rs` is the model for `site lenses`. `site seal <name>` calls `glossary::seal(term)`, which must now read `site/lenses.toml` too |
+| Tests | Both `tools/site/tests/check.rs` and `tools/site/tests/render.rs` use all three fields. `render.rs` reads an entry's `summary`, writes the three into fixtures of a working, the Hub, stations, a Quarter, and an essay, and asserts the card's body, its touchstones, and the class `home-card-summary` from them |
+| The documents | `docs/site.md`: the card's summary and touchstones under "The home page and its door", "Destination metadata", the passage on adding metadata to a published entry, and the glossary's file and seal. `docs/new-entry.md` steps 5 and 7. The specimen at `design/specimen/specimen.html`, with `.home-card-summary` in `design/components/60-home.css` |
+| The voice's account of the check | `craft/voice/voice.md`, "What the check holds", lists the texts the check reads. It does not list a gap's `candidate`, which the check reads today |
 | The decision records | The index is the root `README.md`. A test, `tools/test/test-adr-index.sh`, holds each record to its row |
 | working-placement | Its design and plan are on `main`. Its build is not: there is no placement reference in the craft and no `entry/placement.toml` |
 
@@ -858,8 +930,9 @@ needs, as the review found them and this revision confirmed them.
 **The program,** `tools/site`: `source.rs`, `glossary.rs`, `destination.rs`,
 `check.rs`, `render.rs`, and `main.rs`, with their tests.
 
-**The site's files:** none of data. Whether an empty `site/lenses.toml` is
-added is the plan's.
+**The site's files:** the two removals of
+[Fields already written](#fields-already-written), and nothing else of
+data. Whether an empty `site/lenses.toml` is added is the plan's.
 
 **The documents:** `docs/site.md`, `docs/new-entry.md`, the root `README.md`
 where it gives the commands, the design specimen, and `60-home.css` where a
@@ -870,7 +943,9 @@ class is renamed.
 shapes, the seal, the reading's form and the second reader's brief, and the
 reading of an entry's `takes` claims), and the placement's texts as
 [The placement's contract](#the-placements-contract) gives them, with
-`craft/docs/workflows.md` wherever a skill's writing changes.
+`craft/docs/workflows.md` wherever a skill's writing changes. The voice
+reference's account of what the check reads gains the lenses' lines, the
+claims' texts, and the gaps' candidates; no clause of the voice changes.
 
 **The records:** ADR 0033, the dated amendment of ADR 0029, and the
 README's index, which are written with this design. A dated amendment,
@@ -886,8 +961,8 @@ passing.
 - A song's `style`, a set's `operation`, and `philosophy.toml`'s
   one-to-one match with the manuscript.
 - Every URL, the feeds and their instants.
-- First-use accounting and the glossary's locators, except as a split
-  names them.
+- First-use accounting and the glossary's locators, except as the patch of
+  a split or of a new term names them.
 - `site/copy/door.md` and each page's own text.
 - Every seal in the glossary.
 
@@ -896,15 +971,15 @@ passing.
 One patch to `main` carries the program, the documents, the craft's texts,
 and the records. It is merged outside the crafting circle's hours, which
 the Mayor keeps, because it changes `craft/`. It changes what the site
-publishes only for a working rewritten under
-[The placement's contract](#the-placements-contract). Where there is one,
+publishes only for a working whose fields it removes
+([Fields already written](#fields-already-written)). Where there is one,
 the next publication carries its card and its line of `llms.txt`;
 otherwise no publication follows.
 
 The change is complete when its patch is merged with `bin/check` and the
-craft's check passing, and every destination it rewrote nothing of is
-rendered from `main` as it was before. metadata-population then opens on
-it.
+craft's check passing, and every destination that held none of the three
+fields is rendered from `main` as it was before. metadata-population then
+opens on it.
 
 ## Answered from silence
 
@@ -927,10 +1002,15 @@ correction.
 | The splits, the first lenses, and Batch 1 are metadata-population's, and the specimen is marked as no copy. | `Separatio` and `Samāna` are forms today. A split moves links and needs its own reading, and the specimen's text was not drawn from the entries. |
 | The account of a graph database is one sentence. | It sits in a non-goal. The decision it records stands without the account. |
 | A Quarter's seeds are not claims in this change. | A seed is already a sourced unit in a shape of its own. |
+| Where an entry already holds the three fields, the landing patch removes them and gives each existing gap `kind = "concept"`. The removed values are listed, and metadata-population's first batch writes those entries' claims. | No authored metadata is written by this change, so every claim meets the same guard. A claim written in a build's patch would have had no named writer and no reader. |
+| A seal takes a claim's lenses sorted by `id`, pinned by a second fixed vector, and `site seal` fails for a lens the file lacks. | Reordering a claim's lenses is no change of meaning. |
+| A reading prompted only by a term's claims or a lens's `line` gives fresh verdicts on those and carries the definition's verdicts forward while its sources are unchanged. | The guard is that nothing reaches the page unread. A full reading for a one-word fix costs without guarding more. |
+| A resolved candidate is attached only where exactly one claim can take it, and otherwise waits for population's Attach step. | It is simpler than a pointer from a candidate to its claim, and no routine guesses. |
 
 **The hand's, in revising the design from the live tree.** These give a
 mechanical form to an answer above or to a decision, and each names what it
-could have been:
+could have been. The liaison accepted each on 2026-12-16 as the operator's
+envoy:
 
 | Choice | Reason, and the alternative |
 | --- | --- |
@@ -939,20 +1019,22 @@ could have been:
 | `form = true` stands only on a working's `figures` claim. | Only a working has code or a recording to bear it out. |
 | A lens on a `sets-aside` claim joins nothing, and is shown in the report under its stance. | A refusal is no meeting. It follows the rule that a term set aside is no concept. |
 | The notice for a little-used lens counts the destinations that carry it. | Under the first answer above, every lens a claim takes is already named twice, by the term's claim and the destination's, so a count of references would never fire. |
-| A gap's `kind` is required, and the placement's candidates carry a `kind`. | No gap file exists to migrate. A candidate without its kind would leave the routine to guess the queue's entry. |
+| A gap's `kind` is required, and the placement's candidates carry a `kind`. | A gap with a default kind could be entered without thought. A candidate without its kind would leave the routine to guess the queue's entry. |
 | The composition supplies a full stop where a compact phrase has none. | The domains' themes close on none, and the pages' own text is not this change's to alter. |
 | The reading of a `takes` claim is reported with its pass and kept in no file. | `site/glossary-readings.md` is held to one heading for each sealed term, and a destination's claim has no seal. |
-| A working published under working-placement's first contract before this change lands has its three fields rewritten as claims in the landing patch. | The program stops reading the three fields, and the entry would otherwise fail the check or lose what it says. The alternative, reading both forms for a time, keeps a retired contract alive for a handful of entries. The charge asked that this change populate nothing, so this exception is named for the liaison's judgment. |
 | The field names stand as the design proposed them. | The triage changed none of them. |
 
 ## Outside review
 
-Claude Sonnet 5.5, a model of another family than the design's author,
-reviewed the design and its draft record on 2026-12-16 against the live
-tree at `931a2982`. The review found the diagnosis, the rule of first
-home, the lens as a shelf, the one claim unit, the computed concepts, and
-the allowance for what is not yet known sound. The liaison triaged its
-fifteen findings as the operator's envoy.
+The design had two outside reviews on 2026-12-16, each by a model of
+another family than its author. The liaison triaged both as the operator's
+envoy.
+
+**The first,** by Claude Sonnet 5.5, read the design and its draft record
+as the operator brought them back, against the tree at `931a2982`. It
+found the diagnosis, the rule of first home, the lens as a shelf, the one
+claim unit, the computed concepts, and the allowance for what is not yet
+known sound.
 
 | Finding | Disposition |
 | --- | --- |
@@ -971,6 +1053,27 @@ fifteen findings as the operator's envoy.
 | 13. A Quarter's seeds are sourced units the design ignored. | Accepted. [The tags and the seeds stay](#the-tags-and-the-seeds-stay). |
 | 14. A term could carry a list of lenses in place of claims. | Declined. One claim unit across terms and destinations is the operator's decision. |
 | 15. Smaller points: the count of population's steps, the lineage notice's guard, a station claim's source table, the specimen's Interval figure, the table of unverified claims, and the record's form. | Accepted. Population has four steps; the guard is restated; the table's path is given for each kind; the figure is gone and the specimen is marked; [The tree today](#the-tree-today) replaces the unverified table; ADR 0033 has the house's sections, with ADR 0029's amendment and the index's row. |
+
+**The second,** by Claude Opus 5.5, read the first revision against `main`
+at `d4899dce`. It was asked for because the first reviewer stood below the
+tier a review is held to. It found the `takes` guard, the stances, the
+seal's extension, the lens report, and the record of decisions sound, and
+confirmed the ten decisions carried over faithfully. All eleven of its
+findings are taken.
+
+| Finding | Disposition |
+| --- | --- |
+| 1. The rewriting of fields already written put authored claims in a build's patch with no named writer or reader, missed gaps written without a `kind`, and contradicted four passages. | Accepted, in its simpler shape. [Fields already written](#fields-already-written): the landing patch removes and writes nothing. This replaces the hand's first answer, which the liaison had accepted. |
+| 2. The record's number was taken on `main`. | Accepted. The branch is rebased on `d4899dce` and the record is ADR 0033. |
+| 3. "The tree today" held a false row on the render tests and a stale base. | Accepted. The row is corrected, the base restated, and `site seal` and the further places in `docs/site.md` added. |
+| 4. The rule that a claim reads alone left out the compact phrase, the theme, and the touchstones, and two specimen sentences leaned on another claim. | Accepted. The list is completed, a claim points to no other claim, and both sentences are rewritten. |
+| 5. The seal's order of lenses was ambiguous. | Accepted. Sorted by `id` in byte order, with a second fixed vector, and `site seal` fails for a lens the file lacks. |
+| 6. The lens's coupling to the seal was sound, with its cost, an own term's lenses, and terms added to ground a lens unsaid. | Accepted. A reading prompted by claims or a lens's `line` alone carries the definition's verdicts forward; an own term's claim carries no lens; a grounding term is a glossary pass that names the pages it links. |
+| 7. An unread or later-edited `takes` claim could publish. | Accepted. The two sentences under the `takes` guard. |
+| 8. A candidate did not say which claim it was for. | Accepted. Attached only where exactly one claim can take it. |
+| 9. "Grounded in a source" overstated the Wheel's own joins. | Accepted. "Either grounded in a source or marked as the Wheel's own", and both lens notices count by `lenses()`. |
+| 10. The card's body did not say how its two parts join. | Accepted. One paragraph, composed as the description is. |
+| 11. Smaller points: stations without a page, an essay's quoted id, the before-and-after test, what a claim rests on, working-placement's plan in the record, and the voice reference's account of the check. | Accepted, each where it stands. |
 
 ## Library
 

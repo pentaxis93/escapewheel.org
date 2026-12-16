@@ -88,7 +88,9 @@ behalf.
   question.
 - **No surface a reader meets shows a Morphology, the Cognitive
   instructions, or a field note through a claim.** A claim neither quotes
-  nor paraphrases them.
+  nor paraphrases them
+  ([ADR 0031](0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md),
+  [ADR 0032](0032-cognitive-instructions-are-removed-from-published-pages.md)).
 - **Git's TOML stays the one authority.** Any graph database is a
   projection rebuilt from the checked tree.
 
@@ -125,13 +127,20 @@ while the site asserts nothing about whether they agree.
   entry's `takes` claims. Its change to `craft/` is merged outside the
   crafting circle's hours.
 - The specifications of the destination metadata schema, the home page's
-  cards, and the placement of a working take dated amendments, and the
-  placement's public file carries claims in place of the three fields.
+  cards, and the placement of a working take dated amendments, as does the
+  placement's plan, and the placement's public file carries claims in
+  place of the three fields.
+- Where an entry already holds the three fields when this change lands,
+  its patch removes them, and it gives each gap already in
+  `site/concept-gaps.toml` the kind `concept`. It writes no claim. Such a
+  working's card shows its compact phrase until metadata-population writes
+  its claims.
 - The tags and a Quarter's seeds are unchanged. A lens is a separate index
   that carries its provenance.
-- The first lenses, the glossary splits they need, and every destination's
-  claims are written by metadata-population, after this change.
+- The first lenses, the glossary splits and terms they need, and every
+  destination's claims are written by metadata-population, after this
+  change.
 - Existing URLs, feeds and their instants, share cards, Philosophy
-  redirects, and moved-fragment bookmarks are unchanged. A split is the one
-  thing that moves a prose link, and its patch names each page it moves one
-  on.
+  redirects, and moved-fragment bookmarks are unchanged. A split, and a
+  term added to ground a lens, change prose links as any glossary pass
+  does, and each one's patch names the pages.
