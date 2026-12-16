@@ -137,7 +137,9 @@ tail -v -n +1 -- workings/<n>-*/entry/placement.toml
 
 An empty match here means that group has yet to yield a working at this
 station. Treat other read failures as above. Where no notes stand, read
-the whole graph and find the ground first, as above.
+the whole graph first. Weigh the concepts and candidates from the
+locked wish and its reading, check the lineages against the recorded
+tags, and write the ground before completing it.
 
 1. Read the concepts again against what the face and any kept song
    embody. Keep each that the forms bear out, add one a finished form
@@ -189,15 +191,17 @@ is placed once this file keeps its form.
   again against what changed and saves it whole.
 - **A song asked for in a later circle** does the same once the song is
   gathered, for an unpublished casting whose face stands.
-- **A return to place**, a request to make a placement that waits or a
-  word of the operator's that amends one, takes the act alone for a
-  casting still in draft. It reads the notes, any `entry/placement.toml`,
+- **A return to place**, a request to make or repair a placement that
+  waits or a word of the operator's that amends one, takes the act alone
+  for a casting still in draft. It reads the notes, any `entry/placement.toml`,
   and the files of the gathering, takes the finished forms from the entry
   files, completes or amends the placement as above, and keeps the stage
-  as it stands.
+  as it stands. Keep a word that amends the placement with what the
+  operator said of the place in `placement-notes.md`.
 - **A file that needs repair**, such as one an interrupted gathering
-  left, is made whole at the next gathering or return.
-- **A face that waits** leaves the placement for its gathering; the
-  closing's `Waits:` line names it.
+  left, is made whole at the next gathering or return to place. Finish
+  the notes with the placement.
+- **A face that waits** leaves the placement for its gathering, even
+  on a return to place. Name it on the closing's `Waits:` line.
 - **A published casting's placement** is the site's, and the circle
   leaves it as published.

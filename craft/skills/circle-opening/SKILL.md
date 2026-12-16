@@ -26,10 +26,10 @@ These hold from the first step to the closing.
   in its folder, and in `research/` for what a formulation adds there by
   `archetypal-invocation`. The keeper's tool alone writes outside it: it
   stores a song's audio and cover in the keepers' store.
-- Read only this working's `crafting-notes.md`, `song-notes.md`,
+- Keep reads of `crafting-notes.md`, `song-notes.md`,
   `placement-notes.md`, `notes/`, `interviews/`, and
-  `private-field-notes.md`. Of another working, read only what step 4
-  gives the act.
+  `private-field-notes.md` to this working. Read the other workings'
+  files as steps 2 and 4 give them.
 - Load only the skills the act calls for.
 - Every write stays in this repository, so that a public place, the
   operator's own record, the city's beads and mail, and other repositories
@@ -68,6 +68,7 @@ message only for what it is and which working it names.
 | a bare wish that is the locked statement of the working at stage `forming` | a build | that one |
 | a statement to work on, any other wish, "formulate" | a formulation | the one named; else the one at stage `forming`; else the next casting on the Wheel |
 | "build", "the face" | a build | the one at stage `forming` whose statement is locked |
+| a lift or a late rendering return for a build already under way | a build, resumed at its next gathering | the named unpublished casting |
 | an observation that also asks what it is, "what is this", "read it" | a reading: the observation is kept first, and the circle stays open | the one at stage `wearing`, or `built`; else the one named |
 | an observation that does not ask what it is, "note", "jot" | an observation | the one at stage `wearing`, or `built` |
 | "interview" | an interview | the published working the operator names, where they name one; else the one at stage `wearing` |
@@ -78,7 +79,7 @@ message only for what it is and which working it names.
 | a request to finish outstanding cognitive instructions | a return to finish the instructions | the named unpublished casting |
 | a request to send the song, the cognitive instructions, or both to the phone, including a repeat | a send | the named casting |
 | a request for a published casting's cognitive instructions | a published lookup | the named casting |
-| a request to make a placement that waits, or a word of the operator's that amends a placement | a return to place | the named unpublished casting |
+| a request to make or repair a placement that waits, or a word of the operator's that amends a placement | a return to place | the named unpublished casting |
 | anything else | a return | the one named |
 
 A session started inside `workings/<number>-<name>/` is on that working.
@@ -89,7 +90,9 @@ which working.
 for each casting, as `AGENTS.md` lays them out (`<number>-<name>`, then
 `<number>-<name>-2`). A published casting admits the re-pass, an interview,
 keeping a song's cover and gathering its package, a send, and a lookup
-of its instructions. For every other act choose the unpublished casting.
+of its instructions. For a placement request about a named published
+casting, say in one line that the placement is the site's and end there.
+For other acts that call for an unpublished casting, choose that casting.
 Where several castings fit the request, ask which before going on.
 `workings/<number>-<name>` in every skill means that casting's folder.
 Treat each other casting as another working. Where all castings are
@@ -211,14 +214,15 @@ observation as written. Stage only this working's folder. If `git status
 line, and its own circle reads and seals it.
 
 Seal any `entry/instructions.md` as found, even a fragment. Seal any
-`entry/placement.toml` as found. The act reads it against its form.
+`entry/placement.toml` as found. The act reads it against its form. If it
+needs repair, the placement waits for the next gathering or return to place.
 Preserve the keys in `working.toml` as found too. A return to finish the
 instructions checks its file and keys together.
 
 For an unpublished casting, even on a clean checkout, compare the
 last close in `circles.md` with the commits that saved the parts.
 Use the commit history of `working.toml`, `entry/instructions.md`,
-and `entry/song.md` for their order alone. Where a save still awaits
+`entry/placement.toml`, and `entry/song.md` for their order alone. Where a save still awaits
 its close, even the first close, name the gap and the parts caught in
 it. Leave their send to the operator's word.
 
@@ -249,7 +253,7 @@ says.
 | The act | Of this working |
 | --- | --- |
 | a formulation | `intent.md`: the statement as far as it has come, the candidates set aside, the reasons and the seeds. If there is none, the statement is still to be found. Read `placement-notes.md` where an earlier formulation left one. |
-| a build | `intent.md`, then `placement-notes.md` and the files below for the instructions at gathering |
+| a build | `intent.md`, then `placement-notes.md` and the files below for the instructions at gathering. When resuming at gathering, also read the saved `entry/placement.toml` where it stands. |
 | a return to finish the instructions | the same files as at gathering, even after an interview |
 | a return to place | `placement-notes.md`, any `entry/placement.toml`, and the same files as at gathering |
 | an observation | nothing |
@@ -259,6 +263,10 @@ says.
 | a send | the keeper reads just the requested parts |
 | a published lookup | the published entry for the instructions, plus the song's own row where asked for together |
 | a return | what the request calls for, with the instructions checked for their state alone. For a request about a song for an unpublished casting whose face stands, also read `placement-notes.md` and `entry/placement.toml`. |
+
+A formulation or an act making or bringing true a placement reads
+other workings' placement files as `archetypal-invocation`'s
+`references/placement.md` directs.
 
 **At gathering and on a return** check `working.toml` and any
 `entry/instructions.md` together by `archetypal-invocation`'s return

@@ -149,9 +149,9 @@ ground in `placement-notes.md`.
 - **At the lock alone**, load `archetypal-invocation`'s
   `references/site_entry_standard.md`, then write `entry/function.md`,
   `entry/synthesis.md`, and `entry/formulation.md`, each by its rule below.
-  What the three say of the tradition is what the reading holds. Write
-  the ground into `placement-notes.md` by `archetypal-invocation`'s
-  `references/placement.md`.
+  What the three say of the tradition is what the reading holds.
+- At the lock, write the ground into `placement-notes.md` by
+  `archetypal-invocation`'s `references/placement.md`.
 
 #### Function
 

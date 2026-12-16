@@ -299,7 +299,11 @@ A renderer reads a file by its absolute path alone, and cannot list a
 folder. So the act hands a renderer the absolute path of the working's
 folder, its number and its name, and the absolute path of every other
 working's folder whose `stage` is not `published`, from the `working.toml`
-files the opening read, and these alone.
+files the opening read, and these alone. Keep `placement-notes.md` in the
+act's reads alone.
+
+When the opening resumes a build after a lift or a late rendering
+return, take up step 8.
 
 1. **Reduce.** Reduce the locked statement to its mark, as above. Where
    `function.md`, `synthesis.md` or `formulation.md` is missing from
@@ -454,12 +458,12 @@ Restoring a finished set leaves its send to the operator's word.
 For a published casting use the lookup in `circle-opening`. The site
 holds each part the city has retired.
 
-**A return to place.** A request to make a placement that waits, or the
-operator's word amending one, for an unpublished casting calls for the
-act alone. Load `references/placement.md` and
+**A return to place.** A request to make or repair a placement that
+waits, or the operator's word amending one, for an unpublished casting
+calls for the act alone. Load `references/placement.md` and
 `references/site_entry_standard.md`. Follow **Bring it true later** in
-the placement reference. Give the placement in full, commit, and push
-as in step 7. Keep the stage as it stands.
+the placement reference. Give the placement in full once it stands.
+Commit the working's folder and push. Keep the stage as it stands.
 
 **Checking a rule.** Hold the rule first to the five requirements. One
 that leaves out a position of the wish or takes one out of order, carries

@@ -928,3 +928,96 @@ and signs of the result in the prose or the images. A state or mechanism
 earns a concept through the job it does for this particular wish.
 The fixed answers retain the discrepancies from both earlier treatments.
 The shared-method fixture ran three times again, and the others ran once.
+
+## The entry routine walked on invented drafts
+
+The drafts exercise the placement decisions in the routine. The checks
+of the glossary forms and the dial's cadence use the repository's
+public sources. The gap case also runs the site check on a scratch tree.
+
+| Draft | Passage and result |
+| --- | --- |
+| A placed draft gives a dial line, a short summary, one image, and a glossary name. | [Read the working's folder](../new-entry.md#2-read-the-workings-folder) checks the shape of `entry/placement.toml`. [Write the entry](../new-entry.md#5-write-the-entry) takes `line`, `summary`, and `images` into `entry.toml`. [The glossary pass](../new-entry.md#7-the-glossary-pass) writes the canonical name in `concepts`. |
+| An older draft has no placement. | [Read the working's folder](../new-entry.md#2-read-the-workings-folder) sends it to the [fallback](../new-entry.md#5-write-the-entry). The sealed face and public draft supply the new placement. [The gaps](../new-entry.md#10-the-gaps) reports the missing file and what the routine made. |
+| A placement gives `images` as a string. | The [file contract](../../craft/skills/archetypal-invocation/references/placement.md#the-file) asks for a list. [Intake](../new-entry.md#2-read-the-workings-folder) chooses the [fallback](../new-entry.md#5-write-the-entry), and the [gap report](../new-entry.md#10-the-gaps) names the failed shape. |
+| A placement's summary is a string with a line break. | The types pass intake. [Write the entry](../new-entry.md#5-write-the-entry) gives the sentence one line, keeps its sense, and carries the remaining fields. [The gaps](../new-entry.md#10-the-gaps) reports the rewrite. |
+| A candidate reads `balance cock` after the glossary pass. | The form is present under `Balance-cock` in [the glossary](../../site/glossary.toml). [The glossary pass](../new-entry.md#7-the-glossary-pass) carries `Balance-cock` into `entry.toml` as a concept. |
+| A concept reads `archetypes`. | [The glossary pass](../new-entry.md#7-the-glossary-pass) resolves the form to `Archetype` in [the glossary](../../site/glossary.toml). When the list supplies both spellings, it writes `Archetype` once. |
+| An invented image describes Cupel's arc turning every ten seconds. | [Check every fact of form against the code](../new-entry.md#6-check-every-fact-of-form-against-the-code) reads `[SECOND] % 15.0` from [the face's code](../../faces/cupel/face/watchface.xml) and gives the arc its fifteen-second period. An unsupported image of a square is dropped. [The gaps](../new-entry.md#10-the-gaps) reports both changes. |
+| The operator sets a face apart from the Wheel, and its draft line names a station. | [Write the entry](../new-entry.md#5-write-the-entry) gives the line the face's own matter and reads the summary for the same claim. [The gaps](../new-entry.md#10-the-gaps) reports the rewrite. |
+| A draft is taken a second time before publication with a well-formed amended line. | [Merge and publish](../new-entry.md#9-merge-and-publish) sends the newer placement through steps 5 to 8. The amended line goes live. If the change is first found at retirement, the intake comparison stops the removal and sends the amendment through as an enrichment. |
+| A verified live entry has carried the placement and the draft is ready to retire. | [Merge and publish](../new-entry.md#9-merge-and-publish) compares the intake and current draft with canonical `main`, then includes `entry/placement.toml` in the individually reviewed retirement paths. This also applies to a malformed draft file replaced by the fallback. The public fields have their home in `entry.toml`, and the gap has its home in `site/concept-gaps.toml`. |
+
+### A candidate the glossary still lacks
+
+The invented Cupel draft offers `Tactile interval`. It is absent from
+the glossary after the simulated pass. [Write the entry](../new-entry.md#5-write-the-entry)
+carries the line, summary, and image, and holds the candidate for
+[the glossary pass](../new-entry.md#7-the-glossary-pass). That step
+leaves the term out of `concepts` and writes it once in the scratch
+`site/concept-gaps.toml`, as the
+[destination metadata format](../site.md#destination-metadata) describes.
+
+```toml
+[[gap]]
+path = "/entries/6-cupel/"
+candidate = "Tactile interval"
+```
+
+The `[[gap]]` table has an exact destination `path` and a plain `candidate`.
+`target/bin/site check` passed on the scratch tree. It printed the gap
+as a notice and finished with `site check: 21 entries, every rule holds`.
+[The gaps](../new-entry.md#10-the-gaps) carries a line reporting the
+candidate and its recorded gap in the closing mail.
+
+## The life of a placement walked through the craft
+
+A fresh Claude reader walked the cases from opening to closing on
+December 16, 2026. Its run record names Claude Sonnet 5.5. The walk
+identified gaps in the opening's file grants, resumed-build routing,
+repair of an interrupted placement, the home for an amending word, and
+handling a request that names a published casting. The reader rewalked the repaired cases in a second session. That pass
+found overlap in the routing of named published castings and found that
+the opening's close comparison omitted the placement file. The passages
+below include the resulting repairs. A focused rewalk confirmed the
+routes for a resumed build, an interrupted save, and a named published
+casting. The opening now names the private files whose reads stay with
+the working and points to the specific grants for other castings.
+
+The paths in the table are relative to the working's folder unless
+they name the site tree. [The opening][opening] reads the act's voice
+sources and gives it its files. At a gathering those files include
+`intent.md`, `entry/function.md`, `entry/synthesis.md`,
+`entry/formulation.md`, `entry/crafting.md`, and the checked returns.
+A kept song adds `entry/song.md` and `entry/song-crafting.md`.
+[The closing][closing] writes `circles.md` and names outstanding parts
+on its `Waits:` line.
+
+| Case | Passage and result | Reads and writes |
+| --- | --- | --- |
+| The ground at a lock | [Orientation][orientation] and [Find the ground][ground] read the graph and put the connections inside the three to five lines. [Write What a Formulation Writes][formulation] saves the ground at the lock. | Reads `working.toml`, any `intent.md` and `placement-notes.md`, and the graph inputs. Writes `intent.md`, `placement-notes.md`, and the three lock-time entry files. |
+| A formulation closes before its lock | [Find the ground][ground] and [Write what exists only here][closing-files] save the ground as far as it came. [The opening][opening] gives the two files back to the next formulation. | Writes `intent.md` and the partial `placement-notes.md`. The next formulation reads both. The entry files wait for the lock. |
+| The completion at a gathering | [A build][build] gathers the face and its rule, then makes the instructions. [Complete it][complete] gives the checked placement with the ready parts. | Reads the gathering sources, `placement-notes.md`, the glossary names, and placement records of other castings at the station. Writes `entry/placement.toml` whole and finishes `placement-notes.md`. |
+| A gathering with no ground | [Complete it][complete] reads the whole graph and finds the ground from the locked wish and its reading before completing it. | Reads the gathering sources, the tags in `working.toml`, and the graph inputs. Writes `placement-notes.md` and `entry/placement.toml`. |
+| A lift changes a mechanism an image names | [Find the working and the act][route] resumes the named unpublished build. [A build][build] step 8 checks the face again. [Bring it true later][later] brings the image true. | Reads the checked lift return, the relevant face files, `placement-notes.md`, and `entry/placement.toml`. Writes the whole placement and updated notes. |
+| A song cast in a later circle | [A song asked for in a later circle][song] gathers the song, and [Bring it true later][later] brings the placement true for the unpublished casting whose face stands. | Reads the kept song and the placement files. The song return writes `song-notes.md`, `entry/song.md`, `entry/song-crafting.md`, and the gathered song records. The act updates `placement-notes.md` and `entry/placement.toml`. |
+| A request to make a placement that waits | [Find the working and the act][route] loads the act alone. [A build][build], “A return to place,” follows [Bring it true later][later] and gives the completed placement. | Reads any placement files and the finished forms in the gathering sources. Writes `entry/placement.toml` and `placement-notes.md`. |
+| A word that amends a placement | The same named return follows [Bring it true later][later]. The act keeps the amending word with the operator's earlier words on the place. | Reads the existing `entry/placement.toml`, `placement-notes.md`, and the finished forms. Saves the amended placement whole and updates the notes. |
+| A face that waits | [A build][build] and [Bring it true later][later] leave the completion for the gathering where the face stands. [Log the circle][closing] carries placement to `Waits:`. | Reads the sources already gathered. Leaves `entry/placement.toml` unwritten and records the wait in `circles.md`. |
+| A gathering interrupted with the file half written | [Seal what an earlier circle left unsealed][seal] preserves the fragment, includes placement in the close comparison, and recognizes a malformed file as a waiting placement. [Bring it true later][later] gives the repair to the next gathering or return to place. | Reads the sealed fragment, the notes, and the gathering sources. Saves `entry/placement.toml` whole, reads it back against its form, and finishes `placement-notes.md`. |
+| A request about a named published casting | [Find the working and the act][route] stops on the named casting. [Bring it true later][later] places further changes with the site. | Reads `working.toml` for the stage. The placement files of both that casting and any unpublished sibling remain untouched. |
+| Notes kept from both renderers | [A build][build] reserves `placement-notes.md` to the act. [Find the ground][ground] and [the map][map] put each renderer on its own files. | The act reads and finishes `placement-notes.md`. The two renderers read their own rendering files and write `crafting-notes.md` and `song-notes.md` respectively. |
+
+[opening]: ../../craft/skills/circle-opening/SKILL.md#4-load-what-the-act-needs-and-begin
+[route]: ../../craft/skills/circle-opening/SKILL.md#2-find-the-working-and-the-act
+[seal]: ../../craft/skills/circle-opening/SKILL.md#3-seal-what-an-earlier-circle-left-unsealed
+[orientation]: ../../craft/skills/archetypal-invocation/SKILL.md#orientation
+[formulation]: ../../craft/skills/archetypal-correspondences/SKILL.md#8-write-what-a-formulation-writes
+[ground]: ../../craft/skills/archetypal-invocation/references/placement.md#find-the-ground-in-the-formulation
+[complete]: ../../craft/skills/archetypal-invocation/references/placement.md#complete-it-at-the-gathering
+[later]: ../../craft/skills/archetypal-invocation/references/placement.md#bring-it-true-later
+[build]: ../../craft/skills/archetypal-invocation/SKILL.md#a-build
+[song]: ../../craft/skills/archetypal-invocation/SKILL.md#a-song-asked-for-in-a-later-circle
+[closing-files]: ../../craft/skills/circle-closing/SKILL.md#1-write-what-exists-only-here
+[closing]: ../../craft/skills/circle-closing/SKILL.md#2-log-the-circle
+[map]: ../../craft/docs/workflows.md
