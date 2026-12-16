@@ -4,7 +4,22 @@ Date: 2026-12-15
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-16.
+
+Amended 2026-12-16 by
+[ADR 0033](0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md),
+on the operator's decision of that day to pay the cost of changing this
+record now, to build the right long-term emergent structure. A
+destination's `summary`, `concepts`, and `images` are retired into claims
+that say where they come from, indexed by the Wheel's own lenses. Its
+concepts are computed from its claims, and its card, its page's
+description, and its line of `llms.txt` compose from its compact phrase and
+its claims. This supersedes the Decision's items on the summary, on
+`concepts` as an authored list, and on `images`, and the text of each is
+kept below. The compact phrase, lineage flowing through concepts, a
+strand's operation, the carried facts and computed relationships, the
+Philosophy companion file, incremental population, and enrichment that is
+no correction stand.
 
 Amends [ADR 0019](0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md):
 a Philosophy essay's line and its other metadata move from the manuscript
