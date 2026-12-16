@@ -52,11 +52,13 @@ ground every working stands on alike. Such a term joins this working's
 concepts where this working develops it in particular, where the wish
 works on that term itself.
 
-Keep a scheme that gives the operation its meaning in the wish, even
-where the reading names it in one line. A felt or visible change can
-show the operation taking hold. Give that change to the prose or the
-images when it shows the result, and give it a concept when the working
-takes the change itself as its matter.
+Read the wish and the account of the operation with the proposed idea
+taken away. Keep it where the wish would lose something it works on or
+the operation would lose a part of how it works. Keep the scheme that
+gives the operation its meaning, even where one line carries that
+reading. Give parallel accounts and signs of the operation taking hold
+to the prose or the images. A state or a mechanism joins the concepts
+when this working gives it a job in the operation specific to this wish.
 
 Take up to four concepts. The list may stay empty while the judgment is
 unsettled. A term this working rests on that the glossary lacks is a

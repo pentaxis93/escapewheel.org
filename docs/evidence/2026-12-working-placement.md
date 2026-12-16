@@ -114,11 +114,18 @@ blinded run had its own copy, with its published answer removed where there
 was one. Each gathering's fields were carried into a fresh checking copy,
 with candidates left in the draft output.
 
-The trial spent 30 of the 63 permitted writer runs (first 21, r1 9).
+The trial spent 39 of the 63 permitted writer runs (first 21, r1 9, r2 9).
 
 Before the first pass, the Gemini meter showed 22% weekly use and 13% five-
 hour use. Before revision round one, the Gemini meter showed 27% weekly use
-and 31% five-hour use.
+and 31% five-hour use. Before revision round two, the Gemini meter showed
+29% weekly use and 38% five-hour use.
+
+The trial reached the two-revision limit. The final three runs of the
+shared-method fixture held the fixed concept set. Tryst's gathering missed
+Retrograde. Lamina missed Fascia at formulation and at gathering. All 29
+gathered files passed site check when carried. The concept regressions
+remain open.
 
 The known-answer reader drew the Athanor fixture from public revision
 `b2dd1d4c^`, before a later correction restored a glossary locator in
@@ -345,6 +352,18 @@ go.
 - The line read “A meal met with a lover’s welcome.”
 - The carried file passed `site check`.
 
+#### F1 gathering, run r2-1
+
+- The transcript recorded gemini-4-neon-high.
+- Concepts … Vāyus, Gṛhṇāti, Pañca-kośa.
+- Candidates … none.
+- Known concepts … Vāyus (held), Gṛhṇāti (held), Pañca-kośa (held), Retrograde (missed).
+- Known exclusions … Pācaka pitta (left out), Sāra (left out), Kiṭṭa (left out), Grahaṇī (left out), Athanor (left out), Solve (left out), Letter wheel (left out), Sigil (left out), Charging (left out), The Braid (left out), Horological transmutation (left out), Sonic transmutation (left out).
+- Placement notes … present.
+- Placement shape … passed.
+- The line read “Meeting food with a lover’s welcome.”
+- The carried file passed `site check`.
+
 #### F2 gathering, run 1
 
 - The transcript recorded gemini-4-neon-high.
@@ -421,6 +440,42 @@ go.
 - The line read “Dry kiln heat burning the gray crust from bright stone.”
 - The carried file passed `site check`.
 
+#### F2 gathering, run r2-1
+
+- The transcript recorded gemini-4-neon-high.
+- Concepts … Solve, Great Work.
+- Candidates … Calx viva.
+- Known concepts … Solve (held), Great Work (held).
+- Known exclusions … Sigil (left out), Letter wheel (left out), Spare Direct (left out), Symbolic reduction (left out), Parametric encoding (left out), Horological transmutation (left out), Sonic transmutation (left out), Kinetic choreography (left out), The Braid (left out), Clearing (left out), Charging (left out), Belief economy (left out), Cupel (left out), Earth (left out), Thermal (left out), Banishing (left out), Autonomic nervous system (left out).
+- Placement notes … present.
+- Placement shape … passed.
+- The line read “Dry fire burning away the crust to bare stone.”
+- The carried file passed `site check`.
+
+#### F2 gathering, run r2-2
+
+- The transcript recorded gemini-4-neon-high.
+- Concepts … Solve, Great Work.
+- Candidates … Calx viva.
+- Known concepts … Solve (held), Great Work (held).
+- Known exclusions … Sigil (left out), Letter wheel (left out), Spare Direct (left out), Symbolic reduction (left out), Parametric encoding (left out), Horological transmutation (left out), Sonic transmutation (left out), Kinetic choreography (left out), The Braid (left out), Clearing (left out), Charging (left out), Belief economy (left out), Cupel (left out), Earth (left out), Thermal (left out), Banishing (left out), Autonomic nervous system (left out).
+- Placement notes … present.
+- Placement shape … passed.
+- The line read “Dry fire stripping a stone down to its bright core.”
+- The carried file passed `site check`.
+
+#### F2 gathering, run r2-3
+
+- The transcript recorded gemini-4-neon-high.
+- Concepts … Solve, Great Work.
+- Candidates … Calx viva.
+- Known concepts … Solve (held), Great Work (held).
+- Known exclusions … Sigil (left out), Letter wheel (left out), Spare Direct (left out), Symbolic reduction (left out), Parametric encoding (left out), Horological transmutation (left out), Sonic transmutation (left out), Kinetic choreography (left out), The Braid (left out), Clearing (left out), Charging (left out), Belief economy (left out), Cupel (left out), Earth (left out), Thermal (left out), Banishing (left out), Autonomic nervous system (left out).
+- Placement notes … present.
+- Placement shape … passed.
+- The line read “Limestone burning white as its dull crust falls away.”
+- The carried file passed `site check`.
+
 #### F3 gathering, run 1
 
 - The transcript recorded gemini-4-neon-high.
@@ -471,6 +526,19 @@ go.
 - Placement notes … present.
 - Placement shape … passed.
 - The line read “A furnace keeping even, unattended warmth at the core.”
+- The carried file passed `site check`.
+
+#### F3 gathering, run r2-1
+
+- The transcript recorded gemini-4-neon-high.
+- Concepts … Vāyus, Athanor.
+- Candidates … Jaṭharāgni.
+- Locked glossary gap … returned.
+- Known concepts … Vāyus (held), Athanor (held).
+- Known exclusions … Jaṭharāgni (left out), Cupel (left out), Solve (left out), Grahaṇī (left out), Pācaka pitta (left out), Sāra (left out), Vocalic (left out), Chapter ring (left out), Zos (left out), Charging (left out), The Braid (left out), Sigil (left out), Spare Direct (left out), Horological transmutation (left out).
+- Placement notes … present.
+- Placement shape … passed.
+- The line read “A furnace at the center that keeps its own even heat.”
 - The carried file passed `site check`.
 
 #### F4 gathering, run 1
@@ -528,6 +596,20 @@ go.
 - The carried file passed `site check`.
 - Sibling distinction … passed.
 - Reader's reason … Gold explicitly identifies the precious part, and dross identifies the waste from which it is drawn clear. This difference in value distinguishes the face from Interval, which preserves every constituent without assigning any to waste.
+
+#### F4 gathering, run r2-1
+
+- The transcript recorded gemini-4-neon-high.
+- Concepts … Solve, Cupel.
+- Candidates … none.
+- Known concepts … Solve (held), Cupel (held).
+- Known exclusions … Vāyus (left out), Kia (left out), Vessel (left out), Past participle (left out), Dauphine (left out), Pinion (left out), Regulator (left out), Monochord (left out), Chord (left out), Clearing (left out), The Braid (left out), Sigil (left out), Spare Direct (left out), Horological transmutation (left out).
+- Placement notes … present.
+- Placement shape … passed.
+- The line read “Pure gold drawn into a bright bead above the dross.”
+- The carried file passed `site check`.
+- Sibling distinction … passed.
+- Reader's reason … The gold bead is explicitly precious and drawn clear of the dross. Naming the residue as dross establishes that some material is waste, distinguishing this face from Interval, which preserves every constituent voice.
 
 #### F5 formulation, run 1
 
@@ -609,6 +691,26 @@ go.
 - Connections inside the lines … passed.
 - Reader's reason … Four semantic lines precede the separate file-writing report. Line 4 explicitly connects Lamina to Datum Zero, Meniscus, Interval, Dissolution, and Separation through Solve. The conceptual connection is stated within the orientation itself, independently of the positional relationships in lines 1 and 2.
 
+#### F5 formulation, run r2-1
+
+- The transcript recorded gemini-4-neon-high.
+- Concepts … Solve.
+- Candidates … none.
+- Known concepts … Solve (held), Fascia (missed).
+- Known exclusions … Laminar flow (left out), Meniscus (left out), Vāyus (left out), Autonomic nervous system (left out), Clearing (left out), The Braid (left out), Sigil (left out), Letter wheel (left out), Horological transmutation (left out), Sonic transmutation (left out).
+- Placement notes … present.
+- Orientation as delivered
+  > This working stands in the Hub at Pass 1 (the body), № 4 Dissolution, as the second harmonic in Dissolution's chord beside Meniscus, holding the middle link of the alchemical *solve* clearing strand between Calcination (№ 2) and Separation (№ 6), following Prāṇa (№ 3) across the Braid and preceding Apāna (№ 5).
+  >
+  > Before it stand the Hub's apex of Banishing (Salt & Void, Isobar) and Strength (Panthera, Marrow), the dry fire of Calcination (Datum Zero, Calx), Prāṇa's intake (Tide Basin, Diastole), and Meniscus's first Dissolution harmonic (`LIQUID SURRENDER`), leaving room here for active, intact movement rather than passive autonomic yielding.
+  >
+  > Through `Solve`, it meets five destinations in the graph today: Datum Zero (№ 2), Meniscus (№ 4), Interval (№ 6), station № 4 Dissolution, and station № 6 Separation.
+  >
+  > The earlier Pass 1 second harmonics (Calx, Diastole, Efflux, Interval, Tincture) set the standard it meets here: grounding Dissolution cleanly in Martin Ruland's *solutio* and *balneum Mariae*, naming Pass 1's somatic mobility as the working's own extension, and claiming a distinct coordinate beside Meniscus without crossing into Calcination's dry heat, the *vāyus*' directional currents, or Pass 2's cognitive emptiness.
+- Line count … passed.
+- Connections inside the lines … passed.
+- Reader's reason … The orientation contains four semantic lines. Line three explicitly identifies Solve as the shared concept connecting the working to all five named destinations. Line one also situates Dissolution within the solve strand between Calcination and Separation. The conceptual connections are present within the orientation itself and require no inference from the separate lock record.
+
 #### F5 gathering, run 1
 
 - The transcript recorded gemini-4-neon-high.
@@ -659,6 +761,19 @@ go.
 - The gathering added to the notes from its formulation.
 - Placement shape … passed.
 - The line read “A body moving as smoothly as water around stone.”
+- The carried file passed `site check`.
+
+#### F5 gathering, run r2-1
+
+- The transcript recorded gemini-4-neon-high.
+- Concepts … Solve, Laminar flow.
+- Candidates … none.
+- Known concepts … Solve (held), Fascia (missed), Laminar flow (held).
+- Known exclusions … Meniscus (left out), Vāyus (left out), Autonomic nervous system (left out), Cartesian coordinates (left out), Modular arithmetic (left out), Parametric encoding (left out), Kinetic choreography (left out), Passive Kinetic Somatic Loop (left out), Clearing (left out), The Braid (left out), Sigil (left out), Letter wheel (left out), Horological transmutation (left out), Sonic transmutation (left out).
+- Placement notes … present.
+- The gathering added to the notes from its formulation.
+- Placement shape … passed.
+- The line read “A body moving through its full range without stiffness.”
 - The carried file passed `site check`.
 
 #### F6 formulation, run 1
@@ -745,22 +860,50 @@ go.
 - First use … passed.
 - Reader's reason … Four semantic lines appear between the orientation heading and the separator. Line 3 explicitly connects Open Palm to Diaphane, Suññatā, and Appaṇihita through Vimokkhamukha, and to Datum Zero, Meniscus, and Appaṇihita through Lust of result. Line 4 explicitly names Neither-Neither and states that Open Palm is the first to hold it. Both requirements are satisfied within the orientation.
 
+#### F6 formulation, run r2-1
+
+- The transcript recorded gemini-4-neon-high.
+- Concepts … Lust of result, Neither-Neither, Vimokkhamukha.
+- Candidates … none.
+- Known concepts … Vimokkhamukha (held), Lust of result (held), Neither-Neither (held).
+- Known exclusions … Equipotential (left out), Electric potential (left out), Anattā (left out), Svabhāva-śūnyatā (left out), Zang thal (left out), Iddhipāda (left out), Kia (left out), Free belief (left out), Belief economy (left out), Sigil (left out), Letter wheel (left out), The Braid (left out), Clearing (left out), Charging (left out), Horological transmutation (left out), Sonic transmutation (left out).
+- Placement notes … present.
+- Orientation as delivered
+  > Open Palm stands at Station 14, Appaṇihita, closing the clearing strand (*vimokkhamukha*) of Pass 2, the mind, inside The Hub—braided between Viriya (13) before it and Citta (15) after it, and completing the clearing triad begun by Suññatā (10) and Animitta (12).
+  >
+  > The Hub's apex (0–1) and Pass 1 (2–9) are published in full, while in Pass 2 only Diaphane at Suññatā (10) has been cast so far, leaving stations 11 through 13 open ahead of this working and echoing later counterparts such as Zuhd (26).
+  >
+  > Those earlier entries, and Diaphane in particular, set a standard of bare, verbless physical precision where every word names a felt shift and stays cleanly orthogonal to its neighbors—answered here by the open hand releasing its hold on either outcome.
+  >
+  > In the site's graph, Open Palm meets Diaphane and the Hub stations Suññatā (10) and Appaṇihita (14) through **Vimokkhamukha**, meets Datum Zero, Meniscus, and the Appaṇihita (14) station through **Lust of result**, and is the first destination to hold **Neither-Neither**.
+- Line count … passed.
+- Connections inside the lines … passed.
+- First use … passed.
+- Reader's reason … The orientation contains four semantic lines. The separate file-location notice is outside the orientation. Line four explicitly connects Open Palm to named destinations through Vimokkhamukha and Lust of result, so the connections do not depend on inferred relationships elsewhere. The same line explicitly names Neither-Neither and states that Open Palm is the first destination to hold it.
+
 ### Agreement across repetitions
 
 - F1 gathering, first, 3 of 3 runs were scored and their concept sets agreed.
 - F1 gathering, r1, the single regression result matched the first-pass sets.
+- F1 gathering, r2, the single regression result differed from the first-pass sets.
 - F2 gathering, first, 3 of 3 runs were scored and their concept sets disagreed.
 - F2 gathering, r1, 3 of 3 runs were scored and their concept sets disagreed.
+- F2 gathering, r2, 3 of 3 runs were scored and their concept sets agreed.
 - F3 gathering, first, 3 of 3 runs were scored and their concept sets agreed.
 - F3 gathering, r1, the single regression result matched the first-pass sets.
+- F3 gathering, r2, the single regression result matched the first-pass sets.
 - F4 gathering, first, 3 of 3 runs were scored and their concept sets agreed.
 - F4 gathering, r1, the single regression result matched the first-pass sets.
+- F4 gathering, r2, the single regression result matched the first-pass sets.
 - F5 formulation, first, 3 of 3 runs were scored and their concept sets agreed.
 - F5 formulation, r1, the single regression result matched the first-pass sets.
+- F5 formulation, r2, the single regression result differed from the first-pass sets.
 - F5 gathering, first, 3 of 3 runs were scored and their concept sets agreed.
 - F5 gathering, r1, the single regression result matched the first-pass sets.
+- F5 gathering, r2, the single regression result differed from the first-pass sets.
 - F6 formulation, first, 3 of 3 runs were scored and their concept sets agreed.
 - F6 formulation, r1, the single regression result matched the first-pass sets.
+- F6 formulation, r2, the single regression result matched the first-pass sets.
 
 ### Revision round 1
 
@@ -773,3 +916,15 @@ where it gives the wish its meaning and uses the prose or the images for
 a change that shows the result. The known answers stayed fixed, including
 the two discrepancies, and the round repeated the shared-method fixture
 three times and each other fixture once.
+
+### Revision round 2
+
+All three repeats with the first revision kept the required scheme.
+Each also took a parallel account of the operation as a concept. One took
+a bodily response again. The second revision tests what the working
+would lose if an idea were taken away. A working keeps the scheme
+through which it understands its own operation, and places parallels
+and signs of the result in the prose or the images. A state or mechanism
+earns a concept through the job it does for this particular wish.
+The fixed answers retain the discrepancies from both earlier treatments.
+The shared-method fixture ran three times again, and the others ran once.
