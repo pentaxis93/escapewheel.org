@@ -142,6 +142,14 @@ Babbie, and not its repository on GitHub.
   has a song, `entry/` also holds `song.md`, its words or wordless vocalise
   where supplied, and `song-crafting.md`, the song's making, which is not a
   section of its own: section 5 joins it into `crafting.md`.
+  The circle makes the working's `entry/placement.toml` by
+  [the craft's placement reference](../craft/skills/archetypal-invocation/references/placement.md#the-file).
+
+Check the placement's shape in the scratch copy by that section of the
+craft's reference, which gives its keys and their types. Where the
+draft holds no file or the file fails its shape, use the fallback in
+step 5 and report it in step 10. A fault in a string's text goes to
+step 5 for repair in place.
 
 Check the top-level `instructions` and `instructions_written` against
 `entry/instructions.md`. Use the
@@ -396,6 +404,7 @@ working's `entry/` into `entries/<n>-<face>/`.
 | The draft's file | The entry's file |
 |---|---|
 | none | none: `site/wheel/` gives the head; check that the station's `line` there is the one the liaison's mail names |
+| `entry/placement.toml` | `line`, `summary`, and `images` go to the top-level keys of `entry.toml`. `concepts` and `candidates` go to step 7. |
 | `entry/instructions.md`, ready by step 2 | `instructions.md`, byte for byte |
 | `entry/function.md` | `function.md` |
 | `entry/synthesis.md` | `synthesis.md` |
@@ -498,13 +507,28 @@ reported under section 10.
 
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and
 `tags` from `working.toml`, in its order, and `[song]` as above, which
-stands last, after every top-level key, `library` included. Give it a
-short `line` in plain text after `name`. It introduces the working on
-the welcome and distinguishes it from the others at its station. From
-the public draft and sealed face, give it a `summary` of one or two
-sentences for a visitor opening it for the first time, and list concrete
-touchstones in `images`. Put these after `line`, and read them against
-the voice reference with the rest of the entry.
+stands last, after every top-level key, `library` included. From the
+placement file that checked out in step 2, take `line` after `name`, then
+`summary` and `images` after `line`. Keep `concepts` and `candidates` for
+step 7.
+
+Read every string in the placement against the voice reference with
+the rest of the entry. Rewrite a string that fails that reading or the
+checked form of [site.md](site.md#destination-metadata), keeping its
+sense, and report it in step 10. Where the operator sets the face apart
+from the Wheel, read the line and summary for a claim of a station,
+and rewrite and report any such claim.
+
+**Fallback.** Where the draft holds no placement or its file fails its
+shape, make the placement here and report it in step 10. This also
+carries workings built before the craft placed them.
+
+Give the entry a short `line` in plain text after `name`. It introduces
+the working on the welcome and distinguishes it from the others at its
+station. From the public draft and sealed face, give it a `summary` of
+one or two sentences for a visitor opening it for the first time, and
+list concrete touchstones in `images`. Put these after `line` and give
+them the same reading as a carried placement.
 
 Keep candidate concepts for step 7. A working names what it develops,
 embodies, or depends on. Unison, for example, discusses the vāyus to
@@ -639,6 +663,7 @@ A fact of form is anything the entry says the face looks like or does: a
 color, a count of segments or marks, a cadence, a font, a position, an
 offset, what the always-on look keeps. Each is checked in
 `crafting.md`, `reflections.md`, and any other section that states one.
+Check the placement's line, summary, and each image the same way.
 
 The face's code is two things. `faces/<face>/face/watchface.xml` holds the
 drawn shapes, the text, the motion, and the always-on Variants; read the
@@ -650,9 +675,11 @@ pixels and a count from its marks, by sampling the image with a short
 script and by looking at it at full size beside the first look.
 
 Where the draft and the code differ, write the account to the code
-and keep the difference for the gaps' mail (step 10). Preserve the
-delivered instructions verbatim. Refer a conflict in those words to
-the liaison and hold the set for recovery. For Cupel every fact held.
+and keep the difference for the gaps' mail (step 10). Leave out an
+image the code does not bear out at all, and report it in the same
+mail. Preserve the delivered instructions verbatim. Refer a conflict
+in those words to the liaison and hold the set for recovery. For Cupel
+every fact held.
 
 ## 7. The glossary pass
 
@@ -671,12 +698,16 @@ every term that is read by then; a term still unread follows as a quick
 revision, and the closing mail names it. The pass's report goes into the
 patch's description and into that mail.
 
-Confirm the candidates from step 5 against the glossary after this
-pass. Write their exact canonical names in the top-level `concepts`
-list before `[song]`. Report a candidate without a settled glossary
-term as a gap. A pass that keeps a gap in the tree uses the
-[destination metadata format](site.md#destination-metadata).
-An unsettled concept leaves publication free to proceed.
+After the pass, resolve the concepts and candidates from step 5
+against the glossary. A canonical name or a form of exactly one term
+goes by that term's canonical name. Write it once in the top-level
+`concepts` list before `[song]` even when two resolve to it. Leave out
+only a concept you cannot resolve, and take the list from these
+resolutions alone. For a candidate the glossary still lacks, record
+a `[[gap]]` in `site/concept-gaps.toml` with the entry's `path`,
+`/entries/<n>-<face>/`, and its `candidate`, by the
+[destination metadata format](site.md#destination-metadata). Carry
+the entry through publication while the gap waits.
 
 ## 8. Check, look, and patch
 
@@ -726,6 +757,10 @@ no link. Commit, push the branch, and open the patch (the radicle skill).
 
 ## 9. Merge and publish
 
+The draft taken again before publication gives the placement that
+goes live. A newer placement file that keeps its shape replaces what
+the earlier intake or the fallback gave. Carry it through steps 5 to 8.
+
 Merge the patch into `main`, then publish from a clean checkout of the
 seed's canonical `main` ([site.md](site.md#publishing)). Where the entry
 has a song, place it between the two
@@ -762,13 +797,19 @@ git diff --cached --quiet HEAD -- "$w/working.toml" "$w/entry" || exit 1
 ```
 
 If a check stops, repeat step 2 on the new state and compare the files
-with canonical `main` before selecting anything. Name each reviewed path
-explicitly. For a draft with just Function and a withheld set, use
-`git rm -- "$w/entry/function.md"`. Include `"$w/entry/instructions.md"`
+with canonical `main` before selecting anything. If the placement has
+been amended since intake, carry it as a revision that enriches the
+entry and corrects nothing before retiring the draft. Name each
+reviewed path explicitly. For a draft with just Function and a withheld
+set, use `git rm -- "$w/entry/function.md"`. Include `"$w/entry/instructions.md"`
 only after confirming the matching bytes in canonical `main` or for the
 confirmed fragment of step 2.
-Keep a withheld file, even malformed, in place for a fresh sparse
-checkout. Check the selected paths against the reviewed intake.
+Keep a withheld set of instructions, even malformed, in place for a
+fresh sparse checkout. Check the selected paths against the reviewed
+intake. Once the live entry is verified, include
+`"$w/entry/placement.toml"` among the paths retired if the draft holds
+it, including a file the fallback replaced. The live entry is then
+the placement's one home.
 
 At the first retirement alone, record the published stage and address.
 The address goes first so it stays above any table.
@@ -801,9 +842,11 @@ its station), mail the liaison once, listing
 each gap with what the site took instead, so that it is carried back into
 the skills that write the folder.
 
-Include candidates the glossary could not settle and a song genre the
-keeper's handoff could not establish. Describe the missing evidence
-in public terms.
+For the placement, report a draft that held no placement, a file
+that failed its shape, a string rewritten, a concept renamed or left
+out, a candidate recorded as a gap, and an image rewritten or left
+out. Include a song genre the keeper's handoff could not establish.
+Describe the missing evidence in public terms.
 
 For missing instructions include the casting, the missing part, and
 whether it needs recovery or composition. Give no private text. After

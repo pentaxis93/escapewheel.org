@@ -1019,8 +1019,13 @@ is a notice until the pass resolves it.
 from the welcome. Text is plain NFC on one nonempty line, with no
 duplicate list items or concept identities. A summary holds at most
 280 characters. A song's optional `style` holds at most 48 characters
-and describes the finished recording. The [entry routine](new-entry.md#5-write-the-entry)
-gives the drafting and glossary steps.
+and describes the finished recording.
+
+A new working's `line`, `summary`, `concepts`, and `images` are made
+in its crafting, by the
+[craft's placement reference](../craft/skills/archetypal-invocation/references/placement.md).
+The [entry routine](new-entry.md#5-write-the-entry) carries them and
+gives the glossary step.
 
 ### A station's faces
 

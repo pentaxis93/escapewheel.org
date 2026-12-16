@@ -23,6 +23,13 @@ strand's operation, the carried facts and computed relationships, the
 Philosophy companion file, incremental population, and enrichment that is
 no correction stand.
 
+Amended 2026-12-16 by the
+[working-placement design](../superpowers/specs/2026-12-16-working-placement-design.md).
+The circle makes a new working's line, summary, concepts, and images during
+crafting, and the entry routine carries them. ADR 0033 changes the form of
+the last three fields to claims when its cutover lands. The circle still
+makes the placement during crafting.
+
 Amends [ADR 0019](0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md):
 a Philosophy essay's line and its other metadata move from the manuscript
 into a companion TOML file, and every addressable destination carries
@@ -123,7 +130,20 @@ facts through and computing its relationships from them.
   Correcting a false claim a working's metadata makes remains a correction
   under [ADR 0014](0014-the-site-keeps-nothing-that-is-no-longer-true.md).
 
+Amended 2026-12-16: At 11:04Z the operator decided that placing a
+working is part of its crafting. The metadata connects a working to
+every other destination, and the graph of those connections is the
+heart of the research. For a working from this change on, this
+supersedes the schema design's giving of that composing to the entry
+routine.
+
 ## Consequences
+
+- The rule lives in the craft's
+  [placement reference](../../craft/skills/archetypal-invocation/references/placement.md).
+  The circle reads the graph from the site's own TOML sources. The
+  routine makes a placement only where the draft supplies none that
+  keeps its shape.
 
 - `tools/site` gains one typed destination projection, written in Rust by
   [ADR 0002](0002-machinery-built-for-escapewheel-org-is-written-in-rust.md),
