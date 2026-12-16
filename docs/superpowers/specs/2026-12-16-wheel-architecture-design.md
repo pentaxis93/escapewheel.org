@@ -711,13 +711,12 @@ before cutover is legacy under the same rule as every earlier entry.
   and crafting links. Preserve historical prose and fixture data where it
   deliberately exercises compatibility.
 - **Craft.** A working's number in each skill and renderer handoff is
-  `#k`. Read `№ n` live from the Map. Restate rules about strands,
-  strand-mates, and the braid for three tracks, including the invocation,
-  correspondences, face brief, song skill, and its sound reference.
-  Clearing releases and Charging gathers. Third Force's song arc is open.
-  At that casting the circle asks the operator. Update the YouTube
-  package reference and remaining path references, including the
-  cognitive-instructions reference if it survives the retirement.
+  `#k`. Read `№ n` live from the Map. Update Map orientation and the
+  Braid's vocabulary for three tracks throughout invocation,
+  correspondences, and the renderer handoffs. Carry forward
+  generation-by-choice's separation of Map readings from choices of song
+  and face structure. Update the YouTube package reference and remaining
+  path references against the craft after instructions-retired.
 - **Circle sequence.** The highest Thread number past `forming` supplies
   the station last cast. Match its slug via the links in the published
   domain twins and follow their current Map order, wrapping to Banishing.
@@ -787,6 +786,13 @@ a later stage of the Wheel. Its existing service and released lessons
 are kept working. The operator approved the empirical guard, the
 three-strand Braid, the Thread index and dial changes, and the private
 folder migration. ADRs 0034–0036 give their reasons and the resulting rules.
+
+On December 16, 2026, at 20:33 UTC, the operator superseded the open
+question about a Third Force song arc and retired the previous arc rule
+for Clearing and Charging. Structure comes from the chosen style and the
+evocation of the archetype, so the working's category sets neither song
+nor face structure. Released songs stand as cast. Generation-by-choice
+landed this rule at `8442954b`. The Map keeps its track readings.
 
 ## Answered from silence
 
