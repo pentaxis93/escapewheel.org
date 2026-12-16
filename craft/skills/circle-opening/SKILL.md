@@ -142,7 +142,8 @@ station with no folder here is cast for the first time, and step 4 lays
 its folder. Where every casting of the station is past `forming`, the
 next is a further casting, whose folder the city lays, as **A working
 cast again** says; until it is laid, name the casting due in one line,
-and the circle waits for its folder.
+and end the opening there, for the circle to open on it once its folder
+stands.
 
 **The voice reference.** An act that writes site prose for an entry is a
 formulation, a build, an interview, or the re-pass. For any of the four,
