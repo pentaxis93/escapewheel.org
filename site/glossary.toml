@@ -1380,6 +1380,19 @@ at = "4.2 Essence, Breath, Spirit; and 10.3 Neidan or Internal Alchemy"
 rung = 2
 
 [[term]]
+name = "Sandhi"
+forms = ["sandhi"]
+definition = "The [*Chāndogya Upaniṣad* (1.3.3)](https://upanishads.org.in/u/chhandogya/p/1.3.3) uses *saṃdhi* for the conjunction of *prāṇa* and *apāna*, which it calls *vyāna*."
+lineage = "vedanta"
+sealed = "497ea5a4ca3b"
+
+[[term.source]]
+cite = "Chāndogya Upaniṣad, Sanskrit with F. Max Müller's translation"
+url = "https://upanishads.org.in/u/chhandogya/p/1.3.3"
+at = "1.3.3, atha yaḥ prāṇāpānayoḥ saṃdhiḥ sa vyānaḥ"
+rung = 1
+
+[[term]]
 name = "Sāra"
 forms = ["sāra", "Sāra"]
 definition = "Sanskrit, ‘essence’. In Āyurveda, the fraction of digested food that the digesting pitta separates from waste (*kiṭṭa*) ([*Aṣṭāṅga Hṛdaya*](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm), Sūtrasthāna 12.11–12)."
@@ -1554,6 +1567,19 @@ sealed = "7fbcac196e31"
 cite = "Michael Kennedy and Joyce Bourne, The Concise Oxford Dictionary of Music, \"strophic\", as reproduced by Encyclopedia.com"
 url = "https://www.encyclopedia.com/literature-and-arts/performing-arts/music-history/strophic"
 at = "the entry \"strophic\", the whole entry"
+rung = 2
+
+[[term]]
+name = "Subdial"
+forms = ["subdial", "subdials"]
+definition = "A small dial, as in the [Fondation de la Haute Horlogerie’s account of subsidiary seconds](https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/subsidiary-seconds). Here Sinew’s two subdials give heart rate and step count."
+lineage = "horology"
+sealed = "58095a1051d0"
+
+[[term.source]]
+cite = "Fondation de la Haute Horlogerie, Watchmaking Encyclopedia"
+url = "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/subsidiary-seconds"
+at = "Subsidiary seconds, glossary definition"
 rung = 2
 
 [[term]]
@@ -1754,6 +1780,19 @@ cite = "Nyanatiloka, Buddhist Dictionary, s.v. vimokkha"
 url = "https://www.palikanon.com/english/wtb/u_v/vimokkha.htm"
 at = "I. the 3 (the entry's opening paragraph)"
 rung = 2
+
+[[term]]
+name = "Vīryavanti karmāṇi"
+forms = ["vīryavanti karmāṇi"]
+definition = "Acts of strength in the [*Chāndogya Upaniṣad* (1.3.5)](https://upanishads.org.in/u/chhandogya/p/1.3.5). The passage gives kindling fire by friction, running a race, and stringing a strong bow as examples of such acts done while neither breathing up nor breathing down."
+lineage = "vedanta"
+sealed = "0a388ceaf430"
+
+[[term.source]]
+cite = "Chāndogya Upaniṣad, Sanskrit with F. Max Müller's translation"
+url = "https://upanishads.org.in/u/chhandogya/p/1.3.5"
+at = "1.3.5, ato yāny anyāni vīryavanti karmāṇi"
+rung = 1
 
 [[term]]
 name = "Vocalic"

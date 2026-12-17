@@ -1,0 +1,5 @@
+Central three-hand timekeeping returns in Sinew, within a bolted bezel and two subdials on the vertical axis. Thermal sets its three hands on a shared axle. Perfusion carries time around the dial on separate orbits, and Camber places a jump hour above a central minute hand. In Sinew, hour, minute, and seconds hands meet at the central pivot. The gauges for live heart rate and daily steps sit above and below it.
+
+The letter wheel’s two clauses move onto two kinds of angle. For the opening formula, sums of neighboring positions set the rotations of six bronze screw slots around the bezel. For the wish, the shortest distance between neighboring positions on the twenty-six-letter wheel sets the sweep of each of the twelve arcs, one in each hour bay.
+
+Camber sets the oscillation of its balance against a dark brushed ground. Perfusion sends coral beads around closed loops on a carmine dial. Sinew opens onto warm ivory in a dark bezel. In each six-second cycle, the two bow limbs flex inward, the draw cord shortens, the vertical line brightens, and the center ring tightens together.

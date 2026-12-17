@@ -1075,3 +1075,29 @@ Read on 2026-12-17 by Claude Sonnet 5.5 in a fresh session.
 
 1. Sanskrit for effort or exertion. Supported. Monier-Williams has “persevering effort, continued exertion or endeavour.”
 2. The *Aṣṭāṅga Hṛdaya* lists it among the functions of Udāna and Aruṇadatta glosses it as exertion in acts such as grasping an object. Supported. Vāgbhaṭa lists “vāk-pravṛtti-prayatnorjā-bala-varṇa-smṛti-kriyaḥ.” Aruṇadatta reads this of Udāna and gives “prayatnaḥ-kāryeṣu padārthagrahaṇādiṣūdyamaḥ.”
+
+## Sandhi (497ea5a4ca3b)
+
+Read on 2026-12-17 by a fresh Claude Sonnet 5.5 session.
+
+- *Chāndogya Upaniṣad* 1.3.3, the conjunction of the two breaths. The passage opened, names the term, and is the primary text of the tradition, rung 1.
+
+1. The conjunction of *prāṇa* and *apāna* is *vyāna*: supported. “atha yaḥ prāṇāpānayoḥ saṃdhiḥ sa vyānaḥ”.
+
+## Subdial (58095a1051d0)
+
+Read on 2026-12-17 by a fresh Claude Sonnet 5.5 session.
+
+- Fondation de la Haute Horlogerie, Subsidiary seconds. The passage opened, names the term, and stands as a reference of the discipline, rung 2.
+
+1. A small dial: supported. “a small subdial showing seconds”.
+2. Sinew’s two readouts: the site’s own, marked by “Here”.
+
+## Vīryavanti karmāṇi (0a388ceaf430)
+
+Read on 2026-12-17 by a fresh Claude Sonnet 5.5 session.
+
+- *Chāndogya Upaniṣad* 1.3.5, deeds of strength. The passage opened, names the term, and is the primary text of the tradition, rung 1.
+
+1. Acts of strength: supported. “other works also which require strength”.
+2. The examples and breath: supported. “the production of fire by rubbing, running a race, stringing a strong bow” and “without breathing up or down”.

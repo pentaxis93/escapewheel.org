@@ -114,6 +114,7 @@ bears 9:
 | 8 | `faces/camber/` | original |
 | 9 | `faces/unison/` | original |
 | 9 | `faces/perfusion/` | original |
+| 9 | `faces/sinew/` | original |
 | 10 | `faces/diaphane/` | original |
 
 The manifest's `copy` field names the kind of copy. Pujie builds a face's
@@ -121,10 +122,11 @@ package from the face's design each time it sends the face to a watch. An
 original is the package the watch already held, and a re-send is one Pujie
 built anew for the copy.
 
-Six faces read data from the watch. Panthera reads its battery, heart
+Seven faces read data from the watch. Panthera reads its battery, heart
 rate, and steps, drawn as three arcs. Marrow, Diastole, and Tryst read
 heart rate alone. Lamina and Camber read steps alone. Camber varies the
-opacity of a halo around the balance jewel with the step count. Panthera's manifest
+opacity of a halo around the balance jewel with the step count. Sinew's two
+subdials read heart rate and steps. Panthera's manifest
 gives the browser its sample values, read once from the watch's drawing of
 Panthera: battery 94%, heart rate 116, and 1,650 steps of a 10,000 goal.
 The face draws only the steps' share of the goal, so the goal itself is a
@@ -221,9 +223,10 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
   and Spectral, Lamina carries Outfit, Tryst carries Bodoni Moda for
   its upper date readout, and Camber carries Barlow Semi Condensed Bold
   for its hour numeral. Efflux, Interval, and Tincture carry their
-  numerals as images in both modes. The gap check finds no font that a
-  kept face names without carrying it. Babbie has no system
-  fonts installed, so a face that named one would draw no text there.
+  numerals as images in both modes. Sinew carries its gauge labels as
+  images. The gap check finds no font that a kept face names without
+  carrying it. Babbie has no system fonts installed, so a face that named
+  one would draw no text there.
 - **The licenses are clear.** Roboto is under the Apache License 2.0, and
   Montserrat, DM Mono, Cormorant Garamond, Cinzel, Jost, DM Serif Display,
   Albert Sans, Manrope, IBM Plex Sans, Fraunces, Spectral, Outfit,
