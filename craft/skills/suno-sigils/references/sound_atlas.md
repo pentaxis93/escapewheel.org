@@ -357,12 +357,12 @@ What turns a grammar into a good song. They hold for every song; where a grammar
 
 ## Suno Idioms
 
-What the circles take Suno to do, as against what a recipe supposes, so
-that a renderer can weigh it. Each is a working hypothesis, not an
-established behavior of Suno's: few casts stand behind it, they establish
-no rate, and the casts themselves are kept in the circle's own notes. The
-model is `v6` in Max Mode with `variety` at 0. "Short" is a clip that ends
-before its last section. The list grows from the circles' findings.
+The circles drew these working hypotheses from a few casts on `v6` in
+Max Mode with `variety` at 0. Weigh them as findings about the model that
+produced them, and test them afresh on a new model. Choose the model for
+the cast by *Model Selection* in `suno-sigils`. The circles keep the
+casts in their own notes and add findings here. "Short" is a clip that
+ends before its last section.
 
 - **The style as written.** A `variety` above 0 lets Suno rewrite the
   hand-written `style` for each clip; at 0 the style is sent as written.

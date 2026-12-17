@@ -130,10 +130,10 @@ atlas's axes, so that consecutive songs keep moving, each in a posture of its ow
 Read the live catalog when connected, as each tool's schema gives it,
 rather than guessing a parameter. A cast is `audio-create` in custom mode,
 whose song is given by `lyrics`, `style` and `title`; `description` belongs
-to the other mode. Set every parameter it
-takes by a conscious choice, and record each with its reason in the plan:
+to the other mode. Set the parameters by the rules below, and record each
+value with its reason in the plan:
 
-- `model`: one of the `allowed_models` that `account-usage` lists.
+- `model`, by *Model Selection* below.
 - `lyrics`: written in full, with section tags such as `[Verse]` and
   `[Chorus]`; a wordless song's open-vowel line goes here too.
 - `style` and `negative_style`: at every notch of the ladder, by
@@ -146,7 +146,7 @@ takes by a conscious choice, and record each with its reason in the plan:
 - `title`, through the gate.
 - `max_mode`, below.
 
-Two of the call's parameters are not choices of craft:
+Duration and keys follow these rules:
 
 - **Strict duration.** A `duration` that is set is strict unless
   `duration_strict` is `false` in the same call, and a strict song that
@@ -163,12 +163,21 @@ A cast is made by generation calls alone, as the failure rule allows them.
 Extending, replacing a section, covering, remastering, splitting stems,
 mashups, uploads and visuals belong to other work.
 
+### Model Selection
+
+Plan each new cast with the highest Suno model in the account's
+`allowed_models`, returned by `account-usage` in Step 1. Send that model's
+wild variant when the list offers one. For example, when `v6.1` is the
+highest model and the list includes `v6.1-wild`, send `v6.1-wild`.
+
+The operator set this rule on December 17, 2026, to keep casts current
+and give the circle room to explore. Explore new models and options as
+Suno offers them.
+
 ### Max Mode
 
-The operator has asked for Max Mode by name, as a standing instruction: it
-is on for every call of every cast. Send
-`max_mode: true` as the user's request; it is not one of the settings a
-renderer weighs for a song.
+Send `max_mode: true` on every call of every cast, by the operator's
+standing instruction.
 
 ### Writing the Two Fields
 
