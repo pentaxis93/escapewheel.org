@@ -166,7 +166,7 @@ places Udāna at the throat among the five principal
 upward course. The Wheel takes that rise as an image of expression, such as
 a voice carrying clearly and without strain.
 '''
-faces = ["thermal"]
+faces = ["thermal", "camber"]
 
 [[set.station]]
 name = "Vyāna"

@@ -111,6 +111,7 @@ bears 9:
 | 7 | `faces/tincture/` | original |
 | 7 | `faces/tryst/` | original |
 | 8 | `faces/thermal/` | original |
+| 8 | `faces/camber/` | original |
 | 9 | `faces/unison/` | original |
 | 9 | `faces/perfusion/` | original |
 | 10 | `faces/diaphane/` | original |
@@ -120,9 +121,10 @@ package from the face's design each time it sends the face to a watch. An
 original is the package the watch already held, and a re-send is one Pujie
 built anew for the copy.
 
-Five faces read data from the watch. Panthera reads its battery, heart
+Six faces read data from the watch. Panthera reads its battery, heart
 rate, and steps, drawn as three arcs. Marrow, Diastole, and Tryst read
-heart rate alone, and Lamina reads steps alone. Panthera's manifest
+heart rate alone. Lamina and Camber read steps alone. Camber varies the
+opacity of a halo around the balance jewel with the step count. Panthera's manifest
 gives the browser its sample values, read once from the watch's drawing of
 Panthera: battery 94%, heart rate 116, and 1,650 steps of a 10,000 goal.
 The face draws only the steps' share of the goal, so the goal itself is a
@@ -216,14 +218,15 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
   Cormorant Garamond, Athanor carries Cinzel, Thermal carries Jost,
   Unison carries DM Serif Display and Albert Sans, Diaphane carries
   Manrope, Isobar carries IBM Plex Sans, Diastole carries Fraunces
-  and Spectral, Lamina carries Outfit, and Tryst carries Bodoni Moda for
-  its upper date readout. Efflux, Interval, and Tincture carry their
+  and Spectral, Lamina carries Outfit, Tryst carries Bodoni Moda for
+  its upper date readout, and Camber carries Barlow Semi Condensed Bold
+  for its hour numeral. Efflux, Interval, and Tincture carry their
   numerals as images in both modes. The gap check finds no font that a
   kept face names without carrying it. Babbie has no system
   fonts installed, so a face that named one would draw no text there.
 - **The licenses are clear.** Roboto is under the Apache License 2.0, and
   Montserrat, DM Mono, Cormorant Garamond, Cinzel, Jost, DM Serif Display,
-  Albert Sans, Manrope, IBM Plex Sans, Fraunces, Spectral, Outfit, and
-  Bodoni Moda are under the SIL Open Font License 1.1, which allows them
+  Albert Sans, Manrope, IBM Plex Sans, Fraunces, Spectral, Outfit,
+  Bodoni Moda, and Barlow Semi Condensed Bold are under the SIL Open Font License 1.1, which allows them
   to be published with the face. Pujie's terms leave users all rights to what they make, so a face
   the operator made in Pujie's app is their own and clear to publish.

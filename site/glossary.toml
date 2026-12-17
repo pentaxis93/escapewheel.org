@@ -1120,7 +1120,7 @@ rung = 1
 
 [[term]]
 name = "Pañca-kośa"
-forms = ["pañca-kośa", "kośa", "kośas", "five sheaths", "prāṇamaya-kośa", "prāṇamaya", "annamaya", "manomaya", "manomaya-kośa", "vijñānamaya", "ānandamaya", "vital sheath"]
+forms = ["pañca-kośa", "kośa", "kośas", "five sheaths", "prāṇamaya-kośa", "prāṇamaya", "annamaya", "annamaya-kośa", "manomaya", "manomaya-kośa", "vijñānamaya", "ānandamaya", "vital sheath"]
 definition = "Vedānta's five *kośas*, 'sheaths'. Swami Madhavananda's note to verse 209 of Śaṅkara's [*Vivekacūḍāmaṇi*](https://archive.org/stream/vivekachudamanio00sankrich/vivekachudamanio00sankrich_djvu.txt), in his translation, refers them to the second chapter of the *Taittirīya Upaniṣad*, where the five *kośas* are spoken of as similar in shape and one inside the other, the *annamaya* or material sheath the outermost and the *ānandamaya* the innermost; besides the material sheath, the verses name the vital sheath, the mental sheath, the *vijñānamaya-kośa* or knowledge sheath, and the blissful sheath. These notes give the five by their Sanskrit names, *annamaya*, *prāṇamaya*, *manomaya*, *vijñānamaya*, and *ānandamaya*. Sadānanda's [*Vedāntasāra*](https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt), in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath. Here Unison's five concentric rings are its five sheaths, which its statement FIVE SHEATHS ONE BELL has ring as one; these notes call the respiratory sheath the vital sheath, the *prāṇamaya-kośa*."
 lineage = "vedanta"
 sealed = "47d3c080f530"
@@ -1211,6 +1211,31 @@ sealed = "f36ade851f25"
 cite = "Cambridge Dictionary, \"postpositive\""
 url = "https://dictionary.cambridge.org/dictionary/english/postpositive"
 at = "the entry's one definition, \"In grammar, a postpositive adjective, etc. comes after the word it modifies\""
+rung = 2
+
+[[term]]
+name = "Prayatna"
+forms = ["prayatna"]
+definition = "Sanskrit for effort or exertion ([Monier-Williams, 'prayatna'](https://sanskrit.uohyd.ac.in/SKT/MW/170.html#:~:text=persevering%20effort)). In Āyurveda the [*Aṣṭāṅga Hṛdaya* (Sūtrasthāna 12.5–6)](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm#:~:text=prayatnorj%C4%81) lists it among the functions of Udāna, and [Aruṇadatta's commentary](https://indike.org/pramana/in.med.samhita.vagbhata.astangahrdaya!arunadatta.1.12.20.1) explains it as exertion in acts such as grasping an object."
+lineage = "ayurveda"
+sealed = "4fd0f1ddc72a"
+
+[[term.source]]
+cite = "Vāgbhaṭa, Aṣṭāṅga Hṛdaya, GRETIL Sanskrit text"
+url = "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/vagaah_u.htm#:~:text=prayatnorj%C4%81"
+at = "Sūtrasthāna 12.5–6, vāk-pravṛtti-prayatnorjā-bala-varṇa-smṛti-kriyaḥ"
+rung = 1
+
+[[term.source]]
+cite = "Aruṇadatta, Sarvāṅgasundarā, Sanskrit text from the AVP Research Foundation via SARIT"
+url = "https://indike.org/pramana/in.med.samhita.vagbhata.astangahrdaya!arunadatta.1.12.20.1"
+at = "commentary on Sūtrasthāna 12, from udānasya pradhānamuraḥ sthānam through prayatnaḥ-kāryeṣu padārthagrahaṇādiṣūdyamaḥ"
+rung = 1
+
+[[term.source]]
+cite = "Monier Monier-Williams, A Sanskrit-English Dictionary (1899), University of Hyderabad transcription"
+url = "https://sanskrit.uohyd.ac.in/SKT/MW/170.html#:~:text=persevering%20effort"
+at = "s.v. prayatna"
 rung = 2
 
 [[term]]

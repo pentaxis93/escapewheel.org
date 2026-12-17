@@ -1,0 +1,346 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.11f"/>
+   <Metadata key="VERSION_CODE" value="3896"/>
+   <Scene>
+      <Group alpha="0" height="480" name="Ambient Dial &amp; Hairspring" pivotX="0.5" pivotY="0.5" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="476" name="Ambient Dial &amp; Hairspring - 0" width="476" x="2" y="2">
+            <Image resource="c6e3b4ebc51d4b68b8260b430a7d0f9c_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Ambient Five-Minute Ticks" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="15" name="Ambient Five-Minute Ticks - 0" width="11" x="129" y="50">
+            <Image resource="341b7da3e85d4ac3aba2da68f061a2a3_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Five-Minute Ticks - 1" width="11" x="340" y="50">
+            <Image resource="e08a73947fb34ebb8051d5bb7a2ba7f7_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Five-Minute Ticks - 2" width="16" x="21" y="238">
+            <Image resource="3de3383e986b4ce58e6a0a14c9dfb0ab_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Five-Minute Ticks - 3" width="16" x="443" y="238">
+            <Image resource="edceebc2235a45e7bd04a574df59e8e2_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Five-Minute Ticks - 4" width="11" x="129" y="415">
+            <Image resource="b5009545bb1543a9bdc2127549e02a6e_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Five-Minute Ticks - 5" width="11" x="340" y="415">
+            <Image resource="59a117d323654d1ba128284197888391_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="463" name="Ambient Numerals &amp; Crown" pivotX="0.5" pivotY="0.5053996" width="410" x="35" y="6">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="23" name="Ambient Numerals &amp; Crown - 0" width="24" x="193" y="2">
+            <Image resource="4a02a0886de2450abedf1683583b9af4_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Numerals &amp; Crown - 1" width="18" x="10" y="120">
+            <Image resource="200b11eb10604473b08d42252450acb3_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Numerals &amp; Crown - 2" width="16" x="383" y="120">
+            <Image resource="96a3dc527e6245ecb0da962ba965d4cf_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Numerals &amp; Crown - 3" width="19" x="10" y="335">
+            <Image resource="cd8fbb3ce7994dc39811d7fd629a00b4_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Numerals &amp; Crown - 4" width="18" x="382" y="335">
+            <Image resource="d28c297ffc7340979880d072626bf9a7_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Numerals &amp; Crown - 5" width="18" x="196" y="442">
+            <Image resource="f2aaa7b9f1a147898d89f2f83c93a6ca_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="352" name="Ambient Camber Arch &amp; Studs" pivotX="0.5" pivotY="0.5" width="352" x="64" y="64">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="244" name="Ambient Camber Arch &amp; Studs - 0" width="347" x="2" y="4">
+            <Image resource="737cfcbcc2a64305824eff4ea9dbe6cf_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="58" name="Ambient Jump-Hour Aperture" width="72" x="204" y="211">
+         <Transform mode="TO" target="y" value="103.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="58" name="Ambient Jump-Hour Frame" pivotX="0.5" pivotY="0.5" width="72" x="0" y="0">
+            <PartImage height="61" name="Ambient Jump-Hour Frame - 0" width="75" x="-1" y="-1">
+               <Image resource="436926f621ca4b11b5c0412e5fb8e2c9_d"/>
+            </PartImage>
+         </Group>
+         <Group height="47" name="Ambient Jump-Hour Numeral" pivotX="0.5" pivotY="0.5" width="59" x="7" y="4">
+            <Group height="47" name="Ambient Jump-Hour Numeral - fill" width="59" x="0" y="0">
+               <PartText alpha="255" height="47" width="59" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FFEFE8D8" family="barlow_semi_condensed_700_v16" size="48">
+                        <Template>%s
+                           <Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group alpha="0" height="264" name="Ambient Minute Hand" pivotX="0.5" pivotY="0.8219697" width="30" x="225" y="23">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="260" name="Ambient Minute Hand - 0" width="26" x="2" y="2">
+            <Image resource="81a284def7bb4492b9050c14cd54e3f8_d"/>
+         </PartImage>
+      </Group>
+      <Group height="484" name="Dial Plate" pivotX="0.5" pivotY="0.5" width="484" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="480" name="Dial Plate - 0" width="480" x="2" y="2">
+            <Image resource="e7bef191e38643578e8d5ceec2c37a7d_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Minute Ticks Minor" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="444" name="Minute Ticks Minor - 0" width="446" x="17" y="18">
+            <Image resource="3f4d0032a6bb4a5894a34a70ce0912f9_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Minute Ticks Major" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="18" name="Minute Ticks Major - 0" width="13" x="129" y="49">
+            <Image resource="4396fdb45bdc4611864c761780a32198_d"/>
+         </PartImage>
+         <PartImage height="18" name="Minute Ticks Major - 1" width="13" x="338" y="49">
+            <Image resource="6e010f6c94fc480f9d6d6e42ec2a877e_d"/>
+         </PartImage>
+         <PartImage height="6" name="Minute Ticks Major - 2" width="18" x="21" y="237">
+            <Image resource="73b8426f160b45389e5139060ae394c4_d"/>
+         </PartImage>
+         <PartImage height="6" name="Minute Ticks Major - 3" width="18" x="441" y="237">
+            <Image resource="b6a58bd04bba46f4ad68a010588e3092_d"/>
+         </PartImage>
+         <PartImage height="18" name="Minute Ticks Major - 4" width="13" x="129" y="413">
+            <Image resource="5ce8025709ad497e90dac31cced1fc42_d"/>
+         </PartImage>
+         <PartImage height="18" name="Minute Ticks Major - 5" width="13" x="338" y="413">
+            <Image resource="b74fc4c1f5e94ef1ae230a02b8e22af7_d"/>
+         </PartImage>
+      </Group>
+      <Group height="462" name="Minute Numerals &amp; Crown" pivotX="0.5" pivotY="0.504329" width="410" x="35" y="7">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="23" name="Minute Numerals &amp; Crown - 0" width="23" x="193" y="2">
+            <Image resource="593e647357724da0b77d6fb3b889cb3e_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals &amp; Crown - 1" width="18" x="10" y="119">
+            <Image resource="abf8c9a728a646b5985b7c992cafdd61_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals &amp; Crown - 2" width="15" x="383" y="119">
+            <Image resource="84847221957442d2bb516c764c710f32_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals &amp; Crown - 3" width="19" x="10" y="334">
+            <Image resource="d32eab458d3f4a1e80d9b2ed7e1baf12_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals &amp; Crown - 4" width="19" x="381" y="334">
+            <Image resource="b89963811e294d708034e7563a29c81d_d"/>
+         </PartImage>
+         <PartImage height="14" name="Minute Numerals &amp; Crown - 5" width="18" x="196" y="441">
+            <Image resource="52b2087137e049f1a3961e6b01f9c6b9_d"/>
+         </PartImage>
+      </Group>
+      <Group height="354" name="Camber Arch &amp; Wish Studs" pivotX="0.5" pivotY="0.5" width="354" x="63" y="63">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="245" name="Camber Arch &amp; Wish Studs - 0" width="349" x="2" y="4">
+            <Image resource="4f6c05fa850b46228a5e6d19a68b7efc_d"/>
+         </PartImage>
+      </Group>
+      <Group height="58" name="Jump-Hour Aperture" width="72" x="204" y="211">
+         <Transform mode="TO" target="y" value="103.0"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="62" name="Jump-Hour Aperture - 0" width="77" x="-2" y="-2">
+            <Image resource="80b8cd1233de47199e86d2b3d3e457e7_d"/>
+         </PartImage>
+         <Group height="47" name="Jump-Hour Numeral" pivotX="0.5" pivotY="0.5" width="58" x="7" y="4">
+            <Group height="47" name="Jump-Hour Numeral - fill" width="58" x="0" y="0">
+               <PartText alpha="255" height="47" width="58" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF0D1829" family="barlow_semi_condensed_700_v16" size="48">
+                        <Template>%s
+                           <Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="148" name="Open Regulating Organ" width="148" x="166" y="166">
+         <Transform mode="TO" target="y" value="257.2"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="44" name="Coil 0 Origin Collar" pivotX="0.5" pivotY="0.5" width="44" x="52" y="52">
+            <PartDraw alpha="224" height="44" width="44" x="0" y="0">
+               <Ellipse height="44.0" width="44.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FFF26C38" thickness="1.8000001"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="58" name="Hairspring Coil 1 - automation" pivotX="0.5" pivotY="0.5" width="58" x="45" y="45">
+            <Group height="58" name="Hairspring Coil 1" pivotX="0.5" pivotY="0.5" width="58" x="0" y="0">
+               <PartDraw alpha="164" height="58" width="58" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 + (0.32 * ((0.5 + (0.5 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="58.0" width="58.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-29.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 29.0"/>
+                     <Transform target="width" value="((29.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 29.0) - ((-29.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 29.0)"/>
+                     <Transform target="y" value="(-29.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 29.0"/>
+                     <Transform target="height" value="((29.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 29.0) - ((-29.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 29.0)"/>
+                     <Stroke cap="BUTT" color="#FFF27A3D" thickness="1.7249999"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="76" name="Hairspring Coil 2 - automation" pivotX="0.5" pivotY="0.5" width="76" x="36" y="36">
+            <Group height="76" name="Hairspring Coil 2" pivotX="0.5" pivotY="0.5" width="76" x="0" y="0">
+               <PartDraw alpha="164" height="76" width="76" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 + (0.32 * ((0.5 + (0.5 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="76.0" width="76.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-38.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 38.0"/>
+                     <Transform target="width" value="((38.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 38.0) - ((-38.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 38.0)"/>
+                     <Transform target="y" value="(-38.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 38.0"/>
+                     <Transform target="height" value="((38.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 38.0) - ((-38.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 38.0)"/>
+                     <Stroke cap="BUTT" color="#FFEE8C44" thickness="1.7249999"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="92" name="Hairspring Coil 3 - automation" pivotX="0.5" pivotY="0.5" width="92" x="28" y="28">
+            <Group height="92" name="Hairspring Coil 3" pivotX="0.5" pivotY="0.5" width="92" x="0" y="0">
+               <PartDraw alpha="164" height="92" width="92" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 + (0.32 * ((0.5 + (0.5 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="92.0" width="92.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-46.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 46.0"/>
+                     <Transform target="width" value="((46.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 46.0) - ((-46.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 46.0)"/>
+                     <Transform target="y" value="(-46.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 46.0"/>
+                     <Transform target="height" value="((46.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 46.0) - ((-46.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 46.0)"/>
+                     <Stroke cap="BUTT" color="#FFEA9E4C" thickness="1.7249999"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="102" name="Hairspring Coil 4 - automation" pivotX="0.5" pivotY="0.5" width="102" x="23" y="23">
+            <Group height="102" name="Hairspring Coil 4" pivotX="0.5" pivotY="0.5" width="102" x="0" y="0">
+               <PartDraw alpha="164" height="102" width="102" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 + (0.32 * ((0.5 + (0.5 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="102.0" width="102.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-51.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 51.0"/>
+                     <Transform target="width" value="((51.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 51.0) - ((-51.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 51.0)"/>
+                     <Transform target="y" value="(-51.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 51.0"/>
+                     <Transform target="height" value="((51.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 51.0) - ((-51.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 51.0)"/>
+                     <Stroke cap="BUTT" color="#FFE4AE54" thickness="1.7249999"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="116" name="Hairspring Coil 5 - automation" pivotX="0.5" pivotY="0.5" width="116" x="16" y="16">
+            <Group height="116" name="Hairspring Coil 5" pivotX="0.5" pivotY="0.5" width="116" x="0" y="0">
+               <PartDraw alpha="164" height="116" width="116" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 + (0.32 * ((0.5 + (0.5 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="116.0" width="116.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-58.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 58.0"/>
+                     <Transform target="width" value="((58.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 58.0) - ((-58.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 58.0)"/>
+                     <Transform target="y" value="(-58.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 58.0"/>
+                     <Transform target="height" value="((58.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 58.0) - ((-58.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 58.0)"/>
+                     <Stroke cap="BUTT" color="#FFDFBE5E" thickness="1.7249999"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="124" name="Hairspring Coil 6 - automation" pivotX="0.5" pivotY="0.5" width="124" x="12" y="12">
+            <Group height="124" name="Hairspring Coil 6" pivotX="0.5" pivotY="0.5" width="124" x="0" y="0">
+               <PartDraw alpha="164" height="124" width="124" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 + (0.32 * ((0.5 + (0.5 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="124.0" width="124.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-62.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 62.0"/>
+                     <Transform target="width" value="((62.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 62.0) - ((-62.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 62.0)"/>
+                     <Transform target="y" value="(-62.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 62.0"/>
+                     <Transform target="height" value="((62.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 62.0) - ((-62.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 62.0)"/>
+                     <Stroke cap="BUTT" color="#FFD9C96E" thickness="1.7249999"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="132" name="Hairspring Coil 7 - automation" pivotX="0.5" pivotY="0.5" width="132" x="8" y="8">
+            <Group height="132" name="Hairspring Coil 7" pivotX="0.5" pivotY="0.5" width="132" x="0" y="0">
+               <PartDraw alpha="164" height="132" width="132" x="0" y="0">
+                  <Transform target="alpha" value="((0.62 + (0.32 * ((0.5 + (0.5 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="132.0" width="132.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-66.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 66.0"/>
+                     <Transform target="width" value="((66.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 66.0) - ((-66.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 66.0)"/>
+                     <Transform target="y" value="(-66.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 66.0"/>
+                     <Transform target="height" value="((66.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 66.0) - ((-66.0) * ((1.0 + (0.035 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793))))) + 66.0)"/>
+                     <Stroke cap="BUTT" color="#FFD2CE84" thickness="1.7249999"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="2" name="Balance Wheel Crossbar - automation" pivotX="0.5" pivotY="0.5" width="148" x="0" y="73">
+            <Transform mode="TO" target="angle" value="(30.0 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793)))"/>
+            <Group height="2" name="Balance Wheel Crossbar" pivotX="0.5" pivotY="0.5" width="148" x="0" y="0">
+               <PartDraw alpha="242" height="2" width="148" x="0" y="0">
+                  <Line endX="147.20001" endY="1.0" startX="0.80000305" startY="1.0">
+                     <Stroke cap="BUTT" color="#FFE6B85A" thickness="3.3000002"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="148" name="Balance Wheel Rim" pivotX="0.5" pivotY="0.5" width="148" x="0" y="0">
+            <PartDraw alpha="244" height="148" width="148" x="0" y="0">
+               <Ellipse height="148.0" width="148.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FFF0C66B" thickness="3.8999999"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="148" name="Balance Poising Weights - automation" pivotX="0.5" pivotY="0.5" width="148" x="0" y="0">
+            <Transform mode="TO" target="angle" value="(30.0 * sin((((((([UTC_TIMESTAMP] % 2000.0)) / 2000.0)) * 2.0) * 3.141592653589793)))"/>
+            <Group height="148" name="Balance Poising Weights" pivotX="0.5" pivotY="0.5" width="148" x="0" y="0">
+               <PartDraw alpha="249" height="148" width="148" x="0" y="0">
+                  <Arc height="148.0" width="148.0" centerX="74.0" centerY="74.0" endAngle="454.0" startAngle="446.0">
+                     <Stroke cap="BUTT" color="#FFFFE49E" thickness="9.299999"/>
+                  </Arc>
+                  <Arc height="148.0" width="148.0" centerX="74.0" centerY="74.0" endAngle="514.0" startAngle="506.0">
+                     <Stroke cap="BUTT" color="#FFFFE49E" thickness="9.299999"/>
+                  </Arc>
+                  <Arc height="148.0" width="148.0" centerX="74.0" centerY="74.0" endAngle="574.0" startAngle="566.0">
+                     <Stroke cap="BUTT" color="#FFFFE49E" thickness="9.299999"/>
+                  </Arc>
+                  <Arc height="148.0" width="148.0" centerX="74.0" centerY="74.0" endAngle="634.0" startAngle="626.0">
+                     <Stroke cap="BUTT" color="#FFFFE49E" thickness="9.299999"/>
+                  </Arc>
+                  <Arc height="148.0" width="148.0" centerX="74.0" centerY="74.0" endAngle="694.0" startAngle="686.0">
+                     <Stroke cap="BUTT" color="#FFFFE49E" thickness="9.299999"/>
+                  </Arc>
+                  <Arc height="148.0" width="148.0" centerX="74.0" centerY="74.0" endAngle="754.0" startAngle="746.0">
+                     <Stroke cap="BUTT" color="#FFFFE49E" thickness="9.299999"/>
+                  </Arc>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="36" name="Impulse Step Halo" pivotX="0.5" pivotY="0.5" width="36" x="56" y="56">
+            <PartDraw alpha="124" height="36" width="36" x="0" y="0">
+               <Transform target="alpha" value="((0.36 + (0.52 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ([STEP_COUNT] / 8000.0), 1000000000000000000.0))))) * 255"/>
+               <Ellipse height="36.0" width="36.0" x="0.0" y="0.0">
+                  <Fill color="#FFFF5A2A"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <PartImage height="25" name="Open Regulating Organ - 0" width="25" x="62" y="62">
+            <Image resource="a478a28e726c4e2d9e1f1e6c8b63a90d_d"/>
+         </PartImage>
+      </Group>
+      <Group height="273" name="Minute Hand" pivotX="0.4473684" pivotY="0.7985348" width="38" x="223" y="22">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="271" name="Minute Hand - 0" width="38" x="0" y="3">
+            <Image resource="54631fd60bc34cc087fcfd8784c07bfc_d"/>
+         </PartImage>
+      </Group>
+      <Group height="271" name="Seconds Lagged Echo" pivotX="0.81666666" pivotY="0.8339483" width="60" x="191" y="14">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="267" name="Seconds Lagged Echo - 0" width="57" x="2" y="2">
+            <Image resource="fa99568675ae41be826286c3d5f86e34_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>

@@ -1,0 +1,5 @@
+Camber joins Isobar's jump hour to a minute hand that goes all the way around the dial. Interval had put hours, minutes, and seconds on three separate axes. Camber brings the minute and seconds hands back to the center, with the hour alone in a cream aperture below twelve. Three vermilion echoes trail the seconds needle.
+
+The two clauses of the letter wheel carry different kinds of interval. The opening formula counts backward around the alphabet, and each count sets the increase in diameter from one drawn hairspring coil to the next. The wish measures the distance between neighboring letters by their positions. Its ten intervals separate eleven gold studs along the arch. A 33-degree gap passes over the hour aperture.
+
+Next to Thermal's pale rings, which drift up an open field, Camber concentrates motion in a lower chamber. The crossbar of a gold balance wheel and its six weights rock every two seconds over seven expanding and contracting hairspring coils. The turn takes the airy rise of the first casting into a frame that gathers its motion before a stride. Daily steps vary the opacity of the vermilion halo around the jewel.

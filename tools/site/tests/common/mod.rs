@@ -46,6 +46,8 @@ pub fn site_in(dir: &Path) {
     // The repository's table of the tags' words names words its own tags
     // hold; a site with no entries has none.
     fs::remove_file(dir.join("site/tags.toml")).unwrap();
+    // Each test supplies the gaps for the destinations in its fixture.
+    let _ = fs::remove_file(dir.join("site/concept-gaps.toml"));
     // The repository's door is the operator's welcome, which a made-up site
     // sets as each test needs. A site with no door's copy has no door.
     let _ = fs::remove_file(dir.join("site/copy/door.md"));

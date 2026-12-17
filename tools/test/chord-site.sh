@@ -20,7 +20,8 @@ into=$(cd "$into" && pwd)
 cp -R "$repo/site" "$repo/design" "$into/"
 cp "$repo/vendor/wff_web/COMMIT" "$into/vendor/wff_web/"
 cp -R "$repo/vendor/wff_web/dist" "$into/vendor/wff_web/"
-rm -f "$into/site/tags.toml"
+# The made-up Wheel has its own tags and destinations.
+rm -f "$into/site/tags.toml" "$into/site/concept-gaps.toml"
 awk '{
   print
   if ($0 == "seq = 3") {

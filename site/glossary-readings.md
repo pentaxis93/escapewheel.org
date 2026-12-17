@@ -1064,3 +1064,14 @@ Read on 2026-12-14 by a fresh Claude Sonnet 5.5 session.
 
 1. "A Cuban tradition of sentimental song that spread across Latin America.": supported. "spread across Latin America from the 1940s onwards".
 2. "Christa Bruckner-Haring describes the guitar-accompanied singing of the *trovadores*, with love and longing at the center of the lyrics.": supported. "who accompanied themselves on the guitar".
+
+## Prayatna (4fd0f1ddc72a)
+
+Read on 2026-12-17 by Claude Sonnet 5.5 in a fresh session.
+
+- Monier Monier-Williams, *A Sanskrit-English Dictionary*, s.v. *prayatna*. The entry opened at the passage and names the term. It is a scholarly lexicon for the word's sense, rung 2.
+- Vāgbhaṭa, *Aṣṭāṅga Hṛdaya*, Sūtrasthāna 12.5–6. The passage opened and names the term in a compound. It is a primary Ayurvedic source, rung 1.
+- Aruṇadatta, *Sarvāṅgasundarā*, commentary on Sūtrasthāna 12. The passage opened and names the term. It is an Ayurvedic commentary in the tradition, rung 1.
+
+1. Sanskrit for effort or exertion. Supported. Monier-Williams has “persevering effort, continued exertion or endeavour.”
+2. The *Aṣṭāṅga Hṛdaya* lists it among the functions of Udāna and Aruṇadatta glosses it as exertion in acts such as grasping an object. Supported. Vāgbhaṭa lists “vāk-pravṛtti-prayatnorjā-bala-varṇa-smṛti-kriyaḥ.” Aruṇadatta reads this of Udāna and gives “prayatnaḥ-kāryeṣu padārthagrahaṇādiṣūdyamaḥ.”
