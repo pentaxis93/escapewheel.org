@@ -232,7 +232,7 @@ these three that the song has, in this order:
 
 The entry's address is the working's number and the face's directory, by
 the rule that names a face's directory and its entry's
-([new-entry.md](../../new-entry.md#1-the-mail)): the face's name in
+([new-entry.md](../../new-entry.md#1-the-sealing-starts-the-hand)): the face's name in
 lowercase, its diacritics dropped, "&" written "and", and each other run of
 characters that are not letters or digits made one hyphen, as Salt & Void's
 entry is `0-salt-and-void`. The act writes the line, since the line needs

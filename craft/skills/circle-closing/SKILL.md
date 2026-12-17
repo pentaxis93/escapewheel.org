@@ -90,6 +90,11 @@ edits a skill; the circle's part is the `Finding:` line.
 
 ## 3. Commit and push
 
+Where the operator explicitly closed an unpublished working's Field
+Notes in this circle, record their close by
+[field-notes](../field-notes/SKILL.md#6-the-operator-closes-the-field-notes)
+and include it in this commit.
+
 Commit this working's folder, and the craft's pointer where the opening
 moved it, and those two alone:
 

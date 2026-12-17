@@ -1,6 +1,6 @@
 ---
 name: field-notes
-description: Write a working's Field notes, the second half of the interview, at once when wear-interview has gathered; or write a published working's public Field notes again by the site's voice, the re-pass. Use in an open circle when wear-interview ends, which follows the operator's "interview", or "field notes" of a working not published; and when the operator asks for the field notes of a published working or names the re-pass. After an interview of a working not published, writes the private, dated Field Notes and the public Field notes in one act, into two different files, and records the wear's close where none is recorded; after an interview of a published working, and in the re-pass, writes the public Field notes alone. The public text is worded by field-notes-voice.
+description: Write a working's Field notes, the second half of the interview, at once when wear-interview has gathered; or write a published working's public Field notes again by the site's voice, the re-pass. Use in an open circle when wear-interview ends, which follows the operator's "interview", or "field notes" of a working not published; when the operator explicitly closes an unpublished working's Field Notes or says to close them with none; and when the operator asks for the field notes of a published working or names the re-pass. After an interview of a working not published, writes the private, dated Field Notes and the public Field notes in one act, into two different files, and records the wear's close where none is recorded; after an interview of a published working, and in the re-pass, writes the public Field notes alone. The public text is worded by field-notes-voice.
 ---
 # Field Notes
 
@@ -143,8 +143,8 @@ git push
 
 Show the operator the public Field notes, whole, here in the circle, and
 say that this is the text the entry will publish. They read it as it is
-written; that reading is all that is asked of them, and the act stands
-complete whatever they answer.
+written. The writing can end here. Publication waits for their explicit
+close in section 6.
 
 Say also, here in the circle and nowhere else, which episodes you set
 aside and by which clause, and what `field-notes-voice` held back, by
@@ -224,3 +224,38 @@ skill.
 The re-pass writes the Field notes alone, and with them what the
 operator adds of the wear at the showing, which the showing records in
 `interviews/`.
+
+## 6. The operator closes the Field Notes
+
+For an unpublished working, take “close the Field Notes” on the
+operator's word. They can close the public section as it stands, or
+close with none. The writing and the showing leave the close open.
+Where the operator is still choosing, keep it open.
+
+The close belongs to the working whose notes the operator closes. If
+that is another working, take it up in its own circle. At their word,
+note the public text's blob ID with `git hash-object` on its path, or
+note their close with none. At the circle's closing, compare the
+intended public section with the close they gave. If the text changed,
+show it again and take their word on the new text.
+
+Set `w` to this working's folder. For a close with a public section,
+stage only that section and copy its staged blob ID to the marker.
+
+```sh
+git add -- "$w/entry/field-notes.md" || exit 1
+blob=$(git rev-parse --verify ":$w/entry/field-notes.md") || exit 1
+printf '%s\n' "$blob" > "$w/field-notes.closed"
+```
+
+For a close with none, remove any public Field Notes draft from
+`entry/` and leave the private Field Notes in their place. Record the
+absence of the section.
+
+```sh
+printf 'none\n' > "$w/field-notes.closed"
+```
+
+Include the marker in the circle's closing commit and push. A later
+change to the public section needs the operator's close on its new
+bytes. For an entry already published, follow the re-pass.

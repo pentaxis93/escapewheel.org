@@ -16,6 +16,7 @@ printf 'SECRET-OPAL\n' > workings/5-trial/private-field-notes.md
 printf 'SECRET-OPAL\n' > workings/5-trial/notes/a.md
 printf 'SECRET-OPAL\n' > workings/6-other/intent.md
 w=workings/5-trial
+printf "none\n" > "$w/field-notes.closed"
 printf 'One\n\nTwo\n\nThree\n' > "$w/entry/instructions.md"
 cp "$w/entry/instructions.md" "$t/saved"
 git add -A && git -c user.name=t -c user.email=t@example.invalid commit -q -m made-up
@@ -26,6 +27,27 @@ secret=$(printf 'SECRET-OPAL\n' | git hash-object --stdin)
 mkdir "$t/out"
 sh "$here/take-entry.sh" 5-trial "$t/out" "file://$t/src"
 test -f "$t/out/workings/5-trial/working.toml"
+test -f "$t/out/$w/field-notes.closed"
+check_close() {
+  sh "$here/check-field-notes-close.sh" "$t/out/$w" "$@"
+}
+close="$t/out/$w/field-notes.closed"
+notes="$t/out/$w/entry/field-notes.md"
+check_close
+printf 'A public observation.\n' > "$notes"
+if check_close; then exit 1; fi
+git hash-object --no-filters -- "$notes" > "$close"
+check_close
+mkdir "$t/candidate"
+cp "$notes" "$t/candidate/field-notes.md"
+check_close "$t/candidate"
+printf 'An edit to the candidate.\n' >> "$t/candidate/field-notes.md"
+if check_close "$t/candidate"; then exit 1; fi
+printf 'A later addition.\n' >> "$notes"
+if check_close; then exit 1; fi
+rm "$close" "$notes"
+if check_close; then exit 1; fi
+printf 'none\n' > "$close"
 test -f "$t/out/workings/5-trial/entry/function.md"
 test ! -e "$t/out/workings/5-trial/private-field-notes.md"
 test ! -e "$t/out/workings/5-trial/notes"

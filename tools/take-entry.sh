@@ -1,6 +1,6 @@
 #!/bin/sh
-# Take one working's working.toml and entry/ from sigil-workings, and
-# nothing else: a clone with no blobs, and a checkout of those two paths.
+# Take one working's entry, metadata, and Field Notes close, using a clone
+# with no blobs and a sparse checkout of those paths.
 # Usage: take-entry.sh <number>-<name> <empty directory> [<repository>]
 set -eu
 working=$1
@@ -17,7 +17,8 @@ git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
 cd "$into"
 git config credential.helper '!gh auth git-credential'
 git sparse-checkout init --no-cone
-git sparse-checkout set "/workings/$working/working.toml" "/workings/$working/entry/"
+git sparse-checkout set "/workings/$working/working.toml" \
+  "/workings/$working/field-notes.closed" "/workings/$working/entry/"
 git checkout --quiet
 test -f "workings/$working/working.toml" || {
   echo "take-entry: no working.toml for $working" >&2; exit 1; }

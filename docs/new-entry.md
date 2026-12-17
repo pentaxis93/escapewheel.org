@@ -1,25 +1,25 @@
-# A new entry, from one mail to the site
+# A new entry, from sealing to the site
 
 Each of the Wheel's workings that the operator completes gets an entry on
 escapewheel.org. The entry brings together the face drawn from its kept
 code, any song, and the account of the working.
 This page is the routine a session follows to carry one entry from the
-liaison's mail to the published site. Nothing in it is designed
+operator's sealing to the published site. Nothing in it is designed
 anew for each entry: the working's folder in
 `sigil-workings`, the operator's private workshop, gives the entry's text
 and tags in the site's form, the watch gives the face's code, and the session
 joins the two, checks them against each other, and publishes the result.
 
-The operator's hands come in once: at the sealing, when they run `seal` on
-Oreb, which copies the face's code off the watch and sends it to Babbie.
-The sealing is also their word to publish. Once its archive is taken and
-the face kept, and the working's entry is finished in its folder, the
-session checks the rendered entry in step 8 and carries it to
-publication. A fix found afterward is made as a quick revision. This is
+The operator runs `seal` on Oreb to copy the face's code off the watch
+and send it to Babbie. The sealing is also their word to publish. The
+operator closes the public Field Notes in the working, with none if
+there is no section. Once the city sees both acts and the wear's close,
+it starts the entry hand. The hand keeps the face, checks the finished
+entry, and carries it to publication. A fix found afterward is made as a quick revision. This is
 the operator's decision of 27 November 2026: they reviewed a preview
 while the site was unpublished and its form, content, and style were
 unsettled. Once those were established, the sealing became their word
-to publish. Everything else is the session's.
+to publish.
 
 [site.md](site.md) is the reference for what an entry is; this page is the
 order of work. No 6 Cupel was the first entry carried this way.
@@ -31,23 +31,22 @@ order of work. No 6 Cupel was the first entry carried this way.
   in its `working.toml`.
 - **The sealing is the word.** An entry goes up once its face is kept
   from the operator's sealing and its entry is finished: `wear_closed` is
-  set, `entry/` holds its sections, and no placeholder is anywhere in it.
-  Set the instructions apart for the check below. An unfinished
-  account waits, and the liaison hears what it lacks.
+  set, the operator has closed the Field Notes, `entry/` holds its
+  sections, and no placeholder is anywhere in it. Set the instructions
+  apart for the check below. An unfinished account waits, and the liaison
+  hears what it lacks.
 - **The instructions can follow.** Take a finished set verbatim. Where
   the instructions are missing or in doubt, publish the entry and preserve
   any possible original. Instructions are kept in the source by
   [ADR 0032](adr/0032-cognitive-instructions-are-removed-from-published-pages.md).
-- **Field notes are optional.** An entry has Field notes where its
-  working's `entry/field-notes.md` exists, and has none where it does not.
-  Nothing waits on them, and the liaison's mail says nothing of them. This
-  is the operator's decision of 6 December 2026. Their reason: no one can
-  force observations to appear, so Field notes are optional and always
-  have been. It supersedes the rule that took Field notes to be among an
-  entry's sections unless the liaison's mail said that the working was
-  published without them. That rule carried the operator's decision of
-  5 December 2026, which stands: an entry need not have Field notes, and
-  none is better than notes that are forced.
+- **The Field Notes close can be “none.”** The operator decided on
+  5 December 2026 that an entry may go up without Field Notes, and on
+  6 December that nothing waits for them, because no one can force
+  observations to appear. On 17 December they replaced the rule about
+  waiting: they close the notes as they stand or explicitly close with
+  none, so each entry goes up once and complete. The city reads the close
+  from the working. Where the sealing has arrived and the close is still
+  due, it tells the liaison.
 - **The history is public.** What is committed stays in the repository's
   history, so a private detail cannot be revised away after publishing.
   The Field notes come only from `entry/field-notes.md`, and the
@@ -56,8 +55,9 @@ order of work. No 6 Cupel was the first entry carried this way.
   count, a cadence, a font, a position, what the always-on look keeps) is
   checked against the face's kept code before the entry is published.
 - **Only `entry/` is read.** An entry's text comes from the files in the
-  working's `entry/`, and its tags from its `working.toml`. Everything
-  else in the folder is private: its notes and its private field notes
+  working's `entry/`, and its tags from its `working.toml`. The Field
+  Notes close is in `field-notes.closed`. Everything else in the folder
+  is private: its notes and its private field notes
   hold people and places that do not go public. The session never has
   them, and nothing of them is copied into an entry. This is the
   operator's constraint. The keepers' store of songs, a directory on Babbie
@@ -95,13 +95,20 @@ order of work. No 6 Cupel was the first entry carried this way.
   gives. Whoever corrects an entry keeps this
   rule, since `site check` cannot tell whether a text is true.
 
-## 1. The mail
+## 1. The sealing starts the hand
 
-The liaison's mail names the station as the Wheel names it, and its
-number, the station's `seq` in `site/wheel/`. Where the station already
-holds a face, the mail says that this is a later casting there, and which.
-The face's name is `face` in the working's `working.toml` (section 2), and
-its directory is that name in kebab case: Cupel is `faces/cupel/` and
+On 17 December 2026 the operator made the archive's arrival the trigger
+for an entry. Their sealing is already their word to publish, and a
+separate carry request could be missed. The city's sweep matches the
+archive's package to its working, then reads the recorded wear and
+Field Notes closes. It gives the hand the exact archive and casting.
+If a close is due, the liaison hears what is missing.
+
+Read the station's name and number from the working and confirm them
+against the Wheel in `site/wheel/`. Use the casting's recorded
+placement and the rules in step 5 for a later casting at the same
+station. The face's name is `face` in the working's `working.toml`, and
+its directory is that name in kebab case. Cupel is `faces/cupel/` and
 `entries/6-cupel/`.
 
 The working's folder in `sigil-workings` is named by the station's number
@@ -115,8 +122,8 @@ mark of its casting.
 ## 2. Read the working's folder
 
 A working's folder holds private notes beside its entry, and this routine
-does not see them. Take the two things it needs, and nothing else, into the
-session's scratch space, outside this repository.
+does not see them. Take the metadata, the Field Notes close, and the
+entry draft into the session's scratch space, outside this repository.
 
 Give each intake its own private scratch directory. Keep the revision
 beside the sparse clone so another session can verify what was taken.
@@ -129,13 +136,16 @@ git -C "$scratch/draft" rev-parse --verify HEAD > "$scratch/intake.commit" || ex
 w=workings/$casting
 ```
 
-The tool makes a clone that holds no file's content and checks out two
-paths of the working alone, so no private file is ever on this session's
-disk. Do not read `sigil-workings` any other way: not its checkout on
-Babbie, and not its repository on GitHub.
+The tool makes a clone that holds no file's content and checks out the
+three named paths of the working alone, so no private file is ever on this session's
+disk. Do not read `sigil-workings` any other way during entry work. The
+city's sweep reads only committed working metadata, the close marker,
+and the tree entry ID of the public Field Notes to decide when to
+start a hand.
 
 - `working.toml`: `number`, `working`, `stage`, `face`, `tags`, and
   `wear_closed`; and, where the working has a song, its `[song]` table.
+- `field-notes.closed`: the operator's close of the public Field Notes.
 - `entry/`: one Markdown file for each section the operator publishes, named
   as this repository names them, and in this site's own form. `crafting.md`
   is the section the operator's craft calls Morphology, which the entry keeps
@@ -167,16 +177,27 @@ file out of the public tree, including the branch and its history.
 | `pending` alone with a fragment confirmed unfinished and undelivered | Composition is due. Only this kind of fragment can retire with the draft. |
 | A missing or damaged finished set, a malformed file, an uncertain delivery, or disagreement between file and keys | Record recovery as due. Keep every possible original available and reconcile the record before writing anything. |
 
-Without `wear_closed` the entry waits; tell the liaison that it is
-missing. So it does for a song whose audio is not kept, as
-[The song's audio](#the-songs-audio) says. Without
-`entry/field-notes.md` it does not wait: the entry has no Field notes.
-The operator may still be revising the draft: take it again, into a new
-empty directory, before publishing. Repeat this check, compare the
-drafts, and keep the intake record for the exact copy going live. Where
-two sets compete, settle which was finished first and preserve it.
+Without `wear_closed` the entry waits. So it does when the Field Notes
+are still open or a song's audio is missing
+([The song's audio](#the-songs-audio)). Tell the liaison what is due.
+Run the Field Notes check against the sparse copy, from this repository:
+
+```sh
+sh tools/check-field-notes-close.sh "$scratch/draft/$w" || exit 1
+```
+
+The check compares the close to the Git blob ID of the public Field
+Notes, or verifies a close of `none` with no public section. A changed
+draft needs the operator's close on its current text. The operator may
+still be revising the draft. Take it again into a new empty directory
+before merging and publishing, repeat the checks, and keep the intake
+record for the exact copy going live. Where two sets of instructions
+compete, settle which was finished first and preserve it.
 
 ## 3. The face's code: the sealing
+
+This section prepares a sealing. A hand that has its archive goes from
+the intake in step 2 to step 4.
 
 A face that is not yet under `faces/` is copied off the watch at a
 sealing, which the operator runs on Oreb with `seal`, by
@@ -265,20 +286,34 @@ the archive arrived whole.
 
 ## 4. Keep the face
 
-The archive arrives as `$d/in/sealing-<stamp>-<12 hex>.tar`, where the
-twelve hex digits begin its SHA-256. `seal` has already compared the sum
-it took on Oreb with the one Babbie took, so no sum is mailed. Copy the
-archive out of the exchange and unpack the copy:
+The hand's charge names the archive in `$d/in`. Set `a` to that exact
+path. The twelve hex digits before `.tar` begin its SHA-256. `seal`
+has already compared the sum it took on Oreb with the one Babbie took.
+Copy the assigned archive to private scratch and confirm the filename's
+digest prefix before unpacking it.
 
 ```sh
-c=$(mktemp -d)
-a=$(ls -t "$d"/in/sealing-*.tar | head -n 1)
-cp "$a" "$c/" && (cd "$c" && tar -xf "${a##*/}")
+c=$(mktemp -d "$scratch/sealing.XXXXXXXX") || exit 1
+name=${a##*/}
+cp -- "$a" "$c/$name" || exit 1
+sum=$(sha256sum -- "$c/$name") || exit 1
+sum=${sum%% *}
+prefix=${name%.tar}
+prefix=${prefix##*-}
+case "$sum" in "$prefix"*) ;; *) exit 1 ;; esac
+(cd "$c" && tar -xf "$name") || exit 1
 s=$(ls -d "$c"/sitting-*)
 ```
 
-With more than one archive waiting this takes the newest; say so to the
-liaison. The folder inside is still `sitting-<stamp>`, and `s` names it.
+Set `face` to the casting's face slug and check that it is the one
+package in the archive. If a replacement is needed, take the exact
+replacement for this casting. Leave other inward archives for their
+own charges.
+
+```sh
+set -- "$s"/packages/*.apk
+test "$#" -eq 1 && test -f "$1" && test "$1" = "$s/packages/$face.apk" || exit 1
+```
 
 The checks follow [face-code.md](face-code.md) and its design: the
 personal-data check first, then the fast gate, then the check that the
@@ -387,13 +422,9 @@ target/bin/face-check gap faces/<face>/face vendor/wff_web/coverage.json
 
 The first names nothing personal, the second finds the tree faithful to its
 package, and the third finds no font the face names without carrying it.
-When all three pass, clear the exchange, so that no face is due and the
-archive taken no longer waits, and delete the copy:
-
-```sh
-rm "$d/out/due" "$a"
-rm -rf "$c"
-```
+Clear the due name once the face is kept, if it still names this face.
+Keep the assigned inward archive through live verification in step 9.
+The hand can take it again if the work is interrupted.
 
 Add the face to the table of kept faces in [face-code.md](face-code.md),
 and its font to that page's open edges.
@@ -405,7 +436,7 @@ working's `entry/` into `entries/<n>-<face>/`.
 
 | The draft's file | The entry's file |
 |---|---|
-| none | For a face with a station, check the station's `line` in `site/wheel/` against the liaison's mail. For a face with no station, use the operator's `apart.toml` record described below. |
+| none | For a face with a station, check the station's `line` in `site/wheel/` against the working's station. For a face with no station, use the operator's `apart.toml` record described below. |
 | `entry/placement.toml` | `line`, `summary`, and `images` go to the top-level keys of `entry.toml`. `concepts` and `candidates` go to step 7. |
 | `entry/instructions.md`, ready by step 2 | `instructions.md`, byte for byte |
 | `entry/function.md` | `function.md` |
@@ -696,7 +727,7 @@ it at
 [craft/glossary/glossary-pass/SKILL.md](../craft/glossary/glossary-pass/SKILL.md)
 ([site.md](site.md#the-glossary-pass)). The gathering and the
 research may begin as soon as the draft is taken from the working's
-folder, in the wait for the sealing. The entry goes up at the sealing with
+folder. The entry goes up when it is finished, with
 every term that is read by then; a term still unread follows as a quick
 revision, and the closing mail names it. The pass's report goes into the
 patch's description and into that mail.
@@ -763,8 +794,22 @@ patch (the radicle skill).
 
 ## 9. Merge and publish
 
-The draft taken again before publication gives the placement that
-goes live. A newer placement file that keeps its shape replaces what
+Take a fresh sparse intake immediately before the merge. Verify
+`wear_closed`, the Field Notes close, and the finished entry as in step 2.
+If a gate is due, tell the liaison and hold the merge. Set `entry` to
+the entry's directory in this repository. Check the patch's Field Notes
+against the closed intake before merging its head.
+
+```sh
+git diff --quiet HEAD -- "$entry/field-notes.md" || exit 1
+git diff --cached --quiet HEAD -- "$entry/field-notes.md" || exit 1
+if test -f "$entry/field-notes.md"; then
+    git cat-file -e "HEAD:$entry/field-notes.md" || exit 1
+fi
+sh tools/check-field-notes-close.sh "$scratch/draft/$w" "$entry" || exit 1
+```
+
+The draft taken again gives the placement that goes live. A newer placement file that keeps its shape replaces what
 the earlier intake or the fallback gave. Carry it through steps 5 to 8.
 
 Merge the patch into `main`, then publish from a clean checkout of the
@@ -773,9 +818,10 @@ has a song, place it between the two
 ([The song's audio](#the-songs-audio)): `site publish` stops at a song the
 live site does not serve. The entry is live when
 `https://escapewheel.org/entries/<n>-<face>/` serves it; mail the
-liaison that it is live, with its address and the glossary pass's report,
+liaison with notification that it is live, giving its address and the glossary pass's report,
 naming any term still unread (step 7). A fix found afterward is a new
-patch, merged and published the same way.
+patch, merged and published the same way. Once the live notice is sent,
+remove the exact inward archive taken for the entry and its scratch copy.
 
 Until the entry has `library`, the Installation page says "Not linked yet"
 of the face's page in the public library, and the entry links none. The
@@ -784,10 +830,12 @@ into `entry.toml` in a patch of its own, among the top-level keys and
 above any `[song]`.
 
 Where the change touched the sitting's files, pack the new kit from `main`
-(step 3) and mail its SHA-256 with the next sealing's mail.
+(step 3) and give its SHA-256 to the liaison.
 
-Before retiring any instructions, compare the public source byte for
-byte with the draft. Confirm the copy is in canonical `main`.
+Before retiring the draft, get the liaison's confirmation that the
+circle is closed. While a circle is open, keep the draft as it stands.
+Compare the public source byte for byte with the draft and confirm the
+copy is in canonical `main`.
 
 From the root of the same sparse clone, with `w` as in step 2, check
 the intake again. If the record or its commit is unavailable, retake
@@ -797,9 +845,9 @@ the draft and compare it with the live entry first.
 taken=$(cat ../intake.commit) || exit 1
 git rev-parse --verify "${taken}^{commit}" >/dev/null || exit 1
 git pull --ff-only || exit 1
-git diff --quiet "$taken" HEAD -- "$w/working.toml" "$w/entry" || exit 1
-git diff --quiet HEAD -- "$w/working.toml" "$w/entry" || exit 1
-git diff --cached --quiet HEAD -- "$w/working.toml" "$w/entry" || exit 1
+git diff --quiet "$taken" HEAD -- "$w/working.toml" "$w/field-notes.closed" "$w/entry" || exit 1
+git diff --quiet HEAD -- "$w/working.toml" "$w/field-notes.closed" "$w/entry" || exit 1
+git diff --cached --quiet HEAD -- "$w/working.toml" "$w/field-notes.closed" "$w/entry" || exit 1
 ```
 
 If a check stops, repeat step 2 on the new state and compare the files
@@ -831,7 +879,7 @@ push calls for a fresh intake and comparison. For a later retirement
 remove just the verified held file with
 `git rm -- "$w/entry/instructions.md"` and check the staged list again.
 Confirm with a fresh sparse checkout that any held source survives
-unchanged. Retire the scratch copies after these checks. Retirement
+unchanged. Keep the Field Notes close beside the working's metadata. Retire the scratch copies after these checks. Retirement
 is this routine's only write in `sigil-workings`.
 
 ## 10. The gaps
@@ -844,9 +892,10 @@ a `song-crafting.md` or a `crafting.md` that the join of section 5 cannot
 take, a lyric that holds a tag, a Formulation that does not open
 with the statement of intent as a block quote, a later casting's draft that
 calls itself a revision, correction, fix, or update of an earlier face of
-its station), mail the liaison once, listing
-each gap with what the site took instead, so that it is carried back into
-the skills that write the folder.
+its station), mail the liaison with notification and list each gap.
+Hold publication where a gate remains unmet. For a documented fallback,
+report what the site took so it can be carried back into the skills that
+write the folder.
 
 For the placement, report a draft that held no placement, a file
 that failed its shape, a string rewritten, a concept renamed or left
