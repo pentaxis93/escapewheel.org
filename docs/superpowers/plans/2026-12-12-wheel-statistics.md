@@ -97,9 +97,10 @@ Two gates hold the order the spec sets, and the Mayor keeps them:
 
 The operator's decision, 2026-12-12 08:11Z, carried by the liaison and
 recorded on the change's epic: **the public counts begin at zero, at one
-moment, once the country is read.** No public count includes a request
-from before the country was read, and no public file or page carries a
-count without a country. So `SEED` is `no`: the kept logs seed nothing
+moment, once the country is read.** Public files and pages count only
+requests from the beginning onward, after edge starts reading the country.
+The country breakdowns include requests whose country is not known. So
+`SEED` is `no`: the kept logs seed nothing
 and are removed, the spec's "no" branch of D3. The Statistics page
 carries no date lines, and its copy gains one fixed sentence saying that
 the breakdowns cover whole days through yesterday (`W10`). The page is

@@ -91,9 +91,10 @@ Given on 2026-12-12, each with its reason.
     changes to the site rest on it.
 12. **The public counts begin at zero, at one moment, once the country is
     read** (given at 08:11Z, after the design's approval, carried by the
-    liaison). No public count includes a request from before the country
-    was read, and no public file or page carries a count without a
-    country. So the kept logs seed nothing; the Statistics page carries
+    liaison). Public files and pages count only requests from the
+    beginning onward, after edge starts reading the country. The country
+    breakdowns include requests whose country is not known. So the kept
+    logs seed nothing; the Statistics page carries
     no date lines, and its copy gains one sentence saying that the
     breakdowns cover whole days through yesterday; and the page is
     published once the counts begin. Reason: every count has a country
