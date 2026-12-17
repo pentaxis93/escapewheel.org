@@ -125,10 +125,13 @@ stays in the ground. Its edge appears when another destination names it.
 ## Complete it, at the gathering
 
 At the first gathering where the validated face and its rule check out,
-once the instructions are made, read `placement-notes.md` and the
-glossary's names again, by the third command above. Read the other
-workings at this station, both published and unpublished. Substitute the
-station's number for `<n>` in both commands.
+read the locked line from `intent.md`, `placement-notes.md`,
+`entry/function.md`, `entry/synthesis.md`, `entry/formulation.md`,
+`entry/crafting.md`, and the checked returns. Where a song is kept,
+also read `entry/song.md` and `entry/song-crafting.md` where they stand.
+Read the glossary's names again by the third command above. Read the
+other workings at this station, both published and unpublished.
+Substitute the station's number for `<n>` in both commands.
 
 ```bash
 (cd .agents/escapewheel.org && tail -v -n +1 -- entries/<n>-*/entry.toml)

@@ -45,11 +45,9 @@ folders.
 - **What a line must do to stay.** It changes one of the circle's own
   acts: orienting to the published Wheel, formulating and locking the
   wish, reducing it to a mark, building and delivering the face, casting
-  the song, keeping its audio, composing and delivering the cognitive
-  instructions, placing the working in the Wheel's graph, sending the
-  ready parts to the operator's phone, tagging and writing the notes and
-  the entry, interviewing, and reading
-  the wear back. The line is drawn by actor, not by word. Doctrine that
+  the song, keeping its audio, placing the working in the Wheel's graph,
+  sending the song to the operator's phone, tagging and writing the notes
+  and the entry, interviewing, and reading the wear back. The line is drawn by actor, not by word. Doctrine that
   tells the practitioner how to conduct a rite or manage their own
   attention goes. Mechanics built into the wish, the face or the song
   stay, though they share that vocabulary: a kinetic loop by which
@@ -75,9 +73,7 @@ folders.
   the act of voicing the Field notes and its filter, in
   `field-notes-voice`, with its book;
   and each section's own rule, in the
-  skill that writes it (see `craft/docs/workflows.md`). The rule for
-  composing and saving cognitive instructions is in
-  `archetypal-invocation`'s `references/cognitive-instructions.md`.
+  skill that writes it (see `craft/docs/workflows.md`).
   The rule for placing a working, from reading the graph to saving its
   placement, is in `archetypal-invocation`'s `references/placement.md`.
   Two copies of a rule drift apart, and a model follows whichever it

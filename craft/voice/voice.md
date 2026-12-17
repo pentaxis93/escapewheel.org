@@ -287,9 +287,8 @@ says what is so, in full sentences, and gives its reasons.
 
 ### An entry
 
-After the face, any song and lyrics, and the cognitive instructions
-where they stand, an entry's sections proceed from what can be checked
-to what was only observed.
+After the face and any song and lyrics, an entry's sections proceed
+from what can be checked to what was only observed.
 
 **Song.** A song is made from the same reduction as its working's face, and
 the page sets the two together (the operator's decision of 5 December
@@ -319,10 +318,6 @@ recording.
 - Passes, made up: a title, "Low Water", and a credit, "A waltz for one
   voice and a reed organ."
 - Fails, made up: a credit, "A soothing waltz that settles the nerves."
-
-**Cognitive instructions.** The site introduces the work in its own
-voice, then quotes the act's words as given. Their voice belongs to
-that casting.
 
 **Function and role.** A working names a state, and its relation to that
 state is naming alone. A Function says what the working names in its tradition, and what
@@ -540,10 +535,8 @@ It reads every text a page shows, where it is written: the pages' copy,
 including the welcome at the door, the Wheel's tellings, its domains'
 lines and groups, its layers, the faces set apart, the site's description
 and summary, the facets' notes, each glossary term's definition, and each
-section of each entry that a page shows, which leaves out the Morphology. It reads a song's title and credit and the
-introduction to the cognitive instructions as site prose. The lyrics
-and the quoted instructions pass unread. The site checks the file
-format of the instructions separately.
+section of each entry that a page shows, which leaves out the Morphology.
+It reads a song's title and credit as site prose. The lyrics pass unread.
 
 It also reads the companion's passages: each fenced block of
 `craft/voice/voice-passages.md` that is labeled with a section's name, as that

@@ -13,19 +13,12 @@ and each published commit names the rules that checked it.
 A statement of intent is formulated and locked. The same bare line
 begins the build. Its mark is rendered twice, in a face on the watch
 and in a song. When the validated face and its rule check out, the
-act gathers the work and writes the cognitive instructions for this
-casting. At the same gathering it completes the working's placement in
-the Wheel's graph, whose ground the formulation found, and saves it in
-`entry/placement.toml`. The face alone decides when the working is `built`.
-
-The build's act takes the locked line, its reading, and the finished forms.
-It saves `entry/instructions.md`, records the state and writing day
-in `working.toml`, and gives the words in full with the ready parts.
-A request to finish an outstanding set before publication brings back
-the act alone, with the same [rule for writing and saving the instructions](skills/archetypal-invocation/references/cognitive-instructions.md)
-and the stage unchanged. A request to send calls for step 4
-of `circle-closing` alone. For a published casting `circle-opening`
-gives the link to the instructions or says they are still due.
+act gathers the face and completes the working's placement in the
+Wheel's graph, whose ground the formulation found. It saves the
+placement in `entry/placement.toml` and gives it with the ready parts.
+The face alone decides when the working is `built`. A kept song can
+arrive before or after the face. A request to send or repeat the song
+calls for step 4 of `circle-closing` alone.
 
 The operator wears the face and notes what the wear brings, asking,
 when they want, what something is. An interview follows the wear and
@@ -43,7 +36,7 @@ The craft:
 | Skill | Its act |
 | --- | --- |
 | `archetypal-correspondences` | formulates the statement, from the archetype to the locked `THIS MY WISH`, and writes the entry's first three sections |
-| `archetypal-invocation` | holds what a formulation, a build, and its renderers share, reduces the locked statement to its mark, gathers both renderings, writes and delivers the cognitive instructions, places the working in the graph, and reads the wear back |
+| `archetypal-invocation` | holds what a formulation, a build, and its renderers share, reduces the locked statement to its mark, gathers both renderings, places the working in the graph, and reads the wear back |
 | `pujie-sigils` | the face's renderer: builds the face on the watch through Pujie, and writes its notes and its entry's Morphology and Reflections |
 | `suno-sigils` | the song's renderer: renders the statement as a song through Suno, keeps its audio, and writes its notes and its entry's Song and Sonic Transmutation |
 
@@ -52,7 +45,7 @@ The circle:
 | Skill | Its act |
 | --- | --- |
 | `circle-opening` | opens a circle: finds the working and the act, and loads what the act needs |
-| `circle-closing` | writes what the circle made, including `formulation-insights.md` from a thread returned at the lock, records a wear's close where needed, logs the circle, commits and pushes, and sends the newly ready song, instructions, or both to the operator's phone |
+| `circle-closing` | writes what the circle made, including `formulation-insights.md` from a thread returned at the lock, records a wear's close where needed, logs the circle, commits and pushes, and sends the newly ready song to the operator's phone |
 | `working-note` | keeps one observation from the wear, as the operator said it |
 | `wear-interview` | gathers, after the wear, what its Field notes still lack, and records the wear's close |
 | `field-notes` | writes the private and the public Field notes, as the interview's second half, and a published working's again; records the wear's close where nothing has |

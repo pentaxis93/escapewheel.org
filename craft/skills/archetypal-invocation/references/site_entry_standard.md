@@ -18,8 +18,7 @@ passages of that section in its companion, read with it from
 stance and the rules of voice are stated in the reference and nowhere
 here.
 
-The site quotes the lyrics and the cognitive instructions in their
-own words. The introduction to the instructions is site prose.
+The site quotes the lyrics in their own words.
 
 ## The timeless entry
 
@@ -32,20 +31,15 @@ The `Site entry` is timeless: it speaks of the working, its face and its song as
   and images. The act, `archetypal-invocation`, writes it at gathering by
   `references/placement.md`. The city carries it into the entry's
   record as metadata.
-- `Cognitive instructions` (`instructions.md`) stand with the art,
-  after any lyrics. The act, `archetypal-invocation`, writes them at
-  gathering or on a return to finish them, by
-  `references/cognitive-instructions.md`. The act records their state
-  and writing day in `working.toml`. The face alone decides `built`.
 - `Function` (`function.md`), `Synthesis` (`synthesis.md`), and `Formulation` (`formulation.md`): written by `archetypal-correspondences`, at the lock.
 - `Morphology` (`crafting.md`) and `Reflections` (`reflections.md`): written by `pujie-sigils`, in its step 7.
 - `Song` (`song.md`) and the `Sonic Transmutation` of Morphology (`song-crafting.md`): written by `suno-sigils`, in its Step 7. The city's entry routine sets the song's group after the face's in Morphology.
 - `Field notes` (`field-notes.md`): written by `field-notes`, in the interview that follows the wear.
 
 An entry is **finished, and handed on,** only once `entry/field-notes.md` stands.
-Where the instructions still wait, hand on the entry. The city takes
-up the outstanding part after publication. Hand on the entry where the
-placement waits too. The city's routine makes it.
+
+Where placement is missing, hand on the entry. The city's entry routine
+makes the placement.
 
 ## Register
 
