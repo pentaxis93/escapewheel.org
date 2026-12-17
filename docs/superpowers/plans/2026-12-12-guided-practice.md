@@ -59,7 +59,7 @@ to the liaison immediately. A working sandbox adapter cannot open sales.
 | Order | Work | Condition to proceed |
 | --- | --- | --- |
 | Start together | D1 merchant, D2 lessons and capacity, 1.1–1.8 on fixtures | No production change. Run the first enrollment trial as soon as 1.6 works. |
-| Finish the home | 1.9–1.11 | Integrate the actual statistics and instructions readers. Merge with the offer absent. |
+| Finish the home | 1.9–1.11 | Integrate the statistics and checked site readers. Merge with the offer absent. |
 | Deployable service | 2.1–2.6 | Pin Part 1 and build on the merged statistics proxy, collector, and country support. D3 proves the whole sandbox journey before a live deployment. |
 | Open | D4, D5, D6, D7 | Provision, prepare public rows, activate one verified private edition, then open both links together. |
 | Keep the promise | D8–D11 | Start the next lesson before opening. Rehearse recovery before any restore. Deliver timed retention work ahead of the first possible notice. |
@@ -88,14 +88,11 @@ proof. A merge alone never turns on a sale.
   customer state, events, orders, and remedies privately before D1.
   The kit proof cannot establish the recurring sale. The kit can
   open independently, and neither sale requires the other.
-- [cognitive-instructions](2026-12-12-cognitive-instructions.md)
-  supplies the checked reader, date rules, and published quotations.
-  Only stations 0–6 have the opening set of faces and songs. Confirm
-  all seven exact instruction sets live in D2 and D6. In the approved
-  sequence lesson 8 needs a complete public casting at station 7,
-  Samāna. A station file without its song and instructions cannot
-  supply a day. Require a feasible continuing publication schedule
-  at D6, including the first missing casting.
+- The checked site reader supplies the kept faces and songs. Confirm
+  the seven selected castings against one live revision in D2 and D6.
+  In the approved sequence lesson 8 needs a complete public casting
+  at station 7, Samāna, with its own face and song. Require a feasible
+  continuing publication schedule at D6, including that casting.
 
 ## Shared rules and interfaces
 
@@ -231,8 +228,9 @@ Under `tools/course/` add `src/bin/course-author.rs`, `src/author.rs`,
 `required-features = ["author"]`. Reuse `site::check::check`,
 `source::wheel_order`, `source::settings`, and `song::served`.
 Read the [lesson table](../specs/2026-12-12-guided-practice-design.md#what-a-lesson-adds)
-and Task 2.1 of cognitive-instructions. Start with a synthetic
-checked site in the form of `tools/site/tests/common/mod.rs`.
+and the [author's routine](../../course.md#prepare-a-lesson-privately).
+Start with a synthetic checked site in the form of
+`tools/site/tests/common/mod.rs`.
 
 - [ ] Expect a wrong sibling and an altered recording to fail even
   when their station and byte count look right.
@@ -254,27 +252,27 @@ Resolve the slug in `Checked.entries`, require the kept face, verify
 `facts.number`, and compare `facts.face` against `wheel_order` of
 `Checked.parts` with `None` for unplaced faces. Convert one-based
 position to the checked zero-based index once. Sort stations by
-`seq`, skipping seeds. Require lyrics, song metadata, and the checked
-instruction text and dates. While the reader is pending use fixture
-data through a source adapter. Replace that adapter's fixture input
-with `Entry.instructions` at integration. Refuse missing links,
-unsafe markup, raw HTML, and off-site assets. Resolve titles, three
-absolute links, and approved teaching sources from this revision.
+`seq`, skipping seeds. Require the kept face, song metadata, and
+nonempty lyrics from the checked source. Refuse missing links,
+unsafe markup, raw HTML, and off-site assets. Resolve titles, the
+two absolute practice links, and approved teaching sources from this
+revision.
 
 - [ ] Exercise the actual commands against temporary private directories.
 
 Add `tools/build-course.sh` now. Follow `tools/build-tool.sh` for
 local copy or compute-client fetch after building the requested
 binary with `--locked --release -p course`. Select the `author`
-feature for `course-author`. Require every course binary to exit 2
+feature for `course-author`. Build from the source revision named by
+live Pages. Require every course binary to exit 2
 with usage and no side effects when called without arguments. Run the fetched tool locally. Set
 `PRIVATE` to a protected directory outside the repository and
 `SITE` to the clean checkout of the published revision.
 
 ```sh
 sh tools/build-course.sh course-author
-target/bin/course-author new --root "$PRIVATE"
-target/bin/course-author preview --root "$PRIVATE"
+target/bin/course-author new --root "$PRIVATE" --site "$SITE"
+target/bin/course-author preview --root "$PRIVATE" --site "$SITE"
 target/bin/course-author verify --root "$PRIVATE" --site "$SITE"
 target/bin/course-author pack --root "$PRIVATE" --site "$SITE"
 ```
@@ -282,10 +280,10 @@ target/bin/course-author pack --root "$PRIVATE" --site "$SITE"
 `new` suggests the next number, station, and valid choices without
 overwriting a file. `preview` renders with the member template and
 shows the edition diff locally. `verify` requires a clean source
-checkout matching the served Pages publication, checks each live
-face, entry, song and instructions anchor, introduction, quotation
-and date against that render, and verifies audio length and SHA-256
-with a full fetch. Inject the transport and publication proof for
+checkout matching the served Pages revision. It checks each face
+page, entry, and teaching source against that publication, confirms
+the title at the song anchor and the audio source, and verifies audio
+length and SHA-256 with a full fetch. Inject the transport and publication proof for
 tests. `pack` repeats verification, records source and reviewed file
 hashes, and atomically renames a complete temporary sibling into a
 new immutable directory. Reject symlinks, traversal, extra files,
@@ -295,8 +293,11 @@ again. No unsanitized path, text, or response in errors.
 
 Verify: `cargo test -p course --features author --test author` fails
 first on the missing command, then proves all seven selections, an
-invented eighth, the swapped strand order, each refusal, stable
-correction, and untouched previous output after interrupted packing.
+invented eighth, the swapped strand order, both practice links, and
+the Activity, Journal, and Teaching sections. Cover the wrong sibling,
+missing face or song, missing live song anchor, and mismatched audio
+digest, along with stable correction and untouched previous output
+after interrupted packing.
 
 #### Task 1.3: Make an opening and a completion atomic
 
@@ -788,12 +789,12 @@ private service, database, or network.
 - [ ] Record the boundaries and the daily author's actual commands.
 
 Add the next free numbered decision for the course under `docs/adr/`
-and index it. Coordinate with wheel-statistics and cognitive-instructions
-on numbering. Relate ADR 0014 and the statistics record to the separate
-origin, private generator, invitation, and counting agreement. Apply the
+and index it. Coordinate with wheel-statistics on numbering. Relate
+ADR 0014 and the statistics record to the separate origin, private
+generator, invitation, and counting agreement. Apply the
 [navigation goal](../../adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)
-to any changes to the public site's header and footer. Document preview,
-approval digest, activation, the pre-publication source diff, D1–D11, and
+to any changes to the public site's header and footer. Document selection of the live Pages source revision, face and song
+verification, preview, approval digest, activation, the pre-publication source diff, D1–D11, and
 withdrawal. Explain what is free and where a stopped sale leaves existing
 members.
 Keep real evidence private. Record only safe revisions, test
@@ -1211,9 +1212,9 @@ grant, alternative price, or automatic fallback.
   them. Continue fixture work while these inputs are outstanding.
 - [ ] Have the operator prepare seven distinct activities, prompts,
   explanations, and teaching sources privately. Resolve the exact
-  seven second castings in station order. Recheck all three public
-  parts against a single live revision after cognitive-instructions
-  publishes. Verify the schedule through station 7 and beyond.
+  seven second castings in station order. Verify their faces, song
+  links, and audio digests against one live source revision. Verify
+  the schedule through station 7 and beyond.
 - [ ] Record the worked introduction from the door with an invented
   member and the live Isobar dial. Check the glance and controls
   against the dial's account and working. Provide readable captions
@@ -1259,7 +1260,7 @@ the build on missing live copy.
   Check previous refunds, remaining balance, taxes, final settlement,
   and revocation separately. End zero orders without issuing money.
   Preserve the intended subscription, other customers, and kit.
-- [ ] Have an unfamiliar reader join, find all three sources, take
+- [ ] Have an unfamiliar reader join, find the face and song, take
   part without video, complete without writing, and resume after
   a gap. Test conflicts, export, erasure, closure, and the return
   paths in the [verification matrix](../specs/2026-12-12-guided-practice-design.md#prove-the-service-and-publication).
@@ -1326,11 +1327,12 @@ reading can count, and the new range needs no collector redeploy.
 
 ### D6 · escapewheel.org · deploy · Activate the opening edition privately
 
-- [ ] After D2–D5 rebuild the author tool with
+- [ ] After D2–D5 identify the source revision named by live Pages
+  and build the author from its clean checkout with
   `sh tools/build-course.sh course-author`. Use the four commands
-  in 1.2 with the fetched binary, the private root, and the current
-  published checkout. Compare each destination with the edition
-  inventory again, including the full audio hash. Review the
+  in 1.2 with the private root and that checkout. Compare each
+  face and song with the edition inventory again, including the
+  full audio hash. Review the
   member preview, diff, and release digests. Stage and activate
   the complete edition under the restricted service account with
   `course activate`. Keep the verified fallback.
@@ -1344,7 +1346,7 @@ reading can count, and the new range needs no collector redeploy.
   preview, and compare the next lesson without code or settings
   changes. Use an invented complete station for the rehearsal
   where the real one is pending. Reconfirm a feasible schedule
-  for the real one, including face, song, instructions, links,
+  for the real one, including its face, song, links,
   review, and activation. Start D8's private deadline tracking.
 
 Done when the seven real lessons, introduction, and demonstration
@@ -1394,7 +1396,8 @@ both at once and follow the withdrawal procedure below.
   Track supply privately without querying member progress.
 - [ ] Schedule review and release before that instant. Escalate as
   soon as any prerequisite threatens it. For station 7 and each
-  later station check its own complete public casting. Follow the
+  later station check its exact kept face and song, including the live
+  song anchor and audio digest. Follow the
   author's `new`, `preview`, `verify`, and `pack` routine and D6.
   Publish another batch of rows by D5 before the ceiling runs out.
   Expand optional teaching through Method, Philosophy, and the Wheel

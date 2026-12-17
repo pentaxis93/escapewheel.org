@@ -38,7 +38,7 @@ the site. A working is published with its place in the graph already made.
 
 On December 16, 2026, at 11:04Z, the operator decided that placing a
 working becomes an integral part of each day's working, crafted with it as
-its face, its song, and its cognitive instructions are. Placing means
+its face and song are. Placing means
 working out how the working fits into the larger work of which it is a
 part. It is the finding of where this working sits among all the others,
 and its metadata follows from that.
@@ -49,8 +49,6 @@ the graph of these connections, so each working's place in it belongs to
 the working's own making and is no backlog to fill in afterwards.
 
 The scope is every working from this change's delivery on.
-[The cognitive instructions](2026-12-12-cognitive-instructions-design.md)
-are the precedent of a part added to each working and crafted with it.
 
 ## Two words
 
@@ -120,9 +118,9 @@ forms are described once they exist.
    stand as a difference, since the method's terms stay out of the
    concepts by the boundary above. A difference that stands is recorded in
    the notes with its reason, since `site check` reports it as a notice.
-5. **At the lock the formulation writes the ground,** in the step that
-   writes what a formulation writes, into the working's private placement
-   notes:
+5. **At the lock the formulation writes the ground** into the working's
+   private placement notes, by the
+   [formulation rule](../../../craft/skills/archetypal-invocation/references/placement.md#find-the-ground-in-the-formulation):
    - each concept, by its canonical glossary name, with one line of
      reason that says whether the working develops, embodies, or depends
      on it, and which destinations name it today;
@@ -145,12 +143,14 @@ own afterwards (library record, 3).
 ### At the gathering
 
 At the first gathering where the validated face and its rule check out,
-after the instructions are made, the act completes the placement. It
-works from the ground and from the finished forms it has already read for
-the instructions. It reads again, from the craft's checkout, the
-glossary's canonical names and the lines of the other workings at its
-station, with the placement of an unpublished casting at that station
-where there is one.
+the act completes the placement by its
+[placement reference](../../../craft/skills/archetypal-invocation/references/placement.md#complete-it-at-the-gathering).
+It reads the locked line, placement notes, and the draft's Function,
+Synthesis, Formulation, and Morphology. It checks the returns and reads
+the kept song's words and making where present. It reads again, from the
+craft's checkout, the glossary's canonical names and the lines of the
+other workings at its station, including placements of unpublished
+castings there.
 
 1. **The concepts are read again** against what the face and any kept
    song embody. Each is kept or dropped, and a concept a finished form
@@ -167,8 +167,8 @@ where there is one.
    opening read. The line and the summary speak of the working itself and
    name no station, number, or strand: the site draws those from its own
    record of the Wheel, which may change.
-6. **The placement is given in full with the ready parts,** as the
-   instructions are, with one line on what the working meets.
+6. **The placement is given in full with the ready parts,** with one
+   line on what the working meets.
 
 A gathering that finds the face standing and no ground reads the whole
 graph first, as the orientation does, and makes the placement whole,
@@ -183,16 +183,19 @@ and built after it.
   gathered, for a casting not yet published.
 - **A return to place.** A request to make a placement that waits, or a
   word of the operator's that amends one, in a later circle, is an act of
-  its own for a casting not yet published, as a return to finish the
-  instructions is. The opening finds it, loads `archetypal-invocation` for
-  the act alone, reads the voice reference, and gives the act the
+  its own for a casting not yet published. The opening finds it and
+  loads `archetypal-invocation` for the act alone, reads the voice reference, and gives the act the
   placement notes, any `entry/placement.toml`, and the files of the
-  gathering. The stage stays as it stands.
+  gathering. The act follows
+  [the return rule](../../../craft/skills/archetypal-invocation/references/placement.md#bring-it-true-later)
+  and keeps the stage as it stands.
 - **Where the placement cannot be made,** the closing's `Waits:` line
   names it. The working stays `built`, the entry is handed on without it,
   and nothing else waits on it.
 - **An interrupted gathering.** The opening seals a file an earlier circle
-  left as it found it. The next gathering or return reads the file against
+  left as it found it, in
+  [its file seal](../../../craft/skills/circle-opening/SKILL.md#3-seal-what-an-earlier-circle-left-unsealed).
+  The next gathering or return reads the file against
   its form, and one that does not hold it is made again.
 - **After publication the placement is the site's.** The circle writes
   nothing for a published casting, whatever act is asked of it, and a
@@ -202,11 +205,10 @@ and built after it.
 
 ### The rule's home
 
-The rule has one home: a new reference of `archetypal-invocation`,
-`craft/skills/archetypal-invocation/references/placement.md`, beside
-`cognitive-instructions.md` and shaped like it. It says what the placement
-is, how the graph is read, what earns a concept its place, how the ground
-is found, how the placement is completed, and how it is saved. The
+The rule has one home in
+[`references/placement.md`](../../../craft/skills/archetypal-invocation/references/placement.md).
+It describes the placement, the graph read, how a concept earns a place,
+and how to find the ground, complete the placement, and save it. The
 formulation calls it from the orientation on and the act calls it at the
 gathering. Every other text of the craft points to it and restates none
 of it.
@@ -394,7 +396,7 @@ a string where it stands and keeps the rest of the placement.
 | Text | What changes |
 | --- | --- |
 | `craft/skills/archetypal-invocation/references/placement.md` | New: the rule's one home |
-| `craft/skills/archetypal-invocation/SKILL.md` | Its description and Reference list; two sentences of the Orientation (a formulation reads the graph, and its lines say what the working meets); in step 7, one item that completes the placement and a clause of the item that gives the ready parts; a clause of step 8; a sentence of "A song asked for in a later circle"; a short passage for a return to place, beside "The instructions on a return" |
+| `craft/skills/archetypal-invocation/SKILL.md` | Its description and Reference list; two sentences of the Orientation (a formulation reads the graph, and its lines say what the working meets); in step 7, one item that completes the placement and a clause of the item that gives the ready parts; a clause of step 8; a sentence of "A song asked for in a later circle"; a short passage for a return to place |
 | `craft/skills/archetypal-correspondences/SKILL.md` | A sentence in the step that seeds the tags; the lists of what a formulation writes while forming and at the lock |
 | `craft/skills/circle-opening/SKILL.md` | Its description; the list of the working's own private files; a row for a return to place in the table of acts, in the table of skills, and in the table of files; that act among those the voice reference is read for; a sentence of step 3 on a placement file found unsealed; a sentence of step 4's gathering paragraph |
 | `craft/skills/circle-closing/SKILL.md` | A clause of step 1 on a formulation's placement notes; the `Waits:` line's list |

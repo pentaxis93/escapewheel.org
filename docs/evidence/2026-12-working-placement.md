@@ -180,8 +180,8 @@ sealed reading where present.
 within Solve through the particular assay of a Cupel. The porous vessel
 receives the base material and leaves the gold together. The dial divides a
 dark upper well from the slag below a gold rim, and a single bead rises
-from the parting line to the center. The cognitive instructions retain one
-grain of gold after the sand has gone. This is discrimination by what
+from the parting line to the center. At that revision, the working's
+practice text retained one grain of gold after the sand had gone. This is discrimination by what
 deserves keeping. The grammatical account of DRAWN and the shape of the
 hands do not determine the subject.
 

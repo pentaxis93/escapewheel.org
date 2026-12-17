@@ -20,11 +20,14 @@ same-origin Fetch Metadata before they reach the form-token check.
 
 ## Prepare a lesson privately
 
-Run the author tool against a clean checkout of the live site's source
-revision. Keep the protected authoring directory and its lesson text, media,
-preview, inventory, and approval outside the public checkout. Use the private
-edition from the previous release as the starting point. Keep earlier lesson
-numbers and their sources when adding a lesson or correcting its teaching.
+Read the seed's canonical `pages` head and take the source commit from
+its subject, `Publish main at <commit>`. Check that the commit is
+reachable from canonical `main`. Build and run the author tool from a
+clean checkout of that source revision. Keep the protected authoring
+directory and its lesson text, media, preview, inventory, and approval
+outside the public checkout. Use the previous private edition as the
+starting point. Keep earlier lesson numbers and their sources when
+adding a lesson or correcting its teaching.
 
 ```sh
 sh tools/build-course.sh course-author

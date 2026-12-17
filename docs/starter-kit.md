@@ -140,11 +140,13 @@ returned equals the original charge.
 ## Assemble from one publication
 
 Choose a merged tool revision that understands the published entry
-format. The kit uses the site's entry reader. If an older reader
-rejects a new field, build from a merged revision with the updated
-reader. Keep the published entries intact. In a clean checkout of
-the tool revision, build with the locked dependencies and keep the
-absolute executable path in the same shell.
+format. The kit uses the site's entry reader. Between a source-format
+change's merge and its publication, the previous compatible kit tool
+can still read the published entries. After publication, use the merged
+tool with the reader checked for the new source. Keep the published
+entries intact. In a clean checkout of the chosen tool revision, build
+with the locked dependencies and keep the absolute executable path in
+the same shell.
 
 ```sh
 sh tools/build-tool.sh starter-kit

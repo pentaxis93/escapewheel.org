@@ -15,8 +15,8 @@ can go straight to Calx or follow the Wheel from the beginning.
 
 The course gives a member a way to take up that practice one station
 at a time. Every member starts with lesson 1, even years after the
-first member joins. The lesson opens onto Isobar, *After the Squall*,
-and Isobar's cognitive instructions on the free site. The member
+first member joins. The lesson opens onto Isobar's face and its song,
+*After the Squall*, on the free site. The member
 tries an activity, has a question to write about in a private journal,
 and can see the first day's work demonstrated. Marking the lesson
 complete takes no written answer. Marrow comes next, at the earliest
@@ -63,8 +63,9 @@ shown to them before publication. The song and kit belong to
 `wheel-revenue`, whose narrowed design governs them.
 
 At 20:19 the operator chose one station a day in the Wheel's sequence,
-with its face, song, and cognitive instructions. The order and pace
-are difficult for a reader to assemble. At 20:27 the operator settled
+with its face, song, and a third public source then required for each
+casting. The order and pace are difficult for a reader to assemble.
+At 20:27 the operator settled
 the form of the subscription. Generating an online course from the
 growing site gives a short route to a first subscriber. It replaces
 the proposed hosted Wheel per customer and its unnecessary complexity.
@@ -110,6 +111,10 @@ of its own. The first seven and the next station stay as chosen.
 
 ## What a lesson adds
 
+On December 16 the operator made the face and song the public sources
+for each lesson, as recorded in
+[ADR 0032](../../adr/0032-cognitive-instructions-are-removed-from-published-pages.md).
+
 The first seven lessons follow the second castings on the starter
 album. The lesson number is a permanent position in the course.
 A station number belongs to the Wheel.
@@ -124,14 +129,12 @@ A station number belongs to the Wheel.
 | 6 | 5 · Apāna | [Efflux](../../../entries/5-efflux/entry.toml) | The Easy Drop |
 | 7 | 6 · Separation | [Interval](../../../entries/6-interval/entry.toml) | Clear Across the Room |
 
-Lead each station lesson with its number, station, casting, and three
-ordinary links. For lesson 1 these open the [live face](../../site.md#a-faces-own-page)
-at `/faces/isobar/`, the [song and words](../../site.md#a-song) at
-`/entries/0-isobar/#song`, and the
-[published instructions](2026-12-12-cognitive-instructions-design.md#where-a-reader-finds-it)
-at `/entries/0-isobar/#cognitive-instructions`. Give the song its title.
-The entry carries the credit, introduction, date where present, and
-literal quotation. Leave them in context. Label links that open a
+Lead each station lesson with its number, station, casting, and two
+ordinary links. For lesson 1 these open
+[Isobar's live face](https://escapewheel.org/faces/isobar/) and
+[After the Squall](https://escapewheel.org/entries/0-isobar/#song)
+at the entry's song and words. Give the song its title. The entry
+carries the recording, words, and credit. Label links that open a
 new tab and use `noopener` and `noreferrer`. The face can remain in
 view on another screen while the song plays. Closing either tab
 leaves the lesson and any unsaved writing in place.
@@ -140,13 +143,14 @@ Each lesson adds a specific way to participate, a distinct journal
 prompt, and an explanation grounded in the linked pages. For example,
 the first activity can follow one glance at the time. Find the hour
 below Isobar's line, the minute blade above it, and watch a crossing
-of the bar. Return to the entry for an occasion named in the instructions.
-The prompt can ask which detail came into view first on a later glance.
+of the bar. Listen to the opening of *After the Squall* with the dial
+in view, then look again and notice which detail you find first. The
+prompt can ask what you noticed on the second glance.
 Another lesson can invite comparing a recurring figure in the words
 and the dial. Supply a way to take part through text alone. No watch,
 particular sense, playback, score, testimony, or submission is required.
 These examples describe the design. The operator supplies the actual
-lesson and prompt for each casting. Keep the three links, teaching,
+lesson and prompt for each casting. Keep both links, teaching,
 progress controls, and journal usable as ordinary HTML and forms
 with script disabled.
 
@@ -158,7 +162,7 @@ and a short demonstration. Expand the course in this order.
 
 | Source | Example of what the teaching can add |
 | --- | --- |
-| [The door](../../../site/copy/door.md) | Work through a glance at the time, the three links, a return to the lesson, and finding the next day. |
+| [The door](../../../site/copy/door.md) | Work through a glance at the time, both links, a return to the lesson, and finding the next day. |
 | [The method](../../../site/copy/method.md) | Trace a count across Isobar's dial and song and compare it with a position in Calx's letter wheel. |
 | [Philosophy](../../../site/copy/philosophy.md) | Distinguish an observable recurrence from the maker's account of its significance. |
 | [The Wheel](../../../site/wheel/0-hub.md) | Follow the clearing and charging strands and reconstruct their interleaving by station number. |
@@ -335,17 +339,16 @@ The public build needs no private input, network, or merchant access.
    groups the strands and puts Dissolution before Prāṇa. The feed
    and previous and next links also give the wrong course order.
    Exclude seeds and [unplaced faces](../../../site/wheel/apart.toml).
-2. Every station lesson requires the exact kept face, song, and
-   finished `instructions.md` for its casting. Check the three live
-   destinations, the published quotation with its introduction and
-   date, and the audio enclosure's byte count and SHA-256 against
-   the selected revision. A sibling,
-   a study in a spec, or an unpublished text cannot fill a gap.
+2. Every station lesson requires the exact kept face and a song with
+   lyrics for its casting. Check the clean source checkout against the
+   live Pages revision. Verify the served face page, the entry and its
+   song anchor, and the audio enclosure's byte count and SHA-256.
+   A sibling or an unpublished recording cannot fill a gap.
 3. Produce a versioned private bundle of the guidance, verified links,
    and any teaching media. Keep its source revision, reviewed contents,
    and file digests in a private release inventory. Check the bundle
    as a member in staging. Activate all parts together. The public site
-   remains the sole source of the three practice pages or sections.
+   remains the source of the face and song.
 4. Preserve each released lesson number and any casting assigned to
    it. Append consecutive lessons only. Track the next station from
    the last station lesson, independently of lesson numbers and any
@@ -400,8 +403,8 @@ lesson address confer no access.
 Follow the [statistics design](2026-12-12-wheel-statistics-design.md)
 and [plan](../plans/2026-12-12-wheel-statistics.md) at `4d49f69f`.
 The public offer and its twin count together as `/practice/`. The
-face still counts with its entry. Following a song or instructions
-link counts only the entry request that actually arrives. A fragment
+face still counts with its entry. Following a song link counts
+only the entry request that actually arrives. A fragment
 or a play does not make a new page.
 
 The approved collector design recognizes four site hosts and sums by
@@ -531,7 +534,7 @@ the terms. No upstream fork is part of it.
 Give the author a private Markdown template for a station lesson
 with the next number, station, and valid casting choices.
 The operator supplies the selection and writing once. Generate the
-three links, preview the actual member page privately, show a diff,
+face and song links, preview the actual member page privately, show a diff,
 and release after review. Keep versions with the private materials.
 This public repository keeps only the template and generator.
 Prove the routine by having the author prepare a subsequent lesson
@@ -572,7 +575,7 @@ The earlier comparison considered a hosted school and a second merchant.
 ### What the buyer sees
 
 Only the public offer and its twin give the two checkout links, beside
-the terms. Explain the three public links in a station lesson, the guided
+the terms. Explain the two public links in a station lesson, the guided
 activity, journal, teaching and video, registration by purchase email,
 daily limit, and continuing sequence from lesson 1. State what is
 available on joining, how to return, and how the journal is protected,
@@ -780,7 +783,7 @@ purchase, substitute price, or manual enrollment.
 
 - **Generation.** Test the seven selections and an appended eighth.
   Reject gaps, reordered or replaced lessons, wrong siblings, seeds,
-  unplaced faces, altered audio, broken links, missing instructions,
+  unplaced faces, altered audio, broken links, missing faces or songs,
   absent activities or prompts, and an incomplete bundle. Compare
   generated links with the canonical site. Verify stable identities
   through a correction, new lesson, failed release, and rollback.
@@ -799,7 +802,7 @@ purchase, substitute price, or manual enrollment.
   without a reset. A later joiner always starts at 1. No opening
   happens from a GET. Use keyboard, a narrow phone, and desktop,
   with and without script and with media unavailable. Ask an
-  unfamiliar reader to join, find the three public parts, take part,
+  unfamiliar reader to join, find the face and song, take part,
   complete without writing, and resume after a gap.
 - **Writing.** Save and revise on two devices. Test stale drafts,
   session expiry, and failure before and after commit. Compare the
@@ -834,18 +837,16 @@ purchase, substitute price, or manual enrollment.
 
 At `7a0e2e51` on December 12 the seven live songs matched their
 entries. A second check at 21:35 UTC against the same source
-confirmed the face links and audio bytes. All seven sets of
-instructions were still due. Wait for those exact sets from
-`cognitive-instructions` and verify all three
-parts again at publication. The remaining inventory and the kit's
-sale can proceed independently. Have the operator's seven lessons
-and first demonstration ready.
+confirmed the face links and audio bytes. Verify all seven faces and
+songs again against one live source revision before activation. The kit's
+sale can proceed independently. Have the operator's seven lessons and
+first demonstration ready.
 
 The supply of new public work sets the pace of publication. At
 that revision stations 7 through 10 had only their first castings
 and no songs. Stations 11 through 57 had no castings. Lesson 8
 therefore needs a complete published casting at station 7, including
-a song and instructions. Writing a lesson alone cannot supply it.
+its own face and song. Writing a lesson alone cannot supply it.
 Before opening, verify with the operator a feasible schedule for
 the next public castings and lessons, including every dependency
 for lesson 8. Track readiness privately against the earliest possible
@@ -913,7 +914,7 @@ The liaison supplied the following answers for the revised design.
 | Give every lesson a journal prompt. Allow completion without writing. | Participation is invited and never becomes a test. |
 | Only the owner sees, exports, or erases the journal, including erasure of the whole. | It is private writing tied to a named member. |
 | Count reading pages across members under wheel-statistics. Exclude progress, journal, account, and sign-in activity. | Statistics measure reach without identifying anyone. Individual records identify their owner. |
-| Link the three public parts. The operator adds guidance, an activity, and a prompt at every station. Start with the seven, then station 7. A new pass requires new lessons. | The practice remains open and the authored path gives membership its value. |
+| Link the public face and song. The operator adds guidance, an activity, and a prompt at every station. Start with the seven, then station 7. A new pass requires new lessons. | The practice remains open and the authored path gives membership its value. |
 | Open by choice after completion and a later date than the previous opening, in a fixed member zone. No credits. | One opening a day holds across travel, devices, and gaps. |
 | Encrypt at rest and enforce privacy in the service. No separate writing secret. Explain the limits. | A second secret burdens members, risks permanent loss, and rules out potentially faster platforms. |
 | Disclose one year of retention after lapse, earlier erasure, export, and expiring backups. | A member can return or retrieve writing without indefinite storage. |
@@ -942,7 +943,7 @@ handled as follows.
 | Finding | Disposition |
 | --- | --- |
 | Transport, counting links, daily updates, and limits were underspecified. | Keep the proxy and collector together, reserve the paths, prepare public anchors in batches, and rate-limit independently of country. |
-| The public sources for lesson 8 and beyond are incomplete. | Keep all three parts mandatory. Verify the supply schedule before launch and handle a missing due lesson as an incident. |
+| The public sources for lesson 8 and beyond are incomplete. | Verify each lesson's face and song and the supply schedule before launch and handle a missing due lesson as an incident. |
 | A five-minute grant timeout would suspend service during merchant downtime. | Keep verified terms bounded by revocation and expiry. Reconcile in the background. Keep owner recovery independent. |
 | Unsaved text could be lost on completion or refresh. | Give writing its own page, refresh controls alone, and state what a form can preserve without script. |
 | Code issuance, a lost checkout, and changes of address could compromise enrollment. | Limit delivery to known or verified eligible addresses. Verify purchase records, bind a stable customer, separate billing from login, and test a return. |

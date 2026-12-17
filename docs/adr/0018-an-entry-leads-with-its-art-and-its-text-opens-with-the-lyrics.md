@@ -15,20 +15,9 @@ Amended 2026-12-08: the head names the station above the face, and the
 Formulation omits the statement already set under the art, where search
 now reads it.
 
-Amended 2026-12-12 under the
-[design for cognitive instructions](../superpowers/specs/2026-12-12-cognitive-instructions-design.md).
-The operator made the instructions part of each casting, open to whoever
-takes up the working. The liaison placed them with the art so the reader
-meets the parts together. This supersedes the statement's place
-immediately after the lyrics on the page and the account's place
-immediately after them in the twin and feed.
-
-Where the set stands, it follows any song and lyrics, before the
-statement on the page and after it in the twin and feed. Its heading
-and one line of introduction distinguish the quoted work from the
-site's voice and leave the choice to the reader. Ordinary body type
-and paragraph spacing let the words read as prose alongside the
-statement's capitals.
+Amended 2026-12-12: the operator added a section to each casting
+for readers who take up the working, and placed it with the art so
+readers met the parts together.
 
 Recorded on 2026-12-05 from the art-first design
 ([2026-12-05-art-first-design.md](../superpowers/specs/2026-12-05-art-first-design.md)),
@@ -47,7 +36,8 @@ notes. The Morphology stays in the source and no surface shows it.
 
 Amended 2026-12-16 by
 [ADR 0032](0032-cognitive-instructions-are-removed-from-published-pages.md),
-which supersedes the part of this decision that places the instructions on the page.
+which supersedes the December 12 addition to the page, its Markdown
+twin, and the feed.
 
 ## Context
 

@@ -8,12 +8,12 @@ Accepted, amended 2026-12-16.
 
 Amended 2026-12-16 by
 [ADR 0032](0032-cognitive-instructions-are-removed-from-published-pages.md),
-which updates the public sources a course edition links to and verifies.
+which makes the face and song the public sources a course edition
+links to and verifies.
 
 ## Context
 
-The Wheel's castings, songs, cognitive instructions, and order already form an
-open practice. A guided course adds pacing, participation, media, and a
+The Wheel's faces, songs, and order form an open practice. A guided course adds pacing, participation, media, and a
 member's progress and writing. The design approved on December 12, 2026,
 compared self-hosted course platforms and chose a small shared service because
 pacing, purchase verification, journal isolation, and the counts boundary

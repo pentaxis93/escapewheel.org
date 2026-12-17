@@ -95,13 +95,11 @@ handoff in Task 1.5 are recorded.
    redrafts Batch 1. Its first batch includes every working identified
    by the landing inventory in addition to the original batch.
 
-If the instructions-retired plan follows this planning patch, its scan
-should find the approved metadata design's exclusions and this order.
-The historical mention of `instructions.md` is a provenance fence.
-Every live timing, link, fixture, and intake instruction in Task 1.4
-uses the post-retirement paths. If an overlapping patch moves main
-during the build, replay the stacked changes on the new base and
-repeat the inventory and the comparison before landing.
+Task 1.4 uses the independent placement and intake paths. The
+[metadata design's source rule](../specs/2026-12-16-metadata-emergence-design.md#what-a-claim-rests-on)
+also applies to material kept only in Git history. If an overlapping
+patch moves main during the build, replay the stacked changes on the new
+base and repeat the inventory and the comparison before landing.
 
 **Requirements**
 
@@ -537,8 +535,8 @@ listed below, and the four dated plan/spec amendments below.
   only the claims the work supports (typically one to six) and up to
   three touchstones. Use the finished code, recording and shown prose,
   sealed terms, and the explicit mark of the Wheel's own assertion as
-  the spec prescribes. The provenance fence covers Morphology, legacy
-  cognitive instructions, and Field notes. Use canonical terms and
+  the spec prescribes. Apply its source exclusions, including to material
+  kept only in Git history. Use canonical terms and
   existing lenses, with unresolved requests going to candidates.
   A later gathering, late song, or return to place that encounters the
   old file writes the complete claim shape from the grounding and

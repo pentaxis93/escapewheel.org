@@ -51,23 +51,12 @@ Amended 2026-12-09 by
 the voice reference that a re-pass reads is kept in this repository, at
 `craft/voice/voice.md`.
 
-Amended 2026-12-12 under the
-[design for cognitive instructions](../superpowers/specs/2026-12-12-cognitive-instructions-design.md).
-The operator decided that each casting, earlier ones included, takes its
-own instructions and that a finished working stands. To give an earlier
-casting this part without attributing it to the original wear, a dated
-addition is permitted. This supersedes the restriction to corrections
-and passes for voice. The limits on both still hold.
-
-The liaison chose to add only the missing `instructions.md` and its
-dates, leaving all earlier parts intact. A set already given is recovered
-verbatim. The writing day tells the reader when the words were made.
-The addition day tells the feed and sitemap when they became available.
-The two can differ. The entry keeps its publication and correction dates.
+Amended 2026-12-12: the operator allowed a dated addition to an earlier
+casting so the addition would not be attributed to the original wear.
 
 Amended 2026-12-16 by
 [ADR 0032](0032-cognitive-instructions-are-removed-from-published-pages.md),
-which supersedes the part of this decision that publishes the instructions.
+which supersedes the exception for that addition.
 
 ## Context
 

@@ -150,10 +150,10 @@ that the schema be improved and not replaced.
     no identifier and no hand-wired edge to another destination.
 
 **At 13:11Z: the workings drop their Cognitive instructions.** The decision
-belongs to another change, and
+belongs to another change.
 [ADR 0032](../../adr/0032-cognitive-instructions-are-removed-from-published-pages.md)
-records its first part, their removal from the pages. It bears here on
-what a claim may rest on
+records the publication and source decisions. The former material
+remains outside the sources a claim may rest on
 ([What a claim rests on](#what-a-claim-rests-on)).
 
 **At 14:16Z: the lens vocabulary grows as the glossary does,** its first
@@ -435,11 +435,11 @@ Wheel's own.
 A claim rests on the face, the recording, text that its destination's own
 page shows (a section of an entry, a station's account, a domain's telling,
 an essay), a cited text, a sealed term, or the Wheel's own word, marked
-`own`. Three files stay out of every claim:
+`own`. Three kinds of material stay out of every claim:
 
 - `crafting.md`, the Morphology, which no surface shows
   ([ADR 0031](../../adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md));
-- `instructions.md`, by the decision of 13:11Z, which no page shows
+- the former practice text preserved in Git history
   ([ADR 0032](../../adr/0032-cognitive-instructions-are-removed-from-published-pages.md));
 - `field-notes.md`, since a field note stays in its frame (voice clause
   11).
@@ -759,8 +759,7 @@ whichever lands second carries the contract.
   circle adds no lens and no term: the entry routine's glossary pass does,
   where a sealed source states it.
 - **The gathering's moment** is the first gathering where the validated
-  face and its rule check out. The amended text makes no mention of the
-  instructions.
+  face and its rule check out.
 - **The circle's own files stay the circle's.** It reads `crafting.md` for
   the finished face, and its claims neither quote nor paraphrase it
   ([What a claim rests on](#what-a-claim-rests-on)).

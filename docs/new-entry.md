@@ -32,13 +32,8 @@ order of work. No 6 Cupel was the first entry carried this way.
 - **The sealing is the word.** An entry goes up once its face is kept
   from the operator's sealing and its entry is finished: `wear_closed` is
   set, the operator has closed the Field Notes, `entry/` holds its
-  sections, and no placeholder is anywhere in it. Set the instructions
-  apart for the check below. An unfinished account waits, and the liaison
-  hears what it lacks.
-- **The instructions can follow.** Take a finished set verbatim. Where
-  the instructions are missing or in doubt, publish the entry and preserve
-  any possible original. Instructions are kept in the source by
-  [ADR 0032](adr/0032-cognitive-instructions-are-removed-from-published-pages.md).
+  sections, and no placeholder is anywhere in it. An unfinished account
+  waits, and the liaison hears what it lacks.
 - **The Field Notes close can be “none.”** The operator decided on
   5 December 2026 that an entry may go up without Field Notes, and on
   6 December that nothing waits for them, because no one can force
@@ -163,20 +158,6 @@ draft holds no file or the file fails its shape, use the fallback in
 step 5 and report it in step 10. A fault in a string's text goes to
 step 5 for repair in place.
 
-Check the top-level `instructions` and `instructions_written` against
-`entry/instructions.md`. Use the
-[craft's file check](../craft/skills/archetypal-invocation/references/cognitive-instructions.md#save-the-work-alone)
-on the saved bytes in scratch. Check that the first byte starts the
-text itself. A UTF-8 byte order mark fails the check. Keep a malformed
-file out of the public tree, including the branch and its history.
-
-| What stands | What goes forward |
-| --- | --- |
-| `saved`, a writing date alone, and a complete file that checks out | Take that file. |
-| An earlier build with neither key nor file, or `pending` alone with no file | Publish without the set. Record composition as due. |
-| `pending` alone with a fragment confirmed unfinished and undelivered | Composition is due. Only this kind of fragment can retire with the draft. |
-| A missing or damaged finished set, a malformed file, an uncertain delivery, or disagreement between file and keys | Record recovery as due. Keep every possible original available and reconcile the record before writing anything. |
-
 Without `wear_closed` the entry waits. So it does when the Field Notes
 are still open or a song's audio is missing
 ([The song's audio](#the-songs-audio)). Tell the liaison what is due.
@@ -191,8 +172,7 @@ Notes, or verifies a close of `none` with no public section. A changed
 draft needs the operator's close on its current text. The operator may
 still be revising the draft. Take it again into a new empty directory
 before merging and publishing, repeat the checks, and keep the intake
-record for the exact copy going live. Where two sets of instructions
-compete, settle which was finished first and preserve it.
+record for the exact copy going live.
 
 ## 3. The face's code: the sealing
 
@@ -438,7 +418,6 @@ working's `entry/` into `entries/<n>-<face>/`.
 |---|---|
 | none | For a face with a station, check the station's `line` in `site/wheel/` against the working's station. For a face with no station, use the operator's `apart.toml` record described below. |
 | `entry/placement.toml` | `line`, `summary`, and `images` go to the top-level keys of `entry.toml`. `concepts` and `candidates` go to step 7. |
-| `entry/instructions.md`, ready by step 2 | `instructions.md`, byte for byte |
 | `entry/function.md` | `function.md` |
 | `entry/synthesis.md` | `synthesis.md` |
 | `entry/formulation.md` | `formulation.md` |
@@ -521,17 +500,6 @@ item, or a `crafting.md` that has no list to set the item after, is a gap
 (section 10); the entry waits for it. No check holds the join, since no
 surface shows it: read it.
 
-For a ready set, set `entry` to the public entry directory and run
-the following from this repository's root. At first publication omit
-both instructions dates from `entry.toml`, even when the words were
-written earlier.
-
-```sh
-cp "$scratch/draft/$w/entry/instructions.md" "$entry/instructions.md" || exit 1
-cmp "$scratch/draft/$w/entry/instructions.md" "$entry/instructions.md" || exit 1
-```
-
-Leave the copied words intact.
 Read the copied prose against the voice reference (`craft/voice/voice.md`),
 clause by clause, with its companion (`craft/voice/voice-passages.md`)
 beside it. A sentence that fails that reading is left out, or rewritten
@@ -711,14 +679,11 @@ script and by looking at it at full size beside the first look.
 Where the draft and the code differ, write the account to the code
 and keep the difference for the gaps' mail (step 10). Leave out an
 image the code does not bear out at all, and report it in the same
-mail. Preserve the delivered instructions verbatim. Refer a conflict
-in those words to the liaison and hold the set for recovery. For Cupel
-every fact held.
+mail. For Cupel every fact held.
 
 ## 7. The glossary pass
 
-Compare any instructions again with the `cmp` of step 5. Find the first
-use of each glossary term in the published account.
+Find the first use of each glossary term in the published account.
 
 Run the glossary pass on the entry, now that its facts of form stand: it
 finds the terms of art the entry uses and the render leaves bare, defines
@@ -745,10 +710,6 @@ record a `[[gap]]` in `site/concept-gaps.toml` with the entry's `path`,
 the entry through publication while the gap waits.
 
 ## 8. Check, look, and patch
-
-Repeat the step 5 comparison of any kept `instructions.md` after the
-glossary pass and the final voice reading. A difference calls for the
-saved file again.
 
 ```sh
 target/bin/site check
@@ -835,8 +796,11 @@ Where the change touched the sitting's files, pack the new kit from `main`
 
 Before retiring the draft, get the liaison's confirmation that the
 circle is closed. While a circle is open, keep the draft as it stands.
-Compare the public source byte for byte with the draft and confirm the
-copy is in canonical `main`.
+Before retiring the draft, compare the reviewed intake with the entry
+in canonical `main`, accounting for the transformations in steps 5 to 8.
+Check that the live entry matches that source's rendered entry. Verify
+the source-only files in canonical `main` and the placement, face, and
+song against what the live entry serves.
 
 From the root of the same sparse clone, with `w` as in step 2, check
 the intake again. If the record or its commit is unavailable, retake
@@ -854,17 +818,14 @@ git diff --cached --quiet HEAD -- "$w/working.toml" "$w/field-notes.closed" "$w/
 If a check stops, repeat step 2 on the new state and compare the files
 with canonical `main` before selecting anything. If the placement has
 been amended since intake, carry it as a revision that enriches the
-entry and corrects nothing before retiring the draft. Name each
-reviewed path explicitly. For a draft with just Function and a withheld
-set, use `git rm -- "$w/entry/function.md"`. Include `"$w/entry/instructions.md"`
-only after confirming the matching bytes in canonical `main` or for the
-confirmed fragment of step 2.
-Keep a withheld set of instructions, even malformed, in place for a
-fresh sparse checkout. Check the selected paths against the reviewed
-intake. Once the live entry is verified, include
-`"$w/entry/placement.toml"` among the paths retired if the draft holds
-it, including a file the fallback replaced. The live entry is then
-the placement's one home.
+entry and corrects nothing before retiring the draft.
+
+Once verified, retire every reviewed path taken from `$w/entry/`.
+Name each path in `git rm`, such as `git rm -- "$w/entry/function.md"`
+for Function. Include `song-crafting.md` when its text was joined into
+the Morphology, and `placement.toml` when its data or fallback has been
+verified in the live entry. Keep the draft files outside the reviewed
+intake and those the entry did not take.
 
 At the first retirement alone, record the published stage and address.
 The address goes first so it stays above any table.
@@ -875,13 +836,13 @@ The address goes first so it stays above any table.
     git add "$w/working.toml"
     git diff --cached --name-status
 
-Inspect the staged list, commit the retirement, and push. A rejected
-push calls for a fresh intake and comparison. For a later retirement
-remove just the verified held file with
-`git rm -- "$w/entry/instructions.md"` and check the staged list again.
-Confirm with a fresh sparse checkout that any held source survives
-unchanged. Keep the Field Notes close beside the working's metadata. Retire the scratch copies after these checks. Retirement
-is this routine's only write in `sigil-workings`.
+Check the staged list against the reviewed intake, commit the retirement,
+and push. A rejected push calls for a fresh intake and comparison.
+Confirm in a fresh sparse checkout that only the selected paths were
+retired and that the stage and entry address stand. Keep the Field Notes
+close beside the working's metadata. Retire the scratch
+copies after these checks. Retirement is this routine's only write in
+`sigil-workings`.
 
 ## 10. The gaps
 
@@ -903,18 +864,6 @@ that failed its shape, a string rewritten, a concept renamed or left
 out, a candidate recorded as a gap, and an image rewritten or left
 out. Include a song genre the keeper's handoff could not establish.
 Describe the missing evidence in public terms.
-
-For missing instructions include the casting, the missing part, and
-whether it needs recovery or composition. Give no private text. After
-publication preserve any original for the next hand.
-
-## Adding cognitive instructions
-
-The December 12, 2026 [design](superpowers/specs/2026-12-12-cognitive-instructions-design.md)
-records the former procedure for adding instructions to the published entry.
-[ADR 0032](adr/0032-cognitive-instructions-are-removed-from-published-pages.md)
-supersedes publication of the instructions. Step 5 still carries a
-finished set into the entry's source.
 
 ## Correcting a published entry
 

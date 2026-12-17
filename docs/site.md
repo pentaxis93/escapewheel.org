@@ -321,13 +321,6 @@ An entry holds:
   ([The two orders](#the-two-orders)). `site check` refuses one that is not
   a day alone or is earlier than `published`.
 
-  An entry may still hold the dates of a set of cognitive instructions.
-  Both are TOML dates alone. `instructions_added` records a set's addition
-  on or after `published` and requires `instructions.md`.
-  `instructions_written` records an earlier writing day and requires
-  `instructions_added`. The addition date keeps its place in the feed
-  and sitemap's change dates ([The two orders](#the-two-orders)).
-
   A tag is a facet and a value, `facet:value`. The facets are five:
   `condition` (what the face meets), `state` (what it cultivates), `lineage`
   (the tradition or taxonomy it is anchored in), `element` (`void`, `earth`,
@@ -560,13 +553,6 @@ An entry holds:
   face by its name (`Athanor`). Automatic links in the prose skip the
   entry and its own station, and names shared by two stations. A name
   that is also a term's form links to the term.
-
-- `instructions.md`, optional, keeps the act's words in the entry source.
-  By the operator's decision of 2026-12-16, readers meet the working through
-  its face and song, and the instructions are omitted from the page, its
-  Markdown twin, the feed, and search.
-  [ADR 0032](adr/0032-cognitive-instructions-are-removed-from-published-pages.md)
-  records the change to the entry's published form.
 
 - `song.md`, optionally where the entry has a song: its words or wordless
   vocalise, as Markdown text. It stands beside a `[song]` table in `entry.toml`, and
@@ -1192,18 +1178,16 @@ no station, moves none of them either.
 A feed item follows its own entry, and nothing else moves it. Its `id` and
 its `<published>` never change: `<published>` is the face's published day
 with the entry's number counted as seconds from midnight. Its content is its
-entry's sections as they stand. The latest of `published`, `corrected`,
-and the historical `instructions_added` gives the sitemap's `<lastmod>` and
-the day of the item's `<updated>`, made into an instant the same way. An
-addition leaves `corrected` alone. A later correction moves the item
-again. The writing day has no part in this reckoning. Nothing published
-after an item moves it. The feed's own `<updated>` is the latest
+entry's sections as they stand. `published` supplies the sitemap's
+`<lastmod>` and the day of the item's `<updated>`, made into an instant
+the same way. A later `corrected` date supplies both instead. Nothing
+published after an item moves it. The feed's own `<updated>` is the latest
 instant any item bears. Two items may bear one
 instant, as two faces of one number published or corrected on one day do;
 the feed's order never reads `<updated>`, and the instant's form is not
 changed to part them, since any other form would move the instants already
 syndicated. A second correction on the day of the first does not move
-`<updated>` again. An addition on the same day keeps that instant too.
+`<updated>` again.
 
 A face published at a station that already held one opens its item with a
 line naming its chord. A change of arrangement, as a new order of an

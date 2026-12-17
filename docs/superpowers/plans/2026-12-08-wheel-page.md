@@ -1223,7 +1223,7 @@ Commit: `State the Morphology as short prose with heart in the voice reference, 
 **Covers:** 3
 
 **Files:**
-- Modify: `craft/skills/pujie-sigils/SKILL.md` (its section "Morphology"; Step 7's line on the public draft; the seventh Expressive Dimension's reading of earlier faces), `craft/skills/suno-sigils/SKILL.md` (its rule for `entry/song-crafting.md`; the seventh Expressive Dimension's reading of earlier songs), `craft/skills/archetypal-invocation/references/site_entry_standard.md` (the Morphology's and the song's lines; "The whole entry true to the code"), `craft/skills/archetypal-invocation/references/cognitive-instructions.md` (its "group in Morphology"), `craft/docs/workflows.md` (the table's two Morphology rows, the routine's sentence after it, the genre's handoff)
+- Modify: `craft/skills/pujie-sigils/SKILL.md` (its section "Morphology"; Step 7's line on the public draft; the seventh Expressive Dimension's reading of earlier faces), `craft/skills/suno-sigils/SKILL.md` (its rule for `entry/song-crafting.md`; the seventh Expressive Dimension's reading of earlier songs), `craft/skills/archetypal-invocation/references/site_entry_standard.md` (the Morphology's and the song's lines; "The whole entry true to the code"), `craft/docs/workflows.md` (the table's two Morphology rows, the routine's sentence after it, the genre's handoff)
 
 **Brief:**
 
@@ -1270,8 +1270,8 @@ whole, that every fact of form is read back from the validated face's
 layers alone and the whole entry held to it, while its list of what a
 description gives (hex codes, segment counts, geometry, periods, phases)
 becomes what the reference's clause asks of the public draft, with the
-exact values read back all the same. In `cognitive-instructions.md`,
-"group" becomes "item". In `workflows.md`, the rows read "Morphology: the
+exact values read back all the same. In `workflows.md`, the rows read
+"Morphology: the
 name's sentence and the face's items" and "Morphology: the `Sonic
 Transmutation` item", the routine "sets the song's item after the face's",
 and the genre's handoff names the Sonic Transmutation in place of *Lineage

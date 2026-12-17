@@ -41,7 +41,7 @@ and must never push a builder to invent a fact to satisfy a check.
 - Changing any URL, station sequence number, feed identity, order, or
   instant, share card (`tools/frames/cards.mjs`, `render::sign()`),
   Philosophy redirect, or moved-fragment bookmark.
-- Altering the prose body, formulation, lyrics, cognitive instructions, or
+- Altering the prose body, formulation, lyrics, or
   field notes of any published working.
 
 ## Three kinds of field

@@ -176,4 +176,4 @@ No entry's page shows its Morphology, by the operator's decision of
 2026-12-16 ([the site's reference](../docs/site.md#the-morphology-stays-in-the-source)),
 so the specimen shows none.
 [ADR 0032](../docs/adr/0032-cognitive-instructions-are-removed-from-published-pages.md)
-removes the Cognitive instructions example from the specimen.
+records why the specimen presents the working through the face and song.

@@ -218,7 +218,7 @@ publishes changes, so no publication follows the merge.
    tag seed, and writes the ground at the lock. A formulation that closes
    before its lock keeps the ground as far as it came.
 4. The act completes the placement at the first gathering where the face
-   checks out, after the instructions. It saves `entry/placement.toml`
+   and its rule check out. It saves `entry/placement.toml`
    whole and gives the placement with the ready parts. A later gathering,
    a later song, and a return to place each bring it true. A face that
    waits writes none, and a published casting's placement is left alone.
@@ -334,11 +334,11 @@ on it. The evidence file holds the outputs.
 
 Read `craft/AGENTS.md` whole, the design's sections from
 [Two words](../specs/2026-12-16-working-placement-design.md#two-words)
-through [The files](../specs/2026-12-16-working-placement-design.md#the-files),
-and `references/cognitive-instructions.md` for the shape of a reference.
-Create `craft/skills/archetypal-invocation/references/placement.md`. The
-text below is the starting draft. The trial in Task 2.5 revises its
-wording. Keep its headings, its commands, and the file's form exact.
+through [The files](../specs/2026-12-16-working-placement-design.md#the-files).
+Create [the placement reference](../../../craft/skills/archetypal-invocation/references/placement.md)
+as the home of the graph read, formulation, gathering, file form, and
+returns. The text below shows its working structure. Task 2.5 tests
+the rule and revises its wording.
 
 ````markdown
 # Placement
@@ -459,9 +459,12 @@ stays in the ground; its edge appears when another destination names it.
 ## Complete it, at the gathering
 
 At the first gathering where the validated face and its rule check out,
-once the instructions are made, read `placement-notes.md` and the
-glossary's names again, by the third command above. Read the other
-workings at this station, `<n>`, published and not:
+read the locked line from `intent.md`, `placement-notes.md`,
+`entry/function.md`, `entry/synthesis.md`, `entry/formulation.md`,
+`entry/crafting.md`, the checked returns, and the kept song's `entry/song.md`
+and `entry/song-crafting.md` where present. Read the glossary's names
+again by the third command above. Read the other workings at this
+station, `<n>`, published and not:
 
 ```bash
 (cd .agents/escapewheel.org && tail -v -n +1 -- entries/<n>-*/entry.toml)
@@ -544,9 +547,8 @@ skills as a failure.
 Edit `craft/skills/archetypal-invocation/SKILL.md`. Make each change in
 the passage named, in that passage's own voice.
 
-- **Description.** After "writes and delivers the cognitive
-  instructions", add "and completes the working's placement in the
-  Wheel's graph".
+- **Description.** Name completing the placement in the Wheel's graph
+  among the build's duties.
 - **Reference.** Add one item: "Load `references/placement.md` to read
   the graph and to find, complete, and save the working's placement."
 - **Orientation.** Add two sentences. The first goes after "Last, a
@@ -558,12 +560,10 @@ the passage named, in that passage's own voice.
   for it." and before "Say what you understood": those lines also say
   which destinations the working meets and through which concept, by that
   reference.
-- **A build, step 7.** Add one item after the item that makes the
-  instructions: "Then **complete the placement** by
-  `references/placement.md`, from `placement-notes.md` and the sources
-  read for the instructions." In the item that gives the ready parts, add
-  a clause: "and the placement in full, with one line on what the working
-  meets."
+- **A build, step 7.** Complete the placement by
+  `references/placement.md` once the validated face and its rule check
+  out. In the item that gives the ready parts, give the placement in
+  full with one line on what the working meets.
 - **A build, step 8.** Add a clause: "Read the placement again against
   what changed, by `references/placement.md`."
 - **A song asked for in a later circle.** Add one sentence after "Once
@@ -585,12 +585,10 @@ Edit `craft/skills/archetypal-correspondences/SKILL.md`.
 
 - [ ] Name the rule's home and the act.
 
-Edit `craft/AGENTS.md`. In "What a line must do to stay", add "placing
-the working in the Wheel's graph" to the list of the circle's acts, after
-the cognitive instructions. In "One home for each rule", add one
-sentence after the cognitive instructions' home: "The rule for placing a
-working, from reading the graph to saving its placement, is in
-`archetypal-invocation`'s `references/placement.md`."
+Edit `craft/AGENTS.md`. In "What a line must do to stay", name placing
+the working in the Wheel's graph among the circle's acts. In "One home
+for each rule", name `archetypal-invocation`'s `references/placement.md`
+as the home for the rule, from reading the graph to saving a placement.
 
 - [ ] Move the map with the skills, in the same commit.
 
@@ -604,14 +602,12 @@ Edit `craft/docs/workflows.md`.
   yet published whose face stands, the site's voice reference and its
   companion, `placement-notes.md`, and `entry/placement.toml` (the act)".
   Writes gains "the placement brought true, for such a casting (the act)".
-- **One paragraph, "The placement."**, after "The instructions.": the
-  formulation reads the graph and finds the ground, and writes it to
-  `placement-notes.md` at the lock. At the first successful gathering the
-  act reads the notes, the glossary's names, and the lines of the other
-  workings at its station, completes the placement, and saves
-  `entry/placement.toml`, which the city's entry routine carries to the
-  site. Link the reference once, as the paragraph on the instructions
-  does.
+- **"The placement."** In the workflow map, describe the formulation
+  reading the graph and writing the ground to `placement-notes.md` at
+  the lock. At the first successful gathering the act reads the notes,
+  glossary names, other workings at its station, and checked gathering
+  inputs, then saves `entry/placement.toml` for the city's entry routine.
+  Refer to `references/placement.md` for the rule.
 - **Under the table of the entry's sections**, add one line:
   "`entry/placement.toml` is no section. It holds the working's line,
   summary, concepts, and images, which the act writes at gathering and the
@@ -648,9 +644,9 @@ Edit `craft/skills/circle-opening/SKILL.md`.
   write site prose for an entry, which makes them six. Bring each count
   of those acts to six: "any of the four", "turns to one of the four",
   and "Each of the four acts".
-- **3. Seal what an earlier circle left unsealed.** Add one sentence after
-  the one on `entry/instructions.md`: "Seal any `entry/placement.toml` as
-  found; the act reads it against its form."
+- **3. Seal what an earlier circle left unsealed.** In the file seal,
+  seal `entry/placement.toml` as found. The act reads it against its form
+  at the next gathering or return to place.
 - **4. Load what the act needs, the table of skills.** Add the row "a
   return to place" | "`archetypal-invocation`, the act alone".
 - **The table of the working's own files.** Add the row "a return to
@@ -661,11 +657,11 @@ Edit `craft/skills/circle-opening/SKILL.md`.
   gathering. In the row of a return, add that a request about a song for
   an unpublished casting whose face stands also reads
   `placement-notes.md` and `entry/placement.toml`.
-- **"At gathering and on a return".** Add one sentence: "The act
-  completes or brings true the placement from `placement-notes.md` and
-  the same files, by `archetypal-invocation`'s `references/placement.md`."
-  Where the paragraph keeps a request about a song to its own row, add
-  that its row includes the placement's files for such a casting.
+- **"At gathering and on a return".** Point the build and placement
+  return rows to the gathering inputs in `references/placement.md`.
+  Follow that reference when reading an existing `entry/placement.toml`.
+  The song request's row includes the placement files for an
+  unpublished casting whose face stands.
 
 - [ ] Edit the closing.
 
@@ -682,23 +678,20 @@ Under "The sections, in order", add one item: "`entry/placement.toml`
 holds the working's line, summary, concepts, and images. The act,
 `archetypal-invocation`, writes it at gathering by
 `references/placement.md`. It is no section; the city carries it into the
-entry's record." After "Where the instructions still wait, hand on the
-entry", add: "So too where the placement waits; the city's routine makes
-it."
+entry's record." State the fallback in its own sentence. Where the
+placement is missing, hand on the entry and the city's routine makes
+the placement.
 
-Edit `craft/README.md`. In "A working", add one sentence after the one on
-the instructions: "At the same gathering it completes the working's
-placement in the Wheel's graph, whose ground the formulation found, and
-saves it in `entry/placement.toml`." In the table of the craft's skills,
-add "places the working in the graph" to the act of
-`archetypal-invocation`.
+Edit `craft/README.md`. In "A working", describe the gathering completing
+the working's placement in the Wheel's graph from the ground the
+formulation found and saving it in `entry/placement.toml`. In the table
+of skills, name placing a working in the graph among the act's duties.
 
 - [ ] Give the act its return to place.
 
 Edit `craft/skills/archetypal-invocation/SKILL.md`. In its description,
-add "a return to place" to the acts `circle-opening` loads it for. Add a
-short passage
-beside **The instructions on a return**, titled **A return to place**. A
+add "a return to place" to the acts `circle-opening` loads it for. In
+**A return to place**, describe the trigger and the act's handoff. A
 request to make a placement that waits, or the operator's word amending
 one, for an unpublished casting, calls for the act alone. It loads
 `references/placement.md` and `references/site_entry_standard.md`,
@@ -707,8 +700,8 @@ full, commits, and pushes as in step 7. The stage stays as it stands.
 
 - [ ] Move the map with the skills, in the same commit.
 
-In `craft/docs/workflows.md`, add a row after "a return to finish the
-instructions": "a return to place" | "a request to make a placement that
+In the table of acts in `craft/docs/workflows.md`, add the row
+"a return to place" | "a request to make a placement that
 waits, or a word of the operator's that amends one, for an unpublished
 casting" | "`archetypal-invocation`, the act alone" | "the site's voice
 reference and its companion; `placement-notes.md`, any
