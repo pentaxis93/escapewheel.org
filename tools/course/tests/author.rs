@@ -312,14 +312,24 @@ fn the_approved_seven_and_one_invented_lesson_follow_station_sequence() {
     commit_fixture(site.path());
     let author = Author::open(private.path(), site.path()).unwrap();
     let preview = author.preview().unwrap();
-    assert!(!preview.contains("cognitive-instructions"));
-    let mut previous = 0;
-    for (index, pair) in selections.iter().enumerate() {
+    let pages: Vec<_> = preview
+        .split("Changes to ")
+        .filter_map(|change| {
+            let (path, html) = change.split_once('\n')?;
+            path.ends_with("/index.html").then_some((path, html))
+        })
+        .collect();
+    assert_eq!(pages.len(), selections.len());
+    for (index, ((path, html), pair)) in pages.iter().zip(selections).enumerate() {
         let face = pair[1].0;
-        let marker = format!("https://escapewheel.org/entries/{index}-{face}/#song");
-        let found = preview.find(&marker).unwrap();
-        assert!(found > previous);
-        previous = found;
+        assert_eq!(*path, format!("{}/index.html", index + 1));
+        assert!(html.contains(&format!("href=\"https://escapewheel.org/faces/{face}/\"")));
+        assert!(html.contains(&format!(
+            "href=\"https://escapewheel.org/entries/{index}-{face}/#song\""
+        )));
+        for heading in ["Activity", "Journal", "Teaching"] {
+            assert!(html.contains(&format!("<h2>{heading}</h2>")));
+        }
     }
 }
 
@@ -466,7 +476,11 @@ fn new_and_preview_use_the_actual_local_command() {
     let preview = run("preview");
     assert!(preview.status.success());
     let preview = String::from_utf8(preview.stdout).unwrap();
-    assert!(preview.contains("https://escapewheel.org/faces/panthera/"));
+    assert!(preview.contains("href=\"https://escapewheel.org/faces/panthera/\""));
+    assert!(preview.contains("href=\"https://escapewheel.org/entries/0-panthera/#song\""));
+    for heading in ["Activity", "Journal", "Teaching"] {
+        assert!(preview.contains(&format!("<h2>{heading}</h2>")));
+    }
     assert!(preview.contains("Review digest "));
     assert_eq!(
         fs::read_to_string(private.path().join("lessons/1.md")).unwrap(),

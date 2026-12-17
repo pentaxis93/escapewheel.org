@@ -1009,7 +1009,6 @@ fn the_specimen_shows_the_song_and_no_morphology() {
             "<p class=\"share\">",
         ],
     );
-    assert!(!specimen.contains("cognitive-instructions"));
     assert!(
         !specimen.contains("<details") && !specimen.contains("<summary"),
         "{specimen}"
@@ -8633,7 +8632,6 @@ fn the_method_has_two_anchored_methods_and_sourced_lineage() {
     ));
     for surface in [&page, &twin] {
         assert!(surface.contains("The face and the song are two renderings of the same mark."));
-        assert!(!surface.to_lowercase().contains("cognitive instructions"));
     }
     let llms = fs::read_to_string(out.join("llms.txt")).unwrap();
     assert!(llms.contains(
@@ -8678,98 +8676,6 @@ fn both_letter_wheel_forms_link_whole_and_mark_stays_bare() {
         site::markdown::link_plain("The mark, a mark.", &links),
         "The mark, a mark."
     );
-}
-
-#[test]
-fn kept_instructions_do_not_change_any_reader_surface() {
-    let dir = "entries/0-salt-and-void";
-    for lyrics in [None, Some(LYRICS)] {
-        let s = entry_with(
-            Some(common::TWO_TERMS),
-            &[
-                ("formulation.md", "> ONE BELL\n\nIts source.\n"),
-                ("function.md", "At the zero point.\n"),
-            ],
-        );
-        let root = s.path();
-        if let Some(lyrics) = lyrics {
-            common::song(root, "0-salt-and-void", Some(lyrics));
-        }
-        let before = root.join("before");
-        rendered(root, &before, false);
-        common::write(
-            root,
-            &format!("{dir}/instructions.md"),
-            "A turn at /assets/reeds\n\nA zero point & an oar's edge\n\nAn écho of &amp;\n",
-        );
-        let after = root.join("after");
-        rendered(root, &after, false);
-        for file in [
-            format!("{dir}/index.html"),
-            format!("{dir}/index.md"),
-            "feed.xml".to_owned(),
-        ] {
-            let old = fs::read_to_string(before.join(&file)).unwrap();
-            let new = fs::read_to_string(after.join(&file)).unwrap();
-            assert!(old == new, "{file} changed when instructions.md was added");
-        }
-        let search = |out| fs::read(common::asset(out, "assets/search.json")).unwrap();
-        assert_eq!(search(&before), search(&after));
-    }
-}
-
-#[test]
-fn instructions_and_corrections_move_only_the_later_change_day() {
-    let slug = "0-salt-and-void";
-    for (added, corrected, expected) in [(26, 26, 26), (27, 28, 28), (28, 27, 28), (28, 28, 28)] {
-        let s = site();
-        let root = s.path();
-        common::two_parts(root);
-        entry(root, 0, "salt-and-void", "Salt & Void");
-        entry(root, 0, "panthera", "Panthera");
-        let before = root.join("before");
-        common::write(
-            root,
-            "entries/0-salt-and-void/instructions.md",
-            "One\n\nTwo\n\nThree\n",
-        );
-        common::fact(root, slug, &format!("instructions_added = 2026-11-{added}"));
-        rendered(root, &before, true);
-        common::fact(root, slug, &format!("corrected = 2026-11-{corrected}"));
-        let after = root.join("after");
-        rendered(root, &after, true);
-        assert_eq!(feed_order(&before), feed_order(&after));
-        let unchanged = fs::read_to_string(before.join("feed.xml")).unwrap();
-        let earlier = feed_items(&unchanged);
-        for (out, latest) in [(&before, added), (&after, expected)] {
-            let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
-            let items = feed_items(&feed);
-            assert_eq!(
-                item_of(&items, "0-panthera"),
-                item_of(&earlier, "0-panthera")
-            );
-            let item = item_of(&items, slug);
-            assert!(item.contains("<id>https://escapewheel.org/entries/0-salt-and-void/</id>"));
-            assert!(item.contains("<published>2026-11-26T00:00:00Z</published>"));
-            let updated = format!("<updated>2026-11-{latest}T00:00:00Z</updated>");
-            assert!(item.contains(&updated));
-            assert!(feed.split_once("<entry>").unwrap().0.contains(&updated));
-            let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
-            for (name, day) in [(slug, latest), ("0-panthera", 26)] {
-                let url = sitemap
-                    .split_once(&format!("/entries/{name}/</loc>"))
-                    .unwrap()
-                    .1
-                    .split_once("</url>")
-                    .unwrap()
-                    .0;
-                assert!(url.contains(&format!("<lastmod>2026-11-{day}</lastmod>")));
-            }
-            let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
-            assert!(!twin.contains("Cognitive instructions"));
-            assert!(!twin.contains("Written 2026-11-"));
-        }
-    }
 }
 
 /// The station of a domain's page under the anchor `id`: its `<li>`, from

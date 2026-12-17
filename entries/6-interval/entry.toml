@@ -3,7 +3,6 @@ name = "Interval"
 line = "Hearing both voices in a duet."
 face = "interval"
 published = 2026-12-12
-instructions_added = 2026-12-12
 corrected = 2026-12-16
 tags = [
   "condition:mental-noise",

@@ -570,7 +570,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 _ => {}
             }
         }
-        check_instruction_dates(&entry, &at, &mut problems);
         for (label, text) in entry.shown() {
             if let Err(e) = markdown::render(text) {
                 problems.push(format!("{at}: {label}: {e}"));
@@ -1011,26 +1010,6 @@ fn hosted_path(path: &str) -> bool {
             .split('/')
             .all(|segment| !segment.is_empty() && segment != ".")
         && !written_at_top(rest.split('/').next().unwrap_or(""))
-}
-
-fn check_instruction_dates(entry: &Entry, at: &str, problems: &mut Vec<String>) {
-    let f = &entry.facts;
-    let added = f.instructions_added.as_ref().and_then(date);
-    let written = f.instructions_written.as_ref().and_then(date);
-    if f.instructions_added.is_some()
-        && (entry.instructions.is_none() || added.is_none() || added < date(&f.published))
-    {
-        problems.push(format!(
-            "{at}/entry.toml: instructions_added needs a set and a date on or after publication"
-        ));
-    }
-    if f.instructions_written.is_some()
-        && (written.is_none() || added.is_none() || written >= added)
-    {
-        problems.push(format!(
-            "{at}/entry.toml: instructions_written needs a date before instructions_added"
-        ));
-    }
 }
 
 /// Whether rendered HTML shows any verse: any character outside its tags

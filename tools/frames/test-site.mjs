@@ -1415,16 +1415,6 @@ window.ready = true;
     const hash = createHash("sha256").update(await readFile(audio)).digest("hex");
     const heard = await serve(join(root, "target/check-chord"), { mounts: { [`/audio/${hash}.mp3`]: audio } });
     const entry = `${heard.origin}/entries/0-salt-and-void/`;
-    for (const width of [390, 1280]) {
-      const p = await full.newPage({
-        viewport: { width, height: 900 }, javaScriptEnabled: false,
-      });
-      await p.goto(entry);
-      check(await p.locator('#cognitive-instructions, .instructions, .instructions-intro, .instructions-date').count() === 0,
-        `At ${width}px the entry with a kept set shows no instructions section with script off`);
-      await p.close();
-    }
-
     for (const width of [1280, 360]) {
       const p = await full.newPage({ viewport: { width, height: 900 } });
       await p.goto(entry);

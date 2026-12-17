@@ -1,7 +1,0 @@
-In the brief pause after something to eat or drink is set down and before the first taste, think of a lone fingerpicked guitar playing for seventeen seconds before a quiet voice joins it, so that the waiting is already the opening half of the meeting. Notice whether the jaw and belly are braced to hurry past this pause or already softened to welcome what has arrived.
-
-At the instant a first taste touches the tongue, hold in thought two translucent circles resting apart on a level line, one deep rose and one honey amber, gliding inward over seven and a half seconds until their edges cross into one warm golden center. Imagine the distance between what is outside and what is received narrowing in the same unhurried way until the boundary opens.
-
-Whenever attention drifts away from eating toward a task or a plan, think of a solo voice singing a verse alone until layered harmonies gather around it on the returning refrain, turning one line into a shared chord. Notice the particular warmth, weight, or sweetness actually present in the mouth and belly right now, and whether the body is meeting it closely or keeping it at a distance.
-
-When a meal finishes and the plate or cup is set aside, think of two pointers on opposing curved arcs aligning along one straight diagonal before returning to opposite ends to begin the approach again. Notice how the belly rests in the quiet interval between this meeting and the next.

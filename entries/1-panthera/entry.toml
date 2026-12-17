@@ -3,6 +3,5 @@ name = "Panthera"
 line = "The strength of a tiger in midstride."
 face = "panthera"
 published = 2026-11-27
-instructions_added = 2026-12-12
 corrected = 2026-12-05
 tags = ["condition:disembodiment", "condition:lethargy", "condition:hesitation", "condition:depletion", "state:vitality", "state:physical-grace", "state:poise", "lineage:chaos-magic", "lineage:spare", "element:fire", "body:musculoskeletal", "body:cardiovascular", "body:nervous-system"]

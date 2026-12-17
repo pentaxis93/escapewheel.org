@@ -4449,13 +4449,11 @@ fn instant(entry: &Entry) -> String {
     instant_of(&day(&entry.facts.published), entry.facts.number)
 }
 
-/// Keep the change date of an earlier instructions addition alongside
-/// publication and correction dates. Position and identity follow publication.
+/// The later of the publication and correction dates.
 fn changed_day(entry: &Entry) -> String {
     let f = &entry.facts;
     f.corrected
         .iter()
-        .chain(f.instructions_added.iter())
         .map(day)
         .fold(day(&f.published), String::max)
 }
@@ -4647,7 +4645,7 @@ fn robots(settings: &Settings) -> String {
 }
 
 /// `/sitemap.xml`: every page's address, in the path's order, with an
-/// entry's latest publication, correction, or addition as its last change.
+/// entry's latest publication or correction as its last change.
 /// Nothing in it comes from the time of the build.
 /// The published addresses in sitemap order, with the days the entries changed.
 fn sitemap_pages(
@@ -6095,7 +6093,6 @@ mod tests {
                 .unwrap(),
                 sections: Vec::new(),
                 lyrics: None,
-                instructions: None,
                 apart: None,
             },
             Some(Face {

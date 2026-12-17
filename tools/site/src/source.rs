@@ -32,9 +32,6 @@ pub const RECORD: &str = "Morphology";
 /// The file beside an entry's `entry.toml` that holds its song's lyrics.
 pub const LYRICS: &str = "song.md";
 
-/// The work for attention, kept as literal text beside the other parts.
-pub const INSTRUCTIONS: &str = "instructions.md";
-
 /// `site/site.toml`.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -106,10 +103,6 @@ pub struct Facts {
     /// The day its text or tags were last corrected, where they have been:
     /// a date alone. A correction leaves the publication day in place.
     pub corrected: Option<toml::value::Datetime>,
-    /// When a later set of instructions joined the published entry.
-    pub instructions_added: Option<toml::value::Datetime>,
-    /// When that set was written, if earlier than its addition.
-    pub instructions_written: Option<toml::value::Datetime>,
     /// Its tags, as it lists them: each a facet and a value, as
     /// `condition:rumination`. An entry need have none.
     #[serde(default)]
@@ -326,8 +319,6 @@ pub struct Entry {
     pub sections: Vec<(&'static str, String)>,
     /// Its song's lyrics, `song.md`, where it has them.
     pub lyrics: Option<String>,
-    /// The complete file, including its final newline.
-    pub instructions: Option<String>,
     /// Its face's record in `apart.toml`, where the face has no station;
     /// `check` sets it. An entry read alone has none.
     pub apart: Option<ApartFace>,
@@ -472,14 +463,6 @@ pub fn entries(root: &Path) -> (Vec<Entry>, Vec<String>) {
                 }
             }
         }
-        let instructions = match fs::read_to_string(path.join(INSTRUCTIONS)) {
-            Ok(text) => Some(text),
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
-            Err(e) => {
-                problems.push(format!("{at}/{INSTRUCTIONS}: {e}"));
-                None
-            }
-        };
         let lyrics = if path.join(LYRICS).exists() {
             match fs::read_to_string(path.join(LYRICS)) {
                 Ok(text) => Some(text),
@@ -496,7 +479,6 @@ pub fn entries(root: &Path) -> (Vec<Entry>, Vec<String>) {
                 for (name, _) in files {
                     if name != "entry.toml"
                         && name != LYRICS
-                        && name != INSTRUCTIONS
                         && !SECTIONS.iter().any(|(f, _)| *f == name)
                     {
                         problems.push(format!("{at}/{name}: not a section an entry can hold"));
@@ -510,7 +492,6 @@ pub fn entries(root: &Path) -> (Vec<Entry>, Vec<String>) {
             facts,
             sections,
             lyrics,
-            instructions,
             apart: None,
         });
     }
@@ -1486,7 +1467,6 @@ mod tests {
                 .map(|(label, text)| (label, text.to_string()))
                 .collect(),
             lyrics: None,
-            instructions: None,
             apart: None,
         }
     }
