@@ -1240,15 +1240,29 @@ first, under its title, followed by a blank line and the copy. A site with
 no dedication file, or with an empty one, has none. `site check` holds a
 dedication to one paragraph with no heading, link, or raw HTML.
 
-The operator's decision of 3 December 2026 (14:34Z) is that the homage to
-E.J. Gold is one line of gratitude, in the manner of a book's dedication,
-neither specific nor detailed: nothing on the Wheel comes specifically or
-directly from him; what is his is its spirit. At 14:40Z, the operator
-decided that the dedication stands alone, superseding the homage in four
-places of 2 December 2026: no correspondences with his teaching, no line on
-the home page, and no glossary entry for him. The rest of the colophon
-stands as it is. The line and its place are those the operator approved
-on 3 December 2026.
+On 17 December 2026 (16:34Z), the operator revoked the decision of
+3 December 2026 (14:40Z) that made the dedication the site's only homage
+to E.J. Gold. The earlier decision fit the site when made. The site has
+grown since then, and Gold's teaching bears directly on it.
+
+The site treats his teaching as it treats every other lineage. It quotes
+his own writings word for word, cites the source passage, and declares
+the Wheel's borrowing under the voice's clauses on
+[traditions](../craft/voice/voice.md#5-what-a-tradition-says-is-the-traditions),
+[sources](../craft/voice/voice.md#8-everything-rests-on-something), and
+[borrowing](../craft/voice/voice.md#9-borrowing-is-declared).
+
+**Historical record of 3 December 2026**
+
+> The operator's decision of 3 December 2026 (14:34Z) is that the homage to
+> E.J. Gold is one line of gratitude, in the manner of a book's dedication,
+> neither specific nor detailed: nothing on the Wheel comes specifically or
+> directly from him; what is his is its spirit. At 14:40Z, the operator
+> decided that the dedication stands alone, superseding the homage in four
+> places of 2 December 2026: no correspondences with his teaching, no line on
+> the home page, and no glossary entry for him. The rest of the colophon
+> stands as it is. The line and its place are those the operator approved
+> on 3 December 2026.
 
 On 12 December 2026 (07:51Z), the operator approved the removal of the
 colophon's whole sentence on other hosts, cookies, and analytics. Its last
