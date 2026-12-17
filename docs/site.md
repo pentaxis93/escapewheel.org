@@ -1491,7 +1491,7 @@ The method defines the reduction's mark in context. The lineage's rose
 and planetary tables are sourced on the Method page, with no new lineage
 term in the glossary.
 
-`site/glossary.toml` is the one home of every term of art the site uses, and
+`site/glossary.toml` is the one home of every term the glossary defines, and
 the one record of every source its definitions rest on. The render links the
 first use of a term's form on each page to the term's definition, and no
 later use on that page; each definition in the glossary links the terms it
@@ -1509,6 +1509,14 @@ two steps from the passage that sets a term out: the exact term, glossed and
 linked, and then its source. This section is the reference that governs the
 file, and [the glossary pass](#the-glossary-pass) is the procedure that
 writes to it.
+
+The [glossary ignore](../site/glossary.ignore) lists lineages whose terms read
+bare. Each entry is one exact `lineage` key. Surrounding whitespace, blank
+lines, and lines beginning with `#` after trimming are ignored. The glossary
+pass reads the list as it gathers candidates. The site check reports unknown
+keys and definitions of listed lineages. The operator’s decision to keep
+the site’s other fields accessible through the glossary is recorded in
+[ADR 0038](adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md).
 
 The glossary links back to the pages that use each term. Where no page
 links a term, its definition and any sources stand alone, including

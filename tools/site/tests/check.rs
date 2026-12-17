@@ -1632,6 +1632,60 @@ fn the_page_and_the_file_show_the_same_sources() {
 }
 
 #[test]
+fn the_glossary_ignore_excludes_listed_lineages() {
+    let s = site();
+    common::glossary(
+        s.path(),
+        &format!("{}\n{}", common::TONOS, common::CARRIER_SEAL),
+    );
+    common::readings(s.path(), common::TONOS_READING);
+
+    let ignore = "site/glossary.ignore";
+    write(s.path(), ignore, "  # stoicism\n\ncomputing\n");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+
+    write(s.path(), ignore, "computing\n  stoicism  \n");
+    has(
+        s.path(),
+        "site/glossary.toml: Tonos has lineage stoicism, which site/glossary.ignore excludes",
+    );
+
+    fs::remove_file(s.path().join(ignore)).unwrap();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn the_glossary_ignore_reports_all_excluded_terms_with_other_problems() {
+    let s = site();
+    let other_term = common::TONOS.replace("Tonos", "Another term");
+    common::glossary(s.path(), &format!("{}\n{other_term}", common::TONOS));
+    common::readings(s.path(), common::TONOS_READING);
+    write(s.path(), "site/glossary.ignore", "stoicism\n");
+
+    let found = problems(s.path());
+    for expected in [
+        "site/glossary.toml: Tonos has lineage stoicism, which site/glossary.ignore excludes",
+        "site/glossary.toml: Another term has lineage stoicism, which site/glossary.ignore excludes",
+        "site/glossary.toml: the form tonos belongs to two terms",
+    ] {
+        assert!(
+            found.iter().any(|problem| problem == expected),
+            "{found:#?}"
+        );
+    }
+}
+
+#[test]
+fn the_glossary_ignore_reports_unknown_lineages() {
+    let s = site();
+    write(s.path(), "site/glossary.ignore", "computng\n");
+    has(
+        s.path(),
+        "site/glossary.ignore: computng is not among the lineages",
+    );
+}
+
+#[test]
 fn a_sealed_term_has_its_reading() {
     let s = site();
     common::glossary(s.path(), common::TONOS);

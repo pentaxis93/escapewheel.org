@@ -77,6 +77,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0038](docs/adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md) | The glossary excludes lineages by an ignore list | 2026-12-17 | Accepted |
 | [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17 | Accepted |
 | [0036](docs/adr/0036-published-entries-are-revised-under-change-warrant.md) | Published entries are living records revised under change warrant, with one empirical guard | 2026-12-16 | Accepted |
 | [0035](docs/adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md) | Passes follow their tradition's native sequence across three tracks | 2026-12-16 | Accepted |

@@ -52,25 +52,6 @@ at = "the entry's opening sentence (\"'space', is, according to Com., of two kin
 rung = 2
 
 [[term]]
-name = "Ambient mode"
-forms = ["ambient mode", "ambient modes", "Ambient Mode"]
-definition = "The low-power state of a Wear OS device's display, in which the display dims to conserve power ([Android Developers, \"Always-on\"](https://developer.android.com/training/wearables/always-on)). Android Developers asks that every watch face have an ambient mode as well as an interactive one, and that it light as few pixels as it can ([Android Developers, \"Ambient mode\"](https://developer.android.com/training/wearables/wff/ambient)). Here each face has a reduced form for the state, which an entry shows when Ambient is chosen under its dial."
-lineage = "computing"
-sealed = "270cee83957b"
-
-[[term.source]]
-cite = "Android Developers, \"Always-on\""
-url = "https://developer.android.com/training/wearables/always-on"
-at = "Key Concepts, the Ambient bullet"
-rung = 1
-
-[[term.source]]
-cite = "Android Developers, \"Ambient mode\" (Watch Face Format)"
-url = "https://developer.android.com/training/wearables/wff/ambient"
-at = "the page's opening paragraph, \"All watch faces should have not only an interactive mode...\""
-rung = 1
-
-[[term]]
 name = "Anattā"
 forms = ["anattā", "anatta"]
 definition = "'Not-self': the last of the three characteristics of existence. The doctrine teaches that neither within the bodily and mental phenomena of existence nor outside them can anything be found that in the ultimate sense could be regarded as a self-existing real ego-entity, soul, or any other abiding substance ([Nyanatiloka, *Buddhist Dictionary*, s.v. *anattā*](https://www.palikanon.com/english/wtb/a/anatta.htm)). As a doctrinal term, *suññatā*, emptiness, refers in Theravāda exclusively to the anattā doctrine: the world is void \"because it is void of a self and anything belonging to a self\" (*suññam attena vā attaniyena vā*) (Nyanatiloka, [s.v. *suñña*](https://www.palikanon.com/english/wtb/s_t/sunna.htm))."
@@ -100,25 +81,6 @@ name = "Anchor seed"
 forms = ["anchor seeds", "anchor seed"]
 definition = "A figure or form that stands in a Quarter before its passes are worked out, as Raphael and Sarasvatī stand in the East. A seed is not a station, and bears no number."
 own = true
-
-[[term]]
-name = "API level"
-forms = ["API level"]
-definition = "An integer value that uniquely identifies the framework API revision offered by a version of the Android platform; each platform version supports exactly one API level ([Android Developers, \"What is API level?\"](https://developer.android.com/guide/topics/manifest/uses-sdk-element)). Watch Face Format's fourth version requires Wear OS 6 and API level 36 ([Android Developers, \"Watch Face Format\"](https://developer.android.com/training/wearables/wff)). Here Wear OS 6 is the release that the Installation page names as API level 36."
-lineage = "computing"
-sealed = "8cfa94eb87c4"
-
-[[term.source]]
-cite = "Android Developers, \"<uses-sdk>\" (What is API level?)"
-url = "https://developer.android.com/guide/topics/manifest/uses-sdk-element"
-at = "What is API level?"
-rung = 1
-
-[[term.source]]
-cite = "Android Developers, \"Watch Face Format\""
-url = "https://developer.android.com/training/wearables/wff"
-at = "Versioning in WFF, the table"
-rung = 1
 
 [[term]]
 name = "Archetype"
@@ -1419,19 +1381,6 @@ at = "4.3.2.1 Sense Restraint, segments 64.1-64.11, \"And how does a mendicant g
 rung = 1
 
 [[term]]
-name = "SHA-256"
-forms = ["SHA-256"]
-definition = "One of the secure hash algorithms of the Secure Hash Standard, an iterative, one-way hash function that processes a message to produce a condensed representation called a message digest, which for SHA-256 is 256 bits ([NIST, FIPS 180-4, *Secure Hash Standard*](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf)). Any change to the message will, with a very high probability, result in a different message digest. Here a face's package is named by the SHA-256 of its bytes."
-lineage = "computing"
-sealed = "32bf6e1797e9"
-
-[[term.source]]
-cite = "NIST, FIPS PUB 180-4, Secure Hash Standard (SHS), August 2015"
-url = "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf"
-at = "1. Introduction, and 6.2 SHA-256"
-rung = 1
-
-[[term]]
 name = "Shared spine"
 forms = ["Shared spine", "shared spine"]
 definition = "The letters that recur across a statement of intent's clauses, which a dial may build as its central structure: Panthera's T, H, S, R, and G, which its Solar Cage Bridge encodes."
@@ -1812,57 +1761,6 @@ name = "Ward geometry"
 forms = ["ward geometry", "Ward Geometry"]
 definition = "The rings, axes, and frames that contain a dial's seal."
 own = true
-
-[[term]]
-name = "Watch Face Format"
-forms = ["Watch Face Format"]
-definition = "The declarative XML format of a Wear OS watch face ([Android Developers, \"Watch Face Format\"](https://developer.android.com/training/wearables/wff)), which needs only resources and declarative instructions, since the Wear OS platform handles the logic that renders the face. Each face is kept here as its Watch Face Format code, and drawn from it."
-lineage = "computing"
-sealed = "f8c74160c31f"
-
-[[term.source]]
-cite = "Android Developers, \"Watch Face Format\""
-url = "https://developer.android.com/training/wearables/wff"
-at = "Options for creating watch faces, and About the format"
-rung = 1
-
-[[term]]
-name = "Watch Face Push"
-forms = ["Watch Face Push"]
-definition = "An API on Wear OS that allows the developer to add, update, or remove watch faces directly, introduced in [Wear OS 6](https://developer.android.com/training/wearables/versions/6) ([Android Developers, \"Watch Face Push\"](https://developer.android.com/training/wearables/watch-face-push)). Its canonical use is a marketplace app, from which users select watch faces on their phone and directly control their installation onto a connected watch; the faces are regular Watch Face Format watch faces, and as regular APKs they must be signed. Here a Watch Face Push package is the package that such an app builds, signs, and delivers to a watch."
-lineage = "computing"
-sealed = "7fd66f14cdea"
-
-[[term.source]]
-cite = "Android Developers, \"Watch Face Push\""
-url = "https://developer.android.com/training/wearables/watch-face-push"
-at = "Identify when to use Watch Face Push; Purpose; Considerations, APK signing"
-rung = 1
-
-[[term.source]]
-cite = "Android Developers, \"Wear OS 6\""
-url = "https://developer.android.com/training/wearables/versions/6"
-at = "Capabilities to explore in Wear OS 6, Watch face enhancements"
-rung = 1
-
-[[term]]
-name = "Wear OS"
-forms = ["Wear OS"]
-definition = "The platform for watches that Android Developers describes as based on Android and optimized for the wrist ([Android Developers, \"Principles of Wear OS development\"](https://developer.android.com/training/wearables/principles)). Its system includes a watch face renderer, which parses a Watch Face Format document and renders a watch face from it ([Android Developers, \"Watch Face Format\"](https://developer.android.com/training/wearables/wff)). Here the faces are written in its Watch Face Format."
-lineage = "computing"
-sealed = "5700c13c54a3"
-
-[[term.source]]
-cite = "Android Developers, \"Principles of Wear OS development\""
-url = "https://developer.android.com/training/wearables/principles"
-at = "the page's opening paragraph, \"Wear OS is based on Android...\""
-rung = 1
-
-[[term.source]]
-cite = "Android Developers, \"Watch Face Format\""
-url = "https://developer.android.com/training/wearables/wff"
-at = "About the format"
-rung = 1
 
 [[term]]
 name = "wff_web"

@@ -737,8 +737,9 @@ against the glossary. A canonical name or a form of exactly one term
 goes by that term's canonical name. Write it once in the top-level
 `concepts` list before `[song]` even when two resolve to it. Leave out
 only a concept you cannot resolve, and take the list from these
-resolutions alone. For a candidate the glossary still lacks, record
-a `[[gap]]` in `site/concept-gaps.toml` with the entry's `path`,
+resolutions alone. Apply the [glossary ignore](../site/glossary.ignore) to
+the candidates from step 5 as well. For each remaining unresolved candidate,
+record a `[[gap]]` in `site/concept-gaps.toml` with the entry's `path`,
 `/entries/<n>-<face>/`, and its `candidate`, by the
 [destination metadata format](site.md#destination-metadata). Carry
 the entry through publication while the gap waits.

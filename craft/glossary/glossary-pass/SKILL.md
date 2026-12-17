@@ -54,9 +54,11 @@ procedure, in this repository. Its history keeps the earlier record.
 A candidate is a term of art that the entry uses and the render leaves bare
 at every use on the page (a use after the page's first link of a term is bare
 by rule): a word or phrase with an exact sense in a tradition, in
-horology, in a science or in grammar, or in the site's own method. Each goes into a
-table with its lineage, the forms exactly as the entry writes them, and the
-sections that use it.
+horology, in a science or in grammar, or in the site's own method. A term
+of a lineage listed in `site/glossary.ignore` reads bare. Keep the remaining
+candidates in a table with their lineage, the forms exactly as the entry
+writes them, and the sections that use them. Mark a lineage as unknown when
+it still needs to be established.
 
 Not candidates:
 
@@ -205,8 +207,8 @@ session has opened it and found the term.
 
 1. **Gather.** Read every section the entry's page shows, and list what it links now
    with the link helper: `sh tools/glossary-links.sh list <page>`, the page
-   as `/entries/9-unison/`. Make the table of candidates (see
-   [What a candidate is](#what-a-candidate-is)).
+   as `/entries/9-unison/`. Read `site/glossary.ignore` and make the table
+   of [candidates](#what-a-candidate-is).
 
 2. **Sort.** Each candidate is one of three cases:
    - an existing term lacks the form written, and the form is added;

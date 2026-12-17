@@ -1,8 +1,9 @@
 //! The site's sources, read from the repository: its settings, the entries,
 //! each entry's face, and the Escape Wheel's manifest.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
@@ -1446,6 +1447,26 @@ pub fn glossary(root: &Path) -> Result<Vec<Term>, String> {
     let file: GlossaryFile = toml::from_str(&text)
         .map_err(|e| format!("site/glossary.toml: {}", one_line(&e.to_string())))?;
     Ok(file.terms)
+}
+
+/// Reads the lineage keys in `site/glossary.ignore`.
+///
+/// # Errors
+/// Why an existing file cannot be read.
+pub fn glossary_ignore(root: &Path) -> Result<BTreeSet<String>, String> {
+    let ignore = "site/glossary.ignore";
+    let ignored = match fs::read_to_string(root.join(ignore)) {
+        Ok(text) => text,
+        // Glossary link comparisons render revisions from before the list existed.
+        Err(e) if e.kind() == ErrorKind::NotFound => return Ok(BTreeSet::new()),
+        Err(e) => return Err(format!("{ignore}: cannot be read: {e}")),
+    };
+    Ok(ignored
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+        .map(str::to_owned)
+        .collect())
 }
 
 #[cfg(test)]

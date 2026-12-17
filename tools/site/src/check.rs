@@ -681,9 +681,22 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             Vec::new()
         }
     };
+    let ignored_lineages = match source::glossary_ignore(root) {
+        Ok(lineages) => lineages,
+        Err(e) => {
+            problems.push(e);
+            BTreeSet::new()
+        }
+    };
+    problems.extend(
+        ignored_lineages
+            .iter()
+            .filter(|lineage| !glossary::LINEAGES.contains(&lineage.as_str()))
+            .map(|lineage| format!("site/glossary.ignore: {lineage} is not among the lineages")),
+    );
     let terms = match source::glossary(root) {
         Ok(terms) => {
-            problems.extend(glossary(&terms, &readings));
+            problems.extend(glossary(&terms, &readings, &ignored_lineages));
             problems.extend(glossary::readings_answered(&terms, &readings));
             Some(terms)
         }
@@ -1761,11 +1774,23 @@ fn order(parts: &[Part], taken: &BTreeMap<u32, &str>) -> Vec<String> {
 
 /// The glossary's terms, anchors and forms are each unique, every term has a
 /// form, and every definition is text alone.
-fn glossary(terms: &[Term], readings: &[String]) -> Vec<String> {
+fn glossary(
+    terms: &[Term],
+    readings: &[String],
+    ignored_lineages: &BTreeSet<String>,
+) -> Vec<String> {
     let at = "site/glossary.toml";
     let mut problems = Vec::new();
     let (mut names, mut anchors, mut forms) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
     for term in terms {
+        if let Some(lineage) = term.lineage.as_deref()
+            && ignored_lineages.contains(lineage)
+        {
+            problems.push(format!(
+                "{at}: {} has lineage {lineage}, which site/glossary.ignore excludes",
+                term.name
+            ));
+        }
         if !plain(&term.name) {
             problems.push(format!("{at}: a term's name {:?} is not plain", term.name));
         }

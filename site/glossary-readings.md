@@ -334,58 +334,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "A relatively small-scale, rising current of air …": supported. "A relatively small-scale, rising current of air produced when the atmosphere is heated enough locally by the earth's surface to produce absolute instability in its lowest layers… It is generally believed that the term originated in glider flying."
 2. "Here Thermal's notes take the working's physics from it: …": the site's own, marked so.
 
-## Ambient mode (270cee83957b)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Android Developers, "Always-on" (the page "Always-on apps and system ambient mode"), at Key Concepts, the Ambient bullet: opened at the passage; names the term; of its tradition; rung 1.
-- Android Developers, "Ambient mode" (the page "Save power using ambient mode requirements"), at the opening paragraph: opened at the passage; names the term; of its tradition; rung 1.
-
-1. "The low-power state of a Wear OS device's display, in which the display dims to conserve power.": supported. "Ambient: A low-power state where the display dims to conserve power."
-2. "Android Developers asks that every watch face have an ambient mode as well as an interactive one, and that it light as few pixels as it can.": supported. "All watch faces should have not only an interactive mode, but also ambient mode."; "Well designed ambient displays contain only essential information, and they minimize the number of pixels that are illuminated."
-3. "Here each face has a reduced form for the state, …": the site's own, marked so.
-
-## Wear OS (5700c13c54a3)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Android Developers, "Principles of Wear OS development", at the opening paragraph: opened at the passage; names the term; of its tradition; rung 1.
-- Android Developers, "Watch Face Format", at About the format: opened at the passage; names the term; of its tradition; rung 1.
-
-1. "The platform for watches that Android Developers describes as based on Android and optimized for the wrist.": supported. "Wear OS is based on Android"; "Wear OS is optimized for the wrist". "The platform for watches" is the site's gloss.
-2. "Its system includes a watch face renderer, which parses a Watch Face Format document and renders a watch face from it.": supported. "The Wear OS system includes a watch face renderer component. This component parses your WFF XML document and renders a watch face from it."
-3. "Here the faces are written in its Watch Face Format.": the site's own, marked so.
-
-## Watch Face Format (f8c74160c31f)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Android Developers, "Watch Face Format", at Options for creating watch faces and About the format: opened at the passage; names the term; of its tradition; rung 1.
-
-1. "The declarative XML format of a Wear OS watch face, which needs only resources and declarative instructions, since the Wear OS platform handles the logic that renders the face.": supported. "the Watch Face Format is a declarative XML format to configure the appearance and behavior of watch faces"; "the Watch Face Format only requires resources and declarative instructions. The Wear OS platform handles the logic needed to render the watch face"
-2. "Each face is kept here as its Watch Face Format code, and drawn from it.": the site's own, marked so.
-
-## SHA-256 (32bf6e1797e9)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- NIST, FIPS PUB 180-4, *Secure Hash Standard*, at 1. Introduction and 6.2: opened at the passage; names the term; of its tradition; rung 1.
-
-1. "One of the secure hash algorithms of the Secure Hash Standard, an iterative, one-way hash function …, which for SHA-256 is 256 bits.": supported. "All of the algorithms are iterative, one-way hash functions that can process a message to produce a condensed representation called a message digest."; Figure 1 gives SHA-256 a message digest of 256 bits.
-2. "Any change to the message will, with a very high probability, result in a different message digest.": supported. "any change to the message will, with a very high probability, result in a different message digest."
-3. "Here a face's package is named by the SHA-256 of its bytes.": the site's own, marked so.
-
-## API level (8cfa94eb87c4)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Android Developers, "<uses-sdk>" (What is API level?): opened at the passage; names the term; of its tradition; rung 1.
-- Android Developers, "Watch Face Format", at Versioning in WFF: opened at the passage; names the term ("Minimum API level"); of its tradition; rung 1.
-
-1. "An integer value that uniquely identifies the framework API revision offered by a version of the Android platform; each platform version supports exactly one API level.": supported. "API level is an integer value that uniquely identifies the framework API revision offered by a version of the Android platform."; "Each Android platform version supports exactly one API level"
-2. "Watch Face Format's fourth version requires Wear OS 6 and API level 36.": supported. The table gives version 4 a minimum Wear OS version of 6 and a minimum API level of 36.
-3. "Here Wear OS 6 is the release that the Installation page names as API level 36.": the site's own, marked so.
-
 ## Autonomic nervous system (80ce8438bfd6)
 
 Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
@@ -615,17 +563,6 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "It 'does not mean total inaction', but is used 'as a contrast against any form of action driven by self-serving desire (e.g., chs. 3, 37)'": supported. "Wuwei does not mean total inaction."; "used more broadly as a contrast against any form of action driven by self-serving desire (e.g., chs. 3, 37)."
 3. "So the *Daodejing* says of the Dao that it 'in its regular course does nothing …'": supported. "The Tao in its regular course does nothing (for the sake of doing it), and so there is nothing which it does not do."
 4. "Here the West's seed, Wu Wei, takes it as …": the site's own, marked so.
-
-## Watch Face Push (7fd66f14cdea)
-
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
-
-- Android Developers, "Watch Face Push": opened at the passage; names the term; of its tradition; rung 1.
-- Android Developers, "Wear OS 6", at Watch face enhancements: opened at the passage; names the term; of its tradition; rung 1.
-
-1. "An API on Wear OS that allows the developer to add, update, or remove watch faces directly, introduced in Wear OS 6.": supported. "Watch Face Push is an API on Wear OS that allows the developer to add, update, or remove watch faces directly."; "Wear OS 6 introduces a new API, Watch Face Push".
-2. "Its canonical use is a marketplace app, …": supported. "The canonical use case for the Watch Face Push API is for creating a marketplace app…"; "Watch faces deployed using Watch Face Push are regular Watch Face Format watch faces"; "As a regular APK, you must sign all your watch faces."
-3. "Here a Watch Face Push package is …": the site's own, marked so.
 
 ## Jaṭharāgni (03e4e2f04e06)
 

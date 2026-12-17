@@ -4481,21 +4481,18 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
 #[test]
 fn the_installation_pages_copy_links_the_glossary_and_is_listed_there() {
     let s = site();
-    common::glossary(
-        s.path(),
-        "[[term]]\nname = \"Watch Face Format\"\nforms = [\"Watch Face Format\"]\ndefinition = \"A format.\"\nown = true\n",
-    );
+    common::glossary(s.path(), common::CARRIER_SEAL);
     common::write(
         s.path(),
         "site/copy/install.md",
-        "A face is Watch Face Format code.\n",
+        "A face has a carrier seal.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let page = fs::read_to_string(out.join("install/index.html")).unwrap();
     assert!(
         page.contains(
-            "A face is <a class=\"term\" href=\"/glossary/#watch-face-format\">Watch Face Format</a> code."
+            "A face has a <a class=\"term\" href=\"/glossary/#carrier-seal\">carrier seal</a>."
         ),
         "{page}"
     );
