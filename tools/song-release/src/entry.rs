@@ -10,12 +10,31 @@ pub fn song(twin: &str) -> Result<Song, String> {
     let section = |heading: &str| -> Option<String> {
         let mut lines = twin.lines();
         lines.find(|line| *line == heading)?;
-        Some(
-            lines
-                .take_while(|line| !line.starts_with("## "))
-                .collect::<Vec<_>>()
-                .join("\n"),
-        )
+        let mut body = Vec::new();
+        for line in lines {
+            if line.starts_with("## ") {
+                // A custom heading anchor is the last paragraph before its heading.
+                while body.last() == Some(&"") {
+                    body.pop();
+                }
+                if let [.., "", anchor] = body.as_slice()
+                    && anchor
+                        .strip_prefix("<a id=\"")
+                        .and_then(|id| id.strip_suffix("\"></a>"))
+                        .is_some_and(|id| {
+                            !id.is_empty()
+                                && id
+                                    .bytes()
+                                    .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+                        })
+                {
+                    body.pop();
+                }
+                break;
+            }
+            body.push(line);
+        }
+        Some(body.join("\n"))
     };
     let body = section("## Song").ok_or("The twin has no Song section.")?;
     let body = normal(&body);

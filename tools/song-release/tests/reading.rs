@@ -364,6 +364,17 @@ fn a_package_level_with_its_entry_passes() {
 }
 
 #[test]
+fn a_twins_heading_anchor_stays_out_of_the_description() {
+    let twin = TWIN.replace(
+        "## Reflection",
+        "<a id=\"function\"></a>\n\n## Function and role",
+    );
+    let p = package::read(JSON).unwrap();
+    let song = entry::song(&twin).unwrap();
+    assert!(package::level(&p, &song, OLD_ENTRY).is_ok());
+}
+
+#[test]
 fn a_title_or_a_description_that_differs_waits_on_the_entry() {
     let p = package::read(JSON).unwrap();
     for (from, to, field) in [
