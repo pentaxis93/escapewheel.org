@@ -127,7 +127,11 @@ Weigh the placement's concepts with the tags, by
 ### 7. Lock
 
 The statement is locked when the operator says so. Write it then, first, in
-`intent.md`.
+`intent.md`. When the formulation comes back from the Gemini app, take its
+thread from the operator at the lock. Ask for the thread then if the
+operator has yet to bring it back, since it can disappear from the app's
+history. Keep it in the conversation for
+[`circle-closing`](../circle-closing/SKILL.md#formulation-insights).
 
 ### 8. Write What a Formulation Writes
 

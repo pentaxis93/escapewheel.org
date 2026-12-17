@@ -26,7 +26,7 @@ These hold from the first step to the closing.
   in its folder, and in `research/` for what a formulation adds there by
   `archetypal-invocation`. The keeper's tool alone writes outside it: it
   stores a song's audio and cover in the keepers' store.
-- Keep reads of `crafting-notes.md`, `song-notes.md`,
+- Keep reads of `formulation-insights.md`, `crafting-notes.md`, `song-notes.md`,
   `placement-notes.md`, `notes/`, `interviews/`, and
   `private-field-notes.md` to this working. For other workings' files,
   follow steps 2 and 4 and the skills they load.

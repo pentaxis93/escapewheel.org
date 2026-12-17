@@ -52,7 +52,7 @@ The circle:
 | Skill | Its act |
 | --- | --- |
 | `circle-opening` | opens a circle: finds the working and the act, and loads what the act needs |
-| `circle-closing` | writes what the circle made, records a wear's close where needed, logs the circle, commits and pushes, and sends the newly ready song, instructions, or both to the operator's phone |
+| `circle-closing` | writes what the circle made, including `formulation-insights.md` from a thread returned at the lock, records a wear's close where needed, logs the circle, commits and pushes, and sends the newly ready song, instructions, or both to the operator's phone |
 | `working-note` | keeps one observation from the wear, as the operator said it |
 | `wear-interview` | gathers, after the wear, what its Field notes still lack, and records the wear's close |
 | `field-notes` | writes the private and the public Field notes, as the interview's second half, and a published working's again; records the wear's close where nothing has |

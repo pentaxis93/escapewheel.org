@@ -26,6 +26,24 @@ formulation's addition to the research is already committed in
 conversation: anything that belongs to the working and exists only here,
 write now into the file where it belongs.
 
+### Formulation insights
+
+When a formulation from the Gemini app reached the lock in this circle,
+write the raw insights from the thread taken at the lock by
+[`archetypal-correspondences`](../archetypal-correspondences/SKILL.md#7-lock) to
+`workings/<working>/formulation-insights.md` in `sigil-workings`, beside
+the current casting's `intent.md`. Date the capture in UTC and name the
+person and each model that took part under **Voices**. Give each insight
+its own heading and keep the thread's words for the insight and the
+reasoning that brought it out. Add this capture after any earlier ones
+in the private file. If the thread is unavailable, say so when you say
+what the circle left in the folder.
+
+The operator decided this on 17 December 2026, so each station keeps what
+its formulations find while the thread is still available.
+
+### The working's notes and stage
+
 - After a formulation, `intent.md` holds the reading of the set in its
   tradition, the statement as far as it came, why it is worded so, the
   candidates set aside and why, and the aesthetic and somatic seeds that

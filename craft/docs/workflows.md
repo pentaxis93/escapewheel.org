@@ -5,7 +5,7 @@ A working's stage, in its `working.toml`: `forming` → `built` → `wearing` �
 
 | Act | Begun by | Skills | Reads | Writes in the working's folder | Stage it leaves |
 | --- | --- | --- | --- | --- | --- |
-| a formulation | a statement to work on; a bare wish that is no working's locked statement; "formulate" | `archetypal-correspondences`, `archetypal-invocation` | the published Wheel, its method, glossary, and tag index, the earlier entries, and the site's voice reference and its companion; `research/`; `intent.md`; the graph, by the placement's reference; `placement-notes.md` | `intent.md` and `placement-notes.md`; at the lock, `entry/function.md`, `entry/synthesis.md`, `entry/formulation.md` | `forming` |
+| a formulation | a statement to work on; a bare wish that is no working's locked statement; "formulate" | `archetypal-correspondences`, `archetypal-invocation` | the published Wheel, its method, glossary, and tag index, the earlier entries, and the site's voice reference and its companion; `research/`; `intent.md`; the graph, by the placement's reference; `placement-notes.md` | `intent.md` and `placement-notes.md`; at the lock, `entry/function.md`, `entry/synthesis.md`, `entry/formulation.md`; at closing, `formulation-insights.md` from the Gemini app thread returned at the lock | `forming` |
 | a build | the bare locked wish of the working at `forming`, "build," or "the face". A lift or late rendering return resumes an unpublished build at gathering. | `archetypal-invocation` (the act), `face-renderer` with `pujie-sigils`, and `song-renderer` with `suno-sigils` | The act reads the site's voice reference and its companion, `intent.md`, and the sources below at gathering. A resumed build also reads any saved `entry/placement.toml`. Each renderer takes its orientation, the voice and companion, `intent.md`, and its rendering's files. | The act writes the mark in `intent.md`, any missing sections from the lock, `face`, `tags`, `stage`, `[song]`, `[song.cover]`, and `[song.youtube]` in `working.toml`, `release/youtube.json`, the instructions as below, `entry/placement.toml`, and `placement-notes.md` finished. Each renderer records its rule and derivation. The face's renderer writes `crafting-notes.md`, `entry/crafting.md`, and `entry/reflections.md` where the craft shifted. The song's writes `song-notes.md`, `entry/song.md`, and `entry/song-crafting.md`. | `built` when the validated face and its rule check out |
 | a return to finish the instructions | a request to finish the outstanding set for an unpublished casting | `archetypal-invocation`, the act alone | as at gathering below, even after an interview | `entry/instructions.md` and its keys in `working.toml` | unchanged |
 | a return to place | a request to make or repair a placement that waits, or a word of the operator's that amends one, for an unpublished casting | `archetypal-invocation`, the act alone | the site's voice reference and its companion, `placement-notes.md`, any `entry/placement.toml`, and the files read at gathering | `entry/placement.toml`, `placement-notes.md` | unchanged |
@@ -58,7 +58,10 @@ workings at its station. It completes the placement and saves
 `entry/placement.toml`, which the city's entry routine carries to the site.
 
 **The closing.** `circle-closing` writes into the folder what exists
-only in the conversation, brings the stage true, records
+only in the conversation. It keeps the insights from a Gemini app thread
+returned at the lock in `formulation-insights.md` by its
+[formulation insights rule](../skills/circle-closing/SKILL.md#formulation-insights).
+It brings the stage true, records
 a wear the operator says closed where no interview recorded it, and logs
 the circle in `circles.md`, naming outstanding parts on `Waits:`. Then
 it commits and pushes the folder and sends just the newly ready song
