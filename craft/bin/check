@@ -2,7 +2,8 @@
 """Checks the repository's tracked tree, from its root, against the rules its
 documents state that a program can read: each skill's frontmatter, and that it
 parses as YAML; the files its references/ hold, each named by its own skill and
-each one named present, and so for a skill kept outside skills/; every skill named in AGENTS.md, the README and the map;
+each one named present; both again for a skill kept outside skills/; every
+skill named in AGENTS.md, the README and the map;
 the plugin manifests the README describes; the relative links of the documents;
 American spelling in the skills; the letter wheel as the skills print it; and
 nothing tracked from the session folders .gitignore keeps out. The plans, specs and records under docs/superpowers/ are
@@ -295,14 +296,21 @@ def frontmatter(path, text):
     return values if parsed else None
 
 
+# A skill kept outside skills/, which no circle loads, such as the prose
+# editor's beside the voice: a harness may load it too, so its frontmatter is
+# held to the same rules.
+apart = sorted(os.path.dirname(p) for p in FILES
+               if p.endswith("/SKILL.md") and not p.startswith("skills/"))
+
 skill_texts = {}
-for skill in skills:
-    path = f"skills/{skill}/SKILL.md"
+for skill, path in ([(s, f"skills/{s}/SKILL.md") for s in skills]
+                    + [(os.path.basename(d), f"{d}/SKILL.md") for d in apart]):
     if path not in FILES:
         fail(f"skills/{skill}", "has no tracked SKILL.md")
         continue
     text = read(path)
-    skill_texts[skill] = text
+    if path.startswith("skills/"):
+        skill_texts[skill] = text
     fields = frontmatter(path, text)
     if fields is None:
         continue
@@ -326,11 +334,8 @@ MENTION = re.compile(
 references = {skill: sorted(p[len(f"skills/{skill}/references/"):] for p in FILES
                             if p.startswith(f"skills/{skill}/references/"))
               for skill in skills}
-# A skill kept outside skills/, which no circle loads, such as the prose
-# editor's beside the voice: its own mentions of references/ name its own
+# A skill kept outside skills/: its own mentions of references/ name its own
 # directory's, and each of those files is named in its SKILL.md.
-apart = sorted(os.path.dirname(p) for p in FILES
-               if p.endswith("/SKILL.md") and not p.startswith("skills/"))
 apart_references = {d: sorted(p[len(f"{d}/references/"):] for p in FILES
                               if p.startswith(f"{d}/references/"))
                     for d in apart}
