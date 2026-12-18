@@ -16,6 +16,82 @@ GitHub holds a read-only mirror of its main branch and tags at
 repository is developed with: it takes no issues or pull requests. Propose a
 change, or report a problem, with a patch or an issue on Radicle.
 
+## License
+
+The repository is under two licenses, both granted by pentaxis93, who holds
+its copyright: its content under [Creative Commons Attribution 4.0
+International](LICENSE) (CC BY 4.0), and its code under the [MIT
+License](LICENSE-CODE). The parts that others made keep their own licenses.
+pentaxis93 chose the two on 18 December 2026 for this reason: CC BY 4.0 is
+the standard open license for creative work, so anyone, the maker of a
+watch-face app included, may use, adapt, and ship the faces, the entries,
+and the craft, crediting their author; and MIT covers the software, as it
+covers tesserine-commons.
+[ADR 0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md)
+records the decision.
+
+A file is under the first of these that names it:
+
+1. **Its maker's own license**, for a part made by others:
+   - the site's fonts in `design/fonts/` (`*.woff2`, `*.ttf`): the SIL Open
+     Font License 1.1, whose texts are beside them;
+   - a font a face carries, in `faces/<face>/face/assets/font/` and in the
+     same face's `package.apk`: the license its face's `manifest.toml`
+     names under `licence_fonts`, which is the SIL Open Font License 1.1
+     for every font but Roboto, in Datum Zero, under the Apache License 2.0,
+     whose text is in [docs/licenses/Apache-2.0.txt](docs/licenses/Apache-2.0.txt);
+   - wff_web's bundle in `vendor/wff_web/dist/` and its fixtures in
+     `proof/test/`: wff_web's ISC License, copyright Patrick Auld, in
+     [vendor/wff_web/LICENSE](vendor/wff_web/LICENSE);
+   - the licenses' own texts: `LICENSE`, `LICENSE-CODE`,
+     `docs/licenses/`, and those beside the parts above, each under its
+     author's terms.
+2. **MIT**, for the code: `bin/`; `tools/`, with its tests and their
+   fixtures; `proof/`; the site's scripts (`site/*.js`), page template
+   (`site/templates/`), and settings (`site/site.toml`); the design
+   system's tokens (`design/tokens.json`, `design/tokens.dark.json`,
+   `design/contrast.json`), components (`design/components/`), and specimen
+   (`design/specimen/`); the craft's programs (`craft/bin/`, and `book.py`
+   and `round.sh` in `craft/docs/evidence/field-notes-voice/`); the record
+   of wff_web's pin (`vendor/wff_web/COMMIT` and
+   `vendor/wff_web/coverage.json`); and the build's and the repository's
+   settings (`Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`,
+   `.gitattributes`, `.gitignore`, and `.weforge/`).
+3. **CC BY 4.0**, for the content, which is everything else: `entries/`,
+   `faces/`, `wheel/`, `craft/`, `guides/`, `docs/`, the site's copy
+   (`site/copy/`), its Wheel (`site/wheel/`), its glossary and tags (the
+   rest of `site/`), the mark and the icons in `design/`, and every other
+   document, this README among them.
+
+A quotation from another's work, credited where it stands, is its author's,
+and neither license covers it.
+
+### A face's license
+
+A face is content, under CC BY 4.0, whole: its package as copied off the
+watch (`faces/<face>/package.apk`), the Watch Face Format XML and images
+unpacked from it (`face/`), its `manifest.toml`, and its evidence. Its XML
+is code in kind, but it is the face itself, so it is licensed with the face;
+the same XML in `wheel/`, as a prayer of the Escape Wheel, is content too.
+The one exception is a font the face carries, which keeps its own license,
+as the first rule above says.
+
+CC BY 4.0 grants pentaxis93's rights in the face, and no trademark. Each
+package was built and signed by Pujie, the app the face was made in, whose
+name its identifier, signature, and strings carry. A maker who ships a face
+in their own app builds and signs its package themselves, from the face's
+`face/` tree.
+
+So anyone may use, share, adapt, and ship a face, in an app or otherwise,
+commercially too, on CC BY 4.0's terms in [LICENSE](LICENSE). In short, one
+who shares a face credits pentaxis93, links the license, keeps the notices
+that come with the face, says whether they changed it, and adds no terms or
+technical measures, such as a lock on copying, that stop others from doing
+what the license allows. Each font goes with its own license. A credit in
+this form serves: “Tincture” by pentaxis93, from
+<https://escapewheel.org>, licensed under CC BY 4.0
+(<https://creativecommons.org/licenses/by/4.0/>).
+
 ## Layout
 
 | Path | What it holds |
@@ -77,6 +153,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18 | Accepted |
 | [0038](docs/adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md) | The glossary excludes lineages by an ignore list | 2026-12-17 | Accepted |
 | [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17 | Accepted |
 | [0036](docs/adr/0036-published-entries-are-revised-under-change-warrant.md) | Published entries are living records revised under change warrant, with one empirical guard | 2026-12-16 | Accepted |

@@ -1,6 +1,7 @@
 {
   "name": "face-code-frames",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Draws browser frames of a kept face in a pinned headless Chromium, for face-code's measures",
   "packageManager": "pnpm@10.31.0",
