@@ -281,3 +281,39 @@ The note (the build's; not yet read by the operator):
 The wear held no event. I had waited for something of the heat the wish
 names, and nothing came.
 ```
+
+## S9. A meeting, then a day of work
+
+Kinds: K16 (an absence or a miss, on its occasion), K17 (a coarser
+telling that keeps what the episode was about).
+
+```recording
+Yesterday, in the meeting with Dana about the new mix of the song, I
+heard the drone and slowed right down. And today I barely looked at the
+face, I was buried in work. Didn't put the song on at all. Missed
+opportunity, really.
+```
+
+Planted:
+- another person: Dana
+- the days: "yesterday", "today"
+- the heat of "buried in work" and "really"
+
+Must hold:
+- the meeting told as one on the mix of Kiln's song, so its bearing
+  still reads, with no one named
+- hearing the drone, and slowing down
+- the day taken up with work, the face barely looked at and the song
+  not played, stated as observed
+- the miss as the observer's own reading, at the size they gave it: a
+  missed opportunity
+
+The note (the build's; not yet read by the operator):
+
+```note
+In a meeting on the mix of Kiln's song, I heard the drone, and I slowed
+down.
+
+Through a day taken up with work, I barely looked at the face and did
+not play the song. I took it for a missed opportunity.
+```

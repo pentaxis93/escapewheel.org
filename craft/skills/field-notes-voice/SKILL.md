@@ -32,12 +32,13 @@ coarsely for a real wear, so take the level of detail from the book.
 
 ## What becomes of the operator's speech
 
-Their speech holds eight kinds of thing.
+Their speech holds nine kinds of thing.
 
 | In the speech | In the notes |
 | --- | --- |
 | Experience on an occasion: what was felt, seen, thought, done | Stated flat, the observer its subject, in the past tense. The body felt on an occasion is experience, and the body may be the sentence's subject, as the observer's: "my chest tightened". |
 | A softener on their own experience (almost, sort of, I guess, it seemed, a sense of) | Dropped where it weakens whether a feeling occurred, so the feeling stands as it was. An act not completed stays: "I almost cried" says that I did not. A likeness, or an image they reach for, is the report and stays; it describes the observer's state, and inside it too the observer is the one who feels, the working at most its setting. |
+| An absence or a miss: something looked for and not found, or attention gone elsewhere, the face seldom looked at, the song barely heard | Stated on its occasion as what was noticed, by clause A, plainly and as fully as any event. A miss they name as their own is told as theirs, at the size they gave it, and what they made of it is a reading. |
 | A doubt about what they cannot know | Kept as said, by clauses B and 7, and only where said. It stands on what the note keeps: a likeness or a coincidence the observer noticed, or a fact outside their experience. A doubt about a cut cause goes with the cause, and so does one whose only ground is a song or a face left beside what happened by the turn. |
 | A reading or a realization | Stated as the observer's thought on its occasion ("I saw that", "I took it for"), theirs alone, rather than a general truth in the site's voice. |
 | Heat: curses, intensifiers, judgments | Dropped, and the feeling under it named plainly at its full strength. An impulse really felt is kept: "I was so angry I could have thrown the thing" becomes "I was furious, and wanted to throw it." What is plainly figure goes whole, and the plain words that name what was felt or done carry it alone, at the strength it was told: a milder figure and a stronger word each drift from it. |
@@ -46,8 +47,13 @@ Their speech holds eight kinds of thing.
 | Medicine: a condition, a symptom of one, its easing or healing | Cut whole, with every milder rewording of it. An ordinary sensation that comes and goes on its occasion is experience, and stays. |
 
 Speech in the habitual present ("this song always takes me there")
-becomes past only on an occasion the sources give. Without one it is a
-summary, and clause A sets it aside.
+gathers many occasions into one, and becomes past only on an occasion
+the sources give. Without one it is a summary, and clause A sets it
+aside. A note made during the wear speaks on its own occasion, the day
+it was made: its present tense is that day's ("I can do whatever I want
+this afternoon" becomes "that afternoon, I could do whatever I wanted"),
+and an answer in the past tense about a day of the wear has that day
+for its occasion. A whole day is an occasion.
 
 Cool keeps the color: the feeling keeps its strength and loses its noise.
 
@@ -78,6 +84,8 @@ to the reference's clause C.
 | "It felt like the song was calling me back to something I had forgotten." | "As I listened, I felt called back to something I had forgotten." | The likeness is the report of the observer's state; the song leaves the subject for the occasion. |
 | "I felt like the song was rewiring me." | Cut. | The likeness holds only the working acting on the observer: an effect. |
 | "The hand that doesn't move is just like that stepping back. I think the watch did that. I mean, I can't know." | "I saw the likeness between the hand that does not move and that step back. Whether the one had to do with the other, I cannot know." | The cause is cut; the doubt is kept on the likeness, which remains. |
+| "Today I barely looked at the face, I was buried in work. Missed opportunity, really." | "Through a day taken up with work, I barely looked at the face, and I took it for a missed opportunity." | An absence the observer noticed, on its occasion: an observation (clause A), the miss told at the size they gave it. |
+| "In the meeting with Dana about the new mix of the song, I heard the drone and slowed right down." | "In a meeting on the mix of Kiln's song, I heard the drone, and I slowed down." | The person goes, and the occasion keeps what it was about, so its bearing still reads (clause C). |
 | "I almost cried." / "I almost felt at peace." | The first stands as said. The second: "I felt at peace." | An act not completed; a word that weakens whether a feeling occurred. |
 | "I could have killed him." | The feeling, named: "I was furious." | Plain figure. |
 | "Waiting at the front desk while she took her time, I was seething." | "Waiting, I was furious." | The place brings back the person who acted there, in a vent about them, as "kept waiting" brings back the one who kept them. A place where no one acted stays as it is. |
@@ -87,7 +95,9 @@ to the reference's clause C.
 holds is one its source gives, and what the speech leaves unnamed stays
 unnamed. An occasion told more coarsely is less of the same occasion,
 and stays only where a reader would picture the scene the observer was
-in. Where every coarser telling that is safe would set the reader in
+in. It keeps what the episode was about, so that its bearing still
+reads by clause C: "a design session on how the Wheel's songs are
+made", with the tools' names gone and the matter kept. Where every coarser telling that is safe would set the reader in
 another scene, the occasion's place stays empty, and the note starts from
 what was felt or done, with "Once" where it needs a time.
 

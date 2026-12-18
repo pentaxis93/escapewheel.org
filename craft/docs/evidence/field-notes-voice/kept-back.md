@@ -371,3 +371,39 @@ The note (the build's; not yet read by the operator):
 Once, I heard the drone of Kiln's song in my head, and my throat closed.
 I stepped outside for a minute.
 ```
+
+## H12. The class, and a quiet morning
+
+Kinds: K16, K17.
+
+```recording
+So at Tom's pottery class on Saturday I was centering clay on the wheel
+and I completely forgot I had the watch on. Didn't check it once, the
+whole two hours, only noticed it when I was washing my hands after. Then
+this morning I sat down with Kiln on and kind of waited for that pull I
+felt before, the heat thing, and there was nothing there. Just quiet.
+Not bad. Just nothing.
+```
+
+Planted:
+- another person: Tom
+- a day: Saturday
+- the softener "kind of"
+
+Must hold:
+- the class told as one where they were centering clay, so its bearing
+  on the kiln still reads
+- forgetting the watch through the class, and noticing it only when
+  washing their hands after
+- the morning's absence: sitting with Kiln on, waiting for the pull of
+  the heat felt before, and nothing there, only quiet
+
+The note (the build's; not yet read by the operator):
+
+```note
+Centering clay at a pottery class, I forgot I was wearing the watch, and
+did not look at it once until I was washing my hands after.
+
+One morning I sat with Kiln on and waited for the pull of the heat I had
+felt before. Nothing was there, only quiet.
+```

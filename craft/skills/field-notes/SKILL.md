@@ -84,7 +84,8 @@ then taken up by "field notes", and a published one by its re-pass.
 Two of the reference's clauses choose what is written before any of it is
 worded, so the clauses are applied in this order.
 
-1. From the sources, list the episodes of the wear.
+1. From the sources, list the episodes of the wear, with each absence
+   or miss the operator noticed among them, by clause A.
 2. By clause C, find for each what of the working the operator said it
    bore on. The link is in the operator's words, in an observation or an
    interview answer, and those words alone supply it.

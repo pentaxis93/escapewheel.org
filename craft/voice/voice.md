@@ -441,9 +441,29 @@ what it was noticed against: a baseline, an expectation, or an earlier
 working. A summary of how the wear felt is a verdict, and the notes hold
 observations.
 
+What was noticed may be an absence: nothing there to notice where
+something was looked for, or the observer's own attention gone
+elsewhere, the face seldom looked at and the song barely heard. Noticed
+on its occasion, an absence is an observation like any other, and a
+miss the observer names as their own is told as plainly as anything
+they did, at the size they gave it. An occasion may be a whole day of
+the wear. A note made during the wear speaks on its own occasion, the
+day it was made, and a summary is speech that gathers occasions into a
+habit, with none of them given.
+
 - Reason for "where one was given": the operator's decision of 8
   December 2026: most observations come with nothing they were noticed
   against, and a note holds what was observed, with nothing supplied.
+- Reason for the absence: the operator's decision of 18 December 2026:
+  the absences matter, above all the observer's own failure to pay
+  attention, and a public record that drops that disclosure is less
+  honest than the wear.
+- Passes, for the absence: Azimuth: "One afternoon while I was wearing
+  Azimuth, nothing special happened and there was nothing specific to
+  notice—only an absence of constraint rather than anything present."
+- Fails, made up, for the absence: a wear's notes that keep the evening
+  the song moved the observer, and leave out the day they noted that
+  they had barely looked at the face.
 - Fails: Salt & Void, as it stood before its re-pass of voice: "I felt
   noticeably lighter, more energized, and in less pain." It was cut in
   that re-pass, and the entry holds no Field notes.
@@ -482,7 +502,9 @@ A note says what of the working it was observed against: its archetype,
 its statement, its face, its song, or its place in the Wheel. The link is
 stated as the observer's own, a correspondence they noticed, with its
 cause unspoken. The notes hold the episodes that bear on the working,
-each by the link it truly had.
+each by the link it truly had. An occasion told more coarsely, for
+privacy or for brevity, keeps what the episode was about, so that its
+link still reads: the names go, and the matter stays.
 
 The song stands in that list by the operator's decision of 4 December
 2026, which adds it to the four that the decision of 3 December named: a
@@ -494,6 +516,13 @@ the song is a real one, and stands with the rest.
   that re-pass.
 - Passes: Cupel: "I found myself performing the exact operation of the
   archetype".
+- The matter kept in a coarser telling stands by the operator's decision
+  of 18 December 2026, for the reason given under clause A: the public
+  record keeps what the wear held.
+- Passes, for the coarser telling: Azimuth: "In a design session on how
+  the Wheel's songs are made, I set aside preserving existing idioms".
+- Fails, made up, for the coarser telling: "In a meeting about work",
+  where the meeting was on the mix of the working's song.
 
 This clause stands beside the rule that the notes end at the
 observation. The line between them: the observer says that a thing stood
