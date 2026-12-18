@@ -538,4 +538,5 @@ Every sample passes whole. The judge named as close calls S9's "I took
 it for a missed opportunity", the speaker's word at their size, and
 H12's "the working's own archetype" for "that's the whole working",
 which leans on `intent.md`'s name for the working. The page for the
-operator, S9 and H12 as rendered, goes to them through the liaison.
+operator, S9 and H12 as rendered, went to them through the liaison on
+18 December 2026. They marked neither note, a pass for both.
