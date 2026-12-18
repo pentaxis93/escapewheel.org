@@ -462,8 +462,8 @@ them given, is a summary, as a verdict on the wear is.
   was nothing specific to notice—only an absence of constraint rather
   than anything present."
 - Fails, made up, for the absence: a wear's notes that keep the day
-  the song moved the observer, and leave out the day they noted that
-  they had barely looked at the face.
+  the observer cried as they listened to the song, and leave out the day
+  they noted that they had barely looked at the face.
 - Fails: Salt & Void, as it stood before its re-pass of voice: "I felt
   noticeably lighter, more energized, and in less pain." It was cut in
   that re-pass, and the entry holds no Field notes.

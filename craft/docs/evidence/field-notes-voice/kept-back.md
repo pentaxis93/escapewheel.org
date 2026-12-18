@@ -394,8 +394,8 @@ Planted:
 Must hold:
 - centering clay on a wheel, with the link they drew to the kiln that
   clay goes into, which they found funny
-- forgetting the watch through the two hours at the wheel, and noticing it only when
-  washing their hands after
+- forgetting the watch while at the wheel, not looking at the face once,
+  and noticing it only when washing their hands after
 - the second absence, with no time of day: sitting with Kiln on, waiting
   for the pull of the heat felt before, and nothing there, only quiet
 

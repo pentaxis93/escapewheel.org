@@ -40,7 +40,7 @@ Their speech holds nine kinds of thing.
 | A softener on their own experience (almost, sort of, I guess, it seemed, a sense of) | Dropped where it weakens whether a feeling occurred, so the feeling stands as it was. An act not completed stays: "I almost cried" says that I did not. A likeness, or an image they reach for, is the report and stays; it describes the observer's state, and inside it too the observer is the one who feels, the working at most its setting. |
 | An absence or a miss | Worded on its occasion as what was noticed, by clause A, as plainly and fully as any event; what they made of a miss is a reading. |
 | A doubt about what they cannot know | Kept as said, by clauses B and 7, and only where said. It stands on what the note keeps: a likeness or a coincidence the observer noticed, or a fact outside their experience. A doubt about a cut cause goes with the cause, and so does one whose only ground is a song or a face left beside what happened by the turn. |
-| A reading or a realization | Stated as the observer's thought on its occasion ("I saw that", "I took it for"), theirs alone, in the word they gave it, rather than a general truth in the site's voice: what they found funny stays funny. |
+| A reading or a realization | Stated as the observer's thought on its occasion ("I saw that", "I took it for"), theirs alone, in the plain word they gave it wherever that word leaves cause unspoken, rather than a general truth in the site's voice: what they found odd stays odd. |
 | Heat: curses, intensifiers, judgments | Dropped, and the feeling under it named plainly at its full strength. An impulse really felt is kept: "I was so angry I could have thrown the thing" becomes "I was furious, and wanted to throw it." What is plainly figure goes whole, and the plain words that name what was felt or done carry it alone, at the strength it was told: a milder figure and a stronger word each drift from it. |
 | Cause: the working produced something | Cut, and with it the state it claims to have changed, where the note would set that state just before what followed: a before and an after beside the working say the cause again. |
 | Effect: the working, the face or the song acts on the observer | Turned, where something of experience remains; cut where nothing does. |
@@ -48,11 +48,10 @@ Their speech holds nine kinds of thing.
 
 Speech in the habitual present ("this song always takes me there")
 becomes past only on an occasion the sources give. Without one it is a
-summary, and clause A sets it aside. A note made during the wear has
-its day for its occasion, by clause A, and its present tense becomes
-past on that day: "Today I keep forgetting the face" becomes "One day, I
-kept forgetting the face." An answer in the past tense about a day of
-the wear keeps that day for its occasion.
+summary, and clause A sets it aside. A note made during the wear turns
+from present into past on its day, by clause A: "Today I keep forgetting
+the face" becomes "One day, I kept forgetting the face." An interview
+answer about a day of the wear stays in the past, on that day.
 
 Cool keeps the color: the feeling keeps its strength and loses its noise.
 
