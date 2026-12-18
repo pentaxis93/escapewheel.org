@@ -90,12 +90,15 @@ for each casting, as `AGENTS.md` lays them out (`<number>-<name>`, then
 keeping a song's cover and gathering its package, and a song send or
 repeat. For a placement request about a named published
 casting, say in one line that the placement is the site's and end there.
-For other acts that call for an unpublished casting, choose that casting.
+A formulation takes the station's casting at stage `forming`; where every
+casting stands past `forming`, it begins a further casting, and the
+circle makes its folder once the operator names it, by step 4. For other
+acts that call for an unpublished casting, choose that casting.
 Where several castings fit the request, ask which before going on.
 `workings/<number>-<name>` in every skill means that casting's folder.
 Treat each other casting as another working. Where all castings are
-published and the act needs an unpublished one, say so in one line.
-The city lays each further casting's folder before its circle.
+published and an act other than a formulation needs an unpublished one,
+say so in one line.
 
 **A bare wish.** A held message that is a `THIS MY WISH ...` statement with
 nothing above or below it is how the operator begins a build. Read the
@@ -134,12 +137,15 @@ station after it is the next the published Wheel lists, numbered as
 sequence turns to the Hub's first, № 0.
 
 At that station, a casting at stage `forming` is the next casting. A
-station with no folder here is cast for the first time, and step 4 lays
-its folder. Where every casting of the station is past `forming`, the
-next is a further casting, whose folder the city lays, as **A working
-cast again** says; until it is laid, name the casting due in one line.
-The opening ends there, and the circle opens on it once its folder
-stands, or on another casting the operator chooses.
+station with no folder here is cast for the first time. Where every
+casting of the station is past `forming`, the next is a further casting,
+as **A working cast again** says. A new casting, the first or a further
+one, takes its folder when the operator names it: offer it as the
+casting due, and the operator names that one or the one their
+discernment chooses. Step 4 then makes its folder. This is the
+operator's decision of 18 December 2026: a folder holds only what
+follows from the casting's name, and the operator names the casting in
+their first move of every opening, so the folder is made at the naming.
 
 **The voice reference.** An act that writes site prose for an entry is a
 formulation, a build, an interview, the re-pass, a return to place, or a
@@ -252,12 +258,17 @@ the gathering** in `archetypal-invocation`'s `references/placement.md`.
 On a return, follow **Bring it true later**, taking the finished forms
 from their entry files where the checked returns are no longer at hand.
 
-**A new working's folder.** Where the act is a formulation and its station
-has no folder here yet, lay it now, or, where the act waits on the
-operator's word, once that word makes the act a formulation. Make
-`workings/<number>-<name>/`, the number unpadded and the name in lowercase
-kebab case with diacritics dropped (`10-sunnata`), with this
-`working.toml`, and commit it:
+**A new working's folder.** Where the act is a formulation on a new
+casting, a station's first or a further one, make its folder once the
+operator names the casting: now, where the held message named it, and
+else once the operator's word names the casting offered as due or
+another. The orientation and the act below follow the naming, on the
+casting named. The folder is `workings/<number>-<name>/`, with the casting's
+whole name: for a station's first casting, the number unpadded and the
+name in lowercase kebab case with diacritics dropped (`10-sunnata`), and
+for a further casting, that name with its casting's number added, as
+`AGENTS.md` lays the castings out (`9-vyana-4` after `9-vyana-3`). Give
+the folder this `working.toml`, and commit it:
 
 ```toml
 number = <number>

@@ -22,8 +22,10 @@ escapewheel.org.
 **The opening.** `circle-opening` begins every circle: it brings the
 repository and the craft current, finds the working and the act, and seals
 what an earlier circle left unsealed. Then it loads the act's skills and
-files, and for a formulation it orients the circle in the published
-Wheel. A build's renderers orient themselves, each in its own context.
+files. For a formulation on a new casting, a station's first or a further
+one, it makes the casting's folder once the operator names the casting,
+and for every formulation it orients the circle in the published Wheel.
+A build's renderers orient themselves, each in its own context.
 Resolve an ambiguous casting first. A send alone ends with its result. For an unpublished casting, compare the
 commits that saved the parts with the logged close, even on a clean
 checkout.
