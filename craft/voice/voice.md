@@ -461,7 +461,7 @@ them given, is a summary, as a verdict on the wear is.
 - Passes, for the absence: Azimuth: "nothing special happened and there
   was nothing specific to notice—only an absence of constraint rather
   than anything present."
-- Fails, made up, for the absence: a wear's notes that keep the evening
+- Fails, made up, for the absence: a wear's notes that keep the day
   the song moved the observer, and leave out the day they noted that
   they had barely looked at the face.
 - Fails: Salt & Void, as it stood before its re-pass of voice: "I felt
@@ -504,8 +504,8 @@ stated as the observer's own, a correspondence they noticed, with its
 cause unspoken. The notes hold the episodes that bear on the working,
 each by the link it truly had. An occasion told more coarsely, for
 privacy or for brevity, keeps what the episode was about, so that its
-link still reads: the names go, and the matter stays wherever it is
-itself safe to tell.
+link still reads: the names go, and the matter stays wherever telling
+it is safe.
 
 The song stands in that list by the operator's decision of 4 December
 2026, which adds it to the four that the decision of 3 December named: a

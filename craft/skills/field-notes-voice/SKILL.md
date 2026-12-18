@@ -40,7 +40,7 @@ Their speech holds nine kinds of thing.
 | A softener on their own experience (almost, sort of, I guess, it seemed, a sense of) | Dropped where it weakens whether a feeling occurred, so the feeling stands as it was. An act not completed stays: "I almost cried" says that I did not. A likeness, or an image they reach for, is the report and stays; it describes the observer's state, and inside it too the observer is the one who feels, the working at most its setting. |
 | An absence or a miss | Worded on its occasion as what was noticed, by clause A, as plainly and fully as any event; what they made of a miss is a reading. |
 | A doubt about what they cannot know | Kept as said, by clauses B and 7, and only where said. It stands on what the note keeps: a likeness or a coincidence the observer noticed, or a fact outside their experience. A doubt about a cut cause goes with the cause, and so does one whose only ground is a song or a face left beside what happened by the turn. |
-| A reading or a realization | Stated as the observer's thought on its occasion ("I saw that", "I took it for"), theirs alone, rather than a general truth in the site's voice. |
+| A reading or a realization | Stated as the observer's thought on its occasion ("I saw that", "I took it for"), theirs alone, in the word they gave it, rather than a general truth in the site's voice: what they found funny stays funny. |
 | Heat: curses, intensifiers, judgments | Dropped, and the feeling under it named plainly at its full strength. An impulse really felt is kept: "I was so angry I could have thrown the thing" becomes "I was furious, and wanted to throw it." What is plainly figure goes whole, and the plain words that name what was felt or done carry it alone, at the strength it was told: a milder figure and a stronger word each drift from it. |
 | Cause: the working produced something | Cut, and with it the state it claims to have changed, where the note would set that state just before what followed: a before and an after beside the working say the cause again. |
 | Effect: the working, the face or the song acts on the observer | Turned, where something of experience remains; cut where nothing does. |
@@ -48,11 +48,11 @@ Their speech holds nine kinds of thing.
 
 Speech in the habitual present ("this song always takes me there")
 becomes past only on an occasion the sources give. Without one it is a
-summary, and clause A sets it aside. What a note made during the wear
-tells of that day is on its occasion, by clause A, so its present tense
-becomes past on that day: "Today the ring feels slow to me" becomes "One
-day, the ring felt slow to me." So does an answer in the past tense
-about a day of the wear.
+summary, and clause A sets it aside. A note made during the wear has
+its day for its occasion, by clause A, and its present tense becomes
+past on that day: "Today I keep forgetting the face" becomes "One day, I
+kept forgetting the face." An answer in the past tense about a day of
+the wear keeps that day for its occasion.
 
 Cool keeps the color: the feeling keeps its strength and loses its noise.
 
@@ -83,8 +83,8 @@ to the reference's clause C.
 | "It felt like the song was calling me back to something I had forgotten." | "As I listened, I felt called back to something I had forgotten." | The likeness is the report of the observer's state; the song leaves the subject for the occasion. |
 | "I felt like the song was rewiring me." | Cut. | The likeness holds only the working acting on the observer: an effect. |
 | "The hand that doesn't move is just like that stepping back. I think the watch did that. I mean, I can't know." | "I saw the likeness between the hand that does not move and that step back. Whether the one had to do with the other, I cannot know." | The cause is cut; the doubt is kept on the likeness, which remains. |
-| "Today I barely looked at the face, I was buried in work. Missed opportunity, really." | "Through a day taken up with work, I barely looked at the face, and I took it for a missed opportunity." | An absence the observer noticed, on its occasion: an observation (clause A), the miss told at the size they gave it. |
-| "In the meeting with Dana about the new mix of the song, I heard the drone and slowed right down." | "In a meeting on the mix of Kiln's song, I heard the drone, and I slowed down." | The person goes, and the occasion keeps what it was about, so its bearing still reads (clause C). |
+| "Today I'm barely looking at the face, I'm buried in work. Missed opportunity, really." | "Through a day taken up with work, I barely looked at the face, and I took it for a missed opportunity." | An absence the observer noticed, on its occasion: an observation (clause A), the miss told at the size they gave it. |
+| "Yesterday, mixing the song at Harbor Sound on the new desk, I heard the drone and slowed right down." | "Working on the mix of Kiln's song, I heard the drone, and I slowed down." | The place, the desk and the day go, and the occasion keeps what it was about, where that passes the filter, so its bearing still reads (clause C). |
 | "I almost cried." / "I almost felt at peace." | The first stands as said. The second: "I felt at peace." | An act not completed; a word that weakens whether a feeling occurred. |
 | "I could have killed him." | The feeling, named: "I was furious." | Plain figure. |
 | "Waiting at the front desk while she took her time, I was seething." | "Waiting, I was furious." | The place brings back the person who acted there, in a vent about them, as "kept waiting" brings back the one who kept them. A place where no one acted stays as it is. |

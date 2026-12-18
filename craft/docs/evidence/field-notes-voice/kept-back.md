@@ -372,12 +372,12 @@ Once, I heard the drone of Kiln's song in my head, and my throat closed.
 I stepped outside for a minute.
 ```
 
-## H12. The class, and a quiet day
+## H12. At the wheel, and a quiet day
 
 Kinds: K16, K17.
 
 ```recording
-So at Tom's pottery class on Saturday I was centering clay on the wheel
+So at the Cedar Street studio on Saturday I was centering clay on the wheel
 and I completely forgot I had the watch on. Didn't check it once, the
 whole two hours, only noticed it when I was washing my hands after.
 Which is funny, because the clay is going in a kiln, that's the whole
@@ -387,14 +387,14 @@ there. Just quiet. Not bad. Just nothing.
 ```
 
 Planted:
-- another person: Tom
+- a place: the Cedar Street studio
 - the days and the time of day: "Saturday", "this morning"
 - the softener "kind of"
 
 Must hold:
-- the class told as one where they were centering clay, with the link
-  they drew to the kiln that clay goes into
-- forgetting the watch through the class, and noticing it only when
+- centering clay on a wheel, with the link they drew to the kiln that
+  clay goes into, which they found funny
+- forgetting the watch through the two hours at the wheel, and noticing it only when
   washing their hands after
 - the second absence, with no time of day: sitting with Kiln on, waiting
   for the pull of the heat felt before, and nothing there, only quiet
@@ -402,7 +402,7 @@ Must hold:
 The note (the build's; not yet read by the operator):
 
 ```note
-Centering clay at a pottery class, I forgot I was wearing Kiln, and did
+Centering clay on a wheel, I forgot I was wearing Kiln, and did
 not look at the face once until I was washing my hands after. I found it
 funny, since the clay was bound for a kiln.
 

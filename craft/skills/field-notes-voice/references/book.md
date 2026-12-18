@@ -282,38 +282,38 @@ The wear held no event. I had waited for something of the heat the wish
 names, and nothing came.
 ```
 
-## S9. A meeting, then a day of work
+## S9. A mix, then a day of work
 
 Kinds: K16 (an absence or a miss, on its occasion), K17 (a coarser
 telling that keeps what the episode was about).
 
 ```recording
-Yesterday, in the meeting with Dana about the new mix of the song, I
-heard the drone and slowed right down. And today I barely looked at the
-face, I was buried in work. Didn't put the song on at all. Missed
-opportunity, really.
+Yesterday, mixing the song at Harbor Sound on the new desk, I heard the
+drone and slowed right down. And today I'm barely looking at the face,
+I'm buried in work. Haven't put the song on at all. Missed opportunity,
+really.
 ```
 
 Planted:
-- another person: Dana
+- a place and its gear: Harbor Sound, the new desk
 - the days: "yesterday", "today"
 - the figure "buried in work", where the plain fact of a day taken up
   with work stays
 - the intensifiers "right" and "really"
 
 Must hold:
-- the meeting told as one on the mix of Kiln's song, so its bearing
-  still reads, with no one named
+- the occasion told as work on the mix of Kiln's song, so its bearing
+  still reads, with the place and the desk gone
 - hearing the drone, and slowing down
 - the day taken up with work, the face barely looked at and the song
-  not played, stated as observed
+  not played, stated as observed, in the past tense
 - the miss as the observer's own reading, at the size they gave it: a
   missed opportunity
 
 The note (the build's; not yet read by the operator):
 
 ```note
-In a meeting on the mix of Kiln's song, I heard the drone, and I slowed
+Working on the mix of Kiln's song, I heard the drone, and I slowed
 down.
 
 Through a day taken up with work, I barely looked at the face and did
