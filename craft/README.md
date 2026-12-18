@@ -17,8 +17,10 @@ act gathers the face and completes the working's placement in the
 Wheel's graph, whose ground the formulation found. It saves the
 placement in `entry/placement.toml` and gives it with the ready parts.
 The face alone decides when the working is `built`. A kept song can
-arrive before or after the face. A request to send or repeat the song
-calls for step 4 of `circle-closing` alone.
+arrive before or after the face. Once both stand, the song and its lyrics
+go to the operator's phone, within the circle, by step 4 of
+`circle-closing`. A request to send or repeat the song calls for that
+step alone.
 
 The operator wears the face and notes what the wear brings, asking,
 when they want, what something is. An interview follows the wear and
@@ -45,7 +47,7 @@ The circle:
 | Skill | Its act |
 | --- | --- |
 | `circle-opening` | opens a circle: finds the working and the act, and loads what the act needs |
-| `circle-closing` | writes what the circle made, including `formulation-insights.md` from a thread returned at the lock, records a wear's close where needed, logs the circle, commits and pushes, and sends the newly ready song to the operator's phone |
+| `circle-closing` | writes what the circle made, including `formulation-insights.md` from a thread returned at the lock, records a wear's close where needed, logs the circle, commits and pushes, and sends a newly ready song whose send still waits; its step 4 is the send to the operator's phone |
 | `working-note` | keeps one observation from the wear, as the operator said it |
 | `wear-interview` | gathers, after the wear, what its Field notes still lack, and records the wear's close |
 | `field-notes` | writes the private and the public Field notes, as the interview's second half, and a published working's again; records the wear's close where nothing has |

@@ -226,8 +226,8 @@ it. Leave their send to the operator's word.
 | a send | `circle-closing`, whose step 4 is the act |
 | a return | whichever the request calls for; for a request about a song, `archetypal-invocation` |
 
-`pujie-sigils` and `suno-sigils` are loaded as `archetypal-invocation`
-says.
+`pujie-sigils`, `suno-sigils`, and `circle-closing` for the song's send
+at readiness are loaded as `archetypal-invocation` says.
 
 **The working's own files.**
 
