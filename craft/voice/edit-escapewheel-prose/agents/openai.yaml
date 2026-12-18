@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edit Escape Wheel Prose"
+  short_description: "Edit escapewheel.org in the voice of its best pages"
+  default_prompt: "Use $edit-escapewheel-prose to read this page as a first-time visitor and help me revise it in context."
