@@ -95,6 +95,7 @@ bears 9:
 |---|---|---|
 | 0 | `faces/salt-and-void/`, with its evidence | re-send |
 | 0 | `faces/isobar/` | original |
+| 0 | `faces/azimuth/` | original |
 | 1 | `faces/panthera/` | original |
 | 1 | `faces/marrow/` | original |
 | 2 | `faces/datum-zero/` | re-send |
@@ -217,7 +218,7 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
   in those names.
 - **Each face that draws text carries its font.** Datum Zero carries Roboto,
   Meniscus carries Montserrat, Nadir carries DM Mono, Cupel carries
-  Cormorant Garamond, Athanor carries Cinzel, Thermal carries Jost,
+  Cormorant Garamond, Athanor carries Cinzel, Thermal and Azimuth carry Jost,
   Unison carries DM Serif Display and Albert Sans, Diaphane carries
   Manrope, Isobar carries IBM Plex Sans, Diastole carries Fraunces
   and Spectral, Lamina carries Outfit, Tryst carries Bodoni Moda for

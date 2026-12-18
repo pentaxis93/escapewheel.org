@@ -33,6 +33,32 @@ at = "section 12.2, opening paragraph"
 rung = 2
 
 [[term]]
+name = "Gnomon"
+forms = ["gnomon"]
+definition = "The part of a sundial that casts the shadow ([Epact, glossary](https://www.mhs.ox.ac.uk/epact/glossary.php?FirstID=80&RecordsAtATime=1))."
+lineage = "horology"
+sealed = "914d2ada36ae"
+
+[[term.source]]
+cite = "History of Science Museum, Oxford, Epact: Scientific Instruments of Medieval and Renaissance Europe, glossary"
+url = "https://www.mhs.ox.ac.uk/epact/glossary.php?FirstID=80&RecordsAtATime=1"
+at = "Entry for gnomon"
+rung = 2
+
+[[term]]
+name = "Spirit level"
+forms = ["spirit level"]
+definition = "An instrument that uses the position of a bubble in a liquid to show inclination. In a properly adjusted circular level, the bubble sits inside a centered circle when the instrument is level ([Elesa+Ganter, technical information on bull’s-eye levels](https://www.elesa-ganter.com/en/TechnicalDataWWW/technical-information-td-022-art-001--1))."
+lineage = "physics"
+sealed = "d0fd0728175b"
+
+[[term.source]]
+cite = "Elesa+Ganter, “Bull’s eye levels and screw-on levels”"
+url = "https://www.elesa-ganter.com/en/TechnicalDataWWW/technical-information-td-022-art-001--1"
+at = "Definition of terms and The function"
+rung = 1
+
+[[term]]
 name = "Ākāśa"
 forms = ["ākāśa", "ākāsa"]
 definition = "Sanskrit, from *ā* and *kāś*, literally 'shining forth', the illuminated space; in Pāli *ākāsa*, \"air, sky, atmosphere; space\" ([Pali Text Society, *Pali-English Dictionary*, s.v. *ākāsa*](https://dsal.uchicago.edu/cgi-bin/app/pali_query.py?qs=%C4%81k%C4%81sa&searchhws=yes&matchtype=exact)). According to the commentaries it is of two kinds: limited space, the space element, which delimits matter; and endless space, the object of the first immaterial absorption, the sphere of boundless space ([Nyanatiloka, *Buddhist Dictionary*, s.v. *ākāsa*](https://www.palikanon.com/english/wtb/a/akasa.htm)). Here Diaphane's formulation names it among the spatial metaphors of open sky, which it sets aside because they invite mental picturing."

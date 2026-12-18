@@ -1,0 +1,299 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.12f"/>
+   <Metadata key="VERSION_CODE" value="3897"/>
+   <Scene>
+      <Group alpha="0" height="188" name="Ambient Solar Shadow" pivotX="0.5" pivotY="1.0" width="2" x="239" y="52">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="188" name="Ambient Gnomon Hairline - automation" pivotX="0.5" pivotY="1.0" width="2" x="0" y="0">
+            <Transform mode="TO" target="angle" value="((((((((([HOUR_0_23] * 60.0) + [MINUTE])) / 1440.0)) * 360.0) + 180.0)) % 360.0)"/>
+            <Group height="188" name="Ambient Gnomon Hairline" pivotX="0.5" pivotY="1.0" width="2" x="0" y="0">
+               <PartDraw alpha="216" height="188" width="2" x="0" y="0">
+                  <Line endX="1.0" endY="0.80000687" startX="1.0" startY="188.0">
+                     <Transform target="startY" value="(0.0) * ((0.58 + (0.42 * ((1.0 - abs(cos(((((((([HOUR_0_23] * 60.0) + [MINUTE])) / 1440.0)) * 2.0) * 3.141592653589793)))))))) + 188.0"/>
+                     <Transform target="endY" value="(-187.2) * ((0.58 + (0.42 * ((1.0 - abs(cos(((((((([HOUR_0_23] * 60.0) + [MINUTE])) / 1440.0)) * 2.0) * 3.141592653589793)))))))) + 188.0"/>
+                     <Stroke cap="ROUND" color="#FF4D7184" thickness="2.25"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group alpha="0" height="480" name="Ambient Dial" pivotX="0.5" pivotY="0.5" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="476" name="Ambient Dial - 0" width="476" x="2" y="2">
+            <Image resource="a9c66fe39b2944178b380147c1bb862b_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="378" name="Ambient Mark Encodings" pivotX="0.5" pivotY="0.5" width="378" x="51" y="51">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="13" name="Ambient Mark Encodings - 0" width="16" x="99" y="20">
+            <Image resource="d502eb12123642b4b6cc26bc39832871_d"/>
+         </PartImage>
+         <PartImage height="10" name="Ambient Mark Encodings - 1" width="16" x="184" y="27">
+            <Image resource="ff8ae2ecdee84d7080f3ae41c2e7e6de_d"/>
+         </PartImage>
+         <PartImage height="11" name="Ambient Mark Encodings - 2" width="14" x="211" y="72">
+            <Image resource="412572fac54c4479a2f4a3f647eb52f5_d"/>
+         </PartImage>
+         <PartImage height="5" name="Ambient Mark Encodings - 3" width="28" x="175" y="88">
+            <Image resource="3ec38613fcc440de8188ed073beae2b0_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Mark Encodings - 4" width="28" x="175" y="98">
+            <Image resource="97c75313f2594b12b94ea1d58af097f0_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Mark Encodings - 5" width="30" x="174" y="108">
+            <Image resource="c3226269ef6d4f8c9579a0a80b0464f2_d"/>
+         </PartImage>
+         <PartImage height="13" name="Ambient Mark Encodings - 6" width="12" x="286" y="114">
+            <Image resource="9a647e4385a9473c804fde09ccf15dc1_d"/>
+         </PartImage>
+         <PartImage height="5" name="Ambient Mark Encodings - 7" width="30" x="174" y="117">
+            <Image resource="82bdde352caa4822837e59ab3af7b40f_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Mark Encodings - 8" width="40" x="169" y="127">
+            <Image resource="5ee599f273dc4c0399bdf6f93e966eee_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Mark Encodings - 9" width="12" x="323" y="131">
+            <Image resource="5bdb107496e942f5815e9dedb8875a33_d"/>
+         </PartImage>
+         <PartImage height="5" name="Ambient Mark Encodings - 10" width="16" x="181" y="136">
+            <Image resource="d1fc39d6897a4fcdb237fbdbc26e8175_d"/>
+         </PartImage>
+         <PartImage height="4" name="Ambient Mark Encodings - 11" width="22" x="178" y="146">
+            <Image resource="5cc37c2f2321415fa4af7c59dd4288b6_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Mark Encodings - 12" width="11" x="19" y="198">
+            <Image resource="e443b0417ce44cb2b6b5e3fe550642f9_d"/>
+         </PartImage>
+         <PartImage height="14" name="Ambient Mark Encodings - 13" width="12" x="313" y="234">
+            <Image resource="75839012ea0c49c0829e0fc1cc0032da_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Mark Encodings - 14" width="14" x="37" y="278">
+            <Image resource="41f0c1603b084c8288a750fe19e341ad_d"/>
+         </PartImage>
+         <PartImage height="12" name="Ambient Mark Encodings - 15" width="14" x="241" y="301">
+            <Image resource="52cc851ec85d45c18c4f2255472ebbc7_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="33" name="Ambient Time" pivotX="0.5" pivotY="-1.4545455" width="82" x="199" y="288">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="61" name="Civil Time Readout" pivotX="0.5" pivotY="0.5" width="184" x="-51" y="-14">
+            <Group height="61" name="Civil Time Readout - fill" width="184" x="0" y="0">
+               <PartText alpha="244" height="61" width="184" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FFD2E3E8" family="jost_regular_v20" size="72">
+                        <Template>%s:%s
+                           <Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])"/>
+                           <Parameter expression="[MINUTE_Z]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="484" name="Dial Plate" pivotX="0.5" pivotY="0.5" width="484" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="480" name="Dial Plate - 0" width="480" x="2" y="2">
+            <Image resource="8caecb450d3945e988982524a700730d_d"/>
+         </PartImage>
+      </Group>
+      <Group height="373" name="Solar Field" pivotX="0.5" pivotY="0.50402147" width="72" x="204" y="52">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="73" name="Afternoon Sun Halo - automation" pivotX="0.5" pivotY="-1.5342466" width="72" x="0" y="300">
+            <Transform mode="TO" target="angle" value="((((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 360.0) + 180.0)) % 360.0)"/>
+            <Group height="73" name="Afternoon Sun Halo" pivotX="0.5" pivotY="-1.5666676" width="72" x="0" y="0">
+               <PartDraw alpha="49" height="73" width="72" x="0" y="0">
+                  <Transform target="alpha" value="((0.08 + (0.14 * ((0.5 - (0.5 * cos(((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="73.0" width="72.0" x="0.0" y="0.0">
+                     <Fill color="#FFF7DF92"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="49" name="Afternoon Sun Bloom - automation" pivotX="0.5" pivotY="-2.5306122" width="48" x="12" y="312">
+            <Transform mode="TO" target="angle" value="((((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 360.0) + 180.0)) % 360.0)"/>
+            <Group height="49" name="Afternoon Sun Bloom" pivotX="0.5" pivotY="-2.599998" width="48" x="0" y="0">
+               <PartDraw alpha="76" height="49" width="48" x="0" y="0">
+                  <Transform target="alpha" value="((0.12 + (0.22 * ((0.5 - (0.5 * cos(((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="49.0" width="48.0" x="0.0" y="0.0">
+                     <Fill color="#FFF9E7A8"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="27" name="Afternoon Sun Core - automation" pivotX="0.5" pivotY="-5.0" width="28" x="22" y="323">
+            <Transform mode="TO" target="angle" value="((((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 360.0) + 180.0)) % 360.0)"/>
+            <Group height="27" name="Afternoon Sun Core" pivotX="0.5000003" pivotY="-5.136365" width="28" x="0" y="0">
+               <PartDraw alpha="185" height="27" width="28" x="0" y="0">
+                  <Transform target="alpha" value="((0.3 + (0.52 * ((0.5 - (0.5 * cos(((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="27.0" width="28.0" x="0.0" y="0.0">
+                     <Fill color="#FFFCF0C8"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="193" height="27" width="28" x="0" y="0">
+                  <Transform target="alpha" value="((0.35 + (0.5 * ((0.5 - (0.5 * cos(((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Ellipse height="27.0" width="28.0" x="0.0" y="0.0">
+                     <Stroke cap="BUTT" color="#FFE8BD5E" thickness="1.8000001"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="188" name="Live Gnomon Shadow - automation" pivotX="0.5" pivotY="1.0" width="2" x="35" y="0">
+            <Transform mode="TO" target="angle" value="((((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 360.0) + 180.0)) % 360.0)"/>
+            <Group height="188" name="Live Gnomon Shadow" pivotX="0.5" pivotY="1.0" width="2" x="0" y="0">
+               <PartDraw alpha="83" height="188" width="2" x="0" y="0">
+                  <Transform target="alpha" value="((0.18 + (0.18 * ((0.5 - (0.5 * cos(((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Line endX="1.0" endY="0.80000687" startX="1.0" startY="188.0">
+                     <Transform target="startY" value="(0.0) * ((0.58 + (0.42 * ((1.0 - abs(cos(((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 2.0) * 3.141592653589793)))))))) + 188.0"/>
+                     <Transform target="endY" value="(-187.2) * ((0.58 + (0.42 * ((1.0 - abs(cos(((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 2.0) * 3.141592653589793)))))))) + 188.0"/>
+                     <Stroke cap="ROUND" color="#FF1C3545" thickness="12.0"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="188" name="Gnomon Shadow Spine - automation" pivotX="0.5" pivotY="1.0" width="2" x="35" y="0">
+            <Transform mode="TO" target="angle" value="((((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 360.0) + 180.0)) % 360.0)"/>
+            <Group height="188" name="Gnomon Shadow Spine" pivotX="0.5" pivotY="1.0" width="2" x="0" y="0">
+               <PartDraw alpha="147" height="188" width="2" x="0" y="0">
+                  <Transform target="alpha" value="((0.3 + (0.34 * ((0.5 - (0.5 * cos(((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 2.0) * 3.141592653589793)))))))) * 255"/>
+                  <Line endX="1.0" endY="0.80000687" startX="1.0" startY="188.0">
+                     <Transform target="startY" value="(0.0) * ((0.58 + (0.42 * ((1.0 - abs(cos(((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 2.0) * 3.141592653589793)))))))) + 188.0"/>
+                     <Transform target="endY" value="(-187.2) * ((0.58 + (0.42 * ((1.0 - abs(cos(((((((((([HOUR_0_23] * 3600.0) + ([MINUTE] * 60.0)) + [SECOND]) + ([MILLISECOND] / 1000.0))) / 86400.0)) * 2.0) * 3.141592653589793)))))))) + 188.0"/>
+                     <Stroke cap="ROUND" color="#FF152936" thickness="2.4"/>
+                  </Line>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="378" name="Mark Encodings" pivotX="0.5" pivotY="0.5" width="378" x="51" y="51">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="13" name="Mark Encodings - 0" width="16" x="99" y="20">
+            <Image resource="6aa300f3bda545c9be508fb6b77cdb92_d"/>
+         </PartImage>
+         <PartImage height="10" name="Mark Encodings - 1" width="16" x="184" y="27">
+            <Image resource="6bf9bd04b7ec49059a76bf1e1ca5bd01_d"/>
+         </PartImage>
+         <PartImage height="11" name="Mark Encodings - 2" width="14" x="211" y="72">
+            <Image resource="5fafaca4d71245929f1da98652b44689_d"/>
+         </PartImage>
+         <PartImage height="5" name="Mark Encodings - 3" width="28" x="175" y="88">
+            <Image resource="f715d94ef02d4558b8d21661fde8f47e_d"/>
+         </PartImage>
+         <PartImage height="4" name="Mark Encodings - 4" width="28" x="175" y="98">
+            <Image resource="7d9d3b900f7e462080730b24ed45228e_d"/>
+         </PartImage>
+         <PartImage height="4" name="Mark Encodings - 5" width="30" x="174" y="108">
+            <Image resource="89f9ee7f25df4f129fed5be7c3386f63_d"/>
+         </PartImage>
+         <PartImage height="13" name="Mark Encodings - 6" width="12" x="286" y="114">
+            <Image resource="7c6e66183d3d45c68292126583426e29_d"/>
+         </PartImage>
+         <PartImage height="5" name="Mark Encodings - 7" width="30" x="174" y="117">
+            <Image resource="f208c85ef01b4152a750ae1e47506dc2_d"/>
+         </PartImage>
+         <PartImage height="4" name="Mark Encodings - 8" width="40" x="169" y="127">
+            <Image resource="e80f1a0a553847f38f0b5f04a95f76ae_d"/>
+         </PartImage>
+         <PartImage height="15" name="Mark Encodings - 9" width="12" x="323" y="131">
+            <Image resource="9188426130f54979b6a1b96da7ea50d4_d"/>
+         </PartImage>
+         <PartImage height="5" name="Mark Encodings - 10" width="16" x="181" y="136">
+            <Image resource="3f4d11a5cae44941a1665574a0f59288_d"/>
+         </PartImage>
+         <PartImage height="4" name="Mark Encodings - 11" width="22" x="178" y="146">
+            <Image resource="0afcf2d59d7b4de084c3e223e377a5bc_d"/>
+         </PartImage>
+         <PartImage height="16" name="Mark Encodings - 12" width="11" x="19" y="198">
+            <Image resource="6cd441ca71734fe99ce3516fc3835dd7_d"/>
+         </PartImage>
+         <PartImage height="14" name="Mark Encodings - 13" width="12" x="313" y="234">
+            <Image resource="9c59c54e5093444c820c110f4952be67_d"/>
+         </PartImage>
+         <PartImage height="15" name="Mark Encodings - 14" width="14" x="37" y="278">
+            <Image resource="610741b41d874c6b84da9039b39b9769_d"/>
+         </PartImage>
+         <PartImage height="12" name="Mark Encodings - 15" width="14" x="241" y="301">
+            <Image resource="82fe37dbcf594a508ffd96c0ca321bce_d"/>
+         </PartImage>
+      </Group>
+      <Group height="224" name="Poise Level &amp; Reticle" pivotX="0.5" pivotY="0.875" width="56" x="212" y="44">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="52" name="Level Well" pivotX="0.5" pivotY="0.5" width="52" x="2" y="170">
+            <PartDraw alpha="244" height="52" width="52" x="0" y="0">
+               <Ellipse height="52.0" width="52.0" x="0.0" y="0.0">
+                  <Fill color="#FFF5FAF8"/>
+               </Ellipse>
+            </PartDraw>
+            <PartDraw alpha="224" height="52" width="52" x="0" y="0">
+               <Ellipse height="52.0" width="52.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF1E3747" thickness="2.1"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="56" name="Level Shimmer Ring" pivotX="0.5" pivotY="0.5" width="56" x="0" y="168">
+            <PartDraw alpha="215" height="56" width="56" x="0" y="0">
+               <Transform target="alpha" value="((0.14 + (0.74 * pow(cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))), 2.0)))) * 255"/>
+               <Ellipse height="56.0" width="56.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FFEAC76A" thickness="3.3000002"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="18" name="Spirit Bubble - automation" pivotX="0.5" pivotY="0.5" width="18" x="19" y="187">
+            <Transform mode="TO" target="x" value="231 + (((0.032 * sin((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))) / 2.0) * 480 + -212.0"/>
+            <Transform mode="TO" target="y" value="231 + (((0.022 * sin((12.566370614359172 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))) / 2.0) * 480 + -44.0"/>
+            <Group height="18" name="Spirit Bubble" pivotX="0.5" pivotY="0.5" width="18" x="0" y="0">
+               <PartDraw alpha="239" height="18" width="18" x="0" y="0">
+                  <Ellipse height="18.0" width="18.0" x="0.0" y="0.0">
+                     <Fill color="#FFC4E3E5"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="234" height="18" width="18" x="0" y="0">
+                  <Ellipse height="18.0" width="18.0" x="0.0" y="0.0">
+                     <Stroke cap="BUTT" color="#FF1E485C" thickness="2.4"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="22" name="Bullseye Target Ring" pivotX="0.5" pivotY="0.5" width="22" x="17" y="185">
+            <PartDraw alpha="204" height="22" width="22" x="0" y="0">
+               <Ellipse height="22.0" width="22.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FF162834" thickness="1.6500001"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="13" name="Perimeter Seconds Reticle - automation" pivotX="0.5" pivotY="15.076923" width="12" x="22" y="0">
+            <Transform mode="TO" target="angle" value="(((((([SECOND] * 1000.0) + [MILLISECOND])) / 60000.0)) * 360.0)"/>
+            <Group height="13" name="Perimeter Seconds Reticle" pivotX="0.5" pivotY="16.958382" width="12" x="0" y="0">
+               <PartDraw alpha="229" height="13" width="12" x="0" y="0">
+                  <Ellipse height="13.0" width="12.0" x="0.0" y="0.0">
+                     <Fill color="#FFFAFDFC"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="242" height="13" width="12" x="0" y="0">
+                  <Ellipse height="13.0" width="12.0" x="0.0" y="0.0">
+                     <Stroke cap="BUTT" color="#FF142632" thickness="2.6999998"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="33" name="Typographic Time" pivotX="0.5" pivotY="-1.4545455" width="82" x="199" y="288">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="61" name="Civil Time Readout" pivotX="0.5" pivotY="0.5" width="184" x="-51" y="-14">
+            <Group height="61" name="Civil Time Readout - fill" width="184" x="0" y="0">
+               <PartText alpha="244" height="61" width="184" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF12232E" family="jost_regular_v20" size="72">
+                        <Template>%s:%s
+                           <Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])"/>
+                           <Parameter expression="[MINUTE_Z]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+   </Scene>
+</WatchFace>

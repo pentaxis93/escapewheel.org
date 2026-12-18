@@ -1,0 +1,5 @@
+Sinew framed the exertion of the bow with a bronze-edged bezel and paired gauges for pulse and steps. Azimuth makes room for a different measure of the day. The hour and minute stand in the open court of a sundial, beside a spirit level. A pale sun and its opposing gnomon shadow turn across the 24-hour horizon, and the length of the shadow changes as it turns.
+
+Where Tincture placed four alternating positions of its opening formula along short arcs, Azimuth gives the wish a full circle of bearings. The nine positions take one altitude ring apiece, in order from the center outward. The seven bars above the level take their widths from a second measure, the shortest distance from zero around the letter wheel.
+
+Salt & Void gives Banishing the geometry of a ward. Isobar gives it the white face of a barometer. Here the bubble moves in a twelve-second figure eight. The gold ring brightens at each crossing of the center, while the porcelain seconds marker makes its circuit of the horizon. The level gives the third casting its figure of poise around a point from which every bearing is open.

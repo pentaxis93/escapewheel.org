@@ -1,0 +1,20 @@
+number = 0
+name = "Azimuth"
+line = "Belief standing uncommitted, with every bearing open."
+summary = "Azimuth takes Austin Osman Spare’s free belief as a standing capacity to commit or to wait. On the dial, a pale sun and its opposing shadow turn around the full horizon."
+images = [
+  "A spirit bubble crossing the center of a bullseye level",
+  "A gnomon shadow turning opposite a pale sun on a 24-hour dial",
+  "A smooth red-clay bowl lifted and left resting on a tray",
+]
+concepts = ["Free belief", "Belief economy", "Banishing", "Baseline vacuity"]
+face = "azimuth"
+published = 2026-12-18
+tags = ["condition:obsession", "condition:holding-on", "condition:rigidity", "condition:lust-of-result", "state:vacuity", "state:non-attachment", "state:receptivity", "state:neutrality", "lineage:spare", "lineage:chaos-magic", "element:void", "body:nervous-system"]
+
+[song]
+title = "An Open Afternoon"
+style = "Classical art song"
+credit = "A through-composed classical art song for solo lyric soprano and piano."
+sha256 = "d4a0b934078e17d130250f9584f65e0ba0530a793e0504418481c8056a4d73f0"
+bytes = 4897968

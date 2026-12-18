@@ -1038,3 +1038,20 @@ Read on 2026-12-17 by a fresh Claude Sonnet 5.5 session.
 
 1. Acts of strength: supported. “other works also which require strength”.
 2. The examples and breath: supported. “the production of fire by rubbing, running a race, stringing a strong bow” and “without breathing up or down”.
+
+## Gnomon (914d2ada36ae)
+
+Read on 2026-12-18 by a fresh GPT-6 subagent.
+
+- History of Science Museum, Oxford, Epact, at the entry for gnomon. The passage opened, names the term in its discipline, and stands on rung 2.
+
+1. "The part of a sundial that casts the shadow" is supported by "the part of a sundial that casts the shadow for indicating the time."
+
+## Spirit level (d0fd0728175b)
+
+Read on 2026-12-18 by a fresh GPT-6 subagent.
+
+- Elesa+Ganter, “Bull’s eye levels and screw-on levels,” under Definition of terms and The function. Both passages opened, name the term in its discipline, and stand on rung 1 as the maker’s technical documentation.
+
+1. "An instrument that uses the position of a bubble in a liquid to show inclination" is supported by "The position of the gas bubble in the fluid shows the angle."
+2. "In a properly adjusted circular level, the bubble sits inside a centered circle when the instrument is level" is supported by "the gas bubble is centered precisely inside the merking" and "if the air level is properly adjusted, the object to be checked is in the horizontal position."
