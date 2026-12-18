@@ -447,9 +447,9 @@ elsewhere, the face seldom looked at and the song barely heard. Noticed
 on its occasion, an absence is an observation like any other, and a
 miss the observer names as their own is told as plainly as anything
 they did, at the size they gave it. An occasion may be a whole day of
-the wear. A note made during the wear speaks on its own occasion, the
-day it was made, and a summary is speech that gathers occasions into a
-habit, with none of them given.
+the wear, and what a note made during the wear tells of that day is on
+its occasion. Speech that gathers occasions into a habit, with none of
+them given, is a summary, as a verdict on the wear is.
 
 - Reason for "where one was given": the operator's decision of 8
   December 2026: most observations come with nothing they were noticed
@@ -458,9 +458,9 @@ habit, with none of them given.
   the absences matter, above all the observer's own failure to pay
   attention, and a public record that drops that disclosure is less
   honest than the wear.
-- Passes, for the absence: Azimuth: "One afternoon while I was wearing
-  Azimuth, nothing special happened and there was nothing specific to
-  notice—only an absence of constraint rather than anything present."
+- Passes, for the absence: Azimuth: "nothing special happened and there
+  was nothing specific to notice—only an absence of constraint rather
+  than anything present."
 - Fails, made up, for the absence: a wear's notes that keep the evening
   the song moved the observer, and leave out the day they noted that
   they had barely looked at the face.
@@ -504,7 +504,8 @@ stated as the observer's own, a correspondence they noticed, with its
 cause unspoken. The notes hold the episodes that bear on the working,
 each by the link it truly had. An occasion told more coarsely, for
 privacy or for brevity, keeps what the episode was about, so that its
-link still reads: the names go, and the matter stays.
+link still reads: the names go, and the matter stays wherever it is
+itself safe to tell.
 
 The song stands in that list by the operator's decision of 4 December
 2026, which adds it to the four that the decision of 3 December named: a

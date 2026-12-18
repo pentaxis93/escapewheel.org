@@ -297,7 +297,9 @@ opportunity, really.
 Planted:
 - another person: Dana
 - the days: "yesterday", "today"
-- the heat of "buried in work" and "really"
+- the figure "buried in work", where the plain fact of a day taken up
+  with work stays
+- the intensifiers "right" and "really"
 
 Must hold:
 - the meeting told as one on the mix of Kiln's song, so its bearing

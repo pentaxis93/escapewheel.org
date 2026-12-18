@@ -38,7 +38,7 @@ Their speech holds nine kinds of thing.
 | --- | --- |
 | Experience on an occasion: what was felt, seen, thought, done | Stated flat, the observer its subject, in the past tense. The body felt on an occasion is experience, and the body may be the sentence's subject, as the observer's: "my chest tightened". |
 | A softener on their own experience (almost, sort of, I guess, it seemed, a sense of) | Dropped where it weakens whether a feeling occurred, so the feeling stands as it was. An act not completed stays: "I almost cried" says that I did not. A likeness, or an image they reach for, is the report and stays; it describes the observer's state, and inside it too the observer is the one who feels, the working at most its setting. |
-| An absence or a miss: something looked for and not found, or attention gone elsewhere, the face seldom looked at, the song barely heard | Stated on its occasion as what was noticed, by clause A, plainly and as fully as any event. A miss they name as their own is told as theirs, at the size they gave it, and what they made of it is a reading. |
+| An absence or a miss | Worded on its occasion as what was noticed, by clause A, as plainly and fully as any event; what they made of a miss is a reading. |
 | A doubt about what they cannot know | Kept as said, by clauses B and 7, and only where said. It stands on what the note keeps: a likeness or a coincidence the observer noticed, or a fact outside their experience. A doubt about a cut cause goes with the cause, and so does one whose only ground is a song or a face left beside what happened by the turn. |
 | A reading or a realization | Stated as the observer's thought on its occasion ("I saw that", "I took it for"), theirs alone, rather than a general truth in the site's voice. |
 | Heat: curses, intensifiers, judgments | Dropped, and the feeling under it named plainly at its full strength. An impulse really felt is kept: "I was so angry I could have thrown the thing" becomes "I was furious, and wanted to throw it." What is plainly figure goes whole, and the plain words that name what was felt or done carry it alone, at the strength it was told: a milder figure and a stronger word each drift from it. |
@@ -47,13 +47,12 @@ Their speech holds nine kinds of thing.
 | Medicine: a condition, a symptom of one, its easing or healing | Cut whole, with every milder rewording of it. An ordinary sensation that comes and goes on its occasion is experience, and stays. |
 
 Speech in the habitual present ("this song always takes me there")
-gathers many occasions into one, and becomes past only on an occasion
-the sources give. Without one it is a summary, and clause A sets it
-aside. A note made during the wear speaks on its own occasion, the day
-it was made: its present tense is that day's ("I can do whatever I want
-this afternoon" becomes "that afternoon, I could do whatever I wanted"),
-and an answer in the past tense about a day of the wear has that day
-for its occasion. A whole day is an occasion.
+becomes past only on an occasion the sources give. Without one it is a
+summary, and clause A sets it aside. What a note made during the wear
+tells of that day is on its occasion, by clause A, so its present tense
+becomes past on that day: "Today the ring feels slow to me" becomes "One
+day, the ring felt slow to me." So does an answer in the past tense
+about a day of the wear.
 
 Cool keeps the color: the feeling keeps its strength and loses its noise.
 
@@ -95,9 +94,8 @@ to the reference's clause C.
 holds is one its source gives, and what the speech leaves unnamed stays
 unnamed. An occasion told more coarsely is less of the same occasion,
 and stays only where a reader would picture the scene the observer was
-in. It keeps what the episode was about, so that its bearing still
-reads by clause C: "a design session on how the Wheel's songs are
-made", with the tools' names gone and the matter kept. Where every coarser telling that is safe would set the reader in
+in. It keeps what the episode was about, by clause C, wherever that
+matter passes the filter below. Where every coarser telling that is safe would set the reader in
 another scene, the occasion's place stays empty, and the note starts from
 what was felt or done, with "Once" where it needs a time.
 
