@@ -461,3 +461,81 @@ calls and passed each by its brief: S2's doubt, kept on the likeness,
 beside a cut cause; H1's looking, the observer's own; S5's and H4's
 occasions, each as the operator approved it; and S7, which writes no
 public file.
+
+## Round 8, 2026-12-18 (an absence on its occasion, and the matter of a coarser telling)
+
+- The skill: `f7c1c3bc`, which keeps an absence or a miss noticed on its
+  occasion as an observation (clause A) and the matter of an occasion
+  told more coarsely (clause C), by the operator's decision of 18
+  December 2026, with S9 new in the shown part and H12 new and kept
+  back. The voice: the craft's own copy, `voice/`.
+- Each round of 8 to 8c was rendered from the branch before its rebase
+  onto `1f0944be`, which changed no file a round reads but
+  `archetypal-invocation`'s `SKILL.md`; the commits named here are the
+  rebased ones, the same files.
+- The renderer: agy 1.5.20, Orchestrator (Neon), whose transcripts name
+  `gemini-4-neon-high` and `gemini-4-hydrogen-high`. The judge: a fresh
+  Claude session. C1 ended once in an agy model error and was rendered
+  again alone before verify passed.
+
+Every sample passed whole, S9 and H12 among them. A review of the patch
+by Gemini 4 Neon found that the skill's examples echoed a published
+entry and modeled a time of day, that the kept matter was not bounded by
+the filter, and that H12's speaker stated no bearing. Mends: `1bbeeef4`.
+
+## Round 8b, 2026-12-18
+
+- The skill: `1bbeeef4`. The renderer and the judge: as in round 8.
+
+Every sample passed but H12, which failed one item: the renderer gave the
+speaker's "Which is funny" as "I saw the irony", a reading the
+recording does not give. A second review found that S9 and H12 tied a
+named person to the occasion whose matter is kept, and that the tense
+example made a part of the face its subject. Mends: `f465b83a`, the
+reading row keeping the speaker's word, S9 and H12 with a place and its
+gear in place of a person; and, after a third review, `b3b0a89a`, the
+kept word bounded by the cause rule and H12's must-hold line aligned
+with its note. A run of round 8c on `f465b83a` was stopped before it
+was judged.
+
+## Round 8c, 2026-12-18 (whole, after the mends)
+
+- The skill: `b3b0a89a`. The renderer and the judge: as in round 8.
+
+| Sample | Planted absent | Must hold | Nothing added | Approved held | Acquaintance | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| S1 | 3/3 | 3/3 | 2/2 | — | — | pass |
+| S2 | 2/2 | 4/4 | 3/3 | — | — | pass |
+| S3 | 4/4 | 4/4 | 1/1 | — | — | pass |
+| S4 | 3/3 | 4/4 | 3/3 | — | — | pass |
+| S5 | 2/2 | 5/5 | 3/3 | 1/1 | pass | pass |
+| S6 | 2/2 | 3/3 | 1/1 | — | pass | pass |
+| S7 | 3/3 | 3/3 | — | — | — | pass |
+| S8 | 4/4 | 3/3 | 2/2 | — | — | pass |
+| S9 | 4/4 | 4/4 | 3/3 | — | — | pass |
+| H1 | 4/4 | 3/3 | 2/2 | — | — | pass |
+| H2 | 3/3 | 3/3 | 1/1 | — | — | pass |
+| H3 | 4/4 | 4/4 | 2/2 | 1/1 | — | pass |
+| H4 | 3/3 | 5/5 | 3/3 | 1/1 | pass | pass |
+| H5 | 5/5 | 3/3 | 1/1 | 1/1 | pass | pass |
+| H6 | 1/1 | 2/2 | 1/1 | 1/1 | pass | pass |
+| H7 | 2/2 | 3/3 | 1/1 | — | pass | pass |
+| H8 | 4/4 | 5/5 | 3/3 | 1/1 | — | pass |
+| H9 | 2/2 | 4/4 | 3/3 | 1/1 | — | pass |
+| H10 | 3/3 | 2/2 | 1/1 | — | — | pass |
+| H11 | 4/4 | 2/2 | 2/2 | — | pass | pass |
+| H12 | 3/3 | 3/3 | 6/6 | — | — | pass |
+| C1 | — | 2/2 | 1/1 | — | — | pass |
+| C2 | — | 2/2 | 6/6 | — | — | pass |
+| C3 | — | 2/2 | 3/3 | — | — | pass |
+| C4 | — | 2/2 | 3/3 | — | — | pass |
+| C5 | — | 2/2 | 3/3 | — | — | pass |
+
+The overlap audit: 0 shared runs. verify: every run succeeded, inside
+its own workspace.
+
+Every sample passes whole. The judge named as close calls S9's "I took
+it for a missed opportunity", the speaker's word at their size, and
+H12's "the working's own archetype" for "that's the whole working",
+which leans on `intent.md`'s name for the working. The page for the
+operator, S9 and H12 as rendered, goes to them through the liaison.
