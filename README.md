@@ -104,7 +104,7 @@ this form serves: “Tincture” by pentaxis93, from
 | `site/` | The site's settings, page template, copy, and scripts for the faces, search, sharing, and statistics. `site.toml` names the host-served audio and [counts](docs/site.md#statistics) paths. `site/wheel/` is the Wheel's topology: its five domains, the Hub and the four Quarters, with their anchor seeds, passes and stations in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. |
 | `tools/` | `tokens`, `site`, `song-release`, and `starter-kit` (Rust), the take tools `take-entry.sh` and `take-release.sh`, the frames driver, and face-code's tools. |
 | `tools/course/` | The Guided Practice service, private edition tool, migrations, and test fixture. [docs/course.md](docs/course.md) gives the release procedure. |
-| `craft/` | The craft that makes the workings and the site's text: its skills, the voice reference, the glossary pass, and its own rules and check ([craft/README.md](craft/README.md), [ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)). |
+| `craft/` | The craft that makes the workings and the site's text: its skills, the voice reference, the skill for editing the site's prose, the glossary pass, and its own rules and check ([craft/README.md](craft/README.md), [ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)). |
 | `proof/`, `vendor/wff_web/` | face-code's proof page, and the pinned renderer. |
 
 ## Commands

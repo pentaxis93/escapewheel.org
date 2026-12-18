@@ -70,6 +70,16 @@ copy, read from a checkout of this repository by the sessions that run it
 on escapewheel.org. It is no skill of the circle's, so it stands outside
 `skills/` and no circle loads it.
 
+## Editing the site's prose
+
+`voice/edit-escapewheel-prose/` is the skill for editing escapewheel.org's
+public prose with its author, beside the voice it applies: the one copy. It
+is no skill of the circle's either, so it too stands outside `skills/`. On
+Babbie, Codex loads it from the rig's checkout of this repository, which
+follows `main`, by a link at `~/.codex/skills/edit-escapewheel-prose` to that
+checkout's `craft/voice/edit-escapewheel-prose/`; a change to it is a patch
+here, and is live in Codex once it is merged.
+
 ## Loading the skills
 
 On Babbie the skills reach one place: the crafting circle. `sigil-workings`

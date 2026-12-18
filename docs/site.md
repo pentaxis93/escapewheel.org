@@ -1723,7 +1723,9 @@ passages. The craft keeps both in this repository, at
 `craft/voice/voice.md` and `craft/voice/voice-passages.md`
 ([ADR 0025](adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)
 records the operator's decision of 9 December 2026 and its reason). The
-site serves neither.
+site serves neither. Beside them is the skill for editing the site's prose
+with its author, `craft/voice/edit-escapewheel-prose/`
+([craft/README.md](../craft/README.md#editing-the-sites-prose)).
 
 `site check` reads the voice's rules and cases from the tree it checks. It
 reads `craft/voice/voice.md`, its fenced `rules` block and its fenced
