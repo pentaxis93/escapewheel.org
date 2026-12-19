@@ -6,6 +6,10 @@ Date: 2026-12-16
 
 Accepted.
 
+As of 19 December 2026, this decision is not yet carried out in the tree.
+Entries still live at `entries/<n>-<face>/`, the site's addresses still
+carry the numbers, and `/wheel/thread/` does not yet exist.
+
 Supersedes [ADR 0005](0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md)
 as to entry numbering, entry directories, and entry addresses.
 Amends [ADR 0008](0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md)

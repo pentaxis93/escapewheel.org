@@ -6,6 +6,10 @@ Date: 2026-12-16
 
 Accepted.
 
+As of 19 December 2026, this decision is not yet carried out in the tree.
+`site/wheel/0-hub.toml` still holds the earlier Hub of 58 stations braided
+in two strands.
+
 Supersedes [ADR 0017](0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md)
 as to two-strand braided sets, keeping its rule that a working's force is
 declared once on its station in `site/wheel/` and never tagged.
