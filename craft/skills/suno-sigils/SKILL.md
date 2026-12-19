@@ -74,9 +74,9 @@ transmuted: a statement sung outright wakes the censor at every hearing.
   line where no word's count is in doubt (*fire*, *hour*, *every* and
   their like are in doubt). Who sings a line and where a rest falls
   stay outside the rule's rows, free to the song's art, since the audit
-  does not hear them. Tempo,
-  meter and duration may take a value from the mark too, while the rule
-  rests on the lyric alone.
+  does not hear them. Tempo
+  and meter may take a value from the mark too, while the rule rests on
+  the lyric alone.
   Choose the rule so that the atlas's craft standards hold: a reading that
   would give answering lines very unlike lengths is folded, or given
   another carrier.
@@ -142,16 +142,22 @@ value with its reason in the plan:
   which is 0, and above 0 only where this song's concept asks for
   exploration, with the reason recorded.
 - `vocal_gender`: `male`, `female`, or omitted for the model to choose.
-- `duration` and `duration_strict`, below.
+- `duration` and `duration_strict`, left unset, below.
 - `title`, through the gate.
 - `max_mode`, below.
 
-Duration and keys follow these rules:
+The length and the keys follow these rules:
 
-- **Strict duration.** A `duration` that is set is strict unless
-  `duration_strict` is `false` in the same call, and a strict song that
-  overruns is cut off. A song that wants a soft target sends
-  `duration_strict: false`, or sets no duration.
+- **The song's length is the lyric's.** Every call leaves `duration` and
+  `duration_strict` unset, and the song runs as long as its lyric and its
+  arc carry it. A length the concept wants, such as a long build, is
+  written into the lyric's sections and the arc in Step 3. A call sent
+  again under its recorded key is sent as recorded; every call with a new
+  key leaves both unset, whatever a plan written before this rule holds.
+  The operator
+  set this rule on December 19, 2026: a set duration serves no purpose,
+  and, acting as a ceiling whether strict or not, it cut that day's song
+  short of its lyric (the atlas's idiom of the ceiling).
 - **The idempotency key.** Every call sends a new `idempotency_key`, the
   working's number and name with the moment in UTC. The same key is sent
   again only when a call's transport failed or timed out, or when Step 2
@@ -271,8 +277,8 @@ the core.
    across the seven dimensions, contrasting the recent songs. State the mark's
    rule, by `archetypal-invocation`'s five requirements, and write to it the
    lyric in full, or a wordless song's vowel lines in full; the title and
-   YouTube's tags; every setting, and where no `duration` is set, the length
-   the lyric is expected to run; and the ladder, by *The Ladder*. Pass all of
+   YouTube's tags; every setting; the arc, section by section, that the
+   lyric carries; and the ladder, by *The Ladder*. Pass all of
    it through the gate and the listening test. Then write the plan into
    `song-notes.md`, each choice with
    its reason, and the rule with its derivation counted back from the lyric as
@@ -392,8 +398,8 @@ Two of Suno's tools hear for you, and neither spends a credit:
 a question about it, read with `audio-listen-wait`.
 
 **Stage one, what the analysis measures.** For each clip, call
-`audio-analysis` until it leaves `processing`, and read: its duration
-against the target; its `key` against the concept's mode; its `bpm`, and
+`audio-analysis` until it leaves `processing`, and read: its duration,
+for the notes; its `key` against the concept's mode; its `bpm`, and
 the tempo as felt; its `time_signature`; its sections against the lyric's
 structure; the instruments and voice its `terms` and `labels` hear, against
 the concept's; any flag on the mix's polish; any genre it reports that the
@@ -420,22 +426,33 @@ asked for and recorded by its line's number alone. Where a recipe's ⚑ says to 
 word or syllable of another language, or of worship, that the lyric did not
 hold.
 
+**The whole lyric, from the closing span.** Whether a clip sang its lyric
+to the end is read from its closing span on its own. Ask `audio-listen`
+for a word-by-word transcription of the clip's last forty seconds or so,
+named by their times, the question holding the times alone, and find the
+transcription's last words in the lyric: they give the last line the clip
+sang, and whether it broke off inside it. The numbered rubric and
+`audio-lyrics-alignment` fit the whole lyric onto the audio, and where a
+refrain returns they can place a closing stanza the clip never reached,
+so the closing span's transcription decides.
+
 **A wordless song** has only its vowel lines, which no listening gives back
 line by line. Check instead
 that a voice is present in every section meant to have one, that all it
 sings is open vowels or syllables of no language, and that its line has a contour that returns, a
-phrase heard at least twice. Hold stage one's sections against the plan's.
+phrase heard at least twice. Hold stage one's sections, and how it ends,
+against the plan's arc.
 
-**A short clip gets a short audit.** Where stage one gives a clip a length
-under half the song's target (its `duration`, or the length the plan
-expects of its lyric), stage two puts one compact question to it: which
-line it sang last, and whether it broke off inside that line (for a
-wordless song, the last section reached, from stage one), and what of the
-concept's sound it held: the voices, the instruments, the room. Where the
-answer shows that it reached its last section after all, it gets the full
-rubric. A descent multiplies audits, and they spend the circle's time; the
-one question keeps what a short clip teaches, that Suno held the sound and
-lost only the length.
+**A short clip gets a short audit.** Where stage one shows a clip ending
+before it reaches half the lyric's sections (for a wordless song, the
+plan's), stage two takes the closing span's transcription, for the line
+it sang last and whether it broke off inside that line (for a wordless
+song, the last section reached, from stage one), and puts one compact
+question to it, on what of the concept's sound it held: the voices, the
+instruments, the room. Where the transcription shows that it reached its
+last section after all, it gets the full rubric. A descent multiplies
+audits, and they spend the circle's time; the one question keeps what a
+short clip teaches, that Suno held the sound and lost only the length.
 
 **A clip misfires** when the call returned none, when it stops before its
 last section, when a section is missing, or when the words sung are
@@ -487,8 +504,7 @@ saw:
 
 - the descent's table, from the notes;
 - what was the same in every call: the lyric and its section tags, the
-  model, Max Mode, the duration and its strictness, the sliders and the
-  voice's gender. Where the plainest notch was sent and failed with
+  model, Max Mode, the sliders, and the voice's gender. Where the plainest notch was sent and failed with
   them, these and Suno's own state on the day are what is left to look
   at;
 - for each clip, what of the request it held, from the listening answers,
@@ -613,9 +629,8 @@ the return.
   charged in the one call.
 - **Variety rewrites the style:** a `variety` above 0 reinterprets the
   `style` for each clip.
-- **A set duration is strict:** see Strict duration, and the atlas's idiom
-  that a duration is a ceiling. `duration_strict` sent without
-  `duration` is refused.
+- **A set duration is a ceiling,** strict or not: see *The song's length
+  is the lyric's*, and the atlas's idiom of the ceiling.
 - **The voice is kept:** `instrumental` belongs to songs without a voice, and
   every song has one.
 - **The advanced controls:** `style_influence`, `weirdness`,
@@ -632,7 +647,8 @@ the return.
 `song-notes.md` is private, and holds, in this order:
 
 - **The plan,** written before the cast: the concept, each of the seven
-  choices and each setting with its reason, the mark's rule and its
+  choices and each setting with its reason, the arc section by section,
+  the mark's rule and its
   derivation as `archetypal-invocation` sets them out, the forms the
   recent songs gave the formula, the lyric as sent, the title and
   YouTube's tags as planned, with the language as Step 7 returns it, and
@@ -646,9 +662,9 @@ the return.
   in which the keeper departs from the rule, and its reservation. Where
   there was more than one call, the descent, as a table: a row for each
   call, with its notch, what that notch gave up against the one before,
-  and for each clip its length against the target, the last line it sang
-  and whether it broke off inside a line, or for a wordless song the last
-  section it reached.
+  and for each clip its length; its sections against the lyric's; and the
+  last line it sang and whether it broke off inside a line, or, for a
+  wordless song, the last section it reached.
 - **How the cast ended,** in one line: the keeper and the notch it came
   from, or that the song waits.
 - **The keeper:** its identifier, where the operator hears it, YouTube's

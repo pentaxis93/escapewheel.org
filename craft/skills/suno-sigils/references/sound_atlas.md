@@ -66,8 +66,9 @@ gives the cast's settings in the terms of Suno's live tool:
   from 0 to 1.
 - `vocal_gender` is `male` or `female`. A recipe that names neither omits it,
   and the model chooses.
-- `duration` is in whole seconds, sent as `suno-sigils`' Strict duration
-  says. Where no duration is named, none is set.
+- A recipe leaves `duration` unset: the song's length is the lyric's, by
+  `suno-sigils`. A length a recipe names belongs to the grammar's form,
+  and the lyric's sections and the arc are written to carry it.
 - A wordless recipe sends its open-vowel lines in `lyrics`.
 - Section tags such as `[Verse]` and `[Key Change]` belong in `lyrics`
   alone; `style` holds the grammar's words.
@@ -121,7 +122,7 @@ listens for.
 - **Essence**: A quiet, repeated song to bring sleep, with a rocking pulse and a small, smooth melody. Sung close, to one listener.
 - **Grammar**: One close voice, sometimes humming; short verses, narrow range, small smooth intervals. Often a rocking 6/8 or 3/4, slow; one or two chords. The closest room of all.
 - **Movement.** Each verse can rock slower, softer, and thinner, to a hum and then silence. A warmer returning refrain can bring in a second voice.
-- **Suno recipe** (*hypothesis*): "lullaby, soft close voice, rocking 6/8, gentle melody in small steps, humming, nylon guitar, very intimate quiet room"; style_influence 0.70, weirdness 0.25; duration 150, duration_strict false.
+- **Suno recipe** (*hypothesis*): "lullaby, soft close voice, rocking 6/8, gentle melody in small steps, humming, nylon guitar, very intimate quiet room"; style_influence 0.70, weirdness 0.25. A few short verses.
 
 #### Art song
 - **Essence**: Voice and piano as equals, the music following a poem line by line without simply repeating. The European art song of the nineteenth century and its heirs.
@@ -291,7 +292,7 @@ listens for.
 - **Essence**: A mode introduced note by note over a drone, without pulse; then a pulse; then speed. The opening of a Hindustani raga, sung on open vowels; form only.
 - **Grammar**: Solo voice over a tanpura. First unmetered, each phrase reaching one note further; then a steady pulse; then the tempo climbs until rhythm overtakes melody.
 - **Movement.** Stillness gives way to a pulse and then acceleration. The stillness can also carry through to an ending on the tonic over the drone.
-- **Suno recipe** (*hypothesis*): "unmetered vocal improvisation on open vowels, tanpura drone, gradually accelerating"; style_influence 0.70, weirdness 0.40; duration 300, duration_strict false. Open-vowel lines under `[Unmetered]`, `[Steady Pulse]`, `[Accelerating]`. ⚑ In-clip acceleration is untested; listen for sargam or mantra syllables.
+- **Suno recipe** (*hypothesis*): "unmetered vocal improvisation on open vowels, tanpura drone, gradually accelerating"; style_influence 0.70, weirdness 0.40. The unfolding is long, five minutes or so, and each of the three sections is given lines enough to carry its part. Open-vowel lines under `[Unmetered]`, `[Steady Pulse]`, `[Accelerating]`. ⚑ In-clip acceleration is untested; listen for sargam or mantra syllables.
 
 #### Process
 - **Essence**: Music made by one audible rule applied slowly: two identical patterns drift out of step, or a figure grows a note at a time. The minimalism of the 1960s and after.
@@ -309,7 +310,7 @@ listens for.
 - **Essence**: A quiet cycling figure to which layers are added over minutes, rising to one great peak. The post-rock of guitar bands, from the 1990s on.
 - **Grammar**: Clean, delayed guitars on an ostinato; bass, then drums, entering in stages; two to four chords, often minor. The voice as distant wordless texture, or a few late lines.
 - **Movement.** One long dynamic curve can reach a full-band peak. After the peak, the sound can collapse to the opening figure and ring out.
-- **Suno recipe** (*hypothesis*): "slow build from near silence, clean delayed guitar ostinato, bass then drums entering in stages, full-band climax, wordless vocal texture"; style_influence 0.70, weirdness 0.40; duration 330, duration_strict false. Open vowels in lyrics.
+- **Suno recipe** (*hypothesis*): "slow build from near silence, clean delayed guitar ostinato, bass then drums entering in stages, full-band climax, wordless vocal texture"; style_influence 0.70, weirdness 0.40. The build is long, five minutes or more, and the lyric's sections carry its stages. Open vowels in lyrics.
 
 ### Made in the mix
 
@@ -358,19 +359,26 @@ What turns a grammar into a good song. They hold for every song; where a grammar
 ## Suno Idioms
 
 The circles drew these working hypotheses from a few casts on `v6` in
-Max Mode with `variety` at 0. Weigh them as findings about the model that
-produced them, and test them afresh on a new model. Choose the model for
+Max Mode with `variety` at 0, and the idiom of the ceiling from one cast
+on `v6.1-wild`.
+Weigh them as findings about the model that produced them, and test them
+afresh on a new model. Choose the model for
 the cast by *Model Selection* in `suno-sigils`. The circles keep the
 casts in their own notes and add findings here. "Short" is a clip that
 ends before its last section.
 
 - **The style as written.** A `variety` above 0 lets Suno rewrite the
   hand-written `style` for each clip; at 0 the style is sent as written.
-- **A soft duration.** `duration_strict: false` with a `duration` is taken
-  to give a whole clip near its target.
-- **A duration is a cap, and only a cap.** A strict duration cuts off a clip
-  that overruns and cannot lengthen one, by Suno's own description; it is
-  not known to cure a clip that stops short.
+- **A set duration is a ceiling, strict or not.** A strict duration cuts
+  off a clip that overruns and cannot lengthen one, by Suno's own
+  description. `duration_strict: false` was taken to make it a soft
+  target, and a cast of December 19, 2026, on `v6.1-wild` in Max Mode
+  showed otherwise: its five calls were sent with a `duration` of 150 and
+  `duration_strict: false`, and all ten clips ended between 149.56 and
+  150.00 seconds, short of their lyric's end. The ladder changes only the
+  style, so its descent could not reach the cause. This is the observed
+  reason `suno-sigils` leaves the duration unset, a rule of the
+  operator's that holds on every model.
 - **Dense wording beside exclusions.** Dense terms of analysis beside many
   exclusions are taken to cost a clip its length. This is the least
   certain of the idioms: what stands behind it is within chance, and
@@ -382,8 +390,8 @@ ends before its last section.
   asked for in plain words, they are taken to come back accompanied.
   Whether the concept's own wording gives them at full length is not known.
 - **What is not taken to cure a stop-short while the exclusions stand:**
-  taking the arc's wording out of `style`, a strict duration, Suno's
-  standard section tags, and a repeat.
+  taking the arc's wording out of `style`, Suno's standard section tags,
+  and a repeat.
 - **An exclusion by name** cannot be relied on to keep an instrument or a
   room out. Whether an exclusion ever keeps something out is not known
   either way: no call has compared a style with and without one.
