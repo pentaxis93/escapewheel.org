@@ -1,4 +1,4 @@
-# sigil-craft
+# The craft
 
 The craft of the Wheel's archetypal invocation: ten skills at
 `craft/skills/<name>/SKILL.md`. Four are the craft (`archetypal-invocation`,
