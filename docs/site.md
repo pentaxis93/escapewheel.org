@@ -633,7 +633,8 @@ or in search, which reads the page. This is the operator's decision of
 2026-12-16 (11:12Z), with their reason: the section is very long and adds
 nothing for the reader, and it draws the eye from what matters on each page.
 
-The file stays the record of the working's making, as the circle writes
+The file stays the record of the working's making, as the circle
+(the session in which the maker and the agents work together) writes
 it: the Engine, the Symbolic Reduction, the Horological Transmutation, and,
 for an entry with a song, the Sonic Transmutation joined into it from
 `song-crafting.md`. The craft reads the earlier makings there, in the
@@ -1783,8 +1784,8 @@ An entry is drafted as any content site's is:
 An entry goes up only after its working's 24-hour wear has closed, once its
 face is kept and its entry is finished in its working's folder.
 [new-entry.md](new-entry.md)
-gives the routine step by step, from the liaison's mail to the published
-page.
+gives the routine step by step, from the mail of the liaison (the
+agent session that speaks for the operator) to the published page.
 
 ## The preview
 
@@ -1801,9 +1802,10 @@ name that is not `.mp3`, a file the folder lacks, and every address when no
 folder is given take the site's own 404.
 
 It renders the working tree with the specimen (`/design/`) and any drafted
-entry into `target/preview/`, and serves it on Babbie's tailnet address and
-on 127.0.0.1, never on a public interface. It renders again when a page is
-asked for and a source has changed. It draws no cards, so no card is
+entry into `target/preview/`, and serves it on the tailnet address of
+Babbie, the maintainer's main computer, and on 127.0.0.1, never on a
+public interface. It renders again when a page is asked for and a source
+has changed. It draws no cards, so no card is
 served there; for an address it does not hold it serves the rendered
 `/404.html` with status 404, as the published host does. It runs only while a review is under way:
 stop it with Ctrl-C when the review ends.

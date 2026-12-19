@@ -22,7 +22,9 @@ sh tools/build-tool.sh song-release
 The executable is `target/bin/song-release`. A bare invocation prints its
 usage and exits 2; it never starts a run.
 
-Babbie's deployment belongs to `pentaxis93-nix-config`. Part 4 of the plan
+The deployment on Babbie, the maintainer's main computer, belongs to
+`pentaxis93-nix-config`, the separate repository for the maintainer's
+system configuration. Part 4 of the plan
 adds `modules/song-release.nix` and `modules/song-release/package.nix`:
 the `escapewheel-org` input pins a merged commit of this repository's `main`
 in `flake.lock`, and the package builds and tests the crate with that
@@ -40,8 +42,9 @@ advancing while that file is absent. `ExecStopPost` removes the state's
 The package supplies the tools on its `PATH` and sets `SONG_RELEASE_TAKE`
 to its installed copy of `tools/take-release.sh`; no checkout supplies the
 service's executable. The required programs are `ffmpeg`, `ffprobe`, `sh`,
-`git`, `gh`, `gc`, and `stty`. The take tool uses the account's existing
-GitHub sign-in. The configuration pins ffmpeg too. For this repository's
+`git`, `gh`, `gc` (the command for Gas City, the system that coordinates
+agent sessions on Babbie), and `stty`. The take tool uses the account's
+existing GitHub sign-in. The configuration pins ffmpeg too. For this repository's
 checks, `bin/check` uses ffmpeg and ffprobe from `PATH` where both exist,
 otherwise Nix at the commit in `tools/song-release/ffmpeg-pin`. That
 commit is the nixpkgs Babbie's configuration locks, so the check proves
@@ -61,8 +64,9 @@ the service share a lock: a second `run` ends quietly while it is held.
 
 ## Settings
 
-`~/.config/song-release/config.toml` holds the settings. This is the whole
-required file; replace the city's placeholder with its local directory:
+`~/.config/song-release/config.toml` holds the settings. This is the
+whole required file. `<city directory>` stands for the path to the
+local directory of the city, the sessions Gas City runs on Babbie.
 
 ```toml
 fill = "black"
@@ -72,13 +76,15 @@ city = "<city directory>"
 from = "controller"
 ```
 
-`fill` is the frame's surrounding color; `black` is its only accepted
-value. `liaison` receives a song's success mail. `mayor` receives the mail
-that needs a hand. `city` becomes `GC_CITY` for `gc mail send`, and `from`
-is its sender. gc refuses a sender that is no session's, such as
+`fill` is the frame's surrounding color. Its only accepted value is
+`black`. `liaison`, the session that speaks for the operator in the
+city, receives a song's success mail. `mayor` receives the mail that
+needs a hand. `city` becomes `GC_CITY` for `gc mail send`, and `from`
+is its sender. `gc` refuses a sender that is no session's, such as
 `song-release`. `controller` is the name Gas City keeps for its own
-machinery, so the job sends as `controller`, by the Mayor's decision of 9
-December 2026, and its subjects open with `song-release`
+machinery. The job sends as `controller` by the decision of the Mayor,
+the city's coordinating session, of 9 December 2026, and its subjects
+open with `song-release`
 ([the evidence](evidence/2026-12-song-release.md#what-the-live-system-answered-otherwise)
 gives the reason). All five keys are required for `run`, `frame`, and
 `drill`.
@@ -294,6 +300,9 @@ appointment for the operator. It does not prevent revocation or Google's
 other expiry rules.
 
 ### Give the grant from Oreb
+
+The browser runs on Oreb, the maintainer's side computer that reaches
+the watch. The authorization command runs on Babbie.
 
 The steps and English screen labels below were checked against Google's
 documentation on 2026-12-07; they have not been exercised as a live grant

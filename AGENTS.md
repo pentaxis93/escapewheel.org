@@ -8,6 +8,16 @@ for what an entry, a domain of the Wheel and a published page are, and
 [docs/new-entry.md](docs/new-entry.md) is the routine that carries a new entry
 to the site.
 
+The operator is pentaxis93, the maintainer, who made the Wheel and
+decides for it. The crafting circle is the session in which the operator
+and the agents make a working. Babbie is the maintainer's main computer,
+where the agents run and the site is built and published. Oreb is the
+maintainer's side computer, which reaches the watch and runs `seal`.
+Gas City (command `gc`) coordinates agent sessions on Babbie. Those
+sessions make up the city. The Mayor is its coordinating session, and
+the liaison speaks for the operator in the city. A rig is a repository the city works in, with its checkout
+on Babbie. A hand is a session the city starts for one piece of work.
+
 Checks: `bin/check`, run from the repository's root. It builds the Rust tools
 with the toolchain that `rust-toolchain.toml` pins, and drives a browser for
 the icons and the site's and proof page's tests, so it also needs Node 24 with

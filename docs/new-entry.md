@@ -10,12 +10,15 @@ anew for each entry: the working's folder in
 and tags in the site's form, the watch gives the face's code, and the session
 joins the two, checks them against each other, and publishes the result.
 
-The operator runs `seal` on Oreb to copy the face's code off the watch
-and send it to Babbie. The sealing is also their word to publish. The
-operator closes the public Field Notes in the working, with none if
-there is no section. Once the city sees both acts and the wear's close,
-it starts the entry hand. The hand keeps the face, checks the finished
-entry, and carries it to publication. A fix found afterward is made as a quick revision. This is
+The operator runs `seal` on Oreb, the maintainer's side computer. The
+command copies the face's code off the watch and sends it to Babbie,
+the maintainer's main computer. The sealing is also the operator's word
+to publish. The operator closes the public Field Notes in the working,
+with none if there is no section. Once the city (the sessions Gas City
+runs on Babbie) sees both acts and the wear's close, it starts the entry
+hand, the session for that entry. The hand keeps the face, checks the
+finished entry, and carries it to publication. A fix found afterward
+is made as a quick revision. This is
 the operator's decision of 27 November 2026: they reviewed a preview
 while the site was unpublished and its form, content, and style were
 unsettled. Once those were established, the sealing became their word
@@ -33,7 +36,8 @@ order of work. No 6 Cupel was the first entry carried this way.
   from the operator's sealing and its entry is finished: `wear_closed` is
   set, the operator has closed the Field Notes, `entry/` holds its
   sections, and no placeholder is anywhere in it. An unfinished account
-  waits, and the liaison hears what it lacks.
+  waits, and the liaison, the session that speaks for the operator in
+  the city, hears what it lacks.
 - **The Field Notes close can be “none.”** The operator decided on
   5 December 2026 that an entry may go up without Field Notes, and on
   6 December that nothing waits for them, because no one can force
@@ -639,7 +643,8 @@ its bounds. Run it on the file `song`:
 
 It ends in one of its lines. `done:` and `unchanged:` leave the song
 placed. `refused:` and `failed:` leave it not placed: the entry waits, and
-the line is passed on to the Mayor, who coordinates the city's work, and
+the line is passed on to the Mayor, the session that coordinates the
+city's work, and
 the liaison hears what it lacks. A `warning:` line, which a placing prints after
 `done:` or `unchanged:` once the store is at or past eight tenths of
 either of its bounds, is passed on to the Mayor as a refusal would be: the

@@ -17,13 +17,15 @@ This page also gives the proof of that drawing against the watch, on face
 ## The route
 
 A sealing copies a face's code off the watch, and copies code only. The
-operator runs it on their side computer, Oreb, with `seal`, their own
-command, which runs the sitting script's unattended form; the script and
-its files keep the act's older word, sitting. The script only reads from
-the watch: it sends it no input and leaves nothing on it. It copies the
-face that is on the watch, so a face is sealed while it is there. `seal`
-calls Babbie, and a session on Babbie holds no key to Oreb. The commands
-and the undo for each step are in [sitting-steps.md](sitting-steps.md).
+operator runs `seal`, their own command, on Oreb, the maintainer's side
+computer that reaches the watch. The command runs the sitting script's
+unattended form. The script and its files keep the act's older word,
+sitting. The script only reads from the watch. It sends it no input and
+leaves nothing on it. It copies the face that is on the watch, so a face
+is sealed while it is there. `seal` calls Babbie, the maintainer's main
+computer, and a session on Babbie holds no key to Oreb. The commands
+and the undo for each step are in
+[sitting-steps.md](sitting-steps.md).
 
 | Step | What happens | Who |
 |---|---|---|
@@ -74,7 +76,7 @@ XML file and string of the face.
   - the package;
   - the watch it was copied from;
   - the operator's fields (name, number, kind of copy, configuration, sample
-    data and licence);
+    data and license);
   - a hash of every file, and every resource with the configuration the
     watch would use.
 - `evidence/`: for #0, the named differences of its comparison with the
@@ -180,7 +182,7 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
 - **M3, timing:** the face has no Animation, and its motion follows the
   clock alone. With no recording, start latency and drift are not
   measured.
-- **M4, colour:** the cyan `#7df9ff` reads flat on four of its elements, at
+- **M4, color:** the cyan `#7df9ff` reads flat on four of its elements, at
   ΔE 0.00 to 0.69 between browser and watch. The face's other palette points
   never read flat, since glow and antialiasing blend them.
 - **M5, always-on:** M1 and M2 as above. Most of the difference is the

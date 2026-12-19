@@ -1,6 +1,7 @@
 # The sealing: copying a face's code off the watch
 
-A sealing copies a face's code off the watch and sends it to Babbie: the
+A sealing copies a face's code off the watch and sends it to Babbie
+(the maintainer's main computer): the
 Watch Face Push package Pujie sent the watch, which holds the face's WFF
 XML and resources. It copies code only. A face's pictures are drawn in the
 browser from the code it keeps, so nothing is photographed off the watch.
@@ -11,7 +12,7 @@ name, the sitting: `tools/sitting.sh`, `sitting-steps.md`,
 archive.
 
 Everything here runs on your own computer beside the watch (the side
-computer, Oreb) and at the watch, by your hand, as the steps below
+computer, called Oreb in the maintainer's setup) and at the watch, by your hand, as the steps below
 describe. A sealing takes a few minutes, and Wireless debugging cannot be
 turned on from afar, so it needs a hand at the watch. `seal` calls Babbie
 with a key that runs one program there and nothing else. A session on
@@ -46,7 +47,8 @@ sha256sum "$kit"
 ```
 
 The SHA-256 should match the one the build gives. If it does not,
-`rm "$kit"` and tell the liaison. If it does:
+`rm "$kit"` and tell the liaison, the agent session that speaks for the
+operator. If it does:
 
 ```sh
 mkdir -p ~/.local/share/face-code

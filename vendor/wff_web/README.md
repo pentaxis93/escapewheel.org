@@ -7,7 +7,7 @@ so that a kept face is drawn the same way every time.
 - `COMMIT`: the commit `dist/` was built from, with `corepack pnpm install
   --frozen-lockfile && corepack pnpm build`.
 - `dist/`: the bundle the proof page imports (`dist/index.js`).
-- `LICENSE`: wff_web's ISC licence, which covers `dist/` and the fixtures
+- `LICENSE`: wff_web's ISC license, which covers `dist/` and the fixtures
   copied into `proof/test/`.
 - `coverage.json`: the machine-readable coverage list `face-check coverage`
   made from wff_web's two coverage documents and its source at `COMMIT`.

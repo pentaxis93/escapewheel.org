@@ -20,8 +20,9 @@ discrepancy and keep the last good release.
   revision, publication and its source revision, guide and archive
   digests, dated review, and detailed delivery checks in private storage
   outside both checkouts. Only the release team needs these files.
-  Show the guide to the operator through the liaison and refer merchant
-  issues to the liaison privately. Keep the text, release digests,
+  Show the guide to the operator through the liaison (the agent session
+  that speaks for the operator) and refer merchant issues to the liaison
+  privately. Keep the text, release digests,
   merchant records (including sandbox responses), customer details,
   private URLs, and credentials out of the repository and reports.
 - **For buyers.** The merchant delivers the ZIP and provides repeat
