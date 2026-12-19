@@ -88,9 +88,9 @@ only moment the log is written.
 
 The next circle's opening reads `Waits:`. Name each part still due on
 that line, whether face, song, audio, cover, or placement.
-The log holds only the circle's act, what it left, what waits and the
-craft's commit; the statement, the observations and whatever is private to
-a person stay in the working's own files.
+The log holds only the circle's act, what it left, what waits, the
+craft's commit and the circle's quota; the statement, the observations and
+whatever is private to a person stay in the working's own files.
 
 Where a song was cast in this circle, add a line `- Cast: <the notch of
 each call and how its pair ended; the notch the keeper came from, or that
@@ -103,6 +103,24 @@ one line that a craft finding is logged, so that they can bring it to the
 liaison. What a build or a cast logs as a `Finding:` line is listed in
 `archetypal-invocation`, under *What the closing logs*. The city alone
 edits a skill; the circle's part is the `Finding:` line.
+
+Once the entry is whole, its `Cast:` and `Finding:` lines included, the
+quota meter adds the circle's quota to it, taking the closing's reading
+now:
+
+```bash
+.agents/escapewheel.org/craft/tools/circle-meter close workings/<number>-<name>/circles.md
+```
+
+It adds four lines: `- Model:`, the model the circle ran on, with its
+planner and executor where it is an orchestrator; `- Quota open:` and
+`- Quota close:`, each window's percent used of both of Antigravity's
+groups, with its reset; and `- Quota cost:`, each window's difference in
+points. A reading that failed stands there as missing, with its reason,
+and the closing goes on. Where the meter says the log holds no entry, add
+the lines it printed to this circle's entry; where it cannot run at all,
+add `- Quota cost: unknown (<the reason>)`. Its lines are for the log
+alone.
 
 ## 3. Commit and push
 

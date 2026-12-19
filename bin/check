@@ -6,7 +6,8 @@
 # committed HTML; the icons kept, which are
 # what the small mark draws; two renders alike, byte for byte, cards included; two renders alike of a
 # made-up Wheel with chords, which the browser tests also read; the decision
-# records against the README's index; the craft's own check; the song's
+# records against the README's index; the craft's own check and its quota
+# meter's tests; the song's
 # frame against ffmpeg and ffprobe from PATH or Nix at
 # tools/song-release/ffmpeg-pin; and the browser tests.
 set -eu
@@ -44,6 +45,7 @@ fi
 sh tools/test/test-glossary-links.sh
 sh tools/test/test-adr-index.sh
 python3 craft/bin/check
+python3 craft/tools/test_circle_meter.py
 target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json
 target/bin/site check
 sh tools/test/test-one-repository.sh

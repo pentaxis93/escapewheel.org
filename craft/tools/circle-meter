@@ -1,0 +1,418 @@
+#!/usr/bin/env python3
+"""The crafting circle's quota meter.
+
+A circle reads the Antigravity account's quota at its opening and at its
+closing, and its log in circles.md keeps both readings, their difference as
+the circle's cost, and the model the circle ran on. Run from the root of
+sigil-workings:
+
+    .agents/escapewheel.org/craft/tools/circle-meter open
+    .agents/escapewheel.org/craft/tools/circle-meter close workings/<casting>/circles.md
+    .agents/escapewheel.org/craft/tools/circle-meter list [workings | a casting's folder | a circles.md]...
+
+open keeps its reading in the repository's git directory, which nothing
+tracks, until close consumes it. A reading is agy's /usage, which starts no
+turn and spends no quota. The meter serves one of two snapshots a little
+apart, so a reading takes up to three reads and keeps, for each window, the
+one with the least used. A read that fails or times out never stops the
+circle: the reading is recorded as missing, with the reason, and the
+command still exits 0. Only a circles.md that is missing or holds no entry
+makes close exit 1, and close then prints the lines it would have added.
+
+The model is the one agy has saved in its settings, which a circle started
+as `agy --project sigil-workings` runs on: an orchestrator with its planner
+and executor. Python 3's standard library alone."""
+
+import datetime
+import glob
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+
+READS = 3
+TIMEOUT = float(os.environ.get("CIRCLE_METER_TIMEOUT", "30"))
+AGY = os.environ.get("CIRCLE_METER_AGY", "agy")
+AGY_HOME = os.environ.get(
+    "CIRCLE_METER_AGY_HOME", os.path.expanduser("~/.gemini/antigravity-cli"))
+
+# The windows in the order a reading gives them: each group's label, as
+# /usage names the group, then each window.
+GROUPS = (("Gemini Models", "Gemini"), ("Claude and GPT models", "Claude and GPT"))
+WINDOWS = (("weekly", "weekly"), ("5h", "5h"))
+LABELS = [f"{g} {w}" for _, g in GROUPS for _, w in WINDOWS]
+
+# A window whose reset time moved by more than this between the readings
+# was reset between them; the snapshots' own reset times agree to the second.
+RESET_SLACK = datetime.timedelta(minutes=2)
+
+
+class MeterError(Exception):
+    pass
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_time(text):
+    return datetime.datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(
+        tzinfo=datetime.timezone.utc)
+
+
+def minute(text):
+    """A reset time as the log gives it, to the minute."""
+    return text[:16] + "Z"
+
+
+# Reading the quota.
+
+def read_once():
+    """One /usage read: each window's percent used and reset time."""
+    if not os.path.exists(os.path.join(AGY_HOME, "antigravity-oauth-token")):
+        raise MeterError("no stored Antigravity sign-in")
+    env = dict(os.environ, AGY_CLI_FORCE_FILE_TOKEN_STORAGE="true")
+    try:
+        proc = subprocess.Popen(
+            [AGY, "--output-format", "json", "--log-file", "/dev/null", "-p", "/usage"],
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL, env=env, start_new_session=True)
+    except OSError as e:
+        raise MeterError(f"agy could not be run: {e.strerror}")
+    try:
+        out, _ = proc.communicate(timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        # agy waits for a sign-in it lacks until it is killed, and may have
+        # children of its own, so the whole group goes.
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        out, _ = proc.communicate()
+        error = answer_error(out)
+        raise MeterError(f"agy timed out after {TIMEOUT:g}s"
+                         + (f": {error}" if error else ""))
+    error = answer_error(out)
+    if error:
+        raise MeterError(error)
+    if proc.returncode:
+        raise MeterError(f"agy exited with status {proc.returncode}")
+    return windows(json.loads(out))
+
+
+def answer_error(out):
+    """The error agy's answer gives, where it gives one."""
+    try:
+        answer = json.loads(out)
+    except ValueError:
+        return "agy gave no JSON answer" if out.strip() else ""
+    if answer.get("status") != "SUCCESS":
+        return f"agy answered {answer.get('status')}: {answer.get('error', 'no reason given')}"
+    return ""
+
+
+def windows(answer):
+    groups = {g.get("name"): g for g in
+              answer.get("command", {}).get("data", {}).get("groups", [])}
+    found = {}
+    for name, group in GROUPS:
+        buckets = {b.get("window"): b for b in groups.get(name, {}).get("buckets", [])}
+        for window, label in WINDOWS:
+            b = buckets.get(window)
+            if b is None or "remaining_fraction" not in b:
+                continue
+            reset = b.get("reset_time", "")
+            found[f"{group} {label}"] = {
+                "used": round((1 - float(b["remaining_fraction"])) * 100, 1),
+                # A window not yet begun shows its reset at the epoch.
+                "reset": None if reset.startswith("1970-") else reset,
+            }
+    if not found:
+        raise MeterError("agy's answer held no quota window")
+    return found
+
+
+def take_reading():
+    """A reading: up to READS reads, keeping each window's least used."""
+    reading = {"at": now()}
+    kept, errors, good = {}, [], 0
+    for _ in range(READS):
+        try:
+            got = read_once()
+        except MeterError as e:
+            errors.append(str(e))
+            # A missing sign-in, agy itself, or a read that waited out its
+            # bound does not come back on a retry, and a circle waits for none.
+            if str(e).startswith(("no stored", "agy could not", "agy timed out")):
+                break
+            continue
+        good += 1
+        for label, w in got.items():
+            if label not in kept or w["used"] < kept[label]["used"]:
+                kept[label] = w
+    if not good:
+        reading["missing"] = errors[0]
+    else:
+        reading["windows"] = kept
+        reading["reads"] = good
+    return reading
+
+
+# The model.
+
+def take_model():
+    path = os.path.join(AGY_HOME, "settings.json")
+    try:
+        with open(path) as f:
+            settings = json.load(f)
+    except (OSError, ValueError) as e:
+        return f"unknown ({os.path.basename(path)} unreadable: {e.__class__.__name__})"
+    model = settings.get("model")
+    if not model:
+        return "agy's default, none saved"
+    if model.startswith("Orchestrator"):
+        o = settings.get("orchestrator") or {}
+        planner = o.get("planner", "agy's default")
+        executor = o.get("executor", "agy's default")
+        return f"{model}, planner {planner}, executor {executor}"
+    return model
+
+
+# The state between open and close.
+
+def state_path():
+    path = os.environ.get("CIRCLE_METER_STATE")
+    if path:
+        return path
+    try:
+        git_dir = subprocess.run(
+            ["git", "rev-parse", "--absolute-git-dir"], check=True,
+            capture_output=True, text=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        raise MeterError("not run inside a git repository")
+    return os.path.join(git_dir, "circle-meter", "open.json")
+
+
+# The log's lines.
+
+def reading_line(name, reading):
+    if "missing" in reading:
+        return f"- Quota {name}: missing ({reading['missing']})"
+    parts = [reading["at"]]
+    for label in LABELS:
+        w = reading["windows"].get(label)
+        if w is None:
+            parts.append(f"{label} missing")
+        elif w["reset"] is None:
+            parts.append(f"{label} {w['used']:.1f}% used, not begun")
+        else:
+            parts.append(f"{label} {w['used']:.1f}% used, resets {minute(w['reset'])}")
+    return f"- Quota {name}: " + "; ".join(parts)
+
+
+def cost_line(opened, closed):
+    for reading, name in ((opened, "opening"), (closed, "closing")):
+        if reading is None:
+            return f"- Quota cost: unknown (no {name} reading)"
+        if "missing" in reading:
+            return f"- Quota cost: unknown (the {name} reading is missing)"
+    parts = []
+    for label in LABELS:
+        a, b = opened["windows"].get(label), closed["windows"].get(label)
+        if a is None or b is None:
+            parts.append(f"{label} unknown")
+            continue
+        # A window that held use at the opening was reset where its reset
+        # time passed before the closing, or the closing shows another.
+        reset = a["used"] > 0 and a["reset"] and (
+            parse_time(closed["at"]) >= parse_time(a["reset"])
+            or b["reset"] is None
+            or abs(parse_time(b["reset"]) - parse_time(a["reset"])) > RESET_SLACK)
+        if reset:
+            # What was spent in the old window after the opening is lost.
+            parts.append(f"{label} at least {b['used']:.1f} points "
+                         f"(reset at {minute(a['reset'])})")
+        else:
+            parts.append(f"{label} {max(b['used'] - a['used'], 0):.1f} points")
+    return "- Quota cost: " + "; ".join(parts)
+
+
+def model_line(opened_model, closed_model):
+    if opened_model is None or opened_model == closed_model:
+        return f"- Model: {closed_model}"
+    return f"- Model: {opened_model} at the opening; {closed_model} at the closing"
+
+
+# The commands.
+
+def cmd_open(args):
+    reading = take_reading()
+    reading["model"] = take_model()
+    try:
+        path = state_path()
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if os.path.exists(path):
+            with open(path) as f:
+                print(f"circle-meter: set aside an opening reading of "
+                      f"{json.load(f).get('at')} that no closing used")
+        with open(path, "w") as f:
+            json.dump(reading, f)
+    except (OSError, ValueError, MeterError) as e:
+        print(f"circle-meter: the opening reading is not kept: {e}")
+    print(f"- Model: {reading['model']}")
+    print(reading_line("open", reading))
+    return 0
+
+
+def last_entry(text):
+    """The start of the last entry's heading, or -1."""
+    starts = [m.start() for m in re.finditer(r"^## ", text, re.M)]
+    return starts[-1] if starts else -1
+
+
+def cmd_close(args):
+    if len(args) != 1:
+        print("usage: circle-meter close <circles.md>", file=sys.stderr)
+        return 2
+    log = args[0]
+    closed = take_reading()
+    closed_model = take_model()
+    opened, path = None, None
+    try:
+        path = state_path()
+        with open(path) as f:
+            opened = json.load(f)
+    except FileNotFoundError:
+        pass
+    except (OSError, ValueError, MeterError) as e:
+        print(f"circle-meter: the opening reading could not be read: {e}")
+    lines = [
+        model_line(opened.get("model") if opened else None, closed_model),
+        reading_line("open", opened) if opened
+        else "- Quota open: missing (no opening reading was kept)",
+        reading_line("close", closed),
+        cost_line(opened, closed),
+    ]
+    try:
+        with open(log) as f:
+            text = f.read()
+    except OSError as e:
+        text, problem = None, f"{log} cannot be read: {e.strerror}"
+    else:
+        start = last_entry(text)
+        problem = "" if start >= 0 else f"{log} holds no entry"
+        if start >= 0 and re.search(r"^- Quota cost:", text[start:], re.M):
+            print(f"circle-meter: the last entry of {log} already holds its quota; nothing added")
+            return 0
+    if problem:
+        print(f"circle-meter: {problem}; add these lines to the circle's entry:")
+        print("\n".join(lines))
+        return 1
+    with open(log, "w") as f:
+        f.write(text.rstrip("\n") + "\n" + "\n".join(lines) + "\n")
+    if path and opened is not None:
+        os.remove(path)
+    print("\n".join(lines))
+    return 0
+
+
+ENTRY = re.compile(r"^## (.+)$", re.M)
+FIELD = re.compile(r"^- (Model|Quota open|Quota close|Quota cost): (.*)$", re.M)
+
+
+def parse_reading(text):
+    if text.startswith("missing"):
+        return {"missing": text[len("missing ("):-1]}
+    at, *parts = text.split("; ")
+    found = {}
+    for part in parts:
+        m = re.match(r"(.+?) (\d+\.\d)% used, (?:resets (\S+)|not begun)$", part)
+        if m:
+            found[m.group(1)] = {"used": float(m.group(2)), "reset": m.group(3)}
+    return {"at": at, "windows": found}
+
+
+def parse_cost(text):
+    if text.startswith("unknown"):
+        return {"unknown": text[len("unknown ("):-1]}
+    found = {}
+    for part in text.split("; "):
+        m = re.match(r"(.+?) (at least )?(\d+\.\d) points", part)
+        if m:
+            found[m.group(1)] = {"points": float(m.group(3)), "at_least": bool(m.group(2))}
+    return found
+
+
+def circles(log):
+    """Each entry of a circles.md that holds the meter's lines."""
+    with open(log) as f:
+        text = f.read()
+    heads = list(ENTRY.finditer(text))
+    casting = os.path.basename(os.path.dirname(os.path.abspath(log)))
+    for i, head in enumerate(heads):
+        body = text[head.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
+        fields = dict(FIELD.findall(body))
+        if "Quota cost" not in fields:
+            continue
+        yield {
+            "casting": casting,
+            "circle": head.group(1).strip(),
+            "model": fields.get("Model", ""),
+            "open": parse_reading(fields.get("Quota open", "missing (no line)")),
+            "close": parse_reading(fields.get("Quota close", "missing (no line)")),
+            "cost": parse_cost(fields["Quota cost"]),
+        }
+
+
+def logs(paths):
+    for p in paths or ["workings"]:
+        if os.path.isfile(p):
+            yield p
+        elif os.path.isfile(os.path.join(p, "circles.md")):
+            yield os.path.join(p, "circles.md")
+        else:
+            yield from sorted(glob.glob(os.path.join(p, "*", "circles.md")))
+
+
+def cell(cost, label):
+    if "unknown" in cost:
+        return "unknown"
+    c = cost.get(label)
+    if c is None:
+        return "unknown"
+    return ("≥" if c["at_least"] else "") + f"{c['points']:.1f}"
+
+
+def cmd_list(args):
+    as_json = "--json" in args
+    found = [c for log in logs([a for a in args if a != "--json"]) for c in circles(log)]
+    found.sort(key=lambda c: c["circle"])
+    if as_json:
+        print(json.dumps(found, indent=1, ensure_ascii=False))
+        return 0
+    print("| Circle | Casting | Model | " + " | ".join(LABELS) + " |")
+    print("| --- | --- | --- | " + " | ".join("---:" for _ in LABELS) + " |")
+    for c in found:
+        print(f"| {c['circle']} | {c['casting']} | {c['model']} | "
+              + " | ".join(cell(c["cost"], label) for label in LABELS) + " |")
+    return 0
+
+
+USAGE = """usage: circle-meter open
+       circle-meter close <circles.md>
+       circle-meter list [--json] [workings | a casting's folder | a circles.md]..."""
+
+COMMANDS = {"open": cmd_open, "close": cmd_close, "list": cmd_list}
+
+
+def main(argv):
+    if not argv or argv[0] not in COMMANDS:
+        print(USAGE, file=sys.stderr)
+        return 2
+    return COMMANDS[argv[0]](argv[1:])
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

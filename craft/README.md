@@ -53,6 +53,52 @@ The circle:
 | `field-notes` | writes the private and the public Field notes, as the interview's second half, and a published working's again; records the wear's close where nothing has |
 | `field-notes-voice` | words the public Field notes from the operator's own speech, in the site's voice, and holds back what they would not have public |
 
+## The circle's quota
+
+Each circle logs what it cost of the Antigravity account's quota, so that
+the operator can follow it as the craft changes: they asked for it on 19
+December 2026, when the first build on Gemini 4 Carbon could not be costed,
+since the city's own Antigravity work draws on the same quota.
+
+`tools/circle-meter` takes the readings. `circle-opening` runs
+`circle-meter open`, which reads agy's `/usage`, a reading that starts no
+turn and spends no quota, and keeps it in sigil-workings' git directory.
+`circle-closing` runs `circle-meter close` on the casting's `circles.md`,
+which takes the closing's reading and adds four lines to the entry the
+closing just wrote:
+
+```markdown
+- Model: Gemini Carbon (High)
+- Quota open: 2026-12-19T10:29:12Z; Gemini weekly 72.8% used, resets 2026-12-22T04:42Z; Gemini 5h 5.0% used, resets 2026-12-19T13:05Z; Claude and GPT weekly 50.0% used, resets 2026-12-25T14:22Z; Claude and GPT 5h 0.0% used, not begun
+- Quota close: 2026-12-19T11:40:03Z; Gemini weekly 88.0% used, resets 2026-12-22T04:42Z; Gemini 5h 66.0% used, resets 2026-12-19T13:05Z; Claude and GPT weekly 50.0% used, resets 2026-12-25T14:22Z; Claude and GPT 5h 0.0% used, not begun
+- Quota cost: Gemini weekly 15.2 points; Gemini 5h 61.0 points; Claude and GPT weekly 0.0 points; Claude and GPT 5h 0.0 points
+```
+
+- Each reading holds the weekly and five-hour windows of both of
+  Antigravity's groups, "Gemini Models" and "Claude and GPT models": the
+  percent used, its reset, and the moment read. The cost is the closing's
+  percent used less the opening's, in points. A window reset between the
+  two gives `at least` the closing's use, since what the old window spent
+  after the opening is lost.
+- The meter serves one of two snapshots about 0.6 points apart, so a
+  reading takes up to three reads and keeps each window's least used.
+- The model is the one agy has saved in its settings, on which a circle
+  started as `agy --project sigil-workings` runs; an orchestrator is given
+  with its planner and executor. Where it changed during the circle, the
+  line gives both.
+- A read that fails or waits out its 30 seconds never stops a circle: the
+  reading stands as missing, with the reason, and the cost as unknown. A
+  read that timed out is not tried again.
+- The city's other uses of the quota fall in the same windows, so a cost
+  holds whatever else ran during the circle.
+
+`circle-meter list` reads the logs back, one row per circle, with each
+window's cost: run in sigil-workings' root, it reads every casting's
+`circles.md`; given a casting's folder, that casting's alone. `--json`
+gives every reading in full. From a checkout of this repository, give it
+the `workings` folder of a checkout of sigil-workings. Its test is
+`tools/test_circle_meter.py`, which `bin/check` runs.
+
 ## The site's voice
 
 `voice/voice.md` is the reference for the voice of escapewheel.org, and

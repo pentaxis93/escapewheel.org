@@ -20,7 +20,8 @@ A working's stage, in its `working.toml`: `forming` → `built` → `wearing` �
 escapewheel.org.
 
 **The opening.** `circle-opening` begins every circle: it brings the
-repository and the craft current, finds the working and the act, and seals
+repository and the craft current, takes the opening's reading of the
+Antigravity quota, finds the working and the act, and seals
 what an earlier circle left unsealed. Then it loads the act's skills and
 files. For a formulation on a new casting, a station's first or a further
 one, it makes the casting's folder once the operator names the casting,
@@ -48,7 +49,10 @@ returned at the lock in `formulation-insights.md` by its
 [formulation insights rule](../skills/circle-closing/SKILL.md#formulation-insights).
 It brings the stage true, records
 a wear the operator says closed where no interview recorded it, and logs
-the circle in `circles.md`, naming outstanding parts on `Waits:`. Then
+the circle in `circles.md`, naming outstanding parts on `Waits:`. The
+quota meter adds the closing's reading to that entry, with the opening's,
+the circle's cost, and its model, as
+[the circle's quota](../README.md#the-circles-quota) says. Then
 it commits and pushes the folder. The act sends a newly ready song and
 its lyrics to the operator's phone by step 4, at the gathering where the
 song comes to readiness, so that the operator listens within the circle;

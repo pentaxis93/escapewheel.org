@@ -25,7 +25,9 @@ These hold from the first step to the closing.
 - Write only inside this repository, and, once the working is found, only
   in its folder, and in `research/` for what a formulation adds there by
   `archetypal-invocation`. The keeper's tool alone writes outside it: it
-  stores a song's audio and cover in the keepers' store.
+  stores a song's audio and cover in the keepers' store. The quota meter
+  keeps the opening's reading in the repository's git directory, for the
+  closing.
 - Keep reads of `formulation-insights.md`, `crafting-notes.md`, `song-notes.md`,
   `placement-notes.md`, `notes/`, `interviews/`, and
   `private-field-notes.md` to this working. For other workings' files,
@@ -37,7 +39,8 @@ These hold from the first step to the closing.
 
 ## 1. Bring the repository and the craft current
 
-Steps 1 and 2 only read and pull; writing and committing come later.
+Steps 1 and 2 only read, pull, and take the quota's reading; writing and
+committing come later.
 
 The standing instruction has the session pull before it reads this skill,
 so that the opening read is the craft's latest. Where that was not done,
@@ -57,6 +60,19 @@ git -C .agents/escapewheel.org rev-parse --short HEAD
 If GitHub cannot be reached, or the pull cannot fast-forward, say so in one
 line and go on with what is here. Keep the craft's short commit: the
 closing logs it, and commits the craft's pointer where it moved.
+
+Then take the opening's reading of the Antigravity quota, with the model
+this circle runs on, from the repository's root:
+
+```bash
+.agents/escapewheel.org/craft/tools/circle-meter open
+```
+
+The closing reads it back and logs what the circle cost, so that the
+operator can follow what each circle spends as the craft changes (their
+request of 19 December 2026). Its lines are for the log alone. Where it
+says a reading is missing, or the command cannot run, go on: the closing
+logs the reason.
 
 ## 2. Find the working and the act
 

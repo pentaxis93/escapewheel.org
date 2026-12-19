@@ -35,7 +35,9 @@ README and in `craft/docs/workflows.md`, the plugin manifests, that the document
 relative links reach a file or directory, British spellings in the skills from
 a list, the letter wheel as the skills print it (its table, the formula's
 clause, and the ring's stations), and nothing tracked from a session's own
-folders.
+folders. The circle's quota meter, `craft/tools/circle-meter`, has its
+test beside it, `python3 craft/tools/test_circle_meter.py`; the
+repository's `bin/check` runs both.
 
 ## The test for any change to a skill
 
