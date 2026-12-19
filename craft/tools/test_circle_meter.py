@@ -14,15 +14,17 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import time
 import unittest
 import unittest.mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, "circle-meter")
 
-# The stand-in agy: each run answers with the next of the plan's answers,
-# an object printed as JSON, or "hang", which prints an error and waits, as
-# agy does without a sign-in.
+# The stand-in agy: each run answers with the next of the plan's answers:
+# an object printed as JSON; "hang", which prints an error and waits, as agy
+# does without a sign-in; "detach", which also leaves a child of its own
+# session holding its output; or "raw:" and the text to print.
 FAKE_AGY = textwrap.dedent("""\
     #!/usr/bin/env python3
     import json, os, sys, time
@@ -35,6 +37,14 @@ FAKE_AGY = textwrap.dedent("""\
     n = int(open(count).read()) if os.path.exists(count) else 0
     open(count, "w").write(str(n + 1))
     answer = answers[min(n, len(answers) - 1)]
+    if answer == "detach":
+        import subprocess
+        subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"],
+                         start_new_session=True)
+        answer = "hang"
+    if isinstance(answer, str) and answer.startswith("raw:"):
+        print(answer[4:])
+        sys.exit(0)
     if answer == "hang":
         print(json.dumps({"status": "ERROR", "error": "authentication failed or timed out"}), flush=True)
         time.sleep(60)
@@ -216,11 +226,80 @@ class Meter(unittest.TestCase):
                       f"(reset at {FIVE[:16]}Z); Claude and GPT weekly 0.0 points; "
                       "Claude and GPT 5h 20.0 points", closed.stdout)
 
-    def test_a_window_whose_reset_time_passed_was_reset(self):
-        self.run_tool(self.plan(usage(0.5, 0.4, gemini_5h_reset=later(hours=-1))), "open")
-        closed = self.run_tool(self.plan(usage(0.5, 0.9, gemini_5h_reset=later(hours=-1))),
-                               "close", self.log)
-        self.assertIn("Gemini 5h at least 10.0 points", closed.stdout)
+    def test_the_cost_of_a_window_across_its_reset(self):
+        meter = load()
+
+        def reading(at, used, reset):
+            return {"at": at, "windows": {"Gemini 5h": {"used": used, "reset": reset}}}
+
+        def cost(a, b):
+            return meter.cost_line(a, b).split("; ")[1]
+
+        # The closing's snapshot still shows the window that reset: its use
+        # since the opening is a least cost.
+        self.assertEqual(cost(reading("2026-12-19T10:00:00Z", 80.0, "2026-12-19T12:00:00Z"),
+                              reading("2026-12-19T12:01:00Z", 81.0, "2026-12-19T12:00:00Z")),
+                         "Gemini 5h at least 1.0 points (reset at 2026-12-19T12:00Z)")
+        # A window not begun at either end, in a circle longer than the
+        # window, may have come and gone between.
+        self.assertEqual(cost(reading("2026-12-19T05:00:00Z", 0.0, None),
+                              reading("2026-12-19T12:00:00Z", 0.0, None)),
+                         "Gemini 5h at least 0.0 points")
+        # A window that began during the circle costs what it shows.
+        self.assertEqual(cost(reading("2026-12-19T10:00:00Z", 0.0, None),
+                              reading("2026-12-19T11:00:00Z", 7.0, "2026-12-19T15:30:00Z")),
+                         "Gemini 5h 7.0 points")
+        # A window used at both ends of one window costs the difference.
+        self.assertEqual(cost(reading("2026-12-19T10:00:00Z", 20.0, "2026-12-19T15:30:00Z"),
+                              reading("2026-12-19T11:00:00Z", 27.5, "2026-12-19T15:30:30Z")),
+                         "Gemini 5h 7.5 points")
+
+    def test_a_reading_keeps_the_newer_window(self):
+        meter = load()
+        at = meter.parse_time("2026-12-19T12:01:00Z")
+        stale = {"used": 0.6, "reset": "2026-12-19T12:00:00Z"}
+        fresh = {"used": 2.0, "reset": "2026-12-19T17:01:00Z"}
+        idle = {"used": 0.0, "reset": None}
+        self.assertTrue(meter.newer(fresh, stale, at))
+        self.assertFalse(meter.newer(stale, fresh, at))
+        self.assertTrue(meter.newer(idle, stale, at))
+        self.assertTrue(meter.newer(fresh, idle, at))
+        self.assertTrue(meter.newer({"used": 1.4, "reset": "2026-12-19T17:01:20Z"}, fresh, at))
+
+    def test_an_answer_that_cannot_be_read_is_missing(self):
+        for answer, reason in (("raw:[]", "agy's answer is not an object"),
+                               ("raw:", "agy gave no JSON answer"),
+                               ({"status": "SUCCESS", "command": {"data": {"groups": "x"}}},
+                                "agy's answer could not be read: AttributeError")):
+            opened = self.run_tool(self.plan(answer), "open")
+            self.assertEqual(opened.returncode, 0, opened.stderr)
+            self.assertIn(f"- Quota open: missing ({reason})", opened.stdout)
+        answer = usage(0.5, 0.9)
+        answer["command"]["data"]["groups"][1]["buckets"][1]["reset_time"] = None
+        del answer["command"]["data"]["groups"][1]["buckets"][0]
+        opened = self.run_tool(self.plan(answer), "open")
+        self.assertIn("; Claude and GPT weekly missing; Claude and GPT 5h 0.0% used, not begun",
+                      opened.stdout)
+
+    def test_a_read_whose_child_holds_its_output_still_times_out(self):
+        started = time.monotonic()
+        opened = self.run_tool(self.plan("detach"), "open")
+        self.assertLess(time.monotonic() - started, 20)
+        self.assertIn("missing (agy timed out after 2s", opened.stdout)
+
+    def test_an_unwritable_log_gets_the_lines_printed(self):
+        os.chmod(self.log, 0o444)
+        closed = self.run_tool(self.plan(usage(0.5, 0.9)), "close", self.log)
+        self.assertEqual(closed.returncode, 1)
+        self.assertIn("since it cannot be written", closed.stdout)
+        self.assertIn("- Quota close: ", closed.stdout)
+
+    def test_an_earlier_opening_reading_is_set_aside_even_where_the_read_fails(self):
+        self.run_tool(self.plan(usage(0.5, 0.9)), "open")
+        opened = self.run_tool(self.plan({"status": "ERROR", "error": "down"}), "open")
+        self.assertIn("set aside an opening reading", opened.stdout)
+        closed = self.run_tool(self.plan(usage(0.5, 0.9)), "close", self.log)
+        self.assertIn("- Quota open: missing (agy answered ERROR: down)", closed.stdout)
 
     def test_a_read_that_hangs_is_not_tried_again(self):
         plan = self.plan("hang", usage(0.5, 0.9))
@@ -233,7 +312,7 @@ class Meter(unittest.TestCase):
             f.write("")
         closed = self.run_tool(self.plan(usage(0.5, 0.9)), "close", self.log)
         self.assertEqual(closed.returncode, 1)
-        self.assertIn("holds no entry; add these lines", closed.stdout)
+        self.assertIn("since it holds no entry; add these lines", closed.stdout)
         self.assertIn("- Quota close: ", closed.stdout)
 
     def test_the_kept_reading_lives_in_the_git_directory(self):

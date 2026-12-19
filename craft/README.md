@@ -77,15 +77,21 @@ closing just wrote:
 - Each reading holds the weekly and five-hour windows of both of
   Antigravity's groups, "Gemini Models" and "Claude and GPT models": the
   percent used, its reset, and the moment read. The cost is the closing's
-  percent used less the opening's, in points. A window reset between the
-  two gives `at least` the closing's use, since what the old window spent
-  after the opening is lost.
+  percent used less the opening's, in points. Where a window reset during
+  the circle, the cost is `at least` what the readings show, since one of
+  the two windows' use falls outside them, and so for a window that could
+  have begun and ended within a long circle.
 - The meter serves one of two snapshots about 0.6 points apart, so a
-  reading takes up to three reads and keeps each window's least used.
+  reading takes up to three reads and keeps each window's least used, of
+  its newest window.
 - The model is the one agy has saved in its settings, on which a circle
   started as `agy --project sigil-workings` runs; an orchestrator is given
-  with its planner and executor. Where it changed during the circle, the
-  line gives both.
+  with its planner and executor, or `agy's default` for one the settings
+  leave unsaved. Where it changed during the circle, the line gives both.
+  It is read at the opening and the closing alone, so a model chosen and
+  put back between them is not seen.
+- An opening reading that no closing used, as a send alone leaves, is set
+  aside by the next opening, so that no circle takes another's.
 - A read that fails or waits out its 30 seconds never stops a circle: the
   reading stands as missing, with the reason, and the cost as unknown. A
   read that timed out is not tried again.

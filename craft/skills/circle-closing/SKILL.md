@@ -117,9 +117,9 @@ planner and executor where it is an orchestrator; `- Quota open:` and
 `- Quota close:`, each window's percent used of both of Antigravity's
 groups, with its reset; and `- Quota cost:`, each window's difference in
 points. A reading that failed stands there as missing, with its reason,
-and the closing goes on. Where the meter says the log holds no entry, add
-the lines it printed to this circle's entry; where it cannot run at all,
-add `- Quota cost: unknown (<the reason>)`. Its lines are for the log
+and the closing goes on. Where the meter says it could not add its
+lines, add the lines it printed to this circle's entry; where it cannot
+run at all, add `- Quota cost: unknown (<the reason>)`. Its lines are for the log
 alone.
 
 ## 3. Commit and push

@@ -31,6 +31,7 @@ import re
 import signal
 import subprocess
 import sys
+import tempfile
 
 READS = 3
 TIMEOUT = float(os.environ.get("CIRCLE_METER_TIMEOUT", "30"))
@@ -47,6 +48,7 @@ LABELS = [f"{g} {w}" for _, g in GROUPS for _, w in WINDOWS]
 # A window whose reset time moved by more than this between the readings
 # was reset between them; the snapshots' own reset times agree to the second.
 RESET_SLACK = datetime.timedelta(minutes=2)
+LENGTH = {"weekly": datetime.timedelta(days=7), "5h": datetime.timedelta(hours=5)}
 
 
 class MeterError(Exception):
@@ -74,32 +76,42 @@ def read_once():
     if not os.path.exists(os.path.join(AGY_HOME, "antigravity-oauth-token")):
         raise MeterError("no stored Antigravity sign-in")
     env = dict(os.environ, AGY_CLI_FORCE_FILE_TOKEN_STORAGE="true")
-    try:
-        proc = subprocess.Popen(
-            [AGY, "--output-format", "json", "--log-file", "/dev/null", "-p", "/usage"],
-            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL, env=env, start_new_session=True)
-    except OSError as e:
-        raise MeterError(f"agy could not be run: {e.strerror}")
-    try:
-        out, _ = proc.communicate(timeout=TIMEOUT)
-    except subprocess.TimeoutExpired:
-        # agy waits for a sign-in it lacks until it is killed, and may have
-        # children of its own, so the whole group goes.
+    # The answer goes to a file, not a pipe, so that a child agy leaves
+    # behind holding its output cannot keep the meter waiting.
+    with tempfile.TemporaryFile() as answer:
         try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        out, _ = proc.communicate()
-        error = answer_error(out)
+            proc = subprocess.Popen(
+                [AGY, "--output-format", "json", "--log-file", "/dev/null", "-p", "/usage"],
+                stdin=subprocess.DEVNULL, stdout=answer,
+                stderr=subprocess.DEVNULL, env=env, start_new_session=True)
+        except OSError as e:
+            raise MeterError(f"agy could not be run: {e.strerror}")
+        try:
+            proc.wait(timeout=TIMEOUT)
+            timed_out = False
+        except subprocess.TimeoutExpired:
+            # agy waits for a sign-in it lacks until it is killed, and may
+            # have children of its own, so the whole group goes.
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait()
+            timed_out = True
+        answer.seek(0)
+        out = answer.read().decode("utf-8", "replace")
+    error = answer_error(out)
+    if timed_out:
         raise MeterError(f"agy timed out after {TIMEOUT:g}s"
                          + (f": {error}" if error else ""))
-    error = answer_error(out)
     if error:
         raise MeterError(error)
     if proc.returncode:
         raise MeterError(f"agy exited with status {proc.returncode}")
-    return windows(json.loads(out))
+    try:
+        return windows(json.loads(out))
+    except (ValueError, TypeError, AttributeError, KeyError) as e:
+        raise MeterError(f"agy's answer could not be read: {e.__class__.__name__}")
 
 
 def answer_error(out):
@@ -107,7 +119,9 @@ def answer_error(out):
     try:
         answer = json.loads(out)
     except ValueError:
-        return "agy gave no JSON answer" if out.strip() else ""
+        return "agy gave no JSON answer"
+    if not isinstance(answer, dict):
+        return "agy's answer is not an object"
     if answer.get("status") != "SUCCESS":
         return f"agy answered {answer.get('status')}: {answer.get('error', 'no reason given')}"
     return ""
@@ -123,7 +137,7 @@ def windows(answer):
             b = buckets.get(window)
             if b is None or "remaining_fraction" not in b:
                 continue
-            reset = b.get("reset_time", "")
+            reset = b.get("reset_time") or "1970-"
             found[f"{group} {label}"] = {
                 "used": round((1 - float(b["remaining_fraction"])) * 100, 1),
                 # A window not yet begun shows its reset at the epoch.
@@ -132,6 +146,28 @@ def windows(answer):
     if not found:
         raise MeterError("agy's answer held no quota window")
     return found
+
+
+def rank(w, at):
+    """How current a read of a window is: one whose reset has passed is
+    stale, one not yet begun comes next, and of begun windows the later
+    reset is the newer window."""
+    if w["reset"] is None:
+        return (1, "")
+    if parse_time(w["reset"]) <= at:
+        return (0, "")
+    return (2, w["reset"])
+
+
+def newer(w, kept, at):
+    """Whether a read of a window is to be kept over the one kept: the
+    newer window, and of one window the read with the least used."""
+    a, b = rank(w, at), rank(kept, at)
+    if a[0] != b[0]:
+        return a[0] > b[0]
+    if a[0] == 2 and abs(parse_time(a[1]) - parse_time(b[1])) > RESET_SLACK:
+        return a[1] > b[1]
+    return w["used"] < kept["used"]
 
 
 def take_reading():
@@ -149,8 +185,9 @@ def take_reading():
                 break
             continue
         good += 1
+        at = datetime.datetime.now(datetime.timezone.utc)
         for label, w in got.items():
-            if label not in kept or w["used"] < kept[label]["used"]:
+            if label not in kept or newer(w, kept[label], at):
                 kept[label] = w
     if not good:
         reading["missing"] = errors[0]
@@ -224,18 +261,27 @@ def cost_line(opened, closed):
         if a is None or b is None:
             parts.append(f"{label} unknown")
             continue
-        # A window that held use at the opening was reset where its reset
-        # time passed before the closing, or the closing shows another.
-        reset = a["used"] > 0 and a["reset"] and (
-            parse_time(closed["at"]) >= parse_time(a["reset"])
-            or b["reset"] is None
-            or abs(parse_time(b["reset"]) - parse_time(a["reset"])) > RESET_SLACK)
-        if reset:
-            # What was spent in the old window after the opening is lost.
-            parts.append(f"{label} at least {b['used']:.1f} points "
-                         f"(reset at {minute(a['reset'])})")
+        span = parse_time(closed["at"]) - parse_time(opened["at"])
+        since = None
+        if a["reset"] is None or a["used"] == 0:
+            # Nothing was used at the opening, so the closing's use is the
+            # cost, unless a whole window could have come and gone between.
+            points, at_least = b["used"], span >= LENGTH[label.rsplit(" ", 1)[1]]
         else:
-            parts.append(f"{label} {max(b['used'] - a['used'], 0):.1f} points")
+            expired = parse_time(closed["at"]) >= parse_time(a["reset"])
+            same = (b["reset"] is not None and abs(
+                parse_time(b["reset"]) - parse_time(a["reset"])) <= RESET_SLACK)
+            if same:
+                # Where the window's reset passed, what the new one spent is
+                # not in the closing's reading.
+                points, at_least = max(b["used"] - a["used"], 0), expired
+            else:
+                # What the old window spent after the opening is lost.
+                points, at_least = b["used"], True
+            if at_least:
+                since = a["reset"]
+        text = f"{label} {'at least ' if at_least else ''}{points:.1f} points"
+        parts.append(text + (f" (reset at {minute(since)})" if since else ""))
     return "- Quota cost: " + "; ".join(parts)
 
 
@@ -248,15 +294,26 @@ def model_line(opened_model, closed_model):
 # The commands.
 
 def cmd_open(args):
+    # An opening reading no closing used is set aside first, so that a
+    # closing never takes an earlier circle's for this one's.
+    try:
+        path = state_path()
+        if os.path.exists(path):
+            with open(path) as f:
+                print(f"circle-meter: set aside an opening reading of "
+                      f"{json.load(f).get('at')} that no closing used")
+            os.remove(path)
+    except (OSError, ValueError, MeterError) as e:
+        print(f"circle-meter: an earlier opening reading could not be set aside: {e}")
+        try:
+            os.remove(path)
+        except (OSError, NameError):
+            pass
     reading = take_reading()
     reading["model"] = take_model()
     try:
         path = state_path()
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        if os.path.exists(path):
-            with open(path) as f:
-                print(f"circle-meter: set aside an opening reading of "
-                      f"{json.load(f).get('at')} that no closing used")
         with open(path, "w") as f:
             json.dump(reading, f)
     except (OSError, ValueError, MeterError) as e:
@@ -299,19 +356,24 @@ def cmd_close(args):
         with open(log) as f:
             text = f.read()
     except OSError as e:
-        text, problem = None, f"{log} cannot be read: {e.strerror}"
+        problem = f"it cannot be read: {e.strerror}"
     else:
         start = last_entry(text)
-        problem = "" if start >= 0 else f"{log} holds no entry"
-        if start >= 0 and re.search(r"^- Quota cost:", text[start:], re.M):
+        problem = "" if start >= 0 else "it holds no entry"
+        if start >= 0 and re.search(r"^- Quota close:", text[start:], re.M):
             print(f"circle-meter: the last entry of {log} already holds its quota; nothing added")
             return 0
+    if not problem:
+        try:
+            with open(log, "w") as f:
+                f.write(text.rstrip("\n") + "\n" + "\n".join(lines) + "\n")
+        except OSError as e:
+            problem = f"it cannot be written: {e.strerror}"
     if problem:
-        print(f"circle-meter: {problem}; add these lines to the circle's entry:")
+        print(f"circle-meter: could not add its lines to {log}, since {problem}; "
+              "add these lines to the circle's entry:")
         print("\n".join(lines))
         return 1
-    with open(log, "w") as f:
-        f.write(text.rstrip("\n") + "\n" + "\n".join(lines) + "\n")
     if path and opened is not None:
         os.remove(path)
     print("\n".join(lines))
@@ -328,6 +390,9 @@ def parse_reading(text):
     at, *parts = text.split("; ")
     found = {}
     for part in parts:
+        if part.endswith(" missing"):
+            found[part[:-len(" missing")]] = {"missing": True}
+            continue
         m = re.match(r"(.+?) (\d+\.\d)% used, (?:resets (\S+)|not begun)$", part)
         if m:
             found[m.group(1)] = {"used": float(m.group(2)), "reset": m.group(3)}
