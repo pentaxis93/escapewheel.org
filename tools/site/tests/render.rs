@@ -133,7 +133,6 @@ fn an_empty_site_renders() {
         // The small mark as a tab's icon, as an .ico for a browser that
         // reads no SVG, and as a home screen's icon.
         "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\n<link rel=\"icon\" href=\"/assets/mark-small.svg\" type=\"image/svg+xml\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">",
-        "<p>Notes from the escapement</p>",
     ] {
         assert!(
             home.contains(&common::versioned(&out, part)),
@@ -2864,10 +2863,6 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
         assert!(page.contains(&format!("http-equiv=\"refresh\" content=\"0; url={to}\"")));
         assert!(page.contains(&format!("href=\"{to}\"")));
         assert!(page.contains("name=\"robots\" content=\"noindex\""));
-        assert!(
-            !page.contains("class=\"count\""),
-            "{path} has a witness link"
-        );
         assert!(read(&format!("{path}index.md")).contains(&format!("{to}index.md")));
         for listing in [&index, &md, &map, &llms, &search, &statistics] {
             assert!(!listing.contains(&format!("/{path}")), "{path} is listed");
@@ -3927,12 +3922,8 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         "tags/condition/index.md",
     ] {
         let page = read(page);
-        // The footer's Witnesses link is outside the tag listing.
         let listing = page.split("</main>").next().unwrap();
-        assert!(
-            !listing.contains("class=\"count\"") && !listing.contains("(2)"),
-            "{listing}"
-        );
+        assert!(!listing.contains("(2)"), "{listing}");
     }
     // A closed facet's values stand in the facet's own order.
     assert!(
@@ -4889,7 +4880,7 @@ fn the_statistics_page_lists_every_page_with_a_foot() {
 }
 
 #[test]
-fn every_page_with_a_foot_links_to_its_own_row() {
+fn every_counted_page_has_its_row_and_a_foot_without_a_count() {
     let s = site();
     common::two_parts(s.path());
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
@@ -4905,7 +4896,8 @@ fn every_page_with_a_foot_links_to_its_own_row() {
     rendered(s.path(), &out, true);
 
     let read = |file| fs::read_to_string(out.join(file)).unwrap();
-    let statistics = fs::read_to_string(out.join("statistics/index.html")).unwrap();
+    let statistics = read("statistics/index.html");
+    assert!(statistics.contains("data-counts=\"/hosted/counts\""));
     for (file, id, addresses) in [
         ("index.html", "page-home", "/"),
         (
@@ -4917,30 +4909,43 @@ fn every_page_with_a_foot_links_to_its_own_row() {
         ("statistics/index.html", "page-statistics", "/statistics/"),
     ] {
         assert!(
-            statistics.contains(&format!("<tr id=\"{id}\"")),
+            statistics.contains(&format!("<tr id=\"{id}\" data-addresses=\"{addresses}\">")),
             "missing row {id}"
         );
+        // The footer's last line is the license and the feed, and the page
+        // loads no script for a count.
         let html = read(file);
-        let foot = html.split_once("<div class=\"foot-line\">").unwrap().1;
-        let after_feed = foot
-            .split_once("</a>")
+        let foot = html.split_once("<footer").unwrap().1;
+        let line = foot
+            .split_once("<div class=\"foot-line\">")
             .unwrap()
             .1
             .split_once("</div>")
             .unwrap()
-            .0;
-        let link = format!(
-            "<a class=\"count\" href=\"/statistics/#{id}\" data-counts=\"/hosted/counts\" data-addresses=\"{addresses}\">Witnesses</a>"
+            .0
+            .trim();
+        assert!(
+            line.starts_with("<p class=\"foot-license\">") && line.ends_with("Feed</a>"),
+            "{file}: {line}"
         );
-        assert_eq!(after_feed.trim(), link, "{file}");
+        for gone in [
+            "class=\"count\"",
+            "/hosted/counts",
+            "Witnesses",
+            "Notes from the escapement",
+        ] {
+            assert!(!foot.contains(gone), "{file}'s footer holds {gone}");
+        }
+        assert!(!html.contains("count.js"), "{file} loads count.js");
     }
-    for file in [
-        "404.html",
-        "faces/salt-and-void/index.html",
-        "design/index.html",
-    ] {
-        assert!(!read(file).contains("<a class=\"count\""), "{file}");
-    }
+    let assets: Vec<_> = fs::read_dir(out.join("assets"))
+        .unwrap()
+        .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+        .collect();
+    assert!(
+        !assets.iter().any(|name| name.starts_with("count")),
+        "{assets:?}"
+    );
 }
 
 #[test]
@@ -9099,7 +9104,7 @@ fn practice_can_be_absent_paused_or_open_without_changing_the_open_wheel() {
             page.contains("href=\"https://course.example.org/course/sign-in/\" rel=\"noreferrer\"")
         );
         assert!(page.contains("href=\"https://help.example.org/support\" rel=\"noreferrer\""));
-        assert!(page.contains("href=\"/statistics/#page-practice\""));
+        assert!(read("statistics/index.html").contains("<tr id=\"page-practice\""));
         assert!(page.contains("The invented practice follows the open Wheel."));
         assert!(twin.contains("The invented practice follows the open Wheel."));
         assert!(twin.contains("https://course.example.org/course/sign-in/"));

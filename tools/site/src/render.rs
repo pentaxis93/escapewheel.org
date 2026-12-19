@@ -433,7 +433,6 @@ const STATISTICS: &str = "/statistics/";
 struct StatisticsWords {
     label: &'static str,
     title: &'static str,
-    foot: &'static str,
     description: &'static str,
     listed: &'static str,
     counts_listed: &'static str,
@@ -457,7 +456,6 @@ struct StatisticsWords {
 const STATISTICS_WORDS: StatisticsWords = StatisticsWords {
     label: "Statistics",
     title: "Statistics",
-    foot: "Witnesses",
     description: "What the server counts for each page of the site: its rotations and its witnesses.",
     listed: "what the server counts for each page, and where the counts are",
     counts_listed: "every count of the site and of each page, as Markdown tables",
@@ -893,7 +891,7 @@ fn course_rows(course: &source::Course) -> impl Iterator<Item = StatisticsRow> +
     })
 }
 
-/// The fragment the page's foot links to.
+/// The fragment of a page's row on Statistics.
 fn statistics_row_id(path: &str) -> String {
     if path == "/" {
         "page-home".to_owned()
@@ -1161,17 +1159,6 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     );
     foot.push_str("</ul></section>");
     foot.push_str("</nav>\n");
-    let count = if meta.uncounted {
-        String::new()
-    } else {
-        format!(
-            "<a class=\"count\" href=\"{STATISTICS}#{}\" data-counts=\"{}\" data-addresses=\"{}\">{}</a>",
-            escape(&statistics_row_id(meta.path)),
-            escape(&settings.counts),
-            escape(&meta.counted_addresses()),
-            escape(STATISTICS_WORDS.foot),
-        )
-    };
     fill(
         &frame.template,
         &[
@@ -1190,7 +1177,6 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
             ("nav", &nav),
             ("content", content),
             ("foot", &foot),
-            ("count", &count),
         ],
     )
 }
@@ -4984,7 +4970,6 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         "search.js",
         "share.js",
         "songs.js",
-        "count.js",
         "statistics.js",
     ] {
         write(
@@ -6033,7 +6018,7 @@ mod tests {
     #[test]
     fn footer_repeats_the_header_and_maps_every_standalone_page() {
         let frame = Frame {
-            template: "{{title}}{{shared}}{{description}}{{card_alt}}{{canonical}}{{card}}{{twin}}{{og}}{{mark}}{{nav}}{{content}}{{foot}}{{count}}".to_owned(),
+            template: "{{title}}{{shared}}{{description}}{{card_alt}}{{canonical}}{{card}}{{twin}}{{og}}{{mark}}{{nav}}{{content}}{{foot}}".to_owned(),
             settings: settings(),
             mark: String::new(),
             card_alt: String::new(),

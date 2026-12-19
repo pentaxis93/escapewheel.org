@@ -21,6 +21,9 @@ before its publication moved into `sigil-workings`, a private repository, so
 Amended 2026-12-14 when the operator withdrew the request of 2026-11-26 to
 keep "Notes from the escapement" in the footer, as recorded in
 [ADR 0027](0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
+The line left the footer on 2026-12-19, when the operator decided that the
+footer is designed at the project's discretion, by convention, as ADR 0027
+records.
 
 ## Context
 

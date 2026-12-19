@@ -4,10 +4,16 @@ Date: 2026-12-14
 
 ## Status
 
-Accepted, amended 2026-12-15, 2026-12-16, and 2026-12-19.
+Accepted, amended 2026-12-15, 2026-12-16, and twice on 2026-12-19.
+
+Amended 2026-12-19 by the operator's decision of that day (16:21Z): the
+footer is designed at the project's discretion, and nothing in it is a
+requirement of the operator's, as the last amendment gives. It supersedes
+the 15:00Z amendment as a requirement.
 
 Amended 2026-12-19 by the operator's decision of that day (15:00Z): the
-footer links to the site's source, as the amendment at the end gives.
+footer links to the site's source, as the amendment after the 2026-12-15
+one gives.
 
 Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). The Wheel and its footer link to the Thread alongside Stations.
 
@@ -70,3 +76,30 @@ the repository the site's settings name, so it moves with them. It stands
 among the site's own pages because the source is the site's too: the group
 holds what the site is and how it was made, and the source is where both
 can be read whole.
+
+## Amended 2026-12-19, 16:21Z
+
+On 2026-12-19 (16:21Z) the operator decided that the site's footer is
+designed at the project's discretion, by convention, like every other part
+of the site, with no requirement of theirs on what it holds. The decision
+confirms the 2026-12-14 withdrawal of "Notes from the escapement" and
+withdraws decision 10 of
+[ADR 0028](0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md),
+the Witnesses count at each page's foot. Their reason: both lines were
+their own additions, and with the site about to meet its first outside
+readers they read as out of place even to them; the footer should serve
+readers as convention does, the goal this record already set. The same
+day the liaison recorded, on the city's record of the decision, that the
+Source link of the 15:00Z amendment is no requirement of the operator's
+either. That amendment is kept as the record of why the link was added.
+
+Judged by convention, the footer is now the site map in its three groups,
+Wheel, Explore, and Site, with Source last in Site, and under it one line:
+the license on the left and the feed on the right. Both lines the
+operator withdrew are gone. The license line stays because an open-source
+site states its license where every visitor sees it, which also meets the
+operator's decision of the same morning, recorded in
+[ADR 0039](0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md),
+that every visitor is told the work is theirs to use. The Source link stays because an open-source site links its
+source from its footer. The license moved up into the last line, beside
+the feed, where a site's license and its small links conventionally stand.

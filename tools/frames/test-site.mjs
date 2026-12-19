@@ -14,16 +14,14 @@
 // by their words from the site's own index without sending the words or
 // moving the field; an entry's share action (site/share.js) opens the device's
 // share sheet where there is one and otherwise copies the page's address
-// locally and says so; the foot shows the home page's witnesses, an entry's
-// with its face's added, and zero where no count is kept; when the file is
-// missing, refused, broken, or of another contract the foot's word and page
-// stand; its request carries no referrer or cookie and leaves no stored
+// locally and says so; a page's foot carries no count and asks for none;
+// Statistics' requests carry no referrer or cookie and leave no stored
 // state; Statistics sets its two totals side by side, the kinds, forms,
 // newest day first, the five breakdowns, and pages including an address
 // outside the list, with dates only in the days table; on the first day
 // the five breakdowns stand empty; each file can fail on its own; without
-// a script the foot lands on its row and the counts' text is linked; the
-// two counts scripts request only the counts files on the site's own origin;
+// a script Statistics holds each page's row and links the counts' text; the
+// Statistics script requests only the counts files on the site's own origin;
 // the frame holds its places (the name and what
 // the site is at a phone's width, the foot row's centre, the forms' keys
 // under a finger, and the focused link past the head clear of the mark); the
@@ -549,10 +547,9 @@ window.ready = true;
     }
     return await p.evaluate(key => document.documentElement.dataset[key], module) === state;
   };
-  const number = p => p.evaluate(() => document.querySelector("a.count > span")?.textContent.trim());
   const whole = p => p.evaluate(() =>
     !!document.querySelector(".frame-head") && !!document.querySelector("main h1") &&
-    !!document.querySelector(".frame-foot a.count[href^='/statistics/#']"));
+    !!document.querySelector(".frame-foot .foot-line"));
   const table = (p, list) => p.locator(`[data-list="${list}"] tbody tr`).evaluateAll(rows =>
     rows.map(row => [...row.cells].map(cell => cell.textContent.trim())));
   const totals = p => p.locator(".statistics-total [data-count]").allTextContents();
@@ -562,29 +559,27 @@ window.ready = true;
   const pagesUrl = "/counts/pages.json";
   const statisticsUrl = "/statistics/";
   const mounted = await serve(rendered, { mounts });
-  const unmounted = await serve(rendered);
 
   const home = await full.newPage();
   await home.context().addCookies([{ name: "test", value: "kept", url: mounted.origin }]);
   const sent = [];
   home.on("request", request => {
-    if (request.url() === mounted.origin + pagesUrl) sent.push(request);
+    if (new URL(request.url()).pathname.startsWith("/counts/")) sent.push(request);
   });
-  await home.goto(`${mounted.origin}/?from=the-test`);
-  await settled(home, "count", "set");
-  const homeNumber = await number(home);
-  check(homeNumber === "30", `the home page's foot shows its 30 witnesses (${homeNumber ?? "no number"})`);
-  const headers = sent.length === 1 ? await sent[0].allHeaders() : null;
-  check(headers && !("referer" in headers) && !("cookie" in headers), "the foot's request carries no referrer or cookie");
+  await home.goto(`${mounted.origin}/`);
+  check(await home.locator("a.count").count() === 0 && await whole(home) && sent.length === 0,
+    "a page of the site carries no count in its foot and asks for no counts");
+  await home.goto(`${mounted.origin}${statisticsUrl}?from=the-test`);
+  await settled(home, "statistics", "set");
+  const headers = await Promise.all(sent.map(request => request.allHeaders()));
+  check(sent.length === 2 && headers.every(h => !("referer" in h) && !("cookie" in h)),
+    "the Statistics page's requests carry no referrer or cookie");
   check(await home.evaluate(async () => document.cookie === "test=kept" &&
     localStorage.length === 0 && sessionStorage.length === 0 && (await indexedDB.databases()).length === 0),
-  "the foot leaves the browser's cookie and storage as they were");
+  "the Statistics page leaves the browser's cookie and storage as they were");
+  const face = await home.locator(`[data-list="pages"] tr[data-addresses^="${entry} "]`)
+    .evaluate(row => row.dataset.addresses.split(" ")[1]);
   await home.close();
-
-  const first = await full.newPage();
-  await first.goto(mounted.origin + entry);
-  const face = await first.locator("a.count").evaluate(a => a.dataset.addresses.split(" ")[1]);
-  await first.close();
   const rekeyed = structuredClone(pages);
   rekeyed.pages[entry] = rekeyed.pages["/entries/9-unison/"];
   rekeyed.pages[face] = rekeyed.pages["/faces/unison/"];
@@ -595,30 +590,6 @@ window.ready = true;
     routes: { [pagesUrl]: () => ["application/json", JSON.stringify(rekeyed)] },
   });
 
-  for (const [address, expected] of [[entry, "19"], ["/search/", "0"]]) {
-    const p = await full.newPage();
-    await p.goto(site.origin + address);
-    const set = await settled(p, "count", "set");
-    check(set && await number(p) === expected, `the foot shows ${expected} witnesses at ${address}`);
-    await p.close();
-  }
-
-  for (const [what, handle] of [
-    ["file missing", null],
-    ["fetch refused", route => route.abort()],
-    ["status 500", route => route.fulfill({ status: 500 })],
-    ["invalid JSON", route => route.fulfill({ body: "{" })],
-    ["contract 2", route => route.fulfill({ json: { ...pages, contract: 2 } })],
-  ]) {
-    const p = await full.newPage();
-    if (handle) await p.route(`**${pagesUrl}`, handle);
-    await p.goto((handle ? mounted.origin : unmounted.origin) + "/");
-    const none = await settled(p, "count", "none");
-    check(none && await p.locator("a.count").textContent() === "Witnesses" && await whole(p),
-      `with ${what}, the foot's word and page stand`);
-    await p.close();
-  }
-
   const p = await full.newPage({ viewport: { width: 390, height: 844 } });
   // Chromium records the script's initiating URL even for a request off origin.
   const requests = [];
@@ -626,15 +597,12 @@ window.ready = true;
   await network.send("Network.enable");
   network.on("Network.requestWillBeSent", event => {
     const frames = event.initiator.stack?.callFrames ?? [];
-    for (const module of ["count", "statistics"]) {
-      if (frames.some(frame => frame.url === `${site.origin}/${siteAssets[`assets/${module}.js`]}`)) {
-        requests.push([module, event.request.url]);
-      }
+    if (frames.some(frame => frame.url === `${site.origin}/${siteAssets["assets/statistics.js"]}`)) {
+      requests.push(["statistics", event.request.url]);
     }
   });
   await p.goto(site.origin + statisticsUrl);
   const set = await settled(p, "statistics", "set");
-  await settled(p, "count", "set");
   await p.evaluate(() => document.fonts.ready.then(() => undefined));
   const width = await p.evaluate(() => {
     const root = document.documentElement;
@@ -689,10 +657,9 @@ window.ready = true;
     (await table(p, "devices")).map(row => row[0]).join() === "phone,tablet,desktop,other",
   "Statistics fills the five breakdowns with their names, kinds, or codes");
   check(JSON.stringify(requests.sort()) === JSON.stringify([
-    ["count", site.origin + pagesUrl],
     ["statistics", site.origin + pagesUrl],
     ["statistics", site.origin + "/counts/site.json"],
-  ]), "the counts modules request only their files on this origin");
+  ]), "the Statistics module requests only its files on this origin");
   await p.close();
 
   const firstDay = await full.newPage();
@@ -783,17 +750,13 @@ window.ready = true;
   await courseRows.close();
 
   const plain = await full.newPage({ javaScriptEnabled: false });
-  await plain.goto(site.origin + "/");
-  await plain.locator("a.count").click();
-  const target = new URL(plain.url());
+  await plain.goto(site.origin + statisticsUrl + "#page-home");
   const linkedText = await plain.request.get(site.origin + "/counts/index.md");
-  check(target.pathname === statisticsUrl && target.hash === "#page-home" &&
-    await plain.locator(target.hash).count() === 1 && await shown(plain, textLink) &&
+  check(await plain.locator("#page-home").count() === 1 && await shown(plain, textLink) &&
     linkedText.ok() && linkedText.headers()["content-type"] === "text/markdown; charset=utf-8",
-  "without scripts the foot lands on its row and the counts' Markdown is linked");
+  "without scripts Statistics holds each page's row and links the counts' Markdown");
   await plain.close();
   site.close();
-  unmounted.close();
   mounted.close();
 }
 {

@@ -4,7 +4,16 @@ Date: 2026-12-18
 
 ## Status
 
-Accepted, amended 2026-12-19.
+Accepted, amended twice on 2026-12-19.
+
+Amended again on 2026-12-19 by the operator's decision of 16:21Z, recorded
+in [ADR 0027](0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md):
+the footer holds nothing as a requirement of the operator's, so the
+footer's license line below is no longer one. The decision it served
+stands, that every visitor is told the content is theirs to use, and the
+project chooses where. The line stays in the footer, now its last line
+beside the feed, because convention states an open-source site's license
+there.
 
 Amended 2026-12-19 by the operator's decision of that day. The colophon
 of escapewheel.org says that the faces, the entries, and the craft are

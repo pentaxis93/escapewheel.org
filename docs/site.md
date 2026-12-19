@@ -1366,8 +1366,11 @@ header links to The Wheel, Glossary, Statistics, and Search. The footer makes
 the Wheel, Stations, the domains, Glossary, Search, Tags when the tags
 index is present, Colophon, The method, Philosophy, Installation,
 Approaches, and Statistics reachable from every page that has a footer. Its
-Site group ends with Source, the site's repository on WeForge. The Feed link
-is in the footer's last line. The
+Site group ends with Source, the site's repository on WeForge. Under the map,
+the footer's last line holds the license, which links to the colophon for
+its terms, and the Feed link. The footer carries no count and no line of the
+site's own: what it holds is the project's to judge by convention (the
+operator's decision of 2026-12-19, recorded in ADR 0027). The
 welcome and the pages' own links give readers more specific routes.
 
 ## Statistics
@@ -1382,9 +1385,7 @@ that redirect to essays are left out of the generated list. If the
 counts file contains an address outside the list, the script adds a row
 labeled with that address.
 
-`site/statistics.js` fills the tables from the public JSON. The link in a
-counted page's footer points to that page's row. `site/count.js` fetches
-`pages.json` and fills the link with the witness total. A page and its
+`site/statistics.js` fills the tables from the public JSON. A page and its
 Markdown twin contribute to the same row. For an entry with a kept face,
 the row also includes the face's own address.
 

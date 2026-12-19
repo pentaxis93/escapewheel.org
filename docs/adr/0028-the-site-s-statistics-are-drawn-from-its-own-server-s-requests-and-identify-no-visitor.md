@@ -4,7 +4,11 @@ Date: 2026-12-12
 
 ## Status
 
-Accepted, amended 2026-12-16.
+Accepted, amended 2026-12-16 and 2026-12-19.
+
+Amended 2026-12-19 by the operator's decision of that day (16:21Z): decision
+10 is withdrawn, and no page of the site shows a count at its foot, as the
+amendment at the end gives.
 
 Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). A canonical Statistics row claims its retired paths, so the counts follow the page.
 
@@ -56,7 +60,8 @@ have no separate reason recorded.
    [ADR 0027](0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
 10. **Show one number at each counted page's foot.** It is the page's
     witness count, linked to that page's row on Statistics, so the number
-    describes the reading of the page at hand.
+    describes the reading of the page at hand. *Withdrawn on 2026-12-19;
+    see the amendment below.*
 11. **Use the counts to understand the site's readership.** Later changes
     to the site can rest on what is learned.
 12. **Begin public counts at zero on one UTC day after country collection
@@ -77,3 +82,21 @@ request descriptions within that limit. The site publishes aggregates,
 and a page's address is the only request string that can appear in the
 public files. The counting rules can redraw the whole retained history.
 A finer public view requires a later decision by the operator.
+
+## Amended 2026-12-19
+
+On 2026-12-19 (16:21Z) the operator decided that the site's footer is
+designed at the project's discretion, by convention, like every other part
+of the site, and holds nothing as a requirement of theirs. That decision
+withdraws decision 10: the Witnesses count leaves the foot of every page of
+the site. Their reason: the count was their own addition, and with the site
+about to meet its first outside readers it read as out of place even to
+them; the footer should serve readers as convention does, the goal
+[ADR 0027](0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)
+already set. Convention puts no counter in a footer.
+
+The other decisions stand. Statistics keeps its page, its place in the
+header and footer, and a row for each counted page, under the same
+fragment as before, so a link to a page's row still lands. The site's
+pages no longer load `site/count.js`. The course reader serves that script
+to its own pages, whose footer is the course's and is not changed here.

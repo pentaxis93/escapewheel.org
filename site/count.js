@@ -1,4 +1,5 @@
-// The foot's number of witnesses, from the host's public counts.
+// The foot's number of witnesses, from the host's public counts. The course
+// reader serves it to its own pages; the site's pages carry no count.
 const link = document.querySelector("a.count[data-counts]");
 
 async function setCount(link) {

@@ -5,7 +5,9 @@ Home: escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`), for the
 Statistics page, the foot's count, the records, and this spec. The server's
 side is in weforge-infra: the pages guest, and edge.
 
-Status: written on 2026-12-12 by the hand wheel-statistics, from an envoy
+Status: the foot's number, decision 10 below, was withdrawn on 2026-12-19
+([ADR 0028](../../adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md#amended-2026-12-19)).
+Written on 2026-12-12 by the hand wheel-statistics, from an envoy
 brainstorm. The liaison sat in the operator's chair and answered from the
 operator's decisions and standing decisions. Every answer that no decision
 of the operator's covers is in
@@ -800,6 +802,11 @@ that counts three counts four, and also holds that no link's words wrap.
 Where they do not fit, the type or the spacing gives way before the word
 does; if neither can, the choice of a shorter word goes to the operator.
 
+*Superseded on 2026-12-19:* the operator withdrew the foot's number, and no
+page of the site carries it
+([ADR 0028](../../adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md#amended-2026-12-19)).
+The paragraph below is kept as it was decided.
+
 **The foot's number.** Every page with a foot, but the page for a missing
 address, holds in the foot's last line a link to its own row on the
 Statistics page, in its HTML as rendered: the word alone, as `Witnesses`.
@@ -1252,6 +1259,13 @@ configuration in front of the pages guest:
   then goes on.
 
 **In escapewheel.org,** by `bin/check`:
+
+*Superseded on 2026-12-19:* with the foot's number withdrawn
+([ADR 0028](../../adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md#amended-2026-12-19)),
+the checks below of the foot's link, its number, and its script no longer
+hold; `bin/check` proves instead that no page's foot carries a count, and
+proves the privacy of the counts' requests on the Statistics page. The list
+is kept as it was decided.
 
 - The render: the Statistics page with its list of pages, each row's
   `id`, and its addresses, a face's among an entry's; its twin, and its
