@@ -1,0 +1,3 @@
+Listening to "Both Feet Flat," I noticed a brief silence near the end followed by a little more outro, the song stopping and then restarting. I found that quality evocative, and thought it had something to do with what Quick is: something still there and alive under the surface, whether visible or not, like an apparently dead tree stump that begins new growth in springtime.
+
+Through one day, especially as I looked at Quick, I noticed a subtle feeling of being present in the body. It was not powerful or strong, as with some of the recent workings; it was soft—blunt, undramatic, and understated. Whether I paid attention to it or not, it was there.

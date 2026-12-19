@@ -356,6 +356,19 @@ at = "p. 376, Introduction, first two paragraphs"
 rung = 2
 
 [[term]]
+name = "Boom bap"
+forms = ["boom bap", "boom-bap"]
+definition = "A style of hip-hop production named for the sound of its kick drum and snare, typically set over a sparse, sampled backing ([Mike Exarchos, “Boom Bap ex Machina”](https://repository.uwl.ac.uk/id/eprint/5150/1/Boom%20Bap%20ex%20Machina-%20Hip-Hop%20Aesthetics%20and%20the%20Akai%20MPC.pdf#page=4))."
+lineage = "music"
+sealed = "621514aa3dc7"
+
+[[term.source]]
+cite = "Mike Exarchos, Boom Bap ex Machina: Hip-Hop Aesthetics and the Akai MPC, in Producing Music (Routledge, 2019), accepted manuscript"
+url = "https://repository.uwl.ac.uk/id/eprint/5150/1/Boom%20Bap%20ex%20Machina-%20Hip-Hop%20Aesthetics%20and%20the%20Akai%20MPC.pdf#page=4"
+at = "What is Boom Bap?, opening paragraph (manuscript p. 3)"
+rung = 2
+
+[[term]]
 name = "Bossa nova"
 forms = ["bossa nova", "Bossa nova"]
 definition = "A style of Brazilian popular music. [Arnaldo Érico Huff Júnior](https://periodicos.ufjf.br/index.php/numen/article/download/41354/25944/176305#page=13) describes João Gilberto’s singing and guitar as one act, a gently delivered vocal line against a syncopated guitar beat."

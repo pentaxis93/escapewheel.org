@@ -1,0 +1,432 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.12f"/>
+   <Metadata key="VERSION_CODE" value="3897"/>
+   <Scene>
+      <Group alpha="0" height="464" name="Ambient Frame &amp; Scales" pivotX="0.5" pivotY="0.5" width="464" x="8" y="8">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="461" name="Ambient Frame &amp; Scales - 0" width="461" x="2" y="2">
+            <Image resource="27b689f85c104d35bba3974cf861c222_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="380" name="Ambient Formula Plinth" pivotX="0.5" pivotY="0.5" width="380" x="50" y="50">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="14" name="Ambient Formula Plinth - 0" width="17" x="290" y="332">
+            <Image resource="4407608203c64fafb420f6b8da57b4fc_d"/>
+         </PartImage>
+         <PartImage height="13" name="Ambient Formula Plinth - 1" width="16" x="74" y="333">
+            <Image resource="95ea177f0df54a989da97a5aacea8ff5_d"/>
+         </PartImage>
+         <PartImage height="15" name="Ambient Formula Plinth - 2" width="19" x="256" y="351">
+            <Image resource="019eee9761e141b2be9b0c03389dab58_d"/>
+         </PartImage>
+         <PartImage height="9" name="Ambient Formula Plinth - 3" width="17" x="107" y="354">
+            <Image resource="e7aa946cdde9492b9e2420dc143e1fdc_d"/>
+         </PartImage>
+         <PartImage height="11" name="Ambient Formula Plinth - 4" width="19" x="142" y="365">
+            <Image resource="ed05c97900064a758f2529b19aca7957_d"/>
+         </PartImage>
+         <PartImage height="11" name="Ambient Formula Plinth - 5" width="19" x="219" y="365">
+            <Image resource="eac1eff3fd644cc99faf6c8335f2bee4_d"/>
+         </PartImage>
+         <PartImage height="5" name="Ambient Formula Plinth - 6" width="18" x="181" y="372">
+            <Image resource="8994eefecf644ad8ba8264fa52a8a72a_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="210" name="Ambient Wish Collar" pivotX="0.5" pivotY="0.5" width="210" x="135" y="135">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="20" name="Ambient Wish Collar - 0" width="42" x="50" y="3">
+            <Image resource="cad9b531fd784c8bb3a7b14257af679a_d"/>
+         </PartImage>
+         <PartImage height="17" name="Ambient Wish Collar - 1" width="37" x="117" y="3">
+            <Image resource="4d1e42e47cf64d908231fbb210b2f29c_d"/>
+         </PartImage>
+         <PartImage height="28" name="Ambient Wish Collar - 2" width="27" x="161" y="21">
+            <Image resource="394170c524f04fe680ca9d0d85401677_d"/>
+         </PartImage>
+         <PartImage height="47" name="Ambient Wish Collar - 3" width="35" x="8" y="26">
+            <Image resource="abdfccbc37664ff0b449d69a8b138e8e_d"/>
+         </PartImage>
+         <PartImage height="57" name="Ambient Wish Collar - 4" width="18" x="190" y="56">
+            <Image resource="36b1a17027334edcbfe4d633d9e0d9c4_d"/>
+         </PartImage>
+         <PartImage height="51" name="Ambient Wish Collar - 5" width="12" x="1" y="83">
+            <Image resource="c22cea45e6084856bed44cb6773744cf_d"/>
+         </PartImage>
+         <PartImage height="30" name="Ambient Wish Collar - 6" width="17" x="189" y="124">
+            <Image resource="c626031e2e74457f9156dff175a1af25_d"/>
+         </PartImage>
+         <PartImage height="26" name="Ambient Wish Collar - 7" width="19" x="10" y="143">
+            <Image resource="ec96ceab6e004146a3e9ee8b648bf7bb_d"/>
+         </PartImage>
+         <PartImage height="31" name="Ambient Wish Collar - 8" width="33" x="155" y="161">
+            <Image resource="20962b47a5374e62b96edce2f3f0d519_d"/>
+         </PartImage>
+         <PartImage height="29" name="Ambient Wish Collar - 9" width="43" x="33" y="174">
+            <Image resource="204599748a2648a49e6126db5db14a3f_d"/>
+         </PartImage>
+         <PartImage height="16" name="Ambient Wish Collar - 10" width="61" x="86" y="192">
+            <Image resource="0a16a336b36b40f99c9920f6ee75cecb_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Ambient Hour Wells" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="36" name="Ambient Hour Wells - 0" width="36" x="222" y="65">
+            <Image resource="c08ea18691e14a6b9e594611dd00cfac_d"/>
+         </PartImage>
+         <PartImage height="36" name="Ambient Hour Wells - 1" width="36" x="143" y="86">
+            <Image resource="aae91f897c674434a41a69dd8c02b678_d"/>
+         </PartImage>
+         <PartImage height="36" name="Ambient Hour Wells - 2" width="36" x="301" y="86">
+            <Image resource="87df8bec897f4c7f98a43f9ce953efc2_d"/>
+         </PartImage>
+         <PartImage height="35" name="Ambient Hour Wells - 3" width="36" x="86" y="144">
+            <Image resource="7dd467bbe77d4a479e7e053b77dcb2ef_d"/>
+         </PartImage>
+         <PartImage height="35" name="Ambient Hour Wells - 4" width="36" x="358" y="144">
+            <Image resource="47490e3481bd4e958134f8114f823809_d"/>
+         </PartImage>
+         <PartImage height="36" name="Ambient Hour Wells - 5" width="36" x="65" y="222">
+            <Image resource="c16ea8ac285d422d936eb04488f5c1fc_d"/>
+         </PartImage>
+         <PartImage height="36" name="Ambient Hour Wells - 6" width="36" x="379" y="222">
+            <Image resource="345bad793d3b431bacac79cbadb7bba3_d"/>
+         </PartImage>
+         <PartImage height="35" name="Ambient Hour Wells - 7" width="36" x="86" y="301">
+            <Image resource="7c1e422c492449578e2a2cbb507751a6_d"/>
+         </PartImage>
+         <PartImage height="35" name="Ambient Hour Wells - 8" width="36" x="358" y="301">
+            <Image resource="fd96b722b05842f3b8539885039095c5_d"/>
+         </PartImage>
+         <PartImage height="36" name="Ambient Hour Wells - 9" width="36" x="143" y="358">
+            <Image resource="249c3bacabd04f16bf850ccf2eb2fa3b_d"/>
+         </PartImage>
+         <PartImage height="36" name="Ambient Hour Wells - 10" width="35" x="301" y="358">
+            <Image resource="d55a72cf8cdb46b9b6d0f94bf8ccda41_d"/>
+         </PartImage>
+         <PartImage height="36" name="Ambient Hour Wells - 11" width="36" x="222" y="379">
+            <Image resource="53eb4c1394ac458293ea2a7e16005b19_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="34" name="Ambient Active Hour" pivotX="0.5" pivotY="0.5" width="34" x="223" y="223">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="34" name="Ambient Active Hour Ring - automation" pivotX="0.5" pivotY="0.5" width="34" x="0" y="0">
+            <Transform mode="TO" target="x" value="223 + (((0.655 * sin((((((([HOUR_0_23] % 12.0)) * 30.0)) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -223.0"/>
+            <Transform mode="TO" target="y" value="223 + (((-0.655 * cos((((((([HOUR_0_23] % 12.0)) * 30.0)) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -223.0"/>
+            <Group height="34" name="Ambient Active Hour Ring" pivotX="0.5" pivotY="0.5" width="34" x="0" y="0">
+               <PartDraw alpha="255" height="34" width="34" x="0" y="0">
+                  <Ellipse height="34.0" width="34.0" x="0.0" y="0.0">
+                     <Fill color="#FF000000"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="255" height="34" width="34" x="0" y="0">
+                  <Ellipse height="34.0" width="34.0" x="0.0" y="0.0">
+                     <Stroke cap="BUTT" color="#FFE68A5E" thickness="2.5500002"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="35" name="Ambient Active Hour Numeral - automation" pivotX="0.49156538" pivotY="0.49857917" width="35" x="0" y="0">
+            <Transform mode="TO" target="x" value="223 + (((0.655 * sin((((((([HOUR_0_23] % 12.0)) * 30.0)) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -223.0"/>
+            <Transform mode="TO" target="y" value="223 + (((-0.655 * cos((((((([HOUR_0_23] % 12.0)) * 30.0)) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -223.0"/>
+            <Group height="35" name="Ambient Active Hour Numeral" pivotX="0.5" pivotY="0.5" width="35" x="0" y="0">
+               <Group height="35" name="Ambient Active Hour Numeral - fill" width="35" x="0" y="0">
+                  <PartText alpha="255" height="35" width="35" x="0" y="0">
+                     <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                        <Font color="#FFF5EBDC" family="sora_700_v17" size="25">
+                           <Template>%s
+                              <Parameter expression="[HOUR_1_12]"/>
+                           </Template>
+                        </Font>
+                     </Text>
+                  </PartText>
+               </Group>
+            </Group>
+         </Group>
+      </Group>
+      <Group alpha="0" height="35" name="Ambient Minute Shuttle" pivotX="0.5" pivotY="6.3714285" width="26" x="227" y="17">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="32" name="Ambient Minute Shuttle - 0" width="23" x="2" y="2">
+            <Image resource="33ad42ab605d48d0a9be4fec8ddda62d_d"/>
+         </PartImage>
+      </Group>
+      <Group height="484" name="Dial Plate &amp; Bezel" pivotX="0.5" pivotY="0.5" width="484" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="480" name="Dial Plate &amp; Bezel - 0" width="480" x="2" y="2">
+            <Image resource="1c89d1dfaad341ab89f3afaf202eedd8_d"/>
+         </PartImage>
+      </Group>
+      <Group height="380" name="Formula Plinth" pivotX="0.5" pivotY="0.5" width="380" x="50" y="50">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="14" name="Formula Plinth - 0" width="17" x="290" y="332">
+            <Image resource="c19ba88ff3754c41841070903351b91e_d"/>
+         </PartImage>
+         <PartImage height="13" name="Formula Plinth - 1" width="16" x="74" y="333">
+            <Image resource="6b849fc1d7b141e9aeaba966b225b1cc_d"/>
+         </PartImage>
+         <PartImage height="15" name="Formula Plinth - 2" width="19" x="256" y="351">
+            <Image resource="8f32cc3f0ddd4e9dbbfcad384093697b_d"/>
+         </PartImage>
+         <PartImage height="9" name="Formula Plinth - 3" width="17" x="107" y="354">
+            <Image resource="519e53ed5da94ded901186ece660718f_d"/>
+         </PartImage>
+         <PartImage height="11" name="Formula Plinth - 4" width="19" x="142" y="365">
+            <Image resource="106f8edf820e4ce8b679a1291375f2a2_d"/>
+         </PartImage>
+         <PartImage height="11" name="Formula Plinth - 5" width="19" x="219" y="365">
+            <Image resource="c015bf7521684b3cace81a6799c71579_d"/>
+         </PartImage>
+         <PartImage height="5" name="Formula Plinth - 6" width="18" x="181" y="372">
+            <Image resource="f004d878758040bd95fe4f6027dc0bdd_d"/>
+         </PartImage>
+      </Group>
+      <Group height="200" name="Living Subsurface" pivotX="0.5" pivotY="0.5" width="200" x="140" y="140">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="150" name="Heart-Rate Living Core" pivotX="0.5" pivotY="0.5" width="150" x="25" y="25">
+            <PartDraw alpha="60" height="150" width="150" x="0" y="0">
+               <Transform target="alpha" value="((0.15 + ((0.77 * ((clamp(140.0, -1000000000000000000.0, (clamp(50.0, (round([HEART_RATE])), 1000000000000000000.0))) - 50.0))) / 90.0))) * 255"/>
+               <Ellipse height="150.0" width="150.0" x="0.0" y="0.0">
+                  <Fill color="#FFFF7E4A">
+                     <RadialGradient colors="#FFFF7E4A #FFFC7A47 #FFF97644 #FFF67342 #FFF36F3F #FFF06B3C #FFED6739 #FFEB6437 #FFE86034 #FFE55C31 #FFE2582E #FFDF552C #FFDC5129 #FFD94D26 #E6CD4824 #CCC04322 #B3B43F20 #99A83A1E #809C351C #668F3019 #4D832B17 #33772715 #196A2213 #005E1D11" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="74.399994" centerY="74.399994" radius="74.399994"/>
+                  </Fill>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="106" name="Breathing Sunlit Heart - automation" pivotX="0.5" pivotY="0.5" width="106" x="47" y="47">
+            <Group height="106" name="Breathing Sunlit Heart" pivotX="0.5" pivotY="0.5" width="106" x="0" y="0">
+               <PartDraw alpha="242" height="106" width="106" x="0" y="0">
+                  <Transform target="alpha" value="((0.22 + (0.74 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Ellipse height="106.0" width="106.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-53.0) * ((0.68 + (0.5 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 53.0"/>
+                     <Transform target="width" value="((53.0) * ((0.68 + (0.5 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 53.0) - ((-53.0) * ((0.68 + (0.5 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 53.0)"/>
+                     <Transform target="y" value="(-53.0) * ((0.68 + (0.5 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 53.0"/>
+                     <Transform target="height" value="((53.0) * ((0.68 + (0.5 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 53.0) - ((-53.0) * ((0.68 + (0.5 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 53.0)"/>
+                     <Fill color="#FFFFE3C7">
+                        <RadialGradient colors="#FFFFE3C7 #FFFFDEC0 #FFFFD9B8 #FFFFD3B1 #FFFFCEA9 #FFFFC9A2 #FFFFC49B #FFFFBE93 #FFFFB98C #FFFFB484 #FFFFAF7D #FFFFA975 #FFFFA46E #E8FD9F6A #D1FB9A66 #B9F99662 #A2F7915E #8BF58C5A #74F28757 #5DF08253 #46EE7D4F #2EEC794B #17EA7447 #00E86F43" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="52.80001" centerY="52.80001" radius="52.80001"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="54" name="Warm Focal Core - automation" pivotX="0.5" pivotY="0.5" width="54" x="73" y="73">
+            <Group height="54" name="Warm Focal Core" pivotX="0.5" pivotY="0.5" width="54" x="0" y="0">
+               <PartDraw alpha="247" height="54" width="54" x="0" y="0">
+                  <Transform target="alpha" value="((0.25 + (0.73 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Ellipse height="54.0" width="54.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-27.0) * ((0.65 + (0.6 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 27.0"/>
+                     <Transform target="width" value="((27.0) * ((0.65 + (0.6 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 27.0) - ((-27.0) * ((0.65 + (0.6 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 27.0)"/>
+                     <Transform target="y" value="(-27.0) * ((0.65 + (0.6 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 27.0"/>
+                     <Transform target="height" value="((27.0) * ((0.65 + (0.6 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 27.0) - ((-27.0) * ((0.65 + (0.6 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 27.0)"/>
+                     <Fill color="#FFFFF4E6">
+                        <RadialGradient colors="#FFFFF4E6 #FFFFF1E0 #FFFFEDDA #FFFFEAD4 #FFFFE7CE #FFFFE4C8 #FFFFE0C1 #FFFFDDBB #FFFFDAB5 #FFFFD7AF #FFFFD3A9 #FFFFD0A3 #EAFFCC9F #D5FFC99A #BFFFC596 #AAFFC191 #95FFBE8D #80FFBA89 #6AFFB684 #55FFB380 #40FFAF7B #2AFFAB77 #15FFA872 #00FFA46E" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="26.400002" centerY="26.400002" radius="26.400002"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="148" name="Subdermal Breath Ring - automation" pivotX="0.5" pivotY="0.5" width="148" x="26" y="26">
+            <Group height="148" name="Subdermal Breath Ring" pivotX="0.5" pivotY="0.5" width="148" x="0" y="0">
+               <PartDraw alpha="222" height="148" width="148" x="0" y="0">
+                  <Transform target="alpha" value="((0.14 + (0.74 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) * 255"/>
+                  <Ellipse height="148.0" width="148.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-74.0) * ((0.7 + (0.38 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 74.0"/>
+                     <Transform target="width" value="((74.0) * ((0.7 + (0.38 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 74.0) - ((-74.0) * ((0.7 + (0.38 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 74.0)"/>
+                     <Transform target="y" value="(-74.0) * ((0.7 + (0.38 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 74.0"/>
+                     <Transform target="height" value="((74.0) * ((0.7 + (0.38 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 74.0) - ((-74.0) * ((0.7 + (0.38 * ((0.5 - (0.5 * cos((6.283185307179586 * ((((((([SECOND] * 1000.0) + [MILLISECOND])) % 10000.0)) / 10000.0)))))))))) + 74.0)"/>
+                     <Stroke cap="BUTT" color="#FFFFD8B2" thickness="3.3000002"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="200" name="Wish Window 01" pivotX="0.5" pivotY="0.5" width="200" x="0" y="0">
+            <PartDraw alpha="223" height="200" width="200" x="0" y="0">
+               <Transform target="alpha" value="((0.34 + (0.64 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+               <Arc height="200.0" width="200.0" centerX="100.0" centerY="100.0" endAngle="388.0" startAngle="368.0">
+                  <Stroke cap="BUTT" color="#FFFF9D6B" thickness="20.25"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="200" name="Wish Window 02" pivotX="0.5" pivotY="0.5" width="200" x="0" y="0">
+            <PartDraw alpha="223" height="200" width="200" x="0" y="0">
+               <Transform target="alpha" value="((0.34 + (0.64 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+               <Arc height="200.0" width="200.0" centerX="100.0" centerY="100.0" endAngle="414.0" startAngle="396.0">
+                  <Stroke cap="BUTT" color="#FFFF9D6B" thickness="20.25"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="200" name="Wish Window 03" pivotX="0.5" pivotY="0.5" width="200" x="0" y="0">
+            <PartDraw alpha="223" height="200" width="200" x="0" y="0">
+               <Transform target="alpha" value="((0.34 + (0.64 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+               <Arc height="200.0" width="200.0" centerX="100.0" centerY="100.0" endAngle="454.0" startAngle="422.0">
+                  <Stroke cap="BUTT" color="#FFFF9D6B" thickness="20.25"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="200" name="Wish Window 04" pivotX="0.5" pivotY="0.5" width="200" x="0" y="0">
+            <PartDraw alpha="223" height="200" width="200" x="0" y="0">
+               <Transform target="alpha" value="((0.34 + (0.64 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+               <Arc height="200.0" width="200.0" centerX="100.0" centerY="100.0" endAngle="118.0" startAngle="102.0">
+                  <Stroke cap="BUTT" color="#FFFF9D6B" thickness="20.25"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="200" name="Wish Window 05" pivotX="0.5" pivotY="0.5" width="200" x="0" y="0">
+            <PartDraw alpha="223" height="200" width="200" x="0" y="0">
+               <Transform target="alpha" value="((0.34 + (0.64 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+               <Arc height="200.0" width="200.0" centerX="100.0" centerY="100.0" endAngle="148.0" startAngle="126.0">
+                  <Stroke cap="BUTT" color="#FFFF9D6B" thickness="20.25"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="200" name="Wish Window 06" pivotX="0.5" pivotY="0.5" width="200" x="0" y="0">
+            <PartDraw alpha="223" height="200" width="200" x="0" y="0">
+               <Transform target="alpha" value="((0.34 + (0.64 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+               <Arc height="200.0" width="200.0" centerX="100.0" centerY="100.0" endAngle="190.0" startAngle="156.0">
+                  <Stroke cap="BUTT" color="#FFFF9D6B" thickness="20.25"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="200" name="Wish Window 07" pivotX="0.5" pivotY="0.5" width="200" x="0" y="0">
+            <PartDraw alpha="223" height="200" width="200" x="0" y="0">
+               <Transform target="alpha" value="((0.34 + (0.64 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+               <Arc height="200.0" width="200.0" centerX="100.0" centerY="100.0" endAngle="224.0" startAngle="198.0">
+                  <Stroke cap="BUTT" color="#FFFF9D6B" thickness="20.25"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="200" name="Wish Window 08" pivotX="0.5" pivotY="0.5" width="200" x="0" y="0">
+            <PartDraw alpha="223" height="200" width="200" x="0" y="0">
+               <Transform target="alpha" value="((0.34 + (0.64 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+               <Arc height="200.0" width="200.0" centerX="100.0" centerY="100.0" endAngle="246.0" startAngle="232.0">
+                  <Stroke cap="BUTT" color="#FFFF9D6B" thickness="20.25"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="200" name="Wish Window 09" pivotX="0.5" pivotY="0.5" width="200" x="0" y="0">
+            <PartDraw alpha="223" height="200" width="200" x="0" y="0">
+               <Transform target="alpha" value="((0.34 + (0.64 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+               <Arc height="200.0" width="200.0" centerX="100.0" centerY="100.0" endAngle="282.0" startAngle="254.0">
+                  <Stroke cap="BUTT" color="#FFFF9D6B" thickness="20.25"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="200" name="Wish Window 10" pivotX="0.5" pivotY="0.5" width="200" x="0" y="0">
+            <PartDraw alpha="223" height="200" width="200" x="0" y="0">
+               <Transform target="alpha" value="((0.34 + (0.64 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+               <Arc height="200.0" width="200.0" centerX="100.0" centerY="100.0" endAngle="320.0" startAngle="290.0">
+                  <Stroke cap="BUTT" color="#FFFF9D6B" thickness="20.25"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="200" name="Wish Window 11" pivotX="0.5" pivotY="0.5" width="200" x="0" y="0">
+            <PartDraw alpha="223" height="200" width="200" x="0" y="0">
+               <Transform target="alpha" value="((0.34 + (0.64 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND]) + 9000.0)) % 10000.0)) / 10000.0)))))))))) * 255"/>
+               <Arc height="200.0" width="200.0" centerX="100.0" centerY="100.0" endAngle="352.0" startAngle="328.0">
+                  <Stroke cap="BUTT" color="#FFFF9D6B" thickness="20.25"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="480" name="Sandwich Hour Wells" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="36" name="Sandwich Hour Wells - 0" width="36" x="222" y="65">
+            <Image resource="8e83cc83183a4243bac33c5a84e5b452_d"/>
+         </PartImage>
+         <PartImage height="36" name="Sandwich Hour Wells - 1" width="36" x="143" y="86">
+            <Image resource="34954aa09f944db890992bbf6cea4768_d"/>
+         </PartImage>
+         <PartImage height="36" name="Sandwich Hour Wells - 2" width="36" x="301" y="86">
+            <Image resource="fd42bd5c6272495a8751d9d7b9a05981_d"/>
+         </PartImage>
+         <PartImage height="36" name="Sandwich Hour Wells - 3" width="36" x="86" y="143">
+            <Image resource="0adc773e52d94aacbd1c1cb502992aaa_d"/>
+         </PartImage>
+         <PartImage height="36" name="Sandwich Hour Wells - 4" width="36" x="358" y="143">
+            <Image resource="9d4a5ef2acde46aaaf223a91976e78de_d"/>
+         </PartImage>
+         <PartImage height="36" name="Sandwich Hour Wells - 5" width="36" x="65" y="222">
+            <Image resource="f043a2178cfa4e878887bf09926ff0df_d"/>
+         </PartImage>
+         <PartImage height="36" name="Sandwich Hour Wells - 6" width="36" x="379" y="222">
+            <Image resource="9211e77bb04c4d739a0553f4ab3fce00_d"/>
+         </PartImage>
+         <PartImage height="36" name="Sandwich Hour Wells - 7" width="36" x="86" y="301">
+            <Image resource="80f8febfd0424891b6b327de18ef2b0c_d"/>
+         </PartImage>
+         <PartImage height="36" name="Sandwich Hour Wells - 8" width="36" x="358" y="301">
+            <Image resource="990efdd7133c4d8ab753f285a239c33a_d"/>
+         </PartImage>
+         <PartImage height="36" name="Sandwich Hour Wells - 9" width="36" x="143" y="358">
+            <Image resource="1ddca5f82ca9457cb8f7f2cb0dbed757_d"/>
+         </PartImage>
+         <PartImage height="36" name="Sandwich Hour Wells - 10" width="36" x="301" y="358">
+            <Image resource="a3f3f29e660f4693841b4fb3f0a43b59_d"/>
+         </PartImage>
+         <PartImage height="36" name="Sandwich Hour Wells - 11" width="36" x="222" y="379">
+            <Image resource="efe75af548e4439bac2dc444e7a7b713_d"/>
+         </PartImage>
+      </Group>
+      <Group height="34" name="Active Hour Aperture" pivotX="0.5" pivotY="0.5" width="34" x="223" y="223">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="34" name="Active Hour Living Well - automation" pivotX="0.5" pivotY="0.5" width="34" x="0" y="0">
+            <Transform mode="TO" target="x" value="223 + (((0.655 * sin((((((([HOUR_0_23] % 12.0)) * 30.0)) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -223.0"/>
+            <Transform mode="TO" target="y" value="223 + (((-0.655 * cos((((((([HOUR_0_23] % 12.0)) * 30.0)) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -223.0"/>
+            <Group height="34" name="Active Hour Living Well" pivotX="0.5" pivotY="0.5" width="34" x="0" y="0">
+               <PartDraw alpha="255" height="34" width="34" x="0" y="0">
+                  <Ellipse height="34.0" width="34.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFA874"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="242" height="34" width="34" x="0" y="0">
+                  <Ellipse height="34.0" width="34.0" x="0.0" y="0.0">
+                     <Stroke cap="BUTT" color="#FFFFE2C4" thickness="2.1"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="24" name="Active Hour Inner Glow - automation" pivotX="0.5" pivotY="0.5" width="24" x="5" y="5">
+            <Transform mode="TO" target="x" value="228 + (((0.655 * sin((((((([HOUR_0_23] % 12.0)) * 30.0)) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -223.0"/>
+            <Transform mode="TO" target="y" value="228 + (((-0.655 * cos((((((([HOUR_0_23] % 12.0)) * 30.0)) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -223.0"/>
+            <Group height="24" name="Active Hour Inner Glow" pivotX="0.5" pivotY="0.5" width="24" x="0" y="0">
+               <PartDraw alpha="140" height="24" width="24" x="0" y="0">
+                  <Ellipse height="24.0" width="24.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFD9B5"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="35" name="Active Hour Numeral - automation" pivotX="0.49155885" pivotY="0.49828577" width="35" x="0" y="0">
+            <Transform mode="TO" target="x" value="223 + (((0.655 * sin((((((([HOUR_0_23] % 12.0)) * 30.0)) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -223.0"/>
+            <Transform mode="TO" target="y" value="223 + (((-0.655 * cos((((((([HOUR_0_23] % 12.0)) * 30.0)) * 3.141592653589793) / 180.0)))) / 2.0) * 480 + -223.0"/>
+            <Group height="35" name="Active Hour Numeral" pivotX="0.5" pivotY="0.5" width="35" x="0" y="0">
+               <Group height="35" name="Active Hour Numeral - fill" width="35" x="0" y="0">
+                  <PartText alpha="255" height="35" width="35" x="0" y="0">
+                     <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                        <Font color="#FF17110D" family="sora_700_v17" size="25">
+                           <Template>%s
+                              <Parameter expression="[HOUR_1_12]"/>
+                           </Template>
+                        </Font>
+                     </Text>
+                  </PartText>
+               </Group>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="44" name="Orbital Minute Shuttle" pivotX="0.5" pivotY="5.1136365" width="36" x="222" y="15">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="42" name="Orbital Minute Shuttle - 0" width="34" x="1" y="0">
+            <Image resource="542d950ead404b3db1985bb76c102acb_d"/>
+         </PartImage>
+      </Group>
+      <Group height="17" name="Perimeter Seconds Spark" pivotX="0.5" pivotY="14.0" width="18" x="231" y="2">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="13" name="Perimeter Seconds Spark - 0" width="13" x="2" y="2">
+            <Image resource="ab127c1907da4f80ac20e40b065ce83b_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>

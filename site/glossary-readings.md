@@ -939,6 +939,14 @@ Read on 2026-12-12 by a fresh session, Gemini 4 Neon (High). An earlier reading 
 
 1. “In singing, a small, regular rise and fall in the pitch of a held note.” Supported by “slight and periodic oscillation”, “pitch of a sustained note”.
 
+## Boom bap (621514aa3dc7)
+
+Read on 2026-12-19 by a fresh Codex subagent (GPT-6).
+
+- Mike Exarchos, *Boom Bap ex Machina: Hip-Hop Aesthetics and the Akai MPC*, at “What is Boom Bap?”, opening paragraph: opened at the passage, names the term, is of its discipline, and stands at rung 2.
+
+1. “A style of hip-hop production named for the sound of its kick drum and snare, typically set over a sparse, sampled backing”: supported. “a loud kick drum (‘boom’) and hard-hitting snare (‘bap’) exposed over typically sparse, sample-based instrumental production.”
+
 ## Bossa nova (557a2f860a0a)
 
 Read on 2026-12-14 by a fresh Claude Sonnet 5.5 session.

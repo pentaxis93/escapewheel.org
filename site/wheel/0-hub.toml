@@ -47,7 +47,7 @@ of the living body [Zoe](/glossary/#zoe). Strength gives that vitality its
 place beside Banishing at the Hub’s apex. The four Quarters take that
 strength into their different uses.
 '''
-faces = ["panthera", "marrow"]
+faces = ["panthera", "marrow", "quick"]
 
 [[set]]
 group = "Pass 1 · The body"

@@ -98,6 +98,7 @@ bears 9:
 | 0 | `faces/azimuth/` | original |
 | 1 | `faces/panthera/` | original |
 | 1 | `faces/marrow/` | original |
+| 1 | `faces/quick/` | original |
 | 2 | `faces/datum-zero/` | re-send |
 | 2 | `faces/calx/` | original |
 | 3 | `faces/tide-basin/` | re-send |
@@ -123,8 +124,8 @@ package from the face's design each time it sends the face to a watch. An
 original is the package the watch already held, and a re-send is one Pujie
 built anew for the copy.
 
-Seven faces read data from the watch. Panthera reads its battery, heart
-rate, and steps, drawn as three arcs. Marrow, Diastole, and Tryst read
+Eight faces read data from the watch. Panthera reads its battery, heart
+rate, and steps, drawn as three arcs. Marrow, Quick, Diastole, and Tryst read
 heart rate alone. Lamina and Camber read steps alone. Camber varies the
 opacity of a halo around the balance jewel with the step count. Sinew's two
 subdials read heart rate and steps. Panthera's manifest
@@ -223,14 +224,15 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
   Manrope, Isobar carries IBM Plex Sans, Diastole carries Fraunces
   and Spectral, Lamina carries Outfit, Tryst carries Bodoni Moda for
   its upper date readout, and Camber carries Barlow Semi Condensed Bold
-  for its hour numeral. Efflux, Interval, and Tincture carry their
-  numerals as images in both modes. Sinew carries its gauge labels as
-  images. The gap check finds no font that a kept face names without
-  carrying it. Babbie has no system fonts installed, so a face that named
-  one would draw no text there.
+  for its hour numeral. Quick carries Sora Bold for the current hour.
+  Efflux, Interval, and Tincture carry their numerals as images in both
+  modes. Sinew carries its gauge labels as images. The gap check finds
+  no font that a kept face names without carrying it. Babbie has no
+  system fonts installed, so a face that named one would draw no text there.
 - **The licenses are clear.** Roboto is under the Apache License 2.0, and
   Montserrat, DM Mono, Cormorant Garamond, Cinzel, Jost, DM Serif Display,
   Albert Sans, Manrope, IBM Plex Sans, Fraunces, Spectral, Outfit,
-  Bodoni Moda, and Barlow Semi Condensed Bold are under the SIL Open Font License 1.1, which allows them
-  to be published with the face. Pujie's terms leave users all rights to what they make, so a face
+  Bodoni Moda, Barlow Semi Condensed Bold, and Sora Bold are under the
+  SIL Open Font License 1.1, which allows them to be published with the
+  face. Pujie's terms leave users all rights to what they make, so a face
   the operator made in Pujie's app is their own and clear to publish.

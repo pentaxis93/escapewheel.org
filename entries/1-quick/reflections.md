@@ -1,0 +1,5 @@
+Quick sets twelve hour wells into dark stone. Earlier faces carried the hour on a hand, a moving numeral, a turning ring, or a track. Here peach-amber light rises into the present hour alone, and a faceted minute marker follows the outer track. The center stays open to the coral light beneath the surface.
+
+The letter wheel weighs the seven bronze arcs below six by the complement of each position in the formula, its distance from the alphabet's last position. Eleven curved windows around the center take their lengths from the wish's positions ranked from highest to lowest. Equal bridges of stone divide them, with a wider opening and a copper-colored pin at twelve.
+
+After Sinew's ivory dial and Azimuth's smooth pale one, Quick returns to a dark grain. Panthera draws its heart in black and gold, and Marrow divides its plate between two chambers. Quick gathers the heart into a single well. On the watch, a flush in the well follows heart rate. The ten-second swell at the center reaches the surrounding windows a second later.
