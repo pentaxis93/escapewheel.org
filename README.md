@@ -1,10 +1,222 @@
 # escapewheel.org
 
-The source of [escapewheel.org](https://escapewheel.org), a horological
-grimoire: the Wheel's sigil library, and the notes of its workings. Each working's watch face is kept as its own
-Watch Face Format code and drawn live from that code in the browser. The same
-repository keeps the Escape Wheel, a prayer wheel whose prayers are those
-faces' code, and documents the Wheel itself.
+[escapewheel.org](https://escapewheel.org) is a horological grimoire, a
+book of magic written in the dials of Wear OS watches and in songs.
+
+A *working* begins with a wish, the name of a state in a single line
+without a verb. Its letters, reduced by a rule, give a mark, or *sigil*.
+The mark takes the form of a watch face and, in many workings, of a song
+as well. In [Interval](https://escapewheel.org/entries/6-interval/), the
+letters of *EACH NOTE DISTINCT* give the widths of nine bars across the
+lower part of the dial. The bars light blue, one by one. In the song,
+*Clear Across the Room*, the same letters give the number of words in
+each line outside the refrain.
+
+This repository holds the site's source, the faces themselves, and the
+craft by which the workings are made. It also holds the Escape Wheel,
+a prayer wheel in which each face's code is a prayer.
+
+
+Under the [licenses](#license), the content, including the faces, the
+entries, and the craft, is free to use and adapt with credit under
+CC BY 4.0, the software is under MIT, and the fonts and the renderer
+wff_web keep their own licenses.
+
+## The craft and the style atlas
+
+The [style atlas](craft/skills/pujie-sigils/references/style_atlas.md)
+describes 47 traditions of clocks and watches, each with a recipe for
+building a face in Pujie, the watch-face design app.
+
+In the Italian night clock of the seventeenth century, № 18 in the
+atlas, an oil lamp lights the hour numeral from behind. The numeral
+travels across a painted sky, marking the minutes as it goes. The
+recipe cuts a semicircular opening in the painted plate, sets the
+minute marks along its rim, and gives the numeral half a turn in an
+hour.
+
+The eight parts of the atlas run from time told by shadow, water,
+fire, and sand to the digital watch. Five choices can be made
+independently of one another in a design, from the tradition that
+gives the dial its forms to the way it carries a mark. A regulator's
+separate dials for hours, minutes, and seconds, for instance, can take
+the surface of porcelain, lacquer, or blued steel. Five standards of
+craft and ten ways of working in Watch Face Format, the watch's own
+language for drawing a face, follow the recipes.
+
+The atlas borrows the forms and ornament of a tradition. It leaves
+sacred scripts and texts in their sacred use, and deities, sacred
+figures, and named sacred diagrams with their traditions.
+
+The atlas stands on its own. A designer or an agent can read and adapt
+it for a face with or without a sigil. Building from its recipes takes
+Pujie's app. An agent building a face also needs Pujie's Model Context
+Protocol (MCP) connection, through which it operates the app, a phone
+with AI assistants enabled in Pujie, and a Wear OS watch.
+
+### The sound atlas
+
+The [sound atlas](craft/skills/suno-sigils/references/sound_atlas.md)
+does the same work for the singing voice. It describes 40 musical
+grammars in six families, grouped by the place of the voice in the
+music. In a work song the leader varies the call and the crew returns
+a refrain. In a round the same tune enters again in another voice
+while the first is still singing.
+
+The atlas stands on its own as a reference for making a song. Each
+recipe for Suno, the app that generates the music, is a hypothesis.
+The atlas marks places where the sound may depart from it. Generating
+a song takes a Suno account, and the advanced controls in the recipes
+need a plan that grants them.
+
+### The agent skills
+
+The *crafting circle* is the session in which the maker and the agents
+work together. Four of its ten [Agent Skills](https://agentskills.io)
+hold the making of a working.
+
+- [Archetypal Correspondences](craft/skills/archetypal-correspondences/SKILL.md)
+  formulates the wish.
+- [Archetypal Invocation](craft/skills/archetypal-invocation/SKILL.md)
+  reduces the statement to its mark, gives it to the two agents that
+  render it, and places the working on the Wheel.
+- [Pujie Sigils](craft/skills/pujie-sigils/SKILL.md) builds the face,
+  checks it through Pujie's renders, and installs it on the watch. Its last section records what the hardware,
+  the connection to the phone, and Watch Face Format allow, down to
+  which shapes can change as the watch runs.
+- [Suno Sigils](craft/skills/suno-sigils/SKILL.md) makes the song and
+  gives the listening tests by which a recording is kept.
+
+The [six other skills](craft/README.md) open and close a circle, keep
+observations made while a face is worn, conduct the interview that
+follows, and write the Field notes. The [map of the circle](craft/docs/workflows.md)
+gives the skills that take part in each act.
+
+The skills were written for a circle in Antigravity, in the private
+repository `sigil-workings`. They read private working folders and
+expect a checkout of this repository as a Git submodule at
+`.agents/escapewheel.org`. The song's agent uses a paid Suno plan,
+Suno's MCP tools, and a private service that keeps the recording.
+
+Outside the circle the skills are best read and adapted. The plugin
+manifests for Claude, Codex, and Gemini describe the circle as a whole.
+Whether an agent harness installs the plugin from those manifests in
+the `craft/` subdirectory has not been established.
+
+### The site's voice and glossary
+
+The [voice reference](craft/voice/voice.md) gives each rule of the
+site's prose with its reason and a sentence on either side of the
+rule. Its [companion](craft/voice/voice-passages.md) sets passages
+side by side at the length of an entry's sections. The site's check
+reads the rules it can test from the reference itself.
+
+Two skills stand outside the circle. One
+[edits the prose with its author](craft/voice/edit-escapewheel-prose/SKILL.md).
+The other [checks the glossary against its sources](craft/glossary/glossary-pass/SKILL.md).
+Both procedures can be adapted independently of the circle. As written,
+the first draws on the site's revisions, and the second uses its
+glossary and the `site` program.
+
+## The site, the faces, and the Escape Wheel
+
+### The entries
+
+[The Wheel](https://escapewheel.org/wheel/) is a sequence of places,
+or *stations*, at the center, the Hub, and in the four Quarters of
+the compass. Several workings can share a station. At Strength,
+Panthera names the strength of a tiger and Marrow names animal vitality.
+
+A working's page is its *entry*. Of the 25 faces here, 24 have places
+at the Hub. Unison's station is still unknown. Each entry shows its
+face running to the browser's clock, gives the wish and the account
+of its formulation, and holds the Field notes where there are any.
+Thirteen entries have songs, free to hear beside the faces.
+
+[Method](https://escapewheel.org/method/) gives the two ways of
+reducing a wish to a mark. The [Philosophy essays](https://escapewheel.org/philosophy/)
+give the Wheel's account of its practice, and the
+[glossary](https://escapewheel.org/glossary/) gives 155 terms, with
+sources for those borrowed from traditions. Each page of text has a
+Markdown copy, and [llms.txt](https://escapewheel.org/llms.txt) indexes
+the site for agents.
+
+The [entries here](entries/) hold one section more. The *Morphology*
+in each entry's `crafting.md` gives the rules by which the letters
+entered the dial and, where there is a song, the music.
+[Interval's Morphology](entries/6-interval/crafting.md) gives the
+steps between the letters, the width of each bar, and the word counts
+of the lyric. The site leaves this section in the source.
+
+*The First Turn* is sold through [Approaches](https://escapewheel.org/approaches/)
+as a ZIP file. It holds a printable listener's guide in PDF and plain
+text, the songs of the first seven stations in Wheel order, and a
+playlist. Each song is free to hear on its entry.
+
+The repository holds the lyrics and the
+[editable HTML source of the listener's guide](guides/the-first-turn.html),
+both under [CC BY 4.0](#license). The recordings are kept outside the
+repository.
+
+
+### A face on a screen, in an app, and on a watch
+
+Each face has an address of its own, listed on
+[Approaches](https://escapewheel.org/approaches/). At
+[Interval's address](https://escapewheel.org/faces/interval/), for
+instance, the dial runs alone on black. A spare phone or tablet left
+at that address in full screen serves as a clock.
+
+Each [kept face](faces/) is the package copied off the watch, byte
+for byte, and its contents unpacked beside it. Wear OS draws the face
+from a description in XML, Watch Face Format (WFF) version 4, with
+its images and any fonts it carries. The browser draws it from the
+same description with a [pinned copy of wff_web](vendor/wff_web/README.md).
+The [colophon](https://escapewheel.org/colophon/) says what stands
+in for readings the browser lacks.
+
+The [proof page](proof/index.html) draws any of the faces from a
+local checkout, without a build, a watch, or Pujie. The
+[commands below](#a-face-in-a-local-browser) give an example.
+
+A maker of watch-face apps may adapt and ship a face, commercially
+too, under [the face's license](#license). The maker builds
+and signs a package from the unpacked `face/` tree. The package kept
+here carries Pujie's name and signature.
+
+[Installation](https://escapewheel.org/install/) gives the route to a
+Wear OS watch through Pujie's public library. No face here yet has a
+link to a page in that library. Putting a kept `package.apk` on a
+watch by hand has not been tested.
+
+### The Escape Wheel
+
+The [Escape Wheel](wheel/docs/README.md) is a prayer wheel. Each of
+its 25 prayers is the whole of one face's `watchface.xml`, named by
+the SHA-256 digest of its bytes. The [manifest](wheel/manifest) gives
+their order. The prayers of faces at the same station turn side by
+side.
+
+The prayers can be read here, and `site check` compares each with the
+face's XML byte for byte. The separate
+[Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)
+program turns them in memory. In the Wheel's own account, a page that
+draws a face passes its prayer through the browser once.
+
+### The design system
+
+The site's [design system](design/README.md) can be used on another
+site. Its design tokens give names and values to the colors, type,
+spacing, and proportions of the page. The `tokens` program writes
+them as CSS and checks the contrast of ink against ground in both
+the light and dark themes. The program needs nothing of the Wheel.
+
+The [components](design/components/) are built on the tokens alone.
+Several style the Wheel's own pages, among them the entries and the
+pages that show a face alone on black. The base stylesheet, the page
+frame, and the minute-track rules serve any site. The base stylesheet
+expects the fonts at `/assets/fonts/`.
+
 
 ## Source
 
@@ -15,6 +227,14 @@ GitHub holds a read-only mirror of its main branch and tags at
 <https://github.com/pentaxis93/escapewheel.org>. GitHub is not the forge this
 repository is developed with: it takes no issues or pull requests. Propose a
 change, or report a problem, with a patch or an issue on Radicle.
+
+## Contact
+
+pentaxis93, who made the Wheel and holds its copyright, reads
+<a href="mailto:contact@escapewheel.org">contact@escapewheel.org</a> for questions
+and word of what has been made with a face or the atlas. Anyone
+without a [Radicle](#source) identity can also propose a change or
+report a problem at that address.
 
 ## License
 
@@ -96,50 +316,137 @@ this form serves: “Tincture” by pentaxis93, from
 
 | Path | What it holds |
 |---|---|
-| `entries/<n>-<face>/` | One published entry: `entry.toml` and a Markdown file for each section it holds. |
-| `faces/<face>/` | A kept face: its package, its unpacked tree, its manifest and its evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting. |
-| `wheel/` | The Escape Wheel, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
-| `design/` | The design system: its tokens, components, fonts, mark, icons and specimen ([design/README.md](design/README.md)). |
+| `entries/<n>-<face>/` | One published entry, with `entry.toml` and a Markdown file for each section. `crafting.md` holds the Morphology, kept in the source alone. |
+| `faces/<face>/` | One of the 25 kept WFF version 4 faces, with its package, unpacked tree, manifest, and any evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting, the session in which the copy is made. |
+| `wheel/` | The Escape Wheel's 25 prayers and their manifest, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
+| `design/` | The design system's tokens, components, fonts, mark, icons, and specimen ([design/README.md](design/README.md)). |
 | `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
-| `site/` | The site's settings, page template, copy, and scripts for the faces, search, sharing, and statistics. `site.toml` names the host-served audio and [counts](docs/site.md#statistics) paths. `site/wheel/` is the Wheel's topology: its five domains, the Hub and the four Quarters, with their anchor seeds, passes and stations in order. `site/tags.toml` gives the words of the tags that the site shows otherwise than they are written. |
-| `tools/` | `tokens`, `site`, `song-release`, and `starter-kit` (Rust), the take tools `take-entry.sh` and `take-release.sh`, the frames driver, and face-code's tools. |
-| `tools/course/` | The Guided Practice service, private edition tool, migrations, and test fixture. [docs/course.md](docs/course.md) gives the release procedure. |
-| `craft/` | The craft that makes the workings and the site's text: its skills, the voice reference, the skill for editing the site's prose, the glossary pass, and its own rules and check ([craft/README.md](craft/README.md), [ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)). |
-| `proof/`, `vendor/wff_web/` | face-code's proof page, and the pinned renderer. |
+| `site/` | The site's settings, page template, copy, glossary, and scripts for the faces, search, sharing, and statistics. `site.toml` names the paths at which the host serves audio and [counts](docs/site.md#statistics). `site/wheel/` gives the Hub and the four Quarters, their anchor seeds, passes, and stations in order. `site/tags.toml` gives the display forms of tags whose wording differs from their names in the source. |
+| `tools/` | The Rust programs `tokens`, `site`, `song-release`, and `starter-kit`, the scripts `take-entry.sh` and `take-release.sh`, the browser driver that draws frames, and the tools that unpack, check, and measure faces. |
+| `tools/course/` | The Guided Practice service, the tool for preparing a private edition, the database migrations, and the test fixture. [docs/course.md](docs/course.md) gives the release procedure. |
+| `craft/` | The [style atlas](craft/skills/pujie-sigils/references/style_atlas.md), the [sound atlas](craft/skills/suno-sigils/references/sound_atlas.md), the circle's skills, the voice reference, the skills for editing prose and checking the glossary, and the craft's own rules and check ([craft/README.md](craft/README.md), [ADR 0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)). |
+| `proof/`, `vendor/wff_web/` | The browser page that draws a kept face without a build, and the [pinned renderer](vendor/wff_web/README.md). |
 
 ## Commands
 
-Run from the repository's root. On Babbie, `cargo` builds on the compute
-host, so the tools are built with `tools/build-tool.sh` and run from
-`target/bin/`.
+The commands below run from the repository's root.
+
+### A face in a local browser
+
+Python 3 can serve the checkout to a browser on the same machine.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+While the server runs,
+[the local proof of Interval](http://127.0.0.1:8000/proof/index.html?tree=../faces/interval/face&w=480&h=480)
+draws the face at the watch's resolution. The `tree` parameter names
+the unpacked face relative to `proof/`, and `w` and `h` give its width
+and height in pixels. The control below the dial switches it to its
+always-on form. [docs/face-code.md](docs/face-code.md) gives the other
+modes of the proof.
+
+### Local builds and checks
+
+The Rust toolchain is pinned in `rust-toolchain.toml`. On an ordinary
+host `tools/build-tool.sh` builds with Cargo and copies the executable
+from `target/release/` to `target/bin/`. Babbie is the maintainer's
+own host. There, `cargo` builds on a separate compute host, and the
+same script fetches the executable back.
 
 ```sh
 sh tools/build-tool.sh site            # target/bin/site
 sh tools/build-tool.sh song-release    # target/bin/song-release
 sh tools/build-tool.sh starter-kit     # target/bin/starter-kit
-target/bin/site check                  # the sources, and the voice by craft/voice/
+sh tools/build-tool.sh tokens          # target/bin/tokens
+
+target/bin/site check                  # the sources and the site's voice
 target/bin/site seal <name>            # a glossary term's seal
 target/bin/site sources [<lineage>]    # the glossary's sources, by lineage
 sh tools/glossary-links.sh list [<page>]  # the rendered site's term links
 sh tools/glossary-links.sh diff [...]     # those a change makes or unmakes
-target/bin/site preview [--audio <dir>] # the preview, on the tailnet and loopback
 target/bin/site song <file>            # whether a song may be placed, and its hash and size
-target/bin/site song --served <entry>  # whether the live site serves an entry's song
+python3 craft/bin/check                # the craft's own check
+
+target/bin/tokens css design/tokens.json --dark design/tokens.dark.json --out target/tokens.css
+target/bin/tokens check design/tokens.json --dark design/tokens.dark.json --pairs design/contrast.json
+```
+
+The craft's check needs Python 3 and Git. The glossary comparison
+uses the local `HEAD` by default. Its `--published` option fetches
+`pages` from the Radicle remote.
+
+### Rendering and preview
+
+A local rendering without the cards that accompany shared links
+needs only the built `site` program. It includes the design specimen
+at `/design/`. A local HTTP server can serve the result.
+
+```sh
+target/bin/site render --preview --out target/local-site
+python3 -m http.server 8000 --bind 127.0.0.1 --directory target/local-site
+```
+
+The full rendering draws the cards with Node and Playwright's
+Chromium. The preview server that follows changes to the source
+needs a Tailscale address and listens there and on loopback. Its
+optional audio directory supplies the MP3s that Git does not hold.
+The check of a served song needs access to the live site.
+
+```sh
 target/bin/site render --out <dir>     # the site, with its cards
-target/bin/site publish                # canonical main's rendering, to pages
+target/bin/site preview [--audio <dir>] # the preview, on the tailnet and loopback
+target/bin/site song --served <entry>  # whether the live site serves an entry's song
+```
+
+[docs/site.md](docs/site.md) gives the routes for drafting an entry,
+previewing the site, and publishing it.
+
+### The repository checks
+
+The full check runs from the public checkout. It needs the pinned
+Rust toolchain, Node 24 with Corepack and pnpm, the Chromium builds
+of the Playwright version pinned in `tools/frames/`, Python 3,
+`ffmpeg`, `ffprobe`, and PostgreSQL. The runners can take the media
+and database tools from Nix at the pin in `tools/song-release/ffmpeg-pin`.
+[AGENTS.md](AGENTS.md) gives the prerequisites and the browser
+installation command.
+
+```sh
 bin/check                              # repository checks and the loopback browser fixture
 sh tools/test/course-db.sh              # isolated PostgreSQL transaction checks
 ```
 
-[docs/site.md](docs/site.md) gives the routes: drafting an entry, the
-preview, publishing, and going public. [docs/new-entry.md](docs/new-entry.md)
-is the routine that carries each new entry from the liaison's mail to the
-site.
-`song-release` uploads each live song to YouTube; [docs/song-release.md](docs/song-release.md)
-gives its operation, grant, and recovery.
-`starter-kit` assembles the guide and album outside the site.
-[docs/starter-kit.md](docs/starter-kit.md) gives the checks before release
-and the procedure for correction and withdrawal.
+### Publishing and the maintainer's services
+
+Publishing needs a clean checkout of the Radicle seed's canonical
+`main` and a delegate's authority to publish. The command renders
+that commit, pushes the result to `pages`, and checks it at the seed.
+
+```sh
+target/bin/site publish                # canonical main's rendering, to pages
+```
+
+[docs/new-entry.md](docs/new-entry.md) gives the maintainer's route
+from the notice of a finished working to its entry on the site.
+`tools/take-entry.sh` and `tools/take-release.sh` need access to a
+private repository. Copying a new face from a watch takes `adb`, the
+Android Debug Bridge, and a watch paired for wireless debugging.
+
+The release programs build locally. Their work for the Wheel needs
+more than the checkout.
+
+- `song-release` runs on Babbie with the maintainer's recordings,
+  private services, and YouTube grant. [docs/song-release.md](docs/song-release.md)
+  gives its operation, grant, and recovery.
+- `starter-kit` assembles the guide and album outside the site from
+  recordings kept outside Git. [docs/starter-kit.md](docs/starter-kit.md)
+  gives the checks before release and the procedure for correction
+  and withdrawal.
+- A deployment of Guided Practice needs a private edition, a database,
+  a mail service, and merchant access. [docs/course.md](docs/course.md)
+  gives the procedure. The public site builds without that service.
 
 ## Decisions
 
@@ -153,7 +460,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
-| [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18 | Accepted |
+| [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18 | Accepted, amended |
 | [0038](docs/adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md) | The glossary excludes lineages by an ignore list | 2026-12-17 | Accepted |
 | [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17 | Accepted |
 | [0036](docs/adr/0036-published-entries-are-revised-under-change-warrant.md) | Published entries are living records revised under change warrant, with one empirical guard | 2026-12-16 | Accepted |

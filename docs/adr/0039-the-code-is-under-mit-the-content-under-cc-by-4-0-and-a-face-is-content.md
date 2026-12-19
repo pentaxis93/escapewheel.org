@@ -4,7 +4,18 @@ Date: 2026-12-18
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-19.
+
+Amended 2026-12-19 by the operator's decision of that day. The colophon
+of escapewheel.org says that the faces, the entries, and the craft are
+anyone's to use under CC BY 4.0, and gives the places of the skill that
+builds the faces and of its style atlas. A line in every page's footer
+names the license and links to the colophon. The operator's reason was
+that the content is every visitor's to use under the license, and
+nowhere on the site was that said. The last sentence of Consequences
+below says what held of the site's pages until this amendment. The
+[README's License section](../../README.md#license) remains the rule
+for which license covers each path.
 
 ## Context
 
