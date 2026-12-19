@@ -271,9 +271,9 @@ A file is under the first of these that names it:
    (`site/templates/`), and settings (`site/site.toml`); the design
    system's tokens (`design/tokens.json`, `design/tokens.dark.json`,
    `design/contrast.json`), components (`design/components/`), and specimen
-   (`design/specimen/`); the craft's programs (`craft/bin/`, and `book.py`
-   and `round.sh` in `craft/docs/evidence/field-notes-voice/`); the record
-   of wff_web's pin (`vendor/wff_web/COMMIT` and
+   (`design/specimen/`); the craft's programs (`craft/bin/`, `craft/tools/`,
+   and `book.py` and `round.sh` in `craft/docs/evidence/field-notes-voice/`);
+   the record of wff_web's pin (`vendor/wff_web/COMMIT` and
    `vendor/wff_web/coverage.json`); and the build's and the repository's
    settings (`Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`,
    `.gitattributes`, `.gitignore`, and `.weforge/`).
