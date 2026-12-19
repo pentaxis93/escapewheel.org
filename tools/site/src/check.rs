@@ -434,6 +434,24 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                         .to_owned(),
                 );
             }
+            if let Some(security) = &settings.security {
+                if !security_contact(&security.contact) {
+                    problems.push(
+                        "site/site.toml: security.contact must be a mailto: or https URI"
+                            .to_owned(),
+                    );
+                }
+                let e = &security.expires;
+                if e.date.is_none()
+                    || e.time.is_none_or(|t| t.second.is_none())
+                    || e.offset.is_none()
+                {
+                    problems.push(
+                        "site/site.toml: security.expires must be a date, a time with its seconds, and an offset"
+                            .to_owned(),
+                    );
+                }
+            }
             if let Some(course) = &settings.course {
                 if !course_origin(&course.origin, &settings.origin) {
                     problems.push(
@@ -755,7 +773,7 @@ fn face_name(name: &str) -> bool {
 /// directories and top-level files alike, which a hosted path may not begin
 /// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
 /// holds it to every top-level name of a rendering.
-const WRITTEN_FIRST: [&str; 25] = [
+const WRITTEN_FIRST: [&str; 26] = [
     "entries",
     "faces",
     "wheel",
@@ -780,6 +798,7 @@ const WRITTEN_FIRST: [&str; 25] = [
     "index.md",
     "llms.txt",
     "robots.txt",
+    ".well-known",
     "sitemap.xml",
 ];
 
@@ -1010,6 +1029,25 @@ fn hosted_path(path: &str) -> bool {
             .split('/')
             .all(|segment| !segment.is_empty() && segment != ".")
         && !written_at_top(rest.split('/').next().unwrap_or(""))
+}
+
+/// Whether `uri` serves as a `security.txt` contact (RFC 9116): a
+/// `mailto:` URI with one address, or an https URL, either free of white
+/// space and control characters, which would break the file's lines.
+fn security_contact(uri: &str) -> bool {
+    if uri.chars().any(|c| c.is_whitespace() || c.is_control()) {
+        return false;
+    }
+    match uri.strip_prefix("mailto:") {
+        Some(address) => address.split_once('@').is_some_and(|(local, domain)| {
+            !local.is_empty()
+                && domain.contains('.')
+                && !domain.starts_with('.')
+                && !domain.ends_with('.')
+                && !domain.contains(['@', '?', '#', '/', ','])
+        }),
+        None => https(uri),
+    }
 }
 
 /// Whether rendered HTML shows any verse: any character outside its tags

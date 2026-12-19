@@ -61,6 +61,20 @@ pub struct Settings {
     pub course: Option<Course>,
     /// Links for the public invitation, once its copy is installed.
     pub practice: Option<Practice>,
+    /// The security contact, served at `/.well-known/security.txt`.
+    pub security: Option<Security>,
+}
+
+/// The site's security contact, as RFC 9116 asks of a `security.txt`: where
+/// a problem is reported, and the moment after which the file is stale.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Security {
+    /// A `mailto:` or `https:` URI.
+    pub contact: String,
+    /// A date, a time, and an offset; RFC 9116 asks for less than a year
+    /// ahead.
+    pub expires: toml::value::Datetime,
 }
 
 /// The public course origin and its highest prepared Statistics row.

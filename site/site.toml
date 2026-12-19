@@ -26,3 +26,11 @@ counts = "/counts"
 # lesson number with a Statistics row. Omit it until those rows are ready.
 # The optional [practice] supplies public links for site/copy/practice.md.
 # Publish that copy and its Approaches link only when the offer is ready.
+
+# The site's security contact, served at /.well-known/security.txt by
+# RFC 9116: the operator's decision of 2026-12-19, since a security contact
+# is the convention for a site that runs a member service. The address
+# reaches the operator. The file holds until `expires`, which RFC 9116 asks
+# to be less than a year ahead: move it forward before it passes. It is an
+# inline table, so that the keys after it in a file stay the file's own.
+security = { contact = "mailto:contact@escapewheel.org", expires = 2027-12-01T00:00:00Z }

@@ -4644,6 +4644,16 @@ fn robots(settings: &Settings) -> String {
     )
 }
 
+/// `/.well-known/security.txt`, by RFC 9116: whom to tell of a problem with
+/// the site, until when the file holds, and its own address. Its date comes
+/// from the settings, never from the time of the build.
+fn security_txt(settings: &Settings, security: &source::Security) -> String {
+    format!(
+        "Contact: {}\nExpires: {}\nPreferred-Languages: en\nCanonical: {}/.well-known/security.txt\n",
+        security.contact, security.expires, settings.origin
+    )
+}
+
 /// `/sitemap.xml`: every page's address, in the path's order, with an
 /// entry's latest publication or correction as its last change.
 /// Nothing in it comes from the time of the build.
@@ -5908,6 +5918,14 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     )
     .map_err(one)?;
     write(out, "robots.txt", robots(settings).as_bytes()).map_err(one)?;
+    if let Some(security) = &settings.security {
+        write(
+            out,
+            ".well-known/security.txt",
+            security_txt(settings, security).as_bytes(),
+        )
+        .map_err(one)?;
+    }
     // The feed comes after the glossary, whose locators are the pages' own:
     // the terms the feed links are not counted again.
     write(

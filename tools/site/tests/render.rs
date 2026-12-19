@@ -1480,6 +1480,33 @@ fn robots_txt_admits_every_crawler_and_names_the_sitemap() {
 }
 
 #[test]
+fn security_txt_names_the_contact_its_expiry_and_its_own_address() {
+    let s = site();
+    let p = s.path().join("site/site.toml");
+    let settings = fs::read_to_string(&p).unwrap();
+    let line = settings
+        .lines()
+        .find(|l| l.starts_with("security = "))
+        .unwrap();
+    fs::write(
+        &p,
+        settings.replace(
+            line,
+            "security = { contact = \"mailto:report@example.org\", expires = 2030-01-01T00:00:00Z }",
+        ),
+    )
+    .unwrap();
+    let out = s.path().join("out");
+    for preview in [false, true] {
+        rendered(s.path(), &out, preview);
+        assert_eq!(
+            fs::read_to_string(out.join(".well-known/security.txt")).unwrap(),
+            "Contact: mailto:report@example.org\nExpires: 2030-01-01T00:00:00Z\nPreferred-Languages: en\nCanonical: https://escapewheel.org/.well-known/security.txt\n"
+        );
+    }
+}
+
+#[test]
 fn the_glossary_is_linked_from_each_terms_first_use() {
     let s = site();
     common::two_parts(s.path());

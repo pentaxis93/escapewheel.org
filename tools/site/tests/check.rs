@@ -2063,6 +2063,45 @@ fn the_forges_raw_address_is_an_https_url() {
 }
 
 #[test]
+fn the_security_contact_is_a_uri_and_its_expiry_a_moment() {
+    let s = site();
+    let p = s.path().join("site/site.toml");
+    let settings = fs::read_to_string(&p).unwrap();
+    let line = settings
+        .lines()
+        .find(|l| l.starts_with("security = "))
+        .unwrap()
+        .to_owned();
+    let with = |contact: &str, expires: &str| {
+        settings.replace(
+            &line,
+            &format!("security = {{ contact = {contact:?}, expires = {expires} }}"),
+        )
+    };
+    for contact in [
+        "contact@example.org",
+        "mailto:",
+        "mailto:a b@example.org",
+        "mailto:a@example",
+        "mailto:a@example.org\nPolicy: x",
+        "http://example.org/report",
+    ] {
+        fs::write(&p, with(contact, "2030-01-01T00:00:00Z")).unwrap();
+        has(
+            s.path(),
+            "site/site.toml: security.contact must be a mailto: or https URI",
+        );
+    }
+    for expires in ["2030-01-01", "2030-01-01T00:00:00", "2030-01-01T00:00Z"] {
+        fs::write(&p, with("mailto:a@example.org", expires)).unwrap();
+        has(
+            s.path(),
+            "site/site.toml: security.expires must be a date, a time with its seconds, and an offset",
+        );
+    }
+}
+
+#[test]
 fn the_installation_pages_copy_keeps_the_copys_rules() {
     let s = site();
     write(
