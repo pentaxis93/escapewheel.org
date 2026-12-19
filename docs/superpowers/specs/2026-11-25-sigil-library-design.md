@@ -145,6 +145,14 @@ personal face outside the Wheel never enters the repository or the site.
   nowhere else on the site, and nowhere with a logo or mark, since Pujie's
   terms reserve its trademarks. Where another page links Pujie's library,
   as an entry does, the address shows where the link leads.
+  - Amended by the operator's decision of 2026-12-19 (14:30Z): the colophon
+    names the app too, as Pujie Watch Faces linked to <https://pujie.io>,
+    where it speaks of the face-building skill and its style atlas. The
+    reason, theirs: a reader should meet the real name of the app the faces
+    and the atlas are made for, and be able to go to it. The name stands on
+    those two pages alone, and no logo or mark of Pujie stands anywhere.
+    [ADR 0040](../../adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md)
+    records it.
 - **Two acts are the operator's own.** One is registering the repository
   with WeForge, which commits them publicly. The other is setting the
   domain's DNS records at its registrar.

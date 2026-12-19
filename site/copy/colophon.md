@@ -31,7 +31,7 @@ carries, and the renderer wff_web keep their own licenses.
 The [skill that builds the faces](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/craft/skills/pujie-sigils/SKILL.md)
 has beside it a [style atlas](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/craft/skills/pujie-sigils/references/style_atlas.md)
 of 47 traditions of clocks and watches, each with a recipe for building
-a face in the app used to make the Wheel's watch faces. The atlas
+a face in [Pujie Watch Faces](https://pujie.io). The atlas
 stands on its own, for a dial with or without a sigil.
 
 pentaxis93, the maker of the Wheel, reads

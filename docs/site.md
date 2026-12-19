@@ -1268,7 +1268,10 @@ records the decision.
 `/install/` tells a reader how a face reaches a watch of their own: by the
 public library of Pujie, whose app the faces are made in. The page names
 Pujie, as the maker of that app, the keeper of the library and the signer of
-the packages, and it is the one page of the site that does. It also keeps
+the packages. The colophon names the app as well, as Pujie Watch Faces,
+where it speaks of the style atlas; no other page names it, and none shows
+Pujie's logo or mark
+([ADR 0040](adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md)). It also keeps
 each face's package as the record, linked where the forge serves the file's
 bytes, with its SHA-256. Its design, with the operator's decisions behind
 it, is

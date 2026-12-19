@@ -26,7 +26,8 @@ wff_web keep their own licenses.
 
 The [style atlas](craft/skills/pujie-sigils/references/style_atlas.md)
 describes 47 traditions of clocks and watches, each with a recipe for
-building a face in Pujie, the watch-face design app.
+building a face in [Pujie Watch Faces](https://pujie.io), the watch-face
+design app.
 
 In the Italian night clock of the seventeenth century, № 18 in the
 atlas, an oil lamp lights the hour numeral from behind. The numeral
@@ -64,7 +65,8 @@ a refrain. In a round the same tune enters again in another voice
 while the first is still singing.
 
 The atlas stands on its own as a reference for making a song. Each
-recipe for Suno, the app that generates the music, is a hypothesis.
+recipe for [Suno](https://suno.com), the app that generates the music, is a
+hypothesis.
 The atlas marks places where the sound may depart from it. Generating
 a song takes a Suno account, and the advanced controls in the recipes
 need a plan that grants them.
@@ -460,6 +462,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0040](docs/adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md) | Pujie is named on the Installation page and the colophon, and its marks nowhere | 2026-12-01; amended 2026-12-19 | Accepted, amended |
 | [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18 | Accepted, amended |
 | [0038](docs/adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md) | The glossary excludes lineages by an ignore list | 2026-12-17 | Accepted |
 | [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17 | Accepted |

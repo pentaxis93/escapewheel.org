@@ -4401,24 +4401,35 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
         ),
         "{page}"
     );
-    // The page names Pujie, in its copy and as the signer, and it is the one
-    // page that does: elsewhere the library's address shows where a link
-    // leads.
+    // The page names Pujie, in its copy and as the signer. The colophon
+    // names the app too, where it speaks of the style atlas (the operator's
+    // decision of 2026-12-19); elsewhere the library's address shows where
+    // a link leads.
     assert!(
         page[..page.find("id=\"every_package\"").unwrap()].contains("Pujie")
             && page.contains("<dt>Signed by</dt><dd>Pujie</dd>"),
         "{page}"
     );
-    // Every other page, twin, feed and list the site writes is without the
-    // name. A face's own code, served beside the pages, is not the site's
-    // text, and the search index holds the Installation page's.
+    assert!(
+        read("colophon/index.html").contains("<a href=\"https://pujie.io\">Pujie Watch Faces</a>")
+    );
+    assert!(read("colophon/index.md").contains("[Pujie Watch Faces](https://pujie.io)"));
+    // Every other page, twin, feed and list the site writes, the colophon
+    // aside, is without the name. A face's own code, served beside the
+    // pages, is not the site's text, and the search index holds the
+    // Installation page's.
     let mut written = Vec::new();
     files(&out, &out, &mut written);
     for (name, bytes) in written {
         let text = [".html", ".md", ".txt", ".xml"]
             .iter()
             .any(|kind| name.ends_with(kind));
-        if text && !name.starts_with("install/") && !name.starts_with("faces/") {
+        if text
+            && !name.starts_with("install/")
+            && name != "colophon/index.html"
+            && name != "colophon/index.md"
+            && !name.starts_with("faces/")
+        {
             let page = String::from_utf8(bytes).unwrap();
             assert!(!page.contains("Pujie"), "{name}: {page}");
         }
