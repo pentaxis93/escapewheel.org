@@ -224,11 +224,12 @@ expects the fonts at `/assets/fonts/`.
 
 This repository's source is on Radicle, at `rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`;
 read it at
-<https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6>.
-GitHub holds a read-only mirror of its main branch and tags at
-<https://github.com/pentaxis93/escapewheel.org>. GitHub is not the forge this
-repository is developed with: it takes no issues or pull requests. Propose a
-change, or report a problem, with a patch or an issue on Radicle.
+<https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6>,
+or clone it without credentials from
+<https://seed.weforge.build/z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6.git>. Any copy of it
+on GitHub is a read-only mirror of its main branch and tags. GitHub is not the
+forge this repository is developed with: it takes no issues or pull requests.
+Propose a change, or report a problem, with a patch or an issue on Radicle.
 
 ## Contact
 
