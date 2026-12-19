@@ -153,6 +153,16 @@ personal face outside the Wheel never enters the repository or the site.
     those two pages alone, and no logo or mark of Pujie stands anywhere.
     [ADR 0040](../../adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md)
     records it.
+  - Superseded by the operator's decision of 2026-12-19 (14:58Z): the site
+    may name Pujie, or Pujie Watch Faces, in plain text wherever it helps
+    the reader, and no clause on a logo or mark is kept. The limit to two
+    pages in the amendment above was the record's, not the operator's.
+    The reason, theirs: the rule that Pujie is named nowhere else was wider
+    than its one stated reason, Pujie's reserved trademarks, and a reader
+    should meet the real name of the app the faces and the atlas are made
+    for wherever it bears on what they are reading.
+    [ADR 0041](../../adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md)
+    records it.
 - **Two acts are the operator's own.** One is registering the repository
   with WeForge, which commits them publicly. The other is setting the
   domain's DNS records at its registrar.

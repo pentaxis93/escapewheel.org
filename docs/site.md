@@ -1267,11 +1267,11 @@ records the decision.
 
 `/install/` tells a reader how a face reaches a watch of their own: by the
 public library of Pujie, whose app the faces are made in. The page names
-Pujie, as the maker of that app, the keeper of the library and the signer of
+Pujie, as the maker of that app, the keeper of the library, and the signer of
 the packages. The colophon names the app as well, as Pujie Watch Faces,
-where it speaks of the style atlas; no other page names it, and none shows
-Pujie's logo or mark
-([ADR 0040](adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md)). It also keeps
+where it speaks of the style atlas, and any page may name it where that
+helps the reader
+([ADR 0041](adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md)). It also keeps
 each face's package as the record, linked where the forge serves the file's
 bytes, with its SHA-256. Its design, with the operator's decisions behind
 it, is
@@ -1338,8 +1338,7 @@ decision of 03:31Z on 2 December 2026, which the site's design of
 25 November records beside the door's first line; the method joined it
 with the door's text of 3 December 2026 (14:26Z), so the routes include the
 page that explains a working. The operator's welcome of 6 December 2026
-took the line's place. The page names no maker of the faces' app:
-that is the Installation page's alone.
+took the line's place.
 
 The page has two parts. Its copy is `site/copy/approaches.md`, the
 operator's to change: the faces' own addresses, the prayer wheel, and the
@@ -1366,7 +1365,9 @@ governs the links within pages and in the header and footer. The current
 header links to The Wheel, Glossary, Statistics, and Search. The footer makes
 the Wheel, Stations, the domains, Glossary, Search, Tags when the tags
 index is present, Colophon, The method, Philosophy, Installation,
-Approaches, and Statistics reachable from every page that has a footer. The Feed link is in the footer's last line. The
+Approaches, and Statistics reachable from every page that has a footer. Its
+Site group ends with Source, the site's repository on WeForge. The Feed link
+is in the footer's last line. The
 welcome and the pages' own links give readers more specific routes.
 
 ## Statistics

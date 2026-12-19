@@ -4,7 +4,10 @@ Date: 2026-12-14
 
 ## Status
 
-Accepted, amended 2026-12-15 and 2026-12-16.
+Accepted, amended 2026-12-15, 2026-12-16, and 2026-12-19.
+
+Amended 2026-12-19 by the operator's decision of that day (15:00Z): the
+footer links to the site's source, as the amendment at the end gives.
 
 Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). The Wheel and its footer link to the Thread alongside Stations.
 
@@ -50,3 +53,20 @@ Wheel is arranged. Station pages therefore link to their neighbors in the
 Wheel's sequence, across passes and domains. The Stations index lists the
 pages in that order. A station leads back to its place in its domain
 ledger and down to its workings. A working leads back to its station.
+
+## Amended 2026-12-19
+
+On 2026-12-19 (15:00Z) the operator decided that the footer carries a Source
+link to the site's repository on WeForge, on every page that has the footer.
+Their reason: a Source link is the convention of an open-source site, and the
+footer's license line tells every visitor that the faces and the craft are
+theirs to use, so the footer should show them where to take them; until then
+the only link to the source was a line in the colophon. The link leads to
+WeForge, by the standing decision on where a shared link to the repository
+leads.
+
+The link is the last of the footer's Site group, named Source, and leads to
+the repository the site's settings name, so it moves with them. It stands
+among the site's own pages because the source is the site's too: the group
+holds what the site is and how it was made, and the source is where both
+can be read whole.

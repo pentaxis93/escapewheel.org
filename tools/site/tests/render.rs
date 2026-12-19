@@ -1105,6 +1105,10 @@ fn the_path_runs_from_the_map_to_the_method() {
         "the footer repeats the header and maps the pages: {home}"
     );
     assert!(
+        home.contains("<li><a href=\"https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6\">Source</a></li></ul></section></nav>"),
+        "the footer's Site group ends with the site's source: {home}"
+    );
+    assert!(
         !home.contains("data-face=\"/faces/panthera/\""),
         "no face without an entry"
     );
@@ -4300,7 +4304,6 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
         )),
         "{plain}"
     );
-    assert!(!plain.contains("Pujie"), "{plain}");
     let listed = read("entries/1-panthera/index.html");
     assert!(
         listed.contains(&format!(
@@ -4401,10 +4404,9 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
         ),
         "{page}"
     );
-    // The page names Pujie, in its copy and as the signer. The colophon
-    // names the app too, where it speaks of the style atlas (the operator's
-    // decision of 2026-12-19); elsewhere the library's address shows where
-    // a link leads.
+    // The page names Pujie, in its copy and as the signer, and the colophon
+    // names the app where it speaks of the style atlas. Any page may name
+    // Pujie where it helps the reader (ADR 0041).
     assert!(
         page[..page.find("id=\"every_package\"").unwrap()].contains("Pujie")
             && page.contains("<dt>Signed by</dt><dd>Pujie</dd>"),
@@ -4414,26 +4416,6 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
         read("colophon/index.html").contains("<a href=\"https://pujie.io\">Pujie Watch Faces</a>")
     );
     assert!(read("colophon/index.md").contains("[Pujie Watch Faces](https://pujie.io)"));
-    // Every other page, twin, feed and list the site writes, the colophon
-    // aside, is without the name. A face's own code, served beside the
-    // pages, is not the site's text, and the search index holds the
-    // Installation page's.
-    let mut written = Vec::new();
-    files(&out, &out, &mut written);
-    for (name, bytes) in written {
-        let text = [".html", ".md", ".txt", ".xml"]
-            .iter()
-            .any(|kind| name.ends_with(kind));
-        if text
-            && !name.starts_with("install/")
-            && name != "colophon/index.html"
-            && name != "colophon/index.md"
-            && !name.starts_with("faces/")
-        {
-            let page = String::from_utf8(bytes).unwrap();
-            assert!(!page.contains("Pujie"), "{name}: {page}");
-        }
-    }
     assert!(
         page.contains("<a href=\"https://pujie.io/watch-face-library\">public library</a>"),
         "{page}"
@@ -4569,7 +4551,7 @@ fn approaches_lists_every_face_by_its_own_address() {
     let main = page.split("</main>").next().unwrap();
     assert_eq!(main.matches("<li>").count(), 2, "{page}");
     // The page is one of the site's: titled, described, and with a twin;
-    // it draws no face, and names no maker of the faces' app.
+    // it draws no face.
     assert!(
         page.contains("<title>Approaches · escapewheel.org</title>"),
         "{page}"
@@ -4585,7 +4567,6 @@ fn approaches_lists_every_face_by_its_own_address() {
         "{page}"
     );
     assert!(!page.contains("class=\"well"), "{page}");
-    assert!(!page.contains("Pujie"), "{page}");
 }
 
 /// A new entry joins the page with no other change, and a face of a chord
@@ -4691,7 +4672,6 @@ fn approaches_has_a_twin_and_is_listed() {
             "# Approaches\n\n{copy}\n## The faces\n\n- [№ 0 Clearing · Salt & Void](/faces/salt-and-void/)\n- [№ 1 Strength · Panthera](/faces/panthera/)\n"
         )
     );
-    assert!(!twin.contains("Pujie"), "{twin}");
 
     // llms.txt, after Installation's line.
     let llms = read("llms.txt");
@@ -4989,21 +4969,6 @@ fn the_statistics_page_is_searched_by_its_copy_alone() {
         !text.contains("Salt & Void") && !text.contains("Approaches"),
         "{text}"
     );
-}
-
-/// The page names no maker of the faces' app: the Installation page is the
-/// one that does.
-#[test]
-fn approaches_names_no_maker() {
-    let s = site();
-    common::two_parts(s.path());
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let out = s.path().join("out");
-    rendered(s.path(), &out, false);
-    for rel in ["approaches/index.html", "approaches/index.md"] {
-        let text = fs::read_to_string(common::asset(&out, rel)).unwrap();
-        assert!(!text.contains("Pujie"), "{rel}: {text}");
-    }
 }
 
 /// The entries' addresses as a text lists them, in its order, each once.

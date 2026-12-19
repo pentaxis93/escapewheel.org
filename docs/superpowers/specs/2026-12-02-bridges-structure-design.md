@@ -195,6 +195,10 @@ Four earlier decisions bear on these.
 - **The page that names the maker of the faces' app is the Installation
   page, and no other (1 December 2026).** It stands, and the Approaches page
   does not name it.
+  (Superseded by the operator's decision of 2026-12-19, 14:58Z: the site may
+  name Pujie in plain text wherever it helps the reader.
+  [ADR 0041](../../adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md)
+  records it.)
 - **The face beside the home page's door is the newest published face
   (1 December 2026).** It stands.
 
@@ -515,6 +519,10 @@ Four things hold of the draft, whatever the operator makes of its words.
 
 - The page does not name the maker of the faces' app. That stays the
   Installation page's alone.
+  (Superseded by the operator's decision of 2026-12-19, 14:58Z: the site may
+  name Pujie in plain text wherever it helps the reader.
+  [ADR 0041](../../adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md)
+  records it.)
 - The frame of the quotation says whose form the prayer wheel is and what
   that tradition says of its own wheels. It names no borrower, and claims
   nothing of the Escape Wheel.

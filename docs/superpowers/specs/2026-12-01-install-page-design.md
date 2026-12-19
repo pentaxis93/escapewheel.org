@@ -62,6 +62,13 @@ it and stays as it was, "In the public library", with the address showing
 where it leads. The page names Pujie in words only, never with a logo or
 mark.
 
+(Superseded by the operator's decision of 2026-12-19, 14:58Z: the site may
+name Pujie in plain text wherever it helps the reader, and no clause on a
+logo or mark is kept, since the rule that Pujie is named nowhere else was
+wider than its one stated reason, Pujie's reserved trademarks.
+[ADR 0041](../../adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md)
+records it.)
+
 ## What was checked
 
 On 2026-12-01, against `main` at `0bbaa00` and the live forge:

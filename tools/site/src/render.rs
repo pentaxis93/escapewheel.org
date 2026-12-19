@@ -1152,6 +1152,13 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
         };
         let _ = write!(foot, "<li><a href=\"{path}\"{current}>{label}</a></li>");
     }
+    // The site's source, where a visitor takes the faces and the craft the
+    // license line offers.
+    let _ = write!(
+        foot,
+        "<li><a href=\"{}\">Source</a></li>",
+        escape(&settings.repository)
+    );
     foot.push_str("</ul></section>");
     foot.push_str("</nav>\n");
     let count = if meta.uncounted {
@@ -6070,6 +6077,18 @@ mod tests {
             .find(|group| group.starts_with("aria-labelledby=\"foot-explore\""))
             .unwrap();
         assert!(explore.contains("<li><a href=\"/statistics/\">Statistics</a></li>"));
+        // The Site group ends with the site's source, the repository the
+        // settings name.
+        let site = groups
+            .iter()
+            .find(|group| group.starts_with("aria-labelledby=\"foot-site\""))
+            .unwrap();
+        assert!(
+            site.ends_with(
+                "<li><a href=\"https://example.org/repo\">Source</a></li></ul></section>"
+            ),
+            "{site}"
+        );
         for group in groups {
             let heading = group.find("<h2 ").unwrap();
             let list = group.find("<ul>").unwrap();

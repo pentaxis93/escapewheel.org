@@ -4,7 +4,15 @@ Date: 2026-12-01
 
 ## Status
 
-Accepted, amended 2026-12-19.
+Superseded
+
+On 2026-12-19,
+[ADR 0041](0041-pujie-may-be-named-wherever-it-helps-the-reader.md)
+replaced this rule with the operator's decision of 14:58Z that day: the site
+may name Pujie wherever it helps the reader, and no clause on a logo or mark
+is kept. The limit to two pages below was this record's, not the operator's.
+
+Until then it stood accepted, amended 2026-12-19.
 
 Recorded on 2026-12-19, after the fact, from the sigil-library design
 ([2026-11-25-sigil-library-design.md](../superpowers/specs/2026-11-25-sigil-library-design.md)),
