@@ -710,6 +710,12 @@ For an entry, retain the separate face key and combine at display.
 | Face and one actual song anchor navigation to the entry | `/faces/isobar/` and `/entries/0-isobar/` | 1, 1 each | 0, 0 |
 | Denial, unused lesson, action, progress poll, receipt, code, writing, export, webhook, video range, or counts | none | 0, 0 | 0, 0 |
 
+Superseded in part on 2026-12-19: the course's pages no longer show the
+Witnesses link or fetch `/counts/pages.json`, following the site's
+footer. The reading index still explains the small-count limit and links
+to Statistics. [ADR 0028](../../adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md)
+gives the reason. The text below is kept as it was.
+
 Reuse the public footer convention on the two reading routes.
 Fetch `/counts/pages.json` on the course origin with
 `credentials: "omit"`, `redirect: "error"`, and

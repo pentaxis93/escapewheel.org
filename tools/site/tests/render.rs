@@ -1158,7 +1158,7 @@ fn the_path_runs_from_the_map_to_the_method() {
     let method = fs::read_to_string(out.join("method/index.html")).unwrap();
     assert!(method.contains("<h1>The method</h1>"));
     assert!(
-        method.contains("<li><a href=\"/method/\" aria-current=\"page\">The method</a></li><li><a href=\"/philosophy/\">Philosophy</a></li>"),
+        method.contains("<li><a href=\"/philosophy/\">Philosophy</a></li><li><a href=\"/method/\" aria-current=\"page\">The method</a></li>"),
         "the footer marks the method on its own page: {method}"
     );
     assert!(

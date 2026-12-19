@@ -2,8 +2,6 @@ use std::io::{BufRead, Write};
 use std::path::Path;
 use std::process::ExitCode;
 
-use axum::http::header;
-use axum::routing::get;
 use chrono::{TimeDelta, Utc};
 use course::auth::Login;
 use course::fixture::{self, FixtureClock, InventedMail, InventedPurchases};
@@ -73,16 +71,7 @@ async fn run(directory: &Path) -> cluster::TestResult {
         editions: editions.clone(),
         help: "https://help.example.invalid/".to_owned(),
         webhook: None,
-    })
-    .route(
-        "/counts/pages.json",
-        get(async || {
-            (
-                [(header::CONTENT_TYPE, "application/json")],
-                include_str!("../../../frames/fixtures/course-counts/pages.json"),
-            )
-        }),
-    );
+    });
 
     // Browser traffic goes to the application. Controls use the parent process's pipe.
     let (stop, done) = oneshot::channel();

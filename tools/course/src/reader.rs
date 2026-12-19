@@ -43,12 +43,6 @@ pub(crate) fn fill(template: &str, values: &[(&str, &str)]) -> String {
     html
 }
 
-fn witnesses(path: &str, row: &str) -> String {
-    format!(
-        "<a class=\"count\" href=\"https://escapewheel.org/statistics/#{row}\" data-counts=\"/counts\" data-addresses=\"{path}\" rel=\"noreferrer\">Witnesses</a>"
-    )
-}
-
 pub fn lesson_document(number: LessonNo, lesson: &str) -> String {
     reading_document(number, lesson, "")
 }
@@ -61,13 +55,6 @@ pub(crate) fn reading_document(number: LessonNo, lesson: &str, completion: &str)
             ("number", &number),
             ("lesson", lesson),
             ("completion", completion),
-            (
-                "witnesses",
-                &witnesses(
-                    &format!("/course/lessons/{number}/"),
-                    &format!("page-course-lessons-{number}"),
-                ),
-            ),
         ],
     )
 }
@@ -116,7 +103,6 @@ pub(crate) fn index(controls: &str, place: Place, token: &str, help: &str) -> St
             ("earlier", &earlier),
             ("logout", &logout),
             ("help", &escape(help)),
-            ("witnesses", &witnesses("/course/", "page-course")),
         ],
     )
 }

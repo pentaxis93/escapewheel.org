@@ -4,11 +4,12 @@ Date: 2026-12-12
 
 ## Status
 
-Accepted, amended 2026-12-16 and 2026-12-19.
+Accepted, amended 2026-12-16 and twice on 2026-12-19.
 
 Amended 2026-12-19 by the operator's decision of that day (16:21Z): decision
 10 is withdrawn, and no page of the site shows a count at its foot, as the
-amendment at the end gives.
+section "Amended 2026-12-19" gives. Later the same day the course reader's
+pages followed, as the last section gives.
 
 Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). A canonical Statistics row claims its retired paths, so the counts follow the page.
 
@@ -100,3 +101,15 @@ header and footer, and a row for each counted page, under the same
 fragment as before, so a link to a page's row still lands. The site's
 pages no longer load `site/count.js`. The course reader serves that script
 to its own pages, whose footer is the course's and is not changed here.
+
+## Amended 2026-12-19, the course's pages
+
+Later on 2026-12-19 the course reader's reading index and lessons followed
+the site's footer. They no longer show the Witnesses count or load
+`site/count.js`, which nothing else loaded and which is removed. The Mayor
+judged that the operator's reason for the site's footer carries to the
+course's: a footer serves readers as convention does, and convention puts
+no counter there. The course's readings are still counted and keep their
+rows on Statistics. The reading index still tells a reader that a low count
+can show that someone visited a lesson few others read, and links to Statistics,
+where the counts are.

@@ -109,15 +109,13 @@ export async function testCourse(browser, root, check, timeout) {
     await polled;
     check(!traffic.slice(beforeFocus).includes(`GET ${origin}/course/`), "course focus refreshes progress without reading the index again");
 
-    const countFetch = reader.waitForRequest(request => request.url() === `${origin}/counts/pages.json`, { timeout });
+    const beforeLesson = traffic.length;
     await reader.getByRole("link", { name: "Lesson 1", exact: true }).click();
-    const countHeaders = await (await countFetch).allHeaders();
-    await reader.waitForFunction(() => document.documentElement.dataset.count === "set", null, { timeout });
-    const count = reader.locator("a.count");
-    check(await count.textContent() === "Witnesses 3" &&
-      await count.getAttribute("href") === "https://escapewheel.org/statistics/#page-course-lessons-1" &&
-      !countHeaders.cookie && !countHeaders.referer,
-    "a lesson counts on its own origin without a cookie or referrer and links to the public Statistics row");
+    await reader.waitForURL(`${origin}/course/lessons/1/`, { timeout });
+    await reader.waitForLoadState("load");
+    check(await reader.locator("a.count").count() === 0 &&
+      !traffic.slice(beforeLesson).some(line => line.endsWith("/counts/pages.json")),
+    "a lesson shows no count and fetches none, as the site's pages do");
     await reader.locator("video").evaluate(video => { void video.play().catch(() => undefined); });
     await reader.waitForFunction(() => document.querySelector("video").error, null, { timeout });
     check(await reader.getByRole("heading", { name: "Demonstration as text" }).count() === 1 &&
@@ -132,12 +130,12 @@ export async function testCourse(browser, root, check, timeout) {
     check(unreachable.status === 404 && unreleased.status === 404, "noncanonical and unreleased course readings return 404");
 
     const sameOwner = await first.newPage();
-    await sameOwner.route("**/counts/pages.json", route => route.abort());
     await sameOwner.goto(`${origin}/course/`);
     check(await sameOwner.getByText("Completed lessons: 1", { exact: true }).count() === 1,
       "a new tab resumes the same completed lesson");
-    await sameOwner.waitForFunction(() => document.documentElement.dataset.count === "none", null, { timeout });
-    check(await sameOwner.locator("a.count").textContent() === "Witnesses", "the course index keeps its public link when counts are unavailable");
+    check(await sameOwner.locator("a.count").count() === 0 &&
+      await sameOwner.getByRole("link", { name: "Help" }).count() === 1,
+    "the course index's footer keeps Help and shows no count");
     await sameOwner.goto(`${origin}/journal/1/`);
     await reader.addInitScript(() => {
       const now = Date.now.bind(Date);
@@ -166,7 +164,6 @@ export async function testCourse(browser, root, check, timeout) {
     check(await second.getByRole("heading", { name: "Demonstration as text" }).count() === 1 &&
       await sameOwner.locator("pre").textContent() === draft,
     "a failed edition leaves released reading and the first owner's saved words available");
-    check(await second.locator("a.count").textContent() === "Witnesses", "Witnesses remains a link without scripts");
     await second.getByRole("link", { name: "Open your journal" }).click();
     check(await second.getByLabel("Your words").inputValue() === "", "a second reader cannot see the first owner's words");
     await second.getByLabel("Your words").fill("Invented writing from a second reader.");

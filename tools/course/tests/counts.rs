@@ -3,16 +3,11 @@ use course::reader::lesson_document;
 use serde_json::Value;
 
 #[test]
-fn a_lesson_links_to_its_statistics_row_without_javascript() {
+fn a_lesson_shows_no_count_as_the_site_s_pages_do() {
     let number = LessonNo(1.try_into().unwrap());
     let body = lesson_document(number, "<h1>Invented lesson</h1>");
-    for expected in [
-        "href=\"https://escapewheel.org/statistics/#page-course-lessons-1\"",
-        "data-counts=\"/counts\" data-addresses=\"/course/lessons/1/\"",
-        ">Witnesses</a>",
-        "src=\"/course/assets/count.js\"",
-    ] {
-        assert!(body.contains(expected), "{expected}");
+    for absent in ["Witnesses", "class=\"count\"", "count.js", "data-counts"] {
+        assert!(!body.contains(absent), "{absent}");
     }
 }
 

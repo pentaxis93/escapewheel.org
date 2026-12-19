@@ -460,6 +460,12 @@ visits. Counts can reveal a visit to a little-used lesson. Explain
 that limit on the public offer and in the member's reading index.
 Have the operator approve any change to the Statistics copy.
 
+Superseded in part on 2026-12-19: the course's pages no longer show the
+Witnesses link or fetch `/counts/pages.json`, following the site's
+footer. The reading index still explains the small-count limit and links
+to Statistics. [ADR 0028](../../adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md)
+gives the reason. The text below is kept as it was.
+
 Use the same two totals per page and the same **Witnesses** footer
 link, for example to `/statistics/#page-course-lessons-1` on the
 public site. Provide the common `/counts/pages.json` on the course

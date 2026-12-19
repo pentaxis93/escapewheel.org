@@ -29,10 +29,10 @@ course destinations. An unused row displays zero when counts are available.
 Publish and verify a higher row ceiling before activating an edition that
 reaches it. Keep prior rows and path keys in place.
 
-The serving proxy provides `/counts/pages.json` on the course origin. The
-reading index and lessons fetch that file without cookies, a referrer, or
-redirects. With the file missing or scripts disabled, Witnesses still links to
-the live public row. The Markdown counts file keeps plain paths in its cells.
+The course's pages show no count, as the site's pages show none
+([ADR 0028](adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md)).
+A reader finds the course's totals on Statistics, which the reading index
+links to. The Markdown counts file keeps plain paths in its cells.
 
 The invented [course fixture](../tools/frames/fixtures/course-counts/) gives
 Part 2 one request stream and its expected page totals. It extends the public

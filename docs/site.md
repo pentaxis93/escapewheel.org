@@ -1362,11 +1362,12 @@ and its twin.
 
 The [navigation goal](adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)
 governs the links within pages and in the header and footer. The current
-header links to The Wheel, Glossary, Statistics, and Search. The footer makes
-the Wheel, Stations, the domains, Glossary, Search, Tags when the tags
-index is present, Colophon, The method, Philosophy, Installation,
-Approaches, and Statistics reachable from every page that has a footer. Its
-Site group ends with Source, the site's repository on WeForge. Under the map,
+header links to The Wheel, Glossary, Statistics, and Search. The footer maps
+the site from every page that has one, in five groups named by what a reader
+is after: Wheel (the Wheel, Stations, and the domains), Learn (Philosophy,
+The method, and Glossary), Use (Approaches and Installation), Explore
+(Search, and Tags when the tags index is present), and Site (Colophon,
+Statistics, and Source, which leads to the site's repository on WeForge). Under the map,
 the footer's last line holds the license, which links to the colophon for
 its terms, and the Feed link. The footer carries no count and no line of the
 site's own: what it holds is the project's to judge by convention (the

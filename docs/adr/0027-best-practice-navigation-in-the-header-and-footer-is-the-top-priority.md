@@ -4,11 +4,16 @@ Date: 2026-12-14
 
 ## Status
 
-Accepted, amended 2026-12-15, 2026-12-16, and twice on 2026-12-19.
+Accepted, amended 2026-12-15, 2026-12-16, and three times on 2026-12-19.
+
+Amended 2026-12-19 by the project, on an observation of the operator's: the
+footer's map has five groups, named by what a reader is after, as the last
+amendment gives. It replaces the three groups the 16:21Z amendment
+describes.
 
 Amended 2026-12-19 by the operator's decision of that day (16:21Z): the
 footer is designed at the project's discretion, and nothing in it is a
-requirement of the operator's, as the last amendment gives. It supersedes
+requirement of the operator's, as the amendment of 16:21Z gives. It supersedes
 the 15:00Z amendment as a requirement.
 
 Amended 2026-12-19 by the operator's decision of that day (15:00Z): the
@@ -103,3 +108,46 @@ operator's decision of the same morning, recorded in
 that every visitor is told the work is theirs to use. The Source link stays because an open-source site links its
 source from its footer. The license moved up into the last line, beside
 the feed, where a site's license and its small links conventionally stand.
+
+## Amended 2026-12-19, the footer's groups
+
+Later on 2026-12-19 the operator observed that the footer's Site group had
+become a catch-all: of its six links, only Colophon and Source were about
+the site itself. They gave it as an observation for the project to weigh
+and take or answer with a reason, not as a requirement, since the footer is
+the project's by the 16:21Z amendment. The project weighed it against
+convention and took it.
+
+A footer's site map groups its links by what a reader comes for, under a
+label that tells them what the group holds before they read it. A group
+that collects whatever has no other place says nothing of what is in it.
+Site held three kinds of page: reading that explains the Wheel (Philosophy
+and The method), the ways to have a face (Approaches and Installation), and
+the site's own record (Colophon and Source). Explore held the Glossary,
+which is reading too, and Statistics, which tells how the site is read,
+beside the instruments for finding a page.
+
+The map now has five groups, in this order:
+
+- Wheel: the Wheel, Stations, and the domains, unchanged.
+- Learn: Philosophy, The method, and Glossary, the reading that explains
+  the Wheel, from its ideas to its vocabulary.
+- Use: Approaches and Installation, having a face, from the ways on any
+  screen to the watch.
+- Explore: Search and Tags, the instruments for finding a page anywhere on
+  the site.
+- Site: Colophon, Statistics, and Source, how the site is made, how it is
+  read, and where it can be read whole. Source stays last, for the reasons
+  of the 15:00Z amendment.
+
+The order follows a newcomer: the Wheel, what it means, how to have a face
+of it, then the instruments for the whole site, and last the site's own
+pages, where convention puts them. The observation had kept Statistics
+with Search and Tags. The project put it with the site's own pages, since
+it describes the site's readers rather than leading to a page. The labels are short words that other
+sites' footers have made familiar. The header is unchanged. It keeps the
+four pages a reader reaches for most, and the footer still holds each of
+them, now in the group its page belongs to. Above a width of 900px the
+groups stand five across, where the longest link fits its column. From
+721px to 900px they stand three to a row, and below that two, as before. The
+footer's last line is unchanged.

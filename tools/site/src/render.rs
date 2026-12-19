@@ -483,10 +483,13 @@ const WHEEL: (&str, &str) = ("/wheel/", "The Wheel");
 const STATIONS: (&str, &str) = (STATION_INDEX, "Stations");
 const STATIONS_DESCRIPTION: &str = "The Wheel's stations in sequence.";
 
+/// The Glossary's address and name.
+const GLOSSARY: (&str, &str) = ("/glossary/", "Glossary");
+
 /// The main navigation's pages.
 const NAV: [(&str, &str); 4] = [
     (WHEEL.0, WHEEL.1),
-    ("/glossary/", "Glossary"),
+    GLOSSARY,
     (STATISTICS, STATISTICS_WORDS.label),
     (SEARCH, "Search"),
 ];
@@ -1062,8 +1065,9 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
         let _ = write!(nav, "<a href=\"{href}\"{current}>{name}</a>");
     }
     nav.push_str("</nav>");
-    // The footer groups the header's paths and the fuller map. The feed is
-    // named by the template.
+    // The footer maps the site in headed groups, the header's pages among
+    // them. The Wheel's group comes first. The template adds the license
+    // and the feed.
     let mut foot = String::from("<nav class=\"foot-path\" aria-label=\"Site map\">");
     foot.push_str("<section aria-labelledby=\"foot-wheel\"><h2 id=\"foot-wheel\">Wheel</h2><ul>");
     for (href, name) in NAV {
@@ -1100,56 +1104,43 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
             escape(label)
         );
     }
-    foot.push_str("</ul></section><section aria-labelledby=\"foot-explore\"><h2 id=\"foot-explore\">Explore</h2><ul>");
-    for (href, name) in NAV {
-        if href == WHEEL.0 {
-            continue;
-        }
+    foot.push_str("</ul></section>");
+    // The other groups follow what a reader is after: the reading that
+    // explains the Wheel, having a face, the instruments for finding a page,
+    // and the site's own record.
+    let item = |foot: &mut String, href: &str, name: &str| {
         let current = if meta.path == href {
             " aria-current=\"page\""
         } else {
             ""
         };
         let _ = write!(foot, "<li><a href=\"{href}\"{current}>{name}</a></li>");
+    };
+    let group = |foot: &mut String, id: &str, name: &str| {
+        let _ = write!(
+            foot,
+            "<section aria-labelledby=\"foot-{id}\"><h2 id=\"foot-{id}\">{name}</h2><ul>"
+        );
+    };
+    group(&mut foot, "learn", "Learn");
+    for (href, name) in [PHILOSOPHY, METHOD, GLOSSARY] {
+        item(&mut foot, href, name);
     }
+    foot.push_str("</ul></section>");
+    group(&mut foot, "use", "Use");
+    for (href, name) in [APPROACHES, INSTALL] {
+        item(&mut foot, href, name);
+    }
+    foot.push_str("</ul></section>");
+    group(&mut foot, "explore", "Explore");
+    item(&mut foot, SEARCH, "Search");
     if frame.twins.contains(TAGS) {
-        let current = if meta.path == TAGS {
-            " aria-current=\"page\""
-        } else {
-            ""
-        };
-        let _ = write!(foot, "<li><a href=\"{TAGS}\"{current}>Tags</a></li>");
+        item(&mut foot, TAGS, "Tags");
     }
-    foot.push_str(
-        "</ul></section><section aria-labelledby=\"foot-site\"><h2 id=\"foot-site\">Site</h2><ul>",
-    );
-    let current = if meta.path == "/colophon/" {
-        " aria-current=\"page\""
-    } else {
-        ""
-    };
-    let _ = write!(
-        foot,
-        "<li><a href=\"/colophon/\"{current}>Colophon</a></li>"
-    );
-    let current = if meta.path == METHOD.0 {
-        " aria-current=\"page\""
-    } else {
-        ""
-    };
-    let _ = write!(
-        foot,
-        "<li><a href=\"{}\"{current}>{}</a></li>",
-        METHOD.0, METHOD.1
-    );
-    for (path, label) in [PHILOSOPHY, INSTALL, APPROACHES] {
-        let current = if meta.path == path {
-            " aria-current=\"page\""
-        } else {
-            ""
-        };
-        let _ = write!(foot, "<li><a href=\"{path}\"{current}>{label}</a></li>");
-    }
+    foot.push_str("</ul></section>");
+    group(&mut foot, "site", "Site");
+    item(&mut foot, "/colophon/", "Colophon");
+    item(&mut foot, STATISTICS, STATISTICS_WORDS.label);
     // The site's source, where a visitor takes the faces and the craft the
     // license line offers.
     let _ = write!(
@@ -6016,7 +6007,7 @@ mod tests {
     }
 
     #[test]
-    fn footer_repeats_the_header_and_maps_every_standalone_page() {
+    fn footer_maps_every_standalone_page_in_groups_by_what_a_reader_is_after() {
         let frame = Frame {
             template: "{{title}}{{shared}}{{description}}{{card_alt}}{{canonical}}{{card}}{{twin}}{{og}}{{mark}}{{nav}}{{content}}{{foot}}".to_owned(),
             settings: settings(),
@@ -6056,24 +6047,62 @@ mod tests {
         }
         assert!(nav.contains("href=\"/philosophy/\" aria-current=\"page\""));
         let groups = nav.split("<section ").skip(1).collect::<Vec<_>>();
-        assert_eq!(groups.len(), 3, "footer groups: {nav}");
-        let explore = groups
+        // The groups follow what a reader is after: the Wheel, the reading
+        // that explains it, having a face, the instruments for finding a
+        // page, and the site's own record.
+        let ids = groups
             .iter()
-            .find(|group| group.starts_with("aria-labelledby=\"foot-explore\""))
-            .unwrap();
-        assert!(explore.contains("<li><a href=\"/statistics/\">Statistics</a></li>"));
-        // The Site group ends with the site's source, the repository the
-        // settings name.
-        let site = groups
-            .iter()
-            .find(|group| group.starts_with("aria-labelledby=\"foot-site\""))
-            .unwrap();
-        assert!(
-            site.ends_with(
-                "<li><a href=\"https://example.org/repo\">Source</a></li></ul></section>"
-            ),
-            "{site}"
+            .map(|group| {
+                group
+                    .trim_start_matches("aria-labelledby=\"")
+                    .split_once('"')
+                    .unwrap()
+                    .0
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(
+            ids,
+            [
+                "foot-wheel",
+                "foot-learn",
+                "foot-use",
+                "foot-explore",
+                "foot-site"
+            ],
+            "footer groups: {nav}"
         );
+        let links = |id: &str| {
+            let group = groups
+                .iter()
+                .find(|group| group.starts_with(&format!("aria-labelledby=\"{id}\"")))
+                .unwrap();
+            group
+                .split("<li><a href=\"")
+                .skip(1)
+                .map(|item| item.split_once('"').unwrap().0)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(links("foot-learn"), [PHILOSOPHY.0, METHOD.0, "/glossary/"]);
+        assert_eq!(links("foot-use"), [APPROACHES.0, INSTALL.0]);
+        assert_eq!(links("foot-explore"), [SEARCH, TAGS]);
+        // The Site group holds how the site is made and read, and ends with
+        // its source, the repository the settings name.
+        assert_eq!(
+            links("foot-site"),
+            ["/colophon/", STATISTICS, "https://example.org/repo"]
+        );
+        for (id, name) in [
+            ("foot-wheel", "Wheel"),
+            ("foot-learn", "Learn"),
+            ("foot-use", "Use"),
+            ("foot-explore", "Explore"),
+            ("foot-site", "Site"),
+        ] {
+            assert!(
+                nav.contains(&format!("<h2 id=\"{id}\">{name}</h2>")),
+                "{id}: {nav}"
+            );
+        }
         for group in groups {
             let heading = group.find("<h2 ").unwrap();
             let list = group.find("<ul>").unwrap();
