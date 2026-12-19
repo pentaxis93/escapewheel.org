@@ -426,15 +426,23 @@ asked for and recorded by its line's number alone. Where a recipe's ⚑ says to 
 word or syllable of another language, or of worship, that the lyric did not
 hold.
 
-**The whole lyric, from the closing span.** Whether a clip sang its lyric
-to the end is read from its closing span on its own. Ask `audio-listen`
-for a word-by-word transcription of the clip's last forty seconds or so,
-named by their times, the question holding the times alone, and find the
-transcription's last words in the lyric: they give the last line the clip
-sang, and whether it broke off inside it. The numbered rubric and
-`audio-lyrics-alignment` fit the whole lyric onto the audio, and where a
-refrain returns they can place a closing stanza the clip never reached,
-so the closing span's transcription decides.
+**The whole lyric, from the closing span.** Where a clip's singing ended is
+read from its closing span. Ask `audio-listen` about the clip's last forty
+seconds, the question naming their start and end times and holding no word
+of the lyric, for the last lines sung in them, two at most, word for word,
+a line broken off given as far as it was sung, and the time each begins.
+Find them in the lyric, in order: they give the last line the clip sang,
+and whether it broke off inside it. Where they could stand at more than one
+place in the lyric, as a returning refrain's lines can, ask the same of the
+twenty seconds that end where the first of them begins, and go on back
+until a line the lyric holds once is heard: the lines heard after it are
+placed by it. Where a span holds no singing, ask of the forty seconds
+before it, back as far as the clip's start. Where no answer places them,
+the ending is not confirmed. `audio-lyrics-alignment` places the lyric's
+words on the audio as best it can, and it has placed a closing stanza a
+clip never reached, so where it and the closing span differ, the closing
+span decides. The closing span gives where the singing ended; the rubric's
+question on the words gives any line dropped on the way.
 
 **A wordless song** has only its vowel lines, which no listening gives back
 line by line. Check instead
@@ -443,29 +451,34 @@ sings is open vowels or syllables of no language, and that its line has a contou
 phrase heard at least twice. Hold stage one's sections, and how it ends,
 against the plan's arc.
 
-**A short clip gets a short audit.** Where stage one shows a clip ending
-before it reaches half the lyric's sections (for a wordless song, the
-plan's), stage two takes the closing span's transcription, for the line
-it sang last and whether it broke off inside that line (for a wordless
-song, the last section reached, from stage one), and puts one compact
-question to it, on what of the concept's sound it held: the voices, the
-instruments, the room. Where the transcription shows that it reached its
-last section after all, it gets the full rubric. A descent multiplies
-audits, and they spend the circle's time; the one question keeps what a
-short clip teaches, that Suno held the sound and lost only the length.
+**A short clip gets a short audit.** Number the lyric's sections as
+written, in order, a refrain once for each time it comes. Where the closing
+span places the line a clip sang last in a section numbered below half
+their count, stage two asks it, in place of the rubric, one further
+question, on what of the concept's sound it held: the voices, the
+instruments, the room; the answer is kept with its readouts. A wordless
+song numbers the plan's sections, and finds the last one reached from stage
+one's sections, held against the plan's arc. Every other clip gets the
+whole of stage two. A descent multiplies audits, and they spend the
+circle's time.
 
-**A clip misfires** when the call returned none, when it stops before its
-last section, when a section is missing, or when the words sung are
-materially not the words written: a line dropped or replaced, or, in a
-wordless song, words sung or no voice. A word slurred or a syllable
+**A clip misfires** when the call returned none, when it stops short,
+when a section is missing, when the words sung are materially not the
+words written: a line dropped or replaced, or, in a wordless song, words
+sung or no voice; or when its ending is not confirmed, since a clip is
+counted whole only on an ending heard. A word slurred or a syllable
 stretched is not a misfire.
 
-**A clip stops short** when it ends before its last section, whatever else
-it did: a clip that also dropped or changed words on its way has stopped
-short. For a wordless song, the last section reached is read from stage
-one. Stopping short is a misfire, named apart because it is the one the
-request can cause, and a fault in the request is answered with a request
-corrected.
+**A clip stops short** when it ends before its lyric does: before its last
+section, or inside it, its singing cut off by the clip's end. It has
+stopped short whatever else it did: a clip that also dropped or changed
+words on its way has stopped short, and one that sang its last line through
+has not, whatever it dropped on the way. A clip whose singing broke off
+while the clip ran on misfires on its words, and has not stopped short. For
+a wordless song, the last section reached is read from stage one, and
+whether its voice was cut off by the clip's end is asked of `audio-listen`.
+Stopping short is a misfire, named apart because it is the one the request
+can cause, and a fault in the request is answered with a request corrected.
 
 **The choice.** A clip that misfired is out. Read each whole clip's
 departures against the rule's derivation: a clip in which every row still
@@ -485,10 +498,10 @@ misfired:
 - **Both stopped short otherwise:** send the next notch down. Where the
   plainest notch has stopped short, the song waits.
 - **Both misfired, and not both by stopping short** (none returned, a
-  section missing in the middle, words replaced): send the same request
-  once more, once in a cast. Where that pair both stop short, the two
-  rules above apply to it. Where it misfires otherwise, or the cast has
-  had this repeat already, the song waits.
+  section missing in the middle, words replaced, an ending not confirmed):
+  send the same request once more, once in a cast. Where that pair both
+  stop short, the two rules above apply to it. Where it misfires
+  otherwise, or the cast has had this repeat already, the song waits.
 
 The first call that returns a clip that did not misfire ends the cast, and
 the keeper is chosen from that pair as from any. A clip that came back
@@ -663,8 +676,9 @@ the return.
   there was more than one call, the descent, as a table: a row for each
   call, with its notch, what that notch gave up against the one before,
   and for each clip its length; its sections against the lyric's; and the
-  last line it sang and whether it broke off inside a line, or, for a
-  wordless song, the last section it reached.
+  last line it sang and whether it broke off inside a line, or that its
+  ending was not confirmed, or, for a wordless song, the last section it
+  reached and whether its voice was cut off there.
 - **How the cast ended,** in one line: the keeper and the notch it came
   from, or that the song waits.
 - **The keeper:** its identifier, where the operator hears it, YouTube's

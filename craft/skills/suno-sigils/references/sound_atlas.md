@@ -365,7 +365,7 @@ Weigh them as findings about the model that produced them, and test them
 afresh on a new model. Choose the model for
 the cast by *Model Selection* in `suno-sigils`. The circles keep the
 casts in their own notes and add findings here. "Short" is a clip that
-ends before its last section.
+stops short, by *The Audit* in `suno-sigils`.
 
 - **The style as written.** A `variety` above 0 lets Suno rewrite the
   hand-written `style` for each clip; at 0 the style is sent as written.
