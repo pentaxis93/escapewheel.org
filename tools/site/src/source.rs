@@ -121,9 +121,6 @@ pub struct Facts {
     /// `condition:rumination`. An entry need have none.
     #[serde(default)]
     pub tags: Vec<String>,
-    /// The face's page in Pujie's public library, once it is published
-    /// there: an `https` address.
-    pub library: Option<String>,
     /// Its song, where it has one.
     pub song: Option<Song>,
     pub summary: Option<String>,

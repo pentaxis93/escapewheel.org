@@ -1042,6 +1042,15 @@ published in its public library, and is an `https` address. The link reads
 entry does not name the library, and the address shows where it leads. `published` is a date alone, and an entry
 carries one date.
 
+(Superseded on 2026-12-20 as to `library`, by the operator's decision of
+that day (11:33Z): no entry carries a link to its face's page in Pujie's
+library, and `site check` refuses the key. Their reason: one route for the
+whole set, a search of the library in Pujie's app for pentaxis93 or a
+face's name, takes the place of an address per face that only their own
+hand can capture; the repository stays each face's one home, and the app is
+better placed than the site to let a visitor choose and install.
+[ADR 0042](../../adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md) records it.)
+
 (Superseded on 2026-12-02 as to the closed list of fields and of files, by
 [the bridges design](2026-12-02-bridges-structure-design.md) and
 [ADR 0011](../../adr/0011-a-song-s-audio-is-kept-outside-the-repository-and-named-by-its-bytes.md),
@@ -1189,6 +1198,8 @@ only be text, so nothing in an entry can stand in for its face.
      page in Pujie's public library, where the entry names one; and its
      package, `faces/<face>/package.apk`, linked where the forge serves
      its bytes and said to be kept as the record.
+     (Since 2026-12-20 the entry names no page in the library, by the
+     operator's decision of that day; [ADR 0042](../../adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md).)
 
    The code's link carries the face's lineage. How the faces are drawn, and
    by which commit of wff_web, is the colophon's to say.
@@ -1355,7 +1366,9 @@ proves that:
 - each key of `site/tags.toml` is one word of a tag's value in use, with a
   form to show that is not the word itself, or a whole value in use;
 - an entry's `library`, where it has one, is an `https` URL, and so is the
-  settings' `raw`, which ends in no slash;
+  settings' `raw`, which ends in no slash (since 2026-12-20 an entry's
+  `library` is refused, by the operator's decision of that day;
+  [ADR 0042](../../adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md));
 - each face that has an entry is one the Installation page can state truly:
   its package holds no code, declares no permission, holds only a face's
   files and bears Pujie's name in its certificates, and its code reads only

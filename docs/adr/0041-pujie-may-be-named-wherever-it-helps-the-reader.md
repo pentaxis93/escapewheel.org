@@ -4,7 +4,12 @@ Date: 2026-12-19
 
 ## Status
 
-Accepted
+Accepted, amended on 2026-12-20.
+
+Amended on 2026-12-20 by
+[ADR 0042](0042-the-faces-are-found-in-pujie-s-library-by-one-search.md):
+no entry links its face's page in Pujie's library, as the last paragraph
+below now says.
 
 This supersedes
 [ADR 0040](0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md).
@@ -47,3 +52,10 @@ needs no decision of its own.
 An entry's link to Pujie's public library keeps its words, "In the public
 library", with the address showing where it leads; the rule allows the name
 there and does not require it.
+
+Amended 2026-12-20 by the operator's decision of that day (11:33Z): no entry
+links its face's page in Pujie's library, so the paragraph above no longer
+has a link to govern. The Installation page gives the search in Pujie's app
+that finds every face.
+[ADR 0042](0042-the-faces-are-found-in-pujie-s-library-by-one-search.md)
+records it.

@@ -110,7 +110,8 @@ On 2026-12-01, against `main` at `0bbaa00` and the live forge:
   operator's hand.
 - **No entry has `library` set.** The page is therefore designed to be
   true and of use in that state, and to gain each face's link as its entry
-  gains the address.
+  gains the address. (Superseded on 2026-12-20: no entry gains an address,
+  by the operator's decision of that day; [ADR 0042](../../adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md).)
 - **The library has a page on the open web,**
   `https://pujie.io/watch-face-library`, which a search engine lists under
   the title "Watch Face Library: community-made Wear OS watch faces". It
@@ -147,6 +148,11 @@ number and no name of a data source, since those are computed below it.
 > it declares no permission. What a face reads, it reads through the
 > watch's own system, which may ask its wearer before it gives a reading.
 > Each face's place below says what its code reads.
+
+(The copy's first paragraph was rewritten on 2026-12-20, by the operator's
+decision of that day, to say that the faces are in the library and how a
+search in Pujie's app finds them; [ADR 0042](../../adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md). The paragraph below
+records the first design.)
 
 The first paragraph claims of the library only what holds whether or not a
 face is listed there. Each face's block says whether its page there is
@@ -202,6 +208,17 @@ entry's number and name, linked to the entry. Its data list:
 | Library | "In the public library", linked, where the entry has `library`; otherwise "Not linked yet" |
 | Package | `package.apk`, linked to its bytes on the forge, and the words "the record" |
 | SHA-256 | the package's hash |
+
+(Superseded on 2026-12-20 as to the Library row, by the operator's decision
+of that day (11:33Z): the row is gone, and no face is linked into Pujie's
+library one by one. The copy says instead that every face is in the
+library under the name pentaxis93, found by a search in Pujie's app for
+that name or a face's own. Their reason: one route for the whole set takes
+the place of an address per face that only their own hand can capture, the
+repository stays each face's one home, and the app is better placed than
+the site to let a visitor choose and install. Pujie's website has no public
+page for a designer, so the search in the app is the route for now.
+[ADR 0042](../../adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md) records it.)
 
 A hash is 64 characters. The site's data lists already break a long word
 anywhere, so the hash wraps on a phone.
@@ -275,7 +292,8 @@ stands, the words beside it say it is the record.
   record". The label "Installation" links to the face's place on the
   Installation page, as the label "Prayer" links to its term. The twin's
   line links the page's twin whole, since a twin's headings carry no
-  anchors.
+  anchors. (Since 2026-12-20 the line has no library link, by the
+  operator's decision of that day; [ADR 0042](../../adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md).)
 - **The colophon.** Its data list gains a line, Installation, linked to the
   page. The colophon's copy is not touched: another change is revising it.
 - **`llms.txt`, the sitemap and the twins.** The page is listed in each,
@@ -321,7 +339,9 @@ And of the settings: `raw` is an `https` address with no slash at its end.
   face's line for each family; the block's library link with a made-up
   address and its absence without one; the package's link from `raw`; the
   entry's line and label; the colophon's line; the twin, `llms.txt` and the
-  sitemap.
+  sitemap. (Since 2026-12-20 the tests prove the library link absent
+  everywhere, and the check's tests that a `library` key is refused;
+  [ADR 0042](../../adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md).)
 - **The check's tests:** each refusal above, from a made-up package or face
   that breaks it. The packages are written by the writer face-unpack's
   tests keep, so that each refusal is proven through a package's bytes.
@@ -340,7 +360,9 @@ And of the settings: `raw` is an `https` address with no slash at its end.
   the Wheel has not tested on a stranger's watch.
 - **No package built anew** under the operator's own key.
 - **No `library` address is invented.** Each is the operator's to give, and
-  an entry gains it by the routine for a new entry.
+  an entry gains it by the routine for a new entry. (Superseded on
+  2026-12-20: no entry carries one, by the operator's decision of that day;
+  [ADR 0042](../../adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md).)
 - **No change to the navigation, the home page or the colophon's copy.**
 
 ## The parts a plan should have

@@ -1995,33 +1995,23 @@ fn the_repositorys_own_table_of_shown_words_passes() {
     assert_eq!(words.shown("non-attachment"), "non-attachment");
 }
 
+/// No entry links its face's page in Pujie's library: a search in Pujie's
+/// app finds every face, and the repository is each face's one home
+/// (ADR 0042). An address set in an entry is refused, not left unshown.
 #[test]
-fn the_faces_library_page_is_an_https_url() {
+fn an_entry_carries_no_library_address() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     let p = s.path().join("entries/0-salt-and-void/entry.toml");
     let facts = fs::read_to_string(&p).unwrap();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
     // A made-up address, for the test alone.
     fs::write(
         &p,
         format!("{facts}library = \"https://example.org/library/made-up\"\n"),
     )
     .unwrap();
-    assert_eq!(problems(s.path()), Vec::<String>::new());
-    for bad in [
-        "http://example.org/library/made-up",
-        "example.org/library/made-up",
-        "https://",
-        "https://example.org/a b",
-        "https://example.org/\\\"x",
-        "https:///made-up",
-    ] {
-        fs::write(&p, format!("{facts}library = \"{bad}\"\n")).unwrap();
-        has(
-            s.path(),
-            "entries/0-salt-and-void: library must be an https URL",
-        );
-    }
+    has(s.path(), "unknown field `library`");
 }
 
 #[test]

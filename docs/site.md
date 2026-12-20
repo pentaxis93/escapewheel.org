@@ -302,7 +302,6 @@ An entry holds:
   face = "panthera"
   published = 2026-11-30     # the day the entry goes up
   tags = ["condition:bracing", "state:vitality"]  # optional: the operator's tags
-  library = "https://…"      # optional: the face's page in its public library
   corrected = 2026-12-03     # optional: the day it was last corrected or passed again
   ```
 
@@ -356,8 +355,12 @@ An entry holds:
   word no tag in use holds. A whole value whose hyphen is its own takes a
   line of its own, as `non-attachment = "non-attachment"`, so that it is not
   shown as two words.
-  `library` is added once the face is published in its public library; the
-  entry and [the Installation page](#the-installation-page) then link to it.
+  An entry links no page of its face in Pujie's library, and `site check`
+  refuses a `library` key: the face's place in the repository is its one
+  link, and the Installation page gives the search that finds every face in
+  Pujie's app. This is the operator's decision of 2026-12-20 (11:33Z),
+  superseding the per-face `library` address of the sigil-library design
+  ([ADR 0042](adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md)).
 
 - one Markdown file for each section the entry holds, from this list, in
   this order: `function.md`, `synthesis.md`, `formulation.md` (a
@@ -1266,7 +1269,11 @@ records the decision.
 ## The Installation page
 
 `/install/` tells a reader how a face reaches a watch of their own: by the
-public library of Pujie, whose app the faces are made in. The page names
+public library of Pujie, whose app the faces are made in, where a search in
+that app for pentaxis93, the faces' maker there, leads to the profile that
+lists every face, and a search for a face's name finds that face. No face is
+linked there one by one
+([ADR 0042](adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md)). The page names
 Pujie, as the maker of that app, the keeper of the library, and the signer of
 the packages. The colophon names the app as well, as Pujie Watch Faces,
 where it speaks of the style atlas, and any page may name it where that
@@ -1287,8 +1294,7 @@ code, in `tools/site/src/package.rs`:
   code, declares no permission, and is signed by Pujie. A line that two
   packages declare differently leaves this list and stands with each face.
 - **The faces:** each entry whose face is kept, in number order, with what
-  its code reads, its page in the public library or "Not linked yet", its
-  package, and the package's hash.
+  its code reads, its package, and the package's hash.
 
 `target/bin/site check` refuses a face the page could not state truly, and
 its message names what to change:

@@ -1724,9 +1724,8 @@ fn installed(face: &Face) -> String {
 }
 
 /// The Installation page under its copy: what every package declares, then
-/// each kept face in the entries' order with what its code reads, its page
-/// in the public library where its entry names one, and its package with
-/// its hash. Every value is read from the packages and the faces' code
+/// each kept face in the entries' order with what its code reads, and its
+/// package with its hash. Every value is read from the packages and the faces' code
 /// (`package.rs`), so the page says nothing a check has not proven.
 fn install_page(
     copy: &str,
@@ -1783,13 +1782,9 @@ fn install_page(
                 escape(&format_words(&face.package.format))
             );
         }
-        let library = entry.facts.library.as_deref().map_or_else(
-            || "Not linked yet".to_owned(),
-            |url| format!("<a href=\"{}\">In the public library</a>", escape(url)),
-        );
         let _ = write!(
             out,
-            "<dt>Library</dt><dd>{library}</dd>\n<dt>Package</dt><dd><a href=\"{}\">package.apk</a>, the record</dd>\n<dt>SHA-256</dt><dd>{}</dd>\n</dl>\n</section>\n",
+            "<dt>Package</dt><dd><a href=\"{}\">package.apk</a>, the record</dd>\n<dt>SHA-256</dt><dd>{}</dd>\n</dl>\n</section>\n",
             escape(&package_link(settings, face)),
             escape(&face.package.sha256),
         );
@@ -3548,22 +3543,15 @@ fn lyrics_section(lyrics: &str) -> Result<String, String> {
     ))
 }
 
-/// The face's data list: its code, its own page, its prayer, and the way to
-/// a watch. The way to put the face on one's own watch is its page in its
-/// public library, where the entry names one; its package is the record.
-/// The library is not named here: the address shows where it leads, and the
-/// Installation page, which the label links, says the rest.
-fn data_list(entry: &Entry, face: &Face, settings: &Settings, links: &Links) -> String {
+/// The face's data list: its code, its own page, its prayer, and its
+/// package, the record. The way to put the face on one's own watch is the
+/// Installation page's to say, which the label links: a search of Pujie's
+/// library, in its app, finds every face (ADR 0042).
+fn data_list(face: &Face, settings: &Settings, links: &Links) -> String {
     let repo_face = format!("{}/tree/faces/{}", settings.repository, face.name);
     let repo_prayer = format!("{}/tree/wheel/{}.xml", settings.repository, face.hash);
-    let library = entry
-        .facts
-        .library
-        .as_deref()
-        .map(|url| format!("<a href=\"{}\">In the public library</a> · ", escape(url)))
-        .unwrap_or_default();
     format!(
-        "<dl class=\"data\">\n<dt>Code</dt><dd><a href=\"{}\">{}</a> · <a href=\"{}\">faces/{}/</a> in the repository</dd>\n<dt>Full screen</dt><dd><a href=\"{}\">{}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{}</a> in the {}</dd>\n<dt><a href=\"{}\">{}</a></dt><dd>{library}<a href=\"{}\">package.apk</a>, kept as the record</dd>\n</dl>\n",
+        "<dl class=\"data\">\n<dt>Code</dt><dd><a href=\"{}\">{}</a> · <a href=\"{}\">faces/{}/</a> in the repository</dd>\n<dt>Full screen</dt><dd><a href=\"{}\">{}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{}</a> in the {}</dd>\n<dt><a href=\"{}\">{}</a></dt><dd><a href=\"{}\">package.apk</a>, kept as the record</dd>\n</dl>\n",
         escape(&code(face)),
         escape(&face.watchface),
         escape(&repo_face),
@@ -3690,7 +3678,7 @@ fn entry_page(
     // The facts keep their order. Render them before the sections
     // as before, preserving both blocks' glossary links as they move.
     let chord = chord_nav(entry, chord, links);
-    let data = face.map_or_else(String::new, |face| data_list(entry, face, settings, links));
+    let data = face.map_or_else(String::new, |face| data_list(face, settings, links));
     let tags = tag_list(entry, words);
     let metadata = if data.is_empty() && tags.is_empty() {
         String::new()
@@ -4065,7 +4053,7 @@ mod twin {
             Some(face) => {
                 let _ = write!(
                     out,
-                    "- Code: [{}]({}) · [faces/{}/]({}/tree/faces/{}) in the repository\n- Full screen: [{}]({})\n- Prayer: [{}]({}/tree/wheel/{}.xml) in the Escape Wheel\n- [{}]({}index.md): {}[package.apk]({}), kept as the record\n",
+                    "- Code: [{}]({}) · [faces/{}/]({}/tree/faces/{}) in the repository\n- Full screen: [{}]({})\n- Prayer: [{}]({}/tree/wheel/{}.xml) in the Escape Wheel\n- [{}]({}index.md): [package.apk]({}), kept as the record\n",
                     face.watchface,
                     code(face),
                     face.name,
@@ -4078,12 +4066,6 @@ mod twin {
                     face.hash,
                     INSTALL.1,
                     INSTALL.0,
-                    entry
-                        .facts
-                        .library
-                        .as_deref()
-                        .map(|url| format!("[In the public library]({url}) · "))
-                        .unwrap_or_default(),
                     package_link(settings, face),
                 );
             }
@@ -4266,13 +4248,9 @@ mod twin {
             if format.is_none() {
                 let _ = writeln!(out, "- Format: {}", format_words(&face.package.format));
             }
-            let library = entry.facts.library.as_deref().map_or_else(
-                || "Not linked yet".to_owned(),
-                |url| format!("[In the public library]({url})"),
-            );
             let _ = write!(
                 out,
-                "- Library: {library}\n- Package: [package.apk]({}), the record\n- SHA-256: {}\n",
+                "- Package: [package.apk]({}), the record\n- SHA-256: {}\n",
                 package_link(settings, face),
                 face.package.sha256,
             );
@@ -6174,17 +6152,16 @@ mod tests {
             "{page}"
         );
         assert!(
-            page.contains("<dt>Reads</dt><dd>The clock</dd>\n<dt>Requires</dt><dd>Wear OS 6 or later (API level 36)</dd>\n<dt>Library</dt>")
-                && page.contains("<dt>Reads</dt><dd>The clock</dd>\n<dt>Requires</dt><dd>API level 37 or later</dd>\n<dt>Library</dt>"),
+            page.contains("<dt>Reads</dt><dd>The clock</dd>\n<dt>Requires</dt><dd>Wear OS 6 or later (API level 36)</dd>\n<dt>Package</dt>")
+                && page.contains("<dt>Reads</dt><dd>The clock</dd>\n<dt>Requires</dt><dd>API level 37 or later</dd>\n<dt>Package</dt>"),
             "{page}"
         );
         let twin = twin::install("Copy.\n", (&[], &entries), &settings());
         assert!(
             twin.contains(
                 "## Every package\n\n- Format: Watch Face Format, version 4\n- Code: None\n"
-            ) && twin.contains(
-                "- Reads: The clock\n- Requires: API level 37 or later\n- Library: Not linked yet\n"
-            ),
+            ) && twin
+                .contains("- Reads: The clock\n- Requires: API level 37 or later\n- Package: "),
             "{twin}"
         );
 
@@ -6192,7 +6169,7 @@ mod tests {
         let page = install_page("", (&[], &entries), &settings());
         assert!(
             page.contains("<dl class=\"data\">\n<dt>Requires</dt><dd>Wear OS 6 or later (API level 36)</dd>\n<dt>Code</dt>")
-                && page.contains("<dt>Format</dt><dd>Watch Face Format, version 5</dd>\n<dt>Library</dt>"),
+                && page.contains("<dt>Format</dt><dd>Watch Face Format, version 5</dd>\n<dt>Package</dt>"),
             "{page}"
         );
     }

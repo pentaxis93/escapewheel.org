@@ -595,13 +595,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         }
         problems.extend(song(&at, &entry));
         problems.extend(tags(&at, &f.tags, &mut pages));
-        if let Some(url) = &f.library
-            && !https(url)
-        {
-            problems.push(format!(
-                "{at}: library must be an https URL, the face's page in its public library"
-            ));
-        }
         let face_dir = root.join("faces").join(&f.face);
         if !face_name(&f.face) {
             problems.push(format!("{at}: {} is not a face's plain name", f.face));

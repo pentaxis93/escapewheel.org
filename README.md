@@ -188,9 +188,11 @@ and signs a package from the unpacked `face/` tree. The package kept
 here carries Pujie's name and signature.
 
 [Installation](https://escapewheel.org/install/) gives the route to a
-Wear OS watch through Pujie's public library. No face here yet has a
-link to a page in that library. Putting a kept `package.apk` on a
-watch by hand has not been tested.
+Wear OS watch through Pujie's public library, where every face here is
+listed under the name pentaxis93: in Pujie's app, a search of the library
+for that name leads to the maker's profile, which lists every face, and a
+search for a face's own name finds that face. Putting a kept
+`package.apk` on a watch by hand has not been tested.
 
 ### The Escape Wheel
 
@@ -464,7 +466,8 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
-| [0041](docs/adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md) | Pujie may be named wherever it helps the reader | 2026-12-19 | Accepted |
+| [0042](docs/adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md) | The faces are found in Pujie's library by one search | 2026-12-20 | Accepted |
+| [0041](docs/adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md) | Pujie may be named wherever it helps the reader | 2026-12-19; amended 2026-12-20 | Accepted, amended |
 | [0040](docs/adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md) | Pujie is named on the Installation page and the colophon, and its marks nowhere | 2026-12-01; amended 2026-12-19 | Superseded |
 | [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18 | Accepted, amended |
 | [0038](docs/adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md) | The glossary excludes lineages by an ignore list | 2026-12-17 | Accepted |

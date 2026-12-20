@@ -4272,21 +4272,15 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
     common::two_parts(s.path());
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     entry(s.path(), 1, "panthera", "Panthera");
-    // A made-up address, for the test alone.
-    common::fact(
-        s.path(),
-        "1-panthera",
-        "library = \"https://example.org/library/made-up?a=1&b=2\"",
-    );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
     let repo = "https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6";
 
-    // Beside the code: the face's page in the public library, only where
-    // the entry gives one, and the package as the record, linked where the
-    // forge serves its bytes. The label leads to the face's place on the
-    // Installation page.
+    // Beside the code: the package as the record, linked where the forge
+    // serves its bytes, and no page in Pujie's library, which a search in
+    // its app finds (ADR 0042). The label leads to the face's place on the
+    // Installation page, which says the way to a watch.
     assert!(repo.ends_with(RID));
     let plain = read("entries/0-salt-and-void/index.html");
     assert!(
@@ -4295,12 +4289,12 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
         )),
         "{plain}"
     );
-    let listed = read("entries/1-panthera/index.html");
+    let other = read("entries/1-panthera/index.html");
     assert!(
-        listed.contains(&format!(
-            "<dt><a href=\"/install/#panthera\">Installation</a></dt><dd><a href=\"https://example.org/library/made-up?a=1&amp;b=2\">In the public library</a> · <a href=\"{RAW}/faces/panthera/package.apk\">package.apk</a>, kept as the record</dd>"
+        other.contains(&format!(
+            "<dt><a href=\"/install/#panthera\">Installation</a></dt><dd><a href=\"{RAW}/faces/panthera/package.apk\">package.apk</a>, kept as the record</dd>"
         )),
-        "{listed}"
+        "{other}"
     );
     assert!(
         read("entries/0-salt-and-void/index.md").contains(&format!(
@@ -4311,7 +4305,7 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
     );
     assert!(
         read("entries/1-panthera/index.md").contains(&format!(
-            "- [Installation](/install/index.md): [In the public library](https://example.org/library/made-up?a=1&b=2) · [package.apk]({RAW}/faces/panthera/package.apk), kept as the record\n"
+            "- [Installation](/install/index.md): [package.apk]({RAW}/faces/panthera/package.apk), kept as the record\n"
         ))
     );
 
@@ -4375,12 +4369,6 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
     common::two_parts(s.path());
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     entry(s.path(), 1, "panthera", "Panthera");
-    // A made-up address, for the test alone.
-    common::fact(
-        s.path(),
-        "1-panthera",
-        "library = \"https://example.org/library/made-up?a=1&b=2\"",
-    );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
@@ -4411,12 +4399,16 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
         page.contains("<a href=\"https://pujie.io/watch-face-library\">public library</a>"),
         "{page}"
     );
-    // Each kept face in the entries' order: what its code reads, its page
-    // in the library or the word that it has none yet, and its package with
-    // its hash.
+    // Each kept face in the entries' order: what its code reads, and its
+    // package with its hash. No face has a link of its own into Pujie's
+    // library (ADR 0042).
+    assert!(
+        !page.contains("In the public library") && !page.contains("Not linked yet"),
+        "{page}"
+    );
     assert!(
         page.contains(&format!(
-            "<h2 class=\"label\" id=\"the_faces\">The faces</h2>\n<section class=\"package\" id=\"salt-and-void\"><h3><a href=\"/entries/0-salt-and-void/\"><span class=\"number\">№ 0</span> Clearing · Salt &amp; Void</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock</dd>\n<dt>Library</dt><dd>Not linked yet</dd>\n<dt>Package</dt><dd><a href=\"{RAW}/faces/salt-and-void/package.apk\">package.apk</a>, the record</dd>\n<dt>SHA-256</dt><dd>{}</dd>\n</dl>\n</section>\n<section class=\"package\" id=\"panthera\"><h3><a href=\"/entries/1-panthera/\"><span class=\"number\">№ 1</span> Strength · Panthera</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock, heart rate, steps, and battery</dd>\n<dt>Library</dt><dd><a href=\"https://example.org/library/made-up?a=1&amp;b=2\">In the public library</a></dd>\n<dt>Package</dt><dd><a href=\"{RAW}/faces/panthera/package.apk\">package.apk</a>, the record</dd>\n<dt>SHA-256</dt><dd>{}</dd>\n</dl>\n</section>\n</section>\n</article>\n",
+            "<h2 class=\"label\" id=\"the_faces\">The faces</h2>\n<section class=\"package\" id=\"salt-and-void\"><h3><a href=\"/entries/0-salt-and-void/\"><span class=\"number\">№ 0</span> Clearing · Salt &amp; Void</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock</dd>\n<dt>Package</dt><dd><a href=\"{RAW}/faces/salt-and-void/package.apk\">package.apk</a>, the record</dd>\n<dt>SHA-256</dt><dd>{}</dd>\n</dl>\n</section>\n<section class=\"package\" id=\"panthera\"><h3><a href=\"/entries/1-panthera/\"><span class=\"number\">№ 1</span> Strength · Panthera</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock, heart rate, steps, and battery</dd>\n<dt>Package</dt><dd><a href=\"{RAW}/faces/panthera/package.apk\">package.apk</a>, the record</dd>\n<dt>SHA-256</dt><dd>{}</dd>\n</dl>\n</section>\n</section>\n</article>\n",
             hash_of("salt-and-void"),
             hash_of("panthera"),
         )),
@@ -4447,7 +4439,7 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
     let twin = read("install/index.md");
     assert!(
         twin.ends_with(&format!(
-            "\n## Every package\n\n- Requires: Wear OS 6 or later (API level 36)\n- Format: Watch Face Format, version 4\n- Code: None\n- Permissions: None declared\n- Signed by: Pujie\n\n## The faces\n\n### [№ 0 Clearing · Salt & Void](/entries/0-salt-and-void/index.md)\n\n- Reads: The clock\n- Library: Not linked yet\n- Package: [package.apk]({RAW}/faces/salt-and-void/package.apk), the record\n- SHA-256: {}\n\n### [№ 1 Strength · Panthera](/entries/1-panthera/index.md)\n\n- Reads: The clock, heart rate, steps, and battery\n- Library: [In the public library](https://example.org/library/made-up?a=1&b=2)\n- Package: [package.apk]({RAW}/faces/panthera/package.apk), the record\n- SHA-256: {}\n",
+            "\n## Every package\n\n- Requires: Wear OS 6 or later (API level 36)\n- Format: Watch Face Format, version 4\n- Code: None\n- Permissions: None declared\n- Signed by: Pujie\n\n## The faces\n\n### [№ 0 Clearing · Salt & Void](/entries/0-salt-and-void/index.md)\n\n- Reads: The clock\n- Package: [package.apk]({RAW}/faces/salt-and-void/package.apk), the record\n- SHA-256: {}\n\n### [№ 1 Strength · Panthera](/entries/1-panthera/index.md)\n\n- Reads: The clock, heart rate, steps, and battery\n- Package: [package.apk]({RAW}/faces/panthera/package.apk), the record\n- SHA-256: {}\n",
             hash_of("salt-and-void"),
             hash_of("panthera"),
         )),

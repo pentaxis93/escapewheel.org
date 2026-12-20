@@ -1,10 +1,12 @@
 Each face of the Wheel is a watch face for Wear OS, made in Pujie's app for
 watch faces. Pujie keeps a
 [public library](https://pujie.io/watch-face-library), and the library is
-the way a face reaches a watch of one's own. No face of the Wheel is in
-the library yet. Each face's place below links its page there once it
-has one, as its entry does. How a face is taken from the library to a
-watch is the library's own to say.
+the way a face reaches a watch of one's own. The faces of the Wheel are
+in the library under their maker's name there, pentaxis93. In Pujie's
+app, a search of the library for that name leads to the maker's profile,
+which lists every face, and a search for a face's own name finds that
+face. How a face is chosen there and taken to a watch is the app's own to
+say.
 
 The repository keeps each face's package as its record: the file copied off
 the watch, byte for byte, named below by its SHA-256. It is a Watch Face

@@ -512,7 +512,7 @@ reported under section 10.
 
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and
 `tags` from `working.toml`, in its order, and `[song]` as above, which
-stands last, after every top-level key, `library` included. From the
+stands last, after every top-level key. From the
 placement file that checked out in step 2, take `line` after `name`, then
 `summary` and `images` after `line`. Keep `concepts` and `candidates` for
 step 7.
@@ -789,12 +789,6 @@ liaison with notification that it is live, giving its address and the glossary p
 naming any term still unread (step 7). A fix found afterward is a new
 patch, merged and published the same way. Once the live notice is sent,
 remove the exact inward archive taken for the entry and its scratch copy.
-
-Until the entry has `library`, the Installation page says "Not linked yet"
-of the face's page in the public library, and the entry links none. The
-address is the operator's to give, once the face is listed there; it goes
-into `entry.toml` in a patch of its own, among the top-level keys and
-above any `[song]`.
 
 Where the change touched the sitting's files, pack the new kit from `main`
 (step 3) and give its SHA-256 to the liaison.
