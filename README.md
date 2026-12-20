@@ -82,8 +82,9 @@ hold the making of a working.
 - [Archetypal Invocation](craft/skills/archetypal-invocation/SKILL.md)
   reduces the statement to its mark, gives it to the two agents that
   render it, and places the working on the Wheel.
-- [Pujie Sigils](craft/skills/pujie-sigils/SKILL.md) builds the face,
-  checks it through Pujie's renders, and installs it on the watch. Its last section records what the hardware,
+- [Pujie Sigils](craft/skills/pujie-sigils/SKILL.md) builds the face in
+  Pujie's app and checks it through Pujie's renders; the operator sends it
+  to the watch from there. Its last section records what the hardware,
   the connection to the phone, and Watch Face Format allow, down to
   which shapes can change as the watch runs.
 - [Suno Sigils](craft/skills/suno-sigils/SKILL.md) makes the song and

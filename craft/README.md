@@ -105,14 +105,14 @@ Each skill has a directory under [`skills/`](skills/) in the
 | --- | --- |
 | `archetypal-correspondences` | [Formulates the wish](skills/archetypal-correspondences/SKILL.md) from the archetype, the state the working names, to the locked statement beginning `THIS MY WISH`, and writes the entry's first three sections. |
 | `archetypal-invocation` | [Holds the rules](skills/archetypal-invocation/SKILL.md) the formulation, the build, and the two rendering agents share. It reduces the locked statement to its mark, gathers both renderings, places the working in the graph, and reads the wear back when asked. |
-| `pujie-sigils` | [Builds the face](skills/pujie-sigils/SKILL.md) on the watch through Pujie and writes the face's notes, the entry's Morphology (the account of its making), and its Reflections where the craft changed. |
+| `pujie-sigils` | [Builds the face](skills/pujie-sigils/SKILL.md) in Pujie's phone app, from which the operator sends it to the watch, and writes the face's notes, the entry's Morphology (the account of its making), and its Reflections where the craft changed. |
 | `suno-sigils` | [Renders the statement as a song](skills/suno-sigils/SKILL.md) through Suno, keeps the audio, and writes the song's notes and the entry's Song and Sonic Transmutation (the song's part of the Morphology). |
 
 ### The circle
 
 | Skill | Its act |
 | --- | --- |
-| `circle-opening` | [Opens the circle](skills/circle-opening/SKILL.md), finds the working and the act, and loads what the act needs. |
+| `circle-opening` | [Opens the circle](skills/circle-opening/SKILL.md), finds the working and the act, names the next casting by the vāyus-first rule, and loads what the act needs. |
 | `circle-closing` | [Writes what the circle made](skills/circle-closing/SKILL.md), including `formulation-insights.md` from a thread returned at the lock. It records the close of the wear where needed, logs the circle, commits and pushes, and sends a newly ready song if the send still waits. Step 4 is the send to the operator's phone. A formulation that closes with no lock leaves its insights in the circle's research instead. |
 | `working-note` | [Keeps one observation](skills/working-note/SKILL.md) from the wear as the operator said it. |
 | `wear-interview` | [Gathers what the Field notes still lack](skills/wear-interview/SKILL.md) after the wear and records its close. |

@@ -145,26 +145,17 @@ sequence is the practice itself.
 
 A vāyu's castings are the folders here whose `number` is its station's,
 and a casting counts toward its three once its `stage` is past
-`forming`, whether or not it is published. The Wheel's own page,
-`/wheel/index.md`, read with `read_escapewheel`, lists under *Station not
-yet known* each face whose station is still open; a casting whose
-`entry`, in its `working.toml`, is one of those may or may not count
-toward its vāyu's three, since the operator has not decided which. So a
-vāyu holds three where three of its castings are past `forming` without
-such a casting, and fewer than three where, even with such a casting,
-fewer than three are past `forming`.
+`forming` and its station is known, whether or not it is published. The
+Wheel's own page, `/wheel/index.md`, read with `read_escapewheel`, lists
+under *Station not yet known* each face whose station is still open; a
+casting whose `entry`, in its `working.toml`, is one of those counts
+once its station is known. This is the operator's decision of 20
+December 2026: such a casting does not answer its station's inquiry.
 
-Take the vāyus in the Wheel's order and stop at the first not known to
-hold three:
-
-- Where it holds fewer than three, the next casting is at that station.
-- Where its three stand only with a casting whose station is not yet
-  known counted, the rule cannot say whether it holds three. Say so in
-  one line, naming the vāyu and that casting, and leave the naming of
-  the casting to the operator.
-- Where all five hold three, the rule names no station, since what
-  follows has not been decided. Say so in one line, and leave the
-  naming of the casting to the operator.
+Take the vāyus in the Wheel's order: the next casting is at the station
+of the first that holds fewer than three. Where all five hold three, the
+rule names no station, since what follows has not been decided. Say so
+in one line, and leave the naming of the casting to the operator.
 
 At the station the rule names, a casting at stage `forming` is the next
 casting. Where every casting of the station is past `forming`, the next

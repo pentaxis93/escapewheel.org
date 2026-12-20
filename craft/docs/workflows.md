@@ -5,7 +5,7 @@ A working's stage, in its `working.toml`: `forming` → `built` → `wearing` �
 
 | Act | Begun by | Skills | Reads | Writes in the working's folder | Stage it leaves |
 | --- | --- | --- | --- | --- | --- |
-| a formulation | a statement to work on; a bare wish that is no working's locked statement; "formulate" | `archetypal-correspondences`, `archetypal-invocation` | the published Wheel, its method, glossary, and tag index, the earlier entries, and the site's voice reference and its companion; `research/`; `intent.md`; the graph, by the placement's reference; `placement-notes.md` | `intent.md` and `placement-notes.md`; at the lock, `entry/function.md`, `entry/synthesis.md`, `entry/formulation.md`; at closing, `formulation-insights.md` from the Gemini app thread returned at the lock, or, where the formulation closed with no lock, a file of its own in `research/` | `forming` |
+| a formulation | a statement to work on; a bare wish that is no working's locked statement; "formulate" | `archetypal-correspondences`, `archetypal-invocation` | the published Wheel, its method, glossary, and tag index, the earlier entries, and the site's voice reference and its companion; `research/`; `intent.md`; the graph, by the placement's reference; `placement-notes.md` | `intent.md` and `placement-notes.md`; at the lock, `entry/function.md`, `entry/synthesis.md`, `entry/formulation.md`; at closing, `formulation-insights.md` from the Gemini app thread returned at the lock | `forming` |
 | a build | the bare locked wish of the working at `forming`, "build," or "the face". A lift or late rendering return resumes an unpublished build at gathering. | `archetypal-invocation` (the act), `face-renderer` with `pujie-sigils`, and `song-renderer` with `suno-sigils`; `circle-closing`, step 4, for the song's send at readiness | The act reads the site's voice reference and its companion, `intent.md`, and the placement gathering inputs. A resumed build also reads any saved `entry/placement.toml`. Each renderer takes its orientation, the voice and companion, `intent.md`, and its rendering's files. | The act writes the mark in `intent.md`, any missing sections from the lock, `face`, `tags`, `stage`, `[song]`, `[song.cover]`, and `[song.youtube]` in `working.toml`, `release/youtube.json`, `entry/placement.toml`, and `placement-notes.md` finished. Each renderer records its rule and derivation. The face's renderer writes `crafting-notes.md`, `entry/crafting.md`, and `entry/reflections.md` where the craft shifted. The song's writes `song-notes.md`, `entry/song.md`, and `entry/song-crafting.md`. | `built` when the validated face and its rule check out |
 | a return to place | a request to make or repair a placement that waits, or a word of the operator's that amends one, for an unpublished casting | `archetypal-invocation`, the act alone | the site's voice reference and its companion, `placement-notes.md`, any `entry/placement.toml`, and the files read at gathering | `entry/placement.toml`, `placement-notes.md` | unchanged |
 | an observation | an observation that does not ask what it is; "note", "jot" | `working-note` | nothing | `notes/<moment>.md` | `wearing` |
@@ -21,9 +21,10 @@ escapewheel.org.
 
 **The opening.** `circle-opening` begins every circle: it brings the
 repository and the craft current, takes the opening's reading of the
-Antigravity quota, finds the working and the act, and seals
-what an earlier circle left unsealed. Then it loads the act's skills and
-files. For a formulation on a new casting, a station's first or a further
+Antigravity quota, finds the working and the act, naming the next
+casting by the [vāyus-first rule](../skills/circle-opening/SKILL.md)
+where the act calls for it, and seals what an earlier circle left
+unsealed. Then it loads the act's skills and files. For a formulation on a new casting, a station's first or a further
 one, it makes the casting's folder once the operator names the casting,
 and for every formulation it orients the circle in the published Wheel.
 A build's renderers orient themselves, each in its own context.
