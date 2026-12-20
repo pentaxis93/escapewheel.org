@@ -1,6 +1,6 @@
 ---
 name: circle-opening
-description: Open the crafting circle. Use at the start of every session in sigil-workings, before anything else, and whenever the operator says "open" or "open the circle". Brings the repository and the craft current, finds the casting and the act, seals what an earlier circle left unsealed in that folder, and loads what the act needs. Finds the named casting for a song send or repeat and tells a return to place from the other returns.
+description: Open the crafting circle. Use at the start of every session in sigil-workings, before anything else, and whenever the operator says "open" or "open the circle". Brings the repository and the craft current, finds the casting and the act, seals what an earlier circle left unsealed in that folder, and loads what the act needs. Names the next casting by the vāyus-first rule and tells a return to place from the other returns.
 ---
 # Circle Opening
 
@@ -24,7 +24,7 @@ These hold from the first step to the closing.
 
 - Write only inside this repository, and, once the working is found, only
   in its folder, and in `research/` for what a formulation adds there by
-  `archetypal-invocation`. The keeper's tool alone writes outside it: it
+  `archetypal-invocation` and `circle-closing`. The keeper's tool alone writes outside it: it
   stores a song's audio and cover in the keepers' store. The quota meter
   keeps the opening's reading in the repository's git directory, for the
   closing.
@@ -92,7 +92,6 @@ message only for what it is and which working it names.
 | "field notes" naming a working whose stage is `published`, or the re-pass named | the re-pass | the one named |
 | "open", "open the circle", or nothing more | waits on the operator's word | the next casting on the Wheel |
 | a request to cast a working's song, to keep its audio, to keep its cover and gather its package, or to cast it anew | a return | the one named |
-| a request to send or repeat the song on the phone | a send | the named casting |
 | a request to make or repair a placement that waits, or a word of the operator's that amends a placement | a return to place | the named unpublished casting |
 | anything else | a return | the one named |
 
@@ -103,8 +102,7 @@ which working.
 **A working cast again.** A station cast again has a folder
 for each casting, as `AGENTS.md` lays them out (`<number>-<name>`, then
 `<number>-<name>-2`). A published casting admits the re-pass, an interview,
-keeping a song's cover and gathering its package, and a song send or
-repeat. For a placement request about a named published
+and keeping a song's cover and gathering its package. For a placement request about a named published
 casting, say in one line that the placement is the site's and end there.
 A formulation takes the station's casting at stage `forming`; where every
 casting stands past `forming`, it begins a further casting, and the
@@ -129,36 +127,49 @@ the wish is a statement to work on and the act is a formulation.
 is a formulation, load `archetypal-invocation` now and read the published
 Wheel by it. A build's renderers read it, in their own contexts.
 
-**The next casting.** The circle rides the Wheel in sequence, and each
-station is cast again in its turn, whatever castings it already holds.
-Where the operator's discernment calls for another casting, they choose
-it, and the circle casts what they chose; the sequence then goes on from
-the one last cast. This is the operator's decision of 16 December 2026:
-the sequence is the practice itself, so it stays the default, and the
-Wheel's structural redesign makes discernment the guide to its threading.
-The next casting is at the station after the one last cast, in the
-Wheel's order.
+**The next casting.** The circle brings Pass 1's five vāyus, № 3 Prāṇa,
+№ 5 Apāna, № 7 Samāna, № 8 Udāna, and № 9 Vyāna, to their third casting
+first, in the Wheel's order, passing over a vāyu that already holds
+three. Where the operator's discernment calls for another casting, they
+choose it, and the circle casts what they chose. This is the operator's
+decision of 20 December 2026: with all five vāyus at three castings,
+Pass 1 is the first pass whose every station holds three, which is the
+ground for testing a pass cast as one whole. It replaces their interim
+rule of 17 December 2026, which brought each station holding two
+castings to its third. That rule had set aside their decision of 16
+December 2026, by which the circle rode the Wheel in sequence, each
+station cast again in its turn after the one last cast, since the
+sequence is the practice itself.
 
-The station last cast is read from the folders here. This, run from the
-repository's root, lists them by the commit that laid each, newest first:
+A vāyu's castings are the folders here whose `number` is its station's,
+and a casting counts toward its three once its `stage` is past
+`forming`, whether or not it is published. The Wheel's own page,
+`/wheel/index.md`, read with `read_escapewheel`, lists under *Station not
+yet known* each face whose station is still open; a casting whose
+`entry`, in its `working.toml`, is one of those may or may not count
+toward its vāyu's three, since the operator has not decided which. So a
+vāyu holds three where three of its castings are past `forming` without
+such a casting, and fewer than three where, even with such a casting,
+fewer than three are past `forming`.
 
-```bash
-git log --no-renames --diff-filter=A --format= --name-only -- 'workings/*/working.toml'
-```
+Take the vāyus in the Wheel's order and stop at the first not known to
+hold three:
 
-Take the first path it lists whose folder stands here with its `stage`
-past `forming`; that folder's `number` is the station last cast. The
-station after it is the next the published Wheel lists, numbered as
-`archetypal-invocation` numbers them. After the Wheel's last station the
-sequence turns to the Hub's first, № 0.
+- Where it holds fewer than three, the next casting is at that station.
+- Where its three stand only with a casting whose station is not yet
+  known counted, the rule cannot say whether it holds three. Say so in
+  one line, naming the vāyu and that casting, and leave the naming of
+  the casting to the operator.
+- Where all five hold three, the rule names no station, since what
+  follows has not been decided. Say so in one line, and leave the
+  naming of the casting to the operator.
 
-At that station, a casting at stage `forming` is the next casting. A
-station with no folder here is cast for the first time. Where every
-casting of the station is past `forming`, the next is a further casting,
-as **A working cast again** says. A new casting, the first or a further
-one, takes its folder when the operator names it: offer it as the
-casting due, and the operator names that one or the one their
-discernment chooses. Step 4 then makes its folder. This is the
+At the station the rule names, a casting at stage `forming` is the next
+casting. Where every casting of the station is past `forming`, the next
+is a further casting, as **A working cast again** says. A new casting
+takes its folder when the operator names it: offer it as the casting
+due, and the operator names that one or the one their discernment
+chooses. Step 4 then makes its folder. This is the
 operator's decision of 18 December 2026: a folder holds only what
 follows from the casting's name, and the operator names the casting in
 their first move of every opening, so the folder is made at the naming.
@@ -229,7 +240,7 @@ last close in `circles.md` with the commits that saved the parts.
 Use the commit history of `working.toml`, `entry/placement.toml`, and
 `entry/song.md` for their order alone. Where a save still awaits
 its close, even the first close, name the gap and the parts caught in
-it. Leave their send to the operator's word.
+it.
 
 ## 4. Load what the act needs, and begin
 
@@ -245,11 +256,10 @@ it. Leave their send to the operator's word.
 | an interview | `wear-interview`, then `field-notes` and `field-notes-voice` |
 | the re-pass | `field-notes` and `field-notes-voice`; and `wear-interview` where the operator says "interview" within it |
 | waits on the operator's word | `archetypal-invocation`, to read the published Wheel |
-| a send | `circle-closing`, whose step 4 is the act |
 | a return | whichever the request calls for; for a request about a song, `archetypal-invocation` |
 
-`pujie-sigils`, `suno-sigils`, and `circle-closing` for the song's send
-at readiness are loaded as `archetypal-invocation` says.
+`pujie-sigils` and `suno-sigils` are loaded by the renderers, as
+`archetypal-invocation` says.
 
 **The working's own files.**
 
@@ -262,7 +272,6 @@ at readiness are loaded as `archetypal-invocation` says.
 | a reading | `intent.md`, and `entry/function.md` and `entry/synthesis.md` where they exist. From the site, with `read_escapewheel`: the working's line, from its domain's twin; and, where `entry/` lacks either section, the published entry at the address `entry` in `working.toml` gives. These are the whole of a reading's material, which draws on this working alone. |
 | an interview | `intent.md`, every file in `notes/`, `crafting-notes.md`, `song-notes.md` where it has one, every file in `interviews/`. The voice reference, which step 2 read: its stance, its general clauses, and its section for the Field notes; and its companion's passages of the Field notes, which step 2 read with it. Of a published working, also its Field notes as they stand: `entry/field-notes.md` where its folder has one, and else, with `read_escapewheel`, its published entry, at the address `entry` in `working.toml` gives; and, where it has no `notes/`, its `private-field-notes.md`. |
 | the re-pass | `intent.md`, `crafting-notes.md`, `song-notes.md` where it has one, and the wear's sources: every file in `notes/` and in `interviews/`; or, where the folder has no `notes/`, its `private-field-notes.md`, as the raw record of the wear, with every file in `interviews/` where it has any. The voice reference, which step 2 read: its stance, its general clauses, and its section for the Field notes; and its companion's passages of the Field notes, which step 2 read with it. |
-| a send | the keeper reads the kept song and its lyrics |
 | a return | what the request calls for. For a request about a song for an unpublished casting whose face stands, also read the placement gathering inputs below and any saved `entry/placement.toml` by the placement rule. |
 
 A formulation or an act making or bringing true a placement reads
@@ -308,11 +317,9 @@ circle is for.
   say that this circle closes first.
 - Write each act into the working's folder and commit it when performed.
   Stage only that folder; an addition to `research/` has its own commit, by
-  `archetypal-invocation`. A send alone leaves the folder as the opening sealed it.
-  Give the result and end there.
+  `archetypal-invocation`.
 - A commit message holds only what can be quoted anywhere.
 - A circle opened to jot closes itself: once `working-note` has kept and
   pushed the note, perform `circle-closing` and say only that the circle is
   closed. A circle opened for a reading was not opened only to jot, and
-  stays open. For a send alone finish as above. Close every
-  other circle with `circle-closing` when the operator says it is done.
+  stays open. Close every other circle with `circle-closing` when the operator says it is done.

@@ -290,8 +290,7 @@ is in; each renderer is a subagent of it, in a context of its own:
 `face-renderer`, which follows `pujie-sigils`, and `song-renderer`, which
 follows `suno-sigils`. Every line of both renderings is its renderer's. The
 act alone writes `working.toml`, and it alone commits. The renderers call
-Pujie's, Suno's, and the keeper's tools for the two renderings. The act
-calls the keeper for the song's send, the moment the song is ready.
+Pujie's, Suno's, and the keeper's tools for the two renderings.
 
 A renderer reads a file by its absolute path alone, and cannot list a
 folder. So the act hands a renderer the absolute path of the working's
@@ -384,14 +383,9 @@ return, take up step 8.
      its own rendering's root alone.
    - At the first successful gathering of the face, **complete the
      placement** from the gathering inputs in `references/placement.md`.
-   - Where `[song]` stands or this gathering writes it, load
-     `circle-closing`. When this gathering brings the song to readiness by
-     its step 4, send the song and its lyrics to the operator's phone at
-     once by that step, so that they listen within the circle. A song sent
-     at an earlier gathering stands.
    - Once the face stands, give the operator the ready parts together.
      Name the face and its cues and offer to install it. For the song,
-     give its title, what went to their phone, and any reservation. Give
+     give its title, where to hear it, and any reservation. Give
      the placement in full, with one line on what the working meets.
    - Say what waits and carry it to the closing's `Waits:` line.
    - Commit the folder with all that stands and push it.
@@ -408,8 +402,7 @@ return, take up step 8.
    what has changed. Bring `working.toml` true, keeping the stage of a wear
    already begun. Write the package again whenever the face's name,
    the song's title, its credit, its lyrics, YouTube's tags, or the
-   language has changed. Read again what changed, send a song this
-   gathering brings to readiness as in step 7, deliver what is ready,
+   language has changed. Read again what changed, deliver what is ready,
    commit, and push.
 
 **A return to place.** A request to make or repair a placement that
@@ -506,10 +499,8 @@ as in a build. Check the song's return and gather `[song]`,
 Read each rendering for the other. For an unpublished casting whose
 face stands, bring the placement true by **Bring it true later** in
 `references/placement.md`, with the voice reference the opening read.
-Send a song this return brings to readiness as in step 7. Once the
-face stands, deliver what is
-ready, with any placement completed or amended on the return, as in
-step 7. Commit and push.
+Once the face stands, deliver what is ready, with any placement
+completed or amended on the return, as in step 7. Commit and push.
 A new cast is started only at the operator's word.
 
 Where the working's draft is retired, read the published entry with the
