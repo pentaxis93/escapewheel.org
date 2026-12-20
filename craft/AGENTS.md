@@ -48,8 +48,8 @@ repository's `bin/check` runs both.
   acts: orienting to the published Wheel, formulating and locking the
   wish, reducing it to a mark, building and delivering the face, casting
   the song, keeping its audio, placing the working in the Wheel's graph,
-  tagging and writing the notes and the entry, interviewing, and reading
-  the wear back. The line is drawn by actor, not by word. Doctrine that
+  sending the song to the operator's phone, tagging and writing the notes
+  and the entry, interviewing, and reading the wear back. The line is drawn by actor, not by word. Doctrine that
   tells the practitioner how to conduct a rite or manage their own
   attention goes. Mechanics built into the wish, the face or the song
   stay, though they share that vocabulary: a kinetic loop by which

@@ -1,6 +1,6 @@
 ---
 name: circle-opening
-description: Open the crafting circle. Use at the start of every session in sigil-workings, before anything else, and whenever the operator says "open" or "open the circle". Brings the repository and the craft current, finds the casting and the act, seals what an earlier circle left unsealed in that folder, and loads what the act needs. Names the next casting by the vāyus-first rule and tells a return to place from the other returns.
+description: Open the crafting circle. Use at the start of every session in sigil-workings, before anything else, and whenever the operator says "open" or "open the circle". Brings the repository and the craft current, finds the casting and the act, seals what an earlier circle left unsealed in that folder, and loads what the act needs. Names the next casting by the vāyus-first rule, finds the named casting for a song send or repeat, and tells a return to place from the other returns.
 ---
 # Circle Opening
 
@@ -92,6 +92,7 @@ message only for what it is and which working it names.
 | "field notes" naming a working whose stage is `published`, or the re-pass named | the re-pass | the one named |
 | "open", "open the circle", or nothing more | waits on the operator's word | the next casting on the Wheel |
 | a request to cast a working's song, to keep its audio, to keep its cover and gather its package, or to cast it anew | a return | the one named |
+| a request to send or repeat the song on the phone | a send | the named casting |
 | a request to make or repair a placement that waits, or a word of the operator's that amends a placement | a return to place | the named unpublished casting |
 | anything else | a return | the one named |
 
@@ -102,7 +103,8 @@ which working.
 **A working cast again.** A station cast again has a folder
 for each casting, as `AGENTS.md` lays them out (`<number>-<name>`, then
 `<number>-<name>-2`). A published casting admits the re-pass, an interview,
-and keeping a song's cover and gathering its package. For a placement request about a named published
+keeping a song's cover and gathering its package, and a song send or
+repeat. For a placement request about a named published
 casting, say in one line that the placement is the site's and end there.
 A formulation takes the station's casting at stage `forming`; where every
 casting stands past `forming`, it begins a further casting, and the
@@ -240,7 +242,7 @@ last close in `circles.md` with the commits that saved the parts.
 Use the commit history of `working.toml`, `entry/placement.toml`, and
 `entry/song.md` for their order alone. Where a save still awaits
 its close, even the first close, name the gap and the parts caught in
-it.
+it. Leave their send to the operator's word.
 
 ## 4. Load what the act needs, and begin
 
@@ -256,10 +258,11 @@ it.
 | an interview | `wear-interview`, then `field-notes` and `field-notes-voice` |
 | the re-pass | `field-notes` and `field-notes-voice`; and `wear-interview` where the operator says "interview" within it |
 | waits on the operator's word | `archetypal-invocation`, to read the published Wheel |
+| a send | `circle-closing`, whose step 4 is the act |
 | a return | whichever the request calls for; for a request about a song, `archetypal-invocation` |
 
-`pujie-sigils` and `suno-sigils` are loaded by the renderers, as
-`archetypal-invocation` says.
+`pujie-sigils`, `suno-sigils`, and `circle-closing` for the song's send
+at readiness are loaded as `archetypal-invocation` says.
 
 **The working's own files.**
 
@@ -272,6 +275,7 @@ it.
 | a reading | `intent.md`, and `entry/function.md` and `entry/synthesis.md` where they exist. From the site, with `read_escapewheel`: the working's line, from its domain's twin; and, where `entry/` lacks either section, the published entry at the address `entry` in `working.toml` gives. These are the whole of a reading's material, which draws on this working alone. |
 | an interview | `intent.md`, every file in `notes/`, `crafting-notes.md`, `song-notes.md` where it has one, every file in `interviews/`. The voice reference, which step 2 read: its stance, its general clauses, and its section for the Field notes; and its companion's passages of the Field notes, which step 2 read with it. Of a published working, also its Field notes as they stand: `entry/field-notes.md` where its folder has one, and else, with `read_escapewheel`, its published entry, at the address `entry` in `working.toml` gives; and, where it has no `notes/`, its `private-field-notes.md`. |
 | the re-pass | `intent.md`, `crafting-notes.md`, `song-notes.md` where it has one, and the wear's sources: every file in `notes/` and in `interviews/`; or, where the folder has no `notes/`, its `private-field-notes.md`, as the raw record of the wear, with every file in `interviews/` where it has any. The voice reference, which step 2 read: its stance, its general clauses, and its section for the Field notes; and its companion's passages of the Field notes, which step 2 read with it. |
+| a send | the keeper reads the kept song and its lyrics |
 | a return | what the request calls for. For a request about a song for an unpublished casting whose face stands, also read the placement gathering inputs below and any saved `entry/placement.toml` by the placement rule. |
 
 A formulation or an act making or bringing true a placement reads
@@ -317,9 +321,11 @@ circle is for.
   say that this circle closes first.
 - Write each act into the working's folder and commit it when performed.
   Stage only that folder; an addition to `research/` has its own commit, by
-  `archetypal-invocation`.
+  `archetypal-invocation`. A send alone leaves the folder as the opening sealed it.
+  Give the result and end there.
 - A commit message holds only what can be quoted anywhere.
 - A circle opened to jot closes itself: once `working-note` has kept and
   pushed the note, perform `circle-closing` and say only that the circle is
   closed. A circle opened for a reading was not opened only to jot, and
-  stays open. Close every other circle with `circle-closing` when the operator says it is done.
+  stays open. For a send alone finish as above. Close every
+  other circle with `circle-closing` when the operator says it is done.

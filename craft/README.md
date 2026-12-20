@@ -80,6 +80,9 @@ ready.
 
 The face alone decides when the working is `built`. The recording
 chosen for the song may be kept before or after the face is ready.
+Once both are ready, step 4 of `circle-closing` sends the song and its
+lyrics to the operator's phone within the circle. A request to send
+the song or send it again calls for that step alone.
 
 The operator wears the face, notes what the wear brings, and may ask
 the circle what an observation means. An interview follows the wear.
@@ -110,7 +113,7 @@ Each skill has a directory under [`skills/`](skills/) in the
 | Skill | Its act |
 | --- | --- |
 | `circle-opening` | [Opens the circle](skills/circle-opening/SKILL.md), finds the working and the act, and loads what the act needs. |
-| `circle-closing` | [Writes what the circle made](skills/circle-closing/SKILL.md), including `formulation-insights.md` from a thread returned at the lock. It records the close of the wear where needed, logs the circle, and commits and pushes. A formulation that closes with no lock leaves its insights in the circle's research instead. |
+| `circle-closing` | [Writes what the circle made](skills/circle-closing/SKILL.md), including `formulation-insights.md` from a thread returned at the lock. It records the close of the wear where needed, logs the circle, commits and pushes, and sends a newly ready song if the send still waits. Step 4 is the send to the operator's phone. A formulation that closes with no lock leaves its insights in the circle's research instead. |
 | `working-note` | [Keeps one observation](skills/working-note/SKILL.md) from the wear as the operator said it. |
 | `wear-interview` | [Gathers what the Field notes still lack](skills/wear-interview/SKILL.md) after the wear and records its close. |
 | `field-notes` | [Writes the private and public Field notes](skills/field-notes/SKILL.md) in the interview's second half and writes a published working's public notes anew. It records the close of the wear where it is still unrecorded. |
@@ -167,7 +170,7 @@ they make in that working's folder.
 
 The agents use a private tool to read the Wheel. The song's agent
 uses a paid Suno plan, Suno's MCP tools, and a private service that
-keeps the recording.
+keeps the recording and sends it to the operator's phone.
 
 ### Loading the skills
 
@@ -235,7 +238,7 @@ four lines to the entry the closing just wrote.
   changed, the line gives both. The meter reads the model at opening
   and closing alone. A change made and undone between them goes unseen.
 - The next opening sets aside an opening reading that no closing
-  used, so no circle takes another's reading.
+  used, as a send alone leaves, so no circle takes another's reading.
 - A failed read or one that waits out its 30 seconds never stops the
   circle. A missing reading stands with its reason and the cost as
   unknown. A read that timed out is never tried again.

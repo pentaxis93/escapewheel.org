@@ -1,16 +1,19 @@
 ---
 name: circle-closing
-description: Close the crafting circle. Use when the operator says the circle is done, says "close", "close the circle", or "seal", or ends a session in sigil-workings, and at once after a circle opened only to jot has kept its note. Writes into the working's folder what exists only in the conversation, keeps the insights of a formulation that closed with no lock in the circle's research, logs the circle, and commits and pushes the folder.
+description: Close the crafting circle. Use when the operator says the circle is done, says "close", "close the circle", or "seal", or ends a session in sigil-workings, and at once after a circle opened only to jot has kept its note. Writes into the working's folder what exists only in the conversation, keeps the insights of a formulation that closed with no lock in the circle's research, logs the circle, commits and pushes the folder, and sends a song this circle brought to readiness whose send still waits. Its step 4 is how the act sends a song to the operator's phone the moment the song is ready, and is used alone for an explicit send or repeat.
 ---
 # Circle Closing
 
 The circle did its work. Before it ends, everything it made is in the
 working's folder, the circle is logged, and the folder is committed and
 pushed. All of it stays in the folder, and in `research/` for what a
-formulation found of the Wheel's structure.
+formulation found of the Wheel's structure. A song this circle brought to
+readiness is already on the operator's phone, sent by the act; where its
+send still waits, it goes now.
 
-Say what the circle left in the folder, any failure, and that the circle
-is closed. A circle opened to jot says only that it is closed.
+Say what the circle left in the folder, what went to the phone, any
+failure, and that the circle is closed. A circle opened to jot says
+only that it is closed.
 
 A circle that waited on the operator's word and was never given an act has
 no working's folder. Its one act is to commit `.agents/escapewheel.org` where the
@@ -157,5 +160,41 @@ git log --oneline origin/main..HEAD
 Both of the last two print nothing when the circle is closed. If the push
 fails, say that the circle is closed but not yet pushed to GitHub; the next
 opening seals it.
+
+## 4. Send the song to the phone
+
+The operator hears a working's song first from their phone, so a crafting
+that reaches its end sends it there (the operator's decision of 11
+December 2026, which placed the send at the close). The song goes there
+inside the circle, the moment it is ready, so that the operator listens
+within the circle and closes it after: listening is part of the working
+(the operator's decision of 18 December 2026, which supersedes the
+placement of the send at the close by that of 11 December).
+
+The song is ready with its MP3 and lyrics once the validated face and its
+rule check out, even when the face came last. The act that brings it to
+readiness sends it then, by this step, with no request, as
+`archetypal-invocation` says.
+
+Each song goes once. At the close, a send that went stands. Where this
+circle brought the song to readiness and its send failed before either
+file went, or was never made, send it now, after the push step, even
+where the push itself waits. An ordinary later close leaves earlier sends
+standing.
+
+On an explicit request to send or repeat, perform this step alone at
+once for the named casting, resolved by `circle-opening`. Count the MP3
+and lyrics together, even on a repeat. For a request for one file of
+that pair, offer the pair and wait for the operator's word. Where the
+pair still waits, say what waits.
+
+Use the keeper's `send_song(working)`. Give `working` the casting's
+folder name, including any suffix for a later casting. The keeper
+checks the sources and sends the MP3 and lyrics in that order.
+
+Say which files went. On failure give the files sent, what remains,
+and why, and carry on with the act or the close, with the work intact.
+Take a repeat, even after an uncertain transfer, only at the operator's
+word.
 
 At the end of a closing, say that the circle is closed.
