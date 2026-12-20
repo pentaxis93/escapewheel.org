@@ -118,7 +118,7 @@ gives Prāṇa its seat in the heart and numbers it among the five principal
 strand with Prāṇa and gives it the sense of unforced intake, whether of a
 breath or of an impression through the senses.
 '''
-faces = ["tide-basin", "diastole"]
+faces = ["tide-basin", "diastole", "gossamer"]
 
 [[set.station]]
 name = "Apāna"

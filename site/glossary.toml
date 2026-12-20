@@ -471,6 +471,19 @@ at = "entry \"turn\" n. (3316), sense II, the clause \"hour circle: chapter ring
 rung = 2
 
 [[term]]
+name = "Chaos magic"
+forms = ["chaos magic", "chaos magick"]
+definition = "In [Phil Hine’s account](https://www.toth.su/pdf/Chaos%20Magick/ORC.pdf#page=9), an approach to magic that puts practice first and treats systems of symbols and beliefs as tools."
+lineage = "chaos-magic"
+sealed = "9e69a2a40aeb"
+
+[[term.source]]
+cite = "Phil Hine, Oven-Ready Chaos"
+url = "https://www.toth.su/pdf/Chaos%20Magick/ORC.pdf#page=9"
+at = "What is Chaos Magick?, p. 9"
+rung = 1
+
+[[term]]
 name = "Charging"
 forms = ["charging tail", "charging strand", "for the charging", "a charging one", "Charging", "charged"]
 definition = "The Braid's second movement, which is Zoe's: the investing of a cleared vessel with force. Each of the Hub's passes charges under one tradition's set of terms."
@@ -677,6 +690,19 @@ name = "Escape Wheel"
 forms = ["Escape Wheel"]
 definition = "The Wheel's own prayer wheel, kept in this site's repository. Its prayers are the faces' code, one for each face. The site is that wheel as well: a page that draws a face passes its prayer through the reader's browser once, as a visitor to a temple turns a wheel once in passing."
 own = true
+
+[[term]]
+name = "Evocation"
+forms = ["evocation"]
+definition = "In [Phil Hine’s account of magic](https://zalbarath666.wordpress.com/wp-content/uploads/2010/08/phil-hine-prime-chaos.pdf#page=84), the calling forth of an entity into a defined space."
+lineage = "chaos-magic"
+sealed = "b2bafe838bc1"
+
+[[term.source]]
+cite = "Phil Hine, Prime Chaos"
+url = "https://zalbarath666.wordpress.com/wp-content/uploads/2010/08/phil-hine-prime-chaos.pdf#page=84"
+at = "Evocation, opening paragraph (PDF p. 84)"
+rung = 1
 
 [[term]]
 name = "Fascia"
@@ -1632,6 +1658,19 @@ sealed = "b3ec33ab6eab"
 cite = "St Andrews Encyclopaedia of Theology, \"Sufism\" (Aiyub Palmer)"
 url = "https://www.saet.ac.uk/Islam/Sufism"
 at = "2.5 Virtues: \"he must remove (takhliya) the negative traits of the lower self\""
+rung = 2
+
+[[term]]
+name = "Tangent circles"
+forms = ["tangent circles"]
+definition = "Two circles that touch at exactly one point ([Wolfram MathWorld, Tangent Circles](https://mathworld.wolfram.com/TangentCircles.html))."
+lineage = "mathematics"
+sealed = "7f80296d77b7"
+
+[[term.source]]
+cite = "Eric W. Weisstein, Wolfram MathWorld, Tangent Circles"
+url = "https://mathworld.wolfram.com/TangentCircles.html"
+at = "Opening paragraph"
 rung = 2
 
 [[term]]

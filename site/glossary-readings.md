@@ -1063,3 +1063,27 @@ Read on 2026-12-18 by a fresh GPT-6 subagent.
 
 1. "An instrument that uses the position of a bubble in a liquid to show inclination" is supported by "The position of the gas bubble in the fluid shows the angle."
 2. "In a properly adjusted circular level, the bubble sits inside a centered circle when the instrument is level" is supported by "the gas bubble is centered precisely inside the merking" and "if the air level is properly adjusted, the object to be checked is in the horizontal position."
+
+## Chaos magic (9e69a2a40aeb)
+
+Read on 2026-12-20 by a fresh second reader, GPT-6.
+
+- Phil Hine, *Oven-Ready Chaos*, "What is Chaos Magick?", p. 9. The PDF opened at the passage, which names the term in a practitioner's own account. Rung 1.
+
+1. "In Phil Hine’s account, an approach to magic that puts practice first and treats systems of symbols and beliefs as tools." Supported. "what is fundamental to magic is the actual doing of it", "What symbol systems you wish to employ", and "are means to an end".
+
+## Evocation (b2bafe838bc1)
+
+Read on 2026-12-20 by a fresh second reader, GPT-6.
+
+- Phil Hine, *Prime Chaos*, "Evocation", opening paragraph (PDF p. 84). The PDF opened at the passage, which names the term in a practitioner's own account. Rung 1.
+
+1. "In Phil Hine’s account of magic, the calling forth of an entity into a defined space." Supported. "Evocation is concerned with the calling forth of an entity into a defined space".
+
+## Tangent circles (7f80296d77b7)
+
+Read on 2026-12-20 by a fresh second reader, GPT-6.
+
+- Eric W. Weisstein, Wolfram MathWorld, "Tangent Circles", opening paragraph. The reference opened at the passage and names the term in its mathematical sense. Rung 2.
+
+1. "Two circles that touch at exactly one point." Supported. "Tangent circles are circles that meet at exactly one point."

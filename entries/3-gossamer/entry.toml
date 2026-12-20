@@ -1,0 +1,34 @@
+number = 3
+name = "Gossamer"
+line = "Every ordinary breath met as a tender physical touch."
+summary = "Gossamer names the touch of an ordinary breath. On an almond plate, two breath rings swell in turn where the silver-pearl and peach-colored dials touch, and an unaccompanied close-harmony song carries the wish."
+images = [
+  "A silver-pearl dial and a peach-colored seconds dial meeting at a pearl-and-bronze bead",
+  "Blue-mist and terracotta breath rings swelling in turn around their point of contact",
+]
+concepts = ["Vāyus", "Pañca-kośa"]
+face = "gossamer"
+published = 2026-12-20
+tags = [
+  "condition:constriction",
+  "condition:bracing",
+  "condition:disembodiment",
+  "condition:depletion",
+  "state:receptivity",
+  "state:presence",
+  "state:vitality",
+  "state:intimacy",
+  "lineage:yoga",
+  "lineage:spare",
+  "element:air",
+  "body:respiratory",
+  "body:nervous-system",
+  "body:cardiovascular",
+]
+
+[song]
+title = "Soft Against the Skin"
+style = "Close-harmony vocal ballad"
+credit = "An unaccompanied close-harmony vocal ballad for soft breathy lead, layered vocal harmonies, and low humming."
+sha256 = "40b99cca0620672559688569c9c43eefb6b3a9a8be7a106af55446a1a1147082"
+bytes = 6182352

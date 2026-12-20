@@ -1,0 +1,3 @@
+The [*Śiva Saṃhitā* (3.3–7)](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt#:~:text=The%20seat%20of%20the%20Prana%20is%20the%20heart) gives Prāṇa Vāyu the heart for its seat and names it first among the five principal winds. Gossamer names the tenderness of physical contact in an ordinary breath. It takes the felt touch of the air as a passage from the vital sheath into the mental sheath, a figure of this working.
+
+Gossamer stands beside Tide Basin and Diastole as the third casting in the chord of Prāṇa. The station opens the body's charging strand in Pass 1, follows Calcination across the Braid, and pairs with Dissolution. Apāna, Samāna, Udāna, and Vyāna follow along the strand.

@@ -1,0 +1,491 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.12f"/>
+   <Metadata key="VERSION_CODE" value="3897"/>
+   <Scene>
+      <Group alpha="0" height="484" name="Ambient Flinque &amp; Mark Wireframe" pivotX="0.5" pivotY="0.5" width="484" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="480" name="Ambient Flinque &amp; Mark Wireframe - 0" width="480" x="2" y="2">
+            <Image resource="f3fa1648bbd74b11935f8aaa2f46329e_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="16" name="Ambient Upper Date" pivotX="0.5" pivotY="12.6875" width="62" x="209" y="37">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="27" name="Ambient Date Signature" pivotX="0.5" pivotY="0.5" width="144" x="-41" y="-5">
+            <Group height="27" name="Ambient Date Signature - fill" width="144" x="0" y="0">
+               <PartText alpha="229" height="27" width="144" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF998574" family="cormorant_infant_600_v22" size="20">
+                        <Upper>
+                           <Template>%s  %s
+                              <Parameter expression="[DAY_OF_WEEK_S]"/>
+                              <Parameter expression="[DAY]"/>
+                           </Template>
+                        </Upper>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group alpha="0" height="480" name="Upper Chapter Five Minute Bars" width="480" x="0" y="0">
+         <Transform mode="TO" target="y" value="-52.8"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="10" name="Upper Chapter Five Minute Bars - 0" width="2" x="239" y="125">
+            <Image resource="a4de2a2d52544b258a409a6e73412308_d"/>
+         </PartImage>
+         <PartImage height="9" name="Upper Chapter Five Minute Bars - 1" width="6" x="182" y="140">
+            <Image resource="759942fc98284db8bef937745442a4d8_d"/>
+         </PartImage>
+         <PartImage height="9" name="Upper Chapter Five Minute Bars - 2" width="6" x="292" y="140">
+            <Image resource="d2b91bb7775548458c53b0f0277c0350_d"/>
+         </PartImage>
+         <PartImage height="6" name="Upper Chapter Five Minute Bars - 3" width="9" x="140" y="182">
+            <Image resource="9c1b2fc6a0f54e60b31e99f31d03187c_d"/>
+         </PartImage>
+         <PartImage height="6" name="Upper Chapter Five Minute Bars - 4" width="9" x="331" y="182">
+            <Image resource="4f34393bb560459fa8e920d6a7bd91f4_d"/>
+         </PartImage>
+         <PartImage height="2" name="Upper Chapter Five Minute Bars - 5" width="10" x="125" y="239">
+            <Image resource="443094de88674f15a8251409218fb8a6_d"/>
+         </PartImage>
+         <PartImage height="2" name="Upper Chapter Five Minute Bars - 6" width="10" x="345" y="239">
+            <Image resource="97809338f637440d88270d4626798067_d"/>
+         </PartImage>
+         <PartImage height="6" name="Upper Chapter Five Minute Bars - 7" width="9" x="140" y="292">
+            <Image resource="6a33e304836b4df682d4e469c7525965_d"/>
+         </PartImage>
+         <PartImage height="6" name="Upper Chapter Five Minute Bars - 8" width="9" x="331" y="292">
+            <Image resource="0fb53e8496824bd3893054a112d79ab8_d"/>
+         </PartImage>
+         <PartImage height="9" name="Upper Chapter Five Minute Bars - 9" width="6" x="182" y="331">
+            <Image resource="5c27bb3dedf743c0b60ac72cc550f2d6_d"/>
+         </PartImage>
+         <PartImage height="9" name="Upper Chapter Five Minute Bars - 10" width="6" x="292" y="331">
+            <Image resource="b934b9a698b74160ab2e9b659722c456_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Upper Chapter Serif Numerals" width="480" x="0" y="0">
+         <Transform mode="TO" target="y" value="-52.8"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="18" name="Upper Chapter Serif Numerals - 0" width="22" x="229" y="151">
+            <Image resource="56488b32e2e3490cb2c0a538cf1c92db_d"/>
+         </PartImage>
+         <PartImage height="18" name="Upper Chapter Serif Numerals - 1" width="21" x="190" y="162">
+            <Image resource="e4f6fca51a4344aca65f2fc4faa411d5_d"/>
+         </PartImage>
+         <PartImage height="18" name="Upper Chapter Serif Numerals - 2" width="10" x="275" y="162">
+            <Image resource="772a93ce17284aa8bcd80e0c1a80b32e_d"/>
+         </PartImage>
+         <PartImage height="18" name="Upper Chapter Serif Numerals - 3" width="11" x="304" y="190">
+            <Image resource="7f0c441614a045c7bea5cf4f45abf03c_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 4" width="23" x="160" y="191">
+            <Image resource="f0e80b08419747169eee71b9bd1d2ee9_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 5" width="12" x="155" y="230">
+            <Image resource="d0087ed8e16e4a74b88dc8e8f5aa4e2e_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 6" width="11" x="315" y="230">
+            <Image resource="0ab5f7dd33fd4f19b86d0332e96247a0_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 7" width="13" x="165" y="270">
+            <Image resource="88eb91fe20974a99a9c2ec463f860bf7_d"/>
+         </PartImage>
+         <PartImage height="18" name="Upper Chapter Serif Numerals - 8" width="12" x="304" y="270">
+            <Image resource="f424c6cd0eeb4484ac1df66269b122dc_d"/>
+         </PartImage>
+         <PartImage height="20" name="Upper Chapter Serif Numerals - 9" width="11" x="274" y="299">
+            <Image resource="9eadbea1814a49c1a8f91c12e70cd38b_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 10" width="11" x="194" y="300">
+            <Image resource="c6d0e2652a47452fa7e596ea9437f3a0_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 11" width="12" x="234" y="310">
+            <Image resource="7b8ab852ea554be8a3c3c518c5e15d2d_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Lower Court Cardinal Ticks" width="480" x="0" y="0">
+         <Transform mode="TO" target="y" value="124.799995"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="2" name="Lower Court Cardinal Ticks - 0" width="9" x="179" y="239">
+            <Image resource="3a6b8c726d45426b9e4c5d626aba093f_d"/>
+         </PartImage>
+         <PartImage height="2" name="Lower Court Cardinal Ticks - 1" width="9" x="292" y="239">
+            <Image resource="fab4c9928e084bea905eba5c19f9d232_d"/>
+         </PartImage>
+         <PartImage height="9" name="Lower Court Cardinal Ticks - 2" width="2" x="239" y="292">
+            <Image resource="bf553bcebd274752bf60b3b0a55c1acb_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="97" name="Eccentric Breguet Hour Hand" pivotX="0.5" pivotY="0.7628866" width="22" x="229" y="166">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Transform mode="TO" target="y" value="113.2"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="94" name="Eccentric Breguet Hour Hand - 0" width="19" x="2" y="2">
+            <Image resource="1518903ed9664f6c80d134677204630b_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="135" name="Eccentric Breguet Minute Hand" pivotX="0.5" pivotY="0.8" width="20" x="230" y="132">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Transform mode="TO" target="y" value="79.2"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="131" name="Eccentric Breguet Minute Hand - 0" width="17" x="2" y="2">
+            <Image resource="c09890bca822444d96b5ebe1b44fbf8e_d"/>
+         </PartImage>
+      </Group>
+      <Group height="484" name="Flinque Silk Ground &amp; Dials" pivotX="0.5" pivotY="0.5" width="484" x="-2" y="-2">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="480" name="Flinque Silk Ground &amp; Dials - 0" width="480" x="2" y="2">
+            <Image resource="64d9bc2c3a794fc68f086b0bfae095a2_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Coin Edge Bezel Flutes" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="480" name="Coin Edge Bezel Flutes - 0" width="480" x="0" y="0">
+            <Image resource="87d00cea25ca44d9ba017761d95d78f2_d"/>
+         </PartImage>
+      </Group>
+      <Group height="414" name="Breathing Caress &amp; Bilateral Silk Ribs" pivotX="0.5" pivotY="0.5" width="414" x="33" y="33">
+         <Variant duration="1.0" interpolation="LINEAR" mode="AMBIENT" target="alpha" value="0"/>
+         <Variant duration="1.0" interpolation="LINEAR" mode="AMBIENT" target="scaleY" value="0.92"/>
+         <Variant duration="1.0" interpolation="LINEAR" mode="AMBIENT" target="scaleX" value="0.92"/>
+         <Variant duration="1.0" interpolation="LINEAR" mode="AMBIENT" target="y" value="47.4"/>
+         <Group height="298" name="Wish Silk Rib 1" pivotX="0.5" pivotY="0.5" width="298" x="58" y="58">
+            <PartDraw alpha="249" height="298" width="298" x="0" y="0">
+               <Transform target="alpha" value="((0.36 + (0.62 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0))))))))) * 255"/>
+               <Arc height="298.0" width="298.0" centerX="149.0" centerY="149.0" endAngle="287.0" startAngle="233.0">
+                  <Stroke cap="ROUND" color="#FF4E7B94" thickness="3.3000002"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="328" name="Wish Silk Rib 2" pivotX="0.5" pivotY="0.5" width="328" x="43" y="43">
+            <PartDraw alpha="241" height="328" width="328" x="0" y="0">
+               <Transform target="alpha" value="((0.36 + (0.62 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0) - 0.07)))))))))) * 255"/>
+               <Arc height="328.0" width="328.0" centerX="164.0" centerY="164.0" endAngle="278.0" startAngle="242.0">
+                  <Stroke cap="ROUND" color="#FF6B838E" thickness="3.2250001"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="356" name="Wish Silk Rib 3" pivotX="0.5" pivotY="0.5" width="356" x="29" y="29">
+            <PartDraw alpha="219" height="356" width="356" x="0" y="0">
+               <Transform target="alpha" value="((0.36 + (0.62 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0) - 0.14)))))))))) * 255"/>
+               <Arc height="356.0" width="356.0" centerX="178.0" centerY="178.0" endAngle="274.0" startAngle="246.0">
+                  <Stroke cap="ROUND" color="#FF9C7A62" thickness="3.1499999"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="385" name="Wish Silk Rib 4" pivotX="0.5" pivotY="0.5" width="385" x="14" y="14">
+            <PartDraw alpha="188" height="385" width="385" x="0" y="0">
+               <Transform target="alpha" value="((0.36 + (0.62 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0) - 0.21)))))))))) * 255"/>
+               <Arc height="385.0" width="385.0" centerX="192.5" centerY="192.5" endAngle="281.0" startAngle="239.0">
+                  <Stroke cap="ROUND" color="#FFB0724B" thickness="3.0749998"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="414" name="Wish Silk Rib 5" pivotX="0.5" pivotY="0.5" width="414" x="0" y="0">
+            <PartDraw alpha="153" height="414" width="414" x="0" y="0">
+               <Transform target="alpha" value="((0.36 + (0.62 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0) - 0.28)))))))))) * 255"/>
+               <Arc height="414.0" width="414.0" centerX="207.0" centerY="207.0" endAngle="284.0" startAngle="236.0">
+                  <Stroke cap="ROUND" color="#FFBE774C" thickness="3.0"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="298" name="Wish Silk Rib 6" pivotX="0.5" pivotY="0.5" width="298" x="58" y="58">
+            <PartDraw alpha="249" height="298" width="298" x="0" y="0">
+               <Transform target="alpha" value="((0.36 + (0.62 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0))))))))) * 255"/>
+               <Arc height="298.0" width="298.0" centerX="149.0" centerY="149.0" endAngle="483.0" startAngle="437.0">
+                  <Stroke cap="ROUND" color="#FF4E7B94" thickness="3.3000002"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="328" name="Wish Silk Rib 7" pivotX="0.5" pivotY="0.5" width="328" x="43" y="43">
+            <PartDraw alpha="241" height="328" width="328" x="0" y="0">
+               <Transform target="alpha" value="((0.36 + (0.62 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0) - 0.07)))))))))) * 255"/>
+               <Arc height="328.0" width="328.0" centerX="164.0" centerY="164.0" endAngle="476.0" startAngle="444.0">
+                  <Stroke cap="ROUND" color="#FF6B838E" thickness="3.2250001"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="356" name="Wish Silk Rib 8" pivotX="0.5" pivotY="0.5" width="356" x="29" y="29">
+            <PartDraw alpha="219" height="356" width="356" x="0" y="0">
+               <Transform target="alpha" value="((0.36 + (0.62 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0) - 0.14)))))))))) * 255"/>
+               <Arc height="356.0" width="356.0" centerX="178.0" centerY="178.0" endAngle="490.0" startAngle="430.0">
+                  <Stroke cap="ROUND" color="#FF9C7A62" thickness="3.1499999"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="385" name="Wish Silk Rib 9" pivotX="0.5" pivotY="0.5" width="385" x="14" y="14">
+            <PartDraw alpha="188" height="385" width="385" x="0" y="0">
+               <Transform target="alpha" value="((0.36 + (0.62 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0) - 0.21)))))))))) * 255"/>
+               <Arc height="385.0" width="385.0" centerX="192.5" centerY="192.5" endAngle="485.0" startAngle="435.0">
+                  <Stroke cap="ROUND" color="#FFB0724B" thickness="3.0749998"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="414" name="Wish Silk Rib 10" pivotX="0.5" pivotY="0.5" width="414" x="0" y="0">
+            <PartDraw alpha="153" height="414" width="414" x="0" y="0">
+               <Transform target="alpha" value="((0.36 + (0.62 * ((0.5 - (0.5 * cos((6.283185307179586 * (((((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0) - 0.28)))))))))) * 255"/>
+               <Arc height="414.0" width="414.0" centerX="207.0" centerY="207.0" endAngle="475.0" startAngle="445.0">
+                  <Stroke cap="ROUND" color="#FFBE774C" thickness="3.0"/>
+               </Arc>
+            </PartDraw>
+         </Group>
+         <Group height="83" name="Heart Blush Threshold Bloom" pivotX="0.5" pivotY="0.5" width="82" x="166" y="228">
+            <PartDraw alpha="81" height="83" width="82" x="0" y="0">
+               <Transform target="alpha" value="((0.24 + (0.72 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((((round([HEART_RATE])) - 50.0)) / 90.0), 1000000000000000000.0))))) * 255"/>
+               <Ellipse height="83.0" width="82.0" x="0.0" y="0.0">
+                  <Fill color="#FFD9653F">
+                     <RadialGradient colors="#C2D9653F #BADA6842 #B3DB6C45 #ABDC6F48 #A3DE734C #9CDF764F #94E07A52 #8CE17D55 #84E28158 #7DE3845B #75E5885F #6DE68B62 #66E78F65 #5EE89268 #55E99A73 #4BEAA37E #42EBAB89 #38ECB494 #2FEEBC9F #26EFC4AA #1CF0CDB5 #13F1D5C0 #09F2DECB #00F3E6D6" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="40.799995" centerY="40.800003" radius="40.800003"/>
+                  </Fill>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="102" name="Cool Inhale Tangent Veil - automation" pivotX="0.5000003" pivotY="0.5039215" width="102" x="156" y="218">
+            <Transform mode="TO" target="y" value="251 + (((-0.21 * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))))) / 2.0) * 480 + -33.0"/>
+            <Group height="102" name="Cool Inhale Tangent Veil" pivotX="0.5" pivotY="0.5" width="102" x="0" y="0">
+               <PartDraw alpha="219" height="102" width="102" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.62 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) * 255"/>
+                  <Ellipse height="102.0" width="102.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-51.00003) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.00003"/>
+                     <Transform target="width" value="((50.99997) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.00003) - ((-51.00003) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.00003)"/>
+                     <Transform target="y" value="(-51.399994) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.399994"/>
+                     <Transform target="height" value="((50.600006) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.399994) - ((-51.399994) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.399994)"/>
+                     <Fill color="#FF5F98B8">
+                        <RadialGradient colors="#285F98B8 #276099B9 #266099B9 #24619ABA #23619BBA #22629BBB #21639CBB #20639DBC #1E649DBC #1D649EBD #1C659FBD #1B669FBE #1A66A0BE #1867A1BF #1767A1BF #1668A2C0 #1469A3C1 #126AA3C1 #0F6AA4C2 #0D6BA4C2 #0B6CA5C3 #086DA5C3 #066DA6C4 #046EA6C4" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="50.40001" centerY="50.400017" radius="50.400017"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="242" height="102" width="102" x="0" y="0">
+                  <Transform target="alpha" value="((0.3 + (0.65 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) * 255"/>
+                  <Ellipse height="102.0" width="102.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-51.00003) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.00003"/>
+                     <Transform target="width" value="((50.99997) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.00003) - ((-51.00003) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.00003)"/>
+                     <Transform target="y" value="(-51.399994) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.399994"/>
+                     <Transform target="height" value="((50.600006) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.399994) - ((-51.399994) * ((0.42 + (0.72 * (0.5 - (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 51.399994)"/>
+                     <Stroke cap="BUTT" color="#FF4882A3" thickness="2.625"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="61" name="Warm Exhale Tangent Veil - automation" pivotX="0.5" pivotY="0.49836054" width="60" x="177" y="239">
+            <Transform mode="TO" target="y" value="272 + (((0.125 * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))))) / 2.0) * 480 + -33.0"/>
+            <Group height="61" name="Warm Exhale Tangent Veil" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+               <PartDraw alpha="61" height="61" width="60" x="0" y="0">
+                  <Transform target="alpha" value="((0.24 + (0.64 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) * 255"/>
+                  <Ellipse height="61.0" width="60.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-30.0) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.0"/>
+                     <Transform target="width" value="((30.0) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.0) - ((-30.0) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.0)"/>
+                     <Transform target="y" value="(-30.399994) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.399994"/>
+                     <Transform target="height" value="((30.600006) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.399994) - ((-30.399994) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.399994)"/>
+                     <Fill color="#FFDE7C4B">
+                        <RadialGradient colors="#34DE7C4B #33DF7E4D #31DF7F4F #30E08151 #2EE08253 #2DE18455 #2BE18657 #2AE28759 #28E2895A #27E38A5C #25E38C5E #24E48E60 #22E48F62 #21E59164 #1FE59266 #1EE69468 #1BE7966B #18E7996E #15E89B70 #12E99D73 #0EE99F76 #0BEAA279 #08EAA47B #05EBA67E" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="30.0" centerY="30.0" radius="30.0"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="76" height="61" width="60" x="0" y="0">
+                  <Transform target="alpha" value="((0.3 + (0.66 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) * 255"/>
+                  <Ellipse height="61.0" width="60.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-30.0) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.0"/>
+                     <Transform target="width" value="((30.0) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.0) - ((-30.0) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.0)"/>
+                     <Transform target="y" value="(-30.399994) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.399994"/>
+                     <Transform target="height" value="((30.600006) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.399994) - ((-30.399994) * ((0.44 + (0.68 * (0.5 + (0.5 * cos((6.283185307179586 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 30.399994)"/>
+                     <Stroke cap="BUTT" color="#FFD16C3D" thickness="2.625"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="26" name="Tangent Touch Halo - automation" pivotX="0.5" pivotY="0.5153844" width="26" x="194" y="256">
+            <Group height="26" name="Tangent Touch Halo" pivotX="0.5" pivotY="0.5" width="26" x="0" y="0">
+               <PartDraw alpha="56" height="26" width="26" x="0" y="0">
+                  <Transform target="alpha" value="((0.22 + (0.74 * (0.5 - (0.5 * cos((12.566370614359172 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) * 255"/>
+                  <Ellipse height="26.0" width="26.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-13.0) * ((0.78 + (0.48 * (0.5 - (0.5 * cos((12.566370614359172 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 13.0"/>
+                     <Transform target="width" value="((13.0) * ((0.78 + (0.48 * (0.5 - (0.5 * cos((12.566370614359172 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 13.0) - ((-13.0) * ((0.78 + (0.48 * (0.5 - (0.5 * cos((12.566370614359172 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 13.0)"/>
+                     <Transform target="y" value="(-13.399994) * ((0.78 + (0.48 * (0.5 - (0.5 * cos((12.566370614359172 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 13.399994"/>
+                     <Transform target="height" value="((12.600006) * ((0.78 + (0.48 * (0.5 - (0.5 * cos((12.566370614359172 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 13.399994) - ((-13.399994) * ((0.78 + (0.48 * (0.5 - (0.5 * cos((12.566370614359172 * (((((([SECOND] * 1000.0) + [MILLISECOND])) % 12000.0)) / 12000.0)))))))) + 13.399994)"/>
+                     <Stroke cap="BUTT" color="#FFD67746" thickness="2.25"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="10" name="Tangent Kiss Chaton" pivotX="0.5" pivotY="0.5" width="10" x="202" y="264">
+            <PartDraw alpha="255" height="10" width="10" x="0" y="0">
+               <Ellipse height="10.0" width="10.0" x="0.0" y="0.0">
+                  <Fill color="#FFFFF9F2"/>
+               </Ellipse>
+            </PartDraw>
+            <PartDraw alpha="249" height="10" width="10" x="0" y="0">
+               <Ellipse height="10.0" width="10.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FFAE6D42" thickness="2.1"/>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+         <Group height="27" name="Upper Margin Date Signature" pivotX="0.5" pivotY="0.5" width="144" x="135" y="-1">
+            <Group height="27" name="Upper Margin Date Signature - fill" width="144" x="0" y="0">
+               <PartText alpha="234" height="27" width="144" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF573F30" family="cormorant_infant_600_v22" size="20">
+                        <Upper>
+                           <Template>%s  %s
+                              <Parameter expression="[DAY_OF_WEEK_S]"/>
+                              <Parameter expression="[DAY]"/>
+                           </Template>
+                        </Upper>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="480" name="Upper Chapter Single Minute Ticks" width="480" x="0" y="0">
+         <Transform mode="TO" target="y" value="-52.8"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="228" name="Upper Chapter Single Minute Ticks - 0" width="228" x="126" y="126">
+            <Image resource="ecdbda8aa94e4bf5b39ba948481e36cd_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Upper Chapter Five Minute Bars" width="480" x="0" y="0">
+         <Transform mode="TO" target="y" value="-52.8"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="10" name="Upper Chapter Five Minute Bars - 0" width="4" x="238" y="125">
+            <Image resource="f76f47f4de4f4a809215da87116b24d4_d"/>
+         </PartImage>
+         <PartImage height="10" name="Upper Chapter Five Minute Bars - 1" width="8" x="181" y="140">
+            <Image resource="2d4fcf87ed2d483c88a53db5e3923b88_d"/>
+         </PartImage>
+         <PartImage height="10" name="Upper Chapter Five Minute Bars - 2" width="8" x="291" y="140">
+            <Image resource="a28b386ed6164a348a059a2eae632000_d"/>
+         </PartImage>
+         <PartImage height="8" name="Upper Chapter Five Minute Bars - 3" width="10" x="140" y="181">
+            <Image resource="620769d4ae6043e8a26145666f509c37_d"/>
+         </PartImage>
+         <PartImage height="8" name="Upper Chapter Five Minute Bars - 4" width="10" x="330" y="181">
+            <Image resource="0c5a50816dfb484eb13d08f6dad5c0e4_d"/>
+         </PartImage>
+         <PartImage height="4" name="Upper Chapter Five Minute Bars - 5" width="10" x="125" y="238">
+            <Image resource="ffc39e57b08449dfa8ebed0445df5adb_d"/>
+         </PartImage>
+         <PartImage height="4" name="Upper Chapter Five Minute Bars - 6" width="10" x="345" y="238">
+            <Image resource="ddda24e54f0b416e839a7a461a5c66c7_d"/>
+         </PartImage>
+         <PartImage height="8" name="Upper Chapter Five Minute Bars - 7" width="10" x="140" y="291">
+            <Image resource="035d4ff6f6bf473dba014fdecba785f3_d"/>
+         </PartImage>
+         <PartImage height="8" name="Upper Chapter Five Minute Bars - 8" width="10" x="330" y="291">
+            <Image resource="e9eb79567a2a48fd9206372e9ffe16e9_d"/>
+         </PartImage>
+         <PartImage height="10" name="Upper Chapter Five Minute Bars - 9" width="8" x="181" y="330">
+            <Image resource="09c27b7adf8e44d2898732c33928320f_d"/>
+         </PartImage>
+         <PartImage height="10" name="Upper Chapter Five Minute Bars - 10" width="8" x="291" y="330">
+            <Image resource="7c31b58522004d69885a34ecf8dc0db9_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Upper Chapter Serif Numerals" width="480" x="0" y="0">
+         <Transform mode="TO" target="y" value="-52.8"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="18" name="Upper Chapter Serif Numerals - 0" width="22" x="229" y="151">
+            <Image resource="cd242b48ed8945399039c10538a88894_d"/>
+         </PartImage>
+         <PartImage height="18" name="Upper Chapter Serif Numerals - 1" width="21" x="190" y="162">
+            <Image resource="6c031cfcb71c4bda9806b6da49da7e10_d"/>
+         </PartImage>
+         <PartImage height="18" name="Upper Chapter Serif Numerals - 2" width="10" x="275" y="162">
+            <Image resource="3a09880ffac84ca1b14a0e282bd66554_d"/>
+         </PartImage>
+         <PartImage height="18" name="Upper Chapter Serif Numerals - 3" width="11" x="304" y="190">
+            <Image resource="47b34f0a4be743308bddb56e576599c2_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 4" width="23" x="160" y="191">
+            <Image resource="0f4d261877b74f3ea4eeced26966ba5a_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 5" width="12" x="155" y="230">
+            <Image resource="f12ad23abfc54bf89d9a3fee5a953d8f_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 6" width="11" x="315" y="230">
+            <Image resource="86a4b9aa64474209a26c76544595fd8e_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 7" width="13" x="165" y="270">
+            <Image resource="8ddecdc20216426cbe963a851938ed9e_d"/>
+         </PartImage>
+         <PartImage height="18" name="Upper Chapter Serif Numerals - 8" width="12" x="304" y="270">
+            <Image resource="dd138710fb684604aba62b13bb5e2c30_d"/>
+         </PartImage>
+         <PartImage height="20" name="Upper Chapter Serif Numerals - 9" width="11" x="274" y="299">
+            <Image resource="b7711174395443ad8a239ef06931768a_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 10" width="11" x="194" y="300">
+            <Image resource="fe9f883e0cf849b583d04f228154d867_d"/>
+         </PartImage>
+         <PartImage height="19" name="Upper Chapter Serif Numerals - 11" width="12" x="234" y="310">
+            <Image resource="60b88892956f4410a8df72634df6b9a4_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Lower Court Five Second Ticks" width="480" x="0" y="0">
+         <Transform mode="TO" target="y" value="124.799995"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="7" name="Lower Court Five Second Ticks - 0" width="5" x="209" y="187">
+            <Image resource="32f785dde9934f7a838b39ec7daa222b_d"/>
+         </PartImage>
+         <PartImage height="7" name="Lower Court Five Second Ticks - 1" width="5" x="266" y="187">
+            <Image resource="e4c6879de15c43d5a0481b83dc658658_d"/>
+         </PartImage>
+         <PartImage height="5" name="Lower Court Five Second Ticks - 2" width="7" x="187" y="209">
+            <Image resource="ff79b0fc762e414d93fb1bd689804171_d"/>
+         </PartImage>
+         <PartImage height="5" name="Lower Court Five Second Ticks - 3" width="7" x="286" y="209">
+            <Image resource="3bbe19edf06c4f77bf5c7357fc453000_d"/>
+         </PartImage>
+         <PartImage height="5" name="Lower Court Five Second Ticks - 4" width="7" x="187" y="266">
+            <Image resource="8f8cb1d4e70d4d53b8ec02744db28b87_d"/>
+         </PartImage>
+         <PartImage height="5" name="Lower Court Five Second Ticks - 5" width="7" x="286" y="266">
+            <Image resource="471746dfa05f47059c8575ca3a152c70_d"/>
+         </PartImage>
+         <PartImage height="7" name="Lower Court Five Second Ticks - 6" width="5" x="209" y="286">
+            <Image resource="a1b522de674b416180b746fb17dbf4f3_d"/>
+         </PartImage>
+         <PartImage height="7" name="Lower Court Five Second Ticks - 7" width="5" x="266" y="286">
+            <Image resource="70c23c3046264a97b3b6fc5948026745_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Lower Court Cardinal Ticks" width="480" x="0" y="0">
+         <Transform mode="TO" target="y" value="124.799995"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="4" name="Lower Court Cardinal Ticks - 0" width="9" x="179" y="238">
+            <Image resource="d87994c47725429dbc4d5b45146ac0e6_d"/>
+         </PartImage>
+         <PartImage height="4" name="Lower Court Cardinal Ticks - 1" width="9" x="292" y="238">
+            <Image resource="f79b90a432fb4d07923e6739fbf176da_d"/>
+         </PartImage>
+         <PartImage height="9" name="Lower Court Cardinal Ticks - 2" width="4" x="238" y="292">
+            <Image resource="deada32bef734195ab937a2c3e84ae0c_d"/>
+         </PartImage>
+      </Group>
+      <Group height="82" name="Lower Tangent Seconds Needle" pivotX="0.5" pivotY="0.69512194" width="16" x="232" y="183">
+         <Transform mode="TO" target="angle" value="([SECOND]/60) * 360"/>
+         <Transform mode="TO" target="y" value="307.8"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="79" name="Lower Tangent Seconds Needle - 0" width="12" x="2" y="2">
+            <Image resource="4e03eb399e384f47927bfe9d575c0751_d"/>
+         </PartImage>
+      </Group>
+      <Group height="102" name="Eccentric Breguet Hour Hand" pivotX="0.4642857" pivotY="0.7352941" width="28" x="227" y="165">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Transform mode="TO" target="y" value="112.2"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="97" name="Eccentric Breguet Hour Hand - 0" width="25" x="1" y="4">
+            <Image resource="406712b473324c0bafef2a5f2a18ca11_d"/>
+         </PartImage>
+      </Group>
+      <Group height="141" name="Eccentric Breguet Minute Hand" pivotX="0.44444445" pivotY="0.78014183" width="27" x="228" y="130">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Transform mode="TO" target="y" value="77.2"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="136" name="Eccentric Breguet Minute Hand - 0" width="25" x="1" y="4">
+            <Image resource="fc66f4048c1844758337aada1a177891_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>

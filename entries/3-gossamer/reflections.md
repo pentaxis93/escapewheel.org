@@ -1,0 +1,5 @@
+Gossamer sets two tangent circles on one vertical line. Marrow and Interval leave space between their dials, while Meniscus and Cupel let the fields overlap. Tryst's circles come together and part again at a meal. Here the hour-and-minute dial and the seconds dial hold their meeting point, and the two translucent breath rings swell in turn around the same point. The cool ring rises as the warm ring recedes.
+
+The letter wheel gives that contact a rhythm. The wish takes each letter's opposite halfway around the wheel, and those positions set the sweeps of ten ribs, five on either side. Their color strengthens from the inner ribs out on each breath. The opening formula takes the distance between neighbors, including the last and first, and sets the starts of seven bronze arcs below the seconds dial.
+
+The light changes with the motion. Quick set its hour wells in dark stone. Gossamer opens on an almond plate, silver-pearl above the join and peach below it. Tide Basin takes in a swell, and Diastole draws its twelve currents inward. Here the two-way movement stays at the surface, and the heart rate changes the strength of the blush at the join.

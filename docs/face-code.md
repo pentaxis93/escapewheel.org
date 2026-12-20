@@ -105,6 +105,7 @@ bears 9:
 | 2 | `faces/calx/` | original |
 | 3 | `faces/tide-basin/` | re-send |
 | 3 | `faces/diastole/` | original |
+| 3 | `faces/gossamer/` | original |
 | 4 | `faces/meniscus/` | original |
 | 4 | `faces/lamina/` | original |
 | 5 | `faces/nadir/` | original |
@@ -126,9 +127,10 @@ package from the face's design each time it sends the face to a watch. An
 original is the package the watch already held, and a re-send is one Pujie
 built anew for the copy.
 
-Eight faces read data from the watch. Panthera reads its battery, heart
-rate, and steps, drawn as three arcs. Marrow, Quick, Diastole, and Tryst read
-heart rate alone. Lamina and Camber read steps alone. Camber varies the
+Nine faces read data from the watch. Panthera reads its battery, heart
+rate, and steps, drawn as three arcs. Marrow, Quick, Diastole, Tryst, and Gossamer read
+heart rate alone. On Gossamer, it sets the opacity of the blush where
+the two dials meet. Lamina and Camber read steps alone. Camber varies the
 opacity of a halo around the balance jewel with the step count. Sinew's two
 subdials read heart rate and steps. Panthera's manifest
 gives the browser its sample values, read once from the watch's drawing of
@@ -140,7 +142,10 @@ chosen value. The operator holds these readings not to be sensitive.
 
 The browser draws a kept face with [wff_web](https://github.com/PatrickAuld/wff_web)
 at `1c3729334c64ef44476de00b2c793a0ba5df8cfb`, kept in `vendor/wff_web/`.
-There are no departures from it: no kept patch.
+A [kept patch](../vendor/wff_web/patches/0001-keep-active-scale-for-ambient-variants.md)
+restores the default active scale when an ambient variant sets it and
+the group leaves the active value implicit. It brings in the attribute
+defaults that upstream added after the pin.
 
 [`proof/index.html`](../proof/index.html) is the page that draws a face. It
 has three modes:
@@ -226,7 +231,8 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
   Manrope, Isobar carries IBM Plex Sans, Diastole carries Fraunces
   and Spectral, Lamina carries Outfit, Tryst carries Bodoni Moda for
   its upper date readout, and Camber carries Barlow Semi Condensed Bold
-  for its hour numeral. Quick carries Sora Bold for the current hour.
+  for its hour numeral. Quick carries Sora Bold for the current hour. Gossamer carries
+  Cormorant Infant SemiBold for the day and date.
   Efflux, Interval, and Tincture carry their numerals as images in both
   modes. Sinew carries its gauge labels as images. The gap check finds
   no font that a kept face names without carrying it. Babbie has no
@@ -234,7 +240,8 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
 - **The licenses are clear.** Roboto is under the Apache License 2.0, and
   Montserrat, DM Mono, Cormorant Garamond, Cinzel, Jost, DM Serif Display,
   Albert Sans, Manrope, IBM Plex Sans, Fraunces, Spectral, Outfit,
-  Bodoni Moda, Barlow Semi Condensed Bold, and Sora Bold are under the
+  Bodoni Moda, Barlow Semi Condensed Bold, Sora Bold, and
+  Cormorant Infant SemiBold are under the
   SIL Open Font License 1.1, which allows them to be published with the
   face. Pujie's terms leave users all rights to what they make, so a face
   the operator made in Pujie's app is their own and clear to publish.
