@@ -40,26 +40,26 @@ Date: 2026-12-20
 ## What the plan settles
 
 The design left four things to the plan. Each is settled here, with its
-reason.
+reason; the first was settled by the liaison, as approver, on the plan's
+review.
 
 1. **The moon's patch is built whatever Pujie's export proves to be.**
-   The design keeps the patch for the case where Pujie's lunar binding
-   exports as a `MOON_PHASE_*` source, and asks the plan to establish
-   which case holds. Pujie's export can be read only through Pujie on
-   the operator's phone, and the brief puts any such reading in the
-   operator's hands with nothing waiting on it, so the plan cannot read
-   it. What can be read settles the choice: the Watch Face Format's only
-   lunar sources are `MOON_PHASE_POSITION`, `MOON_PHASE_TYPE`, and
-   `MOON_PHASE_TYPE_STRING`, which the watch computes from the date;
-   `tools/site/src/package.rs` already reads `MOON_PHASE_` as computed
-   from the date; and `wff_web` at the pin names none of them, so a face
-   reading them waits at the keep gate today. Built now, the patch makes
-   the renderer true to the format for any face that reads the format's
-   own moon sources, and a face that binds the moon by an expression on
-   the time draws as it does today. Without it, the first circle that
-   binds the moon would find its face held at sealing. The patch finds
-   the true new moon, since a mean month can miss the day near one, and
-   is dropped when upstream draws the moon.
+   The design first kept the patch for the case where Pujie's lunar
+   binding exports as a `MOON_PHASE_*` source, and asked the plan to
+   establish which case holds. Pujie's export answers only through Pujie
+   on the operator's phone, so the plan could not. The plan's review
+   (F1) put the choice to the liaison, who as approver amended the
+   design on 2026-12-20: the patch is built unconditionally, computing
+   the true new moon and tested against a published phase table, and
+   the moon's completion item is that a face reading the format's
+   `MOON_PHASE_*` sources passes the keep gate and is drawn from the date
+   on the site. The liaison's reason: the format's only moon sources are
+   computed from the date, so the patch keeps the renderer true to the
+   format under ADR 0004 whatever the export is, costs nothing if Pujie
+   uses a time expression, and keeps the first moon face from being held
+   at its keep gate. The patch finds the true new moon, since a mean
+   month can miss the day near one, and is dropped when upstream draws
+   the moon.
 2. **Other readers of the changed names.** At `59eb539a`, `git grep`
    finds `Tactile Interaction`, `Kinetic & Live-Signal Physics`,
    `listTapActions`, `tapAction`, and `complication` slots only in

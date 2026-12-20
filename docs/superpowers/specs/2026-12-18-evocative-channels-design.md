@@ -3,7 +3,7 @@
 Date: 2026-12-18
 Slug: evocative-channels
 Home: escapewheel.org
-Status: Derived with the operator in the chair (2026-12-20), from the liaison's brief of 2026-12-18, on Gemini in the Gemini app (the export does not name the model). Reviewed 2026-12-20 by claude-opus-5-5 against escapewheel.org at `59eb539ad525`: 18 findings, 2 of them blocking. Approved 2026-12-20 by the liaison with a triage of every finding. Filed 2026-12-20 with that triage written into the body, which now agrees with it throughout; "The outside review" keeps the findings and their resolutions as the record.
+Status: Derived with the operator in the chair (2026-12-20), from the liaison's brief of 2026-12-18, on Gemini in the Gemini app (the export does not name the model). Reviewed 2026-12-20 by claude-opus-5-5 against escapewheel.org at `59eb539ad525`: 18 findings, 2 of them blocking. Approved 2026-12-20 by the liaison with a triage of every finding. Filed 2026-12-20 with that triage written into the body, which now agrees with it throughout; "The outside review" keeps the findings and their resolutions as the record. Amended 2026-12-20 by the liaison, as approver, on the plan's review: the moon's patch is built whatever Pujie's export proves to be (T6, #17).
 
 Sources read at:
 - `escapewheel.org` at `0d1f6dd593a3` on `main`, by the designer. `main` has since moved to `59eb539a`; the review and the filing read that commit.
@@ -78,7 +78,7 @@ This change brings the craft, the repository's capture check, and the site's ren
 - Leave no pointer to `listTapActions`, `tapAction`, or Wear OS `complication` slots as a tool in `pujie-sigils/SKILL.md` or `references/style_atlas.md`, and frame every named Pujie tag in the atlas as an example confirmed in `listDataTags`.
 - Narrow `PERSONAL_SOURCES` in `tools/check/src/personal.rs` to `COMPLICATION`, `UNREAD_`, and `NOTIFICATION`, and drop `NOT_SENSITIVE`, so that every face published today stays clear and a face reading received channels passes the keep gate.
 - Leave `tools/check/src/gap.rs`, `site/face.js`, and the sample-data serializer unchanged in behavior, and give `gap::tests` explicit assertions for the device-data prefixes this design relies on.
-- Draw the moon's phase on the site from the date, by a kept `wff_web` patch, where Pujie's lunar binding exports as a `MOON_PHASE_*` source.
+- Draw the moon's phase on the site from the date, by a kept `wff_web` patch that computes the format's `MOON_PHASE_*` sources from the true new moon.
 - Correct the repository's readers of the changed rules (`docs/face-code.md`, `docs/new-entry.md`) and record the decision in a new ADR.
 
 ## Design
@@ -363,7 +363,7 @@ fn is_personal(source: &str) -> bool {
 
 **`tools/check/src/gap.rs`** changes in its tests alone. `DEVICE_DATA` already classifies `BATTERY_`, `STEP_`, `HEART_RATE`, `WEATHER`, `COMPLICATION`, `SENSOR_`, `ACCELEROMETER_`, `UNREAD_`, and `NOTIFICATION` as device data, "a known kind of difference, not a gap". `gap::tests` today asserts only `STEP_COUNT` among them, so it gains explicit assertions that `WEATHER.*`, `ACCELEROMETER_*`, `SENSOR_*`, `HEART_RATE`, and `BATTERY_*` sources are device data. An element or source a future face emits that `wff_web` does not cover and `DEVICE_DATA` does not name is reported when the face is unpacked, and is met then against `vendor/wff_web`.
 
-**The moon's phase.** The format's moon sources are `MOON_PHASE_POSITION` (whole days since the new moon, 0 to 28), `MOON_PHASE_TYPE` (eight phases, 0 to 7), and `MOON_PHASE_TYPE_STRING`, which the watch computes from the date. Today a face reading them fails the keep gate: `gap.rs` does not count them as device data, its own test asserts `MOON_PHASE` as a gap, and `wff_web`, which names no moon source, draws an unknown source at 0. Under ADR 0004 and Decision 3, a value the watch computes from the date is computed on the site rather than frozen in sample data. Where Pujie's lunar binding exports as a `MOON_PHASE_*` source [unverified], a kept `wff_web` patch, by the face-code rule on kept patches (`vendor/wff_web/README.md`), computes the three sources from the date, and the coverage list remade from the patched source takes `MOON_PHASE_` out of the gaps. Where it exports as an expression on the time, nothing is needed. Which applies is the plan's to establish.
+**The moon's phase.** The format's moon sources are `MOON_PHASE_POSITION` (whole days since the new moon, 0 to 28), `MOON_PHASE_TYPE` (eight phases, 0 to 7), and `MOON_PHASE_TYPE_STRING`, which the watch computes from the date. Today a face reading them fails the keep gate: `gap.rs` does not count them as device data, its own test asserts `MOON_PHASE` as a gap, and `wff_web`, which names no moon source, draws an unknown source at 0. Under ADR 0004 and Decision 3, a value the watch computes from the date is computed on the site rather than frozen in sample data. A kept `wff_web` patch, by the face-code rule on kept patches (`vendor/wff_web/README.md`), computes the three sources from the date, by the days since the true new moon, tested against a published table of the moon's phases, and the coverage list remade from the patched source takes `MOON_PHASE_` out of the gaps. The patch is made whatever Pujie's lunar binding exports [unverified]: since the format's only moon sources are computed from the date, it keeps the renderer true to the format for any face that reads them, and a face that binds the moon by an expression on the time draws as it does today.
 
 **`tools/site/src/package.rs`**, `reads()`, writes the Installation page's line saying what a face reads, and refuses a face whose code reads a source in no family of `FAMILIES` or holds an element in neither of its element lists. It knows `WEATHER` ("weather"), `ACCELEROMETER_` and the `Gyro` element ("motion"), and `MOON_PHASE_` (read as computed from the date), and no `SENSOR_` family. The format's reference names no `SENSOR_` source, so this design adds no word for one: a face that someday reads a `SENSOR_*` source is refused by the site check until its family gets a word, by the routine in `docs/site.md`. Clearing `SENSOR_` in `personal.rs` stands, and takes effect for a face once that word exists.
 
@@ -465,7 +465,7 @@ A face evokes; it never asks the wearer to act.
   rules govern the faces built after the craft change reaches the circle.
 ```
 
-The ADR's last sentence on the moon follows what the plan establishes in 3.4: where no patch is needed, the build words it to match. The README's ADR index gains its row.
+The README's ADR index gains its row.
 
 ## Tests
 
@@ -477,7 +477,7 @@ The commands are those of `docs/new-entry.md`: `cargo test -p face-check`, then 
    - `personal::tests::heart_rate_and_steps_leave_captures_clear` is replaced by a test that `HEART_RATE`, `STEP_COUNT`, `STEP_GOAL`, `STEP_PERCENT`, `WEATHER.TEMPERATURE`, `WEATHER.CONDITION`, `WEATHER.IS_DAY`, `ACCELEROMETER_ANGLE_X`, and a source under `SENSOR_` give an empty `personal_sources` and `captures_clear() == true`. `STEP_PERCENT` is asserted by name. The `SENSOR_` fixture's name is arbitrary under its prefix, and the test says so.
    - `personal::tests::complications_and_personal_sources_are_found` keeps its assertions and gains `COMPLICATION.TEXT` and a `NOTIFICATION`-prefixed source, each making `captures_clear()` false, beside the `ComplicationSlot` and `UNREAD_NOTIFICATION_COUNT` it holds.
    - `gap::tests` gains assertions that `WEATHER.*`, `ACCELEROMETER_*`, `SENSOR_*`, `HEART_RATE`, and `BATTERY_*` sources are device data and not gaps, while an uncovered source that is not device data is still caught.
-2. **The moon's phase**, where the kept patch applies: the proof page draws a fixture reading `MOON_PHASE_POSITION`, `MOON_PHASE_TYPE`, and `MOON_PHASE_TYPE_STRING` at fixed dates whose phases are known, and the remade coverage list makes a face reading them clear of the gap check.
+2. **The moon's phase:** the patch's unit tests give each source at instants reckoned from a published table of the moon's phases, and the proof page draws a fixture reading `MOON_PHASE_POSITION`, `MOON_PHASE_TYPE`, and `MOON_PHASE_TYPE_STRING` at fixed dates whose phases are known, and the remade coverage list makes a face reading them clear of the gap check.
 3. **Every published face:** `face-check face` and `face-check gap` for every face in `faces/`, and `target/bin/site check`, pass as before, with every face's capture clear.
 4. **The craft, in review:**
    - Every mention in `craft/skills/pujie-sigils/` of a tap action, a setting, a target, or a slot states its boundary positively, and nothing there offers one as a tool, a dimension, or a recipe.
@@ -496,14 +496,14 @@ The commands are those of `docs/new-entry.md`: `cargo test -p face-check`, then 
 
 - **Add:** the ADR drafted in 3.7, with its row in the README's index.
 - **No amendment to ADR 0004:** Decision 3 obeys ADR 0004 as written.
-- **Correct:** `docs/face-code.md`, where it says what is checked of a sitting (lines 59–61) and which faces read the watch (lines 130–139: its "Nine faces read data from the watch" is ten at `59eb539a`, Tincture's battery the one it omits), so that it says a face reading weather or the wrist's motion is kept with no flag, and, where the kept patch applies, names the patch among its departures; `docs/new-entry.md`, where `face` "names any source of a person's own data" (lines 326–328), so that it says which sources those now are.
+- **Correct:** `docs/face-code.md`, where it says what is checked of a sitting (lines 59–61) and which faces read the watch (lines 130–139: its "Nine faces read data from the watch" is ten at `59eb539a`, Tincture's battery the one it omits), so that it says a face reading weather or the wrist's motion is kept with no flag, and names the moon's patch among the renderer's departures; `docs/new-entry.md`, where `face` "names any source of a person's own data" (lines 326–328), so that it says which sources those now are.
 
 ## The parts, in order
 
 1. **Part 1, `escapewheel.org`** (waits on this spec's approval and filing):
    - The craft: `craft/skills/pujie-sigils/SKILL.md` and `references/style_atlas.md` (3.1, 3.2), with Step 6's wording at `59eb539a` kept.
    - The check: `tools/check/src/personal.rs` and its tests, and `gap::tests` (3.3, 3.4).
-   - The moon's phase on the site, by the plan's finding (3.4).
+   - The moon's phase on the site, by a kept `wff_web` patch (3.4).
    - The readers: `docs/face-code.md` and `docs/new-entry.md`, and any other reader the build finds of the changed names.
    - The ADR (3.7).
    - Two neighbors are in flight on the same files. `face-packages-off` edits `tools/check/src/personal.rs`, every `faces/*/manifest.toml`, and the site tools, and claims ADR 0043; the wheel-architecture plan edits `pujie-sigils` (prior faces' Morphology paths, and the hand-offs to the renderer). Whichever change lands second rebases on the first.
@@ -517,7 +517,7 @@ The change is done when all of the following are true:
 - `craft/skills/pujie-sigils/SKILL.md` states, in the craft's positive voice, the evocative principle, the boundary of action with each reason (tap actions, the face's own settings, wearer-entered targets such as step goals and their percentage, complication slots, and notifications, with the watch's system format preferences available), the gyroscope test, build-time discovery from Pujie's live catalogs with no fixed list, Dimension 5 (*Kinetic & Threshold Physics*), Dimension 6 (*Evocative Channels*) joining the Wheel's rotation by each face's reads line and Morphology, and the channels' record in the private notes.
 - `craft/skills/pujie-sigils/references/style_atlas.md` offers no `tapAction`, `listTapActions`, or Wear OS `complication` slot as a tool (Lineages 40, 42, and 44, and `Local Time & Expressions`), frames every named tag as an example confirmed in `listDataTags`, and holds the evocative-channel and wrist-motion idioms under build-time discovery and the gyroscope test.
 - `tools/check/src/personal.rs` clears `WEATHER*`, `ACCELEROMETER_*`, `SENSOR_*`, `HEART_RATE`, and `STEP_*` while complication slots, `COMPLICATION.*`, `UNREAD_*`, and `NOTIFICATION*` stay flagged, with passing tests, and every published face passes as before.
-- A face reading the moon's phase draws it from the date on the site and passes the gap check, or the plan has established that Pujie's lunar binding exports as an expression on the time.
+- A face reading the format's `MOON_PHASE_*` sources passes the keep gate and is drawn from the date on the site.
 - `site/face.js` draws from static sample data alone, with no sensor prompts, pointer parallax, or synthetic tilt drift.
 - The ADR is filed with its index row, `docs/face-code.md` and `docs/new-entry.md` are corrected, Part 1 is merged to `main`, and the first circle that starts at or after its commit reads the changed craft.
 
@@ -530,7 +530,8 @@ Reviewed by claude-opus-5-5 (the model the run's record shows), read-only, again
 - **T3, taken: `STEP_*` in the check.** Removing `STEP_` from `PERSONAL_SOURCES` clears `STEP_PERCENT`, whose value follows from `STEP_COUNT` and `STEP_GOAL`, both clear today. Decision 2's disallowing of `STEP_GOAL` is read as a rule of the craft, because Panthera reads it and published faces stay as they are. The test asserts `STEP_PERCENT` by name. *In the body:* 3.3, Tests 1, and Answered from silence #14 and #15.
 - **T4, taken: weather and a place.** Option B's carve-out is not part of the choice, and the whole `WEATHER` prefix is cleared, on the reading that no format weather source names a place; the filing checked that reading against the format's reference. A face's sample values for weather and the wrist's motion are chosen neutral values, never read from the watch, and the claim of an "existing convention" in Panthera's values is struck. *In the body:* 3.3, 3.5, and #16.
 - **T5, taken: readers the spec missed.** `tools/site/src/package.rs`'s `reads()` knows `WEATHER`, `ACCELEROMETER_`, `Gyro`, and `MOON_PHASE_`, and not `SENSOR_`, so a face reading a `SENSOR_*` source fails the site check. `tools/site/src/served.rs` refuses a text in the face's own font that shows a source whose values the site does not know. `docs/face-code.md` (lines 59–61, 130–139) and `docs/new-entry.md` are readers too. Clearing `SENSOR_` in `personal.rs` stands, and takes effect once a real `SENSOR_` source has a word on the Installation page. *In the body:* 3.4 and The records.
-- **T6, taken another way: the moon's phase.** Moon phase is a channel the operator named, and today it fails the keep gate. A value the watch computes from the date is not frozen in sample data. If Pujie's lunar binding exports as a `MOON_PHASE_*` source, a kept `wff_web` patch computes it from the date and `MOON_PHASE_` leaves the gaps; if it exports as an expression on the time, nothing is needed. Which applies is the plan's to establish. *In the body:* 3.4, Tests 2, and #17.
+- **T6, taken another way: the moon's phase.** Moon phase is a channel the operator named, and today it fails the keep gate. A value the watch computes from the date is not frozen in sample data. If Pujie's lunar binding exports as a `MOON_PHASE_*` source, a kept `wff_web` patch computes it from the date and `MOON_PHASE_` leaves the gaps; if it exports as an expression on the time, nothing is needed. Which applies was left to the plan. *In the body:* 3.4, Tests 2, and #17.
+  *Amended 2026-12-20 by the liaison, as approver, on F1 of the plan's review:* the plan could not establish Pujie's export, which answers only through Pujie on the operator's phone, and the liaison decided that the patch is built whatever the export is, computing the true new moon (Meeus's series) and tested against a published phase table, as the review's F2 asks. The moon's completion item became: a face reading the format's `MOON_PHASE_*` sources passes the keep gate and is drawn from the date on the site. *Reason, the liaison's:* the format's only moon sources are computed from the date, so the patch keeps the renderer true to the format under ADR 0004 whatever Pujie's export is; it costs nothing if Pujie uses a time expression, and it keeps the first moon face from being held at its keep gate; the condition first set cannot be settled from the city, and a probe by the operator's hand would gate the build for a fact that no longer changes the work. This amendment supersedes T6's condition, which is kept above.
 - **T7, taken: the `personal.rs` edit** is named by content, not line numbers, since the block as drafted would not compile over the lines it named. *In the body:* 3.3.
 - **T8, taken: a neighbor in flight.** `face-packages-off` edits `personal.rs`, every `faces/*/manifest.toml`, and the site tools, and claims ADR 0043. This change takes its ADR number at filing, and whichever change lands second rebases on the first. *In the body:* 3.7 and The parts.
 - **T9, taken: sample data.** The serializer is already general (`json_of` in `tools/site/src/source.rs`), so the step to inspect and widen it is struck. A test may cover a check that refuses an unquoted dotted key, which TOML makes a nested table and which is silently dropped today; if one is added, it is listed as an answer from silence. *In the body:* 3.5.
@@ -564,7 +565,7 @@ Approved 2026-12-20 by the liaison, with this triage.
 14. **`STEP_PERCENT` cleared in the check with the rest of `STEP_*`.** *Reason:* Its value follows from `STEP_COUNT` and `STEP_GOAL`, both already clear. *Made by:* the approver (T3).
 15. **Decision 2's disallowing of `STEP_GOAL` kept in the craft, not in the check.** *Reason:* Panthera reads it, and published faces stay as they are. *Made by:* the approver (T3).
 16. **No carve-out for a weather source that names a place.** *Reason:* No format weather source names one, as the format's reference showed at filing; one that did would stay flagged. *Made by:* the approver (T4).
-17. **The moon's phase on the site computed from the date by a kept `wff_web` patch, if Pujie exports it as a `MOON_PHASE_*` source.** *Reason:* ADR 0004 and Decision 3; a value the watch computes from the date is not frozen in sample data. *Made by:* the approver (T6).
+17. **The moon's phase on the site computed from the date by a kept `wff_web` patch, from the true new moon, whatever Pujie's lunar binding exports.** *Reason:* ADR 0004 and Decision 3; a value the watch computes from the date is not frozen in sample data; the format's only moon sources are computed from the date, so the patch keeps the renderer true to the format whatever Pujie's export is, at no cost if Pujie uses a time expression. *Made by:* the approver (T6), amended by the approver on 2026-12-20 from "if Pujie exports it as a `MOON_PHASE_*` source".
 18. **The settings boundary covers the face's own configuration and targets the wearer enters, not the watch's system format preferences.** *Reason:* Five published faces read 12- or 24-hour time, and those preferences ask nothing of the wearer at the face. *Made by:* the approver, as one the operator would have answered (T10).
 19. **`wff_web`'s 0 is the neutral default for an unset watch-supplied source, and a face sets a sample value only where 0 draws wrongly.** *Reason:* It is current practice, and it names who writes the value. *Made by:* the approver (T12).
 
@@ -598,7 +599,7 @@ Two boundaries of the operator's principle were drawn without them; each is answ
 2. Whether Pujie's `setSimulation` can set channel values beyond `time`.
 3. Which format sources or elements Pujie emits when it exports a weather, lunar, or wrist-motion binding (`WEATHER.*`, `MOON_PHASE_*`, `ACCELEROMETER_*`, `<Gyro>`, or expressions on the time).
 
-The craft's text is written so that it holds whatever the first two answers are. The third decides the moon's patch (3.4).
+The craft's text is written so that it holds whatever the first two answers are, and the moon's patch is made whatever the third is (3.4).
 
 ## Mid-session asks
 
@@ -606,7 +607,7 @@ None.
 
 ## Left to the plan
 
-- Establish how Pujie's lunar binding exports (3.4), and plan the kept `wff_web` patch accordingly.
+- Plan the kept `wff_web` patch for the moon (3.4).
 - Find every other reader of the changed names (`Tactile Interaction`, `Kinetic & Live-Signal Physics`, `listTapActions`, `NOT_SENSITIVE`, `PERSONAL_SOURCES`) in `escapewheel.org` and bring it into line.
 - Take the ADR's number at filing, and order Part 1's tasks against the two neighbors in flight.
 - Decide whether to add a check refusing an unquoted dotted key in `[person.sample_data]` (T9), and if it does, list it as an answer from silence.

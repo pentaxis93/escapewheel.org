@@ -53,13 +53,24 @@ Verdict: approvable after the listed changes.
 
 Each finding was checked against the tree before it was decided.
 
-- **F1 (blocking): put to the liaison.** It asks whether building the moon's
-  patch whatever Pujie's export proves to be departs from the design's
-  condition (T6). That is the approver's to decide, and the hand's mail put
-  it with three options: build it unconditionally, as the plan does; gate it
-  on a probe of Pujie's export by the operator's hand; or leave the moon to
-  the first face that binds it. The plan stands as written on this point
-  until the liaison's word, which is recorded here when it comes.
+- **F1 (blocking): put to the liaison, and taken another way by its word.**
+  The finding is right that building the moon's patch whatever Pujie's
+  export proves to be departed from the design's condition (T6), which was
+  the approver's. The hand's mail put it to the liaison with three options:
+  build it unconditionally; gate it on a probe of Pujie's export by the
+  operator's hand; or leave the moon to the first face that binds it. The
+  liaison chose the first on 2026-12-20, computing the true new moon and
+  tested against a published phase table as F2 asks, and amended the
+  design's T6 and its Answered from silence #17 as approver; the moon's
+  completion item became that a face reading the format's `MOON_PHASE_*`
+  sources passes the keep gate and is drawn from the date on the site. Its
+  reason: the format's only moon sources are computed from the date, so the
+  patch keeps the renderer true to the format under ADR 0004 whatever the
+  export is, costs nothing if Pujie uses a time expression, and keeps the
+  first moon face from being held at its keep gate; the condition first set
+  cannot be settled from the city, and a probe by the operator's hand would
+  gate the build for a fact that no longer changes the work. The design
+  carries the amendment, and the plan's "What the plan settles" records it.
 - **F2 (blocking): taken.** The mean month misses the day near a new moon by
   up to about fourteen hours. Task 1.3 now finds the true new moon by the
   largest terms of Meeus's series and tests against published 2024 phase
