@@ -218,6 +218,8 @@ The layout carries these rules:
   `package.apk` and `evidence/` are never copied to the site; an entry and
   the Installation page link a face's package where the forge serves its
   bytes from the repository.
+  (Since 2026-12-20 the repository keeps no package and nothing links one;
+  [ADR 0043](../../adr/0043-the-faces-packages-are-not-published.md).)
 - **A prayer's file is its face's `watchface.xml`, byte for byte,** named by
   its SHA-256 with the extension `.xml`, as Prayer Wheel's `add` names a
   copy. The manifest lists the prayers in the Wheel's order, and each
@@ -1200,6 +1202,10 @@ only be text, so nothing in an entry can stand in for its face.
      its bytes and said to be kept as the record.
      (Since 2026-12-20 the entry names no page in the library, by the
      operator's decision of that day; [ADR 0042](../../adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md).)
+     (Since 2026-12-20 the entry offers no package either: the line leads
+     to the face's place on the Installation page alone, and the
+     repository keeps no package, by the operator's decision of 17:05Z
+     that day; [ADR 0043](../../adr/0043-the-faces-packages-are-not-published.md).)
 
    The code's link carries the face's lineage. How the faces are drawn, and
    by which commit of wff_web, is the colophon's to say.

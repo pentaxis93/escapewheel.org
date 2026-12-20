@@ -377,6 +377,15 @@ target/bin/face-unpack unpack "$s/packages/<face>.apk" "$s/log.masked.txt" faces
 node tools/frames/font-names.mjs faces/<face>/face/assets/font/*
 ```
 
+`unpack` writes the face's tree and manifest and no package: the manifest
+records the package's SHA-256, and the package stays in the sitting, outside
+the repository, which keeps none
+([ADR 0043](adr/0043-the-faces-packages-are-not-published.md)). It refuses a
+package of which the Installation page would say something untrue: one that
+holds more than a face, declares code or a permission, or bears another
+signer than Pujie. Nothing is kept then; tell the liaison, since the page's
+design is the operator's.
+
 `unpack` refuses a face whose code is a kept face's, as it is when the
 watch still wears yesterday's face: it compares the faces' XML with each
 image's name replaced by its content, since Pujie renames a face's images
@@ -400,12 +409,13 @@ Then the kept face is checked:
 
 ```sh
 target/bin/face-check face faces/<face>/face
-target/bin/face-unpack check faces/<face>
+target/bin/face-unpack check faces/<face> "$s/packages/<face>.apk"
 target/bin/face-check gap faces/<face>/face vendor/wff_web/coverage.json
 ```
 
-The first names nothing personal, the second finds the tree faithful to its
-package, and the third finds no font the face names without carrying it.
+The first names nothing personal, the second finds the tree and its
+manifest faithful to the package and nothing else in the face's folder, and
+the third finds no font the face names without carrying it.
 Clear the due name once the face is kept, if it still names this face.
 Keep the assigned inward archive through live verification in step 9.
 The hand can take it again if the work is interrupted.
@@ -737,8 +747,8 @@ the module's head says what it holds. Then run the checks again; the face
 is not published with a font that might lack a letter.
 
 The check also proves that [the Installation page](site.md#the-installation-page)
-can state the new face truly: what its package declares and what its code
-reads. Where it refuses the face, that section says what each refusal asks.
+can state the new face truly: what its package declares, as `unpack`
+recorded it in the face's manifest, and what its code reads. Where it refuses the face, that section says what each refusal asks.
 The page lists the face from the entry alone, with no step of its own.
 
 Read the site's prose once more against the voice reference (`craft/voice/voice.md`),

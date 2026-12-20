@@ -4,7 +4,12 @@ Date: 2026-12-20
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-20.
+
+Amended 2026-12-20 by the operator's decision of 17:05Z, recorded in
+[ADR 0043](0043-the-faces-packages-are-not-published.md): the entry's Installation line no longer gives the package, which the
+repository no longer keeps, and leads to the face's place on the
+Installation page alone. The Consequences below say what held until then.
 
 This supersedes the per-face `library` address of the
 [sigil-library design](../superpowers/specs/2026-11-25-sigil-library-design.md)

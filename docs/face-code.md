@@ -62,10 +62,9 @@ XML file and string of the face.
 
 ## The kept face
 
-`faces/<face>/` holds four things:
+`faces/<face>/` holds three things:
 
-- `package.apk`: the package exactly as copied.
-- `face/`: the tree unpacked from it:
+- `face/`: the tree unpacked from the package copied off the watch:
   - `watchface.xml`: the WFF XML the watch uses;
   - `assets/<type>[-<qualifier>]/`: every resource file, one directory per
     configuration;
@@ -73,7 +72,9 @@ XML file and string of the face.
   - `res/values*/strings.xml`: the string resources;
   - `resources.json`: the map the proof page reads.
 - `manifest.toml`: holds four kinds of record:
-  - the package;
+  - the package: its name and version, its SHA-256, and what the
+    Installation page states of it, the API level it requires, its Watch
+    Face Format version, and its signer;
   - the watch it was copied from;
   - the operator's fields (name, number, kind of copy, configuration, sample
     data and license);
@@ -83,8 +84,25 @@ XML file and string of the face.
   watch and the operator's verdict. The rest of what the comparison produced
   stays with the sitting, outside the repository.
 
-`face-unpack check faces/<face>` makes the tree again from `package.apk` and
-compares it byte for byte. `face-unpack unpack` refuses a package whose face
+The package itself is not kept. Pujie's app built it and Pujie signed it,
+so it is not the Wheel's to publish, and on 2026-12-20 the operator decided
+that the repository and the site keep none
+([ADR 0043](adr/0043-the-faces-packages-are-not-published.md)). The packages
+kept before then are in the history, at the commits before that change. Its
+SHA-256 in the manifest stands for it: the package that hash names is the
+one the tree was unpacked from. `face-unpack unpack` keeps no face whose
+package holds anything but a face, declares code or a permission, or bears
+another signer than Pujie, since the Installation page says so of every
+package.
+
+`face-unpack check faces/<face>` compares the tree with the hash its
+manifest records of each file, and names anything else in the folder, a
+package above all, as extra. Given the package as well,
+`face-unpack check faces/<face> <package.apk>` makes the tree and manifest
+again from it and compares them byte for byte, which proves the manifest's
+SHA-256 and the tree together; the entry routine runs it with the package
+from the sitting, and a face kept before 2026-12-20 can be proven with its
+package from the history. `face-unpack unpack` refuses a package whose face
 is one already kept under another name: two faces are one when their XML is
 the same once each image's name is replaced by its content, so a re-send is
 known as the face it re-sends. Each face bears the number in its entry's

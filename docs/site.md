@@ -398,8 +398,10 @@ An entry holds:
   the art follows it, by their decision of the same day (18:43Z): that the
   art leads never meant that it replaces the page's header. The facts stand
   after the lyrics because the order after the lyrics still runs from what
-  can be checked, and the face's data, its code, its prayer's hash, and its
-  package, is the most checkable thing an entry holds.
+  can be checked, and the face's data, its code and its prayer's hash, is
+  the most checkable thing an entry holds. The data's last line leads to the
+  face's place on the Installation page; no package is offered
+  ([ADR 0043](adr/0043-the-faces-packages-are-not-published.md)).
 
   The facts carry a heading, Facts, that no page shows. It names the block
   for a reader who moves by headings, so that the two lists stand under
@@ -1278,23 +1280,27 @@ Pujie, as the maker of that app, the keeper of the library, and the signer of
 the packages. The colophon names the app as well, as Pujie Watch Faces,
 where it speaks of the style atlas, and any page may name it where that
 helps the reader
-([ADR 0041](adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md)). It also keeps
-each face's package as the record, linked where the forge serves the file's
-bytes, with its SHA-256. Its design, with the operator's decisions behind
-it, is
+([ADR 0041](adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md)). It offers no
+package: the packages are Pujie's, built by its app and signed with its key,
+and since 2026-12-20 neither the site nor the repository keeps one
+([ADR 0043](adr/0043-the-faces-packages-are-not-published.md)). Its design, with the
+operator's decisions behind it, is
 [docs/superpowers/specs/2026-12-01-install-page-design.md](superpowers/specs/2026-12-01-install-page-design.md).
 
 The page has three parts. Its copy is `site/copy/install.md`, the
 operator's to change, and holds no number and no name of a data source.
-Under it the render computes two lists from the packages and the faces'
-code, in `tools/site/src/package.rs`:
+Under it the render computes two lists from the faces' manifests and code,
+in `tools/site/src/package.rs`:
 
 - **Every package:** what the listed packages require of a watch and their
-  format, read from each package's manifest, and that a package holds no
-  code, declares no permission, and is signed by Pujie. A line that two
+  format, and that a package holds no code, declares no permission, and is
+  signed by Pujie. `face-unpack` read these from each package when it kept
+  the face, refused a package of which any is untrue, and wrote the level,
+  the format and the signer into the face's manifest, where the page reads
+  them ([face-code.md](face-code.md#the-kept-face)). A line that two
   packages declare differently leaves this list and stands with each face.
 - **The faces:** each entry whose face is kept, in number order, with what
-  its code reads, its package, and the package's hash.
+  its code reads.
 
 `target/bin/site check` refuses a face the page could not state truly, and
 its message names what to change:
@@ -1312,26 +1318,19 @@ its message names what to change:
   does in Android's reference for the format, then add it to the list it
   belongs in. Where the page has no word for what it reads, as with a
   complication, the page's design changes before the face is published.
-- **A package that is not a face alone:** one whose manifest holds an
+- **A record the page cannot state:** a manifest whose signer is not
+  Pujie, or whose level or format is missing. `face-unpack` writes neither
+  of a package that is not a face alone: one whose manifest holds an
   element Android does not allow a Watch Face Push package, that does not
   declare `hasCode="false"`, that holds a file other than a face's XML,
   images and fonts, or whose certificates bear another name than Pujie's.
   Nothing here is fixed in the site: the package is not one the page
   describes, and the question goes to the operator.
+- **A package in a face's folder.** The repository keeps none, so
+  `face-unpack check`, which `site check` runs on every kept face, names
+  one there as extra.
 
-A package's link is the settings' `raw` and its path, as
-`<raw>/faces/panthera/package.apk`. `raw` is where the forge serves a file
-of the canonical head as its bytes, written with no slash at its end. Nothing checks that the forge still
-answers there, so after a change to the forge's addresses, or to `raw`,
-fetch one package from the live page and compare its hash:
-
-```sh
-curl -s https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head/faces/panthera/package.apk | sha256sum
-```
-
-The page gives no steps for putting a package on a watch by hand. They are
-added only once the operator has tested them on a watch that never held
-the face.
+The page gives no steps for putting a package on a watch by hand.
 
 ## The Approaches page
 

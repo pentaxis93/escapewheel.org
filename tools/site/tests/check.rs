@@ -539,13 +539,13 @@ fn an_entry_whose_code_is_not_kept_has_no_face_and_no_prayer() {
 }
 
 #[test]
-fn the_tree_must_be_faithful_to_its_package() {
+fn the_tree_must_be_the_one_its_manifest_records() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     write(s.path(), "faces/salt-and-void/face/extra.txt", "x\n");
     has(
         s.path(),
-        "faces/salt-and-void: its tree is not faithful to its package (extra: face/extra.txt)",
+        "faces/salt-and-void: its tree is not the one its manifest records (extra: face/extra.txt)",
     );
 }
 
@@ -2035,24 +2035,6 @@ fn a_sign_is_plain_and_names_the_station_once_at_most() {
 }
 
 #[test]
-fn the_forges_raw_address_is_an_https_url() {
-    let s = site();
-    let p = s.path().join("site/site.toml");
-    let settings = fs::read_to_string(&p).unwrap();
-    for bad in [
-        settings.replace("\nraw = \"https://", "\nraw = \"http://"),
-        settings.replace("/head\"\n", "/head/\"\n"),
-    ] {
-        assert_ne!(bad, settings);
-        fs::write(&p, bad).unwrap();
-        has(
-            s.path(),
-            "site/site.toml: raw must be an https URL with no slash at its end, where the forge serves a file's bytes",
-        );
-    }
-}
-
-#[test]
 fn the_security_contact_is_a_uri_and_its_expiry_a_moment() {
     let s = site();
     let p = s.path().join("site/site.toml");
@@ -2174,13 +2156,64 @@ fn the_approaches_copy_holds_the_sentence_checked() {
 
 #[test]
 fn a_face_the_installation_page_cannot_state_truly_is_refused() {
-    // A package that is no package.
+    // A package kept beside the face: the repository keeps none (ADR 0043).
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    write(s.path(), "faces/salt-and-void/package.apk", "not a package");
+    write(s.path(), "faces/salt-and-void/package.apk", "a package");
     has(
         s.path(),
-        "faces/salt-and-void/package.apk: is not a package",
+        "faces/salt-and-void: its tree is not the one its manifest records (extra: package.apk)",
+    );
+
+    // A package anywhere under faces/, in a face's evidence or beside the
+    // faces, whether or not an entry names its face.
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    write(
+        s.path(),
+        "faces/salt-and-void/evidence/copy.apk",
+        "a package",
+    );
+    write(s.path(), "faces/stray.APK", "a package");
+    has(
+        s.path(),
+        "faces/salt-and-void/evidence/copy.apk: the repository keeps no face's package (ADR 0043)",
+    );
+    has(
+        s.path(),
+        "faces/stray.APK: the repository keeps no face's package (ADR 0043)",
+    );
+
+    // A record without the package's hash.
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let p = s.path().join("faces/salt-and-void/manifest.toml");
+    let manifest = fs::read_to_string(&p).unwrap();
+    let line = manifest
+        .lines()
+        .find(|l| l.starts_with("sha256 = "))
+        .unwrap()
+        .to_owned();
+    fs::write(&p, manifest.replacen(&line, "sha256 = \"not a hash\"", 1)).unwrap();
+    has(
+        s.path(),
+        "faces/salt-and-void/manifest.toml: its sha256 \"not a hash\" is not the package's SHA-256 in lowercase hex",
+    );
+
+    // A record of a package that someone else signed.
+    let s = site();
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let p = s.path().join("faces/salt-and-void/manifest.toml");
+    let manifest = fs::read_to_string(&p).unwrap();
+    assert!(manifest.contains("\nsigner = \"Pujie\"\n"), "{manifest}");
+    fs::write(
+        &p,
+        manifest.replace("\nsigner = \"Pujie\"\n", "\nsigner = \"Someone\"\n"),
+    )
+    .unwrap();
+    has(
+        s.path(),
+        "faces/salt-and-void/manifest.toml: its package was signed by \"Someone\", not Pujie, who the Installation page says signed it",
     );
 
     // Code that reads what the page has no word for.

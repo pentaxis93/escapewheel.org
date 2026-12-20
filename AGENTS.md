@@ -59,10 +59,13 @@ cannot be taken back by a later change, so it is kept out from the start.
 
 ## Kept and pinned bytes
 
-- In `faces/<face>/`, `package.apk` and its unpacked `face/` are the bytes
-  copied off the watch, the record an entry and the Installation page rest on.
-  They change only by a new copy from the watch
-  ([docs/face-code.md](docs/face-code.md#the-kept-face)).
+- In `faces/<face>/`, `face/` is the tree unpacked from the package copied
+  off the watch, and `manifest.toml` records that package's SHA-256 and the
+  facts the Installation page states of it: the record an entry and the
+  Installation page rest on. They change only by a new copy from the watch
+  ([docs/face-code.md](docs/face-code.md#the-kept-face)). The package itself
+  is never committed
+  ([ADR 0043](docs/adr/0043-the-faces-packages-are-not-published.md)).
 - `vendor/wff_web/` is the renderer at one commit. Moving it is one
   deliberate change, by [its README](vendor/wff_web/README.md).
 - The site's icons are drawn from the small mark, never edited by hand

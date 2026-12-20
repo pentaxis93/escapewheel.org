@@ -3,6 +3,7 @@ mod support;
 use std::fs;
 
 use face_unpack::arsc::{Table, Value};
+use face_unpack::facts::Facts;
 use face_unpack::tree::{self, Files};
 use face_unpack::watch::Watch;
 use face_unpack::zip::Zip;
@@ -107,8 +108,17 @@ fn seal_package() -> Vec<u8> {
     )
 }
 
+/// What the Installation page states of a made-up package.
+fn facts() -> Facts {
+    Facts {
+        min_sdk: 36,
+        format: "4".into(),
+        signer: "Pujie".into(),
+    }
+}
+
 fn unpack(bytes: &[u8]) -> Files {
-    tree::unpack(bytes, &watch(), &tree::default_person()).expect("unpack")
+    tree::unpack(bytes, &facts(), &watch(), &tree::default_person()).expect("unpack")
 }
 
 fn text(files: &Files, path: &str) -> String {
@@ -192,7 +202,7 @@ fn the_map_names_the_configuration_the_watch_would_use() {
 fn a_square_watch_takes_the_notround_file() {
     let mut w = watch();
     w.config = "en-rUS-notround-watch-notnight-hdpi-v37".into();
-    let files = tree::unpack(&seal_package(), &w, &tree::default_person()).unwrap();
+    let files = tree::unpack(&seal_package(), &facts(), &w, &tree::default_person()).unwrap();
     let json: serde_json::Value = serde_json::from_slice(&files["face/resources.json"]).unwrap();
     let seal = json["assets"]
         .as_array()
@@ -233,7 +243,12 @@ fn the_binary_manifest_gives_package_version_and_wff_version() {
     assert!(manifest.contains("package = \"com.example.watchfacepush.madeup\"\n"));
     assert!(manifest.contains("version_code = \"7\"\n"));
     assert!(manifest.contains("wff_version = \"4\"\n"));
+    assert!(manifest.contains("min_sdk = \"36\"\nsigner = \"Pujie\"\n"));
     assert!(!manifest.contains("time_zone"), "{manifest}");
+    assert!(
+        !files.contains_key("package.apk"),
+        "the package is not kept"
+    );
 }
 
 #[test]
@@ -242,9 +257,9 @@ fn the_manifest_opens_by_saying_what_writes_it_and_from_what() {
     let manifest = text(&files, "manifest.toml");
     assert!(
         manifest.starts_with(concat!(
-            "# face-code's kept face. face-unpack writes this file from package.apk and\n",
-            "# the log of the face's copy off the watch; [person] is written by hand, and\n",
-            "# face-unpack keeps it.\n",
+            "# face-code's kept face. face-unpack writes this file from the face's package\n",
+            "# and the log of its copy off the watch; [person] is written by hand, and\n",
+            "# face-unpack keeps it. The package is not kept: [face] records its SHA-256.\n",
             "\n[face]\n",
         )),
         "{manifest}"
@@ -306,7 +321,7 @@ fn the_manifest_hashes_every_file_of_the_tree() {
 #[test]
 fn a_package_without_a_face_is_refused() {
     let zip = support::zip(&[("resources.arsc", &support::arsc("x", &[] as &[Res]), false)]);
-    assert!(tree::unpack(&zip, &watch(), &tree::default_person()).is_err());
+    assert!(tree::unpack(&zip, &facts(), &watch(), &tree::default_person()).is_err());
 }
 
 #[test]
@@ -315,8 +330,9 @@ fn check_mode_proves_a_tree_and_finds_a_change() {
     let face = dir.path().join("salt-and-void");
     let pkg = dir.path().join("package.apk");
     let log = dir.path().join("log.txt");
-    fs::write(&pkg, seal_package()).unwrap();
-    let sha = tree::sha256_hex(&seal_package());
+    let bytes = one_image_face("seal", b"seal default");
+    fs::write(&pkg, &bytes).unwrap();
+    let sha = tree::sha256_hex(&bytes);
     fs::write(
         &log,
         format!(
@@ -325,15 +341,81 @@ fn check_mode_proves_a_tree_and_finds_a_change() {
     )
     .unwrap();
     face_unpack::unpack_into(&pkg, &log, &face).unwrap();
+    assert!(
+        !face.join("package.apk").exists(),
+        "the package is not kept"
+    );
     assert_eq!(face_unpack::check(&face).unwrap(), Vec::<String>::new());
+    assert_eq!(
+        face_unpack::check_package(&face, &pkg).unwrap(),
+        Vec::<String>::new()
+    );
     let manifest = fs::read_to_string(face.join("manifest.toml")).unwrap();
+    assert!(
+        manifest.contains(&format!("sha256 = \"{sha}\"\n")),
+        "{manifest}"
+    );
     assert!(!manifest.contains("copied_at"), "{manifest}");
+
+    // Another package is not the one the manifest records.
+    let other = dir.path().join("other.apk");
+    fs::write(&other, one_image_face("seal", b"another dial")).unwrap();
+    let problems = face_unpack::check_package(&face, &other).unwrap();
+    assert!(
+        problems.contains(&"differs: manifest.toml".to_string()),
+        "{problems:?}"
+    );
 
     fs::write(face.join("face/assets/drawable/seal.png"), b"changed").unwrap();
     fs::write(face.join("face/stray.txt"), b"stray").unwrap();
+    fs::copy(&pkg, face.join("package.apk")).unwrap();
     let problems = face_unpack::check(&face).unwrap();
     assert!(problems.contains(&"differs: face/assets/drawable/seal.png".to_string()));
     assert!(problems.contains(&"extra: face/stray.txt".to_string()));
+    assert!(
+        problems.contains(&"extra: package.apk".to_string()),
+        "{problems:?}"
+    );
+}
+
+#[test]
+fn a_manifest_that_records_no_tree_or_a_file_twice_is_refused() {
+    let dir = tempfile::tempdir().unwrap();
+    let face = dir.path().join("faces/seal");
+    keep(dir.path(), "seal", &one_image_face("seal", b"seal default")).unwrap();
+    let path = face.join("manifest.toml");
+    let manifest = fs::read_to_string(&path).unwrap();
+    let first = manifest.find("\n[[file]]").unwrap();
+    let end = manifest[first + 1..]
+        .find("\n[")
+        .map_or(manifest.len(), |i| first + 1 + i);
+    let record = &manifest[first..end];
+
+    fs::write(&path, format!("{manifest}{record}")).unwrap();
+    let e = face_unpack::check(&face).unwrap_err();
+    assert!(e.to_string().contains("twice"), "{e}");
+
+    let none: String = manifest[..first].to_owned();
+    fs::write(&path, none).unwrap();
+    fs::remove_dir_all(face.join("face")).unwrap();
+    let e = face_unpack::check(&face).unwrap_err();
+    assert!(e.to_string().contains("records no [[file]]"), "{e}");
+
+    fs::write(&path, format!("file = []\n{}", &manifest[..first])).unwrap();
+    let e = face_unpack::check(&face).unwrap_err();
+    assert!(e.to_string().contains("records no [[file]]"), "{e}");
+}
+
+#[test]
+fn a_package_the_installation_page_would_misstate_is_not_kept() {
+    let dir = tempfile::tempdir().unwrap();
+    let e = keep(dir.path(), "seal", &seal_package()).expect_err("a raw file that is no XML");
+    assert!(
+        e.to_string()
+            .contains("holds res/raw/seal.bin, which is not a face's XML, image or font"),
+        "{e}"
+    );
+    assert!(!dir.path().join("faces/seal").exists());
 }
 
 #[test]
@@ -342,7 +424,7 @@ fn the_persons_fields_survive_a_re_run() {
     let face = dir.path().join("salt-and-void");
     let pkg = dir.path().join("package.apk");
     let log = dir.path().join("log.txt");
-    fs::write(&pkg, seal_package()).unwrap();
+    fs::write(&pkg, one_image_face("seal", b"seal default")).unwrap();
     fs::write(
         &log,
         "2026-11-25T01:00:00Z config: en-rUS-round-watch-notnight-xhdpi-v37\n",
@@ -377,7 +459,7 @@ fn a_resource_name_cannot_leave_the_tree() {
             file("res/drawable/a.png"),
         )],
     );
-    let e = tree::unpack(&bad, &watch(), &tree::default_person()).unwrap_err();
+    let e = tree::unpack(&bad, &facts(), &watch(), &tree::default_person()).unwrap_err();
     assert!(format!("{e:?}").contains("evil"), "{e:?}");
 }
 
@@ -394,7 +476,7 @@ fn two_resources_on_one_path_are_refused() {
             res("drawable", "x", Cfg::default(), file("res/drawable/x.png")),
         ],
     );
-    let e = tree::unpack(&bad, &watch(), &tree::default_person()).unwrap_err();
+    let e = tree::unpack(&bad, &facts(), &watch(), &tree::default_person()).unwrap_err();
     assert!(format!("{e:?}").contains("x.png"), "{e:?}");
 }
 

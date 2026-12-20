@@ -388,8 +388,24 @@ pub fn axml(root: &El) -> Vec<u8> {
     chunk(0x0003, &[], &doc_body)
 }
 
-/// A made-up Watch Face Push package. Its face XML is `xml`; `extra` adds
-/// files and resources.
+/// A certificate's naming attribute as DER: the common name `name`.
+pub fn common_name(name: &str) -> Vec<u8> {
+    let mut der = vec![
+        0x06,
+        0x03,
+        0x55,
+        0x04,
+        0x03,
+        0x0c,
+        u8::try_from(name.len()).expect("a short name"),
+    ];
+    der.extend_from_slice(name.as_bytes());
+    der
+}
+
+/// A made-up Watch Face Push package, as Pujie signs one: it requires API
+/// level 36, holds no code, and its certificate names Pujie. Its face XML
+/// is `xml`; `extra` adds files and resources.
 pub fn package(xml: &str, extra_files: &[(&'static str, Vec<u8>)], extra_res: &[Res]) -> Vec<u8> {
     let manifest = axml(&el(
         "manifest",
@@ -397,18 +413,21 @@ pub fn package(xml: &str, extra_files: &[(&'static str, Vec<u8>)], extra_res: &[
             ("", "package", "com.example.watchfacepush.madeup"),
             (ANDROID, "versionCode", "int:7"),
         ],
-        vec![el(
-            "application",
-            &[],
-            vec![el(
-                "property",
-                &[
-                    (ANDROID, "name", "com.google.wear.watchface.format.version"),
-                    (ANDROID, "value", "4"),
-                ],
-                vec![],
-            )],
-        )],
+        vec![
+            el("uses-sdk", &[(ANDROID, "minSdkVersion", "int:36")], vec![]),
+            el(
+                "application",
+                &[(ANDROID, "hasCode", "false")],
+                vec![el(
+                    "property",
+                    &[
+                        (ANDROID, "name", "com.google.wear.watchface.format.version"),
+                        (ANDROID, "value", "4"),
+                    ],
+                    vec![],
+                )],
+            ),
+        ],
     ));
     let mut resources = vec![res(
         "raw",
@@ -422,6 +441,7 @@ pub fn package(xml: &str, extra_files: &[(&'static str, Vec<u8>)], extra_res: &[
         ("AndroidManifest.xml", manifest, true),
         ("resources.arsc", table, false),
         ("res/raw/watchface.xml", xml.as_bytes().to_vec(), true),
+        ("META-INF/MADEUP.RSA", common_name("Pujie"), false),
     ];
     for (name, data) in extra_files {
         entries.push((name, data.clone(), true));

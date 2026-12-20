@@ -34,10 +34,8 @@ pub fn site_in(dir: &Path) {
         "design",
         "vendor/wff_web/COMMIT",
         "vendor/wff_web/dist/index.js",
-        "faces/salt-and-void/package.apk",
         "faces/salt-and-void/manifest.toml",
         "faces/salt-and-void/face",
-        "faces/panthera/package.apk",
         "faces/panthera/manifest.toml",
         "faces/panthera/face",
     ] {
@@ -161,7 +159,7 @@ pub fn cast(root: &Path, seq: u32, face: &str) {
 /// `site_in` keeps Salt & Void and Panthera.
 pub fn keep(root: &Path, face: &str) {
     let repo = repo();
-    for rel in ["package.apk", "manifest.toml", "face"] {
+    for rel in ["manifest.toml", "face"] {
         let rel = format!("faces/{face}/{rel}");
         copy(&repo.join(&rel), &root.join(&rel));
     }

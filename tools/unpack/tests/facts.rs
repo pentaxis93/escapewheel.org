@@ -1,28 +1,12 @@
-//! What `site` refuses of a package, from made-up packages: each is written
-//! by the writer face-unpack's tests keep, so that every refusal is proven
-//! through the package's own bytes, as `site check` reads them.
+//! What face-unpack refuses of a package, from made-up packages, so that
+//! every refusal is proven through the package's own bytes as `unpack`
+//! reads them before it keeps a face.
 #![allow(clippy::unwrap_used)]
 
-#[path = "../../unpack/tests/support/mod.rs"]
 mod support;
 
-use site::package::{Package, read};
-use support::{ANDROID, El, axml, el, zip};
-
-/// A certificate's naming attribute as DER: the common name `name`.
-fn common_name(name: &str) -> Vec<u8> {
-    let mut der = vec![
-        0x06,
-        0x03,
-        0x55,
-        0x04,
-        0x03,
-        0x0c,
-        u8::try_from(name.len()).unwrap(),
-    ];
-    der.extend_from_slice(name.as_bytes());
-    der
-}
+use face_unpack::facts::{Facts, read};
+use support::{ANDROID, El, axml, common_name, el, zip};
 
 /// A face's manifest: `sdk` holds its minimum API level, `application` its
 /// application's attributes, and `extra` goes among the manifest's children.
@@ -89,10 +73,10 @@ fn a_faces_package_gives_its_facts() {
     let bytes = package(&manifest(SDK, NO_CODE, vec![]), "Pujie", &[]);
     assert_eq!(
         read(&bytes),
-        Ok(Package {
-            sha256: site::source::sha256(&bytes),
+        Ok(Facts {
             min_sdk: 36,
             format: "4".to_owned(),
+            signer: "Pujie".to_owned(),
         })
     );
 }

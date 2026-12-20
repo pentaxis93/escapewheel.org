@@ -8,11 +8,12 @@ which lists every face, and a search for a face's own name finds that
 face. How a face is chosen there and taken to a watch is the app's own to
 say.
 
-The repository keeps each face's package as its record: the file copied off
-the watch, byte for byte, named below by its SHA-256. It is a Watch Face
-Push package, which Pujie's app built and Pujie signed, and which a watch
-receives from that app. Whether one can be put on a watch by hand has not
-been tested, and no steps for it are given here.
+A face reaches a watch as a Watch Face Push package, which Pujie's app
+builds and Pujie signs, and which the watch receives from that app. The
+package bears Pujie's signature, so the site offers none and the repository
+keeps none. The repository keeps each face's design whole: its code and
+images, unpacked from the package copied off the watch, and that package's
+SHA-256, the record that they are what the watch ran.
 
 A package is a face and nothing else. It holds the face's Watch Face Format
 code, its images, and any font it sets. It holds no program, and it declares

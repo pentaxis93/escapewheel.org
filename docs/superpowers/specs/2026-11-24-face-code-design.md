@@ -4,6 +4,13 @@ Slug: face-code
 Home: escapewheel.org (`rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6`), a Radicle
 repository.
 
+Amended on 2026-12-20 by the operator's decision of 17:05Z, [ADR 0043](../../adr/0043-the-faces-packages-are-not-published.md): the kept
+face no longer holds `package.apk`. Its manifest records the package's
+SHA-256 and the facts the Installation page states of it, and
+`face-unpack check` proves the tree against the manifest, or against a
+package given to it. Where this design keeps the package, it says what held
+until then.
+
 ## Purpose
 
 escapewheel.org keeps each of the Wheel's watch faces as its own Watch Face

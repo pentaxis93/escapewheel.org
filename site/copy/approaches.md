@@ -27,8 +27,8 @@ Lama Zopa Rinpoche,
 a letter of advice, Lama Yeshe Wisdom Archive, September 2009.
 
 **On a watch.** Each face is a watch face for Wear OS.
-[Installation](/install/) gives the route to a watch of one's own, and keeps
-each face's package as its record.
+[Installation](/install/) gives the route to a watch of one's own, and says
+what each face reads.
 
 **As a listener.** [White in the Kiln](/entries/2-calx/#song)
 plays for free on Calx. Each song is free to hear on its entry.

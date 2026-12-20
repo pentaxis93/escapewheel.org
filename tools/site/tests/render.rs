@@ -14,7 +14,6 @@ use site::source::sha256;
 /// The repository's id on the forge, and where the forge serves its files'
 /// bytes, as the site's settings give it.
 const RID: &str = "rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6";
-const RAW: &str = "https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head";
 
 fn rendered(root: &Path, out: &Path, preview: bool) {
     render(
@@ -205,7 +204,7 @@ fn an_empty_site_renders() {
         "/philosophy/index.md): Chora, Zoe, and the Braid, the Wheel's five domains, and magic as technique\n",
         "/glossary/index.md): the technical vocabulary, with its sources in the traditions\n",
         "/colophon/index.md): how the faces are kept and drawn\n",
-        "/install/index.md): how a face reaches a watch, and each face's package\n",
+        "/install/index.md): how a face reaches a watch, and what each face reads\n",
     ] {
         assert!(llms.contains(line), "{line:?} in {llms}");
     }
@@ -4277,37 +4276,45 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
     let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
     let repo = "https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6";
 
-    // Beside the code: the package as the record, linked where the forge
-    // serves its bytes, and no page in Pujie's library, which a search in
-    // its app finds (ADR 0042). The label leads to the face's place on the
-    // Installation page, which says the way to a watch.
+    // Beside the code: the face's place on the Installation page, which
+    // says the way to a watch, a search in Pujie's app (ADR 0042), and what
+    // the face reads. No package is offered: the repository keeps none
+    // (ADR 0043), and no page in Pujie's library is linked.
     assert!(repo.ends_with(RID));
     let plain = read("entries/0-salt-and-void/index.html");
     assert!(
-        plain.contains(&format!(
-            "<dt><a href=\"/install/#salt-and-void\">Installation</a></dt><dd><a href=\"{RAW}/faces/salt-and-void/package.apk\">package.apk</a>, kept as the record</dd>"
-        )),
+        plain.contains(
+            "<dt>Installation</dt><dd><a href=\"/install/#salt-and-void\">What it reads, and how it reaches a watch</a></dd>"
+        ),
         "{plain}"
     );
     let other = read("entries/1-panthera/index.html");
     assert!(
-        other.contains(&format!(
-            "<dt><a href=\"/install/#panthera\">Installation</a></dt><dd><a href=\"{RAW}/faces/panthera/package.apk\">package.apk</a>, kept as the record</dd>"
-        )),
+        other.contains(
+            "<dt>Installation</dt><dd><a href=\"/install/#panthera\">What it reads, and how it reaches a watch</a></dd>"
+        ),
         "{other}"
     );
-    assert!(
-        read("entries/0-salt-and-void/index.md").contains(&format!(
-            "- [Installation](/install/index.md): [package.apk]({RAW}/faces/salt-and-void/package.apk), kept as the record\n"
-        )),
-        "{}",
-        read("entries/0-salt-and-void/index.md")
-    );
-    assert!(
-        read("entries/1-panthera/index.md").contains(&format!(
-            "- [Installation](/install/index.md): [package.apk]({RAW}/faces/panthera/package.apk), kept as the record\n"
-        ))
-    );
+    for page in [
+        "entries/0-salt-and-void/index.md",
+        "entries/1-panthera/index.md",
+    ] {
+        assert!(
+            read(page).contains(
+                "- Installation: [What it reads, and how it reaches a watch](/install/index.md)\n"
+            ),
+            "{}",
+            read(page)
+        );
+    }
+    for page in [
+        "entries/0-salt-and-void/index.html",
+        "entries/0-salt-and-void/index.md",
+        "entries/1-panthera/index.html",
+        "entries/1-panthera/index.md",
+    ] {
+        assert!(!read(page).contains(".apk"), "{page} offers a package");
+    }
 
     // One share action, which the script shows where the device can share
     // or copy; its place is kept, so nothing moves when it appears. No
@@ -4372,10 +4379,9 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
-    let hash_of =
-        |face: &str| sha256(&fs::read(s.path().join(format!("faces/{face}/package.apk"))).unwrap());
 
-    // What every package declares, read from the two packages, which agree.
+    // What every package declares, read from the record face-unpack wrote
+    // of each in its face's manifest; the two agree.
     let page = read("install/index.html");
     assert!(
         page.contains(
@@ -4399,30 +4405,24 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
         page.contains("<a href=\"https://pujie.io/watch-face-library\">public library</a>"),
         "{page}"
     );
-    // Each kept face in the entries' order: what its code reads, and its
-    // package with its hash. No face has a link of its own into Pujie's
-    // library (ADR 0042).
+    // Each kept face in the entries' order: what its code reads. No face
+    // has a link of its own into Pujie's library (ADR 0042), and no package
+    // is offered, linked, or named by its hash: the repository keeps none
+    // (ADR 0043).
     assert!(
         !page.contains("In the public library") && !page.contains("Not linked yet"),
         "{page}"
     );
     assert!(
-        page.contains(&format!(
-            "<h2 class=\"label\" id=\"the_faces\">The faces</h2>\n<section class=\"package\" id=\"salt-and-void\"><h3><a href=\"/entries/0-salt-and-void/\"><span class=\"number\">№ 0</span> Clearing · Salt &amp; Void</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock</dd>\n<dt>Package</dt><dd><a href=\"{RAW}/faces/salt-and-void/package.apk\">package.apk</a>, the record</dd>\n<dt>SHA-256</dt><dd>{}</dd>\n</dl>\n</section>\n<section class=\"package\" id=\"panthera\"><h3><a href=\"/entries/1-panthera/\"><span class=\"number\">№ 1</span> Strength · Panthera</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock, heart rate, steps, and battery</dd>\n<dt>Package</dt><dd><a href=\"{RAW}/faces/panthera/package.apk\">package.apk</a>, the record</dd>\n<dt>SHA-256</dt><dd>{}</dd>\n</dl>\n</section>\n</section>\n</article>\n",
-            hash_of("salt-and-void"),
-            hash_of("panthera"),
-        )),
+        page.contains(
+            "<h2 class=\"label\" id=\"the_faces\">The faces</h2>\n<section class=\"package\" id=\"salt-and-void\"><h3><a href=\"/entries/0-salt-and-void/\"><span class=\"number\">№ 0</span> Clearing · Salt &amp; Void</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock</dd>\n</dl>\n</section>\n<section class=\"package\" id=\"panthera\"><h3><a href=\"/entries/1-panthera/\"><span class=\"number\">№ 1</span> Strength · Panthera</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock, heart rate, steps, and battery</dd>\n</dl>\n</section>\n</section>\n</article>\n",
+        ),
         "{page}"
     );
-    // Each hash is the one the face's manifest records.
-    for face in ["salt-and-void", "panthera"] {
-        let manifest =
-            fs::read_to_string(s.path().join(format!("faces/{face}/manifest.toml"))).unwrap();
-        assert!(
-            manifest.contains(&format!("sha256 = \"{}\"", hash_of(face))),
-            "{face}"
-        );
-    }
+    assert!(
+        !page.contains(".apk") && !page.contains("<dt>SHA-256</dt>") && !page.contains("/raw/"),
+        "{page}"
+    );
     // The page draws no face, and is one of the site's pages: titled,
     // described, and with a twin.
     assert!(!page.contains("class=\"well"), "{page}");
@@ -4438,11 +4438,9 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
     // The twin says the same, a label and its value to an item.
     let twin = read("install/index.md");
     assert!(
-        twin.ends_with(&format!(
-            "\n## Every package\n\n- Requires: Wear OS 6 or later (API level 36)\n- Format: Watch Face Format, version 4\n- Code: None\n- Permissions: None declared\n- Signed by: Pujie\n\n## The faces\n\n### [№ 0 Clearing · Salt & Void](/entries/0-salt-and-void/index.md)\n\n- Reads: The clock\n- Package: [package.apk]({RAW}/faces/salt-and-void/package.apk), the record\n- SHA-256: {}\n\n### [№ 1 Strength · Panthera](/entries/1-panthera/index.md)\n\n- Reads: The clock, heart rate, steps, and battery\n- Package: [package.apk]({RAW}/faces/panthera/package.apk), the record\n- SHA-256: {}\n",
-            hash_of("salt-and-void"),
-            hash_of("panthera"),
-        )),
+        twin.ends_with(
+            "\n## Every package\n\n- Requires: Wear OS 6 or later (API level 36)\n- Format: Watch Face Format, version 4\n- Code: None\n- Permissions: None declared\n- Signed by: Pujie\n\n## The faces\n\n### [№ 0 Clearing · Salt & Void](/entries/0-salt-and-void/index.md)\n\n- Reads: The clock\n\n### [№ 1 Strength · Panthera](/entries/1-panthera/index.md)\n\n- Reads: The clock, heart rate, steps, and battery\n",
+        ),
         "{twin}"
     );
 
@@ -4466,14 +4464,14 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
     // The colophon leads to the page, in its list and in its twin.
     assert!(
         read("colophon/index.html").contains(
-            "<dt>Installation</dt><dd><a href=\"/install/\">The public library, and each face's package</a></dd>\n<dt>Approaches</dt><dd>"
+            "<dt>Installation</dt><dd><a href=\"/install/\">The public library, and what each face reads</a></dd>\n<dt>Approaches</dt><dd>"
         ),
         "{}",
         read("colophon/index.html")
     );
     assert!(
         read("colophon/index.md").contains(
-            "- Installation: [The public library, and each face's package](/install/index.md)\n- Approaches: "
+            "- Installation: [The public library, and what each face reads](/install/index.md)\n- Approaches: "
         ),
         "{}",
         read("colophon/index.md")
@@ -7990,7 +7988,7 @@ fn an_entry_without_a_song_keeps_its_content_and_its_twin_unchanged() {
     // place line, the statement where there is one, the sections, and the path.
     assert_eq!(
         twin,
-        "# Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / № 0 Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- [Installation](/install/index.md): [package.apk](https://seed.weforge.build/raw/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/head/faces/salt-and-void/package.apk), kept as the record\n\n<a id=\"function\"></a>\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
+        "# Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / № 0 Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- Installation: [What it reads, and how it reaches a watch](/install/index.md)\n\n<a id=\"function\"></a>\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
     );
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     for marker in ["enclosure", "audio", "Song"] {
@@ -8107,7 +8105,7 @@ fn an_entry_with_a_song_a_chord_tags_and_every_section_holds_one_order() {
         "diffused awareness",
         "made up,",
         "watchface.xml",
-        "package.apk",
+        "how it reaches a watch",
         "Share this entry",
         "Metadata",
         "Statement of intent",

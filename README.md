@@ -170,8 +170,10 @@ Each face has an address of its own, listed on
 instance, the dial runs alone on black. A spare phone or tablet left
 at that address in full screen serves as a clock.
 
-Each [kept face](faces/) is the package copied off the watch, byte
-for byte, and its contents unpacked beside it. Wear OS draws the face
+Each [kept face](faces/) is the contents of the package copied off the
+watch, unpacked byte for byte, with the package's SHA-256 in its
+manifest. The package itself, which Pujie built and signed, is not kept
+([ADR 0043](docs/adr/0043-the-faces-packages-are-not-published.md)). Wear OS draws the face
 from a description in XML, Watch Face Format (WFF) version 4, with
 its images and any fonts it carries. The browser draws it from the
 same description with a [pinned copy of wff_web](vendor/wff_web/README.md).
@@ -184,15 +186,13 @@ local checkout, without a build, a watch, or Pujie. The
 
 A maker of watch-face apps may adapt and ship a face, commercially
 too, under [the face's license](#license). The maker builds
-and signs a package from the unpacked `face/` tree. The package kept
-here carries Pujie's name and signature.
+and signs a package from the unpacked `face/` tree.
 
 [Installation](https://escapewheel.org/install/) gives the route to a
 Wear OS watch through Pujie's public library, where every face here is
 listed under the name pentaxis93: in Pujie's app, a search of the library
 for that name leads to the maker's profile, which lists every face, and a
-search for a face's own name finds that face. Putting a kept
-`package.apk` on a watch by hand has not been tested.
+search for a face's own name finds that face.
 
 ### The Escape Wheel
 
@@ -261,8 +261,8 @@ A file is under the first of these that names it:
 1. **Its maker's own license**, for a part made by others:
    - the site's fonts in `design/fonts/` (`*.woff2`, `*.ttf`): the SIL Open
      Font License 1.1, whose texts are beside them;
-   - a font a face carries, in `faces/<face>/face/assets/font/` and in the
-     same face's `package.apk`: the license its face's `manifest.toml`
+   - a font a face carries, in `faces/<face>/face/assets/font/`: the
+     license its face's `manifest.toml`
      names under `licence_fonts`, which is the SIL Open Font License 1.1
      for every font but Roboto, in Datum Zero, under the Apache License 2.0,
      whose text is in [docs/licenses/Apache-2.0.txt](docs/licenses/Apache-2.0.txt);
@@ -294,17 +294,18 @@ and neither license covers it.
 
 ### A face's license
 
-A face is content, under CC BY 4.0, whole: its package as copied off the
-watch (`faces/<face>/package.apk`), the Watch Face Format XML and images
-unpacked from it (`face/`), its `manifest.toml`, and its evidence. Its XML
+A face is content, under CC BY 4.0, whole: the Watch Face Format XML and
+images unpacked from the package copied off the watch (`face/`), its
+`manifest.toml`, and its evidence. Its XML
 is code in kind, but it is the face itself, so it is licensed with the face;
 the same XML in `wheel/`, as a prayer of the Escape Wheel, is content too.
 The one exception is a font the face carries, which keeps its own license,
 as the first rule above says.
 
 CC BY 4.0 grants pentaxis93's rights in the face, and no trademark. Each
-package was built and signed by Pujie, the app the face was made in, whose
-name its identifier, signature, and strings carry. A maker who ships a face
+face's package was built and signed by Pujie, the app the face was made in,
+whose name its identifier, signature, and strings carry, so the repository
+keeps no package. A maker who ships a face
 in their own app builds and signs its package themselves, from the face's
 `face/` tree.
 
@@ -323,7 +324,7 @@ this form serves: “Tincture” by pentaxis93, from
 | Path | What it holds |
 |---|---|
 | `entries/<n>-<face>/` | One published entry, with `entry.toml` and a Markdown file for each section. `crafting.md` holds the Morphology, kept in the source alone. |
-| `faces/<face>/` | One of the 25 kept WFF version 4 faces, with its package, unpacked tree, manifest, and any evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting, the session in which the copy is made. |
+| `faces/<face>/` | One of the 26 kept WFF version 4 faces: its unpacked tree, its manifest with the package's SHA-256, and any evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting, the session in which the copy is made. |
 | `wheel/` | The Escape Wheel's 25 prayers and their manifest, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
 | `design/` | The design system's tokens, components, fonts, mark, icons, and specimen ([design/README.md](design/README.md)). |
 | `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
@@ -466,10 +467,11 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
-| [0042](docs/adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md) | The faces are found in Pujie's library by one search | 2026-12-20 | Accepted |
+| [0043](docs/adr/0043-the-faces-packages-are-not-published.md) | The faces' packages are not published | 2026-12-20 | Accepted |
+| [0042](docs/adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md) | The faces are found in Pujie's library by one search | 2026-12-20; amended 2026-12-20 | Accepted, amended |
 | [0041](docs/adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md) | Pujie may be named wherever it helps the reader | 2026-12-19; amended 2026-12-20 | Accepted, amended |
 | [0040](docs/adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md) | Pujie is named on the Installation page and the colophon, and its marks nowhere | 2026-12-01; amended 2026-12-19 | Superseded |
-| [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18 | Accepted, amended |
+| [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18; amended 2026-12-19 and 2026-12-20 | Accepted, amended |
 | [0038](docs/adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md) | The glossary excludes lineages by an ignore list | 2026-12-17 | Accepted |
 | [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17 | Accepted |
 | [0036](docs/adr/0036-published-entries-are-revised-under-change-warrant.md) | Published entries are living records revised under change warrant, with one empirical guard | 2026-12-16 | Accepted |
@@ -501,7 +503,7 @@ numbers.
 | [0008](docs/adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md) | A station of the Wheel holds its faces as a chord | 2026-12-01; amended 2026-12-02 and 2026-12-08, and 2026-12-16 | Accepted, amended |
 | [0006](docs/adr/0006-the-site-s-prose-is-american-english-in-an-erudite-register-with-the-serial-comma.md) | The site's prose is American English in an erudite register, with the serial comma | 2026-11-27 | Accepted, amended |
 | [0005](docs/adr/0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md) | Entries are numbered in the Wheel's order from zero | 2026-11-24 | Superseded in part |
-| [0004](docs/adr/0004-a-face-is-kept-as-its-code-and-an-entry-draws-it-live-from-that-code.md) | A face is kept as its code, and an entry draws it live from that code | 2026-11-24, 2026-11-25 | Accepted, amended |
+| [0004](docs/adr/0004-a-face-is-kept-as-its-code-and-an-entry-draws-it-live-from-that-code.md) | A face is kept as its code, and an entry draws it live from that code | 2026-11-24, 2026-11-25; amended 2026-12-02 and 2026-12-20 | Accepted, amended |
 | [0003](docs/adr/0003-the-site-is-the-wheel-s-sigil-library-and-the-notes-of-its-workings.md) | The site is the Wheel's sigil library and the notes of its workings | 2026-11-22, 2026-11-24; amended 2026-11-26, 2026-11-30, and 2026-12-14 | Accepted, amended |
 | [0002](docs/adr/0002-machinery-built-for-escapewheel-org-is-written-in-rust.md) | Machinery built for escapewheel.org is written in Rust | 2026-12-01 | Accepted, amended |
 | [0001](docs/adr/0001-escapewheel-org-records-the-decisions-of-its-public-face-here.md) | escapewheel.org records the decisions of its public face here | 2026-12-01 | Accepted, amended |

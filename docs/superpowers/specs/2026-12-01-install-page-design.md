@@ -10,6 +10,14 @@ none of it), whose findings the hand checked against the files, and again
 to the review of the code. It was revised once more that day, by the hand
 site-door, to the operator's second decision: the page names Pujie.
 
+Superseded in part on 2026-12-20 by the operator's decision of 17:05Z,
+[ADR 0043](../../adr/0043-the-faces-packages-are-not-published.md): the page offers no package and names no package's hash, an entry's
+Installation line leads to the face's place on the page alone, and the
+repository keeps no package. The facts of every package stand, read from
+the record `face-unpack` writes of each in its face's manifest. Where this
+design speaks of a package kept as the record, a Package row, or a SHA-256
+row, it says what held until then.
+
 ## Intent
 
 A reader who wants one of the Wheel's faces on a watch of their own finds

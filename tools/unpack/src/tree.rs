@@ -7,6 +7,7 @@ use sha2::{Digest, Sha256};
 use crate::arsc::{Resource, Table, Value};
 use crate::axml::{self, Element};
 use crate::bytes::{Result, err};
+use crate::facts::Facts;
 use crate::watch::Watch;
 use crate::zip::Zip;
 
@@ -146,8 +147,10 @@ pub fn default_person() -> toml::Table {
     t
 }
 
-/// Unpacks a package into the kept face's files, `package.apk` included.
-pub fn unpack(package: &[u8], watch: &Watch, person: &toml::Table) -> Result<Files> {
+/// Unpacks a package into the kept face's files: its tree and its manifest.
+/// The package itself is not among them: the manifest records its SHA-256
+/// and `facts`, what the Installation page states of it (ADR 0043).
+pub fn unpack(package: &[u8], facts: &Facts, watch: &Watch, person: &toml::Table) -> Result<Files> {
     let zip = Zip::open(package)?;
     let table = Table::parse(&zip.read_name("resources.arsc")?)?;
     let manifest = axml::decode(&zip.read_name("AndroidManifest.xml")?, Some(&table))?;
@@ -233,18 +236,18 @@ pub fn unpack(package: &[u8], watch: &Watch, person: &toml::Table) -> Result<Fil
     json.push('\n');
     files.insert("face/resources.json".into(), json.into_bytes());
 
-    let manifest_text = write_manifest(package, &info, watch, person, &files, &records)?;
+    let manifest_text = write_manifest(package, &info, facts, watch, person, &files, &records)?;
     files.insert("manifest.toml".into(), manifest_text.into_bytes());
-    files.insert("package.apk".into(), package.to_vec());
     Ok(files)
 }
 
 /// The comment that opens a manifest: what writes it, and from what.
-const HEADER: &str = "# face-code's kept face. face-unpack writes this file from package.apk and\n# the log of the face's copy off the watch; [person] is written by hand, and\n# face-unpack keeps it.\n";
+const HEADER: &str = "# face-code's kept face. face-unpack writes this file from the face's package\n# and the log of its copy off the watch; [person] is written by hand, and\n# face-unpack keeps it. The package is not kept: [face] records its SHA-256.\n";
 
 fn write_manifest(
     package: &[u8],
     info: &PackageInfo,
+    facts: &Facts,
     watch: &Watch,
     person: &toml::Table,
     files: &Files,
@@ -256,7 +259,9 @@ fn write_manifest(
     m.push_str("[face]\n");
     m.push_str(&format!("package = {}\n", q(&info.package)));
     m.push_str(&format!("version_code = {}\n", q(&info.version_code)));
-    m.push_str(&format!("wff_version = {}\n", q(&info.wff_version)));
+    m.push_str(&format!("wff_version = {}\n", q(&facts.format)));
+    m.push_str(&format!("min_sdk = {}\n", q(&facts.min_sdk.to_string())));
+    m.push_str(&format!("signer = {}\n", q(&facts.signer)));
     m.push_str("watchface = \"watchface.xml\"\n");
     m.push_str(&format!("sha256 = {}\n\n", q(&sha256_hex(package))));
     m.push_str("[watch]\n");
@@ -334,4 +339,31 @@ pub fn read_manifest(text: &str) -> Result<(Watch, toml::Table)> {
         .cloned()
         .unwrap_or_else(default_person);
     Ok((watch, person))
+}
+
+/// The hash a manifest records of each file of the tree, by its path.
+pub fn read_hashes(text: &str) -> Result<BTreeMap<String, String>> {
+    let doc: toml::Table = text
+        .parse()
+        .or_else(|e: toml::de::Error| err(format!("manifest.toml: {e}")))?;
+    let Some(files) = doc
+        .get("file")
+        .and_then(|v| v.as_array())
+        .filter(|a| !a.is_empty())
+    else {
+        return err("manifest.toml: it records no [[file]] of the tree");
+    };
+    let mut out = BTreeMap::new();
+    for file in files {
+        let (Some(path), Some(hash)) = (
+            file.get("path").and_then(|v| v.as_str()),
+            file.get("sha256").and_then(|v| v.as_str()),
+        ) else {
+            return err("manifest.toml: a [[file]] without its path and sha256");
+        };
+        if out.insert(path.to_owned(), hash.to_owned()).is_some() {
+            return err(format!("manifest.toml: it records {path} twice"));
+        }
+    }
+    Ok(out)
 }

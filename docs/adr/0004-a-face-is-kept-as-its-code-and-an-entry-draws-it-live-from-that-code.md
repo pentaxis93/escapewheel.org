@@ -4,7 +4,13 @@ Date: 2026-11-24, 2026-11-25
 
 ## Status
 
-Accepted, amended 2026-12-02.
+Accepted, amended 2026-12-02 and 2026-12-20.
+
+Amended 2026-12-20 by the operator's decision of 17:05Z, recorded in
+[ADR 0043](0043-the-faces-packages-are-not-published.md): a kept face no longer holds its package. Its manifest records the
+package's SHA-256, and `face-unpack check` proves the tree against the
+manifest, or against a package given to it. The first paragraph of the
+Consequences below says what held until then.
 
 Recorded on 2026-12-01, after the fact, from the face-code design
 ([2026-11-24-face-code-design.md](../superpowers/specs/2026-11-24-face-code-design.md)),

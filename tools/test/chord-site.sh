@@ -79,7 +79,7 @@ song_bytes=$(wc -c < "$audio" | tr -d ' ')
 first=yes
 while IFS="$tab" read -r n face name day; do
   mkdir -p "$into/faces/$face"
-  for f in package.apk manifest.toml face; do
+  for f in manifest.toml face; do
     cp -R "$repo/faces/$face/$f" "$into/faces/$face/"
   done
   e="$into/entries/$n-$face"

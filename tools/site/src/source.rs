@@ -10,7 +10,9 @@ use serde::Deserialize;
 use sha2::{Digest, Sha256};
 
 use crate::markdown;
-use crate::package::{self, Package};
+use face_unpack::facts::{Facts as PackageFacts, SIGNER};
+
+use crate::package;
 
 /// The kinds of section an entry may hold, in their fixed order, each
 /// with its file name and its label. The order is the page's, the twin's,
@@ -40,9 +42,6 @@ pub struct Settings {
     pub origin: String,
     /// The repository's page on WeForge's Explorer.
     pub repository: String,
-    /// The address under which the forge serves a file of the repository's
-    /// canonical head as its bytes: a face's package is linked beneath it.
-    pub raw: String,
     /// What the site is, in a line: the feed's subtitle and the line that
     /// opens `/llms.txt`.
     pub description: String,
@@ -383,8 +382,9 @@ pub struct Face {
     pub hash: String,
     /// The XML's bytes.
     pub xml: Vec<u8>,
-    /// The facts of its package, which the Installation page states.
-    pub package: Package,
+    /// The facts of its package, which the Installation page states, as its
+    /// manifest records them: the package itself is not kept (ADR 0043).
+    pub package: PackageFacts,
     /// What its code reads beyond the clock, in the Installation page's
     /// words and order.
     pub reads: Vec<&'static str>,
@@ -519,6 +519,10 @@ struct Manifest {
 #[derive(Deserialize)]
 struct ManifestFace {
     watchface: String,
+    wff_version: String,
+    min_sdk: String,
+    signer: String,
+    sha256: String,
 }
 
 #[derive(Deserialize)]
@@ -559,11 +563,10 @@ pub fn face(root: &Path, name: &str) -> Result<(Face, String), String> {
     let sample: BTreeMap<String, toml::Value> = manifest.person.sample_data.into_iter().collect();
     let sample = json_of(&sample);
     // What the Installation page states of the face: every problem of its
-    // package and of its code together, so that one check names them all.
-    let package = fs::read(dir.join("package.apk"))
-        .map_err(|e| vec![format!("cannot be read: {e}")])
-        .and_then(|bytes| package::read(&bytes))
-        .map_err(|problems| format!("{at}/package.apk: {}", problems.join("; ")));
+    // package's record and of its code together, so that one check names
+    // them all.
+    let package =
+        facts(&manifest.face).map_err(|problems| format!("{at}/manifest.toml: {problems}"));
     let reads = package::reads(&text).map_err(|problems| format!("{at}: {}", problems.join("; ")));
     let (package, reads) = match (package, reads) {
         (Ok(package), Ok(reads)) => (package, reads),
@@ -588,6 +591,42 @@ pub fn face(root: &Path, name: &str) -> Result<(Face, String), String> {
         },
         manifest.person.name,
     ))
+}
+
+/// The facts of a face's package as its manifest records them, which
+/// face-unpack wrote from the package when it kept the face.
+fn facts(face: &ManifestFace) -> Result<PackageFacts, String> {
+    let min_sdk = face
+        .min_sdk
+        .parse::<u32>()
+        .map_err(|_| format!("its min_sdk {:?} is no API level", face.min_sdk))?;
+    // The package's hash is its record, the proof that the tree is what it
+    // unpacks to, now that the package itself is not kept (ADR 0043).
+    if face.sha256.len() != 64
+        || !face
+            .sha256
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    {
+        return Err(format!(
+            "its sha256 {:?} is not the package's SHA-256 in lowercase hex",
+            face.sha256
+        ));
+    }
+    if face.wff_version.is_empty() {
+        return Err("it records no Watch Face Format version".to_owned());
+    }
+    if face.signer != SIGNER {
+        return Err(format!(
+            "its package was signed by {:?}, not {SIGNER}, who the Installation page says signed it",
+            face.signer
+        ));
+    }
+    Ok(PackageFacts {
+        min_sdk,
+        format: face.wff_version.clone(),
+        signer: face.signer.clone(),
+    })
 }
 
 /// Sample data as a JSON object of numbers, booleans and strings.

@@ -427,13 +427,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     }
     let practice = match source::settings(root) {
         Ok(settings) => {
-            // A file's path is set after it with a slash, so it ends in none.
-            if !https(&settings.raw) || settings.raw.ends_with('/') {
-                problems.push(
-                    "site/site.toml: raw must be an https URL with no slash at its end, where the forge serves a file's bytes"
-                        .to_owned(),
-                );
-            }
             if let Some(security) = &settings.security {
                 if !security_contact(&security.contact) {
                     problems.push(
@@ -609,7 +602,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         match face_unpack::check(&face_dir) {
             Ok(diffs) if diffs.is_empty() => {}
             Ok(diffs) => problems.push(format!(
-                "faces/{}: its tree is not faithful to its package ({})",
+                "faces/{}: its tree is not the one its manifest records ({})",
                 f.face,
                 diffs.join(", ")
             )),
@@ -630,6 +623,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             Err(e) => problems.extend(e.lines().map(str::to_owned)),
         }
     }
+    problems.extend(packages_kept(&root.join("faces")));
     // The entries go on in the Wheel's order: the station's number, then the
     // order in which its faces were cast, as its list gives it; and after
     // every stationed face, the faces with no station, in the order
@@ -1838,4 +1832,34 @@ fn glossary(
         );
     }
     problems
+}
+
+/// A problem for each package anywhere under `faces/`, whether or not an
+/// entry names its face: the repository keeps none (ADR 0043).
+fn packages_kept(faces: &Path) -> Vec<String> {
+    let mut found = Vec::new();
+    let mut stack = vec![faces.to_path_buf()];
+    while let Some(dir) = stack.pop() {
+        let Ok(read) = fs::read_dir(&dir) else {
+            continue;
+        };
+        for entry in read.flatten() {
+            let path = entry.path();
+            // A link is not followed: only what the checkout holds counts.
+            if entry.file_type().is_ok_and(|t| t.is_dir()) {
+                stack.push(path);
+            } else if path
+                .extension()
+                .is_some_and(|e| e.eq_ignore_ascii_case("apk"))
+            {
+                let rel = path.strip_prefix(faces).unwrap_or(&path);
+                found.push(format!(
+                    "faces/{}: the repository keeps no face's package (ADR 0043)",
+                    rel.to_string_lossy().replace('\\', "/")
+                ));
+            }
+        }
+    }
+    found.sort();
+    found
 }

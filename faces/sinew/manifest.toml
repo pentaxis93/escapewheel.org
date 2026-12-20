@@ -1,11 +1,13 @@
-# face-code's kept face. face-unpack writes this file from package.apk and
-# the log of the face's copy off the watch; [person] is written by hand, and
-# face-unpack keeps it.
+# face-code's kept face. face-unpack writes this file from the face's package
+# and the log of its copy off the watch; [person] is written by hand, and
+# face-unpack keeps it. The package is not kept: [face] records its SHA-256.
 
 [face]
 package = "com.pujie.watchfaces.watchfacepush.pujievb"
 version_code = "1"
 wff_version = "4"
+min_sdk = "36"
+signer = "Pujie"
 watchface = "watchface.xml"
 sha256 = "7a53c644d150505ea981a9e81bdf62d13816579494f9ca859cff5b1354b95ef1"
 

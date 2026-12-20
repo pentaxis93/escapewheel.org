@@ -4,7 +4,16 @@ Date: 2026-12-18
 
 ## Status
 
-Accepted, amended twice on 2026-12-19.
+Accepted, amended twice on 2026-12-19 and once on 2026-12-20.
+
+Amended 2026-12-20 by the operator's decision of 17:05Z, recorded in
+[ADR 0043](0043-the-faces-packages-are-not-published.md): the repository
+keeps no face's package, since Pujie's app built each and signed it with
+Pujie's key, and the site publishes none. A face is still content whole,
+now its unpacked tree, its manifest, which records the package's SHA-256,
+and its evidence. The Decision's paragraph on a face below says what held
+until this amendment, and the Consequences' "the bytes copied off the
+watch" are now the tree unpacked from them.
 
 Amended again on 2026-12-19 by the operator's decision of 16:21Z, recorded
 in [ADR 0027](0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md):
