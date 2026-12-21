@@ -1,6 +1,6 @@
 Each face of the Wheel is a watch face for Wear OS, made in Pujie's app for
 watch faces. Pujie keeps a
-[public library](https://pujie.io/watch-face-library), and the library is
+public library, and the library is
 the way a face reaches a watch of one's own. The faces of the Wheel are
 in the library under their maker's name there, pentaxis93. In Pujie's
 app, a search of the library for that name leads to the maker's profile,

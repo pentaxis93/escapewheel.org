@@ -4401,8 +4401,10 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
         read("colophon/index.html").contains("<a href=\"https://pujie.io\">Pujie Watch Faces</a>")
     );
     assert!(read("colophon/index.md").contains("[Pujie Watch Faces](https://pujie.io)"));
+    // The page speaks of Pujie's library and links nothing of Pujie's site
+    // (ADR 0042).
     assert!(
-        page.contains("<a href=\"https://pujie.io/watch-face-library\">public library</a>"),
+        page.contains("public library") && !page.contains("https://pujie.io"),
         "{page}"
     );
     // Each kept face in the entries' order: what its code reads. No face

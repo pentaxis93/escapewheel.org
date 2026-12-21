@@ -468,7 +468,7 @@ numbers.
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
 | [0043](docs/adr/0043-the-faces-packages-are-not-published.md) | The faces' packages are not published | 2026-12-20 | Accepted |
-| [0042](docs/adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md) | The faces are found in Pujie's library by one search | 2026-12-20; amended 2026-12-20 | Accepted, amended |
+| [0042](docs/adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md) | The faces are found in Pujie's library by one search | 2026-12-20; amended 2026-12-20 and 2026-12-21 | Accepted, amended |
 | [0041](docs/adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md) | Pujie may be named wherever it helps the reader | 2026-12-19; amended 2026-12-20 | Accepted, amended |
 | [0040](docs/adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md) | Pujie is named on the Installation page and the colophon, and its marks nowhere | 2026-12-01; amended 2026-12-19 | Superseded |
 | [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18; amended 2026-12-19 and 2026-12-20 | Accepted, amended |
