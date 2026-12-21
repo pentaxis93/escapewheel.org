@@ -160,7 +160,8 @@ The length and the keys follow these rules:
   short of its lyric (the atlas's idiom of the ceiling).
 - **The idempotency key.** Every call sends a new `idempotency_key`, the
   working's number and name with the moment in UTC. The same key is sent
-  again only when a call's transport failed or timed out, or when Step 2
+  again only when a call's transport failed or timed out, when Suno
+  answered it with a wait (*Suno Gotchas*), or when Step 2
   takes up a call the notes record with no outcome, so that a retry cannot
   make a second pair. Every further call of a cast carries a new key, since
   an old one would return its pair.
@@ -597,7 +598,8 @@ instructions for their server names).
    confirmation, since every song's master spends one download credit anyway.
    This standing authorization covers that one download per song alone. Where
    it answers `processing`, call `audio-download` again, since
-   `audio-wait` waits on a generation.
+   `audio-wait` waits on a generation. Where it answers with a wait, such
+   as `rate_limited`, *Suno Gotchas* says when it is sent again.
 2. **Keep.** Its `url` expires within about an hour: hand it at once, as
    `address`, to the keeper's tool, `keep_song`. It fetches the file from
    Suno's own hosts alone, refuses one that is not a WAV, keeps it whole as
@@ -623,7 +625,8 @@ size and the keeper's answer whole.
 Where the cover cannot be kept, the song stands: the notes say that its
 cover is not yet kept, and the return names the step that failed,
 `audio-retrieve` or `keep_cover`, with what it answered. Each step is tried
-once, with the repeats named above as its only repeats.
+once, with the repeats named above, and those for an answer that names a
+wait (*Suno Gotchas*), as its only repeats.
 
 ## Watched, and Not Yet Rules
 
@@ -654,6 +657,21 @@ the return.
   day. Read each answer before asking past five.
 - **Analysis arrives in parts:** the beats, the sections and the
   description are separate runs, and a part can come minutes later.
+- **An answer that names a wait:** Suno can answer any call with a time
+  to try again rather than an outcome, such as `rate_limited` with
+  `retry_after_seconds` ("too many downloads at once"). Such an answer
+  makes nothing and spends no credit, so the call has no outcome yet:
+  where the notes record the call, they record it so, for Step 2 to take
+  up. Wait the seconds it names, with the shell's `sleep`, and send the
+  same call again, with its key where it carries one. A generation sent
+  again stays one call of the cast, and a download sent again is the same
+  one download under its standing authorization. Within one step, a call is sent again
+  in this way at most four times, each after a wait of five minutes or
+  less; the repeats for `requires_credit` and `processing` are counted
+  apart. Where Suno names a longer wait, or answers with a wait a fifth
+  time, the step has failed, and `song-notes.md` and the return give
+  Suno's last answer whole. The notes record how many times the call was
+  sent.
 
 ## The Notes
 
