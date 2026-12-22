@@ -146,7 +146,8 @@ The untested is called untested, and a nil result is recorded as one.
 - Reason: a record that hides what it does not know cannot be corrected by
   procedure.
 - Passes: Installation: "Whether one can be put on a watch by hand has not
-  been tested". Cupel, Field notes: "There was no single dramatic shift".
+  been tested". Azimuth, Field notes: "nothing special happened and there was
+  nothing specific to notice".
 - Fails, made up: "A package installs by hand without trouble."
 
 ### 8. Everything rests on something
@@ -554,7 +555,8 @@ station's notes may grow at a later casting.
   voice: "I found myself pausing to admire Athanor more as wear went on,
   drawn to the light-mode ivory chapter ring and the cloisonné dial work".
   It was cut in that re-pass, and the entry holds no Field notes.
-- Passes: Cupel: "There was no single dramatic shift".
+- Passes: Azimuth: "nothing special happened and there was nothing
+  specific to notice".
 
 ## What the check holds
 
