@@ -9,7 +9,9 @@ Home: escapewheel.org
 Status: Derived alone on 2026-12-22, with no one in the chair, from the
 Mayor's charge of 2026-12-22 (19:32Z) and the change's brief with its
 comments, on Claude Fable 5.2 (`claude-fable-5-2`). The liaison takes the
-operator's part and approves.
+operator's part and approves. Revised on 2026-12-22 to the liaison's
+answers of that day (19:51Z) to the six questions that are the
+operator's.
 
 Sources: escapewheel.org at `1d925c80`, and the three first shelves kept
 outside the repository on the maintainer's host, as the change's record
@@ -31,10 +33,11 @@ own.
   designed first for a phone, on which every division the work's own
   reference system names is an address. A station's account then cites the
   passage on the site itself.
-- **A text is published only in an edition that is in the public domain or
-  under CC0.** Its record states the finding, and `site check` refuses
-  kept words without one. Anything else is recorded by locator and none of
-  its words are kept. E.J. Gold's material stays in its private home.
+- **A text is published only in an edition that is in the public domain
+  or under an open license that allows commercial use and changes.** Its
+  record states the finding, and `site check` refuses kept words without
+  one. Anything else is recorded by locator and none of its words are
+  kept. E.J. Gold's material stays in its private home.
 - **No table of correspondences is in the tree.** A candidate is prepared
   outside the repository. `site back-test` reads it against the tree and
   prints what it would join, and writes nothing. The report waits for the
@@ -42,27 +45,30 @@ own.
   operator's admission, and `site check` refuses a table without one.
 - **This change admits nothing** and prepares no real table.
 
-## The choices that would be the operator's
+## The choices that are the operator's
 
-No one was in the chair. Each of these was answered with the design's
-recommendation, is listed again under
-[Answered from silence](#answered-from-silence) with its reason, and was
-mailed to the liaison on 2026-12-22. The operator corrects any of them
-afterwards, and the design is built so that a different answer changes
-one rule and not the form.
+No one was in the chair. Six questions would have been put to the
+operator. The designer mailed them to the liaison on 2026-12-22 with a
+recommendation for each, and the liaison answered them the same day
+(19:51Z), in the operator's part, for the operator to correct. The design
+is built so that a different answer changes one rule and not the form.
+[The liaison's answers](#answered-by-the-liaison-in-the-operators-part)
+gives each in full.
 
 1. A book that is itself a table of correspondences, such as *Liber 777*,
-   is not readable on the site before the operator admits it.
-2. An admitted table is bound to glossary terms alone, and never to a
-   station, a pass, a Quarter, a tag, or a lens.
-3. The public shelf takes the public domain and CC0 alone, and public
-   domain means out of copyright both in the United States and under life
-   plus 70 years.
+   comes in only by admission. It is not readable on the site before.
+2. In this change, an admitted table is bound to glossary terms alone, and
+   never to a station, a pass, a Quarter, a tag, or a lens.
+3. The shelf takes the public domain, CC0, CC BY, and CC BY-SA, each text
+   under its own license and marked with it. A license that forbids
+   commercial use or changes keeps a text off the shelf. Public domain
+   means out of copyright both in the United States and under life plus 70
+   years.
 4. OCR is published only as far as it has been corrected against its page
-   images. A typed transcription with no scan to check it against is held,
-   and its page says that it is unverified.
-5. A station's account cites the shelf's copy once the shelf holds the
-   passage.
+   images. A transcription with no scan to check it against is held, and
+   its page says that it is unverified.
+5. A station's account cites the shelf's copy only where the shelf holds
+   the edition and translation the account cites.
 6. No real table is prepared as a candidate until the operator names one.
 
 ## Intent
@@ -174,6 +180,117 @@ Two answers that are not the operator's also stand as ground:
 
 None. No one was in the chair.
 
+### Answered by the liaison, in the operator's part
+
+The liaison answered six questions on 2026-12-22 (19:51Z), under the
+operator's decision of that day (19:31Z). They are the liaison's answers
+and not the operator's, and the operator corrects them afterwards. Each
+is recorded as put and as answered. Nothing has changed since.
+
+**1. A book that is itself a table.**
+
+- Question put: may a book that is itself a table of correspondences
+  (*Liber 777*) stand on the general reference as a text to read before it
+  is admitted?
+- Options, as put: (a) No. Such a work comes in only by admission, after
+  its back test; an admission may be of the table to read with nothing
+  bound to the glossary. (b) Yes. The printed book is a text like *Liber
+  O*; only binding it to the site's graph waits.
+- Recommended: (a).
+- Answer: (a).
+- Reason, the liaison's: the charge names *777* among the tables of the
+  general reference, and says tables come in one at a time, each after its
+  back test. The liaison's answer of 2026-12-20 is no ground for this,
+  since it was about *Liber O*. It settles the neighboring case: a work
+  that contains tables but is not one is held whole, with nothing
+  extracted from its tables. The operator can admit a table as a text to
+  read, with nothing bound, and the report then says that nothing in the
+  graph changes.
+
+**2. What a table may be bound to.**
+
+- Question put: what may an admitted table be bound to?
+- Options, as put: (a) Glossary terms only: a cell is bound to the term
+  that names the same item, and the table's row then sets those terms side
+  by side, under the table's name. A station, a pass, a Quarter, a tag or
+  a lens is never bound. (b) The Wheel's own places as well.
+- Recommended: (a).
+- Answer: (a), as this change's scope and not as a rule for good.
+- Reason, the liaison's: the charge wants tables there to identify
+  correspondences, and not to put any tradition at the Wheel's center. A
+  later table that needs more is a new question for the operator. The
+  approved metadata design lets destinations' claims name glossary terms,
+  so a table bound to a term touches every destination whose claims take
+  that term, and the back test has to show the operator that reach too.
+
+**3. Which licenses open the public shelf.**
+
+- Question put: which licenses open the public shelf?
+- Options, as put: (a) Public domain or CC0 only, and public domain means
+  out of copyright both in the United States and under life plus 70 years.
+  Everything else is cited by locator. (b) Also CC BY and CC BY-SA texts,
+  kept under their own license as the fonts are.
+- Recommended: (a).
+- Answer: neither as put, and (b) is the nearer. A CC BY or CC BY-SA text
+  may stand on the shelf, under its own license and marked with it. A text
+  whose license forbids commercial use or changes stays by locator. The
+  reading of public domain in (a) holds.
+- Reason, the liaison's: the operator's words are an edition "whose
+  licence allows it" and "a public-domain or openly licensed edition".
+  Public domain or CC0 only was the first shelves' working rule, and it is
+  narrower than that. The README's License section already keeps parts
+  made by others under their own licenses. The site's content is offered
+  for commercial use and for changes, so a text that forbids either stays
+  off.
+
+**4. How good a text must be to be published.**
+
+- Question put: how good must a text be to be published?
+- Options, as put: (a) OCR is published only as far as it has been
+  corrected against its page images; a typed transcription with no scan to
+  check it against (Ruland's *Lexicon* in Waite's translation, the site's
+  most cited source) is held, and its page says it is unverified. (b) As
+  (a), but Ruland also stays by locator until a scan of the printing is
+  found. (c) Unchecked OCR is published under a label.
+- Recommended: (a).
+- Answer: (a). Ruland's page says that the text is a private
+  transcription, that no scan of the printing was found, and that it is
+  unverified.
+- Reason, the liaison's: a reader has to be able to trust what a page says
+  of its text. An honest label does that for a transcription nobody can
+  check, where OCR with its page images at hand can simply be corrected.
+
+**5. Whether a station's account cites the shelf's copy.**
+
+- Question put: does a station's account cite the shelf's copy?
+- Options, as put: (a) Yes: at a pass's library step, the citation links
+  in its stations' accounts are pointed at the library's page for the
+  passage, which gives the edition and the scan. Glossary sources stay as
+  they are, under their seals. (b) No: station links stay external, and
+  the library's page lists what cites it.
+- Recommended: (a).
+- Answer: (a), with one condition. A link moves to the shelf only where
+  the shelf holds the edition and translation the account cites.
+- Reason, the liaison's: otherwise the citation would say one thing and
+  open another. The case is live: the Apāna and Samāna stations cite the
+  *Praśna Upaniṣad* in another edition than the shelf's, and Apāna's
+  account rests on that edition's commentary. Changing which translation a
+  station rests on is a change to its account, and not a step of the
+  library's.
+
+**6. The first real candidate table.**
+
+- Question put: is a real table prepared as a candidate by this change?
+- Options, as put: (a) This change builds the back test and proves it on a
+  made-up fixture; no real table is prepared until the operator names one,
+  through the liaison. (b) *Liber 777* is prepared as the first candidate
+  within this change.
+- Recommended: (a).
+- Answer: (a).
+- Reason, the liaison's: the charge for this design is to build the back
+  test and its gate and admit nothing, and which table comes first is the
+  operator's to say.
+
 ### Proposed by this design
 
 1. A text is kept once, apart from any shelf, and a shelf lists the texts
@@ -187,8 +304,9 @@ None. No one was in the chair.
    line number or an offset, and an address once published stays.
 5. A text has one page. A work too long for one page is held as the
    divisions the stations and the glossary rest on.
-6. Citations lead to the shelf: station accounts by ordinary links, and
-   the glossary's sealed sources by a computed link that changes no seal.
+6. Citations lead to the shelf: station accounts by ordinary links, where
+   the shelf holds the edition and translation cited, and the glossary's
+   sealed sources by a computed link that changes no seal.
 7. A table's candidate lives outside the tree, so the tree holds admitted
    tables alone and the gate is the patch that adds one.
 8. A table overlays the graph through glossary terms alone, as attributed
@@ -301,10 +419,11 @@ bytes = 3423219
 cited_as = ["https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf"]
 
 [license]
-status = "public-domain"            # public-domain | cc0 | in-copyright
+status = "public-domain"            # public-domain | cc0 | cc-by | cc-by-sa | not-open
 basis = "First published in London in 1909. Crowley died in 1947."
 checked = 2026-12-20
-# until = 2027-01-01               optional, on in-copyright alone
+# version, url, credit             on cc-by and cc-by-sa alone
+# until = 2027-01-01               optional, on not-open alone
 
 [text]                              # a held text alone
 file = "text.md"
@@ -343,13 +462,12 @@ gives its use.
 
 **The license** is the finding made at import. `status` is one of a closed
 list, which is the program's as the lineages' list is: `public-domain`,
-`cc0`, and `in-copyright`. `basis` gives the facts the finding rests on in
-a sentence or two: the year and place of first publication, and the year
-each author and translator died. `checked` is the day the finding was
-made. `until`, on a text in copyright, is the first day on which the rule
-below would let it be held, where that day is known.
+`cc0`, `cc-by`, `cc-by-sa`, and `not-open`. `basis` gives the facts the
+finding rests on in a sentence or two: the year and place of first
+publication and the year each author and translator died, or where and by
+whom the license is granted. `checked` is the day the finding was made.
 
-The rule, which is the first shelves':
+The rule, by the liaison's third answer:
 
 - A text is `public-domain` when it is out of copyright both in the United
   States and under a term of the author's life plus 70 years. Longer terms
@@ -358,9 +476,16 @@ The rule, which is the first shelves':
   CC0 and the work it transcribes is in the public domain by the rule
   above. The first shelves found the Text Creation Partnership's files so
   `[unverified]`.
-- Every other text is `in-copyright` for the shelf, whatever its license:
-  a text still in copyright, one under a license with conditions (NC, SA,
-  or BY), and one whose license could not be established.
+- A text is `cc-by` or `cc-by-sa` when its rights holder grants that
+  license. Its record then also gives the license's `version`, the `url`
+  of its deed, and the `credit` the license asks for. The text stays under
+  that license on the shelf, the corrections made to it included, and its
+  page names the license and gives the credit.
+- Every other text is `not-open`, and is cited by locator: a text in
+  copyright with no open license, one whose license forbids commercial use
+  or changes (NC or ND), and one whose license could not be established.
+  `until`, where it is known, is the first day on which the rule would
+  let the text be held.
 
 A license outside the list is added to it by a change that gives its
 reason, so the list is closed against error and open to growth, as the
@@ -381,6 +506,10 @@ The record's `[text]` says what it is.
 - `extent` is `whole`, or one line naming what is held, as `48e–53c`.
 - `omitted`, where there is anything to say, is one line on what of the
   source the shelf leaves out and why.
+- `note`, required where `checked` is `unverified`, is one line on what
+  the copy is and why it could not be read against its printing. The page
+  shows it beside the status, as Ruland's page says that the text is a
+  private transcription and that no scan of the printing was found.
 - `sha256` is the hash of `text.md` as it stands. `site check` refuses a
   text whose file does not match. It is a tripwire, as a term's seal is:
   it stops an edit made in passing, and proves nothing about a session
@@ -479,10 +608,11 @@ The decision is that each license is checked at import, and that a text
 with only a copyrighted translation is cited by locator and never
 published. The design gives that a form the check can hold.
 
-- A text has `text.md`, or a figure, only where its `status` is
-  `public-domain` or `cc0`. `site check` refuses any other file in the
-  directory of a text in copyright.
-- Every text has a `basis` of at least a sentence and a `checked` day.
+- A text has `text.md`, or a figure, only where its `status` is one of
+  the four the shelf takes. `site check` refuses any other file in the
+  directory of a text that is `not-open`.
+- Every text has a `basis` of at least a sentence and a `checked` day, and
+  a text under `cc-by` or `cc-by-sa` its `version`, `url`, and `credit`.
 - The library step ([below](#the-library-step)) makes the finding before
   it fetches anything to keep, and its patch's review is asked to verify
   each finding against the facts the `basis` names. What is committed
@@ -494,12 +624,12 @@ are kept without one.
 **A text cited by locator** has a record where the shelf has something to
 say that a citation does not: a text its unit rests on centrally, such as
 Spare's *Book of Pleasure* for the Apex, with its places and the day its
-term ends. Any other source in copyright that the glossary cites is
+term ends. Any other source of that kind that the glossary cites is
 already recorded there, with its place, and `site sources` prints it. The
 library keeps no second list of those.
 
-**E.J. Gold's material** is in copyright, so the rule above already keeps
-its words off the shelf. The general reference gains a record for a work
+**E.J. Gold's material** is in copyright under no open license, so the
+rule above already keeps its words off the shelf. The general reference gains a record for a work
 of his only when a page of the site cites it, as the shelf takes what the
 glossary cites. That record is cited by locator and holds a title, an
 edition, and places. It holds nothing of the private reference's kept
@@ -530,7 +660,8 @@ lacks. Starting it is the city's, and this design names that as a seam.
    each division its address, and read it against the page images, or
    record what it could be read against.
 6. **Write the record,** its passages, and the shelf's lines.
-7. **Point the citations at the shelf**
+7. **Point the citations at the shelf,** where the shelf holds the
+   edition and translation an account cites
    ([below](#citations-lead-to-the-shelf)).
 8. **Check, look at the page at a phone's width, and patch.** The review's
    brief names the license findings and the reading text as what to
@@ -542,13 +673,23 @@ not by copying their files:
 
 ### Citations lead to the shelf
 
-**A station's account.** Once the shelf holds a passage, the library step
-changes the account's link from the outside copy to
-`/library/<text>/#<id>`. The words of the account stay. A reader is then
-one step from the passage and two from the scan, since the text's page
-gives its source. The change also ends the dependence on a copy that
-another hand can alter. `site check` holds every link to `/library/` in
-the site's sources to a text and an anchor that exist.
+**A station's account.** Where the shelf holds a passage in the edition
+and translation the account cites, the library step changes the account's
+link from the outside copy to `/library/<text>/#<id>`. The words of the
+account stay. Where the shelf holds another edition or translation, the
+link stays as it is, since the citation would otherwise say one thing and
+open another: the Apāna and Samāna stations cite the *Praśna Upaniṣad* in
+an edition in copyright, and the shelf's translation is Müller's. The
+shelf's passage can still name such a station in its `stations`.
+Changing which translation a station rests on is a change to its account,
+and no step of the library's.
+
+Where a link does move, a reader is then one step from the passage and
+two from the scan, since the text's page gives its source. The change
+also ends the dependence on a copy that another hand can alter. `site
+check` holds every link to `/library/` in the site's sources to a text
+and an anchor that exist. The check is taken to resolve no link within
+the site today, so this is a new check `[unverified]`.
 
 **The glossary's sources.** A term's `url` is part of its seal, and the
 glossary's file is the one record of its sources. This design changes
@@ -580,10 +721,10 @@ script.
 holds. Then the shelves in the file's order: for each, its name as a link
 to its page, its line, and the number of texts. The general reference
 comes last. One closing paragraph says how the texts stand in law: each
-is in the public domain or under CC0, as its page says, read for the
-United States and for life plus 70 years; the texts are their authors'
-and translators', not the Wheel's, and CC BY 4.0 covers the site's own
-words around them.
+is in the public domain or under the open license its page names, the
+public domain being read for the United States and for life plus 70
+years; the texts are their authors' and translators', not the Wheel's,
+and CC BY 4.0 covers the site's own words around them.
 
 **`/library/shelves/<id>/`, a shelf.** A breadcrumb to the Library. The
 shelf's name and line. A link to its pass, or to the Apex, on the
@@ -592,8 +733,9 @@ domain's page. Then its texts in order, each one block in one column:
 - the title, as the link to the text;
 - the author, the translator, and the edition's year, on one line;
 - the shelf's line for it;
-- one of `Public domain`, `CC0`, or `Cited by locator`, and, where the
-  text is held by extent or unverified, that word beside it.
+- one of `Public domain`, `CC0`, its license's name, or `Cited by
+  locator`, and, where the text is held by extent or unverified, that
+  word beside it.
 
 **`/library/<text>/`, a text.** In reading order on a phone:
 
@@ -602,7 +744,8 @@ domain's page. Then its texts in order, each one block in one column:
    translator, and the edition.
 3. One status line: the license, what the words were read against, and
    the extent, as "Public domain. Read against the page images of the 1909
-   printing. Whole."
+   printing. Whole." A text under a license gives its name as a link to
+   the deed, and its credit.
 4. Where the record marks passages: a short list, On the Wheel, of each
    passage's reference and line, linking to its anchor. Each row is a
    target large enough for a thumb.
@@ -618,8 +761,8 @@ domain's page. Then its texts in order, each one block in one column:
 8. The foot row: previous and next on the shelf, and up to the shelf.
 
 A text cited by locator has the same page without the fifth block. Its
-status line says that it is in copyright and, where `until` is known,
-until when. Its passages give their references and lead out to the cited
+status line says that it is cited by locator and why and, where `until`
+is known, until when. Its passages give their references and lead out to the cited
 address.
 
 At 721 px and wider the text keeps one column at the reading measure.
@@ -630,8 +773,9 @@ Nothing is folded, at any width
 ([ADR 0027](../../adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md)).
 The footer's Learn group gains Library after the Glossary. On a domain's
 page, a pass that has a shelf links to it beside the pass's name, and the
-Apex likewise; a shelf's page links back to the pass's anchor there
-`[unverified]`. A station's account reaches the shelf by its citation.
+Apex likewise; a shelf's page links back to the pass's anchor there,
+which is `source::anchor` of the pass's name, as the Wheel's page already
+links a pass. A station's account reaches the shelf by its citation.
 
 **Search** holds one record for each text: its title, author, translator,
 shelf names, and its passages' references and lines. It does not hold the
@@ -655,8 +799,10 @@ the tokens alone, and the specimen shows a text's page.
 
 **Weight.** `site render` already refuses a site above 112 MiB and names
 its heaviest files, and the published site stands near 14 MiB. The
-library adds no second guard. `site library` reports the library's
-rendered weight so that its growth is seen before the guard is met.
+library adds no second guard. The first three shelves, held by extent,
+are taken to add a few megabytes at most `[unverified]`. `site library`
+reports the library's rendered weight so that its growth is seen before
+the guard is met.
 
 ### The report
 
@@ -682,11 +828,11 @@ repository. They are the specimens this form was fitted to.
 | A Text Creation Partnership file, with its XML | The source, named by its hash. The reading text is `keyed-transcription` |
 | A typed transcription with no scan found (Ruland's *Lexicon* in Waite's translation) | Held as the entries cited, `unverified`, which its page says |
 | A scan's PDF | The source, named by its hash. Figures are cut from it. A page that is not the work is never held |
-| A folder with a record and no text (Spare's two books) | A text cited by locator, with `until = 2027-01-01` |
+| A folder with a record and no text (Spare's two books) | A text cited by locator, `not-open`, with `until = 2027-01-01` |
 | The hash of a copy that was read and not taken | `[source]`'s `sha256`, on a text cited by locator |
 | Locators by line number of `text.txt` | Anchors by the work's own references, and `[[passage]]` tables |
 | A file of passages gathered for one station's working | `site library --station <anchor>` |
-| The manifest's lists of what was left out | Not kept as prose, which would go stale. A central text in copyright has a record, and the glossary's file holds the rest |
+| The manifest's lists of what was left out | Not kept as prose, which would go stale. A central text the shelf cannot hold has a record, and the glossary's file holds the rest. A text the first shelves left out for a share-alike license can now be held |
 | The manifest's list of what was not verified | `[text]`'s `checked` and `omitted`, on the page |
 | The yin-yang texts, which no station cites | Texts on the Apex shelf, each with the shelf's line, by the operator's decision |
 
@@ -734,7 +880,11 @@ station's page or a term's definition is a later design, and each admitted
 table is back-tested against that view before it shows anything.
 
 **An admission may bind nothing.** A table admitted with no binding is
-there to read and joins nothing (library record, 14).
+there to read and joins nothing (library record, 14). Its back test's
+report says that nothing in the graph changes.
+
+**This is this change's scope, and no rule for good.** A later table that
+needs to be bound to more than terms is a new question for the operator.
 
 #### A candidate
 
@@ -771,8 +921,8 @@ term = "…"          # a canonical name from site/glossary.toml
 
 A candidate holds the columns it proposes and no others, so a table can be
 put to the operator a few columns at a time. Its cells are transcribed
-from a public-domain printing and read against its page images, by the
-rule for a text. A dataset someone else made from the printing can help
+from a printing the license rule lets the shelf hold, and read against
+its page images, by the rule for a text. A dataset someone else made from the printing can help
 the transcription and is not what the candidate rests on. The bindings are
 kept apart from the cells, since the cells are the table's and the
 bindings are the Wheel's (library record, 14).
@@ -807,9 +957,12 @@ far, and then these sections:
    reference, clause 9).
 4. **What each would join.** For each correspondence, the destinations and
    pages that hold one term and those that hold the other, as the tree
-   gives them: a destination's computed concepts, a pass's operations,
-   and the pages whose prose links the term. Pairs that the graph does not
-   join today are listed apart from those it does.
+   gives them: every destination whose claims take the term, by its
+   computed concepts; a pass's operations; and the pages whose prose
+   links the term. A table touches every destination that takes a term it
+   binds, and this section is where the operator sees that reach. Pairs
+   that the graph does not join today are listed apart from those it
+   does.
 5. **Ambiguity.** A term bound from two rows; two cells of one row bound
    to one term; a row with one bound term, which joins nothing.
 6. **Against what stands.** A correspondence that an admitted table
@@ -899,7 +1052,8 @@ correspondence.
 - **The check's cases,** each on a fixture: a shelf whose pass no domain
   holds; a shelf that lists a text the library lacks; a text on no shelf;
   a text named `shelves` or `tables`; a key the tables do not know; words
-  kept under `in-copyright`; a held text with no `basis`; a `text.md`
+  kept under `not-open`; a held text with no `basis`; a text under
+  `cc-by` with no `credit`; a `text.md`
   that does not match its hash, is over the bound, holds raw HTML or a
   link, or repeats an id; a retired id used as an anchor; a passage whose
   `at` or `stations` does not resolve; a link in the site's sources to a
@@ -939,8 +1093,9 @@ section headings and its counts.
 - **A new ADR:** the Wheel keeps a library of its source texts, a shelf
   for each pass and for the Apex, and a general reference. It records the
   operator's decisions of 2026-12-19 and 2026-12-20 with their reasons,
-  that a text is kept once and held only as read, the license rule, and
-  that a passage is addressed by its work's own references.
+  that a text is kept once and held only as read, the license rule as
+  the liaison answered it, and that a passage is addressed by its work's
+  own references.
 - **A new ADR:** a table of correspondences enters the site's graph only
   by the operator's admission after its back test. It records the decision
   of 2026-12-19 (23:40Z) with its reason, what a table is bound to, and
@@ -949,8 +1104,9 @@ section headings and its counts.
   0043 as the highest in the tree; whether a change in flight has taken a
   later number is `[unverified]`.
 - **ADR 0039,** by a dated amendment: a library text and its figures keep
-  their own standing, in the public domain or under CC0, as a part others
-  made, and CC BY 4.0 covers the records and the site's lines.
+  their own standing, in the public domain or under the license the
+  text's record names, as a part others made, and CC BY 4.0 covers the
+  records and the site's lines.
 - **The README:** the License section's first rule gains the library's
   texts; the layout table gains `library/`; the commands gain `site
   library`, `site back-test`, and `site tables`; the index of decisions
@@ -976,7 +1132,8 @@ All parts are in escapewheel.org. Each leaves `site check` passing.
    Rests here, the component, and the specimen. It waits on part 1.
 3. **The first three shelves.** Three imports by the library step, each a
    patch of its own: the Apex, the alchemy texts, and the vāyu texts,
-   with their stations' citations pointed at them. Each waits on parts 1
+   with their stations' citations pointed at them wherever the shelf
+   holds the edition and translation cited. Each waits on parts 1
    and 2, and none on another. Spare's two books stay cited by locator
    until a scan of each first printing is found, whatever the date.
 4. **The craft.** The formulation's first step reads the pass's shelf
@@ -999,7 +1156,8 @@ library step at the start of each pass.
 
 The change is done when its six parts are merged; the Library, its first
 three shelves, and their texts are published on escapewheel.org; the
-stations of those three units cite their shelves; the formulation reads a
+stations of those three units cite their shelves wherever the shelf holds
+the edition and translation an account cites; the formulation reads a
 shelf; `site back-test` runs on a fixture candidate and leaves the tree
 unchanged; and `site check` refuses a table with no admission. No table
 has been admitted, and none is in the tree.
@@ -1026,20 +1184,20 @@ and their resolution are recorded here.
 
 ## Answered from silence
 
-The operator reads this section. Every choice here rests on no decision,
-and each is open to their correction.
+The operator reads this section. Every choice in its table rests on no
+decision, and each is open to their correction.
 
-**Answered in the operator's place.** These six would have been put to the
-operator had they been in the chair.
-
-| Choice | Reason, and the other answer |
-| --- | --- |
-| A work that is itself a table of correspondences is not readable on the site before it is admitted. An admission may bind nothing. | The liaison's answer of 2026-12-20 kept *777* untaken, and one table at a time reads most safely so. The other answer holds the printed book as a text and gates only its bindings. |
-| An admitted table is bound to sourced glossary terms alone. | Binding the Wheel's own places to a table's rows would set its scheme at the Wheel's center. The other answer lets a table name a station or a Quarter, and reaches further. |
-| The public shelf takes the public domain and CC0 alone, read for the United States and for life plus 70 years. | It is the first shelves' rule, and it keeps every text on the site free for any reuse. The other answer also takes CC BY and CC BY-SA texts under their own licenses, as the fonts are kept. |
-| OCR is published only as corrected against its page images. A transcription with no scan to read it against is held and called unverified. | Nothing reaches a page unread, as in the glossary, and Ruland's *Lexicon* is the copy the site already cites. One other answer keeps Ruland by locator until a scan is found; another publishes unchecked OCR under a label. |
-| A station's account cites the shelf's copy once the shelf holds the passage. | A library the site's own citations pass by would not serve its reader, and an outside copy can change. The other answer leaves the links as they are and only lists what cites a text. |
-| No real table is prepared as a candidate by this change. | Which table is first, and when, is a priority. The other answer prepares *Liber 777* now. |
+**Not from silence: the six questions that are the operator's.** They
+were answered by the liaison, in the operator's part, and are recorded
+with their reasons under
+[Answered by the liaison](#answered-by-the-liaison-in-the-operators-part).
+They are named here so that the operator reads them beside the rest: a
+book that is itself a table comes in only by admission; a table is bound
+to glossary terms alone, in this change; the shelf takes the public
+domain, CC0, CC BY, and CC BY-SA; OCR is published only as corrected, and
+Ruland's page says it is unverified; a station's link moves to the shelf
+only where the shelf holds the edition and translation cited; and no real
+table is prepared until the operator names one.
 
 **The design's own.** Each is a how, answered by this design.
 
@@ -1059,7 +1217,12 @@ operator had they been in the chair.
 | The feed carries nothing of the library. | The feed is the workings'. |
 | The library step is a routine for a session and builds no importing program. | Each source needs its own handling, and what stands is reused before a mechanism is added. |
 | A candidate lives outside the tree. | The tree then holds admitted tables alone, and the gate is one patch. |
-| A candidate's cells are transcribed from a public-domain printing. | It is the rule for a text, and a dataset's own license need not then be settled. |
+| A candidate's cells are transcribed from a printing the license rule lets the shelf hold. | It is the rule for a text, and a dataset's own license need not then be settled. |
+| The statuses are named `public-domain`, `cc0`, `cc-by`, `cc-by-sa`, and `not-open`, in a closed list that a change with its reason can extend. | The liaison's answer names what the shelf takes. A closed list catches a mistyped or unexamined license, as the lineages' list does. |
+| A text under CC BY or CC BY-SA records its license's version, the deed's address, and the credit, and its page and Markdown twin show them. | The license asks for attribution, and the README's rule for parts others made is to keep each under its own license and say so. |
+| The corrections made to a share-alike text stay under its license. | Share-alike asks it, and the page then says one thing of the whole text. |
+| An unverified text carries a `note` that its page shows. | The liaison's fourth answer asks that Ruland's page say what the copy is. A field keeps the sentence beside the status it explains. |
+| Whether an account cites the shelf's edition and translation is read from the account's own citation, and where that is in doubt the link stays. | The liaison's condition exists so that a citation opens what it names. Staying is the answer that cannot mislead. |
 | A binding is the same item or it is nothing. | A "related" binding would be a second, weaker kind of join for the operator to judge. |
 | An admission records the hashes of what was admitted, and a changed table is refused until admitted again. | It is the seal's form, already in use. |
 | A notice gives a table's joined pairs against the number admitted. | A table's reach grows with the graph. A notice steers and does not gate. |
@@ -1076,20 +1239,22 @@ operator had they been in the chair.
 - A claim that rests on a library passage by reference.
 - A tradition's whole canon, a dictionary, or a commentary beyond the
   passage a station rests on.
-- A list on a shelf of everything its unit cites in copyright.
+- A list on a shelf of everything its unit cites that the shelf cannot
+  hold.
 - A program that fetches, converts, or recognizes text.
 - A durable store on the host for the fetched bytes.
 - Translating anything, or publishing a text in its original language
   beside its translation.
 - Any entry, any Field note, and the Wheel's own files but for a
-  station's citation links.
+  station's citation links. Which edition or translation a station rests
+  on is not changed.
 
 ## Constraints
 
 - No table of correspondences is in the tree before the operator admits
   it.
-- No words of a text in copyright are committed, in a text, a figure, a
-  test fixture, or a commit message.
+- No words of a text the license rule keeps off the shelf are committed,
+  in a text, a figure, a test fixture, or a commit message.
 - Nothing of the private reference to E.J. Gold's lineage is committed
   beyond a title, an edition, and a place that a page of the site cites.
 - No page of a source that is not the work is committed.
@@ -1120,8 +1285,16 @@ the catalogue.
 ## For the operator
 
 Nothing put to the operator is open, since no one was in the chair. The
-six choices answered in their place are at the head of this document and
-under [Answered from silence](#answered-from-silence).
+six questions that are theirs were answered by the liaison, and are at
+the head of this document and, in full, under
+[Answered by the liaison](#answered-by-the-liaison-in-the-operators-part).
+Two of them the liaison answered otherwise than the design recommended:
+the shelf also takes CC BY and CC BY-SA texts, and a station's link moves
+only where the shelf holds the edition and translation cited.
+
+One question is left for the operator by the liaison's second answer, and
+nothing waits on it: whether a later table may be bound to more than
+glossary terms. It arises only when a table needs it.
 
 No settled thing is believed wrong. Two findings of the first shelves
 bear on what the site cites today and are already with the liaison: the
@@ -1133,17 +1306,10 @@ modern e-text.
 
 - That 0043 is the highest ADR number taken, with no later number claimed
   by a change in flight.
-- That `site check` today holds a root-relative link in a station's
-  account, or in a page of copy, to a page that exists. The design asks
-  that links to `/library/` be held so, and did not read whether the
-  check already resolves any such link.
-- That a page of a new kind needs no card of its own. `docs/site.md` says
-  the render refuses a page whose card does not exist, and names the home
-  card and the entries' cards; which card a page of copy uses was not
-  read.
-- That a pass has an anchor on its domain's page that a shelf's page can
-  link to. `docs/site.md` says the Wheel's page links the frontier's pass,
-  and the anchor's form was not read.
+- That `site check` resolves no link within the site today, so that
+  holding a link to `/library/` to a text and an anchor that exist is a
+  new check. A search of `tools/site/src/check.rs` found no such check,
+  and the other files of the program were not searched for one.
 - That `tools/frames/test-site.mjs` can take the three new pages at 320 px
   beside its present checks of sideways scroll.
 - That the Text Creation Partnership's files on the first shelves are
@@ -1167,6 +1333,10 @@ None.
   its assets by their bytes.
 - The order of the work inside each part, and whether part 2's computed
   link on the glossary lands with the pages or after them.
+- For each station of the first three units, whether its account cites
+  the edition and translation the shelf holds, read from the account. The
+  Udāna station cites a page whose English is Müller's in another
+  compilation, and the plan reads which of the two its citation names.
 - How the back test obtains the pages whose prose links a term: from a
   rendering it makes outside the tree, or from one it is given.
 - The exact hash an admission's `candidate` takes over three files.
