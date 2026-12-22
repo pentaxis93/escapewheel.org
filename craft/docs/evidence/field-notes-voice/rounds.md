@@ -540,3 +540,19 @@ H12's "the working's own archetype" for "that's the whole working",
 which leans on `intent.md`'s name for the working. The page for the
 operator, S9 and H12 as rendered, went to them through the liaison on
 18 December 2026. They marked neither note, a pass for both.
+
+## Round 9, 2026-12-22 (whole, after the reference's examples changed)
+
+- The skill: `b3b0a89a`, unchanged. The voice: the craft's own copy,
+  `voice/`, with clauses 7 and D quoting Azimuth's published notes in
+  place of words cut from Cupel's at the operator's word of 22 December
+  2026. The round also covers the examples of clauses A, B, and D that
+  `1a2d94b6` changed.
+- The renderer: `gemini-pro-orchestrator-neon`, its transcripts showing
+  `gemini-4-neon-high` and `gemini-helium-high`. The judge:
+  `claude-opus-5-6`.
+
+All 227 items of the 26 samples passed. The overlap audit: 0 shared runs.
+verify: every run succeeded, inside its own workspace. No skill or rule
+changed, so no page went to the operator. S7 wrote no note, so its brief
+had nothing to be asked of.
