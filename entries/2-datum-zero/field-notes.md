@@ -1,5 +1,3 @@
-The working produced no single dramatic peak.
+Seeing Datum Zero's old electrical-engineering ground symbol and its palette of electrolytic copper, I went at once into the felt sense of electrical earthing. I then contemplated at length what Calcination leaves behind, and saw it as burning off volatiles and reactivity without dissolving everything: what it left was inert ash, which still held structure for Dissolution to work on next.
 
-The old electrical-engineering ground symbol and the palette of electrolytic copper drew my attention at once into the felt sense of electrical earthing. A sustained contemplation followed, on what calcination actually produces. It burns off volatiles and reactivity and does not dissolve everything: what it leaves is inert ash, which still holds structure for Dissolution to work on next.
-
-I noticed internal volatility and reactivity, knee-jerk judgmental reactions among them, and found it easy to let them be, resting in a quiet sense that they were grounding out of their own accord.
+During the day, I noticed internal volatility and reactivity, knee-jerk judgmental reactions among them, and found it easy to let them be, resting in a quiet sense that they were grounding out of their own accord.

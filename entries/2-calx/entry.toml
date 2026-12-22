@@ -3,6 +3,7 @@ name = "Calx"
 line = "What’s left when the fire burns away the pretense."
 face = "calx"
 published = 2026-12-08
+corrected = 2026-12-22
 tags = [
   "condition:reactivity",
   "condition:obsession",

@@ -146,8 +146,7 @@ The untested is called untested, and a nil result is recorded as one.
 - Reason: a record that hides what it does not know cannot be corrected by
   procedure.
 - Passes: Installation: "Whether one can be put on a watch by hand has not
-  been tested". Datum Zero, Field notes: "The working produced no single
-  dramatic peak."
+  been tested". Cupel, Field notes: "There was no single dramatic shift".
 - Fails, made up: "A package installs by hand without trouble."
 
 ### 8. Everything rests on something
@@ -468,8 +467,9 @@ them given, is a summary, as a verdict on the wear is.
   noticeably lighter, more energized, and in less pain." It was cut in
   that re-pass, and the entry holds no Field notes.
 - Passes: Perfusion: "My first impression of Perfusion's deep carmine
-  palette was guarded—expecting blood-red shades to feel
-  unattractive—before the face reversed that judgment altogether."
+  palette was guarded—I expected blood-red shades to be
+  unattractive—and then I found it so beautiful that I reversed that
+  judgment altogether."
 
 ### B. A feeling is stated as the observer's own
 
@@ -490,11 +490,14 @@ experience ends.
   watched.
 - Passes: Thermal: "I caught myself composing a message engineered to
   pull a reaction."
-- Fails: Diaphane, as it stands until its notes are written again: "As
+- Fails: Diaphane, as it stood before its notes were written again: "As
   the mismatch dawned, upset rose alongside an impulse to defend the
   original plan and a sense that the working was broken for departing
   from it." It passed this clause as it stood before 7 December 2026.
-  Its feeling is the subject of its sentence, rising of itself.
+  Its feeling is the subject of its sentence, rising of itself. It was
+  mended when the notes were written again, and reads: "When I saw the
+  mistake, I was upset; I wanted to defend the original plan, and I felt
+  that the working was broken for departing from it."
 
 ### C. Each note bears on its station
 
@@ -551,7 +554,7 @@ station's notes may grow at a later casting.
   voice: "I found myself pausing to admire Athanor more as wear went on,
   drawn to the light-mode ivory chapter ring and the cloisonné dial work".
   It was cut in that re-pass, and the entry holds no Field notes.
-- Passes: Datum Zero: "The working produced no single dramatic peak."
+- Passes: Cupel: "There was no single dramatic shift".
 
 ## What the check holds
 

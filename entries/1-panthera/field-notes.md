@@ -1,1 +1,1 @@
-I felt a distinct sensation of physical lightness: I moved smoothly, with a genuine grace in the body that was notably unusual against a habitual baseline sense of physical clumsiness.
+I became aware of a sense of grace and elegance in my body, which I normally experience as clumsy. This was unusual and extremely pleasant.

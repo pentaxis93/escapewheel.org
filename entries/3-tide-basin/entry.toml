@@ -3,5 +3,5 @@ name = "Tide Basin"
 line = "A breath that comes in as easily as the tide."
 face = "tide-basin"
 published = 2026-11-27
-corrected = 2026-12-05
+corrected = 2026-12-22
 tags = ["condition:constriction", "condition:depletion", "condition:lethargy", "state:receptivity", "state:presence", "state:diffused-awareness", "state:vitality", "lineage:yoga", "lineage:spare", "element:air", "element:water", "body:respiratory", "body:visual-field", "body:nervous-system"]
