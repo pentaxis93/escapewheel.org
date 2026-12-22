@@ -11,9 +11,12 @@ Mayor's charge of 2026-12-22 (19:32Z) and the change's brief with its
 comments, on Claude Fable 5.2 (`claude-fable-5-2`). The liaison takes the
 operator's part and approves. Revised on 2026-12-22 to the liaison's
 answers of that day (19:51Z) to the six questions that are the
-operator's.
+operator's. Reviewed on 2026-12-22 by Gemini 4 Neon
+(`gemini-4-neon-high`, as the run's record shows) and revised to the
+triage of its fourteen findings, all taken.
 
-Sources: escapewheel.org at `1d925c80`, and the three first shelves kept
+Sources: escapewheel.org at `1d925c80`, its published branch `pages` at
+`949c5d07` for the site's weight, and the three first shelves kept
 outside the repository on the maintainer's host, as the change's record
 gives them, read on 2026-12-22. A claim about the repository, the host, or a
 tool that those sources do not establish is marked `[unverified]`.
@@ -32,7 +35,8 @@ own.
   has been read against its source. It has a page, `/library/<text>/`,
   designed first for a phone, on which every division the work's own
   reference system names is an address. A station's account then cites the
-  passage on the site itself.
+  passage on the site itself, where the shelf holds the edition and
+  translation it cites.
 - **A text is published only in an edition that is in the public domain
   or under an open license that allows commercial use and changes.** Its
   record states the finding, and `site check` refuses kept words without
@@ -130,8 +134,9 @@ Each is given as the change's brief and its comments record it.
   back-tested first. A text goes onto the public shelf only in an edition
   whose license allows it, each license checked at import, and a text with
   only a copyrighted translation is cited by locator and never published.
-  E.J. Gold's material has a private home, which the general reference
-  does not move into public.
+  E.J. Gold's material has a private home, which holds places and short
+  passages and never a book's bytes, and the general reference does not
+  move it into public.
 - **2026-12-19 (23:40Z): a correspondence table enters the site's graph
   only when the operator admits it,** one table at a time, after its back
   test. The back test shows what the table would change in the site's
@@ -156,7 +161,8 @@ Each is given as the change's brief and its comments record it.
   truly theirs, and corrects the design afterwards. Reason: design needs
   hardly any check run, so it can go while the check runs limit the rest
   of the work. The cost was put and accepted: the operator shapes it after
-  the fact and not live.
+  the fact and not live. The reason is restated here as its technical
+  consequence, as public text carries it.
 - **Standing decisions the charge names:** that the city's designs are
   derived in one pass (2026-12-21, in force until 2026-12-25 14:00Z), and
   that what stands is reused before a mechanism is added (2026-12-19).
@@ -378,6 +384,11 @@ line = "…"
 A shelf's shown name is computed: The Apex, the pass's name, or General
 reference.
 
+A shelf is in the file from its first text, and `site check` refuses a
+shelf that lists none. The general reference is therefore added by the
+change that brings its first text or its first admitted table, and the
+first three imports create three shelves and not a fourth.
+
 **One text, several shelves.** The Apex shelf carries the *Daodejing* by
 the operator's decision, and the pass that takes Daoism will rest on the
 same translation. The text is kept once and listed twice.
@@ -398,7 +409,10 @@ lands second edits the two `pass` values and adds that refusal.
 A text is one work in one edition, in `library/texts/<text>/`. The
 directory's name is the text's address, `/library/<text>/`, by the same
 rule as a shelf's `id`. The names `shelves` and `tables` are refused,
-since they are the library's own routes.
+since they are the library's own routes, and so is a name that begins
+`shelves-` or `tables-`: the Statistics page gives each page a row named
+by its path with the slashes made hyphens, and refuses two pages with one
+row (`statistics_row_id` in `tools/site/src/render.rs`).
 
 A text is **held** or **cited by locator**. A held text has its words in
 the directory. A text cited by locator has a record and no words.
@@ -412,11 +426,20 @@ edition = "The Equinox I:2 (London, 1909), pp. 11–30, its first printing"
 
 [source]
 url = "https://keepsilence.org/the-equinox/"
-fetched_from = "https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf"
+
+[[source.file]]
+from = "https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf"
 fetched = 2026-12-20
 sha256 = "48d6df9b…"
 bytes = 3423219
-cited_as = ["https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf"]
+# what = "…"                       optional: one line, where a source has several files
+
+[[cited_as]]
+url = "https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf"
+
+[[cited_as]]
+url = "https://archive.org/stream/Equinoxs/Eq1v2_djvu.txt"
+cite = "Liber O"                    # optional: see below
 
 [license]
 status = "public-domain"            # public-domain | cc0 | cc-by | cc-by-sa | not-open
@@ -436,13 +459,19 @@ omitted = "The scan's last page, which is its publisher's and not the work's."
 at = "iv-4"
 cite = "IV.4"
 line = "Banishing opens every ceremony."
-stations = ["banishing"]
+stations = ["hub#banishing"]
 ```
 
 **The record of the source** says where the bytes came from, when, and
-what they were: the page a reader opens (`url`), the file fetched
-(`fetched_from`), the day, and the file's SHA-256 and size as fetched,
-before anything was decoded or converted. The bytes themselves are not
+what they were: the page a reader opens (`url`), and a `[[source.file]]`
+for each file fetched, with its address (`from`), the day, and its
+SHA-256 and size as fetched, before anything was decoded or converted. A
+source is often several files, as the first shelves' are: a scan and its
+OCR text, or a transcription and the notice that licenses it. Each has
+its own table, and `what` says which is which. A held text has at least
+one. A text cited by locator has one only where a copy was fetched and
+read, and has a `url` only where there is a page to open; a printed book
+is identified by its `edition`. The bytes themselves are not
 committed. A face's package is named the same way by its manifest and not
 kept ([ADR 0043](../../adr/0043-the-faces-packages-are-not-published.md)),
 and a song's audio by its entry
@@ -456,8 +485,12 @@ identified, with its record beside it (library record, 6 and 7). A second
 fetch of a source is a new source with its own hash, and never overwrites
 the record of the first.
 
-`cited_as` lists the address prefixes at which the site's pages already
-cite this text. [Citations lead to the shelf](#citations-lead-to-the-shelf)
+`[[cited_as]]` names an address at which the site already cites a copy
+of this text in this edition and translation. Its `url` is an address or
+the beginning of one. Where one address serves several works, as one file
+of a whole number of *The Equinox* does, the entry also gives `cite`:
+words that the `cite` of a recorded source must contain for the entry to
+match it. [Citations lead to the shelf](#citations-lead-to-the-shelf)
 gives its use.
 
 **The license** is the finding made at import. `status` is one of a closed
@@ -537,7 +570,10 @@ in the *Taijitu shuo* or the plates of *Liber O*, is cut from its page
 image and kept beside the text, with a `[[figure]]` table giving its
 `file`, its `sha256`, its `alt`, and a `caption`. A line of `text.md`
 holding `{{figure: <file>}}` alone places it, as the door's copy places a
-row of cards. A figure is under the same license finding as its text.
+row of cards. A figure is under the same license finding as its text. The
+render writes a figure under `/assets/library/<text>/`, since it is the
+files under `/assets/` that the render names by their bytes
+(`tools/site/src/assets.rs`).
 
 **Tabular matter inside a text** stays as the printing has it: as words in
 their order where it reads so, and as a figure of the page where it does
@@ -553,12 +589,16 @@ a Stephanus page, a dictionary's headword, a gate of a poem.
 ```markdown
 ## IV {#iv}
 
-#### 4 {#iv-4}
+### 4 {#iv-4}
 
 The banishing rituals should be used at the commencement of any ceremony
 whatever.
 ```
 
+- The headings begin at level 2 and skip no level. The page sets its own
+  title as its one level-1 heading, which the render holds every page to
+  (`tools/site/src/output.rs`), so `site check` refuses a level-1 heading
+  in `text.md`, as it refuses one in a page's copy.
 - An id is lowercase letters, digits, and single hyphens, unique in the
   file. It follows the reference a reader would cite, so IV.4 is `iv-4`,
   3.5 is `3-5`, and a headword is its own words.
@@ -596,8 +636,13 @@ the words must pass.
 - `cite` is the reference as a reader would cite it.
 - `line` is one plain line on what the passage gives.
 - `stations`, where given, names the stations the passage bears on, each
-  by its anchor on its domain's page. It may name a station whose account
-  does not yet cite the passage.
+  as `<domain>#<anchor>`: the domain as a shelf names it, and the
+  station's anchor on that domain's page. An anchor alone would not do,
+  since `site check` holds a station's anchor unique on its page and not
+  across the Wheel. It may name a station whose account does not cite the
+  passage. The list serves `site library --station` and nothing else: it
+  feeds no page's list of what rests on a text, and it is no part of the
+  site's graph.
 
 On a text cited by locator, a passage has `cite` and `line`, an optional
 https `url`, and no `at`.
@@ -630,8 +675,9 @@ library keeps no second list of those.
 
 **E.J. Gold's material** is in copyright under no open license, so the
 rule above already keeps its words off the shelf. The general reference gains a record for a work
-of his only when a page of the site cites it, as the shelf takes what the
-glossary cites. That record is cited by locator and holds a title, an
+of his only when a station's account or a glossary term cites it, as the
+shelf takes what the stations rest on and what the glossary cites. A
+citation in an entry makes none. That record is cited by locator and holds a title, an
 edition, and places. It holds nothing of the private reference's kept
 text. The private reference is untouched by this design.
 
@@ -644,14 +690,17 @@ brought into the repository.
 
 It runs at the start of a pass, before the pass's first formulation, and
 again whenever a station of the pass comes to rest on a passage the shelf
-lacks. Starting it is the city's, and this design names that as a seam.
+lacks. Starting it is the Mayor's, as the city's coordinator, and this
+design names that as a seam.
 
 1. **List what the unit rests on:** the citations in its stations'
    accounts and its pass's text, and the sources of the glossary terms
    those accounts link (`site sources`).
 2. **Find the edition** for each, preferring the printing the site already
    cites. Scope is the decision's: what the stations rest on and what the
-   glossary cites, never the tradition's canon.
+   glossary cites, never the tradition's canon. A work that is itself a
+   table of correspondences is not imported: it goes to
+   [the gate](#the-gate).
 3. **Make the license finding** and write it. A text that fails the rule
    is recorded by locator where it is central to the unit, and otherwise
    left to the glossary's record.
@@ -686,21 +735,41 @@ and no step of the library's.
 
 Where a link does move, a reader is then one step from the passage and
 two from the scan, since the text's page gives its source. The change
-also ends the dependence on a copy that another hand can alter. `site
-check` holds every link to `/library/` in the site's sources to a text
-and an anchor that exist. The check is taken to resolve no link within
-the site today, so this is a new check `[unverified]`.
+also ends the dependence on a copy that another hand can alter. An
+account already links within the site, as to the glossary, and the render
+already refuses a rendering in which a link within the site finds no page
+or no anchor (`tools/site/src/output.rs`), and carries such a link into
+the Markdown twin as a link to the other page's twin (`to_twins` in
+`tools/site/src/render.rs`). A link to the library needs no new check
+there. `site check` adds one of its own, so that a wrong address is
+caught before a render: a link in the site's sources to `/library/` names
+a text and an anchor that exist.
 
-**The glossary's sources.** A term's `url` is part of its seal, and the
-glossary's file is the one record of its sources. This design changes
-neither. A text's `cited_as` lists the address prefixes at which pages
-cite it. Where a rendered source's address begins with one, the glossary's
-page adds, after that source, a quiet link to the text's page. No term is
-edited, no seal breaks, and no reading is owed.
+**A recorded source.** A glossary term's `url` is part of its seal, the
+glossary's file is the one record of its sources, and a definition's own
+links stand inside the sealed definition. This design changes none of
+them. The glossary's page renders a term's definition and, under it, a
+quiet line of the pages that use the term. Where a `[[term.source]]` of
+the term matches a text's `[[cited_as]]`, the page adds one more line in
+the same manner, In the library, linking the text's page; the glossary's
+twin carries the same line, linking the text's twin. No term is edited, no seal breaks, and no reading is owed.
 
-**What rests on a text** is computed and shown at the foot of its page:
-the stations, glossary terms, and pages of copy that link to it, by the
-two routes above. Nothing authored lists them, so nothing can drift.
+A `[[cited_as]]` entry matches an address that begins with its `url`.
+An entry with a `cite` matches only a recorded source, which has a `cite`
+of its own to compare, and never a link in prose. `site check` refuses
+two texts whose entries match one source. The case is live: the glossary
+cites one file of *The Equinox* I:2 for *Liber O* and, in the same term,
+for another work of that number, which the shelf does not hold.
+
+**What rests on a text** is computed and shown at the foot of its page,
+by two routes: a link to the text's page in the site's sources, and an
+address in them that a `[[cited_as]]` entry matches. The sources read are
+the stations' accounts and the passes' text, the glossary's recorded
+sources, the Quarters' seeds, the pages of copy, and the entries' prose.
+Nothing authored lists them, so nothing can drift. A Quarter's seed keeps
+its source as it is, since a seed's source is held to an https address,
+and is listed by the second route. No entry is edited by this change, and
+an entry is listed by whichever route its prose already takes.
 
 A claim's one-off `source`, in the approved metadata-emergence design,
 keeps its own shape. Letting a claim rest on a library passage by
@@ -719,8 +788,8 @@ script.
 
 **`/library/`, the Library.** Its title and two sentences on what it
 holds. Then the shelves in the file's order: for each, its name as a link
-to its page, its line, and the number of texts. The general reference
-comes last. One closing paragraph says how the texts stand in law: each
+to its page, its line, and the number of texts. The general reference,
+once it exists, comes last. One closing paragraph says how the texts stand in law: each
 is in the public domain or under the open license its page names, the
 public domain being read for the United States and for life plus 70
 years; the texts are their authors' and translators', not the Wheel's,
@@ -757,7 +826,8 @@ domain's page. Then its texts in order, each one block in one column:
 6. The edition, under its own heading: the source's page as a link, the
    file fetched and the day, its SHA-256, the license's basis, what is
    omitted, and every shelf that lists the text.
-7. Rests here: the stations, terms, and pages that cite the text.
+7. Rests here: the stations, terms, seeds, entries, and pages that cite
+   the text.
 8. The foot row: previous and next on the shelf, and up to the shelf.
 
 A text cited by locator has the same page without the fifth block. Its
@@ -776,6 +846,13 @@ page, a pass that has a shelf links to it beside the pass's name, and the
 Apex likewise; a shelf's page links back to the pass's anchor there,
 which is `source::anchor` of the pass's name, as the Wheel's page already
 links a pass. A station's account reaches the shelf by its citation.
+The Colophon's list of the site's pages gains the Library, and its copy,
+which gives the terms and the exceptions that every page's footer points
+to, gains the library's texts among the parts that keep their own
+standing (`site/copy/colophon.md`). The library's pages are counted on
+the Statistics page as other pages of text are. `library` joins the
+names the render writes at the top of its output (`WRITTEN_FIRST` in
+`tools/site/src/check.rs`), which a test holds to every rendering.
 
 **Search** holds one record for each text: its title, author, translator,
 shelf names, and its passages' references and lines. It does not hold the
@@ -783,7 +860,9 @@ body. The index is fetched whole by the browser, and the library's words
 would in time outweigh everything else in it. An agent reads a text whole
 from its twin.
 
-**The text's twin** is the head as a list, then `text.md` as written.
+**The text's twin** is the head as a list, then `text.md` as written,
+with each figure's line made a Markdown image that carries its `alt` and,
+under it, its caption. A twin shows no token of the site's own.
 
 **Voice.** `site check` reads the site's own lines for the voice: a
 shelf's `line`, a shelf's line for a text, and a passage's `line`. It does
@@ -798,7 +877,7 @@ is its author's, and the site's lines there are captions.
 the tokens alone, and the specimen shows a text's page.
 
 **Weight.** `site render` already refuses a site above 112 MiB and names
-its heaviest files, and the published site stands near 14 MiB. The
+its heaviest files, and the published site stands at 14.3 MiB. The
 library adds no second guard. The first three shelves, held by extent,
 are taken to add a few megabytes at most `[unverified]`. `site library`
 reports the library's rendered weight so that its growth is seen before
@@ -809,8 +888,8 @@ the guard is met.
 `site library [<shelf>]` prints the library, beside `site sources`:
 each shelf, its unit, and its texts, and for each text its status, what
 it was read against, its extent, its `until`, and its passages with the
-stations each names. `site library --station <anchor>` prints the passages
-that bear on one station, with their addresses. It is how the circle
+stations each names. `site library --station <domain>#<anchor>` prints the
+passages that bear on one station, with their addresses. It is how the circle
 gathers a station's passages, how a pass's library step sees what its
 shelf already holds, and how a text whose term has ended is found. It
 reads and never writes.
@@ -823,15 +902,15 @@ repository. They are the specimens this form was fitted to.
 
 | What the shelves hold | What becomes of it |
 | --- | --- |
-| A `SOURCE.toml` for each text: title, author, translator, edition, source, the file fetched, the day, the license finding, hashes | `text.toml`, with the license finding split into a status the check reads and a basis a person reads |
+| A `SOURCE.toml` for each text: title, author, translator, edition, source, the files fetched, the day, the license finding, a hash for each file | `text.toml`, with a `[[source.file]]` for each file fetched, and the license finding split into a status the check reads and a basis a person reads |
 | `text.txt`: a whole fetched volume, mostly uncorrected OCR | Not held. The extent the unit rests on is corrected against the page images and held as `text.md` |
 | A Text Creation Partnership file, with its XML | The source, named by its hash. The reading text is `keyed-transcription` |
 | A typed transcription with no scan found (Ruland's *Lexicon* in Waite's translation) | Held as the entries cited, `unverified`, which its page says |
 | A scan's PDF | The source, named by its hash. Figures are cut from it. A page that is not the work is never held |
 | A folder with a record and no text (Spare's two books) | A text cited by locator, `not-open`, with `until = 2027-01-01` |
-| The hash of a copy that was read and not taken | `[source]`'s `sha256`, on a text cited by locator |
+| The hash of a copy that was read and not taken | A `[[source.file]]`, on a text cited by locator |
 | Locators by line number of `text.txt` | Anchors by the work's own references, and `[[passage]]` tables |
-| A file of passages gathered for one station's working | `site library --station <anchor>` |
+| A file of passages gathered for one station's working | `site library --station <domain>#<anchor>` |
 | The manifest's lists of what was left out | Not kept as prose, which would go stale. A central text the shelf cannot hold has a record, and the glossary's file holds the rest. A text the first shelves left out for a share-alike license can now be held |
 | The manifest's list of what was not verified | `[text]`'s `checked` and `omitted`, on the page |
 | The yin-yang texts, which no station cites | Texts on the Apex shelf, each with the shelf's line, by the operator's decision |
@@ -947,8 +1026,9 @@ far, and then these sections:
 
 1. **What was read.** The table and its edition, the SHA-256 of each of
    the candidate's three files, the tree's commit, and whether the tree
-   was clean. The same inputs give the same bytes: the report holds no
-   clock and no path of the host (library record, 2).
+   was clean, and which of the graph's inputs the tree held (below). The
+   same inputs give the same bytes: the report holds no clock and no path
+   of the host (library record, 2).
 2. **Reach.** Rows, columns, and cells; cells bound and unbound; the terms
    bound, by lineage, against the glossary's count for each lineage.
 3. **Correspondences.** Each one, by row, in the table's own words: the
@@ -957,19 +1037,21 @@ far, and then these sections:
    reference, clause 9).
 4. **What each would join.** For each correspondence, the destinations and
    pages that hold one term and those that hold the other, as the tree
-   gives them: every destination whose claims take the term, by its
-   computed concepts; a pass's operations; and the pages whose prose
-   links the term. A table touches every destination that takes a term it
-   binds, and this section is where the operator sees that reach. Pairs
-   that the graph does not join today are listed apart from those it
-   does.
+   gives them (below). A table touches every destination that takes a
+   term it binds, and this section is where the operator sees that reach.
+   Pairs that the graph does not join today are listed apart from those
+   it does.
 5. **Ambiguity.** A term bound from two rows; two cells of one row bound
    to one term; a row with one bound term, which joins nothing.
 6. **Against what stands.** A correspondence that an admitted table
-   already makes; one that an admitted table contradicts, as when two
-   tables set one term beside different terms in columns of one kind; and
-   a correspondence between a term and one that some destination sets
-   aside. Disagreements are listed and not resolved (library record, 16).
+   already makes. A difference from an admitted table: the candidate sets
+   a term beside a term of some lineage, and the admitted table sets it
+   beside another term of that lineage. And, once destinations hold
+   claims, a correspondence between a term and one that some destination
+   sets aside. Differences are listed and not judged or resolved
+   (library record, 16). A table's columns carry no kind for the program
+   to compare, so the lineage, which every sourced term has, is the
+   measure.
 7. **The center.** Before and after: for each lineage, how many
    correspondences touch its terms, and the terms that most
    correspondences pass through. A table that makes one tradition's terms
@@ -982,6 +1064,23 @@ far, and then these sections:
 9. **What nothing here shows.** The report shows what a table would
    connect. Whether the connections are sound is not something a run can
    show (library record, 2), and the report says so.
+
+**What the back test reads of the graph** is whatever the tree holds on
+the day, through the program's own reading of it, and never a form this
+design assumes.
+
+- At `1d925c80`: a destination's authored `concepts`, a set's
+  `operation`, and the pages that use a term, as the glossary's page
+  already computes them for its line of uses.
+- Once the wheel-architecture design lands: a pass's operations in place
+  of a set's.
+- Once the metadata-emergence design lands: a destination's computed
+  concepts, lineages, and lenses, and its claims' stances. Until a
+  destination holds a claim, section 6 has no line on what is set aside,
+  and says so.
+
+So the back test waits on neither design. Whichever lands after it moves
+the back test's reading with the rest of the program's.
 
 #### The gate
 
@@ -1000,26 +1099,33 @@ far, and then these sections:
    stands. Where its correspondences or what they join differ from the
    report the operator saw, the difference goes back to the operator
    before anything is merged (library record, 3).
-6. One patch adds `library/tables/<id>/`: the candidate's three files, the
-   report as `back-test.md`, and the admission in `table.toml`.
+6. One patch adds `library/tables/<id>/`: the candidate's three files,
+   byte for byte as the report read them, the report as `back-test.md`,
+   and the admission as a file of its own.
 
 ```toml
-[admission]
+# admission.toml
 date = 2027-01-15
 tree = "<the commit the report read>"
-candidate = "<SHA-256 over the columns, the rows, and the bindings>"
+table = "<SHA-256 of table.toml>"
+rows = "<SHA-256 of rows.toml>"
+bindings = "<SHA-256 of bindings.toml>"
 report = "<SHA-256 of back-test.md>"
 joins = 12          # the destination pairs its correspondences joined
 ```
 
+The admission stands apart from the three files so that the hashes the
+report printed are the hashes of the files in the tree, the table's
+record of its source and license included.
+
 **`site check` holds the gate in the tree.**
 
-- A table with no `[admission]` is refused.
-- `candidate` is the hash of the table's columns, rows, and bindings as
+- A table with no `admission.toml` is refused.
+- `table`, `rows`, and `bindings` are the hashes of the three files as
   they stand, and `report` the hash of the report beside them. A changed
-  cell or binding is refused until the table is tested and admitted
-  again, as a changed definition is refused until it is read again
-  (library record, 4).
+  cell, binding, or record is refused until the table is tested and
+  admitted again, as a changed definition is refused until it is read
+  again (library record, 4).
 - A binding is held to the rules the back test holds.
 - A notice, never an error, says when the destination pairs a table's
   correspondences join are no longer the number its admission recorded.
@@ -1031,6 +1137,14 @@ The limit is the seal's: a session can write an admission the operator
 never gave. What the check stops is a table added or altered in passing.
 The record of the decision in `docs/library.md`, with its date and
 reason, is what a reader checks an admission against.
+
+A second limit is stated beside it. No check can tell that a work brought
+in as a text is itself a table of correspondences. The library step's
+routine says that such a work is not imported, and names the gate; the
+review of an import's patch is asked whether any text in it is one. A
+table read as a text binds nothing, so the graph is closed to it either
+way, and what the routine and the review keep is the first answer of the
+liaison's: that such a work is not on the site before its admission.
 
 Until the part that reads `library/tables/` is built, `site check` refuses
 any file there, as it refuses a file it does not know anywhere in the
@@ -1051,24 +1165,36 @@ correspondence.
 
 - **The check's cases,** each on a fixture: a shelf whose pass no domain
   holds; a shelf that lists a text the library lacks; a text on no shelf;
-  a text named `shelves` or `tables`; a key the tables do not know; words
+  a shelf with no text; a text named `shelves` or `tables`, or beginning
+  `shelves-` or `tables-`; a key the tables do not know; words
   kept under `not-open`; a held text with no `basis`; a text under
   `cc-by` with no `credit`; a `text.md`
   that does not match its hash, is over the bound, holds raw HTML or a
-  link, or repeats an id; a retired id used as an anchor; a passage whose
+  link, holds a level-1 heading or skips a level, or repeats an id; a
+  held text with no `[[source.file]]`; two texts whose `[[cited_as]]`
+  match one source; a retired id used as an anchor; a passage whose
   `at` or `stations` does not resolve; a link in the site's sources to a
   library address that does not exist; a file the library does not know.
 - **The render,** on a fixture library: the three kinds of page and their
   twins; the Library's line in the footer and in `llms.txt`; the sitemap;
   a text's search record, with no body in it; a pass's link to its shelf;
-  the computed link after a glossary source whose address a `cited_as`
-  covers, with the term's seal unchanged; and Rests here, by both routes.
-  A site with no shelf renders no library page and no link to one.
+  a figure in the page and in the twin; the line In the library under a
+  glossary term whose recorded source a `[[cited_as]]` matches, on the
+  page and in the twin, with the term's seal unchanged, and no such line
+  for a second work at the same address; Rests here, by both routes, with
+  a seed and an entry in it; the Colophon's list; and the Statistics
+  rows. A site with no shelf renders no library page and no link to one.
+  The footer's unit test, which holds the Learn group to a fixed list
+  (`footer_maps_every_standalone_page_in_groups_by_what_a_reader_is_after`
+  in `tools/site/src/render.rs`), is changed with the footer and holds
+  both cases. The test that holds `WRITTEN_FIRST` to a rendering's top
+  level passes with `library` in it.
 - **In the browser,** in the site's own browser tests
-  (`tools/frames/test-site.mjs`, which this design takes to have room for
-  them `[unverified]`): a text's page, a
-  shelf's page, and the Library's page each show no sideways scroll at
-  320 px, and a link to an anchor lands on its division.
+  (`tools/frames/test-site.mjs`): `library` joins the directories whose
+  every page the tests walk at 390 px, which are `wheel`, `entries`, and
+  `philosophy` today; and at 320 px, where the tests check named pages, a
+  text's page, a shelf's page, and the Library's page each show no
+  sideways scroll, and a link to an anchor lands on its division.
 - **The back test:** the same tree and candidate give the same bytes; the
   tree is unchanged after a run, by `git status`; each refusal; each
   section, on a fixture candidate with a crossing, an ambiguity, and a
@@ -1076,10 +1202,13 @@ correspondence.
 - **The overlay changes nothing:** with and without a fixture's admitted
   table, every destination's concepts, lineages, and lenses are the same,
   and a rendering differs only in the library's own pages and the lists
-  that name them. This last is a comparison of two renderings, as the
-  link helper's `diff` compares them, and no unit test.
+  that name them. This last is a comparison of the files of two
+  renderings and no unit test. No helper compares two renderings whole
+  today: `tools/glossary-links.sh diff` renders two trees and compares
+  their term links alone, and shows the way.
 - **The admission:** a table with none is refused; a changed cell, a
-  changed binding, and a changed report are each refused; the notice
+  changed binding, a changed record, and a changed report are each
+  refused; before part 6, any file under `library/tables/` is refused; the notice
   fires when the joined pairs differ from the number recorded.
 - `bin/check` and `python3 craft/bin/check` pass.
 
@@ -1111,6 +1240,10 @@ section headings and its counts.
   texts; the layout table gains `library/`; the commands gain `site
   library`, `site back-test`, and `site tables`; the index of decisions
   gains the two records.
+- **`site/copy/colophon.md`,** the site's own statement of its terms and
+  exceptions: the library's texts and figures join the parts that keep
+  their own standing. It changes with the first shelf to land, so that
+  it says nothing of a library the site does not yet have.
 - **`docs/site.md`** gains a section, The library, as the reference for
   the files, the pages, and the checks.
 - **`docs/library.md`,** new: the library step, the gate for a table, and
@@ -1122,35 +1255,55 @@ section headings and its counts.
 
 ## The parts, in order
 
-All parts are in escapewheel.org. Each leaves `site check` passing.
+All parts are in escapewheel.org. Each is a patch, or for part 3 three
+patches, built by a hand that the Mayor starts and merged by the Mayor.
+Each leaves `bin/check` passing, and each is done when it is merged and
+what is named as its proof holds.
 
-1. **The records and the schema.** The two ADRs, the amendment, the
-   documents, and in `tools/site` the library's files, their checks, and
-   `site library`. No data and no page. It waits on nothing.
+1. **The records and the schema.** The two ADRs, the amendment to ADR
+   0039, the README, `docs/site.md`, `docs/library.md`, `AGENTS.md`, and
+   in `tools/site` the library's files, their checks, the refusal of any
+   file under `library/tables/`, and `site library`. No data and no page.
+   It waits on nothing. Proof: the check's cases pass on fixtures, and
+   the site renders as before.
 2. **The pages.** The three kinds of page with their twins, the lists,
-   search, the footer, a pass's link, the computed link on the glossary,
-   Rests here, the component, and the specimen. It waits on part 1.
+   search, the footer, the Colophon's list, a pass's link, the line In
+   the library on the glossary, Rests here, the component, and the
+   specimen. It waits on part 1. Proof: the render's and the browser's
+   tests pass on a fixture library, and the site, which has no shelf
+   yet, renders as before.
 3. **The first three shelves.** Three imports by the library step, each a
    patch of its own: the Apex, the alchemy texts, and the vāyu texts,
    with their stations' citations pointed at them wherever the shelf
-   holds the edition and translation cited. Each waits on parts 1
-   and 2, and none on another. Spare's two books stay cited by locator
-   until a scan of each first printing is found, whatever the date.
+   holds the edition and translation cited. The first of the three to
+   land also changes the Colophon's copy. Each waits on parts 1 and 2,
+   and none on another. Spare's two books stay cited by locator until a
+   scan of each first printing is found, whatever the date. Proof, for
+   each: its review has verified the license findings and read the
+   reading texts against their sources, and its pages were looked at on
+   a phone's width.
 4. **The craft.** The formulation's first step reads the pass's shelf
-   before it reads from memory, and marks what the shelf lacks as a gap:
-   `craft/skills/archetypal-correspondences/SKILL.md`, and the circle's
-   map wherever a skill's reading changes. It changes `craft/`, so it is
-   merged outside the crafting circle's hours. The circle reads the
-   shelves from its checkout of this repository, with no further step
-   `[unverified]`. It waits on part 1, and is of use from part 3.
+   before it reads from memory, and marks what the shelf lacks as a gap
+   (`craft/skills/archetypal-correspondences/SKILL.md`). The glossary
+   pass's step that finds a source looks on the shelves first
+   (`craft/glossary/glossary-pass/SKILL.md`, step 4). The circle's map
+   changes wherever a skill's reading does. The part changes `craft/`,
+   so the Mayor merges it outside the crafting circle's hours. The
+   circle reads the shelves from its checkout of this repository, which
+   its opening brings to `main`
+   (`craft/skills/circle-opening/SKILL.md`). It waits on part 1, and is
+   of use from part 3. Proof: `python3 craft/bin/check` passes.
 5. **The back test.** The candidate's form, `site back-test`, and its
-   report, proved on a fixture. It waits on part 1.
+   report, proved on a fixture. It waits on part 1. Proof: the back
+   test's cases pass, and a run leaves the tree unchanged.
 6. **The gate in the tree.** `library/tables/`, the admission and its
    check, the table's page, and `site tables`, proved on a fixture. It
-   waits on parts 2 and 5. No table is added.
+   waits on parts 2 and 5. No table is added. Proof: the admission's
+   cases pass, and the tree holds no table.
 
-Outside the repository, and named here as a seam: the city starts the
-library step at the start of each pass.
+Outside the repository, and named here as a seam: the Mayor starts the
+library step at the start of each pass, and the liaison carries a back
+test's report to the operator and the operator's word back.
 
 ## Completion
 
@@ -1168,19 +1321,108 @@ has been admitted, and none is in the tree.
   name, so its cutover edits the `pass` of each shelf it renames, as it
   edits other readers of a pass's name. Whichever change lands second
   makes the edit, and adds the refusal of two shelves on one pass. A
-  passage's `stations` name stations by anchor, which that design keeps
-  as the slug's default. Station accounts that it rewrites keep their
+  passage's `stations` name a station by its domain and its anchor,
+  which that design keeps as the slug's default. Station accounts that it rewrites keep their
   library links.
 - **metadata-emergence** (approved, not built) and metadata-population.
   This design adds nothing to a claim, a lens, or a term's seal. The back
-  test reads a destination's computed concepts as that design defines
-  them, and reads none while no destination has a claim.
+  test reads the graph as the tree holds it on the day:
+  [What the back test reads of the graph](#the-back-test).
 - **notes-edits** works on the Field notes. This design touches no entry.
 
 ## The outside review
 
-Pending. It is one round by a model of another family, and its findings
-and their resolution are recorded here.
+One round, on 2026-12-22, by a model of another family: Gemini 4 Neon,
+run read-only through the Antigravity CLI from this checkout. The run's
+own record shows `gemini-4-neon-high` as the model of every one of its
+forty turns. Its report is headed "Reviewed by Gemini (Antigravity)".
+
+It read the spec as first committed, which is `9c92cde0` on this branch
+since the branch was moved onto `main`, before the liaison's answers were
+applied, and the live repository in this checkout, the first shelves,
+and the private record of the library's readings in general terms. Its
+verdict was approvable after revision. It ran no build and no test.
+
+The designer checked each finding against the live files before deciding
+it. All fourteen are taken. Where a finding offered more than one fix,
+the entry says which the design took.
+
+1. **Blocking. The glossary's page renders no list of sources, so a link
+   "after that source" has nowhere to stand, and one address is cited for
+   two works.** Confirmed in `glossary_page` and the glossary's twin, and
+   in the glossary's file, where one term cites one file of *The Equinox*
+   for *Liber O* and for another work. Taken, by the first of the two
+   fixes offered: the link is a line under the term, on the page and in
+   the twin, and no link inside a definition is rewritten. A
+   `[[cited_as]]` entry may also name words of a source's `cite`.
+2. **Blocking. One `[source]` cannot hold a source of several files, and
+   the keys of a locator record with nothing fetched are not stated.**
+   Confirmed in the first shelves' records. Taken: a `[[source.file]]`
+   for each file, and what a text cited by locator may leave out.
+3. **Blocking. The back test names fields of two designs that have not
+   landed, and "columns of one kind" has no field behind it.** Confirmed
+   in `tools/site/src/source.rs`. Taken: the design now says what the
+   back test reads in each state of the tree, and, of the two fixes
+   offered for the second half, measures a difference between tables by
+   lineage and adds no field.
+4. **Blocking. `library` is missing from the names the render may write
+   at its top level, and a text's name can collide with a shelf's on the
+   Statistics page.** Confirmed in `WRITTEN_FIRST` and
+   `statistics_row_id`. Taken: the name is added, the colliding names are
+   refused, and the pages are counted.
+5. **Blocking. The public domain and CC0 alone is narrower than the
+   operator's words, and a text under an open license would be called "in
+   copyright".** Taken, and already settled when the report came: the
+   liaison's third answer admits CC BY and CC BY-SA, and the status of a
+   text the shelf cannot hold is `not-open`, with its reason in `basis`.
+6. **Should fix. The Colophon, which every page's footer names as the
+   place for the terms and exceptions, is not changed.** Confirmed in
+   `site/copy/colophon.md` and the page template. Taken: its copy and its
+   list of pages are among the records and the parts.
+7. **Should fix. An admission written into `table.toml` changes the file
+   whose hash the report printed; the refusal of `library/tables/` before
+   part 6 is in no part; and nothing stops a table being imported as a
+   text.** Taken: the admission is a file of its own, part 1 lists the
+   refusal, and the second limit is stated with what keeps it.
+8. **Should fix. Readers missed: entries and the Quarters' seeds already
+   cite texts of the first shelves; the footer's unit test holds a fixed
+   list; the browser tests walk named directories; and the glossary
+   pass's step that finds a source is not changed.** Each confirmed.
+   Taken: Rests here reads seeds and entries and edits neither, the two
+   tests are named, and part 4 changes the glossary pass's step. The
+   report also showed that the circle's opening brings its checkout of
+   this repository to `main`, which settles a claim this design had
+   marked unverified.
+9. **Should fix. A station's anchor is unique on its page and not across
+   the Wheel, and a passage's `stations` is an authored join that needs
+   its boundary said.** Confirmed in `tools/site/src/check.rs`. Taken: a
+   station is named by domain and anchor, and the list serves the report
+   alone.
+10. **Should fix. The twin would show the figure's token, `text.md` could
+    hold a level-1 heading, the example skips a heading level, and a
+    figure's address is left open though only `/assets/` is named by
+    bytes.** Each confirmed. Taken.
+11. **Should fix. Three gathered claims had no mark in the body, the
+    published site's weight had no source, and the link helper does not
+    compare renderings.** Confirmed. Taken: the claims the reviewer and
+    the designer have since read are stated as read, three stay marked
+    and gathered, the published branch is among the sources, and the
+    test's description is corrected.
+12. **Should fix. Whether an empty general reference exists, whether an
+    entry's citation of E.J. Gold makes a record, and each part's proof
+    and owner are not said.** Taken: a shelf exists from its first text,
+    an entry's citation makes no record, and each part names its proof
+    and who merges it.
+13. **Should fix. The record of the 2026-12-19 decision drops the bound
+    on the private home, the 2026-12-22 reason is not marked as restated,
+    and five choices are missing from Answered from silence.** Confirmed
+    against the change's record. Taken.
+14. **Minor. A British spelling.** Taken.
+
+What the review could not read: the standing decisions at their own
+records, the mail between the Mayor and the liaison, the private
+repositories, and changes in flight other than `main`. The claim about
+the next free ADR number stays unverified for that reason.
 
 ## Answered from silence
 
@@ -1211,7 +1453,6 @@ table is prepared until the operator names one.
 | A passage's address follows the work's own references, and a published anchor is retired and never reused. | A line number breaks at the first correction. |
 | A text cited by locator has a record only where it is central to its unit. | The glossary's file is already the one record of what its terms cite. |
 | A record for a work of E.J. Gold's is added only when a page cites it, and holds a title, an edition, and places. | The shelf takes what the site cites, and the private reference stays where it is. |
-| The glossary's sources gain a computed link from `cited_as`, and no term changes. | A term's address is under its seal, and the file is the one record of sources. |
 | Search holds a text's record and not its body. | The index is fetched whole by the browser. |
 | No library page takes an automatic term link, and the reading text is not read for the voice. | The words are their author's. |
 | The feed carries nothing of the library. | The feed is the workings'. |
@@ -1223,6 +1464,20 @@ table is prepared until the operator names one.
 | The corrections made to a share-alike text stay under its license. | Share-alike asks it, and the page then says one thing of the whole text. |
 | An unverified text carries a `note` that its page shows. | The liaison's fourth answer asks that Ruland's page say what the copy is. A field keeps the sentence beside the status it explains. |
 | Whether an account cites the shelf's edition and translation is read from the account's own citation, and where that is in doubt the link stays. | The liaison's condition exists so that a citation opens what it names. Staying is the answer that cannot mislead. |
+| A passage may name a station whose account does not cite it, as `<domain>#<anchor>`, and that list serves `site library --station` alone. | The circle gathers a station's passages before an account cites them. Kept out of every page's lists, it adds no authored join to the site. |
+| Rests here reads the stations' accounts, the passes' text, the glossary's recorded sources, the Quarters' seeds, the copy, and the entries' prose, and nothing is edited to be listed. | A reader of a text is shown everything on the site that cites it. Seeds keep their https sources, and entries are another hand's. |
+| A recorded source is matched to a text by `[[cited_as]]`, an address and, where one address serves several works, words of the source's `cite`. The glossary shows the match as a line under the term. | The glossary's page renders a term's definition and no list of sources, and the definition is sealed, so the link cannot stand inside either. |
+| The names `shelves` and `tables`, and names beginning `shelves-` or `tables-`, are refused for a text. | They are the library's own routes, and the Statistics page would give two pages one row. |
+| A source's files are recorded one table each, and a text cited by locator may record none. | The first shelves' sources are often two files, and a printed book has none. |
+| A shelf is in the file from its first text, so the general reference is added when it first holds something. | A page that lists nothing tells its reader nothing. |
+| A work of E.J. Gold's gains a locator record only when a station or a glossary term cites it, and a citation in an entry makes none. | The shelf's scope is what the stations rest on and what the glossary cites. |
+| The reports are `site library`, with `--station`, and `site tables`, with `--term`, each read-only. | `site sources` and `site lenses` are the reports that stand, and these follow their form. |
+| A back test's report holds no clock and no path, so the same inputs give the same bytes. | The operator may read it weeks later, and a second run must be able to show that nothing moved. |
+| A difference between two tables is measured by lineage: one term set beside two different terms of one lineage. It is listed and not judged. | A table's columns carry no kind the program could compare, and every sourced term has a lineage. |
+| The admission is a file of its own beside the table's three files. | The hashes the operator's report printed are then the hashes of the files in the tree. |
+| A figure is written under `/assets/library/<text>/`, and a text's twin carries it as a Markdown image. | The render names by their bytes the files under `/assets/`, and a twin shows no token of the site's own. |
+| The library's pages are counted on the Statistics page. | They are pages of text, and no reason sets them apart. |
+| The Colophon's copy changes with the first shelf to land, and its list of pages with the pages. | Its copy is prose and cannot be conditional, and it should say nothing of a library the site does not have. |
 | A binding is the same item or it is nothing. | A "related" binding would be a second, weaker kind of join for the operator to judge. |
 | An admission records the hashes of what was admitted, and a changed table is refused until admitted again. | It is the seal's form, already in use. |
 | A notice gives a table's joined pairs against the number admitted. | A table's reach grows with the graph. A notice steers and does not gate. |
@@ -1280,7 +1535,7 @@ library held nothing on addressing a passage within a document, and
 nothing on aligning two vocabularies, so the rule that a passage follows
 its work's own references, and the rule that a binding is the same item
 or nothing, are the design's own. The record lists four corrections to
-the catalogue.
+the catalog.
 
 ## For the operator
 
@@ -1306,20 +1561,12 @@ modern e-text.
 
 - That 0043 is the highest ADR number taken, with no later number claimed
   by a change in flight.
-- That `site check` resolves no link within the site today, so that
-  holding a link to `/library/` to a text and an anchor that exist is a
-  new check. A search of `tools/site/src/check.rs` found no such check,
-  and the other files of the program were not searched for one.
-- That `tools/frames/test-site.mjs` can take the three new pages at 320 px
-  beside its present checks of sideways scroll.
 - That the Text Creation Partnership's files on the first shelves are
   under CC0, and that no scan of the 1893 printing of Ruland's *Lexicon*
   can be had. Both are the first shelves' findings, inherited and not
   made again.
 - That the first three shelves' texts, held by extent as designed, add a
   few megabytes at most to the rendering. No rendering was made.
-- That the crafting circle's checkout of this repository, which follows
-  `main`, gives the circle `library/` with no further step.
 
 ## Mid-session asks
 
@@ -1329,8 +1576,10 @@ None.
 
 - How the reading text's ids are parsed, and the exact keys of a
   `[[figure]]`.
-- At what address a figure is served, under the rule that a page names
-  its assets by their bytes.
+- Where the library's pages stand in the sitemap and in `llms.txt`.
+- How the Library is named beside the Colophon's present line for the
+  Installation page, whose link reads "The public library, and what each
+  face reads".
 - The order of the work inside each part, and whether part 2's computed
   link on the glossary lands with the pages or after them.
 - For each station of the first three units, whether its account cites
