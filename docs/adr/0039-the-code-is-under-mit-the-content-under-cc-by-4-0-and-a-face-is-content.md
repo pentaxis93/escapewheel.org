@@ -4,7 +4,20 @@ Date: 2026-12-18
 
 ## Status
 
-Accepted, amended twice on 2026-12-19 and once on 2026-12-20.
+Accepted, amended twice on 2026-12-19, once on 2026-12-20, and once on
+2026-12-22.
+
+Amended 2026-12-22 by
+[ADR 0044](0044-the-wheel-keeps-a-library-of-its-source-texts.md): a text of
+the Wheel's library and its figures keep their own standing, in the public
+domain or under the open license the text's record names, as a part that
+others made. CC BY 4.0 covers the site's own words and records around them,
+the shelves' and texts' records among them. The reason: a kept text is its
+author's and translator's and not the Wheel's, and CC BY 4.0 grants rights
+that pentaxis93 holds, so it cannot state the terms of another's text. The
+decision that a shelf takes CC BY and CC BY-SA texts under their own
+licenses is the liaison's of 2026-12-22, in the operator's part, recorded in
+ADR 0044.
 
 Amended 2026-12-20 by the operator's decision of 17:05Z, recorded in
 [ADR 0043](0043-the-faces-packages-are-not-published.md): the repository

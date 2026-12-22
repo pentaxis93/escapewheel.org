@@ -259,6 +259,9 @@ records the decision.
 A file is under the first of these that names it:
 
 1. **Its maker's own license**, for a part made by others:
+   - a text of the Wheel's library and its figures, `text.md` and the PNG
+     files in `library/texts/<text>/`: the public domain, or the open license
+     that the text's `text.toml` names;
    - the site's fonts in `design/fonts/` (`*.woff2`, `*.ttf`): the SIL Open
      Font License 1.1, whose texts are beside them;
    - a font a face carries, in `faces/<face>/face/assets/font/`: the
@@ -284,13 +287,15 @@ A file is under the first of these that names it:
    settings (`Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`,
    `.gitattributes`, `.gitignore`, and `.weforge/`).
 3. **CC BY 4.0**, for the content, which is everything else: `entries/`,
-   `faces/`, `wheel/`, `craft/`, `guides/`, `docs/`, the site's copy
+   `faces/`, `wheel/`, `craft/`, `guides/`, `docs/`, the rest of `library/`,
+   the site's copy
    (`site/copy/`), its Wheel (`site/wheel/`), its glossary and tags (the
    rest of `site/`), the mark and the icons in `design/`, and every other
    document, this README among them.
 
 A quotation from another's work, credited where it stands, is its author's,
-and neither license covers it.
+and neither license covers it. So is a library text: CC BY 4.0 covers the
+records and lines the site sets around it, and not its words.
 
 ### A face's license
 
@@ -325,6 +330,7 @@ this form serves: “Tincture” by pentaxis93, from
 |---|---|
 | `entries/<n>-<face>/` | One published entry, with `entry.toml` and a Markdown file for each section. `crafting.md` holds the Morphology, kept in the source alone. |
 | `faces/<face>/` | One of the 26 kept WFF version 4 faces: its unpacked tree, its manifest with the package's SHA-256, and any evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting, the session in which the copy is made. |
+| `library/` | The Wheel's library of source texts: the shelves, and a directory for each text with its record, its reading text, and its figures. [docs/library.md](docs/library.md) gives the routine that fills a shelf, and [docs/site.md](docs/site.md#the-library) the files. |
 | `wheel/` | The Escape Wheel's 25 prayers and their manifest, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
 | `design/` | The design system's tokens, components, fonts, mark, icons, and specimen ([design/README.md](design/README.md)). |
 | `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
@@ -371,6 +377,7 @@ sh tools/build-tool.sh tokens          # target/bin/tokens
 target/bin/site check                  # the sources and the site's voice
 target/bin/site seal <name>            # a glossary term's seal
 target/bin/site sources [<lineage>]    # the glossary's sources, by lineage
+target/bin/site library [<shelf>]      # the library's shelves, texts, and passages
 sh tools/glossary-links.sh list [<page>]  # the rendered site's term links
 sh tools/glossary-links.sh diff [...]     # those a change makes or unmakes
 target/bin/site song <file>            # whether a song may be placed, and its hash and size
@@ -467,11 +474,13 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0045](docs/adr/0045-a-correspondence-table-enters-by-admission-after-its-back-test.md) | A correspondence table enters by admission after its back test | 2026-12-19 and 2026-12-22 | Accepted |
+| [0044](docs/adr/0044-the-wheel-keeps-a-library-of-its-source-texts.md) | The Wheel keeps a library of its source texts | 2026-12-19, 2026-12-20, and 2026-12-22 | Accepted |
 | [0043](docs/adr/0043-the-faces-packages-are-not-published.md) | The faces' packages are not published | 2026-12-20 | Accepted |
 | [0042](docs/adr/0042-the-faces-are-found-in-pujie-s-library-by-one-search.md) | The faces are found in Pujie's library by one search | 2026-12-20; amended 2026-12-20 and 2026-12-21 | Accepted, amended |
 | [0041](docs/adr/0041-pujie-may-be-named-wherever-it-helps-the-reader.md) | Pujie may be named wherever it helps the reader | 2026-12-19; amended 2026-12-20 | Accepted, amended |
 | [0040](docs/adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md) | Pujie is named on the Installation page and the colophon, and its marks nowhere | 2026-12-01; amended 2026-12-19 | Superseded |
-| [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18; amended 2026-12-19 and 2026-12-20 | Accepted, amended |
+| [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18; amended 2026-12-19, 2026-12-20, and 2026-12-22 | Accepted, amended |
 | [0038](docs/adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md) | The glossary excludes lineages by an ignore list | 2026-12-17 | Accepted |
 | [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17 | Accepted |
 | [0036](docs/adr/0036-published-entries-are-revised-under-change-warrant.md) | Published entries are living records revised under change warrant, with one empirical guard | 2026-12-16 | Accepted |

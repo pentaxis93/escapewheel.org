@@ -1742,6 +1742,214 @@ A change to a term, new or old, runs it, whether for an entry newly
 written, for a pass over what is published, or because `site check` refuses
 a term changed after its reading.
 
+## The library
+
+The Wheel's library of source texts is in `library/`
+([ADR 0044](adr/0044-the-wheel-keeps-a-library-of-its-source-texts.md)).
+[docs/library.md](library.md) gives the routine that fills it. This section
+gives its files, what `site check` holds them to, and the report. The
+[design](superpowers/specs/2026-12-22-source-library-design.md#the-readers-pages)
+gives the library's pages.
+
+### The files
+
+| Path | What it holds |
+| --- | --- |
+| `library/shelves.toml` | The shelves, in the order the Library shows them. |
+| `library/texts/<text>/text.toml` | One text's record: its edition, source, license, passages, and figures. |
+| `library/texts/<text>/text.md` | The reading text, where the text is held. |
+| `library/texts/<text>/<figure>.png` | A figure the record declares. |
+| `library/tables/` | Nothing. The gate for a table is closed ([docs/library.md](library.md#the-gate-for-a-table)). |
+
+A site with no `library/`, or with one that holds no shelf and no text, has no
+library. `site check` refuses any other file or directory in `library/`, any
+entry under `library/tables/`, at any depth, and a symbolic link anywhere in
+the library. Where there is a text there is a `shelves.toml`.
+
+Markdown and TOML in the library are UTF-8 with LF line endings. `site check`
+refuses a carriage return in a reading text, and hashes the file's bytes as
+they stand. The root's `.gitattributes` keeps every file's bytes, so no
+further attribute is set for them.
+
+A key that the files do not take is refused. A date is a TOML date alone. A
+SHA-256 is 64 lowercase hexadecimal digits. A line is plain text: not empty,
+with no control character, and no space at either end.
+
+### The shelves
+
+```toml
+[[shelf]]
+id = "apex"
+unit = "apex"
+line = "What the shelf holds, in one line."
+
+[[shelf.text]]
+text = "a-text"
+line = "What the text gives this unit."
+
+[[shelf]]
+id = "a-pass"
+unit = "pass"
+domain = "hub"
+pass = "Pass 1 · The body"
+line = "…"
+```
+
+- `id` is the shelf's address, `/library/shelves/<id>/`: lowercase words of
+  ASCII letters joined by single hyphens, with no number, since a pass's
+  number can move and an address should not.
+- `unit` is `apex`, `pass`, or `reference`. A `pass` shelf names its
+  `domain`, by the domain's slug, and its `pass`, by the pass's name as the
+  domain's file writes it, which is a set's `group` other than the Apex's. No
+  other unit takes those two keys. There is at most one `apex` shelf and one
+  `reference` shelf. While the Hub's first pass holds both the alchemy and the
+  vāyu stations, two shelves may name it.
+- `[[shelf.text]]` names a text by its directory, in the order the shelf
+  shows it.
+
+A shelf lists at least one text and no text twice, and every text stands on
+at least one shelf. A text is kept once however many shelves list it.
+
+### A text's record
+
+```toml
+title = "…"
+author = "…"
+# translator = "…"
+edition = "The printing, stated whole"
+year = 1909                    # the year the edition was published
+# retired = ["iv-9"]           # anchors withdrawn, never to be used again
+
+[source]
+url = "https://…"              # the page a reader opens
+
+[[source.file]]                # one table for each file fetched
+from = "https://…"
+fetched = 2026-12-20
+sha256 = "…"                   # as fetched
+bytes = 3423219
+# what = "…"                   # one line, where a source has several files
+
+[[cited_as]]                   # an address at which the site cites this edition
+url = "https://…"              # an address, or the beginning of one
+# cite = "…"                   # words a recorded source's `cite` must contain
+
+[license]
+status = "public-domain"       # public-domain | cc0 | cc-by | cc-by-sa | not-open
+basis = "The facts the finding rests on, in a sentence or two."
+checked = 2026-12-20
+# version = "4.0"              # on cc-by and cc-by-sa alone, all three required
+# url = "https://…"            # the license's deed
+# credit = "…"
+# until = 2027-01-01           # on not-open alone: the first day it could be held
+
+[text]                         # a held text alone
+file = "text.md"
+sha256 = "…"
+checked = "page-images"        # page-images | keyed-transcription | unverified
+extent = "whole"               # or one line naming what is held
+# omitted = "…"                # what of the source is left out, and why
+# note = "…"                   # required where checked is unverified
+
+[[figure]]                     # a held text alone
+file = "a-diagram.png"
+sha256 = "…"
+alt = "…"
+caption = "…"
+
+[[passage]]
+at = "iv-4"                    # a held text's anchor
+# to = "iv-6"                  # a later anchor, where the passage runs on
+cite = "IV.4"
+line = "What the passage gives."
+# stations = ["hub#banishing"]
+```
+
+The text's directory is its address, `/library/<text>/`: lowercase ASCII
+words and digits joined by single hyphens. `shelves` and `tables`, and names
+that begin `shelves-` or `tables-`, are the library's own routes and are
+refused.
+
+A text with a `[text]` table is **held**: its status is one of the four that
+open a shelf, `source.url` and at least one `[[source.file]]` are given, and
+its directory holds `text.md` and the figures it declares. A text without one
+is **cited by locator**: its directory holds `text.toml` alone. Its record may
+leave out `[source]`, give a `url` where there is a page to open, and list
+files only where a copy was fetched and read. Its passages give `cite`,
+`line`, and an optional `url`, and no anchor. `not-open` is the status of a
+text the license rule keeps off the shelf, and only such a text is cited by
+locator for that reason.
+
+### The reading text and its addresses
+
+`text.md` is Markdown of at most 256 KiB. It holds no raw HTML, no link, and
+no image.
+
+Every heading is an ATX heading that ends in its id, as `## IV {#iv}`, with no
+class or other attribute. The headings begin at level 2 and skip no level,
+since the page sets its title as its one level-1 heading. An id is runs of
+lowercase ASCII letters and digits joined by single hyphens, unique in the
+file, and follows the reference a reader would cite: IV.4 is `iv-4`, and a
+headword is its own words. The passage's address is `/library/<text>/#<id>`.
+An id listed in `retired` is refused as a heading's.
+
+A figure is placed by `{{figure: <file>}}` standing alone as a paragraph of
+its own, on one line, outside any list or quotation. Each declared figure is
+placed once. `{{` stands nowhere else in the text.
+
+### Figures
+
+A figure is a PNG file in the text's directory, cut from a page image where
+words cannot carry what the page shows. Its name is lowercase ASCII words and
+digits joined by single hyphens, with `.png`. Its bytes are a PNG's and match
+the `sha256` of its record. It is under the same license finding as its text.
+The root's `* -text` attribute already keeps its bytes.
+
+### Passages, stations, and citations
+
+`at` names a heading's id, and `to` one that comes after it. `stations` names
+the stations a passage bears on as `<domain>#<anchor>`: the domain's slug and
+the station's anchor on that domain's page. The list serves `site library
+--station` and nothing else.
+
+A `[[cited_as]]` entry matches an address that begins with its `url`, byte for
+byte. Where it gives a `cite`, it matches only a recorded source, a glossary
+term's or a Quarter's seed's, whose `cite` contains those words in any case of
+letter; it never matches a link in prose. `site check` refuses a citation that
+two texts match.
+
+A link in the site's sources to `/library/`, written from the root or on the
+site's own origin, names the Library, a shelf, or a text, and an anchor of the
+text that exists. A retired anchor is refused.
+
+`site check` reads the shelves' `line`s and each passage's `line` for the
+voice. It does not read the reading text, a `cite`, a `title`, an `edition`,
+or a `basis`, which are a source's own words or a record's facts.
+
+### The report
+
+```sh
+target/bin/site library [<shelf>] [--rendered <dir>]
+target/bin/site library --station <domain>#<anchor> [--rendered <dir>]
+```
+
+The first prints each shelf in the file's order, or the one named, and each of
+its texts: its license status and the day the finding was made, `until` where
+given, what it was read against and its extent where it is held, and its
+passages with the stations each names. The second prints each passage that
+bears on one station, once, with its address, or for a text cited by locator
+its reference and any external address. A station with no passage prints none.
+An unknown shelf or station is refused.
+
+The report reads the library and the Wheel, refuses what breaks the library's
+own rules, and writes nothing. It does not read the site's citations into the
+library, which `site check` holds.
+
+`--rendered <dir>` adds the library's weight in a rendering already made: the
+bytes of the pages and twins below `library/`, and of the figures the
+rendering's asset manifest names under `assets/library/`. Without it, the
+report says that the size was not measured. It renders nothing.
+
 ## The voice
 
 The site's text is held to a voice reference, with a companion of model

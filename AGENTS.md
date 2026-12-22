@@ -49,6 +49,10 @@ cannot be taken back by a later change, so it is kept out from the start.
   ([docs/new-entry.md](docs/new-entry.md#what-holds-for-every-entry) gives
   what an entry takes from it).
 - Nothing of a personal face outside the Wheel's workings is committed.
+- No page of a source that is not the work is committed, such as a scanner's
+  page of thanks or a lending library's stamp, and no words of a text that
+  its license keeps off a shelf, in a text, a figure, a test's fixture, or a
+  commit message ([docs/library.md](docs/library.md)).
 - No credential, private host address or work-store identifier appears in a
   file, a commit message or a patch.
 - The craft, under `craft/`, is held to the same rule. A skill, the voice
@@ -59,6 +63,9 @@ cannot be taken back by a later change, so it is kept out from the start.
 
 ## Kept and pinned bytes
 
+- A text of the Wheel's library, in `library/texts/<text>/`, changes only by
+  the library step, and a table of correspondences enters `library/tables/`
+  only by an admission. [docs/library.md](docs/library.md) gives both.
 - In `faces/<face>/`, `face/` is the tree unpacked from the package copied
   off the watch, and `manifest.toml` records that package's SHA-256 and the
   facts the Installation page states of it: the record an entry and the
