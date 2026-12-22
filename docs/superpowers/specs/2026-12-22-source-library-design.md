@@ -13,7 +13,12 @@ operator's part and approves. Revised on 2026-12-22 to the liaison's
 answers of that day (19:51Z) to the six questions that are the
 operator's. Reviewed on 2026-12-22 by Gemini 4 Neon
 (`gemini-4-neon-high`, as the run's record shows) and revised to the
-triage of its fourteen findings, all taken.
+triage of its fourteen findings, all taken. Approved by the liaison, in
+the operator's part, on 2026-12-22 (20:12Z), at `5710396f` with three
+changes, which the revision that carries this line makes and which the
+approval holds for: the back test and the gate's own parts are built
+when the operator names the first table; no formulation or casting waits
+for a shelf; and one line left to the plan is removed.
 
 Sources: escapewheel.org at `1d925c80`, its published branch `pages` at
 `949c5d07` for the site's weight, and the three first shelves kept
@@ -47,15 +52,19 @@ own.
   prints what it would join, and writes nothing. The report waits for the
   operator with no deadline. A table enters by one patch that carries the
   operator's admission, and `site check` refuses a table without one.
-- **This change admits nothing** and prepares no real table.
+- **This change admits nothing** and prepares no real table. It builds
+  the library. The back test and the gate are designed here and built
+  when the operator names the first table, and until then `site check`
+  refuses any file where a table would stand.
 
 ## The choices that are the operator's
 
 No one was in the chair. Six questions would have been put to the
 operator. The designer mailed them to the liaison on 2026-12-22 with a
 recommendation for each, and the liaison answered them the same day
-(19:51Z), in the operator's part, for the operator to correct. The design
-is built so that a different answer changes one rule and not the form.
+(19:51Z), in the operator's part, for the operator to correct. At the
+approval (20:12Z) the liaison added a seventh. The design is built so
+that a different answer changes one rule and not the form.
 [The liaison's answers](#answered-by-the-liaison-in-the-operators-part)
 gives each in full.
 
@@ -74,6 +83,9 @@ gives each in full.
 5. A station's account cites the shelf's copy only where the shelf holds
    the edition and translation the account cites.
 6. No real table is prepared as a candidate until the operator names one.
+7. The back test and the gate's own parts are built when the operator
+   names the first table, and not before. The first table named waits
+   for them to be built.
 
 ## Intent
 
@@ -191,7 +203,9 @@ None. No one was in the chair.
 The liaison answered six questions on 2026-12-22 (19:51Z), under the
 operator's decision of that day (19:31Z). They are the liaison's answers
 and not the operator's, and the operator corrects them afterwards. Each
-is recorded as put and as answered. Nothing has changed since.
+is recorded as put and as answered. At the approval (20:12Z) the liaison
+corrected the reason of the sixth and decided a seventh, and both are
+recorded where they belong. Nothing else has changed since.
 
 **1. A book that is itself a table.**
 
@@ -296,6 +310,27 @@ is recorded as put and as answered. Nothing has changed since.
 - Reason, the liaison's: the charge for this design is to build the back
   test and its gate and admit nothing, and which table comes first is the
   operator's to say.
+- Corrected by the liaison at the approval (20:12Z): the charge is to
+  design the back test and its gate, and not to build them. The seventh
+  answer supersedes the part of option (a) that has this change build
+  the back test. That no real table is prepared until the operator names
+  one stands.
+
+**7. When the back test and the gate are built.** The liaison decided
+this at the approval, on 2026-12-22 (20:12Z). It was not put as a
+question.
+
+- Choice: the back test (part 5) and the gate in the tree (part 6) are
+  built when the operator names the first table, and not before. The
+  change is done without them, at parts 1 to 4. The design of both parts
+  stands as written, approved, and ready.
+- Reason, the liaison's: until a table is named, the two parts protect
+  nothing, and the operator's principle of 2026-12-19 on the site's own
+  machinery counts what a program costs to keep for its whole life. The
+  gate stays shut meanwhile, because part 1 refuses any file under
+  `library/tables/`.
+- Cost, as the liaison put it: the first table named waits for those two
+  parts to be built.
 
 ### Proposed by this design
 
@@ -690,7 +725,9 @@ brought into the repository.
 
 It runs at the start of a pass, before the pass's first formulation, and
 again whenever a station of the pass comes to rest on a passage the shelf
-lacks. Starting it is the Mayor's, as the city's coordinator, and this
+lacks. No formulation and no casting waits for a shelf. Where a pass's
+shelf is not ready, the circle works as it does today, and the shelf
+serves from the day it lands. Starting it is the Mayor's, as the city's coordinator, and this
 design names that as a seam.
 
 1. **List what the unit rests on:** the citations in its stations'
@@ -1174,7 +1211,8 @@ correspondence.
   held text with no `[[source.file]]`; two texts whose `[[cited_as]]`
   match one source; a retired id used as an anchor; a passage whose
   `at` or `stations` does not resolve; a link in the site's sources to a
-  library address that does not exist; a file the library does not know.
+  library address that does not exist; a file the library does not know;
+  any file under `library/tables/`, until part 6 is built.
 - **The render,** on a fixture library: the three kinds of page and their
   twins; the Library's line in the footer and in `llms.txt`; the sitemap;
   a text's search record, with no body in it; a pass's link to its shelf;
@@ -1195,6 +1233,9 @@ correspondence.
   `philosophy` today; and at 320 px, where the tests check named pages, a
   text's page, a shelf's page, and the Library's page each show no
   sideways scroll, and a link to an anchor lands on its division.
+The three that follow are the tests of parts 5 and 6, and are written
+when those parts are built.
+
 - **The back test:** the same tree and candidate give the same bytes; the
   tree is unchanged after a run, by `git status`; each refusal; each
   section, on a fixture candidate with a crossing, an ambiguity, and a
@@ -1208,9 +1249,10 @@ correspondence.
   their term links alone, and shows the way.
 - **The admission:** a table with none is refused; a changed cell, a
   changed binding, a changed record, and a changed report are each
-  refused; before part 6, any file under `library/tables/` is refused; the notice
-  fires when the joined pairs differ from the number recorded.
-- `bin/check` and `python3 craft/bin/check` pass.
+  refused; the notice fires when the joined pairs differ from the number
+  recorded.
+
+For every part, `bin/check` and `python3 craft/bin/check` pass.
 
 No test may freeze a source's words: a fixture's text is made up, and no
 test asserts a sentence of a kept text. No test freezes the site's own
@@ -1238,8 +1280,8 @@ section headings and its counts.
   records and the site's lines.
 - **The README:** the License section's first rule gains the library's
   texts; the layout table gains `library/`; the commands gain `site
-  library`, `site back-test`, and `site tables`; the index of decisions
-  gains the two records.
+  library`, and `site back-test` and `site tables` when parts 5 and 6
+  are built; the index of decisions gains the two records.
 - **`site/copy/colophon.md`,** the site's own statement of its terms and
   exceptions: the library's texts and figures join the parts that keep
   their own standing. It changes with the first shelf to land, so that
@@ -1259,6 +1301,11 @@ All parts are in escapewheel.org. Each is a patch, or for part 3 three
 patches, built by a hand that the Mayor starts and merged by the Mayor.
 Each leaves `bin/check` passing, and each is done when it is merged and
 what is named as its proof holds.
+
+Parts 1 to 4 are this change. Parts 5 and 6 are designed and approved
+here, and are built when the operator names the first table, by the
+liaison's seventh answer. Until then part 1's refusal of any file under
+`library/tables/` keeps the gate shut.
 
 1. **The records and the schema.** The two ADRs, the amendment to ADR
    0039, the README, `docs/site.md`, `docs/library.md`, `AGENTS.md`, and
@@ -1287,18 +1334,22 @@ what is named as its proof holds.
    (`craft/skills/archetypal-correspondences/SKILL.md`). The glossary
    pass's step that finds a source looks on the shelves first
    (`craft/glossary/glossary-pass/SKILL.md`, step 4). The circle's map
-   changes wherever a skill's reading does. The part changes `craft/`,
+   changes wherever a skill's reading does. Both skills say that no
+   formulation and no casting waits for a shelf: where a pass has none
+   ready, each step is as it is today. The part changes `craft/`,
    so the Mayor merges it outside the crafting circle's hours. The
    circle reads the shelves from its checkout of this repository, which
    its opening brings to `main`
    (`craft/skills/circle-opening/SKILL.md`). It waits on part 1, and is
    of use from part 3. Proof: `python3 craft/bin/check` passes.
-5. **The back test.** The candidate's form, `site back-test`, and its
-   report, proved on a fixture. It waits on part 1. Proof: the back
+5. **The back test,** when the operator names the first table. The
+   candidate's form, `site back-test`, and its report, proved on a
+   fixture. It waits on part 1. Proof: the back
    test's cases pass, and a run leaves the tree unchanged.
-6. **The gate in the tree.** `library/tables/`, the admission and its
-   check, the table's page, and `site tables`, proved on a fixture. It
-   waits on parts 2 and 5. No table is added. Proof: the admission's
+6. **The gate in the tree,** with part 5. `library/tables/`, the
+   admission and its check, the table's page, and `site tables`, proved
+   on a fixture. It waits on parts 2 and 5. No table is added by it: the
+   first table follows by the gate's own steps. Proof: the admission's
    cases pass, and the tree holds no table.
 
 Outside the repository, and named here as a seam: the Mayor starts the
@@ -1307,13 +1358,13 @@ test's report to the operator and the operator's word back.
 
 ## Completion
 
-The change is done when its six parts are merged; the Library, its first
+The change is done when parts 1 to 4 are merged; the Library, its first
 three shelves, and their texts are published on escapewheel.org; the
 stations of those three units cite their shelves wherever the shelf holds
 the edition and translation an account cites; the formulation reads a
-shelf; `site back-test` runs on a fixture candidate and leaves the tree
-unchanged; and `site check` refuses a table with no admission. No table
-has been admitted, and none is in the tree.
+shelf where one is ready; and `site check` refuses any file under
+`library/tables/`. No table has been admitted, and none is in the tree.
+Parts 5 and 6 are no part of this completion.
 
 ## Coordination with changes in flight
 
@@ -1439,7 +1490,9 @@ to glossary terms alone, in this change; the shelf takes the public
 domain, CC0, CC BY, and CC BY-SA; OCR is published only as corrected, and
 Ruland's page says it is unverified; a station's link moves to the shelf
 only where the shelf holds the edition and translation cited; and no real
-table is prepared until the operator names one.
+table is prepared until the operator names one. A seventh was decided by
+the liaison at the approval: the back test and the gate's own parts are
+built when the operator names the first table.
 
 **The design's own.** Each is a how, answered by this design.
 
@@ -1545,7 +1598,10 @@ the head of this document and, in full, under
 [Answered by the liaison](#answered-by-the-liaison-in-the-operators-part).
 Two of them the liaison answered otherwise than the design recommended:
 the shelf also takes CC BY and CC BY-SA texts, and a station's link moves
-only where the shelf holds the edition and translation cited.
+only where the shelf holds the edition and translation cited. A seventh
+the liaison decided at the approval: the back test and the gate's own
+parts are built when the operator names the first table, which then
+waits for them.
 
 One question is left for the operator by the liaison's second answer, and
 nothing waits on it: whether a later table may be bound to more than
@@ -1588,7 +1644,6 @@ None.
   compilation, and the plan reads which of the two its citation names.
 - How the back test obtains the pages whose prose links a term: from a
   rendering it makes outside the tree, or from one it is given.
-- The exact hash an admission's `candidate` takes over three files.
 - The extents of the first three shelves' texts, which each import
   settles by the scope rule.
 - The words of `docs/library.md`, of the two ADRs, and of the craft's
