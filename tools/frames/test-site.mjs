@@ -1241,10 +1241,8 @@ window.ready = true;
     for (const path of ["/wheel/hub/", "/", "/wheel/", "/entries/2-meniscus/", "/entries/0-panthera/", "/install/"]) {
       await p.goto(`${site.origin}${path}`);
       await settle(p);
-      // At 320 px the site's frame is already a few pixels wider than the
-      // screen, apart from chords; there the chords alone are held to it.
-      if (width === 390) check(await sideways(p), `at ${width} px ${path} fits the screen`);
-      else check(await p.evaluate(() => [...document.querySelectorAll(".chord .station-faces, .chord-faces")].every(row => row.getBoundingClientRect().right <= document.documentElement.clientWidth + 0.5)), `at ${width} px every chord on ${path} stands inside the screen`);
+      check(await sideways(p), `at ${width} px ${path} fits the screen`);
+      if (width === 320) check(await p.evaluate(() => [...document.querySelectorAll(".chord .station-faces, .chord-faces")].every(row => row.getBoundingClientRect().right <= document.documentElement.clientWidth + 0.5)), `at ${width} px every chord on ${path} stands inside the screen`);
       if (path === "/wheel/" && width === 390) {
         // The Wheel's page holds no chord: its faces with no station stand
         // alone, and a station's faces stand on its domain's page.
@@ -1669,6 +1667,19 @@ window.ready = true;
   await p.route("**/audio/*.mp3", route => route.fulfill({
     path: join(root, "tools/test/song/silence.mp3"), contentType: "audio/mpeg",
   }));
+  // On a phone of 360 px a station's three faces stand in one row, and at
+  // every width the method's rows of letters stay inside their block.
+  await p.setViewportSize({ width: 360, height: 800 });
+  await p.goto(`${site.origin}/wheel/hub/`);
+  const threes = await p.evaluate(() => [...document.querySelectorAll(".station-faces")].filter(row => row.children.length === 3)
+    .map(row => new Set([...row.children].map(li => Math.round(li.getBoundingClientRect().top))).size));
+  check(threes.length > 0 && threes.every(rows => rows === 1), `at 360 px a station's three faces stand in one row (${threes})`);
+  for (const width of [320, 360, 768, 1280]) {
+    await p.setViewportSize({ width, height: 800 });
+    await p.goto(`${site.origin}/method/`);
+    const past = await p.evaluate(() => [...document.querySelectorAll(".method pre")].map(e => e.scrollWidth - e.clientWidth));
+    check(past.length > 0 && past.every(by => by <= 0), `at ${width} px the method's rows of letters stay inside their block (${past})`);
+  }
   for (const [width, height] of [[768, 1024], [820, 1180]]) {
     await p.setViewportSize({ width, height });
     await p.goto(site.origin);

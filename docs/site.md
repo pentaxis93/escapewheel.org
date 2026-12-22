@@ -766,6 +766,15 @@ and neither do the title and the credit; all three are in the entry's search
 text. A song without `song.md` has `#song` and no `#lyrics`; vowel lines
 create the same Lyrics section as words.
 
+Under the credit stands "Next song" with the title of the next song in the
+Wheel's order, a link to where it plays. It passes over the faces that have
+no song. The last song has none after it, and a face with no station
+neither has the link nor is led to by it. A visitor who starts with the
+first song can so hear the songs of the stationed faces in order, which the
+path at the page's foot, from face to face, does not give. It is
+navigation, so it is in neither the search text nor the feed; the twin
+gives it after the audio's link.
+
 A link to `#song` arrives where the song plays. Where the art's column is
 held in view, the song is already on the first screen, and the link leaves
 the page where it opens. Under the dial the forms' control keeps its room
@@ -1439,6 +1448,11 @@ check of its name against the Method page, `tools/site/src/method.rs`, and
 the glossary's Engine and Morphology terms go with the section; the page
 no longer says that an entry records its reduction, its Engine or its
 rule. What follows records the link as it stood.
+
+The page's rows of letters and numbers turn under themselves where they
+are wider than the text. The page holds each letter to its number, and the
+dot after it, by no-break spaces, so that no pair is split; the twin keeps
+the plain spaces of the copy.
 
 `site/copy/method.md` gives the shared rule and the two operations once,
 describes the face and song as renderings of the same mark, then gives

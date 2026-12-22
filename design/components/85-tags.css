@@ -26,7 +26,7 @@
 .facet { margin-top: var(--space-12); max-width: calc(var(--measure-text) * 1ch); }
 .tag-page > h1 + .facet { margin-top: 0; }
 .facet .label { display: block; margin: 0 0 var(--space-2); scroll-margin-top: var(--space-8); }
-.facet .label a { text-decoration: none; }
+.facet .label a { padding-block: var(--space-1); text-decoration: none; }
 .facet .label a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .facet-note { margin: 0 0 var(--space-4); max-width: calc(var(--measure-text) * 1ch); color: var(--color-ink-quiet); text-wrap: pretty; }
 .tag-page > .facet-note { margin-top: var(--space-3); }

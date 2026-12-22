@@ -1440,6 +1440,41 @@ fn path_nav(before: Option<Step>, place: Option<Step>, after: Option<Step>) -> S
     out
 }
 
+/// The method's copy with each letter of a code block held to its number by
+/// a no-break space, as `T 19`, so that a row too long for a phone turns
+/// between two pairs and never inside one, and each dot between pairs held to
+/// the pair before it. The twin keeps the plain spaces.
+fn pairs_kept(html: &str) -> String {
+    let mut out = String::with_capacity(html.len());
+    let mut in_pre = false;
+    let mut chars = html.char_indices();
+    while let Some((at, c)) = chars.next() {
+        let rest = &html[at..];
+        if rest.starts_with("<pre") {
+            in_pre = true;
+        } else if rest.starts_with("</pre>") {
+            in_pre = false;
+        }
+        out.push(c);
+        let alone = !html[..at].ends_with(char::is_alphanumeric);
+        let mut next = rest.chars().skip(1);
+        if in_pre
+            && c.is_ascii_uppercase()
+            && alone
+            && next.next() == Some(' ')
+            && next.next().is_some_and(|n| n.is_ascii_digit())
+        {
+            chars.next();
+            out.push('\u{a0}');
+        }
+        if in_pre && c.is_ascii_digit() && rest[1..].starts_with(" ·") {
+            chars.next();
+            out.push('\u{a0}');
+        }
+    }
+    out
+}
+
 /// The method as a step on the path.
 fn method_step() -> Step {
     Step {
@@ -3511,7 +3546,12 @@ fn lyrics_html(lyrics: &str) -> Result<String, String> {
 /// song's title at `#song`, with the audio's plain control, named by the
 /// title, and the credit. The heading is no section's label, which the
 /// search text leaves out: a song's title is searched for.
-fn song_block(settings: &Settings, song: &Song) -> String {
+///
+/// Under them stands the way to the next song in the Wheel's order, so that
+/// a listener goes from song to song without the path at the page's foot,
+/// whose next face may have none. It is navigation, which the search text
+/// leaves out.
+fn song_block(settings: &Settings, song: &Song, next: Option<(&Entry, &Song)>) -> String {
     let title = escape(&song.title);
     let mut out = format!(
         "<section class=\"song\" aria-label=\"Song\">\n<h2 class=\"song-title\" id=\"song\">{title} <a class=\"anchor\" href=\"#song\" aria-label=\"Link to the song\">#</a></h2>\n<audio controls preload=\"none\" src=\"{}\" aria-label=\"{title}\"></audio>\n",
@@ -3519,6 +3559,14 @@ fn song_block(settings: &Settings, song: &Song) -> String {
     );
     if let Some(credit) = &song.credit {
         let _ = writeln!(out, "<p class=\"song-credit\">{}</p>", escape(credit));
+    }
+    if let Some((entry, song)) = next {
+        let _ = writeln!(
+            out,
+            "<nav class=\"song-next\" aria-label=\"Next song\">Next song <a href=\"{}#song\">{} <span class=\"dir\">→</span></a></nav>",
+            entry_path(entry),
+            escape(&song.title)
+        );
     }
     out.push_str("</section>\n");
     out
@@ -3559,12 +3607,20 @@ fn data_list(face: &Face, settings: &Settings, links: &Links) -> String {
     )
 }
 
+/// An entry's way on: the faces before and after it on the path, and the
+/// next song in the Wheel's order, with its entry.
+type EntryPath<'a> = (
+    Option<&'a Entry>,
+    Option<&'a Entry>,
+    Option<(&'a Entry, &'a Song)>,
+);
+
 fn entry_page(
     entry: &Entry,
     face: Option<&Face>,
     settings: &Settings,
     (parts, chord, apart): (&[Part], &[&Kept], Option<&Apart>),
-    (before, after): (Option<&Entry>, Option<&Entry>),
+    (before, after, next_song): EntryPath,
     links: &Links,
     words: &Words,
 ) -> Result<String, String> {
@@ -3653,7 +3709,7 @@ fn entry_page(
         ),
     };
     if let Some(song) = &entry.facts.song {
-        art.push_str(&song_block(settings, song));
+        art.push_str(&song_block(settings, song, next_song));
     }
     // The lyrics follow the song, and link nothing.
     let lyrics = match (&entry.facts.song, &entry.lyrics) {
@@ -3716,12 +3772,12 @@ mod twin {
     use std::fmt::Write as _;
 
     use super::{
-        APPROACHES, Apart, DestinationId, Destinations, Entry, Face, Facet, Faceted, INSTALL,
-        INSTALLED, Kept, Layers, METHOD, Part, STATIONS, STATISTICS, STATISTICS_WORDS, Settings,
-        Station, TAGS, Tagged, Term, Use, Words, apart_step, as_typed, code, common, count_word,
-        day, describe, domains_heading, entries_of, entry_path, face_path, faces_named_md,
-        facet_path, format_words, named, number, part_path, place, song_path, stands, station_md,
-        station_path, station_title, tag_path, titled, woven,
+        APPROACHES, Apart, DestinationId, Destinations, Entry, EntryPath, Face, Facet, Faceted,
+        INSTALL, INSTALLED, Kept, Layers, METHOD, Part, STATIONS, STATISTICS, STATISTICS_WORDS,
+        Settings, Station, TAGS, Tagged, Term, Use, Words, apart_step, as_typed, code, common,
+        count_word, day, describe, domains_heading, entries_of, entry_path, face_path,
+        faces_named_md, facet_path, format_words, named, number, part_path, place, song_path,
+        stands, station_md, station_path, station_title, tag_path, titled, woven,
     };
     use crate::package;
     use crate::source::braids;
@@ -3981,7 +4037,7 @@ mod twin {
         face: Option<&Face>,
         settings: &Settings,
         (parts, chord, apart): (&[Part], &[&Kept], Option<&Apart>),
-        (before, after): (Option<&Entry>, Option<&Entry>),
+        (before, after, next_song): EntryPath,
         words: &Words,
     ) -> String {
         let place = place(parts, &entry.facts.face);
@@ -4079,6 +4135,14 @@ mod twin {
                 "\n[The audio, as MP3]({})\n",
                 song_path(settings, song)
             );
+            if let Some((entry, song)) = next_song {
+                let _ = write!(
+                    out,
+                    "\nNext song: [{}]({}index.md#song)\n",
+                    song.title,
+                    entry_path(entry)
+                );
+            }
             if let Some(lyrics) = &entry.lyrics {
                 let _ = write!(out, "\n## Lyrics\n\n{}", ensure_newline(lyrics));
             }
@@ -5152,7 +5216,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         String::new()
     } else {
         format!(
-            "<nav aria-label=\"{station_index_label}\"><a href=\"{station_index_path}\">{station_index_label}</a></nav>\n"
+            "<nav class=\"stations-link\" aria-label=\"{station_index_label}\"><a href=\"{station_index_path}\">{station_index_label}</a></nav>\n"
         )
     };
     let wheel = format!(
@@ -5281,10 +5345,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let method_copy = read(root, "site/copy/method.md").map_err(one)?;
     let method = format!(
         "<article class=\"method\">\n<h1>The method</h1>\n{}{}</article>\n",
-        headings_anchored(
+        pairs_kept(&headings_anchored(
             &markdown::render_linked(&method_copy, &links).map_err(one)?,
             &method_copy,
-        ),
+        )),
         // The method stands after the last part, and its place is the Wheel.
         path_nav(parts.last().map(part_step), Some(home_step()), None),
     );
@@ -5546,6 +5610,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         } else {
             (None, None)
         };
+        // The next song is the next face's that has one: a face with no
+        // station has none, as it has no neighbor.
+        let next_song = walk
+            .get(i + 1..)
+            .into_iter()
+            .flatten()
+            .find_map(|(e, _)| Some((e, e.facts.song.as_ref()?)));
         let face = face.as_ref();
         let entry_links = section_links(&links, &names, parts, entry);
         let chord: Vec<&Kept> = place(parts, &entry.facts.face)
@@ -5556,7 +5627,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             face,
             settings,
             (parts, &chord, checked.apart.as_ref()),
-            (before, after),
+            (before, after, next_song),
             &entry_links,
             words,
         )
@@ -5595,7 +5666,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 face,
                 settings,
                 (parts, &chord, checked.apart.as_ref()),
-                (before, after),
+                (before, after, next_song),
                 words,
             )),
         )?;

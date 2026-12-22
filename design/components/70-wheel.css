@@ -70,16 +70,21 @@
 .standing a { color: var(--color-ink); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
 .standing a:hover { color: var(--color-accent); }
 /* A part's anchor seeds are named, each under its lozenge. */
-.seeds { list-style: none; padding: 0; margin-top: var(--space-4); margin-bottom: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); font: var(--type-note)/1.5 var(--font-data); }
+.seeds { list-style: none; padding: 0; margin-top: var(--space-4); margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-6); font: var(--type-note)/1.5 var(--font-data); }
 .seeds li { display: flex; align-items: center; gap: var(--space-2); }
 .seeds a, .passes a { color: var(--color-ink-quiet); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
+.seeds a { padding-block: var(--space-1); }
 .seeds a:hover, .passes a:hover { color: var(--color-accent); }
 /* Where the faces that exist end, the first place after the last of them
    says that more are coming: on its zone's page. */
 .soon { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink); }
+/* The link to the Stations index, clear of the directory's last rule. */
+.stations-link { margin-top: var(--space-6); }
+.stations-link a { display: inline-block; padding-block: var(--space-2); }
 /* A face with no station: its small face over its name. */
 .map-face { margin: 0; display: grid; justify-items: start; gap: var(--space-3); }
 .map-face figcaption { font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; }
+.map-face figcaption a { padding-block: var(--space-1); }
 .map-face figcaption a, .entry-link { text-decoration: none; }
 .map-face figcaption a:hover, .entry-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* A small face leads to its entry; pointed at, its bezel takes the accent. */
@@ -133,8 +138,8 @@
 .station-num { flex: none; margin-right: 8px; font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); font-variant-numeric: tabular-nums; letter-spacing: .04em; color: var(--color-ink-quiet); }
 .station-head .soon { min-width: 0; margin: 0 0 0 var(--space-3); overflow-wrap: anywhere; }
 .station-faces { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); }
-.station-faces > li { display: grid; justify-items: center; align-content: start; gap: var(--space-2); width: var(--well-size); min-width: 0; margin: 0; padding: 0; }
-.face-name { font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.station-faces > li { display: grid; justify-items: center; align-content: start; gap: var(--space-1); width: var(--well-size); min-width: 0; margin: 0; padding: 0; }
+.face-name { padding-block: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
 .face-name:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* A working's strand is told to a reader who cannot see its column. */
 .strand-of { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
@@ -158,6 +163,10 @@
    where the head is too narrow for both. The strand is written once, in that
    tag, which a wide screen keeps for a screen reader alone. */
 @media (max-width: 720px) {
+  /* Three faces of a station stand in one row down to 360px: the space
+     between them gives way, and their size does not. 348px is the page's
+     padding, the station's indent, the three wells, and a pixel to spare. */
+  .part-page .station-faces { column-gap: clamp(6px, calc((100vw - 348px) / 2), var(--space-6)); }
   .part-page .ledger, .part-page .ledger .turns { grid-template-columns: minmax(0, 1fr); }
   .part-page .ledger .strand-head { grid-column: 1; margin-left: 0; padding-left: calc(9px + var(--space-2)); padding-right: 0; border: 0; }
   .part-page .ledger .turn { grid-column: 1; margin-left: 0; padding-inline: 0; border-right: 0; border-left: 0; }
@@ -219,8 +228,11 @@
 .method h1 { margin: 0 0 var(--space-8); }
 .method h2 { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); margin: var(--space-12) 0 var(--space-3); }
 .method p { margin: 0 0 var(--space-4); }
-.method pre { max-width: 100%; overflow-x: auto; margin: 0 0 var(--space-4); }
+/* A row of letters and their numbers turns under itself, between pairs, so
+   that none of it stands out of sight past the edge. */
+.method pre { max-width: 100%; white-space: pre-wrap; margin: 0 0 var(--space-4); }
 
 @media (max-width: 720px) {
   .part-label, .zone-kicker, .soon, .strand-head, .method h2 { letter-spacing: .12em; }
+  .method pre code { font: var(--type-note)/1.6 var(--font-data); }
 }

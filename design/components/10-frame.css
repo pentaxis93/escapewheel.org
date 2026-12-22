@@ -54,4 +54,14 @@
   .frame-head nav a { letter-spacing: .1em; white-space: nowrap; }
   .foot-path { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); }
   .foot-path ul, .foot-path section h2, .foot-line .feed, .skip { letter-spacing: .12em; }
+  /* Each link of the map is a row a thumb can hit, clear of its neighbors. */
+  .foot-path ul { gap: 0; }
+  .foot-path a { display: block; padding-block: 6px; }
+}
+/* On the narrowest phones the navigation keeps its one row without its
+   tracking. It wraps, and never widens the page, where the reader's own
+   text size leaves no room for that. */
+@media (max-width: 359px) {
+  .frame-head nav { flex-wrap: wrap; }
+  .frame-head nav a { letter-spacing: 0; }
 }

@@ -9,6 +9,11 @@
 .song-title .anchor { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); vertical-align: middle; }
 .song audio { display: block; width: 100%; margin: 0 0 var(--space-3); }
 .song .song-credit { font: var(--type-note)/1.4 var(--font-data); color: var(--color-ink-quiet); margin: 0; }
+/* The way to the next song: the path's own type, under the credit. */
+.song-next { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); margin-top: var(--space-3); font: var(--type-note)/1.5 var(--font-data); color: var(--color-ink-quiet); }
+.song-next a { display: inline-block; padding-block: var(--space-2); text-decoration: none; font-weight: var(--font-weight-medium); letter-spacing: .04em; }
+.song-next a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.song-next .dir { color: var(--color-ink-quiet); }
 /* The lyrics follow the song: one stanza to a paragraph, its lines kept.
    Their heading names the section without a visible label. */
 .lyrics-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; margin: 0; }

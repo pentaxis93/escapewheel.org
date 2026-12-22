@@ -7730,6 +7730,87 @@ fn the_pages_headings_keep_the_lyrics_named_and_the_facts_after_the_sections() {
 }
 
 #[test]
+fn a_song_leads_to_the_next_song_in_the_wheels_order() {
+    let s = site();
+    common::two_parts(s.path());
+    common::keep(s.path(), "meniscus");
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 1, "panthera", "Panthera");
+    entry(s.path(), 2, "meniscus", "Meniscus");
+    common::song(s.path(), "0-salt-and-void", Some(LYRICS));
+    common::song(s.path(), "2-meniscus", None);
+    // Each later song has a title of its own, and a third stands after the
+    // nearest, so a link names the song it leads to and takes the first.
+    common::keep(s.path(), "cupel");
+    entry(s.path(), 2, "cupel", "Cupel");
+    common::song(s.path(), "2-cupel", None);
+    for (slug, title) in [
+        ("2-meniscus", "The second song"),
+        ("2-cupel", "The third song"),
+    ] {
+        let path = s.path().join(format!("entries/{slug}/entry.toml"));
+        let facts = fs::read_to_string(&path).unwrap();
+        fs::write(&path, facts.replace("A made-up song", title)).unwrap();
+    }
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let read = |path: &str| fs::read_to_string(out.join(path)).unwrap();
+    // The face between the two has no song, so the link passes over it.
+    let first = read("entries/0-salt-and-void/index.html");
+    assert_in_order(
+        &first,
+        &[
+            "class=\"song-credit\"",
+            "<nav class=\"song-next\" aria-label=\"Next song\">Next song <a href=\"/entries/2-meniscus/#song\">The second song <span class=\"dir\">→</span></a></nav>\n</section>",
+            "id=\"lyrics\"",
+        ],
+    );
+    assert_in_order(
+        &read("entries/0-salt-and-void/index.md"),
+        &[
+            "[The audio, as MP3]",
+            "\nNext song: [The second song](/entries/2-meniscus/index.md#song)\n",
+            "## Lyrics",
+        ],
+    );
+    assert!(
+        read("entries/2-meniscus/index.html")
+            .contains("href=\"/entries/2-cupel/#song\">The third song "),
+    );
+    // A page with no song offers none, and the last song has none after it.
+    for page in ["entries/1-panthera/", "entries/2-cupel/"] {
+        for file in ["index.html", "index.md"] {
+            let page = read(&format!("{page}{file}"));
+            assert!(!page.contains("Next song"), "{page}");
+        }
+    }
+    // It is navigation: the search text and the feed leave it out.
+    let search = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+    assert!(!search.contains("Next song"), "{search}");
+    assert!(!read("feed.xml").contains("Next song"));
+}
+
+#[test]
+fn the_methods_letters_keep_their_numbers_beside_them() {
+    let s = site();
+    common::write(
+        s.path(),
+        "site/copy/method.md",
+        "## Spare Direct\n\nIn prose A 1 stays.\n\n## The letter wheel\n\n```text\nTIGER 4 → T 19 · A 0\n```\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("method/index.html")).unwrap();
+    assert!(
+        page.contains("TIGER 4 → T\u{a0}19\u{a0}· A\u{a0}0\n</code>"),
+        "{page}"
+    );
+    assert!(page.contains("In prose A 1 stays."), "{page}");
+    let twin = fs::read_to_string(out.join("method/index.md")).unwrap();
+    assert!(twin.contains("T 19 · A 0"), "{twin}");
+}
+
+#[test]
 fn an_instrumental_has_its_song_and_no_lyrics() {
     let (page, art, body) = song_page(None);
     assert!(art.contains("id=\"song\""), "{art}");
