@@ -33,6 +33,6 @@ what each face reads.
 **As a listener.** [White in the Kiln](/entries/2-calx/#song)
 plays for free on Calx. Each song is free to hear on its entry.
 [The First Turn](https://buy.polar.sh/polar_cl_zBaNn3i4VmKTNlY03heFX3HAdKySqyID13ZeM0Pw3fL)
-is a ZIP with a printable listener's guide in PDF and plain text, the songs
-of the first seven stations in Wheel order, and a playlist. It costs
+is a ZIP with a printable listener's guide in PDF and plain text, the seven
+songs of the Wheel's initial opening sequence, and a playlist. It costs
 $0.93 USD once, plus any applicable tax.

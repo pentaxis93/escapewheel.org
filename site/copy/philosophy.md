@@ -20,11 +20,13 @@ In the garden the perfumer bends over a rosebush to smell a flower.
 Both she and the bush are alive. Only one of them makes a living
 as a perfumer. That particular way of life is *bios*.
 
-**The Braid** is the Escape Wheel's name for the alternation of
-Chora and Zoe, as of exhalation and inhalation. The vessel is cleared,
-then charged. Here the vessel is the field of attention. Yesterday's
-quarrel can linger in it as lavender lingers in a bottle. The charge
-is the vitality of the living body.
+**The Braid** is the Escape Wheel's name for the weaving of three strands,
+since two make only a twist. Clearing is Chora's strand. Here the vessel
+is the field of attention, and yesterday's quarrel can linger in it as
+lavender lingers in a bottle. Charging is Zoe's, the vitality of the
+living body. The third strand, Third Force, is the relation in which the
+two meet and hold, as the scent and the liquid do in a finished perfume.
+Each tradition the Wheel borrows from has its own order for the three.
 
 Out of these three turns the Wheel, a sequence of workings. Each
 holds one archetype, an innate state such as the strength of a tiger.
@@ -56,7 +58,7 @@ Now the bass and drums come in. A man's voice calls and other voices
 answer. A broad back moves under the sun. There is weight on the
 ground and a pulse under the hide.
 
-The two strands of the Braid have already crossed in the last
+Two strands of the Braid have already met in the last
 stanza of *After the Squall*. The breeze that came in through the
 open window has become a breath in someone's chest. The charge
 begins while the clearing is still being sung.

@@ -153,7 +153,7 @@ of the lyric. The site leaves this section in the source.
 
 *The First Turn* is sold through [Approaches](https://escapewheel.org/approaches/)
 as a ZIP file. It holds a printable listener's guide in PDF and plain
-text, the songs of the first seven stations in Wheel order, and a
+text, the seven songs of the Wheel's initial opening sequence, and a
 playlist. Each song is free to hear on its entry.
 
 The repository holds the lyrics and the
