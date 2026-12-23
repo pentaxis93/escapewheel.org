@@ -327,7 +327,7 @@ target/bin/face-check gap "$u" vendor/wff_web/coverage.json
   element there, and none may be personal. It names any source of a
   person's own data (a complication's data, unread counts, and
   notifications) and every complication slot. The body's signals, the
-  weather, and the wrist's motion are not among them
+  weather, the wrist's motion, and the watch's sensors are not among them
   ([ADR 0046](adr/0046-a-face-evokes-and-never-asks-the-wearer-to-act.md)).
 - `unresolved` names nothing, and `gap` exits 0 with no element, source,
   or font listed.

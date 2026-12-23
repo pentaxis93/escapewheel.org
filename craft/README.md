@@ -24,7 +24,7 @@ and sand to the digital watch. Five choices vary independently in a
 face. They are the tradition that gives the dial its forms, the
 arrangement of time on the dial, the surface and its light and dark,
 the density and temper of the design, and the way it carries the mark.
-Five standards of craft and ten ways of working in Watch Face Format,
+Five standards of craft and twelve ways of working in Watch Face Format,
 the watch's own language for drawing a face, follow the recipes.
 
 The atlas borrows a tradition's forms and ornament. Sacred scripts

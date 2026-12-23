@@ -42,7 +42,7 @@ independently of one another in a design, from the tradition that
 gives the dial its forms to the way it carries a mark. A regulator's
 separate dials for hours, minutes, and seconds, for instance, can take
 the surface of porcelain, lacquer, or blued steel. Five standards of
-craft and ten ways of working in Watch Face Format, the watch's own
+craft and twelve ways of working in Watch Face Format, the watch's own
 language for drawing a face, follow the recipes.
 
 The atlas borrows the forms and ornament of a tradition. It leaves
@@ -270,7 +270,8 @@ A file is under the first of these that names it:
      for every font but Roboto, in Datum Zero, under the Apache License 2.0,
      whose text is in [docs/licenses/Apache-2.0.txt](docs/licenses/Apache-2.0.txt);
    - wff_web's bundle in `vendor/wff_web/dist/` and its fixtures in
-     `proof/test/`: wff_web's ISC License, copyright Patrick Auld, in
+     `proof/test/`, except `proof/test/moon-phase/`, which is this
+     repository's own: wff_web's ISC License, copyright Patrick Auld, in
      [vendor/wff_web/LICENSE](vendor/wff_web/LICENSE);
    - the licenses' own texts: `LICENSE`, `LICENSE-CODE`,
      `docs/licenses/`, and those beside the parts above, each under its

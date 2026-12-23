@@ -466,7 +466,7 @@ Hard-won Pujie / Wear OS Watch Face Format recipes that turn technical constrain
 - **Wrist-Motion Response:** Where Pujie's live catalogs offer the wrist's tilt, bind restrained shifts (a glint crossing guilloché or a bevel, a slight parallax between crystal and dial plate, a meniscus settling) within a narrow travel, so that the motion meets `SKILL.md`'s gyroscope test.
 - **Conjunction Kinetics:** Align fragmented geometry across `watchHand` elements so a hidden form completes itself cleanly at specific hours.
 - **Local Time & Expressions:**
-  - Local milliseconds of the day are `([unix_ms] + [tmzn_off_min_dst] * 60000) % 86400000`, written **L** throughout this atlas. `[h24]`, `[m]`, `[s]`, `[ms]`, `[day_in_year]`, and `[days_in_year]` are also live.
+  - Local milliseconds of the day are `([unix_ms] + [tmzn_off_min_dst] * 60000) % 86400000`, written **L** throughout this atlas. Time and calendar tags such as `[h24]`, `[m]`, `[s]`, `[ms]`, `[day_in_year]`, and `[days_in_year]` serve the same way, each confirmed in `listDataTags`.
   - Expressions take `Math.`-prefixed functions alone (`Math.floor`, `Math.min`/`Math.max` of exactly two arguments, `Math.sin`, `Math.atan2`, `Math.pow`, `Math.PI`, and their kin), `%`, and the ternary. Expressions work on single numbers: branching is the ternary's, true and false are `1` and `0`, and every function carries its `Math.` prefix.
   - `automations.transform.translateX` moves a layer across as `translateY` moves it up and down; read both, with their units, from `getLayerPropertySpecs` before the first build.
   - Automations run in a `dynamicElement`.
