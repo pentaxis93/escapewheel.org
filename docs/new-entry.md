@@ -325,7 +325,10 @@ target/bin/face-check gap "$u" vendor/wff_web/coverage.json
   Pujie's, and nothing of the operator's.
 - `face` lists each text the face carries: Pujie writes the name of each
   element there, and none may be personal. It names any source of a
-  person's own data, and every complication slot.
+  person's own data (a complication's data, unread counts, and
+  notifications) and every complication slot. The body's signals, the
+  weather, and the wrist's motion are not among them
+  ([ADR 0046](adr/0046-a-face-evokes-and-never-asks-the-wearer-to-act.md)).
 - `unresolved` names nothing, and `gap` exits 0 with no element, source,
   or font listed.
 
@@ -404,6 +407,13 @@ the other faces' are:
   `font-names.mjs` reads in its name table;
 - `licence_pujie`, the same text as the other faces';
 - `licence_clear = true`, once each of them is clear.
+
+The site draws a source the watch supplies at `wff_web`'s 0. Only where
+the face draws wrongly there does `[person.sample_data]` set a value for
+it: a chosen neutral one, never one read from the watch, with a dotted
+source's name in quotation marks (`"WEATHER.TEMPERATURE" = 20`), since
+TOML reads a bare dot as a nested table. The moon's phase is computed from
+the date and takes no sample value.
 
 Then the kept face is checked:
 

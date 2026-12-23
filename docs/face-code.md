@@ -58,7 +58,16 @@ be a Wheel working, under the name it is given.
 
 On Babbie, nothing of a sitting is kept until it is clear of personal
 data. A check reads the log, the package's signing certificates, and every
-XML file and string of the face.
+XML file and string of the face. Of the data a face reads, it flags a
+complication's data, unread counts, and notifications, beside every
+complication slot. The body's signals, the weather, the wrist's motion,
+and the watch's sensors it holds not personal, by the operator's decision
+of 2026-12-20, so it raises no flag for a face that reads them
+([ADR 0046](adr/0046-a-face-evokes-and-never-asks-the-wearer-to-act.md)).
+The face's other gates stand as they are: a source in no family of the
+Installation page, as `SENSOR_*` is today, waits for its word, and a text
+in a font the face carries that shows such a reading, or the moon's phase,
+is refused by the served-font check.
 
 ## The kept face
 
@@ -146,12 +155,13 @@ package from the face's design each time it sends the face to a watch. An
 original is the package the watch already held, and a re-send is one Pujie
 built anew for the copy.
 
-Nine faces read data from the watch. Panthera reads its battery, heart
+Ten faces read data from the watch. Panthera reads its battery, heart
 rate, and steps, drawn as three arcs. Marrow, Quick, Diastole, Tryst, and Gossamer read
 heart rate alone. On Gossamer, it sets the opacity of the blush where
 the two dials meet. Lamina and Camber read steps alone. Camber varies the
 opacity of a halo around the balance jewel with the step count. Sinew's two
-subdials read heart rate and steps. Panthera's manifest
+subdials read heart rate and steps. Tincture reads its battery alone,
+which sets the size and opacity of a disc at its core. Panthera's manifest
 gives the browser its sample values, read once from the watch's drawing of
 Panthera: battery 94%, heart rate 116, and 1,650 steps of a 10,000 goal.
 The face draws only the steps' share of the goal, so the goal itself is a
@@ -164,7 +174,11 @@ at `1c3729334c64ef44476de00b2c793a0ba5df8cfb`, kept in `vendor/wff_web/`.
 A [kept patch](../vendor/wff_web/patches/0001-keep-active-scale-for-ambient-variants.md)
 restores the default active scale when an ambient variant sets it and
 the group leaves the active value implicit. It brings in the attribute
-defaults that upstream added after the pin.
+defaults that upstream added after the pin. A
+[second kept patch](../vendor/wff_web/patches/0002-compute-the-moon-phase-from-the-date.md)
+computes the moon's phase from the date, by the days since the true new
+moon, for the format's three moon sources, which the pinned renderer drew
+at 0.
 
 [`proof/index.html`](../proof/index.html) is the page that draws a face. It
 has three modes:
@@ -178,7 +192,8 @@ has three modes:
 To draw Salt & Void, serve the repository's root over HTTP and open
 `proof/index.html?tree=../faces/salt-and-void/face&w=426&h=426`.
 `node tools/frames/test-proof.mjs` checks the page against three of wff_web's
-own fixtures.
+own fixtures and one of this repository's, `proof/test/moon-phase/`, for
+the moon.
 
 ## Salt & Void
 
