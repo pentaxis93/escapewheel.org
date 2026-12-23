@@ -1,7 +1,8 @@
 // The proof page's test: it draws three of wff_web's own fixtures (copied into
-// proof/test/) at their scenarios' instants, in UTC, through the frames
-// driver, and compares each frame byte for byte with the read-back a person
-// checked once, proof/test/<fixture>/expected-<scenario>.png.
+// proof/test/) and one of this repository's, for the kept moon patch, at their
+// scenarios' instants, in UTC, through the frames driver, and compares each
+// frame byte for byte with the read-back a person checked once,
+// proof/test/<fixture>/expected-<scenario>.png.
 //
 //   node tools/frames/test-proof.mjs            compare
 //   node tools/frames/test-proof.mjs --accept   write the expected files, for
@@ -20,7 +21,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const accept = process.argv.includes("--accept");
-const fixtures = ["07-shape-primitives", "12-analog-clock", "15-ambient-mode"];
+const fixtures = ["07-shape-primitives", "12-analog-clock", "15-ambient-mode", "moon-phase"];
 // The proof's script and its renderer have content addresses that resolve
 // in the local driver's output, and their names match their final bytes.
 const proof = await proofAssets(root);

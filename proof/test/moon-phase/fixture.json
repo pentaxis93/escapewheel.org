@@ -1,0 +1,9 @@
+{
+  "name": "Moon Phase",
+  "description": "The format's three moon sources, computed from the date by the kept patch 0002: the age as a long hand, the type as a short one, and a full moon's name as a filled disc.",
+  "scenarios": [
+    { "name": "new-moon", "time": "2024-07-05T23:57:00", "ambient": false, "threshold": 0.08, "maxDiffPixelPercent": 2.5 },
+    { "name": "waxing-gibbous", "time": "2024-06-16T12:00:00", "ambient": false, "threshold": 0.08, "maxDiffPixelPercent": 2.5 },
+    { "name": "full-moon", "time": "2024-01-25T17:54:00", "ambient": false, "threshold": 0.08, "maxDiffPixelPercent": 2.5 }
+  ]
+}

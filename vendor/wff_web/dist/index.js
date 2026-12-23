@@ -1029,6 +1029,45 @@ function getDayOfYear(date) {
   const oneDay = 1e3 * 60 * 60 * 24;
   return Math.floor(diff / oneDay);
 }
+var moonDayMs = 864e5;
+var moonPhaseNames = [
+  "New Moon",
+  "Evening Crescent",
+  "First Quarter",
+  "Waxing Gibbous",
+  "Full Moon",
+  "Waning Gibbous",
+  "Last Quarter",
+  "Morning Crescent"
+];
+function newMoonMs(k) {
+  const t = k / 1236.85;
+  const rad = Math.PI / 180;
+  const jde = 245155009766e-5 + 29.530588861 * k + 15437e-8 * t * t - 15e-8 * t ** 3 + 73e-11 * t ** 4;
+  const e = 1 - 2516e-6 * t - 74e-7 * t * t;
+  const m = (2.5534 + 29.1053567 * k - 14e-7 * t * t - 11e-8 * t ** 3) * rad;
+  const mp = (201.5643 + 385.81693528 * k + 0.0107582 * t * t + 1238e-8 * t ** 3 - 58e-9 * t ** 4) * rad;
+  const f = (160.7108 + 390.67050284 * k - 16118e-7 * t * t - 227e-8 * t ** 3 + 11e-9 * t ** 4) * rad;
+  const om = (124.7746 - 1.56375588 * k + 20672e-7 * t * t + 215e-8 * t ** 3) * rad;
+  const correction = -0.4072 * Math.sin(mp) + 0.17241 * e * Math.sin(m) + 0.01608 * Math.sin(2 * mp) + 0.01039 * Math.sin(2 * f) + 739e-5 * e * Math.sin(mp - m) - 514e-5 * e * Math.sin(mp + m) + 208e-5 * e * e * Math.sin(2 * m) - 111e-5 * Math.sin(mp - 2 * f) - 57e-5 * Math.sin(mp + 2 * f) + 56e-5 * e * Math.sin(2 * mp + m) - 42e-5 * Math.sin(3 * mp) + 42e-5 * e * Math.sin(m + 2 * f) + 38e-5 * e * Math.sin(m - 2 * f) - 24e-5 * e * Math.sin(2 * mp - m) - 17e-5 * Math.sin(om);
+  return Math.round((jde + correction - 24405875e-1) * moonDayMs);
+}
+function lastNewMoonMs(utcMs) {
+  let k = Math.floor((utcMs - newMoonMs(0)) / (29.530588861 * moonDayMs));
+  while (newMoonMs(k) > utcMs) k--;
+  while (newMoonMs(k + 1) <= utcMs) k++;
+  return newMoonMs(k);
+}
+function moonPhaseSources(utcMs) {
+  const ageMs = utcMs - lastNewMoonMs(utcMs);
+  const age = ageMs / moonDayMs;
+  const type = age < 0.5 || age >= 27.5 ? 0 : age < 6.5 ? 1 : age < 7.5 ? 2 : age < 13.5 ? 3 : age < 14.5 ? 4 : age < 20.5 ? 5 : age < 21.5 ? 6 : 7;
+  return {
+    MOON_PHASE_POSITION: Math.min(28, Math.floor(ageMs / moonDayMs)),
+    MOON_PHASE_TYPE: type,
+    MOON_PHASE_TYPE_STRING: moonPhaseNames[type]
+  };
+}
 function buildDataSources(time, config, is24Hour, utcFields = false) {
   const millisecond = utcFields ? time.getUTCMilliseconds() : time.getMilliseconds();
   const second = utcFields ? time.getUTCSeconds() : time.getSeconds();
@@ -1194,6 +1233,7 @@ function buildDataSources(time, config, is24Hour, utcFields = false) {
     TIMEZONE_OFFSET_MINUTES_DST: tzOffsetMinutes
     // JS Date already includes DST
   };
+  Object.assign(sources, moonPhaseSources(utcTimestamp));
   if (config) {
     for (const [key, value] of Object.entries(config)) {
       sources[`CONFIGURATION.${key}`] = typeof value === "boolean" ? value ? 1 : 0 : value;
@@ -1215,6 +1255,7 @@ function localizedDataSources(time, config = {}, is24Hour = true, locale = "en-U
   const result = buildDataSources(wall, config, is24Hour, true);
   const utc = time.getTime();
   Object.assign(result.sources, { UTC_TIMESTAMP: utc, SECONDS_SINCE_EPOCH: Math.floor(utc / 1e3), MINUTES_SINCE_EPOCH: Math.floor(utc / 6e4), HOURS_SINCE_EPOCH: Math.floor(utc / 36e5), TIMEZONE_ID: zone, LANGUAGE_LOCALE_NAME: locale.replace(/-/g, "_") });
+  Object.assign(result.sources, moonPhaseSources(utc));
   const formatted = (options) => new Intl.DateTimeFormat(locale, { timeZone: zone, calendar, ...options }).format(time);
   result.sources.DAY_OF_WEEK_F = formatted({ weekday: "long" });
   result.sources.DAY_OF_WEEK_S = formatted({ weekday: "short" });
