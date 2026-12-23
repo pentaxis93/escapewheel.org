@@ -49,7 +49,7 @@ notes leave it out.
 
 ## 1. The private Field Notes
 
-Write `workings/<number>-<name>/private-field-notes.md`. They are dated and
+Write `workings/<casting>/private-field-notes.md`. They are dated and
 complete: what happened during the wear, in order, with the people, places
 and events as the operator gave them, every detail kept. This is the
 distilling of the wear that the circle's charter asks for. End with the
@@ -59,7 +59,7 @@ close of the wear and its date: `The wear closed on <date>.`, the date
 ## 2. The public Field notes
 
 Load `archetypal-invocation`'s `references/site_entry_standard.md`, then
-write `workings/<number>-<name>/entry/field-notes.md` as below, by the
+write `workings/<casting>/entry/field-notes.md` as below, by the
 common reference's rules on dates, register, ceremony and privacy.
 
 They are written by `field-notes-voice`, fresh from the sources.
@@ -127,8 +127,8 @@ changed by `field-notes-voice`, which reads it back again.
 ## 5. Seal the act, and show the operator what will be public
 
 ```bash
-git add workings/<number>-<name>
-git commit -m "Write the field notes of <number>-<name>"
+git add workings/<casting>
+git commit -m "Write the field notes of <casting>"
 git push
 ```
 
@@ -205,8 +205,8 @@ skill.
   is:
 
   ```bash
-  git add workings/<number>-<name>
-  git commit -m "Write the field notes of <number>-<name> again by the site's voice" \
+  git add workings/<casting>
+  git commit -m "Write the field notes of <casting> again by the site's voice" \
     -m "The published entry now differs from the folder's."
   git push
   ```

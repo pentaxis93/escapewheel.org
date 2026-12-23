@@ -107,7 +107,7 @@ atlas as a form alone, and this is where the form ends and its words begin.
 
 Hold every earlier song by its published entry's Song section and by its
 `Sonic Transmutation`, in its Morphology at
-`.agents/escapewheel.org/entries/<n>-<face>/crafting.md`, as the orientation
+`.agents/escapewheel.org/entries/<face>/crafting.md`, as the orientation
 read them. For a working not yet
 published, read its `entry/song.md` and `entry/song-crafting.md` alone, since
 its `song-notes.md` is private to it. Choose consciously across seven dimensions, from the
@@ -161,7 +161,7 @@ The length and the keys follow these rules:
   and, acting as a ceiling whether strict or not, it cut that day's song
   short of its lyric (the atlas's idiom of the ceiling).
 - **The idempotency key.** Every call sends a new `idempotency_key`, the
-  working's number and name with the moment in UTC. The same key is sent
+  name of the casting's folder with the moment in UTC. The same key is sent
   again only when a call's transport failed or timed out, when Suno
   answered it with a wait (*Suno Gotchas*), or when Step 2
   takes up a call the notes record with no outcome, so that a retry cannot
@@ -252,10 +252,10 @@ the core.
    `account-usage`: a song is cast only on a paid plan, and on the free plan, or
    where the plan cannot be read, return saying so. Keep the plan's name,
    `credits_remaining` and `download_credits_remaining` for the notes.
-2. **Begin from the Statement:** The act gives the working's number and
-   name. Read `song-notes.md` where it exists, and take up its last cast
-   from the last call it records; the plan stands wherever a call is
-   recorded:
+2. **Begin from the Statement:** The act gives the working's name and its
+   station's slug. Read `song-notes.md` where it exists, and take up its
+   last cast from the last call it records; the plan stands wherever a call
+   is recorded:
    - No call is recorded, or the last cast says how it ended and the act
      carries the operator's word for a new cast: begin from the
      statement, below.

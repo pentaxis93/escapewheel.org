@@ -144,7 +144,7 @@ is left that a question could bring to whole, the one open question.
 ## The record
 
 Write the exchange as it goes into
-`workings/<number>-<name>/interviews/<date>.md` (`date -u +%Y-%m-%d`),
+`workings/<casting>/interviews/<date>.md` (`date -u +%Y-%m-%d`),
 appending where the day's file exists: what the operator said unasked as
 the interview began, above the first question; then each question, and the
 answer as spoken, unedited. Append after every answer, so that an
@@ -164,8 +164,8 @@ already recorded stands. The close is a fact of the wear, not of its
 notes, so the act that closes the wear records it. Then:
 
 ```bash
-git add workings/<number>-<name>
-git commit -m "Record an interview on <number>-<name>"
+git add workings/<casting>
+git commit -m "Record an interview on <casting>"
 git push
 ```
 

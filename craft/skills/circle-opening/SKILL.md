@@ -99,13 +99,19 @@ message only for what it is and which working it names.
 | a request to make or repair a placement that waits, or a word of the operator's that amends a placement | a return to place | the named unpublished casting |
 | anything else | a return | the one named |
 
-A session started inside `workings/<number>-<name>/` is on that working.
+A session started inside `workings/<casting>/` is on that working.
 Where the message fits two workings or none, ask the operator one question:
 which working.
 
-**A working cast again.** A station cast again has a folder
-for each casting, as `AGENTS.md` lays them out (`<number>-<name>`, then
-`<number>-<name>-2`). A published casting admits the re-pass, an interview,
+**A casting's folder.** Each casting has a folder of its own, named by its
+station's slug, as `AGENTS.md` lays them out: `separation`, then
+`separation-2` for the station's second casting. `workings/<casting>` in
+every skill means that casting's folder. Take the casting's station from
+`station` in its `working.toml`, and its number on the Thread from `thread`
+there, never from the folder's name: a slug may itself hold a hyphen, and
+the number after it counts that station's castings alone.
+
+**A working cast again.** A published casting admits the re-pass, an interview,
 keeping a song's cover and gathering its package, and a song send or
 repeat. For a placement request about a named published
 casting, say in one line that the placement is the site's and end there.
@@ -114,7 +120,6 @@ casting stands past `forming`, it begins a further casting, and the
 circle makes its folder once the operator names it, by step 4. For other
 acts that call for an unpublished casting, choose that casting.
 Where several castings fit the request, ask which before going on.
-`workings/<number>-<name>` in every skill means that casting's folder.
 Treat each other casting as another working. Where all castings are
 published and an act other than a formulation needs an unpublished one,
 say so in one line.
@@ -165,8 +170,8 @@ the wish is a statement to work on and the act is a formulation.
 is a formulation, load `archetypal-invocation` now and read the published
 Wheel by it. A build's renderers read it, in their own contexts.
 
-**The next casting.** The circle brings Pass 1's five vāyus, № 3 Prāṇa,
-№ 5 Apāna, № 7 Samāna, № 8 Udāna, and № 9 Vyāna, to their third casting
+**The next casting.** The circle brings Pass 1's five vāyus, № 2 Prāṇa,
+№ 3 Apāna, № 4 Samāna, № 5 Udāna, and № 6 Vyāna, to their third casting
 first, in the Wheel's order, passing over a vāyu that already holds
 three. Where the operator's discernment calls for another casting, they
 choose it, and the circle casts what they chose. This is the operator's
@@ -179,15 +184,19 @@ December 2026, by which the circle rode the Wheel in sequence, each
 station cast again in its turn after the one last cast, since the
 sequence is the practice itself.
 
-A vāyu's castings are the folders here whose `number` is its station's,
-those that hold `answers` passed over, and a casting counts toward its three
-once its `stage` is past `forming` and its station is known, whether or not
-it is published. The Wheel's own page, `/wheel/index.md`, read with
-`read_escapewheel`, lists under *Station not yet known* each face whose
-station is still open; a casting whose `entry`, in its `working.toml`, is
-one of those counts once its station is known. This is the operator's
-decision of 20 December 2026: such a casting does not answer its station's
-inquiry.
+The vāyus' numbers are those of the Map as it stands, where the published
+Wheel gives each beside its name. Their slugs, `prana`, `apana`, `samana`,
+`udana`, and `vyana`, stay as they are when the Map moves.
+
+A vāyu's castings are the folders here whose `station`, in `working.toml`,
+is its slug, those that hold `answers` passed over, and a casting counts
+toward its three once its `stage` is past `forming` and its station is
+known, whether or not it is published. The Wheel's own page,
+`/wheel/index.md`, read with `read_escapewheel`, lists under *Station not
+yet known* each face whose station is still open; a casting whose `entry`,
+in its `working.toml`, is one of those counts once its station is known.
+This is the operator's decision of 20 December 2026: such a casting does not
+answer its station's inquiry.
 
 Take the vāyus in the Wheel's order: the next casting is at the station
 of the first that holds fewer than three. Where all five hold three, the
@@ -235,23 +244,24 @@ the last entry's `Waits:` line is what the last circle left for this one.
 Read these alone of the folder yet, and, for a bare wish, the locked
 statement it is held against.
 
-Say where the circle stands, in one line: the working's number and name,
-its stage, and the act, or that the circle waits on the operator's word.
+Say where the circle stands, in one line: the working's name, with its
+number on the Thread where it has one (`#k`), its station, its stage, and
+the act, or that the circle waits on the operator's word.
 
 ## 3. Seal what an earlier circle left unsealed
 
 Look only at this working's folder:
 
 ```bash
-git status --short -- workings/<number>-<name>
-git log --oneline origin/main..HEAD -- workings/<number>-<name>
+git status --short -- workings/<casting>
+git log --oneline origin/main..HEAD -- workings/<casting>
 ```
 
 What an unsealed circle left in this folder is examined and sealed:
 
 ```bash
-git add workings/<number>-<name>
-git commit -m "Seal what an earlier circle left unsealed in <number>-<name>"
+git add workings/<casting>
+git commit -m "Seal what an earlier circle left unsealed in <casting>"
 git push
 ```
 
@@ -318,28 +328,29 @@ the gathering** in `archetypal-invocation`'s `references/placement.md`.
 On a return, follow **Bring it true later**, taking the finished forms
 from their entry files where the checked returns are no longer at hand.
 
-**A new working's folder.** Where the act is a formulation on a new
-casting, a station's first or a further one, make its folder once the
-operator names the casting: now, where the held message named it, and
-else once the operator's word names the casting offered as due or
-another. The orientation and the act below follow the naming, on the
-casting named. The folder is `workings/<number>-<name>/`, with the casting's
-whole name: for a station's first casting, the number unpadded and the
-name in lowercase kebab case with diacritics dropped (`10-sunnata`), and
-for a further casting, that name with its casting's number added, as
-`AGENTS.md` lays the castings out (`9-vyana-4` after `9-vyana-3`), or,
-where a working that answers holds that number, the next one free. Give
-the folder this `working.toml`, and commit it:
+**A new working's folder.** Where the act is a formulation on a new casting,
+a station's first or a further one, make its folder once the operator names
+the casting: now, where the held message named it, and else once the
+operator's word names the casting offered as due or another. The orientation
+and the act below follow the naming, on the casting named. The folder is
+`workings/<casting>/`: for a station's first casting, the station's slug,
+which is the last part of its page's address on the published Wheel
+(`sunnata`, of `/wheel/stations/sunnata/`), and for a further casting, that
+slug with the casting's place among the station's castings added, as
+`AGENTS.md` lays them out (`vyana-4` after `vyana-3`), or, where a working
+that answers holds that place, the next one free. Give the folder this
+`working.toml`, and commit it. It holds no `thread`: a working is numbered
+on the Thread when it is cast, by `archetypal-invocation`.
 
 ```toml
-number = <number>
+station = "<the station's slug>"
 working = "<the name, as the Wheel writes it>"
 stage = "forming"
 ```
 
 ```bash
-git add workings/<number>-<name>
-git commit -m "Lay the ground of <number>-<name>"
+git add workings/<casting>
+git commit -m "Lay the ground of <casting>"
 ```
 
 **The folder of a working that answers.** Where the answering build is a

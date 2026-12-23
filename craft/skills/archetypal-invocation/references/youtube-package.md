@@ -46,16 +46,21 @@ in this order:
 3. The closing line:
 
    ```text
-   How this song was made, and the working it belongs to: https://escapewheel.org/entries/<number>-<the face's directory>/
+   How this song was made, and the working it belongs to: https://escapewheel.org/entries/<the face's directory>/
    ```
 
-For the closing line's address, use `entry` in `working.toml` where the
-working is published. Otherwise use the address shown: the working's
-number and the face's directory. The directory is the face's name in
-lowercase, its diacritics dropped, "&" written "and", and each other run
-of characters that are not letters or digits made one hyphen, as
-Salt & Void's is `salt-and-void`. A working that answers is named by its
-song, so its directory is made from `[song].title` by the same rule.
+The closing line's address is the one the entry's item in the site's feed
+bears as its ID. For a working not yet published, it is the address shown,
+with the face's directory. For a published working, read `/feed.xml` with
+`read_escapewheel` and take the `<id>` of the entry's own item. `entry` in
+`working.toml` is the address of the entry's page, for reading it: an entry
+published before the site's addresses lost their numbers keeps its first
+address as its ID, and that address still leads to the page. The directory
+is the face's name in lowercase, its diacritics dropped, "&" written "and",
+and each other run of characters that are not letters or digits made one
+hyphen, as Salt & Void's is `salt-and-void`. A working that answers is
+named by its song, so its directory is made from `[song].title` by the same
+rule.
 
 Every line ends on its last visible character. A stanza is its lines joined by one
 newline; the credit, each stanza, and the closing line are joined by one

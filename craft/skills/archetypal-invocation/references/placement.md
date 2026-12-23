@@ -3,10 +3,10 @@
 The placement is what this working states, by the glossary's terms and the
 Wheel's lenses, as claims, with the phrase that introduces it. Through what
 its claims name, the working meets every other destination that shares a
-term or a lens. The working's place on the Wheel, its number, strand,
-and neighbors, comes from the published Wheel. The placement is the circle's
-to find. Its ground is found in the formulation, while the wish is shaped,
-and it is completed at the build's gathering from the finished forms.
+term or a lens. The working's place on the Wheel, its station's number,
+track, and neighbors, comes from the published Wheel. The placement is the
+circle's to find. Its ground is found in the formulation, while the wish is
+shaped, and it is completed at the build's gathering from the finished forms.
 
 ## Read the graph
 
@@ -19,22 +19,26 @@ tail -v -n +1 -- workings/*/entry/placement.toml
 ```
 
 The first prints, whole, the files that hold every destination of
-escapewheel.org. Each working is an `entries/<n>-<face>/entry.toml`, with
-its `number`, `name`, and `line`. Each domain is a file under
-`site/wheel/`, with its `name` and its `line`, or its `theme` where it has
-no line. Its stations are its `[[set.station]]` tables, each with its
-`seq`, `name`, `caption`, and `line`. Each Philosophy essay is a table of
+escapewheel.org. Each working is an `entries/<face>/entry.toml`, with its
+`thread`, `name`, and `line`. Each domain is a file under `site/wheel/`,
+with its `name` and its `line`, or its `theme` where it has no line. Its
+passes are its `[[pass]]` tables, each with its `name` and, where it has
+them, its `tradition` and `operations`. A pass's stations are its
+`[[pass.station]]` tables in the Map's order, each with its `name`, `track`,
+`caption`, and `line`, and the `faces` cast there. A station's slug is its
+`slug`, or, where it gives none, its name in lowercase kebab case with
+diacritics dropped. Each Philosophy essay is a table of
 `site/copy/philosophy.toml`, with its `line`. Any of them can carry claims:
-`[[claim]]` in a working's or a domain's file, `[[set.station.claim]]` under a
-station, and `[["<id>".claim]]` for an essay. The second prints the placement
-so far of each working here that has one. A working's placement retires when
-it is published. The third prints the glossary and the lenses whole: each
-term with its `name`, its `lineage` or `own = true`, its definition, and its
-`[[term.claim]]` records with the lenses each names, and each lens with its
-`kind` and `line`. Hold all three whole. An empty match for the second
-command means the workings have yet to yield any placements. Where a read
-fails otherwise, say so in one line, carry the placement to the closing's
-`Waits:` line, and go on with the act.
+`[[claim]]` in a working's or a domain's file, `[[pass.station.claim]]`
+under a station, and `[["<id>".claim]]` for an essay. The second prints the
+placement so far of each working here that has one. A working's placement
+retires when it is published. The third prints the glossary and the lenses
+whole: each term with its `name`, its `lineage` or `own = true`, its
+definition, and its `[[term.claim]]` records with the lenses each names, and
+each lens with its `kind` and `line`. Hold all three whole. An empty match
+for the second command means the workings have yet to yield any placements.
+Where a read fails otherwise, say so in one line, carry the placement to the
+closing's `Waits:` line, and go on with the act.
 
 ## What a claim says
 
@@ -55,7 +59,7 @@ reach beyond them: that is a `sets-aside` claim, and the terms it reaches are
 the ones it takes and extends.
 
 The shared method and the Wheel's own structure, the sigil, the letter
-wheel, the braid, clearing and charging, and the transmutations, are the
+wheel, the braid, its three tracks, and the transmutations, are the
 ground every working stands on alike. Such a term joins this working's
 claims where this working develops it in particular, where the wish works on
 that term itself.
@@ -139,19 +143,22 @@ read the locked line from `intent.md`, `placement-notes.md`,
 `entry/crafting.md`, and the checked returns. Where a song is kept,
 also read `entry/song.md` and `entry/song-crafting.md` where they stand.
 Read the glossary and the lenses again by the third command above. Read the
-other workings at this station, both published and unpublished.
-Substitute the station's number for `<n>` in both commands.
+other workings at this station, both published and unpublished. The
+published are the station's `faces` in its domain's file under
+`site/wheel/`: name each one's directory in the first command. In the
+second, `<station>` is the station's slug, and the two patterns are its
+first casting's folder and its later ones'.
 
 ```bash
-(cd .agents/escapewheel.org && tail -v -n +1 -- entries/<n>-*/entry.toml)
-tail -v -n +1 -- workings/<n>-*/entry/placement.toml
+(cd .agents/escapewheel.org && tail -v -n +1 -- entries/<face>/entry.toml entries/<face>/entry.toml)
+tail -v -n +1 -- workings/<station>/entry/placement.toml workings/<station>-[0-9]*/entry/placement.toml
 ```
 
-An empty match here means that group has yet to yield a working at this
-station. Treat other read failures as above. Where no notes stand, read
-the whole graph first. Weigh the terms and candidates from the locked wish
-and its reading, check the lineages against the recorded tags, and write the
-ground before completing it.
+A station with no `faces`, or an empty match, means that group has yet to
+yield a working at this station. Treat other read failures as above. Where
+no notes stand, read the whole graph first. Weigh the terms and candidates
+from the locked wish and its reading, check the lineages against the
+recorded tags, and write the ground before completing it.
 
 For a working that answers, the gathering is the first that finds its song
 kept, and this list stands in place of the first paragraph's: the locked
@@ -196,7 +203,7 @@ the voice reference the opening read, and hold the working's matter alone,
 as the entry standard's privacy rule keeps it. A claim source's `cite` and
 `at` are the source's own words. The line and the claims speak of the working itself:
 it meets another destination through a term or a lens they share. The site
-draws its station, number, and strand from its own record of the Wheel.
+draws its station, number, and track from its own record of the Wheel.
 
 ## The file
 

@@ -103,13 +103,50 @@ private record names its file, whose words stay where they lie.
 
 ## The working's place on the Wheel
 
-A working's `№` number, braid strand, and immediate neighbors (the workings
-before and after it) are taken from the Wheel as escapewheel.org publishes
-it, which the orientation read. They are always the Wheel's own, as
-published. A change to the sequence is made in escapewheel.org, at the
+The Wheel is a Map of stations. A station's `№` number, its track, its
+pass, and its immediate neighbors (the stations before and after it) are
+taken from the Wheel as escapewheel.org publishes it, which the orientation
+read. They are always the Wheel's own, as published. A `№` number is a
+station's place on the Map and moves when a station is placed before it, so
+read it there each time, and write the station's slug where a file names a
+station. A change to the sequence is made in escapewheel.org, at the
 operator's word. A circle that sees one is needed notes it in the working's
 `circles.md`, tells the operator, and leaves the sequence as published; a
 renderer that sees one returns it to the act.
+
+## The working's number on the Thread
+
+The Thread is every working in the order it was cast. A working's number on
+it, `#k`, is `thread` in its `working.toml`. The number is the working's own,
+whatever becomes of its station, and it never changes once given.
+
+A working is cast when its `stage` first leaves `forming`, and it is
+numbered then. Whichever act changes that stage numbers it, in the same
+write. Where `thread` already stands, keep it. Else pull, and give the
+number after the highest that any folder holds:
+
+```bash
+git pull --rebase --autostash
+grep -h '^thread = ' workings/*/working.toml | sort -k3 -n | tail -n 1
+```
+
+Write `thread` and `stage` above every table, then commit that file alone
+and push it before anything else names the number:
+
+```bash
+git add workings/<casting>/working.toml
+git commit -m "Number <casting> on the Thread" -- workings/<casting>/working.toml
+git push
+```
+
+Where the push is refused, another writer reached GitHub first. Pull the
+same way. Where another folder now holds the same number, take the number
+after the highest again, commit it, and push. Where GitHub cannot be
+reached, the number waits: leave `stage` at `forming`, name the number on
+the closing's `Waits:` line, and say so in one line. The next gathering
+gives it.
+
+A folder at `forming` holds no number, and reserves none.
 
 ## The published Wheel
 
@@ -117,14 +154,13 @@ Read the published Wheel where an act needs it: in a formulation, and in a
 build's renderers, which orient themselves. Read it with the
 `read_escapewheel` tool: `https://escapewheel.org/llms.txt`, then the five
 domains' twins, `/wheel/hub/index.md`, `/wheel/east/index.md`,
-`/wheel/south/index.md`, `/wheel/west/index.md` and
-`/wheel/north/index.md`. They give the domains, the passes, the strands and
-the stations, and each working with its number, its line and its entry
-where it has one. A working's number stands before its name there; where a
-twin shows none, count: the Hub's workings are numbered from 0 in the order
-its twin lists them. An observation and an interview go straight to their
-own material, and a reading reads what `circle-opening`'s row for a reading
-names, and that alone.
+`/wheel/south/index.md`, `/wheel/west/index.md` and `/wheel/north/index.md`.
+They give the domains, the passes, and the stations in the Map's order, each
+with its `№` number, its track, its line, and the workings cast there. Each
+working stands with its `#k` and leads to its entry.
+`/wheel/thread/index.md` lists the workings by that number. An observation
+and an interview go straight to their own material, and a reading reads what
+`circle-opening`'s row for a reading names, and that alone.
 
 If the `read_escapewheel` tool is not among your tools, say so in one
 line, and that a new conversation will have it: the first conversation
@@ -149,14 +185,15 @@ clauses, and the sections for the surfaces it writes, and the companion
 at `.agents/escapewheel.org/craft/voice/voice-passages.md`, for its passages of those
 sections, where it holds any. Hold, from the domains'
 twins, the lines of every station this working relates to: what came
-before it, its pass, its pair, its strand-mates and its counterparts.
+before it, its pass, the other stations of its track there, and its
+counterparts in the other passes.
 
 Then read all the previous craft, because that is the standard this working
 must meet: every published entry, whole, in the Wheel's order. `llms.txt`
-lists them, each as `https://escapewheel.org/entries/<n>-<face>/index.md`.
+lists them, each as `https://escapewheel.org/entries/<face>/index.md`.
 The site shows no entry's Morphology, so read each published entry's
 Morphology beside it, from the circle's checkout of escapewheel.org, at
-`.agents/escapewheel.org/entries/<n>-<face>/crafting.md`.
+`.agents/escapewheel.org/entries/<face>/crafting.md`.
 For a working made and not yet published, read its `entry/function.md`,
 `entry/synthesis.md` and `entry/formulation.md`, or, where it has no
 `entry/` yet, its `intent.md`. A formulation also reads its `working.toml`,
@@ -218,11 +255,11 @@ across five facets:
   `fire`, `air`.
 - `body:`, one to three.
 
-The strand its station stands in on the published Wheel alone says whether
-a working clears or charges, and the site shows it from there, so a tag
-beside it could only agree with the Wheel or be wrong. Write tags in the
-five facets alone; a `direction:` or a `strand:` tag is one the site
-refuses.
+The track its station stands on in the published Wheel alone says whether
+a working is of Clearing, of Charging, or of the Third Force, and the site
+shows it from there, so a tag beside it could only agree with the Wheel or
+be wrong. Write tags in the five facets alone; a `direction:`, a `strand:`,
+or a `track:` tag is one the site refuses.
 
 Reuse an existing tag before coining one, so that the tag pages link
 workings across the Wheel. The existing tags are those of the site's tag
@@ -352,7 +389,7 @@ calls the keeper for the song's send, the moment the song is ready.
 
 A renderer reads a file by its absolute path alone, and cannot list a
 folder. So the act hands a renderer the absolute path of the working's
-folder, its number and its name, and the absolute path of every other
+folder, its name and its station's slug, and the absolute path of every other
 working's folder whose `stage` is not `published`, from the `working.toml`
 files the opening read, and these alone. A folder whose `working.toml` holds
 `answers` goes to the song's renderer alone. Keep `placement-notes.md` in
@@ -399,12 +436,13 @@ return, take up step 8.
      a rule, confirm the lyric recorded as sent is the lyric checked before
      the cast. Take from the song's return each row in which the kept
      recording departs from the rule.
-   - The face alone decides `built`. At the first gathering where the
-     face is validated and its rule and every row agree, write `face`,
-     `tags`, and `stage = "built"` in
-     `working.toml`, above every table. Gather the song whenever its audio
-     is kept, even if the face still waits. Write the whole `[song]` table
-     from its return.
+   - The face alone decides `built`. At the first gathering where the face
+     is validated and its rule and every row agree, write `face`, `tags`,
+     and `stage = "built"` in `working.toml`, above every table, and number
+     the working there by [its number on the
+     Thread](#the-workings-number-on-the-thread). Gather the song whenever
+     its audio is kept, even if the face still waits. Write the whole
+     `[song]` table from its return.
 
      ```toml
      [song]
@@ -455,8 +493,8 @@ return, take up step 8.
    - Commit the folder with all that stands and push it.
 
      ```bash
-     git add workings/<number>-<name>
-     git commit -m "Build <number>-<name>"
+     git add workings/<casting>
+     git commit -m "Build <casting>"
      git push
      ```
 
@@ -708,12 +746,12 @@ load what `circle-opening`'s row for a reading names.
    stay unspoken.
 3. Once the reading is given, keep it as the circle's. Take the moment in
    UTC, `date -u +%Y-%m-%dT%H%MZ`, and write
-   `workings/<number>-<name>/notes/<moment>-reading.md`. Its first line
+   `workings/<casting>/notes/<moment>-reading.md`. Its first line
    names the observation it reads, `Reads: notes/<the observation's file>`.
    Below it goes the reading as given. Commit and push it in this same act:
 
    ```bash
-   git add workings/<number>-<name>/notes/<moment>-reading.md
-   git commit -m "Keep a reading on <number>-<name>"
+   git add workings/<casting>/notes/<moment>-reading.md
+   git commit -m "Keep a reading on <casting>"
    git push
    ```

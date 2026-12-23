@@ -28,20 +28,20 @@ naming its arrived, living essence directly.
   self-monitoring. An archetypal force or an operation is named by its
   noun phrase alone.
 - **One force.** One discrete force or operation for each working.
-- **Within its tradition.** Each set of the Wheel takes its terms from a
-  tradition's technical vocabulary, and that tradition's own scheme says
-  what a node is and how far it reaches. The statement's referent is bound
-  to that scheme, and its vocabulary stays free: `THE FURNACE OF SYNTHESIS`
-  has no word of yoga's in it and is within the tradition, since it renders
-  the digestive fire the tradition gives Samāna to tend at the navel. A
-  term that names what another scheme holds, or carries the node past its
-  reach, is a crossing. Vyāna pervades the whole body as a motion of prāṇa,
-  and the five vāyus belong to the prāṇamaya-kośa, one sheath of five, so a
-  statement that rings Vyāna through all five kośas has joined the kośas'
-  scheme to the vāyus'. A crossing stands only where it is named as one:
-  left unnamed, it is published as the tradition's own teaching. Step 1's
-  reading is what a statement is held to, and the Verification Gate's
-  check 2 holds it there.
+- **Within its tradition.** Each pass of the Wheel follows one set and takes
+  its terms from a tradition's technical vocabulary, and that tradition's
+  own scheme says what a node is and how far it reaches. The statement's
+  referent is bound to that scheme, and its vocabulary stays free:
+  `THE FURNACE OF SYNTHESIS` has no word of yoga's in it and is within the
+  tradition, since it renders the digestive fire the tradition gives Samāna
+  to tend at the navel. A term that names what another scheme holds, or
+  carries the node past its reach, is a crossing. Vyāna pervades the whole
+  body as a motion of prāṇa, and the five vāyus belong to the
+  prāṇamaya-kośa, one sheath of five, so a statement that rings Vyāna
+  through all five kośas has joined the kośas' scheme to the vāyus'. A
+  crossing stands only where it is named as one: left unnamed, it is
+  published as the tradition's own teaching. Step 1's reading is what a
+  statement is held to, and the Verification Gate's check 2 holds it there.
 - **Presence.** A state is asserted by its presence, since asserting it
   against its absence strengthens the absence: avoidant negation smuggles
   lack into the letter-space. The Verification Gate's check 3 holds the
@@ -66,16 +66,16 @@ and write the reading into `intent.md` as soon as it is made:
   work, its seat, its direction), how far it reaches, and where that reach
   ends.
 
-The Wheel gives the set's name, in its heading on the domain's page, and
-the glossary, where it has the set, a definition and sometimes a source's
-name. What they do not give is made from what you know of the tradition's
-own texts alone, the name, a neighboring scheme and what an earlier entry
-says of the tradition standing as pointers to them. Name the text or
-teacher a part rests on where you know it, and leave a gap marked as a
-gap; mark what you recall without being sure of it. Give the operator the reading in a few
-lines, with what is unsure, in the same turn as the candidates and ahead of
-them: their look at it is the reading's check, and what they correct in it
-reopens the candidates.
+The Wheel gives the set's name and its tradition, in its pass's heading on
+the domain's page, and the glossary, where it has the set, a definition and
+sometimes a source's name. What they do not give is made from what you know
+of the tradition's own texts alone, the name, a neighboring scheme and what
+an earlier entry says of the tradition standing as pointers to them. Name
+the text or teacher a part rests on where you know it, and leave a gap
+marked as a gap; mark what you recall without being sure of it. Give the
+operator the reading in a few lines, with what is unsure, in the same turn
+as the candidates and ahead of them: their look at it is the reading's
+check, and what they correct in it reopens the candidates.
 
 Then strip the cultural wrapper. For every node in the target set, set
 aside the Sanskrit, Latin, Hebrew, Chinese, or medieval terminology and

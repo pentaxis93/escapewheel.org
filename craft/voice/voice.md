@@ -354,10 +354,13 @@ recording.
 - Fails, made up: a credit, "A soothing waltz that settles the nerves."
 
 **Function and role.** A working names a state, and its relation to that
-state is naming alone. A Function says what the working names in its tradition, and what
-its place is in the Wheel's scheme. The second paragraph says where the
-working stands in the scheme: what it opens, follows, completes, or is
-braided against, and it speaks of the working's place in the scheme alone.
+state is naming alone. A Function says what the working names in its
+tradition, and what its place is in the Wheel's scheme. The second paragraph
+says where the working stands in the scheme: its relation to its station, to
+the station's track, and to its pass, as what it opens, follows, completes,
+or is braided with. It speaks of the working's place in the scheme alone,
+and names a station, a track, and a pass by their names. Their numbers are
+the page's to give, since they move with the Map.
 
 - Reason: the site tells what a face is, and what it does for its wearer
   stays unspoken (the operator's decision of 3 December 2026).
@@ -612,14 +615,15 @@ and the cases below from `craft/voice/voice.md` in the tree it checks.
 refuse to proceed without it.
 
 It reads every text a page shows, where it is written: the pages' copy,
-including the welcome at the door, the Wheel's tellings, its domains'
-lines and groups, its layers, the faces set apart, the site's description
-and summary, the facets' notes, each glossary term's definition, each
-lens's line, each claim of a term or a destination, each gap's candidate,
-and each section of each entry that a page shows, which leaves out the
-Morphology. It reads a song's credit and style as site prose, and its title
-at a place of its own, where only the rules that name that place hold. The
-lyrics pass unread.
+including the welcome at the door, the Wheel's tellings, its domains' lines
+and themes, each pass's name, tradition, text, and operations, each
+station's line, caption, and account, its layers, the faces set apart, the
+site's description and summary, the facets' notes, each glossary term's
+definition, each lens's line, each claim of a term or a destination, each
+gap's candidate, and each section of each entry that a page shows, which
+leaves out the Morphology. It reads a song's credit and style as site prose,
+and its title at a place of its own, where only the rules that name that
+place hold. The lyrics pass unread.
 
 It also reads the companion's passages: each fenced block of
 `craft/voice/voice-passages.md` that is labeled with a section's name, as that

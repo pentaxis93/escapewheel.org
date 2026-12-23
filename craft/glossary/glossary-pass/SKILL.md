@@ -224,7 +224,7 @@ session has opened it and found the term.
 
 1. **Gather.** Read every section the entry's page shows, and list what it links now
    with the link helper: `sh tools/glossary-links.sh list <page>`, the page
-   as `/entries/9-unison/`. Read `site/glossary.ignore` and make the table
+   as `/entries/unison/`. Read `site/glossary.ignore` and make the table
    of [candidates](#what-a-candidate-is). Set beside it what the entry's
    claims ask of the glossary: the statements its `takes` claims rest on, and
    the candidates its placement names, each a `concept`, a `lens`, or a

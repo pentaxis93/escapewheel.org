@@ -12,7 +12,7 @@ of the wear that the circle's charter asks for is `field-notes`' act.
 
 1. Take the moment in UTC: `date -u +%Y-%m-%dT%H%MZ`.
 2. Write the operator's words into
-   `workings/<number>-<name>/notes/<moment>.md`, exactly as they said them.
+   `workings/<casting>/notes/<moment>.md`, exactly as they said them.
    The file begins at their first word and holds their words alone, each
    dictated word as dictated, with the meaning left in their own phrasing.
    A message that holds several observations is one file, as sent. An
@@ -21,8 +21,8 @@ of the wear that the circle's charter asks for is `field-notes`' act.
 3. Commit and push it, in this same act:
 
    ```bash
-   git add workings/<number>-<name>/notes/<moment>.md
-   git commit -m "Note an observation on <number>-<name>"
+   git add workings/<casting>/notes/<moment>.md
+   git commit -m "Note an observation on <casting>"
    git push
    ```
 

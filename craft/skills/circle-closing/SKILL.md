@@ -33,7 +33,7 @@ write now into the file where it belongs.
 When a formulation from the Gemini app reached the lock in this circle,
 write the raw insights from the thread taken at the lock by
 [`archetypal-correspondences`](../archetypal-correspondences/SKILL.md#7-lock) to
-`workings/<working>/formulation-insights.md` in `sigil-workings`, beside
+`workings/<casting>/formulation-insights.md` in `sigil-workings`, beside
 the current casting's `intent.md`. Date the capture in UTC and name the
 person and each model that took part under **Voices**. Give each insight
 its own heading and keep the thread's words for the insight and the
@@ -83,6 +83,8 @@ Bring `stage` in `working.toml` true:
 | an interview was recorded, of a working not published | `interviewed` |
 | a published working was interviewed, or its field notes were written again | unchanged: `published` |
 
+A stage that leaves `forming` here for the first time numbers the working by
+`archetypal-invocation`'s rule for its number on the Thread.
 `published` is set by the city's entry routine alone.
 
 Where the working is at stage `wearing`, the operator said in this circle
@@ -127,7 +129,7 @@ quota meter adds the circle's quota to it, taking the closing's reading
 now:
 
 ```bash
-.agents/escapewheel.org/craft/tools/circle-meter close workings/<number>-<name>/circles.md
+.agents/escapewheel.org/craft/tools/circle-meter close workings/<casting>/circles.md
 ```
 
 It adds four lines: `- Model:`, the model the circle ran on, with its
@@ -151,10 +153,10 @@ Commit this working's folder, and the craft's pointer where the opening
 moved it, and those two alone:
 
 ```bash
-git add workings/<number>-<name> .agents/escapewheel.org
-git commit -m "Close a circle on <number>-<name>"
+git add workings/<casting> .agents/escapewheel.org
+git commit -m "Close a circle on <casting>"
 git push
-git status --short -- workings/<number>-<name> .agents/escapewheel.org
+git status --short -- workings/<casting> .agents/escapewheel.org
 git log --oneline origin/main..HEAD
 ```
 
