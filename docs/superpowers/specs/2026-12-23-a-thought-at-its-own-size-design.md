@@ -11,7 +11,9 @@ Mayor's charge of 2026-12-23 (15:35Z, widened at 15:38Z) and the change's
 brief, on Claude Fable 5.2 (`claude-fable-5-2`). Reviewed on 2026-12-23
 by GPT-6.2 Sol (`gpt-6.2-sol`, as the run's record shows) and revised to
 the triage of its twelve findings, which the section on the review
-gives. The liaison takes the operator's part and approves.
+gives. The liaison, taking the operator's part, approved it on
+2026-12-23 with one cut in the stance, which is made, and settled the
+first two points of the list of what is open.
 
 Sources: escapewheel.org at `4743db22`: the voice reference and its
 companion, the skills `field-notes`, `field-notes-voice`, and
@@ -90,8 +92,12 @@ half of size: "a name or a link larger than its thought promotes as
 praise does".
 
 The laboratory goes in the stance, in place of the sentence that the
-observer's own experience is a risk which procedure corrects; the stance
-records that sentence as superseded. The Field notes' opening no longer
+observer's own experience is a risk which procedure corrects. That
+sentence was the operator's of 3 December 2026 and had already given way
+in the Field notes by their decision of 7 December; setting the
+laboratory in its place is the liaison's reading of the operator's words
+of 23 December, and the stance gives the laboratory's date alone, by the
+liaison's cut at approval. The Field notes' opening no longer
 says that the stance gives way there: the notes are the laboratory's
 record, and what would be concluded from the experience stays unspoken,
 as before.
@@ -109,10 +115,10 @@ in each part.
 
 ## Length
 
-The reference is 6,496 words before and 6,941 after. The clauses' own
+The reference is 6,496 words before and 6,888 after. The clauses' own
 sentences grow by about 140 words, the stance among them by about 20,
 and the Field notes' opening shrinks by about 30; the rest is the dated
-reasons, the record of the superseded sentence, and the examples that
+reasons and the examples that
 the reference's form asks of each change. The text did not come out
 shorter. `field-notes` grows by 14 words, `field-notes-voice` by 108,
 and `wear-interview` by 18.
@@ -219,7 +225,9 @@ change of their own.
   of Tide Basin's citation and keeps the title, chapter, pages, and the
   link to the book. Tide Basin's published note carries the name. Whether
   a publisher's name is part of a text's place, or a name larger than its
-  thought, is the liaison's to say.
+  thought, was the liaison's to say: it may drop out, since title,
+  chapter, pages, and the link give a text's place, and Tide Basin's
+  published note stays as it is until a later pass over the notes.
 - Published places that carry a link or a name larger than their thought:
   Gossamer's Field notes alone, corrected on 23 December 2026. Seven
   other notes carry a remembered source at its own size already: Marrow,
@@ -229,7 +237,8 @@ change of their own.
   marked against clause B by all eight readers, on the old reference and
   the new, as a fact stated of the system and not of the observer. It
   follows "I found no starting point" and may be read as what was found.
-  It is older than this change and is the liaison's to weigh.
+  It is older than this change, and the liaison let it stand as what
+  was found.
 - Ponderings set aside from published notes for want of an occasion can
   be found only from the private notes, working by working, and are
   looked for after this change lands.

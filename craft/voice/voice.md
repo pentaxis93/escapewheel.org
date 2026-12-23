@@ -55,11 +55,7 @@ operator's decision of 3 December 2026.
 The observer's own body is the laboratory: what is experienced there is
 what is observed, with a scientist's precision and discipline, and the
 risk lies in what would be concluded from it. The laboratory is the
-operator's, of 23 December 2026, given as a help to the writing of the
-notes. Set here by the liaison's reading, which the operator may correct,
-it supersedes the sentence of 3 December that the observer's own
-experience is a risk, which procedure corrects, and which gave way in the
-Field notes by the decision of 7 December.
+operator's, of 23 December 2026.
 
 ## The general clauses
 
