@@ -1,6 +1,6 @@
 ---
 name: glossary-pass
-description: Use when an entry of escapewheel.org has been written and its facts of form checked, when the once-over runs over what is published, or when site check refuses a glossary term changed after its reading, to find the entry's terms of art, source each in its own lineage, have it read, seal it, and confirm what now links.
+description: Use when an entry of escapewheel.org has been written and its facts of form checked, when the once-over runs over what is published, when a claim that takes from a tradition is written or changed on any destination, or when site check refuses a glossary term changed after its reading, to find the terms of art, source each in its own lineage, write their claims and lenses, have them read, seal them, and confirm what now links.
 ---
 
 # The glossary pass
@@ -12,14 +12,18 @@ to a source in the term's own lineage. The glossary pass keeps that chain
 whole. For an entry it finds the terms of art the entry uses and the render
 leaves bare, gives each a definition that says what a source in its lineage
 says, has a second reader check the definition against that source, and
-confirms from the rendered site what now links.
+confirms from the rendered site what now links. It also writes what a
+tradition says that a destination can take up, as claims on its terms and as
+the lenses those claims share, and it has each destination claim that takes
+from a tradition read before that claim is published.
 
 Two rules govern what goes up: no term of a lineage or a discipline without a
-source, and no definition before a second reader has checked it against that
-source. escapewheel.org's history is public, so a wrong account of a
-tradition, published under its source's name, cannot be revised away. The
-build holds both rules (`target/bin/site check` refuses a term that breaks
-them), and this skill is the work that satisfies them.
+source, and no definition, claim, or lens before a second reader has checked
+it against its source. escapewheel.org's history is public, so a wrong
+account of a tradition, published under its source's name, cannot be revised
+away. The build holds the shape and the seals (`target/bin/site check`
+refuses a term that breaks them), and this skill is the work that satisfies
+them.
 
 The steps serve one entry. The once-over runs the same steps over all that is
 published. [Where the step runs](#where-the-step-runs) says how each reaches
@@ -153,6 +157,19 @@ reference for the glossary's file. What each lineage's terms already rest on
 is not written anywhere else. Ask the file, with `target/bin/site sources`
 (all of its sources, by lineage) or `target/bin/site sources <lineage>`.
 
+## Claims and lenses
+
+A term may carry claims that destinations can take up, each with the lenses
+its source's passage states, and `site/lenses.toml` holds the lenses.
+`docs/site.md` gives both shapes, under "A term" and "The lenses".
+
+A statement of a tradition that more than one destination could take up has
+its first home here: it is written on a sealed term before any destination
+takes it. A session adds a lens when a claim of a sealed term states it and
+the second reader passes its line, in the same patch as that claim. The
+operator sees every addition in the lens report (`target/bin/site lenses`)
+and rules on a contested one.
+
 ## The ladder of sources
 
 A source stands on one of two rungs, whatever its lineage or discipline:
@@ -208,7 +225,10 @@ session has opened it and found the term.
 1. **Gather.** Read every section the entry's page shows, and list what it links now
    with the link helper: `sh tools/glossary-links.sh list <page>`, the page
    as `/entries/9-unison/`. Read `site/glossary.ignore` and make the table
-   of [candidates](#what-a-candidate-is).
+   of [candidates](#what-a-candidate-is). Set beside it what the entry's
+   claims ask of the glossary: the statements its `takes` claims rest on, and
+   the candidates its placement names, each a `concept`, a `lens`, or a
+   `split`.
 
 2. **Sort.** Each candidate is one of three cases:
    - an existing term lacks the form written, and the form is added;
@@ -245,13 +265,18 @@ session has opened it and found the term.
    traditions is such a sentence. A term of the site's own is written from the
    method page, the Wheel's files, and the entries' use. The register is the
    site's: American, erudite, in the scholarly transliteration, with marks the
-   site's fonts can set.
+   site's fonts can set. Then write the term's
+   [claims](#claims-and-lenses), one for each statement of its sources that a
+   destination takes up, and add to `site/lenses.toml` a lens that a claim
+   states and the file lacks.
 
 6. **Have it read.** [The second reader](#the-second-reader) checks each
-   definition. Only when a sourced definition passes is its reading written
-   into `site/glossary-readings.md` and its seal into the glossary's. Print
-   the seal with `target/bin/site seal <name>`; it fails for a name the
-   glossary lacks and for a term of the site's own.
+   definition, claim, and lens. Only when a sourced term passes is its reading
+   written into `site/glossary-readings.md` and its seal into the glossary's.
+   Print the seal with `target/bin/site seal <name>`; it fails for a name the
+   glossary lacks, for a term of the site's own, and for a claim on a lens
+   the lenses' file lacks. Then have the destinations'
+   [`takes` claims](#the-takes-claims) read.
 
 7. **Read the links.** Run `sh tools/glossary-links.sh diff` and read every
    line: each link made or unmade, on every page of the site. A link made
@@ -262,8 +287,9 @@ session has opened it and found the term.
    [The report and its gaps](#the-report-and-its-gaps)).
 
 8. **Patch what is read.** Only a term that is sealed, or the site's own and
-   read, goes into the file. A term still unread stays out and follows as a
-   quick revision.
+   read, goes into the file, with its claims and their lenses; a `takes` claim
+   goes to its destination once it has passed its reading. What is still unread
+   stays out and follows as a quick revision.
 
 9. **Report.** See [The report and its gaps](#the-report-and-its-gaps).
 
@@ -308,19 +334,31 @@ the family's definition gives each member a line of its own, enough for a
 reader who arrived from one member's name to learn what that member is.
 The vāyus' definition today names the five and defines none.
 
-A member that needs more than its family's line can hold takes a term of
-its own, case by case.
+A member that needs more than its family's line can hold, or a claim of its
+own, takes a term of its own, case by case: a split, with the member's own
+source, reading, and seal. The member's forms move to the new term, since a
+form belongs to one term, and the family's term keeps its name and its
+anchor. A term added to ground a lens goes through the same source, reading,
+and seal checks. The patch for either names every page on which a link's
+target changes, from `sh tools/glossary-links.sh diff` against the prior
+rendering.
 
 ## No change to a sealed definition is exempt
 
 A later change to a definition, whoever makes it, runs steps 4 to 9 for that
 term. The seal is what sends them here. A corrected typo is no exemption: a
 small change is one short reading, and an exemption for small changes is the
-door the seal exists to close. The seal is computed from the term's `name`,
-`definition` and `lineage` and each source's `cite`, `url`, `at` and `rung`;
-the forms are left out, since a form changes where a term links and not what
-the term says, and the link helper guards that. Adding a form asks no second
-reading.
+door the seal exists to close. The seal covers the term's name, definition,
+lineage, sources, and claims with their lenses (`docs/site.md` gives the
+bytes). The forms are left out, since a form changes where a term links and
+not what the term says, and the link helper guards that. Adding a form asks
+no second reading.
+
+So a claim added or changed, or a lens's `line` changed, sends each term that
+carries it to be read again. Where that is all that changed, the reading
+gives fresh verdicts on the term's claims and their lenses, and carries the
+definition's verdicts forward while the definition and its sources are
+identical.
 
 When `site check` refuses a term as changed after its reading, it names the
 term and sends you here. It does not print the seal that would pass.
@@ -336,17 +374,21 @@ a source is the one that would confirm the reading, and that is the failure
 the check exists to catch.
 
 Start a session or subagent with a fresh context for the reading. For each
-term give it only the name, the definition, and the sources as the file
-records them, with this brief, as written:
+term give it only the name, the definition, the claims with each lens they
+name and that lens's kind and line, and the sources as the file records them,
+with this brief, as written:
 
 ```text
-You are the second reader of a glossary definition for escapewheel.org.
+You are the second reader of a glossary term for escapewheel.org.
 You did not write it. For the term below you have its name, its
-definition, and its sources as the glossary records them: what each
-cites, its address, the place in it, and its rung.
+definition, its claims with each claim's lenses (each lens with its
+kind and its one-line meaning), and its sources as the glossary records
+them: what each cites, its address, the place in it, and its rung.
 
 Open each source at its address and find the place given. Then, for
-each sentence of the definition, return one verdict:
+each sentence of the definition and of each claim, return one verdict.
+A claim of a term with a lineage states only what the term's sources
+say, so its sentences are SUPPORTED or UNSUPPORTED, never OWN:
 - SUPPORTED: the source says this. Quote a short run of the source's
   own words, exactly, from the passage you read.
 - OWN: this is the site's own statement, and the prose marks it so
@@ -362,9 +404,16 @@ reference)? A wiki anyone may edit, an anonymous encyclopedia, a
 commercial page, a blog with no standing, or anything machine-written
 stands on no rung.
 
-Pass the definition only if every sentence is SUPPORTED or OWN and
-every source opened at its passage, names the term, is of its
-tradition, and stands on its rung.
+For each lens on each claim, answer two questions. Does the passage
+state what the lens's line names? Quote the words that do. Is the line
+literal: does it name a concrete act, a bodily seat, or a concrete
+figure or object that a reader can point at in the passage?
+
+Pass the term only if every sentence of the definition is SUPPORTED or
+OWN, every sentence of a claim is SUPPORTED, every lens is stated and
+literal, and every source opened at its passage, names the
+term, is of its tradition, and stands on its rung. Where only claims or
+lenses are put to you, give verdicts on those.
 ```
 
 A sentence that is not marked as the site's own and that the source does not
@@ -372,6 +421,10 @@ support is refused, whatever its kind: a likeness, an etymology, a bridge to
 another tradition. It is cut, marked as the site's own, or sourced again, and
 the definition is read again. A term of the site's own is checked against the
 method page, the Wheel's files, and the entries.
+
+A lens the reader refuses, or one that the session and its reader disagree
+on, is contested: its claim goes up without it, and the report names it for
+the liaison to bring to the operator.
 
 A passed reading is written into `site/glossary-readings.md` under the term's
 name and seal. When a term is read again, its reading there is replaced; the
@@ -392,7 +445,44 @@ Read on <date> by <a fresh session or subagent, and its model>.
 1. "<the definition's first sentence>": supported. "<the source's
    words>"
 2. "<the second sentence>": the site's own, marked so.
+
+Claim 1, "<the claim's text>": supported. "<the source's words>"
+- `<lens id>`: stated, and literal. "<the source's words>"
 ```
+
+### The `takes` claims
+
+A destination's claim with `stance = "takes"` is what reaches the pages, and
+it has no seal, so it is read before its patch: an entry's here, at the
+sealing, and a station's, a domain's, or an essay's in the pass that writes
+it. A change to a published one's `text` or `terms` reads it again. Give a
+fresh reader each claim's text, the definitions and sealed claims of the
+terms it names, and its own source where it gives one, with the passage of a
+print source where the session can open it, and this brief, as written:
+
+```text
+You are the second reader of claims for escapewheel.org. You did not
+write them. Each claim below says that a page takes something from a
+tradition or a cited text. For each you have its text, the definitions
+and sealed claims of the terms it names, and its own source where it
+gives one.
+
+For each sentence of each claim, return one verdict:
+- SUPPORTED: the definitions, the sealed claims, or the cited source say
+  this. Quote the words that do, exactly; for a source in print, name
+  its place and quote nothing from it.
+- UNSUPPORTED: they do not say this, or you have not seen what would.
+  Say what they say instead, if anything.
+
+Pass a claim only if every sentence is SUPPORTED.
+```
+
+A sentence refused is cut, or sourced again, or moved to an `extends` claim
+with `own = true`, which says that the Wheel asserts it; a changed claim is
+read again. The verdicts stay with the pass's report; the
+readings' file holds the glossary's terms. The report is public, so it gives
+a print source by its cite and place, and the passage stays with the
+session that read it.
 
 ## The report and its gaps
 
@@ -402,13 +492,22 @@ mail to the liaison:
 - each term added, with its lineage, source, and rung;
 - each form added to an existing term;
 - each family's definition changed;
-- each term still to follow;
+- each claim added or changed, and each lens newly grounded, with its block of
+  `target/bin/site lenses <id>`;
+- the pages on which a link's target changes, where a term was split or added
+  to ground a lens;
+- each `takes` claim, with its verdict;
+- each term or claim still to follow;
 - the gaps.
 
-A gap is one of five things: a term with no rung found; a term whose only
+A gap is one of six things: a term with no rung found; a term whose only
 source cannot be opened at the passage; a mark the site's fonts cannot set; a
 word the entry uses in a sense its source does not give; a candidate the
-session could not classify. The liaison brings the gaps to the operator.
+session could not classify; a lens that no source yet states, or that is
+contested. The liaison brings the gaps to the operator. A destination's
+candidate that waits is also queued once in `site/concept-gaps.toml`, with
+its `kind` and the destination's public path: an entry's by the entry
+routine that runs this pass, and any other destination's by the pass.
 
 **A word used against its source is left bare.** The pass does not link an
 entry's word to a definition that contradicts the entry's use of it, and it
@@ -436,3 +535,5 @@ revised out of a public history. For a while such an entry reads with that word
 bare.
 
 The step stays on its entry. It gathers nothing from the site's other pages.
+A pass that writes claims on a station, a domain, or an essay runs the same
+reading over them before its patch.

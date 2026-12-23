@@ -75,9 +75,10 @@ A push that still waits leaves the send in place.
 | Song | `song.md` | `suno-sigils`, Step 7 |
 | Field notes | `field-notes.md` | `field-notes-voice`, for `field-notes`, in the interview |
 
-The act writes the working's line, summary, concepts, and images at
-gathering in the separate `entry/placement.toml`. The city's entry
-routine carries them into the entry's record.
+The act writes the working's line, claims, and candidates at gathering in
+the separate `entry/placement.toml`. The city's entry routine carries the
+line and claims into the entry's record, has each `takes` claim read by the
+glossary pass, and takes up the candidates.
 
 The rules every section shares are in `archetypal-invocation`'s
 `references/site_entry_standard.md`, and the tagging rules in

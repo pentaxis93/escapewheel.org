@@ -27,10 +27,10 @@ The `Site entry` is timeless: it speaks of the working, its face and its song as
 ## The sections, in order (where they exist)
 
 - Header: the site draws `№ N Title · THE HUB / PASS N · ... / ARCHETYPE` and the subtitle from its own record of the Wheel.
-- `entry/placement.toml` holds the working's line, summary, concepts,
-  and images. The act, `archetypal-invocation`, writes it at gathering by
-  `references/placement.md`. The city carries it into the entry's
-  record as metadata.
+- `entry/placement.toml` holds the working's line, claims, and
+  candidates. The act, `archetypal-invocation`, writes it at gathering by
+  `references/placement.md`. The city carries the line and claims into the
+  entry's record as metadata.
 - `Function` (`function.md`), `Synthesis` (`synthesis.md`), and `Formulation` (`formulation.md`): written by `archetypal-correspondences`, at the lock.
 - `Morphology` (`crafting.md`) and `Reflections` (`reflections.md`): written by `pujie-sigils`, in its step 7.
 - `Song` (`song.md`) and the `Sonic Transmutation` of Morphology (`song-crafting.md`): written by `suno-sigils`, in its Step 7. The city's entry routine sets the song's group after the face's in Morphology.

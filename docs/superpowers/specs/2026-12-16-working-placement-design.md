@@ -618,3 +618,24 @@ for form and held to the fields needed. The passages, the terms searched
 without result, and the limits of the reading are in
 `pentaxis93-library: citations/escapewheel.org/2026-12-16-working-placement-design.md`.
 The record lists one correction.
+
+## Amended 2026-12-16: the placement is claims
+
+[ADR 0033](../../adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md) and the
+[emergent destination metadata design](2026-12-16-metadata-emergence-design.md#the-placements-contract)
+change the form of what the circle places, on the operator's decision of
+that day to pay the cost of changing this contract now, to build the right
+long-term emergent structure. The change lands with that design's build.
+The decision that the circle places each working, and the text above, are
+kept.
+
+`entry/placement.toml` holds `line`, `[[claim]]` records, and `[[candidate]]`
+records, and no `summary`, `concepts`, or `images`. A claim says where it
+comes from and takes the place of a listed concept or image, so this
+design's four-concept drafting target goes with the list. The entry routine
+carries the line and the claims, has each `takes` claim read by the glossary
+pass, and attaches a resolved candidate only where exactly one claim can
+take it. Its fallback makes a placement of claims, and a file of this
+design's first shape takes that fallback. The craft's
+[placement reference](../../../craft/skills/archetypal-invocation/references/placement.md)
+and the [entry routine](../../new-entry.md) give the contract as it stands.

@@ -121,7 +121,7 @@ Once the statement passes the Verification Gate, seed its tags by
 `archetypal-invocation`'s tagging rules. Verify that adjacent nodes in the
 same set each hold their own `condition:` and `state:` clusters; where two
 share identical ones, sharpen the semantic spread before locking.
-Weigh the placement's concepts with the tags, by
+Weigh the placement's terms with the tags, by
 `archetypal-invocation`'s `references/placement.md`.
 
 ### 7. Lock

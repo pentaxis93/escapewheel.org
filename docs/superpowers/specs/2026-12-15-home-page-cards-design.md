@@ -279,3 +279,19 @@ title, style, and MP3 link), omitting absent lines cleanly.
 No new decision record is needed while the design stays within the accepted
 decisions above. If the build makes a decision outside them, it is recorded
 as ADR 0001 requires.
+
+## Amended 2026-12-16: the card's body and touchstones come from claims
+
+[ADR 0033](../../adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md) and the
+[emergent destination metadata design](2026-12-16-metadata-emergence-design.md#composing-a-card)
+change what a card is filled from, on the operator's decision of that day to
+pay the cost of changing this contract now, to build the right long-term
+emergent structure. The change lands with that design's build, and the text
+above is kept.
+
+A card's body is the destination's compact phrase followed by its lead
+claim, or the compact phrase alone. Its touchstones, up to three, are the
+texts of its `figures` claims and then the names of its concepts, passing
+over a name that matches its title. No authored summary or list of images
+fills a card, since a destination no longer holds one. The rest of the
+card's anatomy stands.

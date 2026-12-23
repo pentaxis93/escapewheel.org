@@ -120,7 +120,7 @@ formulation of this working left.
 In a formulation, say the orientation in three to five lines: where this
 working stands in the Wheel, what came before it, the stations it relates
 to, and the standard the earlier work sets for it. Those lines also say
-which destinations the working meets and through which concept, by
+which destinations the working meets and through which term or lens, by
 `references/placement.md`. Say what you understood, not what you read.
 A renderer returns its rendering alone.
 

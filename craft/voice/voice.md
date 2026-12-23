@@ -619,11 +619,12 @@ refuse to proceed without it.
 It reads every text a page shows, where it is written: the pages' copy,
 including the welcome at the door, the Wheel's tellings, its domains'
 lines and groups, its layers, the faces set apart, the site's description
-and summary, the facets' notes, each glossary term's definition, and each
-section of each entry that a page shows, which leaves out the Morphology.
-It reads a song's credit and style as site prose, and its title at a place
-of its own, where only the rules that name that place hold. The lyrics pass
-unread.
+and summary, the facets' notes, each glossary term's definition, each
+lens's line, each claim of a term or a destination, each gap's candidate,
+and each section of each entry that a page shows, which leaves out the
+Morphology. It reads a song's credit and style as site prose, and its title
+at a place of its own, where only the rules that name that place hold. The
+lyrics pass unread.
 
 It also reads the companion's passages: each fenced block of
 `craft/voice/voice-passages.md` that is labeled with a section's name, as that

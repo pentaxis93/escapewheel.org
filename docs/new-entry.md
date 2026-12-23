@@ -154,13 +154,15 @@ start a hand.
   where supplied, and `song-crafting.md`, the song's making, which is not a
   section of its own: section 5 joins it into `crafting.md`.
   The circle makes the working's `entry/placement.toml` by
-  [the craft's placement reference](../craft/skills/archetypal-invocation/references/placement.md#the-file).
+  [the craft's placement reference](../craft/skills/archetypal-invocation/references/placement.md#the-file):
+  a `line`, claims, and candidates.
 
 Check the placement's shape in the scratch copy by that section of the
-craft's reference, which gives its keys and their types. Where the
-draft holds no file or the file fails its shape, use the fallback in
-step 5 and report it in step 10. A fault in a string's text goes to
-step 5 for repair in place.
+craft's reference, which gives its keys, and each claim's by
+[the claim rules](site.md#claims). Where the draft holds no file or the
+file fails its shape, as a file of `summary`, `concepts`, and `images`
+does, use the fallback in step 5 and report it in step 10. A fault in a
+string's text goes to step 5 for repair in place.
 
 Without `wear_closed` the entry waits. So it does when the Field Notes
 are still open or a song's audio is missing
@@ -441,7 +443,7 @@ working's `entry/` into `entries/<n>-<face>/`.
 | The draft's file | The entry's file |
 |---|---|
 | none | For a face with a station, check the station's `line` in `site/wheel/` against the working's station. For a face with no station, use the operator's `apart.toml` record described below. |
-| `entry/placement.toml` | `line`, `summary`, and `images` go to the top-level keys of `entry.toml`. `concepts` and `candidates` go to step 7. |
+| `entry/placement.toml` | `line` goes to the top-level keys of `entry.toml`, and each `[[claim]]` to a table of it. Each `[[candidate]]` goes to step 7. |
 | `entry/function.md` | `function.md` |
 | `entry/synthesis.md` | `synthesis.md` |
 | `entry/formulation.md` | `formulation.md` |
@@ -532,17 +534,18 @@ reported under section 10.
 
 `entry.toml` takes `number`, `name`, `face`, the day `published`, and
 `tags` from `working.toml`, in its order, and `[song]` as above, which
-stands last, after every top-level key. From the
-placement file that checked out in step 2, take `line` after `name`, then
-`summary` and `images` after `line`. Keep `concepts` and `candidates` for
-step 7.
+stands last, after every top-level key and claim. From the
+placement file that checked out in step 2, take `line` after `name`, and
+each `[[claim]]`, whole and in its order, after the top-level keys. Keep the
+candidates for step 7.
 
-Read every string in the placement against the voice reference with
-the rest of the entry. Rewrite a string that fails that reading or the
-checked form of [site.md](site.md#destination-metadata), keeping its
+Read the placement's line, each claim's text, and each candidate against
+the voice reference with the rest of the entry. A claim source's `cite` and
+`at` stay as the source gives them. Rewrite a string that fails that reading
+or the checked form of [site.md](site.md#destination-metadata), keeping its
 sense, and report it in step 10. Where the operator sets the face apart
-from the Wheel, read the line and summary for a claim that the face
-stands at a station, and rewrite and report any such claim.
+from the Wheel, read the line and claims for a statement that the face
+stands at a station, and rewrite and report any such statement.
 
 **Fallback.** Where the draft holds no placement or its file fails its
 shape, make the placement here and report it in step 10. This also
@@ -550,15 +553,12 @@ carries workings built before the craft placed them.
 
 Give the entry a short `line` in plain text after `name`. It introduces
 the working on the welcome. Where the face has a station, distinguish it
-from the others there. From the public draft and sealed face, give it a
-`summary` of one or two sentences for a visitor opening it for the first
-time, and list concrete touchstones in `images`. Put these after `line`
-and give them the same reading as a carried placement.
-
-Keep candidate concepts for step 7. A working names what it develops,
-embodies, or depends on. Unison, for example, discusses the vāyus to
-explain the reach of its synthesis beyond them, so they stay out of its
-concepts.
+from the others there. Then write its claims by
+[the craft's placement reference](../craft/skills/archetypal-invocation/references/placement.md#what-a-claim-says),
+from what the public draft shows and the sealed face and any song bear out,
+with the terms the glossary holds and the lenses `site/lenses.toml` holds.
+What they lack is a candidate, kept for step 7. Give the line and the claims
+the same reading as a carried placement.
 
 For a song, read the recording-derived *Lineage and voice* in
 `entry/song-crafting.md` and the public credit carried by `working.toml`.
@@ -690,7 +690,8 @@ A fact of form is anything the entry says the face looks like or does: a
 color, a count of segments or marks, a cadence, a font, a position, an
 offset, what the always-on look keeps. Each is checked in
 `crafting.md`, `reflections.md`, and any other section that states one.
-Check the placement's line, summary, and each image the same way.
+Check the placement's line and claims the same way, and each `figures` claim
+marked `form = true` against the face or the recording.
 
 The face's code is two things. `faces/<face>/face/watchface.xml` holds the
 drawn shapes, the text, the motion, and the always-on Variants; read the
@@ -702,9 +703,9 @@ pixels and a count from its marks, by sampling the image with a short
 script and by looking at it at full size beside the first look.
 
 Where the draft and the code differ, write the account to the code
-and keep the difference for the gaps' mail (step 10). Leave out an
-image the code does not bear out at all, and report it in the same
-mail. For Cupel every fact held.
+and keep the difference for the gaps' mail (step 10). Leave out a
+figure marked `form = true` that neither the code nor the recording bears
+out, and report it in the same mail. For Cupel every fact held.
 
 ## 7. The glossary pass
 
@@ -722,17 +723,31 @@ every term that is read by then; a term still unread follows as a quick
 revision, and the closing mail names it. The pass's report goes into the
 patch's description and into that mail.
 
-After the pass, resolve the concepts and candidates from step 5
-against the glossary. A canonical name or a form of exactly one term
-goes by that term's canonical name. Write it once in the top-level
-`concepts` list before `[song]` even when two resolve to it. Leave out
-only a concept you cannot resolve, and take the list from these
-resolutions alone. Apply the [glossary ignore](../site/glossary.ignore) to
-the candidates from step 5 as well. For each remaining unresolved candidate,
-record a `[[gap]]` in `site/concept-gaps.toml` with the entry's `path`,
+The pass also reads each `takes` claim of the entry against the terms it
+names, by
+[the `takes` claims](../craft/glossary/glossary-pass/SKILL.md#the-takes-claims).
+Such a claim enters `entry.toml` once it has passed that reading. One still
+unread stays out and follows as a quick revision, named in the closing mail.
+A sentence the reader refuses is cut, or moves to an `extends` claim.
+
+After the pass, take up the candidates from step 5. Apply the
+[glossary ignore](../site/glossary.ignore) to the `concept` candidates. A
+candidate is resolved when the files now hold what it asked for: the term,
+the lens, or the member's own term. Attach a resolved candidate where the
+pass can say which claim it was meant for and that claim stays valid with
+it. Check the changed claim again by [the claim rules](site.md#claims), with
+a `takes` claim's lenses against its new term after a split, and have a
+`takes` claim whose terms changed read again. Where the pass cannot say,
+leave the claims as they are: the candidate waits for the population's
+Attach step, and no routine guesses.
+
+Record each candidate that waits, unresolved or unattached, once, as a
+`[[gap]]` in `site/concept-gaps.toml` with its `kind`, the entry's `path`,
 `/entries/<n>-<face>/`, and its `candidate`, by the
-[destination metadata format](site.md#destination-metadata). Carry
-the entry through publication while the gap waits.
+[gap format](site.md#operations-gaps-and-notices). One that an earlier
+intake queued stands as it is, since the check refuses a gap written twice,
+and the gap of a candidate now attached is removed. Carry the entry through
+publication while a gap waits.
 
 ## 8. Check, look, and patch
 
@@ -797,7 +812,8 @@ sh tools/check-field-notes-close.sh "$scratch/draft/$w" "$entry" || exit 1
 ```
 
 The draft taken again gives the placement that goes live. A newer placement file that keeps its shape replaces what
-the earlier intake or the fallback gave. Carry it through steps 5 to 8.
+the earlier intake or the fallback gave. Carry it through steps 5 to 8,
+with a new reading of any `takes` claim whose text or terms changed.
 
 Merge the patch into `main`, then publish from a clean checkout of the
 seed's canonical `main` ([site.md](site.md#publishing)). Where the entry
@@ -843,8 +859,9 @@ Once verified, retire every reviewed path taken from `$w/entry/`.
 Name each path in `git rm`, such as `git rm -- "$w/entry/function.md"`
 for Function. Include `song-crafting.md` when its text was joined into
 the Morphology, and `placement.toml` when its data or fallback has been
-verified in the live entry. Keep the draft files outside the reviewed
-intake and those the entry did not take.
+verified in the live entry and each of its candidates is attached, queued as
+a gap, or ignored by the glossary's list. Keep the draft files outside the
+reviewed intake and those the entry did not take.
 
 At the first retirement alone, record the published stage and address.
 The address goes first so it stays above any table.
@@ -879,9 +896,11 @@ report what the site took so it can be carried back into the skills that
 write the folder.
 
 For the placement, report a draft that held no placement, a file
-that failed its shape, a string rewritten, a concept renamed or left
-out, a candidate recorded as a gap, and an image rewritten or left
-out. Include a song genre the keeper's handoff could not establish.
+that failed its shape and the fallback that stood for it, a string
+rewritten, a term or a lens renamed or left out, a `takes` claim held for
+its reading, cut, or moved to `extends`, a candidate deferred or recorded as
+a gap, and a figure rewritten or left out. Include a song genre the keeper's
+handoff could not establish.
 Describe the missing evidence in public terms.
 
 ## Correcting a published entry
@@ -905,9 +924,11 @@ limit.
 - **The links are listed.** Run `sh tools/glossary-links.sh diff`
   ([site.md](site.md#the-commands)) and list in the patch's description
   each term link the correction made or unmade.
-- **A sealed term is read again.** A change to the definition of a sealed
-  glossary term is read again by the glossary pass
+- **A sealed term is read again.** A change to the definition or a claim of
+  a sealed glossary term is read again by the glossary pass
   ([site.md](site.md#the-glossary-pass)) before it is sealed again.
+- **A `takes` claim is read again.** A change to a published `takes` claim's
+  `text` or `terms` is read by the glossary pass before it lands.
 - **A face that leaves a station takes others with it.** Where a face
   leaves a station, each entry whose feed item named it in its chord's line
   takes `corrected` too, since its item changes with it.

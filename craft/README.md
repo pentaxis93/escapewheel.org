@@ -71,7 +71,7 @@ one as a watch face and the other as a song. The craft calls this
 *archetypal invocation*, the calling of a force into oneself by a
 face worn and a song sung.
 
-The Wheel's graph links pages that share a concept. The circle begins
+The Wheel's graph links pages that share a term or a lens. The circle begins
 placing the working in that graph as it formulates the wish. Once
 the validated face and the rule by which it carries the mark check
 out, the circle gathers the face, completes the placement, saves it

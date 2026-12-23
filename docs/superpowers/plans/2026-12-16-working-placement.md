@@ -1157,3 +1157,28 @@ own judgment. The passages, the terms searched without result, and the
 limits of the reading are in
 `pentaxis93-library: citations/escapewheel.org/2026-12-16-working-placement.md`.
 The record lists four corrections.
+
+## Amended 2026-12-16: D1 and D2 under the claim contract
+
+[ADR 0033](../../adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md) and the
+[emergent destination metadata design](../specs/2026-12-16-metadata-emergence-design.md#the-placements-contract)
+replace the placement's `summary`, `concepts`, and `images` with claims, on
+the operator's decision of that day to pay the cost of changing this
+contract now, to build the right long-term emergent structure. The tasks
+above, and the decisions they carry out, are kept.
+
+D1 and D2 keep the tests they make: that a gathering saves the placement,
+and that a working placed in the circle is published placed. Where either
+check is still outstanding when the claim contract lands, and no evidence
+from a qualifying working under the former contract was saved, make it on
+the first qualifying working under the claim contract:
+
+- **D1.** At its gathering, check that the file holds the claim shape: a
+  `line`, with any `[[claim]]` and `[[candidate]]` records.
+- **D2.** At its publication, compare the live `entry.toml` with the saved
+  intake copy and the routine's report: the line carried, each claim carried
+  once any `takes` claim was read, and each resolved candidate attached or
+  queued as the routine gives.
+
+A working that the routine's fallback placed shows nothing about whether
+the circle places its workings, so wait for one the circle placed.

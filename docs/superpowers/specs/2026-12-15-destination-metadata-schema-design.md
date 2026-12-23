@@ -284,3 +284,22 @@ for published destinations is decided once the passes are done.
    `docs/new-entry.md`, and the craft's entry routine updated.
 3. `bin/check` clean; a rendered site with unchanged URLs, feed, share
    cards, Markdown twins, and `llms.txt` as tested.
+
+## Amended 2026-12-16: claims replace the summary, concepts, and images
+
+[ADR 0033](../../adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md) and the
+[emergent destination metadata design](2026-12-16-metadata-emergence-design.md)
+change this design, on the operator's decision of that day to pay the cost
+of changing it now, to build the right long-term emergent structure. The
+change lands with that design's build, and the text above is kept.
+
+A destination's `summary`, `concepts`, and `images` are retired. It holds
+claims instead, each with its stance, what it rests on, and the lenses it
+names. Its concepts are computed from the terms that its `takes` and
+`extends` claims name. Its card, its page's description, and its line of
+`llms.txt` compose from its compact phrase and its lead claim. Each gap
+takes a `kind`. The compact phrase, lineage flowing through concepts, a
+strand's operation, the carried facts and computed relationships, the
+Philosophy companion file, incremental population, and enrichment that is no
+correction stand. [`docs/site.md`](../../site.md#destination-metadata) is
+the reference.

@@ -44,15 +44,17 @@ earlier songs. Within a row, spellings such as `quarter:east` and
 `domain:east` identify the same destination and count as a duplicate.
 
 The earlier songs and the curated rows use the same cards. Each card
-gives the destination's title, link, and full effective summary. Until
-a destination has a summary, an entry or essay uses its `line`, a station
-uses its caption or ledger line, and a domain uses its line or theme.
-A domain shows its theme once and gives its seeds, or its station and
-published-face counts when it has none. Stations name all their published
-faces in casting order. The card adds up to three touchstones, taking
-authored images first and filling from canonical glossary terms, with
-terms that repeat the title omitted. A working with a song names it
-and adds its style when supplied. Each card keeps its available evidence
+gives the destination's title, link, and body: its compact phrase and then
+its lead claim where it has one, composed as
+[Destination metadata](#destination-metadata) gives. A domain shows its
+theme once, leaving out a compact phrase that only repeats it, and gives
+its seeds, or its station and published-face counts when it has none.
+Stations name all their published faces in casting order. The card adds up
+to three touchstones, as plain text joined by middots: the texts of its
+`figures` claims in authored order, then the names of its concepts, passing
+over a name that matches the card's title. With neither, the card leaves
+that line out. A working with a song names it and adds its style when
+supplied. Each card keeps its available evidence
 in both editions, with live dials and native players in HTML and MP3
 links in Markdown. The list under “Take one along” carries the ways
 to listen, install, or open a face on another screen.
@@ -991,43 +993,147 @@ ID. The welcome's `quarter` rows select the four Quarters.
 | Hub or Quarter | Its domain's TOML in `site/wheel/` | `line`, or `theme` if absent |
 | Philosophy essay | Its ID table in `site/copy/philosophy.toml` | Required `line` |
 
-Each record can supply `summary` for `llms.txt` and the page's
-description. It falls back to the compact phrase. A working's page
-description uses its station's introduction or, for a face with no
-station, the `line` from its `apart.toml` record. The welcome cards
-and page subtitles use compact phrases. The station ledger keeps its
-own `line`. A station without an account has its metadata and
-relationships checked even while its page and index entry are absent.
+The compact phrase says what the destination is in a few words. What the
+destination states beyond it is held as **claims**, each with its stance and
+what it rests on
+([ADR 0033](adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md)).
+A destination with no claim is valid, and shows its compact phrase alone.
 
-`concepts` lists the exact canonical names from `site/glossary.toml`
-that the destination develops, embodies, or depends on. A reference
-gives the term's glossary anchor and leaves the prose's first-use links
-and locators alone. A destination's lineages are the source lineages
-of these terms in glossary order. A term marked as the site's own
-carries that fact. Once a working names concepts, a difference between
-their lineages and its `lineage:` tags appears as a notice. `images`
-lists concrete touchstones for the destination. Both lists may be
-empty.
+#### Claims
 
-A braided set can name its `operation` by canonical glossary name.
-The term must agree with the heading. `site check` reports a notice
-for each numbered strand awaiting a reference and each referenced
-operation that has no lineage. A population pass can keep unsettled
-concepts in optional `site/concept-gaps.toml` with a `[[gap]]` table
-for each exact destination `path` and plain `candidate`. A valid gap
-is a notice until the pass resolves it.
+| Destination | Claim table | Its source table |
+| --- | --- | --- |
+| Working | `[[claim]]` | `[claim.source]` |
+| Station | `[[set.station.claim]]`, under its station | `[set.station.claim.source]` |
+| Hub or Quarter | `[[claim]]` | `[claim.source]` |
+| Philosophy essay | `[["<id>".claim]]`, the ID quoted where it holds a slash | `["<id>".claim.source]` |
 
-`site check` checks all supplied metadata, including records absent
-from the welcome. Text is plain NFC on one nonempty line, with no
-duplicate list items or concept identities. A summary holds at most
-280 characters. A song's optional `style` holds at most 48 characters
+```toml
+[[claim]]
+stance = "takes"           # takes | extends | sets-aside | figures
+text = "…"                 # one line of plain text, at most 280 characters
+terms = ["Pācaka pitta"]   # optional: canonical names from site/glossary.toml
+lenses = ["parting"]       # optional: ids from site/lenses.toml
+
+[claim.source]             # optional: a one-off citation
+cite = "…"
+at = "…"
+url = "https://…"          # optional; left out for a work in print alone
+```
+
+A claim takes these keys, `own`, `form`, and no other. `own` and `form` are
+`true` or absent. A claim's stance says how the destination stands to what
+the claim states, and sets what the claim rests on:
+
+| Stance | What it states | What it rests on |
+| --- | --- | --- |
+| `takes` | What a tradition or a cited text says, which the destination rests on | At least one term, or a source. It takes no `own`, and names no term the site marks as its own |
+| `extends` | The Wheel's own assertion: a term or a source carried past its tradition, a crossing between two traditions, or a term of the Wheel's own developed | `own = true`, with any terms and source it names |
+| `sets-aside` | A term or a comparison the destination refuses or distinguishes itself from | A term, a source, or `own = true`, one or more of them |
+| `figures` | A concrete touchstone, as a noun phrase: a mechanism of the dial, a figure of the song, a scene | No term, and exactly one of `form = true` (a working's alone, borne out by the face's code or the song's recording), `own = true`, or a source |
+
+A `takes` claim stays under the glossary's guard. Each lens on it is a lens
+of a sealed `[[term.claim]]` of a term it names, so a `takes` claim that
+rests on a source alone carries none. Its text says only what the
+definitions and sealed claims of its terms say, and what its own source says
+where it gives one. What the Wheel adds is a separate `extends` claim. The
+[glossary pass](#the-glossary-pass) reads every `takes` claim before its
+patch: a claim has no seal, so a `takes` claim not yet read stays out of the
+file, and a change to a published one's `text` or `terms` has it read again.
+A claim of another stance may carry any lens the file holds, since it says
+that it is the Wheel's own or a touchstone. A claim inherits no lens from
+its terms: it lists its own.
+
+A claim rests on the face, the recording, text that the destination's own
+page shows, a cited text, a sealed term, or the Wheel's own word, marked
+`own`. Three kinds of material stay out of every claim, quoted or
+paraphrased: an entry's `crafting.md`
+([ADR 0031](adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md)),
+the former practice text kept in the repository's history
+([ADR 0032](adr/0032-cognitive-instructions-are-removed-from-published-pages.md)),
+and `field-notes.md`. A fact of form is checked against the code or the
+recording, and the claim's wording is its own.
+
+The drafting rules:
+
+- **A tradition's statement has its first home on a term.** A statement that
+  more than one destination could take up is written on a sealed `[[term]]`
+  before any destination takes it. A claim's own source is for a one-off
+  passage or a print citation that the destination's shown prose already
+  cites.
+- **The shared method is named where it is developed.** A term of the method
+  or of the Wheel's own structure is named only where the destination
+  develops it in particular.
+- **A substantive claim reads alone.** It is one complete declarative
+  sentence that can follow the compact phrase. It names the thing in plain
+  words first and the tradition's term after. It opens with what it is
+  about, since its stance is a field. It repeats nothing the card shows
+  already, and it holds no word that points to another claim, since a claim
+  can be set alone.
+- **The first substantive claim is the lead.** `takes`, `extends`, and
+  `sets-aside` claims are substantive.
+- A claim names no other destination. No two claims of one destination have
+  the same stance and text, and no claim names a lens or a term twice.
+
+#### What is computed
+
+Nothing computed is stored. Each check and render reads it from the claims:
+
+- **Concepts** are the distinct terms that the `takes` and `extends` claims
+  name, in the order the claims first use them.
+- **Lineages** are the source lineages of those terms, in glossary order. A
+  `sets-aside` claim adds neither a concept nor a lineage. Where a working
+  has concepts and every term its claims name resolves, a difference
+  between their lineages and its `lineage:` tags appears as a notice.
+- **Lenses** are the distinct lenses of the `takes`, `extends`, and
+  `figures` claims. A lens on a `sets-aside` claim joins the destination to
+  nothing.
+
+The description of a station, a domain, or an essay, the body of every card,
+and every listing in `llms.txt` are the compact phrase followed by the lead
+claim, or the compact phrase alone. The two are joined by one space, with a
+full stop supplied where the compact phrase closes on no full stop,
+question mark, or quotation mark. A working's page description uses its
+station's introduction or, for a face with no station, the `line` from its
+`apart.toml` record. Page subtitles use compact phrases, and the station
+ledger keeps its own `line`. A claim makes no glossary link. A station
+without an account has its claims checked while its page and index entry
+are absent; it is no destination, so it stands in no report or notice.
+
+#### Operations, gaps, and notices
+
+A braided set can name its `operation` by canonical glossary name. The term
+must agree with the heading. `site check` reports a notice for each
+numbered strand awaiting a reference and each referenced operation that has
+no lineage.
+
+`site/concept-gaps.toml`, which is optional, keeps what a drafter needed
+and could not yet reference. Each `[[gap]]` has a `kind`, the exact `path`
+of the destination it was needed for, and a plain `candidate`:
+
+| `kind` | What is missing |
+| --- | --- |
+| `concept` | A term the glossary lacks |
+| `lens` | A lens no sealed source yet states |
+| `split` | A member of a family that needs a term of its own |
+
+A valid gap is a notice until a glossary pass writes what it asks for and
+the destination's claim takes it up. `site check` also
+reports, without refusing, a lens that fewer than two destinations carry, a
+lens that more than a quarter of the destinations with claims carry once
+twenty have claims, and a claim's source that stands on two
+or more destinations. `target/bin/site lenses [<id>]`
+([The commands](#the-commands)) prints what each lens joins.
+
+`site check` checks all supplied metadata, including records absent from the
+welcome. Text is plain NFC on one nonempty line. A claim's `text` holds at
+most 280 characters. A song's optional `style` holds at most 48 characters
 and describes the finished recording.
 
-A new working's `line`, `summary`, `concepts`, and `images` are made
-in its crafting, by the
+A new working's `line` and claims are made in its crafting, by the
 [craft's placement reference](../craft/skills/archetypal-invocation/references/placement.md).
-The [entry routine](new-entry.md#5-write-the-entry) carries them and
-gives the glossary step.
+The [entry routine](new-entry.md#5-write-the-entry) carries them and gives
+the glossary step.
 
 ### A station's faces
 
@@ -1207,9 +1313,9 @@ syndicated. A second correction on the day of the first does not move
 A face published at a station that already held one opens its item with a
 line naming its chord. A change of arrangement, as a new order of an
 entry's sections, is not a correction and moves no `<updated>`.
-Adding a summary, concepts, images, or a song style to a published
-entry keeps its feed item and its dates. Correct a false claim in this
-metadata by the [entry correction routine](new-entry.md#correcting-a-published-entry).
+Adding claims or a song style to a published entry keeps its feed item and
+its dates. Correct a false claim by the
+[entry correction routine](new-entry.md#correcting-a-published-entry).
 
 ### What follows a change here
 
@@ -1598,6 +1704,13 @@ The fields a term may carry beyond the three it keeps are these:
   (the place in the source that the definition rests on, where the second
   reader looks) and `rung` (1, the primary account, or 2, a recognized
   scholarly reference).
+- `[[term.claim]]`, which a term may carry, is one statement that
+  destinations can take up: `text` (one line of plain text, at most 280
+  characters, in the glossary's voice) and, optionally, `lenses` (the `id`s
+  of the [lenses](#the-lenses) that the source's passage states, none twice).
+  A sourced term's claim says only what the term's recorded sources say,
+  attributed, as a definition does. A term of the site's own may carry claims
+  too, which are the site's statements; they name no lens.
 
 A term that gives a lineage's account and also the site's own use of the word
 takes the second shape.
@@ -1656,7 +1769,9 @@ passed. It is computed so:
 
 1. Take the term's `name`, `definition` and `lineage`, and then, for each
    source in the file's order, its `cite`, `url`, `at` and `rung`, the rung as
-   one digit.
+   one digit. After the last source take, for each claim in the file's order,
+   its `text`, the number of its lenses, and then each lens, sorted by `id`
+   in byte order, as its `id` and its `line` from `site/lenses.toml`.
 2. Take each as the text TOML decodes, not as the file's bytes, with every
    line ending made a line feed.
 3. End every field, the last included, with the unit separator (U+001F), and
@@ -1664,8 +1779,10 @@ passed. It is computed so:
 4. The seal is the first twelve hex digits, in lowercase, of the SHA-256 of
    that text in UTF-8.
 
-It covers the name, the definition, the lineage and each source's four
-fields. What it leaves out is the forms, since a form changes where a term
+It covers the name, the definition, the lineage, each source's four
+fields, and each claim with its lenses, so a change to a lens's `line` sends
+every term that carries it to be read again. A term with no claim adds
+nothing to the fields. What it leaves out is the forms, since a form changes where a term
 links and not what the term says (the link helper guards that, and adding a
 form asks no second reading), and a term of the site's own, which takes no
 seal. Any change to a sealed definition, a corrected typo included, breaks
@@ -1684,15 +1801,46 @@ inventing a source's text.
 `site/glossary-readings.md` holds, for each sealed term, the reading under
 which its present seal was written. Each reading is a level-2 heading, the
 term's name and its seal in parentheses, as `## Tonos (92e4626f94fa)`, and
-under it the second reader's verdict on each sentence of the definition, with
-the words it quotes from the source. The file is absent until a term is
+under it the second reader's verdict on each sentence of the definition and on
+each claim and its lenses, with the words it quotes from the source. The file is absent until a term is
 sealed. When a term is read again its reading is replaced, and the
 repository's history keeps the earlier one. `site check` refuses a heading
 that answers no sealed term as it now stands.
 
+### The lenses
+
+A lens is an index key that claims share, so that two traditions' accounts of
+one act, seat, or figure can be read side by side, each in its own words.
+`site/lenses.toml` holds them apart from the glossary, so that an everyday
+word gains no entry on `/glossary/` and links no word of any page
+([ADR 0033](adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md)).
+
+```toml
+[[lens]]
+id = "parting"
+kind = "operation"
+line = "Separating a composite into distinct portions, or keeping one portion apart from what is left over."
+own = true
+```
+
+- `id`: lowercase words joined by single hyphens, at most 40 characters,
+  unique in the file.
+- `kind`: `operation` (a concrete act a source states), `locus` (a bodily
+  seat), or `motif` (a concrete figure or object). Each is literal: a reader
+  can point at what the word names in the source's passage. An abstraction
+  such as harmony or transformation is no lens.
+- `line`: one line of plain text that says what the lens names.
+- `own`: `true`, since the lens is the Wheel's own apparatus.
+
+Every lens is carried by at least one claim of a sealed term, and its `id`
+and `line` are part of that term's seal. So a lens arrives in the same patch
+as the sealed claim that grounds it, by [the glossary
+pass](#the-glossary-pass), when a source states it and a second reader finds
+its line literal. A lens that no source yet states goes to the gap queue.
+
 ### The commands
 
-`site seal`, `site sources` and `site links` run from the repository's root,
+`site seal`, `site sources`, `site lenses`, and `site links` run from the repository's root,
 and exit 0 when done, 1 when the glossary, or the name or page asked for, is
 at fault, and 2 when they cannot run, a malformed command included, which
 prints the usage. The helper runs from anywhere in the repository, and has
@@ -1700,12 +1848,18 @@ its own exits, given beside each of its two modes.
 
 - `target/bin/site seal <name>` prints the seal of the term as the file now
   has it. It exits 1, with a message, for a name the glossary lacks, for a term
-  of the site's own, and for a term with no lineage.
+  of the site's own, for a term with no lineage, and for a claim on a lens
+  that `site/lenses.toml` lacks.
 - `target/bin/site sources [<lineage>]` lists every source the file cites, by
   lineage: the source, its rung, and each term that rests on it, with its
   place. With a lineage it lists that lineage's alone, and it exits 1 for a
   name not on the list. The file is the one record of sources, so no second
   list is kept.
+- `target/bin/site lenses [<id>]` checks the site and then prints, for each
+  lens in the order of its `id`, its kind and line, each term claim on it
+  with its term, and each destination claim on it with the destination, the
+  stance, and the text. With an `id` it prints that lens alone, and it exits 1
+  for an `id` the file lacks. It writes nothing, and its report is no page.
 - `target/bin/site links <rendering> [<page>]` prints the term links of a
   rendering made with `site render --preview --out <dir>` (a rendering with
   no cards, since a card holds no link), or of one page of it, as
@@ -1734,8 +1888,9 @@ station's and an entry's alike.
 
 ### The glossary pass
 
-The glossary pass is the procedure that writes to the file. The craft keeps
-it in this repository, at `craft/glossary/glossary-pass/SKILL.md`, with the
+The glossary pass is the procedure that writes to the file and to
+`site/lenses.toml`, and that reads a destination's `takes` claims against
+their terms. The craft keeps it in this repository, at `craft/glossary/glossary-pass/SKILL.md`, with the
 files it draws on beside it
 ([ADR 0025](adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md)).
 A change to a term, new or old, runs it, whether for an entry newly
@@ -1985,11 +2140,12 @@ copy, including the operator's welcome at the door
 ([The home page and its door](#the-home-page-and-its-door)), the Wheel's
 tellings, its domains' text and groups, its layers, the faces set apart, the
 site's description and summary, the facets' notes in the program, the
-glossary's definitions, and each entry's section files but its Morphology,
-which no page shows. Of an entry's song it reads the credit, the style, and
-the title. A title is the song's own words, so only the rules that name it
-hold there: clauses 1 to 3 give way in it, by the liaison's decision of
-2026-12-23, which the reference records with its reason. A
+glossary's definitions, each lens's line, each claim of a term or a
+destination, each gap's candidate, and each entry's section files but its
+Morphology, which no page shows. Of an entry's song it reads the credit,
+the style, and the title. A title is the song's own words, so only the rules
+that name it hold there: clauses 1 to 3 give way in it, by the liaison's
+decision of 2026-12-23, which the reference records with its reason. A
 glossary source's `cite` and `at` are the source's own words and are not
 read by this check.
 
