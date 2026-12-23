@@ -81,8 +81,13 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             if term.own == Some(true) {
                 return Err(fail(format!("{name} is the site's own and takes no seal")));
             }
-            let seal =
-                glossary::seal(term).ok_or_else(|| fail(format!("{name} has no lineage")))?;
+            let lenses = match check::vocabulary(root) {
+                (Some(lenses), problems) if problems.is_empty() => lenses,
+                (_, problems) => return Err((1, problems)),
+            };
+            let seal = glossary::seal(term, &lenses)
+                .map_err(fail)?
+                .ok_or_else(|| fail(format!("{name} has no lineage")))?;
             Ok(vec![seal])
         }
         ["sources"] | ["sources", _] => {

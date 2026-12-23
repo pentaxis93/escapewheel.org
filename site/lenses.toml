@@ -1,0 +1,14 @@
+# The lenses: the Wheel's own index, under which claims of different
+# traditions stand side by side (ADR 0033). Each is a literal operation,
+# bodily locus, or concrete motif. A lens is a shelf and never a statement:
+# it says nothing about whether the traditions agree.
+#
+# A lens enters with the sealed glossary claim that grounds it, by the
+# glossary pass, and its id and line are part of that term's seal.
+# `site check` holds these rules.
+#
+# [[lens]]
+# id = "..."          # lowercase words joined by hyphens, at most 40 characters
+# kind = "operation"  # operation, locus, or motif
+# line = "..."        # one line of plain text: what the lens names
+# own = true          # required: the lens is the Wheel's own

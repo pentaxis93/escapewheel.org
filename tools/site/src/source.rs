@@ -1397,6 +1397,70 @@ pub struct Term {
     /// The sources its definition rests on, in the file's order.
     #[serde(default, rename = "source")]
     pub sources: Vec<Source>,
+    /// What the term claims beyond its definition, in the file's order.
+    #[serde(default)]
+    pub claim: Vec<TermClaim>,
+}
+
+/// One claim of a term, `[[term.claim]]`: a line and the lenses it states.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TermClaim {
+    pub text: String,
+    /// The `id`s of lenses in `site/lenses.toml`, in any order.
+    #[serde(default)]
+    pub lenses: Vec<String>,
+}
+
+/// What a lens names, each literal: a concrete act, a bodily seat, or a
+/// concrete figure or object.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum LensKind {
+    Operation,
+    Locus,
+    Motif,
+}
+
+/// One lens of the Wheel's vocabulary, `[[lens]]`: an index key that claims
+/// share (ADR 0033).
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Lens {
+    pub id: String,
+    pub kind: LensKind,
+    /// What the lens names, in one line.
+    pub line: String,
+    /// `true`: the lens is the Wheel's own apparatus. The check refuses
+    /// `false`.
+    pub own: bool,
+}
+
+/// The lenses' file.
+pub const LENSES: &str = "site/lenses.toml";
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LensFile {
+    #[serde(default, rename = "lens")]
+    lenses: Vec<Lens>,
+}
+
+/// Reads `site/lenses.toml`, as written. A site with no such file has no
+/// lens.
+///
+/// # Errors
+///
+/// Why it cannot be read.
+pub fn lenses(root: &Path) -> Result<Vec<Lens>, String> {
+    let text = match fs::read_to_string(root.join(LENSES)) {
+        Ok(text) => text,
+        Err(e) if e.kind() == ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(e) => return Err(format!("{LENSES}: cannot be read: {e}")),
+    };
+    toml::from_str::<LensFile>(&text)
+        .map(|file| file.lenses)
+        .map_err(|e| format!("{LENSES}: {}", one_line(&e.to_string())))
 }
 
 /// A source a definition rests on.

@@ -8,7 +8,7 @@ use pulldown_cmark::{Event, Parser, Tag, TagEnd};
 
 use crate::destination::{self, Authored, Destinations};
 use crate::door::Welcome;
-use crate::glossary;
+use crate::glossary::{self, Lenses};
 use crate::library::{self, Library};
 use crate::markdown;
 use crate::render;
@@ -262,6 +262,16 @@ pub fn texts(root: &Path) -> Vec<Text> {
             );
         }
     }
+    if let Ok(lenses) = source::lenses(root) {
+        for lens in lenses {
+            add(
+                format!("{}: {}: line", source::LENSES, lens.id),
+                &lens.line,
+                false,
+                Elsewhere,
+            );
+        }
+    }
     if let Ok(terms) = source::glossary(root) {
         for term in terms {
             add(
@@ -270,6 +280,14 @@ pub fn texts(root: &Path) -> Vec<Text> {
                 true,
                 Elsewhere,
             );
+            for (i, claim) in term.claim.iter().enumerate() {
+                add(
+                    format!("site/glossary.toml: {}'s claim {}: text", term.name, i + 1),
+                    &claim.text,
+                    false,
+                    Elsewhere,
+                );
+            }
         }
     }
     for entry in source::entries(root).0 {
@@ -725,9 +743,16 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             .filter(|lineage| !glossary::LINEAGES.contains(&lineage.as_str()))
             .map(|lineage| format!("site/glossary.ignore: {lineage} is not among the lineages")),
     );
+    let (lenses, mut found) = vocabulary(root);
+    problems.append(&mut found);
     let terms = match source::glossary(root) {
         Ok(terms) => {
-            problems.extend(glossary(&terms, &readings, &ignored_lineages));
+            problems.extend(glossary(
+                &terms,
+                &readings,
+                &ignored_lineages,
+                lenses.as_ref(),
+            ));
             problems.extend(glossary::readings_answered(&terms, &readings));
             Some(terms)
         }
@@ -736,6 +761,9 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             None
         }
     };
+    if let (Some(lenses), Some(terms)) = (&lenses, &terms) {
+        problems.extend(uncarried(lenses, terms));
+    }
     let (mut library, mut found) = library::load(root, &parts);
     problems.append(&mut found);
     let citations = destination::citations(&destination::Shown {
@@ -1853,6 +1881,7 @@ fn glossary(
     terms: &[Term],
     readings: &[String],
     ignored_lineages: &BTreeSet<String>,
+    lenses: Option<&Lenses>,
 ) -> Vec<String> {
     let at = "site/glossary.toml";
     let mut problems = Vec::new();
@@ -1897,12 +1926,73 @@ fn glossary(
                 .map(|p| format!("{at}: {p}")),
         );
         problems.extend(
-            glossary::rules(term, readings)
+            glossary::rules(term, readings, lenses)
                 .into_iter()
                 .map(|p| format!("{at}: {p}")),
         );
     }
     problems
+}
+
+/// The lens vocabulary of the tree at `root` and the problems with it, as
+/// `site check` and `site seal` both read it. `None` where the file cannot be
+/// read.
+#[must_use]
+pub fn vocabulary(root: &Path) -> (Option<Lenses>, Vec<String>) {
+    let written = match source::lenses(root) {
+        Ok(written) => written,
+        Err(e) => return (None, vec![e]),
+    };
+    let at = source::LENSES;
+    let mut problems = Vec::new();
+    let mut lenses = Lenses::new();
+    for lens in written {
+        let id = &lens.id;
+        if !value_plain(id) {
+            problems.push(format!(
+                "{at}: the id {id:?} is not lowercase words joined by hyphens"
+            ));
+        } else if id.chars().count() > VALUE_LENGTH {
+            problems.push(format!(
+                "{at}: the id {id:?} is longer than {VALUE_LENGTH} characters"
+            ));
+        }
+        if !lens.own {
+            problems.push(format!("{at}: {id}: own is true"));
+        }
+        destination::validate(
+            &format!("{at}: {id}: line"),
+            &lens.line,
+            None,
+            &mut problems,
+        );
+        if lenses.contains_key(id) {
+            problems.push(format!("{at}: the lens {id} appears twice"));
+        } else {
+            lenses.insert(id.clone(), lens);
+        }
+    }
+    (Some(lenses), problems)
+}
+
+/// A problem for each lens that no sealed term grounds (ADR 0033).
+fn uncarried(lenses: &Lenses, terms: &[Term]) -> Vec<String> {
+    lenses
+        .keys()
+        .filter(|id| {
+            !terms.iter().any(|term| {
+                term.own != Some(true)
+                    && !term.sources.is_empty()
+                    && term.claim.iter().any(|claim| claim.lenses.contains(id))
+            })
+        })
+        .map(|id| {
+            format!(
+                "{}: {id} is carried by no claim of a sourced term",
+                source::LENSES
+            )
+        })
+        .collect()
 }
 
 /// A problem for each package anywhere under `faces/`, whether or not an

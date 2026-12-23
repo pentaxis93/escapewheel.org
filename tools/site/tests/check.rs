@@ -1716,7 +1716,9 @@ fn a_term_changed_after_its_reading_is_refused() {
     // The problem does not name the term's new seal, which would hand a
     // reader the value to write in place of reading.
     let term = site::source::glossary(s.path()).unwrap().remove(0);
-    let new = site::glossary::seal(&term).unwrap();
+    let new = site::glossary::seal(&term, &site::glossary::Lenses::new())
+        .unwrap()
+        .unwrap();
     assert_ne!(new, "92e4626f94fa");
     assert!(problems(s.path()).iter().all(|p| !p.contains(&new)));
 }
@@ -1765,6 +1767,208 @@ fn a_term_of_the_sites_own_takes_no_seal() {
         s.path(),
         &sealed,
         "Carrier seal is the site's own and also carries a lineage, a source or a seal",
+    );
+}
+
+/// A site whose glossary is one claimed term, its two lenses and its reading.
+fn claimed() -> tempfile::TempDir {
+    let s = site();
+    common::glossary(s.path(), &common::claimed_tonos());
+    common::lenses(s.path(), common::LENSES);
+    common::readings(s.path(), common::CLAIMED_READING);
+    s
+}
+
+const CHANGED: &str = "Tonos was changed after its reading";
+const UNCARRIED: &str = "is carried by no claim of a sourced term";
+
+#[test]
+fn a_lens_stands_on_a_sealed_claim() {
+    let s = claimed();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    // With no claim on them, the lenses ground nothing.
+    common::glossary(s.path(), common::TONOS);
+    common::readings(s.path(), common::TONOS_READING);
+    for id in ["cord", "tension"] {
+        has(s.path(), &format!("site/lenses.toml: {id} {UNCARRIED}"));
+    }
+    // A site with no lenses' file, and a commented empty one, hold no lens.
+    fs::remove_file(s.path().join("site/lenses.toml")).unwrap();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    common::lenses(s.path(), "# [[lens]]\n# id = \"cord\"\n");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn a_changed_lens_line_sends_its_term_to_be_read_again() {
+    let s = claimed();
+    common::lenses(
+        s.path(),
+        &common::LENSES.replace("\"A cord.\"", "\"A rope.\""),
+    );
+    has(s.path(), CHANGED);
+}
+
+#[test]
+fn a_lens_the_file_lacks_is_named_and_no_seal_is_compared() {
+    let s = claimed();
+    let (cord, tension) = common::LENSES.split_once("\n\n").unwrap();
+    assert!(cord.contains("\"cord\""));
+    common::lenses(s.path(), tension);
+    has(
+        s.path(),
+        "site/glossary.toml: Tonos's claim 1 names the lens cord, which site/lenses.toml lacks",
+    );
+    lacks(s.path(), &[CHANGED]);
+}
+
+#[test]
+fn an_own_terms_claim_takes_no_lens() {
+    let s = site();
+    let claim = "\n[[term.claim]]\ntext = \"The seal holds one statement.\"\n";
+    let own = format!("{}{claim}", common::CARRIER_SEAL);
+    common::glossary(s.path(), &own);
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    // A lens there would stand under no seal, and grounds nothing.
+    common::glossary(s.path(), &format!("{own}lenses = [\"cord\"]\n"));
+    common::lenses(s.path(), common::LENSES);
+    has(
+        s.path(),
+        "site/glossary.toml: Carrier seal's claim 1 names a lens, and a claim of the site's own term takes none",
+    );
+    has(s.path(), &format!("site/lenses.toml: cord {UNCARRIED}"));
+}
+
+#[test]
+fn a_lens_has_a_shape() {
+    let s = claimed();
+    let long = "a".repeat(41);
+    for (from, to, problem) in [
+        (
+            "id = \"cord\"",
+            "id = \"Cord\"",
+            "site/lenses.toml: the id \"Cord\" is not lowercase words joined by hyphens".to_owned(),
+        ),
+        (
+            "id = \"cord\"",
+            "id = \"a--cord\"",
+            "site/lenses.toml: the id \"a--cord\" is not lowercase words joined by hyphens"
+                .to_owned(),
+        ),
+        (
+            "id = \"cord\"",
+            &format!("id = \"{long}\""),
+            format!("site/lenses.toml: the id \"{long}\" is longer than 40 characters"),
+        ),
+        (
+            "id = \"tension\"",
+            "id = \"cord\"",
+            "site/lenses.toml: the lens cord appears twice".to_owned(),
+        ),
+        (
+            "own = true\n\n",
+            "own = false\n\n",
+            "site/lenses.toml: cord: own is true".to_owned(),
+        ),
+        ("own = true\n\n", "\n", "missing field `own`".to_owned()),
+        (
+            "kind = \"motif\"",
+            "kind = \"bucket\"",
+            "unknown variant `bucket`".to_owned(),
+        ),
+        (
+            "kind = \"motif\"",
+            "kind = \"motif\"\nnote = \"x\"",
+            "unknown field `note`".to_owned(),
+        ),
+    ] {
+        let edited = common::LENSES.replacen(from, to, 1);
+        assert_ne!(edited, common::LENSES, "{from}");
+        common::lenses(s.path(), &edited);
+        has(s.path(), &problem);
+    }
+    common::lenses(
+        s.path(),
+        &common::LENSES.replace("\"A cord.\"", "\"*A* cord.\""),
+    );
+    has(
+        s.path(),
+        "site/lenses.toml: cord: line: must be plain text on one line",
+    );
+}
+
+#[test]
+fn a_terms_claim_has_a_shape() {
+    let s = claimed();
+    let glossary = common::claimed_tonos();
+    let with = |text: &str| {
+        common::glossary(s.path(), &glossary.replace("\"Claim text.\"", text));
+        common::readings(s.path(), common::CLAIMED_READING);
+    };
+    with(&format!("\"{}\"", "a".repeat(281)));
+    has(
+        s.path(),
+        "site/glossary.toml: Tonos's claim 1: text: must have at most 280 characters",
+    );
+    with(&format!("\"{}\"", "a".repeat(280)));
+    lacks(s.path(), &["Tonos's claim 1: text"]);
+    common::glossary(
+        s.path(),
+        &glossary.replace("[\"tension\", \"cord\"]", "[\"cord\", \"cord\"]"),
+    );
+    has(
+        s.path(),
+        "site/glossary.toml: Tonos's claim 1 names the lens cord twice",
+    );
+    common::glossary(s.path(), &format!("{glossary}note = \"x\"\n"));
+    has(s.path(), "unknown field `note`");
+}
+
+#[test]
+fn a_vocabulary_that_cannot_be_read_still_lets_claims_be_checked() {
+    let s = claimed();
+    common::glossary(
+        s.path(),
+        &common::claimed_tonos().replace("\"Claim text.\"", "\"\""),
+    );
+    // A broken file leaves no vocabulary to call a lens unknown by, or to
+    // compare a seal with.
+    common::lenses(s.path(), "[[lens]\n");
+    has(s.path(), "site/lenses.toml: ");
+    has(s.path(), "Tonos's claim 1: text: must be plain text");
+    lacks(
+        s.path(),
+        &[CHANGED, "which site/lenses.toml lacks", UNCARRIED],
+    );
+}
+
+#[test]
+fn the_voice_reads_lens_lines_and_claims() {
+    let s = claimed();
+    common::lenses(
+        s.path(),
+        &common::LENSES.replace("A cord.", "A blick cord."),
+    );
+    common::glossary(
+        s.path(),
+        &common::claimed_tonos().replace("Claim text.", "K claims quim."),
+    );
+    has(
+        s.path(),
+        "site/glossary.toml: Tonos's claim 1: text: \"K\" breaks clause 3",
+    );
+    common::glossary(
+        s.path(),
+        &common::claimed_tonos().replace("Claim text.", "Claim zorp."),
+    );
+    has(
+        s.path(),
+        "site/glossary.toml: Tonos's claim 1: text: \"zorp\" breaks clause 1",
+    );
+    common::lenses(s.path(), &common::LENSES.replace("A cord.", "A quim cord."));
+    has(
+        s.path(),
+        "site/lenses.toml: cord: line: \"quim\" breaks clause 3",
     );
 }
 
@@ -4417,7 +4621,12 @@ fn sourced(root: &Path, sources: &[(&str, &str)]) {
         ));
     }
     common::glossary(root, &toml);
-    let seal = site::glossary::seal(&site::source::glossary(root).unwrap()[0]).unwrap();
+    let seal = site::glossary::seal(
+        &site::source::glossary(root).unwrap()[0],
+        &site::glossary::Lenses::new(),
+    )
+    .unwrap()
+    .unwrap();
     change(
         root,
         "site/glossary.toml",

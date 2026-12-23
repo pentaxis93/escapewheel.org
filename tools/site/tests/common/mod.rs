@@ -46,6 +46,9 @@ pub fn site_in(dir: &Path) {
     fs::remove_file(dir.join("site/tags.toml")).unwrap();
     // Each test supplies the gaps for the destinations in its fixture.
     let _ = fs::remove_file(dir.join("site/concept-gaps.toml"));
+    // A lens stands only on a sealed term's claim, which a made-up glossary
+    // lacks; a test that wants lenses writes its own.
+    let _ = fs::remove_file(dir.join("site/lenses.toml"));
     // The repository's door is the operator's welcome, which a made-up site
     // sets as each test needs. A site with no door's copy has no door.
     let _ = fs::remove_file(dir.join("site/copy/door.md"));
@@ -300,6 +303,24 @@ pub const SHAPELESS: &str = "[[term]]\nname = \"Zero point\"\nforms = [\"zero po
 /// The spec's example term, the seal's fixed vector: it seals as
 /// `92e4626f94fa`.
 pub const TONOS: &str = "[[term]]\nname = \"Tonos\"\nforms = [\"tonos\"]\ndefinition = \"Greek, 'tension': in Stoic physics, the tensile movement of *pneuma* ([Internet Encyclopedia of Philosophy, \\\"Stoic Philosophy of Mind\\\"](https://iep.utm.edu/stoicmind/)).\"\nlineage = \"stoicism\"\nsealed = \"92e4626f94fa\"\n\n[[term.source]]\ncite = \"Internet Encyclopedia of Philosophy, \\\"Stoic Philosophy of Mind\\\"\"\nurl = \"https://iep.utm.edu/stoicmind/\"\nat = \"2. The Stoic Theory of the Soul\"\nrung = 2\n";
+
+/// `TONOS` with a claim on two lenses, listed out of their ids' order: the
+/// seal's second fixed vector, `14c7fd22cc18`.
+pub fn claimed_tonos() -> String {
+    let tonos = TONOS.replace("92e4626f94fa", "14c7fd22cc18");
+    format!("{tonos}\n[[term.claim]]\ntext = \"Claim text.\"\nlenses = [\"tension\", \"cord\"]\n")
+}
+
+/// The two lenses of `claimed_tonos`.
+pub const LENSES: &str = "[[lens]]\nid = \"cord\"\nkind = \"motif\"\nline = \"A cord.\"\nown = true\n\n[[lens]]\nid = \"tension\"\nkind = \"operation\"\nline = \"The pull on a cord.\"\nown = true\n";
+
+/// A readings' file that answers `claimed_tonos` as it stands.
+pub const CLAIMED_READING: &str = "# Readings\n\n## Tonos (14c7fd22cc18)\n\nRead.\n";
+
+/// Writes `site/lenses.toml`.
+pub fn lenses(root: &Path, toml: &str) {
+    write(root, "site/lenses.toml", toml);
+}
 
 /// A term of the site's own.
 pub const CARRIER_SEAL: &str = "[[term]]\nname = \"Carrier seal\"\nforms = [\"carrier seal\", \"Carrier Seal\"]\ndefinition = \"The seal at the center of a dial that carries the working's compressed statement.\"\nown = true\n";

@@ -1,13 +1,21 @@
 //! The glossary's rules beyond its names and forms: a term's shape, its
-//! sources, its seal and its reading, and the listing of its sources.
+//! sources, its claims, its seal and its reading, and the listing of its
+//! sources.
 
 use std::collections::{BTreeMap, BTreeSet};
 
 use unicode_normalization::is_nfc;
 
 use crate::check::{https, plain};
+use crate::destination;
 use crate::markdown;
-use crate::source::{self, Term};
+use crate::source::{self, Lens, Term};
+
+/// The lens vocabulary by `id`, as a claim names it and a seal reads it.
+pub type Lenses = BTreeMap<String, Lens>;
+
+/// The longest a term's claim may be, in characters.
+const CLAIM_LENGTH: usize = 280;
 
 /// The lineages a term may name: the traditions, as the entries' tags
 /// name them at the tradition's level, then the disciplines. A patch
@@ -51,12 +59,20 @@ pub fn shaped(term: &Term) -> bool {
 }
 
 /// The seal of a term's text: its name, definition and lineage, then
-/// each source's cite, url, place and rung, each with its line endings
-/// made line feeds and ended by U+001F; the first twelve hex digits of
-/// the SHA-256 of that text. `None` for a term with no lineage.
-#[must_use]
-pub fn seal(term: &Term) -> Option<String> {
-    let lineage = term.lineage.as_deref()?;
+/// each source's cite, url, place and rung, then for each claim its text,
+/// the number of its lenses, and each lens's `id` and `line` in the byte
+/// order of the `id`s. Each field has its line endings made line feeds and is
+/// ended by U+001F; the seal is the first twelve hex digits of the SHA-256
+/// of that text. A term with no claim adds nothing after its sources.
+/// `None` for a term with no lineage.
+///
+/// # Errors
+///
+/// A claim names a lens that `lenses` lacks.
+pub fn seal(term: &Term, lenses: &Lenses) -> Result<Option<String>, String> {
+    let Some(lineage) = term.lineage.as_deref() else {
+        return Ok(None);
+    };
     let mut text = String::new();
     let mut field = |value: &str| {
         text.push_str(&value.replace("\r\n", "\n"));
@@ -71,7 +87,24 @@ pub fn seal(term: &Term) -> Option<String> {
         field(&source.at);
         field(&source.rung.to_string());
     }
-    Some(source::sha256(text.as_bytes())[..12].to_owned())
+    for claim in &term.claim {
+        field(&claim.text);
+        field(&claim.lenses.len().to_string());
+        let mut ids: Vec<&String> = claim.lenses.iter().collect();
+        ids.sort();
+        for id in ids {
+            let lens = lenses.get(id).ok_or_else(|| {
+                format!(
+                    "{} has a claim on the lens {id}, which {} lacks",
+                    term.name,
+                    source::LENSES
+                )
+            })?;
+            field(id);
+            field(&lens.line);
+        }
+    }
+    Ok(Some(source::sha256(text.as_bytes())[..12].to_owned()))
 }
 
 /// A source's identity: its `cite`, `url` and `rung`.
@@ -135,10 +168,12 @@ fn reading_of(term: &Term, sealed: &str) -> String {
     format!("{} ({sealed})", term.name)
 }
 
-/// The problems with a term's shape, its sources, its seal and its links.
-/// `readings` is the level-2 headings of the readings' file.
+/// The problems with a term's shape, its sources, its claims, its seal and
+/// its links. `readings` is the level-2 headings of the readings' file, and
+/// `lenses` the checked vocabulary, `None` where it cannot be read: then
+/// no lens is called unknown, and no seal that rests on one is compared.
 #[must_use]
-pub fn rules(term: &Term, readings: &[String]) -> Vec<String> {
+pub fn rules(term: &Term, readings: &[String], lenses: Option<&Lenses>) -> Vec<String> {
     let name = &term.name;
     let mut problems = Vec::new();
     match term.own {
@@ -165,7 +200,7 @@ pub fn rules(term: &Term, readings: &[String]) -> Vec<String> {
             problems.push(format!("{name} has no source"));
         }
         if term.lineage.is_some() {
-            problems.extend(sealed(term, readings));
+            problems.extend(sealed(term, readings, lenses));
         }
     }
     for (i, source) in term.sources.iter().enumerate() {
@@ -187,21 +222,63 @@ pub fn rules(term: &Term, readings: &[String]) -> Vec<String> {
             problems.push(format!("{at}'s rung is {}, not 1 or 2", source.rung));
         }
     }
+    problems.extend(claims(term, lenses));
     problems.extend(links(term));
+    problems
+}
+
+/// The problems with a term's claims: each one line of plain text, and each
+/// lens it names once and in the vocabulary. A term of the site's own takes
+/// no seal, so its claim names no lens.
+fn claims(term: &Term, lenses: Option<&Lenses>) -> Vec<String> {
+    let name = &term.name;
+    let mut problems = Vec::new();
+    for (i, claim) in term.claim.iter().enumerate() {
+        let at = format!("{name}'s claim {}", i + 1);
+        destination::validate(
+            &format!("{at}: text"),
+            &claim.text,
+            Some(CLAIM_LENGTH),
+            &mut problems,
+        );
+        if term.own == Some(true) {
+            if !claim.lenses.is_empty() {
+                problems.push(format!(
+                    "{at} names a lens, and a claim of the site's own term takes none"
+                ));
+            }
+            continue;
+        }
+        let mut named = BTreeSet::new();
+        for id in &claim.lenses {
+            if !named.insert(id) {
+                problems.push(format!("{at} names the lens {id} twice"));
+            } else if lenses.is_some_and(|lenses| !lenses.contains_key(id)) {
+                problems.push(format!(
+                    "{at} names the lens {id}, which {} lacks",
+                    source::LENSES
+                ));
+            }
+        }
+    }
     problems
 }
 
 /// The problems with a lineage term's seal: it carries one, it is the
 /// term's own as it stands, and a reading answers it. A changed term gives
 /// the one problem and names no seal, so a reader reads it again and does
-/// not copy a value.
-fn sealed(term: &Term, readings: &[String]) -> Vec<String> {
+/// not copy a value. A seal that cannot be computed, for a lens the
+/// vocabulary lacks, is not compared: the claim's own rule names the lens.
+fn sealed(term: &Term, readings: &[String], lenses: Option<&Lenses>) -> Vec<String> {
     let name = &term.name;
     let Some(sealed) = term.sealed.as_deref() else {
         return vec![format!("{name} is not sealed")];
     };
     let mut problems = Vec::new();
-    if seal(term).as_deref() != Some(sealed) {
+    // With no vocabulary to trust, a term whose claims name no lens still
+    // seals, and one whose claims name a lens gives no seal to compare.
+    let none = Lenses::new();
+    if seal(term, lenses.unwrap_or(&none)).is_ok_and(|seal| seal.as_deref() != Some(sealed)) {
         problems.push(format!(
             "{name} was changed after its reading: read it again, by the glossary pass that the craft keeps"
         ));
@@ -323,6 +400,7 @@ fn lower_host(url: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::source::LensKind;
 
     #[derive(serde::Deserialize)]
     struct File {
@@ -341,18 +419,71 @@ mod tests {
     #[test]
     fn tonos_seals_as_its_vector() {
         let tonos = term(TONOS);
-        assert_eq!(seal(&tonos), Some("92e4626f94fa".to_owned()));
+        let none = Lenses::new();
+        assert_eq!(seal(&tonos, &none), Ok(Some("92e4626f94fa".to_owned())));
         // Line endings are made line feeds before they are sealed.
         let mut crlf = tonos.clone();
         crlf.definition = crlf.definition.replace(' ', "\r\n");
         let mut lf = tonos.clone();
         lf.definition = lf.definition.replace(' ', "\n");
-        assert!(seal(&crlf).is_some());
-        assert_eq!(seal(&crlf), seal(&lf));
+        assert!(matches!(seal(&crlf, &none), Ok(Some(_))));
+        assert_eq!(seal(&crlf, &none), seal(&lf, &none));
         // A term with no lineage seals as nothing.
         let mut own = tonos;
         own.lineage = None;
-        assert_eq!(seal(&own), None);
+        assert_eq!(seal(&own, &none), Ok(None));
+    }
+
+    /// A claim on two lenses, listed out of their ids' order.
+    const CLAIM: &str =
+        "\n[[term.claim]]\ntext = \"Claim text.\"\nlenses = [\"tension\", \"cord\"]\n";
+
+    fn vocabulary() -> Lenses {
+        [("cord", "A cord."), ("tension", "The pull on a cord.")]
+            .into_iter()
+            .map(|(id, line)| {
+                let lens = Lens {
+                    id: id.to_owned(),
+                    kind: LensKind::Motif,
+                    line: line.to_owned(),
+                    own: true,
+                };
+                (id.to_owned(), lens)
+            })
+            .collect()
+    }
+
+    /// The second fixed vector: Tonos with a claim. Its prefix is Python's
+    /// `hashlib.sha256` of the fields, each ended by U+001F: Tonos's seven,
+    /// then `Claim text.`, `2`, `cord`, `A cord.`, `tension` and
+    /// `The pull on a cord.`
+    #[test]
+    fn a_claim_and_its_lenses_seal_as_their_vector() {
+        let lenses = vocabulary();
+        let claimed = term(&format!("{TONOS}{CLAIM}"));
+        let sealed = Ok(Some("14c7fd22cc18".to_owned()));
+        assert_eq!(seal(&claimed, &lenses), sealed);
+        // The order a claim lists its lenses in carries no meaning.
+        let mut reversed = claimed.clone();
+        reversed.claim[0].lenses.reverse();
+        assert_eq!(seal(&reversed, &lenses), sealed);
+        // A claim added or changed, or a lens's line changed, is a change.
+        let mut added = claimed.clone();
+        added.claim.push(claimed.claim[0].clone());
+        assert_ne!(seal(&added, &lenses), sealed);
+        let mut edited = claimed.clone();
+        edited.claim[0].text = "Other text.".to_owned();
+        assert_ne!(seal(&edited, &lenses), sealed);
+        let mut relined = lenses.clone();
+        relined.get_mut("cord").unwrap().line = "A rope.".to_owned();
+        assert_ne!(seal(&claimed, &relined), sealed);
+        // A lens the file lacks leaves no seal to compare.
+        let mut lacking = lenses;
+        lacking.remove("cord");
+        assert_eq!(
+            seal(&claimed, &lacking),
+            Err("Tonos has a claim on the lens cord, which site/lenses.toml lacks".to_owned())
+        );
     }
 
     /// `Pneuma`: a second stoicism term resting on `TONOS`'s source, at
