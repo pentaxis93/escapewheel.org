@@ -39,8 +39,14 @@ precision and discipline. And an account of a loss: when they ponder a
 working aloud, what comes up is thrown away because it is tied to no
 moment. They want it kept, as what came up while pondering.
 
-The page's own new sentence is the liaison's to send, once the operator
-has seen it, and is outside this change.
+The page's own new sentence was outside this change. The operator
+approved it, with three sentences of Camber's on a remembered saying, and
+both were published on 23 December 2026, at `3782ce24`. The Mayor gave
+them to this change that day as cases already decided, which the tuned
+voice should lead a writer to: Gossamer's teaching, with one word linked
+straight to the page on it and no company named, and Camber's memory of
+what a teacher said in person, with no citation and no link, its "the
+most important part" standing as reported speech.
 
 ## What let the sentence through
 
@@ -73,6 +79,11 @@ straight to the thing meant. Where a note goes on to say what a source
 says, that sentence rests on the source, and clauses 5 and 8 give its
 place in full."
 
+Clause B's examples of a thing brought to mind are the two decided
+notes: Camber's remembered saying passes, its superlative the remembered
+speaker's, and Gossamer's sentence is given as it failed, described and
+not written out, and as it reads now.
+
 Clause 8 gains the ground B names: "a report of what the observer felt
 or thought [rests] on the observer". Clause 12's reason gains the other
 half of size: "a name or a link larger than its thought promotes as
@@ -98,7 +109,7 @@ in each part.
 
 ## Length
 
-The reference is 6,496 words before and 6,898 after. The clauses' own
+The reference is 6,496 words before and 6,941 after. The clauses' own
 sentences grow by about 140 words, the stance among them by about 20,
 and the Field notes' opening shrinks by about 30; the rest is the dated
 reasons, the record of the superseded sentence, and the examples that
@@ -140,6 +151,27 @@ title, chapter, pages, and the book's own link 3 of 3, without the
 publisher's name; and the choosing sent the pondering on 3 of 3 and set
 the habitual effect aside 3 of 3.
 
+Camber's case came after the review, and was tried the same way from a
+made-up recording that also held a superlative verdict of the observer's
+own. On the old reference 3 of 3 writers linked the teacher's name to a
+home page that was at hand. On the new, 3 of 3 wrote the remembered
+saying with no link and no citation, kept "the most important part" as
+what the teacher said, and cut the observer's own superlative under
+clause 12. Camber's published note was also given to eight readers
+asked to mark every failure of a clause, four on each reference, six on
+Claude Sonnet 5.6 and two on GPT-6.2 Sol: none held "the most important
+part" against clause 12, so the clause's words do let a reader take
+reported speech for its speaker's, and the clause is left as it stands.
+All eight marked another sentence of that note against clause B, which
+the list of what is open gives.
+
+On the final text, with the two decided notes as clause B's examples,
+three writers to a cell: Gossamer's material gave "how E.J. Gold uses
+the word prosperity", the one word linked to the thing's own page, 3 of
+3; Camber's gave the remembered saying with no link 3 of 3; and Tide
+Basin's gave title, chapter, pages, and the book's own link 3 of 3,
+without the publisher's name.
+
 ## The review
 
 One round, by a model of another family, read-only, on the branch at
@@ -178,9 +210,15 @@ change of their own.
   a publisher's name is part of a text's place, or a name larger than its
   thought, is the liaison's to say.
 - Published places that carry a link or a name larger than their thought:
-  Gossamer's Field notes alone. Seven other notes carry a remembered
-  source at its own size already: Marrow, Calx, Interval, Tryst, Thermal,
-  Unison, and Diaphane.
+  Gossamer's Field notes alone, corrected on 23 December 2026. Seven
+  other notes carry a remembered source at its own size already: Marrow,
+  Calx, Interval, Tryst, Thermal, Unison, and Diaphane.
+- A sentence of Camber's published note, "The bias toward action was
+  already there, and the system's energy was always in transition", was
+  marked against clause B by all eight readers, on the old reference and
+  the new, as a fact stated of the system and not of the observer. It
+  follows "I found no starting point" and may be read as what was found.
+  It is older than this change and is the liaison's to weigh.
 - Ponderings set aside from published notes for want of an occasion can
   be found only from the private notes, working by working, and are
   looked for after this change lands.
