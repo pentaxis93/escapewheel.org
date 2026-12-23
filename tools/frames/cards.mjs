@@ -144,7 +144,10 @@ function card(job) {
 </script>`;
 }
 
-const routes = {};
+// The site's faces are optional: one that misses a page's first layout is never
+// used on it. A card is drawn once, so its pages wait for their faces.
+const sheet = (await readFile(join(site, "assets/site.css"), "utf8")).replaceAll("font-display: optional", "font-display: block");
+const routes = { "/assets/site.css": () => ["text/css", sheet] };
 jobs.forEach((job, i) => { routes[`/__card/${i}`] = async () => ["text/html; charset=utf-8", card(job)]; });
 const server = await serve(site, { routes });
 const browser = await chromium.launch({ channel: "chromium" });
