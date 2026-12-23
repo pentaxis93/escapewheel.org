@@ -6,7 +6,7 @@ book of magic written in the dials of Wear OS watches and in songs.
 A *working* begins with a wish, the name of a state in a single line
 without a verb. Its letters, reduced by a rule, give a mark, or *sigil*.
 The mark takes the form of a watch face and, in many workings, of a song
-as well. In [Interval](https://escapewheel.org/entries/6-interval/), the
+as well. In [Interval](https://escapewheel.org/entries/interval/), the
 letters of *EACH NOTE DISTINCT* give the widths of nine bars across the
 lower part of the dial. The bars light blue, one by one. In the song,
 *Clear Across the Room*, the same letters give the number of words in
@@ -130,16 +130,16 @@ or *stations*, at the center, the Hub, and in the four Quarters of
 the compass. Several workings can share a station. At Strength,
 Panthera names the strength of a tiger and Marrow names animal vitality.
 
-A working's page is its *entry*. Of the 25 faces here, 24 have places
+A working's page is its *entry*. Of the 26 faces here, 25 have places
 at the Hub. Unison's station is still unknown. Each entry shows its
 face running to the browser's clock, gives the wish and the account
 of its formulation, and holds the Field notes where there are any.
-Thirteen entries have songs, free to hear beside the faces.
+Fourteen entries have songs, free to hear beside the faces.
 
 [Method](https://escapewheel.org/method/) gives the two ways of
 reducing a wish to a mark. The [Philosophy essays](https://escapewheel.org/philosophy/)
 give the Wheel's account of its practice, and the
-[glossary](https://escapewheel.org/glossary/) gives 155 terms, with
+[glossary](https://escapewheel.org/glossary/) gives 161 terms, with
 sources for those borrowed from traditions. Each page of text has a
 Markdown copy, and [llms.txt](https://escapewheel.org/llms.txt) indexes
 the site for agents.
@@ -147,7 +147,7 @@ the site for agents.
 The [entries here](entries/) hold one section more. The *Morphology*
 in each entry's `crafting.md` gives the rules by which the letters
 entered the dial and, where there is a song, the music.
-[Interval's Morphology](entries/6-interval/crafting.md) gives the
+[Interval's Morphology](entries/interval/crafting.md) gives the
 steps between the letters, the width of each bar, and the word counts
 of the lyric. The site leaves this section in the source.
 
@@ -329,10 +329,10 @@ this form serves: “Tincture” by pentaxis93, from
 
 | Path | What it holds |
 |---|---|
-| `entries/<n>-<face>/` | One published entry, with `entry.toml` and a Markdown file for each section; a song that answers a closed face takes its own name in place of the face's. `crafting.md` holds the Morphology, kept in the source alone. |
+| `entries/<face>/` | One published entry, with `entry.toml` and a Markdown file for each section; a song that answers a closed face takes its own name in place of the face's. `crafting.md` holds the Morphology, kept in the source alone. |
 | `faces/<face>/` | One of the 26 kept WFF version 4 faces: its unpacked tree, its manifest with the package's SHA-256, and any evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting, the session in which the copy is made. |
 | `library/` | The Wheel's library of source texts: a directory for each text with its record, its words, and its figures. The shelves are `site/copy/library.md`. [docs/library.md](docs/library.md) gives the routine that fills a shelf, and [docs/site.md](docs/site.md#the-library) the files. |
-| `wheel/` | The Escape Wheel's 25 prayers and their manifest, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
+| `wheel/` | The Escape Wheel's 26 prayers and their manifest, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
 | `design/` | The design system's tokens, components, fonts, mark, icons, and specimen ([design/README.md](design/README.md)). |
 | `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
 | `site/` | The site's settings, page template, copy, glossary, and scripts for the faces, search, sharing, and statistics. `site.toml` names the paths at which the host serves audio and [counts](docs/site.md#statistics). `site/wheel/` gives the Hub and the four Quarters, their anchor seeds, passes, and stations in order. `site/tags.toml` gives the display forms of tags whose wording differs from their names in the source. |

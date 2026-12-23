@@ -88,11 +88,15 @@ its entry's routine does instead.
 - **Nothing no longer true stays.** The site keeps no note or line that is
   no longer true, even one that was true when it was written. This is the
   operator's decision of 2 December 2026. Their reason: it confuses, and
-  it serves no purpose to propagate something that was never correct. Its
-  limit, set by the operator the same day: a correction removes or rewords
-  a claim about the Wheel's structure (a station, a place, a relation
-  between faces), and never alters what was seen, felt, or done in a wear;
-  and a correction is made only at the operator's word.
+  it serves no purpose to propagate something that was never correct. The
+  operator set a limit the same day: a correction removed or reworded a
+  claim about the Wheel's structure alone, and was made only at their word.
+  Their decision of 16 December 2026 supersedes that limit
+  ([ADR 0036](adr/0036-published-entries-are-revised-under-change-warrant.md)),
+  since a word for each entry held up routine alignment and could leave a
+  published claim stale when the Map moved. An approved change now carries
+  its stated warrant to revise an entry's published sections, and what was
+  observed in a wear keeps its guard.
   [Correcting a published entry](#correcting-a-published-entry) gives the
   routine. A published entry is also changed by a re-pass of voice, which
   [Passing a published entry again against the voice](#passing-a-published-entry-again-against-the-voice)
@@ -108,20 +112,22 @@ archive's package to its working, then reads the recorded wear and
 Field Notes closes. It gives the hand the exact archive and casting.
 If a close is due, the liaison hears what is missing.
 
-Read the station's name and number from the working and confirm them
-against the Wheel in `site/wheel/`. Use the casting's recorded
-placement and the rules in step 5 for a later casting at the same
-station. The face's name is `face` in the working's `working.toml`, and
-its directory is that name in kebab case. Cupel is `faces/cupel/` and
-`entries/6-cupel/`.
+The working's `working.toml` gives both of its places. `station` is the
+slug of the station it was cast for, which must be a station of the Map in
+`site/wheel/`, and `thread` is its number on the Thread, which it was given
+when it was cast and keeps ([site.md](site.md#an-entry)). The station's
+`№` number is read from the Map and is written nowhere, since it moves
+when a station is placed before it. Use the casting's recorded placement
+and the rules in step 5 for a later casting at the same station. The
+face's name is `face` in the same file, and its directory is that name in
+kebab case. Cupel is `faces/cupel/` and `entries/cupel/`.
 
-The working's folder in `sigil-workings` is named by the station's number
-and name, as `<number>-<name>`. A later casting's folder ends in its
-casting's number as well, as `<number>-<name>-2` for the second face cast
-at a station, and that whole name is the folder's name wherever this
-routine writes `<number>-<name>`. The entry's directory is still
-`entries/<number>-<face>/`, since a face bears its station's number and no
-mark of its casting.
+The working's folder in `sigil-workings` is named by its station's slug, as
+`separation`. A later casting's folder ends in its place among the
+station's castings as well, as `separation-2` for the second face cast
+there. This routine calls that whole name the casting folder. Take the
+station and the Thread number from `working.toml` alone, never from the
+folder's name: a slug may itself hold a hyphen.
 
 ## 2. Read the working's folder
 
@@ -147,8 +153,8 @@ city's sweep reads only committed working metadata, the close marker,
 and the tree entry ID of the public Field Notes to decide when to
 start a hand.
 
-- `working.toml`: `number`, `working`, `stage`, `face`, `tags`, and
-  `wear_closed`; and, where the working has a song, its `[song]` table.
+- `working.toml`: `station`, `thread`, `working`, `stage`, `face`, `tags`,
+  and `wear_closed`; and, where the working has a song, its `[song]` table.
 - `field-notes.closed`: the operator's close of the public Field Notes.
 - `entry/`: one Markdown file for each section the operator publishes, named
   as this repository names them, and in this site's own form. `crafting.md`
@@ -406,8 +412,8 @@ on the watch and run `seal` again.
 Once the face is kept, write the manifest's `[person]` table by hand, as
 the other faces' are:
 
-- `name`, the face's, and `number`, its station's, as the Wheel gives
-  them;
+- `name`, the face's, and `thread`, its number on the Thread, as
+  `working.toml` gives them;
 - `copy = "original"`, for the package the watch held, or `"re-send"`;
 - `ambient_transition_ms = -1`;
 - `licence_fonts`, one line for each font the face carries, from what
@@ -443,11 +449,11 @@ and its font to that page's open edges.
 ## 5. Write the entry
 
 On a branch named for the change, take the following files from the
-working's `entry/` into `entries/<n>-<face>/`.
+working's `entry/` into `entries/<face>/`.
 
 | The draft's file | The entry's file |
 |---|---|
-| none | For a face with a station, check the station's `line` in `site/wheel/` against the working's station. For a face with no station, use the operator's `apart.toml` record described below. |
+| none | For a face with a station, check that the station its `working.toml` names is on the Map in `site/wheel/`, and that the station's `line` is the working's own ground. For a face with no station, use the operator's `apart.toml` record described below. |
 | `entry/placement.toml` | `line` goes to the top-level keys of `entry.toml`, and each `[[claim]]` to a table of it. Each `[[candidate]]` goes to step 7. |
 | `entry/function.md` | `function.md` |
 | `entry/synthesis.md` | `synthesis.md` |
@@ -537,7 +543,7 @@ beside it. A sentence that fails that reading is left out, or rewritten
 without the failure where it also carries the working's own content, and
 reported under section 10.
 
-`entry.toml` takes `number`, `name`, `face`, the day `published`, and
+`entry.toml` takes `thread`, `name`, `face`, the day `published`, and
 `tags` from `working.toml`, in its order, and `[song]` as above, which
 stands last, after every top-level key and claim. From the
 placement file that checked out in step 2, take `line` after `name`, and
@@ -595,7 +601,7 @@ one. Nothing reads those numbers but Prayer Wheel's own log.
 A new face has a station unless the operator says otherwise. Should the
 operator ever say that a new face is of the Wheel with no station yet, add its
 record at the end of `site/wheel/apart.toml` in place of a station's `faces`
-([site.md](site.md#a-face-with-no-station)), with its `at`, `line`,
+([site.md](site.md#a-face-with-no-station)), with its `cast_at`, `line`,
 `text`, and `note` in the operator's words, and its prayer's line at the
 end of the manifest. That is done at the operator's word alone: the
 routine never puts a face there by its own judgment.
@@ -628,7 +634,7 @@ Prove the file against the table, and read what it shows:
 ```sh
 target/bin/site song "$song"
 "$(node tools/frames/ffmpeg-path.mjs)" -hide_banner -i "$song" 2>&1 | grep Duration
-grep -c '^\[' entries/<n>-<face>/song.md
+grep -c '^\[' entries/<face>/song.md
 ```
 
 - `site song` accepts the file as [docs/site.md](site.md#what-site-check-and-the-commands-prove)
@@ -681,7 +687,7 @@ just before publishing (section 9), not as the draft is taken: the draft
 may be revised until then, a revised song is a new address, and only
 weforge-infra's written procedure takes a placed song out. The placing
 does not prove the song served: `target/bin/site song --served
-<n>-<face>` fetches it whole from the live site and compares its
+<face>` fetches it whole from the live site and compares its
 hash and size with the entry's, and `site publish` asks for it again.
 
 To hear a draft's song before it is placed, `site preview --audio
@@ -748,7 +754,7 @@ Attach step, and no routine guesses.
 
 Record each candidate that waits, unresolved or unattached, once, as a
 `[[gap]]` in `site/concept-gaps.toml` with its `kind`, the entry's `path`,
-`/entries/<n>-<face>/`, and its `candidate`, by the
+`/entries/<face>/`, and its `candidate`, by the
 [gap format](site.md#operations-gaps-and-notices). One that an earlier
 intake queued stands as it is, since the check refuses a gap written twice,
 and the gap of a candidate now attached is removed. Carry the entry through
@@ -825,7 +831,7 @@ seed's canonical `main` ([site.md](site.md#publishing)). Where the entry
 has a song, place it between the two
 ([The song's audio](#the-songs-audio)): `site publish` stops at a song the
 live site does not serve. The entry is live when
-`https://escapewheel.org/entries/<n>-<face>/` serves it; mail the
+`https://escapewheel.org/entries/<face>/` serves it; mail the
 liaison with notification that it is live, giving its address and the glossary pass's report,
 naming any term still unread (step 7). A fix found afterward is a new
 patch, merged and published the same way. Once the live notice is sent,
@@ -872,7 +878,7 @@ At the first retirement alone, record the published stage and address.
 The address goes first so it stays above any table.
 
     sed -i 's/^stage = .*/stage = "published"/' "$w/working.toml"
-    { printf 'entry = "https://escapewheel.org/entries/<n>-<face>/"\n'; cat "$w/working.toml"; } > "$w/working.toml.new"
+    { printf 'entry = "https://escapewheel.org/entries/<face>/"\n'; cat "$w/working.toml"; } > "$w/working.toml.new"
     mv "$w/working.toml.new" "$w/working.toml"
     git add "$w/working.toml"
     git diff --cached --name-status
@@ -931,21 +937,32 @@ Steps 1, 3, 4, and 6 do not apply. The others run as they are, except:
 ## Correcting a published entry
 
 A published entry is corrected by the rule that
-[nothing no longer true stays](#what-holds-for-every-entry), and within its
-limit.
+[nothing no longer true stays](#what-holds-for-every-entry), under
+[ADR 0036](adr/0036-published-entries-are-revised-under-change-warrant.md).
 
-- **The operator's word names the text.** A correction is made only at the
-  operator's word, and that word names what is corrected and how it reads
-  after. It rewords or removes a claim about the Wheel's structure, and
-  never what was seen, felt, or done in a wear.
-- **The entry alone is edited.** The change edits `entries/<n>-<face>/`,
+- **An approved change carries the warrant.** The change says why it revises
+  the entry, and its warrant covers the published sections that reason
+  reaches, and `site/wheel/apart.toml` where it applies. No session corrects
+  an entry on its own judgment.
+- **An observation of a wear is guarded.** What the operator saw, felt, or
+  did in a wear changes only to match the raw record, or at the operator's
+  word. A session's new reading cannot change what was observed.
+- **A second reader reads it before it lands:** a reader other than the
+  session that wrote it, with the published text beside the new and the
+  voice reference at hand.
+- **A place is named, and its number left to the page.** The text names a
+  station, a track, or a pass. The page gives the numbers, which move with
+  the Map.
+- **The entry alone is edited.** The change edits `entries/<face>/`,
   and the Wheel's sources where the correction is of a station's faces,
   and nothing in `sigil-workings`: a working's drafts are not the
   published text, and are not brought level with it.
 - **`corrected` is set** in the entry's `entry.toml` to the day the
   correction goes live, which moves its feed item's `<updated>`
   ([site.md](site.md#the-two-orders)). Where the change reaches `main` on a
-  later day than planned, the day is moved with it.
+  later day than planned, the day is moved with it. Its ID and its published
+  time stay as they were. Enriched metadata and a change of layout alone set
+  no `corrected`.
 - **The links are listed.** Run `sh tools/glossary-links.sh diff`
   ([site.md](site.md#the-commands)) and list in the patch's description
   each term link the correction made or unmade.
@@ -970,7 +987,10 @@ Then check, patch, merge, and publish as steps 8 and 9 give them.
 A published entry may be read again against the voice reference
 (`craft/voice/voice.md`) and brought within it. This is a
 re-pass of voice, the operator's decision of 5 December 2026, recorded in
-[ADR 0014](adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md).
+[ADR 0014](adr/0014-the-site-keeps-nothing-that-is-no-longer-true.md). Since
+16 December 2026 it is no longer an exception to the rule for a correction,
+but one change under the same warrant (ADR 0036), and it is held to what
+follows as well.
 
 - **It runs under a design the operator approved,** which names the
   entries it covers and gives its reason. No session passes an entry
