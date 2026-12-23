@@ -12,10 +12,11 @@ revision on 2026-12-23, asked for one mend before approval, and answered the
 operator's six questions as the approver; the revision at `71d1a9cb` made the
 mend. Approved by the liaison on 2026-12-23 at `71d1a9cb`. That is the
 commit as the liaison read it; the branch was then carried onto a newer
-`main` with its content unchanged, which gave its commits new ids. One gate
-is left,
-on publication and not on the plan: no insight goes live until the operator
-has read the specimen's wording.
+`main` with its content unchanged, which gave its commits new ids. The
+operator read the specimen on 2026-12-23 and approved its wording with one
+cut, which this revision carries into sections 3.2 and 3.6 at the liaison's
+word, the approval standing. The gate on publication is met for the
+specimen's insights.
 
 Sources: escapewheel.org at `4743db22`, read whole where the brief names a
 file; the raw insights and research notes of `sigil-workings` at `d64814cb`,
@@ -189,9 +190,9 @@ The keys:
 - `statement`: one sentence, at most 160 characters, in plain text: the
   conclusion. It is the insight's heading on the page while the insight
   stands.
-- `text`: Markdown, at most 120 words: the evidence, casting by casting, and
-  in a sentence any known weakness of the conclusion, such as a second
-  explanation of what was seen.
+- `text`: Markdown, at most 120 words: the evidence, casting by casting, with
+  anything particular the evidence itself shows that qualifies the
+  conclusion.
 - `rests`: the castings the current wording rests on, each by its face's
   directory under `faces/`.
 - `test`: one sentence, at most 40 words: the site's own proposal of what a
@@ -414,9 +415,11 @@ these readers in the live tree; the plan takes the list as a floor.
   says, so what it concludes across castings may go beyond any of them. It
   reads as a conclusion, and its standing and its test stand beside it: they,
   and not the removal of the conclusion, are the guard against claiming too
-  much. Where the conclusion has a known weakness, the `text` tells it in a
-  sentence. An insight waits only where a casting it rests on is not
-  published.
+  much. The `text` adds no sentence of general caution, such as that a
+  second explanation is possible: the standing and the test carry that work.
+  What says something particular about the evidence stays, as that an earlier
+  entry already names what a later one centers. An insight waits only where a
+  casting it rests on is not published.
 - **No one's wording crosses.** The private files hold the words of the
   operator and of the models. No sentence of a record is a quotation or a
   close rewording of a sentence in them. No voice is named: an insight is the
@@ -783,7 +786,7 @@ asked for one mend before approval, with no second review of the whole.
   An insight is what no single entry says, so under that rule a page could
   only set its entries side by side. Section 3.6 now holds the evidence to
   the entries and lets the conclusion be the Wheel's own, marked by its
-  standing, its test, and any known weakness. The review's finding 13 stands
+  standing and its test. The review's finding 13 stands
   as it was meant: a conclusion must not read as a fact.
 - *A later kind of subject.* Section 3.3 says how one would stand in `about`
   without a new form of record.
@@ -792,6 +795,15 @@ asked for one mend before approval, with no second review of the whole.
   correction.
 - The specimen is rewritten to the mend and read by a second reader beside
   the private files before the operator reads it.
+
+The operator then read the specimen, on 2026-12-23, and approved its wording
+with one cut: a sentence that told a conclusion's possible second
+explanation. Their reason: it only restates what every disciplined scientist
+already understands. The revision the liaison approved had asked for such a
+sentence wherever a conclusion has a known weakness; at the operator's word,
+carried by the liaison, that rule is taken out of sections 3.2 and 3.6, and
+the standing and the test carry its work. With that change the spec stays
+approved and the gate on publication is met for the specimen's insights.
 
 ## 8. Answered from silence
 
