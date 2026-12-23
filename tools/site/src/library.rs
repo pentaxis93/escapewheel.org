@@ -11,6 +11,7 @@ use serde::Deserialize;
 use toml::value::Datetime;
 use url::Url;
 
+use crate::assets;
 use crate::check::date;
 use crate::markdown::{self, Reading};
 use crate::source::{Part, Station, one_line, sha256};
@@ -18,6 +19,8 @@ use crate::source::{Part, Station, one_line, sha256};
 /// The library's directory, from the repository's root.
 pub const DIR: &str = "library";
 const SHELVES: &str = "library/shelves.toml";
+/// Where a rendering's manifest names the library's figures.
+const FIGURES: &str = "assets/library/";
 const RECORD: &str = "text.toml";
 const WORDS: &str = "text.md";
 /// The most a reading text's Markdown may weigh: one page.
@@ -219,6 +222,18 @@ pub enum Status {
 }
 
 impl Status {
+    /// As a record writes it.
+    #[must_use]
+    pub fn name(self) -> &'static str {
+        match self {
+            Status::PublicDomain => "public-domain",
+            Status::Cc0 => "cc0",
+            Status::CcBy => "cc-by",
+            Status::CcBySa => "cc-by-sa",
+            Status::NotOpen => "not-open",
+        }
+    }
+
     /// Whether the license asks for its version, its deed, and a credit.
     #[must_use]
     pub fn attributed(self) -> bool {
@@ -247,6 +262,18 @@ pub enum ReadAgainst {
     Unverified,
 }
 
+impl ReadAgainst {
+    /// As a record writes it.
+    #[must_use]
+    pub fn name(self) -> &'static str {
+        match self {
+            ReadAgainst::PageImages => "page-images",
+            ReadAgainst::KeyedTranscription => "keyed-transcription",
+            ReadAgainst::Unverified => "unverified",
+        }
+    }
+}
+
 /// A figure cut from a page image, which words cannot carry.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -272,6 +299,23 @@ pub struct Passage {
     /// The stations it bears on, each as `<domain>#<anchor>`.
     #[serde(default)]
     pub stations: Vec<String>,
+}
+
+/// Where a passage of the text `name` is found: a held text's address on the
+/// site, and a locator's reference with its external address where it has one.
+fn place(name: &str, passage: &Passage) -> String {
+    let cite = &passage.cite;
+    match (&passage.at, &passage.url) {
+        (Some(at), _) => {
+            let to = passage
+                .to
+                .as_ref()
+                .map_or_else(String::new, |to| format!(" to #{to}"));
+            format!("/{DIR}/{name}/#{at}{to}  {cite}")
+        }
+        (None, Some(url)) => format!("{name}, {cite}  {url}"),
+        (None, None) => format!("{name}, {cite}"),
+    }
 }
 
 /// Reads the library under `root`, with every rule it breaks. The passes a
@@ -961,7 +1005,189 @@ enum Address<'a> {
     Text(&'a str),
 }
 
+/// What `site library` is asked to print.
+#[derive(Debug, Clone, Copy)]
+pub enum Ask<'a> {
+    /// Every shelf, or the one named.
+    Shelves(Option<&'a str>),
+    /// The passages that bear on one station, as `<domain>#<anchor>`.
+    Station(&'a str),
+}
+
+/// The report `site library` prints: the library under `root` as `ask` has it,
+/// and its weight in the rendering at `rendered`, where one is given. It reads
+/// and writes nothing. It holds the library to its own rules, and leaves the
+/// site's links into it to `site check`.
+pub fn report(root: &Path, ask: Ask, rendered: Option<&Path>) -> Result<Vec<String>, Vec<String>> {
+    let (parts, mut problems) = crate::source::parts(root);
+    let (library, found) = load(root, &parts);
+    problems.extend(found);
+    if !problems.is_empty() {
+        return Err(problems);
+    }
+    let fail = |why: String| vec![format!("site library: {why}")];
+    let mut out = match ask {
+        Ask::Shelves(None) => {
+            if library.shelves.is_empty() {
+                vec!["site library: no shelf".to_owned()]
+            } else {
+                library
+                    .shelves
+                    .iter()
+                    .flat_map(|shelf| library.shelf_lines(shelf))
+                    .collect()
+            }
+        }
+        Ask::Shelves(Some(id)) => {
+            let shelf = library
+                .shelves
+                .iter()
+                .find(|shelf| shelf.id == id)
+                .ok_or_else(|| fail(format!("no shelf is named {id}")))?;
+            library.shelf_lines(shelf)
+        }
+        Ask::Station(key) => {
+            if station(&parts, key).is_none() {
+                return Err(fail(format!(
+                    "{key} names no station, as <domain>#<anchor>"
+                )));
+            }
+            library.station_lines(key)
+        }
+    };
+    out.push(match rendered {
+        None => "site library: rendered size not measured".to_owned(),
+        Some(dir) => {
+            let (pages, figures) = weigh(dir).map_err(fail)?;
+            format!(
+                "site library: rendered size {} bytes ({pages} in pages and twins, {figures} in figures)",
+                pages + figures
+            )
+        }
+    });
+    Ok(out)
+}
+
+/// The bytes of the library in the rendering at `dir`: of its pages and twins,
+/// and of the figures that rendering's asset manifest names. A figure carried
+/// from an earlier rendering stands in the directory and not in the manifest.
+fn weigh(dir: &Path) -> Result<(u64, u64), String> {
+    let size = |path: PathBuf| match fs::symlink_metadata(&path) {
+        Ok(meta) if meta.is_file() => Ok(meta.len()),
+        Ok(_) => Err(format!("{}: is not a file", path.display())),
+        Err(e) => Err(format!("{}: {e}", path.display())),
+    };
+    size(dir.join("index.html"))?;
+    let manifest = dir.join(assets::MANIFEST);
+    let addresses: assets::Addresses = fs::read_to_string(&manifest)
+        .map_err(|e| e.to_string())
+        .and_then(|t| serde_json::from_str(&t).map_err(|e| e.to_string()))
+        .map_err(|e| format!("{}: {e}", manifest.display()))?;
+
+    let mut pages = 0;
+    let top = dir.join(DIR);
+    if top.exists() {
+        for rel in assets::files(&top)? {
+            if rel.ends_with(".html") || rel.ends_with(".md") {
+                pages += size(top.join(rel))?;
+            }
+        }
+    }
+
+    // Two names with the same bytes may share one address.
+    let current: BTreeSet<&String> = addresses
+        .iter()
+        .filter(|(name, _)| name.starts_with(FIGURES))
+        .map(|(_, address)| address)
+        .collect();
+    let mut figures = 0;
+    for address in current {
+        let inside = address
+            .strip_prefix(FIGURES)
+            .is_some_and(|rest| rest.split('/').all(|part| !matches!(part, "" | "." | "..")));
+        if !inside {
+            return Err(format!(
+                "{}: {address} is no address below {FIGURES}",
+                manifest.display()
+            ));
+        }
+        figures += size(dir.join(address))?;
+    }
+    Ok((pages, figures))
+}
+
 impl Library {
+    /// A shelf's lines in the report: its unit, then each text in the order
+    /// it lists them.
+    fn shelf_lines(&self, shelf: &Shelf) -> Vec<String> {
+        let unit = match (shelf.unit, &shelf.domain, &shelf.pass) {
+            (Unit::Apex, ..) => "apex".to_owned(),
+            (Unit::Reference, ..) => "reference".to_owned(),
+            (Unit::Pass, domain, pass) => format!(
+                "pass, {}, {}",
+                domain.as_deref().unwrap_or_default(),
+                pass.as_deref().unwrap_or_default()
+            ),
+        };
+        let mut out = vec![format!("{} ({unit})", shelf.id)];
+        for listed in &shelf.texts {
+            let Some(text) = self.texts.get(&listed.text) else {
+                continue;
+            };
+            let record = &text.record;
+            let license = &record.license;
+            let held = if record.text.is_some() {
+                "held"
+            } else {
+                "locator"
+            };
+            let mut line = format!(
+                "  {}  {held}, {}, rights reviewed {}",
+                listed.text,
+                license.status.name(),
+                license.checked
+            );
+            if let Some(until) = &license.until {
+                line.push_str(&format!(", until {until}"));
+            }
+            if let Some(words) = &record.text {
+                line.push_str(&format!(
+                    ", read against {}, extent {}",
+                    words.checked.name(),
+                    words.extent
+                ));
+            }
+            out.push(line);
+            out.extend(record.passages.iter().map(|passage| {
+                let mut line = format!("    {}", place(&listed.text, passage));
+                if !passage.stations.is_empty() {
+                    line.push_str(&format!("  stations: {}", passage.stations.join(", ")));
+                }
+                line
+            }));
+        }
+        out
+    }
+
+    /// Each passage that bears on the station `key`, once, in the order of the
+    /// shelves and their texts. A text on two shelves is read at the first.
+    fn station_lines(&self, key: &str) -> Vec<String> {
+        let mut seen = BTreeSet::new();
+        self.shelves
+            .iter()
+            .flat_map(|shelf| &shelf.texts)
+            .filter(|listed| seen.insert(listed.text.as_str()))
+            .filter_map(|listed| Some((&listed.text, self.texts.get(&listed.text)?)))
+            .flat_map(|(name, text)| {
+                text.record
+                    .passages
+                    .iter()
+                    .filter(|passage| passage.stations.iter().any(|station| station == key))
+                    .map(|passage| place(name, passage))
+            })
+            .collect()
+    }
+
     /// Holds every link to the library to what it holds, matches every
     /// citation to the text it cites, and lists what rests on each. A link
     /// on `origin`, the site's own, is read as one written from the root.

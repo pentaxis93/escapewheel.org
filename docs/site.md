@@ -1949,8 +1949,10 @@ library, which `site check` holds.
 
 `--rendered <dir>` adds the library's weight in a rendering already made: the
 bytes of the pages and twins below `library/`, and of the figures the
-rendering's asset manifest names under `assets/library/`. Without it, the
-report says that the size was not measured. It renders nothing.
+rendering's asset manifest names under `assets/library/`. A figure the
+rendering carries from an earlier one is not counted. A directory without an
+`index.html` and a readable manifest is refused. Without the flag, the report
+says that the size was not measured. It renders nothing.
 
 ## The voice
 
