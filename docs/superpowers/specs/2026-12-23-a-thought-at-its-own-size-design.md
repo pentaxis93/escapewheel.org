@@ -132,6 +132,14 @@ The loss of ponderings sat in the choosing step, as the brief supposed:
 the voice alone admitted them with doubt, and the skill's step set them
 aside.
 
+The table is of the text before the review. On the text as mended after
+it, three writers to a cell again: Gossamer's material gave the same
+sentence 3 of 3 from the reference alone and 3 of 3 with
+`field-notes-voice`, each keeping the teacher's name; Tide Basin's gave
+title, chapter, pages, and the book's own link 3 of 3, without the
+publisher's name; and the choosing sent the pondering on 3 of 3 and set
+the habitual effect aside 3 of 3.
+
 ## The review
 
 One round, by a model of another family, read-only, on the branch at
