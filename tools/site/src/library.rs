@@ -9,9 +9,11 @@ use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
 use toml::value::Datetime;
+use url::Url;
 
 use crate::check::date;
-use crate::source::{Part, one_line, sha256};
+use crate::markdown::{self, Reading};
+use crate::source::{Part, Station, one_line, sha256};
 
 /// The library's directory, from the repository's root.
 pub const DIR: &str = "library";
@@ -30,6 +32,46 @@ pub struct Library {
     pub shelves: Vec<Shelf>,
     /// Each text, by its directory's name.
     pub texts: BTreeMap<String, Text>,
+    /// The pages of the site that cite each text, by the text's name, each
+    /// address once. [`Library::cite`] fills it.
+    pub rests: BTreeMap<String, Vec<Rest>>,
+}
+
+/// What on the site cites a text.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Citer {
+    /// A domain's telling, or the layers on its page.
+    Domain,
+    Seed,
+    /// A pass's own text.
+    Pass,
+    Station,
+    Term,
+    Entry,
+    Essay,
+    /// Another page of the site's copy.
+    Page,
+}
+
+/// A place on the site that cites a text.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Rest {
+    pub citer: Citer,
+    pub name: String,
+    /// Its page's address, with the fragment where it has one.
+    pub path: String,
+}
+
+/// A link or a recorded source in the site's sources.
+#[derive(Debug, Clone)]
+pub struct Citation {
+    /// Where it is written, as a problem names it.
+    pub at: String,
+    pub url: String,
+    /// A recorded source's `cite`; a link in prose has none.
+    pub cite: Option<String>,
+    /// What shows it, where a page does and its lists name it.
+    pub shown: Option<Rest>,
 }
 
 impl Library {
@@ -90,6 +132,8 @@ pub struct Text {
     pub record: Record,
     /// The reading text, where the text is held.
     pub words: Option<String>,
+    /// The reading text's headings and figures, as the check read them.
+    pub reading: Reading,
 }
 
 /// `text.toml`.
@@ -263,7 +307,7 @@ pub fn load(root: &Path, parts: &[Part]) -> (Library, Vec<String>) {
             (_, Kind::Link) => problems.push(format!("{at}: a symbolic link is not read")),
             ("shelves.toml", Kind::File) => shelves = Some(path),
             ("texts", Kind::Dir) => {
-                texts(&path, &mut names, &mut library.texts, &mut problems);
+                texts(&path, parts, &mut names, &mut library.texts, &mut problems);
             }
             ("tables", Kind::Dir) => {
                 for (child, path, kind) in children(&path, &at, &mut problems) {
@@ -408,6 +452,7 @@ fn hex(value: &str) -> bool {
 /// The texts under `dir`, which is `library/texts`.
 fn texts(
     dir: &Path,
+    parts: &[Part],
     names: &mut BTreeSet<String>,
     texts: &mut BTreeMap<String, Text>,
     problems: &mut Vec<String>,
@@ -440,7 +485,7 @@ fn texts(
                 "{at}: a text's name is lowercase ASCII words and digits joined by single hyphens"
             ));
         }
-        if let Some(text) = text(&path, &at, problems) {
+        if let Some(text) = text(&path, &at, parts, problems) {
             texts.insert(name.clone(), text);
         }
         names.insert(name);
@@ -448,7 +493,7 @@ fn texts(
 }
 
 /// One text's directory: its record, and the files the record accounts for.
-fn text(dir: &Path, at: &str, problems: &mut Vec<String>) -> Option<Text> {
+fn text(dir: &Path, at: &str, parts: &[Part], problems: &mut Vec<String>) -> Option<Text> {
     let mut files = BTreeMap::new();
     for (name, path, kind) in children(dir, at, problems) {
         match kind {
@@ -500,6 +545,9 @@ fn text(dir: &Path, at: &str, problems: &mut Vec<String>) -> Option<Text> {
                     if hash != figure.sha256 {
                         problems.push(format!("{at}: its sha256 is {hash}, not the record's"));
                     }
+                    if let Err(e) = whole_png(&bytes) {
+                        problems.push(format!("{at}: is not a whole PNG: {e}"));
+                    }
                 }
                 Some(Err(e)) => problems.push(format!("{at}: {e}")),
                 None => problems.push(format!("{at}: is missing")),
@@ -511,7 +559,111 @@ fn text(dir: &Path, at: &str, problems: &mut Vec<String>) -> Option<Text> {
             "{at}/{name}: the record accounts for no such file; a text cited by locator holds {RECORD} alone"
         ));
     }
-    Some(Text { record, words })
+    let reading = words.as_deref().map_or_else(Reading::default, |words| {
+        addressed(words, &record, &format!("{at}/{WORDS}"), problems)
+    });
+    for (i, passage) in record.passages.iter().enumerate() {
+        let at = format!("{at_record}: passage {}", i + 1);
+        if words.is_some() {
+            range(passage, &reading, &at, problems);
+        }
+        for key in &passage.stations {
+            if station(parts, key).is_none() {
+                problems.push(format!(
+                    "{at}: {key} names no station, as <domain>#<anchor>"
+                ));
+            }
+        }
+    }
+    Some(Text {
+        record,
+        words,
+        reading,
+    })
+}
+
+/// That a PNG's bytes decode to their end.
+fn whole_png(bytes: &[u8]) -> Result<(), String> {
+    let mut reader = png::Decoder::new(std::io::Cursor::new(bytes))
+        .read_info()
+        .map_err(|e| e.to_string())?;
+    let size = reader
+        .output_buffer_size()
+        .ok_or("the image is too large")?;
+    reader
+        .next_frame(&mut vec![0; size])
+        .map_err(|e| e.to_string())?;
+    reader.finish().map_err(|e| e.to_string())
+}
+
+/// A reading text's headings and figures, held to the addresses' rules and
+/// to the record's figures, each of which it places once.
+fn addressed(words: &str, record: &Record, at: &str, problems: &mut Vec<String>) -> Reading {
+    let (reading, found) = markdown::reading(words);
+    problems.extend(found.into_iter().map(|problem| format!("{at}: {problem}")));
+    let mut ids = BTreeSet::new();
+    for heading in &reading.headings {
+        let id = &heading.id;
+        if !hyphened(id, lower_or_digit) {
+            problems.push(format!(
+                "{at}: #{id}: an id is lowercase ASCII letters and digits joined by single hyphens"
+            ));
+        }
+        if !ids.insert(id) {
+            problems.push(format!("{at}: #{id} is another heading's id"));
+        }
+        if record.retired.contains(id) {
+            problems.push(format!("{at}: #{id} is retired, and is not used again"));
+        }
+    }
+    let mut placed = BTreeSet::new();
+    for figure in &reading.figures {
+        let file = &figure.file;
+        if !record.figures.iter().any(|f| f.file == *file) {
+            problems.push(format!("{at}: the record declares no figure {file}"));
+        }
+        if !placed.insert(file) {
+            problems.push(format!("{at}: {file} is placed twice"));
+        }
+    }
+    for figure in &record.figures {
+        if !placed.contains(&figure.file) {
+            problems.push(format!("{at}: the figure {} is not placed", figure.file));
+        }
+    }
+    reading
+}
+
+/// That a held passage's anchors are headings', the second after the first.
+fn range(passage: &Passage, reading: &Reading, at: &str, problems: &mut Vec<String>) {
+    let mut place = |id: &Option<String>| {
+        let id = id.as_ref()?;
+        let found = reading.headings.iter().position(|h| h.id == *id);
+        if found.is_none() {
+            problems.push(format!("{at}: no heading has the id {id}"));
+        }
+        found
+    };
+    if let (Some(from), Some(to)) = (place(&passage.at), place(&passage.to))
+        && to <= from
+    {
+        problems.push(format!("{at}: `to` names a later address than `at`"));
+    }
+}
+
+/// The station `key` names, as `<domain>#<anchor>`: the domain's slug and the
+/// station's anchor on that domain's page.
+#[must_use]
+pub fn station<'a>(parts: &'a [Part], key: &str) -> Option<&'a Station> {
+    let (domain, anchor) = key.split_once('#')?;
+    parts
+        .iter()
+        .find(|part| part.slug == domain)?
+        .facts
+        .sets
+        .iter()
+        .flat_map(|set| &set.stations)
+        .find(|station| station.anchor() == anchor)
 }
 
 /// A held text's reading text, held to its size, its line endings, and its
@@ -551,6 +703,13 @@ fn reading(path: &Path, record: &Record, at: &str, problems: &mut Vec<String>) -
 fn fields(record: &Record) -> Vec<String> {
     let mut out = Vec::new();
     let held = record.text.is_some();
+    if record
+        .retired
+        .iter()
+        .any(|id| !hyphened(id, lower_or_digit))
+    {
+        out.push("retired lists ids, lowercase words and digits joined by hyphens".to_owned());
+    }
     let line = |key: &str, value: Option<&str>, out: &mut Vec<String>| {
         if value.is_some_and(|value| !plain(value)) {
             out.push(format!("{key} is one plain line"));
@@ -790,5 +949,128 @@ fn pass(shelf: &Shelf, parts: &[Part], at: &str, problems: &mut Vec<String>) {
         .any(|set| set.group.as_deref() == Some(pass))
     {
         problems.push(format!("{at}: domain {domain} has no pass named {pass}"));
+    }
+}
+
+/// Where a link leads, as the library answers it.
+enum Address<'a> {
+    /// Outside the library.
+    Elsewhere,
+    /// The Library's page, or a shelf's.
+    Index,
+    Text(&'a str),
+}
+
+impl Library {
+    /// Holds every link to the library to what it holds, matches every
+    /// citation to the text it cites, and lists what rests on each. A link
+    /// on `origin`, the site's own, is read as one written from the root.
+    pub fn cite(&mut self, citations: &[Citation], origin: &str) -> Vec<String> {
+        let mut problems = Vec::new();
+        let Ok(site) = Url::parse(origin).or_else(|_| Url::parse("https://site.invalid")) else {
+            return problems;
+        };
+        let mut rests: BTreeMap<String, Vec<Rest>> = BTreeMap::new();
+        for citation in citations {
+            let (at, url) = (&citation.at, &citation.url);
+            let text = match self.address(url, &site) {
+                Ok(Address::Text(name)) => name,
+                Ok(Address::Index) => continue,
+                Ok(Address::Elsewhere) => {
+                    let found = self.cited(url, citation.cite.as_deref());
+                    match found[..] {
+                        [] => continue,
+                        [name] => name,
+                        _ => {
+                            problems.push(format!(
+                                "{at}: {url} is cited as more than one text: {}",
+                                found.join(", ")
+                            ));
+                            continue;
+                        }
+                    }
+                }
+                Err(why) => {
+                    problems.push(format!("{at}: links to {url}: {why}"));
+                    continue;
+                }
+            };
+            if let Some(shown) = &citation.shown {
+                let of = rests.entry(text.to_owned()).or_default();
+                if !of.iter().any(|rest| rest.path == shown.path) {
+                    of.push(shown.clone());
+                }
+            }
+        }
+        self.rests = rests;
+        problems
+    }
+
+    /// The texts whose `cited_as` matches `url`: by its beginning, and, where
+    /// the entry gives words, by a recorded source's `cite` holding them.
+    fn cited(&self, url: &str, cite: Option<&str>) -> Vec<&str> {
+        let cite = cite.map(str::to_lowercase);
+        self.texts
+            .iter()
+            .filter(|(_, text)| {
+                text.record.cited_as.iter().any(|entry| {
+                    url.starts_with(&entry.url)
+                        && entry.cite.as_ref().is_none_or(|words| {
+                            cite.as_ref()
+                                .is_some_and(|cite| cite.contains(&words.to_lowercase()))
+                        })
+                })
+            })
+            .map(|(name, _)| name.as_str())
+            .collect()
+    }
+
+    /// What of the library `url` leads to, or why it leads nowhere in it.
+    fn address(&self, url: &str, site: &Url) -> Result<Address<'_>, String> {
+        let parsed = if url.starts_with('/') {
+            site.join(url)
+        } else {
+            Url::parse(url)
+        };
+        let Some(parsed) = parsed.ok().filter(|u| u.origin() == site.origin()) else {
+            return Ok(Address::Elsewhere);
+        };
+        let path = parsed.path();
+        if path == "/library/" {
+            return if self.shelves.is_empty() {
+                Err("the library holds no shelf, and has no page".to_owned())
+            } else {
+                Ok(Address::Index)
+            };
+        }
+        let none = || Err("the library has no such page".to_owned());
+        if path == "/library" {
+            return none();
+        }
+        let Some(rest) = path.strip_prefix("/library/") else {
+            return Ok(Address::Elsewhere);
+        };
+        let Some(rest) = rest.strip_suffix('/') else {
+            return none();
+        };
+        if let Some(id) = rest.strip_prefix("shelves/") {
+            return if self.shelves.iter().any(|shelf| shelf.id == id) {
+                Ok(Address::Index)
+            } else {
+                none()
+            };
+        }
+        let Some((name, text)) = self.texts.get_key_value(rest) else {
+            return none();
+        };
+        if let Some(id) = parsed.fragment().filter(|id| !id.is_empty()) {
+            if text.record.retired.iter().any(|retired| retired == id) {
+                return Err(format!("the passage #{id} is retired"));
+            }
+            if !text.reading.headings.iter().any(|h| h.id == id) {
+                return Err(format!("the text has no passage #{id}"));
+            }
+        }
+        Ok(Address::Text(name))
     }
 }

@@ -3,6 +3,7 @@
 
 use std::cell::RefCell;
 use std::collections::BTreeSet;
+use std::ops::Range;
 
 use pulldown_cmark::{CowStr, Event, Options, Parser, Tag, TagEnd, html};
 
@@ -478,6 +479,139 @@ pub fn destinations(text: &str) -> Vec<String> {
             _ => None,
         })
         .collect()
+}
+
+/// The options a library's reading text is parsed under: the one place a
+/// heading carries its address, as `## IV {#iv}`. Every other text is parsed
+/// with none.
+pub const READING: Options = Options::ENABLE_HEADING_ATTRIBUTES;
+
+/// A division of a reading text, under the address its heading writes.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Heading {
+    pub level: u8,
+    pub id: String,
+    pub words: String,
+}
+
+/// Where a reading text places a figure.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Placed {
+    /// The figure's file.
+    pub file: String,
+    /// The bytes of the paragraph that places it.
+    pub range: Range<usize>,
+}
+
+/// What a reading text holds beside its words, in the order it holds it.
+#[derive(Debug, Clone, Default)]
+pub struct Reading {
+    pub headings: Vec<Heading>,
+    pub figures: Vec<Placed>,
+}
+
+const FIGURE: &str = "a figure is placed by {{figure: <file>}} alone, as a paragraph of its own, and {{ stands nowhere else";
+
+/// The figure a paragraph places, where it is a figure's token and no more.
+fn placed(paragraph: &str) -> Option<&str> {
+    paragraph
+        .trim_end()
+        .strip_prefix("{{figure: ")?
+        .strip_suffix("}}")
+        .filter(|file| !file.is_empty() && !file.contains(['{', '}', ' ', '\n']))
+}
+
+/// `text`'s headings and figures, with each thing it holds that a reading
+/// text may not, by its line. The addresses' own rules are the library's.
+#[must_use]
+pub fn reading(text: &str) -> (Reading, Vec<String>) {
+    let mut out = Reading::default();
+    let mut found: Vec<(usize, &str)> = Vec::new();
+    // The page sets its title as its one level-1 heading.
+    let mut above = 1;
+    let mut heading: Option<Heading> = None;
+    let mut depth = 0_usize;
+    for (event, range) in Parser::new_ext(text, READING).into_offset_iter() {
+        match &event {
+            Event::Start(Tag::HtmlBlock) | Event::InlineHtml(_) => {
+                found.push((range.start, "a reading text holds no raw HTML"));
+            }
+            Event::Start(Tag::Link { .. }) => {
+                found.push((range.start, "a reading text holds no link"));
+            }
+            Event::Start(Tag::Image { .. }) => {
+                found.push((range.start, "a reading text holds no image"));
+            }
+            Event::Start(Tag::Heading {
+                level,
+                id,
+                classes,
+                attrs,
+            }) => {
+                let level = *level as u8;
+                if level < 2 || level > above + 1 {
+                    found.push((
+                        range.start,
+                        "the headings begin at level 2 and skip no level",
+                    ));
+                }
+                above = level.max(2);
+                // An ATX heading that ends in its id, and carries no more.
+                let source = text[range.clone()].trim_end();
+                let written = id.as_deref().filter(|id| {
+                    classes.is_empty()
+                        && attrs.is_empty()
+                        && source.starts_with('#')
+                        && !source.contains('\n')
+                        && source.ends_with(&format!(" {{#{id}}}"))
+                });
+                heading = Some(Heading {
+                    level,
+                    id: written.unwrap_or_default().to_owned(),
+                    words: String::new(),
+                });
+            }
+            Event::Text(words) | Event::Code(words) => {
+                if let Some(heading) = &mut heading {
+                    heading.words.push_str(words);
+                }
+            }
+            Event::End(TagEnd::Heading(_)) => {
+                if let Some(heading) = heading.take() {
+                    // A second block of attributes is left in the words.
+                    if heading.id.is_empty() || heading.words.trim_end().ends_with('}') {
+                        found.push((range.start, "a heading ends in its id, as `## IV {#iv}`"));
+                    } else {
+                        out.headings.push(heading);
+                    }
+                }
+            }
+            Event::Start(Tag::Paragraph) if depth == 0 => {
+                if let Some(file) = placed(&text[range.clone()]) {
+                    out.figures.push(Placed {
+                        file: file.to_owned(),
+                        range: range.clone(),
+                    });
+                }
+            }
+            _ => {}
+        }
+        match event {
+            Event::Start(_) => depth += 1,
+            Event::End(_) => depth = depth.saturating_sub(1),
+            _ => {}
+        }
+    }
+    found.extend(
+        text.match_indices("{{")
+            .filter(|(at, _)| !out.figures.iter().any(|f| f.range.contains(at)))
+            .map(|(at, _)| (at, FIGURE)),
+    );
+    let problems = found
+        .into_iter()
+        .map(|(at, problem)| format!("line {}: {problem}", text[..at].matches('\n').count() + 1))
+        .collect();
+    (out, problems)
 }
 
 /// `text`'s events, once it is known to hold no raw HTML, no image and no

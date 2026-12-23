@@ -4027,3 +4027,530 @@ fn library_is_checked_by_the_render() {
     let problems = site::render::render(s.path(), out.path(), &mode).unwrap_err();
     assert!(problems.iter().any(|p| p.contains(HELD)), "{problems:#?}");
 }
+
+const WORDS: &str = "library/texts/made-book/text.md";
+const TELLING: &str = "site/wheel/0-hub.md";
+
+/// A reading text with its three addresses, a heading inside a fence, which
+/// is no heading, and a figure beside a paragraph.
+const ADDRESSED: &str = "## One {#one}\n\nThe lamp is set on the sill.\n\n### One, two {#one-2}\n\nThe sill is made of slate.\n\n```\n## In a fence {#fenced}\n```\n\n{{figure: lamp.png}}\n\nAfter the figure.\n\n## Two {#two}\n\nThe lamp is lit,\\\nand the sill is warm.\n";
+
+/// A PNG of one gray pixel.
+fn png() -> Vec<u8> {
+    let mut out = Vec::new();
+    let mut encoder = png::Encoder::new(&mut out, 1, 1);
+    encoder.set_color(png::ColorType::Grayscale);
+    encoder.set_depth(png::BitDepth::Eight);
+    let mut writer = encoder.write_header().unwrap();
+    writer.write_image_data(&[128]).unwrap();
+    writer.finish().unwrap();
+    out
+}
+
+/// A site with the made-up library, whose held text is `text` and has the
+/// figure `lamp.png` of `bytes`.
+fn illustrated(text: &str, bytes: &[u8]) -> tempfile::TempDir {
+    let s = shelved();
+    let record = format!(
+        "{}\n[[figure]]\nfile = \"lamp.png\"\nsha256 = \"{}\"\nalt = \"A lamp.\"\ncaption = \"The lamp.\"\n",
+        common::MADE_RECORD,
+        site::source::sha256(bytes),
+    );
+    common::held(s.path(), "made-book", &record, text);
+    fs::write(s.path().join("library/texts/made-book/lamp.png"), bytes).unwrap();
+    s
+}
+
+/// A site with the made-up library, whose held text is `text`.
+fn reading(text: &str) -> tempfile::TempDir {
+    let s = shelved();
+    common::held(s.path(), "made-book", common::MADE_RECORD, text);
+    s
+}
+
+#[test]
+fn library_keeps_the_addresses_and_figures_it_read() {
+    let s = illustrated(ADDRESSED, &png());
+    change(
+        s.path(),
+        HELD,
+        "year = 1801",
+        "year = 1801\nretired = [\"old\"]",
+    );
+    let record = fs::read_to_string(s.path().join(HELD)).unwrap();
+    write(
+        s.path(),
+        HELD,
+        &format!(
+            "{record}\n[[passage]]\nat = \"one-2\"\nto = \"two\"\ncite = \"1.2\"\nline = \"The sill.\"\nstations = [\"hub#banishing\", \"hub#strength\"]\n"
+        ),
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    let library = check(s.path()).unwrap().library;
+    let reading = &library.texts["made-book"].reading;
+    let headings: Vec<(u8, &str, &str)> = reading
+        .headings
+        .iter()
+        .map(|h| (h.level, h.id.as_str(), h.words.as_str()))
+        .collect();
+    assert_eq!(
+        headings,
+        [
+            (2, "one", "One"),
+            (3, "one-2", "One, two"),
+            (2, "two", "Two")
+        ]
+    );
+    let figures: Vec<(&str, &str)> = reading
+        .figures
+        .iter()
+        .map(|f| (f.file.as_str(), &ADDRESSED[f.range.clone()]))
+        .collect();
+    assert_eq!(figures.len(), 1);
+    assert_eq!(figures[0].0, "lamp.png");
+    assert_eq!(figures[0].1.trim_end(), "{{figure: lamp.png}}");
+}
+
+#[test]
+fn library_holds_its_headings_to_their_addresses() {
+    for (text, part) in [
+        ("# Title {#title}\n\n## One {#one}\n", "level 2"),
+        ("## One {#one}\n\n# Title {#title}\n", "level 2"),
+        ("### One {#one}\n", "level 2"),
+        ("## One {#one}\n\n#### Deep {#deep}\n", "skip no level"),
+        ("## One\n", "ends in its id"),
+        ("One {#one}\n---\n", "ends in its id"),
+        ("## One {#one} ##\n", "ends in its id"),
+        ("## One {#one .wide}\n", "ends in its id"),
+        ("## One {#one key=value}\n", "ends in its id"),
+        ("## One {.wide}\n", "ends in its id"),
+        ("## One {.wide} {#one}\n", "ends in its id"),
+        ("## One {#One}\n", "lowercase ASCII"),
+        ("## One {#a--b}\n", "lowercase ASCII"),
+        ("## One {#-a}\n", "lowercase ASCII"),
+        ("## One {#a_b}\n", "lowercase ASCII"),
+        ("## One {#one}\n\n## Again {#one}\n", "another heading"),
+    ] {
+        let s = reading(text);
+        refused(s.path(), &[WORDS, part]);
+    }
+    let s = reading("## One {#one}\n\n## Old {#old}\n");
+    change(
+        s.path(),
+        HELD,
+        "year = 1801",
+        "year = 1801\nretired = [\"old\"]",
+    );
+    refused(s.path(), &[WORDS, "#old", "retired"]);
+    library_refuses(
+        HELD,
+        "year = 1801",
+        "year = 1801\nretired = [\"Not an id\"]",
+        &[HELD, "retired"],
+    );
+}
+
+#[test]
+fn library_keeps_markup_and_links_out_of_a_reading_text() {
+    for (markup, part) in [
+        ("A <b>bold</b> word.", "raw HTML"),
+        ("<!-- a comment -->", "raw HTML"),
+        ("<div>\nA block.\n</div>", "raw HTML"),
+        ("A [link](https://example.org/).", "no link"),
+        ("See <https://example.org/>.", "no link"),
+        ("Write to <a@example.org>.", "no link"),
+        ("A [link][to].\n\n[to]: https://example.org/", "no link"),
+        ("![A lamp.](lamp.png)", "no image"),
+    ] {
+        let s = reading(&format!("## One {{#one}}\n\n{markup}\n"));
+        refused(s.path(), &[WORDS, part]);
+    }
+}
+
+#[test]
+fn library_places_each_figure_once_on_a_line_of_its_own() {
+    let placed = "## One {#one}\n\n{{figure: lamp.png}}\n";
+    let s = illustrated(placed, &png());
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    for text in [
+        "## One {#one}\n\n> {{figure: lamp.png}}\n",
+        "## One {#one}\n\n- {{figure: lamp.png}}\n",
+        "## One {#one}\n\nA line.\n{{figure: lamp.png}}\n",
+        "## One {#one}\n\n{{figure: lamp.png}} and more.\n",
+        "## One {#one}\n\n{{ figure: lamp.png }}\n",
+        "## One {#one}\n\n{{figure:lamp.png}}\n",
+        "## One {#one}\n\n{{figur: lamp.png}}\n",
+        "## One {#one}\n\n{{figure: lamp.png}}\n\n`{{`\n",
+        "## A {{figure: lamp.png}} {#a}\n",
+    ] {
+        let s = illustrated(text, &png());
+        refused(s.path(), &[WORDS, "{{figure: <file>}}"]);
+    }
+    for (text, part) in [
+        ("## One {#one}\n\nNo figure.\n", "is not placed"),
+        (
+            "## One {#one}\n\n{{figure: lamp.png}}\n\n{{figure: lamp.png}}\n",
+            "placed twice",
+        ),
+        (
+            "## One {#one}\n\n{{figure: lamp.png}}\n\n{{figure: other.png}}\n",
+            "declares no figure other.png",
+        ),
+    ] {
+        let s = illustrated(text, &png());
+        refused(s.path(), &[WORDS, part]);
+    }
+    let whole = png();
+    for bytes in [&b"not a picture"[..], &whole[..whole.len() / 2]] {
+        let s = illustrated(placed, bytes);
+        refused(s.path(), &["library/texts/made-book/lamp.png", "PNG"]);
+    }
+}
+
+#[test]
+fn library_passages_name_addresses_and_stations_that_are() {
+    let passage = |more: &str| {
+        let s = reading(common::MADE_TEXT);
+        let record = fs::read_to_string(s.path().join(HELD)).unwrap();
+        write(
+            s.path(),
+            HELD,
+            &format!("{record}\n[[passage]]\ncite = \"1\"\nline = \"More.\"\n{more}"),
+        );
+        s
+    };
+    for (more, part) in [
+        ("at = \"nowhere\"\n", "nowhere"),
+        ("at = \"one\"\nto = \"nowhere\"\n", "nowhere"),
+        ("at = \"one-2\"\nto = \"one\"\n", "later"),
+        ("at = \"one\"\nto = \"one\"\n", "later"),
+        (
+            "at = \"one\"\nstations = [\"hub#nowhere\"]\n",
+            "hub#nowhere",
+        ),
+        (
+            "at = \"one\"\nstations = [\"nowhere#banishing\"]\n",
+            "nowhere#banishing",
+        ),
+        ("at = \"one\"\nstations = [\"banishing\"]\n", "banishing"),
+    ] {
+        let s = passage(more);
+        refused(s.path(), &[HELD, "passage 1", part]);
+    }
+    library_refuses(
+        LOCATOR,
+        "cite = \"chapter 3\"",
+        "cite = \"chapter 3\"\nstations = [\"hub#nowhere\"]",
+        &[LOCATOR, "hub#nowhere"],
+    );
+}
+
+/// A made-up Wheel of two parts with a seed, beside the made-up library.
+fn cited() -> tempfile::TempDir {
+    let s = shelved();
+    common::parts(
+        s.path(),
+        &[
+            (
+                "0-hub",
+                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\ngroup = \"Pass 1 · The body\"\n\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nline = \"A made-up line.\"\n",
+                "The hub's telling.\n",
+            ),
+            (
+                "1-far",
+                "label = \"Quarter I\"\nname = \"Far currents\"\ntheme = \"Made up\"\n\n[[seed]]\nname = \"Ember\"\nline = \"A made-up seed.\"\nsource = { cite = \"The Made Book, I\", url = \"https://books.example.org/volume#i\" }\n\n[[set]]\n\n[[set.station]]\nname = \"Water\"\nseq = 1\n",
+                "The far telling.\n",
+            ),
+        ],
+    );
+    s
+}
+
+/// Records that the site cites `record`'s text at `url`, where the source's
+/// `cite` holds `words`.
+fn cited_as(root: &Path, record: &str, url: &str, words: Option<&str>) {
+    let text = fs::read_to_string(root.join(record)).unwrap();
+    let words = words.map_or_else(String::new, |w| format!("cite = \"{w}\"\n"));
+    write(
+        root,
+        record,
+        &format!("{text}\n[[cited_as]]\nurl = \"{url}\"\n{words}"),
+    );
+}
+
+/// Replaces the glossary with one sealed term resting on `sources`, each a
+/// cite and an address.
+fn sourced(root: &Path, sources: &[(&str, &str)]) {
+    let urls: std::collections::BTreeSet<&str> = sources.iter().map(|s| s.1).collect();
+    let links: Vec<String> = urls.iter().map(|url| format!("[here]({url})")).collect();
+    let mut toml = format!(
+        "[[term]]\nname = \"Sillstone\"\nforms = [\"sillstone\"]\ndefinition = \"A made-up stone, known {}.\"\nlineage = \"stoicism\"\n",
+        links.join(" and ")
+    );
+    for (cite, url) in sources {
+        toml.push_str(&format!(
+            "\n[[term.source]]\ncite = \"{cite}\"\nurl = \"{url}\"\nat = \"1\"\nrung = 2\n"
+        ));
+    }
+    common::glossary(root, &toml);
+    let seal = site::glossary::seal(&site::source::glossary(root).unwrap()[0]).unwrap();
+    change(
+        root,
+        "site/glossary.toml",
+        "lineage = \"stoicism\"\n",
+        &format!("lineage = \"stoicism\"\nsealed = \"{seal}\"\n"),
+    );
+    common::readings(
+        root,
+        &format!("# Readings\n\n## Sillstone ({seal})\n\nRead.\n"),
+    );
+}
+
+/// Adds `markdown` at the end of the file at `rel`.
+fn append(root: &Path, rel: &str, markdown: &str) {
+    let text = fs::read_to_string(root.join(rel)).unwrap();
+    write(root, rel, &format!("{text}\n{markdown}\n"));
+}
+
+/// Where the checked library says `text` is cited: each page's address and
+/// the name it is cited under.
+fn rests(root: &Path, text: &str) -> Vec<(String, String)> {
+    let library = check(root).unwrap().library;
+    library.rests.get(text).map_or_else(Vec::new, |rests| {
+        rests
+            .iter()
+            .map(|rest| (rest.path.clone(), rest.name.clone()))
+            .collect()
+    })
+}
+
+#[test]
+fn library_knows_what_cites_each_text() {
+    let s = cited();
+    let volume = "https://books.example.org/volume";
+    cited_as(s.path(), HELD, volume, Some("made book"));
+    cited_as(s.path(), LOCATOR, volume, Some("UNOPENED"));
+    // Recorded sources: a seed's, and a term's of the other work at the
+    // same address.
+    sourced(
+        s.path(),
+        &[("The Unopened Book, 3", &format!("{volume}/3"))],
+    );
+    // Prose: the hub's telling, the method's copy and an essay link a text,
+    // and the far telling links the volume, which alone names no one work.
+    append(s.path(), TELLING, "[The sill](/library/made-book/#one-2).");
+    append(
+        s.path(),
+        "site/copy/method.md",
+        "[The book](https://escapewheel.org/library/made-book/).",
+    );
+    append(
+        s.path(),
+        "site/copy/philosophy.md",
+        "[The lamp](/library/made-book/#one).\n\n# On the lamp {#lamp}\n\n[The lamp](/library/made-book/#one).",
+    );
+    write(
+        s.path(),
+        "site/copy/philosophy.toml",
+        "[lamp]\nline = \"A made-up line.\"\n",
+    );
+    append(
+        s.path(),
+        "site/wheel/1-far.md",
+        &format!("[The volume]({volume}), and `[no link](/library/made-book/)`."),
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    let found = rests(s.path(), "made-book");
+    let paths: Vec<&str> = found.iter().map(|(path, _)| path.as_str()).collect();
+    assert_eq!(
+        paths,
+        [
+            "/wheel/hub/",
+            "/wheel/far/#ember",
+            "/philosophy/",
+            "/philosophy/lamp/",
+            "/method/",
+        ]
+    );
+    assert_eq!(found[1].1, "Ember");
+    assert_eq!(
+        rests(s.path(), "unopened-book"),
+        [("/glossary/#sillstone".to_owned(), "Sillstone".to_owned())]
+    );
+}
+
+#[test]
+fn library_reads_each_page_that_can_cite_it() {
+    let s = cited();
+    let link = "[The book](/library/made-book/).";
+    apart(
+        s.path(),
+        &format!(
+            "heading = \"Apart\"\n\n[[face]]\nface = \"panthera\"\nat = 0\nline = \"A made-up line.\"\ntext = \"{link}\"\nnote = \"{link}\"\n"
+        ),
+    );
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    entry(s.path(), 0, "panthera", "Panthera");
+    write(
+        s.path(),
+        "site/wheel/layers.toml",
+        &format!("title = \"Layers\"\ntext = \"{link}\"\n"),
+    );
+    write(
+        s.path(),
+        "site/copy/door.md",
+        &format!("# Welcome\n\n[The Wheel](/wheel/)\n\n{link}\n"),
+    );
+    common::practice(s.path(), common::PRACTICE_SALE);
+    append(s.path(), "site/copy/practice.md", link);
+    change(
+        s.path(),
+        "site/wheel/0-hub.toml",
+        "line = \"A made-up line.\"\n",
+        &format!("line = \"A made-up line.\"\ntext = \"{link}\"\n"),
+    );
+    change(
+        s.path(),
+        "site/wheel/0-hub.toml",
+        "group = \"Pass 1 · The body\"\n",
+        &format!("group = \"Pass 1 · The body\"\ntext = \"{link}\"\n"),
+    );
+    write(
+        s.path(),
+        "entries/0-salt-and-void/formulation.md",
+        &format!("> {link}\n\nAbout it.\n"),
+    );
+    for copy in ["colophon", "install", "statistics"] {
+        append(s.path(), &format!("site/copy/{copy}.md"), link);
+    }
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    let found = rests(s.path(), "made-book");
+    let paths: std::collections::BTreeSet<&str> =
+        found.iter().map(|(path, _)| path.as_str()).collect();
+    assert_eq!(
+        paths,
+        [
+            "/wheel/hub/#pass-1-the-body",
+            "/wheel/stations/0/",
+            "/entries/0-salt-and-void/",
+            "/colophon/",
+            "/install/",
+            "/statistics/",
+            "/practice/",
+            "/",
+            "/wheel/far/",
+            "/wheel/#apart",
+            "/entries/0-panthera/",
+        ]
+        .into()
+    );
+}
+
+#[test]
+fn library_refuses_a_citation_two_texts_match() {
+    let volume = "https://books.example.org/volume";
+    let s = cited();
+    cited_as(s.path(), HELD, volume, Some("Made"));
+    cited_as(s.path(), LOCATOR, volume, Some("Book"));
+    sourced(s.path(), &[("The Made Book", volume)]);
+    refused(s.path(), &["Sillstone", "made-book", "unopened-book"]);
+    let s = cited();
+    cited_as(s.path(), HELD, volume, None);
+    cited_as(s.path(), LOCATOR, "https://books.example.org/vol", None);
+    change(
+        s.path(),
+        "site/wheel/1-far.toml",
+        &format!("{volume}#i"),
+        "https://books.example.org/other",
+    );
+    append(s.path(), TELLING, &format!("[The volume]({volume})."));
+    refused(s.path(), &[TELLING, "made-book", "unopened-book"]);
+}
+
+#[test]
+fn library_holds_every_link_to_it() {
+    let linking = |url: &str| {
+        let s = cited();
+        change(
+            s.path(),
+            HELD,
+            "year = 1801",
+            "year = 1801\nretired = [\"old\"]",
+        );
+        append(s.path(), TELLING, &format!("[There]({url})."));
+        s
+    };
+    for url in [
+        "/library/",
+        "/library/shelves/made-apex/",
+        "/library/made-book/",
+        "/library/made-book/#one",
+        "/library/unopened-book/",
+        "https://escapewheel.org/library/made-book/#one-2",
+        "https://books.example.org/library/nowhere/",
+        "/librarian/",
+    ] {
+        let s = linking(url);
+        assert_eq!(problems(s.path()), Vec::<String>::new(), "{url}");
+    }
+    for (url, part) in [
+        ("/library", "no such page"),
+        ("/library/nowhere/", "no such page"),
+        ("/library/made-book", "no such page"),
+        ("/library/made-book/index.md", "no such page"),
+        ("/library/shelves/", "no such page"),
+        ("/library/shelves/none/", "no such page"),
+        ("/library/tables/", "no such page"),
+        ("https://escapewheel.org/library/nowhere/", "no such page"),
+        ("/wheel/../library/nowhere/", "no such page"),
+        ("/library/made-book/#three", "no passage #three"),
+        ("/library/made-book/#old", "retired"),
+        ("/library/unopened-book/#one", "no passage #one"),
+    ] {
+        let s = linking(url);
+        refused(s.path(), &[TELLING, url, part]);
+    }
+    // A code block mentions the library and links nothing.
+    let s = cited();
+    append(s.path(), TELLING, "```\n[There](/library/nowhere/)\n```");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    // A definition's link is held as any other is.
+    let s = cited();
+    sourced(s.path(), &[("A source", "https://books.example.org/a")]);
+    change(
+        s.path(),
+        "site/glossary.toml",
+        "A made-up stone",
+        "A [made-up stone](/library/nowhere/)",
+    );
+    refused(
+        s.path(),
+        &["Sillstone", "/library/nowhere/", "no such page"],
+    );
+    // With no library, its own address leads nowhere.
+    let s = site();
+    append(s.path(), "site/copy/method.md", "[The library](/library/).");
+    refused(s.path(), &["site/copy/method.md", "/library/", "no shelf"]);
+}
+
+#[test]
+fn library_lines_are_held_to_the_voice_and_a_sources_words_are_not() {
+    for (rel, old) in [
+        (SHELVES, "A shelf made up for the tests."),
+        (SHELVES, "The lamp and the sill."),
+        (LOCATOR, "Where the lamp is named."),
+    ] {
+        library_refuses(rel, old, "The lamp zorps.", &[rel, "zorps", "clause 1"]);
+    }
+    let s = reading("## Zorps {#one}\n\nThe lamp zorps.\n");
+    change(s.path(), HELD, "The Made Book", "The Zorps");
+    change(
+        s.path(),
+        HELD,
+        "Made up for the tests, 1801",
+        "The zorps edition",
+    );
+    change(s.path(), HELD, "Its maker died", "Its zorps died");
+    change(s.path(), LOCATOR, "chapter 3", "zorps 3");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}

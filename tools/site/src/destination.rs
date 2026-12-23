@@ -9,7 +9,11 @@ use serde::Deserialize;
 
 use crate::check;
 use crate::glossary::LINEAGES;
-use crate::source::{self, Entry, Face, Part, Philosophy, Seed, Set, Song, Station, Term};
+use crate::library::{Citation, Citer, Rest};
+use crate::markdown;
+use crate::source::{
+    self, Apart, Entry, Face, Layers, Part, Philosophy, Seed, Set, Song, Station, Term,
+};
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub enum DestinationId {
@@ -170,6 +174,196 @@ pub(crate) const STATION_INDEX: &str = "/wheel/stations/";
 pub(crate) fn station_path(station: &Station) -> Option<String> {
     station.text.as_ref()?;
     station.seq.map(|seq| format!("{STATION_INDEX}{seq}/"))
+}
+
+/// The sources whose links and recorded sources the pages show.
+pub(crate) struct Shown<'a> {
+    pub parts: &'a [Part],
+    pub layers: Option<&'a Layers>,
+    pub apart: Option<&'a Apart>,
+    pub terms: &'a [Term],
+    pub entries: &'a [(Entry, Option<Face>)],
+    pub philosophy: &'a Philosophy,
+    /// Each general page's copy.
+    pub copy: Vec<PageCopy>,
+}
+
+/// One general page's copy.
+pub(crate) struct PageCopy {
+    /// Where it is written.
+    pub file: String,
+    /// Its page's address and title, where the site has the page.
+    pub page: Option<(&'static str, &'static str)>,
+    pub words: String,
+}
+
+fn shown_as(citer: Citer, name: &str, path: String) -> Option<Rest> {
+    Some(Rest {
+        citer,
+        name: name.to_owned(),
+        path,
+    })
+}
+
+/// The links of the Markdown `words`, written at `at` and shown at `shown`.
+fn prose(out: &mut Vec<Citation>, at: String, shown: Option<Rest>, words: &str) {
+    out.extend(
+        markdown::destinations(words)
+            .into_iter()
+            .map(|url| Citation {
+                at: at.clone(),
+                url,
+                cite: None,
+                shown: shown.clone(),
+            }),
+    );
+}
+
+/// Every link and recorded source in `sources`, each with the page that shows
+/// it. A definition's own links are held and are listed nowhere: a term rests
+/// on its recorded sources.
+pub(crate) fn citations(sources: &Shown<'_>) -> Vec<Citation> {
+    let mut out = Vec::new();
+    for part in sources.parts {
+        let (stem, name, path) = (&part.stem, &part.facts.name, part_path(part));
+        prose(
+            &mut out,
+            format!("site/wheel/{stem}.md"),
+            shown_as(Citer::Domain, name, path.clone()),
+            &part.telling,
+        );
+        let at = format!("site/wheel/{stem}.toml");
+        for seed in &part.facts.seeds {
+            if let Some(source) = &seed.source {
+                let fragment = source::anchor(&seed.name);
+                out.push(Citation {
+                    at: format!("{at}: {}", seed.name),
+                    url: source.url.clone(),
+                    cite: Some(source.cite.clone()),
+                    shown: shown_as(Citer::Seed, &seed.name, format!("{path}#{fragment}")),
+                });
+            }
+        }
+        for (group, sets) in part.groups() {
+            let shown = group.map_or_else(
+                || shown_as(Citer::Domain, name, path.clone()),
+                |group| {
+                    let fragment = source::anchor(group);
+                    shown_as(Citer::Pass, group, format!("{path}#{fragment}"))
+                },
+            );
+            for set in sets {
+                if let Some(text) = &set.text {
+                    prose(&mut out, format!("{at}: a set's text"), shown.clone(), text);
+                }
+                for station in &set.stations {
+                    if let Some(text) = &station.text {
+                        prose(
+                            &mut out,
+                            format!("{at}: the account of {}", station.name),
+                            station_path(station)
+                                .and_then(|path| shown_as(Citer::Station, &station.name, path)),
+                            text,
+                        );
+                    }
+                }
+            }
+        }
+        // The layers stand on every page round the center.
+        if let Some(text) = sources.layers.and_then(|l| l.text.as_ref())
+            && !part.center()
+        {
+            prose(
+                &mut out,
+                format!("site/wheel/{}: its text", source::LAYERS),
+                shown_as(Citer::Domain, name, path.clone()),
+                text,
+            );
+        }
+    }
+    for face in sources.apart.iter().flat_map(|a| &a.faces) {
+        let Some((entry, _)) = sources
+            .entries
+            .iter()
+            .find(|(e, _)| e.facts.face == face.face)
+        else {
+            continue;
+        };
+        let heading = sources.apart.and_then(|a| a.heading.as_deref());
+        let section = heading.map_or_else(String::new, |h| format!("#{}", source::anchor(h)));
+        let at = format!("site/wheel/{}: face {}", source::APART, face.face);
+        prose(
+            &mut out,
+            format!("{at}: its text"),
+            shown_as(Citer::Page, "The Wheel", format!("/wheel/{section}")),
+            &face.text,
+        );
+        prose(
+            &mut out,
+            format!("{at}: its note"),
+            shown_as(Citer::Entry, &entry.facts.name, entry_path(entry)),
+            &face.note,
+        );
+    }
+    for term in sources.terms {
+        let at = format!("site/glossary.toml: {}", term.name);
+        prose(&mut out, at.clone(), None, &term.definition);
+        for source in &term.sources {
+            out.push(Citation {
+                at: at.clone(),
+                url: source.url.clone(),
+                cite: Some(source.cite.clone()),
+                shown: shown_as(
+                    Citer::Term,
+                    &term.name,
+                    format!("/glossary/#{}", term.anchor()),
+                ),
+            });
+        }
+    }
+    for (entry, _) in sources.entries {
+        let shown = shown_as(Citer::Entry, &entry.facts.name, entry_path(entry));
+        for (label, text) in entry.shown() {
+            let at = format!("entries/{}: {label}", entry.slug);
+            // The page shows a Formulation as its statement of intent and
+            // the commentary below it.
+            if *label == "Formulation" {
+                for text in [entry.statement(), entry.commentary()]
+                    .into_iter()
+                    .flatten()
+                {
+                    prose(&mut out, at.clone(), shown.clone(), text);
+                }
+            } else {
+                prose(&mut out, at, shown.clone(), text);
+            }
+        }
+    }
+    let manuscript = &sources.philosophy.manuscript;
+    let file = "site/copy/philosophy.md";
+    prose(
+        &mut out,
+        file.to_owned(),
+        shown_as(Citer::Page, "Philosophy", "/philosophy/".to_owned()),
+        &manuscript.intro,
+    );
+    for essay in &manuscript.essays {
+        prose(
+            &mut out,
+            format!("{file}: {}", essay.title),
+            shown_as(Citer::Essay, &essay.title, essay.path.clone()),
+            &essay.body,
+        );
+    }
+    for PageCopy { file, page, words } in &sources.copy {
+        prose(
+            &mut out,
+            file.clone(),
+            page.and_then(|(path, title)| shown_as(Citer::Page, title, path.to_owned())),
+            words,
+        );
+    }
+    out
 }
 
 /// Every supplied description, with the same field names for source and voice checks.

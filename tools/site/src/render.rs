@@ -406,7 +406,7 @@ struct Frame {
 const ICONS: [&str; 2] = ["favicon.ico", "apple-touch-icon.png"];
 
 /// The method's page.
-const METHOD: (&str, &str) = ("/method/", "The method");
+pub(crate) const METHOD: (&str, &str) = ("/method/", "The method");
 
 /// The Philosophy page: the ideas the Wheel rests on, and magic as
 /// technique.
@@ -416,18 +416,18 @@ const PHILOSOPHY: (&str, &str) = ("/philosophy/", "Philosophy");
 const PHILOSOPHY_LEADS: &str = "The ideas the Wheel rests on, and magic as technique";
 
 /// The Installation page.
-const INSTALL: (&str, &str) = ("/install/", "Installation");
+pub(crate) const INSTALL: (&str, &str) = ("/install/", "Installation");
 
 /// The page that gathers the ways to have a face.
-const APPROACHES: (&str, &str) = ("/approaches/", "Approaches");
-const PRACTICE: (&str, &str) = ("/practice/", "Guided Practice");
+pub(crate) const APPROACHES: (&str, &str) = ("/approaches/", "Approaches");
+pub(crate) const PRACTICE: (&str, &str) = ("/practice/", "Guided Practice");
 const PRACTICE_DESCRIPTION: &str = "A guided course through the stations of the Escape Wheel.";
 
 /// What the colophon says of the Approaches page, where it leads to it.
 const APPROACHES_LEADS: &str = "Each face on any screen, as a prayer wheel, and on a watch";
 
 /// The Statistics page's address.
-const STATISTICS: &str = "/statistics/";
+pub(crate) const STATISTICS: &str = "/statistics/";
 
 /// Its words. Drafts until the operator approves them.
 struct StatisticsWords {

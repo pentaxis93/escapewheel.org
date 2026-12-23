@@ -11,6 +11,7 @@ use crate::door::Welcome;
 use crate::glossary;
 use crate::library::{self, Library};
 use crate::markdown;
+use crate::render;
 use crate::song::CEILING;
 use crate::source::{self, Apart, Entry, Face, Layers, Part, Prayer, Term, Words};
 use crate::voice;
@@ -236,6 +237,31 @@ pub fn texts(root: &Path) -> Vec<Text> {
             Elsewhere,
         );
     }
+    // The library's own lines: what a shelf or a passage says in the site's
+    // words. A source's words and a record's facts are not read.
+    let (library, _) = library::load(root, &source::parts(root).0);
+    for shelf in &library.shelves {
+        let at = format!("library/shelves.toml: shelf {}", shelf.id);
+        add(format!("{at}: line"), &shelf.line, false, Elsewhere);
+        for text in &shelf.texts {
+            add(
+                format!("{at}: {}: line", text.text),
+                &text.line,
+                false,
+                Elsewhere,
+            );
+        }
+    }
+    for (name, text) in &library.texts {
+        for (i, passage) in text.record.passages.iter().enumerate() {
+            add(
+                format!("library/texts/{name}/text.toml: passage {}: line", i + 1),
+                &passage.line,
+                false,
+                Elsewhere,
+            );
+        }
+    }
     if let Ok(terms) = source::glossary(root) {
         for term in terms {
             add(
@@ -428,8 +454,10 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         Ok(None) => {}
         Err(e) => problems.push(e),
     }
+    let mut origin = String::new();
     let practice = match source::settings(root) {
         Ok(settings) => {
+            origin.clone_from(&settings.origin);
             if let Some(security) = &settings.security {
                 if !security_contact(&security.contact) {
                     problems.push(
@@ -712,8 +740,18 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             None
         }
     };
-    let (library, mut found) = library::load(root, &parts);
+    let (mut library, mut found) = library::load(root, &parts);
     problems.append(&mut found);
+    let citations = destination::citations(&destination::Shown {
+        parts: &parts,
+        layers: layers.as_ref(),
+        apart: apart.as_ref(),
+        terms: terms.as_deref().unwrap_or_default(),
+        entries: &ready,
+        philosophy: &philosophy,
+        copy: general_copy(root, door.as_deref(), practice.is_some()),
+    });
+    problems.extend(library.cite(&citations, &origin));
     let mut resolved = destination::resolve(&parts, &ready, &philosophy, terms.as_deref());
     destination::check_gaps(root, &mut resolved, philosophy_loaded);
     problems.append(&mut resolved.problems);
@@ -751,6 +789,34 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     } else {
         Err(problems)
     }
+}
+
+/// Each general page's copy, with its address and title where the site has
+/// the page: what `destination::citations` reads beside the Wheel, the
+/// glossary, the entries and Philosophy.
+fn general_copy(root: &Path, door: Option<&str>, practice: bool) -> Vec<destination::PageCopy> {
+    let pages = [
+        ("method", Some(render::METHOD)),
+        ("colophon", Some(("/colophon/", "Colophon"))),
+        ("install", Some(render::INSTALL)),
+        ("approaches", Some(render::APPROACHES)),
+        ("statistics", Some((render::STATISTICS, "Statistics"))),
+        ("practice", practice.then_some(render::PRACTICE)),
+    ];
+    let mut out: Vec<_> = pages
+        .into_iter()
+        .filter_map(|(name, page)| {
+            let file = format!("site/copy/{name}.md");
+            let words = fs::read_to_string(root.join(&file)).ok()?;
+            Some(destination::PageCopy { file, page, words })
+        })
+        .collect();
+    out.extend(door.map(|words| destination::PageCopy {
+        file: "site/copy/door.md".to_owned(),
+        page: Some(("/", "Home")),
+        words: words.to_owned(),
+    }));
+    out
 }
 
 /// A face's name is its directory's and the entry's URL's, so it is
