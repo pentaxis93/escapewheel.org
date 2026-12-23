@@ -25,8 +25,8 @@ use crate::output;
 use crate::package;
 use crate::served;
 use crate::source::{
-    self, Apart, Entry, Essay, Face, Facet, Layers, Part, Set, Settings, Song, Stance, Station,
-    Term, Words, json_escape,
+    self, Apart, Entry, Essay, Face, Facet, Kind, Layers, Part, Set, Settings, Song, Stance,
+    Station, Term, Words, json_escape,
 };
 
 /// The file that marks a directory as one `site render` made.
@@ -1242,11 +1242,54 @@ fn dial(face: &Face, large: bool) -> String {
     out
 }
 
-/// What a face's card shows, for a reader who cannot see it.
+/// What an entry's card shows, for a reader who cannot see it.
 fn face_alt(entry: &Entry) -> String {
+    match &entry.answered {
+        Some(answered) => format!(
+            "The watch face {} on a dark ground, over the name {}",
+            answered.name, entry.facts.name
+        ),
+        None => format!(
+            "The watch face {} on a dark ground, over its name",
+            entry.facts.name
+        ),
+    }
+}
+
+/// What a working that answers is, said where it is described and shared.
+fn answering_words(answered: &source::Answered) -> String {
+    format!("A song cast for {}", answered.name)
+}
+
+/// The address of the entry a working answers.
+fn answered_path(answered: &source::Answered) -> String {
+    format!("/entries/{}/", answered.slug)
+}
+
+/// The working that answers `face`, where one does.
+fn answer_to<'a>(entries: &'a [Kept], face: &str) -> Option<&'a Entry> {
+    entries
+        .iter()
+        .map(|(e, _)| e)
+        .find(|e| matches!(&e.facts.kind, Kind::Answers(f) if f == face))
+}
+
+/// The mark a listing gives a song.
+const SONG_MARK: &str = "<span class=\"song-mark\" role=\"img\" aria-label=\"Song\">♪</span>";
+
+/// The block on a working that answers, under its song: the face it
+/// answers, small, by the dial a chord draws, with its name, leading to
+/// its entry, and the line that says what this working is.
+fn answers_block(entry: &Entry) -> String {
+    let Some(answered) = &entry.answered else {
+        return String::new();
+    };
+    let path = answered_path(answered);
     format!(
-        "The watch face {} on a dark ground, over its name",
-        entry.facts.name
+        "<section class=\"section answers\" aria-labelledby=\"answers\"><h2 class=\"label\" id=\"answers\">Answers <a class=\"anchor\" href=\"#answers\" aria-label=\"Link to Answers\">#</a></h2>\n<div class=\"answered\">\n<a class=\"face-link\" href=\"{path}\" tabindex=\"-1\" aria-hidden=\"true\">{}</a>\n<a class=\"name\" href=\"{path}\">{}</a>\n</div>\n<p>This working is a song cast for {}.</p>\n</section>\n",
+        small(answered.face.as_ref()).trim_end(),
+        escape(&answered.name),
+        escape(&answered.name),
     )
 }
 
@@ -1331,7 +1374,11 @@ fn entries_of<'a>(station: &Station, entries: &'a [Kept]) -> Vec<&'a Kept> {
     station
         .faces
         .iter()
-        .filter_map(|face| entries.iter().find(|(e, _)| e.facts.face == *face))
+        .filter_map(|face| {
+            entries
+                .iter()
+                .find(|(e, _)| e.face() == Some(face.as_str()))
+        })
         .collect()
 }
 
@@ -1560,9 +1607,12 @@ fn wheel_names(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<(String
         .filter(|(name, _)| stations.iter().filter(|(n, _)| n == name).count() == 1)
         .map(|(name, href)| ((*name).to_owned(), href.clone()))
         .collect();
+    // A working that answers gives no name the site links: its title may be
+    // a phrase another page holds, and that page does not change.
     names.extend(
         entries
             .iter()
+            .filter(|(e, _)| e.face().is_some())
             .map(|(e, _)| (e.facts.name.clone(), entry_path(e))),
     );
     names
@@ -1577,7 +1627,7 @@ fn section_links(
     entry: &Entry,
 ) -> Links {
     let own = links.with_names(names).except(&entry_path(entry));
-    match place(parts, &entry.facts.face) {
+    match place(parts, entry.pictured()) {
         Some(p) => own.except(&p.href()),
         None => own,
     }
@@ -1690,14 +1740,14 @@ fn tag_page(facet: &Facet, value: &str, of: &[&Kept], parts: &[Part], words: &Wo
             let _ = writeln!(
                 out,
                 "<li class=\"station made\">\n{}<div class=\"what\"><a class=\"entry-link name\" href=\"{}\">{}</a><span class=\"line\">{}</span></div>\n</li>",
-                small_linked(face.as_ref(), entry),
+                small_linked(entry.dial(face.as_ref()), entry),
                 entry_path(entry),
                 escape(&entry.facts.name),
                 escape(&a.line),
             );
             continue;
         }
-        let place = place(parts, &entry.facts.face);
+        let place = place(parts, entry.pictured());
         let name = match (number(entry), &place) {
             (Some(n), Some(p)) => format!(
                 "<span class=\"number\">{}</span> {}",
@@ -1714,7 +1764,7 @@ fn tag_page(facet: &Facet, value: &str, of: &[&Kept], parts: &[Part], words: &Wo
         let _ = writeln!(
             out,
             "<li class=\"station made\">\n{}<div class=\"what\"><span class=\"name\">{}</span>{line}<a class=\"entry-link\" href=\"{}\">{}</a></div>\n</li>",
-            small_linked(face.as_ref(), entry),
+            small_linked(entry.dial(face.as_ref()), entry),
             name,
             entry_path(entry),
             escape(&entry.facts.name),
@@ -1970,7 +2020,7 @@ fn code(face: &Face) -> String {
 /// name alone, as `Unison`. As HTML, the number in its own span, and as
 /// Markdown.
 fn named(entry: &Entry, parts: &[Part]) -> (String, String) {
-    match (number(entry), place(parts, &entry.facts.face)) {
+    match (number(entry), place(parts, entry.pictured())) {
         (Some(n), Some(p)) => (
             format!(
                 "<span class=\"number\">{}</span> {} · {}",
@@ -2625,7 +2675,7 @@ fn door(
             r#"<section class="latest" aria-labelledby="latest">
 {}<h2 id="latest"><a href="{path}">{}</a> {}</h2>
 <p>{}</p>"#,
-            small_linked(face.as_ref(), entry),
+            small_linked(entry.dial(face.as_ref()), entry),
             escape(name),
             time(&entry.facts.published),
             escape(&page.compact),
@@ -2667,7 +2717,8 @@ fn door(
                 faces: entries
                     .iter()
                     .filter_map(|(entry, face)| {
-                        face.as_ref()
+                        entry
+                            .dial(face.as_ref())
                             .map(|face| (entry.slug.as_str(), (entry, face)))
                     })
                     .collect(),
@@ -2734,7 +2785,7 @@ fn apart_section(
         .filter_map(|f| {
             entries
                 .iter()
-                .find(|(e, _)| e.facts.face == f.face)
+                .find(|(e, _)| e.face() == Some(f.face.as_str()))
                 .map(|kept| (f, kept))
         })
         .collect();
@@ -2752,9 +2803,16 @@ fn apart_section(
         let part = links.within(links.with_names(&names).except(&entry_path(entry)));
         out.push_str(&markdown::render_linked(&face.text, &part)?);
         links.close(part);
+        let answer = answer_to(entries, &face.face).map_or_else(String::new, |a| {
+            format!(
+                "<p class=\"answer\">{SONG_MARK} <a href=\"{}\">{}</a></p>\n",
+                entry_path(a),
+                escape(&a.facts.name)
+            )
+        });
         let _ = writeln!(
             out,
-            "<figure class=\"map-face\">\n{}<figcaption><a href=\"{}\">{}</a></figcaption>\n</figure>",
+            "<figure class=\"map-face\">\n{}<figcaption><a href=\"{}\">{}</a></figcaption>\n{answer}</figure>",
             small_linked(kept.as_ref(), entry),
             entry_path(entry),
             escape(&titled(entry)),
@@ -2791,14 +2849,24 @@ fn stationed(entries: &[Kept]) -> &[Kept] {
     &entries[..entries.partition_point(|(e, _)| e.apart.is_none())]
 }
 
+/// The path and the walk of songs: the stationed faces. A working that
+/// answers stands on neither, so that no page of the face it answers, or of
+/// another, changes by its coming.
+fn walked(entries: &[Kept]) -> Vec<&Kept> {
+    stationed(entries)
+        .iter()
+        .filter(|(e, _)| e.face().is_some())
+        .collect()
+}
+
 /// Where the Wheel stands: the frontier, the highest-numbered station that
 /// holds a face, with its place and its faces' entries. A face cast at an
 /// earlier station moves it not at all.
 fn stands<'a>(parts: &'a [Part], entries: &'a [Kept]) -> Option<(Place<'a>, Vec<&'a Kept>)> {
-    let (entry, _) = stationed(entries)
-        .iter()
+    let (entry, _) = walked(entries)
+        .into_iter()
         .max_by_key(|(e, _)| e.facts.number)?;
-    let place = place(parts, &entry.facts.face)?;
+    let place = place(parts, entry.pictured())?;
     let of = entries_of(place.station, entries);
     Some((place, of))
 }
@@ -3102,8 +3170,15 @@ fn cell(
         let items: String = of
             .iter()
             .map(|(entry, face)| {
+                let answer = answer_to(entries, entry.pictured()).map_or_else(String::new, |a| {
+                    format!(
+                        "<span class=\"answer\">{SONG_MARK} <a href=\"{}\">{}</a></span>",
+                        entry_path(a),
+                        escape(&a.facts.name)
+                    )
+                });
                 format!(
-                    "<li>{}<a class=\"face-name\" href=\"{}\">{}</a></li>",
+                    "<li>{}<a class=\"face-name\" href=\"{}\">{}</a>{answer}</li>",
                     small_linked(face.as_ref(), entry).trim_end(),
                     entry_path(entry),
                     escape(&entry.facts.name)
@@ -3421,8 +3496,23 @@ fn station_page(
         for (entry, _) in workings {
             let path = entry_path(entry);
             let name = &entry.facts.name;
-            let _ = writeln!(html, "<li><a href=\"{path}\">{}</a></li>", escape(name));
+            let answer = answer_to(entries, entry.pictured());
+            let under = answer.map_or_else(String::new, |a| {
+                format!(
+                    "<ul>\n<li>{SONG_MARK} <a href=\"{}\">{}</a></li>\n</ul>",
+                    entry_path(a),
+                    escape(&a.facts.name)
+                )
+            });
+            let _ = writeln!(
+                html,
+                "<li><a href=\"{path}\">{}</a>{under}</li>",
+                escape(name)
+            );
             let _ = writeln!(md, "- [{name}]({path})");
+            if let Some(a) = answer {
+                let _ = writeln!(md, "  - ♪ [{}]({})", a.facts.name, entry_path(a));
+            }
         }
         html.push_str("</ul></section>\n");
     }
@@ -3672,7 +3762,7 @@ fn entry_page(
     links: &Links,
     words: &Words,
 ) -> Result<String, String> {
-    let place = place(parts, &entry.facts.face);
+    let place = place(parts, entry.pictured());
     // The head says where the station stands and links to its page;
     // a face with no station's says it has none, and links to the Wheel's
     // section of such faces.
@@ -3737,8 +3827,9 @@ fn entry_page(
         );
     }
     // A face with no station keeps its note beside its line, before the
-    // sections, so that its terms and names are the page's first uses.
-    if let Some(a) = &entry.apart {
+    // sections, so that its terms and names are the page's first uses. The
+    // note tells of the face, so a working that answers it has none.
+    if let Some(a) = entry.apart.as_ref().filter(|_| entry.face().is_some()) {
         let _ = write!(
             intro,
             "<div class=\"apart-note\">\n{}</div>",
@@ -3749,16 +3840,19 @@ fn entry_page(
     // The source follows the one-column reading order: the head, the face,
     // the song and lyrics, the statement, the prose, the facts and date,
     // and the path. On a wide screen the prose stands to the right.
+    // A working that answers is a song alone: it draws no dial of its own.
     let mut art = match face {
         Some(face) => dial(face, true),
         // The note says it once; a data list would only say it again.
-        None => format!(
+        None if entry.face().is_some() => format!(
             "<div class=\"well well-unkept\">\n{EMPTY}\n<p class=\"dial-note\">This face's code is not kept yet, so it is not drawn.</p>\n</div>\n"
         ),
+        None => String::new(),
     };
     if let Some(song) = &entry.facts.song {
         art.push_str(&song_block(settings, song, next_song));
     }
+    art.push_str(&answers_block(entry));
     // The lyrics follow the song, and link nothing.
     let lyrics = match (&entry.facts.song, &entry.lyrics) {
         (Some(_), Some(lyrics)) => {
@@ -3780,7 +3874,11 @@ fn entry_page(
     } else {
         format!(
             "<section class=\"section\" aria-labelledby=\"metadata\"><h2 class=\"label\" id=\"metadata\">Metadata <a class=\"anchor\" href=\"#metadata\" aria-label=\"Link to Metadata\">#</a></h2>\n<div class=\"facts\">\n{data}{tags}{}</div></section>\n",
-            if face.is_some() { SHARE } else { "" },
+            if face.is_some() || entry.answered.is_some() {
+                SHARE
+            } else {
+                ""
+            },
         )
     };
     // Then the sections it shows, in their files' order.
@@ -3823,9 +3921,10 @@ mod twin {
         APPROACHES, Apart, DestinationId, Destinations, Entry, EntryPath, Face, Facet, Faceted,
         INSTALL, INSTALLED, Kept, LIBRARY_DESCRIPTION, Layers, METHOD, Part, SHELF, STATIONS,
         STATISTICS, STATISTICS_WORDS, Settings, Station, TAGS, Tagged, Term, Use, Words,
-        apart_step, as_typed, code, common, count_word, day, describe, domains_heading, entries_of,
-        entry_path, face_path, faces_named_md, facet_path, format_words, named, number, part_path,
-        place, song_path, stands, station_md, station_path, station_title, tag_path, titled, woven,
+        answered_path, apart_step, as_typed, code, common, count_word, day, describe,
+        domains_heading, entries_of, entry_path, face_path, faces_named_md, facet_path,
+        format_words, named, number, part_path, place, song_path, stands, station_md, station_path,
+        station_title, tag_path, titled, woven,
     };
     use crate::library::{Library, holds};
     use crate::package;
@@ -3943,7 +4042,10 @@ mod twin {
         };
         let mut out = String::new();
         for face in &apart.faces {
-            let Some((entry, _)) = entries.iter().find(|(e, _)| e.facts.face == face.face) else {
+            let Some((entry, _)) = entries
+                .iter()
+                .find(|(e, _)| e.face() == Some(face.face.as_str()))
+            else {
                 continue;
             };
             let _ = write!(
@@ -3953,6 +4055,9 @@ mod twin {
                 titled(entry),
                 entry_path(entry)
             );
+            if let Some(a) = super::answer_to(entries, &face.face) {
+                let _ = writeln!(out, "  - ♪ [{}]({}index.md)", a.facts.name, entry_path(a));
+            }
         }
         match (&apart.heading, out.is_empty()) {
             (Some(heading), false) => format!("\n## {heading}\n{out}"),
@@ -4028,7 +4133,20 @@ mod twin {
                     let _ = write!(out, ": {line}");
                 }
             } else {
-                let _ = write!(out, ": {}", faces_named_md(&of));
+                // Each face, and under it the song that answers it.
+                let named: Vec<String> = of
+                    .iter()
+                    .map(|face| {
+                        let named = faces_named_md(std::slice::from_ref(face));
+                        match super::answer_to(entries, face.0.pictured()) {
+                            Some(a) => {
+                                format!("{named} (♪ [{}]({}index.md))", a.facts.name, entry_path(a))
+                            }
+                            None => named,
+                        }
+                    })
+                    .collect();
+                let _ = write!(out, ": {}", named.join(", "));
                 if let Some(line) = &station.line {
                     let _ = write!(out, " — {line}");
                 }
@@ -4093,12 +4211,15 @@ mod twin {
         (before, after, next_song): EntryPath,
         words: &Words,
     ) -> String {
-        let place = place(parts, &entry.facts.face);
+        let place = place(parts, entry.pictured());
         let mut out = format!("# {}\n", entry.facts.name);
         // A face with no station's own line and note, as its page's head
         // gives them, and its place: the Wheel's section of such faces.
         if let Some(a) = &entry.apart {
-            let _ = write!(out, "\n{}\n\n{}", a.line, ensure_newline(&a.note));
+            let _ = write!(out, "\n{}\n", a.line);
+            if entry.face().is_some() {
+                let _ = write!(out, "\n{}", ensure_newline(&a.note));
+            }
         }
         if let Some(line) = place.as_ref().and_then(|p| p.station.line.as_deref()) {
             let _ = write!(out, "\n{line}\n");
@@ -4141,6 +4262,14 @@ mod twin {
                 .collect();
             let _ = writeln!(out, "- Chord: {}", faces.join(", "));
         }
+        if let Some(answered) = &entry.answered {
+            let _ = writeln!(
+                out,
+                "- Answers: [{}]({}index.md)",
+                answered.name,
+                answered_path(answered)
+            );
+        }
         let _ = writeln!(out, "- Published: {}", day(&entry.facts.published));
         for (facet, values) in entry.facts.facets() {
             let tags: Vec<String> = values
@@ -4169,7 +4298,8 @@ mod twin {
                     INSTALL.0,
                 );
             }
-            None => out.push_str("- Code: not kept yet\n"),
+            None if entry.face().is_some() => out.push_str("- Code: not kept yet\n"),
+            None => {}
         }
         // The statement, song, lyrics, and sections as the
         // entry holds them. The Song's heading is the word, with the title
@@ -4626,7 +4756,15 @@ fn feed_content(entry: &Entry, settings: &Settings, links: &Links) -> Result<Str
 /// so an item, once it has gone out, does not change; the item of a
 /// station's first face has no line.
 fn chord_line(entry: &Entry, parts: &[Part], entries: &[Kept], origin: &str) -> String {
-    let Some(place) = place(parts, &entry.facts.face) else {
+    if let Some(answered) = &entry.answered {
+        return format!(
+            "<p>Answers <a href=\"{}{}\">{}</a></p>\n",
+            escape(origin),
+            answered_path(answered),
+            escape(&answered.name)
+        );
+    }
+    let Some(place) = place(parts, entry.pictured()) else {
         return String::new();
     };
     let published = day(&entry.facts.published);
@@ -4693,7 +4831,7 @@ fn feed(
             "<entry>\n<title>{}</title>\n<id>{url}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n{enclosure}<published>{at}</published>\n<updated>{changed}</updated>\n",
             escape(&named(entry, parts).1),
         );
-        if let Some(p) = place(parts, &entry.facts.face) {
+        if let Some(p) = place(parts, entry.pictured()) {
             let _ = writeln!(out, "<category term=\"{}\"/>", escape(&p.part.facts.label));
         }
         // A tag's category is the tag as written, under a label to read,
@@ -4877,10 +5015,19 @@ fn write_page_and_twin(
 /// the station's line, when it has one; or, for a face with no station,
 /// its own line.
 fn describe(entry: &Entry, parts: &[Part]) -> String {
+    let said = described(entry, parts);
+    match &entry.answered {
+        Some(answered) => format!("{}. {said}", answering_words(answered)),
+        None => said,
+    }
+}
+
+/// [`describe`], of the place alone.
+fn described(entry: &Entry, parts: &[Part]) -> String {
     if let Some(a) = &entry.apart {
         return a.line.clone();
     }
-    let Some(p) = place(parts, &entry.facts.face) else {
+    let Some(p) = place(parts, entry.pictured()) else {
         return format!("{}.", entry.facts.name);
     };
     let mut out = p.part.facts.label.clone();
@@ -4899,17 +5046,25 @@ fn describe(entry: &Entry, parts: &[Part]) -> String {
 /// station with no line, what the site holds, so as not to repeat its title.
 /// A face with no station is described by its own line.
 fn introduce(entry: &Entry, parts: &[Part], settings: &Settings) -> String {
-    if let Some(a) = &entry.apart {
-        return a.line.clone();
+    let line = match &entry.apart {
+        Some(a) => Some(a.line.clone()),
+        None => place(parts, entry.pictured()).and_then(|p| p.station.line.clone()),
+    };
+    match &entry.answered {
+        Some(answered) => match line {
+            Some(line) => format!("{}. {line}", answering_words(answered)),
+            None => format!("{}.", answering_words(answered)),
+        },
+        None => line.unwrap_or_else(|| settings.summary.clone()),
     }
-    place(parts, &entry.facts.face)
-        .and_then(|p| p.station.line.clone())
-        .unwrap_or_else(|| settings.summary.clone())
 }
 
 /// An entry's title where it is shared: its name, what it is, and what it
 /// is for, the first state among its tags, as a page shows it.
 fn share_title(entry: &Entry, words: &Words) -> String {
+    if let Some(answered) = &entry.answered {
+        return format!("{}, a song cast for {}", entry.facts.name, answered.name);
+    }
     let state = entry
         .facts
         .tags
@@ -5032,7 +5187,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         let unkept: Vec<String> = checked
             .entries
             .iter()
-            .filter(|(_, face)| face.is_none())
+            // A working that answers keeps no face's code.
+            .filter(|(e, face)| face.is_none() && e.face().is_some())
             .map(|(e, _)| {
                 format!(
                     "entries/{}: its face's code is not kept yet, so it cannot be published",
@@ -5241,8 +5397,12 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let mut cards = vec![Card::Home { hook }];
     let mut drawn: Vec<&str> = Vec::new();
     for (entry, face) in entries {
-        let Some(face) = face else { continue };
-        copy_face(root, &face.name, out).map_err(one)?;
+        if let Some(face) = face {
+            copy_face(root, &face.name, out).map_err(one)?;
+        }
+        let Some(face) = entry.dial(face.as_ref()) else {
+            continue;
+        };
         cards.push(Card::Entry {
             path: format!("entries/{}/card.png", entry.slug),
             face: Drawn {
@@ -5253,7 +5413,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 instant: format!("{}T10:09:15Z", day(&entry.facts.published)),
                 sample: face.sample.clone(),
             },
-            sign: place(parts, &entry.facts.face).map(|p| sign(entry, &p, words)),
+            sign: place(parts, entry.pictured()).map(|p| sign(entry, &p, words)),
         });
         drawn.push(&entry.slug);
     }
@@ -5733,26 +5893,32 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let names = wheel_names(parts, entries);
     // The path runs through the stationed faces alone; a face with none has
     // no neighbor on it.
-    let walk = stationed(entries);
-    for (i, (entry, face)) in entries.iter().enumerate() {
-        let (before, after) = if i < walk.len() {
-            (
+    let walk = walked(entries);
+    for (entry, face) in entries {
+        // Where the face that pictures it stands on the path.
+        let at = walk
+            .iter()
+            .position(|(e, _)| e.pictured() == entry.pictured());
+        let (before, after) = match at.filter(|_| entry.face().is_some()) {
+            Some(i) => (
                 i.checked_sub(1).map(|j| &walk[j].0),
                 walk.get(i + 1).map(|(e, _)| e),
-            )
-        } else {
-            (None, None)
+            ),
+            None => (None, None),
         };
         // The next song is the next face's that has one: a face with no
-        // station has none, as it has no neighbor.
-        let next_song = walk
-            .get(i + 1..)
-            .into_iter()
-            .flatten()
-            .find_map(|(e, _)| Some((e, e.facts.song.as_ref()?)));
+        // station has none, as it has no neighbor. A working that answers
+        // gives the one its face's place gives.
+        let next_song = at.and_then(|i| {
+            walk[i + 1..]
+                .iter()
+                .find_map(|(e, _)| Some((e, e.facts.song.as_ref()?)))
+        });
         let face = face.as_ref();
         let entry_links = section_links(&links, &names, parts, entry);
-        let chord: Vec<&Kept> = place(parts, &entry.facts.face)
+        let chord: Vec<&Kept> = entry
+            .face()
+            .and_then(|face| place(parts, face))
             .map(|p| entries_of(p.station, entries))
             .unwrap_or_default();
         let content = entry_page(
@@ -5770,7 +5936,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             .get(entry.slug.as_str())
             .copied()
             .unwrap_or(home_card);
-        let place = place(parts, &entry.facts.face);
+        let place = place(parts, entry.pictured());
         let title = format!("{} · escapewheel.org", named(entry, parts).1);
         let description = introduce(entry, parts, settings);
         let shared = share_title(entry, words);
@@ -5786,7 +5952,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 card,
                 shared: Some(&shared),
                 // An entry whose face is not kept has the home card.
-                card_alt: face.is_some().then_some(alt.as_str()),
+                card_alt: entry.dial(face).is_some().then_some(alt.as_str()),
                 twin: true,
                 part: part.as_deref(),
                 published: Some(&published),
@@ -6390,6 +6556,7 @@ mod tests {
                 sections: Vec::new(),
                 lyrics: None,
                 apart: None,
+                answered: None,
             },
             Some(Face {
                 name: face.to_owned(),

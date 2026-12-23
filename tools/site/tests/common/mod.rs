@@ -246,7 +246,9 @@ pub fn parts(root: &Path, parts: &[(&str, &str, &str)]) {
     }
     let (entries, _) = site::source::entries(root);
     for entry in entries {
-        cast(root, entry.facts.number, &entry.facts.face);
+        if let Some(face) = entry.face() {
+            cast(root, entry.facts.number, face);
+        }
     }
 }
 
@@ -595,4 +597,34 @@ pub fn first_turn(root: &Path, open: bool) {
         )
         .unwrap();
     }
+}
+
+/// A working that answers the face `face` of the entry numbered `n`, cast
+/// as a song titled `title`: its facts, its lyrics, and nothing else, so no
+/// face, no prayer, and no place of its own in the Wheel. Returns its
+/// directory under `entries/`.
+pub fn answering_entry(root: &Path, n: u32, face: &str, title: &str) -> String {
+    let slug = format!("{n}-{}", site::source::directory_name(title));
+    let sha = "a".repeat(64);
+    write(
+        root,
+        &format!("entries/{slug}/entry.toml"),
+        &format!(
+            "number = {n}\nname = \"{title}\"\nanswers = \"{face}\"\nline = \"A song heard after.\"\npublished = 2026-11-27\n\n[song]\ntitle = \"{title}\"\nsha256 = \"{sha}\"\nbytes = 1000\n"
+        ),
+    );
+    write(
+        root,
+        &format!("entries/{slug}/song.md"),
+        "A made-up line\nand another\n",
+    );
+    slug
+}
+
+/// Changes `entries/<slug>/entry.toml`, replacing `from` with `to`.
+pub fn alter(root: &Path, slug: &str, from: &str, to: &str) {
+    let path = root.join(format!("entries/{slug}/entry.toml"));
+    let text = fs::read_to_string(&path).unwrap();
+    assert!(text.contains(from), "{from:?} is not in {text}");
+    fs::write(path, text.replace(from, to)).unwrap();
 }

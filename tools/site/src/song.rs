@@ -586,6 +586,7 @@ mod tests {
             sections: Vec::new(),
             lyrics: None,
             apart: None,
+            answered: None,
         }
     }
 

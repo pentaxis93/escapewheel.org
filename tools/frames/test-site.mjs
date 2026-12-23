@@ -110,6 +110,9 @@ let failed = 0;
 // host can take minutes, and the waits it bounds judge nothing by how long.
 const SETTLE_MS = 180_000;
 const check = (ok, what) => { console.log(`${ok ? "ok" : "FAIL"} ${what}`); if (!ok) failed++; };
+// The entry that stands for any entry of its own face, with its dial, its
+// forms and its face's page. It is named, since not every entry has them.
+const OWN_FACE_ENTRY = "/entries/0-azimuth/";
 // The Wheel's five zones as the directory sets them: the Hub's row, the
 // Quarters' cells in source order, and each zone's link.
 const directory = p => p.evaluate(() => {
@@ -487,7 +490,7 @@ window.ready = true;
 {
   // An entry's share action, in the rendered site.
   const site = await serve(join(root, "target/check-a"));
-  const entry = `/entries/${(await readdir(join(root, "target/check-a/entries")))[0]}/`;
+  const entry = OWN_FACE_ENTRY;
   const address = `https://escapewheel.org${entry}`;
   const ready = p => p.waitForFunction(() => document.documentElement.dataset.share === "ready", null, { timeout: SETTLE_MS });
   const height = p => p.evaluate(() => document.querySelector(".share").getBoundingClientRect().height);
@@ -543,7 +546,7 @@ window.ready = true;
   const fixture = join(root, "tools/frames/fixtures/counts");
   const pages = JSON.parse(await readFile(join(fixture, "pages.json"), "utf8"));
   const counts = JSON.parse(await readFile(join(fixture, "site.json"), "utf8"));
-  const entry = `/entries/${(await readdir(join(rendered, "entries")))[0]}/`;
+  const entry = OWN_FACE_ENTRY;
   const mounts = Object.fromEntries(["pages.json", "site.json", "index.md"].map(file => [`/counts/${file}`, join(fixture, file)]));
   const settled = async (p, module, state) => {
     if (siteAssets[`assets/${module}.js`]) {
@@ -766,7 +769,7 @@ window.ready = true;
 {
   // The frame, in the rendered site.
   const site = await serve(join(root, "target/check-a"));
-  const entry = `/entries/${(await readdir(join(root, "target/check-a/entries")))[0]}/`;
+  const entry = OWN_FACE_ENTRY;
   const near = (a, b) => Math.abs(a - b) < 1;
   const box = (p, sel) => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height }; }, sel);
   const settled = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
@@ -2000,7 +2003,9 @@ window.ready = true;
           await p.goto(`${heard.origin}${path}`);
           const found = await p.evaluate(items => items.map(({ name, id }) => {
             const el = document.getElementById(id);
-            return !!el && el.matches(".turns > .turn, .stations > .station") && [...el.querySelectorAll(".station-faces a.face-name")].some(a => a.getAttribute("href") === `/entries/${name}/`);
+            // A face stands in its station by its name, and a song that answers
+            // it by its own link under that name.
+            return !!el && el.matches(".turns > .turn, .stations > .station") && [...el.querySelectorAll(".station-faces a.face-name, .station-faces .answer a")].some(a => a.getAttribute("href") === `/entries/${name}/`);
           }), due);
           due.forEach((item, i) => { if (!found[i]) problems.push(`${item.name} to ${path}#${item.id}, which does not hold its face`); });
         }

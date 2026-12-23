@@ -232,11 +232,7 @@ fn an_apart_faces_words_are_there() {
 fn the_entries_go_in_the_wheels_order_with_the_apart_faces_last() {
     let s = with_apart(APART);
     let checked = check(s.path()).unwrap();
-    let faces: Vec<&str> = checked
-        .entries
-        .iter()
-        .map(|(e, _)| e.facts.face.as_str())
-        .collect();
+    let faces: Vec<&str> = checked.entries.iter().map(|(e, _)| e.pictured()).collect();
     assert_eq!(faces, ["salt-and-void", "panthera", "tide-basin"]);
     let apart: Vec<Option<u32>> = checked
         .entries
@@ -2452,7 +2448,7 @@ fn the_wheels_own_entries_carry_tags_the_check_accepts() {
     assert_eq!(problems, Vec::<String>::new());
     let zero = entries
         .iter()
-        .find(|e| e.facts.face == "salt-and-void")
+        .find(|e| e.face() == Some("salt-and-void"))
         .unwrap();
     assert_eq!(
         zero.facts.tags,

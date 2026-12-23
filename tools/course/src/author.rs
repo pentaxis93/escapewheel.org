@@ -391,7 +391,7 @@ impl Author {
         let index = casting.position.checked_sub(1).ok_or(Error::Casting)?;
         let order = source::wheel_order(&self.checked.parts, None);
         if entry.facts.number != casting.seq
-            || order.get(entry.facts.face.as_str()) != Some(&(casting.seq, index))
+            || entry.face().and_then(|face| order.get(face)) != Some(&(casting.seq, index))
         {
             return Err(Error::Casting);
         }
@@ -470,7 +470,7 @@ impl Author {
             let Source::Station(casting) = &source;
             let entry = self.resolve(casting)?;
             let station = stations.get(&casting.seq).ok_or(Error::Casting)?;
-            let face = format!("/faces/{}/", entry.facts.face);
+            let face = format!("/faces/{}/", entry.pictured());
             let page = format!("/entries/{}/", entry.slug);
             let approved = self.teaching_sources(&header.sources)?;
             let mut allowed: Vec<String> = approved

@@ -8,6 +8,8 @@ use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
+use unicode_normalization::UnicodeNormalization;
+use unicode_normalization::char::is_combining_mark;
 
 use crate::markdown;
 use face_unpack::facts::{Facts as PackageFacts, SIGNER};
@@ -177,15 +179,26 @@ pub struct FirstTurn {
     pub checkout: Option<String>,
 }
 
+/// What a working renders, read from which key its `entry.toml` holds:
+/// exactly one of `face` and `answers`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Kind {
+    /// A working with a face: its directory under `faces/`.
+    Face(String),
+    /// A working that answers: a song cast for a face that was closed
+    /// without one, which it names by that face's directory under `faces/`.
+    Answers(String),
+}
+
 /// An entry's `entry.toml`.
 #[derive(Debug, Clone, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[serde(try_from = "Raw")]
 pub struct Facts {
     pub number: u32,
     pub name: String,
     /// A short description of this working, in plain text.
     pub line: String,
-    pub face: String,
+    pub kind: Kind,
     pub published: toml::value::Datetime,
     /// The day its text or tags were last corrected, where they have been:
     /// a date alone. A correction leaves the publication day in place.
@@ -199,6 +212,47 @@ pub struct Facts {
     /// What the site claims of it, in the file's order.
     #[serde(default)]
     pub claim: Vec<Claim>,
+}
+
+/// `entry.toml` as written, before its kind is settled.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Raw {
+    number: u32,
+    name: String,
+    line: String,
+    face: Option<String>,
+    answers: Option<String>,
+    published: toml::value::Datetime,
+    corrected: Option<toml::value::Datetime>,
+    #[serde(default)]
+    tags: Vec<String>,
+    song: Option<Song>,
+    #[serde(default)]
+    claim: Vec<Claim>,
+}
+
+impl TryFrom<Raw> for Facts {
+    type Error = &'static str;
+
+    fn try_from(raw: Raw) -> Result<Self, Self::Error> {
+        let kind = match (raw.face, raw.answers) {
+            (Some(face), None) => Kind::Face(face),
+            (None, Some(face)) => Kind::Answers(face),
+            _ => return Err("it holds exactly one of face and answers"),
+        };
+        Ok(Self {
+            number: raw.number,
+            name: raw.name,
+            line: raw.line,
+            kind,
+            published: raw.published,
+            corrected: raw.corrected,
+            tags: raw.tags,
+            song: raw.song,
+            claim: raw.claim,
+        })
+    }
 }
 
 /// An entry's song: its title and credit as shown, and its audio named by
@@ -401,12 +455,56 @@ pub struct Entry {
     pub sections: Vec<(&'static str, String)>,
     /// Its song's lyrics, `song.md`, where it has them.
     pub lyrics: Option<String>,
-    /// Its face's record in `apart.toml`, where the face has no station;
-    /// `check` sets it. An entry read alone has none.
+    /// The record in `apart.toml` of the face it is shown by, where that
+    /// face has no station; `check` sets it. An entry read alone has none.
     pub apart: Option<ApartFace>,
+    /// The entry it answers, where it answers one; `check` sets it.
+    pub answered: Option<Answered>,
+}
+
+/// What a working that answers takes from the entry it answers.
+#[derive(Debug, Clone)]
+pub struct Answered {
+    /// That entry's directory under `entries/`.
+    pub slug: String,
+    /// Its name, the face's.
+    pub name: String,
+    /// Its statement of intent, which stands there and nowhere else.
+    pub statement: Option<String>,
+    /// Its face, which pictures the working that answers it, where its
+    /// code is kept.
+    pub face: Option<Face>,
 }
 
 impl Entry {
+    /// The face it owns: the one its own working made. A working that
+    /// answers owns none. A station's faces, its count and chord, the path
+    /// and the walk of songs, the Escape Wheel, and a face's own page read
+    /// this.
+    #[must_use]
+    pub fn face(&self) -> Option<&str> {
+        match &self.facts.kind {
+            Kind::Face(face) => Some(face),
+            Kind::Answers(_) => None,
+        }
+    }
+
+    /// The face that pictures it and gives it its place in the Wheel: its
+    /// own, or the face it answers.
+    #[must_use]
+    pub fn pictured(&self) -> &str {
+        match &self.facts.kind {
+            Kind::Face(face) | Kind::Answers(face) => face,
+        }
+    }
+
+    /// The dial that pictures it, given the face it owns: its own, or the
+    /// one it answers.
+    #[must_use]
+    pub fn dial<'a>(&'a self, own: Option<&'a Face>) -> Option<&'a Face> {
+        own.or_else(|| self.answered.as_ref().and_then(|a| a.face.as_ref()))
+    }
+
     /// The sections its page, twin and feed show, in their fixed order:
     /// every one it holds but its [`RECORD`].
     pub fn shown(&self) -> impl Iterator<Item = &(&'static str, String)> {
@@ -417,6 +515,9 @@ impl Entry {
     /// Formulation, as Markdown, where the Formulation opens with one.
     #[must_use]
     pub fn statement(&self) -> Option<&str> {
+        if let Some(answered) = &self.answered {
+            return answered.statement.as_deref();
+        }
         self.sections
             .iter()
             .find(|(label, _)| *label == "Formulation")
@@ -576,6 +677,7 @@ pub fn entries(root: &Path) -> (Vec<Entry>, Vec<String>) {
             sections,
             lyrics,
             apart: None,
+            answered: None,
         });
     }
     found.sort_by_key(|e| e.facts.number);
@@ -1580,6 +1682,29 @@ pub fn anchor(name: &str) -> String {
     out.trim_end_matches('-').to_owned()
 }
 
+/// The directory a working's name takes: its letters in lowercase with
+/// their marks dropped, "&" written "and", and each other run of characters
+/// that are not letters or digits one hyphen, as Salt & Void's is
+/// `salt-and-void`. The rule of the craft's package reference, which makes
+/// the address its closing line gives.
+#[must_use]
+pub fn directory_name(name: &str) -> String {
+    let mut out = String::new();
+    for c in name
+        .replace('&', "and")
+        .nfd()
+        .filter(|&c| !is_combining_mark(c))
+        .flat_map(char::to_lowercase)
+    {
+        if c.is_alphanumeric() {
+            out.push(c);
+        } else if !out.is_empty() && !out.ends_with('-') {
+            out.push('-');
+        }
+    }
+    out.trim_end_matches('-').to_owned()
+}
+
 /// `text` in lowercase without the marks of scholarly transliteration: a
 /// letter under a macron, a dot below, a tilde or an acute becomes its plain
 /// letter, and the signs for hamza and ayn go. An anchor and the glossary's
@@ -1660,6 +1785,20 @@ mod tests {
                 .collect(),
             lyrics: None,
             apart: None,
+            answered: None,
+        }
+    }
+
+    #[test]
+    fn a_names_directory_drops_its_marks_and_writes_and() {
+        for (name, dir) in [
+            ("Salt & Void", "salt-and-void"),
+            ("Suññatā", "sunnata"),
+            ("Datum Zero", "datum-zero"),
+            ("The Tide, at My Door!", "the-tide-at-my-door"),
+            ("  Low  Water  ", "low-water"),
+        ] {
+            assert_eq!(directory_name(name), dir, "{name}");
         }
     }
 

@@ -13,7 +13,9 @@ use crate::library;
 use crate::markdown;
 use crate::render;
 use crate::song::CEILING;
-use crate::source::{self, Apart, Claim, Entry, Face, Layers, Part, Prayer, Term, Words};
+use crate::source::{
+    self, Answered, Apart, Claim, Entry, Face, Kind, Layers, Part, Prayer, Term, Words,
+};
 use crate::voice;
 
 /// One text a page shows, as the voice's check reads it.
@@ -573,10 +575,14 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     for entry in entries {
         let at = format!("entries/{}", entry.slug);
         let f = &entry.facts;
-        if entry.slug != format!("{}-{}", f.number, f.face) {
+        let (named, by) = match &f.kind {
+            Kind::Face(face) => (face.clone(), "face"),
+            Kind::Answers(_) => (source::directory_name(&f.name), "name"),
+        };
+        if entry.slug != format!("{}-{named}", f.number) {
             problems.push(format!(
-                "{at}: the directory must be named {}-{}, by its number and face",
-                f.number, f.face
+                "{at}: the directory must be named {}-{named}, by its number and {by}",
+                f.number
             ));
         }
         if f.name.is_empty() || f.name != f.name.trim() || f.name.chars().any(char::is_control) {
@@ -608,11 +614,20 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         }
         problems.extend(song(&at, &entry));
         problems.extend(tags(&at, &f.tags, &mut pages));
-        let face_dir = root.join("faces").join(&f.face);
-        if !face_name(&f.face) {
-            problems.push(format!("{at}: {} is not a face's plain name", f.face));
+        if !face_name(entry.pictured()) {
+            problems.push(format!(
+                "{at}: {} is not a face's plain name",
+                entry.pictured()
+            ));
             continue;
         }
+        // A working that answers owns no face: nothing is kept or drawn
+        // for it, and it is pictured by the face it answers.
+        let Some(face) = entry.face().map(str::to_owned) else {
+            ready.push((entry, None));
+            continue;
+        };
+        let face_dir = root.join("faces").join(&face);
         // A face whose code is not kept yet has no face to draw and no
         // prayer; its entry can be previewed but not published.
         if !face_dir.is_dir() {
@@ -622,13 +637,12 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         match face_unpack::check(&face_dir) {
             Ok(diffs) if diffs.is_empty() => {}
             Ok(diffs) => problems.push(format!(
-                "faces/{}: its tree is not the one its manifest records ({})",
-                f.face,
+                "faces/{face}: its tree is not the one its manifest records ({})",
                 diffs.join(", ")
             )),
-            Err(e) => problems.push(format!("faces/{}: {e}", f.face)),
+            Err(e) => problems.push(format!("faces/{face}: {e}")),
         }
-        match source::face(root, &f.face) {
+        match source::face(root, &face) {
             Ok((face, name)) => {
                 if name != f.name {
                     problems.push(format!(
@@ -655,19 +669,28 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         problems.push(e);
         None
     });
+    // A working that answers stands after the face it answers, on neither
+    // the path nor the walk of songs.
     let order = source::wheel_order(&parts, apart.as_ref());
     ready.sort_by_key(|(e, _)| {
-        order
-            .get(e.facts.face.as_str())
+        let place = order
+            .get(e.pictured())
             .copied()
-            .unwrap_or((e.facts.number, usize::MAX))
+            .unwrap_or((e.facts.number, usize::MAX));
+        (place, e.face().is_none())
     });
+    problems.extend(answering(root, &parts, apart.as_ref(), &ready));
+    let answered = answered(&ready);
     for (entry, _) in &mut ready {
         entry.apart = apart
             .iter()
             .flat_map(|a| &a.faces)
-            .find(|f| f.face == entry.facts.face)
+            .find(|f| f.face == entry.pictured())
             .cloned();
+        entry.answered = match &entry.facts.kind {
+            Kind::Answers(face) => answered.get(face).cloned(),
+            Kind::Face(_) => None,
+        };
     }
     // The door's copy leads a reader to the Wheel's page, where the faces
     // are browsed, while the face beside it, which the render chooses, is
@@ -1692,7 +1715,7 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
                             "{at}: {} lists {face}, which is not a face's plain name",
                             station.name
                         ));
-                    } else if !entries.iter().any(|(e, _)| e.facts.face == *face) {
+                    } else if !entries.iter().any(|(e, _)| e.face() == Some(face.as_str())) {
                         problems.push(format!(
                             "{at}: {} lists {face}, which has no entry in entries/; a station lists a face in the change that publishes its entry",
                             station.name
@@ -1708,14 +1731,147 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
             .flat_map(|a| apart_named(a, entries, &mut faces)),
     );
     for (entry, _) in entries {
-        if !faces.contains(entry.facts.face.as_str()) {
+        if let Some(face) = entry.face()
+            && !faces.contains(face)
+        {
             problems.push(format!(
-                "entries/{}: neither a station nor apart.toml in site/wheel/ names its face, {}",
-                entry.slug, entry.facts.face
+                "entries/{}: neither a station nor apart.toml in site/wheel/ names its face, {face}",
+                entry.slug
             ));
         }
     }
     problems
+}
+
+/// The sections a working that answers holds: its song's making and its
+/// Field notes. Its function, synthesis and formulation are said on the
+/// page of the face it answers.
+const ANSWERING_SECTIONS: [&str; 2] = ["crafting.md", "field-notes.md"];
+
+/// What each working that answers must hold: a face that another entry
+/// published without a song, that no other working answers; its song, under
+/// whose title it goes by its own directory; its face's number and no
+/// earlier a day; and no station and no record of `apart.toml`.
+fn answering(
+    root: &Path,
+    parts: &[Part],
+    apart: Option<&Apart>,
+    entries: &[(Entry, Option<Face>)],
+) -> Vec<String> {
+    let mut problems = Vec::new();
+    let listed: BTreeSet<&str> = parts
+        .iter()
+        .flat_map(|p| &p.facts.sets)
+        .flat_map(|s| &s.stations)
+        .flat_map(|s| &s.faces)
+        .map(String::as_str)
+        .chain(apart.iter().flat_map(|a| &a.faces).map(|f| f.face.as_str()))
+        .collect();
+    let mut answers: BTreeSet<&str> = BTreeSet::new();
+    // Each entry's directory without its number: its name's, once the
+    // number leaves the address.
+    let names: Vec<(&str, &str)> = entries
+        .iter()
+        .map(|(e, _)| {
+            let name = e.slug.split_once('-').map_or("", |(_, name)| name);
+            (e.slug.as_str(), name)
+        })
+        .collect();
+    for (entry, _) in entries {
+        let Kind::Answers(face) = &entry.facts.kind else {
+            continue;
+        };
+        let at = format!("entries/{}", entry.slug);
+        let f = &entry.facts;
+        for (file, label) in source::SECTIONS {
+            if !ANSWERING_SECTIONS.contains(&file)
+                && entry.sections.iter().any(|(l, _)| *l == label)
+            {
+                problems.push(format!(
+                    "{at}/{file}: a working that answers holds no such section"
+                ));
+            }
+        }
+        match &f.song {
+            None => problems.push(format!("{at}: it answers a face, so it holds its [song]")),
+            Some(song) if song.title != f.name => problems.push(format!(
+                "{at}: its name {:?} is not its song's title, {:?}",
+                f.name, song.title
+            )),
+            Some(_) => {}
+        }
+        let name = source::directory_name(&f.name);
+        if root.join("faces").join(&name).is_dir()
+            || entries.iter().any(|(e, _)| e.face() == Some(name.as_str()))
+        {
+            problems.push(format!(
+                "{at}: {name} is a face's directory, and a working that answers has a name of its own"
+            ));
+        }
+        if names
+            .iter()
+            .any(|(slug, other)| *slug != entry.slug && *other == name)
+        {
+            problems.push(format!(
+                "{at}: {name} is another entry's name, and each entry has a name of its own"
+            ));
+        }
+        if listed.contains(name.as_str()) {
+            problems.push(format!(
+                "{at}: {name} is a working that answers a face, which no station and no record of apart.toml names"
+            ));
+        }
+        if !answers.insert(face.as_str()) {
+            problems.push(format!(
+                "{at}: {face} is answered already; a face is answered by one song"
+            ));
+        }
+        let Some((closed, _)) = entries
+            .iter()
+            .find(|(e, _)| e.face() == Some(face.as_str()))
+        else {
+            problems.push(format!("{at}: answers {face}, which no entry has"));
+            continue;
+        };
+        if closed.facts.song.is_some() {
+            problems.push(format!(
+                "{at}: answers {face}, whose entry has its own song"
+            ));
+        }
+        if f.number != closed.facts.number {
+            problems.push(format!(
+                "{at}: its number is {}, the number of the entry it answers",
+                closed.facts.number
+            ));
+        }
+        if let (Some(day), Some(first)) = (date(&f.published), date(&closed.facts.published))
+            && day < first
+        {
+            problems.push(format!(
+                "{at}: published before the entry it answers, {}",
+                closed.slug
+            ));
+        }
+    }
+    problems
+}
+
+/// What each face's entry gives a working that answers it.
+fn answered(entries: &[(Entry, Option<Face>)]) -> BTreeMap<String, Answered> {
+    entries
+        .iter()
+        .filter_map(|(e, f)| {
+            Some((
+                e.face()?.to_owned(),
+                Answered {
+                    slug: e.slug.clone(),
+                    name: e.facts.name.clone(),
+                    statement: e.statement().map(str::to_owned),
+                    face: f.clone(),
+                },
+            ))
+        })
+        .collect()
 }
 
 /// Whether `text` holds a word: at least one letter or digit.
@@ -1753,7 +1909,7 @@ fn apart_named<'a>(
         }
         if !face_name(name) {
             problems.push(format!("{at}: {name} is not a face's plain name"));
-        } else if !entries.iter().any(|(e, _)| e.facts.face == *name) {
+        } else if !entries.iter().any(|(e, _)| e.face() == Some(name.as_str())) {
             problems.push(format!(
                 "{at}: {name} has no entry in entries/; the file names a face in the change that publishes its entry"
             ));
@@ -1850,7 +2006,9 @@ fn sequence(
                 face.face, face.at, face.at
             ));
         }
-        if let Some((entry, _)) = entries.iter().find(|(e, _)| e.facts.face == face.face)
+        if let Some((entry, _)) = entries
+            .iter()
+            .find(|(e, _)| e.face() == Some(face.face.as_str()))
             && entry.facts.number != face.at
         {
             problems.push(format!(
@@ -1860,7 +2018,11 @@ fn sequence(
         }
     }
     for (entry, _) in entries {
-        let face = entry.facts.face.as_str();
+        // A working that answers takes its number from the entry it
+        // answers, which `answering` holds it to.
+        let Some(face) = entry.face() else {
+            continue;
+        };
         let found = parts.iter().find_map(|part| {
             part.facts
                 .sets

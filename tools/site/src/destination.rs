@@ -627,14 +627,10 @@ pub fn resolve(
         }),
         lenses,
     };
+    // A station lists its own faces alone: a working that answers is none.
     let by_face: BTreeMap<_, _> = entries
         .iter()
-        .map(|(entry, face)| {
-            (
-                entry.facts.face.as_str(),
-                (entry.slug.as_str(), face.is_some()),
-            )
-        })
+        .filter_map(|(entry, face)| Some((entry.face()?, (entry.slug.as_str(), face.is_some()))))
         .collect();
     let mut resolved = Resolved::default();
     let mut memberships = BTreeMap::new();
@@ -661,7 +657,7 @@ pub fn resolve(
             DestinationKind::Working {
                 published: facts.published,
                 song: facts.song.clone(),
-                station: memberships.get(facts.face.as_str()).cloned(),
+                station: memberships.get(entry.pictured()).cloned(),
             },
         );
         lineage_notice(&at, entry, &destination, &mut resolved.notices);

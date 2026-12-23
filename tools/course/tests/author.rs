@@ -144,6 +144,29 @@ impl Served for Published {
 }
 
 #[test]
+fn a_working_that_answers_in_the_tree_leaves_the_castings_resolved() {
+    let site = sources();
+    common::answering_entry(site.path(), 0, "salt-and-void", "Low Water");
+    git(site.path(), &["add", "."]);
+    git(
+        site.path(),
+        &[
+            "-c",
+            "user.name=Course Fixture",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "commit",
+            "-qm",
+            "Add a working that answers",
+        ],
+    );
+    let private = private();
+    common::write(private.path(), "lessons/1.md", LESSON);
+    let author = Author::open(private.path(), site.path()).unwrap();
+    author.preview().unwrap();
+}
+
+#[test]
 fn the_sibling_at_the_right_station_is_refused() {
     let site = sources();
     let private = private();
