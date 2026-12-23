@@ -1011,6 +1011,118 @@ fn project_domain(
     );
 }
 
+/// The join, for `site lenses`: under each lens in the byte order of the
+/// `id`s, the term claims on it by their terms' names, then the claims of
+/// destinations on it by path, each destination's in authored order. A
+/// claim is listed whatever its stance. With `id` named, only that lens.
+///
+/// # Errors
+///
+/// The vocabulary holds no lens `id`.
+pub fn lens_report(
+    lenses: &Lenses,
+    terms: &[Term],
+    destinations: &Destinations,
+    id: Option<&str>,
+) -> Result<Vec<String>, String> {
+    if let Some(named) = id
+        && !lenses.contains_key(named)
+    {
+        return Err(format!("{} holds no lens {named}", source::LENSES));
+    }
+    let mut terms: Vec<&Term> = terms.iter().collect();
+    terms.sort_by(|a, b| a.name.cmp(&b.name));
+    let mut pages: Vec<&Destination> = destinations.pages.values().collect();
+    pages.sort_by(|a, b| a.path.cmp(&b.path));
+    let mut lines = Vec::new();
+    for (key, lens) in lenses
+        .iter()
+        .filter(|(key, _)| id.is_none_or(|named| named == key.as_str()))
+    {
+        lines.push(format!("{key} ({}): {}", lens.kind.word(), lens.line));
+        for term in &terms {
+            for claim in term.claim.iter().filter(|c| c.lenses.contains(key)) {
+                lines.push(format!("  {}: {}", term.name, claim.text));
+            }
+        }
+        for page in &pages {
+            for claim in page
+                .claims
+                .iter()
+                .filter(|claim| claim.lenses.contains(key))
+            {
+                lines.push(format!(
+                    "  {} ({}), {}: {}",
+                    page.path,
+                    page.title,
+                    claim.stance.word(),
+                    claim.text
+                ));
+            }
+        }
+    }
+    Ok(lines)
+}
+
+/// The fewest destinations with claims at which a lens's share of them is
+/// judged.
+const JUDGED_FROM: usize = 20;
+
+/// What a drafter and the operator watch in the vocabulary, never refused:
+/// a lens that fewer than two destinations carry, which joins nothing yet; a
+/// lens that more than a quarter of the destinations with claims carry, once
+/// twenty have claims; and a claim's source that stands on two or more
+/// destinations, which a term can hold. A destination carries a lens where
+/// [`Destination::lenses`] holds it.
+#[must_use]
+pub fn usage_notices(lenses: &Lenses, destinations: &Destinations) -> Vec<String> {
+    let claimed = destinations
+        .pages
+        .values()
+        .filter(|page| !page.claims.is_empty())
+        .count();
+    let mut carried: BTreeMap<&str, usize> = BTreeMap::new();
+    // A source by its cite and url, whatever place in it a claim names.
+    let mut sourced: BTreeMap<(&str, Option<&str>), BTreeSet<&str>> = BTreeMap::new();
+    for page in destinations.pages.values() {
+        for id in page.lenses() {
+            *carried.entry(id).or_default() += 1;
+        }
+        for source in page.claims.iter().filter_map(|claim| claim.source.as_ref()) {
+            sourced
+                .entry((source.cite.as_str(), source.url.as_deref()))
+                .or_default()
+                .insert(&page.path);
+        }
+    }
+    let mut notices = Vec::new();
+    for id in lenses.keys() {
+        let at = format!("{}: {id}", source::LENSES);
+        let used = carried.get(id.as_str()).copied().unwrap_or_default();
+        if used < 2 {
+            let plural = if used == 1 { "" } else { "s" };
+            notices.push(format!(
+                "{at} is carried by {used} destination{plural}, and joins nothing yet"
+            ));
+        } else if claimed >= JUDGED_FROM && used * 4 > claimed {
+            notices.push(format!(
+                "{at} is carried by {used}/{claimed} destinations with claims, more than a quarter"
+            ));
+        }
+    }
+    for ((cite, url), paths) in sourced {
+        if paths.len() > 1 {
+            let url = url.map_or_else(String::new, |url| format!(" ({url})"));
+            notices.push(format!(
+                "the source {cite:?}{url} stands on {} destinations, {}; a sealed term can hold it",
+                paths.len(),
+                paths.into_iter().collect::<Vec<_>>().join(", ")
+            ));
+        }
+    }
+    notices
+}
+
 pub(crate) const GAPS: &str = "site/concept-gaps.toml";
 
 #[derive(Deserialize)]
@@ -1108,7 +1220,119 @@ pub(crate) fn check_gaps(root: &Path, resolved: &mut Resolved, philosophy_loaded
 
 #[cfg(test)]
 mod tests {
-    use super::compose;
+    use super::*;
+    use crate::source::{Lens, LensKind};
+
+    fn vocabulary() -> Lenses {
+        let lens = Lens {
+            id: "parting".to_owned(),
+            kind: LensKind::Operation,
+            line: "Parting.".to_owned(),
+            own: true,
+        };
+        [(lens.id.clone(), lens)].into_iter().collect()
+    }
+
+    fn claim(stance: Stance, lens: bool, source: Option<(&str, &str)>) -> ResolvedClaim {
+        ResolvedClaim {
+            stance,
+            text: "A claim.".to_owned(),
+            terms: Vec::new(),
+            lenses: lens.then(|| "parting".to_owned()).into_iter().collect(),
+            source: source.map(|(cite, at)| ClaimSource {
+                cite: cite.to_owned(),
+                at: at.to_owned(),
+                url: None,
+            }),
+        }
+    }
+
+    /// One station's page for each list of claims.
+    fn destinations(claims: Vec<Vec<ResolvedClaim>>) -> Destinations {
+        let mut out = Destinations::default();
+        for (seq, claims) in (0..).zip(claims) {
+            let key = StationKey {
+                domain: "hub".to_owned(),
+                anchor: format!("station-{seq}"),
+            };
+            out.pages.insert(
+                DestinationId::Station(seq),
+                page(
+                    "A station",
+                    format!("/wheel/stations/{seq}/"),
+                    "",
+                    claims,
+                    DestinationKind::Station(key),
+                ),
+            );
+        }
+        out
+    }
+
+    /// `total` destinations with claims, the first `holding` of them
+    /// carrying the lens, and one with no claim.
+    fn held(holding: usize, total: usize) -> Vec<String> {
+        let mut claims: Vec<_> = (0..total)
+            .map(|i| vec![claim(Stance::Extends, i < holding, None)])
+            .collect();
+        claims.push(Vec::new());
+        usage_notices(&vocabulary(), &destinations(claims))
+    }
+
+    #[test]
+    fn a_lens_is_reported_where_it_joins_nothing_or_too_much() {
+        // How many of the destinations with claims carry it, and what is said.
+        for (holding, total, said) in [
+            (0, 3, Some("by 0 destinations,")),
+            (1, 3, Some("by 1 destination,")),
+            (2, 3, None),
+            (10, 19, None),
+            // Exactly a quarter is not more than a quarter.
+            (5, 20, None),
+            (
+                6,
+                20,
+                Some("by 6/20 destinations with claims, more than a quarter"),
+            ),
+            (6, 23, Some("by 6/23")),
+            (6, 24, None),
+        ] {
+            let notices = held(holding, total);
+            assert_eq!(notices.len(), usize::from(said.is_some()), "{notices:?}");
+            if let Some(said) = said {
+                assert!(notices[0].contains(said), "{notices:?}");
+            }
+        }
+        // A lens on a claim that sets aside joins nothing; on a figure it
+        // does.
+        for (stance, reported) in [(Stance::SetsAside, true), (Stance::Figures, false)] {
+            let claims = vec![
+                vec![claim(Stance::Extends, true, None)],
+                vec![claim(stance, true, None)],
+            ];
+            let notices = usage_notices(&vocabulary(), &destinations(claims));
+            assert_eq!(!notices.is_empty(), reported, "{stance:?}: {notices:?}");
+        }
+    }
+
+    #[test]
+    fn a_source_on_two_destinations_is_reported_once() {
+        let cited = |at| claim(Stance::Takes, false, Some(("A book", at)));
+        let one = destinations(vec![vec![cited("1."), cited("2.")]]);
+        assert!(usage_notices(&Lenses::new(), &one).is_empty());
+        // One cite at two addresses is two sources.
+        let mut elsewhere = cited("1.");
+        elsewhere.source.as_mut().unwrap().url = Some("https://example.org/a".to_owned());
+        let apart = destinations(vec![vec![cited("1.")], vec![elsewhere]]);
+        assert!(usage_notices(&Lenses::new(), &apart).is_empty());
+        let two = destinations(vec![vec![cited("1.")], vec![cited("2.")]]);
+        assert_eq!(
+            usage_notices(&Lenses::new(), &two),
+            [
+                "the source \"A book\" stands on 2 destinations, /wheel/stations/0/, /wheel/stations/1/; a sealed term can hold it"
+            ]
+        );
+    }
 
     #[test]
     fn a_lead_follows_the_compact_phrase_as_one_paragraph() {

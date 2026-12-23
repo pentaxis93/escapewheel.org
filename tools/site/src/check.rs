@@ -401,6 +401,8 @@ pub struct Checked {
     pub layers: Option<Layers>,
     /// The technical glossary's terms, as written.
     pub terms: Vec<Term>,
+    /// The lens vocabulary, by `id`.
+    pub lenses: Lenses,
     /// The words of the tags' values shown otherwise than written.
     pub words: Words,
     /// The Wheel's faces that have no station, as written.
@@ -765,6 +767,10 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         lenses.as_ref(),
     );
     destination::check_gaps(root, &mut resolved, philosophy_loaded);
+    if let Some(lenses) = &lenses {
+        let usage = destination::usage_notices(lenses, &resolved.destinations);
+        resolved.notices.extend(usage);
+    }
     problems.append(&mut resolved.problems);
     let welcome = door.map(|copy| {
         let (welcome, mut syntax) = Welcome::parse(copy);
@@ -788,6 +794,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             parts,
             layers,
             terms: terms.unwrap_or_default(),
+            lenses: lenses.unwrap_or_default(),
             words,
             apart,
             philosophy,

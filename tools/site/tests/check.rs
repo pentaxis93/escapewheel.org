@@ -1086,6 +1086,96 @@ fn claims_compute_concepts_lineages_and_lenses() {
     assert_eq!(description, "A quiet moment. The seal takes the tension.");
 }
 
+/// A working and a station with a page meet on `tension`. On `cord` the
+/// working stands alone: that station refuses it, and a station with no page
+/// is no destination.
+fn meeting() -> tempfile::TempDir {
+    let s = claimed();
+    let root = s.path();
+    common::two_parts(root);
+    common::unkept_entry(root, 0, "tryst", "Tryst");
+    let edit = |path: &str, from: &str, to: &str| {
+        let text = fs::read_to_string(root.join(path)).unwrap();
+        assert!(text.contains(from), "{from}");
+        write(root, path, &text.replacen(from, to, 1));
+    };
+    edit(
+        "site/wheel/1-far.toml",
+        "seq = 2\n",
+        "seq = 2\nline = \"A line.\"\ntext = \"An account.\"\nclaim = [\n  { stance = \"takes\", terms = [\"Tonos\"], lenses = [\"tension\"], text = \"Held apart.\" },\n  { stance = \"sets-aside\", own = true, lenses = [\"cord\"], text = \"Not tied.\" },\n]\n",
+    );
+    edit(
+        "site/wheel/0-hub.toml",
+        "seq = 0\n",
+        "seq = 0\nclaim = [{ stance = \"extends\", own = true, lenses = [\"cord\"], text = \"No page.\" }]\n",
+    );
+    edit(
+        "entries/0-tryst/entry.toml",
+        "line =",
+        "claim = [\n  { stance = \"takes\", terms = [\"Tonos\"], lenses = [\"tension\"], text = \"Held.\" },\n  { stance = \"extends\", own = true, lenses = [\"cord\"], text = \"Tied.\" },\n]\nline =",
+    );
+    s
+}
+
+fn lens_report(root: &Path, args: &[&str]) -> std::process::Output {
+    std::process::Command::new(env!("CARGO_BIN_EXE_site"))
+        .arg("lenses")
+        .args(args)
+        .current_dir(root)
+        .output()
+        .unwrap()
+}
+
+#[test]
+fn claims_meet_on_their_lenses() {
+    let s = meeting();
+    let root = s.path();
+    assert_eq!(problems(root), Vec::<String>::new());
+
+    let output = lens_report(root, &["tension"]);
+    assert!(output.status.success(), "{output:?}");
+    assert_eq!(
+        String::from_utf8(output.stdout).unwrap(),
+        "tension (operation): The pull on a cord.\n  \
+         Tonos: Claim text.\n  \
+         /entries/0-tryst/ (Tryst), takes: Held.\n  \
+         /wheel/stations/2/ (Water), takes: Held apart.\n"
+    );
+    // The whole report lists each lens in the order of its id, and a claim
+    // that sets aside is listed under its stance.
+    let whole = String::from_utf8(lens_report(root, &[]).stdout).unwrap();
+    let cord = whole.split_once("\ntension (operation)").unwrap().0;
+    assert!(cord.starts_with("cord (motif)"), "{whole}");
+    assert!(cord.contains("/wheel/stations/2/ (Water), sets-aside: Not tied."));
+    assert!(!whole.contains("No page."));
+    // Neither the refusal nor the station with no page is a second holder.
+    let notices: Vec<_> = check(root)
+        .unwrap()
+        .notices
+        .into_iter()
+        .filter(|notice| notice.starts_with("site/lenses.toml: "))
+        .collect();
+    assert_eq!(
+        notices,
+        ["site/lenses.toml: cord is carried by 1 destination, and joins nothing yet"]
+    );
+}
+
+#[test]
+fn the_lens_report_refuses_an_id_the_file_lacks() {
+    let s = site();
+    // With no lens there is nothing to list.
+    let output = lens_report(s.path(), &[]);
+    assert!(output.status.success(), "{output:?}");
+    assert!(output.stdout.is_empty());
+    let output = lens_report(s.path(), &["parting"]);
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(
+        String::from_utf8(output.stderr).unwrap(),
+        "site lenses: site/lenses.toml holds no lens parting\n"
+    );
+}
+
 #[test]
 fn a_gap_names_its_kind_and_its_destination() {
     let s = site();

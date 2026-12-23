@@ -117,6 +117,19 @@ pub enum Stance {
     Figures,
 }
 
+impl Stance {
+    /// The stance as a claim writes it.
+    #[must_use]
+    pub fn word(self) -> &'static str {
+        match self {
+            Self::Takes => "takes",
+            Self::Extends => "extends",
+            Self::SetsAside => "sets-aside",
+            Self::Figures => "figures",
+        }
+    }
+}
+
 /// One claim of a destination, `[[claim]]` (ADR 0033).
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1458,6 +1471,18 @@ pub enum LensKind {
     Operation,
     Locus,
     Motif,
+}
+
+impl LensKind {
+    /// The kind as the lenses' file writes it.
+    #[must_use]
+    pub fn word(self) -> &'static str {
+        match self {
+            Self::Operation => "operation",
+            Self::Locus => "locus",
+            Self::Motif => "motif",
+        }
+    }
 }
 
 /// One lens of the Wheel's vocabulary, `[[lens]]`: an index key that claims

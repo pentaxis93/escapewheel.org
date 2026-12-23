@@ -378,6 +378,7 @@ sh tools/build-tool.sh tokens          # target/bin/tokens
 target/bin/site check                  # the sources and the site's voice
 target/bin/site seal <name>            # a glossary term's seal
 target/bin/site sources [<lineage>]    # the glossary's sources, by lineage
+target/bin/site lenses [<id>]          # each lens, and the claims that meet on it
 target/bin/site library [<shelf>]      # the library's shelves, texts, and passages
 sh tools/glossary-links.sh list [<page>]  # the rendered site's term links
 sh tools/glossary-links.sh diff [...]     # those a change makes or unmakes

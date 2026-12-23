@@ -4,6 +4,8 @@
 //! site check                       the sources, before anything renders
 //! site seal <name>                 the seal of the glossary term <name>
 //! site sources [<lineage>]         the glossary's sources, by lineage
+//! site lenses [<id>]               each lens, with the term claims and the
+//!                                  destinations' claims on it
 //! site library [<shelf>] [--rendered <dir>]
 //! site library --station <domain>#<anchor> [--rendered <dir>]
 //!                                  the library's shelves, or one station's
@@ -35,9 +37,9 @@ use std::process::ExitCode;
 use site::publish::{Options, publish};
 use site::radicle::Rad;
 use site::render::{Chromium, Mode, NoCards, render};
-use site::{check, glossary, library, links, preview, song, source};
+use site::{check, destination, glossary, library, links, preview, song, source};
 
-const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site library [<shelf>] [--rendered <dir>] | site library --station <domain>#<anchor> [--rendered <dir>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] [--audio <dir>] | site publish | site song <file> | site song --served <entry>";
+const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site lenses [<id>] | site library [<shelf>] [--rendered <dir>] | site library --station <domain>#<anchor> [--rendered <dir>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] [--audio <dir>] | site publish | site song <file> | site song --served <entry>";
 
 fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     let root = Path::new(".");
@@ -95,6 +97,12 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             let terms = source::glossary(root).map_err(|e| (1, vec![e]))?;
             glossary::sources(&terms, lineage)
                 .map_err(|why| (1, vec![format!("site sources: {why}")]))
+        }
+        ["lenses"] | ["lenses", _] => {
+            let id = args.get(1).map(String::as_str);
+            let checked = check::check(root).map_err(|problems| (1, problems))?;
+            destination::lens_report(&checked.lenses, &checked.terms, &checked.destinations, id)
+                .map_err(|why| (1, vec![format!("site lenses: {why}")]))
         }
         ["library", rest @ ..] => {
             // A word that begins with a hyphen is a flag, never a value.
