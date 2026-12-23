@@ -107,13 +107,13 @@ app, and market research are outside it.
 
 | Track | Station | Song | Second casting |
 | --- | --- | --- | --- |
-| 01 | 0 | After the Squall | [Isobar](../../../entries/0-isobar/entry.toml) |
-| 02 | 1 | Sun on the Hide | [Marrow](../../../entries/1-marrow/entry.toml) |
-| 03 | 2 | White in the Kiln | [Calx](../../../entries/2-calx/entry.toml) |
-| 04 | 3 | First Taste of Morning | [Diastole](../../../entries/3-diastole/entry.toml) |
-| 05 | 4 | Where the Current Turns | [Lamina](../../../entries/4-lamina/entry.toml) |
-| 06 | 5 | The Easy Drop | [Efflux](../../../entries/5-efflux/entry.toml) |
-| 07 | 6 | Clear Across the Room | [Interval](../../../entries/6-interval/entry.toml) |
+| 01 | 0 | After the Squall | [Isobar](../../../entries/isobar/entry.toml) |
+| 02 | 1 | Sun on the Hide | [Marrow](../../../entries/marrow/entry.toml) |
+| 03 | 2 | White in the Kiln | [Calx](../../../entries/calx/entry.toml) |
+| 04 | 3 | First Taste of Morning | [Diastole](../../../entries/diastole/entry.toml) |
+| 05 | 4 | Where the Current Turns | [Lamina](../../../entries/lamina/entry.toml) |
+| 06 | 5 | The Easy Drop | [Efflux](../../../entries/efflux/entry.toml) |
+| 07 | 6 | Clear Across the Room | [Interval](../../../entries/interval/entry.toml) |
 
 On December 12 publication `f506141e` added Interval at source commit
 `7a0e2e51`. All seven live pages and recordings matched that publication

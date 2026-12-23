@@ -11,7 +11,7 @@ without a purchase. The publication was `f506141e`, from source
 
 - The served HTML, Markdown twin, and Atom feed matched that
   publication byte for byte. The page and twin named the same
-  recording as the [entry](../../entries/2-calx/entry.toml).
+  recording as the [entry](../../entries/calx/entry.toml).
   The enclosure gave its address and length.
 - `target/bin/site song --served 2-calx` confirmed the recording's
   SHA-256 and length of 3,966,720 bytes.

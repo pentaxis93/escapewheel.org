@@ -121,13 +121,13 @@ A station number belongs to the Wheel.
 
 | Lesson | Station | Casting | Song |
 | --- | --- | --- | --- |
-| 1 | 0 · Banishing | [Isobar](../../../entries/0-isobar/entry.toml) | After the Squall |
-| 2 | 1 · Strength | [Marrow](../../../entries/1-marrow/entry.toml) | Sun on the Hide |
-| 3 | 2 · Calcination | [Calx](../../../entries/2-calx/entry.toml) | White in the Kiln |
-| 4 | 3 · Prāṇa | [Diastole](../../../entries/3-diastole/entry.toml) | First Taste of Morning |
-| 5 | 4 · Dissolution | [Lamina](../../../entries/4-lamina/entry.toml) | Where the Current Turns |
-| 6 | 5 · Apāna | [Efflux](../../../entries/5-efflux/entry.toml) | The Easy Drop |
-| 7 | 6 · Separation | [Interval](../../../entries/6-interval/entry.toml) | Clear Across the Room |
+| 1 | 0 · Banishing | [Isobar](../../../entries/isobar/entry.toml) | After the Squall |
+| 2 | 1 · Strength | [Marrow](../../../entries/marrow/entry.toml) | Sun on the Hide |
+| 3 | 2 · Calcination | [Calx](../../../entries/calx/entry.toml) | White in the Kiln |
+| 4 | 3 · Prāṇa | [Diastole](../../../entries/diastole/entry.toml) | First Taste of Morning |
+| 5 | 4 · Dissolution | [Lamina](../../../entries/lamina/entry.toml) | Where the Current Turns |
+| 6 | 5 · Apāna | [Efflux](../../../entries/efflux/entry.toml) | The Easy Drop |
+| 7 | 6 · Separation | [Interval](../../../entries/interval/entry.toml) | Clear Across the Room |
 
 Lead each station lesson with its number, station, casting, and two
 ordinary links. For lesson 1 these open
@@ -178,7 +178,7 @@ with even dimensions, Main profile at level 4.0, `yuv420p`, and
 `ffprobe` and play the served video on a phone. Keep the song's own
 release and the face renderer unchanged.
 
-Check the demonstration against the [dial's account](../../../entries/0-isobar/crafting.md)
+Check the demonstration against the [dial's account](../../../entries/isobar/crafting.md)
 and the working itself. Keep commentary separate from the published
 work. No added exercise speaks in a casting's name. Apply the
 [voice reference](../../../craft/voice/voice.md) and
