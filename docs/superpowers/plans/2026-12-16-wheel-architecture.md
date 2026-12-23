@@ -124,8 +124,14 @@ operator to name the station, and the spec says under
 [When the first one is written](../specs/2026-12-16-wheel-architecture-design.md#when-the-first-one-is-written)
 what that change moves and brings level. Until then no task writes a
 station, a name, or a track for it in the site's source. A test's fixture
-uses a made-up station. How the first such casting's private folder is
-named is open, as the spec says, and Part 2 decides nothing for it.
+uses a made-up station.
+
+A casting whose station has no name yet opens and runs under a neutral
+handle, and its folder takes the station's slug once the operator has named
+it. The liaison settled this on December 23, 2026, and the spec gives it
+with its reason under
+[A casting at a station not yet named](../specs/2026-12-16-wheel-architecture-design.md#a-casting-at-a-station-not-yet-named).
+Task 1.5 and Part 2 carry it.
 
 ## Parts
 
@@ -444,6 +450,13 @@ after D2. Keep course evidence private except safe results.
   published Map, have it read none for a station that states none, and
   state none for the working. It chooses no track and no name for such a
   station.
+- [ ] In `circle-opening`, form the folder of a casting whose station has
+  no name yet under the private part's neutral handle, with the station
+  recorded as not yet named, and ask the operator for no name. Every later
+  act runs on that folder as on any other. Once the operator names the
+  station, the folder and its record take the station's slug, before the
+  station is written into the Map. Such a casting counts toward no
+  station.
 
 Verify: `python3 craft/bin/check` passes. Walk forming, initial cast,
 repeat at the same station, departed sequence, build and keeper handoff,
@@ -535,6 +548,12 @@ sigil-workings. Coordinate only the part's state and readiness publicly.
   concurrent or resumed update, an invalid station, and a forming
   folder which does not consume any Thread. Update private callers,
   backlinks, and working references as part of the rename.
+- [ ] Give a casting whose station has no name yet a neutral handle
+  that nobody can take for a name, and a record that says the station
+  is not yet named. Let it be cast, take its Thread, and run every act
+  under that handle. Rename the folder and its record to the station's
+  slug once the operator has named the station, keeping the Thread.
+  Prove the rename, and that no reader takes the handle for a station.
 
 Verify: Compare the old and prepared manifests one to one, check old public
 castings against the approved Thread assignments, and run a two-writer fixture
@@ -550,7 +569,9 @@ private part.
   the station's name. Review all keeper entry points, not just the
   sending path. Exercise ordinary and repeated castings, malformed
   paths, and stages the keeper already supports. Read the updated
-  renderer briefs through both handoff paths.
+  renderer briefs through both handoff paths. A casting under the
+  neutral handle is kept and sent like any other, and its label gives
+  no station's name.
 - [ ] Reconcile pending packages with the actual feed snapshot and
   release ledger before changing any closing line. Retain the Atom
   ID for every legacy song. Give every genuinely unpublished package

@@ -949,14 +949,35 @@ Two facts for whoever writes it, which decide nothing:
   one its place is its cell on the Hub's page, under its slug as the
   anchor, and the Hub's twin names it with no link.
 
-### Open for the first casting
+### A casting at a station not yet named
 
 A working's private folder takes its station's slug when the folder is
 formed, before the working is cast
-([Cutover](#cutover), *Private hand*). The operator means to see what the
-first casting shows before naming its station. How that casting's folder is
-named is therefore open, and it is the operator's at that casting's
-opening. This design does not answer it.
+([Cutover](#cutover), *Private hand*). The operator names an integration
+station only after its casting has shown what the station is. On December
+23, 2026, the liaison settled how such a casting is held, for the first
+integration casting and any later one whose station has no name yet:
+
+- The operator is not asked for the station's name before the casting has
+  shown them what the station is.
+- The casting opens and runs in the private workshop under a neutral handle
+  that nobody can take for a name, with the station recorded as not yet
+  named.
+- The folder and its record take the station's slug once the operator has
+  named it, which is before the station is written into the Map.
+
+Reason: the operator decided that the name waits for what the casting
+shows, so asking at the opening would ask again what they have answered. A
+slug is permanent to keep public addresses stable, and a private folder has
+no public address before its station is on the Map, so one rename there
+costs no address.
+
+The working takes its Thread number when it is cast, as any working does,
+and keeps it through the rename. Until its station is named, the casting
+counts toward no station, and nothing the site publishes reads its handle:
+its entry is taken in once its station is on the Map. The handle's form and
+the way its record says that the station is not yet named are the private
+part's to set.
 
 ## Answered from silence
 
