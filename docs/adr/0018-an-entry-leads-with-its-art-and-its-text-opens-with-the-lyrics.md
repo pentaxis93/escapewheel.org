@@ -4,7 +4,14 @@ Date: 2026-12-05
 
 ## Status
 
-Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-12, 2026-12-15, and 2026-12-16.
+Accepted, amended 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-12, 2026-12-15, 2026-12-16, and 2026-12-23.
+
+Amended 2026-12-23 by
+[ADR 0047](0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):
+the one layout serves an entry whose one work is a song. Its art is the
+song's block, with no dial of its own, and then a section, Answers, showing
+the face it answers small, with its name linking to that face's entry. Its
+statement is that face's, and its prose sections are Field notes alone.
 
 Amended 2026-12-06: the song and data stand beside the prose.
 

@@ -4,7 +4,15 @@ Date: 2026-12-16
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-23.
+
+Amended 2026-12-23 by
+[ADR 0047](0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):
+an entry's directory is its face's, or its own name's where it answers a
+face, so the rule that an entry's slug is its face holds for entries that have
+one. The dial's rule stands unchanged: its hand points at the latest published
+stationed working, and a working that answers is stationed through the face it
+answers.
 
 As of 19 December 2026, this decision is not yet carried out in the tree.
 Entries still live at `entries/<n>-<face>/`, the site's addresses still

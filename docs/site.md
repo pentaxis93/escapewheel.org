@@ -272,7 +272,10 @@ number of the station it was cast at
 more than one face holds a chord:
 its faces, taken together in the order they were cast, with no root and no
 rank among them. [The Wheel's domains](#the-wheels-domains) gives how a
-station lists its faces.
+station lists its faces. A working may also be a song cast later for a face
+that is closed, with no face of its own;
+[A working that answers a face](#a-working-that-answers-a-face) gives what
+differs for it.
 
 An entry's head opens with its place breadcrumb, linking the domain and
 pass and ending with the strand as plain text. Where there is no braid,
@@ -301,7 +304,7 @@ An entry holds:
   number = 1                 # its station's seq in site/wheel/
   name = "Panthera"          # the face's name, as its manifest gives it
   line = "The strength of a tiger in midstride."
-  face = "panthera"
+  face = "panthera"          # or `answers`, for a working that answers a face
   published = 2026-11-30     # the day the entry goes up
   tags = ["condition:bracing", "state:vitality"]  # optional: the operator's tags
   corrected = 2026-12-03     # optional: the day it was last corrected or passed again
@@ -573,8 +576,10 @@ An entry's `number` is its station's number in the Wheel's canonical
 sequence: the `seq` of the station in `site/wheel/` that lists its face.
 The entry of a face with no station takes the number of the station it was
 cast at, the `at` of its record in `site/wheel/apart.toml`, and shows no
-number. Two entries share a number only by being faces of one station, or
-where one of them was cast at the station and has none; the pages that list
+number. The entry of a working that answers a face takes the number of the
+entry it answers. Two entries share a number only by being faces of one
+station, where one of them was cast at the station and has none, or where one
+answers the other's face; the pages that list
 faces from several stations, a tag's page and the Installation page, name
 the station beside a shared number so that it does not read as an error,
 and list a face with no station under its own name. The operator's decision
@@ -617,7 +622,7 @@ printf '%s  %s\n' "$h" "Panthera" >> wheel/manifest
 ```
 
 The manifest lists the prayers in [the Wheel's order](#the-two-orders), one
-per entry, under the entry's name: by the station's number, and at one
+per face, under the face's name: by the station's number, and at one
 station in the order its faces were cast. A chord's prayers so stand on
 adjacent lines and turn on consecutive beats, each the bytes of its own
 face; nothing else in the manifest marks the chord. The append above serves
@@ -884,6 +889,79 @@ A song is placed first and its entry published after. `site publish` asks
 the live site, for each entry with a song, one `HEAD` of its address, and
 refuses to publish unless each answers 200 with a `Content-Length` equal to
 the entry's `bytes`; where no entry has a song it asks nothing.
+
+### A working that answers a face
+
+A song cast later for a closed face is a working of its own. It answers the
+face, takes over its locked wish, and is worn with it: the face again for its
+24 hours while the operator lives with the song. These are the operator's
+decisions of 23 December 2026, recorded with their reasons in
+[ADR 0047](adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md).
+A face and a song made together stay one working.
+
+**The entry** is `entries/<number>-<name>/`. `<number>` is the answered
+entry's, and `<name>` is the working's own name as a directory: the song's
+title, with "&" written as "and", the marks of its letters dropped, in
+lowercase, and each run of anything but letters and digits written as one
+hyphen, as `Salt & Void` gives `salt-and-void`. Its `entry.toml` holds
+`answers`, the face's directory under `faces/`, in place of `face`:
+
+```toml
+number = 0                   # the answered entry's
+name = "…"                   # the song's title
+line = "…"
+answers = "salt-and-void"    # the face it answers
+published = 2026-12-26
+tags = ["…"]                 # the answered entry's
+[song]
+title = "…"
+sha256 = "…"
+bytes = 5812345
+```
+
+It may hold `placement`, `corrected`, and the fields for workings under
+[Destination metadata](#destination-metadata) as any entry may. Beside
+`entry.toml` it holds `song.md`, `crafting.md`, and `field-notes.md`, and no
+other section: its statement of intent is the answered entry's, read from
+that entry's `formulation.md`.
+
+**`site check` refuses** an entry that holds both `face` and `answers`, or
+neither, and a working that answers where:
+
+- it holds no `[song]`, or its name is not its song's title;
+- its directory is not its number and its name's directory;
+- its name's directory is a face's, or another entry's without its number;
+- it names a face that no entry has, a face whose entry holds a song of its
+  own, or a face that another working answers already;
+- its number is not the answered entry's, or it is published before that
+  entry;
+- a station's `faces` or a record of `apart.toml` names it.
+
+**Its page** has the head of any entry at that station, with the working's
+name as its `h1`. Its art is the song's block, with no dial, forms control,
+full-screen key, or code line. Under the song stands a section, Answers, at
+`#answers`, with the face it answers drawn small, its name linking to that
+face's entry, and one line saying that this working is a song cast for it.
+The lyrics, the answered face's statement of intent, the Field notes where
+the entry holds them, the tags, and the Share key follow. It has no path of
+previous and next; its "Next song" is the one its face's place gives. The
+twin's head names what it answers, and the feed item opens with a line naming
+the face.
+
+**Elsewhere** it is listed wherever a working is, at its face's place. On a
+domain's page and a station's page it stands under its face, by its name as a
+link with the mark of a song; a face with no station shows it the same way in
+its own section on the Wheel's page. The door, a tag's page, and its share
+card picture it by the face it answers, under its own name and address. It is
+in the feed, the sitemap, `llms.txt`, and search. It is in no count of faces,
+no chord, casting order, or Escape Wheel manifest, no page of the face's code
+(Installation, Approaches, or a face's own page), and on neither the walk of
+previous and next nor the walk of songs. The dial's hand and "Coming soon"
+follow the faces as before.
+
+**The answered entry is rendered as before.** Its page, twin, and feed item
+are the same byte for byte with the answering entry as without it, and the
+answering working's name links no word of the site's prose.
 
 ## The Wheel's domains
 
@@ -1162,9 +1240,9 @@ sibling holds them. This is the operator's decision of 5 December 2026,
 recorded in
 [ADR 0013](adr/0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md).
 
-`site check` holds every entry's face to exactly one naming, by a station
+`site check` holds every face entry's face to exactly one naming, by a station
 or by `apart.toml` ([A face with no station](#a-face-with-no-station)). It
-refuses a named face with no entry in `entries/`, an entry whose face
+refuses a named face with no entry in `entries/`, a face entry whose face
 neither names, and a face named twice: by one station, by two, by a
 station and `apart.toml`, or twice in `apart.toml`.
 
@@ -1282,6 +1360,9 @@ The site sets faces in two orders, and each serves its own pages.
 - **The path of previous and next** runs through the faces that have
   stations alone, in the Wheel's order. A face with no station is off it:
   its entry names no previous or next, and no entry names it as either.
+- A working that answers a face takes that face's place in every listing,
+  after the face, and stands off the path as
+  [A working that answers a face](#a-working-that-answers-a-face) gives.
 - **Publication's order** is the published day, then the number, then the
   Wheel's order. A face with no station takes the number it was cast at,
   and of two faces alike in day and number it comes second. It orders the

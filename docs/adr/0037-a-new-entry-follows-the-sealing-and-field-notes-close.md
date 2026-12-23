@@ -4,7 +4,13 @@ Date: 2026-12-17
 
 ## Status
 
-Accepted
+Accepted, amended 2026-12-23.
+
+Amended 2026-12-23 by
+[ADR 0047](0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):
+an entry that answers a face follows its two closes, its closed 24-hour wear
+and the operator's close of its Field Notes. It has no sealing, and that close
+is their word to publish.
 
 ## Context
 

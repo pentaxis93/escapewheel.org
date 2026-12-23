@@ -4,7 +4,14 @@ Date: 2026-12-01
 
 ## Status
 
-Accepted, amended 2026-12-02, 2026-12-08, and 2026-12-16.
+Accepted, amended 2026-12-02, 2026-12-08, 2026-12-16, and 2026-12-23.
+
+Amended 2026-12-23 by
+[ADR 0047](0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):
+a working is not always one face. A song that answers a face is a working
+with its own entry and number, standing under that face at its station. A
+station's `faces` stays its faces, and the chord, its mark on the dial, and
+casting order are theirs alone.
 
 Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). Map order is derived, each chord is ordered by Thread number, and the dial shows the latest stationed working.
 

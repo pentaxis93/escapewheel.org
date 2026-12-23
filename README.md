@@ -329,7 +329,7 @@ this form serves: “Tincture” by pentaxis93, from
 
 | Path | What it holds |
 |---|---|
-| `entries/<n>-<face>/` | One published entry, with `entry.toml` and a Markdown file for each section. `crafting.md` holds the Morphology, kept in the source alone. |
+| `entries/<n>-<face>/` | One published entry, with `entry.toml` and a Markdown file for each section; a song that answers a closed face takes its own name in place of the face's. `crafting.md` holds the Morphology, kept in the source alone. |
 | `faces/<face>/` | One of the 26 kept WFF version 4 faces: its unpacked tree, its manifest with the package's SHA-256, and any evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting, the session in which the copy is made. |
 | `library/` | The Wheel's library of source texts: a directory for each text with its record, its words, and its figures. The shelves are `site/copy/library.md`. [docs/library.md](docs/library.md) gives the routine that fills a shelf, and [docs/site.md](docs/site.md#the-library) the files. |
 | `wheel/` | The Escape Wheel's 25 prayers and their manifest, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
@@ -475,6 +475,7 @@ numbers.
 
 | ADR | Title | Date | Status |
 | --- | --- | --- | --- |
+| [0047](docs/adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md) | A song may answer a closed face, as a working of its own | 2026-12-23 | Accepted |
 | [0046](docs/adr/0046-a-face-evokes-and-never-asks-the-wearer-to-act.md) | A face evokes and never asks the wearer to act | 2026-12-20 | Accepted |
 | [0045](docs/adr/0045-a-correspondence-table-enters-by-admission-after-its-back-test.md) | A correspondence table enters by admission after its back test | 2026-12-19 and 2026-12-22 | Accepted |
 | [0044](docs/adr/0044-the-wheel-keeps-a-library-of-its-source-texts.md) | The Wheel keeps a library of its source texts | 2026-12-19, 2026-12-20, and 2026-12-22; amended 2026-12-23 | Accepted, amended |
@@ -484,10 +485,10 @@ numbers.
 | [0040](docs/adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md) | Pujie is named on the Installation page and the colophon, and its marks nowhere | 2026-12-01; amended 2026-12-19 | Superseded |
 | [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18; amended 2026-12-19, 2026-12-20, and 2026-12-22 | Accepted, amended |
 | [0038](docs/adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md) | The glossary excludes lineages by an ignore list | 2026-12-17 | Accepted |
-| [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17 | Accepted |
+| [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17 | Accepted, amended |
 | [0036](docs/adr/0036-published-entries-are-revised-under-change-warrant.md) | Published entries are living records revised under change warrant, with one empirical guard | 2026-12-16 | Accepted |
 | [0035](docs/adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md) | Passes follow their tradition's native sequence across three tracks | 2026-12-16 | Accepted, amended |
-| [0034](docs/adr/0034-the-map-and-the-thread-are-separate.md) | The Map and the Thread are separate, and URLs carry no numbers | 2026-12-16 | Accepted |
+| [0034](docs/adr/0034-the-map-and-the-thread-are-separate.md) | The Map and the Thread are separate, and URLs carry no numbers | 2026-12-16 | Accepted, amended |
 | [0033](docs/adr/0033-a-destination-s-metadata-is-claims-indexed-by-the-wheel-s-own-lenses.md) | A destination's metadata is claims that say where they come from, indexed by the Wheel's own lenses | 2026-12-16 | Accepted, amended |
 | [0032](docs/adr/0032-cognitive-instructions-are-removed-from-published-pages.md) | Cognitive instructions are removed from published pages | 2026-12-16 | Accepted, amended |
 | [0031](docs/adr/0031-an-entry-s-morphology-stays-in-its-source-and-no-surface-shows-it.md) | An entry's Morphology stays in its source, and no surface shows it | 2026-12-16 | Accepted |

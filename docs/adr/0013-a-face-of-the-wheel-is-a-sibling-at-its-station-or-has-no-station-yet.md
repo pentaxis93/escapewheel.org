@@ -4,7 +4,14 @@ Date: 2026-12-02
 
 ## Status
 
-Accepted, amended 2026-12-05, 2026-12-06, and 2026-12-16.
+Accepted, amended 2026-12-05, 2026-12-06, 2026-12-16, and 2026-12-23.
+
+Amended 2026-12-23 by
+[ADR 0047](0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):
+where the operator wears a closed face again while living with the song that
+answers it, an observation of that paired wear stands in the entry of the
+working that answers. The wear is that working's, and the closed face's Field
+notes stay as they are.
 
 Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). A face apart keeps its Thread identity and records its casting station by slug.
 

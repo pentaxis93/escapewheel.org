@@ -25,7 +25,10 @@ unsettled. Once those were established, the sealing became their word
 to publish.
 
 [site.md](site.md) is the reference for what an entry is; this page is the
-order of work. No 6 Cupel was the first entry carried this way.
+order of work. No 6 Cupel was the first entry carried this way. A song cast
+later for a closed face has no sealing;
+[A working that answers a face](#a-working-that-answers-a-face) gives what
+its entry's routine does instead.
 
 ## What holds for every entry
 
@@ -37,7 +40,9 @@ order of work. No 6 Cupel was the first entry carried this way.
   set, the operator has closed the Field Notes, `entry/` holds its
   sections, and no placeholder is anywhere in it. An unfinished account
   waits, and the liaison, the session that speaks for the operator in
-  the city, hears what it lacks.
+  the city, hears what it lacks. For a working that answers a face, the
+  Field Notes close is the word
+  ([ADR 0047](adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md)).
 - **The Field Notes close can be “none.”** The operator decided on
   5 December 2026 that an entry may go up without Field Notes, and on
   6 December that nothing waits for them, because no one can force
@@ -902,6 +907,47 @@ its reading, cut, or moved to `extends`, a candidate deferred or recorded as
 a gap, and a figure rewritten or left out. Include a song genre the keeper's
 handoff could not establish.
 Describe the missing evidence in public terms.
+
+## A working that answers a face
+
+A working whose `working.toml` holds `answers` is a song cast for a face
+that is closed, and its entry is what
+[site.md](site.md#a-working-that-answers-a-face) gives. It has no sealing
+and no face of its own. Its routine starts on the two closes, the wear's and
+the operator's close of its Field Notes, which is their word to publish,
+and never on an archive. This is the operator's decision of 23 December
+2026, recorded with its reasons in
+[ADR 0047](adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md).
+
+The hand passes over steps 1, 3, 4, and 6, since there is no sealing, no
+face's code to keep, and no fact of form to check against code. The other
+steps run as they are, with these differences:
+
+- **Step 2.** `working.toml` holds `answers`, the face's name as the Wheel
+  writes it, and no `face`. Verify both closes as for any entry. The draft
+  holds `field-notes.md` where there is one, `song.md`, `song-crafting.md`,
+  and `placement.toml`, and none of the other sections.
+- **Step 5.** The entry is `entries/<n>-<name>/`, where `<n>` is the
+  `number` of the entry it answers and `<name>` is the song's title as a
+  directory, by
+  [site.md's rule](site.md#a-working-that-answers-a-face). `entry.toml`
+  takes `number`, `name` from the `title` of `[song]`, `answers` as the
+  directory under `faces/` of the face `working.toml` names, the day
+  `published`, `tags`, the placement, and `[song]`. `crafting.md` is the
+  song's making alone: the paragraph of `entry/song-crafting.md`, then its
+  `Sonic Transmutation` item as a list, copied whole. Nothing changes in
+  `site/wheel/`, nothing is added to `wheel/manifest`, and no file of the
+  answered entry changes. A fact the song's making states is read against
+  the recording.
+- **Steps 7 and 8.** A gap's `path` is `/entries/<n>-<name>/`. Read the
+  answering entry's stills, its station's turn or its record among the faces
+  with no station, and its tags' pages, and check that the answered entry's
+  page shows as it did.
+- **Step 9.** The address is `entries/<n>-<name>/`'s. There is no inward
+  archive to remove.
+
+The song's audio, the review, the publishing, and the retiring of the draft
+are as for any entry with a song.
 
 ## Correcting a published entry
 
