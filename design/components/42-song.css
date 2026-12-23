@@ -20,15 +20,10 @@
 .section .lyrics > p { margin: var(--space-3) 0 0; }
 .section .lyrics > p:first-child { margin-top: 0; }
 /* A working that answers: under its song, the face it answers, set as a
-   face of a chord is, over its name, and the line that says what the
+   face of a chord is (72-chord.css), and the line that says what the
    working is. */
-.answers { width: 100%; max-width: var(--entry-art); justify-self: center; --dial-size: var(--geometry-face-small); --dial-ring: 5px; --well-size: calc(var(--dial-size) + 2 * var(--dial-ring)); }
-.answered { display: grid; justify-items: start; gap: var(--space-1); max-width: var(--well-size); margin-bottom: var(--space-4); }
-.answered .face-link, .answered .well { width: 100%; }
-.answered .well { padding: var(--dial-ring); }
-.answered .ticks { display: none; }
-.answered .name { padding-block: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-decoration: none; }
-.answered .name:hover { text-decoration: underline; text-underline-offset: 4px; }
+.answers { width: 100%; max-width: var(--entry-art); justify-self: center; }
+.answers > p { margin-top: var(--space-4); }
 /* Where faces stand together, the song that answers one stands under it,
    by its name, after the mark a listing gives a song. */
 .song-mark { color: var(--color-ink-quiet); }

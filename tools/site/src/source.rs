@@ -1683,8 +1683,14 @@ impl Term {
 /// A transliteration's marks are dropped, so `Suññatā` is `sunnata`.
 #[must_use]
 pub fn anchor(name: &str) -> String {
+    hyphenated(unmarked(name).chars())
+}
+
+/// `chars` in lowercase, each run of those that are neither letters nor
+/// digits one hyphen, and none at either end.
+fn hyphenated(chars: impl Iterator<Item = char>) -> String {
     let mut out = String::new();
-    for c in unmarked(name).chars() {
+    for c in chars {
         if c.is_alphanumeric() {
             out.extend(c.to_lowercase());
         } else if !out.is_empty() && !out.ends_with('-') {
@@ -1701,20 +1707,8 @@ pub fn anchor(name: &str) -> String {
 /// the address its closing line gives.
 #[must_use]
 pub fn directory_name(name: &str) -> String {
-    let mut out = String::new();
-    for c in name
-        .replace('&', "and")
-        .nfd()
-        .filter(|&c| !is_combining_mark(c))
-        .flat_map(char::to_lowercase)
-    {
-        if c.is_alphanumeric() {
-            out.push(c);
-        } else if !out.is_empty() && !out.ends_with('-') {
-            out.push('-');
-        }
-    }
-    out.trim_end_matches('-').to_owned()
+    let name = name.replace('&', "and");
+    hyphenated(name.nfd().filter(|&c| !is_combining_mark(c)))
 }
 
 /// `text` in lowercase without the marks of scholarly transliteration: a

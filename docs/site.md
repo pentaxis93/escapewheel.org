@@ -892,25 +892,19 @@ the entry's `bytes`; where no entry has a song it asks nothing.
 
 ### A working that answers a face
 
-A song cast later for a closed face is a working of its own. It answers the
-face, takes over its locked wish, and is worn with it: the face again for its
-24 hours while the operator lives with the song. These are the operator's
-decisions of 23 December 2026, recorded with their reasons in
-[ADR 0047](adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md).
-A face and a song made together stay one working.
-
-**The entry** is `entries/<number>-<name>/`. `<number>` is the answered
-entry's, and `<name>` is the working's own name as a directory: the song's
-title, with "&" written as "and", the marks of its letters dropped, in
-lowercase, and each run of anything but letters and digits written as one
-hyphen, as `Salt & Void` gives `salt-and-void`. Its `entry.toml` holds
-`answers`, the face's directory under `faces/`, in place of `face`:
+A song cast later for a closed face is a working of its own, as
+[ADR 0047](adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md)
+decides. Its entry is `entries/<number>-<name>/`: the answered entry's
+number, and the song's title as a directory (lowercase, "&" written "and",
+the letters' marks dropped, and each other run of characters that are not
+letters or digits one hyphen). Its `entry.toml` holds `answers`, the face's
+directory under `faces/`, in place of `face`:
 
 ```toml
 number = 0                   # the answered entry's
 name = "…"                   # the song's title
 line = "…"
-answers = "salt-and-void"    # the face it answers
+answers = "salt-and-void"
 published = 2026-12-26
 tags = ["…"]                 # the answered entry's
 [song]
@@ -919,50 +913,22 @@ sha256 = "…"
 bytes = 5812345
 ```
 
-It may hold `corrected` and the fields for workings under
-[Destination metadata](#destination-metadata), its `[[claim]]` tables among
-them, as any entry may. Beside
-`entry.toml` it holds `song.md`, `crafting.md`, and `field-notes.md`, and no
-other section: its statement of intent is the answered entry's, read from
-that entry's `formulation.md`.
+Beside it stand `song.md`, `crafting.md`, and `field-notes.md`, and no other
+section: its statement of intent is the answered entry's. `site check`
+refuses one that breaks these, that lacks its `[song]`, whose name is a
+face's or another entry's, or whose face has no entry, has a song of its
+own, or is answered already, and one published before the entry it answers.
 
-**`site check` refuses** an entry that holds both `face` and `answers`, or
-neither, and a working that answers where:
-
-- it holds no `[song]`, or its name is not its song's title;
-- its directory is not its number and its name's directory;
-- its name's directory is a face's, or another entry's without its number;
-- it names a face that no entry has, a face whose entry holds a song of its
-  own, or a face that another working answers already;
-- its number is not the answered entry's, or it is published before that
-  entry;
-- a station's `faces` or a record of `apart.toml` names it.
-
-**Its page** has the head of any entry at that station, with the working's
-name as its `h1`. Its art is the song's block, with no dial, forms control,
-full-screen key, or code line. Under the song stands a section, Answers, at
-`#answers`, with the face it answers drawn small, its name linking to that
-face's entry, and one line saying that this working is a song cast for it.
-The lyrics, the answered face's statement of intent, the Field notes where
-the entry holds them, the tags, and the Share key follow. It has no path of
-previous and next; its "Next song" is the one its face's place gives. The
-twin's head names what it answers, and the feed item opens with a line naming
-the face.
-
-**Elsewhere** it is listed wherever a working is, at its face's place. On a
-domain's page and a station's page it stands under its face, by its name as a
-link with the mark of a song; a face with no station shows it the same way in
-its own section on the Wheel's page. The door, a tag's page, and its share
-card picture it by the face it answers, under its own name and address. It is
-in the feed, the sitemap, `llms.txt`, and search. It is in no count of faces,
-no chord, casting order, or Escape Wheel manifest, no page of the face's code
-(Installation, Approaches, or a face's own page), and on neither the walk of
-previous and next nor the walk of songs. The dial's hand and "Coming soon"
-follow the faces as before.
-
-**The answered entry is rendered as before.** Its page, twin, and feed item
-are the same byte for byte with the answering entry as without it, and the
-answering working's name links no word of the site's prose.
+Its page is the song, then a section, Answers, with the answered face small
+and linked, then the lyrics, that face's statement, the Field notes, the
+tags, and Share. It is listed wherever a working is, at its face's place and
+pictured by that face, and on a domain's page, a station's page, and the
+apart section it stands under the face. It is in no count of faces, chord,
+casting order, manifest, or page about a face's code, and on neither the
+walk of previous and next nor the walk of songs; its own "Next song" is the
+one its face's place gives. The answered entry's page, twin, and feed item
+are the same byte for byte as without it, and its name links no word of the
+site's prose.
 
 ## The Wheel's domains
 

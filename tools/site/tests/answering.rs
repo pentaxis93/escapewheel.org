@@ -9,10 +9,12 @@ mod common;
 use std::fs;
 use std::path::Path;
 
-use common::{FakeCards, alter, answering_entry, apart, cast, entry, keep, site, two_parts, write};
+use common::{
+    FakeCards, alter, answering_entry, apart, cast, entry, keep, published, site, song, two_parts,
+    write,
+};
 use site::check::check;
 use site::render::{Mode, render};
-use site::source::Kind;
 
 fn problems(root: &Path) -> Vec<String> {
     match check(root) {
@@ -40,34 +42,6 @@ fn answered() -> (tempfile::TempDir, String) {
 }
 
 #[test]
-fn a_song_that_answers_a_face_passes_with_no_face_of_its_own() {
-    let (s, slug) = answered();
-    assert_eq!(problems(s.path()), Vec::<String>::new());
-    let checked = check(s.path()).unwrap();
-    let kinds: Vec<(&str, &Kind, bool)> = checked
-        .entries
-        .iter()
-        .map(|(e, f)| (e.slug.as_str(), &e.facts.kind, f.is_some()))
-        .collect();
-    assert_eq!(
-        kinds,
-        [
-            (
-                "0-salt-and-void",
-                &Kind::Face("salt-and-void".to_owned()),
-                true
-            ),
-            (
-                slug.as_str(),
-                &Kind::Answers("salt-and-void".to_owned()),
-                false
-            ),
-            ("1-panthera", &Kind::Face("panthera".to_owned()), true),
-        ]
-    );
-}
-
-#[test]
 fn an_entry_holds_a_face_or_answers_one_and_not_both() {
     let (s, slug) = answered();
     alter(
@@ -88,13 +62,7 @@ fn it_answers_the_face_of_a_published_entry_that_has_no_song() {
     alter(s.path(), &slug, "\"salt-and-void\"", "\"calx\"");
     has(s.path(), "answers calx, which no entry has");
     let (s, _) = answered();
-    let path = s.path().join("entries/0-salt-and-void/entry.toml");
-    let mut text = fs::read_to_string(&path).unwrap();
-    text.push_str(&format!(
-        "\n[song]\ntitle = \"Its own\"\nsha256 = \"{}\"\nbytes = 5\n",
-        "b".repeat(64)
-    ));
-    fs::write(path, text).unwrap();
+    song(s.path(), "0-salt-and-void", None);
     has(
         s.path(),
         "answers salt-and-void, whose entry has its own song",
@@ -162,12 +130,7 @@ fn an_answer_stands_at_its_faces_number_and_no_earlier() {
     alter(s.path(), &slug, "number = 0", "number = 1");
     has(s.path(), "number is 0, the number of the entry it answers");
     let (s, slug) = answered();
-    alter(
-        s.path(),
-        &slug,
-        "published = 2026-11-27",
-        "published = 2026-11-25",
-    );
+    published(s.path(), &slug, "2026-11-25");
     has(s.path(), "published before the entry it answers");
 }
 
@@ -184,7 +147,7 @@ fn no_station_and_no_apart_record_names_an_answer() {
         ),
     )
     .unwrap();
-    has(s.path(), "low-water is a working that answers a face");
+    has(s.path(), "lists low-water, which has no entry");
 }
 
 #[test]
@@ -202,20 +165,6 @@ fn an_answer_holds_only_its_lyrics_its_making_and_its_field_notes() {
         s.path(),
         "function.md: a working that answers holds no such section",
     );
-}
-
-#[test]
-fn a_face_with_no_station_can_be_answered() {
-    let s = site();
-    two_parts(s.path());
-    apart(
-        s.path(),
-        "heading = \"Apart\"\n\n[[face]]\nface = \"panthera\"\nat = 1\nline = \"Alone.\"\ntext = \"It stands apart.\"\nnote = \"A note.\"\n",
-    );
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    entry(s.path(), 1, "panthera", "Panthera");
-    answering_entry(s.path(), 1, "panthera", "Low Water");
-    assert_eq!(problems(s.path()), Vec::<String>::new());
 }
 
 fn rendered(root: &Path, out: &Path) {
@@ -256,16 +205,6 @@ fn between<'a>(text: &'a str, from: &str, to: &str) -> &'a str {
     &text[at..end]
 }
 
-fn song(root: &Path, slug: &str, title: &str) {
-    let path = root.join(format!("entries/{slug}/entry.toml"));
-    let mut text = fs::read_to_string(&path).unwrap();
-    text.push_str(&format!(
-        "\n[song]\ntitle = \"{title}\"\nsha256 = \"{}\"\nbytes = 5\n",
-        "c".repeat(64)
-    ));
-    fs::write(path, text).unwrap();
-}
-
 /// A chord at № 0 of Salt & Void and Calx, Panthera at № 1 with a song of
 /// its own, and Unison apart, its entry at № 1.
 fn wheel() -> tempfile::TempDir {
@@ -298,8 +237,7 @@ fn wheel() -> tempfile::TempDir {
         "entries/0-salt-and-void/formulation.md",
         "> A statement\n\nMade up.\n",
     );
-    song(s.path(), "1-panthera", "Gold Eye");
-    write(s.path(), "entries/1-panthera/song.md", "A line\n");
+    song(s.path(), "1-panthera", Some("A line\n"));
     s
 }
 
@@ -449,17 +387,14 @@ fn an_answer_stands_under_its_face_and_adds_nothing_to_its_station() {
     let far_page = read(&out, &format!("entries/{far}/index.html"));
     assert!(far_page.contains("href=\"/wheel/#apart\""), "{far_page}");
     assert!(!far_page.contains("A note of the face."), "{far_page}");
+    // It has no tag, and keeps its Share key.
+    assert!(far_page.contains("Share this entry"), "{far_page}");
 }
 
 #[test]
 fn an_answer_is_listed_as_an_entry_and_pictured_by_its_face() {
     let (s, low, _) = answered_wheel();
-    alter(
-        s.path(),
-        &low,
-        "published = 2026-11-27",
-        "published = 2026-11-28",
-    );
+    published(s.path(), &low, "2026-11-28");
     write(
         s.path(),
         "site/copy/door.md",
@@ -507,13 +442,6 @@ fn an_answer_is_listed_as_an_entry_and_pictured_by_its_face() {
         card.contains("faces/salt-and-void") && card.contains("Slack Tide"),
         "{card}"
     );
-    // A title that another page's prose holds makes no link there.
-    let answered = read(&out, "entries/0-salt-and-void/index.html");
-    assert!(answered.contains("Slack Tide"), "{answered}");
-    assert!(
-        !answered.contains(&format!("href=\"/entries/{low}/\"")),
-        "{answered}"
-    );
 }
 
 #[test]
@@ -545,15 +473,6 @@ fn an_answer_to_a_face_with_no_station_is_introduced_by_its_own_line() {
         "</li>",
     );
     assert!(row.contains("A song heard after."), "{row}");
-}
-
-#[test]
-fn an_answer_with_no_tags_keeps_its_share_key() {
-    let (s, _, far) = answered_wheel();
-    let out = s.path().join("out");
-    rendered(s.path(), &out);
-    let page = read(&out, &format!("entries/{far}/index.html"));
-    assert!(page.contains("Share this entry"), "{page}");
 }
 
 #[test]

@@ -1256,9 +1256,10 @@ fn face_alt(entry: &Entry) -> String {
     }
 }
 
-/// What a working that answers is, said where it is described and shared.
-fn answering_words(answered: &source::Answered) -> String {
-    format!("A song cast for {}", answered.name)
+/// What a working that answers is, in a line, where it is described and
+/// shared: the face it answers, and its own line.
+fn answering_description(entry: &Entry, answered: &source::Answered) -> String {
+    format!("A song cast for {}. {}", answered.name, entry.facts.line)
 }
 
 /// The address of the entry a working answers.
@@ -1274,8 +1275,15 @@ fn answer_to<'a>(entries: &'a [Kept], face: &str) -> Option<&'a Entry> {
         .find(|e| matches!(&e.facts.kind, Kind::Answers(f) if f == face))
 }
 
-/// The mark a listing gives a song.
-const SONG_MARK: &str = "<span class=\"song-mark\" role=\"img\" aria-label=\"Song\">♪</span>";
+/// A working that answers, as a listing gives it under the face it answers:
+/// the mark of a song and its name, leading to its entry.
+fn answer_link(answer: &Entry) -> String {
+    format!(
+        "<span class=\"song-mark\" role=\"img\" aria-label=\"Song\">♪</span> <a href=\"{}\">{}</a>",
+        entry_path(answer),
+        escape(&answer.facts.name)
+    )
+}
 
 /// The block on a working that answers, under its song: the face it
 /// answers, small, by the dial a chord draws, with its name, leading to
@@ -1286,7 +1294,7 @@ fn answers_block(entry: &Entry) -> String {
     };
     let path = answered_path(answered);
     format!(
-        "<section class=\"section answers\" aria-labelledby=\"answers\"><h2 class=\"label\" id=\"answers\">Answers <a class=\"anchor\" href=\"#answers\" aria-label=\"Link to Answers\">#</a></h2>\n<div class=\"answered\">\n<a class=\"face-link\" href=\"{path}\" tabindex=\"-1\" aria-hidden=\"true\">{}</a>\n<a class=\"name\" href=\"{path}\">{}</a>\n</div>\n<p>This working is a song cast for {}.</p>\n</section>\n",
+        "<section class=\"section answers\" aria-labelledby=\"answers\"><h2 class=\"label\" id=\"answers\">Answers <a class=\"anchor\" href=\"#answers\" aria-label=\"Link to Answers\">#</a></h2>\n<ul class=\"chord-faces\">\n<li><a class=\"face-link\" href=\"{path}\" tabindex=\"-1\" aria-hidden=\"true\">{}</a><a class=\"name\" href=\"{path}\">{}</a></li>\n</ul>\n<p>This working is a song cast for {}.</p>\n</section>\n",
         small(answered.face.as_ref()).trim_end(),
         escape(&answered.name),
         escape(&answered.name),
@@ -2804,11 +2812,7 @@ fn apart_section(
         out.push_str(&markdown::render_linked(&face.text, &part)?);
         links.close(part);
         let answer = answer_to(entries, &face.face).map_or_else(String::new, |a| {
-            format!(
-                "<p class=\"answer\">{SONG_MARK} <a href=\"{}\">{}</a></p>\n",
-                entry_path(a),
-                escape(&a.facts.name)
-            )
+            format!("<p class=\"answer\">{}</p>\n", answer_link(a))
         });
         let _ = writeln!(
             out,
@@ -3171,11 +3175,7 @@ fn cell(
             .iter()
             .map(|(entry, face)| {
                 let answer = answer_to(entries, entry.pictured()).map_or_else(String::new, |a| {
-                    format!(
-                        "<span class=\"answer\">{SONG_MARK} <a href=\"{}\">{}</a></span>",
-                        entry_path(a),
-                        escape(&a.facts.name)
-                    )
+                    format!("<span class=\"answer\">{}</span>", answer_link(a))
                 });
                 format!(
                     "<li>{}<a class=\"face-name\" href=\"{}\">{}</a>{answer}</li>",
@@ -3498,11 +3498,7 @@ fn station_page(
             let name = &entry.facts.name;
             let answer = answer_to(entries, entry.pictured());
             let under = answer.map_or_else(String::new, |a| {
-                format!(
-                    "<ul>\n<li>{SONG_MARK} <a href=\"{}\">{}</a></li>\n</ul>",
-                    entry_path(a),
-                    escape(&a.facts.name)
-                )
+                format!("<ul>\n<li>{}</li>\n</ul>", answer_link(a))
             });
             let _ = writeln!(
                 html,
@@ -5016,17 +5012,11 @@ fn write_page_and_twin(
 /// the station's line, when it has one; or, for a face with no station,
 /// its own line.
 fn describe(entry: &Entry, parts: &[Part]) -> String {
-    let said = described(entry, parts);
-    match &entry.answered {
-        Some(answered) => format!("{}. {said}", answering_words(answered)),
-        None => said,
+    if let Some(answered) = &entry.answered {
+        return answering_description(entry, answered);
     }
-}
-
-/// [`describe`], of the place alone.
-fn described(entry: &Entry, parts: &[Part]) -> String {
-    if let Some(line) = entry.apart_line() {
-        return line.to_owned();
+    if let Some(a) = &entry.apart {
+        return a.line.clone();
     }
     let Some(p) = place(parts, entry.pictured()) else {
         return format!("{}.", entry.facts.name);
@@ -5047,17 +5037,15 @@ fn described(entry: &Entry, parts: &[Part]) -> String {
 /// station with no line, what the site holds, so as not to repeat its title.
 /// A face with no station is described by its own line.
 fn introduce(entry: &Entry, parts: &[Part], settings: &Settings) -> String {
-    let line = match entry.apart_line() {
-        Some(line) => Some(line.to_owned()),
-        None => place(parts, entry.pictured()).and_then(|p| p.station.line.clone()),
-    };
-    match &entry.answered {
-        Some(answered) => match line {
-            Some(line) => format!("{}. {line}", answering_words(answered)),
-            None => format!("{}.", answering_words(answered)),
-        },
-        None => line.unwrap_or_else(|| settings.summary.clone()),
+    if let Some(answered) = &entry.answered {
+        return answering_description(entry, answered);
     }
+    if let Some(a) = &entry.apart {
+        return a.line.clone();
+    }
+    place(parts, entry.pictured())
+        .and_then(|p| p.station.line.clone())
+        .unwrap_or_else(|| settings.summary.clone())
 }
 
 /// An entry's title where it is shared: its name, what it is, and what it

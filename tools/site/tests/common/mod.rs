@@ -623,8 +623,5 @@ pub fn answering_entry(root: &Path, n: u32, face: &str, title: &str) -> String {
 
 /// Changes `entries/<slug>/entry.toml`, replacing `from` with `to`.
 pub fn alter(root: &Path, slug: &str, from: &str, to: &str) {
-    let path = root.join(format!("entries/{slug}/entry.toml"));
-    let text = fs::read_to_string(&path).unwrap();
-    assert!(text.contains(from), "{from:?} is not in {text}");
-    fs::write(path, text.replace(from, to)).unwrap();
+    change(root, &format!("entries/{slug}/entry.toml"), from, to);
 }

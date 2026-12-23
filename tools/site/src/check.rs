@@ -679,18 +679,16 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             .unwrap_or((e.facts.number, usize::MAX));
         (place, e.face().is_none())
     });
-    problems.extend(answering(root, &parts, apart.as_ref(), &ready));
-    let answered = answered(&ready);
+    let mut answered = answering(root, &ready, &mut problems);
     for (entry, _) in &mut ready {
         entry.apart = apart
             .iter()
             .flat_map(|a| &a.faces)
             .find(|f| f.face == entry.pictured())
             .cloned();
-        entry.answered = match &entry.facts.kind {
-            Kind::Answers(face) => answered.get(face).cloned(),
-            Kind::Face(_) => None,
-        };
+        if let Kind::Answers(face) = &entry.facts.kind {
+            entry.answered = answered.remove(face);
+        }
     }
     // The door's copy leads a reader to the Wheel's page, where the faces
     // are browsed, while the face beside it, which the render chooses, is
@@ -1750,33 +1748,16 @@ const ANSWERING_SECTIONS: [&str; 2] = ["crafting.md", "field-notes.md"];
 
 /// What each working that answers must hold: a face that another entry
 /// published without a song, that no other working answers; its song, under
-/// whose title it goes by its own directory; its face's number and no
-/// earlier a day; and no station and no record of `apart.toml`.
+/// whose title it goes by its own directory; and its face's number and no
+/// earlier a day. That no station and no record of `apart.toml` names it
+/// follows from their naming faces alone. Gives, by the face answered, what
+/// that face's entry gives the working.
 fn answering(
     root: &Path,
-    parts: &[Part],
-    apart: Option<&Apart>,
     entries: &[(Entry, Option<Face>)],
-) -> Vec<String> {
-    let mut problems = Vec::new();
-    let listed: BTreeSet<&str> = parts
-        .iter()
-        .flat_map(|p| &p.facts.sets)
-        .flat_map(|s| &s.stations)
-        .flat_map(|s| &s.faces)
-        .map(String::as_str)
-        .chain(apart.iter().flat_map(|a| &a.faces).map(|f| f.face.as_str()))
-        .collect();
-    let mut answers: BTreeSet<&str> = BTreeSet::new();
-    // Each entry's directory without its number: its name's, once the
-    // number leaves the address.
-    let names: Vec<(&str, &str)> = entries
-        .iter()
-        .map(|(e, _)| {
-            let name = e.slug.split_once('-').map_or("", |(_, name)| name);
-            (e.slug.as_str(), name)
-        })
-        .collect();
+    problems: &mut Vec<String>,
+) -> BTreeMap<String, Answered> {
+    let mut answered = BTreeMap::new();
     for (entry, _) in entries {
         let Kind::Answers(face) = &entry.facts.kind else {
             continue;
@@ -1801,32 +1782,21 @@ fn answering(
             Some(_) => {}
         }
         let name = source::directory_name(&f.name);
-        if root.join("faces").join(&name).is_dir()
-            || entries.iter().any(|(e, _)| e.face() == Some(name.as_str()))
-        {
+        if root.join("faces").join(&name).is_dir() {
             problems.push(format!(
                 "{at}: {name} is a face's directory, and a working that answers has a name of its own"
             ));
         }
-        if names
-            .iter()
-            .any(|(slug, other)| *slug != entry.slug && *other == name)
-        {
+        // Each entry's directory without its number: its name's, once the
+        // number leaves the address.
+        if entries.iter().any(|(e, _)| {
+            e.slug != entry.slug && e.slug.split_once('-').is_some_and(|(_, n)| n == name)
+        }) {
             problems.push(format!(
                 "{at}: {name} is another entry's name, and each entry has a name of its own"
             ));
         }
-        if listed.contains(name.as_str()) {
-            problems.push(format!(
-                "{at}: {name} is a working that answers a face, which no station and no record of apart.toml names"
-            ));
-        }
-        if !answers.insert(face.as_str()) {
-            problems.push(format!(
-                "{at}: {face} is answered already; a face is answered by one song"
-            ));
-        }
-        let Some((closed, _)) = entries
+        let Some((closed, drawn)) = entries
             .iter()
             .find(|(e, _)| e.face() == Some(face.as_str()))
         else {
@@ -1852,26 +1822,19 @@ fn answering(
                 closed.slug
             ));
         }
+        let given = Answered {
+            slug: closed.slug.clone(),
+            name: closed.facts.name.clone(),
+            statement: closed.statement().map(str::to_owned),
+            face: drawn.clone(),
+        };
+        if answered.insert(face.clone(), given).is_some() {
+            problems.push(format!(
+                "{at}: {face} is answered already; a face is answered by one song"
+            ));
+        }
     }
-    problems
-}
-
-/// What each face's entry gives a working that answers it.
-fn answered(entries: &[(Entry, Option<Face>)]) -> BTreeMap<String, Answered> {
-    entries
-        .iter()
-        .filter_map(|(e, f)| {
-            Some((
-                e.face()?.to_owned(),
-                Answered {
-                    slug: e.slug.clone(),
-                    name: e.facts.name.clone(),
-                    statement: e.statement().map(str::to_owned),
-                    face: f.clone(),
-                },
-            ))
-        })
-        .collect()
+    answered
 }
 
 /// Whether `text` holds a word: at least one letter or digit.

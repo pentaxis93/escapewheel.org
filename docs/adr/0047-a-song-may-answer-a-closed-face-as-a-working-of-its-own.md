@@ -12,12 +12,9 @@ which gives each decision with what was answered around it.
 
 ## Context
 
-Twelve published workings were made before the songs came, eleven at
-stations and Unison, and the operator will cast songs for them. A song made
-later is a fresh act that answers what is already there. Nothing could carry
-such a working: the site required a face of every entry and found an entry's
-station by its face, and the entry routine began at a sealing, which a song
-alone never has.
+Twelve published workings were made before the songs came, and the operator
+will cast songs for them. Nothing could carry such a song: the site required
+a face of every entry, and the entry routine began at a sealing.
 
 ## Decision
 
@@ -60,37 +57,17 @@ operator has been told and may correct:
   chose as that word because it already gave it, and that close is the act
   that gives it here. Nobody asked for a second.
 
-On the site these take this shape:
-
-- **One key says it.** An `entry.toml` holds exactly one of `face` and
-  `answers`, and `answers` names the face of an entry that holds no song.
-  The answering entry's station, its statement, and where it stands in every
-  listing are derived from that key, and nothing else records the link.
-- **A station's `faces` stays its faces.** No station and no record of
-  `site/wheel/apart.toml` names a working that answers. It is in no count of
-  faces, chord, casting order, Escape Wheel manifest, or page about a face's
-  code, and the walk of previous and next does not pass through it.
-- **It is listed wherever a working is,** under the face it answers, and in
-  the feed, the sitemap, `llms.txt`, the tag pages, search, the door, and
-  its share card, pictured by the face it answers.
-- **The closed entry is rendered as before.** Its page, its Markdown twin,
-  and its feed item are the same byte for byte with the answering entry
-  published as without it, and the answering working's name links no word of
-  the site's prose.
-- **Its entry follows its two closes,** the wear's and the Field Notes'.
+On the site an `entry.toml` holds exactly one of `face` and `answers`, and
+everything about the link is derived from it. No station's `faces` and no
+record of `apart.toml` names a working that answers, and the answered
+entry's page, twin, and feed item are rendered byte for byte as before.
 
 ## Consequences
 
-An entry is one of two kinds, and the site's code holds the kind as a type
-with two cases, so that an entry with both or neither cannot be loaded.
-
-The page of a closed face gives no way to the song that answers it. That is
-the cost of leaving it as it is: a reader finds the song from the station,
-the door, or the feed.
-
-The operator's own copy that speaks of a working as a watch face and its song
-is reworded only at their word, and the first answering entry's publication
-does not wait on it.
+The page of a closed face gives no way to the song that answers it: that is
+the cost of leaving it as it is. The operator's own copy that speaks of a
+working as a watch face and its song is reworded only at their word, and the
+first answering entry's publication does not wait on it.
 
 This amends
 [ADR 0008](0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md),
