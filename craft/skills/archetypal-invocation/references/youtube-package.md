@@ -54,7 +54,8 @@ working is published. Otherwise use the address shown: the working's
 number and the face's directory. The directory is the face's name in
 lowercase, its diacritics dropped, "&" written "and", and each other run
 of characters that are not letters or digits made one hyphen, as
-Salt & Void's is `salt-and-void`.
+Salt & Void's is `salt-and-void`. A working that answers is named by its
+song, so its directory is made from `[song].title` by the same rule.
 
 Every line ends on its last visible character. A stanza is its lines joined by one
 newline; the credit, each stanza, and the closing line are joined by one

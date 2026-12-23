@@ -34,8 +34,8 @@ asks only for what is still missing, taking the rest from the record. A
 published working stays `published`, and is taken up by its re-pass.
 
 Sources for both: every file in `notes/`, every file in `interviews/`,
-`intent.md`, and the crafting notes and the song's notes, for what the
-working is. The operator's first reactions to the face and to the song,
+`intent.md`, and the crafting notes and the song's notes, each where the
+folder has them, for what the working is. The operator's first reactions to the face and to the song,
 which those notes keep in their words, are sources of the wear as a note
 is.
 
@@ -96,8 +96,11 @@ worded, so the clauses are applied in this order.
    locked statement, the face as it is seen, the song as it is heard, and
    the place in the Wheel. How a face charges or releases, a cue
    pointed out at delivery, and a candidate set aside stay in the
-   private record. An episode with a stated link goes on; set aside the
-   rest.
+   private record. For a working that answers, whose wear is a pair, a note
+   bears on the song, alone or as heard with the face it answers, or on the
+   statement, the archetype, or the place, and that face is shown as its own
+   published entry shows it. An episode with a stated link goes on; set
+   aside the rest.
 3. By clause D, set aside an episode that says only that the face pleased,
    or that holds only what the Morphology holds.
 4. Hand what remains to `field-notes-voice`: each episode, what of the

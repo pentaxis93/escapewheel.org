@@ -78,6 +78,7 @@ Bring `stage` in `working.toml` true:
 | What this circle did | `stage` |
 | --- | --- |
 | the validated face and its rule checked out for the first time | `built` |
+| the song of a working that answers was kept for the first time | `built` |
 | the face was put on, or a first observation was noted | `wearing` |
 | an interview was recorded, of a working not published | `interviewed` |
 | a published working was interviewed, or its field notes were written again | unchanged: `published` |
@@ -172,7 +173,8 @@ within the circle and closes it after: listening is part of the working
 placement of the send at the close by that of 11 December).
 
 The song is ready with its MP3 and lyrics once the validated face and its
-rule check out, even when the face came last. The act that brings it to
+rule check out, even when the face came last. The song of a working that
+answers is ready with its MP3 and lyrics once it is kept. The act that brings it to
 readiness sends it then, by this step, with no request, as
 `archetypal-invocation` says.
 

@@ -20,7 +20,8 @@ An episode is *whole* when the operator's own words give its occasion and
 what of the working it bore on, and the notes would not leave it out. What
 was felt or noticed is the episode itself, and is already in their words.
 What it was noticed against, a baseline, an expectation or an earlier
-working, is used wherever they give it, and is left to their giving.
+working, is used wherever they give it, and is left to their giving. For a
+working that answers, `field-notes` says what of it an episode may bear on.
 
 An episode that the operator marked in confidence, in their own words,
 is not whole while the mark covers it, and gets no question:

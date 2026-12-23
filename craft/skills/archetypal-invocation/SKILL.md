@@ -1,6 +1,6 @@
 ---
 name: archetypal-invocation
-description: "The craft of the Wheel's archetypal invocation. Loaded by circle-opening for a formulation (with archetypal-correspondences), a build, a reading of the wear, a request about a song, or a return to place. Each renderer also loads it for the rules they share. In a build the act reduces the locked statement to its mark, starts the face's and the song's renderers, checks each rendering against the mark, gathers their work, and completes the working's placement in the Wheel's graph. It also reads the wear back when the operator asks what something is."
+description: "The craft of the Wheel's archetypal invocation. Loaded by circle-opening for a formulation (with archetypal-correspondences), a build, an answering build, a reading of the wear, a request about a song, or a return to place. Each renderer also loads it for the rules they share. In a build the act reduces the locked statement to its mark, starts the face's and the song's renderers, checks each rendering against the mark, gathers their work, and completes the working's placement in the Wheel's graph. In an answering build it carries a song cast for a face closed without one. It also reads the wear back when the operator asks what something is."
 ---
 # Archetypal Invocation
 
@@ -46,6 +46,60 @@ A seed in `intent.md` is root material for both renderings: images,
 sensations and the archetype's physics. It holds root material alone, since
 `intent.md` is the one file both renderers read, and a plan for a dial or
 for a song would reach the other rendering's renderer through it.
+
+### A song that answers a closed face
+
+A working that answers is a song cast for a face that was closed without
+one. Its `working.toml` names the face in `answers`, it has no `face` of its
+own, and the song is its one rendering. By the operator's decision of 23
+December 2026 it is a fresh working, with a wear, Field notes, and a close
+of its own, and it takes over the locked statement of the working it
+answers. The reason: a wish that was closed and let go stays closed, its
+record true as it stands, and a song that comes later is a fresh act that
+answers what is already there. The answered working's folder is therefore
+read and left as it is. A face and a song made together stay one working,
+and what follows holds for a working that answers alone.
+
+**Its root.** The song is rendered from the statement, its mark, and the
+archetype, as every song is, and from what the wear of the face it answers
+showed. This is the operator's decision of 23 December 2026: the song then
+grows out of everything that has gone before it in the timeline of the
+original working, and it still finds its own images. The finished face
+stands outside the root. The dial, its forms, and the account of its
+making stay with the face's entry, which the song's renderer reads in its
+orientation as it reads every entry, and each image of the song comes from
+the root alone.
+
+**What the wear showed** is read in three places:
+
+- the Field notes of the answered face's published entry, where it has
+  them;
+- the wear's sources in the answered working's folder, read where they
+  lie: every file in `notes/`, or, where the folder has no `notes/`, its
+  `private-field-notes.md`, and with either every file in `interviews/`;
+- what the operator says of that wear as they ask for the song. It is
+  theirs to offer, and the act goes on with what they gave.
+
+Of these the operator's own account of the wear is the source. A remark on
+how the face was made is the face's, and a file whose name ends
+`-reading.md` is the circle's. Where the three hold nothing of the wear,
+the song is rendered from the statement, its mark, and the archetype, and
+the act tells the operator so in one line.
+
+**Who reads the private record.** The song's renderer and the act that
+checks the song, for the cast of a working that answers. Every other act
+keeps a working's notes to that working, as `circle-opening` says.
+
+**What stays private.** The published Field notes may be drawn on openly.
+What the folder's private record holds, and what the operator says of the
+wear as they ask, reaches the song transmuted, as images of the song's
+own, and stays untold wherever others may read: in the title, the lyric,
+every field of a call to Suno, the entry's texts, the package, the
+placement, and a commit's message. The operator opened that record to the
+song's maker, and publishing it is a step nobody has asked for. The
+entry's reasons rest on the statement, the mark, the archetype, and the
+published Field notes. In `song-notes.md` a choice that rests on the
+private record names its file, whose words stay where they lie.
 
 ## The working's place on the Wheel
 
@@ -107,7 +161,10 @@ For a working made and not yet published, read its `entry/function.md`,
 `entry/synthesis.md` and `entry/formulation.md`, or, where it has no
 `entry/` yet, its `intent.md`. A formulation also reads its `working.toml`,
 for its tags. A renderer reads them in the folders the act handed it, and
-beyond them only what its own skill names.
+beyond them only what its own skill names. An unpublished working that
+answers is read by the song's renderer alone, and of it `entry/song.md` and
+`entry/song-crafting.md` alone: its `intent.md` can hold what the operator
+said of a wear, and its statement is that of the entry it answers.
 Past thirty published entries, read whole the entries of this working's own
 pass and the five most recent, and of every other entry its Formulation
 and its Morphology, from that checkout.
@@ -297,8 +354,9 @@ A renderer reads a file by its absolute path alone, and cannot list a
 folder. So the act hands a renderer the absolute path of the working's
 folder, its number and its name, and the absolute path of every other
 working's folder whose `stage` is not `published`, from the `working.toml`
-files the opening read, and these alone. Keep `placement-notes.md` in the
-act's reads alone.
+files the opening read, and these alone. A folder whose `working.toml` holds
+`answers` goes to the song's renderer alone. Keep `placement-notes.md` in
+the act's reads alone.
 
 When the opening resumes a build after a lift or a late rendering
 return, take up step 8.
@@ -412,7 +470,8 @@ return, take up step 8.
    gathering brings to readiness as in step 7, deliver what is ready,
    commit, and push.
 
-**A return to place.** A request to make or repair a placement that
+**A return to place.** For a working that answers, follow **The answering
+gathering**, below. For every other, a request to make or repair a placement that
 waits, or the operator's word amending one, for an unpublished casting
 calls for the act alone. Load `references/placement.md` and
 `references/site_entry_standard.md`. Follow **Bring it true later** in
@@ -489,11 +548,116 @@ ready.
 A song is cast once by any of these roads. A new cast is the operator's
 word alone.
 
+## An answering build
+
+An answering build carries a working that answers, as *A song that answers
+a closed face* says of it. The song does here what the face does in every
+other build: it decides `built`, and the tags, the placement, the package,
+and the send follow it. Function, Synthesis, and Formulation stand in the
+closed entry, and this working's entry leaves them there, so the act
+begins from the statement as `intent.md` holds it. The act and the song's
+renderer are the whole of its company. What *A build* says of the act, the
+renderer, the operator's words, and the closing's log holds here, with
+these steps in place of its own. A build taken up again goes on from the
+step the folder shows it reached.
+
+1. **Reduce** the locked statement to its mark, and write it in this
+   working's `intent.md`. A face drawn by an earlier way of reducing keeps
+   its own figure in its own entry; the song's mark is always the letter
+   wheel's.
+2. **Read the record of the wear,** by *What the wear showed*, and where
+   it holds nothing, say so to the operator in its one line. Keep what they
+   say of that wear in `intent.md`, in their words, under its own heading,
+   `## What the operator said of the wear`, so that a song that waits is
+   taken up from it.
+3. **Start the song's renderer** alone, with what a build hands it, and
+   with it: that the working answers, and which face; the absolute path of
+   the answered working's folder and of each file there that the record of
+   the wear is read from, since a renderer cannot list a folder; the
+   address of that face's published entry; and what the operator said of
+   the wear, as they said it. Tell it too that the song's title will name
+   the working. It checks Suno, works the mark again, and a difference on
+   the mark is settled as in a build.
+4. **Check the song before its cast,** as a build does. The renderer
+   returns the title and YouTube's tags with the rule and the lyric. Two
+   checks join the rule's:
+   - *The privacy of the wear.* Hold the lyric, the title, YouTube's tags,
+     and the text of every notch of the ladder in `song-notes.md` against
+     all that stays private: the folder's record and what the operator said.
+     A name, an occasion, or a phrase of it goes back to the renderer by its
+     line, to be transmuted.
+   - *The title as an address.* Make its directory by the rule
+     `references/youtube-package.md` gives for a face's name. It is the
+     working's own when it differs from the directory, taken without its
+     number, of every published entry, of every working's face, and of
+     every other working that answers. A title already taken goes back to
+     the renderer.
+
+   Whatever goes back is mended in the plan `song-notes.md` holds as well,
+   whole, since a cast taken up later sends what the notes hold. Read the
+   plan there once it is mended, and give the word on it once the rule
+   stands, every row agrees, and both checks are clear.
+
+**The answering gathering.** Perform it at the renderer's first return, and
+at every later return on a working that answers: a waiting song now cast,
+audio, a cover, or a package kept later, a new cast, and a return to place.
+Where a request calls for the renderer, start it as step 3 says, with the
+request as the operator said it. It takes up from `song-notes.md` as
+`suno-sigils` says, at the call, the audit, or the keeping the notes stopped
+at, and what it was given the word for goes on under that word. Step 4
+stands before the cast of every plan that has yet to be given it; a call
+recorded under a plan shows that it was. Then do
+each of these that is due, and leave what already stands.
+
+- **The song's return** is checked as in a build. A row in which the kept
+  recording departs from its rule is the song's reservation, and the
+  gathering goes on with it.
+- **The privacy of the wear, again.** Read the record of the wear where
+  this circle has yet to read it, with what `intent.md` keeps of the
+  operator's words. Hold `entry/song.md`,
+  `entry/song-crafting.md`, the credit, YouTube's tags as finally chosen,
+  and the placement once written, against all that stays private, as in
+  step 4.
+  A text that tells of it is mended before it is committed or sent.
+- **`built`.** At the first gathering that finds the song's audio kept
+  while the stage is `forming`, write `tags`, `stage = "built"`, and
+  `[song]` whole in `working.toml`, the keys above every table. This is
+  the one write that takes the stage out of `forming`; every later
+  gathering keeps the stage. The tags are those of the entry it answers, as
+  its `entry.toml` in the circle's checkout of escapewheel.org gives them,
+  since they describe the wish, and the wish is taken over.
+- **The cover, YouTube's choices, and the package.** Write `[song.cover]`
+  and `[song.youtube]` as in a build, and `release/youtube.json` once
+  `[song]`, `[song.cover]`, and `[song.youtube]` stand. Write it again when
+  what it rests on changes.
+- **The placement.** Complete it, by `references/placement.md`, at the
+  first gathering that finds the song kept. A later one brings it true.
+- **The send.** The gathering that writes `built` loads `circle-closing`
+  and sends the song and its lyrics to the operator's phone by its step 4.
+  Give the operator the song's title, what went to their phone, any
+  reservation, and the placement in full with one line on what the working
+  meets. Say in one line that this wear is the pair: the face it answers,
+  worn again with the song, for 24 hours from when they begin, and what
+  they notice of the song and of the two together is this working's (the
+  operator's decision of 23 December 2026).
+- **A new cast** is the operator's word alone. The gathering that finds its
+  song kept replaces `[song]` whole and sends that song, as the first was
+  sent.
+- Say what waits, carry it to the closing's `Waits:` line, and commit and
+  push the folder as in a build.
+
+Where the song waits, by any road under **When a renderer cannot work**,
+the working stays at `forming`, the closing names the song on `Waits:`,
+and the next request for it takes the build up again.
+
 ## A song asked for in a later circle
 
 The operator can ask to cast a song that waits, to keep its audio, to
 keep the cover and gather the package of a song already cast, or to cast
-anew. Each is a return.
+anew. Each is a return. For a working that answers, each is taken up by
+**The answering gathering**, as far as its stage admits it; what follows
+is every other working's, but for the reading of a retired draft's song,
+which holds for both.
 
 Only a request to cast calls for a mark. Where the mark is still to
 be made, reduce the statement and write the mark in `intent.md` below
@@ -530,7 +694,8 @@ impulses, and wants translating.
 
 A reading stands on this working's `intent.md`; its `entry/function.md` and
 `entry/synthesis.md`, or the published entry's sections where `entry/` lacks
-them; and the working's line on the published Wheel. The opening loaded
+them, which for a working that answers are those of the face it answers;
+and the working's line on the published Wheel. The opening loaded
 them. Where a reading is asked for in a circle opened for another act, first
 load what `circle-opening`'s row for a reading names.
 

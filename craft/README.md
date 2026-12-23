@@ -78,11 +78,17 @@ out, the circle gathers the face, completes the placement, saves it
 in `entry/placement.toml`, and passes it on with the parts that are
 ready.
 
-The face alone decides when the working is `built`. The recording
+The face alone decides when a working made with one is `built`. The recording
 chosen for the song may be kept before or after the face is ready.
 Once both are ready, step 4 of `circle-closing` sends the song and its
 lyrics to the operator's phone within the circle. A request to send
 the song or send it again calls for that step alone.
+
+A song may also be cast later for a face that was closed without one. It
+is then a working of its own that answers the face. It takes over the
+face's wish, and it is made from that wish and from what wearing the face
+showed. The operator wears the face again with the song, and the song has
+its own notes and its own entry. The closed working stays as it is.
 
 The operator wears the face, notes what the wear brings, and may ask
 the circle what an observation means. An interview follows the wear.
@@ -104,7 +110,7 @@ Each skill has a directory under [`skills/`](skills/) in the
 | Skill | Its act |
 | --- | --- |
 | `archetypal-correspondences` | [Formulates the wish](skills/archetypal-correspondences/SKILL.md) from the archetype, the state the working names, to the locked statement beginning `THIS MY WISH`, and writes the entry's first three sections. |
-| `archetypal-invocation` | [Holds the rules](skills/archetypal-invocation/SKILL.md) the formulation, the build, and the two rendering agents share. It reduces the locked statement to its mark, gathers both renderings, places the working in the graph, and reads the wear back when asked. |
+| `archetypal-invocation` | [Holds the rules](skills/archetypal-invocation/SKILL.md) the formulation, the build, and the two rendering agents share. It reduces the locked statement to its mark, gathers both renderings, or the one song of a working that answers a closed face, places the working in the graph, and reads the wear back when asked. |
 | `pujie-sigils` | [Builds the face](skills/pujie-sigils/SKILL.md) in Pujie's phone app, from which the operator sends it to the watch, and writes the face's notes, the entry's Morphology (the account of its making), and its Reflections where the craft changed. |
 | `suno-sigils` | [Renders the statement as a song](skills/suno-sigils/SKILL.md) through Suno, keeps the audio, and writes the song's notes and the entry's Song and Sonic Transmutation (the song's part of the Morphology). |
 

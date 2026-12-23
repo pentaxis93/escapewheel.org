@@ -153,6 +153,22 @@ the whole graph first. Weigh the terms and candidates from the locked wish
 and its reading, check the lineages against the recorded tags, and write the
 ground before completing it.
 
+For a working that answers, the gathering is the first that finds its song
+kept, and this list stands in place of the first paragraph's: the locked
+line from `intent.md`; `placement-notes.md`, once a gathering has written
+it; `entry/song.md` and `entry/song-crafting.md`; the checked return; in
+the published entry of the face it answers, Function, Synthesis,
+Formulation, and that entry's own `line` and any claims; and the glossary
+and the lenses. Its forms are the song's, so a touchstone marked
+`form = true` is drawn from the kept song and checked against it. Its own
+page shows the song and the statement of intent, so its claims rest on
+those, on sealed terms and cited text, and on the Wheel's own word. What
+the face's sections say informs the choice of terms and stays on the face's
+page. `entry/song-crafting.md` is this entry's Morphology, outside every
+claim as `crafting.md` is. Its line sets it apart from the face it answers
+and, where that face has a station, from the station's other workings, read
+as above.
+
 1. Read the terms again against what the face and any kept song embody. Keep
    each that the forms bear out, add one a finished form embodies, and let one
    go that the forms leave behind.
@@ -219,7 +235,8 @@ publishes it.
 - **A later gathering** after a lift or a late return reads the placement
   again against what changed and saves it whole.
 - **A song asked for in a later circle** does the same once the song is
-  gathered, for an unpublished casting whose face stands.
+  gathered, for an unpublished casting whose face stands, or for one that
+  answers.
 - **A return to place**, a request to make or repair a placement that
   waits or a word of the operator's that amends one, takes the act alone
   for a casting still in draft. It reads the notes, any `entry/placement.toml`,
@@ -235,6 +252,8 @@ publishes it.
   left, is made whole at the next gathering or return to place. Finish
   the notes with the placement.
 - **A face that waits** leaves the placement for its gathering, even
-  on a return to place. Name it on the closing's `Waits:` line.
+  on a return to place. Name it on the closing's `Waits:` line. For a
+  working that answers, it is the song still to be kept that the placement
+  waits for.
 - **A published casting's placement** is the site's, and the circle
   leaves it as published.

@@ -6,7 +6,9 @@ description: Render a locked working's statement as a song through Suno, choose 
 
 The song is the sigil's second rendering, beside the face and made apart
 from it: rendered from the statement, its mark and the archetype
-alone, as `archetypal-invocation`'s rule of one sigil holds. A cast is the
+alone, as `archetypal-invocation`'s rule of one sigil holds. For a working
+that answers, that skill's *A song that answers a closed face* gives the
+song's root, and what of it stays private. A cast is the
 making of one song: a first generation call, and the further calls the
 failure rule allows. Each call's two clips are audited, and the keeper is
 chosen from the first pair in which a clip did not misfire. Its audio and
@@ -270,7 +272,10 @@ the core.
 
    To begin from the statement, read `intent.md` whole: the locked
    statement and its reduction, the reading of the set, the seeds and the
-   tag seed; then work the mark again and compare it with the mark
+   tag seed. For a working that answers, `intent.md` holds the statement and
+   its mark; read the record of the wear beside it, in the files the act
+   named, by *A song that answers a closed face*, and the reading of the
+   wish in the published entry it answers. Then work the mark again and compare it with the mark
    `intent.md` records, as `archetypal-invocation` says. Either way,
    orient in the published Wheel by `archetypal-invocation`, holding the
    earlier songs.
@@ -284,7 +289,8 @@ the core.
    `song-notes.md`, each choice with
    its reason, and the rule with its derivation counted back from the lyric as
    written, before the cast, so a session that ends during the cast loses
-   nothing. Return the rule and the lyric as it will be sent to the act, and go
+   nothing. Return the rule and the lyric as it will be sent to the act, with
+   the title and YouTube's tags where the working answers a face, and go
    on only at its word. The act works the rule again from the mark and counts
    the lyric: a row it returns as differing is mended in the lyric, or, where
    the difference is in the arithmetic, answered with your working of the row,
@@ -565,7 +571,8 @@ exact title case, with four items beneath it:
   again and count it in the Song. Where the keeper departs from the rule
   in a row, state the rule and name the row, and the rule stays as
   planned, the recording's departure named beside it. Where the entry's `Symbolic Reduction` holds no mark, as
-  in a working whose face was built before the mark, give the mark first:
+  in a working whose face was built before the mark, or the entry has none,
+  as in a working that answers, give the mark first:
   both clauses, each with its letters and their positions.
 - *Tempo, meter, and key:* as measured, with the pulse as felt where the
   two differ.

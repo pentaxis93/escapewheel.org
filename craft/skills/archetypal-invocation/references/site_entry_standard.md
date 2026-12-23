@@ -38,6 +38,15 @@ The `Site entry` is timeless: it speaks of the working, its face and its song as
 
 An entry is **finished, and handed on,** only once `entry/field-notes.md` stands.
 
+The entry of a working that answers, a song cast for a closed face, holds
+these parts alone: the placement, `Song`, the `Sonic Transmutation`, and,
+where the operator closed them with a section, `Field notes`. It is
+finished, and handed on, at their close of its Field Notes, with a section
+or with none. Its `Function`, `Synthesis`, and `Formulation` are those of
+the entry it answers and stand there, and `Reflections` is written from a
+face's making. What it says of that face is what the face's own published
+entry shows.
+
 Where placement is missing, hand on the entry. The city's entry routine
 makes the placement.
 
