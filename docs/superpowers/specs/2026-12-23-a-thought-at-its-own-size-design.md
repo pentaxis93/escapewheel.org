@@ -13,7 +13,7 @@ by GPT-6.2 Sol (`gpt-6.2-sol`, as the run's record shows) and revised to
 the triage of its twelve findings, which the section on the review
 gives. The liaison, taking the operator's part, approved it on
 2026-12-23 with one cut in the stance, which is made, and settled the
-first two points of the list of what is open.
+two points of the list of what is open that were theirs to say.
 
 Sources: escapewheel.org at `4743db22`: the voice reference and its
 companion, the skills `field-notes`, `field-notes-voice`, and
