@@ -127,11 +127,14 @@ fn q(s: &str) -> String {
     out
 }
 
-/// The fields only a person supplies, as a new face starts them.
+/// The fields only a person supplies, as a new face starts them. `thread` is
+/// the casting's number on the Thread. A face kept before the Map and the
+/// Thread were parted (ADR 0034) has its station's old number there instead, as
+/// `number`, and keeps it.
 pub fn default_person() -> toml::Table {
     let mut t = toml::Table::new();
     t.insert("name".into(), toml::Value::String(String::new()));
-    t.insert("number".into(), toml::Value::Integer(-1));
+    t.insert("thread".into(), toml::Value::Integer(-1));
     t.insert("copy".into(), toml::Value::String(String::new()));
     t.insert(
         "configuration".into(),

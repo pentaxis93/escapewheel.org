@@ -12,7 +12,7 @@ Watch Face Push package. This page explains three things:
 A face's pictures are drawn from its kept code, not photographed off the
 watch: drawing works every time, while the watch's wireless link is flaky.
 This page also gives the proof of that drawing against the watch, on face
-#0, Salt & Void.
+#1, Salt & Void.
 
 ## The route
 
@@ -89,13 +89,13 @@ is refused by the served-font check.
     Installation page states of it, the API level it requires, its Watch
     Face Format version, and its signer;
   - the watch it was copied from;
-  - the operator's fields (name, number, kind of copy, configuration, sample
-    data and license);
+  - the operator's fields (name, Thread number, kind of copy, configuration,
+    sample data and license);
   - a hash of every file, and every resource with the configuration the
     watch would use.
-- `evidence/`: for #0, the named differences of its comparison with the
-  watch and the operator's verdict. The rest of what the comparison produced
-  stays with the sitting, outside the repository.
+- `evidence/`: for `faces/salt-and-void/`, the named differences of its
+  comparison with the watch and the operator's verdict. The rest of what the
+  comparison produced stays with the sitting, outside the repository.
 
 The package itself is not kept. Pujie's app built it and Pujie signed it,
 so it is not the Wheel's to publish, and on 2026-12-20 the operator decided
@@ -118,42 +118,45 @@ from the sitting, and a face kept before 2026-12-20 can be proven with its
 package from the history. `face-unpack unpack` refuses a package whose face
 is one already kept under another name: two faces are one when their XML is
 the same once each image's name is replaced by its content, so a re-send is
-known as the face it re-sends. Each face bears the number in its entry's
-address, which for a face at a station is the station's, from zero in the
-Wheel's own order. Two faces of one station bear one number, and a face with
-no station yet bears the number of the station it was cast at, as Unison
-bears 9:
+known as the face it re-sends.
 
-| Number | Face | Copy |
-|---|---|---|
-| 0 | `faces/salt-and-void/`, with its evidence | re-send |
-| 0 | `faces/isobar/` | original |
-| 0 | `faces/azimuth/` | original |
-| 1 | `faces/panthera/` | original |
-| 1 | `faces/marrow/` | original |
-| 1 | `faces/quick/` | original |
-| 2 | `faces/datum-zero/` | re-send |
-| 2 | `faces/calx/` | original |
-| 3 | `faces/tide-basin/` | re-send |
-| 3 | `faces/diastole/` | original |
-| 3 | `faces/gossamer/` | original |
-| 4 | `faces/meniscus/` | original |
-| 4 | `faces/lamina/` | original |
-| 5 | `faces/nadir/` | original |
-| 5 | `faces/efflux/` | original |
-| 5 | `faces/cradle/` | original |
-| 6 | `faces/cupel/` | original |
-| 6 | `faces/interval/` | original |
-| 7 | `faces/athanor/` | original |
-| 7 | `faces/tincture/` | original |
-| 7 | `faces/tryst/` | original |
-| 8 | `faces/thermal/` | original |
-| 8 | `faces/camber/` | original |
-| 8 | `faces/tact/` | original |
-| 9 | `faces/unison/` | original |
-| 9 | `faces/perfusion/` | original |
-| 9 | `faces/sinew/` | original |
-| 10 | `faces/diaphane/` | original |
+Each face is one casting, and the table gives its number on the Thread
+([ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)). A face kept
+since the Map and the Thread were parted records that number in its manifest,
+as `thread` under `[person]`. The manifests of the faces kept before then stay
+as they were written. Each records there, as `number`, the number its station
+had on the Map of that time. Unison, which has no station, has the number of
+the station it was cast at. No station is to be looked up by it now:
+
+| Thread | Face | `number` | Copy |
+|---|---|---|---|
+| #1 | `faces/salt-and-void/`, with its evidence | 0 | re-send |
+| #2 | `faces/panthera/` | 1 | original |
+| #3 | `faces/datum-zero/` | 2 | re-send |
+| #4 | `faces/tide-basin/` | 3 | re-send |
+| #5 | `faces/meniscus/` | 4 | original |
+| #6 | `faces/nadir/` | 5 | original |
+| #7 | `faces/cupel/` | 6 | original |
+| #8 | `faces/athanor/` | 7 | original |
+| #9 | `faces/thermal/` | 8 | original |
+| #10 | `faces/unison/` | 9 | original |
+| #11 | `faces/diaphane/` | 10 | original |
+| #12 | `faces/perfusion/` | 9 | original |
+| #13 | `faces/isobar/` | 0 | original |
+| #14 | `faces/marrow/` | 1 | original |
+| #15 | `faces/calx/` | 2 | original |
+| #16 | `faces/diastole/` | 3 | original |
+| #17 | `faces/lamina/` | 4 | original |
+| #18 | `faces/efflux/` | 5 | original |
+| #19 | `faces/interval/` | 6 | original |
+| #20 | `faces/tincture/` | 7 | original |
+| #21 | `faces/tryst/` | 7 | original |
+| #22 | `faces/camber/` | 8 | original |
+| #23 | `faces/sinew/` | 9 | original |
+| #24 | `faces/azimuth/` | 0 | original |
+| #25 | `faces/quick/` | 1 | original |
+| #26 | `faces/gossamer/` | 3 | original |
+| #27 | `faces/cradle/` | 5 | original |
 
 The manifest's `copy` field names the kind of copy. Pujie builds a face's
 package from the face's design each time it sends the face to a watch. An

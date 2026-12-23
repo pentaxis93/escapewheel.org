@@ -432,17 +432,18 @@ fn the_persons_fields_survive_a_re_run() {
     .unwrap();
     face_unpack::unpack_into(&pkg, &log, &face).unwrap();
     let path = face.join("manifest.toml");
-    let edited = fs::read_to_string(&path)
-        .unwrap()
-        .replace(
-            "name = \"\"\nnumber = -1",
-            "name = \"Salt & Void\"\nnumber = 0",
-        )
+    let new = fs::read_to_string(&path).unwrap();
+    let start = "name = \"\"\nthread = -1\n";
+    assert!(new.contains(start), "{new}");
+    // A manifest from before the Thread has its station's old number.
+    let edited = new
+        .replace(start, "name = \"Salt & Void\"\nnumber = 0\n")
         .replace("licence_clear = false", "licence_clear = true");
     fs::write(&path, &edited).unwrap();
     face_unpack::unpack_into(&pkg, &log, &face).unwrap();
     let again = fs::read_to_string(&path).unwrap();
     assert!(again.contains("name = \"Salt & Void\"\nnumber = 0"));
+    assert!(!again.contains("thread"), "{again}");
     assert!(again.contains("licence_clear = true"));
     assert_eq!(face_unpack::check(&face).unwrap(), Vec::<String>::new());
 }
