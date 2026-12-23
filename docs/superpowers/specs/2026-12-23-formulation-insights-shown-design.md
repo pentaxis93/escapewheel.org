@@ -9,8 +9,13 @@ liaison's brief of 2026-12-23 (15:22Z), on Fable 5.2 (`claude-fable-5-2`).
 Reviewed once on 2026-12-23 by gpt-6.2-sol, as its run's record shows, and
 revised to that review's triage by the designer. The liaison read that
 revision on 2026-12-23, asked for one mend before approval, and answered the
-operator's six questions as the approver; this revision makes the mend. Not
-yet approved.
+operator's six questions as the approver; the revision at `71d1a9cb` made the
+mend. Approved by the liaison on 2026-12-23 at `71d1a9cb`. That is the
+commit as the liaison read it; the branch was then carried onto a newer
+`main` with its content unchanged, which gave its commits new ids. One gate
+is left,
+on publication and not on the plan: no insight goes live until the operator
+has read the specimen's wording.
 
 Sources: escapewheel.org at `4743db22`, read whole where the brief names a
 file; the raw insights and research notes of `sigil-workings` at `d64814cb`,
@@ -763,8 +768,10 @@ approves the triage with the spec.
     accounting is incomplete* (both blocking, on the private specimen).
     **Taken.** The specimen was rewritten from the published entries and its
     accounting redone by capture. Section 3.6's first two rules of reading
-    were sharpened by these findings. The rewritten specimen has not had a
-    second reading; the liaison's reading before approval is its next one.
+    were sharpened by these findings. After the approver's mend the specimen
+    was rewritten again and read by a second reader of another family beside
+    the private files, as the routine of section 3.7 would have it; what that
+    reading found is mended in the specimen before the operator reads it.
 
 ## The approver's reading
 
