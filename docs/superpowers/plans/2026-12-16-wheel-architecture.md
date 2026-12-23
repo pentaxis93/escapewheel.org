@@ -67,7 +67,7 @@ corrected in place below:
 Part 1 merges after working-placement Part 2, instructions-retired Part 1,
 and metadata-emergence Part 1. The first two are on main. A task of Part 1
 that metadata-emergence would not make anyone write twice is written before
-that change merges, stacked on its branch `metadata-claims`, as
+that change merges, stacked on its branch `metadata-claims-2`, as
 [What can be written first](#what-can-be-written-first) says. Read the
 resulting craft, intake, and destination projection. Generation-by-choice is
 on main since `8442954b`. The craft reads track as a Map property, and
@@ -105,11 +105,11 @@ repeat against the private hand's release base. Keep that evidence there.
 | --- | --- |
 | 1.1 | All of it. The comparison reads a published tree and a rendered one, and no source that metadata-emergence changes. |
 | 1.4 | The song reader's Markdown alternate, which the present feed already gives, and the intake's folder argument. The starter kit, the course, and the kept faces' manifests follow 1.2. |
-| 1.2, then 1.3 | Once `metadata-claims` holds its own Tasks 1.2 and 1.3, which rewrite the same source model, projection, checks, and rendering. |
-| 1.5 | Once `metadata-claims` holds its Task 1.4, which rewrites the same craft and intake texts. |
+| 1.2, then 1.3 | Once `metadata-claims-2` holds its own Tasks 1.2 and 1.3, which rewrite the same source model, projection, checks, and rendering. |
+| 1.5 | Once `metadata-claims-2` holds its Task 1.4, which rewrites the same craft and intake texts. |
 | 1.6 | Last, since it aligns and proves the whole. |
 
-A task already written is rebased as `metadata-claims` moves, and its tests
+A task already written is rebased as `metadata-claims-2` moves, and its tests
 are run again on the new base.
 
 ## Readers and writers at the boundary
