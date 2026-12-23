@@ -6,7 +6,7 @@ use std::path::Path;
 use std::process::Command;
 
 use course::author::{Author, Error, Publication};
-use site::{render, song::Served, source};
+use site::{redirects, render, song::Served, source};
 use tempfile::TempDir;
 
 #[path = "../../site/tests/common/mod.rs"]
@@ -53,6 +53,39 @@ fn private() -> TempDir {
 const LESSON: &str = include_str!("fixtures/author/lesson.md");
 const AUDIO: &[u8] = include_bytes!("../../test/song/silence.mp3");
 
+/// Gives the made-up site the stations' old numbers, as the repository lists
+/// them, and these entries' old addresses, each a number and a face. An old
+/// address leads to a page, so each station has an account.
+fn old_addresses(root: &Path, entries: &[(u32, &str)]) {
+    for (name, path) in source::listing(&root.join("site/wheel")).unwrap() {
+        if name.ends_with(".toml") {
+            let text = fs::read_to_string(&path).unwrap();
+            fs::write(
+                &path,
+                text.replace(
+                    "[[pass.station]]\n",
+                    "[[pass.station]]\ntext = \"A made-up account.\"\n",
+                ),
+            )
+            .unwrap();
+        }
+    }
+    let kept = redirects::load(&common::repo()).unwrap().stations;
+    let mut list: String = entries
+        .iter()
+        .map(|(seq, face)| {
+            format!("[[entry]]\nfrom = \"{seq}-{face}\"\nface = \"{face}\"\nlegacy_seq = {seq}\n\n")
+        })
+        .collect();
+    for moved in kept {
+        list.push_str(&format!(
+            "[[station]]\nfrom = {}\nstation = \"{}\"\n\n",
+            moved.from, moved.station
+        ));
+    }
+    common::write(root, "site/redirects.toml", &list);
+}
+
 fn commit_fixture(root: &Path) {
     git(root, &["init", "-q"]);
     git(root, &["add", "."]);
@@ -75,7 +108,8 @@ fn sources() -> TempDir {
     let root = site.path();
     common::entry(root, 0, "salt-and-void", "Salt & Void");
     common::entry(root, 0, "panthera", "Panthera");
-    common::song(root, "0-panthera", Some("A made-up song line.\n"));
+    common::song(root, "panthera", Some("A made-up song line.\n"));
+    old_addresses(root, &[(0, "salt-and-void"), (0, "panthera")]);
     commit_fixture(root);
     site
 }
@@ -176,7 +210,6 @@ fn an_unready_casting_at_the_right_position_is_refused() {
     let private = private();
     let lesson = LESSON.replace("Watch a mark", "Watch SECRET_FIXTURE");
     common::write(private.path(), "lessons/1.md", &lesson);
-    let slug = "0-panthera";
 
     for missing in [Missing::Face, Missing::Lyrics, Missing::Song] {
         let site = common::site();
@@ -191,8 +224,9 @@ fn an_unready_casting_at_the_right_position_is_refused() {
         // The site check requires song metadata whenever lyrics are present.
         if !matches!(missing, Missing::Song) {
             let lyrics = (!matches!(missing, Missing::Lyrics)).then_some("A made-up song line.\n");
-            common::song(root, slug, lyrics);
+            common::song(root, "panthera", lyrics);
         }
+        old_addresses(root, &[(0, "salt-and-void"), (0, "panthera")]);
         commit_fixture(root);
 
         let author = Author::open(private.path(), root)
@@ -204,7 +238,7 @@ fn an_unready_casting_at_the_right_position_is_refused() {
         assert_eq!(error, Error::Readiness, "missing {missing:?}");
         let message = error.to_string();
         assert!(!message.contains("SECRET_FIXTURE"));
-        assert!(!message.contains(slug));
+        assert!(!message.contains("panthera"));
     }
 }
 
@@ -276,51 +310,92 @@ fn review_binds_the_preview_and_a_correction_gets_a_new_edition() {
     }
 }
 
-#[test]
-fn the_approved_seven_and_one_invented_lesson_follow_station_sequence() {
+/// The first seven castings of the released lessons, by the numbers the
+/// stations had, and an eighth published since at its face's address.
+const SELECTIONS: [[(&str, &str); 2]; 8] = [
+    [("salt-and-void", "Salt & Void"), ("isobar", "Isobar")],
+    [("panthera", "Panthera"), ("marrow", "Marrow")],
+    [("datum-zero", "Datum Zero"), ("calx", "Calx")],
+    [("tide-basin", "Tide Basin"), ("diastole", "Diastole")],
+    [("meniscus", "Meniscus"), ("lamina", "Lamina")],
+    [("nadir", "Nadir"), ("efflux", "Efflux")],
+    [("cupel", "Cupel"), ("interval", "Interval")],
+    [("athanor", "Athanor"), ("athanor", "Athanor")],
+];
+
+/// A site with those castings, each at the station its lesson's number names,
+/// and the lessons: seven as they were released, naming the entries' old
+/// addresses, and the eighth naming its face.
+fn eight_lessons() -> (TempDir, TempDir) {
     let site = common::site();
     let private = private();
-    let selections = [
-        [("salt-and-void", "Salt & Void"), ("isobar", "Isobar")],
-        [("panthera", "Panthera"), ("marrow", "Marrow")],
-        [("datum-zero", "Datum Zero"), ("calx", "Calx")],
-        [("tide-basin", "Tide Basin"), ("diastole", "Diastole")],
-        [("meniscus", "Meniscus"), ("lamina", "Lamina")],
-        [("nadir", "Nadir"), ("efflux", "Efflux")],
-        [("cupel", "Cupel"), ("interval", "Interval")],
-        [("athanor", "Athanor"), ("athanor", "Athanor")],
-    ];
-    for (seq, pair) in selections.iter().enumerate() {
+    let map: Vec<String> = source::parts(site.path())
+        .0
+        .iter()
+        .flat_map(source::Part::stations)
+        .map(source::Station::slug)
+        .collect();
+    let old = redirects::load(&common::repo()).unwrap().stations;
+    // The Map's number of each of the course's first eight stations.
+    let numbers: Vec<usize> = (0..8)
+        .map(|seq| {
+            let moved = old.iter().find(|moved| moved.from == seq).unwrap();
+            map.iter().position(|slug| *slug == moved.station).unwrap()
+        })
+        .collect();
+    assert_eq!(numbers, [0, 1, 7, 2, 8, 3, 9, 4]);
+    let mut moved = Vec::new();
+    for (seq, pair) in SELECTIONS.iter().enumerate() {
         let faces = if seq == 7 { &pair[..1] } else { &pair[..] };
         for &(face, name) in faces {
             if !site.path().join("faces").join(face).exists() {
                 common::keep(site.path(), face);
             }
-            common::entry(site.path(), seq as u32, face, name);
+            common::entry(site.path(), numbers[seq] as u32, face, name);
+            if seq < 7 {
+                moved.push((seq as u32, face));
+            }
         }
-        let slug = format!("{seq}-{}", faces.last().unwrap().0);
-        common::song(site.path(), &slug, Some("A made-up song line.\n"));
+        let face = faces.last().unwrap().0;
+        common::song(site.path(), face, Some("A made-up song line.\n"));
+        let token = if seq < 7 {
+            format!("{seq}-{face}")
+        } else {
+            face.to_owned()
+        };
         let lesson = LESSON
             .replace("number = 1", &format!("number = {}", seq + 1))
             .replace("seq = 0", &format!("seq = {seq}"))
-            .replace("0-panthera", &slug)
+            .replace("0-panthera", &token)
             .replace("position = 2", &format!("position = {}", faces.len()));
         common::write(private.path(), &format!("lessons/{}.md", seq + 1), &lesson);
     }
+    old_addresses(site.path(), &moved);
+    // The Wheel's manifest follows the Map, and the entries were cast here in
+    // the course's order.
+    let checked = source::entries(site.path()).0;
     let parts = source::parts(site.path()).0;
-    let wheel_order: Vec<_> = parts[0]
-        .facts
-        .sets
+    let order = source::wheel_order(&parts, None);
+    let mut faces: Vec<_> = checked
         .iter()
-        .flat_map(|set| &set.stations)
-        .filter_map(|station| station.seq)
-        .take(8)
+        .map(|e| (&e.facts.face, &e.facts.name))
         .collect();
-    assert_eq!(wheel_order, [0, 1, 2, 4, 6, 3, 5, 7]);
+    faces.sort_by_key(|(face, _)| order[face.as_str()]);
+    let faces: Vec<(&str, &str)> = faces
+        .iter()
+        .map(|(face, name)| (face.as_str(), name.as_str()))
+        .collect();
+    common::manifest(site.path(), &faces);
     if let Err(errors) = site::check::check(site.path()) {
         panic!("{errors:?}");
     }
     commit_fixture(site.path());
+    (site, private)
+}
+
+#[test]
+fn the_released_seven_and_one_since_follow_the_courses_own_sequence() {
+    let (site, private) = eight_lessons();
     let author = Author::open(private.path(), site.path()).unwrap();
     let preview = author.preview().unwrap();
     let pages: Vec<_> = preview
@@ -330,17 +405,103 @@ fn the_approved_seven_and_one_invented_lesson_follow_station_sequence() {
             path.ends_with("/index.html").then_some((path, html))
         })
         .collect();
-    assert_eq!(pages.len(), selections.len());
-    for (index, ((path, html), pair)) in pages.iter().zip(selections).enumerate() {
+    assert_eq!(pages.len(), SELECTIONS.len());
+    for (index, ((path, html), pair)) in pages.iter().zip(SELECTIONS).enumerate() {
         let face = pair[1].0;
         assert_eq!(*path, format!("{}/index.html", index + 1));
         assert!(html.contains(&format!("href=\"https://escapewheel.org/faces/{face}/\"")));
+        // A released lesson's page keeps the address it was released with.
+        let token = if index < 7 {
+            format!("{index}-{face}")
+        } else {
+            face.to_owned()
+        };
         assert!(html.contains(&format!(
-            "href=\"https://escapewheel.org/entries/{index}-{face}/#song\""
+            "href=\"https://escapewheel.org/entries/{token}/#song\""
         )));
         for heading in ["Activity", "Journal", "Teaching"] {
             assert!(html.contains(&format!("<h2>{heading}</h2>")));
         }
+    }
+    // Every lesson is verified at the page its entry has now.
+    let published = Published::new(site.path());
+    author.verify(&published, &published).unwrap();
+}
+
+#[test]
+fn the_next_lesson_names_its_casting_by_its_face() {
+    let (site, private) = eight_lessons();
+    fs::remove_file(private.path().join("lessons/8.md")).unwrap();
+    let author = Author::open(private.path(), site.path()).unwrap();
+    let suggestion = author.suggest().unwrap();
+    assert!(
+        suggestion.starts_with("Lesson 8 · Samāna · seq 7 of the course\n1: Athanor (athanor)\n"),
+        "{suggestion}"
+    );
+    assert!(
+        suggestion.contains("seq = 7\nslug = \"athanor\"\nposition = 1\n"),
+        "{suggestion}"
+    );
+}
+
+#[test]
+fn a_casting_is_refused_at_any_station_but_its_own() {
+    let (site, private) = eight_lessons();
+    let released = LESSON.replace("0-panthera", "0-isobar");
+    let author = Author::open(private.path(), site.path()).unwrap();
+    for (from, to) in [
+        // The first casting where the lesson names the second.
+        ("0-isobar", "0-salt-and-void"),
+        // An old address with another station's number in it.
+        ("0-isobar", "1-marrow"),
+        // A face of another station.
+        ("0-isobar", "marrow"),
+        // An old address the site never had.
+        ("0-isobar", "7-athanor"),
+        ("0-isobar", "0-marrow"),
+        // The right casting at a position another holds.
+        ("position = 2", "position = 1"),
+        ("position = 2", "position = 3"),
+    ] {
+        common::write(private.path(), "lessons/1.md", &released.replace(from, to));
+        assert_eq!(author.preview().unwrap_err(), Error::Casting, "{to}");
+    }
+    // The face's own name is the same casting as its old address.
+    common::write(
+        private.path(),
+        "lessons/1.md",
+        &released.replace("0-isobar", "isobar"),
+    );
+    author.preview().unwrap();
+}
+
+#[test]
+fn a_released_lessons_source_cannot_take_its_new_name() {
+    let site = sources();
+    let private = private();
+    common::write(private.path(), "lessons/1.md", LESSON);
+    let published = Published::new(site.path());
+    let author = Author::open(private.path(), site.path()).unwrap();
+    let digest = author
+        .preview()
+        .unwrap()
+        .lines()
+        .last()
+        .unwrap()
+        .strip_prefix("Review digest ")
+        .unwrap()
+        .to_owned();
+    common::write(private.path(), "approved.sha256", &digest);
+    assert_eq!(author.pack(&published, &published).unwrap(), 1);
+    common::write(
+        private.path(),
+        "lessons/1.md",
+        &LESSON.replace("0-panthera", "panthera"),
+    );
+    assert_eq!(author.preview().unwrap_err(), Error::Sequence);
+    let edition = private.path().join("editions/1");
+    for directory in [&edition, &edition.join("1")] {
+        fs::set_permissions(directory, fs::Permissions::from_mode(0o700)).unwrap();
     }
 }
 
@@ -422,7 +583,7 @@ fn live_pages_and_source_revision_must_match() {
     let author = Author::open(private.path(), site.path()).unwrap();
     let mut served = Published::new(site.path());
     let expected = Published::new(site.path());
-    let entry = served.root.path().join("entries/0-panthera/index.html");
+    let entry = served.root.path().join("entries/panthera/index.html");
     let original = fs::read_to_string(&entry).unwrap();
     fs::write(&entry, original.replace("id=\"song\"", "id=\"gone\"")).unwrap();
     assert_eq!(author.verify(&expected, &served).unwrap_err(), Error::Page);
@@ -477,7 +638,7 @@ fn new_and_preview_use_the_actual_local_command() {
     assert!(suggestion.contains("2: Panthera"));
     let (_, template) = suggestion.split_once("```markdown\n").unwrap();
     assert!(template.starts_with(
-        "+++\nnumber = 1\nkind = \"station\"\nseq = 0\nslug = \"0-panthera\"\nposition = 2\n"
+        "+++\nnumber = 1\nkind = \"station\"\nseq = 0\nslug = \"panthera\"\nposition = 2\n"
     ));
     for heading in ["## Activity", "## Journal", "## Teaching"] {
         assert!(template.contains(heading));

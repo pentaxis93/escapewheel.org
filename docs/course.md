@@ -40,7 +40,12 @@ target/bin/course-author pack --root "$PRIVATE" --site "$SITE"
 `new` prints the next number, available castings, and a Markdown template
 prefilled with the first ready choice. Copy the fenced Markdown into the
 named file under `lessons/`, adjust the casting if needed, and fill in the
-activity, journal prompt, teaching, and teaching sources. Keep equivalent text
+activity, journal prompt, teaching, and teaching sources. Its `slug` is the
+casting's face, and its `seq` is the station's number in the course's own
+order: the numbers the stations had when the course began, which the
+`[[station]]` tables of `site/redirects.toml` keep. The Map's numbers do not
+enter a lesson. A released lesson keeps the `slug` it was released with, which
+may be its entry's old address. Keep equivalent text
 with the demonstration. `preview` shows the member page, the changes since the
 previous edition, and the digest of the bytes reviewed. Inspect the pages in
 order and approve that digest. A later edit requires a fresh preview and

@@ -240,7 +240,10 @@ impl Author {
                 "Lesson {number}. A new pass requires an explicit editorial decision.\n"
             ));
         };
-        let mut lines = format!("Lesson {number} · Station {seq} · {}\n", station.name);
+        let mut lines = format!(
+            "Lesson {number} · {} · seq {seq} of the course\n",
+            station.name
+        );
         let first_pass = !candidate
             .inventory
             .lessons
@@ -254,7 +257,7 @@ impl Author {
             }
             let casting = Casting {
                 seq,
-                slug: format!("{seq}-{face}"),
+                slug: face.clone(),
                 position,
             };
             if let Ok(entry) = self.resolve(&casting) {
@@ -371,28 +374,52 @@ impl Author {
         install(&self.root.join("editions"), generation, candidate)
     }
 
+    /// The course's stations, by the numbers its lessons give them: the ones
+    /// the Wheel's stations had when the course began, which the site keeps in
+    /// its list of old addresses. The Map numbers its stations afresh as they
+    /// are added, and the course's order stays as it was released.
     fn stations(&self) -> BTreeMap<u32, &Station> {
         self.checked
-            .parts
+            .redirects
+            .stations
             .iter()
-            .flat_map(|part| &part.facts.sets)
-            .flat_map(|set| &set.stations)
-            .filter_map(|station| station.seq.map(|seq| (seq, station)))
+            .filter_map(|moved| {
+                let station = self
+                    .checked
+                    .parts
+                    .iter()
+                    .flat_map(source::Part::stations)
+                    .find(|station| station.slug() == moved.station)?;
+                Some((moved.from, station))
+            })
             .collect()
     }
 
+    /// The entry a lesson names. A lesson written since the entries took their
+    /// faces' names gives the face; a released one keeps the address the entry
+    /// had, which holds its station's number.
     fn resolve(&self, casting: &Casting) -> Result<&Entry, Error> {
+        let old = self
+            .checked
+            .redirects
+            .entries
+            .iter()
+            .find(|moved| moved.from == casting.slug);
+        if old.is_some_and(|moved| moved.legacy_seq != casting.seq) {
+            return Err(Error::Casting);
+        }
+        let slug = old.map_or(casting.slug.as_str(), |moved| moved.face.as_str());
         let (entry, face) = self
             .checked
             .entries
             .iter()
-            .find(|(entry, _)| entry.slug == casting.slug)
+            .find(|(entry, _)| entry.slug == slug)
             .ok_or(Error::Casting)?;
         let index = casting.position.checked_sub(1).ok_or(Error::Casting)?;
-        let order = source::wheel_order(&self.checked.parts, None);
-        if entry.facts.number != casting.seq
-            || entry.face().and_then(|face| order.get(face)) != Some(&(casting.seq, index))
-        {
+        let stations = self.stations();
+        let station = stations.get(&casting.seq).ok_or(Error::Casting)?;
+        let cast = station.faces.get(index).ok_or(Error::Casting)?;
+        if entry.face() != Some(cast.as_str()) {
             return Err(Error::Casting);
         }
         if face.is_none()
@@ -472,12 +499,15 @@ impl Author {
             let station = stations.get(&casting.seq).ok_or(Error::Casting)?;
             let face = format!("/faces/{}/", entry.pictured());
             let page = format!("/entries/{}/", entry.slug);
+            // The lesson's link is the address it names, so that a released
+            // lesson's page stays as it was; an old address leads on to `page`.
+            let song_page = format!("/entries/{}/#song", casting.slug);
             let approved = self.teaching_sources(&header.sources)?;
             let mut allowed: Vec<String> = approved
                 .iter()
                 .map(|(route, _)| (*route).to_owned())
                 .collect();
-            allowed.extend([face.clone(), format!("{page}#song")]);
+            allowed.extend([face.clone(), song_page.clone()]);
             let render = |text: &str| markdown(text, &self.settings.origin, &allowed);
             let mut video_html = String::new();
             if let Some(video) = header.video {
@@ -511,7 +541,7 @@ impl Author {
                     ("station", &escape(&station.name)),
                     ("casting", &escape(&entry.facts.name)),
                     ("face_link", &link(&face, "Live face")),
-                    ("song_link", &link(&format!("{page}#song"), song)),
+                    ("song_link", &link(&song_page, song)),
                     ("activity", &render(sections[0])?),
                     ("journal", &render(sections[1])?),
                     ("teaching", &render(sections[2])?),

@@ -211,9 +211,9 @@ fn unreadable_inputs_and_incomplete_albums_leave_no_release() {
     refused(build(&f, &guide, &out), "guide");
     fs::write(&guide, GUIDE).unwrap();
     fs::remove_file(f.audio.join(format!("{}.mp3", sha256(&clip(3))))).unwrap();
-    refused(build(&f, &guide, &out), "03 2-calx");
-    fs::remove_dir_all(f.root.join("entries/6-interval")).unwrap();
-    refused(build(&f, &guide, &out), "07 6-interval");
+    refused(build(&f, &guide, &out), "03 calx");
+    fs::remove_dir_all(f.root.join("entries/interval")).unwrap();
+    refused(build(&f, &guide, &out), "07 interval");
     assert!(!out.exists());
     assert_eq!(fs::read_dir(&f.audio).unwrap().count(), 8);
 }
@@ -290,7 +290,7 @@ fn the_external_files_cannot_be_hard_links_to_checked_in_files() {
     refused(build(&f, &guide, &out), "guide");
     fs::remove_file(&other).unwrap();
     fs::hard_link(f.audio.join(format!("{}.mp3", sha256(&clip(3)))), other).unwrap();
-    refused(build(&f, &guide, &out), "03 2-calx");
+    refused(build(&f, &guide, &out), "03 calx");
     assert!(!out.exists());
 }
 
@@ -372,11 +372,11 @@ fn the_same_album_survives_a_rebuild_and_a_failed_replacement() {
     }
     assert_eq!(playlist, names);
 
-    let at = f.root.join("entries/2-calx/entry.toml");
+    let at = f.root.join("entries/calx/entry.toml");
     let facts = fs::read_to_string(&at).unwrap();
     fs::write(at, facts.replace(&sha256(&clip(3)), &sha256(&clip(10)))).unwrap();
     let replacement = f.audio.join("replacement.zip");
-    refused(build(&f, &guide, &replacement), "03 2-calx");
+    refused(build(&f, &guide, &replacement), "03 calx");
     assert!(!replacement.exists());
     assert!(fs::read(first).unwrap() == bytes);
 }

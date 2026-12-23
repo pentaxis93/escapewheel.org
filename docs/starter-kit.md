@@ -1,6 +1,6 @@
 # Release The First Turn
 
-[White in the Kiln](https://escapewheel.org/entries/2-calx/#song)
+[White in the Kiln](https://escapewheel.org/entries/calx/#song)
 plays for free on Calx. All seven songs remain free on their entries.
 For US$0.93 once, the buyer gets a listener's guide in PDF and plain
 text, and the album in order as one ZIP. A purchase is optional. Make
@@ -37,7 +37,7 @@ recording loads before a request, Space plays and pauses it, and
 the browser contacts only the site. Check the HTML, Markdown twin,
 and Atom enclosure against the same publication. From the published
 source checkout prepared [below](#assemble-from-one-publication),
-run `target/bin/site song --served 2-calx` to check the live bytes.
+run `target/bin/site song --served calx` to check the live bytes.
 
 Keep the operator's final editable source at `guides/the-first-turn.html`
 and its fonts under `design/fonts/`. From a checkout at the merged
@@ -164,7 +164,7 @@ There is no need to publish a tool change.
 ```sh
 sh tools/build-tool.sh site
 target/bin/site check
-target/bin/site song --served 2-calx
+target/bin/site song --served calx
 ```
 
 Run the last command for **each** slug below. Check station, name,
@@ -176,13 +176,13 @@ face at the same station or a recording awaiting publication.
 
 | Entry | Filename |
 | --- | --- |
-| `0-isobar` | `01 After the Squall.mp3` |
-| `1-marrow` | `02 Sun on the Hide.mp3` |
-| `2-calx` | `03 White in the Kiln.mp3` |
-| `3-diastole` | `04 First Taste of Morning.mp3` |
-| `4-lamina` | `05 Where the Current Turns.mp3` |
-| `5-efflux` | `06 The Easy Drop.mp3` |
-| `6-interval` | `07 Clear Across the Room.mp3` |
+| `isobar` | `01 After the Squall.mp3` |
+| `marrow` | `02 Sun on the Hide.mp3` |
+| `calx` | `03 White in the Kiln.mp3` |
+| `diastole` | `04 First Taste of Morning.mp3` |
+| `lamina` | `05 Where the Current Turns.mp3` |
+| `efflux` | `06 The Easy Drop.mp3` |
+| `interval` | `07 Clear Across the Room.mp3` |
 
 Set `audio` to that directory and `editions` to the directory holding
 the two files exported from the committed HTML. Set `first` to a new

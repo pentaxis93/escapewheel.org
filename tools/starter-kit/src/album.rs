@@ -12,14 +12,21 @@ use std::{
     path::Path,
 };
 
-const TRACKS: [(&str, &str, &str); 7] = [
-    ("0-isobar", "Isobar", "After the Squall"),
-    ("1-marrow", "Marrow", "Sun on the Hide"),
-    ("2-calx", "Calx", "White in the Kiln"),
-    ("3-diastole", "Diastole", "First Taste of Morning"),
-    ("4-lamina", "Lamina", "Where the Current Turns"),
-    ("5-efflux", "Efflux", "The Easy Drop"),
-    ("6-interval", "Interval", "Clear Across the Room"),
+/// Each track by its face, its casting's name, its station, and its title, in
+/// the album's order.
+const TRACKS: [(&str, &str, &str, &str); 7] = [
+    ("isobar", "Isobar", "banishing", "After the Squall"),
+    ("marrow", "Marrow", "strength", "Sun on the Hide"),
+    ("calx", "Calx", "calcination", "White in the Kiln"),
+    ("diastole", "Diastole", "prana", "First Taste of Morning"),
+    ("lamina", "Lamina", "dissolution", "Where the Current Turns"),
+    ("efflux", "Efflux", "apana", "The Easy Drop"),
+    (
+        "interval",
+        "Interval",
+        "separation",
+        "Clear Across the Room",
+    ),
 ];
 
 /// A track keeps the very bytes checked against its entry.
@@ -29,16 +36,22 @@ pub struct Track {
 }
 
 fn selection(root: &Path) -> Result<Vec<Song>, String> {
-    let (entries, problems) = source::entries(root);
+    let (entries, mut problems) = source::entries(root);
+    let (parts, unread) = source::parts(root);
+    problems.extend(unread);
     let mut hashes = BTreeSet::new();
     let mut songs = Vec::new();
-    for (station, (slug, name, title)) in TRACKS.iter().copied().enumerate() {
-        let at = format!("{:02} {slug}", station + 1);
-        let Some(entry) = entries.iter().find(|e| e.slug == slug) else {
+    for (i, (face, name, station, title)) in TRACKS.iter().copied().enumerate() {
+        let at = format!("{:02} {face}", i + 1);
+        let Some(entry) = entries.iter().find(|e| e.slug == face) else {
             return Err(format!("{at}: missing or unreadable entry"));
         };
         let facts = &entry.facts;
-        if facts.number as usize != station {
+        let stands = parts
+            .iter()
+            .flat_map(source::Part::stations)
+            .find(|s| s.faces.contains(&facts.face));
+        if stands.is_none_or(|s| s.slug() != station) {
             return Err(format!("{at}: wrong station"));
         }
         if facts.name != name {
@@ -109,9 +122,9 @@ pub fn load(root: &Path, audio: &Path) -> Result<Vec<Track>, String> {
         .into_iter()
         .zip(&songs)
         .enumerate()
-        .map(|(i, ((slug, _, title), song))| {
+        .map(|(i, ((face, _, _, title), song))| {
             let bytes =
-                recording(audio, song).map_err(|why| format!("{:02} {slug}: {why}", i + 1))?;
+                recording(audio, song).map_err(|why| format!("{:02} {face}: {why}", i + 1))?;
             Ok(Track { title, bytes })
         })
         .collect()
