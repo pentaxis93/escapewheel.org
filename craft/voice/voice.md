@@ -512,14 +512,14 @@ and did is told on its occasion, with the observer as its subject, as
 plainly as any other fact of the wear. A likeness the observer reaches
 for, or a thing they are put in mind of, is part of what was felt. It
 rests on the observer, by clause 8, and is told at its own size, by
-clause 12: the thing as the thought held it, under its own name, and a
-link, if any, straight to that thing. Where a note goes on to say what a
-source says, that sentence rests on the source, and clauses 5 and 8 give
-its place in full. A doubt stands where the observer states
-one about what experience cannot give, a cause or a fact outside it, and
-there alone. The confidence is the method's: a participant-observer's
-report of their own experience is the record, and it ends where the
-experience ends.
+clause 12: the thought in its own words, and whatever it points to
+carried by a link on those words, if at all, straight to the thing
+meant. Where a note goes on to say what a source says, that sentence
+rests on the source, and clauses 5 and 8 give its place in full. A doubt
+stands where the observer states one about what experience cannot give,
+a cause or a fact outside it, and there alone. The confidence is the
+method's: a participant-observer's report of their own experience is the
+record, and it ends where the experience ends.
 
 - Reason: the operator's decision of 7 December 2026: their experience
   is theirs to state, and the rule that the notes end at the observation
