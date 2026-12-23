@@ -7,25 +7,15 @@ pub use face_unpack::cert::{certificate_names, package_certificates};
 
 use crate::gap::sources_in;
 
-/// Sources whose values are a person's own data, shown on a capture.
-/// `NOT_SENSITIVE` names the exceptions.
-const PERSONAL_SOURCES: [&str; 8] = [
-    "HEART_RATE",
-    "STEP_",
-    "WEATHER",
-    "COMPLICATION",
-    "UNREAD_",
-    "NOTIFICATION",
-    "ACCELEROMETER_",
-    "SENSOR_",
-];
-
-/// Sources whose readings the operator holds not to be sensitive, so a
-/// capture may show whatever they read.
-const NOT_SENSITIVE: [&str; 3] = ["HEART_RATE", "STEP_COUNT", "STEP_GOAL"];
+/// Sources whose values are a person's own data, which a capture must not
+/// show. The received families (heart rate, steps, weather, the wrist's
+/// motion, the watch's sensors) are not, by the operator's decision of
+/// 2026-12-20; a target the wearer enters, such as the step goal, is left
+/// to the craft rather than flagged here.
+const PERSONAL_SOURCES: [&str; 3] = ["COMPLICATION", "UNREAD_", "NOTIFICATION"];
 
 fn is_personal(source: &str) -> bool {
-    !NOT_SENSITIVE.contains(&source) && PERSONAL_SOURCES.iter().any(|p| source.starts_with(p))
+    PERSONAL_SOURCES.iter().any(|p| source.starts_with(p))
 }
 
 /// The text of an attribute that could be prose: one holding a space and no
@@ -342,16 +332,34 @@ mod tests {
         assert!(!r.captures_clear());
         assert!(r.texts.contains("Salt") && r.texts.contains("For R."));
         assert!(r.texts.contains("typed by hand"));
+        // Each of these alone keeps a capture from being clear.
+        // NOTIFICATION_COUNT is an arbitrary name under its prefix.
+        for source in [
+            "COMPLICATION.TEXT",
+            "UNREAD_NOTIFICATION_COUNT",
+            "NOTIFICATION_COUNT",
+        ] {
+            let xml = format!(
+                "<WatchFace><Scene><PartText><Text>[{source}]</Text></PartText></Scene></WatchFace>"
+            );
+            let r = face(&xml, &[]).unwrap();
+            assert!(r.personal_sources.contains(source), "{source}");
+            assert!(!r.captures_clear(), "{source}");
+        }
     }
 
     #[test]
-    fn heart_rate_and_steps_leave_captures_clear() {
-        let xml = r#"<WatchFace><Scene><PartText><Text>[HEART_RATE] [STEP_COUNT]/[STEP_GOAL]</Text></PartText><PartText><Text>[STEP_PERCENT]</Text></PartText></Scene></WatchFace>"#;
+    fn received_channels_leave_captures_clear() {
+        // SENSOR_LIGHT is an arbitrary name under its prefix: the format
+        // defines no SENSOR_ source today.
+        let xml = r#"<WatchFace><Scene><PartText><Text>[HEART_RATE] [STEP_COUNT]/[STEP_GOAL] [STEP_PERCENT]</Text></PartText><PartText><Text>[WEATHER.TEMPERATURE] [WEATHER.CONDITION] [WEATHER.IS_DAY]</Text></PartText><PartText><Text>[ACCELEROMETER_ANGLE_X] [SENSOR_LIGHT]</Text></PartText></Scene></WatchFace>"#;
         let r = face(xml, &[]).unwrap();
-        assert_eq!(
-            r.personal_sources.into_iter().collect::<Vec<_>>(),
-            ["STEP_PERCENT"]
+        assert!(
+            !r.personal_sources.contains("STEP_PERCENT"),
+            "the step goal's share follows from two clear sources"
         );
+        assert!(r.personal_sources.is_empty(), "{:?}", r.personal_sources);
+        assert!(r.captures_clear());
     }
 
     #[test]
