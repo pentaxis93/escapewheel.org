@@ -73,7 +73,7 @@ faces = ["tide-basin", "diastole", "gossamer"]
 name = "Apāna"
 slug = "apana"
 track = "clearing"
-line = "Grounding downward, and full release."
+line = "Grounding downward, full release, and the hold of the earth."
 caption = "A downward letting go."
 text = '''
 In the yogic [*Śiva Saṃhitā*
@@ -84,7 +84,8 @@ Apāna is the wind seated at the anus, one of the five principal
 says that it dwells in the anus and genitals. The edition's commentary names
 excretion and generation as Apāna's main functions. The Wheel takes that
 downward orientation as the shape of release. Apāna names the full release
-of what is spent and of what is brought forth.
+of what is spent and of what is brought forth. The same downward pull holds
+the body close to the earth, before any release and after it.
 '''
 faces = ["nadir", "efflux", "cradle"]
 

@@ -47,6 +47,20 @@ corrected in place below:
   glossary's Vessel. Task 1.6 takes them in.
 - **The order.** Of the three changes Part 1 waited on, metadata-emergence
   Part 1 alone is still to merge.
+- **Cradle, after the leveling.** Cradle, `#27`, was published on December
+  23, 2026 (`b41891c1`), the third face at Apāna. This branch left main
+  before it, so the rebase that brings it in also carries it over: its folder
+  becomes `entries/cradle/` with `thread = 27`; `site/redirects.toml` takes
+  `5-cradle` with `legacy_seq = 5`; `site/concept-gaps.toml` takes its new
+  address; Apāna lists `nadir`, `efflux`, `cradle`; and its Function and role
+  and Operational synthesis, which place Apāna on the charging strand, are
+  aligned under Task 1.6. The baseline is then 27 entries and 27 Atom items.
+- **Apāna's words.** The operator's decision of December 23, 2026: the
+  station's line is "Grounding downward, full release, and the hold of the
+  earth.", and its account gains a last sentence on the same pull holding the
+  body close to the earth. The caption stays. Reason: the station then
+  describes all three of its faces, Nadir and Efflux as release and Cradle as
+  the hold. The words go live with this change.
 
 ## Change boundaries and order
 
