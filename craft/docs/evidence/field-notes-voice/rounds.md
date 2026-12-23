@@ -556,3 +556,39 @@ All 227 items of the 26 samples passed. The overlap audit: 0 shared runs.
 verify: every run succeeded, inside its own workspace. No skill or rule
 changed, so no page went to the operator. S7 wrote no note, so its brief
 had nothing to be asked of.
+
+## Round 10, 2026-12-23 (whole, after a thought's size, the pondering, and the laboratory)
+
+- The skill and the voice: `6232bbc1`. The reference's clause B tells a
+  thing brought to mind at its own size, clause A takes the pondering of
+  the working for an occasion, and the stance names the body as the
+  laboratory; the skill tells speech that thinks the working over apart
+  from speech in the habitual present. The book gains S10 and H13, each
+  of kinds K18 and K19.
+- The renderer: `gemini-pro-orchestrator-neon`, its transcripts showing
+  `gemini-4-neon-high` and `gemini-helium-high`. The judge:
+  `claude-opus-5-6`.
+
+The round was rendered four times. The first, at `98b7d626`, was stopped
+at 19 of 28 samples, unjudged, because a review's mends changed the
+files it reads. The second and third were whole, on the mended text
+before clause B's examples became the two notes published on 23 December
+2026. In the second the overlap audit reported 3 shared runs, all of one
+sentence: H9's rendering gave its doubt as "Whether the one had anything
+to do with the other", the companion passage's own words, which S2's
+shown note also holds and which stand two words from H9's approved note.
+The judge passed all 252 items of its 28 samples, and verify passed. No
+mend of the skill follows from a phrase the companion models, so the
+round was rendered again whole: 0 shared runs, verify passing, unjudged.
+The fourth is the round of record, on the final text.
+
+All 252 items of its 28 samples passed. The overlap audit: 0 shared
+runs. verify: every run succeeded, inside its own workspace. S7 wrote no
+note, so its brief had nothing to be asked of.
+
+In every whole rendering S10 and H13 came out as a pondering, told as
+what came up in thinking Kiln over, with the product's and the seller's
+names, the verdict, the habitual effect, and the claim of cause out of
+the note. The rule of clauses A and B changed by the operator's
+decisions of 23 December 2026, which the liaison carries; the page for
+the operator is the liaison's to ask for.

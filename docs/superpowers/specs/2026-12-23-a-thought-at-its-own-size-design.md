@@ -172,6 +172,17 @@ the word prosperity", the one word linked to the thing's own page, 3 of
 Basin's gave title, chapter, pages, and the book's own link 3 of 3,
 without the publisher's name.
 
+## The book's round
+
+Round 10 of `field-notes-voice`'s book, recorded in
+`craft/docs/evidence/field-notes-voice/rounds.md`, rendered the final
+text whole on the circle's model family: all 252 items of its 28 samples
+passed their judge, with no run shared across the book's two parts. Both
+new samples came out as a pondering, told as what came up in thinking
+the working over, with the planted names, verdict, habitual effect, and
+claim of cause out of the note. An earlier rendering of the round met
+the overlap audit on one sentence, which the record gives.
+
 ## The review
 
 One round, by a model of another family, read-only, on the branch at
@@ -222,7 +233,6 @@ change of their own.
 - Ponderings set aside from published notes for want of an occasion can
   be found only from the private notes, working by working, and are
   looked for after this change lands.
-- The book's round, which `craft/AGENTS.md` asks before the patch.
 
 ## Library
 
