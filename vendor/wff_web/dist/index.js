@@ -1233,7 +1233,6 @@ function buildDataSources(time, config, is24Hour, utcFields = false) {
     TIMEZONE_OFFSET_MINUTES_DST: tzOffsetMinutes
     // JS Date already includes DST
   };
-  Object.assign(sources, moonPhaseSources(utcTimestamp));
   if (config) {
     for (const [key, value] of Object.entries(config)) {
       sources[`CONFIGURATION.${key}`] = typeof value === "boolean" ? value ? 1 : 0 : value;

@@ -1,6 +1,4 @@
 <WatchFace width="450" height="450">
-  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
-  <Metadata key="PREVIEW_TIME" value="12:00:00"/>
   <Scene backgroundColor="#101820">
     <!-- The moon's age in whole days: twelve degrees a day. -->
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" angle="0">
@@ -17,24 +15,11 @@
       </Line>
     </PartDraw>
     <!-- The phase's name: a full moon lights the center. -->
-    <Condition>
-      <Expressions>
-        <Expression name="full"><![CDATA[[MOON_PHASE_TYPE_STRING] == "Full Moon"]]></Expression>
-      </Expressions>
-      <Compare expression="full">
-        <PartDraw x="175" y="175" width="100" height="100">
-          <Ellipse x="0" y="0" width="100" height="100">
-            <Fill color="#F2E6C9"/>
-          </Ellipse>
-        </PartDraw>
-      </Compare>
-      <Default>
-        <PartDraw x="175" y="175" width="100" height="100">
-          <Ellipse x="0" y="0" width="100" height="100">
-            <Stroke color="#F2E6C9" thickness="4"/>
-          </Ellipse>
-        </PartDraw>
-      </Default>
-    </Condition>
+    <PartDraw x="175" y="175" width="100" height="100">
+      <Transform target="alpha" value="[MOON_PHASE_TYPE_STRING] == &quot;Full Moon&quot; ? 255 : 0"/>
+      <Ellipse x="0" y="0" width="100" height="100">
+        <Fill color="#F2E6C9"/>
+      </Ellipse>
+    </PartDraw>
   </Scene>
 </WatchFace>

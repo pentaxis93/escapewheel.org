@@ -38,21 +38,19 @@ pub fn song(twin: &str) -> Result<Song, String> {
     };
     let body = section("## Song").ok_or("The twin has no Song section.")?;
     let body = normal(&body);
-    let mut paragraphs: Vec<_> = body.split("\n\n").collect();
-    // Where the Wheel has a next song, the site closes the section with the
-    // way to it, which is no part of this one.
-    if paragraphs.last().is_some_and(|p| leads_on(p)) {
-        paragraphs.pop();
-    }
+    let paragraphs: Vec<_> = body.split("\n\n").collect();
     let audio = paragraphs
         .iter()
         .position(|p| p.starts_with("[The audio, as MP3](") && p.ends_with(')'))
         .ok_or("The twin's Song section has no audio link.")?;
-    if !(1..=2).contains(&audio)
-        || audio + 1 != paragraphs.len()
-        || paragraphs[..audio].iter().any(|p| p.lines().any(leads_on))
-    {
+    if !(1..=2).contains(&audio) {
         return Err("The twin's Song section has no readable title and credit.".into());
+    }
+    // Under the audio stands at most the site's one line to the next song.
+    match paragraphs[audio + 1..] {
+        [] => {}
+        [next] if next.starts_with("Next song: ") && !next.contains('\n') => {}
+        _ => return Err("The twin's Song section holds more than its song.".into()),
     }
     Ok(Song {
         title: paragraphs[0].into(),
@@ -61,21 +59,6 @@ pub fn song(twin: &str) -> Result<Song, String> {
             .map(|text| normal(&text))
             .filter(|text| !text.is_empty()),
     })
-}
-
-/// Whether a paragraph is the twin's way to the next song, a line of the form
-/// `Next song: [title](/entries/name/index.md#song)`.
-fn leads_on(paragraph: &str) -> bool {
-    !paragraph.contains('\n')
-        && paragraph
-            .strip_prefix("Next song: [")
-            .and_then(|rest| rest.strip_suffix("/index.md#song)"))
-            .and_then(|rest| rest.rsplit_once("](/entries/"))
-            .is_some_and(|(title, name)| {
-                !title.is_empty()
-                    && !name.is_empty()
-                    && !name.contains(['/', '?', '#', ' ', '(', ')'])
-            })
 }
 
 /// Trim line endings and separate nonempty stanzas by one blank line.

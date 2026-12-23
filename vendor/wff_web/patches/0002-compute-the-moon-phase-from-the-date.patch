@@ -1,15 +1,15 @@
 diff --git a/src/expressions.test.ts b/src/expressions.test.ts
-index 73dded3..3be120d 100644
+index 73dded3..2b345e7 100644
 --- a/src/expressions.test.ts
 +++ b/src/expressions.test.ts
 @@ -1,5 +1,5 @@
  import { describe, it, expect } from "vitest";
 -import { evaluateExpression, buildDataSources } from "./expressions.js";
-+import { evaluateExpression, buildDataSources, localizedDataSources, lastNewMoonMs, moonPhaseSources } from "./expressions.js";
++import { evaluateExpression, buildDataSources, localizedDataSources, lastNewMoonMs } from "./expressions.js";
  
  // Helper: empty context for pure arithmetic
  const emptyCtx = { sources: {} };
-@@ -671,3 +671,75 @@ describe("complex expressions", () => {
+@@ -671,3 +671,55 @@ describe("complex expressions", () => {
      expect(evaluateExpression("(2 + 3) * 4 > 15", emptyCtx)).toBe(1);
    });
  });
@@ -20,32 +20,11 @@ index 73dded3..3be120d 100644
 +
 +describe("moon phase", () => {
 +  const dayMs = 86400000;
-+  // Each instant is at least an hour from a band's edge, reckoned from the
-+  // published new moon before it.
-+  it.each([
-+    // An hour after the new moon of 2024-07-05 22:57.
-+    ["2024-07-05T23:57:00Z", 0, 0, "New Moon"],
-+    // From the new moon of 2024-06-06 12:38: 2.97 days.
-+    ["2024-06-09T12:00:00Z", 2, 1, "Evening Crescent"],
-+    // 7.22 days.
-+    ["2024-06-13T18:00:00Z", 7, 2, "First Quarter"],
-+    // 9.97 days.
-+    ["2024-06-16T12:00:00Z", 9, 3, "Waxing Gibbous"],
-+    // The full moon of 2024-01-25 17:54, 14.25 days after its new moon.
-+    ["2024-01-25T17:54:00Z", 14, 4, "Full Moon"],
-+    // The full moon of 2024-06-22 01:08 came 15.52 days after its new moon,
-+    // and the format names a phase by its age, so it is in the waning band.
-+    ["2024-06-22T01:08:00Z", 15, 5, "Waning Gibbous"],
-+    // 20.97 days.
-+    ["2024-06-27T12:00:00Z", 20, 6, "Last Quarter"],
-+    // 26.97 days.
-+    ["2024-07-03T12:00:00Z", 26, 7, "Morning Crescent"],
-+    // An hour before the new moon of 2024-07-05 22:57: 29.39 days.
-+    ["2024-07-05T21:57:00Z", 28, 0, "New Moon"],
-+  ] as const)("at %s", (iso, position, type, name) => {
-+    const s = buildDataSources(new Date(iso)).sources;
-+    expect([s.MOON_PHASE_POSITION, s.MOON_PHASE_TYPE, s.MOON_PHASE_TYPE_STRING]).toEqual([position, type, name]);
-+  });
++  const newMoon = lastNewMoonMs(Date.parse("2024-07-06T00:00:00Z"));
++  const moonAt = (ms: number, zone = "UTC") => {
++    const s = localizedDataSources(new Date(ms), {}, true, "en-US", zone).sources;
++    return [s.MOON_PHASE_POSITION, s.MOON_PHASE_TYPE, s.MOON_PHASE_TYPE_STRING];
++  };
 +
 +  // Every new moon of 2024, and three from further off.
 +  it.each([
@@ -61,42 +40,42 @@ index 73dded3..3be120d 100644
 +  });
 +
 +  it.each([
-+    [0.5, 0, 1], [6.5, 1, 2], [7.5, 2, 3], [13.5, 3, 4],
-+    [14.5, 4, 5], [20.5, 5, 6], [21.5, 6, 7], [27.5, 7, 0],
++    [0.5, [0, 0, "New Moon"], [0, 1, "Evening Crescent"]],
++    [6.5, [6, 1, "Evening Crescent"], [6, 2, "First Quarter"]],
++    [7.5, [7, 2, "First Quarter"], [7, 3, "Waxing Gibbous"]],
++    [13.5, [13, 3, "Waxing Gibbous"], [13, 4, "Full Moon"]],
++    [14.5, [14, 4, "Full Moon"], [14, 5, "Waning Gibbous"]],
++    [20.5, [20, 5, "Waning Gibbous"], [20, 6, "Last Quarter"]],
++    [21.5, [21, 6, "Last Quarter"], [21, 7, "Morning Crescent"]],
++    [27.5, [27, 7, "Morning Crescent"], [27, 0, "New Moon"]],
 +  ])("changes phase at %s days", (edge, before, after) => {
-+    const newMoon = lastNewMoonMs(Date.parse("2024-07-06T00:00:00Z"));
-+    expect(moonPhaseSources(newMoon + edge * dayMs - 1).MOON_PHASE_TYPE).toBe(before);
-+    expect(moonPhaseSources(newMoon + edge * dayMs).MOON_PHASE_TYPE).toBe(after);
++    expect(moonAt(newMoon + edge * dayMs - 1)).toEqual(before);
++    expect(moonAt(newMoon + edge * dayMs)).toEqual(after);
 +  });
 +
 +  it("counts whole days exactly, and rolls over at the new moon", () => {
-+    const newMoon = lastNewMoonMs(Date.parse("2024-07-06T00:00:00Z"));
-+    expect(moonPhaseSources(newMoon).MOON_PHASE_POSITION).toBe(0);
-+    expect(moonPhaseSources(newMoon + 7 * dayMs - 1).MOON_PHASE_POSITION).toBe(6);
-+    expect(moonPhaseSources(newMoon + 7 * dayMs).MOON_PHASE_POSITION).toBe(7);
-+    expect(moonPhaseSources(newMoon - 1).MOON_PHASE_POSITION).toBe(28);
++    expect(moonAt(newMoon + 7 * dayMs - 1)[0]).toBe(6);
++    expect(moonAt(newMoon + 7 * dayMs)[0]).toBe(7);
++    expect(moonAt(newMoon - 1)[0]).toBe(28);
++    expect(moonAt(newMoon)[0]).toBe(0);
 +  });
 +
 +  it("reads the instant, not the wall clock", () => {
-+    // 0.45 days after the new moon of 2024-07-05 22:57. Fourteen hours
-+    // ahead, the wall clock would put the moon past its first day and into
-+    // the evening crescent.
-+    const s = localizedDataSources(new Date("2024-07-06T09:45:00Z"), {}, true, "en-US", "Pacific/Kiritimati").sources;
-+    expect([s.MOON_PHASE_POSITION, s.MOON_PHASE_TYPE]).toEqual([0, 0]);
++    // 0.45 days after the new moon; the wall clock is fourteen hours ahead.
++    expect(moonAt(Date.parse("2024-07-06T09:45:00Z"), "Pacific/Kiritimati")).toEqual([0, 0, "New Moon"]);
 +  });
 +});
 diff --git a/src/expressions.ts b/src/expressions.ts
-index 3435d89..d717d83 100644
+index 3435d89..f0220bc 100644
 --- a/src/expressions.ts
 +++ b/src/expressions.ts
-@@ -589,6 +589,65 @@ function getDayOfYear(date: Date): number {
+@@ -589,6 +589,64 @@ function getDayOfYear(date: Date): number {
    return Math.floor(diff / oneDay);
  }
  
-+// The format computes the moon's phase from the date, by the days since
-+// the most recent new moon. The new moon is found by the largest terms of
-+// Meeus's series for the true phase (Astronomical Algorithms, chapter 49),
-+// which keep it within a few minutes of the published times.
++// The new moons, by the largest terms of Meeus's series for the true phase
++// (Astronomical Algorithms, chapter 49): within a few minutes of the
++// published times.
 +const moonDayMs = 86400000;
 +const moonPhaseNames = [
 +  "New Moon", "Evening Crescent", "First Quarter", "Waxing Gibbous",
@@ -136,7 +115,7 @@ index 3435d89..d717d83 100644
 +  return newMoonMs(k);
 +}
 +
-+export function moonPhaseSources(utcMs: number): Record<string, number | string> {
++function moonPhaseSources(utcMs: number): Record<string, number | string> {
 +  // Whole milliseconds, so that a whole day counts exactly.
 +  const ageMs = utcMs - lastNewMoonMs(utcMs);
 +  const age = ageMs / moonDayMs;
@@ -155,16 +134,7 @@ index 3435d89..d717d83 100644
  /**
   * Build data source context from a Date and optional configuration.
   */
-@@ -769,6 +828,8 @@ export function buildDataSources(
-     TIMEZONE_OFFSET_MINUTES_DST: tzOffsetMinutes, // JS Date already includes DST
-   };
- 
-+  Object.assign(sources, moonPhaseSources(utcTimestamp));
-+
-   // Configuration sources
-   if (config) {
-     for (const [key, value] of Object.entries(config)) {
-@@ -794,6 +855,7 @@ export function localizedDataSources(time: Date, config: Record<string, string |
+@@ -794,6 +852,7 @@ export function localizedDataSources(time: Date, config: Record<string, string |
    const result = buildDataSources(wall, config, is24Hour, true);
    const utc = time.getTime();
    Object.assign(result.sources, { UTC_TIMESTAMP: utc, SECONDS_SINCE_EPOCH: Math.floor(utc / 1000), MINUTES_SINCE_EPOCH: Math.floor(utc / 60000), HOURS_SINCE_EPOCH: Math.floor(utc / 3600000), TIMEZONE_ID: zone, LANGUAGE_LOCALE_NAME: locale.replace(/-/g, "_") });
