@@ -9,6 +9,7 @@ mod door;
 pub mod git;
 pub mod glossary;
 pub mod html;
+pub mod library;
 pub mod links;
 pub mod markdown;
 pub mod output;

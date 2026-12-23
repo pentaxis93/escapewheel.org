@@ -9,6 +9,7 @@ use pulldown_cmark::{Event, Parser, Tag, TagEnd};
 use crate::destination::{self, Authored, Destinations};
 use crate::door::Welcome;
 use crate::glossary;
+use crate::library::{self, Library};
 use crate::markdown;
 use crate::song::CEILING;
 use crate::source::{self, Apart, Entry, Face, Layers, Part, Prayer, Term, Words};
@@ -385,6 +386,8 @@ pub struct Checked {
     pub apart: Option<Apart>,
     pub philosophy: source::Philosophy,
     pub destinations: Destinations,
+    /// The source texts and their shelves.
+    pub library: Library,
     pub(crate) welcome: Option<Welcome>,
     pub(crate) practice: Option<PracticeOffer>,
     pub notices: Vec<String>,
@@ -709,6 +712,8 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             None
         }
     };
+    let (library, mut found) = library::load(root, &parts);
+    problems.append(&mut found);
     let mut resolved = destination::resolve(&parts, &ready, &philosophy, terms.as_deref());
     destination::check_gaps(root, &mut resolved, philosophy_loaded);
     problems.append(&mut resolved.problems);
@@ -738,6 +743,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             apart,
             philosophy,
             destinations: resolved.destinations,
+            library,
             welcome,
             practice,
             notices: resolved.notices,

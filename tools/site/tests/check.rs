@@ -6,7 +6,7 @@ mod common;
 use std::fs;
 use std::path::Path;
 
-use common::{apart, entry, hash, keep, site, write};
+use common::{apart, change, entry, hash, keep, site, write};
 use site::check::check;
 
 /// What the check finds, and what the voice finds by the site's made-up
@@ -3562,4 +3562,468 @@ fn no_practice_invitation_can_be_left_without_the_public_offer() {
         s.path(),
         "site/copy/approaches.md: a practice link needs the public offer",
     );
+}
+
+const SHELVES: &str = "library/shelves.toml";
+const HELD: &str = "library/texts/made-book/text.toml";
+const LOCATOR: &str = "library/texts/unopened-book/text.toml";
+
+/// A site with the made-up library.
+fn shelved() -> tempfile::TempDir {
+    let s = site();
+    common::library(s.path());
+    s
+}
+
+/// Asserts that the made-up library, with `old` in `rel` made `new`, is
+/// refused by a problem that holds each of `parts`.
+fn library_refuses(rel: &str, old: &str, new: &str, parts: &[&str]) {
+    let s = shelved();
+    change(s.path(), rel, old, new);
+    refused(s.path(), parts);
+}
+
+/// Asserts that one problem holds each of `parts`.
+fn refused(root: &Path, parts: &[&str]) {
+    let found = problems(root);
+    assert!(
+        found
+            .iter()
+            .any(|p| parts.iter().all(|part| p.contains(part))),
+        "{parts:?} not in one of {found:#?}"
+    );
+}
+
+#[test]
+fn library_of_a_held_text_and_a_locator_passes() {
+    let s = shelved();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    let library = check(s.path()).unwrap().library;
+    let shelves: Vec<&str> = library.shelves.iter().map(|s| s.id.as_str()).collect();
+    assert_eq!(shelves, ["made-apex", "made-pass"]);
+    let texts: Vec<&str> = library.texts.keys().map(String::as_str).collect();
+    assert_eq!(texts, ["made-book", "unopened-book"]);
+}
+
+#[test]
+fn library_is_empty_when_missing_or_holding_no_shelf_and_no_text() {
+    let s = site();
+    assert!(check(s.path()).unwrap().library.is_empty());
+    write(s.path(), SHELVES, "");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    assert!(check(s.path()).unwrap().library.is_empty());
+    fs::create_dir_all(s.path().join("library/tables")).unwrap();
+    fs::create_dir_all(s.path().join("library/texts")).unwrap();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn library_with_texts_and_no_shelves_file_is_refused() {
+    let s = shelved();
+    fs::remove_file(s.path().join(SHELVES)).unwrap();
+    refused(s.path(), &[SHELVES, "is missing"]);
+    refused(s.path(), &[HELD, "on no shelf"]);
+}
+
+#[test]
+fn library_refuses_files_it_does_not_know() {
+    for rel in [
+        "library/notes.md",
+        "library/other/a.toml",
+        "library/texts/loose.md",
+        "library/texts/made-book/notes.md",
+        "library/texts/made-book/plate.png",
+        "library/texts/made-book/scans/page.png",
+        "library/texts/unopened-book/text.md",
+    ] {
+        let s = shelved();
+        write(s.path(), rel, "made up\n");
+        let named = rel.rsplit_once('/').map_or(rel, |(_, name)| name);
+        let found = problems(s.path());
+        assert!(
+            found.iter().any(|p| p.starts_with("library/")
+                && (p.contains(named) || p.contains(rel.split('/').nth(3).unwrap_or(named)))),
+            "{rel}: {found:#?}"
+        );
+    }
+}
+
+#[test]
+fn library_refuses_every_entry_under_tables() {
+    for rel in [
+        "library/tables/table.toml",
+        "library/tables/a/b/anything at all.bin",
+    ] {
+        let s = shelved();
+        write(s.path(), rel, "made up\n");
+        refused(s.path(), &[rel, "the gate"]);
+    }
+    let s = shelved();
+    fs::create_dir_all(s.path().join("library/tables/empty")).unwrap();
+    refused(s.path(), &["library/tables/empty", "the gate"]);
+}
+
+#[cfg(unix)]
+#[test]
+fn library_refuses_symbolic_links() {
+    use std::os::unix::fs::symlink;
+    for rel in ["library/texts/made-book/text.md", "library/texts/made-book"] {
+        let s = shelved();
+        let path = s.path().join(rel);
+        let kept = s.path().join("kept");
+        fs::rename(&path, &kept).unwrap();
+        symlink(&kept, &path).unwrap();
+        refused(s.path(), &[rel, "symbolic link"]);
+    }
+    let s = shelved();
+    fs::rename(s.path().join("library"), s.path().join("elsewhere")).unwrap();
+    symlink(s.path().join("elsewhere"), s.path().join("library")).unwrap();
+    refused(s.path(), &["library", "symbolic link"]);
+}
+
+#[test]
+fn library_refuses_unknown_keys() {
+    for (rel, old, new) in [
+        (SHELVES, "unit = \"apex\"", "unit = \"apex\"\ncolour = 1"),
+        (
+            SHELVES,
+            "text = \"made-book\"",
+            "text = \"made-book\"\ncolour = 1",
+        ),
+        (HELD, "year = 1801", "year = 1801\ncolour = 1"),
+        (HELD, "bytes = 7", "bytes = 7\ncolour = 1"),
+        (HELD, "extent = \"whole\"", "extent = \"whole\"\ncolour = 1"),
+        (
+            LOCATOR,
+            "until = 2027-01-01",
+            "until = 2027-01-01\ncolour = 1",
+        ),
+        (
+            LOCATOR,
+            "cite = \"chapter 3\"",
+            "cite = \"chapter 3\"\ncolour = 1",
+        ),
+    ] {
+        library_refuses(rel, old, new, &[rel, "colour"]);
+    }
+}
+
+#[test]
+fn library_refuses_broken_membership() {
+    library_refuses(
+        SHELVES,
+        "text = \"unopened-book\"",
+        "text = \"absent-book\"",
+        &[SHELVES, "absent-book", "no such text"],
+    );
+    library_refuses(
+        SHELVES,
+        "text = \"unopened-book\"",
+        "text = \"made-book\"",
+        &[SHELVES, "made-pass", "made-book", "twice"],
+    );
+    library_refuses(
+        SHELVES,
+        "text = \"unopened-book\"",
+        "text = \"made-book\"",
+        &[LOCATOR, "on no shelf"],
+    );
+    library_refuses(
+        SHELVES,
+        "[[shelf.text]]\ntext = \"made-book\"\nline = \"The lamp and the sill.\"\n",
+        "",
+        &[SHELVES, "made-apex", "lists no text"],
+    );
+    library_refuses(
+        SHELVES,
+        "id = \"made-pass\"",
+        "id = \"made-apex\"",
+        &[SHELVES, "made-apex", "another shelf"],
+    );
+}
+
+#[test]
+fn library_refuses_broken_shelves() {
+    for (old, new, part) in [
+        ("id = \"made-pass\"", "id = \"pass-2\"", "id"),
+        ("id = \"made-pass\"", "id = \"Made\"", "id"),
+        ("id = \"made-pass\"", "id = \"made--pass\"", "id"),
+        ("unit = \"pass\"", "unit = \"set\"", "unit"),
+        ("domain = \"hub\"", "domain = \"nowhere\"", "domain"),
+        (
+            "pass = \"Pass 1 · The body\"",
+            "pass = \"Pass 9\"",
+            "no pass",
+        ),
+        (
+            "pass = \"Pass 1 · The body\"",
+            "pass = \"The apex\"",
+            "apex",
+        ),
+        ("domain = \"hub\"\n", "", "domain"),
+        (
+            "unit = \"apex\"",
+            "unit = \"apex\"\ndomain = \"hub\"",
+            "domain",
+        ),
+        ("A shelf made up for the tests.", " padded ", "line"),
+    ] {
+        library_refuses(SHELVES, old, new, &[SHELVES, part]);
+    }
+}
+
+#[test]
+fn library_holds_one_apex_shelf_and_one_reference() {
+    for unit in ["apex", "reference"] {
+        let s = shelved();
+        for id in ["extra-one", "extra-two"] {
+            let shelves = fs::read_to_string(s.path().join(SHELVES)).unwrap();
+            write(
+                s.path(),
+                SHELVES,
+                &format!(
+                    "{shelves}\n[[shelf]]\nid = \"{id}\"\nunit = \"{unit}\"\nline = \"More.\"\n\n[[shelf.text]]\ntext = \"made-book\"\nline = \"More.\"\n"
+                ),
+            );
+        }
+        refused(s.path(), &[SHELVES, "one", unit]);
+    }
+}
+
+#[test]
+fn library_refuses_reserved_and_unsound_text_names() {
+    for name in [
+        "shelves",
+        "tables",
+        "shelves-old",
+        "tables-old",
+        "Made",
+        "a--b",
+    ] {
+        let s = shelved();
+        common::held(s.path(), name, common::MADE_RECORD, common::MADE_TEXT);
+        change(
+            s.path(),
+            SHELVES,
+            "text = \"unopened-book\"",
+            &format!(
+                "text = \"{name}\"\nline = \"More.\"\n\n[[shelf.text]]\ntext = \"unopened-book\""
+            ),
+        );
+        refused(s.path(), &[&format!("library/texts/{name}"), "name"]);
+    }
+}
+
+#[test]
+fn library_refuses_unsound_record_fields() {
+    let hash = "0000000000000000000000000000000000000000000000000000000000000000";
+    for (old, new, part) in [
+        ("title = \"The Made Book\"", "title = \"\"", "title"),
+        ("author = \"A. Maker\"", "author = \" A\"", "author"),
+        ("year = 1801", "year = 0", "year"),
+        ("year = 1801", "year = 10000", "year"),
+        ("year = 1801\n", "", "year"),
+        (
+            "url = \"https://books.example.org/made\"",
+            "url = \"http://books.example.org/made\"",
+            "source.url",
+        ),
+        (
+            "url = \"https://books.example.org/made\"\n",
+            "",
+            "source.url",
+        ),
+        (
+            "from = \"https://books.example.org/made.pdf\"",
+            "from = \"made.pdf\"",
+            "from",
+        ),
+        (
+            "fetched = 2026-12-20",
+            "fetched = 2026-12-20T00:00:00Z",
+            "fetched",
+        ),
+        ("fetched = 2026-12-20", "fetched = 2026-02-30", "text.toml"),
+        (hash, "0000", "sha256"),
+        ("bytes = 7", "bytes = 0", "bytes"),
+        (
+            "basis = \"Made up for the tests in 1801. Its maker died in 1850.\"",
+            "basis = \"old\"",
+            "basis",
+        ),
+        (
+            "checked = 2026-12-20\n\n[text]",
+            "checked = \"yesterday\"\n\n[text]",
+            "checked",
+        ),
+        ("checked = 2026-12-20\n\n[text]", "\n[text]", "checked"),
+        (
+            "status = \"public-domain\"",
+            "status = \"cc-by-nc\"",
+            "status",
+        ),
+        ("checked = \"page-images\"", "checked = \"ocr\"", "checked"),
+        (
+            "checked = \"page-images\"",
+            "checked = \"unverified\"",
+            "note",
+        ),
+        ("file = \"text.md\"", "file = \"other.md\"", "file"),
+        ("extent = \"whole\"", "extent = \"\"", "extent"),
+    ] {
+        library_refuses(HELD, old, new, &[HELD, part]);
+    }
+}
+
+#[test]
+fn library_holds_a_text_to_its_source() {
+    let s = shelved();
+    change(
+        s.path(),
+        HELD,
+        "[[source.file]]\nfrom = \"https://books.example.org/made.pdf\"\nfetched = 2026-12-20\nsha256 = \"0000000000000000000000000000000000000000000000000000000000000000\"\nbytes = 7\n",
+        "",
+    );
+    refused(s.path(), &[HELD, "source.file"]);
+}
+
+#[test]
+fn library_takes_each_open_license_on_a_held_text() {
+    for status in ["cc0", "cc-by", "cc-by-sa"] {
+        let s = shelved();
+        let terms = if status == "cc0" {
+            String::new()
+        } else {
+            "\nversion = \"4.0\"\nurl = \"https://creativecommons.org/licenses/by/4.0/\"\ncredit = \"A. Maker\"".to_owned()
+        };
+        change(
+            s.path(),
+            HELD,
+            "status = \"public-domain\"",
+            &format!("status = \"{status}\"{terms}"),
+        );
+        assert_eq!(problems(s.path()), Vec::<String>::new(), "{status}");
+    }
+}
+
+#[test]
+fn library_refuses_license_keys_out_of_place() {
+    let public = "status = \"public-domain\"";
+    for (new, part) in [
+        ("status = \"cc-by\"", "license.version"),
+        ("status = \"cc-by-sa\"", "license.credit"),
+        ("status = \"cc-by\"", "license.url"),
+        (
+            "status = \"public-domain\"\nversion = \"4.0\"",
+            "license.version",
+        ),
+        ("status = \"cc0\"\ncredit = \"Someone\"", "license.credit"),
+        (
+            "status = \"public-domain\"\nurl = \"https://example.org/\"",
+            "license.url",
+        ),
+        (
+            "status = \"public-domain\"\nuntil = 2027-01-01",
+            "license.until",
+        ),
+    ] {
+        library_refuses(HELD, public, new, &[HELD, part]);
+    }
+}
+
+#[test]
+fn library_keeps_no_words_under_not_open() {
+    library_refuses(
+        HELD,
+        "status = \"public-domain\"",
+        "status = \"not-open\"",
+        &[HELD, "not-open"],
+    );
+    // A text still open to be held may be cited by locator too.
+    let s = shelved();
+    change(
+        s.path(),
+        LOCATOR,
+        "status = \"not-open\"",
+        "status = \"public-domain\"",
+    );
+    change(s.path(), LOCATOR, "until = 2027-01-01\n", "");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn library_refuses_locator_passages_with_anchors_and_held_ones_without() {
+    library_refuses(
+        LOCATOR,
+        "cite = \"chapter 3\"",
+        "cite = \"chapter 3\"\nat = \"one\"",
+        &[LOCATOR, "at"],
+    );
+    library_refuses(
+        LOCATOR,
+        "cite = \"chapter 3\"",
+        "cite = \"chapter 3\"\nto = \"one\"",
+        &[LOCATOR, "to"],
+    );
+    library_refuses(
+        LOCATOR,
+        "url = \"https://books.example.org/unopened\"",
+        "url = \"books\"",
+        &[LOCATOR, "url"],
+    );
+    let s = shelved();
+    let record = fs::read_to_string(s.path().join(HELD)).unwrap();
+    write(
+        s.path(),
+        HELD,
+        &format!("{record}\n[[passage]]\ncite = \"1\"\nline = \"More.\"\n"),
+    );
+    refused(s.path(), &[HELD, "at"]);
+    write(
+        s.path(),
+        HELD,
+        &format!(
+            "{record}\n[[passage]]\nat = \"one\"\ncite = \"1\"\nline = \"More.\"\nurl = \"https://example.org/\"\n"
+        ),
+    );
+    refused(s.path(), &[HELD, "url"]);
+}
+
+#[test]
+fn library_holds_its_text_to_its_hash_its_size_and_its_line_endings() {
+    let s = shelved();
+    write(
+        s.path(),
+        "library/texts/made-book/text.md",
+        "## One {#one}\n\nChanged.\n",
+    );
+    refused(s.path(), &["library/texts/made-book/text.md", "sha256"]);
+    let s = shelved();
+    common::held(
+        s.path(),
+        "made-book",
+        common::MADE_RECORD,
+        "## One {#one}\r\n\r\nWords.\r\n",
+    );
+    refused(
+        s.path(),
+        &["library/texts/made-book/text.md", "carriage return"],
+    );
+    let s = shelved();
+    let long = format!("## One {{#one}}\n\n{}\n", "word ".repeat(60_000));
+    common::held(s.path(), "made-book", common::MADE_RECORD, &long);
+    refused(s.path(), &["library/texts/made-book/text.md", "256 KiB"]);
+}
+
+#[test]
+fn library_is_checked_by_the_render() {
+    let s = shelved();
+    change(s.path(), HELD, "year = 1801", "year = 0");
+    let out = tempfile::tempdir().unwrap();
+    let mode = site::render::Mode {
+        preview: true,
+        cards: &site::render::NoCards,
+    };
+    let problems = site::render::render(s.path(), out.path(), &mode).unwrap_err();
+    assert!(problems.iter().any(|p| p.contains(HELD)), "{problems:#?}");
 }

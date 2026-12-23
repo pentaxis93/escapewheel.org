@@ -514,3 +514,108 @@ pub fn practice(root: &Path, sale: &str) {
         "The invented practice follows the open Wheel.\n",
     );
 }
+
+/// The made-up reading text of the held text `made-book`.
+pub const MADE_TEXT: &str = "## One {#one}\n\nThe lamp is set on the sill.\n\n### One, two {#one-2}\n\nThe sill is made of slate.\n";
+
+/// The made-up library's shelves: an Apex shelf and a pass shelf on the Hub,
+/// which list one held text between them and one text cited by locator.
+pub const MADE_SHELVES: &str = r#"[[shelf]]
+id = "made-apex"
+unit = "apex"
+line = "A shelf made up for the tests."
+
+[[shelf.text]]
+text = "made-book"
+line = "The lamp and the sill."
+
+[[shelf]]
+id = "made-pass"
+unit = "pass"
+domain = "hub"
+pass = "Pass 1 · The body"
+line = "Another shelf made up for the tests."
+
+[[shelf.text]]
+text = "made-book"
+line = "The slate under the lamp."
+
+[[shelf.text]]
+text = "unopened-book"
+line = "A book the tests keep shut."
+"#;
+
+/// The record of the held text `made-book`, but for the hash of its text.
+pub const MADE_RECORD: &str = r#"title = "The Made Book"
+author = "A. Maker"
+edition = "Made up for the tests, 1801"
+year = 1801
+
+[source]
+url = "https://books.example.org/made"
+
+[[source.file]]
+from = "https://books.example.org/made.pdf"
+fetched = 2026-12-20
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+bytes = 7
+
+[license]
+status = "public-domain"
+basis = "Made up for the tests in 1801. Its maker died in 1850."
+checked = 2026-12-20
+
+[text]
+file = "text.md"
+sha256 = "TEXT-HASH"
+checked = "page-images"
+extent = "whole"
+"#;
+
+/// The record of the text `unopened-book`, cited by locator.
+pub const UNOPENED_RECORD: &str = r#"title = "The Unopened Book"
+author = "B. Maker"
+edition = "Made up for the tests, 1950"
+year = 1950
+
+[license]
+status = "not-open"
+basis = "Made up for the tests as a book still in copyright."
+checked = 2026-12-20
+until = 2027-01-01
+
+[[passage]]
+cite = "chapter 3"
+line = "Where the lamp is named."
+url = "https://books.example.org/unopened"
+"#;
+
+/// Writes a held text's reading text, and its record with the text's hash.
+pub fn held(root: &Path, name: &str, record: &str, text: &str) {
+    write(root, &format!("library/texts/{name}/text.md"), text);
+    write(
+        root,
+        &format!("library/texts/{name}/text.toml"),
+        &record.replace("TEXT-HASH", &site::source::sha256(text.as_bytes())),
+    );
+}
+
+/// The made-up library: two shelves, a held text, and a text cited by
+/// locator.
+pub fn library(root: &Path) {
+    write(root, "library/shelves.toml", MADE_SHELVES);
+    held(root, "made-book", MADE_RECORD, MADE_TEXT);
+    write(
+        root,
+        "library/texts/unopened-book/text.toml",
+        UNOPENED_RECORD,
+    );
+}
+
+/// Replaces `old`, which the file at `rel` holds, with `new`.
+pub fn change(root: &Path, rel: &str, old: &str, new: &str) {
+    let path = root.join(rel);
+    let text = fs::read_to_string(&path).unwrap();
+    assert!(text.contains(old), "{rel} does not hold {old:?}");
+    fs::write(&path, text.replace(old, new)).unwrap();
+}

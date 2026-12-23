@@ -1773,7 +1773,9 @@ further attribute is set for them.
 
 A key that the files do not take is refused. A date is a TOML date alone. A
 SHA-256 is 64 lowercase hexadecimal digits. A line is plain text: not empty,
-with no control character, and no space at either end.
+with no control character, and no space at either end. An address is `https`,
+with no user or password in it. A `license.basis` is a line of more than one
+word that ends with a period.
 
 ### The shelves
 
