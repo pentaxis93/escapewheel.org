@@ -7777,6 +7777,23 @@ fn a_song_leads_to_the_next_song_in_the_wheels_order() {
         read("entries/2-meniscus/index.html")
             .contains("href=\"/entries/2-cupel/#song\">The third song "),
     );
+    // song-release reads each song from the twin as built, with the line or
+    // without it, and takes nothing of the line.
+    for (page, title, lyrics) in [
+        (
+            "0-salt-and-void",
+            "A made-up song",
+            Some("One line\nand another\n\nA second stanza"),
+        ),
+        ("2-meniscus", "The second song", None),
+        ("2-cupel", "The third song", None),
+    ] {
+        let twin = read(&format!("entries/{page}/index.md"));
+        let song = song_release::entry::song(&twin).unwrap_or_else(|why| panic!("{page}: {why}"));
+        assert_eq!(song.title, title);
+        assert_eq!(song.credit.as_deref(), Some("Made up for the tests"));
+        assert_eq!(song.lyrics.as_deref(), lyrics);
+    }
     // A page with no song offers none, and the last song has none after it.
     for page in ["entries/1-panthera/", "entries/2-cupel/"] {
         for file in ["index.html", "index.md"] {

@@ -149,8 +149,13 @@ date does not change that order. The take tool takes only
 level under `workings/`. It does not take a working's private notes.
 Each due song must match exactly one working and have a complete package
 at `release/youtube.json`. The title, credit, lyrics, and closing entry
-link must agree with the live entry's Markdown twin. The job checks the
-cover and master in the store against their recorded names and sizes.
+link must agree with the live entry's Markdown twin. The job reads the
+title and credit from the twin's Song section, above its audio link, and
+the lyrics from its Lyrics section. Under the audio link the section may
+hold only the line that leads to the next song
+([site.md](site.md)), which is read into none of them; a section of any
+other form stops that song's upload. The job checks the cover and master
+in the store against their recorded names and sizes.
 An earlier package can use the former closing line shown below. The job
 substitutes the current line in the upload request and keeps the package
 as gathered. A difference elsewhere stops that song's upload.

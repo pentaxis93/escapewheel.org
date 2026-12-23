@@ -307,6 +307,67 @@ fn the_song_is_read_from_the_twin() {
     }
 }
 
+/// The twin's line under the audio link that leads to the next song.
+const NEXT: &str = "Next song: [Another [made-up] song](/entries/4-new-song/index.md#song)";
+
+/// A twin with `lines` put right after its audio link.
+fn after_the_audio(twin: &str, lines: &str) -> String {
+    let at = twin.find(".mp3)\n").unwrap() + ".mp3)\n".len();
+    format!("{}\n{lines}\n{}", &twin[..at], &twin[at..])
+}
+
+#[test]
+fn the_way_to_the_next_song_is_no_part_of_the_song() {
+    for twin in [TWIN, WORDLESS] {
+        let without = entry::song(twin).unwrap();
+        let with = entry::song(&after_the_audio(twin, NEXT)).unwrap();
+        assert_eq!(with.title, without.title);
+        assert_eq!(with.credit, without.credit);
+        assert_eq!(with.lyrics, without.lyrics);
+        assert_eq!(
+            package::description(&with, OLD_ENTRY),
+            package::description(&without, OLD_ENTRY)
+        );
+    }
+}
+
+#[test]
+fn anything_else_after_the_audio_link_is_refused() {
+    let line = "Next song: [Another song](/entries/4-new-song/index.md#song)";
+    for lines in [
+        "Another paragraph.".to_owned(),
+        format!("{line}\n\n{line}"),
+        format!("{line}\n\nAnother paragraph."),
+        format!("Another paragraph.\n\n{line}"),
+        format!("{line}\nAnother line."),
+        format!("{line} and more"),
+        "Next song: Another song".to_owned(),
+        "Next song: [](/entries/4-new-song/index.md#song)".to_owned(),
+        "Next song: [Another song](/entries//index.md#song)".to_owned(),
+        "Next song: [Another song](/entries/4-new-song/index.md)".to_owned(),
+        "Next song: [Another song](https://elsewhere.example/index.md#song)".to_owned(),
+        "Next song: [Another song](/entries/4-new-song?x/index.md#song)".to_owned(),
+        "Next song: [Another song](/entries/4-new-song#x/index.md#song)".to_owned(),
+    ] {
+        assert!(
+            entry::song(&after_the_audio(TWIN, &lines)).is_err(),
+            "{lines}"
+        );
+    }
+}
+
+#[test]
+fn the_way_to_the_next_song_is_refused_before_the_audio_link() {
+    // Out of its place it would be read as the credit or the title.
+    let as_credit = TWIN.replace("A made-up credit.", NEXT);
+    assert!(entry::song(&as_credit).is_err());
+    let into_the_credit = TWIN.replace("A made-up credit.", &format!("A made-up credit.\n{NEXT}"));
+    assert!(entry::song(&after_the_audio(&into_the_credit, NEXT)).is_err());
+    assert!(entry::song(&into_the_credit).is_err());
+    let as_title = WORDLESS.replace("\nNew song\n", &format!("\n{NEXT}\n"));
+    assert!(entry::song(&as_title).is_err());
+}
+
 #[test]
 fn the_description_is_in_its_normal_form() {
     let song = entry::song(TWIN).unwrap();

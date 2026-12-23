@@ -2360,6 +2360,17 @@ fn a_songs_table_is_held() {
             "title = \"\"".to_owned(),
             format!("{at}: a song's title is not empty"),
         ),
+        // The title of the next song is set on a line of the song before it.
+        (
+            "title = \"A made-up song\"",
+            "title = \"one\\ntwo\"".to_owned(),
+            format!("{at}: a song's title is one line"),
+        ),
+        (
+            "title = \"A made-up song\"",
+            "title = \"one\\rtwo\"".to_owned(),
+            format!("{at}: a song's title is one line"),
+        ),
         (
             "credit = \"Made up for the tests\"",
             "credit = \"one\\ntwo\"".to_owned(),

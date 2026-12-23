@@ -1152,6 +1152,9 @@ fn song(at: &str, entry: &Entry) -> Vec<String> {
         if song.title.trim().is_empty() {
             out.push(format!("{at}: a song's title is not empty"));
         }
+        if song.title.contains(['\n', '\r']) {
+            out.push(format!("{at}: a song's title is one line"));
+        }
         if song
             .credit
             .as_ref()

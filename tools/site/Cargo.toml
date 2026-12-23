@@ -32,3 +32,6 @@ url = "2.5.9"
 [dev-dependencies]
 # The made-up packages of face-unpack's tests deflate their entries.
 miniz_oxide.workspace = true
+# The reader of an entry's Song section, run on the twin the render builds, so
+# that the two cannot part unseen.
+song-release = { path = "../song-release" }

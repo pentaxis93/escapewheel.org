@@ -838,8 +838,8 @@ repository, in place of the published entries.
 
 `target/bin/site check` refuses:
 
-- a `[song]` with an empty title, a credit of more than one line, a hash that
-  is not 64 lowercase hex digits, or a size of 0 or above 20 MiB;
+- a `[song]` with an empty title, a title or credit of more than one line, a
+  hash that is not 64 lowercase hex digits, or a size of 0 or above 20 MiB;
 - a `song.md` with no `[song]`, and a `song.md` that renders no verse,
   whether words or vowel lines; blank files and invisible Markdown fail;
 - an audio file anywhere under `entries/`, by its extension (`.mp3`, `.m4a`,
