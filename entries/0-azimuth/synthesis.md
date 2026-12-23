@@ -4,4 +4,4 @@ Azimuth takes the availability that Spare locates after disillusionment as a sta
 
 In [*Liber O vel Manus et Sagittae* (1909), IV.4](https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf#page=17), Aleister Crowley places banishing at the opening of a ceremony, before invocation. At its zero point the Wheel pairs ceremonial clearing with Plato’s *chōra*, the receptacle of the *Timaeus*. Azimuth brings Spare’s account of available belief to that pairing. The joining of the three accounts is the Wheel’s.
 
-Salt & Void names the ritual operation, and Isobar names the cleared field. Azimuth names belief in its uncommitted state. The chord stands opposite Strength, which names embodied vitality, and before Calcination, where Datum Zero and Calx take up attachments already formed. It holds the baseline vacuity of the Hub’s apex.
+Salt & Void names the ritual operation, and Isobar names the cleared field. Azimuth names belief in its uncommitted state. The chord holds the baseline vacuity of the Hub’s apex, opposite Strength, which names embodied vitality. Where Azimuth holds belief uncommitted, Datum Zero and Calx, at Calcination, take up attachments already formed.
