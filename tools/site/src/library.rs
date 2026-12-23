@@ -530,6 +530,23 @@ fn texts(
             ));
         }
         if let Some(text) = text(&path, &at, parts, problems) {
+            let edition = |r: &Record| {
+                (
+                    r.title.clone(),
+                    r.author.clone(),
+                    r.translator.clone(),
+                    r.edition.clone(),
+                    r.year,
+                )
+            };
+            if let Some((other, _)) = texts
+                .iter()
+                .find(|(_, kept)| edition(&kept.record) == edition(&text.record))
+            {
+                problems.push(format!(
+                    "{at}/{RECORD}: is the edition {other} records, and a text is kept once"
+                ));
+            }
             texts.insert(name.clone(), text);
         }
         names.insert(name);
@@ -631,18 +648,37 @@ fn text(dir: &Path, at: &str, parts: &[Part], problems: &mut Vec<String>) -> Opt
     })
 }
 
-/// That a PNG's bytes decode to their end.
+/// That a PNG's bytes decode to their end, and are the whole file. It is read
+/// a row at a time, so that a large image takes no more memory than a row.
 fn whole_png(bytes: &[u8]) -> Result<(), String> {
     let mut reader = png::Decoder::new(std::io::Cursor::new(bytes))
         .read_info()
         .map_err(|e| e.to_string())?;
-    let size = reader
-        .output_buffer_size()
-        .ok_or("the image is too large")?;
-    reader
-        .next_frame(&mut vec![0; size])
-        .map_err(|e| e.to_string())?;
-    reader.finish().map_err(|e| e.to_string())
+    while reader.next_row().map_err(|e| e.to_string())?.is_some() {}
+    reader.finish().map_err(|e| e.to_string())?;
+    if after_png(bytes) {
+        return Err("it holds bytes after its end".to_owned());
+    }
+    Ok(())
+}
+
+/// Whether anything follows the `IEND` chunk of a PNG that decodes.
+fn after_png(mut bytes: &[u8]) -> bool {
+    // The signature, then each chunk: its length, its type, its data, and a
+    // checksum of four bytes.
+    bytes = bytes.get(8..).unwrap_or_default();
+    while let Some((head, rest)) = bytes.split_first_chunk::<8>() {
+        let [a, b, c, d, kind @ ..] = *head;
+        let len = u32::from_be_bytes([a, b, c, d]) as usize;
+        let Some(next) = rest.get(len.saturating_add(4)..) else {
+            break;
+        };
+        if kind == *b"IEND" {
+            return !next.is_empty();
+        }
+        bytes = next;
+    }
+    false
 }
 
 /// A reading text's headings and figures, held to the addresses' rules and
@@ -736,6 +772,9 @@ fn reading(path: &Path, record: &Record, at: &str, problems: &mut Vec<String>) -
             return None;
         }
     };
+    if words.trim().is_empty() {
+        problems.push(format!("{at}: holds no words"));
+    }
     if words.contains('\r') {
         problems.push(format!(
             "{at}: holds a carriage return, and its lines end in LF"
@@ -823,8 +862,17 @@ fn fields(record: &Record) -> Vec<String> {
             (false, None) => {}
         }
     }
-    if license.status.attributed() && license.url.as_deref().is_some_and(|url| !https(url)) {
-        out.push("license.url is an https address".to_owned());
+    if license.status.attributed()
+        && let (Some(version), Some(url)) = (&license.version, &license.url)
+    {
+        // The status is `cc-` and the deed's own name for the license.
+        let name = license.status.name().trim_start_matches("cc-");
+        let deed = format!("https://creativecommons.org/licenses/{name}/{version}/");
+        if !(https(url) && url.starts_with(&deed)) {
+            out.push(format!(
+                "license.url is the deed of the status and version, {deed}"
+            ));
+        }
     }
     match &license.until {
         Some(_) if license.status != Status::NotOpen => {

@@ -3948,7 +3948,10 @@ fn library_takes_each_open_license_on_a_held_text() {
         let terms = if status == "cc0" {
             String::new()
         } else {
-            "\nversion = \"4.0\"\nurl = \"https://creativecommons.org/licenses/by/4.0/\"\ncredit = \"A. Maker\"".to_owned()
+            let kind = &status[3..];
+            format!(
+                "\nversion = \"4.0\"\nurl = \"https://creativecommons.org/licenses/{kind}/4.0/\"\ncredit = \"A. Maker\""
+            )
         };
         change(
             s.path(),
@@ -3958,6 +3961,65 @@ fn library_takes_each_open_license_on_a_held_text() {
         );
         assert_eq!(problems(s.path()), Vec::<String>::new(), "{status}");
     }
+}
+
+#[test]
+fn library_holds_a_license_to_its_own_deed() {
+    let public = "status = \"public-domain\"";
+    for (status, deed) in [
+        ("cc-by", "https://creativecommons.org/licenses/by-nc/4.0/"),
+        ("cc-by", "https://creativecommons.org/licenses/by-sa/4.0/"),
+        ("cc-by-sa", "https://creativecommons.org/licenses/by/4.0/"),
+        ("cc-by", "https://creativecommons.org/licenses/by/3.0/"),
+        ("cc-by", "https://books.example.org/licenses/by/4.0/"),
+    ] {
+        let new = format!(
+            "status = \"{status}\"\nversion = \"4.0\"\nurl = \"{deed}\"\ncredit = \"A. Maker\""
+        );
+        library_refuses(HELD, public, &new, &[HELD, "license.url"]);
+    }
+    // A ported license keeps its place under its kind and version.
+    let s = shelved();
+    change(
+        s.path(),
+        HELD,
+        public,
+        "status = \"cc-by\"\nversion = \"3.0\"\nurl = \"https://creativecommons.org/licenses/by/3.0/us/\"\ncredit = \"A. Maker\"",
+    );
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn library_refuses_a_figure_with_bytes_after_its_end() {
+    let mut bytes = png();
+    bytes.extend_from_slice(b"more");
+    let s = illustrated("## One {#one}\n\n{{figure: lamp.png}}\n", &bytes);
+    refused(s.path(), &["lamp.png", "after its end"]);
+}
+
+#[test]
+fn library_refuses_a_reading_text_with_no_words() {
+    for text in ["", "\n  \n"] {
+        let s = reading(text);
+        refused(s.path(), &[WORDS, "no words"]);
+    }
+}
+
+#[test]
+fn library_refuses_one_edition_kept_twice() {
+    let s = shelved();
+    for file in ["text.toml", "text.md"] {
+        let bytes =
+            fs::read_to_string(s.path().join("library/texts/made-book").join(file)).unwrap();
+        write(s.path(), &format!("library/texts/made-copy/{file}"), &bytes);
+    }
+    change(
+        s.path(),
+        SHELVES,
+        "text = \"unopened-book\"",
+        "text = \"made-copy\"\nline = \"Again.\"\n\n[[shelf.text]]\ntext = \"unopened-book\"",
+    );
+    refused(s.path(), &["made-copy", "made-book", "kept once"]);
 }
 
 #[test]
@@ -4120,6 +4182,12 @@ fn reading(text: &str) -> tempfile::TempDir {
     let s = shelved();
     common::held(s.path(), "made-book", common::MADE_RECORD, text);
     s
+}
+
+#[test]
+fn library_takes_a_heading_that_ends_in_a_written_brace() {
+    let s = reading("## Note &#125; {#note}\n\nWords.\n");
+    assert_eq!(problems(s.path()), Vec::<String>::new());
 }
 
 #[test]

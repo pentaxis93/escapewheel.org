@@ -1810,7 +1810,8 @@ line = "…"
   shows it.
 
 A shelf lists at least one text and no text twice, and every text stands on
-at least one shelf. A text is kept once however many shelves list it.
+at least one shelf. A text is kept once however many shelves list it, and two records of one
+title, author, translator, edition, and year are refused.
 
 ### A text's record
 
@@ -1841,7 +1842,7 @@ status = "public-domain"       # public-domain | cc0 | cc-by | cc-by-sa | not-op
 basis = "The facts the finding rests on, in a sentence or two."
 checked = 2026-12-20
 # version = "4.0"              # on cc-by and cc-by-sa alone, all three required
-# url = "https://…"            # the license's deed
+# url = "https://…"            # the deed of that status and version
 # credit = "…"
 # until = 2027-01-01           # on not-open alone: the first day it could be held
 
@@ -1872,6 +1873,10 @@ words and digits joined by single hyphens. `shelves` and `tables`, and names
 that begin `shelves-` or `tables-`, are the library's own routes and are
 refused.
 
+On `cc-by` and `cc-by-sa`, `license.url` begins
+`https://creativecommons.org/licenses/by/<version>/` or
+`.../by-sa/<version>/`, as the status and `version` say.
+
 A text with a `[text]` table is **held**: its status is one of the four that
 open a shelf, `source.url` and at least one `[[source.file]]` are given, and
 its directory holds `text.md` and the figures it declares. A text without one
@@ -1884,8 +1889,8 @@ locator for that reason.
 
 ### The reading text and its addresses
 
-`text.md` is Markdown of at most 256 KiB. It holds no raw HTML, no link, and
-no image.
+`text.md` is Markdown of at most 256 KiB. It holds words, and no raw HTML, no
+link, and no image.
 
 Every heading is an ATX heading that ends in its id, as `## IV {#iv}`, with no
 class or other attribute. The headings begin at level 2 and skip no level,
@@ -1903,8 +1908,8 @@ placed once. `{{` stands nowhere else in the text.
 
 A figure is a PNG file in the text's directory, cut from a page image where
 words cannot carry what the page shows. Its name is lowercase ASCII words and
-digits joined by single hyphens, with `.png`. Its bytes are a PNG's and match
-the `sha256` of its record. It is under the same license finding as its text.
+digits joined by single hyphens, with `.png`. Its bytes are one whole PNG's,
+with nothing after its end, and match the `sha256` of its record. It is under the same license finding as its text.
 The root's `* -text` attribute already keeps its bytes.
 
 ### Passages, stations, and citations

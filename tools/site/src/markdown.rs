@@ -558,12 +558,16 @@ pub fn reading(text: &str) -> (Reading, Vec<String>) {
                 above = level.max(2);
                 // An ATX heading that ends in its id, and carries no more.
                 let source = text[range.clone()].trim_end();
+                // A second block of attributes stands before the id's, and
+                // the parser leaves it in the words.
                 let written = id.as_deref().filter(|id| {
                     classes.is_empty()
                         && attrs.is_empty()
                         && source.starts_with('#')
                         && !source.contains('\n')
-                        && source.ends_with(&format!(" {{#{id}}}"))
+                        && source
+                            .strip_suffix(&format!(" {{#{id}}}"))
+                            .is_some_and(|before| !before.trim_end().ends_with('}'))
                 });
                 heading = Some(Heading {
                     level,
@@ -578,8 +582,7 @@ pub fn reading(text: &str) -> (Reading, Vec<String>) {
             }
             Event::End(TagEnd::Heading(_)) => {
                 if let Some(heading) = heading.take() {
-                    // A second block of attributes is left in the words.
-                    if heading.id.is_empty() || heading.words.trim_end().ends_with('}') {
+                    if heading.id.is_empty() {
                         found.push((range.start, "a heading ends in its id, as `## IV {#iv}`"));
                     } else if heading.words.trim().is_empty() {
                         found.push((range.start, "a heading holds words before its id"));
