@@ -10,8 +10,9 @@ Status: Derived alone on 2026-12-23, with no one in the chair, from the
 Mayor's charge of 2026-12-23 and the change's brief, on Claude Fable 5.2
 (`claude-fable-5-2`). Reviewed on 2026-12-23 by `gpt-6.2-sol`, as the
 run's record shows the model, and revised the same day to the hand's
-triage of that review ([The outside review](#the-outside-review)), which
-is put to the liaison with the spec.
+triage of that review ([The outside review](#the-outside-review)).
+Approved by the liaison on 2026-12-23, as it stood at `1399f731`, with
+that triage whole.
 
 Sources, read on 2026-12-23: escapewheel.org at `3782ce24`, the head of
 its canonical `main` (the craft under `craft/`, `tools/site/`,
@@ -96,7 +97,21 @@ The site's word for a harmonic is a face of a station
 and this design uses it.
 
 On the same day the liaison gave the window in which the craft's text may
-land ([The parts, in order](#the-parts-in-order)).
+land ([The parts, in order](#the-parts-in-order)), and, on approving this
+design, decided two things more.
+
+8. The four answers from silence that this design marks as the operator's
+   and lists for their correction stand as the design recommends them, for
+   its reasons: the tags are those of the entry answered, the close of the
+   Field Notes is the word to publish, a face is answered by one song, and
+   a song may answer a face with no station. The operator is told and may
+   correct them.
+9. The operator's own copy on the door and the Method page, and the voice
+   reference's clause C, are reworded only at the operator's word, and the
+   first answering entry's publication does not wait on that word. Reason:
+   their close of the Field Notes is the word to publish, and nobody asked
+   for a second. The proposed wording of all three goes to the liaison
+   with the site's part, each beside the text as it stands.
 
 ### Decided by the operator in this session
 
@@ -616,7 +631,9 @@ working as the whole act of one face, and `docs/site.md` and the
 voice reference's section on an entry say that an entry's art is its
 face. The site's part rewords these so that each stays true once a
 working that answers is published. The operator's own copy is listed for
-them ([For the operator](#for-the-operator), 4).
+them ([For the operator](#for-the-operator), 4), and its proposed wording
+goes to the liaison with this part, beside the text as it stands
+(decision 9).
 
 ### Beside wheel-architecture
 
@@ -764,7 +781,8 @@ at `3782ce24`, `wheel-level` at `9a7b925b` and `1e119e62`,
 `a-thought-at-its-own-size`, weforge-method at `8c6a1781`, and the files
 of the workshop it was pointed to. Its verdict was "not approvable", with
 eighteen findings, eleven blocking. The hand checked each against the live
-repositories. Each resolution below is the hand's, put to the liaison.
+repositories. Each resolution below is the hand's, and the liaison approved the triage
+whole on 2026-12-23.
 
 1. *Refs and two claims (should-fix).* Taken. The header names the head
    of canonical `main` and the rebased branch; the claim about an entry
@@ -854,8 +872,9 @@ operator may correct them.
 4. **The song takes a fresh mark by today's letter wheel.** Reason: it is
    the craft's standing rule for a song cast for a face built before the
    mark, and decision 2 hands over the wish and no figure.
-5. **(The operator's.) The tags are those of the entry answered.**
-   Reason: they describe the wish, which is taken over.
+5. **(The operator's; answered so by the liaison, decision 8.) The tags
+   are those of the entry answered.** Reason: they describe the wish,
+   which is taken over.
 6. **The folder joins the series of the working it answers and carries
    that working's number, and it counts toward no station's castings.**
    Reason: decision 6, and it serves a face with no station by the same
@@ -864,8 +883,9 @@ operator may correct them.
    Reason: decision 3, said at the moment the wear can begin.
 8. **`field-notes` applies clause C to a working that answers, and the
    clause's own amendment waits.** Reason: given under the review, 7.
-9. **(The operator's.) Without a sealing, the close of the Field Notes is
-   the operator's word to publish.** Reason: it is already an explicit
+9. **(The operator's; answered so by the liaison, decision 8.) Without a
+   sealing, the close of the Field Notes is the operator's word to
+   publish.** Reason: it is already an explicit
    act on the exact public text, and ADR 0037's reason was that a
    separate request could be missed.
 10. **The sweep mails the liaison only where the notes are closed and the
@@ -881,12 +901,12 @@ operator may correct them.
 13. **An answering entry's name is not among the names the site links.**
     Reason: a title can be an ordinary phrase, and a link made of it would
     change a closed page.
-14. **(The operator's.) A face is answered by one song.** `site check`
-    refuses a second. Reason: decisions 1 and 6 speak of the answering
+14. **(The operator's; answered so by the liaison, decision 8.) A face is
+    answered by one song.** `site check` refuses a second. Reason: decisions 1 and 6 speak of the answering
     song, and the station's layout sets one under its face. Lifting the
     refusal later is one rule.
-15. **(The operator's.) A song can answer a face with no station,** and
-    stands apart with it. Reason: the link is to the face, and refusing it
+15. **(The operator's; answered so by the liaison, decision 8.) A song
+    can answer a face with no station,** and stands apart with it. Reason: the link is to the face, and refusing it
     would be a rule nobody chose.
 16. **A song's name differs from every face's and every entry's.**
     Reason: after the cutover an entry is addressed by its name alone.
@@ -983,16 +1003,19 @@ searched. The record lists four corrections to the catalogue.
 4. **Your own copy that a working with no face makes untrue.** The
    welcome (`site/copy/door.md`) and the Method page
    (`site/copy/method.md`) speak of a working as a watch face and its
-   song. They are reworded only at your word, before the first such entry
-   is published.
+   song. They are reworded only at your word. The wording is proposed to
+   you with the site's part, and the first such entry is published at your
+   close of its Field Notes, whether or not that word has come (the
+   liaison's decision 9).
 5. **The voice reference's clause C** names "its face" among what a note
    is observed against. For a working that answers, the face is the one it
    answers, worn again with the song. One sentence there would say so. It
    is your rule, and it takes a round of the voice's book, so it is
-   proposed with the site's part and the first working's notes are written
-   under the clause as it stands.
-6. Answers 5, 9, 14, and 15 under *Answered from silence* are yours to
-   correct.
+   proposed with the site's part, beside the door's and the Method page's
+   wording, and the first working's notes are written under the clause as
+   it stands.
+6. Answers 5, 9, 14, and 15 under *Answered from silence* stand as the
+   liaison answered them, and are yours to correct.
 
 ## Unverified repository claims (for the plan)
 
