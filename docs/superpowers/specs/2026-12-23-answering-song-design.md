@@ -12,7 +12,10 @@ Mayor's charge of 2026-12-23 and the change's brief, on Claude Fable 5.2
 run's record shows the model, and revised the same day to the hand's
 triage of that review ([The outside review](#the-outside-review)).
 Approved by the liaison on 2026-12-23, as it stood at `1399f731`, with
-that triage whole.
+that triage whole. Amended the same day, before landing, for the
+operator's decision of 19:00Z on what the song is made from, which the
+design had left one home for; the liaison held that neither the approval
+nor the window changes.
 
 Sources, read on 2026-12-23: escapewheel.org at `3782ce24`, the head of
 its canonical `main` (the craft under `craft/`, `tools/site/`,
@@ -117,15 +120,51 @@ design, decided two things more.
 
 None. No one was in the chair.
 
+### Decided by the operator after the approval
+
+On 23 December 2026 at 19:00Z, chosen from three options the liaison put
+to them, and recorded by the liaison on the change's epic. This design was
+derived and approved with the question open and one home kept for its
+answer.
+
+10. A song that answers a closed face is made from the wish and from what
+    the wear of that face showed. The finished face is not among its
+    sources. Reason: the song then grows out of everything that has gone
+    before it in the timeline of the original working, and it still finds
+    its own images. Not chosen: the wish, the wear, and the finished face
+    together, where the song may end up describing the dial; and the wish
+    alone, as songs are made today, where the song learns nothing from the
+    wear. The cost taken, as it was put to them: the song's maker reads
+    the operator's private notes of that wear where the entry holds no
+    published Field notes. Reach: a song that answers a closed face. A
+    face and a song made together stay as the decision of 6 December 2026
+    has them.
+
+The liaison added, as the liaison's own, on the same day:
+
+11. What the wear showed is read from the answered entry's published
+    Field notes where it has them, and from the operator's private notes
+    and interview of that wear in the answered working's folder. The rule
+    that keeps one working's private notes from another working's acts is
+    opened for this one case, for the song's maker and the act that checks
+    the song, and stands everywhere else. The answered working's folder is
+    read and not changed.
+12. What those private notes hold is not quoted or told in anything
+    public: not in the song's page, its account of its making, its
+    package, a bead, or a patch. Reason: the operator let the song's maker
+    read them, and nobody asked to publish them.
+13. For the first faces that record is short, and it can hold remarks on
+    how the face was made beside what the wear showed. Only what the wear
+    showed is a source. What the operator says of that wear when they ask
+    for the song counts as well; they are not asked for it, and nothing
+    waits on it. A face with no record of its wear is answered from the
+    wish alone.
+
 ### Open, and the operator's
 
-What the song is made from. The standing decision of 6 December 2026 makes
-a song from the statement, its mark, and the archetype alone, apart from
-the face. The operator's thinking for the answering song draws on the
-finished face and on what its wear showed. The liaison has put the choice
-to them, and the Mayor relays the answer. This design gives the answer one
-home and holds nothing for it
-([What the song is made from](#what-the-song-is-made-from)).
+Nothing that this change waits on.
+[For the operator](#for-the-operator) lists what is theirs to read and
+correct.
 
 ### Proposed by this design
 
@@ -189,15 +228,48 @@ the site is told the medium once, in words, on the working's page
 `craft/skills/archetypal-invocation/SKILL.md`, under *One sigil, two
 renderings*, gains one paragraph on a song that answers. It says that the
 song is a rendering of the same statement, made after its face is closed,
-and it states the song's root. That sentence is the home of the operator's
-answer.
+and it states the song's root. That paragraph is the one home of decision
+10, and every other line of the craft points to it.
 
-Until the answer comes, the sentence is the standing rule: the statement,
-its mark, and the archetype alone. The standing decision of 6 December
-2026 governs until the operator decides otherwise, and under it nothing
-else in the craft changes: the song's renderer already reads every
-published entry whole in its orientation, the face it answers among them,
-and takes its reasons from the root alone.
+**The root.** The statement, its mark, and the archetype, as for every
+song, and what the wear of the answered face showed. The finished face is
+no source: the song takes nothing from the dial, its forms, or the account
+of its making. The song's renderer still reads the published Wheel in its
+orientation, the answered entry among it, as every renderer does. The
+song's own gate stands as it is, that a word of a watch comes from the
+statement alone.
+
+**What the wear showed, and where it is read** (decisions 11 and 13).
+
+- The answered entry's published Field notes, where it has them.
+- In the answered working's folder, what the craft already calls the
+  wear's sources: every file in `notes/` and in `interviews/`, or, where
+  the folder has no `notes/`, its `private-field-notes.md`. They are read
+  where they lie. Nothing of them is copied into the answering working's
+  folder, and the answered folder is not changed.
+- What the operator says of that wear when they ask for the song. The
+  circle does not ask for it.
+
+Of all three, only what the wear showed is a source. A remark there on how
+the face was made is passed over. Where none of the three holds anything
+of the wear, the song is made from the statement, its mark, and the
+archetype alone, and the act says so in one line.
+
+**Who reads it.** The song's renderer, and the act where it checks the
+song. `circle-opening`'s rule that keeps reads of a working's notes to
+that working gains this one case and no other.
+
+**What stays private** (decision 12). The published Field notes may be
+drawn on openly. What the private notes hold reaches nothing public: the
+title, the lyric, the song's page, the Sonic Transmutation, the package,
+the placement, a commit's message. The song carries what the wear showed
+in its own images, and the Sonic Transmutation gives its reasons from the
+statement, the mark, the archetype, and the published notes. The act,
+which has read the same record, reads the lyric before the cast, and the
+Sonic Transmutation, the package, and the placement at the gathering, for
+a name, an occasion, or a phrase of the private notes, and holds the step
+until none stands. The answering working's own Field notes come from its
+own wear, by the acts that write every working's.
 
 **The mark.** The answering song takes its mark from the locked statement
 by the letter wheel as the craft reduces a statement today, and the mark
@@ -207,20 +279,6 @@ The consequence is recorded here: where the face was drawn from an earlier
 reduction, the song's mark is not the figure the face was drawn from. Both
 render one statement, the face's reduction stays in its own published
 Morphology, and the song's Morphology gives its mark in full.
-
-**Should the operator widen the root** to the finished face and what its
-wear showed, the change is that sentence and the lines that follow from
-it, and no other part of this design moves: what the song's renderer reads
-of the answered working (`craft/skills/suno-sigils/SKILL.md`, Step 2, and
-the renderer's charge in the workshop), the gate's rule that a word of a
-watch comes from the statement alone, and the act's reading of the song
-against that rule at the gathering. That decision must also say which
-evidence of the wear the renderer may use and how it reaches the circle.
-The published entry of the first face answered holds no Field notes, and
-the circle's opening keeps one working's private notes of its wear from
-another working's acts. This design builds no way around either. Where the
-answer comes after the craft's text has landed, it is one small change to
-the craft, merged in a window like the first.
 
 ### The craft: the answering build
 
@@ -260,10 +318,12 @@ conditioned on a working that answers.
   `answers`. It writes `intent.md` with the locked statement, taken word
   for word from the `intent.md` of the working it answers, and one line
   naming that working. It carries nothing else of that file. Reason:
-  decision 2 hands over the locked wish, and the reading of the wish
-  stands published in the answered entry's Function, Synthesis, and
-  Formulation, which the song's renderer reads there. It commits the
-  folder, and the build begins in the same circle.
+  decision 2 hands over the locked wish; the reading of the wish stands
+  published in the answered entry's Function, Synthesis, and Formulation;
+  that file may hold the reduction the face was drawn from, which is of
+  the face's making and no source of the song; and the wear's record is
+  read where it lies (decision 11). It commits the folder, and the build
+  begins in the same circle.
 - The answering build joins the acts that read the voice reference, since
   it writes the song's texts and the placement. Step 4 loads
   `archetypal-invocation` for it.
@@ -280,7 +340,9 @@ every later return as well.
 2. Start the song's renderer alone. It checks Suno, works the mark again,
    and the act settles any difference, as in a build.
 3. Check the song before its cast, by *Checking a rule*, and give the
-   word. The check also holds the title: its directory, by the rule
+   word. The check reads the lyric and the title against the private
+   record of the wear, as the root's paragraph says. It also holds the
+   title: its directory, by the rule
    `references/youtube-package.md` gives for a face's name, is no
    published entry's without its number, no face's, and no other
    unpublished working's.
@@ -346,7 +408,8 @@ the answering entry does not repeat them. It starts no face's renderer.
   answers and from the other workings at the station.
 
 **The song's renderer** (`suno-sigils`). It reads by the paragraph on the
-root. Its Sonic Transmutation gives the mark first, both clauses with
+root: Step 2 names, for a working that answers, the record of the wear
+that paragraph gives. Its Sonic Transmutation gives the mark first, both clauses with
 their letters and positions, since an answering entry has no Symbolic
 Reduction beside it. Nothing else of the skill changes.
 
@@ -384,15 +447,18 @@ may be cast later for a closed face, as a working of its own.
 This is part 2, in `sigil-workings`. Its files are named here by path, and
 the change is stated in this design's terms alone.
 
-- `AGENTS.md`, the repository's instructions: `working.toml` admits
-  `answers`; a working that answers holds no `face`; its stage leaves
+- `AGENTS.md`, the repository's instructions: the read of the answered
+  working's record of its wear is admitted for the song's renderer and
+  the act that checks the song, in an answering build alone;
+  `working.toml` admits `answers`; a working that answers holds no `face`; its stage leaves
   `forming` when its song is kept; its folder takes the next name in the
   series of the working it answers. The instructions carry the answering
   build from its invocation to its send wherever they speak of a build's
   renderers, checks, and gathering.
 - `.agents/agents/song-renderer.md`: the renderer serves a working that
-  answers through its sign-in checks, its reading, and its return, and
-  what it reads follows the craft's paragraph on the root.
+  answers through its sign-in checks, its reading, and its return. What
+  it reads follows the craft's paragraph on the root, the answered
+  working's record of its wear included, and it writes nothing there.
 - `.agents/plugins/keeper/send.mjs` and its test, with `server.mjs`
   where it describes the send: the send admits a working that answers,
   ready once its song is kept, and labels it by its song's title.
@@ -680,7 +746,8 @@ handoff, by when the cutover lands:
   answers at the same station, with a bare wish, "build", and "open";
   and the answering build from its request, through a cast that waits, a
   later gathering, the paired wear, and an interview, to a close of the
-  Field Notes with no section.
+  Field Notes with no section. The last is walked twice: for a face whose
+  folder holds a record of its wear, and for one that holds none.
 - **The workshop.** The keeper's own test proves a send for a working
   that answers and still refuses one that is not ready.
 - **The sweep.** A working that answers with both closes starts a hand
@@ -834,7 +901,8 @@ whole on 2026-12-23.
     Taken. The folder's series, the number, and the derived place are
     specified.
 13. *Who put the question, and the wider root has no source
-    (should-fix).* Taken.
+    (should-fix).* Taken. The operator has since decided the root and the
+    liaison its source (decisions 10 to 13), and the design carries both.
 14. *Which reduction the song takes (should-fix).* Taken. A fresh mark by
     today's letter wheel, with the consequence recorded.
 15. *The dial's hand, and a reopened decision (should-fix).* Taken, the
@@ -867,8 +935,9 @@ operator may correct them.
    begins a build or a formulation today, and no landed part may change
    how today's castings run.
 3. **Only the locked statement is taken over into `intent.md`.** Reason:
-   it is what decision 2 names, and an earlier `intent.md` may hold
-   material that the rule on the root keeps from the song's renderer.
+   it is what decision 2 names, an earlier `intent.md` may hold the
+   reduction the face was drawn from, which is no source of the song, and
+   the wear's record is read where it lies.
 4. **The song takes a fresh mark by today's letter wheel.** Reason: it is
    the craft's standing rule for a song cast for a face built before the
    mark, and decision 2 hands over the wish and no figure.
@@ -929,7 +998,19 @@ operator may correct them.
     entry has no Symbolic Reduction to hold it.
 23. **The entry's kind is a type of two cases, not an optional string.**
     Reason: given under the model.
-24. **No general notion of a medium is built.** Reason: a third medium is
+24. **The private record of the wear is the files the craft already calls
+    the wear's sources, read in place and never copied.** Reason: decision
+    11 names the notes and the interview of that wear, the craft has one
+    name for those, and a copy in a second folder would be a second place
+    to keep private.
+25. **The act checks the song's public texts against the private record,
+    and the Sonic Transmutation gives no reason from it.** Reason:
+    decision 12, and the act is the one session beside the renderer that
+    has read the record.
+26. **Where nothing of the wear is on record, the act says in one line
+    that the song is made from the wish alone.** Reason: decision 13, said
+    so that the operator knows which root the song had.
+27. **No general notion of a medium is built.** Reason: a third medium is
     undecided, the code is in one repository that can be refactored, and
     the care goes to the one stored key (library record, 11 and 13). One
     passage read advises the opposite for a model of data, and the design
@@ -949,8 +1030,8 @@ operator may correct them.
 - A song for a working that already has one, and a second song for one
   face.
 - Offering a working that answers in the course or the starter kit.
-- A way for the song's renderer to read another working's private notes
-  of its wear.
+- Any other reading of one working's private notes by another working's
+  acts. The rule is opened for the answering build's song alone.
 
 ## Constraints
 
@@ -962,6 +1043,8 @@ operator may correct them.
 - Public text names a file of `sigil-workings` by its path and states the
   change, and gives nothing the file holds. An entry is written from
   `entry/` alone.
+- Nothing that the operator's private notes of a wear hold is quoted or
+  told in anything public (decision 12).
 - No published address, feed id, or `<published>` instant moves.
 - A text of the site follows the voice reference, and the operator's own
   copy is reworded at their word.
@@ -988,12 +1071,10 @@ searched. The record lists four corrections to the catalogue.
 
 ## For the operator
 
-1. **What the song is made from** is with you. Until you answer, the craft
-   makes an answering song as it makes every song, from the statement, its
-   mark, and the archetype alone. If you widen the root to what the wear
-   showed, say also which record of that wear the renderer may read:
-   Salt & Void's published entry holds no Field notes, and the circle
-   keeps one working's private notes from another's acts.
+1. **What the song is made from** is decided (your decision 10). One
+   consequence to see: where a face's wear left no record and you say
+   nothing of it when you ask, its song is made from the wish alone, and
+   the circle tells you so in one line and does not ask.
 2. **What your decision on the closed page costs.** The page of Salt &
    Void stays as it is, so it gives no way to its song. A reader finds the
    song from the station, the Thread, the door, or the feed. This design
