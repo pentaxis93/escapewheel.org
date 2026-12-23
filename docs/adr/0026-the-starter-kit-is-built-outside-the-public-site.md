@@ -4,7 +4,7 @@ Date: 2026-12-12
 
 ## Status
 
-Accepted, amended 2026-12-15.
+Accepted, amended 2026-12-15 and 2026-12-23.
 
 ## Context
 
@@ -49,6 +49,18 @@ and Approaches for the invitation so that the home page remains the
 operator's. The liaison chose Polar for checkout and delivery. The
 site's part is an ordinary link. Sales can open only after the
 [release checks](../starter-kit.md) pass.
+
+Amended 2026-12-23. The operator chose on December 17, 2026, that The First
+Turn have a page of its own, `/first-turn/`, so that a newcomer exploring
+the site can find it: linked from Approaches, the colophon, Search, the
+sitemap, Statistics, `llms.txt`, and the footer's Site group, and kept off
+the welcome and the header. This supersedes the December 12 choice of
+Approaches as the place of the invitation. Approaches links the page once it
+is activated, and the home page stays the operator's. The page's copy places
+the purchase link and words it, and the renderer gives it the merchant's
+address from `site/site.toml`. The site's part is still an ordinary link, and
+the change that adds the page's support leaves the page inactive
+([site.md](../site.md#the-first-turns-page)).
 
 ## Consequences
 

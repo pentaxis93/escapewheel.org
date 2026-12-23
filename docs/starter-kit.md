@@ -254,17 +254,24 @@ file and verify access ends.
 Stage The First Turn with sales disabled. Name the download benefit
 The First Turn ZIP. Verify the seller's
 uploaded bytes, price, benefit, help address, and stable public HTTPS
-link. Check every route is closed. Review the invitation in Approaches
-and its Markdown twin before enabling sales. Keep the invitation apart
-from the traditional quotation. Preserve the free song link and the
-self-hosting route. Use an ordinary checkout link without tracking or
-buyer data. Visiting the page must make no merchant request. Run
-`bin/check` on the change before opening.
+link. Check every route is closed.
+
+The site's invitation is [The First Turn's page](site.md#the-first-turns-page),
+`/first-turn/`, whose purchase link leads where `checkout` in its settings
+says. Until that page is activated, Approaches carries the invitation and the
+checkout link itself. Before enabling sales, review the page, its Markdown
+twin, and the link to it in Approaches. Keep the invitation apart from the
+traditional quotation. Preserve the free song link and the self-hosting route.
+Use an ordinary checkout link without tracking or buyer data. Visiting the
+page must make no merchant request. Run `bin/check` on the change before
+opening.
 
 When ready, enable checkout and inspect its live summary. **Stop before
 payment.** Merge the reviewed invitation and [publish](site.md#publishing)
 from the seed's canonical `main`. Check the live links, both twins,
-the free song again, and the absence of a kit offer on the home page.
+the free song again, and the absence of a kit offer on the home page. Then,
+in a signed-out browser, follow the page's purchase link to the checkout,
+read its summary, and **stop before payment**.
 
 - **Failed delivery.** Use the seller's recovery procedure proved in
   the sandbox. Confirm that the buyer can download the correct ZIP.
@@ -275,6 +282,7 @@ the free song again, and the absence of a kit offer on the home page.
   replacing the live file.
 - **Failed opening or withdrawal.** Disable new sales first, including
   existing links and catalog routes. Account for outstanding sessions
-  and honor any completed purchases. Withdraw the kit link by reviewed
-  patch if published, republish, and recheck the free song. Keep help
-  and earlier purchases available.
+  and honor any completed purchases. If the site has published the
+  invitation, pause or withdraw [its page](site.md#the-first-turns-page) by
+  reviewed patch, republish, and recheck the free song. Keep help and earlier
+  purchases available.

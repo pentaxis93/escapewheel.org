@@ -496,7 +496,7 @@ numbers.
 | [0029](docs/adr/0029-every-destination-carries-multi-resolution-metadata-in-toml.md) | Every destination carries typed metadata and takes its structural facts from the graph | 2026-12-15; amended 2026-12-16 | Accepted, amended |
 | [0028](docs/adr/0028-the-site-s-statistics-are-drawn-from-its-own-server-s-requests-and-identify-no-visitor.md) | The site's statistics are drawn from its own server's requests and identify no visitor | 2026-12-12; amended 2026-12-16 and 2026-12-19 | Accepted, amended |
 | [0027](docs/adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md) | Navigation is a priority throughout the site | 2026-12-14; amended 2026-12-15, 2026-12-16, and 2026-12-19 | Accepted, amended |
-| [0026](docs/adr/0026-the-starter-kit-is-built-outside-the-public-site.md) | The starter kit is built outside the public site | 2026-12-12; amended 2026-12-15 | Accepted, amended |
+| [0026](docs/adr/0026-the-starter-kit-is-built-outside-the-public-site.md) | The starter kit is built outside the public site | 2026-12-12; amended 2026-12-15 and 2026-12-23 | Accepted, amended |
 | [0025](docs/adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md) | The craft is kept in this repository, and a commit is checked by the rules it holds | 2026-12-09 | Accepted |
 | [0024](docs/adr/0024-the-craft-s-rules-are-kept-privately.md) | The craft's rules are kept privately | 2026-12-08 | Superseded |
 | [0023](docs/adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md) | A song goes up on YouTube by a job that reads the live site | 2026-12-05, 2026-12-06, 2026-12-16 | Accepted, amended |

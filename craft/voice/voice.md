@@ -284,8 +284,9 @@ Its glossary terms stand as plain words, unlinked.
 
 ### The pages of copy: expository
 
-The Method, Philosophy, the colophon, Approaches, and Installation. A page of copy
-says what is so, in full sentences, and gives its reasons.
+The Method, Philosophy, the colophon, Approaches, Installation, and The First
+Turn's page at `/first-turn/`. A page of copy says what is so, in full
+sentences, and gives its reasons.
 
 - Passes: the colophon: "Where a face's code reads a heart rate, a step
   count, or a battery level, fixed and neutral values are supplied, since

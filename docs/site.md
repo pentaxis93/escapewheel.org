@@ -1487,7 +1487,8 @@ the site from every page that has one, in five groups named by what a reader
 is after: Wheel (the Wheel, Stations, and the domains), Learn (Philosophy,
 The method, and Glossary), Use (Approaches and Installation), Explore
 (Search, and Tags when the tags index is present), and Site (Colophon,
-Statistics, and Source, which leads to the site's repository on WeForge). Under the map,
+Statistics, [The First Turn's page](#the-first-turns-page) where the site has
+it, and Source, which leads to the site's repository on WeForge). Under the map,
 the footer's last line holds the license, which links to the colophon for
 its terms, and the Feed link. The footer carries no count and no line of the
 site's own: what it holds is the project's to judge by convention (the
@@ -1543,6 +1544,42 @@ lists sign-in and help and carries checkout links when both destinations and
 the reviewed terms are configured. The course service, database, and private
 lessons are independent of this render. The [course procedure](course.md)
 covers opening, pausing, and withdrawing the offer.
+
+## The First Turn's page
+
+`/first-turn/` offers the kit that [starter-kit.md](starter-kit.md) releases.
+The operator chose on 17 December 2026 that a visitor exploring the site finds
+it: Approaches links it, as do the colophon, the footer's Site group on every
+page but the home page, `/llms.txt`, Search, the sitemap, and Statistics. The
+home page and the header carry no link to it.
+
+The site has the page when both of these are present:
+
+- `site/copy/first-turn.md`, the page's copy, held as other pages' copy is,
+  which places the purchase link and words it.
+- `[first_turn]` in `site/site.toml`:
+
+  ```toml
+  [first_turn]
+  title = "The First Turn"
+  description = "..."  # for a search result, a shared link, and /llms.txt
+  checkout = "https://..."  # the merchant's checkout link; left out to pause
+  ```
+
+The copy writes its purchase link as `[words](/first-turn/checkout)`, and the
+render puts `checkout` there, with no referrer, so the address is set in one
+place. Otherwise the copy links only within the site, by path, or to a
+`mailto:` address. The output check holds each offer's checkout, by its host
+and path, to that offer's own page and twin.
+
+**Activation** is one change: the copy, the settings, and Approaches, whose
+listener's paragraph then links `/first-turn/` in place of the merchant's
+link. **Pause** buying by leaving out `checkout`: the purchase link reads as
+its words. A checkout session already open can still take payment
+([what the sandbox showed](starter-kit.md#what-the-sandbox-showed)).
+**Withdraw** the page by removing its copy, its `[first_turn]` table, and the
+link in Approaches together. [starter-kit.md](starter-kit.md) gives the check
+of the live checkout.
 
 ## The method page and the Engine link
 

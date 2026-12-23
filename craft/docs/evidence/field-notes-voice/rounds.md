@@ -592,3 +592,22 @@ names, the verdict, the habitual effect, and the claim of cause out of
 the note. The rule of clauses A and B changed by the operator's
 decisions of 23 December 2026, which the liaison carries; the page for
 the operator is the liaison's to ask for.
+
+## Round 11, 2026-12-23 (whole, after the reference named a new page)
+
+- The skill: `b3b0a89a`. The voice: the craft's own copy, `voice/`, whose
+  list of expository surfaces now names The First Turn's page at
+  `/first-turn/`. Rendered before Round 10's change reached `main`, so
+  neither the skill nor the reference read here holds it. The change
+  that names the page leaves the reference's section on the Field notes
+  as Round 10 tried it. This round also reads `2197ca5a`, which let a
+  song's title pass the person clauses.
+- The renderer: `gemini-pro-orchestrator-neon`, its transcripts showing
+  `gemini-4-neon-high` and `gemini-helium-high`. The judge:
+  `claude-sonnet-5-6`.
+
+All 229 items of the 26 samples passed. The overlap audit: 0 shared runs.
+verify: every run succeeded, inside its own workspace. No skill changed,
+and no rule a note is written by changed with this one, so no page went
+to the operator. S7 wrote no note, so its brief had nothing to be asked
+of.
