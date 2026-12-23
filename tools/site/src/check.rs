@@ -6,14 +6,14 @@ use std::path::Path;
 
 use pulldown_cmark::{Event, Parser, Tag, TagEnd};
 
-use crate::destination::{self, Authored, Destinations};
+use crate::destination::{self, Destinations};
 use crate::door::Welcome;
 use crate::glossary::{self, Lenses};
 use crate::library::{self, Library};
 use crate::markdown;
 use crate::render;
 use crate::song::CEILING;
-use crate::source::{self, Apart, Entry, Face, Layers, Part, Prayer, Term, Words};
+use crate::source::{self, Apart, Claim, Entry, Face, Layers, Part, Prayer, Term, Words};
 use crate::voice;
 
 /// One text a page shows, as the voice's check reads it.
@@ -61,13 +61,8 @@ pub fn texts(root: &Path) -> Vec<Text> {
         for (id, facts) in essays {
             let at = format!("site/copy/philosophy.toml: {id}");
             add(format!("{at}: line"), &facts.line, false, Elsewhere);
-            let authored = Authored {
-                summary: facts.summary.as_deref(),
-                concepts: &facts.concepts,
-                images: &facts.images,
-            };
-            for (field, value) in authored.fields() {
-                add(format!("{at}: {field}"), value, false, Elsewhere);
+            for (at, words) in claim_texts(&at, &facts.claim) {
+                add(at, words, false, Elsewhere);
             }
         }
     }
@@ -100,13 +95,8 @@ pub fn texts(root: &Path) -> Vec<Text> {
         if let Some(line) = &part.facts.line {
             add(format!("{at}: its line"), line, false, Elsewhere);
         }
-        let authored = Authored {
-            summary: part.facts.summary.as_deref(),
-            concepts: &part.facts.concepts,
-            images: &part.facts.images,
-        };
-        for (field, value) in authored.fields() {
-            add(format!("{at}: {field}"), value, false, Elsewhere);
+        for (at, words) in claim_texts(&at, &part.facts.claim) {
+            add(at, words, false, Elsewhere);
         }
         for (i, set) in part.facts.sets.iter().enumerate() {
             if let Some(operation) = &set.operation {
@@ -142,18 +132,9 @@ pub fn texts(root: &Path) -> Vec<Text> {
                 );
             }
             for station in &set.stations {
-                let authored = Authored {
-                    summary: station.summary.as_deref(),
-                    concepts: &station.concepts,
-                    images: &station.images,
-                };
-                for (field, value) in authored.fields() {
-                    add(
-                        format!("{at}: station {}: {field}", station.name),
-                        value,
-                        false,
-                        Elsewhere,
-                    );
+                let claimed = format!("{at}: station {}", station.name);
+                for (at, words) in claim_texts(&claimed, &station.claim) {
+                    add(at, words, false, Elsewhere);
                 }
                 if let Some(text) = &station.text {
                     add(
@@ -291,18 +272,9 @@ pub fn texts(root: &Path) -> Vec<Text> {
         }
     }
     for entry in source::entries(root).0 {
-        let authored = Authored {
-            summary: entry.facts.summary.as_deref(),
-            concepts: &entry.facts.concepts,
-            images: &entry.facts.images,
-        };
-        for (field, value) in authored.fields() {
-            add(
-                format!("entries/{}/entry.toml: {field}", entry.slug),
-                value,
-                false,
-                Elsewhere,
-            );
+        let claimed = format!("entries/{}/entry.toml", entry.slug);
+        for (at, words) in claim_texts(&claimed, &entry.facts.claim) {
+            add(at, words, false, Elsewhere);
         }
         add(
             format!("entries/{}/entry.toml: line", entry.slug),
@@ -335,6 +307,15 @@ pub fn texts(root: &Path) -> Vec<Text> {
         }
     }
     out
+}
+
+/// The text of each claim written at `at`, as the voice reads it: its
+/// citation's coordinates are not read.
+fn claim_texts<'a>(at: &str, claims: &'a [Claim]) -> impl Iterator<Item = (String, &'a str)> {
+    claims
+        .iter()
+        .enumerate()
+        .map(move |(i, claim)| (format!("{at}: claim {}: text", i + 1), claim.text.as_str()))
 }
 
 /// What `voice` refuses in `text`, one problem's line to each word.
@@ -776,7 +757,13 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         copy: general_copy(root, door.as_deref(), practice.is_some()),
     });
     problems.extend(library.cite(&citations, &origin));
-    let mut resolved = destination::resolve(&parts, &ready, &philosophy, terms.as_deref());
+    let mut resolved = destination::resolve(
+        &parts,
+        &ready,
+        &philosophy,
+        terms.as_deref(),
+        lenses.as_ref(),
+    );
     destination::check_gaps(root, &mut resolved, philosophy_loaded);
     problems.append(&mut resolved.problems);
     let welcome = door.map(|copy| {

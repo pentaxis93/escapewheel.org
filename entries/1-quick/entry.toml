@@ -1,13 +1,6 @@
 number = 1
 name = "Quick"
 line = "Presence in the flesh, with both feet on the ground."
-summary = "Quick takes its place at Strength as a study in bodily presence. A coral center swells and recedes under a dial of dark stone, and a boom-bap hip-hop song sets both feet on the ground."
-images = [
-  "Dark stone around a breathing coral center and eleven curved windows",
-  "Twelve recessed hour wells with the current hour lit peach-amber",
-  "Bare heels on cool gray slate and warm daylight across the face",
-]
-concepts = ["Zos", "Zoe"]
 face = "quick"
 published = 2026-12-19
 tags = ["condition:disembodiment", "condition:rumination", "condition:fragmentation", "state:presence", "state:vitality", "state:coherence", "lineage:spare", "lineage:chaos-magic", "element:earth", "element:fire", "body:nervous-system", "body:musculoskeletal", "body:fascia"]

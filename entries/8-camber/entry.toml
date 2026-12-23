@@ -1,9 +1,6 @@
 number = 8
 name = "Camber"
 line = "The body poised to move."
-summary = "Camber gives Udāna’s readiness to move the form of a gold arch and a rocking balance wheel on a midnight-blue dial. The arch carries eleven studs, and a cream aperture beneath twelve shows the hour."
-images = ["Gold arch with eleven studs", "Seven coils around a ruby jewel", "Vermilion seconds needle and three echoes"]
-concepts = ["Vāyus", "Prayatna", "Letter wheel", "Jump hour", "Pañca-kośa"]
 face = "camber"
 published = 2026-12-17
 corrected = 2026-12-23

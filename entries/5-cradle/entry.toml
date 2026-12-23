@@ -1,12 +1,6 @@
 number = 5
 name = "Cradle"
 line = "The tenderness of the earth’s pull, even on the way up."
-summary = "In Cradle a jade ball rolls up the curve of a banded jasper dial, its shadow traveling at the point of contact. In the lullaby a child feels the pull of the hill even at the top of the swing."
-images = [
-  "A gold spot turning on a jade ball past a steady pale glint",
-  "A dark patch that travels where the ball touches the innermost band",
-  "A hollow in the clover the shape of the child curled inside it",
-]
 face = "cradle"
 published = 2026-12-23
 tags = [
@@ -25,7 +19,6 @@ tags = [
   "body:musculoskeletal",
   "body:pelvic-floor",
 ]
-concepts = ["Vāyus", "Pañca-kośa"]
 
 [song]
 title = "At the Top of My Swing"

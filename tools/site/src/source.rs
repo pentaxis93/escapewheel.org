@@ -103,6 +103,52 @@ pub struct Practice {
     pub terms: Option<String>,
 }
 
+/// How a destination stands to what a claim of it states.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Stance {
+    /// It rests on what a tradition or a cited text says.
+    Takes,
+    /// The Wheel's own assertion, past what a tradition says.
+    Extends,
+    /// It refuses a term or a comparison, or sets itself apart from one.
+    SetsAside,
+    /// A concrete touchstone of it: a noun phrase, not a sentence.
+    Figures,
+}
+
+/// One claim of a destination, `[[claim]]` (ADR 0033).
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Claim {
+    pub stance: Stance,
+    pub text: String,
+    /// Canonical names of terms in `site/glossary.toml`.
+    #[serde(default)]
+    pub terms: Vec<String>,
+    /// The `id`s of lenses in `site/lenses.toml`.
+    #[serde(default)]
+    pub lenses: Vec<String>,
+    /// A citation the destination's own prose already makes.
+    pub source: Option<ClaimSource>,
+    /// `true` where it rests on the Wheel's own word; absent otherwise.
+    pub own: Option<bool>,
+    /// `true` where a working's code or recording bears it out; absent
+    /// otherwise.
+    pub form: Option<bool>,
+}
+
+/// A claim's own citation, `[claim.source]`.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClaimSource {
+    pub cite: String,
+    /// The place in it, as written: a literal coordinate, not Markdown.
+    pub at: String,
+    /// Left out for a work in print alone.
+    pub url: Option<String>,
+}
+
 /// An entry's `entry.toml`.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -122,11 +168,9 @@ pub struct Facts {
     pub tags: Vec<String>,
     /// Its song, where it has one.
     pub song: Option<Song>,
-    pub summary: Option<String>,
+    /// What the site claims of it, in the file's order.
     #[serde(default)]
-    pub concepts: Vec<String>,
-    #[serde(default)]
-    pub images: Vec<String>,
+    pub claim: Vec<Claim>,
 }
 
 /// An entry's song: its title and credit as shown, and its audio named by
@@ -756,11 +800,9 @@ pub struct PartFacts {
     /// Its stations, in sets, in order.
     #[serde(default, rename = "set")]
     pub sets: Vec<Set>,
-    pub summary: Option<String>,
+    /// What the site claims of it, in the file's order.
     #[serde(default)]
-    pub concepts: Vec<String>,
-    #[serde(default)]
-    pub images: Vec<String>,
+    pub claim: Vec<Claim>,
 }
 
 impl PartFacts {
@@ -933,11 +975,9 @@ pub struct Station {
     /// face joins the list in the change that publishes its entry.
     #[serde(default)]
     pub faces: Vec<String>,
-    pub summary: Option<String>,
+    /// What the site claims of it, in the file's order.
     #[serde(default)]
-    pub concepts: Vec<String>,
-    #[serde(default)]
-    pub images: Vec<String>,
+    pub claim: Vec<Claim>,
 }
 
 impl Station {
@@ -1075,11 +1115,9 @@ pub struct Manuscript {
 #[serde(deny_unknown_fields)]
 pub struct EssayFacts {
     pub line: String,
-    pub summary: Option<String>,
+    /// What the site claims of it, in the file's order.
     #[serde(default)]
-    pub concepts: Vec<String>,
-    #[serde(default)]
-    pub images: Vec<String>,
+    pub claim: Vec<Claim>,
 }
 
 #[derive(Debug, Default)]
@@ -1414,7 +1452,7 @@ pub struct TermClaim {
 
 /// What a lens names, each literal: a concrete act, a bodily seat, or a
 /// concrete figure or object.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum LensKind {
     Operation,

@@ -2337,17 +2337,17 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
             .unwrap()
             .1;
         let entry = entries.iter().find(|e| e.slug == *slug).unwrap();
-        let line = if index == 0 {
-            &entry.facts.line
+        // The opening keeps the line alone, and a card's body begins with
+        // it, whatever claim the working comes to hold.
+        let line = &entry.facts.line;
+        let caption = if index == 0 {
+            format!("<p>{}</p>", site::html::escape(line))
         } else {
-            entry.facts.summary.as_ref().unwrap_or(&entry.facts.line)
+            format!(
+                "<p class=\"home-card-summary\">{}",
+                site::html::escape(line)
+            )
         };
-        let class = if index == 0 {
-            ""
-        } else {
-            " class=\"home-card-summary\""
-        };
-        let caption = format!("<p{class}>{}</p>", site::html::escape(line));
         html_rest = html_rest.split_once(&caption).unwrap().1;
         md_rest = md_rest.split_once(&site::html::escape(line)).unwrap().1;
         if index == 0 {
@@ -2517,25 +2517,24 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
         assert!(page.contains("<em>Lucidity, craft, and discernment</em>"));
         assert!(page.contains("Raphael · Sarasvatī"));
     }
+    // A working: a figure ahead of two claims that state something, the
+    // first of which leads.
+    let entry = root.join("entries/0-salt-and-void/entry.toml");
+    let mut fields = fs::read_to_string(&entry)
+        .unwrap()
+        .replace("[song]", "[song]\nstyle = \"Chamber duet\"");
+    fields.push_str(
+        "\n[[claim]]\nstance = \"figures\"\nown = true\ntext = \"Hour marks\"\n\n[[claim]]\nstance = \"extends\"\nown = true\nterms = [\"SALT & VOID\", \"Zero point\", \"Hub\", \"Meter\"]\ntext = \"A dial & a song.\"\n\n[[claim]]\nstance = \"sets-aside\"\nown = true\ntext = \"Never a second lead.\"\n\n[[claim]]\nstance = \"figures\"\nform = true\ntext = \"Pitch pins\"\n",
+    );
+    fs::write(&entry, fields).unwrap();
     let east_facts = fs::read_to_string(&east).unwrap();
     fs::write(
-        east,
-        east_facts.replacen(
-            "[[seed]]",
-            "summary = \"A distinct account of East.\"\nimages = [\"A morning sky\"]\n\n[[seed]]",
-            1,
+        &east,
+        format!(
+            "{east_facts}\n[[claim]]\nstance = \"extends\"\nown = true\ntext = \"A distinct account of East.\"\n\n[[claim]]\nstance = \"figures\"\nown = true\ntext = \"A morning sky\"\n"
         ),
     )
     .unwrap();
-    let entry = root.join("entries/0-salt-and-void/entry.toml");
-    let fields = fs::read_to_string(&entry).unwrap();
-    fs::write(
-        &entry,
-        fields.replace(
-            "[song]",
-            "summary = \"A dial & a song.\"\nimages = [\"Hour marks\", \"Pitch pins\"]\nconcepts = [\"SALT & VOID\", \"Zero point\", \"Hub\", \"Meter\"]\n[song]\nstyle = \"Chamber duet\"",
-        ),
-    ).unwrap();
     let (after, after_md) = output();
     let latest = |page: &str| elements(page, "<section class=\"latest\"", "section")[0].to_owned();
     assert_eq!(latest(&before), latest(&after));
@@ -2546,11 +2545,12 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
         assert_in_order(
             page,
             &[
-                "A dial &amp; a song.",
+                "A quiet moment. A dial &amp; a song.",
                 "Hour marks · Pitch pins · Zero point",
                 "A made-up song · Chamber duet",
             ],
         );
+        assert!(!page.contains("Never a second lead."));
         assert!(!page.contains("Hour marks · Pitch pins · Hub"));
         assert_in_order(
             page,
@@ -2561,6 +2561,7 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
                 "A morning sky",
             ],
         );
+        assert_eq!(page.matches("Lucidity, craft, and discernment").count(), 1);
     }
     let cards = elements(&after, "<ul class=\"card-row mix-cards\">", "ul");
     let working = elements(cards[0], "<li class=\"home-card", "li")[0];
@@ -2576,14 +2577,22 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
         .next()
         .unwrap();
     assert!(after_md.contains(&format!("href=\"/audio/{audio}\"")));
-    let no_images = fs::read_to_string(&entry)
+    let figureless = fs::read_to_string(&entry)
         .unwrap()
-        .replace("images = [\"Hour marks\", \"Pitch pins\"]\n", "");
-    fs::write(&entry, no_images).unwrap();
+        .replace("text = \"Hour marks\"", "text = \"A dial\"")
+        .replace(
+            "stance = \"figures\"\nown = true\ntext = \"A dial\"",
+            "stance = \"sets-aside\"\nown = true\ntext = \"A dial\"",
+        )
+        .replace(
+            "stance = \"figures\"\nform = true",
+            "stance = \"sets-aside\"\nown = true",
+        );
+    fs::write(&entry, figureless).unwrap();
     let (concepts, concepts_md) = output();
     for page in [&concepts, &concepts_md] {
         assert!(page.contains("Zero point · Hub · Meter"));
-        assert!(!page.contains("Hour marks · Pitch pins"));
+        assert!(!page.contains("Hour marks"));
     }
 }
 
@@ -2658,23 +2667,23 @@ fn destination_metadata_drives_descriptions_and_listings() {
     edit(
         hub,
         "theme = \"Made up\"",
-        "theme = \"Made up\"\nline = \"Hub phrase.\"\nsummary = \"Hub summary.\"",
+        "theme = \"Made up\"\nline = \"Hub phrase.\"\nclaim = [{ stance = \"extends\", own = true, text = \"Hub lead.\" }]",
     );
     edit(
         hub,
         "seq = 0",
-        "seq = 0\ncaption = \"Station caption.\"\nsummary = \"Station summary.\"\ntext = \"A station account.\"",
+        "seq = 0\ncaption = \"Station caption.\"\nclaim = [{ stance = \"extends\", own = true, text = \"Station lead.\" }]\ntext = \"A station account.\"",
     );
     let quarter = "site/wheel/1-far.toml";
     edit(
         quarter,
         "theme = \"Made up\"",
-        "theme = \"Made up\"\nline = \"Quarter phrase.\"\nsummary = \"Quarter summary.\"",
+        "theme = \"Made up\"\nline = \"Quarter phrase\"\nclaim = [{ stance = \"extends\", own = true, text = \"Quarter lead.\" }]",
     );
     edit(
         quarter,
         "seq = 2",
-        "seq = 2\nline = \"Ledger phrase.\"\nsummary = \"Further station summary.\"\ntext = \"Another station account.\"",
+        "seq = 2\nline = \"Ledger phrase.\"\nclaim = [{ stance = \"extends\", own = true, text = \"Further station lead.\" }]\ntext = \"Another station account.\"",
     );
     let essay = "site/copy/philosophy.toml";
     common::write(
@@ -2685,7 +2694,7 @@ fn destination_metadata_drives_descriptions_and_listings() {
     common::write(
         root,
         essay,
-        "[an-essay]\nline = \"Essay phrase.\"\nsummary = \"Essay summary.\"\n",
+        "[an-essay]\nline = \"Essay phrase.\"\nclaim = [{ stance = \"extends\", own = true, text = \"Essay lead.\" }]\n",
     );
     common::write(
         root,
@@ -2695,47 +2704,49 @@ fn destination_metadata_drives_descriptions_and_listings() {
     edit(
         "entries/0-salt-and-void/entry.toml",
         "line =",
-        "summary = \"Working summary.\"\nline =",
+        "claim = [{ stance = \"extends\", own = true, text = \"Working lead.\" }]\nline =",
     );
     let out = root.join("out");
     rendered(root, &out, false);
     let read = |path: &str| fs::read_to_string(out.join(path)).unwrap();
     let llms = read("llms.txt");
-    for (path, summary) in [
-        ("wheel/hub/", "Hub summary."),
-        ("wheel/far/", "Quarter summary."),
-        ("wheel/stations/0/", "Station summary."),
-        ("wheel/stations/2/", "Further station summary."),
-        ("philosophy/an-essay/", "Essay summary."),
-    ] {
+    let descriptions = [
+        ("wheel/hub/", "Hub phrase. Hub lead."),
+        ("wheel/far/", "Quarter phrase. Quarter lead."),
+        ("wheel/stations/0/", "Station caption. Station lead."),
+        ("wheel/stations/2/", "Ledger phrase. Further station lead."),
+        ("philosophy/an-essay/", "Essay phrase. Essay lead."),
+    ];
+    for (path, description) in descriptions {
         let html = read(&format!("{path}index.html"));
         assert!(
-            html.contains(&format!("name=\"description\" content=\"{summary}\"")),
+            html.contains(&format!("name=\"description\" content=\"{description}\"")),
             "{path}"
         );
         assert!(
-            llms.contains(&format!("{path}index.md): {summary}")),
+            llms.contains(&format!("{path}index.md): {description}")),
             "{path}"
         );
     }
+    // An entry's own page is described by its station's line, and its
+    // listing by its claims.
     let working = read("entries/0-salt-and-void/index.html");
     assert!(working.contains("A made-up line."));
-    assert!(!working.contains("Working summary."));
-    assert!(llms.contains("/entries/0-salt-and-void/index.md): Working summary."));
+    assert!(!working.contains("Working lead."));
+    assert!(llms.contains("/entries/0-salt-and-void/index.md): A quiet moment. Working lead."));
     for path in ["index.html", "index.md"] {
         let welcome = read(path);
         for phrase in [
             "A quiet moment.",
-            "Station summary.",
-            "Further station summary.",
-            "Quarter summary.",
-            "Essay summary.",
+            "Station caption. Station lead.",
+            "Ledger phrase. Further station lead.",
+            "Quarter phrase. Quarter lead.",
+            "Essay phrase. Essay lead.",
         ] {
             assert!(welcome.contains(phrase), "{path}: {phrase}");
         }
         assert!(!welcome.contains("/wheel/stations/1/"));
-        assert!(!welcome.contains("Working summary."));
-        assert!(!welcome.contains("Essay phrase."));
+        assert!(!welcome.contains("Working lead."));
         assert!(read(&format!("philosophy/an-essay/{path}")).contains("Essay phrase."));
     }
     assert!(
@@ -2743,15 +2754,19 @@ fn destination_metadata_drives_descriptions_and_listings() {
     );
     assert!(!read("wheel/stations/index.html").contains("/wheel/stations/1/"));
     assert!(!llms.contains("/wheel/stations/1/"));
-    edit(essay, "summary = \"Essay summary.\"\n", "");
+    edit(
+        essay,
+        "claim = [{ stance = \"extends\", own = true, text = \"Essay lead.\" }]\n",
+        "",
+    );
     edit(
         quarter,
-        "line = \"Quarter phrase.\"\nsummary = \"Quarter summary.\"\n",
+        "line = \"Quarter phrase\"\nclaim = [{ stance = \"extends\", own = true, text = \"Quarter lead.\" }]\n",
         "",
     );
     rendered(root, &out, false);
-    assert!(read("llms.txt").contains("/philosophy/an-essay/index.md): Essay phrase."));
-    assert!(read("llms.txt").contains("/wheel/far/index.md): Made up"));
+    assert!(read("llms.txt").contains("/philosophy/an-essay/index.md): Essay phrase.\n"));
+    assert!(read("llms.txt").contains("/wheel/far/index.md): Made up\n"));
     assert!(read("wheel/far/index.html").contains("name=\"description\" content=\"Made up\""));
 }
 
@@ -9083,20 +9098,30 @@ own = true
         "The dial carrier holds a pulse. A dial carrier can turn.",
     );
     common::write(root, "site/copy/method.md", "The second voice enters.");
+    common::write(
+        root,
+        "site/copy/door.md",
+        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore\n\n---\n\n{{cards: working 0-salt-and-void}}\n",
+    );
     let before = root.join("before");
     let after = root.join("after");
     rendered(root, &before, false);
     let path = "entries/0-salt-and-void/entry.toml";
     let entry = fs::read_to_string(root.join(path)).unwrap();
-    let (facts, song) = entry.split_once("[song]\n").unwrap();
     common::write(
         root,
         path,
         &format!(
-            "{facts}summary = \"A pulse carried on the dial.\"\nconcepts = [\"Dial carrier\", \"Second voice\"]\nimages = [\"Copper hands\"]\n[song]\n{song}style = \"Two voice round\"\n"
+            "{entry}style = \"Two voice round\"\n\n[[claim]]\nstance = \"extends\"\nown = true\nterms = [\"Dial carrier\", \"Second voice\"]\ntext = \"The dial carrier answers the second voice.\"\n\n[[claim]]\nstance = \"figures\"\nown = true\ntext = \"A second voice\"\n"
         ),
     );
     rendered(root, &after, false);
+    let items = |out: &Path| feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
+    assert_eq!(items(&before), items(&after));
+    assert_eq!(
+        site::links::list(&before, None).unwrap(),
+        site::links::list(&after, None).unwrap()
+    );
     for path in ["feed.xml", "glossary/index.html", "glossary/index.md"] {
         assert_eq!(
             fs::read(before.join(path)).unwrap(),
@@ -9114,11 +9139,12 @@ own = true
     assert_eq!(working(&before), prose);
     assert_eq!(prose.matches("href=\"/glossary/#dial-carrier\"").count(), 1);
     assert!(!prose.contains("/glossary/#second-voice"));
-    assert!(
-        fs::read_to_string(after.join("llms.txt"))
-            .unwrap()
-            .contains("/entries/0-salt-and-void/index.md): A pulse carried on the dial.")
-    );
+    // The claims are shown, as plain text.
+    let home = fs::read_to_string(after.join("index.html")).unwrap();
+    assert!(home.contains("A quiet moment. The dial carrier answers the second voice."));
+    assert!(fs::read_to_string(after.join("llms.txt")).unwrap().contains(
+        "/entries/0-salt-and-void/index.md): A quiet moment. The dial carrier answers the second voice."
+    ));
 }
 
 #[test]

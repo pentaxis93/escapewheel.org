@@ -1,12 +1,6 @@
 number = 3
 name = "Gossamer"
 line = "Every ordinary breath met as a tender physical touch."
-summary = "Gossamer names the touch of an ordinary breath. On an almond plate, two breath rings swell in turn where the silver-pearl and peach-colored dials touch, and an unaccompanied close-harmony song carries the wish."
-images = [
-  "A silver-pearl dial and a peach-colored seconds dial meeting at a pearl-and-bronze bead",
-  "Blue-mist and terracotta breath rings swelling in turn around their point of contact",
-]
-concepts = ["Vāyus", "Pañca-kośa"]
 face = "gossamer"
 published = 2026-12-20
 corrected = 2026-12-23

@@ -8,11 +8,12 @@ use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
 use serde::Deserialize;
 
 use crate::check;
-use crate::glossary::LINEAGES;
+use crate::glossary::{LINEAGES, Lenses};
 use crate::library::{Citation, Citer, Rest};
 use crate::markdown;
 use crate::source::{
-    self, Apart, Entry, Face, Layers, Part, Philosophy, Seed, Set, Song, Station, Term,
+    self, Apart, Claim, ClaimSource, Entry, Face, Layers, Part, Philosophy, Seed, Set, Song,
+    Stance, Station, Term,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -29,24 +30,93 @@ pub struct Destination {
     pub title: String,
     pub path: String,
     pub compact: String,
-    pub summary: String,
-    pub concepts: Vec<TermReference>,
-    pub images: Vec<String>,
+    /// Its claims, in authored order.
+    pub claims: Vec<ResolvedClaim>,
     pub kind: DestinationKind,
 }
 
+/// One claim of a destination, its references resolved.
+#[derive(Debug)]
+pub struct ResolvedClaim {
+    pub stance: Stance,
+    pub text: String,
+    pub terms: Vec<TermReference>,
+    /// The lenses the claim itself names; it inherits none from its terms.
+    pub lenses: Vec<String>,
+    pub source: Option<ClaimSource>,
+}
+
+/// The compact phrase and then `lead`, as one paragraph: the description of
+/// a page, its line in `llms.txt`, and the body of its card. A caller with a
+/// claim of its own to set first passes it as the lead.
+#[must_use]
+pub fn compose(compact: &str, lead: Option<&str>) -> String {
+    match lead {
+        None => compact.to_owned(),
+        Some(lead) if compact.is_empty() => lead.to_owned(),
+        Some(lead) if compact.ends_with(['.', '?', '"', '”', '\'', '’']) => {
+            format!("{compact} {lead}")
+        }
+        Some(lead) => format!("{compact}. {lead}"),
+    }
+}
+
 impl Destination {
-    /// Distinct source lineages in glossary order.
+    /// The distinct terms its `takes` and `extends` claims name, in the
+    /// order the claims first use them.
+    #[must_use]
+    pub fn concepts(&self) -> Vec<&TermReference> {
+        let mut anchors = BTreeSet::new();
+        self.claims
+            .iter()
+            .filter(|claim| matches!(claim.stance, Stance::Takes | Stance::Extends))
+            .flat_map(|claim| &claim.terms)
+            .filter(|term| anchors.insert(term.anchor.as_str()))
+            .collect()
+    }
+
+    /// The distinct source lineages of its concepts, in glossary order.
+    #[must_use]
     pub fn lineages(&self) -> Vec<&'static str> {
+        let concepts = self.concepts();
         LINEAGES
             .iter()
             .copied()
             .filter(|&lineage| {
-                self.concepts
+                concepts
                     .iter()
                     .any(|concept| !concept.own && concept.lineage.as_deref() == Some(lineage))
             })
             .collect()
+    }
+
+    /// The distinct lenses of its `takes`, `extends` and `figures` claims:
+    /// what joins it to other destinations. A lens on a `sets-aside` claim
+    /// joins it to nothing.
+    #[must_use]
+    pub fn lenses(&self) -> BTreeSet<&str> {
+        self.claims
+            .iter()
+            .filter(|claim| claim.stance != Stance::SetsAside)
+            .flat_map(|claim| &claim.lenses)
+            .map(String::as_str)
+            .collect()
+    }
+
+    /// The text of its first claim that states something: any but a
+    /// touchstone.
+    #[must_use]
+    pub fn lead(&self) -> Option<&str> {
+        self.claims
+            .iter()
+            .find(|claim| claim.stance != Stance::Figures)
+            .map(|claim| claim.text.as_str())
+    }
+
+    /// Its compact phrase and its lead claim.
+    #[must_use]
+    pub fn description(&self) -> String {
+        compose(&self.compact, self.lead())
     }
 }
 
@@ -366,27 +436,6 @@ pub(crate) fn citations(sources: &Shown<'_>) -> Vec<Citation> {
     out
 }
 
-/// Every supplied description, with the same field names for source and voice checks.
-pub(crate) struct Authored<'a> {
-    pub summary: Option<&'a str>,
-    pub concepts: &'a [String],
-    pub images: &'a [String],
-}
-
-impl<'a> Authored<'a> {
-    pub fn fields(&self) -> impl Iterator<Item = (&'static str, &'a str)> {
-        self.summary
-            .map(|summary| ("summary", summary))
-            .into_iter()
-            .chain(
-                self.concepts
-                    .iter()
-                    .map(|value| ("concepts", value.as_str())),
-            )
-            .chain(self.images.iter().map(|value| ("images", value.as_str())))
-    }
-}
-
 pub(crate) fn validate(
     at: &str,
     text: &str,
@@ -433,79 +482,233 @@ fn plain_markdown(text: &str) -> bool {
 
 type Canonical<'a> = Option<BTreeMap<&'a str, &'a Term>>;
 
-fn concept(
+/// What a claim is checked against: the glossary and the lens vocabulary,
+/// each `None` where it could not be read.
+struct Checks<'a> {
+    canonical: Canonical<'a>,
+    lenses: Option<&'a Lenses>,
+}
+
+fn concept<'a>(
     at: &str,
     name: &str,
-    canonical: &Canonical<'_>,
+    canonical: &Canonical<'a>,
     problems: &mut Vec<String>,
-) -> Option<TermReference> {
-    let canonical = canonical.as_ref()?;
-    match canonical.get(name) {
-        Some(term) => Some(TermReference::from(*term)),
-        None => {
-            problems.push(format!("{at}: unknown canonical term {name:?}"));
-            None
+) -> Option<&'a Term> {
+    let term = canonical.as_ref()?.get(name).copied();
+    if term.is_none() {
+        problems.push(format!("{at}: unknown canonical term {name:?}"));
+    }
+    term
+}
+
+/// Resolves the claims written at `at`; `working` says whether they are a
+/// working's, whose code and recording can bear out a `form` claim.
+fn claims(
+    at: &str,
+    authored: &[Claim],
+    working: bool,
+    checks: &Checks<'_>,
+    problems: &mut Vec<String>,
+) -> Vec<ResolvedClaim> {
+    let mut out = Vec::new();
+    let mut said = Vec::new();
+    for (i, claim) in authored.iter().enumerate() {
+        let at = format!("{at}: claim {}", i + 1);
+        validate(&format!("{at}: text"), &claim.text, Some(280), problems);
+        if said.contains(&(claim.stance, &claim.text)) {
+            problems.push(format!("{at}: duplicate claim of one stance and text"));
+        }
+        said.push((claim.stance, &claim.text));
+        let terms = claim_terms(&at, &claim.terms, &checks.canonical, problems);
+        claim_lenses(&at, &claim.lenses, checks.lenses, problems);
+        if let Some(source) = &claim.source {
+            claim_source(&format!("{at}: source"), source, problems);
+        }
+        ground(&at, claim, working, problems);
+        if claim.stance == Stance::Takes {
+            guarded(&at, claim, &terms, checks.lenses, problems);
+        }
+        out.push(ResolvedClaim {
+            stance: claim.stance,
+            text: claim.text.clone(),
+            terms: terms.into_iter().map(TermReference::from).collect(),
+            lenses: claim.lenses.clone(),
+            source: claim.source.clone(),
+        });
+    }
+    out
+}
+
+/// The terms a claim names, each by its canonical name and once.
+fn claim_terms<'a>(
+    at: &str,
+    authored: &[String],
+    canonical: &Canonical<'a>,
+    problems: &mut Vec<String>,
+) -> Vec<&'a Term> {
+    let at = format!("{at}: terms");
+    let mut names = BTreeSet::new();
+    let mut terms = Vec::new();
+    for name in authored {
+        if !validate(&at, name, None, problems) {
+            continue;
+        }
+        if !names.insert(name) {
+            problems.push(format!("{at}: duplicate term {name:?}"));
+            continue;
+        }
+        terms.extend(concept(&at, name, canonical, problems));
+    }
+    terms
+}
+
+/// The lenses a claim names, each once and in the vocabulary.
+fn claim_lenses(
+    at: &str,
+    authored: &[String],
+    lenses: Option<&Lenses>,
+    problems: &mut Vec<String>,
+) {
+    let mut named = BTreeSet::new();
+    for id in authored {
+        if !named.insert(id) {
+            problems.push(format!("{at}: lenses: duplicate lens {id:?}"));
+        } else if lenses.is_some_and(|lenses| !lenses.contains_key(id)) {
+            problems.push(format!("{at}: lenses: unknown lens {id:?}"));
         }
     }
 }
 
-fn descriptions(
-    at: &str,
-    authored: &Authored<'_>,
-    canonical: &Canonical<'_>,
-    problems: &mut Vec<String>,
-) -> Vec<TermReference> {
-    if let Some(summary) = authored.summary {
-        validate(&format!("{at}: summary"), summary, Some(280), problems);
-    }
-    let at_images = format!("{at}: images");
-    let mut images = BTreeSet::new();
-    for image in authored.images {
-        validate(&at_images, image, None, problems);
-        if !images.insert(image) {
-            problems.push(format!("{at_images}: duplicate image {image:?}"));
+/// A citation's coordinates are literal text, so `2. Chapter Two` keeps its
+/// punctuation, and its link is `https`.
+fn claim_source(at: &str, source: &ClaimSource, problems: &mut Vec<String>) {
+    for (field, value) in [("cite", &source.cite), ("at", &source.at)] {
+        if !check::plain(value) || value.contains(['\u{2028}', '\u{2029}']) {
+            problems.push(format!("{at}: {field}: must be plain text on one line"));
+        } else if !unicode_normalization::is_nfc(value) {
+            problems.push(format!("{at}: {field}: must be in NFC"));
         }
     }
-    let at_concepts = format!("{at}: concepts");
-    let mut names = BTreeSet::new();
-    let mut anchors = BTreeSet::new();
-    let mut concepts = Vec::new();
-    for name in authored.concepts {
-        if !validate(&at_concepts, name, None, problems) {
-            continue;
+    if let Some(url) = &source.url
+        && !check::https(url)
+    {
+        problems.push(format!("{at}: url: is not https"));
+    }
+}
+
+/// Each stance's rule on what a claim rests on.
+fn ground(at: &str, claim: &Claim, working: bool, problems: &mut Vec<String>) {
+    for (flag, value) in [("own", claim.own), ("form", claim.form)] {
+        if value == Some(false) {
+            problems.push(format!("{at}: {flag} is true or absent"));
         }
-        if !names.insert(name) {
-            problems.push(format!("{at_concepts}: duplicate term {name:?}"));
-            continue;
-        }
-        if let Some(term) = concept(&at_concepts, name, canonical, problems) {
-            if anchors.insert(term.anchor.clone()) {
-                concepts.push(term);
-            } else {
+    }
+    let own = claim.own == Some(true);
+    let form = claim.form == Some(true);
+    let terms = !claim.terms.is_empty();
+    let source = claim.source.is_some();
+    if form && claim.stance != Stance::Figures {
+        problems.push(format!("{at}: only a figures claim takes form"));
+    }
+    match claim.stance {
+        Stance::Takes => {
+            if own {
+                problems.push(format!("{at}: a takes claim takes no own"));
+            }
+            if !terms && !source {
                 problems.push(format!(
-                    "{at_concepts}: duplicate term identity for {name:?}"
+                    "{at}: a takes claim names a term or gives a source"
                 ));
             }
         }
+        Stance::Extends => {
+            if !own {
+                problems.push(format!("{at}: an extends claim is marked own = true"));
+            }
+        }
+        Stance::SetsAside => {
+            if !terms && !source && !own {
+                problems.push(format!(
+                    "{at}: a sets-aside claim names a term, gives a source or is marked own = true"
+                ));
+            }
+        }
+        Stance::Figures => {
+            if terms {
+                problems.push(format!(
+                    "{at}: a figures claim names no term: a touchstone of a term is a takes claim"
+                ));
+            }
+            if usize::from(own) + usize::from(form) + usize::from(source) != 1 {
+                problems.push(format!(
+                    "{at}: a figures claim rests on exactly one of form = true, own = true or a source"
+                ));
+            }
+            if form && !working {
+                problems.push(format!("{at}: only a working's claim takes form"));
+            }
+        }
     }
-    concepts
+}
+
+/// A `takes` claim stays under the glossary's guard: it names no term of the
+/// site's own, and each of its lenses is on a sealed claim of a term it
+/// names. One that rests on a source alone takes no lens.
+fn guarded(
+    at: &str,
+    claim: &Claim,
+    named: &[&Term],
+    lenses: Option<&Lenses>,
+    problems: &mut Vec<String>,
+) {
+    if claim.terms.is_empty() {
+        if !claim.lenses.is_empty() {
+            problems.push(format!(
+                "{at}: lenses: a takes claim with no term takes no lens"
+            ));
+        }
+        return;
+    }
+    for term in named.iter().filter(|term| term.own == Some(true)) {
+        problems.push(format!(
+            "{at}: terms: a takes claim names no term of the site's own, as {:?} is",
+            term.name
+        ));
+    }
+    // A name that does not resolve leaves the lenses with no ground to
+    // judge them by, and its own problem says so.
+    if named.len() != claim.terms.len() {
+        return;
+    }
+    let grounded: BTreeSet<&str> = named
+        .iter()
+        .filter(|term| term.own != Some(true) && term.sealed.is_some())
+        .flat_map(|term| &term.claim)
+        .flat_map(|claim| claim.lenses.iter().map(String::as_str))
+        .collect();
+    for id in &claim.lenses {
+        let known = lenses.is_none_or(|lenses| lenses.contains_key(id));
+        if known && !grounded.contains(id.as_str()) {
+            problems.push(format!(
+                "{at}: lenses: no sealed claim of a term it names carries the lens {id:?}"
+            ));
+        }
+    }
 }
 
 fn page(
     title: &str,
     path: String,
     compact: &str,
-    authored: &Authored<'_>,
-    concepts: Vec<TermReference>,
+    claims: Vec<ResolvedClaim>,
     kind: DestinationKind,
 ) -> Destination {
     Destination {
         title: title.to_owned(),
         path,
         compact: compact.to_owned(),
-        summary: authored.summary.unwrap_or(compact).to_owned(),
-        concepts,
-        images: authored.images.to_vec(),
+        claims,
         kind,
     }
 }
@@ -563,7 +766,7 @@ fn operation(
     if !valid {
         return None;
     }
-    let term = concept(&at, name, canonical, &mut resolved.problems)?;
+    let term = TermReference::from(concept(&at, name, canonical, &mut resolved.problems)?);
     if braid {
         let heading = set.heading.as_deref().unwrap_or_default();
         if !heading_agrees(heading, &term.name) {
@@ -581,7 +784,7 @@ fn operation(
 }
 
 fn lineage_notice(at: &str, entry: &Entry, destination: &Destination, notices: &mut Vec<String>) {
-    if destination.concepts.is_empty() || destination.concepts.len() != entry.facts.concepts.len() {
+    if destination.concepts().is_empty() {
         return;
     }
     let tags: BTreeSet<_> = entry
@@ -606,13 +809,17 @@ pub fn resolve(
     entries: &[(Entry, Option<Face>)],
     philosophy: &Philosophy,
     terms: Option<&[Term]>,
+    lenses: Option<&Lenses>,
 ) -> Resolved {
-    let canonical = terms.map(|terms| {
-        terms
-            .iter()
-            .map(|term| (term.name.as_str(), term))
-            .collect()
-    });
+    let checks = Checks {
+        canonical: terms.map(|terms| {
+            terms
+                .iter()
+                .map(|term| (term.name.as_str(), term))
+                .collect()
+        }),
+        lenses,
+    };
     let by_face: BTreeMap<_, _> = entries
         .iter()
         .map(|(entry, face)| {
@@ -625,7 +832,7 @@ pub fn resolve(
     let mut resolved = Resolved::default();
     let mut memberships = BTreeMap::new();
     for part in parts {
-        project_domain(part, &by_face, &canonical, &mut memberships, &mut resolved);
+        project_domain(part, &by_face, &checks, &mut memberships, &mut resolved);
     }
     for (entry, _) in entries {
         let at = format!("entries/{}/entry.toml", entry.slug);
@@ -638,18 +845,12 @@ pub fn resolve(
                 &mut resolved.problems,
             );
         }
-        let authored = Authored {
-            summary: facts.summary.as_deref(),
-            concepts: &facts.concepts,
-            images: &facts.images,
-        };
-        let concepts = descriptions(&at, &authored, &canonical, &mut resolved.problems);
+        let claims = claims(&at, &facts.claim, true, &checks, &mut resolved.problems);
         let destination = page(
             &facts.name,
             entry_path(entry),
             &facts.line,
-            &authored,
-            concepts,
+            claims,
             DestinationKind::Working {
                 published: facts.published,
                 song: facts.song.clone(),
@@ -662,7 +863,7 @@ pub fn resolve(
             .pages
             .insert(DestinationId::Working(entry.slug.clone()), destination);
     }
-    let mut essay_concepts = BTreeMap::new();
+    let mut essay_claims = BTreeMap::new();
     for (id, facts) in &philosophy.facts {
         let at = format!("site/copy/philosophy.toml: {id}");
         validate(
@@ -671,29 +872,18 @@ pub fn resolve(
             None,
             &mut resolved.problems,
         );
-        let authored = Authored {
-            summary: facts.summary.as_deref(),
-            concepts: &facts.concepts,
-            images: &facts.images,
-        };
-        let concepts = descriptions(&at, &authored, &canonical, &mut resolved.problems);
-        essay_concepts.insert(id.as_str(), concepts);
+        let claims = claims(&at, &facts.claim, false, &checks, &mut resolved.problems);
+        essay_claims.insert(id.as_str(), claims);
     }
     for (position, essay) in philosophy.manuscript.essays.iter().enumerate() {
         let facts = philosophy.facts.get(&essay.id);
-        let authored = Authored {
-            summary: facts.and_then(|facts| facts.summary.as_deref()),
-            concepts: facts.map_or(&[] as &[String], |facts| &facts.concepts),
-            images: facts.map_or(&[] as &[String], |facts| &facts.images),
-        };
         resolved.destinations.pages.insert(
             DestinationId::Philosophy(essay.id.clone()),
             page(
                 &essay.title,
                 essay.path.clone(),
                 facts.map_or("", |facts| facts.line.as_str()),
-                &authored,
-                essay_concepts.remove(essay.id.as_str()).unwrap_or_default(),
+                essay_claims.remove(essay.id.as_str()).unwrap_or_default(),
                 DestinationKind::Philosophy {
                     parent: essay.parent().map(str::to_owned),
                     position,
@@ -707,7 +897,7 @@ pub fn resolve(
 fn project_domain(
     part: &Part,
     by_face: &BTreeMap<&str, (&str, bool)>,
-    canonical: &Canonical<'_>,
+    checks: &Checks<'_>,
     memberships: &mut BTreeMap<String, StationKey>,
     resolved: &mut Resolved,
 ) {
@@ -724,7 +914,7 @@ fn project_domain(
                 Some(heading) => format!("{at}: set {set_number} ({heading})"),
                 None => format!("{at}: set {set_number}"),
             };
-            let term = operation(&at_set, set, braid, group, canonical, resolved);
+            let term = operation(&at_set, set, braid, group, &checks.canonical, resolved);
             let strand = braid.then(|| StrandKey {
                 domain: part.slug.clone(),
                 group: group_index,
@@ -766,14 +956,14 @@ fn project_domain(
                         faces,
                     },
                 );
-                let authored = Authored {
-                    summary: station.summary.as_deref(),
-                    concepts: &station.concepts,
-                    images: &station.images,
-                };
                 let at_station = format!("{at}: station {}", station.name);
-                let concepts =
-                    descriptions(&at_station, &authored, canonical, &mut resolved.problems);
+                let claims = claims(
+                    &at_station,
+                    &station.claim,
+                    false,
+                    checks,
+                    &mut resolved.problems,
+                );
                 if let (Some(seq), Some(path)) = (station.seq, station_path(station)) {
                     let compact = station
                         .caption
@@ -786,8 +976,7 @@ fn project_domain(
                             &station.name,
                             path,
                             compact,
-                            &authored,
-                            concepts,
+                            claims,
                             DestinationKind::Station(key),
                         ),
                     );
@@ -800,12 +989,7 @@ fn project_domain(
     {
         validate(&format!("{at}: line"), line, None, &mut resolved.problems);
     }
-    let authored = Authored {
-        summary: facts.summary.as_deref(),
-        concepts: &facts.concepts,
-        images: &facts.images,
-    };
-    let concepts = descriptions(&at, &authored, canonical, &mut resolved.problems);
+    let claims = claims(&at, &facts.claim, false, checks, &mut resolved.problems);
     let domain = Domain {
         label: facts.label.clone(),
         theme: facts.theme.clone(),
@@ -821,8 +1005,7 @@ fn project_domain(
             &facts.name,
             part_path(part),
             facts.line.as_deref().unwrap_or(&facts.theme),
-            &authored,
-            concepts,
+            claims,
             DestinationKind::Domain(domain),
         ),
     );
@@ -837,9 +1020,32 @@ struct GapFile {
     gap: Vec<Gap>,
 }
 
+/// What a drafter needed and could not yet reference.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub(crate) enum GapKind {
+    /// A term the glossary lacks.
+    Concept,
+    /// A lens no sealed source yet states.
+    Lens,
+    /// A member of a family that needs a term of its own.
+    Split,
+}
+
+impl GapKind {
+    fn word(self) -> &'static str {
+        match self {
+            Self::Concept => "concept",
+            Self::Lens => "lens",
+            Self::Split => "split",
+        }
+    }
+}
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Gap {
+    kind: GapKind,
     path: String,
     pub candidate: String,
 }
@@ -884,16 +1090,42 @@ pub(crate) fn check_gaps(root: &Path, resolved: &mut Resolved, philosophy_loaded
                 .problems
                 .push(format!("{at}: unknown destination path {:?}", gap.path));
         }
-        if !seen.insert((&gap.path, &gap.candidate)) {
+        if !seen.insert((gap.kind, &gap.path, &gap.candidate)) {
             resolved.problems.push(format!(
                 "{at}: duplicate gap for {:?} at {}",
                 gap.candidate, gap.path
             ));
         } else if candidate && addressable {
             resolved.notices.push(format!(
-                "{at}: {} has a concept gap for {:?}",
-                gap.path, gap.candidate
+                "{at}: {} has a {} gap for {:?}",
+                gap.path,
+                gap.kind.word(),
+                gap.candidate
             ));
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::compose;
+
+    #[test]
+    fn a_lead_follows_the_compact_phrase_as_one_paragraph() {
+        for (compact, lead, composed) in [
+            ("The phrase.", None, "The phrase."),
+            ("The theme", None, "The theme"),
+            ("", None, ""),
+            ("", Some("A lead."), "A lead."),
+            ("The phrase.", Some("A lead."), "The phrase. A lead."),
+            ("Which way?", Some("A lead."), "Which way? A lead."),
+            ("The theme", Some("A lead."), "The theme. A lead."),
+            ("Named \"so.\"", Some("A lead."), "Named \"so.\" A lead."),
+            ("Named “so.”", Some("A lead."), "Named “so.” A lead."),
+            ("Named 'so.'", Some("A lead."), "Named 'so.' A lead."),
+            ("Named ‘so.’", Some("A lead."), "Named ‘so.’ A lead."),
+        ] {
+            assert_eq!(compose(compact, lead), composed, "{compact:?} {lead:?}");
         }
     }
 }

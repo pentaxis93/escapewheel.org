@@ -420,7 +420,7 @@ fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
     write(
         root,
         "site/concept-gaps.toml",
-        "[[gap]]\npath = \"/philosophy/magic-as-technique/\"\ncandidate = \"A candidate term\"\n",
+        "[[gap]]\nkind = \"concept\"\npath = \"/philosophy/magic-as-technique/\"\ncandidate = \"A candidate term\"\n",
     );
     fs::remove_file(manuscript).unwrap();
     welcome(
@@ -765,84 +765,354 @@ fn the_philosophy_copy_names_its_ideas_in_the_figures_form() {
     }
 }
 
-#[test]
-fn destination_metadata_checks_stations_without_pages() {
-    let site = site();
-    let root = site.path();
+/// Where a destination of each kind keeps its claims in `claimable`: the
+/// file, the claim's table header, and the location a problem names.
+const PLACES: [(&str, &str, &str); 2] = [
+    (
+        "entries/0-salt-and-void/entry.toml",
+        "claim",
+        "entries/0-salt-and-void/entry.toml: claim 1",
+    ),
+    (
+        "site/wheel/1-far.toml",
+        "set.station.claim",
+        "site/wheel/1-far.toml: station Water: claim 1",
+    ),
+];
+const WORKING: usize = 0;
+const PAGELESS: usize = 1;
+
+/// A site whose glossary holds one claimed term and one of the site's own,
+/// with its lenses, an entry, and two parts whose stations have no account.
+fn claimable() -> tempfile::TempDir {
+    let s = site();
+    let root = s.path();
+    common::two_parts(root);
+    entry(root, 0, "salt-and-void", "Salt & Void");
     common::glossary(
         root,
-        r#"
-[[term]]
-name = "Bolero"
-forms = ["bolero"]
-definition = "A song form."
-own = true
-"#,
+        &format!("{}\n{}", common::claimed_tonos(), common::CARRIER_SEAL),
     );
-    let at = "site/wheel/0-hub.toml";
-    let hub = std::fs::read_to_string(root.join(at)).unwrap();
-    let station = "seq = 0";
-    assert!(hub.contains(station));
-    for (fields, field, reason) in [
+    common::lenses(root, common::LENSES);
+    common::readings(root, common::CLAIMED_READING);
+    s
+}
+
+/// What the check finds with these claim bodies at the end of a place's
+/// file, which is put back afterwards.
+fn claimed_at(root: &Path, place: usize, bodies: &[&str]) -> Vec<String> {
+    let (file, table, _) = PLACES[place];
+    let before = fs::read_to_string(root.join(file)).unwrap();
+    let mut after = before.clone();
+    for body in bodies {
+        after.push_str(&format!("\n[[{table}]]\n{body}\n"));
+    }
+    write(root, file, &after);
+    let found = problems(root);
+    write(root, file, &before);
+    found
+}
+
+const SOURCE: &str = "source = { cite = \"A made-up book\", at = \"2. Chapter Two\" }";
+const LINKED: &str = "source = { cite = \"A made-up page\", at = \"s.v. cord\", url = \"https://example.org/cord\" }";
+
+#[test]
+fn every_stance_rests_on_its_own_ground() {
+    let s = claimable();
+    let root = s.path();
+    assert_eq!(problems(root), Vec::<String>::new());
+    let valid = [
+        "stance = \"takes\"\nterms = [\"Tonos\"]\nlenses = [\"tension\", \"cord\"]\ntext = \"One.\"".to_owned(),
+        format!("stance = \"takes\"\ntext = \"A print source.\"\n{SOURCE}"),
+        "stance = \"extends\"\nown = true\nterms = [\"Carrier seal\"]\nlenses = [\"cord\"]\ntext = \"Two.\"".to_owned(),
+        "stance = \"sets-aside\"\nterms = [\"Tonos\"]\ntext = \"Three.\"".to_owned(),
+        format!("stance = \"sets-aside\"\ntext = \"Four.\"\n{SOURCE}"),
+        format!("stance = \"sets-aside\"\nown = true\nterms = [\"Carrier seal\"]\ntext = \"Five.\"\n{LINKED}"),
+        "stance = \"figures\"\nown = true\nlenses = [\"cord\"]\ntext = \"A knotted cord\"".to_owned(),
+        format!("stance = \"figures\"\ntext = \"A cited figure\"\n{SOURCE}"),
+    ];
+    let valid: Vec<&str> = valid.iter().map(String::as_str).collect();
+    assert_eq!(claimed_at(root, WORKING, &valid), Vec::<String>::new());
+    // Only a working has code or a recording to bear out a form.
+    let form = "stance = \"figures\"\nform = true\ntext = \"A turning bezel\"";
+    assert_eq!(claimed_at(root, WORKING, &[form]), Vec::<String>::new());
+    assert_eq!(
+        claimed_at(root, PAGELESS, &[form]),
+        [format!(
+            "{}: only a working's claim takes form",
+            PLACES[PAGELESS].2
+        )]
+    );
+
+    let refused: &[(&str, &str)] = &[
         (
-            "concepts = [\"bolero\"]",
-            "concepts",
-            "unknown canonical term",
+            "stance = \"takes\"",
+            "a takes claim names a term or gives a source",
         ),
         (
-            "concepts = [\"Bolero\", \"Bolero\"]",
-            "concepts",
-            "duplicate",
+            "stance = \"takes\"\nterms = [\"Tonos\"]\nown = true",
+            "a takes claim takes no own",
         ),
         (
-            "images = [\"Copper hands\", \"Copper hands\"]",
-            "images",
-            "duplicate",
+            "stance = \"takes\"\nterms = [\"Tonos\"]\nform = true",
+            "only a figures claim takes form",
         ),
-        ("images = [\"\"]", "images", "plain"),
-        ("images = [\"Two\\u2028lines\"]", "images", "plain"),
-        ("images = [\"Two\\u2029lines\"]", "images", "plain"),
-        ("images = [\"*emphasis*\"]", "images", "plain"),
-        ("images = [\"Cafe\\u0301\"]", "images", "NFC"),
-    ] {
-        write(
-            root,
-            at,
-            &hub.replacen(station, &format!("{station}\n{fields}"), 1),
-        );
-        let errors = problems(root);
+        (
+            "stance = \"takes\"\nterms = [\"Carrier seal\"]",
+            "terms: a takes claim names no term of the site's own, as \"Carrier seal\" is",
+        ),
+        (
+            "stance = \"extends\"",
+            "an extends claim is marked own = true",
+        ),
+        ("stance = \"extends\"\nown = false", "own is true or absent"),
+        (
+            "stance = \"sets-aside\"",
+            "a sets-aside claim names a term, gives a source or is marked own = true",
+        ),
+        (
+            "stance = \"sets-aside\"\nown = true\nform = false",
+            "form is true or absent",
+        ),
+        (
+            "stance = \"figures\"",
+            "a figures claim rests on exactly one of form = true, own = true or a source",
+        ),
+        (
+            "stance = \"figures\"\nown = true\nform = true",
+            "a figures claim rests on exactly one of",
+        ),
+        (
+            "stance = \"figures\"\nown = true\nterms = [\"Tonos\"]",
+            "a figures claim names no term",
+        ),
+        (
+            "stance = \"sets-aside\"\nterms = [\"tonos\"]",
+            "terms: unknown canonical term \"tonos\"",
+        ),
+        (
+            "stance = \"sets-aside\"\nterms = [\"Tonos\", \"Tonos\"]",
+            "terms: duplicate term \"Tonos\"",
+        ),
+        (
+            "stance = \"extends\"\nown = true\nlenses = [\"cord\", \"cord\"]",
+            "lenses: duplicate lens \"cord\"",
+        ),
+        (
+            "stance = \"extends\"\nown = true\nlenses = [\"hearth\"]",
+            "lenses: unknown lens \"hearth\"",
+        ),
+        (
+            "stance = \"takes\"\nlenses = [\"cord\"]\nsource = { cite = \"C\", at = \"A\" }",
+            "lenses: a takes claim with no term takes no lens",
+        ),
+        (
+            "stance = \"takes\"\nsource = { cite = \"C\", at = \"A\", url = \"http://example.org\" }",
+            "source: url: is not https",
+        ),
+        (
+            "stance = \"takes\"\nsource = { cite = \"C\", at = \"A\\u2028B\" }",
+            "source: at: must be plain text on one line",
+        ),
+        (
+            "stance = \"takes\"\nsource = { cite = \"Cafe\\u0301\", at = \"A\" }",
+            "source: cite: must be in NFC",
+        ),
+    ];
+    for (i, (body, problem)) in refused.iter().enumerate() {
+        let body = format!("{body}\ntext = \"Refused {i}.\"");
+        let wanted = format!("{}: {problem}", PLACES[WORKING].2);
+        let found = claimed_at(root, WORKING, &[&body]);
         assert!(
-            errors
-                .iter()
-                .any(|e| e.contains(at) && e.contains(field) && e.contains(reason)),
-            "{errors:?}"
+            found.iter().any(|p| p.starts_with(&wanted)),
+            "{wanted:?} not in {found:#?}"
         );
     }
-    for count in [280, 281] {
-        let summary = "é".repeat(count);
-        write(
-            root,
-            at,
-            &hub.replacen(
-                station,
-                &format!(
-                    "{station}\nsummary = \"{summary}\"\nconcepts = [\"Bolero\"]\nimages = []"
-                ),
-                1,
-            ),
-        );
-        let errors = problems(root);
-        if count == 280 {
-            assert!(errors.is_empty(), "{errors:?}");
-        } else {
+    for (text, problem) in [
+        ("\"\"".to_owned(), "must be plain text on one line"),
+        (
+            "\"*Marked* up.\"".to_owned(),
+            "must be plain text on one line",
+        ),
+        (
+            "\"Two\\nlines.\"".to_owned(),
+            "must be plain text on one line",
+        ),
+        (
+            "\"Two\\u2029lines.\"".to_owned(),
+            "must be plain text on one line",
+        ),
+        ("\"Cafe\\u0301.\"".to_owned(), "must be in NFC"),
+        (
+            format!("\"{}\"", "é".repeat(281)),
+            "must have at most 280 characters",
+        ),
+    ] {
+        let body = format!("stance = \"extends\"\nown = true\ntext = {text}");
+        let found = claimed_at(root, PAGELESS, &[&body]);
+        assert_eq!(found, [format!("{}: text: {problem}", PLACES[PAGELESS].2)]);
+    }
+    let longest = format!(
+        "stance = \"extends\"\nown = true\ntext = \"{}\"",
+        "é".repeat(280)
+    );
+    assert_eq!(
+        claimed_at(root, PAGELESS, &[&longest]),
+        Vec::<String>::new()
+    );
+    let twice = "stance = \"extends\"\nown = true\ntext = \"Said again.\"";
+    let found = claimed_at(root, PAGELESS, &[twice, twice]);
+    assert_eq!(
+        found,
+        ["site/wheel/1-far.toml: station Water: claim 2: duplicate claim of one stance and text"]
+    );
+    // The same words under another stance are another claim.
+    let aside = "stance = \"sets-aside\"\nown = true\ntext = \"Said again.\"";
+    assert_eq!(
+        claimed_at(root, PAGELESS, &[twice, aside]),
+        Vec::<String>::new()
+    );
+
+    for (body, problem) in [
+        (
+            "stance = \"likes\"\ntext = \"A.\"",
+            "unknown variant `likes`",
+        ),
+        (
+            "stance = \"figures\"\nown = true\ntext = \"A.\"\nnote = \"x\"",
+            "unknown field `note`",
+        ),
+        (
+            "stance = \"takes\"\ntext = \"A.\"\nsource = { cite = \"C\", at = \"A\", rung = 1 }",
+            "unknown field `rung`",
+        ),
+    ] {
+        let found = claimed_at(root, PAGELESS, &[body]);
+        assert!(found.iter().any(|p| p.contains(problem)), "{found:#?}");
+    }
+    // A source's table may stand under its claim.
+    let tabled =
+        "stance = \"takes\"\ntext = \"A.\"\n[set.station.claim.source]\ncite = \"C\"\nat = \"A\"";
+    assert_eq!(claimed_at(root, PAGELESS, &[tabled]), Vec::<String>::new());
+}
+
+#[test]
+fn a_takes_claims_lenses_are_its_terms_sealed_lenses() {
+    let s = claimable();
+    let root = s.path();
+    // A lens the vocabulary holds and no term the claim names carries.
+    common::lenses(
+        root,
+        &format!(
+            "{}\n[[lens]]\nid = \"water\"\nkind = \"motif\"\nline = \"Water.\"\nown = true\n",
+            common::LENSES
+        ),
+    );
+    let at = PLACES[WORKING].2;
+    let missing =
+        format!("{at}: lenses: no sealed claim of a term it names carries the lens \"water\"");
+    let body = "stance = \"takes\"\nterms = [\"Tonos\"]\nlenses = [\"water\"]\ntext = \"A.\"";
+    let found = claimed_at(root, WORKING, &[body]);
+    assert!(found.contains(&missing), "{found:#?}");
+    // A source beside the term adds no ground for a lens.
+    let body = format!("{body}\n{SOURCE}");
+    let found = claimed_at(root, WORKING, &[&body]);
+    assert!(found.contains(&missing), "{found:#?}");
+    // Another stance's claim is its own word, and need not rest there.
+    let body = "stance = \"extends\"\nown = true\nterms = [\"Tonos\"]\nlenses = [\"water\"]\ntext = \"A.\"";
+    let found = claimed_at(root, WORKING, &[body]);
+    assert!(!found.iter().any(|p| p.starts_with(at)), "{found:#?}");
+}
+
+#[test]
+fn claims_keep_their_shape_where_the_glossary_or_the_lenses_cannot_be_read() {
+    let body = "stance = \"takes\"\nlenses = [\"cord\"]\ntext = \"*A*\"\nsource = { cite = \"C\", at = \"A\" }";
+    for broken in ["site/glossary.toml", "site/lenses.toml"] {
+        let s = claimable();
+        let root = s.path();
+        write(root, broken, "[[broken]\n");
+        let found = claimed_at(root, PAGELESS, &[body]);
+        let at = PLACES[PAGELESS].2;
+        for wanted in [
+            format!("{broken}: "),
+            format!("{at}: text: must be plain text on one line"),
+            format!("{at}: lenses: a takes claim with no term takes no lens"),
+        ] {
             assert!(
-                errors
-                    .iter()
-                    .any(|e| e.contains(at) && e.contains("summary") && e.contains("280")),
-                "{errors:?}"
+                found.iter().any(|p| p.starts_with(&wanted)),
+                "{wanted:?} not in {found:#?}"
             );
         }
+        // Nothing is called unknown by what could not be read.
+        let body = "stance = \"takes\"\nterms = [\"Tonos\"]\nlenses = [\"cord\"]\ntext = \"A.\"";
+        let found = claimed_at(root, PAGELESS, &[body]);
+        assert!(!found.iter().any(|p| p.starts_with(at)), "{found:#?}");
     }
+}
+
+#[test]
+fn claims_compute_concepts_lineages_and_lenses() {
+    use site::destination::DestinationId;
+    let s = claimable();
+    let root = s.path();
+    let path = "entries/0-salt-and-void/entry.toml";
+    let facts = fs::read_to_string(root.join(path)).unwrap();
+    let project = |claims: &str| {
+        write(root, path, &format!("{facts}{claims}"));
+        let checked = check(root).unwrap();
+        let page = checked
+            .destinations
+            .get(&DestinationId::Working("0-salt-and-void".into()))
+            .unwrap();
+        let concepts: Vec<_> = page.concepts().iter().map(|t| t.name.clone()).collect();
+        let lenses: Vec<_> = page.lenses().into_iter().map(str::to_owned).collect();
+        (concepts, page.lineages(), lenses, page.description())
+    };
+    // A term set aside is no concept, its lineage none of the page's, and a
+    // lens there joins nothing.
+    let (concepts, lineages, lenses, description) = project(
+        "[[claim]]\nstance = \"sets-aside\"\nterms = [\"Tonos\"]\nlenses = [\"cord\"]\ntext = \"Not this tension.\"\n",
+    );
+    assert!(concepts.is_empty() && lineages.is_empty() && lenses.is_empty());
+    assert_eq!(description, "A quiet moment. Not this tension.");
+    // Concepts follow the claims' first use of each term, a figure never
+    // leads.
+    let (concepts, lineages, lenses, description) = project(
+        "[[claim]]\nstance = \"figures\"\nown = true\nlenses = [\"cord\"]\ntext = \"A cord\"\n\n[[claim]]\nstance = \"extends\"\nown = true\nterms = [\"Carrier seal\", \"Tonos\"]\ntext = \"The seal takes the tension.\"\n\n[[claim]]\nstance = \"takes\"\nterms = [\"Tonos\"]\nlenses = [\"tension\"]\ntext = \"Tension.\"\n",
+    );
+    assert_eq!(concepts, ["Carrier seal", "Tonos"]);
+    assert_eq!(lineages, ["stoicism"]);
+    assert_eq!(lenses, ["cord", "tension"]);
+    assert_eq!(description, "A quiet moment. The seal takes the tension.");
+}
+
+#[test]
+fn a_gap_names_its_kind_and_its_destination() {
+    let s = site();
+    let root = s.path();
+    let at = "site/concept-gaps.toml";
+    let gap = |kind: &str| {
+        format!("[[gap]]\nkind = \"{kind}\"\npath = \"/wheel/hub/\"\ncandidate = \"A candidate\"\n")
+    };
+    write(
+        root,
+        at,
+        &format!("{}{}{}", gap("concept"), gap("lens"), gap("split")),
+    );
+    let checked = check(root).unwrap();
+    for (i, kind) in ["concept", "lens", "split"].into_iter().enumerate() {
+        let notice = format!(
+            "{at}: gap {}: /wheel/hub/ has a {kind} gap for \"A candidate\"",
+            i + 1
+        );
+        assert!(checked.notices.contains(&notice), "{:#?}", checked.notices);
+    }
+    write(root, at, &format!("{}{}", gap("lens"), gap("lens")));
+    has(root, "duplicate gap");
+    write(root, at, &gap("term"));
+    has(root, "unknown variant `term`");
+    write(root, at, &gap("lens").replace("kind = \"lens\"\n", ""));
+    has(root, "missing field `kind`");
 }
 
 #[test]
@@ -3360,6 +3630,7 @@ fn destination_metadata_projects_wheel_relationships() {
             &checked.entries,
             &checked.philosophy,
             Some(&checked.terms),
+            None,
         );
         let destinations = got.destinations;
         for (slug, expected) in [("east", expected), ("hub", Some("Spirit"))] {
@@ -3392,7 +3663,8 @@ fn destination_metadata_notices_and_errors_are_distinct() {
             .unwrap()
     };
     let at = "site/concept-gaps.toml";
-    let gap = "[[gap]]\npath = \"/wheel/hub/\"\ncandidate = \"A candidate term\"\n";
+    let gap =
+        "[[gap]]\nkind = \"concept\"\npath = \"/wheel/hub/\"\ncandidate = \"A candidate term\"\n";
     write(root, at, gap);
     let output = invoke();
     assert!(output.status.success(), "{:?}", output);
@@ -3411,7 +3683,9 @@ fn destination_metadata_notices_and_errors_are_distinct() {
     write(
         root,
         hub_path,
-        &format!("concepts = [\"A missing concept\"]\n{hub}"),
+        &format!(
+            "{hub}\n[[claim]]\nstance = \"sets-aside\"\nterms = [\"A missing concept\"]\ntext = \"A.\"\n"
+        ),
     );
     let output = invoke();
     assert_eq!(output.status.code(), Some(1));
@@ -3445,7 +3719,7 @@ fn destination_metadata_checks_unshown_records_when_glossary_parsing_fails() {
     write(
         root,
         quarter,
-        &format!("summary = \"*Marked up.*\"\n{text}"),
+        &format!("{text}\n[[claim]]\nstance = \"extends\"\nown = true\ntext = \"*Marked up.*\"\n"),
     );
     let philosophy = "site/copy/philosophy.toml";
     write(
@@ -3456,24 +3730,24 @@ fn destination_metadata_checks_unshown_records_when_glossary_parsing_fails() {
     write(
         root,
         philosophy,
-        "[an-essay]\nline = \"An essay's line.\"\nconcepts = [\"A missing concept\"]\nimages = [\"\"]\n",
+        "[an-essay]\nline = \"An essay's line.\"\n[[an-essay.claim]]\nstance = \"sets-aside\"\nterms = [\"A missing concept\"]\ntext = \"\"\n",
     );
     write(
         root,
         "site/concept-gaps.toml",
-        "[[gap]]\npath = \"/no-destination/\"\ncandidate = \"A candidate term\"\n",
+        "[[gap]]\nkind = \"concept\"\npath = \"/no-destination/\"\ncandidate = \"A candidate term\"\n",
     );
     has(
         root,
-        "site/copy/philosophy.toml: an-essay: concepts: unknown canonical term",
+        "site/copy/philosophy.toml: an-essay: claim 1: terms: unknown canonical term",
     );
 
     write(root, "site/glossary.toml", "[[term]\n");
     let errors = problems(root);
     for wanted in [
         "site/glossary.toml:",
-        "site/wheel/1-east.toml: summary: must be plain text",
-        "site/copy/philosophy.toml: an-essay: images: must be plain text",
+        "site/wheel/1-east.toml: claim 1: text: must be plain text",
+        "site/copy/philosophy.toml: an-essay: claim 1: text: must be plain text",
         "site/concept-gaps.toml: gap 1: unknown destination path",
     ] {
         assert!(
@@ -3497,7 +3771,7 @@ fn destination_metadata_style_and_unshown_text_take_the_voice_check() {
     common::fact(
         root,
         "0-salt-and-void",
-        "summary = \"A zorps.\"\nimages = [\"A zorps.\"]",
+        "[[claim]]\nstance = \"figures\"\nform = true\ntext = \"A zorps.\"",
     );
     common::song(root, "0-salt-and-void", None);
     let at = "entries/0-salt-and-void/entry.toml";
@@ -3511,10 +3785,35 @@ fn destination_metadata_style_and_unshown_text_take_the_voice_check() {
     write(
         root,
         "site/copy/philosophy.toml",
-        "[an-essay]\nline = \"A zorps.\"\n",
+        "[an-essay]\nline = \"A zorps.\"\n[[an-essay.claim]]\nstance = \"extends\"\nown = true\ntext = \"A zorps.\"\n",
+    );
+    // A station with no page has its claims read all the same.
+    let station = "site/wheel/4-north.toml";
+    let north = fs::read_to_string(root.join(station)).unwrap();
+    write(
+        root,
+        station,
+        &format!(
+            "{north}\n[[seed]]\nname = \"Made\"\n\n[[set]]\n\n[[set.station]]\nname = \"Pageless\"\n[[set.station.claim]]\nstance = \"extends\"\nown = true\ntext = \"A zorps.\"\n"
+        ),
+    );
+    write(
+        root,
+        "site/wheel/3-west.toml",
+        &format!(
+            "{}\n[[claim]]\nstance = \"extends\"\nown = true\ntext = \"A zorps.\"\n",
+            fs::read_to_string(root.join("site/wheel/3-west.toml")).unwrap()
+        ),
     );
     let errors = problems(root);
-    for field in ["summary", "images", "song.style", "an-essay: line"] {
+    for field in [
+        "entry.toml: claim 1: text",
+        "song.style",
+        "an-essay: line",
+        "an-essay: claim 1: text",
+        "4-north.toml: station Pageless: claim 1: text",
+        "3-west.toml: claim 1: text",
+    ] {
         assert!(
             errors
                 .iter()
@@ -3570,21 +3869,22 @@ fn destination_metadata_lineage_follows_resolved_concepts_in_glossary_order() {
         (vec![&own.name], "", vec![], false),
         (vec![], "tags = [\"lineage:spare\"]\n", vec![], false),
     ] {
-        write(
-            root,
-            path,
-            &format!(
-                "{entry}{tags}concepts = {}\n",
+        let claim = if concepts.is_empty() {
+            String::new()
+        } else {
+            format!(
+                "[[claim]]\nstance = \"extends\"\nown = true\ntext = \"A claim.\"\nterms = {}\n",
                 serde_json::to_string(&concepts).unwrap()
-            ),
-        );
+            )
+        };
+        write(root, path, &format!("{entry}{tags}{claim}"));
         let got = check(root).unwrap();
         let page = got
             .destinations
             .get(&DestinationId::Working("0-salt-and-void".into()))
             .unwrap();
         assert_eq!(page.lineages(), expected);
-        for (record, name) in page.concepts.iter().zip(&concepts) {
+        for (record, name) in page.concepts().into_iter().zip(&concepts) {
             let term = terms.iter().find(|term| &term.name == *name).unwrap();
             assert_eq!(record.anchor, term.anchor());
             assert_eq!(record.own, term.own == Some(true));
@@ -3637,7 +3937,7 @@ fn destination_metadata_operations_follow_the_braided_headings() {
     for (set, canonical) in hub.facts.sets.iter_mut().skip(2).zip(numbered) {
         set.operation = canonical.map(str::to_owned);
     }
-    let got = destination::resolve(&parts, &[], &philosophy, Some(&terms));
+    let got = destination::resolve(&parts, &[], &philosophy, Some(&terms), None);
     assert!(got.problems.is_empty(), "{:?}", got.problems);
     assert_eq!(
         got.notices
@@ -3675,7 +3975,7 @@ fn destination_metadata_operations_follow_the_braided_headings() {
     ] {
         let changes = &mut parts[0].facts.sets[set];
         let saved = changes.operation.replace(name.to_owned());
-        let got = destination::resolve(&parts, &[], &philosophy, Some(&terms));
+        let got = destination::resolve(&parts, &[], &philosophy, Some(&terms), None);
         assert!(
             got.problems
                 .iter()
@@ -3686,7 +3986,7 @@ fn destination_metadata_operations_follow_the_braided_headings() {
         parts[0].facts.sets[set].operation = saved;
     }
     parts[0].facts.sets[12].group = Some("A standalone set".into());
-    let got = destination::resolve(&parts, &[], &philosophy, Some(&terms));
+    let got = destination::resolve(&parts, &[], &philosophy, Some(&terms), None);
     assert!(
         got.problems
             .iter()

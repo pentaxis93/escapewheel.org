@@ -1,9 +1,6 @@
 number = 9
 name = "Sinew"
 line = "The whole body joined in exertion."
-summary = "Sinew gives Vyāna’s coordinated exertion the form of a bow drawn across an ivory dial. The limbs flex and the cord shortens together, between two gauges for pulse and steps."
-images = ["Six slotted bronze bezel screws", "Twelve bronze arcs around the dial", "Cinnabar bow limbs and draw cord"]
-concepts = ["Vāyus", "Pañca-kośa", "Sandhi", "Vīryavanti karmāṇi", "Letter wheel", "Passive Kinetic Somatic Loop"]
 face = "sinew"
 published = 2026-12-17
 corrected = 2026-12-22

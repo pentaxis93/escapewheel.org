@@ -14,7 +14,7 @@ use unicode_normalization::char::is_combining_mark;
 use crate::check::{self, date};
 use crate::destination::{
     Destination, DestinationId, DestinationKind, Destinations, STATION_INDEX, StrandPosition,
-    entry_path, part_path, station_path,
+    compose, entry_path, part_path, station_path,
 };
 use crate::dial;
 use crate::door::{Block, RowKind, Welcome};
@@ -24,8 +24,8 @@ use crate::output;
 use crate::package;
 use crate::served;
 use crate::source::{
-    self, Apart, Entry, Essay, Face, Facet, Layers, Part, Set, Settings, Song, Station, Term,
-    Words, json_escape,
+    self, Apart, Entry, Essay, Face, Facet, Layers, Part, Set, Settings, Song, Stance, Station,
+    Term, Words, json_escape,
 };
 
 /// The file that marks a directory as one `site render` made.
@@ -2275,7 +2275,8 @@ struct HomeCard<'a> {
     kicker: Option<String>,
     breath_class: Option<&'static str>,
     theme: Option<&'a str>,
-    summary: Option<&'a str>,
+    /// The compact phrase and the lead claim, as one paragraph.
+    body: Option<String>,
     footing: Vec<String>,
     song: Option<HomeCardSong>,
 }
@@ -2299,11 +2300,12 @@ fn folded_name(text: &str) -> String {
 fn home_touchstones(page: &Destination) -> Option<String> {
     let title = folded_name(&page.title);
     let touchstones: Vec<_> = page
-        .images
+        .claims
         .iter()
-        .map(String::as_str)
+        .filter(|claim| claim.stance == Stance::Figures)
+        .map(|claim| claim.text.as_str())
         .chain(
-            page.concepts
+            page.concepts()
                 .iter()
                 .map(|term| term.name.as_str())
                 .filter(|name| folded_name(name) != title),
@@ -2335,7 +2337,7 @@ impl<'a> HomeCards<'a> {
             kicker: None,
             breath_class: None,
             theme: None,
-            summary: Some(page.summary.as_str()).filter(|summary| !summary.is_empty()),
+            body: Some(page.description()).filter(|body| !body.is_empty()),
             footing: Vec::new(),
             song: None,
         };
@@ -2409,9 +2411,11 @@ impl<'a> HomeCards<'a> {
                     None => domain.label.clone(),
                 });
                 card.theme = Some(&domain.theme);
-                card.summary = card
-                    .summary
-                    .filter(|summary| *summary != domain.theme.as_str());
+                // The theme stands above in italic, so a compact phrase
+                // that only repeats it is left out.
+                let compact = Some(page.compact.as_str()).filter(|line| *line != domain.theme);
+                card.body = Some(compose(compact.unwrap_or_default(), page.lead()))
+                    .filter(|body| !body.is_empty());
                 card.footing.push(if domain.seeds.is_empty() {
                     format!(
                         "{} · {}",
@@ -2524,13 +2528,9 @@ impl HomeCard<'_> {
             );
             lines.push(format!("*{}*", door_text(theme)));
         }
-        if let Some(summary) = self.summary {
-            let _ = writeln!(
-                html,
-                "<p class=\"home-card-summary\">{}</p>",
-                escape(summary)
-            );
-            lines.push(door_line(summary));
+        if let Some(body) = &self.body {
+            let _ = writeln!(html, "<p class=\"home-card-summary\">{}</p>", escape(body));
+            lines.push(door_line(body));
         }
         if working {
             html.push_str("</div>\n");
@@ -4360,7 +4360,10 @@ mod twin {
             let _ = writeln!(
                 out,
                 "- [{} · {}]({origin}{}index.md): {}",
-                part.facts.label, page.title, page.path, page.summary
+                part.facts.label,
+                page.title,
+                page.path,
+                page.description()
             );
         }
         let _ = writeln!(
@@ -4376,7 +4379,9 @@ mod twin {
             let _ = writeln!(
                 out,
                 "- [{}]({origin}{}index.md): {}",
-                page.title, page.path, page.summary
+                page.title,
+                page.path,
+                page.description()
             );
         }
         let mut stations = destinations.station_pages().peekable();
@@ -4389,7 +4394,7 @@ mod twin {
             for (seq, page) in stations {
                 let path = format!("{origin}{}index.md", page.path);
                 let link = station_md(&station_title(seq, &page.title), &path);
-                let _ = writeln!(out, "- {link}: {}", page.summary);
+                let _ = writeln!(out, "- {link}: {}", page.description());
             }
         }
         if !entries.is_empty() {
@@ -4401,7 +4406,7 @@ mod twin {
                     "- [{}]({origin}{}index.md): {}",
                     named(entry, parts).1,
                     page.path,
-                    page.summary
+                    page.description()
                 );
             }
         }
@@ -5288,7 +5293,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             &Page {
                 path,
                 title: &title,
-                description: &page.summary,
+                description: &page.description(),
                 card: home_card,
                 twin: true,
                 part: Some(path),
@@ -5325,7 +5330,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                         "{} · escapewheel.org",
                         station_title(seq, &destination.title)
                     ),
-                    description: &destination.summary,
+                    description: &destination.description(),
                     card: home_card,
                     twin: true,
                     part: Some(&part_path(part)),
@@ -5409,7 +5414,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             &Page {
                 path: &page.path,
                 title: &format!("{} · escapewheel.org", page.title),
-                description: &page.summary,
+                description: &page.description(),
                 card: home_card,
                 twin: true,
                 ..Page::default()
