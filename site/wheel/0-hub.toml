@@ -4,14 +4,15 @@ element = "Spirit"
 theme = "Clearing and ignition"
 line = "Clearing and ignition"
 
-[[set]]
-group = "The apex"
-heading = "Clearing"
+[[pass]]
+name = "The apex"
+apex = true
 sign = "Spare · {}"
 
-[[set.station]]
+[[pass.station]]
 name = "Banishing"
-seq = 0
+slug = "banishing"
+track = "clearing"
 line = "The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns."
 caption = "A clear place for the work to begin."
 text = '''
@@ -28,14 +29,10 @@ Wheel’s zero point at the beginning and again on its return.
 '''
 faces = ["salt-and-void", "isobar", "azimuth"]
 
-[[set]]
-group = "The apex"
-heading = "Charging"
-sign = "Spare · {}"
-
-[[set.station]]
+[[pass.station]]
 name = "Strength"
-seq = 1
+slug = "strength"
+track = "charging"
 line = "Embodied vitality and immediate presence. The fuel the four Quarters clarify, direct, flow, and ground."
 caption = "The poised strength of a living body."
 text = '''
@@ -49,65 +46,17 @@ strength into their different uses.
 '''
 faces = ["panthera", "marrow", "quick"]
 
-[[set]]
-group = "Pass 1 · The body"
-text = "Vitality, and the body’s autonomic repair."
-heading = "Clearing, by solve"
-sign = "Solve · {}"
-
-[[set.station]]
-name = "Calcination"
-seq = 2
-line = "Burning off excess heat, friction, and presiding obsession."
-caption = "The heat that burns through a fixation."
-text = '''
-In Martin Ruland’s [*Lexicon of Alchemy*,
-‘Calcinatio’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Calcination%20of%20Bodies%20is%20Combustion),
-strong heat reduces matter to calx. The Wheel borrows that image for the
-first station of [solve](/glossary/#solve). Calcination names an old
-fixation burning itself out and leaving whatever still has to be worked
-with.
-'''
-faces = ["datum-zero", "calx"]
-
-[[set.station]]
-name = "Dissolution"
-seq = 4
-line = "Melting chronic bracing, armor, and fixed structure."
-caption = "The softening of a long-held brace."
-text = '''
-Martin Ruland’s [*Lexicon of Alchemy*, ‘Balneum Maris or
-Mariae’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=BALNEUM%20MARIS%20or%20MARIAE)
-gives dissolution in warm water as one sense of the alchemist’s bath of
-Mary. That bath gives the Wheel its image for Dissolution in the body’s
-[solve](/glossary/#solve). The station names the quiet yielding of what has
-been held rigid.
-'''
-faces = ["meniscus", "lamina"]
-
-[[set.station]]
-name = "Separation"
-seq = 6
-line = "Discriminating clean signal from residual noise and stagnation."
-caption = "The useful part, drawn clear of the residue."
-text = '''
-In the entries for [‘Segregatio’ and ‘Separatio
-Elementorum’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Separation%20of%20a%20Composite%20Substance%20into%20its%20Elements),
-Martin Ruland’s *Lexicon of Alchemy* describes the portions of a mixture
-standing apart after separation. Separation closes the body’s
-[solve](/glossary/#solve) in the Wheel. The station names the parting of
-what is worth keeping from what is left over.
-'''
-faces = ["cupel", "interval"]
-
-[[set]]
-group = "Pass 1 · The body"
-heading = "Charging, by the five vāyus"
+[[pass]]
+name = "Pass 1 · The vāyus"
+tradition = "Yogic vital winds"
+text = "Vital flow, and the body’s autonomic homeostasis."
+operations = ["Vāyus"]
 sign = "{} vāyu"
 
-[[set.station]]
+[[pass.station]]
 name = "Prāṇa"
-seq = 3
+slug = "prana"
+track = "charging"
 line = "Clean intake: breath, and vitality restored."
 caption = "Breath and the ease of taking in."
 text = '''
@@ -120,9 +69,10 @@ breath or of an impression through the senses.
 '''
 faces = ["tide-basin", "diastole", "gossamer"]
 
-[[set.station]]
+[[pass.station]]
 name = "Apāna"
-seq = 5
+slug = "apana"
+track = "clearing"
 line = "Grounding downward, and full release."
 caption = "A downward letting go."
 text = '''
@@ -138,9 +88,10 @@ of what is spent and of what is brought forth.
 '''
 faces = ["nadir", "efflux", "cradle"]
 
-[[set.station]]
+[[pass.station]]
 name = "Samāna"
-seq = 7
+slug = "samana"
+track = "third-force"
 line = "Assimilation, equilibrium, and quiet internal repair."
 caption = "Nourishment gathered at the body’s center."
 text = '''
@@ -156,9 +107,10 @@ own.
 '''
 faces = ["athanor", "tincture", "tryst"]
 
-[[set.station]]
+[[pass.station]]
 name = "Udāna"
-seq = 8
+slug = "udana"
+track = "charging"
 line = "Effortless upward carriage, clear expression, and unforced projection."
 caption = "An easy rise into voice and gesture."
 text = '''
@@ -172,9 +124,10 @@ a voice carrying clearly and without strain.
 '''
 faces = ["thermal", "camber", "tact"]
 
-[[set.station]]
+[[pass.station]]
 name = "Vyāna"
-seq = 9
+slug = "vyana"
+track = "third-force"
 line = "Unobstructed pervasive circulation, whole-body coherence, and sustained homeostasis."
 caption = "Vitality through the whole body."
 text = '''
@@ -187,14 +140,147 @@ to one whole.
 '''
 faces = ["perfusion", "sinew"]
 
-[[set]]
-group = "Pass 2 · The mind"
-text = "Attention, without lust of result."
-heading = "Clearing, by the vimokkhamukha"
+[[pass]]
+name = "Pass 2 · Alchemy"
+tradition = "Solve et coagula"
+text = "Dissolving what has hardened, and fixing what has been refined."
+operations = ["Solve", "Coagula"]
+sign = "Alchemy · {}"
 
-[[set.station]]
+[[pass.station]]
+name = "Calcination"
+slug = "calcination"
+track = "clearing"
+sign = "Solve · {}"
+line = "Burning off excess heat, friction, and presiding obsession."
+caption = "The heat that burns through a fixation."
+text = '''
+In Martin Ruland’s [*Lexicon of Alchemy*,
+‘Calcinatio’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Calcination%20of%20Bodies%20is%20Combustion),
+strong heat reduces matter to calx. The Wheel borrows that image for the
+first station of [solve](/glossary/#solve). Calcination names an old
+fixation burning itself out and leaving whatever still has to be worked
+with.
+'''
+faces = ["datum-zero", "calx"]
+
+[[pass.station]]
+name = "Dissolution"
+slug = "dissolution"
+track = "clearing"
+sign = "Solve · {}"
+line = "Melting chronic bracing, armor, and fixed structure."
+caption = "The softening of a long-held brace."
+text = '''
+Martin Ruland’s [*Lexicon of Alchemy*, ‘Balneum Maris or
+Mariae’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=BALNEUM%20MARIS%20or%20MARIAE)
+gives dissolution in warm water as one sense of the alchemist’s bath of
+Mary. That bath gives the Wheel its image for Dissolution in the body’s
+[solve](/glossary/#solve). The station names the quiet yielding of what has
+been held rigid.
+'''
+faces = ["meniscus", "lamina"]
+
+[[pass.station]]
+name = "Separation"
+slug = "separation"
+track = "clearing"
+sign = "Solve · {}"
+line = "Discriminating clean signal from residual noise and stagnation."
+caption = "The useful part, drawn clear of the residue."
+text = '''
+In the entries for [‘Segregatio’ and ‘Separatio
+Elementorum’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Separation%20of%20a%20Composite%20Substance%20into%20its%20Elements),
+Martin Ruland’s *Lexicon of Alchemy* describes the portions of a mixture
+standing apart after separation. Separation closes the body’s
+[solve](/glossary/#solve) in the Wheel. The station names the parting of
+what is worth keeping from what is left over.
+'''
+faces = ["cupel", "interval"]
+
+[[pass.station]]
+name = "Conjunction"
+slug = "conjunction"
+track = "third-force"
+sign = "Coagula · {}"
+line = "Bringing the parted elements into one working union."
+caption = "The separated parts joined into one whole."
+text = '''
+In Martin Ruland’s [*Lexicon of Alchemy*,
+‘Coadunatio’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Elaboration%2C%20by%20which%20things),
+elaboration unites things that have been separated, and Ruland traces to it
+the philosophers’ dogma that the art consists in solution and coagulation.
+
+The Wheel borrows that joining to open the [coagula](/glossary/#coagula)
+half of alchemy’s pass. Conjunction names the meeting of what Separation
+parted, held in a new relation without collapsing either side back into the
+old mixture.
+'''
+
+[[pass.station]]
+name = "Fermentation"
+slug = "fermentation"
+track = "charging"
+sign = "Coagula · {}"
+line = "Introducing a living catalyst that works through the whole mass."
+caption = "A leaven working through the whole mass."
+text = '''
+Martin Ruland’s [*Lexicon of Alchemy*, ‘Fermentatio’ and
+‘Fermentum’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=The%20Exaltation%20of%20a%20Matter)
+defines fermentation as the exaltation of a matter into its essential part
+by a ferment that penetrates the entire mass, and calls the ferment a
+leaven that makes the body spongy.
+
+In the [coagula](/glossary/#coagula) sequence of the Hub, the Wheel borrows
+that leavening as the pass’s catalytic charge. Fermentation names the entry
+of a fresh impulse that reorganizes the joined substance from within.
+'''
+
+[[pass.station]]
+name = "Distillation"
+slug = "distillation"
+track = "third-force"
+sign = "Coagula · {}"
+line = "Raising the subtler essence in repeated cycles until what remains runs clear."
+caption = "Repeated elevation that refines the essence."
+text = '''
+Martin Ruland’s [‘Destillatio’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=the%20essence%20is%20extracted)
+describes the extraction of an essence in liquid form. His
+[‘Distillatio’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Distilling%2C%20Humid%20Elevation)
+describes subtler parts rising, condensing, and passing in drops into
+another vessel.
+
+The Wheel reads that ascent and return as a cycle in the third station
+of [coagula](/glossary/#coagula). Distillation names the repeated
+refining that clarifies a rising charge while keeping its body.
+'''
+
+[[pass.station]]
+name = "Coagulation"
+slug = "coagulation"
+track = "charging"
+sign = "Coagula · {}"
+line = "Fixing volatile insight into a durable, embodied form."
+caption = "What was fluid settled into durable form."
+text = '''
+Martin Ruland’s [‘Coagulation’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=the%20condensation%20from%20a%20tenuous)
+describes matter changing from a fluid consistency to a solid state.
+
+Coagulation closes Pass 2 and its [coagula](/glossary/#coagula) sequence in
+the Wheel. The station names the settling of what was dissolved, joined,
+leavened, and refined into a structure that holds its shape.
+'''
+
+[[pass]]
+name = "Pass 3 · The mind"
+tradition = "Buddhism"
+text = "Attention, without lust of result."
+operations = ["Vimokkhamukha", "Iddhipāda"]
+
+[[pass.station]]
 name = "Suññatā"
-seq = 10
+slug = "sunnata"
+track = "clearing"
 line = "Emptiness: dissolving fixed identity and the ownership of the vessel."
 caption = "Experience without a fixed owner."
 text = '''
@@ -207,9 +293,10 @@ names experience with the claim of ownership set aside.
 '''
 faces = ["diaphane"]
 
-[[set.station]]
+[[pass.station]]
 name = "Animitta"
-seq = 12
+slug = "animitta"
+track = "clearing"
 line = "Signlessness: dropping labels, narratives, and projections."
 caption = "Attention free of its usual labels."
 text = '''
@@ -221,9 +308,10 @@ gateways to liberation](/glossary/#vimokkhamukha). Here signlessness names
 an impression left free of the label or story usually attached to it.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Appaṇihita"
-seq = 14
+slug = "appanihita"
+track = "clearing"
 line = "Wishlessness: no grasping after a result."
 caption = "Room for an outcome to remain open."
 text = '''
@@ -236,13 +324,10 @@ clearing strand with attention that can stay with the work while the result
 remains open.
 '''
 
-[[set]]
-group = "Pass 2 · The mind"
-heading = "Charging, by the iddhipāda"
-
-[[set.station]]
+[[pass.station]]
 name = "Chanda"
-seq = 11
+slug = "chanda"
+track = "charging"
 line = "Will: the impulse before action."
 caption = "The willingness that begins an action."
 text = '''
@@ -254,9 +339,10 @@ charging strand in the Wheel with the first willingness to act, before an
 action has taken shape.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Viriya"
-seq = 13
+slug = "viriya"
+track = "charging"
 line = "Energy: raw drive."
 caption = "The energy behind an effort."
 text = '''
@@ -268,9 +354,10 @@ the Wheel’s pass of the mind, Viriya names the drive in an effort as it
 starts to take shape.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Citta"
-seq = 15
+slug = "citta"
+track = "third-force"
 line = "Mind: unbroken attention that holds the charge."
 caption = "Attention gathered around one thing."
 text = '''
@@ -282,9 +369,10 @@ power](/glossary/#iddhipada). The Wheel takes Citta as the mind in its power
 to stay with one thing. Its place is among the charges of the mind’s pass.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Vīmaṃsā"
-seq = 16
+slug = "vimamsa"
+track = "charging"
 line = "Investigation: live discernment steering the force."
 caption = "Inquiry that guides the effort."
 text = '''
@@ -296,14 +384,16 @@ the Wheel, Vīmaṃsā closes the pass of the mind. It names the investigation
 that gives steady attention a direction.
 '''
 
-[[set]]
-group = "Pass 3 · Agency"
+[[pass]]
+name = "Pass 4 · Agency"
+tradition = "Stoicism"
 text = "Sovereignty, and nerve that holds under load."
-heading = "Clearing, by the Stoics' calm"
+operations = ["Tonos"]
 
-[[set.station]]
+[[pass.station]]
 name = "Epochē"
-seq = 17
+slug = "epoche"
+track = "clearing"
 line = "Withholding of assent: the reflex to interpret, arrested."
 caption = "A pause before an impression becomes a judgment."
 text = '''
@@ -316,9 +406,10 @@ as the response to uncertainty in [*Discourses*
 assent is still withheld.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Apatheia"
-seq = 19
+slug = "apatheia"
+track = "clearing"
 line = "Freedom from compulsive passion."
 caption = "Freedom from the pull of compulsive feeling."
 text = '''
@@ -330,9 +421,10 @@ strand of agency. The station names the space between a feeling and being
 carried away by it.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Ataraxia"
-seq = 21
+slug = "ataraxia"
+track = "clearing"
 line = "Imperturbability: a surface that pressure does not disturb."
 caption = "Composure amid disturbance."
 text = '''
@@ -345,13 +437,10 @@ Ataraxia the last place in the [clearing](/glossary/#clearing) strand of
 agency. It names the composure that holds while events continue around it.
 '''
 
-[[set]]
-group = "Pass 3 · Agency"
-heading = "Charging, by tonos"
-
-[[set.station]]
+[[pass.station]]
 name = "Prohairesis"
-seq = 18
+slug = "prohairesis"
+track = "charging"
 line = "Sovereign choice: the seat of agency no one else can take."
 caption = "The choice that remains one’s own."
 text = '''
@@ -364,9 +453,10 @@ the choice that is still one’s own when circumstances have already set the
 terms.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Tonos"
-seq = 20
+slug = "tonos"
+track = "third-force"
 line = "Tensile vitality: living cohesion and strength."
 caption = "The tension that holds a living whole together."
 text = '''
@@ -379,9 +469,10 @@ physics](https://iep.utm.edu/stoicmind/#SH2b). The Wheel borrows it for the
 strength of a whole body holding together under load.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Prosochē"
-seq = 22
+slug = "prosoche"
+track = "third-force"
 line = "Vigilant presence in the immediate instant."
 caption = "Attention to the act at hand."
 text = '''
@@ -394,9 +485,10 @@ Wheel’s place for that quality of attention in the
 already at hand.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Andreia"
-seq = 23
+slug = "andreia"
+track = "charging"
 line = "Courage: stepping into friction without flinching."
 caption = "Courage to act when the choice is difficult."
 text = '''
@@ -408,14 +500,16 @@ of, and what is indifferent. The Wheel closes the
 to act on a choice when it meets resistance.
 '''
 
-[[set]]
-group = "Pass 4 · The heart-will"
+[[pass]]
+name = "Pass 5 · The heart-will"
+tradition = "Sufism"
 text = "Warm, certain will, and endurance."
-heading = "Clearing, by takhliya"
+operations = ["Takhliya", "Taḥliya"]
 
-[[set.station]]
+[[pass.station]]
 name = "Tawba"
-seq = 24
+slug = "tawba"
+track = "clearing"
 line = "Turning: dropping stale momentum and reorienting."
 caption = "The turn away from an old course."
 text = '''
@@ -428,9 +522,10 @@ The Wheel borrows the change of direction for Tawba, the first station of
 [takhliya](/glossary/#takhliya), the fourth pass’s clearing strand.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Zuhd"
-seq = 26
+slug = "zuhd"
+track = "clearing"
 line = "Renunciation: loosening the grip on outcomes."
 caption = "A looser hold on outcomes."
 text = '''
@@ -444,9 +539,10 @@ The Hub takes that inward release into its fourth pass. On the
 that outcomes have on the heart.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Ṣamt"
-seq = 28
+slug = "samt"
+track = "clearing"
 line = "Inner silence."
 caption = "The quiet of heart and mind."
 text = '''
@@ -461,9 +557,10 @@ strand. Ṣamt gives the fourth pass its station of quiet before the clearing
 closes at Fanāʼ.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Fanāʼ"
-seq = 30
+slug = "fana"
+track = "clearing"
 line = "Annihilation: the extinction of the false self."
 caption = "The old sense of self falling away."
 text = '''
@@ -478,13 +575,10 @@ the Hub, the borrowed name stands for the falling away of a false sense of
 self.
 '''
 
-[[set]]
-group = "Pass 4 · The heart-will"
-heading = "Charging, by taḥliya"
-
-[[set.station]]
+[[pass.station]]
 name = "Himma"
-seq = 25
+slug = "himma"
+track = "charging"
 line = "The heart's creative will."
 caption = "The heart’s resolve taking shape."
 text = '''
@@ -499,9 +593,10 @@ opens the Hub’s [taḥliya](/glossary/#tahliya), the charging strand of Pass
 station of resolve.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Dhikr"
-seq = 27
+slug = "dhikr"
+track = "charging"
 line = "Unbroken, rhythmic remembrance."
 caption = "Remembrance kept alive."
 text = '''
@@ -515,9 +610,10 @@ The Hub takes the constancy of remembrance into its
 remembrance held in a recurring rhythm.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Ṣabr"
-seq = 29
+slug = "sabr"
+track = "charging"
 line = "Steadfastness: holding high voltage under load."
 caption = "Steadiness through hardship."
 text = '''
@@ -530,9 +626,10 @@ The fourth pass borrows that endurance as steadfastness. Ṣabr stands on the
 [taḥliya](/glossary/#tahliya) strand between remembrance and certainty.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Yaqīn"
-seq = 31
+slug = "yaqin"
+track = "charging"
 line = "Certainty."
 caption = "Certainty that holds steady."
 text = '''
@@ -546,14 +643,16 @@ the [taḥliya](/glossary/#tahliya) strand as the certainty of the heart’s
 will.
 '''
 
-[[set]]
-group = "Pass 5 · Unshakable power"
+[[pass]]
+name = "Pass 6 · Unshakable power"
+tradition = "Buddhism"
 text = "The faculties made unshakable, at the threshold of jhāna."
-heading = "Clearing, by abandoning the nīvaraṇa"
+operations = ["Nīvaraṇa", "Bala"]
 
-[[set.station]]
+[[pass.station]]
 name = "Kāmacchanda"
-seq = 32
+slug = "kamacchanda"
+track = "clearing"
 line = "Sensual desire: the appetite that draws attention out through the senses, relinquished."
 caption = "The pull of sensual desire loosening."
 text = '''
@@ -567,9 +666,10 @@ station names the release of the first of the five
 [hindrances](/glossary/#nivarana).
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Byāpāda"
-seq = 34
+slug = "byapada"
+track = "clearing"
 line = "Ill will: aversion, resentment, and the bracing against what is present, let go."
 caption = "The release of ill will."
 text = '''
@@ -582,9 +682,10 @@ In the Hub, Byāpāda names the release of hostility, the second of the five
 strand.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Thīna-middha"
-seq = 36
+slug = "thina-middha"
+track = "clearing"
 line = "Sloth and torpor: the mind's dullness and the body's heaviness, dispelled."
 caption = "Dullness and drowsiness lifting."
 text = '''
@@ -597,9 +698,10 @@ In the Hub, the third of the five [hindrances](/glossary/#nivarana) to be
 relinquished is this combination of mental dullness and bodily heaviness.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Uddhacca-kukkucca"
-seq = 38
+slug = "uddhacca-kukkucca"
+track = "clearing"
 line = "Restlessness and worry: agitation and circling remorse, stilled."
 caption = "Agitation and remorse settling."
 text = '''
@@ -612,9 +714,10 @@ On the fifth pass’s clearing strand, the Hub takes the settling of agitation
 and remorse as the release of the fourth [hindrance](/glossary/#nivarana).
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Vicikicchā"
-seq = 40
+slug = "vicikiccha"
+track = "clearing"
 line = "Doubt: the wavering that will not commit, cut through."
 caption = "The wavering of doubt at rest."
 text = '''
@@ -627,13 +730,10 @@ Hub closes the fifth pass’s clearing strand with the letting go of its
 wavering.
 '''
 
-[[set]]
-group = "Pass 5 · Unshakable power"
-heading = "Charging, by the bala"
-
-[[set.station]]
+[[pass.station]]
 name = "Saddhā"
-seq = 33
+slug = "saddha"
+track = "charging"
 line = "Confidence: verified trust, which neither believes blindly nor wavers."
 caption = "Confidence that holds firm."
 text = '''
@@ -645,10 +745,10 @@ The Hub borrows the term for confidence, the first of the five
 [powers](/glossary/#bala) on the fifth pass’s charging strand.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Viriya"
-anchor = "viriya-bala"
-seq = 35
+slug = "viriya-bala"
+track = "charging"
 line = "Vigor: sustained effort that renews itself, and that no torpor brings down."
 caption = "Effort that keeps its strength."
 text = '''
@@ -662,9 +762,10 @@ as vigor in the fifth pass, one of the five [powers](/glossary/#bala) on its
 charging strand.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Sati"
-seq = 37
+slug = "sati"
+track = "third-force"
 line = "Mindfulness: unbroken presence at the sense doors, meeting attraction and aversion before they bind."
 caption = "Steady attention at the senses."
 text = '''
@@ -678,9 +779,10 @@ fifth pass. Here the borrowed term names attention that stays with what is
 sensed as attraction or aversion arises.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Samādhi"
-seq = 39
+slug = "samadhi"
+track = "charging"
 line = "Collectedness: the mind unified and tranquil, which nothing scatters."
 caption = "The mind gathered and still."
 text = '''
@@ -694,9 +796,10 @@ The Wheel borrows Samādhi as collectedness, the fourth of the five
 [powers](/glossary/#bala) on the fifth pass’s charging strand.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Paññā"
-seq = 41
+slug = "panna"
+track = "third-force"
 line = "Wisdom: direct discernment, which cuts distortion at its root."
 caption = "Direct discernment."
 text = '''
@@ -709,14 +812,16 @@ completes the fifth pass and its charging strand of five
 [powers](/glossary/#bala).
 '''
 
-[[set]]
-group = "Pass 6 · The pulse"
+[[pass]]
+name = "Pass 7 · The pulse"
+tradition = "Kashmir Śaivism"
 text = "The interval, and the instant at which stillness pulses into movement."
-heading = "Clearing, by madhya"
+operations = ["Madhya", "Spanda"]
 
-[[set.station]]
+[[pass.station]]
 name = "The gap between breaths"
-seq = 42
+slug = "the-gap-between-breaths"
+track = "clearing"
 line = "The pause at the turn between inhaling and exhaling."
 caption = "The pause where the breath turns."
 text = '''
@@ -730,9 +835,26 @@ The Wheel takes the turn of the breath as its first instance of
 [*madhya*](/glossary/#madhya), the interval between movements.
 '''
 
-[[set.station]]
+[[pass.station]]
+name = "Icchā"
+slug = "iccha"
+track = "charging"
+line = "Pure impulse: the first unforced stirring of will."
+caption = "The first stirring of will."
+text = '''
+In Abhinavagupta’s account of Kashmir Śaivism, *icchā* is the power of will,
+one of the powers of divine consciousness ([*Tantrasāra*, chapter 1,
+translated by Christopher
+Wallis](https://hareesh.org/blog/2018/8/4/the-modes-of-realization-tantrasaara-chapter-1)).
+
+The Wheel borrows the name for the first stirring of will before a move
+takes shape. Here the Hub’s [pulse](/glossary/#spanda) begins.
+'''
+
+[[pass.station]]
 name = "The gap between thoughts"
-seq = 44
+slug = "the-gap-between-thoughts"
+track = "clearing"
 line = "The silent interval before the next thought forms."
 caption = "The hush before the next thought."
 text = '''
@@ -746,9 +868,26 @@ The Wheel sets that interval between one thought and the next, its second
 instance of [*madhya*](/glossary/#madhya).
 '''
 
-[[set.station]]
+[[pass.station]]
+name = "Jñāna"
+slug = "jnana"
+track = "third-force"
+line = "Direct knowing, prior to language."
+caption = "Knowing before words."
+text = '''
+For the Kashmir Śaiva author Abhinavagupta, *jñāna* is the power of knowing
+through which divine consciousness knows itself ([*Tantrasāra*, chapter 1,
+translated by Christopher
+Wallis](https://hareesh.org/blog/2018/8/4/the-modes-of-realization-tantrasaara-chapter-1)).
+
+The Wheel gives knowing a place between will and action. In its account of
+the [pulse](/glossary/#spanda), this is knowing before words give it a form.
+'''
+
+[[pass.station]]
 name = "The gap between actions"
-seq = 46
+slug = "the-gap-between-actions"
+track = "clearing"
 line = "The hinge of no momentum before movement begins."
 caption = "The still point before movement."
 text = '''
@@ -763,43 +902,10 @@ answer becomes an act. One movement has come to rest, and the next has yet
 to begin.
 '''
 
-[[set]]
-group = "Pass 6 · The pulse"
-heading = "Charging, by spanda"
-
-[[set.station]]
-name = "Icchā"
-seq = 43
-line = "Pure impulse: the first unforced stirring of will."
-caption = "The first stirring of will."
-text = '''
-In Abhinavagupta’s account of Kashmir Śaivism, *icchā* is the power of will,
-one of the powers of divine consciousness ([*Tantrasāra*, chapter 1,
-translated by Christopher
-Wallis](https://hareesh.org/blog/2018/8/4/the-modes-of-realization-tantrasaara-chapter-1)).
-
-The Wheel borrows the name for the first stirring of will before a move
-takes shape. Here the Hub’s [pulse](/glossary/#spanda) begins.
-'''
-
-[[set.station]]
-name = "Jñāna"
-seq = 45
-line = "Direct knowing, prior to language."
-caption = "Knowing before words."
-text = '''
-For the Kashmir Śaiva author Abhinavagupta, *jñāna* is the power of knowing
-through which divine consciousness knows itself ([*Tantrasāra*, chapter 1,
-translated by Christopher
-Wallis](https://hareesh.org/blog/2018/8/4/the-modes-of-realization-tantrasaara-chapter-1)).
-
-The Wheel gives knowing a place between will and action. In its account of
-the [pulse](/glossary/#spanda), this is knowing before words give it a form.
-'''
-
-[[set.station]]
+[[pass.station]]
 name = "Kriyā"
-seq = 47
+slug = "kriya"
+track = "charging"
 line = "Action that flows from that knowing."
 caption = "An act that follows from knowing."
 text = '''
@@ -812,14 +918,16 @@ At the end of the Wheel’s [pulse](/glossary/#spanda), Kriyā names the act in
 which the knowing of Jñāna takes form.
 '''
 
-[[set]]
-group = "Pass 7 · Emergence"
+[[pass]]
+name = "Pass 8 · Emergence"
+tradition = "Kabbalah"
 text = "The emergence of form from the limitless."
-heading = "Clearing, by the three veils of negative existence"
+operations = ["Three veils of negative existence", "Tzimtzum"]
 
-[[set.station]]
+[[pass.station]]
 name = "Ain"
-seq = 48
+slug = "ain"
+track = "clearing"
 line = "Nothingness: the zero point before anything is distinguished."
 caption = "Nothing yet set apart."
 text = '''
@@ -833,9 +941,10 @@ veils](/glossary/#three-veils-of-negative-existence) with nothing yet
 distinguished.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Ain Soph"
-seq = 50
+slug = "ain-soph"
+track = "clearing"
 line = "Limitlessness: a field without edge."
 caption = "A field without an edge."
 text = '''
@@ -850,9 +959,10 @@ veils](/glossary/#three-veils-of-negative-existence) as a field with no
 edge.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Ain Soph Aur"
-seq = 52
+slug = "ain-soph-aur"
+track = "clearing"
 line = "Limitless light: potential before form."
 caption = "Limitless light before form."
 text = '''
@@ -867,13 +977,10 @@ veils](/glossary/#three-veils-of-negative-existence) with light on the verge
 of taking form.
 '''
 
-[[set]]
-group = "Pass 7 · Emergence"
-heading = "Charging, by tzimtzum and inflow"
-
-[[set.station]]
+[[pass.station]]
 name = "Tzimtzum"
-seq = 49
+slug = "tzimtzum"
+track = "clearing"
 line = "Deliberate contraction, making room for a new form."
 caption = "A withdrawal that makes room."
 text = '''
@@ -887,9 +994,10 @@ The Wheel borrows [*tzimtzum*](/glossary/#tzimtzum), Hebrew for contraction,
 for the space that withdrawal leaves for a new form.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Shefa"
-seq = 51
+slug = "shefa"
+track = "charging"
 line = "Inflow: current into the prepared space."
 caption = "A current entering open space."
 text = '''
@@ -902,9 +1010,10 @@ The Wheel follows its station of [contraction](/glossary/#tzimtzum) with
 this image of a current entering the room that has been made.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Yesod"
-seq = 53
+slug = "yesod"
+track = "third-force"
 line = "Foundation: carrying subtle current into concrete reality."
 caption = "A channel from the subtle to the concrete."
 text = '''
@@ -919,14 +1028,16 @@ concrete form. Yesod closes the Hub’s [contraction and
 inflow](/glossary/#tzimtzum) sequence.
 '''
 
-[[set]]
-group = "Pass 8 · The bridge"
-text = "Both poles joined in one continuous current, which passes into the first Quarter, the East."
-heading = "Clearing, by wu"
+[[pass]]
+name = "Pass 9 · The bridge"
+tradition = "Daoism"
+text = "The vessel and the three treasures joined in one continuous current, passing into the East."
+operations = ["Wu", "Sanbao"]
 
-[[set.station]]
+[[pass.station]]
 name = "Wu"
-seq = 54
+slug = "wu"
+track = "clearing"
 line = "Generative emptiness: the cauldron's space that holds the current."
 caption = "Room inside the vessel."
 text = '''
@@ -939,13 +1050,10 @@ The Wheel takes [*wu*](/glossary/#wu) as the space within its own vessel,
 the hollow that allows it to hold the current.
 '''
 
-[[set]]
-group = "Pass 8 · The bridge"
-heading = "Charging, by sanbao"
-
-[[set.station]]
+[[pass.station]]
 name = "Jing"
-seq = 55
+slug = "jing"
+track = "charging"
 line = "Essence: the body's dense reserve."
 caption = "Essence in the body."
 text = '''
@@ -958,9 +1066,10 @@ The Wheel starts its passage through the [three
 treasures](/glossary/#sanbao) with Essence as the body’s reserve.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Qi"
-seq = 56
+slug = "qi"
+track = "third-force"
 line = "Vitality: flow and breath."
 caption = "The current in breath."
 text = '''
@@ -973,9 +1082,10 @@ Between bodily Essence and Spirit, the Wheel takes the second of the [three
 treasures](/glossary/#sanbao) as vitality in motion.
 '''
 
-[[set.station]]
+[[pass.station]]
 name = "Shen"
-seq = 57
+slug = "shen"
+track = "third-force"
 line = "Spirit: clear, luminous awareness."
 caption = "The clear light of awareness."
 text = '''
