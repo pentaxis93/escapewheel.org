@@ -559,7 +559,7 @@ had nothing to be asked of.
 
 ## Round 10, 2026-12-23 (whole, after a thought's size, the pondering, and the laboratory)
 
-- The skill and the voice: `6232bbc1`. The reference's clause B tells a
+- The skill and the voice: `ae531fa3`. The reference's clause B tells a
   thing brought to mind at its own size, clause A takes the pondering of
   the working for an occasion, and the stance names the body as the
   laboratory; the skill tells speech that thinks the working over apart
@@ -569,7 +569,7 @@ had nothing to be asked of.
   `gemini-4-neon-high` and `gemini-helium-high`. The judge:
   `claude-opus-5-6`.
 
-The round was rendered four times. The first, at `98b7d626`, was stopped
+The round was rendered four times. The first, at `1333a0b2`, was stopped
 at 19 of 28 samples, unjudged, because a review's mends changed the
 files it reads. The second and third were whole, on the mended text
 before clause B's examples became the two notes published on 23 December

@@ -186,7 +186,7 @@ the overlap audit on one sentence, which the record gives.
 ## The review
 
 One round, by a model of another family, read-only, on the branch at
-`8125112b`. Of its twelve findings, taken: the stance no longer says the
+`b190d68c`. Of its twelve findings, taken: the stance no longer says the
 laboratory's record is the Field notes' alone, which shut out the witness
 of a Reflection, and its two decisions stand each by its own sentence;
 clause A no longer defines an occasion as what the observer was doing,
