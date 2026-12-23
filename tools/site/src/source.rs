@@ -1158,7 +1158,9 @@ pub struct Station {
     /// Its slug, where its name alone would not serve: two stations may
     /// bear one name, and the later takes a slug of its own.
     pub slug: Option<String>,
-    pub track: Track,
+    /// The track it stands on, or none, where the Wheel has not read its
+    /// track yet. A page then says nothing of a track for it.
+    pub track: Option<Track>,
     /// What its card names under its name, in place of its pass's sign.
     pub sign: Option<String>,
     /// What it holds, in the ledger and on the pages of its workings.

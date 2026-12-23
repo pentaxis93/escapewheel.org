@@ -357,8 +357,8 @@ recording.
 state is naming alone. A Function says what the working names in its
 tradition, and what its place is in the Wheel's scheme. The second paragraph
 says where the working stands in the scheme: its relation to its station, to
-the station's track, and to its pass, as what it opens, follows, completes,
-or is braided with. It speaks of the working's place in the scheme alone,
+the station's track where it has one, and to its pass, as what it opens,
+follows, completes, or is braided with. It speaks of the working's place in the scheme alone,
 and names a station, a track, and a pass by their names. Their numbers are
 the page's to give, since they move with the Map.
 

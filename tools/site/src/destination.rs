@@ -159,7 +159,8 @@ pub struct StationFacts {
     /// Its number in the Map.
     pub seq: u32,
     pub pass: PassKey,
-    pub track: Track,
+    /// None where the Wheel has not read its track yet.
+    pub track: Option<Track>,
     pub line: Option<String>,
     pub caption: Option<String>,
     /// Working identities in casting order.

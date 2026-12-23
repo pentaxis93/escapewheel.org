@@ -784,6 +784,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     );
     destination::check_gaps(root, &mut resolved, philosophy_loaded);
     resolved.notices.extend(gap);
+    resolved.notices.extend(trackless(&parts));
     if let Some(lenses) = &lenses {
         let usage = destination::usage_notices(lenses, &resolved.destinations);
         resolved.notices.extend(usage);
@@ -1913,7 +1914,8 @@ fn layered(layers: &Layers) -> Vec<String> {
 }
 
 /// A pass's name, lines and sign, and the pair the apex opens with. Any
-/// number of stations may follow the pair, each on any of the three tracks.
+/// number of stations may follow the pair, each on any of the three tracks
+/// or on none.
 fn passed(at: &str, pass: &Pass, problems: &mut Vec<String>) {
     let at = format!("{at}: pass {:?}", pass.name);
     for (field, value) in [
@@ -1931,14 +1933,30 @@ fn passed(at: &str, pass: &Pass, problems: &mut Vec<String>) {
     }
     signed(&at, pass.sign.as_deref(), problems);
     if pass.apex {
-        let mut pair: Vec<Track> = pass.stations.iter().take(2).map(|s| s.track).collect();
+        let mut pair: Vec<Option<Track>> = pass.stations.iter().take(2).map(|s| s.track).collect();
         pair.sort_unstable();
-        if pair != [Track::Clearing, Track::Charging] {
+        if pair != [Some(Track::Clearing), Some(Track::Charging)] {
             problems.push(format!(
                 "{at}: the apex opens with one clearing station and one charging station"
             ));
         }
     }
+}
+
+/// A notice for each station whose track is left out: the Wheel has not read
+/// it yet, or the line was dropped by mistake.
+fn trackless(parts: &[Part]) -> Vec<String> {
+    parts
+        .iter()
+        .flat_map(|part| part.stations().map(move |station| (part, station)))
+        .filter(|(_, station)| station.track.is_none())
+        .map(|(part, station)| {
+            format!(
+                "site/wheel/{}.toml: {} states no track",
+                part.stem, station.name
+            )
+        })
+        .collect()
 }
 
 /// A sign is plain, and names its station once at most.

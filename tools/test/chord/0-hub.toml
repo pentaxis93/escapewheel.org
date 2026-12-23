@@ -2,7 +2,8 @@
 # than one face: a chord of two at the apex, whose second face is cast after
 # faces of three higher stations; a chord of three, two of its faces
 # published on one day; and after the last station with a face, one of the
-# first track and one of the third force with none.
+# first track, one of the third force, and one with no track, all three
+# with none.
 # tools/test/chord/entries.tsv gives the entries.
 label = "The Hub"
 name = "The vessel and the engine"
@@ -44,3 +45,7 @@ track = "clearing"
 [[pass.station]]
 name = "Conjunction"
 track = "third-force"
+
+[[pass.station]]
+name = "Fermentation"
+line = "A made-up line."

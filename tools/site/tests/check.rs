@@ -1528,15 +1528,6 @@ fn a_station_writes_its_track_and_no_number() {
         s.path(),
         &[(
             "name = \"Samāna\"\ntrack = \"charging\"\n",
-            "name = \"Samāna\"\n",
-        )],
-        &[],
-    );
-    has(s.path(), "missing field `track`");
-    numbered(
-        s.path(),
-        &[(
-            "name = \"Samāna\"\ntrack = \"charging\"\n",
             "name = \"Samāna\"\ntrack = \"solve\"\n",
         )],
         &[],
@@ -1577,10 +1568,26 @@ fn the_apex_opens_with_one_clearing_and_one_charging_station() {
     ] {
         numbered(s.path(), &[(from, to)], &[]);
         assert_eq!(problems(s.path()), [refused], "{to}");
-    } // A station of any track may follow the pair.
-    for track in ["clearing", "charging", "third-force"] {
+    }
+    // One with no track is not of the pair.
+    numbered(
+        s.path(),
+        &[(
+            "name = \"Strength\"\ntrack = \"charging\"",
+            "name = \"Strength\"",
+        )],
+        &[],
+    );
+    assert_eq!(problems(s.path()), [refused]);
+    // A station of any track, or of none, may follow the pair.
+    for track in [
+        "track = \"clearing\"",
+        "track = \"charging\"",
+        "track = \"third-force\"",
+        "",
+    ] {
         let after = format!(
-            "name = \"Strength\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Third\"\ntrack = \"{track}\""
+            "name = \"Strength\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Third\"\n{track}"
         );
         numbered(
             s.path(),
@@ -1589,6 +1596,28 @@ fn the_apex_opens_with_one_clearing_and_one_charging_station() {
         );
         assert_eq!(problems(s.path()), Vec::<String>::new(), "{track}");
     }
+}
+
+/// A station whose track the Wheel has not read is passed, in any pass, and
+/// is said; a track that is none of the three is refused.
+#[test]
+fn a_station_with_no_track_passes_with_a_notice() {
+    let s = site();
+    let root = s.path();
+    let said = |root: &Path| -> Vec<String> {
+        let checked = check(root).unwrap();
+        let notices = checked.notices.into_iter();
+        notices.filter(|n| n.contains("no track")).collect()
+    };
+    numbered(root, &[], &[]);
+    assert_eq!(said(root), Vec::<String>::new());
+    let strength = "name = \"Strength\"\ntrack = \"charging\"";
+    let third = format!("{strength}\n[[pass.station]]\nname = \"Third\"");
+    numbered(root, &[(strength, &third)], &[]);
+    assert_eq!(said(root), ["site/wheel/0-hub.toml: Third states no track"]);
+    let mistaken = format!("{third}\ntrack = \"none\"");
+    numbered(root, &[(strength, &mistaken)], &[]);
+    has(root, "unknown variant `none`");
 }
 
 /// The Thread: a working's number is its own, from 1, and never moves.
@@ -3744,13 +3773,14 @@ fn destination_metadata_projects_wheel_relationships() {
             DestinationId::Working("nadir".into()),
         ]
     );
-    let held: Vec<(u32, Track, usize)> = [
+    let held: Vec<(u32, Option<Track>, usize)> = [
         "banishing",
         "strength",
         "calcination",
         "prana",
         "dissolution",
         "conjunction",
+        "fermentation",
     ]
     .map(|slug| {
         let facts = station(slug);
@@ -3760,12 +3790,13 @@ fn destination_metadata_projects_wheel_relationships() {
     assert_eq!(
         held,
         [
-            (0, Track::Clearing, 0),
-            (1, Track::Charging, 0),
-            (2, Track::Clearing, 1),
-            (3, Track::Charging, 1),
-            (4, Track::Clearing, 1),
-            (5, Track::ThirdForce, 1),
+            (0, Some(Track::Clearing), 0),
+            (1, Some(Track::Charging), 0),
+            (2, Some(Track::Clearing), 1),
+            (3, Some(Track::Charging), 1),
+            (4, Some(Track::Clearing), 1),
+            (5, Some(Track::ThirdForce), 1),
+            (6, None, 1),
         ]
     );
     let pass = |index| {
@@ -3811,7 +3842,7 @@ fn destination_metadata_projects_wheel_relationships() {
     assert_eq!(east.aspect.as_deref(), Some("Air · Dawn"));
     assert_eq!(east.station_count, 0);
     assert_eq!(east.published_face_count, 0);
-    assert_eq!(domain("hub").station_count, 6);
+    assert_eq!(domain("hub").station_count, 7);
     assert_eq!(domain("hub").published_face_count, 7);
     let essay = destinations
         .get(&DestinationId::Philosophy("an-essay/another".into()))

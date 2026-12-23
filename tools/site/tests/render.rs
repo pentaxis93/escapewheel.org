@@ -2445,7 +2445,7 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
             + "\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"A station alone\"\ntrack = \"clearing\"\ncaption = \"Its caption.\"\ntext = \"Its account.\"\n",
     ).unwrap();
     common::keep(root, "calx");
-    entry(root, 6, "calx", "Calx");
+    entry(root, 7, "calx", "Calx");
     common::manifest(
         root,
         &[
@@ -2500,7 +2500,7 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
             "The Hub · Spirit",
             "/wheel/hub/",
             "Clearing and ignition",
-            "6 stations · 7 published faces",
+            "7 stations · 7 published faces",
             "Philosophy · Magic as technique · 2 of 6",
             "/philosophy/magic-as-technique/page-2/",
             "A child account.",
@@ -2522,13 +2522,13 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     let stations = elements(&before, "<ul class=\"card-row station-cards\">", "ul")[0];
     let stations = elements(stations, "<li class=\"home-card", "li");
     assert!(!stations[0].contains("home-card-footing"));
-    assert!(stations[1].contains("<span class=\"track-mark clearing\" aria-hidden=\"true\"></span> № 6 · Pass 1 · Clearing</p>"));
+    assert!(stations[1].contains("<span class=\"track-mark clearing\" aria-hidden=\"true\"></span> № 7 · Pass 1 · Clearing</p>"));
     let workings = elements(&before, "<ul class=\"card-row working-cards\">", "ul")[0];
     let workings = elements(workings, "<li class=\"home-card", "li");
     assert!(workings[0].contains("<p class=\"home-card-kicker\">#1</p>"));
     assert!(!workings[0].contains("home-card-footing"));
     assert!(!workings[0].contains("<audio"));
-    assert!(workings[1].contains("</span> #10 · № 6 A station alone · Clearing</p>"));
+    assert!(workings[1].contains("</span> #10 · № 7 A station alone · Clearing</p>"));
     for page in [&before, &before_md] {
         assert_eq!(page.matches("Lucidity, craft, and discernment").count(), 1);
         assert!(page.contains("<em>Lucidity, craft, and discernment</em>"));
@@ -3483,6 +3483,63 @@ fn an_apex_with_a_station_of_the_third_force_has_a_column_for_it() {
             && hub.contains("№ 3</span> <span class=\"name\">Calcination"),
         "{hub}"
     );
+}
+
+/// Where the Wheel has not read a station's track, no page says anything of
+/// a track for it: its ledger, its working's page, their twins and its cards.
+#[test]
+fn a_station_with_no_track_says_nothing_of_one() {
+    let s = site();
+    let root = s.path();
+    first_pass(root);
+    let file = root.join("site/wheel/0-hub.toml");
+    let hub = fs::read_to_string(&file).unwrap();
+    let after = "[[pass]]\nname = \"Pass 1\"\n";
+    let third = format!(
+        "[[pass.station]]\nname = \"Third\"\ncaption = \"A caption.\"\ntext = \"An account.\"\n{after}"
+    );
+    assert!(hub.contains(after), "{hub}");
+    fs::write(&file, hub.replacen(after, &third, 1)).unwrap();
+    common::unkept_entry(root, 2, "cupel", "Cupel");
+    common::write(
+        root,
+        "site/copy/door.md",
+        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore workings\n\n---\n\n{{cards: mix working:cupel station:third}}\n\n{{cards: working salt-and-void panthera}}\n",
+    );
+    let out = root.join("out");
+    rendered(root, &out, true);
+    let read = |page: &str| fs::read_to_string(out.join(page)).unwrap();
+    let hub = read("wheel/hub/index.html");
+    let apex = &hub[hub.find("id=\"the-apex\"").unwrap()..hub.find("id=\"pass-1\"").unwrap()];
+    assert!(apex.contains("ledger--dyad"), "{apex}");
+    let cell = cell_of(&hub, "third");
+    assert!(
+        cell.starts_with("<li class=\"turn across made\" id=\"third\"><div class=\"what\">"),
+        "{cell}"
+    );
+    let entry = read("entries/cupel/index.html");
+    assert!(
+        entry.contains("<a href=\"/wheel/hub/#the-apex\">The apex</a></nav>"),
+        "{entry}"
+    );
+    let twin = read("wheel/hub/index.md");
+    let line = twin.lines().find(|l| l.contains("Third")).unwrap();
+    assert!(
+        line.contains("№ 2 [Third](/wheel/stations/third/"),
+        "{line}"
+    );
+    let place = read("entries/cupel/index.md");
+    let place = place.lines().find(|l| l.starts_with("- Place:")).unwrap();
+    assert!(place.contains(" / The apex: "), "{place}");
+    let home = read("index.html");
+    let cards = elements(&home, "<ul class=\"card-row mix-cards\">", "ul")[0];
+    assert!(cards.contains("№ 2 Third</p>"), "{cards}");
+    assert!(cards.contains("Station · № 2 · The apex</p>"), "{cards}");
+    for text in [cell, line, place, cards] {
+        for word in ["track", "Clearing", "Charging", "Third Force", "()", " ·<"] {
+            assert!(!text.contains(word), "{word} in {text}");
+        }
+    }
 }
 
 #[test]

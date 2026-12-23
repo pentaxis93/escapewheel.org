@@ -100,12 +100,12 @@
    each at the head of its column under its mark, and then its stations, one
    list in the Map's order. The apex has two columns while none of its
    stations is of the third force, and its pair stands side by side. Every
-   other pass has three, whether or not a station
-   stands in each, and each station takes a row of its own in its track's
+   other pass has three, whether or not a station stands in each, and each station takes a row of its own in its track's
    column, so that read down the page the pass is the tradition's sequence,
-   and the way it takes from column to column is seen. Nothing is drawn
-   across the columns but the rules between them. A phone reads the list as
-   one column in the same sequence, and each station's track is told at the
+   and the way it takes from column to column is seen. A station with no
+   track takes a row across the columns, its name on a clearing's edge, and
+   hides the rules between them for its row's height. Nothing else is drawn
+   across the columns. A phone reads the list as one column in the same sequence, and each station's track is told at the
    right of its head (see the cell, below), which leaves the names at the
    columns' heads nothing to say. */
 .ledger { --tracks: 3; --track-pad: var(--space-3); margin-top: var(--space-2); display: grid; grid-template-columns: repeat(var(--tracks), minmax(0, 1fr)); }
@@ -118,10 +118,13 @@
 .turn { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: var(--space-3); row-gap: var(--space-2); align-items: start; align-content: start; padding: var(--space-3) var(--track-pad); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
 .turn.clearing { grid-column: 1; padding-left: 0; }
 .turn.charging { grid-column: 2; }
+.turn.across { grid-column: 1 / -1; padding-left: 0; background: var(--color-ground); }
+.turn.across > .what { grid-column: 2; }
 .ledger--triad .turns { grid-template-columns: minmax(0, 1fr); }
 .ledger--triad .turn { grid-column: 1; box-sizing: border-box; width: calc(100% / 3); }
 .ledger--triad .turn.charging { margin-left: calc(100% / 3); }
 .ledger--triad .turn.third-force { margin-left: calc(200% / 3); }
+.ledger--triad .turn.across { width: auto; }
 /* The rules between the columns run the list's whole height, past the rows
    in which a column is empty. */
 .ledger .turns { background: linear-gradient(var(--color-hairline), var(--color-hairline)) calc(100% / var(--tracks)) 0 / 1px 100% no-repeat; }

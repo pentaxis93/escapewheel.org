@@ -1256,6 +1256,7 @@ window.ready = true;
   // stands; a station of one face stands where it would without them; a
   // face's page shows its chord after its face, its own face unlinked and
   // fetched once; and the dial's mark for a chord stands clear of the rest.
+  // And a station with no track, whose row runs across a ledger's columns.
   const site = await serve(join(root, "target/check-chord"));
   const settle = p => p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: 60000 });
   // Each chord's wells on a page, as boxes, in the order of their links.
@@ -1333,6 +1334,37 @@ window.ready = true;
         }
       }
     }
+    await p.close();
+  }
+  for (const width of [1280, 390, 320]) {
+    // A station with no track: its row runs across the columns that stand,
+    // three in its own pass, and two in the apex, where a copy of it is set
+    // after the pair. Its name stands where a clearing station's does, no
+    // mark or tag tells a track, and no rule between the columns shows in it.
+    const p = await full.newPage({ viewport: { width, height: 900 } });
+    await p.goto(`${site.origin}/wheel/hub/`);
+    await settle(p);
+    const across = await p.evaluate(() => {
+      const own = document.querySelector("#fermentation");
+      const copy = own.cloneNode(true);
+      copy.id = "copy";
+      document.querySelector(".ledger--dyad .turns").append(copy);
+      return [own, copy].map(turn => {
+        const list = turn.parentElement.getBoundingClientRect();
+        const [box, name] = [turn.getBoundingClientRect(), turn.querySelector(".name").getBoundingClientRect()];
+        const clearing = turn.parentElement.querySelector(".turn.clearing .name").getBoundingClientRect();
+        const before = [...turn.parentElement.children].filter(t => t !== turn).map(t => t.getBoundingClientRect().bottom);
+        return {
+          wide: Math.abs(box.left - list.left) < 1 && Math.abs(box.right - list.right) < 1,
+          under: before.every(bottom => box.top >= bottom - 1),
+          lined: Math.abs(name.left - clearing.left) < 1,
+          silent: !turn.querySelector(".track-mark, .track-of") && !/Clearing|Charging|Third Force/.test(turn.textContent),
+          covered: getComputedStyle(turn).backgroundColor === getComputedStyle(document.body).backgroundColor,
+        };
+      });
+    });
+    check(across.length === 2 && across.every(a => Object.values(a).every(Boolean)), `at ${width} px a station with no track takes a row across the columns, under the pair in the apex, and says nothing of a track (${across.map(a => Object.entries(a).filter(([, ok]) => !ok).map(([k]) => k).join("+") || "ok").join(", ")})`);
+    check(await sideways(p), `at ${width} px a ledger with a station of no track fits the screen`);
     await p.close();
   }
   for (const width of [1280, 390]) {

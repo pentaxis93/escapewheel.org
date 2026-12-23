@@ -27,8 +27,8 @@ The `Site entry` is timeless: it speaks of the working, its face and its song as
 ## The sections, in order (where they exist)
 
 - Header: the site draws the working's name with its number on the Thread,
-  and its station with its number, pass, and track, from its own record of
-  the Wheel.
+  and its station with its number, pass, and track where it has one, from its
+  own record of the Wheel.
 - `entry/placement.toml` holds the working's line, claims, and
   candidates. The act, `archetypal-invocation`, writes it at gathering by
   `references/placement.md`. The city carries the line and claims into the

@@ -24,8 +24,9 @@ escapewheel.org. Each working is an `entries/<face>/entry.toml`, with its
 with its `name` and its `line`, or its `theme` where it has no line. Its
 passes are its `[[pass]]` tables, each with its `name` and, where it has
 them, its `tradition` and `operations`. A pass's stations are its
-`[[pass.station]]` tables in the Map's order, each with its `name`, `track`,
-`caption`, and `line`, and the `faces` cast there. A station's slug is its
+`[[pass.station]]` tables in the Map's order, each with its `name`, its
+`track` where the Wheel has read one, its `caption` and `line`, and the
+`faces` cast there. A station's slug is its
 `slug`, or, where it gives none, its name in lowercase kebab case with
 diacritics dropped. Each Philosophy essay is a table of
 `site/copy/philosophy.toml`, with its `line`. Any of them can carry claims:

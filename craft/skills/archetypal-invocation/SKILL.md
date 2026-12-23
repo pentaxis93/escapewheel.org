@@ -268,8 +268,10 @@ across five facets:
 The track its station stands on in the published Wheel alone says whether
 a working is of Clearing, of Charging, or of the Third Force, and the site
 shows it from there, so a tag beside it could only agree with the Wheel or
-be wrong. Write tags in the five facets alone; a `direction:`, a `strand:`,
-or a `track:` tag is one the site refuses.
+be wrong. Where the station has no track there, the Wheel has not read it
+yet: say nothing of a track, and choose none for it. Write tags in the five
+facets alone; a `direction:`, a `strand:`, or a `track:` tag is one the site
+refuses.
 
 Reuse an existing tag before coining one, so that the tag pages link
 workings across the Wheel. The existing tags are those of the site's tag

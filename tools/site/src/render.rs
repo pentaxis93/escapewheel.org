@@ -2441,8 +2441,8 @@ impl<'a> HomeCards<'a> {
                 if let Some(slug) = station {
                     let facts = &self.destinations.stations[slug];
                     kicker.push(station_title(facts.seq, &facts.name));
-                    kicker.push(facts.track.label().to_owned());
-                    card.track = Some(facts.track);
+                    kicker.extend(facts.track.map(|track| track.label().to_owned()));
+                    card.track = facts.track;
                 }
                 card.kicker = Some(kicker.join(" · "));
                 card.footing.extend(touchstones);
@@ -2457,13 +2457,14 @@ impl<'a> HomeCards<'a> {
             (DestinationId::Station(_), DestinationKind::Station(slug)) => {
                 let facts = &self.destinations.stations[slug];
                 let kind = if mixed { "Station · " } else { "" };
+                let track = facts
+                    .track
+                    .map_or_else(String::new, |track| format!(" · {}", track.label()));
                 card.kicker = Some(format!(
-                    "{kind}№ {} · {} · {}",
-                    facts.seq,
-                    self.destinations.passes[&facts.pass].short,
-                    facts.track.label()
+                    "{kind}№ {} · {}{track}",
+                    facts.seq, self.destinations.passes[&facts.pass].short
                 ));
-                card.track = Some(facts.track);
+                card.track = facts.track;
                 card.footing.extend(touchstones);
                 let names: Vec<_> = facts
                     .faces
@@ -3067,14 +3068,19 @@ fn zones(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
 /// sequence takes through the three forces. On a phone the list is one
 /// column in that sequence. A station carries its track's name as text,
 /// which a wide screen shows to a reader who cannot see its column alone and
-/// a phone shows to all.
+/// a phone shows to all. A station with no track takes a row across the
+/// columns that stand, and nothing on it speaks of a track.
 fn ledger(
     places: &[Place<'_>],
     pass: &Pass,
     entries: &[(Entry, Option<Face>)],
     links: &Links,
 ) -> String {
-    let pair = pass.apex && pass.stations.iter().all(|s| s.track != Track::ThirdForce);
+    let pair = pass.apex
+        && pass
+            .stations
+            .iter()
+            .all(|s| s.track != Some(Track::ThirdForce));
     let (kind, tracks) = if pair {
         ("dyad", &Track::ALL[..2])
     } else {
@@ -3103,7 +3109,7 @@ fn ledger(
 
 /// A station of a domain's page as one cell, whether it holds no face, one,
 /// or a chord, under its slug. Its track's mark leads it. Its head holds its
-/// number, its name and its track. Then its line, and where it is made, each
+/// number, its name and its track, where it has one. Then its line, and where it is made, each
 /// of its faces in casting order: the dial, linked for a pointer, over the
 /// face's own number and name, which is the link a keyboard meets.
 fn cell(place: &Place<'_>, entries: &[Kept], links: &Links) -> String {
@@ -3144,13 +3150,20 @@ fn cell(place: &Place<'_>, entries: &[Kept], links: &Links) -> String {
         || format!("<span class=\"name\">{name}</span>"),
         |path| format!("<a class=\"name\" href=\"{path}\">{name}</a>"),
     );
+    let (track, mark, label) = station.track.map_or_else(
+        || ("across", String::new(), String::new()),
+        |track| {
+            (
+                track.class(),
+                track_mark(track),
+                format!("<span class=\"track-of\">{}</span>", track.label()),
+            )
+        },
+    );
     format!(
-        "<li class=\"turn {track}{class}\" id=\"{slug}\">{mark}<div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ {seq}</span> {name}<span class=\"track-of\">{label}</span></div>{line}{faces}</div></li>\n",
-        track = station.track.class(),
+        "<li class=\"turn {track}{class}\" id=\"{slug}\">{mark}<div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ {seq}</span> {name}{label}</div>{line}{faces}</div></li>\n",
         slug = station.slug(),
-        mark = track_mark(station.track),
         seq = place.seq,
-        label = station.track.label(),
     )
 }
 
@@ -3710,11 +3723,14 @@ fn entry_page(
         );
         let _ = write!(
             head,
-            " / <a href=\"{path}#{}\">{}</a> / {}</nav>",
+            " / <a href=\"{path}#{}\">{}</a>",
             p.pass.anchor(),
-            escape(&p.pass.name),
-            p.station.track.label()
+            escape(&p.pass.name)
         );
+        if let Some(track) = p.station.track {
+            let _ = write!(head, " / {}", track.label());
+        }
+        head.push_str("</nav>");
         let _ = write!(
             head,
             "<div class=\"station-id\"><span class=\"number\">№ {}</span> · <a href=\"{}\">{}</a></div>",
@@ -4037,11 +4053,10 @@ mod twin {
                     )
                 },
             );
-            let mut out = format!(
-                "{bookmark}№ {} {name} ({})",
-                place.seq,
-                station.track.label()
-            );
+            let mut out = format!("{bookmark}№ {} {name}", place.seq);
+            if let Some(track) = station.track {
+                let _ = write!(out, " ({})", track.label());
+            }
             let of = entries_of(station, entries);
             if of.is_empty() {
                 if let Some(line) = &station.line {
@@ -4126,13 +4141,16 @@ mod twin {
                 Some(path) => station_md(&p.title(), &path),
                 None => p.title(),
             };
+            let track = p
+                .station
+                .track
+                .map_or_else(String::new, |track| format!(" / {}", track.label()));
             let _ = writeln!(
                 out,
-                "- Place: [{}]({}index.md) / {} / {}: {name}",
+                "- Place: [{}]({}index.md) / {}{track}: {name}",
                 p.part.facts.label,
                 part_path(p.part),
                 p.pass.name,
-                p.station.track.label(),
             );
         }
         // Its chord, where its station holds one: the faces in casting

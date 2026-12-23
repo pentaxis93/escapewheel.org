@@ -297,8 +297,8 @@ that is closed, with no face of its own;
 differs for it.
 
 An entry's head opens with its place breadcrumb, linking the domain and
-pass and ending with the station's track as plain text. Below it,
-`.station-id` sets `№ <n> · <Station>`, with the station's name linking to
+pass and ending with the station's track, where it has one, as plain text.
+Below it, `.station-id` sets `№ <n> · <Station>`, with the station's name linking to
 its station page, or to its domain ledger anchor where it has no account,
 and `.working-id` sets the working's `#<k>`. The face's name alone is the
 `h1`. The layout is the operator's decision of 2026-12-08,
@@ -970,7 +970,8 @@ change to the renderer or the stylesheet.
   `[[pass.station]]`, in the sequence their tradition gives them. Each names
   the `track` it stands on, `clearing`, `charging`, or `third-force`, which is
   the Wheel's own reading of what the station does and may be revised in
-  wear.
+  wear. A station whose track the Wheel has not read leaves `track` out, and
+  [no page speaks of a track for it](#a-station-with-no-track).
 
   ```toml
   [[pass]]
@@ -992,14 +993,17 @@ change to the renderer or the stylesheet.
 
   No alternation is asked of a pass, and it may leave a track empty. The
   Hub's first pass is the apex, `apex = true`. It opens with a pair, one
-  station clearing and one charging, and a station of any track may follow
-  the pair. The operator decided this on 2026-12-23: an integration of a
-  group of stations is a station of its own, and the first closes this pair.
-  Reason: each group of stations is a complete small working, and such a
-  station gathers what is already there. It supersedes an apex of two
-  stations and no more. The numbers of the
-  stations follow from where they stand, so a station added or moved moves
+  station clearing and one charging, and a station of any track, or of none
+  yet, may follow the pair. The operator decided this on 2026-12-23: an
+  integration of a group of stations is a station of its own, and the first
+  closes this pair. Reason: each group of stations is a complete small
+  working, and such a station gathers what is already there. It supersedes an
+  apex of two stations and no more. The numbers of the stations follow from where they stand, so a station added or moved moves
   the numbers after it, and nothing else.
+
+  A station takes its pass's `sign` where it gives none of its own. One that
+  is not of the pass's lineage gives its own, and `sign = "{}"` names the
+  station alone, with no lineage.
 
   The Quarter's page then shows each pass as a ledger, and drops the
   `pending` line. The directory on the Wheel's page shows nothing of the
@@ -1014,9 +1018,9 @@ station takes a row of its own, in its track's column, so that read down the
 page a pass is its tradition's sequence, and the way it takes among the three
 forces is seen. The apex has two columns and sets its pair side by side, and
 takes the third column, with a row to each station, once a station of its own
-is of the third force. Below 721 px a ledger is one column in the same order, and each station
-names its track at the right of its head. This is the operator's decision of
-2026-12-16, recorded in
+is of the third force. Below 721 px a ledger is one column in the same order,
+and each station names its track at the right of its head. This is the
+operator's decision of 2026-12-16, recorded in
 [ADR 0035](adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md).
 It supersedes a pass of two `[[set]]` tables, its clearing strand and its
 charging strand, whose stations shared the pass's numbers by turns. Reason:
@@ -1026,6 +1030,18 @@ stations on a strand they do not work by.
 The design gives the forms:
 [The dial](superpowers/specs/2026-11-25-sigil-library-design.md#the-dial)
 and [The ledger](superpowers/specs/2026-11-25-sigil-library-design.md#the-ledger).
+
+#### A station with no track
+
+Leaving `track` out means that the Wheel has not read the station's track
+yet, and nothing more. No page speaks of a track for such a station. In a
+ledger it takes a row across the columns that stand, with no mark, and it
+adds no column. A working's breadcrumb, the twins, and the cards leave the
+track out. `site check` passes the station and names it in a notice, so that
+a track left out by mistake is seen. Reason: the operator's decision of
+2026-12-23, which makes an integration of a group of stations a station of
+its own, leaves its track open until its casting shows it. A word on the page
+for the absence would be a fourth track's name, and there is none.
 
 ### Station pages and card data
 
@@ -1254,10 +1270,10 @@ Wherever a station stands, its faces stand together, in casting order and
 at one size: as one cell, the same for a station that holds no face, one, or
 a chord, on its domain's page, in a pass's ledger, under the station's
 anchor. The cell's head holds the station's number, whether or not it holds
-a face, its name, and its track, said once (as text on a phone, and to a
-reader who cannot see its column); then the station's line, and under it each
-face, in casting order, as its dial linked for a pointer over the face's own
-`#<k>` and name, which is the link a keyboard meets. A station with no face
+a face, its name, and its track where it has one, said once (as text on a
+phone, and to a reader who cannot see its column); then the station's line,
+and under it each face, in casting order, as its dial linked for a pointer
+over the face's own `#<k>` and name, which is the link a keyboard meets. A station with no face
 yet is named in quiet ink. No station is marked as the next: "Coming soon",
 which the first station after the last with a face carried, is removed by the
 operator's decision of 2026-12-16
