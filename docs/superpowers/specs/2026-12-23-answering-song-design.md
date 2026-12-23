@@ -803,7 +803,7 @@ handoff, by when the cutover lands:
 
 | Part | Repository | Stands before | Waits on |
 | --- | --- | --- | --- |
-| 1. The craft's text | escapewheel.org, `craft/` | the first morning, 25 December 2026 at the earliest | this design's approval; `a-thought-at-its-own-size` on `main`; the window below |
+| 1. The craft's text | escapewheel.org, `craft/` | the first morning, 25 December 2026 at the earliest | this design's approval; the window below |
 | 2. The workshop's own files | sigil-workings | the first morning | part 1's wording; the same window |
 | 3. The sweep | weforge-method | the first answering working's Field Notes close | this design's approval |
 | 4. The site | escapewheel.org | the same close | this design's approval; the ADR's number at its build |
@@ -815,9 +815,10 @@ is cut, which the liaison does only once both parts are on their `main`s,
 since that casting is the first to need them. Both parts are therefore
 made ready beforehand, landed at the liaison's mail, part 2 first or in
 the same hour, and reported to the liaison when done. Neither changes
-while a circle is open. As of this design `a-thought-at-its-own-size` is
-not on `main`; if it is still out when the window opens, part 1 lands on
-`main` as it stands and that change is rebased on it.
+while a circle is open. `a-thought-at-its-own-size` reached `main` on
+23 December 2026, at `b8a32f1e`, before this design landed, so part 1 is
+written on the voice as that change left it. Its clause C lists what a
+note is observed against as before, the song among it.
 
 Parts 3 and 4 can follow the first morning. That working's wear runs 24
 hours from when the operator begins it and its interview follows, so its
@@ -1131,8 +1132,8 @@ None.
   opening line, each under the voice reference.
 - Whether the site's part builds on `main` before the wheel-level cutover
   or on it after, read from both branches on the day.
-- The exact sentences of the craft, written against `main` after
-  `a-thought-at-its-own-size` lands.
+- The exact sentences of the craft, written against `main` as
+  `a-thought-at-its-own-size` left it.
 - The rewording of the glossary's Working and of `docs/site.md`.
 - How the sweep keeps its one notice from repeating, in the way it keeps
   a sealing's.
