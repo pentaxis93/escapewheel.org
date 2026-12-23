@@ -298,9 +298,9 @@ sentences, and gives its reasons.
 After the face and any song and lyrics, an entry's sections proceed
 from what can be checked to what was only observed.
 
-**Song.** A song is made from the same reduction as its working's face, and
-the page sets the two together (the operator's decision of 5 December
-2026): under the face stand the song's title, the audio, and its credit
+**Song.** A song made with its working's face is made from the same
+reduction, and the page sets the two together (the operator's decision of 5
+December 2026): under the face stand the song's title, the audio, and its credit
 where the entry gives one, and the entry's text opens with its lyrics where
 the entry gives a lyric. The page holds only these of the song in either
 place: how the song was made is the Morphology's to tell, and what was
@@ -311,6 +311,14 @@ wearer. For the person clauses, 1 to 3, the paragraph on the title below
 supersedes this of the title. The lyrics are the song's words or its wordless vocalise alone, as
 written for singing, with any direction for the singing kept in the call. They are verse and not the site's prose: an "I" or a "you" in them is the song's, as the "MY" of a working's
 statement is the working's.
+
+A song cast later for a closed face is a working of its own, which answers
+that face (the operator's decision of 23 December 2026). Its entry leads
+with the song alone, and under it, in a section named Answers, stands the
+face it answers, small, its name linking to that face's entry, with one line
+saying that the song was cast for it. The lyrics, that face's statement of
+intent, and the Field notes follow, and the entry holds no other section.
+Every text of it is held to this reference as above.
 
 A song's title is the song's own words, spoken by the song's voice, as its
 lyrics are, and clauses 1, 2, and 3 give way in it. Every other clause
