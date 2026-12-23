@@ -326,7 +326,7 @@ impl Rig {
         };
         let mut items = vec![];
         for n in 1..=count {
-            items.push(format!("<entry><id>{}</id><link rel=\"enclosure\" type=\"audio/mpeg\" href=\"{ORIGIN}songs/{}.mp3\"/></entry>",address(n),hash(n)));
+            items.push(format!("<entry><id>{0}</id><link rel=\"alternate\" type=\"text/markdown\" href=\"{0}index.md\"/><link rel=\"enclosure\" type=\"audio/mpeg\" href=\"{ORIGIN}songs/{1}.mp3\"/></entry>",address(n),hash(n)));
             let twin = format!(
                 "## Song\n\nSong {n}\n\n[The audio, as MP3](song.mp3)\n\n## Lyrics\n\nMade-up lyrics {n}.\n"
             );

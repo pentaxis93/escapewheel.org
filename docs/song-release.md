@@ -163,7 +163,12 @@ date does not change that order. The take tool takes only
 level under `workings/`. It does not take a working's private notes.
 Each due song must match exactly one working and have a complete package
 at `release/youtube.json`. The title, credit, lyrics, and closing entry
-link must agree with the live entry's Markdown twin. Under the audio link
+link must agree with the live entry's Markdown twin. The feed item's one
+Markdown alternate gives the twin's address, which must be an entry's
+`index.md` under `origin`; the run stops at the feed where a song has none,
+more than one, or another address. The item's ID is the entry's address in
+the ledger and in the closing line. An entry that has moved keeps its ID,
+and its old address leads readers to the new one. Under the audio link
 the twin's Song section may hold only the line that leads to the next song
 ([site.md](site.md)); anything else there stops that song's upload. The job
 checks the cover and master in the store against their recorded names and

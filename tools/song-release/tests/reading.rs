@@ -65,6 +65,54 @@ fn an_enclosure_that_is_not_a_hash_is_refused() {
 }
 
 #[test]
+fn a_moved_entry_keeps_its_name_and_is_read_where_its_alternate_says() {
+    let moved = FEED.replace(
+        "https://songs.example/entries/2-old-song/index.md",
+        "https://songs.example/entries/old-song/index.md",
+    );
+    let songs = feed::songs(&moved, ORIGIN).unwrap();
+    assert_eq!(songs[0].entry, "https://songs.example/entries/2-old-song/");
+    assert_eq!(
+        songs[0].twin,
+        "https://songs.example/entries/old-song/index.md"
+    );
+    assert_eq!(songs[1].entry, "https://songs.example/entries/4-new-song/");
+    assert_eq!(
+        songs[1].twin,
+        "https://songs.example/entries/4-new-song/index.md"
+    );
+}
+
+#[test]
+fn a_song_without_one_safe_markdown_alternate_is_refused() {
+    let link = "<link rel=\"alternate\" type=\"text/markdown\" href=\"https://songs.example/entries/4-new-song/index.md\"/>";
+    assert_eq!(FEED.matches(link).count(), 1);
+    for changed in [String::new(), format!("{link}{link}")] {
+        assert!(feed::songs(&FEED.replace(link, &changed), ORIGIN).is_err());
+    }
+    for address in [
+        "http://songs.example/entries/new-song/index.md",
+        "https://elsewhere.example/entries/new-song/index.md",
+        "https://songs.example.elsewhere.example/entries/new-song/index.md",
+        "https://songs.example/entries/../new-song/index.md",
+        "https://songs.example/entries/%2e%2e/index.md",
+        "https://songs.example/entries/a/new-song/index.md",
+        "https://songs.example/entries//index.md",
+        "https://songs.example/entries/new-song/",
+        "https://songs.example/entries/new-song/index.md?of=another",
+        "https://songs.example/entries/new-song/index.md#song",
+        "https://songs.example/stations/new-song/index.md",
+        "/entries/new-song/index.md",
+    ] {
+        let changed = link.replace("https://songs.example/entries/4-new-song/index.md", address);
+        assert!(
+            feed::songs(&FEED.replace(link, &changed), ORIGIN).is_err(),
+            "{address}"
+        );
+    }
+}
+
+#[test]
 fn a_feed_that_is_not_a_feed_is_an_error() {
     for text in [
         "not xml",

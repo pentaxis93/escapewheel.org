@@ -142,6 +142,58 @@ fn a_backlog_goes_up_in_publications_order() {
     assert_eq!(r.channel.renewals, 1);
 }
 #[test]
+fn a_moved_entrys_song_and_a_new_entrys_song_each_go_up_once() {
+    let moved = format!("{ORIGIN}entries/moved/");
+    let fresh = format!("{ORIGIN}entries/fresh/");
+    let mut r = Rig::new(2);
+    // The first entry has moved and keeps its feed ID. The second was first
+    // published at the address that is its ID.
+    r.site.feed = r
+        .site
+        .feed
+        .replace(
+            &format!("{}index.md", address(1)),
+            &format!("{moved}index.md"),
+        )
+        .replace(&address(2), &fresh);
+    for (before, after) in [(address(1), &moved), (address(2), &fresh)] {
+        let twin = r.site.twins.remove(&format!("{before}index.md")).unwrap();
+        r.site.twins.insert(format!("{after}index.md"), twin);
+    }
+    r.take.entries[1] = fresh.clone();
+    r.package(2, |package| {
+        package["snippet"]["description"] =
+            format!("Made-up lyrics 2.\n\nThe working this song belongs to: {fresh}").into();
+    });
+    run(&mut r);
+    run(&mut r);
+    assert_eq!(
+        r.channel
+            .videos
+            .iter()
+            .map(|video| video.description.lines().last().unwrap().to_owned())
+            .collect::<Vec<_>>(),
+        [address(1), fresh.clone()]
+            .map(|entry| format!("The working this song belongs to: {entry}"))
+    );
+    let ledger = r.ledger();
+    assert_eq!(ledger.songs.len(), 2);
+    for entry in [address(1), fresh] {
+        assert_eq!(ledger.songs[&entry].state, Some(State::Uploaded));
+    }
+}
+#[test]
+fn a_song_whose_alternate_is_unsafe_is_not_sent() {
+    let mut r = Rig::new(1);
+    r.site.feed = r.site.feed.replace(
+        &format!("{}index.md", address(1)),
+        "https://elsewhere.test/entries/1-song/index.md",
+    );
+    run(&mut r);
+    assert!(r.channel.opened.is_empty());
+    assert!(r.ledger().job.failing.contains_key("site"));
+}
+#[test]
 fn a_song_with_no_working_or_with_two_waits_and_the_mayor_is_told_once() {
     for two in [false, true] {
         let mut r = Rig::new(1);

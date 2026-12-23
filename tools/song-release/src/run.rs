@@ -665,16 +665,7 @@ fn run_locked(
     };
     let live = match feed::songs(&feed, &settings.places.origin) {
         Ok(live) => live,
-        Err(_) => {
-            return passing_failure(
-                outside,
-                settings,
-                ledger,
-                "site",
-                "The answer is not a feed",
-                now,
-            );
-        }
+        Err(why) => return passing_failure(outside, settings, ledger, "site", &why, now),
     };
     line(outside, "Read the live feed.")?;
     for live in &live {
