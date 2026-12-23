@@ -7,7 +7,10 @@ Home: escapewheel.org
 Status: derived alone, on the pinch route, with no one in the chair, from the
 liaison's brief of 2026-12-23 (15:22Z), on Fable 5.2 (`claude-fable-5-2`).
 Reviewed once on 2026-12-23 by gpt-6.2-sol, as its run's record shows, and
-revised to that review's triage by the designer. Not yet approved.
+revised to that review's triage by the designer. The liaison read that
+revision on 2026-12-23, asked for one mend before approval, and answered the
+operator's six questions as the approver; this revision makes the mend. Not
+yet approved.
 
 Sources: escapewheel.org at `4743db22`, read whole where the brief names a
 file; the raw insights and research notes of `sigil-workings` at `d64814cb`,
@@ -113,9 +116,11 @@ The brief gives three observations of the operator's as things to test.
    sentence that reports the result.
 5. Each home has one bound that `site check` holds. A full home takes no new
    insight until two are joined or the bound is moved.
-6. The reader's text is written fresh by a hand, after publication, from the
-   published entries an insight rests on. A second reader of another model
-   family reads it beside the private files before it is published.
+6. The reader's text is written fresh by a hand, after publication. What it
+   says of a casting can be checked in that casting's published entry; what
+   it concludes across castings is the Wheel's own and is marked by its
+   standing and its test. A second reader of another model family reads it
+   beside the private files before it is published.
 7. The insights already kept are carried over first, as the change's trial
    and its proof on the live site.
 
@@ -171,13 +176,17 @@ on = 2027-02-02
 
 The keys:
 
-- `about`: one or more stations, each by its key (section 3.3). Required.
+- `about`: one or more subjects, each by its key (section 3.3). Today every
+  subject is a station. Required.
 - `scope`: optional, one of `pass`, `domain`, or `wheel`. It widens the home
   beyond what `about` gives, and never narrows it. It serves an insight that
   speaks of a whole pass while its evidence so far stands at one station.
-- `statement`: one sentence, at most 160 characters, in plain text. It is the
-  insight's heading on the page while the insight stands.
-- `text`: Markdown, at most 120 words. What was seen, in which castings.
+- `statement`: one sentence, at most 160 characters, in plain text: the
+  conclusion. It is the insight's heading on the page while the insight
+  stands.
+- `text`: Markdown, at most 120 words: the evidence, casting by casting, and
+  in a sentence any known weakness of the conclusion, such as a second
+  explanation of what was seen.
 - `rests`: the castings the current wording rests on, each by its face's
   directory under `faces/`.
 - `test`: one sentence, at most 40 words: the site's own proposal of what a
@@ -220,6 +229,17 @@ The record uses the value the slug will hold. One function in the site tool
 resolves a key to a station. Today it matches `Station::anchor()` across every
 domain, and `site check` refuses a key that two stations answer to. When
 wheel-architecture lands, that function reads `slug`.
+
+**Kinds to come.** The Wheel's kinds of thing will grow, and an insight may
+one day be about something that is neither a station nor a pass: the castings
+of one harmonic across a pass, say. Today `scope` carries such an insight to
+its pass, and that serves. A later kind needs no new form of record. A bare
+key in `about` is a station, and a later kind stands beside it as
+`<kind>:<key>`. The resolver gains one case for the kind, which answers the
+one question the rest of the design asks of a subject: which stations it
+spans. The home rule, the lines on a station's page, the checks, and the
+events then work unchanged. Whatever kinds of station the map comes to hold
+are stations here, and stand in `about` as any other.
 
 ### 3.4 The home is derived
 
@@ -382,11 +402,16 @@ these readers in the live tree; the plan takes the list as a floor.
 
 **Held by reading**, in section 3.7's second reader:
 
-- **Every sentence can be checked against a published entry.** A raw insight
-  tells the hand where to look. The reader's text is then written from the
-  published entries the insight rests on, and says no more than they show. A
-  conclusion across castings is scoped to the sections it was checked in. An
-  insight whose ground no published entry states waits.
+- **The evidence can be checked.** Each thing a record says of a casting
+  can be found in that casting's published entry, and the `text` says it in
+  the entry's terms and no further.
+- **The conclusion is the Wheel's own.** An insight is what no single entry
+  says, so what it concludes across castings may go beyond any of them. It
+  reads as a conclusion, and its standing and its test stand beside it: they,
+  and not the removal of the conclusion, are the guard against claiming too
+  much. Where the conclusion has a known weakness, the `text` tells it in a
+  sentence. An insight waits only where a casting it rests on is not
+  published.
 - **No one's wording crosses.** The private files hold the words of the
   operator and of the models. No sentence of a record is a quotation or a
   close rewording of a sentence in them. No voice is named: an insight is the
@@ -451,12 +476,12 @@ published entries on the site. It reads nothing else of a working's folder.
 2. *Take all.* List every raw insight of the captures read. A file can hold
    several captures, so an insight is named by file, capture, and ordinal.
 3. *Separate.* Sort each: a reader's insight; one that waits, because a
-   casting it rests on is not published or no published entry states its
-   ground; a finding for the craft; one its entry already holds; one that
-   stays private. For each standing record, ask whether the new casting bears
+   casting it rests on is not published; a finding for the craft; one its
+   entry already holds; one that stays private. For each standing record, ask whether the new casting bears
    it out, calls for rewording, or goes against it.
-4. *Write whole.* Write each reader's insight as a record from the published
-   entries, and each event on an existing record. Check the home's bound
+4. *Write whole.* Write each reader's insight as a record, its evidence from
+   the published entries and its conclusion as the Wheel's own, and each
+   event on an existing record. Check the home's bound
    (section 3.8).
 5. *Check.* Run `site check` and the glossary pass. Run the overlap script,
    `tools/check-insight-crossing.sh`, on this host: it lowers case, strips
@@ -609,9 +634,10 @@ drafted here:
 > rests on; its home is derived from them. Its standing, untested, held, or
 > did not hold, is derived from its events. One that did not hold is no
 > longer asserted and stays as a sentence that reports the result. Each home
-> has a bound. The reader's text is written after publication from the
-> published entries, and is read beside the private sources by a second
-> reader before it is published.
+> has a bound. The reader's text is written after publication: what it says
+> of a casting can be checked in that casting's entry, and what it concludes
+> is the Wheel's own, marked by its standing and its test. A second reader
+> reads it beside the private sources before it is published.
 >
 > *Consequences.* A station's page now carries statements about the station
 > as a whole. A record survives a change of the map, since it holds no number
@@ -740,10 +766,32 @@ approves the triage with the spec.
     were sharpened by these findings. The rewritten specimen has not had a
     second reading; the liaison's reading before approval is its next one.
 
+## The approver's reading
+
+The liaison read the revision that followed the review, on 2026-12-23, and
+asked for one mend before approval, with no second review of the whole.
+
+- *An insight may conclude.* The revision held a text to what the published
+  entries show, and made an insight wait where no entry states its ground.
+  An insight is what no single entry says, so under that rule a page could
+  only set its entries side by side. Section 3.6 now holds the evidence to
+  the entries and lets the conclusion be the Wheel's own, marked by its
+  standing, its test, and any known weakness. The review's finding 13 stands
+  as it was meant: a conclusion must not read as a fact.
+- *A later kind of subject.* Section 3.3 says how one would stand in `about`
+  without a new form of record.
+- *The six questions* of section 12 are answered by the liaison as the
+  approver, each as the design recommended, and open to the operator's
+  correction.
+- The specimen is rewritten to the mend and read by a second reader beside
+  the private files before the operator reads it.
+
 ## 8. Answered from silence
 
 Each answer is the designer's, made alone. Those marked **(operator's)** are
-questions the operator would have answered; section 12 puts them first.
+questions the operator would have answered. The liaison, as the approver,
+answered all six on 2026-12-23 as the design recommended, and they stay open
+to the operator's correction; section 12 puts them first.
 
 1. **(operator's)** *Where a pass's insights are met.* In the pass's section
    on its domain's page, with no page for a pass.
@@ -817,15 +865,52 @@ history as evidence arrives, how a derived text is kept apart from its private
 source, and how a long reference page stays clear without folding, to settle
 the record's form and the bound.
 
-The reading was still in hand when this revision was committed. This section
-is completed with its record's place, its numbered passages, and the count of
-corrections before the spec is approved.
+The library was read, and the record holds the passages cited:
+`pentaxis93-library:
+citations/escapewheel.org/2026-12-23-formulation-insights-shown-design.md`.
+
+Where the design's own judgment rests on a passage:
+
+- A reader is given a few plain standings, each defined by its evidence, and
+  the kind of a raw insight is kept apart from the state of its record
+  (library record, 1, 2, 3, and 11). The three standings of section 3.5
+  follow this; the raw files' four kinds stay private.
+- A record keeps its history as events inside it, and its present state is
+  computed from them. At this scale that needs no store of its own (library
+  record, 4 and 7). Sections 3.2 and 3.5.
+- A statement of state is corrected by stating it again, where a chain of
+  compensating events is prone to error (library record, 7). So a rewording
+  replaces the words and records one event, and the old words leave.
+- The source is kept unaltered, and the derived text is distilled once into
+  a record that is then maintained by hand, never regenerated from its source
+  (library record, 1, 2, 4, and 5). Section 3.7.
+- A derived text is checked claim by claim against what it was given
+  (library record, 10). The second reader of section 3.7 checks each thing
+  said of a casting against its entry.
+- A heading tells the gist, a list has a deliberate order, and only what will
+  be maintained is written (library record, 8 and 9). The statement is the
+  heading, the order of section 3.5 is stated, and section 3.8 bounds a home.
+- A reader of an older record takes a missing field as not recorded (library
+  record, 6). The routine reads older, thinner captures as they are.
+
+One judgment departs from the reading. The passages on a refuted or retired
+item favor a history kept on a page of its own (library record, 1 and 2). The
+operator chose against a page for each insight, so a line not held stays on
+its home.
+
+The library held nothing adequate on grading evidence, on the practice of
+retracting a published finding, or on how long a page may run; the record
+lists the terms searched. The numbers of section 3.8 are therefore the
+design's own first setting. The record lists one correction to the
+catalogue.
 
 ## 12. For the operator
 
 Six questions were the operator's and were answered without them. Each is
-given with its options and costs. The design holds whichever is chosen; only
-the parts named change.
+given with its options and costs. The liaison, as the approver, answered each
+on 2026-12-23 as the design recommended; the answers are the approver's, and
+the operator may correct any of them. The design holds whichever is chosen;
+only the parts named change.
 
 1. **Where a pass's insights are met.**
    - *In the pass's section on its domain's page* (the design's answer). No
