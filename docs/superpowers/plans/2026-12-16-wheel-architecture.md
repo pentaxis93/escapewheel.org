@@ -159,6 +159,23 @@ The check commands below run from the root.
 6. Align the public prose, decision records, and docs under the approved
    warrant and prove the candidate as one release.
 
+**Added 2026-12-23, for the insights of the Wheel's workings.** The approved
+[design](../specs/2026-12-23-formulation-insights-shown-design.md) of
+`formulation-insights-shown`, in its section 15, gives this plan three
+items. Whichever of the two changes lands second carries them out, by
+[task 6.1 of that change's plan](2026-12-23-formulation-insights-shown.md#task-61-read-the-map-in-its-new-layout),
+which holds the code.
+
+- `site/insights/` is a reader of a station's key. A record names its stations
+  by the value `slug` holds, so the move changes no word, face, or station of
+  one.
+- The rule that gives an insight its home reads a pass from `[[pass]]`.
+- Moving the Map can move a home and put one over its bound. The assembled
+  patch runs `target/bin/site check` with the records then on `main`, settles
+  each home it finds over and each `scope` now narrower than its stations, and
+  has a second reader read each record whose home moved or whose words
+  changed.
+
 #### Task 1.1: Capture the compatibility baseline and checks
 
 **Covers:** 1
