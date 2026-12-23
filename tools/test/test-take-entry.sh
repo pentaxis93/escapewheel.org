@@ -4,18 +4,26 @@ here=$(cd "$(dirname "$0")/.." && pwd)
 t=$(mktemp -d)
 trap 'rm -rf "$t"' EXIT
 git init -q "$t/src" && cd "$t/src"
-mkdir -p workings/5-trial/entry workings/5-trial/notes workings/6-other
+mkdir -p workings/trial/entry workings/trial/notes workings/other
 # A later casting at the same station has a folder of its own.
-mkdir -p workings/5-trial-2/entry
-printf 'number = 5\n' > workings/5-trial-2/working.toml
-printf 'It clears again.\n' > workings/5-trial-2/entry/function.md
-printf 'SECRET-OPAL\n' > workings/5-trial-2/private-field-notes.md
-printf 'number = 5\nstage = "interviewed"\n' > workings/5-trial/working.toml
-printf 'It clears.\n' > workings/5-trial/entry/function.md
-printf 'SECRET-OPAL\n' > workings/5-trial/private-field-notes.md
-printf 'SECRET-OPAL\n' > workings/5-trial/notes/a.md
-printf 'SECRET-OPAL\n' > workings/6-other/intent.md
-w=workings/5-trial
+mkdir -p workings/trial-2/entry
+printf 'station = "trial"\nthread = 9\n' > workings/trial-2/working.toml
+printf 'It clears again.\n' > workings/trial-2/entry/function.md
+printf 'SECRET-OPAL\n' > workings/trial-2/private-field-notes.md
+# A station's slug can be of several words, and a folder can lack its
+# metadata, or hold a working that is not cast and so has no Thread number.
+mkdir -p workings/the-long-trial/entry workings/bare/entry workings/forming/entry
+printf 'station = "the-long-trial"\nthread = 7 # cast\n' > workings/the-long-trial/working.toml
+for each in the-long-trial bare forming; do
+  printf 'It charges.\n' > "workings/$each/entry/function.md"
+done
+printf 'station = "forming"\nstage = "forming"\n' > workings/forming/working.toml
+printf 'station = "trial"\nthread = 5\nstage = "interviewed"\n' > workings/trial/working.toml
+printf 'It clears.\n' > workings/trial/entry/function.md
+printf 'SECRET-OPAL\n' > workings/trial/private-field-notes.md
+printf 'SECRET-OPAL\n' > workings/trial/notes/a.md
+printf 'SECRET-OPAL\n' > workings/other/intent.md
+w=workings/trial
 printf 'none\n' > "$w/field-notes.closed"
 function=$w/entry/function.md
 formulation=$w/entry/formulation.md
@@ -27,8 +35,8 @@ git config uploadpack.allowFilter true
 git config receive.denyCurrentBranch updateInstead
 secret=$(printf 'SECRET-OPAL\n' | git hash-object --stdin)
 mkdir "$t/out"
-sh "$here/take-entry.sh" 5-trial "$t/out" "file://$t/src"
-test -f "$t/out/workings/5-trial/working.toml"
+sh "$here/take-entry.sh" trial "$t/out" "file://$t/src"
+test -f "$t/out/workings/trial/working.toml"
 test -f "$t/out/$w/field-notes.closed"
 check_close() {
   sh "$here/check-field-notes-close.sh" "$t/out/$w" "$@"
@@ -50,24 +58,26 @@ if check_close; then exit 1; fi
 rm "$close" "$notes"
 if check_close; then exit 1; fi
 printf 'none\n' > "$close"
-test -f "$t/out/workings/5-trial/entry/function.md"
-test ! -e "$t/out/workings/5-trial/private-field-notes.md"
-test ! -e "$t/out/workings/5-trial/notes"
-test ! -e "$t/out/workings/6-other"
-test ! -e "$t/out/workings/5-trial-2"
+test -f "$t/out/workings/trial/entry/function.md"
+test ! -e "$t/out/workings/trial/private-field-notes.md"
+test ! -e "$t/out/workings/trial/notes"
+test ! -e "$t/out/workings/other"
+test ! -e "$t/out/workings/trial-2"
 # A later casting's folder is taken as any other, and the first casting's
 # is not taken with it.
-sh "$here/take-entry.sh" 5-trial-2 "$t/later" "file://$t/src"
-test -f "$t/later/workings/5-trial-2/working.toml"
-test -f "$t/later/workings/5-trial-2/entry/function.md"
-test ! -e "$t/later/workings/5-trial-2/private-field-notes.md"
-test ! -e "$t/later/workings/5-trial"
+sh "$here/take-entry.sh" trial-2 "$t/later" "file://$t/src"
+test -f "$t/later/workings/trial-2/working.toml"
+test -f "$t/later/workings/trial-2/entry/function.md"
+test ! -e "$t/later/workings/trial-2/private-field-notes.md"
+test ! -e "$t/later/workings/trial"
 # The private files' one blob is missing from the clone: listed as missing,
 # and so never fetched. rev-list with --missing=print fetches nothing.
 if ! git -C "$t/out" rev-list --objects --all --missing=print | grep -qx "?$secret"; then
   echo "a private file's content reached the clone" >&2; exit 1
 fi
-for name in ../5-trial '*' '5-*' 5-trial/entry ''; do
+two_lines=$(printf 'trial\n../other')
+for name in ../trial /trial '*' 'trial*' trial/entry trial/../other . .. '' \
+  5-trial 5-trial-2 5 Trial trial_2 -trial trial- trial--2 'trial 2' "$two_lines"; do
   if sh "$here/take-entry.sh" "$name" "$t/bad" "file://$t/src" 2>/dev/null; then
     echo "a name that is not a working's folder was accepted: $name" >&2; exit 1
   fi
@@ -75,12 +85,24 @@ for name in ../5-trial '*' '5-*' 5-trial/entry ''; do
     echo "a name that is not a working's folder was cloned for: $name" >&2; exit 1
   fi
 done
+sh "$here/take-entry.sh" the-long-trial "$t/long" "file://$t/src"
+test -f "$t/long/workings/the-long-trial/working.toml"
+test -f "$t/long/workings/the-long-trial/entry/function.md"
+refused() {
+  if sh "$here/take-entry.sh" "$1" "$t/refused-$1" "file://$t/src" 2> "$t/why"; then
+    echo "a working with $2 was taken: $1" >&2; exit 1
+  fi
+  grep -q "$2" "$t/why"
+}
+refused absent 'no working.toml'
+refused bare 'no working.toml'
+refused forming 'no thread'
 # Retire the reviewed Function and keep Formulation in the sparse view.
 commit_fixture() {
   git -c user.name=t -c user.email=t@example.invalid commit -qm "$1"
 }
 take_again() {
-  sh "$here/take-entry.sh" 5-trial "$t/$1" "file://$t/src"
+  sh "$here/take-entry.sh" trial "$t/$1" "file://$t/src"
   git -C "$t/$1" rev-parse --verify HEAD > "$t/$1.commit"
   git -C "$t/$1" rev-list --objects --all --missing=print | grep -qx "?$secret"
 }
@@ -99,7 +121,7 @@ cmp "$t/formulation" "$t/out/$formulation"
   cd "$t/out"
   git rm -q -- "$function"
   sed -i 's/^stage = .*/stage = "published"/' "$w/working.toml"
-  printf 'entry = "https://escapewheel.org/entries/5-trial/"\n' >> "$w/working.toml"
+  printf 'entry = "https://escapewheel.org/entries/made-up/"\n' >> "$w/working.toml"
   git add "$w/working.toml"
   commit_fixture 'Retire only the reviewed Function'
   git push -q origin HEAD
@@ -110,7 +132,7 @@ cmp "$t/formulation" "$t/retained/$formulation"
 test ! -e "$t/retained/$function"
 cmp "$w/field-notes.closed" "$t/retained/$w/field-notes.closed"
 grep -qx 'stage = "published"' "$t/retained/$w/working.toml"
-grep -qx 'entry = "https://escapewheel.org/entries/5-trial/"' "$t/retained/$w/working.toml"
+grep -qx 'entry = "https://escapewheel.org/entries/made-up/"' "$t/retained/$w/working.toml"
 unchanged retained
 
 take_again dirty

@@ -4,7 +4,9 @@ here=$(cd "$(dirname "$0")/.." && pwd)
 t=$(mktemp -d)
 trap 'cd /; rm -rf "$t"' EXIT
 git init -q "$t/src" && cd "$t/src"
-for working in 5-trial 6-other; do
+# A folder is taken whatever its name: the number and name of the first
+# workings, or a station's slug and a casting's place at it.
+for working in 5-trial other trial-2; do
   mkdir -p "workings/$working/release" "workings/$working/notes" "workings/$working/entry"
   printf 'name = "%s"\n' "$working" > "workings/$working/working.toml"
   printf '{"title":"Made-up %s"}\n' "$working" > "workings/$working/release/youtube.json"
@@ -20,7 +22,7 @@ git add -A && git -c user.name=t -c user.email=t@example.invalid commit -q -m ma
 git config uploadpack.allowFilter true
 mkdir "$t/out"
 sh "$here/take-release.sh" "$t/out" "file://$t/src"
-for working in 5-trial 6-other; do
+for working in 5-trial other trial-2; do
   cmp "workings/$working/working.toml" "$t/out/workings/$working/working.toml"
   cmp "workings/$working/release/youtube.json" "$t/out/workings/$working/release/youtube.json"
   test ! -e "$t/out/workings/$working/private.md"
