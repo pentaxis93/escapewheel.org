@@ -54,6 +54,11 @@ operator has been told and may correct:
   No tag for hearing is added until a casting works there.
 - **A face is answered by one song, and a song may answer a face with no
   station.** Its tags are those of the entry it answers.
+- **The operator's close of its Field Notes is their word to publish,** after
+  its closed wear. Reason: a working that answers has no sealing, which
+  [ADR 0037](0037-a-new-entry-follows-the-sealing-and-field-notes-close.md)
+  chose as that word because it already gave it, and that close is the act
+  that gives it here. Nobody asked for a second.
 
 On the site these take this shape:
 
@@ -72,9 +77,7 @@ On the site these take this shape:
   and its feed item are the same byte for byte with the answering entry
   published as without it, and the answering working's name links no word of
   the site's prose.
-- **Its entry follows its two closes.** A working that answers has no
-  sealing, and the operator's close of its Field Notes is their word to
-  publish, after its closed wear.
+- **Its entry follows its two closes,** the wear's and the Field Notes'.
 
 ## Consequences
 

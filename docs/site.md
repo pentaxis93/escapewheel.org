@@ -919,8 +919,9 @@ sha256 = "…"
 bytes = 5812345
 ```
 
-It may hold `placement`, `corrected`, and the fields for workings under
-[Destination metadata](#destination-metadata) as any entry may. Beside
+It may hold `corrected` and the fields for workings under
+[Destination metadata](#destination-metadata), its `[[claim]]` tables among
+them, as any entry may. Beside
 `entry.toml` it holds `song.md`, `crafting.md`, and `field-notes.md`, and no
 other section: its statement of intent is the answered entry's, read from
 that entry's `formulation.md`.

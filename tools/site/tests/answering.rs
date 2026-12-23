@@ -515,3 +515,67 @@ fn an_answer_is_listed_as_an_entry_and_pictured_by_its_face() {
         "{answered}"
     );
 }
+
+#[test]
+fn an_answer_to_a_face_with_no_station_is_introduced_by_its_own_line() {
+    let (s, _, far) = answered_wheel();
+    alter(
+        s.path(),
+        &far,
+        "line = \"A song heard after.\"\n",
+        "line = \"A song heard after.\"\ntags = [\"state:stillness\"]\n",
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out);
+    // The apart record's line tells of the face, not of the song.
+    let page = read(&out, &format!("entries/{far}/index.html"));
+    let standfirst = between(&page, "class=\"standfirst\"", "</p>");
+    assert!(standfirst.contains("A song heard after."), "{standfirst}");
+    let head = between(&page, "<head>", "</head>");
+    assert!(!head.contains("Alone."), "{head}");
+    let twin = read(&out, &format!("entries/{far}/index.md"));
+    assert!(
+        twin.contains("A song heard after.") && !twin.contains("Alone."),
+        "{twin}"
+    );
+    let tag = read(&out, "tags/state/stillness/index.html");
+    let row = between(
+        &tag,
+        &format!("class=\"entry-link name\" href=\"/entries/{far}/\""),
+        "</li>",
+    );
+    assert!(row.contains("A song heard after."), "{row}");
+}
+
+#[test]
+fn an_answer_with_no_tags_keeps_its_share_key() {
+    let (s, _, far) = answered_wheel();
+    let out = s.path().join("out");
+    rendered(s.path(), &out);
+    let page = read(&out, &format!("entries/{far}/index.html"));
+    assert!(page.contains("Share this entry"), "{page}");
+}
+
+#[test]
+fn an_answers_title_takes_no_word_from_the_wheels_search_record() {
+    let s = wheel();
+    answering_entry(s.path(), 1, "unison", "Stands");
+    let out = s.path().join("out");
+    rendered(s.path(), &out);
+    let index: serde_json::Value =
+        serde_json::from_slice(&fs::read(common::asset(&out, "assets/search.json")).unwrap())
+            .unwrap();
+    let record = index
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["path"] == "/wheel/")
+        .unwrap();
+    assert!(
+        record["text"]
+            .as_str()
+            .unwrap()
+            .contains("It stands apart."),
+        "{record}"
+    );
+}

@@ -1736,14 +1736,14 @@ fn tag_page(facet: &Facet, value: &str, of: &[&Kept], parts: &[Part], words: &Wo
     for (entry, face) in of {
         // A face with no station stands under its own name and line, where
         // another stands under its station's; the check hands it last.
-        if let Some(a) = &entry.apart {
+        if let Some(line) = entry.apart_line() {
             let _ = writeln!(
                 out,
                 "<li class=\"station made\">\n{}<div class=\"what\"><a class=\"entry-link name\" href=\"{}\">{}</a><span class=\"line\">{}</span></div>\n</li>",
                 small_linked(entry.dial(face.as_ref()), entry),
                 entry_path(entry),
                 escape(&entry.facts.name),
-                escape(&a.line),
+                escape(line),
             );
             continue;
         }
@@ -3814,8 +3814,8 @@ fn entry_page(
     let _ = writeln!(head, "<h1>{}</h1>", escape(&entry.facts.name));
     // What the station is: its line, from the site's own telling of its part;
     // or, for a face with no station, its own line.
-    let line = match &entry.apart {
-        Some(a) => Some(a.line.as_str()),
+    let line = match entry.apart_line() {
+        Some(line) => Some(line),
         None => place.as_ref().and_then(|p| p.station.line.as_deref()),
     };
     let mut intro = String::new();
@@ -3869,7 +3869,8 @@ fn entry_page(
     let chord = chord_nav(entry, chord, links);
     let data = face.map_or_else(String::new, |face| data_list(face, settings, links));
     let tags = tag_list(entry, words);
-    let metadata = if data.is_empty() && tags.is_empty() {
+    // A working that answers keeps its Share key where it has no tag.
+    let metadata = if data.is_empty() && tags.is_empty() && entry.answered.is_none() {
         String::new()
     } else {
         format!(
@@ -4215,8 +4216,8 @@ mod twin {
         let mut out = format!("# {}\n", entry.facts.name);
         // A face with no station's own line and note, as its page's head
         // gives them, and its place: the Wheel's section of such faces.
-        if let Some(a) = &entry.apart {
-            let _ = write!(out, "\n{}\n", a.line);
+        if let (Some(a), Some(line)) = (&entry.apart, entry.apart_line()) {
+            let _ = write!(out, "\n{line}\n");
             if entry.face().is_some() {
                 let _ = write!(out, "\n{}", ensure_newline(&a.note));
             }
@@ -5024,8 +5025,8 @@ fn describe(entry: &Entry, parts: &[Part]) -> String {
 
 /// [`describe`], of the place alone.
 fn described(entry: &Entry, parts: &[Part]) -> String {
-    if let Some(a) = &entry.apart {
-        return a.line.clone();
+    if let Some(line) = entry.apart_line() {
+        return line.to_owned();
     }
     let Some(p) = place(parts, entry.pictured()) else {
         return format!("{}.", entry.facts.name);
@@ -5046,8 +5047,8 @@ fn described(entry: &Entry, parts: &[Part]) -> String {
 /// station with no line, what the site holds, so as not to repeat its title.
 /// A face with no station is described by its own line.
 fn introduce(entry: &Entry, parts: &[Part], settings: &Settings) -> String {
-    let line = match &entry.apart {
-        Some(a) => Some(a.line.clone()),
+    let line = match entry.apart_line() {
+        Some(line) => Some(line.to_owned()),
         None => place(parts, entry.pictured()).and_then(|p| p.station.line.clone()),
     };
     match &entry.answered {
@@ -5349,12 +5350,18 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let records: RefCell<Vec<Record>> = RefCell::new(Vec::new());
     let statistics_rows = RefCell::new(Vec::new());
     // The names of every station and every face, which the Wheel's page's
-    // record leaves to the pages that hold them.
+    // record leaves to the pages that hold them. A working that answers is
+    // none of these, and its title may be a word of a face's sentence.
     let known: Vec<String> = parts
         .iter()
         .flat_map(|p| &p.facts.sets)
         .flat_map(|set| set.stations.iter().map(|w| w.name.clone()))
-        .chain(entries.iter().map(|(e, _)| e.facts.name.clone()))
+        .chain(
+            entries
+                .iter()
+                .filter(|(e, _)| e.face().is_some())
+                .map(|(e, _)| e.facts.name.clone()),
+        )
         .collect();
     let emit = |meta: &Page, content: &str, twin: Option<&str>| {
         if !meta.uncounted {

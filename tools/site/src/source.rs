@@ -498,6 +498,18 @@ impl Entry {
         }
     }
 
+    /// The line it stands under where its place has no station: the apart
+    /// record's for the face itself, and its own for a working that answers
+    /// that face, since the record's line tells of the face.
+    #[must_use]
+    pub fn apart_line(&self) -> Option<&str> {
+        let record = self.apart.as_ref()?;
+        Some(match &self.facts.kind {
+            Kind::Face(_) => &record.line,
+            Kind::Answers(_) => &self.facts.line,
+        })
+    }
+
     /// The dial that pictures it, given the face it owns: its own, or the
     /// one it answers.
     #[must_use]

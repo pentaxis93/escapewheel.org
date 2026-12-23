@@ -914,9 +914,9 @@ A working whose `working.toml` holds `answers` is a song cast for a face
 that is closed, and its entry is what
 [site.md](site.md#a-working-that-answers-a-face) gives. It has no sealing
 and no face of its own. Its routine starts on the two closes, the wear's and
-the operator's close of its Field Notes, which is their word to publish,
-and never on an archive. This is the operator's decision of 23 December
-2026, recorded with its reasons in
+the operator's close of its Field Notes, and never on an archive. That
+close is their word to publish. The liaison decided so on 23 December 2026,
+and the operator may correct it; the reason is in
 [ADR 0047](adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md).
 
 The hand passes over steps 1, 3, 4, and 6, since there is no sealing, no
