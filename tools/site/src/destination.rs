@@ -263,7 +263,7 @@ pub(crate) struct PageCopy {
     /// Where it is written.
     pub file: String,
     /// Its page's address and title, where the site has the page.
-    pub page: Option<(&'static str, &'static str)>,
+    pub page: Option<(&'static str, String)>,
     pub words: String,
 }
 
@@ -429,7 +429,8 @@ pub(crate) fn citations(sources: &Shown<'_>) -> Vec<Citation> {
         prose(
             &mut out,
             file.clone(),
-            page.and_then(|(path, title)| shown_as(Citer::Page, title, path.to_owned())),
+            page.as_ref()
+                .and_then(|(path, title)| shown_as(Citer::Page, title, (*path).to_owned())),
             words,
         );
     }

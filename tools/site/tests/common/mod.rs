@@ -640,3 +640,49 @@ pub fn change(root: &Path, rel: &str, old: &str, new: &str) {
     assert!(text.contains(old), "{rel} does not hold {old:?}");
     fs::write(&path, text.replace(old, new)).unwrap();
 }
+
+/// The made-up checkout of the offer page at `/first-turn/`.
+#[allow(dead_code)]
+pub const FIRST_TURN_CHECKOUT: &str = "https://checkout.example.org/first-turn";
+
+/// The made-up copy of the offer page: the checkout's symbolic link stands
+/// between two paragraphs.
+#[allow(dead_code)]
+pub const FIRST_TURN_COPY: &str = "The invented kit is made up.\n\n[Buy the invented kit](/first-turn/checkout)\n\nThe invented songs stay free.\n";
+
+/// Writes the settings of a made-up offer page over any already written:
+/// `lines` are the table's own, one key to a line.
+#[allow(dead_code)]
+pub fn first_turn_settings(root: &Path, lines: &str) {
+    let path = root.join("site/site.toml");
+    let settings = fs::read_to_string(&path).unwrap();
+    let base = settings.split("\n[first_turn]\n").next().unwrap();
+    fs::write(&path, format!("{base}\n[first_turn]\n{lines}")).unwrap();
+}
+
+/// The made-up offer page's settings but for its checkout.
+#[allow(dead_code)]
+pub const FIRST_TURN_FACTS: &str =
+    "title = \"The Invented Turn\"\ndescription = \"An invented kit for a made-up Wheel.\"\n";
+
+/// Gives the site at `root` the made-up offer page, its checkout open or
+/// paused: its settings, its copy, and its one link from Approaches.
+#[allow(dead_code)]
+pub fn first_turn(root: &Path, open: bool) {
+    let checkout = if open {
+        format!("checkout = \"{FIRST_TURN_CHECKOUT}\"\n")
+    } else {
+        String::new()
+    };
+    first_turn_settings(root, &format!("{FIRST_TURN_FACTS}{checkout}"));
+    write(root, "site/copy/first-turn.md", FIRST_TURN_COPY);
+    let path = root.join("site/copy/approaches.md");
+    let copy = fs::read_to_string(&path).unwrap();
+    if !copy.contains("](/first-turn/)") {
+        fs::write(
+            &path,
+            format!("{copy}\n[The Invented Turn](/first-turn/) is a made-up kit.\n"),
+        )
+        .unwrap();
+    }
+}

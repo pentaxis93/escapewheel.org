@@ -22,6 +22,9 @@ counts = "/counts"
 # lesson number with a Statistics row. Omit it until those rows are ready.
 # The optional [practice] supplies public links for site/copy/practice.md.
 # Publish that copy and its Approaches link only when the offer is ready.
+# The optional [first_turn] gives /first-turn/ its title, listings, and
+# checkout for site/copy/first-turn.md (docs/site.md). Add both, and point
+# Approaches at the page, only when the page is ready.
 
 # The site's security contact, served at /.well-known/security.txt by
 # RFC 9116: the operator's decision of 2026-12-19, since a security contact

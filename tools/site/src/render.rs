@@ -400,6 +400,9 @@ struct Frame {
     card_alt: String,
     parts: Vec<(String, String)>,
     twins: BTreeSet<String>,
+    /// The title of the offer page, where the site has it, for the footer of
+    /// every page but the home page.
+    first_turn: Option<String>,
 }
 
 /// The small mark's images, kept in `design/` and served at the site's root.
@@ -421,6 +424,9 @@ pub(crate) const INSTALL: (&str, &str) = ("/install/", "Installation");
 /// The page that gathers the ways to have a face.
 pub(crate) const APPROACHES: (&str, &str) = ("/approaches/", "Approaches");
 pub(crate) const PRACTICE: (&str, &str) = ("/practice/", "Guided Practice");
+
+/// The offer page of The First Turn; its title is in `site/site.toml`.
+pub(crate) const FIRST_TURN: &str = "/first-turn/";
 const PRACTICE_DESCRIPTION: &str = "A guided course through the stations of the Escape Wheel.";
 
 /// What the colophon says of the Approaches page, where it leads to it.
@@ -1141,6 +1147,12 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     group(&mut foot, "site", "Site");
     item(&mut foot, "/colophon/", "Colophon");
     item(&mut foot, STATISTICS, STATISTICS_WORDS.label);
+    // The home page stays the operator's, with no link to an offer.
+    if let Some(title) = &frame.first_turn
+        && meta.path != "/"
+    {
+        item(&mut foot, FIRST_TURN, &escape(title));
+    }
     // The site's source, where a visitor takes the faces and the craft the
     // license line offers.
     let _ = write!(
@@ -1816,6 +1828,27 @@ fn install_page(copy: &str, (parts, entries): (&[Part], &[(Entry, Option<Face>)]
     }
     out.push_str("</section>\n</article>\n");
     out
+}
+
+/// The offer page of The First Turn: its copy under its title, the copy's
+/// checkout link leading to the merchant while buying is open and set as its
+/// words while it is paused. The HTML and the twin read the same links.
+fn first_turn_page(
+    offer: &check::FirstTurnOffer,
+    links: &markdown::Links,
+) -> Result<(String, String), String> {
+    let checkout = offer.checkout.as_ref().map(url::Url::as_str);
+    let copy = markdown::resolve(&offer.copy, check::CHECKOUT_LINK, checkout);
+    // The copy holds no other link off the site, so each one is the checkout.
+    let body = markdown::render_linked(&copy, links)?.replace(
+        "<a href=\"https://",
+        "<a rel=\"noreferrer\" href=\"https://",
+    );
+    let html = format!(
+        "<article class=\"first-turn\">\n<h1>{}</h1>\n{body}</article>\n",
+        escape(&offer.title)
+    );
+    Ok((html, twin::page(&offer.title, &copy)))
 }
 
 /// Approaches: its copy, then every published face's own address, in the
@@ -4348,6 +4381,7 @@ mod twin {
         essays: &[super::Essay],
         destinations: &Destinations,
         practice: bool,
+        first_turn: Option<&super::check::FirstTurnOffer>,
     ) -> String {
         let origin = &settings.origin;
         let mut out = format!(
@@ -4420,6 +4454,15 @@ mod twin {
                 out,
                 "- [{title}]({origin}{path}index.md): {}",
                 super::PRACTICE_DESCRIPTION
+            );
+        }
+        if let Some(offer) = first_turn {
+            let _ = writeln!(
+                out,
+                "- [{}]({origin}{}index.md): {}",
+                offer.title,
+                super::FIRST_TURN,
+                offer.description
             );
         }
         let words = &STATISTICS_WORDS;
@@ -5053,6 +5096,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // The home page is searched under the words its card carries.
     let home_title = hook.clone();
     let practice = checked.practice.as_ref();
+    let first_turn = checked.first_turn.as_ref();
     let frame = Frame {
         template,
         settings,
@@ -5078,6 +5122,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .into_iter()
         .map(str::to_owned)
         .chain(practice.map(|_| PRACTICE.0.to_owned()))
+        .chain(first_turn.map(|_| FIRST_TURN.to_owned()))
         .chain((!stations.is_empty()).then(|| STATIONS.0.to_owned()))
         .chain(essays.iter().map(|e| e.path.clone()))
         .chain(
@@ -5096,6 +5141,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         }))
         .chain((!tags(entries).is_empty()).then(|| TAGS.to_owned()))
         .collect(),
+        first_turn: first_turn.map(|offer| offer.title.clone()),
     };
     let settings = &frame.settings;
     // The search index gathers each page as it is written: its path, its
@@ -5482,8 +5528,15 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         let (path, title) = PRACTICE;
         format!("<dt>{title}</dt><dd><a href=\"{path}\">{PRACTICE_DESCRIPTION}</a></dd>\n")
     });
+    let first_turn_listing = first_turn.map_or_else(String::new, |offer| {
+        format!(
+            "<dt>{}</dt><dd><a href=\"{FIRST_TURN}\">{}</a></dd>\n",
+            escape(&offer.title),
+            escape(&offer.description)
+        )
+    });
     let colophon = format!(
-        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{dedication_html}{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and what each face reads</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{APPROACHES_LEADS}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{PHILOSOPHY_LEADS}</a></dd>\n{practice_listing}</dl>\n</article>\n",
+        "<article class=\"colophon\">\n<h1>Colophon</h1>\n{dedication_html}{}<dl class=\"data\">\n<dt>Repository</dt><dd><a href=\"{repo}\">escapewheel.org on WeForge</a></dd>\n<dt>The Wheel</dt><dd><a href=\"{repo}/tree/site/wheel\">site/wheel/ in the repository</a></dd>\n<dt>Drawn by</dt><dd>wff_web at {}</dd>\n<dt>{}</dt><dd><a href=\"{}\">The public library, and what each face reads</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{APPROACHES_LEADS}</a></dd>\n<dt>{}</dt><dd><a href=\"{}\">{PHILOSOPHY_LEADS}</a></dd>\n{practice_listing}{first_turn_listing}</dl>\n</article>\n",
         markdown::render_linked(&colophon_copy, &links).map_err(one)?,
         escape(&renderer),
         INSTALL.1,
@@ -5514,6 +5567,13 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         let _ = writeln!(
             colophon_twin,
             "- {title}: [{PRACTICE_DESCRIPTION}]({path}index.md)"
+        );
+    }
+    if let Some(offer) = first_turn {
+        let _ = writeln!(
+            colophon_twin,
+            "- {}: [{}]({FIRST_TURN}index.md)",
+            offer.title, offer.description
         );
     }
     emit(
@@ -5601,6 +5661,30 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             terms: links.taken(),
         });
     }
+
+    let first_turn_use = match first_turn {
+        Some(offer) => {
+            let (html, twin) = first_turn_page(offer, &links).map_err(one)?;
+            emit(
+                &Page {
+                    path: FIRST_TURN,
+                    title: &format!("{} · escapewheel.org", offer.title),
+                    description: &offer.description,
+                    card: home_card,
+                    twin: true,
+                    ..Page::default()
+                },
+                &html,
+                Some(&twin),
+            )?;
+            Some(Use {
+                path: FIRST_TURN.to_owned(),
+                name: offer.title.clone(),
+                terms: links.taken(),
+            })
+        }
+        None => None,
+    };
 
     let names = wheel_names(parts, entries);
     // The path runs through the stationed faces alone; a face with none has
@@ -5704,6 +5788,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     uses.push(colophon_use);
     uses.push(install_use);
     uses.push(approaches_use);
+    uses.extend(first_turn_use);
 
     // A page for each facet in use and each of its tags, and their index;
     // with no tag, none of them.
@@ -5868,6 +5953,9 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     if practice.is_some() {
         sitemap_pages.push((PRACTICE.0.to_owned(), None));
     }
+    if first_turn.is_some() {
+        sitemap_pages.push((FIRST_TURN.to_owned(), None));
+    }
     let sitemap_order: BTreeMap<_, _> = sitemap_pages
         .iter()
         .enumerate()
@@ -5963,6 +6051,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             essays,
             destinations,
             practice.is_some(),
+            first_turn,
         )
         .as_bytes(),
     )
@@ -5987,14 +6076,22 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             "practice: this path is reserved for the public offer".to_owned(),
         ]);
     }
+    // Each offer's checkouts stand on its own page and twin.
+    let mut checkouts = Vec::new();
+    if let Some(sale) = practice.and_then(|offer| offer.sale.as_ref()) {
+        checkouts.extend([(&sale.monthly, "practice"), (&sale.annual, "practice")]);
+    }
+    if let Some(checkout) = first_turn.and_then(|offer| offer.checkout.as_ref()) {
+        checkouts.push((checkout, "first-turn"));
+    }
     crate::assets::version(out).map_err(one)?;
     crate::assets::check(out)?;
-    output::check_with_offer(
+    output::check_with_offers(
         out,
         &settings.origin,
         !mode.preview,
         &[&settings.audio, &settings.counts],
-        practice.and_then(|offer| offer.sale.as_ref()),
+        &checkouts,
     )?;
     if !mode.preview {
         weigh(out, CEILING).map_err(one)?;
@@ -6049,6 +6146,7 @@ mod tests {
             card_alt: String::new(),
             parts: Vec::new(),
             twins: [TAGS.to_owned()].into_iter().collect(),
+            first_turn: None,
         };
         let html = page(
             &frame,

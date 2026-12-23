@@ -46,7 +46,11 @@
 // width; and the Wheel's pages are proven whole: the home page, the map, a
 // domain's page and an entry fit a phone's and a wide screen, in light and
 // dark, entries reach their stations, the Stations index follows the Wheel's
-// order, and the specimen shows the directory and the station's cell.
+// order, and the specimen shows the directory and the station's cell; and
+// the offer page with an open checkout, in that made-up Wheel, fits a phone's
+// and a wide screen, in light and dark, asks nothing of another origin, and
+// its checkout link, which sends no referrer, is reached by the keyboard and
+// left unvisited.
 //
 // Usage: node tools/frames/test-site.mjs
 
@@ -2028,6 +2032,40 @@ window.ready = true;
     await p.close();
   }
   specimen.close();
+}
+{
+  // The made-up Wheel's offer page, its checkout open. The checkout is on a
+  // domain reserved for examples, and the test never follows it.
+  const site = await serve(join(root, "target/check-chord"));
+  const checkout = "https://checkout.example.org/first-turn";
+  for (const colorScheme of ["light", "dark"]) {
+    for (const [width, height] of [[390, 844], [1280, 900]]) {
+      const context = await full.newContext({ viewport: { width, height }, colorScheme });
+      const outside = [];
+      context.on("request", r => { if (new URL(r.url()).origin !== site.origin) outside.push(r.url()); });
+      const p = await context.newPage();
+      await p.goto(`${site.origin}/first-turn/`, { waitUntil: "networkidle" });
+      await p.evaluate(() => document.fonts.ready);
+      const where = `at ${width} px, in ${colorScheme}`;
+      check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+        `${where}, the offer page fits the screen`);
+      const link = await p.evaluate(href => [...document.querySelectorAll("main a")]
+        .filter(a => a.getAttribute("href") === href)
+        .map(a => ({ rel: a.getAttribute("rel"), words: a.textContent.trim() })), checkout);
+      check(link.length === 1 && link[0].rel === "noreferrer" && link[0].words.length > 0,
+        `${where}, the offer page links its checkout once, with its words and no referrer (${JSON.stringify(link)})`);
+      // Tabbing from the top of the page reaches the link as it does any other.
+      let reached = false;
+      for (let i = 0; i < 40 && !reached; i++) {
+        await p.keyboard.press("Tab");
+        reached = await p.evaluate(href => document.activeElement?.getAttribute("href") === href, checkout);
+      }
+      check(reached, `${where}, the keyboard reaches the checkout link`);
+      check(outside.length === 0, `${where}, the offer page asks nothing of another origin (${outside.join(", ")})`);
+      await context.close();
+    }
+  }
+  site.close();
 }
 await testCourse(full, root, check, SETTLE_MS);
 await browser.close();

@@ -5,7 +5,7 @@ use std::cell::RefCell;
 use std::collections::BTreeSet;
 use std::ops::Range;
 
-use pulldown_cmark::{CowStr, Event, Options, Parser, Tag, TagEnd, html};
+use pulldown_cmark::{CowStr, Event, LinkType, Options, Parser, Tag, TagEnd, html};
 
 /// Whether a link's destination is one a section may hold: a web or mail
 /// address, or a path within the site.
@@ -252,6 +252,35 @@ pub fn link_plain(text: &str, links: &Links) -> String {
 /// What the text holds that a section may not: raw HTML or an image.
 pub fn render_linked(text: &str, links: &Links) -> Result<String, String> {
     Ok(render_linked_blocks(text, links)?.concat())
+}
+
+/// `text` with each inline link to `reserved` leading to `address`, or set
+/// as its words where there is none.
+#[must_use]
+pub fn resolve(text: &str, reserved: &str, address: Option<&str>) -> String {
+    let found: Vec<Range<usize>> = Parser::new_ext(text, Options::empty())
+        .into_offset_iter()
+        .filter_map(|(event, range)| match event {
+            Event::Start(Tag::Link {
+                link_type: LinkType::Inline,
+                dest_url,
+                ..
+            }) if *dest_url == *reserved => Some(range),
+            _ => None,
+        })
+        .collect();
+    let mut out = text.to_owned();
+    for range in found.into_iter().rev() {
+        let link = &text[range.clone()];
+        // From its opening bracket to the one that opens its destination.
+        let words = &link[1..link.rfind("](").unwrap_or(link.len())];
+        let replacement = match address {
+            Some(address) => format!("[{words}](<{address}>)"),
+            None => words.to_owned(),
+        };
+        out.replace_range(range, &replacement);
+    }
+    out
 }
 
 /// `text` as HTML, one string to each of its top-level blocks, linked as

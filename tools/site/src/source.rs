@@ -60,6 +60,8 @@ pub struct Settings {
     pub course: Option<Course>,
     /// Links for the public invitation, once its copy is installed.
     pub practice: Option<Practice>,
+    /// The offer page at `/first-turn/`, once its copy is installed.
+    pub first_turn: Option<FirstTurn>,
     /// The security contact, served at `/.well-known/security.txt`.
     pub security: Option<Security>,
 }
@@ -160,6 +162,19 @@ pub struct ClaimSource {
     pub at: String,
     /// Left out for a work in print alone.
     pub url: Option<String>,
+}
+
+/// The offer page of The First Turn: what the site's lists say of it, and
+/// where it is sold. The page's own words are `site/copy/first-turn.md`.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FirstTurn {
+    /// Its heading, and its name in every list.
+    pub title: String,
+    /// Its description, for a search result, a shared link, and `/llms.txt`.
+    pub description: String,
+    /// The merchant's checkout; none while buying is paused.
+    pub checkout: Option<String>,
 }
 
 /// An entry's `entry.toml`.

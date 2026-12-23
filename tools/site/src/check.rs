@@ -203,6 +203,16 @@ pub fn texts(root: &Path) -> Vec<Text> {
             false,
             Elsewhere,
         );
+        if let Some(offer) = &settings.first_turn {
+            for (key, words) in [("title", &offer.title), ("description", &offer.description)] {
+                add(
+                    format!("site/site.toml: first_turn.{key}"),
+                    words,
+                    false,
+                    Elsewhere,
+                );
+            }
+        }
         add(
             "site/site.toml: its summary".to_owned(),
             &settings.summary,
@@ -413,6 +423,7 @@ pub struct Checked {
     pub library: Library,
     pub(crate) welcome: Option<Welcome>,
     pub(crate) practice: Option<PracticeOffer>,
+    pub(crate) first_turn: Option<FirstTurnOffer>,
     pub notices: Vec<String>,
 }
 
@@ -452,7 +463,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         Err(e) => problems.push(e),
     }
     let mut origin = String::new();
-    let practice = match source::settings(root) {
+    let (practice, first_turn) = match source::settings(root) {
         Ok(settings) => {
             origin.clone_from(&settings.origin);
             if let Some(security) = &settings.security {
@@ -501,15 +512,21 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                         .to_owned(),
                 );
             }
-            practice_offer(root, &settings, &mut problems)
+            (
+                practice_offer(root, &settings, &mut problems),
+                first_turn_offer(root, &settings, &mut problems),
+            )
         }
         Err(e) => {
             problems.push(e);
-            None
+            (None, None)
         }
     };
     // Each page sets its own title, so its copy holds neither a level-1
     // heading nor its title again.
+    let offered = first_turn
+        .as_ref()
+        .map(|offer| ("first-turn", offer.title.as_str()));
     for (page, title) in [
         ("method", "The method"),
         ("philosophy", "Philosophy"),
@@ -517,7 +534,10 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         ("install", "Installation"),
         ("approaches", "Approaches"),
         ("statistics", "Statistics"),
-    ] {
+    ]
+    .into_iter()
+    .chain(offered)
+    {
         let rel = format!("site/copy/{page}.md");
         match fs::read_to_string(root.join(&rel)) {
             Ok(text) => {
@@ -756,7 +776,12 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         terms: terms.as_deref().unwrap_or_default(),
         entries: &ready,
         philosophy: &philosophy,
-        copy: general_copy(root, door.as_deref(), practice.is_some()),
+        copy: general_copy(
+            root,
+            door.as_deref(),
+            practice.is_some(),
+            first_turn.as_ref(),
+        ),
     });
     problems.extend(library.cite(&citations, &origin));
     let mut resolved = destination::resolve(
@@ -802,6 +827,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             library,
             welcome,
             practice,
+            first_turn,
             notices: resolved.notices,
         })
     } else {
@@ -812,7 +838,13 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
 /// Each general page's copy, with its address and title where the site has
 /// the page: what `destination::citations` reads beside the Wheel, the
 /// glossary, the entries and Philosophy.
-fn general_copy(root: &Path, door: Option<&str>, practice: bool) -> Vec<destination::PageCopy> {
+fn general_copy(
+    root: &Path,
+    door: Option<&str>,
+    practice: bool,
+    first_turn: Option<&FirstTurnOffer>,
+) -> Vec<destination::PageCopy> {
+    let named = |(path, title): (&'static str, &str)| (path, title.to_owned());
     let pages = [
         ("method", Some(render::METHOD)),
         ("colophon", Some(("/colophon/", "Colophon"))),
@@ -826,12 +858,18 @@ fn general_copy(root: &Path, door: Option<&str>, practice: bool) -> Vec<destinat
         .filter_map(|(name, page)| {
             let file = format!("site/copy/{name}.md");
             let words = fs::read_to_string(root.join(&file)).ok()?;
+            let page = page.map(named);
             Some(destination::PageCopy { file, page, words })
         })
         .collect();
+    out.extend(first_turn.map(|offer| destination::PageCopy {
+        file: FIRST_TURN_COPY.to_owned(),
+        page: Some(named((render::FIRST_TURN, &offer.title))),
+        words: offer.copy.clone(),
+    }));
     out.extend(door.map(|words| destination::PageCopy {
         file: "site/copy/door.md".to_owned(),
-        page: Some(("/", "Home")),
+        page: Some(named(("/", "Home"))),
         words: words.to_owned(),
     }));
     out
@@ -850,7 +888,7 @@ fn face_name(name: &str) -> bool {
 /// directories and top-level files alike, which a hosted path may not begin
 /// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
 /// holds it to every top-level name of a rendering.
-const WRITTEN_FIRST: [&str; 26] = [
+const WRITTEN_FIRST: [&str; 27] = [
     "entries",
     "faces",
     "wheel",
@@ -866,6 +904,7 @@ const WRITTEN_FIRST: [&str; 26] = [
     "statistics",
     "course",
     "practice",
+    "first-turn",
     "design",
     "404.html",
     "apple-touch-icon.png",
@@ -946,6 +985,121 @@ fn practice_sale(practice: &source::Practice, problems: &mut Vec<String>) -> Opt
     }
 }
 
+/// The offer page of The First Turn, once its sources agree.
+pub(crate) struct FirstTurnOffer {
+    pub title: String,
+    pub description: String,
+    pub copy: String,
+    /// The merchant's checkout; none while buying is paused.
+    pub checkout: Option<url::Url>,
+}
+
+/// The offer page's copy.
+pub(crate) const FIRST_TURN_COPY: &str = "site/copy/first-turn.md";
+
+/// What the offer's copy writes where its checkout link leads. The render
+/// puts `first_turn.checkout` in its place, so the address is set once.
+pub(crate) const CHECKOUT_LINK: &str = "/first-turn/checkout";
+
+/// Whether `link` and `checkout` lead to the same place at a merchant, by
+/// host and path, so that another scheme or a query is still the checkout.
+pub(crate) fn same_destination(link: &str, checkout: &url::Url) -> bool {
+    url::Url::parse(link).is_ok_and(|url| place(&url) == place(checkout))
+}
+
+/// An address's host and path, without a dot that ends the one or a slash
+/// that ends the other, which leave them the same place.
+fn place(url: &url::Url) -> (Option<&str>, &str) {
+    (
+        url.host_str().map(|host| host.trim_end_matches('.')),
+        url.path().trim_end_matches('/'),
+    )
+}
+
+/// How many of the Approaches copy's `links` lead to the page at `page`.
+fn links_to_page(links: &[String], origin: &str, page: &str) -> usize {
+    let bare = page.trim_end_matches('/');
+    links
+        .iter()
+        .filter(|address| {
+            let path = address.strip_prefix(origin).unwrap_or(address);
+            path.split(['?', '#']).next().is_some_and(|path| {
+                path.strip_prefix(bare)
+                    .is_some_and(|rest| matches!(rest, "" | "/" | "/index.md"))
+            })
+        })
+        .count()
+}
+
+fn first_turn_offer(
+    root: &Path,
+    settings: &source::Settings,
+    problems: &mut Vec<String>,
+) -> Option<FirstTurnOffer> {
+    const COPY: &str = FIRST_TURN_COPY;
+    const APPROACHES: &str = "site/copy/approaches.md";
+    let (offer, copy) = match (
+        &settings.first_turn,
+        fs::read_to_string(root.join(COPY)).ok(),
+    ) {
+        (Some(offer), Some(copy)) => (offer, copy),
+        (None, None) => return None,
+        _ => {
+            problems.push(format!(
+                "site/site.toml: [first_turn] and {COPY} come together"
+            ));
+            return None;
+        }
+    };
+    let approaches = fs::read_to_string(root.join(APPROACHES))
+        .map_or_else(|_| Vec::new(), |text| markdown::links(&text));
+    if links_to_page(&approaches, &settings.origin, render::FIRST_TURN) != 1 {
+        problems.push(format!("{APPROACHES}: link to The First Turn once"));
+    }
+    let checkout = offer.checkout.as_deref().and_then(|value| {
+        let checkout = public_link(value);
+        if checkout.is_none() {
+            problems.push("site/site.toml: first_turn.checkout must be a public HTTPS address without credentials, a query, or a fragment".to_owned());
+        }
+        checkout
+    });
+    let mut placed = false;
+    for link in markdown::links(&copy) {
+        if link == CHECKOUT_LINK {
+            placed = true;
+        } else if !(link.starts_with('/') && !link.starts_with("//")
+            || link.starts_with('#')
+            || link.starts_with("mailto:"))
+        {
+            problems.push(format!(
+                "{COPY}: link within the site by path, not {link}; the checkout is set in site/site.toml and written {CHECKOUT_LINK}"
+            ));
+        }
+    }
+    if offer.checkout.is_some() && !placed {
+        problems.push(format!(
+            "{COPY}: an open checkout needs a link to {CHECKOUT_LINK}"
+        ));
+    }
+    // Approaches keeps no link of its own to the merchant, at this checkout's
+    // address or at one it has replaced.
+    if let Some(checkout) = &checkout
+        && approaches
+            .iter()
+            .any(|link| url::Url::parse(link).is_ok_and(|url| url.host() == checkout.host()))
+    {
+        problems.push(format!(
+            "{APPROACHES}: a link to the merchant belongs on The First Turn's page"
+        ));
+    }
+    Some(FirstTurnOffer {
+        title: offer.title.clone(),
+        description: offer.description.clone(),
+        copy,
+        checkout,
+    })
+}
+
 fn practice_offer(
     root: &Path,
     settings: &source::Settings,
@@ -962,16 +1116,11 @@ fn practice_offer(
         }
     };
     let from_approaches = fs::read_to_string(root.join(APPROACHES)).map_or(0, |text| {
-        markdown::links(&text)
-            .iter()
-            .filter(|address| {
-                let path = address.strip_prefix(&settings.origin).unwrap_or(address);
-                matches!(
-                    path.split(['?', '#']).next(),
-                    Some("/practice" | "/practice/" | "/practice/index.md")
-                )
-            })
-            .count()
+        links_to_page(
+            &markdown::links(&text),
+            &settings.origin,
+            render::PRACTICE.0,
+        )
     });
     if copy.is_none() {
         if from_approaches != 0 {

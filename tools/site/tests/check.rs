@@ -4172,6 +4172,140 @@ fn no_practice_invitation_can_be_left_without_the_public_offer() {
     );
 }
 
+const APPROACHES: &str = "site/copy/approaches.md";
+const TURN: &str = "site/copy/first-turn.md";
+
+/// A site with the made-up offer page, its checkout open.
+fn turned() -> tempfile::TempDir {
+    let s = site();
+    common::first_turn(s.path(), true);
+    s
+}
+
+#[test]
+fn first_turn_stands_open_paused_or_absent() {
+    let s = site();
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    for open in [true, false] {
+        common::first_turn(s.path(), open);
+        assert_eq!(problems(s.path()), Vec::<String>::new(), "open: {open}");
+    }
+}
+
+#[test]
+fn first_turn_takes_its_copy_its_settings_and_one_link_together() {
+    let s = turned();
+    fs::remove_file(s.path().join(TURN)).unwrap();
+    has(
+        s.path(),
+        "site/site.toml: [first_turn] and site/copy/first-turn.md come together",
+    );
+
+    let s = turned();
+    append(s.path(), APPROACHES, "[Again](/first-turn/)");
+    has(
+        s.path(),
+        "site/copy/approaches.md: link to The First Turn once",
+    );
+}
+
+#[test]
+fn first_turn_copy_is_text_under_the_pages_own_title() {
+    for (copy, part) in [
+        ("# Buy\n", "a level-1 heading"),
+        ("## The Invented Turn\n", "the page's own title"),
+        ("<em>Buy</em>\n", "raw HTML"),
+    ] {
+        let s = turned();
+        write(s.path(), TURN, copy);
+        has(s.path(), "site/copy/first-turn.md:");
+        has(s.path(), part);
+    }
+}
+
+#[test]
+fn first_turn_copy_links_within_the_site_and_to_its_checkout_alone() {
+    let s = turned();
+    for link in [
+        "[The Wheel](/wheel/)",
+        "[Below](#the-songs)",
+        "[Write](mailto:contact@escapewheel.org)",
+    ] {
+        append(s.path(), TURN, link);
+    }
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+    for link in ["https://shop.example.com/kit", "wheel/"] {
+        append(s.path(), TURN, &format!("[Elsewhere]({link})"));
+        has(
+            s.path(),
+            &format!("site/copy/first-turn.md: link within the site by path, not {link}"),
+        );
+    }
+}
+
+#[test]
+fn an_open_first_turn_checkout_stands_in_its_copy() {
+    let s = turned();
+    change(
+        s.path(),
+        TURN,
+        "[Buy the invented kit](/first-turn/checkout)",
+        "Buy it.",
+    );
+    has(
+        s.path(),
+        "site/copy/first-turn.md: an open checkout needs a link to /first-turn/checkout",
+    );
+    common::first_turn_settings(s.path(), common::FIRST_TURN_FACTS);
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn an_open_first_turn_leaves_approaches_no_link_to_the_merchant() {
+    // The checkout itself, and one it has replaced.
+    for link in [
+        common::FIRST_TURN_CHECKOUT,
+        "https://checkout.example.org/earlier",
+    ] {
+        let s = turned();
+        append(s.path(), APPROACHES, &format!("[Buy]({link})"));
+        has(
+            s.path(),
+            "site/copy/approaches.md: a link to the merchant belongs on The First Turn's page",
+        );
+    }
+}
+
+#[test]
+fn first_turn_checkout_is_a_plain_https_address() {
+    for invalid in [
+        "http://checkout.example.org/first-turn",
+        "https://checkout.example.org/first-turn?utm_source=trial",
+        "https://checkout.example.org/first-turn#buy",
+        "https://key@checkout.example.org/first-turn",
+    ] {
+        let s = turned();
+        common::first_turn_settings(
+            s.path(),
+            &format!("{}checkout = \"{invalid}\"\n", common::FIRST_TURN_FACTS),
+        );
+        has(s.path(), "site/site.toml: first_turn.checkout");
+    }
+}
+
+#[test]
+fn first_turn_settings_are_held_to_the_voice() {
+    let s = turned();
+    common::first_turn_settings(
+        s.path(),
+        &common::FIRST_TURN_FACTS.replace("An invented kit", "A zorp kit"),
+    );
+    has(
+        s.path(),
+        "site/site.toml: first_turn.description: \"zorp\" breaks clause 1",
+    );
+}
+
 const SHELVES: &str = "library/shelves.toml";
 const HELD: &str = "library/texts/made-book/text.toml";
 const LOCATOR: &str = "library/texts/unopened-book/text.toml";

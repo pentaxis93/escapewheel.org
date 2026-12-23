@@ -170,7 +170,7 @@ fn a_course_checkout_can_appear_only_on_the_offer_and_its_twin() {
         assert!(
             problems
                 .iter()
-                .any(|e| e.starts_with(file) && e.contains("a course checkout link")),
+                .any(|e| e.starts_with(file) && e.contains("a checkout link belongs on /practice/")),
             "{problems:?}"
         );
     }

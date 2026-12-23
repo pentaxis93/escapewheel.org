@@ -56,6 +56,17 @@ DOOR
 awk 'BEGIN { RS = ""; ORS = "" }
      !/^\*\*As a listener\.\*\*/ { if (printed++) print "\n"; print $0 "\n" }' \
   "$repo/site/copy/approaches.md" > "$into/site/copy/approaches.md"
+# An offer page with an open checkout, for the browser tests: made-up words,
+# and a checkout on a domain reserved for examples.
+cat >> "$into/site/site.toml" <<'SETTINGS'
+
+[first_turn]
+title = "The Invented Turn"
+description = "An invented kit for a made-up Wheel."
+checkout = "https://checkout.example.org/first-turn"
+SETTINGS
+printf 'The invented kit is made up.\n\n[Buy the invented kit](/first-turn/checkout)\n' > "$into/site/copy/first-turn.md"
+printf '\n[The Invented Turn](/first-turn/) is a made-up kit.\n' >> "$into/site/copy/approaches.md"
 # Keep the opening figure, before the essay links the first two songs.
 awk '/^# / { n++; next } n == 1 && /^## / { exit } n == 1 && !/^> / { print }' "$repo/site/copy/philosophy.md" > "$into/site/copy/philosophy.md"
 cat >> "$into/site/copy/philosophy.md" <<'ESSAY'

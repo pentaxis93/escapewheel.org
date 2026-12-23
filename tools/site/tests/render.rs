@@ -9249,3 +9249,186 @@ fn practice_can_be_absent_paused_or_open_without_changing_the_open_wheel() {
         assert!(!page.contains("<script src=\"https://"));
     }
 }
+
+/// The made-up offer page's checkout, paused and open, where its copy puts it.
+fn turned(page: &str, twin: &str, open: bool) {
+    let link = if open {
+        "<a rel=\"noreferrer\" href=\"https://checkout.example.org/first-turn\">Buy the invented kit</a>"
+    } else {
+        "Buy the invented kit"
+    };
+    assert!(
+        page.contains(&format!(
+            "<p>The invented kit is made up.</p>\n<p>{link}</p>\n<p>The invented songs stay free.</p>"
+        )),
+        "{page}"
+    );
+    let link = if open {
+        "[Buy the invented kit](<https://checkout.example.org/first-turn>)"
+    } else {
+        "Buy the invented kit"
+    };
+    assert_eq!(
+        twin,
+        format!(
+            "# The Invented Turn\n\nThe invented kit is made up.\n\n{link}\n\nThe invented songs stay free.\n"
+        )
+    );
+}
+
+#[test]
+fn first_turn_can_be_absent_paused_or_open_without_changing_the_open_wheel() {
+    let s = site();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let read = |file: &str| {
+        let source = if file == "assets/search.json" {
+            common::asset(&out, file)
+        } else {
+            out.join(file)
+        };
+        fs::read_to_string(source).unwrap()
+    };
+    let unchanged = ["index.html", "index.md", "feed.xml"].map(read);
+    assert!(!out.join("first-turn").exists());
+
+    for open in [false, true] {
+        common::first_turn(s.path(), open);
+        rendered(s.path(), &out, false);
+        assert_eq!(["index.html", "index.md", "feed.xml"].map(read), unchanged);
+        let page = read("first-turn/index.html");
+        turned(&page, &read("first-turn/index.md"), open);
+        for part in [
+            "<h1>The Invented Turn</h1>",
+            "<title>The Invented Turn · escapewheel.org</title>",
+            "<meta name=\"description\" content=\"An invented kit for a made-up Wheel.\">",
+            "<link rel=\"canonical\" href=\"https://escapewheel.org/first-turn/\">",
+        ] {
+            assert!(page.contains(part), "{part:?} in {page}");
+        }
+        let header = page.split_once("<header").unwrap().1;
+        let header = header.split_once("</header>").unwrap().0;
+        assert!(!header.contains("first-turn"), "{header}");
+        for (file, part) in [
+            (
+                "method/index.html",
+                "<a href=\"/first-turn/\">The Invented Turn</a>",
+            ),
+            (
+                "colophon/index.html",
+                "<dt>The Invented Turn</dt><dd><a href=\"/first-turn/\">",
+            ),
+            ("colophon/index.md", "(/first-turn/index.md)"),
+            (
+                "llms.txt",
+                "- [The Invented Turn](https://escapewheel.org/first-turn/index.md): An invented kit",
+            ),
+            (
+                "sitemap.xml",
+                "<loc>https://escapewheel.org/first-turn/</loc>",
+            ),
+            ("statistics/index.html", "<tr id=\"page-first-turn\""),
+            ("assets/search.json", "The invented songs stay free."),
+        ] {
+            assert!(read(file).contains(part), "{part:?} in {file}");
+        }
+    }
+}
+
+#[test]
+fn first_turn_resolves_each_parsed_checkout_link_and_leaves_prose_as_written() {
+    let s = site();
+    common::glossary(s.path(), common::TWO_TERMS);
+    let copy = "The Hub is where `/first-turn/checkout` is written, as /first-turn/checkout.\n\n[**Buy** the kit](/first-turn/checkout), or [buy it here](/first-turn/checkout \"Buy\").\n";
+    let out = s.path().join("out");
+    let read = |file: &str| fs::read_to_string(out.join(file)).unwrap();
+    for open in [true, false] {
+        common::first_turn(s.path(), open);
+        common::write(s.path(), "site/copy/first-turn.md", copy);
+        rendered(s.path(), &out, false);
+        let (page, twin) = (read("first-turn/index.html"), read("first-turn/index.md"));
+        assert!(page.contains("<code>/first-turn/checkout</code>"), "{page}");
+        assert!(page.contains("as /first-turn/checkout.</p>"), "{page}");
+        let (html, markdown) = if open {
+            let href = "<a rel=\"noreferrer\" href=\"https://checkout.example.org/first-turn\">";
+            (
+                format!("{href}<strong>Buy</strong> the kit</a>, or {href}buy it here</a>."),
+                "[**Buy** the kit](<https://checkout.example.org/first-turn>), or [buy it here](<https://checkout.example.org/first-turn>).",
+            )
+        } else {
+            (
+                "<strong>Buy</strong> the kit, or buy it here.".to_owned(),
+                "**Buy** the kit, or buy it here.",
+            )
+        };
+        assert!(page.contains(&html), "{page}");
+        assert!(twin.contains(markdown), "{twin}");
+        // The page's own uses of a term are among its locators.
+        let glossary = read("glossary/index.html");
+        assert!(
+            glossary.contains("<a href=\"/first-turn/\">The Invented Turn</a>"),
+            "{glossary}"
+        );
+    }
+}
+
+/// What a render of the site at `root` refuses.
+fn refusals(root: &Path) -> Vec<String> {
+    render(
+        root,
+        &root.join("refused"),
+        &Mode {
+            preview: false,
+            cards: &FakeCards,
+        },
+    )
+    .unwrap_err()
+}
+
+#[test]
+fn checkouts_and_the_symbolic_link_are_refused_anywhere_else() {
+    let s = site();
+    common::practice(s.path(), common::PRACTICE_SALE);
+    common::first_turn(s.path(), true);
+    for (file, link) in [
+        ("colophon", "[Buy](https://checkout.example.org/first-turn)"),
+        ("install", "[Buy](/first-turn/checkout)"),
+        ("method", "[Give](https://checkout.example.org/monthly)"),
+    ] {
+        let path = s.path().join(format!("site/copy/{file}.md"));
+        let copy = fs::read_to_string(&path).unwrap();
+        fs::write(&path, format!("{copy}\n{link}\n")).unwrap();
+    }
+    let found = refusals(s.path());
+    for part in [
+        "colophon/index.html: a checkout link belongs on /first-turn/ alone",
+        "colophon/index.md: a checkout link belongs on /first-turn/ alone",
+        "method/index.html: a checkout link belongs on /practice/ alone",
+        "/first-turn/checkout",
+    ] {
+        assert!(
+            found.iter().any(|p| p.contains(part)),
+            "{part:?} not in {found:#?}"
+        );
+    }
+}
+
+#[test]
+fn first_turn_and_practice_cannot_share_a_checkout() {
+    let s = site();
+    common::practice(s.path(), common::PRACTICE_SALE);
+    common::first_turn(s.path(), true);
+    common::change(
+        s.path(),
+        "site/site.toml",
+        common::FIRST_TURN_CHECKOUT,
+        "https://checkout.example.org/monthly",
+    );
+    let found = refusals(s.path());
+    assert!(
+        found
+            .iter()
+            .any(|p| p == "https://checkout.example.org/monthly: two offers share this checkout"),
+        "{found:#?}"
+    );
+}

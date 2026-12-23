@@ -70,9 +70,9 @@
 .section > :last-child { margin-bottom: 0; }
 /* Lists, set one way in a section, the method and the colophon: a short
    indent, a beat between items, quiet markers, and a dash for a sub-entry. */
-.section ul, .section ol, .method ul, .method ol, .colophon ul, .colophon ol { margin: 0 0 var(--space-4); padding-left: 1.15em; }
-.section li, .method li, .colophon li { margin: 0 0 var(--space-2); padding-left: .15em; }
-.section li::marker, .method li::marker, .colophon li::marker { color: var(--color-ink-quiet); }
+.section ul, .section ol, .method ul, .method ol, .colophon ul, .colophon ol, .first-turn ul, .first-turn ol { margin: 0 0 var(--space-4); padding-left: 1.15em; }
+.section li, .method li, .colophon li, .first-turn li { margin: 0 0 var(--space-2); padding-left: .15em; }
+.section li::marker, .method li::marker, .colophon li::marker, .first-turn li::marker { color: var(--color-ink-quiet); }
 .section ul > li::marker { font-size: .85em; }
 .section li > ul, .section li > ol { margin: var(--space-2) 0 var(--space-3); }
 .section li > ul { list-style: "\2013\00a0"; }
