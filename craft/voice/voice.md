@@ -534,13 +534,17 @@ record, and it ends where the experience ends.
   reader so.
 - Passes: Thermal: "I caught myself composing a message engineered to
   pull a reaction."
-- Passes, for a thing brought to mind: Tryst: "I thought of E.J. Gold’s
-  *Practical Work on Self*." Tide Basin goes on to say what a book says
-  of one exercise, and gives the book's title, chapter, and pages.
+- Passes, for a thing brought to mind: Camber: "I remembered E.J. Gold
+  saying, when he taught the movements, that the transition is the most
+  important part." The superlative is the remembered speaker's, and the
+  note reports it. Tide Basin goes on to say what a book says of one
+  exercise, and gives the book's title, chapter, and pages.
 - Fails, for a thing brought to mind, described and not written out:
-  Gossamer, as it stood on 23 December 2026, gave a remembered use of a
-  word with a product's name, its seller's, and a link to the seller's
-  home page.
+  Gossamer, before its correction of 23 December 2026, gave a remembered
+  teaching with a product's name, its seller's, and a link to the
+  seller's home page. It reads now: "thought of E.J. Gold's teaching of
+  prosperity, in a sense wider than material wealth", the one word
+  linked, to the page on it.
 - Fails: Diaphane, as it stood before its notes were written again: "As
   the mismatch dawned, upset rose alongside an impulse to defend the
   original plan and a sense that the working was broken for departing
