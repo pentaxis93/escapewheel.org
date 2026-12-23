@@ -1,3 +1,3 @@
 This working is Strength, the charging pole rooted in Austin Osman Spare's canonical sigil example (*The Book of Pleasure*, 1913) and his *Zos* (*The Anathema of Zos*), paired by the Wheel with Greek *zōē*, natural and animal life itself. It names bare, embodied vitality and immediate somatic presence across the whole living organism, prior to directional differentiation or narrative form.
 
-In the Wheel it stands at the apex of the Hub as the second harmonic in the chord of Strength, beside Panthera and paired opposite Banishing. It holds the unelaborated pole of Zoe from which the eight braided passes of the Hub unfold and whose fuel the four Quarters take up clockwise.
+In the Wheel it stands at the apex of the Hub as the second harmonic in the chord of Strength, beside Panthera and paired opposite Banishing. It holds the unelaborated pole of Zoe from which the braided passes of the Hub unfold and whose fuel the four Quarters take up clockwise.

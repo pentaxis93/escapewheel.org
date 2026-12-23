@@ -2,4 +2,4 @@ In the Wheel's reading, Prāṇa names nourishment drawn inward and Apāna the d
 
 Its operation is synthesis rather than effortful accumulation. Where Cupel names essence parted from dross by difference of nature, Athanor names the fusing of what has been clarified into steady metabolic warmth. The movement is neither upward nor downward, but radially inward toward equilibrium—the state it names is one in which heat, tone, and nervous steadiness are balanced at the organism's core and quiet self-repair runs unattended.
 
-Its position marks a structural turn in Pass 1, the body. It stands immediately after Cupel (Separation) and before Udāna (upward carriage) and Vyāna (pervasive circulation), and opens the charging tail at the torso's center.
+Its position is the middle of the five vāyus, at the torso's center. It stands after Prāṇa (intake) and Apāna (release) and before Udāna (upward carriage) and Vyāna (pervasive circulation).

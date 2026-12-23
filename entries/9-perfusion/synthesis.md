@@ -2,4 +2,4 @@ In the Wheel's reading, the first four vāyus establish the directional currents
 
 In classical yogic anatomy, the five vāyus operate within the *prāṇamaya-kośa*, the vital sheath that animates the gross physical body (*annamaya-kośa*) without extending into the mental or discerning layers above it. Vyāna moves through the *nāḍī*s branching outward from the center, governing circulation, muscular coordination, and even distribution from core to periphery. Its physics is coherence of flow: no part of the system pools in excess or starves in depletion, and no joint or tissue is cut off from the whole.
 
-Standing at the close of Pass 1, the body, Vyāna seals the somatic foundation of the Hub. Pass 2 opens on Suññatā after it.
+Standing at the close of the five vāyus, Vyāna seals the vital foundation of the Hub. The pass of alchemy opens on Calcination after it.

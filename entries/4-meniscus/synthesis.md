@@ -4,4 +4,4 @@ First, this working names the softening of boundary, and its physics is that of 
 
 Second, it names the storyless release of encapsulated heat.
 
-Its position is between Datum Zero (Calcination) and Separation, which it bridges in the triad of the alchemical solve in Pass 1. It is braided against Tide Basin (Prāṇa).
+Its position is between Datum Zero (Calcination) and Separation, which it bridges in the triad of the alchemical solve. Tide Basin (Prāṇa) is its sunlit counterpart in the pass of the vāyus.

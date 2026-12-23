@@ -4,4 +4,4 @@ Its reception is effortless. The intake it names is an open-aperture permeabilit
 
 Its attention is diffused, a reach that is the working's and not the vāyu's. In place of narrow, objective tunnel vision, it names the full visual and sensory field received simultaneously and without focal strain.
 
-Its position is that of the first working of Zos in Pass 1, and the sunlit counterpart of Meniscus, which is Dissolution. It follows Datum Zero, and in its strand Apāna, the downward half of the cycle of breath, follows it.
+Its position is that of the first of the five vāyus, and the sunlit counterpart of Meniscus, which is Dissolution. Apāna, the downward half of the cycle of breath, follows it.

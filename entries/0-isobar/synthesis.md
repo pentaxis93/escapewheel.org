@@ -4,4 +4,4 @@ In the Wheel's account, that ceremonial clearing is paired with Plato's *chōra*
 
 As a second harmonic in the chord of Banishing, this working stands alongside Salt & Void without competing with it or replacing it. Where Salt & Void names the ritual operation itself and pairs crystalline boundary with vacuity, this working names the arrived condition of the cleared atmosphere directly. Its scope stops at the operational field: it does not name the physiological earthing of Calcination, the melting of chronic bracing in Dissolution, the parting of signal from residue in Separation, or the non-self transparency of Suññatā.
 
-Its position is the apex of the Hub, opposite Strength, holding the unelaborated polarity of Chora and Zoe that the eight braided passes of the Hub unfold in turn before handing off to the four Quarters and returning to the zero point.
+Its position is the apex of the Hub, opposite Strength, holding the unelaborated polarity of Chora and Zoe that the braided passes of the Hub unfold in turn before handing off to the four Quarters and returning to the zero point.

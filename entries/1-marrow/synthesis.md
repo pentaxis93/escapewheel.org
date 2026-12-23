@@ -4,4 +4,4 @@ In the Wheel's account, Spare's *Zos* and Greek *zōē* are paired as one pole, 
 
 As a second harmonic in the chord of Strength, this working stands alongside Panthera without competing with it or replacing it. Where Panthera holds Strength through Spare's feline figure—predatory economy, coiled agility, and muscular poise—this working names the broader mammal ground of *zōē* directly. Its scope stops at unelaborated embodied vitality: it does not name the inward intake of Prāṇa, the downward release of Apāna, the navel hearth of Samāna, the upward carriage of Udāna, or the pervasive circulation of Vyāna, nor the mental drive of Viriya, the Stoic tensile cohesion of Tonos, or the dense reserve of Jing.
 
-Its position is the apex of the Hub, opposite Banishing, holding the raw pole of Zoe that the eight braided passes of the Hub elaborate in turn before the four Quarters clarify, direct, flow, and ground that strength clockwise.
+Its position is the apex of the Hub, opposite Banishing, holding the raw pole of Zoe that the braided passes of the Hub elaborate in turn before the four Quarters clarify, direct, flow, and ground that strength clockwise.

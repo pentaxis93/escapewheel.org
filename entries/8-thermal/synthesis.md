@@ -2,4 +2,4 @@ Where yogic physiology has Apāna discharge downward and Samāna gather toward t
 
 Its operation is buoyancy rather than thrust. In an atmospheric thermal, a column of warm air rises by density difference alone, lifting a wing that circles inside the current. The state it names is figured by the same physics: the throat and sternum unbraced, clarity ascends on its own weightlessness rather than being pushed against resistance.
 
-Its position in Pass 1, the body, bridges internal equilibrium and whole-field coherence. Thermal follows Samāna, which names centripetal consolidation, and precedes Vyāna, which names pervasive circulation. Between them, it names the vertical axis of poise and voice.
+Its position among the five vāyus bridges internal equilibrium and whole-field coherence. Thermal follows Samāna, which names centripetal consolidation, and precedes Vyāna, which names pervasive circulation. Between them, it names the vertical axis of poise and voice.
