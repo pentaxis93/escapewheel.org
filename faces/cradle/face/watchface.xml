@@ -1,0 +1,141 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.12f"/>
+   <Metadata key="VERSION_CODE" value="3897"/>
+   <Scene>
+      <Group alpha="0" height="585" name="Still Stone" pivotX="0.4991453" pivotY="0.6717949" width="585" x="-52" y="-153">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="582" name="Still Stone - 0" width="582" x="2" y="2">
+            <Image resource="ecf99e03e7104dacbfa32981959277af_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="128" name="Quiet Clock" pivotX="0.5" pivotY="1.3515625" width="232" x="124" y="67">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <Group height="128" name="Hour and Minute" pivotX="0.5" pivotY="0.5" width="320" x="-44" y="28">
+            <Group height="128" name="Hour and Minute - fill" width="320" x="0" y="0">
+               <PartText alpha="255" height="128" width="320" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FFECDAC3" family="fraunces_500_v38" size="108">
+                        <Template>%s:%s
+                           <Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])"/>
+                           <Parameter expression="[MINUTE_Z]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+         <Group height="54" name="Day and Date" pivotX="0.5" pivotY="0.5" width="244" x="-6" y="-16">
+            <Group height="54" name="Day and Date - fill" width="244" x="0" y="0">
+               <PartText alpha="255" height="54" width="244" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FFC99F7E" family="fraunces_600_v38" size="28">
+                        <Template>%s  %s  %s
+                           <Parameter expression="[DAY_OF_WEEK_S]"/>
+                           <Parameter expression="[DAY]"/>
+                           <Parameter expression="[MONTH_S]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="671" name="Banded Jasper" pivotX="0.4992343" pivotY="0.6363636" width="653" x="-86" y="-187">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="668" name="Banded Jasper - 0" width="651" x="1" y="1">
+            <Image resource="e0656fc23f8f4e86808a3dced0b3c1b1_d"/>
+         </PartImage>
+      </Group>
+      <Group height="107" name="Rolling Stone" pivotX="0.5" pivotY="-0.13084112" width="78" x="201" y="254">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="60" name="Contact - automation" pivotX="0.5" pivotY="0.5033335" width="60" x="9" y="47">
+            <Transform mode="TO" target="x" value="210 + (((0.8 * sin(((0.68 * sin(((43.982297150257104 * ((([SECOND] * 1000.0) + [MILLISECOND]))) / 60000.0))))))) / 2.0) * 480 + -201.0"/>
+            <Transform mode="TO" target="y" value="301 + (((0.8 * ((cos(((0.68 * sin(((43.982297150257104 * ((([SECOND] * 1000.0) + [MILLISECOND]))) / 60000.0))))) - 1.0)))) / 2.0) * 480 + -254.0"/>
+            <Group height="60" name="Contact" pivotX="0.5" pivotY="0.5" width="60" x="0" y="0">
+               <PartDraw alpha="255" height="60" width="60" x="0" y="0">
+                  <Ellipse height="60.0" width="60.0" x="0.0" y="0.0">
+                     <Fill color="#FF31160C">
+                        <RadialGradient colors="#CF31160C #C531170C #BB32170C #B132180C #A732180B #9D33190B #94331A0B #8A331A0B #80341B0B #76341B0B #6C341C0A #62351C0A #58351D0A #50341C09 #48321B08 #40311B07 #38301A06 #302F1905 #282D1805 #202C1704 #182B1603 #102A1602 #08281501 #00271400" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="29.399994" centerY="29.40001" radius="29.40001"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="78" name="Jade - automation" pivotX="0.5" pivotY="0.49743575" width="78" x="0" y="0">
+            <Transform mode="TO" target="x" value="201 + (((0.64 * sin(((0.68 * sin(((43.982297150257104 * ((([SECOND] * 1000.0) + [MILLISECOND]))) / 60000.0))))))) / 2.0) * 480 + -201.0"/>
+            <Transform mode="TO" target="y" value="254 + (((0.64 * ((cos(((0.68 * sin(((43.982297150257104 * ((([SECOND] * 1000.0) + [MILLISECOND]))) / 60000.0))))) - 1.0)))) / 2.0) * 480 + -254.0"/>
+            <Group height="78" name="Jade" pivotX="0.5" pivotY="0.5" width="78" x="0" y="0">
+               <PartDraw alpha="255" height="78" width="78" x="0" y="0">
+                  <Ellipse height="78.0" width="78.0" x="0.0" y="0.0">
+                     <Fill color="#FF90CCBA">
+                        <LinearGradient colors="#FF90CCBA #FF85C2B1 #FF79B9A9 #FF6EAFA0 #FF62A698 #FF579C8F #FF4B9286 #FF40897E #FF347F75 #FF2F786F #FF2B7268 #FF266B62 #FF22645C #FF1D5D56 #FF19574F #FF145049 #FF144C46 #FF134944 #FF134541 #FF12423E #FF123E3B #FF113A39 #FF113736 #FF103333" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" endX="64.627686" endY="83.8277" startX="12.172304" startY="-7.027682"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="40" name="Reflected Light - automation" pivotX="0.49463412" pivotY="0.5" width="41" x="6" y="2">
+            <Transform mode="TO" target="x" value="207 + (((0.64 * sin(((0.68 * sin(((43.982297150257104 * ((([SECOND] * 1000.0) + [MILLISECOND]))) / 60000.0))))))) / 2.0) * 480 + -201.0"/>
+            <Transform mode="TO" target="y" value="256 + (((0.64 * ((cos(((0.68 * sin(((43.982297150257104 * ((([SECOND] * 1000.0) + [MILLISECOND]))) / 60000.0))))) - 1.0)))) / 2.0) * 480 + -254.0"/>
+            <Group height="40" name="Reflected Light" pivotX="0.5" pivotY="0.5" width="41" x="0" y="0">
+               <PartDraw alpha="255" height="40" width="41" x="0" y="0">
+                  <Ellipse height="40.0" width="41.0" x="0.0" y="0.0">
+                     <Fill color="#FFEDFFF3">
+                        <RadialGradient colors="#E0EDFFF3 #D4E6FDF0 #C8DFFCEC #BCD8FAE9 #B0D1F8E5 #A4CAF7E2 #98C3F5DE #8CBCF3DB #80B5F2D7 #74AEF0D4 #68A7EED0 #5CA0EDCD #5099EBC9 #4997E8C7 #4195E6C5 #3A92E3C3 #3390E1C1 #2C8EDEBF #248CDCBD #1D8AD9BB #1688D7B9 #0F85D4B7 #0783D2B5 #0081CFB3" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="19.920006" centerY="19.919998" radius="19.920006"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+         <Group height="14" name="Gold Inlay - automation" pivotX="0.5" pivotY="0.48571342" width="14" x="32" y="32">
+            <Transform mode="TO" target="x" value="233 + ((((0.64 * sin(((0.68 * sin(((43.982297150257104 * ((([SECOND] * 1000.0) + [MILLISECOND]))) / 60000.0)))))) + (0.105 * sin((4.0 * ((0.68 * sin(((43.982297150257104 * ((([SECOND] * 1000.0) + [MILLISECOND]))) / 60000.0))))))))) / 2.0) * 480 + -201.0"/>
+            <Transform mode="TO" target="y" value="286 + ((((0.64 * ((cos(((0.68 * sin(((43.982297150257104 * ((([SECOND] * 1000.0) + [MILLISECOND]))) / 60000.0))))) - 1.0))) - (0.105 * cos((4.0 * ((0.68 * sin(((43.982297150257104 * ((([SECOND] * 1000.0) + [MILLISECOND]))) / 60000.0))))))))) / 2.0) * 480 + -254.0"/>
+            <Group height="14" name="Gold Inlay" pivotX="0.5" pivotY="0.5" width="14" x="0" y="0">
+               <PartDraw alpha="255" height="14" width="14" x="0" y="0">
+                  <Ellipse height="14.0" width="14.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFDC89"/>
+                  </Ellipse>
+               </PartDraw>
+               <PartDraw alpha="255" height="14" width="14" x="0" y="0">
+                  <Ellipse height="14.0" width="14.0" x="0.0" y="0.0">
+                     <Stroke cap="BUTT" color="#FF693910" thickness="0.97499996"/>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="128" name="Clock and Calendar" pivotX="0.5" pivotY="1.3515625" width="232" x="124" y="67">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="128" name="Civil Time" pivotX="0.5" pivotY="0.5" width="320" x="-44" y="28">
+            <Group height="128" name="Civil Time - fill" width="320" x="0" y="0">
+               <PartText alpha="255" height="128" width="320" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF241611" family="fraunces_500_v38" size="108">
+                        <Template>%s:%s
+                           <Parameter expression="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])"/>
+                           <Parameter expression="[MINUTE_Z]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+         <Group height="54" name="Calendar" pivotX="0.5" pivotY="0.5" width="244" x="-6" y="-16">
+            <Group height="54" name="Calendar - fill" width="244" x="0" y="0">
+               <PartText alpha="255" height="54" width="244" x="0" y="0">
+                  <Text align="CENTER" isAutoSize="TRUE" maxLines="1">
+                     <Font color="#FF844025" family="fraunces_600_v38" size="28">
+                        <Template>%s  %s  %s
+                           <Parameter expression="[DAY_OF_WEEK_S]"/>
+                           <Parameter expression="[DAY]"/>
+                           <Parameter expression="[MONTH_S]"/>
+                        </Template>
+                     </Font>
+                  </Text>
+               </PartText>
+            </Group>
+         </Group>
+      </Group>
+   </Scene>
+</WatchFace>

@@ -136,7 +136,7 @@ excretion and generation as Apāna's main functions. The Wheel takes that
 downward orientation as the shape of release. Apāna names the full release
 of what is spent and of what is brought forth.
 '''
-faces = ["nadir", "efflux"]
+faces = ["nadir", "efflux", "cradle"]
 
 [[set.station]]
 name = "Samāna"

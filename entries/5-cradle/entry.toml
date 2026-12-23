@@ -1,0 +1,35 @@
+number = 5
+name = "Cradle"
+line = "The tenderness of the earth’s pull, even on the way up."
+summary = "In Cradle a jade ball rolls up the curve of a banded jasper dial, its shadow traveling at the point of contact. In the lullaby a child feels the pull of the hill even at the top of the swing."
+images = [
+  "A gold spot turning on a jade ball past a steady pale glint",
+  "A dark patch that travels where the ball touches the innermost band",
+  "A hollow in the clover the shape of the child curled inside it",
+]
+face = "cradle"
+published = 2026-12-23
+tags = [
+  "condition:bracing",
+  "condition:disembodiment",
+  "condition:holding-on",
+  "state:grounding",
+  "state:intimacy",
+  "state:surrender",
+  "state:presence",
+  "lineage:yoga",
+  "lineage:spare",
+  "element:earth",
+  "element:air",
+  "body:nervous-system",
+  "body:musculoskeletal",
+  "body:pelvic-floor",
+]
+concepts = ["Vāyus", "Pañca-kośa"]
+
+[song]
+title = "At the Top of My Swing"
+style = "Folk-pop lullaby"
+credit = "A folk-pop lullaby for soft female voice and fingerpicked acoustic guitar."
+sha256 = "cde40c98241db0ad9f9b16a5db363698f76b97dfcb00fbf63812bb66bc846256"
+bytes = 4074240

@@ -1,0 +1,3 @@
+While organizing work with AI, I shifted from holding the weight myself to letting AI hold it. I saw the likeness to Cradle, and took it for Cradle in practical application.
+
+In a first attempt at the third harmonic of Apāna—downward release—I took the face to be about orgasm, and saw that it was not the third harmonic I was looking for. Trying again, I arrived at Cradle and its song, a gentle lullaby about being safe in the earth's embrace. I had not expected the juxtaposition of two such dissimilar things: the sexual nature of the first and the childlike trust of Cradle. I saw from my own experience how easily one could be confused with the other during formulation, and I wondered about the nature of that downward energy.

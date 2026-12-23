@@ -1,0 +1,28 @@
+{
+  "assets": [
+    {
+      "key": "e0656fc23f8f4e86808a3dced0b3c1b1_d",
+      "path": "assets/drawable/e0656fc23f8f4e86808a3dced0b3c1b1_d.png"
+    },
+    {
+      "key": "ecf99e03e7104dacbfa32981959277af_d",
+      "path": "assets/drawable/ecf99e03e7104dacbfa32981959277af_d.png"
+    },
+    {
+      "key": "fraunces_500_v38",
+      "path": "assets/font/fraunces_500_v38.ttf"
+    },
+    {
+      "key": "fraunces_600_v38",
+      "path": "assets/font/fraunces_600_v38.ttf"
+    },
+    {
+      "key": "preview",
+      "path": "assets/drawable/preview.png"
+    }
+  ],
+  "strings": [
+    "res/values/strings.xml"
+  ],
+  "xml": "watchface.xml"
+}

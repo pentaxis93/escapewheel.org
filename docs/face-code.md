@@ -128,6 +128,7 @@ bears 9:
 | 4 | `faces/lamina/` | original |
 | 5 | `faces/nadir/` | original |
 | 5 | `faces/efflux/` | original |
+| 5 | `faces/cradle/` | original |
 | 6 | `faces/cupel/` | original |
 | 6 | `faces/interval/` | original |
 | 7 | `faces/athanor/` | original |
@@ -250,7 +251,8 @@ compares the two, in CIELAB, with a tolerance of ΔE 5.
   and Spectral, Lamina carries Outfit, Tryst carries Bodoni Moda for
   its upper date readout, and Camber carries Barlow Semi Condensed Bold
   for its hour numeral. Quick carries Sora Bold for the current hour. Gossamer carries
-  Cormorant Infant SemiBold for the day and date.
+  Cormorant Infant SemiBold for the day and date. Cradle carries Fraunces
+  for its time and date.
   Efflux, Interval, and Tincture carry their numerals as images in both
   modes. Sinew carries its gauge labels as images. The gap check finds
   no font that a kept face names without carrying it. Babbie has no
