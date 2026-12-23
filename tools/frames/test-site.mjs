@@ -28,7 +28,7 @@
 // Wheel's figure reads at a phone's width, every label of it, and each
 // domain on it is a link the keyboard reaches; a pass's ledger sets its three
 // tracks in three columns on a wide screen, at 100% and at 150%, a row to
-// each station in the Map's order, the apex sets its two stations side by
+// each station in the Map's order, the apex sets its pair side by
 // side, and each reads as one column on a phone, in the Map's order, each
 // station's track shown once at its head's right; a ledger places a station
 // by its track alone, whichever track a pass opens or closes on or leaves
@@ -1091,8 +1091,9 @@ window.ready = true;
   }));
   const headed = l => l.heads.map(h => h.text).join() === (l.apex ? "Clearing,Charging" : "Clearing,Charging,Third Force") && l.heads.every(h => h.marked);
   // Read down the page, a pass's stations come in the Map's order, each in a
-  // row of its own; the apex's two stand in one row.
-  const rows = found => found.every((t, i) => i === 0 || (t.apex ? near(t.top, found[0].top) : t.top >= found[i - 1].bottom - 1));
+  // row of its own; the apex's pair stands in one row, and what follows the
+  // pair below it.
+  const rows = found => found.every((t, i) => i === 0 || (t.apex && i === 1 ? near(t.top, found[0].top) : t.top >= found[i - 1].bottom - 1));
   let hub = "/wheel/";
   {
     // A phone.
@@ -1193,9 +1194,9 @@ window.ready = true;
     await p.evaluate(() => document.fonts.ready);
     const ledgers = await turns(p);
     check(ledgers.length > 0 && ledgers.every(columns), `wide at ${zoom}: each track of a pass is one column (${ledgers.length} passes)`);
-    check(ledgers.every(rows), `wide at ${zoom}: read down, a pass's stations stand in the Map's order, each in a row of its own, and the apex's two in one`);
+    check(ledgers.every(rows), `wide at ${zoom}: read down, a pass's stations stand in the Map's order, each in a row of its own, and the apex's pair in one`);
     const legend = await tracks(p);
-    check(legend.filter(l => l.apex).length === 1 && legend.every(l => headed(l) && l.heads.every((h, i) => h.shown && near(h.top, l.heads[0].top) && (i === 0 || h.left > l.heads[i - 1].left))), `wide at ${zoom}: the apex has two columns and every other pass three, each under its track's mark and name, a column with no station too`);
+    check(legend.filter(l => l.apex).length <= 1 && legend.every(l => headed(l) && l.heads.every((h, i) => h.shown && near(h.top, l.heads[0].top) && (i === 0 || h.left > l.heads[i - 1].left))), `wide at ${zoom}: the apex has two columns while it has no third force and every other pass three, each under its track's mark and name, a column with no station too`);
     check(legend.flatMap(l => l.turns).every(t => t.count === 1 && t.shown === 0), `wide at ${zoom}: a station's track is told by its column, and its tag is kept for a screen reader alone`);
     await context.close();
   }

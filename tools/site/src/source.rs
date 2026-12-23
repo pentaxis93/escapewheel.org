@@ -1115,8 +1115,8 @@ impl Track {
 pub struct Pass {
     /// Its heading, as `Pass 2 · Alchemy`, which gives it its anchor.
     pub name: String,
-    /// Whether it is the Hub's opening dyad, of one clearing station and
-    /// one charging station.
+    /// Whether it is the Hub's opening group, which begins with one clearing
+    /// station and one charging station.
     #[serde(default)]
     pub apex: bool,
     /// The tradition its stations are of, as a plain line under its name.

@@ -991,8 +991,13 @@ change to the renderer or the stylesheet.
   ```
 
   No alternation is asked of a pass, and it may leave a track empty. The
-  Hub's first pass is the apex, `apex = true`, two stations and no more: one
-  clearing and one charging. The numbers of the
+  Hub's first pass is the apex, `apex = true`. It opens with a pair, one
+  station clearing and one charging, and a station of any track may follow
+  the pair. The operator decided this on 2026-12-23: an integration of a
+  group of stations is a station of its own, and the first closes this pair.
+  Reason: each group of stations is a complete small working, and such a
+  station gathers what is already there. It supersedes an apex of two
+  stations and no more. The numbers of the
   stations follow from where they stand, so a station added or moved moves
   the numbers after it, and nothing else.
 
@@ -1007,8 +1012,9 @@ A pass is shown as a ledger of three columns, one to a track, each headed by
 its track's mark and name whether or not the pass has a station on it. Each
 station takes a row of its own, in its track's column, so that read down the
 page a pass is its tradition's sequence, and the way it takes among the three
-forces is seen. The apex has two columns and sets its two stations side by
-side. Below 721 px a ledger is one column in the same order, and each station
+forces is seen. The apex has two columns and sets its pair side by side, and
+takes the third column, with a row to each station, once a station of its own
+is of the third force. Below 721 px a ledger is one column in the same order, and each station
 names its track at the right of its head. This is the operator's decision of
 2026-12-16, recorded in
 [ADR 0035](adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md).

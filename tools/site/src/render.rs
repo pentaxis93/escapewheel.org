@@ -3058,8 +3058,9 @@ fn zones(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
 }
 
 /// A pass as a ledger of its stations. Each track's name stands at the head
-/// of its column under its mark: the apex has two columns, and every other
-/// pass three, whether or not a station of it stands in each. The stations
+/// of its column under its mark: the apex has two columns while none of its
+/// stations is of the third force, and every other pass three, whether or not
+/// a station of it stands in each. The stations
 /// stand in one list in the Map's order, which is the markup's order; the
 /// stylesheet sets each in its track's column, and in a pass of three, in a
 /// row of its own, so that a wide screen shows the way the tradition's
@@ -3073,7 +3074,8 @@ fn ledger(
     entries: &[(Entry, Option<Face>)],
     links: &Links,
 ) -> String {
-    let (kind, tracks) = if pass.apex {
+    let pair = pass.apex && pass.stations.iter().all(|s| s.track != Track::ThirdForce);
+    let (kind, tracks) = if pair {
         ("dyad", &Track::ALL[..2])
     } else {
         ("triad", &Track::ALL[..])

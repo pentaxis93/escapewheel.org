@@ -1912,7 +1912,8 @@ fn layered(layers: &Layers) -> Vec<String> {
     problems
 }
 
-/// A pass's name, lines and sign, and the apex's two stations.
+/// A pass's name, lines and sign, and the pair the apex opens with. Any
+/// number of stations may follow the pair, each on any of the three tracks.
 fn passed(at: &str, pass: &Pass, problems: &mut Vec<String>) {
     let at = format!("{at}: pass {:?}", pass.name);
     for (field, value) in [
@@ -1930,11 +1931,11 @@ fn passed(at: &str, pass: &Pass, problems: &mut Vec<String>) {
     }
     signed(&at, pass.sign.as_deref(), problems);
     if pass.apex {
-        let mut tracks: Vec<Track> = pass.stations.iter().map(|s| s.track).collect();
-        tracks.sort_unstable();
-        if tracks != [Track::Clearing, Track::Charging] {
+        let mut pair: Vec<Track> = pass.stations.iter().take(2).map(|s| s.track).collect();
+        pair.sort_unstable();
+        if pair != [Track::Clearing, Track::Charging] {
             problems.push(format!(
-                "{at}: the apex is one clearing station and one charging station"
+                "{at}: the apex opens with one clearing station and one charging station"
             ));
         }
     }

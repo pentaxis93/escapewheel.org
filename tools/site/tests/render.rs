@@ -3442,7 +3442,7 @@ fn a_pass_stands_in_the_order_its_file_lists() {
         ),
         "{hub}"
     );
-    // The apex has two tracks, and no third.
+    // An apex of the pair alone has two tracks, and no third.
     let apex = &hub[hub.find("id=\"the-apex\"").unwrap()..hub.find("id=\"pass-1\"").unwrap()];
     assert!(apex.contains("ledger--dyad"), "{apex}");
     assert!(!apex.contains("third-force"), "{apex}");
@@ -3450,6 +3450,38 @@ fn a_pass_stands_in_the_order_its_file_lists() {
     assert!(
         twin.contains("\n## Pass 1\n\n- № 2 **Calcination** (Clearing): [#3 Datum Zero](/entries/datum-zero/index.md) — Burning off.\n- № 3 **Prana** (Charging): [#4 Tide Basin](/entries/tide-basin/index.md)\n- № 4 **Dissolution** (Clearing): [#5 Meniscus](/entries/meniscus/index.md)\n- № 5 **Apana** (Charging): [#6 Nadir](/entries/nadir/index.md)\n- № 6 **Separation** (Clearing): Signal from noise.\n- № 7 **Samana** (Charging)\n- № 8 **Udana** (Charging)\n- № 9 **Vyana** (Charging)\n\n## Pass 2\n\n- № 10 **Sunnata** (Clearing)\n- № 11 **Chanda** (Charging)\n"),
         "{twin}"
+    );
+}
+
+#[test]
+fn an_apex_with_a_station_of_the_third_force_has_a_column_for_it() {
+    let s = site();
+    first_pass(s.path());
+    let file = s.path().join("site/wheel/0-hub.toml");
+    let strength = "name = \"Strength\"\ntrack = \"charging\"\n";
+    let hub = fs::read_to_string(&file).unwrap();
+    assert!(hub.contains(strength), "{hub}");
+    let third = format!("{strength}[[pass.station]]\nname = \"Third\"\ntrack = \"third-force\"\n");
+    fs::write(&file, hub.replacen(strength, &third, 1)).unwrap();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    let apex = &hub[hub.find("id=\"the-apex\"").unwrap()..hub.find("id=\"pass-1\"").unwrap()];
+    assert!(apex.contains("ledger--triad"), "{apex}");
+    assert!(apex.contains("track-head third-force"), "{apex}");
+    assert_eq!(
+        sequence(&hub, "the-apex"),
+        sides(&[
+            ("clearing", "banishing"),
+            ("charging", "strength"),
+            ("third-force", "third"),
+        ])
+    );
+    // The stations after it move up one, each at its own address.
+    assert!(
+        hub.contains("id=\"calcination\"")
+            && hub.contains("№ 3</span> <span class=\"name\">Calcination"),
+        "{hub}"
     );
 }
 

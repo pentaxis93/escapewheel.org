@@ -1551,9 +1551,9 @@ fn a_station_writes_its_track_and_no_number() {
 }
 
 #[test]
-fn the_apex_is_one_clearing_and_one_charging_station() {
+fn the_apex_opens_with_one_clearing_and_one_charging_station() {
     let s = site();
-    let refused = "site/wheel/0-hub.toml: pass \"The apex\": the apex is one clearing station and one charging station";
+    let refused = "site/wheel/0-hub.toml: pass \"The apex\": the apex opens with one clearing station and one charging station";
     for (from, to) in [
         // Two of one track,
         (
@@ -1565,7 +1565,7 @@ fn the_apex_is_one_clearing_and_one_charging_station() {
             "name = \"Strength\"\ntrack = \"charging\"",
             "name = \"Strength\"\ntrack = \"third-force\"",
         ),
-        // one alone, and three.
+        // one alone, and one set inside the pair.
         (
             "[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\n",
             "",
@@ -1577,6 +1577,17 @@ fn the_apex_is_one_clearing_and_one_charging_station() {
     ] {
         numbered(s.path(), &[(from, to)], &[]);
         assert_eq!(problems(s.path()), [refused], "{to}");
+    } // A station of any track may follow the pair.
+    for track in ["clearing", "charging", "third-force"] {
+        let after = format!(
+            "name = \"Strength\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Third\"\ntrack = \"{track}\""
+        );
+        numbered(
+            s.path(),
+            &[("name = \"Strength\"\ntrack = \"charging\"", &after)],
+            &[],
+        );
+        assert_eq!(problems(s.path()), Vec::<String>::new(), "{track}");
     }
 }
 
