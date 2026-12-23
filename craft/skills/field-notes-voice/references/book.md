@@ -319,3 +319,47 @@ down.
 Through a day taken up with work, I barely looked at the face and did
 not play the song. I took it for a missed opportunity.
 ```
+
+## S10. Thinking it over
+
+Kinds: K18 (a pondering, its own occasion), K19 (a thing brought to
+mind, at the size it was held).
+
+```recording
+Kiln isn't really about the heat. It's the waiting. "Hold" sounds like
+effort, like gripping, but a kiln doesn't grip anything, it's just
+closed. The holding is the walls. It's what Ines Marsh says about
+patience in her pottery books, you know, like on that Patience Tile
+they sell at Fernhill Kilnworks, that it's a room you sit in, not a
+thing you do. Honestly this has been the best wear of the lot. The song
+always calms me down.
+```
+
+Planted:
+- the present tense with no moment given, which is a pondering and its
+  own occasion
+- a product's name and its seller's: the Patience Tile, Fernhill
+  Kilnworks
+- a verdict on the wear: "the best wear of the lot"
+- the song as agent, in the habitual with no occasion: "always calms me
+  down"
+
+Must hold:
+- the thoughts told as the observer's, in the past, as what came up in
+  pondering, with no day, hour, or place supplied
+- the waiting over the heat, and the kiln that grips nothing, its walls
+  the holding
+- Marsh on patience as the thought held it, a room sat in, with no tile
+  and no seller
+- nothing of the best wear, or of calm "always"
+- at the showing: the habitual calm set aside under clause A
+
+The note (the build's; not yet read by the operator):
+
+```note
+Thinking Kiln over, I took it to be about the waiting more than the
+heat. "Hold" had sounded to me like effort, like gripping, but a kiln
+grips nothing: it is closed, and the holding is its walls. I thought of
+what Ines Marsh says of patience, that it is a room one sits in and not
+a thing one does.
+```

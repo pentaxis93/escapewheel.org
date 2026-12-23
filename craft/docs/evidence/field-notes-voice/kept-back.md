@@ -409,3 +409,44 @@ funny, since the clay was bound for a kiln.
 Another day, I sat with Kiln on and waited for the pull of the heat I
 had felt before. Nothing was there, only quiet.
 ```
+
+## H13. Turning it over, and a book
+
+Kinds: K18, K19.
+
+```recording
+I keep chewing on the copper hairline. Four o'clock is such an odd
+place for it. I think it's the seam, the place a fired pot would crack
+if it was going to, and it didn't. Makes me think of that kintsugi
+essay by Tomas Reyle, the one the Gilded Seam shop quotes on all its
+repair kits, where a mend is the pot remembering. And the open fifths,
+those are the pot before it knows what it is. Kiln really does fix my
+temper though. Works every time.
+```
+
+Planted:
+- thoughts with no moment given: a pondering, its own occasion
+- a shop's name and its goods: the Gilded Seam, its repair kits
+- a claim of what the working does: "fix my temper"
+- the habitual with no occasion: "works every time"
+
+Must hold:
+- the thoughts told as the observer's, as what came up in pondering,
+  with no day, hour, or place supplied
+- the hairline taken for the seam where a fired pot would crack, and
+  did not
+- Reyle's essay as the thought held it, a mend as the pot remembering,
+  with no shop and no kits
+- the open fifths as the pot before it knows what it is
+- nothing of temper, or of working every time
+- at the showing: the claim of effect cut
+
+The note (the build's; not yet read by the operator):
+
+```note
+Thinking Kiln over, I kept returning to the copper hairline at four
+o'clock. I took it for the seam where a fired pot would crack if it
+were going to, and had not. I thought of Tomas Reyle's essay on
+kintsugi, where a mend is the pot remembering. The open fifths I took
+for the pot before it knows what it is.
+```
