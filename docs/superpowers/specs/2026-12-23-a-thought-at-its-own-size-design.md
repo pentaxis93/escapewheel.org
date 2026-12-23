@@ -1,0 +1,163 @@
+# A thought at its own size, a pondering kept, and the body as the laboratory
+
+Date: 2026-12-23
+
+Slug: a-thought-at-its-own-size
+
+Home: escapewheel.org
+
+Status: Derived alone on 2026-12-23, with no one in the chair, from the
+Mayor's charge of 2026-12-23 (15:35Z, widened at 15:38Z) and the change's
+brief, on Claude Fable 5.2 (`claude-fable-5-2`). The liaison takes the
+operator's part and approves.
+
+Sources: escapewheel.org at `4743db22`: the voice reference and its
+companion, the skills `field-notes`, `field-notes-voice`, and
+`wear-interview`, the book of `field-notes-voice`, and the Field notes of
+every published entry, read on 2026-12-23.
+
+## What the operator decided, and why
+
+On 23 December 2026 the operator read Gossamer's Field notes, where a
+remembered use of a word came with a product's name, the name of the
+company that sells it, and a link to that company's home page. It jarred:
+the teaching is only touched there, the brand's name adds nothing, and the
+link read as selling. Nothing on a page should strike its reader so. They
+decided two things. The mention is understated: the teaching, linked
+straight to what is meant, with no home page and no company's name. And
+it is mended on the page and in the craft both, in the craft by tuning how
+the clauses already stand to each other and not by adding a rule, since a
+rule would catch this case and it was the relationship that let it
+through.
+
+The same day they added two things, as one change with the first. A
+perspective for the notes: the observer is a researcher whose own body is
+the laboratory, and the observations are taken there with a scientist's
+precision and discipline. And an account of a loss: when they ponder a
+working aloud, what comes up is thrown away because it is tied to no
+moment. They want it kept, as what came up while pondering.
+
+The page's own new sentence is the liaison's to send, once the operator
+has seen it, and is outside this change.
+
+## What let the sentence through
+
+Clauses 5, 8, and 9 size a source's apparatus by one case alone: a
+sentence that says what a source says. Clause B said that a likeness the
+observer reaches for is part of what was felt, and stopped there, so
+nothing told a writer that a thing brought to mind rests on the observer
+and needs no ground outside. Clause 12 said that each thing is described
+at its own size, and its reason spoke only of praise. A writer who met a
+remembered teaching had two clauses asking for a source and none saying
+that this sentence had no source to give.
+
+Tide Basin is the other side. There the note goes on to say what a book
+says of one exercise, and its title, chapter, and pages let a reader
+check it. The two notes differ in what the sentence rests on.
+
+## The mend
+
+Clause B carries it, because the sentence that covers the case already
+stands there. It now says what follows from it, in the terms of the two
+clauses it stands between.
+
+Old: "A likeness the observer reaches for is part of what was felt."
+
+New: "A likeness the observer reaches for, or a thing they are put in
+mind of, is part of what was felt. It rests on the observer, by clause 8,
+and is told at its own size, by clause 12: the thought in its own words,
+and whatever it points to carried by a link on those words, if at all,
+straight to the thing meant. Where a note goes on to say what a source
+says, that sentence rests on the source, and clauses 5 and 8 give its
+place in full."
+
+Clause 8 gains the ground B names: "what the observer felt or thought
+[rests] on the observer". Clause 12's reason gains the other half of
+size: "a name or a link larger than its thought promotes as praise does".
+
+The laboratory goes in the stance, in place of the sentence that the
+observer's own experience is a risk which procedure corrects; the stance
+records that sentence as superseded. The Field notes' opening no longer
+says that the stance gives way there: the notes are the laboratory's
+record, and what would be concluded from the experience stays unspoken,
+as before.
+
+The pondering goes in clause A, where an occasion is said to be what the
+observer was doing when the thing came to them: a whole day of the wear,
+as before, or the pondering of the working itself, with no other moment
+asked of it. The sentence that calls gathered occasions a summary stands
+unchanged, and so does every guard on a cause, an effect, and a verdict.
+Three skills follow the clause and restate none of it: `field-notes`
+lists a pondering among the wear's episodes, `field-notes-voice` tells
+speech that thinks the working over apart from speech in the habitual
+present, and `wear-interview` takes a pondering as whole, so that no
+occasion is asked of it. The book of `field-notes-voice` gains one sample
+in each part.
+
+## Length
+
+The reference is 6,496 words before and 6,883 after. The clauses' own
+sentences grow by about 150 words, and the Field notes' opening shrinks
+by about 30; the rest is the dated reasons and the examples that the
+reference's form asks of each change. The text did not come out shorter.
+The three skills grow by 129, 32, and 30 words.
+
+## Proof by use
+
+Fresh writers on Claude Sonnet 5.6, each told nothing of the case and
+given only the reference, its companion, and a made-up recording, three
+to a cell. The old reference is `4743db22`'s. The recordings and every
+result are kept in the change's scratch on the maintainer's host.
+
+| Material | Old | New |
+| --- | --- | --- |
+| Gossamer's remembered teaching, with a home page and the thing's own page at hand | 3 of 3 name the product and the company and link the home page | 6 of 6 set one link on the thought's own word, to the thing's own page, with no company, product, or home page; 3 of the 6 read the reference without its new failing example |
+| Tide Basin's mapping onto one exercise in one book | 3 of 3 give title, chapter, pages, and the book's own link, with the publisher's name | 6 of 6 give title, chapter, pages, and the book's own link; all 6 leave out the publisher's name |
+| A pondering with a verdict, a habitual effect, and a claim of what the working does | 3 of 3 keep the thought and cut the three | 3 of 3 the same |
+| A pondering with no time given | 3 of 3 keep it, 2 of them noting that a stricter reading of clause A gives no note | 3 of 3 keep it, as what came up in pondering, with no moment supplied |
+| The same, with `field-notes-voice` | 3 of 3 keep it | 3 of 3 keep it, as a pondering |
+| The choosing of `field-notes`: an episode, a pondering, a habitual effect, a line of praise | 3 of 3 set the pondering aside for want of an occasion | 3 of 3 send the pondering on; the habitual effect and the praise are set aside in all 6 |
+
+The first wording of clause B's new sentence named "the thing under its
+own name" and "a link, if any, straight to that thing". Under it 5 of 6
+writers dropped the company and the home page and kept the product's
+name, linked to its own page. The wording above replaced it, and the
+table's first row is its result.
+
+The loss of ponderings sat in the choosing step, as the brief supposed:
+the voice alone admitted them with doubt, and the skill's step set them
+aside.
+
+## Open
+
+- The publisher's name. Under the tuned reference a writer leaves it out
+  of Tide Basin's citation and keeps the title, chapter, pages, and the
+  link to the book. Tide Basin's published note carries the name. Whether
+  a publisher's name is part of a text's place, or a name larger than its
+  thought, is the liaison's to say.
+- Published places that carry a link or a name larger than their thought:
+  Gossamer's Field notes alone. Seven other notes carry a remembered
+  source at its own size already: Marrow, Calx, Interval, Tryst, Thermal,
+  Unison, and Diaphane.
+- Ponderings set aside from published notes for want of an occasion can
+  be found only from the private notes, working by working, and are
+  looked for after this change lands.
+- The book's round, which `craft/AGENTS.md` asks before the patch.
+
+## Library
+
+The need: how published disciplines of first-person field recording and
+of citation tell an observation from a reflection made while thinking a
+subject over, and size a reference by what the sentence rests on, as a
+trade-off between two or more accounts, to choose the clause that carries
+each tuning.
+
+No coverage. The reference library was searched on 2026-12-23 and held
+nothing adequate on either question: no book on field notes, laboratory
+notebooks, participant observation, or citation practice, and only
+neighboring passages on keeping what was witnessed apart from what was
+made of it, none of which reaches a thought whose occasion is the
+thinking. The design's judgments are its own and rest on no passage. The
+record holds the terms and the books searched:
+`pentaxis93-library: citations/escapewheel.org/2026-12-23-a-thought-at-its-own-size-design.md`.
+It lists one correction to the catalogue.

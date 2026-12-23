@@ -530,9 +530,7 @@ record, and it ends where the experience ends.
 - Reason for the size: the operator's decision of 23 December 2026: a
   company's name and a link to its home page, beside a teaching the note
   only touched, read as selling, and nothing on a page should strike its
-  reader so. The clauses were tuned and no rule added, since a rule would
-  catch the case, and it was how the clauses stood to each other that let
-  it through.
+  reader so.
 - Passes: Thermal: "I caught myself composing a message engineered to
   pull a reaction."
 - Passes, for a thing brought to mind: Tryst: "I thought of E.J. Gold’s
