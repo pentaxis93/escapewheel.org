@@ -10,7 +10,7 @@ Status: Approved on December 16, 2026, after outside review and the liaison's
 triage. This is the amended design.
 
 Leveled on December 23, 2026, with the site at `69ed7fd1`. The design stands
-as approved. Five workings published since are entered in its tables, the
+as approved. Six workings published since are entered in its tables, the
 circle's next casting follows the operator's decision of December 20, 2026,
 and [Readers since the approval](#readers-since-the-approval) names what
 came to read the Map after it was approved. Each dated note stands beside
@@ -118,7 +118,7 @@ Two independent integer domains replace the single overloaded `number` / `seq` a
 | **The apex** | 0 | `banishing` | Banishing | `clearing` | `salt-and-void` (`#1`), `isobar` (`#13`), `azimuth` (`#24`) |
 | | 1 | `strength` | Strength | `charging` | `panthera` (`#2`), `marrow` (`#14`), `quick` (`#25`) |
 | **Pass 1 · The vāyus** | 2 | `prana` | Prāṇa | `charging` | `tide-basin` (`#4`), `diastole` (`#16`), `gossamer` (`#26`) |
-| | 3 | `apana` | Apāna | `clearing` | `nadir` (`#6`), `efflux` (`#18`) |
+| | 3 | `apana` | Apāna | `clearing` | `nadir` (`#6`), `efflux` (`#18`), `cradle` (`#27`) |
 | | 4 | `samana` | Samāna | `third-force` | `athanor` (`#8`), `tincture` (`#20`), `tryst` (`#21`) |
 | | 5 | `udana` | Udāna | `charging` | `thermal` (`#9`), `camber` (`#22`) |
 | | 6 | `vyana` | Vyāna | `third-force` | `perfusion` (`#12`), `sinew` (`#23`) |
@@ -194,8 +194,8 @@ The first six workings follow ADR 0005 and the public founding commit
 `4f60a1f5`. Cupel enters at `2bbce089`, and the public and private
 histories settle the subsequent order, including Lamina before Efflux.
 These published assignments describe the design baseline, `#1` to `#21`,
-and the five workings published from December 17 to December 20, 2026,
-`#22` to `#26`, entered on December 23, 2026. The private hand
+and the six workings published from December 17 to December 23, 2026,
+`#22` to `#27`, entered on December 23, 2026. The private hand
 carries the settled assignments of cast workings awaiting publication and
 reconciles all later castings in casting order at the cutover.
 
@@ -227,6 +227,7 @@ reconciles all later castings in casting order at the cutover.
 | `#24` | Azimuth (`azimuth`) | № 0 Banishing | `0-azimuth` | published 2026-12-18 | Public entry and Map record |
 | `#25` | Quick (`quick`) | № 1 Strength | `1-quick` | published 2026-12-19 | Public entry and Map record |
 | `#26` | Gossamer (`gossamer`) | № 2 Prāṇa | `3-gossamer` | published 2026-12-20 | Public entry and Map record |
+| `#27` | Cradle (`cradle`) | № 3 Apāna | `5-cradle` | published 2026-12-23 | Public entry and Map record |
 
 ## Data model and source schemas
 

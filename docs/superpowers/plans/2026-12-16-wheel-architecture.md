@@ -48,13 +48,13 @@ corrected in place below:
 - **The order.** Of the three changes Part 1 waited on, metadata-emergence
   Part 1 alone is still to merge.
 - **Cradle, after the leveling.** Cradle, `#27`, was published on December
-  23, 2026 (`b41891c1`), the third face at Apāna. This branch left main
-  before it, so the rebase that brings it in also carries it over: its folder
-  becomes `entries/cradle/` with `thread = 27`; `site/redirects.toml` takes
-  `5-cradle` with `legacy_seq = 5`; `site/concept-gaps.toml` takes its new
-  address; Apāna lists `nadir`, `efflux`, `cradle`; and its Function and role
-  and Operational synthesis, which place Apāna on the charging strand, are
-  aligned under Task 1.6. The baseline is then 27 entries and 27 Atom items.
+  23, 2026 (`b41891c1`), the third face at Apāna, and this branch has carried
+  it over: its folder is `entries/cradle/` with `thread = 27`;
+  `site/redirects.toml` takes `5-cradle` with `legacy_seq = 5`;
+  `site/concept-gaps.toml` takes its new address; and its Function and role
+  and Operational synthesis, which placed Apāna on the charging strand, are
+  aligned under Task 1.6. The baseline is now 27 entries and 27 Atom items.
+  A working published before the cutover is carried over the same way.
 - **Apāna's words.** The operator's decision of December 23, 2026: the
   station's line is "Grounding downward, full release, and the hold of the
   earth.", and its account gains a last sentence on the same pull holding the
@@ -87,8 +87,8 @@ ordinary turn until then, and each one published before the cutover is
 legacy. Only the short activation window suspends cutover writers.
 
 The public baseline for the inventory, read on December 23, 2026, is
-`69ed7fd1`. The Pages snapshot is `949c5d07` (`Publish main at 00c3609d`),
-with 26 entries, 26 Atom items, and 58 numeric station pages. Its feed
+`b41891c1`. The Pages snapshot is `5b0c078c` (`Publish main at b41891c1`),
+with 27 entries, 27 Atom items, and 58 numeric station pages. Its feed
 matches the live feed byte for byte. The history of that Pages tree
 contains the same set of entry and station page paths. It also holds four
 domain pages retired on November 28, 2026, before this change

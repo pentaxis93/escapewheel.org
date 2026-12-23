@@ -82,6 +82,11 @@ face = "efflux"
 legacy_seq = 5
 
 [[entry]]
+from = "5-cradle"
+face = "cradle"
+legacy_seq = 5
+
+[[entry]]
 from = "6-cupel"
 face = "cupel"
 legacy_seq = 6

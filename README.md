@@ -130,11 +130,11 @@ or *stations*, at the center, the Hub, and in the four Quarters of
 the compass. Several workings can share a station. At Strength,
 Panthera names the strength of a tiger and Marrow names animal vitality.
 
-A working's page is its *entry*. Of the 26 faces here, 25 have places
+A working's page is its *entry*. Of the 27 faces here, 26 have places
 at the Hub. Unison's station is still unknown. Each entry shows its
 face running to the browser's clock, gives the wish and the account
 of its formulation, and holds the Field notes where there are any.
-Fourteen entries have songs, free to hear beside the faces.
+Fifteen entries have songs, free to hear beside the faces.
 
 [Method](https://escapewheel.org/method/) gives the two ways of
 reducing a wish to a mark. The [Philosophy essays](https://escapewheel.org/philosophy/)
@@ -330,9 +330,9 @@ this form serves: “Tincture” by pentaxis93, from
 | Path | What it holds |
 |---|---|
 | `entries/<face>/` | One published entry, with `entry.toml` and a Markdown file for each section; a song that answers a closed face takes its own name in place of the face's. `crafting.md` holds the Morphology, kept in the source alone. |
-| `faces/<face>/` | One of the 26 kept WFF version 4 faces: its unpacked tree, its manifest with the package's SHA-256, and any evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting, the session in which the copy is made. |
+| `faces/<face>/` | One of the 27 kept WFF version 4 faces: its unpacked tree, its manifest with the package's SHA-256, and any evidence. [docs/face-code.md](docs/face-code.md) explains how a face is copied off the watch, and [docs/sitting-steps.md](docs/sitting-steps.md) gives the steps of a sitting, the session in which the copy is made. |
 | `library/` | The Wheel's library of source texts: a directory for each text with its record, its words, and its figures. The shelves are `site/copy/library.md`. [docs/library.md](docs/library.md) gives the routine that fills a shelf, and [docs/site.md](docs/site.md#the-library) the files. |
-| `wheel/` | The Escape Wheel's 26 prayers and their manifest, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
+| `wheel/` | The Escape Wheel's 27 prayers and their manifest, in [Prayer Wheel](https://weforge.build/nodes/seed.weforge.build/rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw)'s format ([wheel/docs/README.md](wheel/docs/README.md)). |
 | `design/` | The design system's tokens, components, fonts, mark, icons, and specimen ([design/README.md](design/README.md)). |
 | `guides/` | The editable HTML source of [The First Turn's listener's guide](guides/the-first-turn.html). |
 | `site/` | The site's settings, page template, copy, glossary, and scripts for the faces, search, sharing, and statistics. `site.toml` names the paths at which the host serves audio and [counts](docs/site.md#statistics). `site/wheel/` gives the Hub and the four Quarters, their anchor seeds, passes, and stations in order. `site/tags.toml` gives the display forms of tags whose wording differs from their names in the source. |
