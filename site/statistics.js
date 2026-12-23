@@ -96,8 +96,9 @@ function part(label, value) {
   return detail;
 }
 
-function pageNumbers(addresses, pages) {
-  const records = addresses.filter(address => Object.hasOwn(pages, address)).map(address => pages[address]);
+// A page's own addresses, then the one it had before, whose counts are its.
+function pageNumbers(addresses, pages, former = []) {
+  const records = [...addresses, ...former].filter(address => Object.hasOwn(pages, address)).map(address => pages[address]);
   const kinds = new Map();
   for (const record of records) {
     const listed = record.kinds;
@@ -146,9 +147,10 @@ function setPages({ pages }) {
   const ids = new Set();
   const updates = Array.from(body.rows, row => {
     const addresses = row.dataset.addresses.split(" ");
-    for (const address of addresses) kept.add(address);
+    const former = row.dataset.former ? [row.dataset.former] : [];
+    for (const address of [...addresses, ...former]) kept.add(address);
     ids.add(row.id);
-    return [row, pageNumbers(addresses, pages)];
+    return [row, pageNumbers(addresses, pages, former)];
   });
   const added = document.createDocumentFragment();
   for (const address of Object.keys(pages)) {

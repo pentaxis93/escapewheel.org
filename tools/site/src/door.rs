@@ -57,7 +57,7 @@ impl RowKind {
             return Err(BAD_ID);
         }
         let id = match kind {
-            Self::Station => DestinationId::Station(id.parse().map_err(|_| BAD_ID)?),
+            Self::Station => DestinationId::Station(id.to_owned()),
             Self::Quarter if id == "hub" => return Err("quarter rows cannot name the Hub"),
             Self::Quarter | Self::Domain => DestinationId::Quarter(id.to_owned()),
             Self::Working => DestinationId::Working(id.to_owned()),

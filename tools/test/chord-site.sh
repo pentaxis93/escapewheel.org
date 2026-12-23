@@ -20,17 +20,18 @@ into=$(cd "$into" && pwd)
 cp -R "$repo/site" "$repo/design" "$into/"
 cp "$repo/vendor/wff_web/COMMIT" "$into/vendor/wff_web/"
 cp -R "$repo/vendor/wff_web/dist" "$into/vendor/wff_web/"
-# The made-up Wheel has its own tags and destinations.
-rm -f "$into/site/tags.toml" "$into/site/concept-gaps.toml"
+# The made-up Wheel has its own tags and destinations, and no old address.
+rm -f "$into/site/tags.toml" "$into/site/concept-gaps.toml" \
+  "$into/site/redirects.toml"
 awk '{
   print
-  if ($0 == "seq = 3") {
+  if ($0 == "name = \"Prāṇa\"") {
     print "caption = \"A caption for Prāṇa.\""
     print "text = \"An account of the station.\""
   }
 }' "$chord/0-hub.toml" > "$into/site/wheel/0-hub.toml"
 # The made-up Wheel's own file of the faces with no station, in place of
-# the Wheel's: Athanor, cast at № 2, is at no station.
+# the Wheel's: Athanor, cast for Calcination, is at no station.
 cp "$chord/apart.toml" "$into/site/wheel/apart.toml"
 rm -f "$into/site/wheel/0-hub.md"
 cp -R "$chord/library" "$into/library"
@@ -48,11 +49,11 @@ The Wheel is a sequence of watch faces.
 
 ---
 
-{{cards: mix working:0-salt-and-void domain:hub philosophy:an-essay}}
+{{cards: mix working:salt-and-void domain:hub philosophy:an-essay}}
 
-{{cards: working 0-salt-and-void 0-panthera}}
+{{cards: working salt-and-void panthera}}
 
-{{cards: station 3}}
+{{cards: station prana}}
 DOOR
 # The starter kit invitation links to Calx, a face this fixture omits.
 awk 'BEGIN { RS = ""; ORS = "" }
@@ -90,15 +91,15 @@ audio="$repo/tools/test/song/silence.mp3"
 song_sha=$(sha256sum "$audio" | cut -d' ' -f1)
 song_bytes=$(wc -c < "$audio" | tr -d ' ')
 first=yes
-while IFS="$tab" read -r n face name day; do
+while IFS="$tab" read -r k face name day; do
   mkdir -p "$into/faces/$face"
   for f in manifest.toml face; do
     cp -R "$repo/faces/$face/$f" "$into/faces/$face/"
   done
-  e="$into/entries/$n-$face"
+  e="$into/entries/$face"
   mkdir -p "$e"
   if [ "$first" = yes ]; then day=2026-12-01; fi
-  printf 'number = %s\nname = "%s"\nface = "%s"\nline = "A quiet moment."\npublished = %s\n' "$n" "$name" "$face" "$day" > "$e/entry.toml"
+  printf 'thread = %s\nname = "%s"\nface = "%s"\nline = "A quiet moment."\npublished = %s\n' "$k" "$name" "$face" "$day" > "$e/entry.toml"
   printf 'Made up for the tests.\n\n> A statement\n' > "$e/formulation.md"
   if [ "$first" = yes ]; then
     first=no

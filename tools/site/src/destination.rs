@@ -10,13 +10,16 @@ use serde::Deserialize;
 use crate::check;
 use crate::glossary::{LINEAGES, Lenses};
 use crate::source::{
-    self, Claim, ClaimSource, Entry, Face, Part, Philosophy, Seed, Set, Song, Stance, Station, Term,
+    self, Claim, ClaimSource, Entry, Face, Part, Pass, Philosophy, Seed, Song, Stance, Station,
+    Term, Track,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub enum DestinationId {
+    /// A working's face.
     Working(String),
-    Station(u32),
+    /// A station's slug.
+    Station(String),
     /// A domain slug, including the Hub.
     Quarter(String),
     Philosophy(String),
@@ -120,11 +123,15 @@ impl Destination {
 #[derive(Debug)]
 pub enum DestinationKind {
     Working {
+        /// Its place in the Thread.
+        thread: u32,
         published: toml::value::Datetime,
         song: Option<Song>,
-        station: Option<StationKey>,
+        /// Its station's slug, where its face has a station.
+        station: Option<String>,
     },
-    Station(StationKey),
+    /// The station's slug.
+    Station(String),
     Domain(Domain),
     Philosophy {
         parent: Option<String>,
@@ -144,42 +151,36 @@ pub struct Domain {
     pub published_face_count: usize,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-pub struct StationKey {
-    pub domain: String,
-    pub anchor: String,
-}
-
 #[derive(Debug)]
 pub struct StationFacts {
+    /// Its domain, by its slug.
+    pub domain: String,
     pub name: String,
-    pub seq: Option<u32>,
-    pub group: Option<String>,
-    pub strand: Option<StrandKey>,
-    pub strand_position: Option<StrandPosition>,
+    /// Its number in the Map.
+    pub seq: u32,
+    pub pass: PassKey,
+    pub track: Track,
     pub line: Option<String>,
     pub caption: Option<String>,
     /// Working identities in casting order.
     pub faces: Vec<DestinationId>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub enum StrandPosition {
-    First,
-    Second,
-}
-
+/// A pass by its domain's slug and its place in the domain.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-pub struct StrandKey {
+pub struct PassKey {
     pub domain: String,
-    pub group: usize,
-    pub position: StrandPosition,
+    pub index: usize,
 }
 
 #[derive(Debug)]
-pub struct Strand {
-    pub heading: String,
-    pub operation: Option<TermReference>,
+pub struct PassFacts {
+    pub name: String,
+    /// Its short name, as `Pass 2`.
+    pub short: String,
+    pub apex: bool,
+    pub tradition: Option<String>,
+    pub operations: Vec<TermReference>,
 }
 
 #[derive(Debug)]
@@ -204,8 +205,9 @@ impl From<&Term> for TermReference {
 #[derive(Debug, Default)]
 pub struct Destinations {
     pub pages: BTreeMap<DestinationId, Destination>,
-    pub stations: BTreeMap<StationKey, StationFacts>,
-    pub strands: BTreeMap<StrandKey, Strand>,
+    /// Every station's facts, by its slug.
+    pub stations: BTreeMap<String, StationFacts>,
+    pub passes: BTreeMap<PassKey, PassFacts>,
 }
 
 impl Destinations {
@@ -213,11 +215,16 @@ impl Destinations {
         self.pages.get(id)
     }
 
-    pub fn station_pages(&self) -> impl Iterator<Item = (u32, &Destination)> {
-        self.pages.iter().filter_map(|(id, page)| match id {
-            DestinationId::Station(seq) => Some((*seq, page)),
-            _ => None,
-        })
+    /// The stations' pages, by their numbers in the Map.
+    #[must_use]
+    pub fn station_pages(&self) -> BTreeMap<u32, &Destination> {
+        self.stations
+            .iter()
+            .filter_map(|(slug, facts)| {
+                let page = self.get(&DestinationId::Station(slug.clone()))?;
+                Some((facts.seq, page))
+            })
+            .collect()
     }
 }
 
@@ -240,7 +247,7 @@ pub(crate) const STATION_INDEX: &str = "/wheel/stations/";
 
 pub(crate) fn station_path(station: &Station) -> Option<String> {
     station.text.as_ref()?;
-    station.seq.map(|seq| format!("{STATION_INDEX}{seq}/"))
+    Some(format!("{STATION_INDEX}{}/", station.slug()))
 }
 
 pub(crate) fn validate(
@@ -520,74 +527,49 @@ fn page(
     }
 }
 
-fn numbered(group: &str) -> bool {
-    group.strip_prefix("Pass ").is_some_and(|group| {
-        let n = group.split_once(" · ").map_or(group, |(n, _)| n);
-        !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit())
-    })
-}
-
-fn heading_agrees(heading: &str, name: &str) -> bool {
-    let Some(phrase) = heading
-        .strip_prefix("Clearing, by ")
-        .or_else(|| heading.strip_prefix("Charging, by "))
-    else {
-        return false;
-    };
-    fn folded(name: &str) -> String {
-        let name = name.to_lowercase();
-        name.strip_prefix("the ").unwrap_or(&name).to_owned()
-    }
-    let canonical = match phrase.to_lowercase().as_str() {
-        "the five vāyus" => "Vāyus",
-        "abandoning the nīvaraṇa" => "Nīvaraṇa",
-        "tzimtzum and inflow" => "Tzimtzum",
-        _ => phrase,
-    };
-    folded(canonical) == folded(name)
-}
-
-fn operation(
+/// The terms a pass's operations name, each once and by its canonical name.
+/// The apex stands before every tradition, and names none.
+fn operations(
     at: &str,
-    set: &Set,
-    braid: bool,
-    group: Option<&str>,
+    pass: &Pass,
     canonical: &Canonical<'_>,
     resolved: &mut Resolved,
-) -> Option<TermReference> {
-    let Some(name) = &set.operation else {
-        if braid && group.is_some_and(numbered) {
-            resolved
-                .notices
-                .push(format!("{at}: operation has no reference"));
+) -> Vec<TermReference> {
+    if pass.operations.is_empty() && !pass.apex {
+        resolved
+            .notices
+            .push(format!("{at}: operations: it names no term"));
+    }
+    let at = format!("{at}: operations");
+    if pass.apex && !pass.operations.is_empty() {
+        resolved
+            .problems
+            .push(format!("{at}: the apex names no operation"));
+    }
+    let mut named = BTreeSet::new();
+    let mut terms = Vec::new();
+    for name in &pass.operations {
+        if !validate(&at, name, None, &mut resolved.problems) {
+            continue;
         }
-        return None;
-    };
-    let at = format!("{at}: operation");
-    let valid = validate(&at, name, None, &mut resolved.problems);
-    if !braid {
-        resolved.problems.push(format!(
-            "{at}: only a braided set can reference an operation"
-        ));
-    }
-    if !valid {
-        return None;
-    }
-    let term = TermReference::from(concept(&at, name, canonical, &mut resolved.problems)?);
-    if braid {
-        let heading = set.heading.as_deref().unwrap_or_default();
-        if !heading_agrees(heading, &term.name) {
+        if !named.insert(name) {
             resolved
                 .problems
-                .push(format!("{at}: {name:?} disagrees with heading {heading:?}"));
+                .push(format!("{at}: duplicate term {name:?}"));
+            continue;
         }
-        if term.lineage.is_none() {
-            resolved
-                .notices
-                .push(format!("{at}: {name:?} has no lineage"));
+        if let Some(term) =
+            concept(&at, name, canonical, &mut resolved.problems).map(TermReference::from)
+        {
+            if term.lineage.is_none() && !term.own {
+                resolved
+                    .notices
+                    .push(format!("{at}: {name:?} has no lineage"));
+            }
+            terms.push(term);
         }
     }
-    Some(term)
+    terms
 }
 
 fn lineage_notice(at: &str, entry: &Entry, destination: &Destination, notices: &mut Vec<String>) {
@@ -634,8 +616,16 @@ pub fn resolve(
         .collect();
     let mut resolved = Resolved::default();
     let mut memberships = BTreeMap::new();
+    let seqs = source::station_seqs(parts);
     for part in parts {
-        project_domain(part, &by_face, &checks, &mut memberships, &mut resolved);
+        project_domain(
+            part,
+            &by_face,
+            &seqs,
+            &checks,
+            &mut memberships,
+            &mut resolved,
+        );
     }
     for (entry, _) in entries {
         let at = format!("entries/{}/entry.toml", entry.slug);
@@ -655,6 +645,7 @@ pub fn resolve(
             &facts.line,
             claims,
             DestinationKind::Working {
+                thread: facts.thread,
                 published: facts.published,
                 song: facts.song.clone(),
                 station: memberships.get(entry.pictured()).cloned(),
@@ -700,90 +691,79 @@ pub fn resolve(
 fn project_domain(
     part: &Part,
     by_face: &BTreeMap<&str, (&str, bool)>,
+    seqs: &BTreeMap<String, u32>,
     checks: &Checks<'_>,
-    memberships: &mut BTreeMap<String, StationKey>,
+    memberships: &mut BTreeMap<String, String>,
     resolved: &mut Resolved,
 ) {
     let at = format!("site/wheel/{}.toml", part.stem);
     let facts = &part.facts;
     let mut station_count = 0;
     let mut published_face_count = 0;
-    let mut set_number = 0;
-    for (group_index, (group, sets)) in part.groups().into_iter().enumerate() {
-        let braid = source::braids(&sets);
-        for (i, set) in sets.into_iter().enumerate() {
-            set_number += 1;
-            let at_set = match set.heading.as_deref() {
-                Some(heading) => format!("{at}: set {set_number} ({heading})"),
-                None => format!("{at}: set {set_number}"),
-            };
-            let term = operation(&at_set, set, braid, group, &checks.canonical, resolved);
-            let strand = braid.then(|| StrandKey {
-                domain: part.slug.clone(),
-                group: group_index,
-                position: [StrandPosition::First, StrandPosition::Second][i],
-            });
-            if let Some(key) = &strand {
-                resolved.destinations.strands.insert(
-                    key.clone(),
-                    Strand {
-                        heading: set.heading.clone().unwrap_or_default(),
-                        operation: term,
-                    },
-                );
+    for (index, pass) in facts.passes.iter().enumerate() {
+        let at_pass = format!("{at}: pass {:?}", pass.name);
+        let key = PassKey {
+            domain: part.slug.clone(),
+            index,
+        };
+        let operations = operations(&at_pass, pass, &checks.canonical, resolved);
+        resolved.destinations.passes.insert(
+            key.clone(),
+            PassFacts {
+                name: pass.name.clone(),
+                short: pass.short().to_owned(),
+                apex: pass.apex,
+                tradition: pass.tradition.clone(),
+                operations,
+            },
+        );
+        for station in &pass.stations {
+            station_count += 1;
+            let slug = station.slug();
+            let mut faces = Vec::new();
+            for face in &station.faces {
+                memberships.insert(face.clone(), slug.clone());
+                if let Some(&(entry, kept)) = by_face.get(face.as_str()) {
+                    faces.push(DestinationId::Working(entry.to_owned()));
+                    published_face_count += usize::from(kept);
+                }
             }
-            for station in &set.stations {
-                station_count += 1;
-                let key = StationKey {
+            resolved.destinations.stations.insert(
+                slug.clone(),
+                StationFacts {
                     domain: part.slug.clone(),
-                    anchor: station.anchor(),
-                };
-                let mut faces = Vec::new();
-                for face in &station.faces {
-                    memberships.insert(face.clone(), key.clone());
-                    if let Some(&(slug, kept)) = by_face.get(face.as_str()) {
-                        faces.push(DestinationId::Working(slug.to_owned()));
-                        published_face_count += usize::from(kept);
-                    }
-                }
-                resolved.destinations.stations.insert(
-                    key.clone(),
-                    StationFacts {
-                        name: station.name.clone(),
-                        seq: station.seq,
-                        group: group.map(str::to_owned),
-                        strand: strand.clone(),
-                        strand_position: strand.as_ref().map(|strand| strand.position),
-                        line: station.line.clone(),
-                        caption: station.caption.clone(),
-                        faces,
-                    },
+                    name: station.name.clone(),
+                    seq: seqs.get(&slug).copied().unwrap_or_default(),
+                    pass: key.clone(),
+                    track: station.track,
+                    line: station.line.clone(),
+                    caption: station.caption.clone(),
+                    faces,
+                },
+            );
+            let claims = claims(
+                &format!("{at}: station {}", station.name),
+                &station.claim,
+                false,
+                checks,
+                &mut resolved.problems,
+            );
+            if let Some(path) = station_path(station) {
+                let compact = station
+                    .caption
+                    .as_deref()
+                    .or(station.line.as_deref())
+                    .unwrap_or_default();
+                resolved.destinations.pages.insert(
+                    DestinationId::Station(slug.clone()),
+                    page(
+                        &station.name,
+                        path,
+                        compact,
+                        claims,
+                        DestinationKind::Station(slug),
+                    ),
                 );
-                let at_station = format!("{at}: station {}", station.name);
-                let claims = claims(
-                    &at_station,
-                    &station.claim,
-                    false,
-                    checks,
-                    &mut resolved.problems,
-                );
-                if let (Some(seq), Some(path)) = (station.seq, station_path(station)) {
-                    let compact = station
-                        .caption
-                        .as_deref()
-                        .or(station.line.as_deref())
-                        .unwrap_or_default();
-                    resolved.destinations.pages.insert(
-                        DestinationId::Station(seq),
-                        page(
-                            &station.name,
-                            path,
-                            compact,
-                            claims,
-                            DestinationKind::Station(key),
-                        ),
-                    );
-                }
             }
         }
     }
@@ -1054,18 +1034,15 @@ mod tests {
     fn destinations(claims: Vec<Vec<ResolvedClaim>>) -> Destinations {
         let mut out = Destinations::default();
         for (seq, claims) in (0..).zip(claims) {
-            let key = StationKey {
-                domain: "hub".to_owned(),
-                anchor: format!("station-{seq}"),
-            };
+            let slug = format!("station-{seq}");
             out.pages.insert(
-                DestinationId::Station(seq),
+                DestinationId::Station(slug.clone()),
                 page(
                     "A station",
-                    format!("/wheel/stations/{seq}/"),
+                    format!("/wheel/stations/{slug}/"),
                     "",
                     claims,
-                    DestinationKind::Station(key),
+                    DestinationKind::Station(slug),
                 ),
             );
         }
@@ -1132,7 +1109,7 @@ mod tests {
         assert_eq!(
             usage_notices(&Lenses::new(), &two),
             [
-                "the source \"A book\" stands on 2 destinations, /wheel/stations/0/, /wheel/stations/1/; a sealed term can hold it"
+                "the source \"A book\" stands on 2 destinations, /wheel/stations/station-0/, /wheel/stations/station-1/; a sealed term can hold it"
             ]
         );
     }

@@ -716,7 +716,7 @@ fn silence() -> (String, u64) {
 fn fixture_with_a_song() -> Fixture {
     fixture_with(|work| {
         common::entry(work, 0, "salt-and-void", "Salt & Void");
-        common::song(work, "0-salt-and-void", None);
+        common::song(work, "salt-and-void", None);
     })
 }
 
@@ -750,7 +750,7 @@ fn a_song_not_served_stops_the_publish_before_anything_is_pushed() {
         let line = refused(&f, &f.rad(), &f.options_with(live));
         assert_eq!(
             line.split(" (").next().unwrap(),
-            format!("entries/0-salt-and-void: its song is not served at {url} as {bytes} bytes")
+            format!("entries/salt-and-void: its song is not served at {url} as {bytes} bytes")
         );
         assert_has(&line, &[what, "); place it, then publish"]);
         assert_eq!(pages(&f.node), None);

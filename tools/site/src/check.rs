@@ -12,10 +12,12 @@ use crate::glossary::{self, Lenses};
 use crate::insight::{self, Insights};
 use crate::library;
 use crate::markdown;
+use crate::redirects::{self, Live, Redirects};
 use crate::render;
 use crate::song::CEILING;
 use crate::source::{
-    self, Answered, Apart, Claim, Entry, Face, Kind, Layers, Part, Prayer, Term, Words,
+    self, Answered, Apart, Claim, Entry, Face, Kind, Layers, Part, Pass, Prayer, Station, Term,
+    Track, Words,
 };
 use crate::voice;
 
@@ -101,61 +103,40 @@ pub fn texts(root: &Path) -> Vec<Text> {
         for (at, words) in claim_texts(&at, &part.facts.claim) {
             add(at, words, false, Elsewhere);
         }
-        for (i, set) in part.facts.sets.iter().enumerate() {
-            if let Some(operation) = &set.operation {
-                add(
-                    format!("{at}: set {}: operation", i + 1),
-                    operation,
-                    false,
-                    Elsewhere,
-                );
+        for (i, pass) in part.facts.passes.iter().enumerate() {
+            let at = format!("{at}: pass {}", i + 1);
+            add(format!("{at}: its name"), &pass.name, false, Elsewhere);
+            if let Some(words) = &pass.tradition {
+                add(format!("{at}: its tradition"), words, false, Elsewhere);
             }
-            if let Some(words) = &set.group {
-                add(
-                    format!("{at}: set {}'s group", i + 1),
-                    words,
-                    false,
-                    Elsewhere,
-                );
+            if let Some(words) = &pass.text {
+                add(format!("{at}: its text"), words, true, Elsewhere);
             }
-            if let Some(words) = &set.heading {
-                add(
-                    format!("{at}: set {}'s heading", i + 1),
-                    words,
-                    false,
-                    Elsewhere,
-                );
+            for operation in &pass.operations {
+                add(format!("{at}: operations"), operation, false, Elsewhere);
             }
-            if let Some(words) = &set.text {
+        }
+        for station in part.stations() {
+            let claimed = format!("{at}: station {}", station.name);
+            for (at, words) in claim_texts(&claimed, &station.claim) {
+                add(at, words, false, Elsewhere);
+            }
+            if let Some(text) = &station.text {
                 add(
-                    format!("{at}: set {}'s text", i + 1),
-                    words,
+                    format!("{at}: the account of {}", station.name),
+                    text,
                     true,
                     Elsewhere,
                 );
             }
-            for station in &set.stations {
-                let claimed = format!("{at}: station {}", station.name);
-                for (at, words) in claim_texts(&claimed, &station.claim) {
-                    add(at, words, false, Elsewhere);
-                }
-                if let Some(text) = &station.text {
-                    add(
-                        format!("{at}: the account of {}", station.name),
-                        text,
-                        true,
-                        Elsewhere,
-                    );
-                }
-                for (field, words) in [("line", &station.line), ("caption", &station.caption)] {
-                    let Some(words) = words else { continue };
-                    add(
-                        format!("{at}: the {field} of {}", station.name),
-                        words,
-                        false,
-                        Elsewhere,
-                    );
-                }
+            for (field, words) in [("line", &station.line), ("caption", &station.caption)] {
+                let Some(words) = words else { continue };
+                add(
+                    format!("{at}: the {field} of {}", station.name),
+                    words,
+                    false,
+                    Elsewhere,
+                );
             }
         }
         for seed in &part.facts.seeds {
@@ -417,6 +398,8 @@ pub struct Checked {
     pub apart: Option<Apart>,
     pub philosophy: source::Philosophy,
     pub destinations: Destinations,
+    /// The addresses the site served before, each with where it leads.
+    pub redirects: Redirects,
     pub library: library::Library,
     /// The insights that have a home, by `on` and then by id.
     pub insights: Insights,
@@ -602,10 +585,9 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             Kind::Face(face) => (face.clone(), "face"),
             Kind::Answers(_) => (source::directory_name(&f.name), "name"),
         };
-        if entry.slug != format!("{}-{named}", f.number) {
+        if entry.slug != named {
             problems.push(format!(
-                "{at}: the directory must be named {}-{named}, by its number and {by}",
-                f.number
+                "{at}: the directory must be named {named}, by its {by}"
             ));
         }
         if f.name.is_empty() || f.name != f.name.trim() || f.name.chars().any(char::is_control) {
@@ -684,8 +666,8 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     // The entries go on in the Wheel's order: the station's number, then the
     // order in which its faces were cast, as its list gives it; and after
     // every stationed face, the faces with no station, in the order
-    // `apart.toml` lists them. A face neither names keeps its number, after
-    // the faces listed there; the check below refuses it.
+    // `apart.toml` lists them. A face neither names goes last, by its place
+    // in the Thread; the check below refuses it.
     let (parts, mut found) = source::parts(root);
     problems.append(&mut found);
     let apart = source::apart(root).unwrap_or_else(|e| {
@@ -696,11 +678,12 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     // the path nor the walk of songs.
     let order = source::wheel_order(&parts, apart.as_ref());
     ready.sort_by_key(|(e, _)| {
-        let place = order
-            .get(e.pictured())
-            .copied()
-            .unwrap_or((e.facts.number, usize::MAX));
-        (place, e.face().is_none())
+        let place = order.get(e.pictured()).copied();
+        (
+            place.unwrap_or((u32::MAX, usize::MAX)),
+            e.face().is_none(),
+            e.facts.thread,
+        )
     });
     let mut answered = answering(root, &ready, &mut problems);
     for (entry, _) in &mut ready {
@@ -731,7 +714,12 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     problems.extend(philosophy_problems);
     problems.extend(wheel(root, &ready));
     problems.extend(places(&parts, apart.as_ref(), &ready));
-    problems.extend(sequence(&parts, apart.as_ref(), &ready));
+    let gap = thread(&ready, &mut problems);
+    let redirects = redirects::load(root).unwrap_or_else(|e| {
+        problems.push(e);
+        Redirects::default()
+    });
+    problems.extend(redirects.problems(&live(&parts, &ready)));
     let (insights, found) = insight::check(insight::load(root), &parts, &ready);
     problems.extend(found);
     let layers = match source::layers(root) {
@@ -795,6 +783,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         lenses.as_ref(),
     );
     destination::check_gaps(root, &mut resolved, philosophy_loaded);
+    resolved.notices.extend(gap);
     if let Some(lenses) = &lenses {
         let usage = destination::usage_notices(lenses, &resolved.destinations);
         resolved.notices.extend(usage);
@@ -827,6 +816,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             apart,
             philosophy,
             destinations: resolved.destinations,
+            redirects,
             library,
             insights,
             welcome,
@@ -1400,8 +1390,8 @@ fn listed(words: &[&str], last: &str) -> String {
 /// An entry's tags are each a facet and a value, as `condition:rumination`:
 /// the facet one of the five, the value lowercase words joined by hyphens,
 /// an element's from its closed set, and none listed twice. No tag says
-/// whether a working clears or charges: the strand its station stands in
-/// says it, in `site/wheel/`. Each tag has a page of its own,
+/// what force a working works by: its station's track says it, in
+/// `site/wheel/`. Each tag has a page of its own,
 /// `/tags/<facet>/<value>/`: two tags that share one are one tag written two
 /// ways.
 fn tags(at: &str, tags: &[String], pages: &mut BTreeMap<String, String>) -> Vec<String> {
@@ -1414,9 +1404,9 @@ fn tags(at: &str, tags: &[String], pages: &mut BTreeMap<String, String>) -> Vec<
             ));
             continue;
         };
-        if STRANDS_OWN.contains(&key) {
+        if TRACKS_OWN.contains(&key) {
             problems.push(format!(
-                "{at}: the tag {tag:?}: whether a working clears or charges is not tagged; the strand its station stands in says it, in site/wheel/"
+                "{at}: the tag {tag:?}: the force a working works by is not tagged; its station's track says it, in site/wheel/"
             ));
             continue;
         }
@@ -1472,10 +1462,10 @@ fn tags(at: &str, tags: &[String], pages: &mut BTreeMap<String, String>) -> Vec<
     problems
 }
 
-/// The facets that once said, beside the Wheel, whether a working clears or
-/// charges: `strand`, and then `direction`. A tag under either is refused
-/// with the reason, since the strand alone says it (ADR 0017).
-const STRANDS_OWN: [&str; 2] = ["direction", "strand"];
+/// The facets that would say, beside the Wheel, what force a working works
+/// by. A tag under any is refused with the reason, since the track alone
+/// says it (ADR 0017).
+const TRACKS_OWN: [&str; 3] = ["direction", "strand", "track"];
 
 /// The table of the words shown otherwise than written holds only what the
 /// tags use: each key one word of a tag's value in use, as written, or a
@@ -1596,15 +1586,19 @@ pub(crate) fn plain(text: &str) -> bool {
 /// The parts' fields and text, and the Wheel's places: a station lists each
 /// face by its plain name, no face is listed twice in the Wheel, and the
 /// lists and the entries agree one to one: every listed face has an entry,
-/// and every entry's face is listed by exactly one station.
+/// and every entry's face is listed by exactly one station. A station's slug
+/// is its address, so it is one station's in the whole Wheel.
 fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>)]) -> Vec<String> {
     let mut problems = Vec::new();
     let mut slugs = BTreeSet::new();
     let mut faces = BTreeSet::new();
+    let mut stations = BTreeSet::new();
     for part in parts {
         let at = format!("site/wheel/{}.toml", part.stem);
-        if part.slug == "stations" {
-            problems.push(format!("{at}: /wheel/stations/ is the station index"));
+        for (slug, page) in [("stations", "the station index"), ("thread", "the Thread")] {
+            if part.slug == slug {
+                problems.push(format!("{at}: /wheel/{slug}/ is {page}"));
+            }
         }
         if !slugs.insert(part.slug.as_str()) {
             problems.push(format!("{at}: another part is named {}", part.slug));
@@ -1627,11 +1621,9 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
         if let Err(e) = markdown::render(&part.telling) {
             problems.push(format!("site/wheel/{}.md: {e}", part.stem));
         }
-        // A part's page anchors each group by its name and each station by
-        // its own anchor or else its name, so that an entry and the map can
-        // link to the exact place.
+        // A part's page anchors each pass by its name and each station by
+        // its slug, so that an entry and the map can link to the exact place.
         let mut anchors = BTreeSet::from(["main".to_owned()]);
-        let mut group: Option<&str> = None;
         let mut anchored = |name: &str, anchor: String, problems: &mut Vec<String>| {
             if anchor.is_empty() || !anchors.insert(anchor.clone()) {
                 problems.push(format!(
@@ -1639,21 +1631,28 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
                 ));
             }
         };
-        for set in &f.sets {
-            if let Some(g) = set.group.as_deref()
-                && group != Some(g)
-            {
-                group = Some(g);
-                anchored(g, source::anchor(g), &mut problems);
-            }
-            for station in &set.stations {
-                match &station.anchor {
-                    Some(own) if source::anchor(own) != *own => problems.push(format!(
-                        "{at}: {}'s anchor, {own}, is not an anchor's plain form, as {}",
+        for pass in &f.passes {
+            anchored(&pass.name, pass.anchor(), &mut problems);
+            for station in &pass.stations {
+                let slug = station.slug();
+                if slug.is_empty() || source::anchor(&slug) != slug {
+                    problems.push(format!(
+                        "{at}: {}'s slug, {slug:?}, is not a slug's plain form, as {:?}",
                         station.name,
-                        source::anchor(own)
-                    )),
-                    _ => anchored(&station.name, station.anchor(), &mut problems),
+                        source::anchor(&slug)
+                    ));
+                } else if ["main", "index"].contains(&slug.as_str()) {
+                    problems.push(format!(
+                        "{at}: {}'s slug, {slug}, is kept for the page itself",
+                        station.name
+                    ));
+                } else if !stations.insert(slug.clone()) {
+                    problems.push(format!(
+                        "{at}: {}'s slug, {slug}, is another station's; a station whose name another bears takes a slug of its own",
+                        station.name
+                    ));
+                } else {
+                    anchored(&station.name, slug, &mut problems);
                 }
             }
         }
@@ -1678,55 +1677,10 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
             }
             anchored(&seed.name, source::anchor(&seed.name), &mut problems);
         }
-        for set in &f.sets {
-            for value in [&set.group, &set.heading].into_iter().flatten() {
-                if !plain(value) {
-                    problems.push(format!("{at}: a heading {value:?} is not plain"));
-                }
-            }
-            if let Some(text) = &set.text
-                && let Err(e) = markdown::render(text)
-            {
-                problems.push(format!("{at}: a set's text: {e}"));
-            }
-            if let Some(sign) = &set.sign
-                && (!plain(sign) || sign.matches("{}").count() > 1)
-            {
-                problems.push(format!(
-                    "{at}: a sign {sign:?} is not plain, or names the station more than once"
-                ));
-            }
-            for station in &set.stations {
-                if !plain(&station.name) {
-                    problems.push(format!(
-                        "{at}: a station's name {:?} is not plain",
-                        station.name
-                    ));
-                }
-                for (field, words) in [("line", &station.line), ("caption", &station.caption)] {
-                    if words.as_deref().is_some_and(|words| !plain(words)) {
-                        problems.push(format!("{at}: {}'s {field} is not plain", station.name));
-                    }
-                }
-                if let Some(text) = &station.text {
-                    if text.trim().is_empty()
-                        || (station.caption.is_none() && station.line.is_none())
-                    {
-                        problems.push(format!(
-                            "{at}: {} needs a caption or line, and a nonempty account for its page",
-                            station.name
-                        ));
-                    }
-                    if let Err(e) = markdown::render(text) {
-                        problems.push(format!("{at}: {}'s account: {e}", station.name));
-                    }
-                    if markdown::headings(text)
-                        .iter()
-                        .any(|(level, _)| *level == 1)
-                    {
-                        problems.push(format!("{at}: {}'s page sets its own title", station.name));
-                    }
-                }
+        for pass in &f.passes {
+            passed(&at, pass, &mut problems);
+            for station in &pass.stations {
+                told(&at, station, &mut problems);
                 for face in &station.faces {
                     if !faces.insert(face.as_str()) {
                         problems.push(format!(
@@ -1746,13 +1700,34 @@ fn places(parts: &[Part], apart: Option<&Apart>, entries: &[(Entry, Option<Face>
                         ));
                     }
                 }
+                // A station's faces stand in the order they were cast.
+                let cast: Vec<u32> = station
+                    .faces
+                    .iter()
+                    .filter_map(|face| {
+                        entries
+                            .iter()
+                            .find(|(e, _)| e.face() == Some(face.as_str()))
+                    })
+                    .map(|(e, _)| e.facts.thread)
+                    .collect();
+                if !cast.is_sorted() {
+                    problems.push(format!(
+                        "{at}: {} lists its faces out of the order they were cast, which their threads give: {}",
+                        station.name,
+                        cast.iter()
+                            .map(|k| format!("#{k}"))
+                            .collect::<Vec<_>>()
+                            .join(", ")
+                    ));
+                }
             }
         }
     }
     problems.extend(
         apart
             .iter()
-            .flat_map(|a| apart_named(a, entries, &mut faces)),
+            .flat_map(|a| apart_named(a, entries, &stations, &mut faces)),
     );
     for (entry, _) in entries {
         if let Some(face) = entry.face()
@@ -1774,8 +1749,7 @@ const ANSWERING_SECTIONS: [&str; 2] = ["crafting.md", "field-notes.md"];
 
 /// What each working that answers must hold: a face that another entry
 /// published without a song, that no other working answers; its song, under
-/// whose title it goes by its own directory; and its face's number and no
-/// earlier a day. That no station and no record of `apart.toml` names it
+/// whose title it goes by its own directory; and no earlier a day. That no station and no record of `apart.toml` names it
 /// follows from their naming faces alone. Gives, by the face answered, what
 /// that face's entry gives the working.
 fn answering(
@@ -1813,15 +1787,6 @@ fn answering(
                 "{at}: {name} is a face's directory, and a working that answers has a name of its own"
             ));
         }
-        // Each entry's directory without its number: its name's, once the
-        // number leaves the address.
-        if entries.iter().any(|(e, _)| {
-            e.slug != entry.slug && e.slug.split_once('-').is_some_and(|(_, n)| n == name)
-        }) {
-            problems.push(format!(
-                "{at}: {name} is another entry's name, and each entry has a name of its own"
-            ));
-        }
         let Some((closed, drawn)) = entries
             .iter()
             .find(|(e, _)| e.face() == Some(face.as_str()))
@@ -1832,12 +1797,6 @@ fn answering(
         if closed.facts.song.is_some() {
             problems.push(format!(
                 "{at}: answers {face}, whose entry has its own song"
-            ));
-        }
-        if f.number != closed.facts.number {
-            problems.push(format!(
-                "{at}: its number is {}, the number of the entry it answers",
-                closed.facts.number
             ));
         }
         if let (Some(day), Some(first)) = (date(&f.published), date(&closed.facts.published))
@@ -1875,6 +1834,7 @@ fn worded(text: &str) -> bool {
 fn apart_named<'a>(
     apart: &'a Apart,
     entries: &[(Entry, Option<Face>)],
+    stations: &BTreeSet<String>,
     faces: &mut BTreeSet<&'a str>,
 ) -> Vec<String> {
     let at = format!("site/wheel/{}", source::APART);
@@ -1901,6 +1861,12 @@ fn apart_named<'a>(
         } else if !entries.iter().any(|(e, _)| e.face() == Some(name.as_str())) {
             problems.push(format!(
                 "{at}: {name} has no entry in entries/; the file names a face in the change that publishes its entry"
+            ));
+        }
+        if !stations.contains(&face.cast_at) {
+            problems.push(format!(
+                "{at}: {name} was cast at {:?}, and no station has that slug",
+                face.cast_at
             ));
         }
         if !plain(&face.line) || !worded(&face.line) {
@@ -1946,145 +1912,138 @@ fn layered(layers: &Layers) -> Vec<String> {
     problems
 }
 
-/// The Wheel's canonical sequence, which each station carries as its `seq`:
-/// every station has a number; no two share one; the numbers run from 0 to
-/// the last with no gap, the parts in their order and each part's groups in
-/// theirs; a group's stations are numbered in the order listed, save in a
-/// braided pass, whose two strands share its numbers between them; and an
-/// entry's number is its station's. The sequence is settled in the
-/// sources, at the operator's word, and nothing derives it.
-fn sequence(
-    parts: &[Part],
-    apart: Option<&Apart>,
-    entries: &[(Entry, Option<Face>)],
-) -> Vec<String> {
-    let mut problems = Vec::new();
-    // Each number, with the station that first took it.
-    let mut taken: BTreeMap<u32, &str> = BTreeMap::new();
-    for part in parts {
-        let at = format!("site/wheel/{}.toml", part.stem);
-        for station in part.facts.sets.iter().flat_map(|s| &s.stations) {
-            let Some(seq) = station.seq else {
-                problems.push(format!(
-                    "{at}: {} has no seq; every station carries its number in the Wheel's sequence",
-                    station.name
-                ));
-                continue;
-            };
-            if let Some(first) = taken.get(&seq) {
-                problems.push(format!(
-                    "{at}: {}'s seq, {seq}, is {first}'s; no two stations share a number",
-                    station.name
-                ));
-            } else {
-                taken.insert(seq, &station.name);
-            }
+/// A pass's name, lines and sign, and the apex's two stations.
+fn passed(at: &str, pass: &Pass, problems: &mut Vec<String>) {
+    let at = format!("{at}: pass {:?}", pass.name);
+    for (field, value) in [
+        ("name", Some(&pass.name)),
+        ("tradition", pass.tradition.as_ref()),
+    ] {
+        if value.is_some_and(|value| !plain(value)) {
+            problems.push(format!("{at}: its {field} is not plain"));
         }
     }
-    // The order is judged only once every station has a number of its own.
-    if problems.is_empty() {
-        problems.extend(order(parts, &taken));
+    if let Some(text) = &pass.text
+        && let Err(e) = markdown::render(text)
+    {
+        problems.push(format!("{at}: its text: {e}"));
     }
-    // A face with no station was cast at a station of the Wheel, and its
-    // entry's number, which its address carries, is that station's.
-    for face in apart.iter().flat_map(|a| &a.faces) {
-        let at = format!("site/wheel/{}", source::APART);
-        if !taken.contains_key(&face.at) {
+    signed(&at, pass.sign.as_deref(), problems);
+    if pass.apex {
+        let mut tracks: Vec<Track> = pass.stations.iter().map(|s| s.track).collect();
+        tracks.sort_unstable();
+        if tracks != [Track::Clearing, Track::Charging] {
             problems.push(format!(
-                "{at}: {} was cast at {}, and no station has seq {}",
-                face.face, face.at, face.at
-            ));
-        }
-        if let Some((entry, _)) = entries
-            .iter()
-            .find(|(e, _)| e.face() == Some(face.face.as_str()))
-            && entry.facts.number != face.at
-        {
-            problems.push(format!(
-                "entries/{}: its number is {}, and apart.toml gives the station it was cast at as {}",
-                entry.slug, entry.facts.number, face.at
+                "{at}: the apex is one clearing station and one charging station"
             ));
         }
     }
-    for (entry, _) in entries {
-        // A working that answers takes its number from the entry it
-        // answers, which `answering` holds it to.
-        let Some(face) = entry.face() else {
-            continue;
-        };
-        let found = parts.iter().find_map(|part| {
-            part.facts
-                .sets
-                .iter()
-                .flat_map(|s| &s.stations)
-                .find(|s| s.faces.iter().any(|f| f == face))
-                .map(|s| (part, s))
-        });
-        if let Some((part, station)) = found
-            && let Some(seq) = station.seq
-            && seq != entry.facts.number
-        {
-            problems.push(format!(
-                "entries/{}: its number is {}, and its station, {}, is seq {seq} in site/wheel/{}.toml; an entry takes its station's number",
-                entry.slug, entry.facts.number, station.name, part.stem
-            ));
-        }
-    }
-    problems
 }
 
-/// The numbers' order, given that every station has one of its own: from 0
-/// with no gap, the parts in their order and each part's groups in theirs,
-/// a list in the order it lists, and a braided pass holding the numbers of
-/// its place between its strands.
-fn order(parts: &[Part], taken: &BTreeMap<u32, &str>) -> Vec<String> {
-    let mut problems = Vec::new();
-    if let Some(missing) = (0u32..).zip(taken.keys()).find(|(n, seq)| n != *seq) {
+/// A sign is plain, and names its station once at most.
+fn signed(at: &str, sign: Option<&str>, problems: &mut Vec<String>) {
+    if let Some(sign) = sign
+        && (!plain(sign) || sign.matches("{}").count() > 1)
+    {
         problems.push(format!(
-            "site/wheel: no station has seq {}; the numbers run from 0 to the last with no gap",
-            missing.0
+            "{at}: a sign {sign:?} is not plain, or names the station more than once"
         ));
-        return problems;
     }
-    let mut next = 0u32;
-    for part in parts {
-        let at = format!("site/wheel/{}.toml", part.stem);
-        for (group, sets) in part.groups() {
-            let stations: Vec<&source::Station> = sets.iter().flat_map(|s| &s.stations).collect();
-            let Ok(count) = u32::try_from(stations.len()) else {
-                continue;
-            };
-            if count == 0 {
-                continue;
-            }
-            let (first, last) = (next, next + count - 1);
-            if source::braids(&sets) {
-                // A braid's order is the numbers' own, whatever its strands
-                // list: the pass holds its numbers, and no other's.
-                if stations
-                    .iter()
-                    .any(|w| !w.seq.is_some_and(|s| (first..=last).contains(&s)))
-                {
-                    problems.push(format!(
-                        "{at}: {}'s stations must hold seq {first} to {last} between its strands, as the Wheel's order has them",
-                        group.unwrap_or("a pass")
-                    ));
-                }
-            } else {
-                for (want, station) in (first..).zip(&stations) {
-                    if station.seq != Some(want) {
-                        problems.push(format!(
-                            "{at}: {}'s seq is {}, and its place in the Wheel's order is {want}; outside a braided pass the stations are numbered in the order listed",
-                            station.name,
-                            station.seq.unwrap_or_default()
-                        ));
-                    }
-                }
-            }
-            next += count;
+}
+
+/// A station's name, lines, sign and account.
+fn told(at: &str, station: &Station, problems: &mut Vec<String>) {
+    if !plain(&station.name) {
+        problems.push(format!(
+            "{at}: a station's name {:?} is not plain",
+            station.name
+        ));
+    }
+    signed(
+        &format!("{at}: {}", station.name),
+        station.sign.as_deref(),
+        problems,
+    );
+    for (field, words) in [("line", &station.line), ("caption", &station.caption)] {
+        if words.as_deref().is_some_and(|words| !plain(words)) {
+            problems.push(format!("{at}: {}'s {field} is not plain", station.name));
         }
     }
-    problems
+    let Some(text) = &station.text else {
+        return;
+    };
+    if text.trim().is_empty() || (station.caption.is_none() && station.line.is_none()) {
+        problems.push(format!(
+            "{at}: {} needs a caption or line, and a nonempty account for its page",
+            station.name
+        ));
+    }
+    if let Err(e) = markdown::render(text) {
+        problems.push(format!("{at}: {}'s account: {e}", station.name));
+    }
+    if markdown::headings(text)
+        .iter()
+        .any(|(level, _)| *level == 1)
+    {
+        problems.push(format!("{at}: {}'s page sets its own title", station.name));
+    }
+}
+
+/// The Thread: each entry's number in it is from 1 and its own. A number
+/// between them that no entry has is a working still unpublished, or one that
+/// never will be, and is said and not refused.
+fn thread(entries: &[(Entry, Option<Face>)], problems: &mut Vec<String>) -> Option<String> {
+    let mut taken: BTreeMap<u32, &str> = BTreeMap::new();
+    for (entry, _) in entries {
+        let k = entry.facts.thread;
+        if k == 0 {
+            problems.push(format!(
+                "entries/{}: its thread is 0, and the Thread counts from 1",
+                entry.slug
+            ));
+        } else if let Some(first) = taken.insert(k, &entry.slug) {
+            problems.push(format!(
+                "entries/{}: its thread, {k}, is {first}'s; no two workings share a number",
+                entry.slug
+            ));
+        }
+    }
+    let last = taken.keys().next_back().copied()?;
+    let missing: Vec<String> = (1..last)
+        .filter(|k| !taken.contains_key(k))
+        .map(|k| format!("#{k}"))
+        .collect();
+    (!missing.is_empty()).then(|| {
+        format!(
+            "entries: no published working is {} of the Thread",
+            missing.join(", ")
+        )
+    })
+}
+
+/// What an old address may lead to.
+fn live<'a>(parts: &'a [Part], entries: &'a [(Entry, Option<Face>)]) -> Live<'a> {
+    Live {
+        entries: entries.iter().map(|(e, _)| e.slug.as_str()).collect(),
+        stations: parts
+            .iter()
+            .flat_map(Part::stations)
+            .filter(|station| station.text.is_some())
+            .map(Station::slug)
+            .collect(),
+        ids: parts
+            .iter()
+            .map(|part| {
+                let passes = part.facts.passes.iter().map(Pass::anchor);
+                let seeds = part.facts.seeds.iter().map(|s| source::anchor(&s.name));
+                let ids = passes
+                    .chain(part.stations().map(Station::slug))
+                    .chain(seeds)
+                    .collect();
+                (part.slug.as_str(), ids)
+            })
+            .collect(),
+    }
 }
 
 /// The glossary's terms, anchors and forms are each unique, every term has a

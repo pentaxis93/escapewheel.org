@@ -71,10 +71,21 @@ pub struct Domain<'a> {
     pub seeds: usize,
 }
 
+/// The station the hand stands on: its domain, 0 for the center and then the
+/// ring's in order, its pass in the domain, and its place in the pass.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Hand {
+    pub domain: usize,
+    pub pass: usize,
+    pub station: usize,
+}
+
 /// The Wheel: its center, and the domains round it in the order travelled.
 pub struct Dial<'a> {
     pub center: Domain<'a>,
     pub ring: Vec<Domain<'a>>,
+    /// Where the hand stands, where the Wheel has a station to point at.
+    pub hand: Option<Hand>,
     /// What a reader who cannot see the figure is told it is.
     pub title: &'a str,
 }
@@ -158,8 +169,7 @@ fn crossing(from_r: f64, from: f64, to_r: f64, to: f64) -> String {
     )
 }
 
-/// The hand's target: the angle of the last station made, and its track's
-/// radius.
+/// The hand's target: its station's angle, and its track's radius.
 struct Stand {
     deg: f64,
     r: f64,
@@ -169,8 +179,15 @@ struct Stand {
 /// `from` to `to`, a gap between its passes: inked where made. A station
 /// that holds a chord has a short mark of its own beyond its tick, outside
 /// the circle, on the side away from the hand, whose tip stands just inside
-/// the tick. Returns the place of the last made, where there is one.
-fn track(out: &mut String, passes: &[Vec<Tick>], r: f64, from: f64, to: f64) -> Option<Stand> {
+/// the tick. Returns the place of the station `hand` names, by its pass and
+/// its place in it.
+fn track(
+    out: &mut String,
+    passes: &[Vec<Tick>],
+    hand: Option<(usize, usize)>,
+    r: f64,
+    (from, to): (f64, f64),
+) -> Option<Stand> {
     let stations: usize = passes.iter().map(Vec::len).sum();
     let gaps = passes.iter().filter(|p| !p.is_empty()).count().max(1) - 1;
     if stations == 0 {
@@ -180,8 +197,8 @@ fn track(out: &mut String, passes: &[Vec<Tick>], r: f64, from: f64, to: f64) -> 
     let step = (to - from) / (stations as f64 + gaps as f64 * GAP);
     let mut stand = None;
     let mut ticks = 0.0;
-    for pass in passes.iter().filter(|p| !p.is_empty()) {
-        for &tick in pass {
+    for (i, pass) in passes.iter().enumerate().filter(|(_, p)| !p.is_empty()) {
+        for (j, &tick) in pass.iter().enumerate() {
             let made = tick != Tick::Coming;
             let deg = from + (ticks + 0.5) * step;
             let (inner, class) = if made {
@@ -209,7 +226,7 @@ fn track(out: &mut String, passes: &[Vec<Tick>], r: f64, from: f64, to: f64) -> 
                     n(b.1)
                 );
             }
-            if made {
+            if hand == Some((i, j)) {
                 stand = Some(Stand { deg, r });
             }
             ticks += 1.0;
@@ -305,7 +322,18 @@ pub fn draw(dial: &Dial) -> String {
     } else {
         let _ = write!(marks, "<circle class=\"rim\" r=\"{}\"/>", n(RIM));
     }
-    let mut stand = track(&mut marks, &dial.center.passes, RIM, from + PAD, to - PAD);
+    let hand = |domain: usize| {
+        dial.hand
+            .filter(|hand| hand.domain == domain)
+            .map(|hand| (hand.pass, hand.station))
+    };
+    let mut stand = track(
+        &mut marks,
+        &dial.center.passes,
+        hand(0),
+        RIM,
+        (from + PAD, to - PAD),
+    );
     labels.push_str(&label(&dial.center, 0.0, 30.0, true));
     if ringed {
         let _ = write!(
@@ -338,7 +366,7 @@ pub fn draw(dial: &Dial) -> String {
         let from = begin + if i == 0 { half } else { 0.0 } + pad;
         let to = end - if i == last { half } else { 0.0 } - pad;
         if domain.passes.iter().any(|p| !p.is_empty()) {
-            if let Some(found) = track(&mut marks, &domain.passes, RING, from, to) {
+            if let Some(found) = track(&mut marks, &domain.passes, hand(i + 1), RING, (from, to)) {
                 stand = Some(found);
             }
         } else {
@@ -347,7 +375,6 @@ pub fn draw(dial: &Dial) -> String {
         let (x, y) = at(LABEL, begin + width / 2.0);
         labels.push_str(&label(domain, x, y, false));
     }
-    // The hand stands on the last station made.
     let hand = stand.map_or_else(String::new, |s| {
         let (tip, tail) = (at(s.r - 18.0, s.deg), at(-11.0, s.deg));
         format!(
@@ -395,6 +422,14 @@ mod tests {
         }
     }
 
+    fn at(domain: usize, pass: usize, station: usize) -> Hand {
+        Hand {
+            domain,
+            pass,
+            station,
+        }
+    }
+
     /// The two ends of each line of `class`, as `(x1, y1, x2, y2)`.
     fn lines(svg: &str, class: &str) -> Vec<(f64, f64, f64, f64)> {
         let attr = |line: &str, name: &str| -> f64 {
@@ -415,6 +450,7 @@ mod tests {
         let svg = draw(&Dial {
             center: ticked("Hub", vec![vec![Tick::Chord, Tick::Made, Tick::Coming]], 0),
             ring: vec![],
+            hand: Some(at(0, 0, 1)),
             title: "The Wheel",
         });
         assert_eq!(count(&svg, "class=\"tick made\""), 2);
@@ -442,6 +478,7 @@ mod tests {
                 domain("West", vec![], 6),
                 domain("North", vec![], 4),
             ],
+            hand: Some(at(0, 1, 0)),
             title: "The Wheel",
         });
         assert_eq!(count(&svg, "class=\"tick made\""), 3);
@@ -460,6 +497,7 @@ mod tests {
                 domain("West", vec![], 1),
                 domain("North", vec![], 1),
             ],
+            hand: Some(at(0, 0, 0)),
             title: "The Wheel",
         });
         // Two hand-offs, and a bound between each two domains but the last
@@ -480,6 +518,7 @@ mod tests {
                 domain("East", vec![vec![true, false]], 2),
                 domain("South", vec![], 2),
             ],
+            hand: Some(at(1, 0, 0)),
             title: "The Wheel",
         });
         assert_eq!(count(&svg, "class=\"tick made\""), 3);
@@ -507,6 +546,7 @@ mod tests {
         let svg = draw(&Dial {
             center: domain("Hub", vec![vec![false, false]], 0),
             ring: vec![],
+            hand: None,
             title: "The Wheel",
         });
         assert_eq!(count(&svg, "<circle class=\"rim\""), 1);
@@ -523,6 +563,7 @@ mod tests {
             ring: (0..12)
                 .map(|_| domain("Q", vec![vec![false, false]], 0))
                 .collect(),
+            hand: Some(at(0, 0, 0)),
             title: "The Wheel",
         });
         assert_eq!(count(&svg, "class=\"tick\""), 24);
@@ -557,6 +598,7 @@ mod tests {
         let svg = draw(&Dial {
             center: domain("Hub", vec![], 0),
             ring: vec![domain("East", vec![], 1)],
+            hand: Some(at(0, 0, 0)),
             title: "The Wheel's domains",
         });
         assert!(svg.contains("<a class=\"center\" href=\"/wheel/hub/\">"));

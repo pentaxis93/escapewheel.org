@@ -26,13 +26,14 @@
 // the site is at a phone's width, the foot row's centre, the forms' keys
 // under a finger, and the focused link past the head clear of the mark); the
 // Wheel's figure reads at a phone's width, every label of it, and each
-// domain on it is a link the keyboard reaches; a pass's ledger sets its two
-// strands in two columns on a wide screen, at 100% and at 150%, a row to
-// each turn, read across in the workings' order, and reads as one column on a
-// phone, in the Wheel's sequence, under its two strands' headings as a
-// legend, each station's strand shown once at its head's right; a ledger
-// places a working by its strand alone, whichever strand a pass opens or
-// closes on; a song's page plays its
+// domain on it is a link the keyboard reaches; a pass's ledger sets its three
+// tracks in three columns on a wide screen, at 100% and at 150%, a row to
+// each station in the Map's order, the apex sets its two stations side by
+// side, and each reads as one column on a phone, in the Map's order, each
+// station's track shown once at its head's right; a ledger places a station
+// by its track alone, whichever track a pass opens or closes on or leaves
+// empty; every former address of an entry or a station leads to its page
+// with the bookmark it was opened at; a song's page plays its
 // audio
 // (the host serves the audio; the test mounts the fixture); the type scale and the
 // sizes of a small face and of the figure are the design's, wide and at a
@@ -73,6 +74,15 @@ const page = `<!doctype html><meta charset="utf-8"><body style="margin:0">
 ${well("clock", "12-analog-clock", false)}${well("ambient", "15-ambient-mode", true)}${well("missing", "no-such-face", false)}
 <div style="height:3000px"></div><script type="module" src="/assets/face.js"></script>`;
 
+// The entries a rendered site holds, by their addresses' last part. A former
+// address holds a page that leads on, and is none of them.
+const leadsOn = async dir => (await readFile(join(dir, "index.html"), "utf8")).includes('<meta http-equiv="refresh"');
+const entryNames = async output => {
+  const items = (await readdir(join(output, "entries"), { withFileTypes: true })).filter(item => item.isDirectory()).map(item => item.name).sort();
+  const led = await Promise.all(items.map(name => leadsOn(join(output, "entries", name))));
+  return items.filter((_, i) => !led[i]);
+};
+
 const server = await serve(root, {
   mounts: {
     "/faces/": join(root, "proof/test"),
@@ -112,7 +122,7 @@ const SETTLE_MS = 180_000;
 const check = (ok, what) => { console.log(`${ok ? "ok" : "FAIL"} ${what}`); if (!ok) failed++; };
 // The entry that stands for any entry of its own face, with its dial, its
 // forms and its face's page. It is named, since not every entry has them.
-const OWN_FACE_ENTRY = "/entries/0-azimuth/";
+const OWN_FACE_ENTRY = "/entries/azimuth/";
 // The Wheel's five zones as the directory sets them: the Hub's row, the
 // Quarters' cells in source order, and each zone's link.
 const directory = p => p.evaluate(() => {
@@ -329,7 +339,7 @@ window.ready = true;
     await answered;
     await route.continue();
   });
-  await p.goto(`${site.origin}/entries/0-salt-and-void/`);
+  await p.goto(`${site.origin}/entries/salt-and-void/`);
   let bound;
   await Promise.race([answered, new Promise(r => { bound = setTimeout(r, SETTLE_MS); })]);
   clearTimeout(bound);
@@ -448,7 +458,7 @@ window.ready = true;
   check((await found()).length === 0 && await status() === "", "with nothing asked, nothing is listed");
   await p.fill("#q", "Banishing");
   await settle("Banishing");
-  check((await found()).includes("/entries/0-salt-and-void/"), "a word finds the entry that holds it, whatever its case");
+  check((await found()).includes("/entries/salt-and-void/"), "a word finds the entry that holds it, whatever its case");
   check(await top() === before, "the field stays where it is when the results arrive");
   check(/^\d+ found$/.test(await status()), `the status counts what was found (${await status()})`);
   check(await p.evaluate(() => [...document.querySelectorAll(".search-results mark")].some(m => m.textContent.toLowerCase() === "banishing")), "the word is marked where it was found");
@@ -458,7 +468,7 @@ window.ready = true;
   await settle("rumination");
   // A working that answers a face carries its tags, so either may stand
   // first.
-  check((await found())[0]?.startsWith("/entries/") && (await found()).includes("/entries/0-salt-and-void/"), `a search for a condition lists an entry that meets it first (${await found()})`);
+  check((await found())[0]?.startsWith("/entries/") && (await found()).includes("/entries/salt-and-void/"), `a search for a condition lists an entry that meets it first (${await found()})`);
   check((await found()).every(href => !href.startsWith("/tags/")), "and no page of the tags, which the index leaves out");
   check(await p.evaluate(() => document.querySelector(".search-results li .found-tags")?.textContent) === "Condition: rumination", "the result names the tag found, under its facet's label");
   check(await p.evaluate(() => document.querySelector(".search-results li .found-tags mark")?.textContent) === "rumination", "and marks the word in it");
@@ -467,7 +477,7 @@ window.ready = true;
     await p.fill("#q", asked);
     await settle(asked);
     const hits = await found();
-    check(hits[0]?.startsWith("/entries/") && hits.includes("/entries/0-salt-and-void/"), `a tag of two words is found as "${asked}"`);
+    check(hits[0]?.startsWith("/entries/") && hits.includes("/entries/salt-and-void/"), `a tag of two words is found as "${asked}"`);
     check(await p.evaluate(() => document.querySelector(".search-results li .found-tags")?.textContent) === "Condition: mental noise", `and "${asked}" names the tag as it is shown`);
   }
   await p.fill("#q", "sunnata");
@@ -588,6 +598,12 @@ window.ready = true;
   "the Statistics page leaves the browser's cookie and storage as they were");
   const face = await home.locator(`[data-list="pages"] tr[data-addresses^="${entry} "]`)
     .evaluate(row => row.dataset.addresses.split(" ")[1]);
+  // The counts kept under an entry's former address are its page's.
+  const moved = await home.locator('[data-list="pages"] tr[data-former="/entries/9-unison/"]')
+    .evaluate(row => [row.dataset.addresses.split(" ")[0], ...[...row.querySelectorAll("td[data-count]")].map(cell => cell.firstChild?.textContent.trim())]);
+  check(moved.join() === "/entries/unison/,48,19" &&
+    !(await table(home, "pages")).some(row => row[0] === "/entries/9-unison/"),
+  `Statistics counts a former address with the page it leads to (${moved})`);
   await home.close();
   const rekeyed = structuredClone(pages);
   rekeyed.pages[entry] = rekeyed.pages["/entries/9-unison/"];
@@ -814,23 +830,34 @@ window.ready = true;
     }
     // The foot row: the place at the row's centre, whatever stands beside it.
     const rows = [entry, "/method/"];
-    // Domain and station pages have a path at their foot.
+    // Domain and station pages have a path at their foot; the two indexes,
+    // Stations and the Thread, have none.
     const wheel = join(root, "target/check-a/wheel");
     for (const item of await readdir(wheel, { withFileTypes: true })) {
-      if (item.isDirectory() && item.name !== "stations" && existsSync(join(wheel, item.name, "index.html"))) {
+      if (item.isDirectory() && !["stations", "thread"].includes(item.name) && existsSync(join(wheel, item.name, "index.html"))) {
         rows.push(`/wheel/${item.name}/`);
       }
     }
     await p.goto(`${site.origin}/wheel/stations/`);
     const stations = await p.locator("main ol.stations > li > a").evaluateAll(links => links.map(a => a.getAttribute("href")));
+    const numbers = await p.locator("main ol.stations > li > a").evaluateAll(links => links.map(a => Number(a.textContent.match(/^№ (\d+) /)?.[1])));
+    // A folder named by a number is a station's former address.
     const stationDir = join(wheel, "stations");
     const stationPages = (await readdir(stationDir, { withFileTypes: true }))
-      .filter(item => item.isDirectory() && existsSync(join(stationDir, item.name, "index.html")))
-      .map(item => item.name)
-      .sort((a, b) => Number(a) - Number(b));
-    check(stations.length > 0 && stations.length === stationPages.length &&
-      stations.every((path, i) => path === `/wheel/stations/${stationPages[i]}/`),
-    "the Stations index lists every station page in sequence");
+      .filter(item => item.isDirectory() && !/^\d+$/.test(item.name) && existsSync(join(stationDir, item.name, "index.html")))
+      .map(item => `/wheel/stations/${item.name}/`)
+      .sort();
+    check(stations.length > 0 && [...stations].sort().join() === stationPages.join(),
+      "the Stations index lists every station page, and once");
+    check(numbers.every((number, i) => i === 0 || number > numbers[i - 1]), `the Stations index follows the Map's numbers (${numbers})`);
+    // Each working of the Thread, with its station and its day, is one line.
+    await p.goto(`${site.origin}/wheel/thread/`);
+    await settled(p);
+    const thread = await p.locator("main ol.stations > li").evaluateAll(rows => rows.map(row => {
+      const parts = [...row.querySelectorAll("a, time")].map(e => e.getBoundingClientRect());
+      return { parts: parts.length, line: parts.every(box => box.top < parts[0].bottom && box.bottom > parts[0].top) };
+    }));
+    check(thread.length > 0 && thread.every(row => row.parts === 3 && row.line), `the Thread sets each working on one line with its station and its day (${thread.filter(row => !row.line).length} of ${thread.length} broken)`);
     for (const i of new Set([0, Math.floor(stations.length / 2), stations.length - 1])) {
       if (!stations[i]) continue;
       const path = stations[i];
@@ -855,7 +882,7 @@ window.ready = true;
   {
     // On a phone the navigation's four words hold one row, and no page
     // scrolls sideways.
-    const stands = ["/", entry, "/glossary/", "/install/", "/wheel/stations/", "/wheel/stations/0/", "/statistics/"];
+    const stands = ["/", entry, "/glossary/", "/install/", "/wheel/stations/", "/wheel/stations/banishing/", "/statistics/"];
     for (const [width, height] of [[360, 740], [390, 844]]) {
       const p = await full.newPage({ viewport: { width, height } });
       for (const path of stands) {
@@ -894,7 +921,7 @@ window.ready = true;
   {
     // An entry stands its face beside its text from 1025 px and stacks below,
     // where the text column beside the face would fall under 45 characters.
-    const unison = "/entries/9-unison/";
+    const unison = "/entries/unison/";
     const p = await full.newPage({ viewport: { width: 1025, height: 900 } });
     await p.goto(`${site.origin}${unison}`);
     await settled(p);
@@ -905,7 +932,7 @@ window.ready = true;
     check(body2.top >= face2.bottom, `at 1024 px the text stands below the face (face to ${face2.bottom}, text from ${body2.top})`);
     await p.close();
   }
-  for (const entry of ["/entries/9-unison/", "/entries/9-perfusion/"]) {
+  for (const entry of ["/entries/unison/", "/entries/perfusion/"]) {
     // A tag stays whole, and its comma stays on its line: on a phone a row of
     // tags wraps, and a line must not open on a separator, nor break a tag
     // of two words in two.
@@ -992,51 +1019,52 @@ window.ready = true;
 {
   // The Wheel's figure and a pass's ledger, in the rendered site.
   const site = await serve(join(root, "target/check-a"));
-  // What a ledger's workings measure: each one's strand, its place, where
-  // its name begins, and its face where it has one.
-  const turns = p => p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => [...ledger.querySelectorAll(".turn")].map(turn => {
+  // What a ledger's stations measure: each one's track, its place, where its
+  // name begins, and its face where it has one; and whether the ledger is the
+  // apex's.
+  const TRACKS = ["clearing", "charging", "third-force"];
+  const turns = p => p.evaluate(tracks => [...document.querySelectorAll(".ledger")].map(ledger => [...ledger.querySelectorAll(".turn")].map(turn => {
     const [box, name, face] = [turn.getBoundingClientRect(), turn.querySelector(".name").getBoundingClientRect(), turn.querySelector(".face-link")?.getBoundingClientRect()];
-    return { side: turn.classList.contains("a") ? "a" : "b", top: box.top, left: box.left, right: box.right, bottom: box.bottom, name: name.left, nameTop: name.top, face: face && { left: face.left, right: face.right, bottom: face.bottom, width: face.width } };
-  })).filter(found => found.length > 0));
+    return { apex: ledger.classList.contains("ledger--dyad"), track: tracks.find(track => turn.classList.contains(track)), top: box.top, left: box.left, right: box.right, bottom: box.bottom, name: name.left, nameTop: name.top, face: face && { left: face.left, right: face.right, bottom: face.bottom, width: face.width } };
+  })).filter(found => found.length > 0), TRACKS);
   const near = (a, b) => Math.abs(a - b) < 1;
-  // A wide ledger's matrix. Each strand is one column, the first to the
+  // A wide ledger. Each track is one column, in the tracks' order from the
   // left, every station of it on one left edge.
   const columns = found => {
-    const [a, b] = ["a", "b"].map(side => found.filter(t => t.side === side));
-    return [a, b].every(strand => strand.every(t => near(t.left, strand[0].left))) && (a.length === 0 || b.length === 0 || a[0].left < b[0].left);
+    const held = TRACKS.map(track => found.filter(t => t.track === track)).filter(column => column.length > 0);
+    return held.every((column, i) => column.every(t => near(t.left, column[0].left)) && (i === 0 || held[i - 1].every(t => t.right <= column[0].left + 1)));
   };
-  // A phone's ledger is one column in the Wheel's sequence: every station on
-  // one left edge, each below the one before it.
+  // A phone's ledger is one column in the Map's order: every station on one
+  // left edge, each below the one before it.
   const oneColumn = found => found.length > 0 && found.every((t, i) => near(t.left, found[0].left) && (i === 0 || t.top > found[i - 1].top));
-  // What a phone's ledger shows of each station's strand: the strand's
-  // heading is shown once by `.strand-of`, at the right of the station's
-  // head, and appears nowhere else in the station's text; the two strands'
-  // headings stand stacked above the stations as a legend.
-  const strands = p => p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => {
-    const heads = [...ledger.querySelectorAll(".strand-head")].map(h => { const r = h.getBoundingClientRect(); return { text: h.textContent.trim().replace(/\s+/g, " "), left: r.left, top: r.top, bottom: r.bottom }; });
-    const first = ledger.querySelector(".turn")?.getBoundingClientRect().top;
+  // What a ledger shows of each station's track: its name is written once, by
+  // `.track-of`, at the right of the station's head, and appears nowhere else
+  // in the station's text; and which of the ledger's own heads, one to a
+  // track, are shown.
+  const tracks = p => p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => {
+    const heads = [...ledger.querySelectorAll(".track-head")].map(h => { const r = h.getBoundingClientRect(); return { text: h.textContent.trim().replace(/\s+/g, " "), marked: !!h.querySelector(".track-mark"), left: r.left, top: r.top, shown: r.height > 4 }; });
     const turns = [...ledger.querySelectorAll(".turn")].map(turn => {
-      const own = turn.querySelectorAll(".strand-of");
+      const own = turn.querySelectorAll(".track-of");
       const shown = [...own].filter(o => { const r = o.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(o).visibility === "visible"; });
       const head = turn.querySelector(".station-head").getBoundingClientRect();
       const tag = own[0]?.getBoundingClientRect();
+      const mark = turn.querySelector(":scope > .track-mark")?.getBoundingClientRect();
       // textContent, not innerText: the tag's uppercase is a style, and
       // innerText would read it as "CLEARING" and never match the heading.
       const text = turn.textContent.replace(/\s+/g, " ");
       return {
-        count: own.length, shown: shown.length, text: own[0]?.textContent.trim().replace(/\s+/g, " "),
+        count: own.length, shown: shown.length, marked: !!mark && mark.width > 4 && mark.right <= head.left,
         right: !!tag && tag.right > head.left + head.width / 2 && tag.right <= head.right + 1,
         twice: heads.some(h => text.split(h.text).length > 2),
         quiet: shown.length > 0 && getComputedStyle(shown[0]).textTransform === "uppercase" && parseFloat(getComputedStyle(shown[0]).fontSize) < parseFloat(getComputedStyle(turn.querySelector(".name")).fontSize) + 1,
       };
     });
-    return { heads, first, turns };
+    return { apex: ledger.classList.contains("ledger--dyad"), heads, turns };
   }));
-  // Read across, row by row, the workings come in their order: each stands
-  // in the row of the one before it, to its right, or in a row below.
-  const across = found => found.every((t, i) => i === 0 || (near(t.top, found[i - 1].top) ? t.left > found[i - 1].left : t.top > found[i - 1].top));
-  // A working of the first strand and the second's after it share a row.
-  const paired = found => found.every((t, i) => i === 0 || !(found[i - 1].side === "a" && t.side === "b") || near(t.top, found[i - 1].top));
+  const headed = l => l.heads.map(h => h.text).join() === (l.apex ? "Clearing,Charging" : "Clearing,Charging,Third Force") && l.heads.every(h => h.marked);
+  // Read down the page, a pass's stations come in the Map's order, each in a
+  // row of its own; the apex's two stand in one row.
+  const rows = found => found.every((t, i) => i === 0 || (t.apex ? near(t.top, found[0].top) : t.top >= found[i - 1].bottom - 1));
   let hub = "/wheel/";
   {
     // A phone.
@@ -1082,32 +1110,32 @@ window.ready = true;
     await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
     await p.evaluate(() => document.fonts.ready);
     const ledgers = await turns(p);
-    // A phone reads a pass as one column, in the Wheel's sequence.
-    check(ledgers.length > 0 && ledgers.every(oneColumn), `at a phone's width every station of a pass stands in one column, in the Wheel's sequence (${ledgers.length} passes)`);
-    const legend = await strands(p);
-    check(legend.length > 0 && legend.every(l => l.heads.length === 2 && near(l.heads[0].left, l.heads[1].left) && l.heads[1].top >= l.heads[0].bottom - 1 && l.heads[1].bottom <= l.first + 1), "at a phone's width a pass's two strand headings stand stacked above its stations, as a legend");
+    // A phone reads a pass as one column, in the Map's order.
+    check(ledgers.length > 0 && ledgers.every(oneColumn), `at a phone's width every station of a pass stands in one column, in the Map's order (${ledgers.length} passes)`);
+    const legend = await tracks(p);
+    check(legend.length > 0 && legend.every(l => headed(l) && l.heads.every(h => !h.shown)), "at a phone's width a pass's columns are one, and their heads are not shown");
     const tags = legend.flatMap(l => l.turns);
-    check(tags.length > 0 && tags.every(t => t.count === 1 && t.shown === 1), `at a phone's width each station shows its strand once (${tags.length} stations)`);
+    check(tags.length > 0 && tags.every(t => t.count === 1 && t.shown === 1 && t.marked), `at a phone's width each station shows its track once, and its track's mark (${tags.length} stations)`);
     check(tags.every(t => t.right && t.quiet), "and it stands at the right of the station's head, in quiet uppercase mono");
-    check(tags.every(t => !t.twice), "and no strand's heading appears twice in one station's text");
-    // The measure can fail: a second copy of the heading, outside the tag, is
+    check(tags.every(t => !t.twice), "and no track's name appears twice in one station's text");
+    // The measure can fail: a second copy of the name, outside the tag, is
     // found (transient, in the page alone).
     await p.evaluate(() => {
       const turn = document.querySelector(".ledger .turn");
-      const tag = turn.querySelector(".strand-of").textContent.trim();
+      const tag = turn.querySelector(".track-of").textContent.trim();
       const copy = document.createElement("span");
       copy.className = "copy-probe";
       copy.textContent = tag;
       turn.querySelector(".station-head").after(copy);
     });
-    const copied = (await strands(p)).flatMap(l => l.turns);
-    check(copied.filter(t => t.twice).length === 1, `and the measure finds a heading written a second time (${copied.filter(t => t.twice).length} of ${copied.length} stations)`);
+    const copied = (await tracks(p)).flatMap(l => l.turns);
+    check(copied.filter(t => t.twice).length === 1, `and the measure finds a track written a second time (${copied.filter(t => t.twice).length} of ${copied.length} stations)`);
     await p.evaluate(() => document.querySelector(".copy-probe").remove());
     const faces = ledgers.flat().filter(t => t.face);
     check(faces.length > 0 && faces.every(t => t.face.left >= t.left - 1 && t.face.right <= t.right + 1 && t.face.width >= 72), `at a phone's width a working's face stands whole in its station (${faces.length} faces)`);
     // The narrowest phone: a word longer than its column breaks inside it.
     await p.setViewportSize({ width: 320, height: 844 });
-    const cells = await p.evaluate(() => [...document.querySelectorAll(".turn, .strand-head")].map(cell => {
+    const cells = await p.evaluate(() => [...document.querySelectorAll(".turn, .track-head")].map(cell => {
       // A cell's own padding stands between its words and the rule.
       const box = cell.getBoundingClientRect();
       const style = getComputedStyle(cell);
@@ -1115,8 +1143,8 @@ window.ready = true;
       const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
       const out = [];
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-        // A strand's tag that is not shown (clipped to a pixel) holds no word to place.
-        const tag = n.parentElement.closest(".strand-of");
+        // A track's tag that is not shown (clipped to a pixel) holds no word to place.
+        const tag = n.parentElement.closest(".track-of");
         if (!n.textContent.trim() || (tag && tag.getBoundingClientRect().width < 4)) continue;
         const range = document.createRange();
         range.selectNodeContents(n);
@@ -1136,10 +1164,11 @@ window.ready = true;
     await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
     await p.evaluate(() => document.fonts.ready);
     const ledgers = await turns(p);
-    check(ledgers.length > 0 && ledgers.every(columns), `wide at ${zoom}: each strand of a pass is one column (${ledgers.length} passes)`);
-    check(ledgers.every(across), `wide at ${zoom}: read across, a pass's workings stand in their order`);
-    check(ledgers.every(paired), `wide at ${zoom}: a clearing and the charging after it share a row`);
-    check((await strands(p)).flatMap(l => l.turns).every(t => t.count === 1 && t.shown === 0), `wide at ${zoom}: a station's strand is told by its column, and its tag is kept for a screen reader alone`);
+    check(ledgers.length > 0 && ledgers.every(columns), `wide at ${zoom}: each track of a pass is one column (${ledgers.length} passes)`);
+    check(ledgers.every(rows), `wide at ${zoom}: read down, a pass's stations stand in the Map's order, each in a row of its own, and the apex's two in one`);
+    const legend = await tracks(p);
+    check(legend.filter(l => l.apex).length === 1 && legend.every(l => headed(l) && l.heads.every((h, i) => h.shown && near(h.top, l.heads[0].top) && (i === 0 || h.left > l.heads[i - 1].left))), `wide at ${zoom}: the apex has two columns and every other pass three, each under its track's mark and name, a column with no station too`);
+    check(legend.flatMap(l => l.turns).every(t => t.count === 1 && t.shown === 0), `wide at ${zoom}: a station's track is told by its column, and its tag is kept for a screen reader alone`);
     await context.close();
   }
   for (const [width, height] of [[1280, 900], [390, 844]]) {
@@ -1163,23 +1192,30 @@ window.ready = true;
       await p.evaluate(() => document.fonts.ready);
       const ledgers = await turns(p);
       if (width === 1280) {
-        check(ledgers.length > 0 && ledgers.every(columns) && ledgers.every(across) && ledgers.every(paired), `${where}, each strand of a pass is one column, its workings in order and a clearing and its charging in one row (${ledgers.length} passes)`);
+        check(ledgers.length > 0 && ledgers.every(columns) && ledgers.every(rows), `${where}, each track of a pass is one column, and its stations stand in order, a row to each (${ledgers.length} passes)`);
       } else {
-        check(ledgers.length > 0 && ledgers.every(oneColumn), `${where}, every station of a pass stands in one column, in the Wheel's sequence (${ledgers.length} passes)`);
+        check(ledgers.length > 0 && ledgers.every(oneColumn), `${where}, every station of a pass stands in one column, in the Map's order (${ledgers.length} passes)`);
       }
       await context.close();
     }
   }
   {
-    // A ledger places a working by its strand alone: a pass that opens on
-    // its second strand, and closes on two of its first.
+    // A ledger places a station by its track alone, in a row of its own: a
+    // pass that opens on its third track and closes on two clearings, and one
+    // that leaves a track empty.
     const p = await full.newPage({ viewport: { width: 1280, height: 900 } });
-    const order = ["b", "a", "b", "a", "a"];
-    await p.setContent(`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="${site.origin}${stylesheet}"><body><div class="ledger"><div class="strand-head a">First</div><div class="strand-head b">Second</div><ol class="turns">${order.map((side, i) => `<li class="turn ${side}"><span class="breath ${side}"></span><div class="what"><span class="name">Working ${i}</span></div></li>`).join("")}</ol></div>`, { waitUntil: "load" });
-    const [found] = await turns(p);
-    const row = i => found.filter((t, j) => j < i && !near(t.top, found[i].top) && t.top < found[i].top).map(t => t.top).filter((top, j, all) => all.findIndex(other => near(other, top)) === j).length;
-    const placed = found.map((t, i) => `${row(i)}${t.side}`).join(" ");
-    check(placed === "0b 1a 1b 2a 3a" && found.filter(t => t.side === "a").every(t => t.left < found[0].left), `a pass that opens on its second strand keeps its first column empty beside it, and the rest follow in order (${placed})`);
+    for (const [order, expected] of [
+      [["third-force", "charging", "clearing", "third-force", "clearing", "clearing"], "0:3 1:2 2:1 3:3 4:1 5:1"],
+      [["charging", "clearing", "charging"], "0:2 1:1 2:2"],
+    ]) {
+      await p.setContent(`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="${site.origin}${stylesheet}"><body><div class="ledger ledger--triad">${TRACKS.map(track => `<h3 class="track-head ${track}">${track}</h3>`).join("")}<ol class="turns">${order.map((track, i) => `<li class="turn ${track}"><span class="track-mark ${track}"></span><div class="what"><span class="name">Station ${i}</span></div></li>`).join("")}</ol></div>`, { waitUntil: "load" });
+      const [found] = await turns(p);
+      const heads = await p.evaluate(() => [...document.querySelectorAll(".track-head")].map(h => h.getBoundingClientRect().left));
+      const row = i => found.filter((t, j) => j < i && t.bottom <= found[i].top + 1).length;
+      const column = t => heads.findIndex(left => Math.abs(left - t.left) <= 1) + 1;
+      const placed = found.map((t, i) => `${row(i)}:${column(t)}`).join(" ");
+      check(placed === expected, `a pass of ${order.join(", ")} sets each in its own row, under its track's head (${placed})`);
+    }
     await p.close();
   }
   site.close();
@@ -1216,7 +1252,7 @@ window.ready = true;
     await p.goto(`${site.origin}/wheel/hub/`);
     await settle(p);
     const rows = await chords(p);
-    check(rows.length === 2 && rows.every(even) && rows.every(ordered) && rows.every(row => row.every(w => Math.abs(w.top - row[0].top) < 1)), `wide, in ${colorScheme}, a station's faces stand in one row, of one size and in casting order (${rows.map(r => r.length).join(", ")})`);
+    check(rows.length === 2 && rows.every(even) && rows.every(ordered) && rows[0].every(w => Math.abs(w.top - rows[0][0].top) < 1), `wide, in ${colorScheme}, a station's faces are of one size and in casting order, and the apex's chord stands in one row (${rows.map(r => r.length).join(", ")})`);
     check(rows.every(together), `wide, in ${colorScheme}, a station's faces stand together, a gap apart (${rows.map(r => r.map(w => w.left.toFixed(0)).join("/")).join(", ")})`);
     const single = await p.evaluate(() => {
       const one = document.querySelector("#prana .well").getBoundingClientRect().width;
@@ -1227,8 +1263,8 @@ window.ready = true;
     // A chord's dials are the design's small face, as a station's one face is.
     const wideDials = await dials(p);
     check(wideDials.sizes.length > 0 && wideDials.small > 0 && wideDials.sizes.every(w => Math.abs(w - wideDials.small) < 1), `wide, in ${colorScheme}, every dial of a station is the design's small face (${wideDials.small} px; ${[...new Set(wideDials.sizes)]})`);
-    // Each column's station heads, the strand's, begin on one line.
-    const lined = await p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => ["a", "b"].map(side => [...ledger.querySelectorAll(`.turn.${side} .station-head`)].map(n => n.getBoundingClientRect().left))));
+    // Each track's station heads begin on one line.
+    const lined = await p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => ["clearing", "charging", "third-force"].map(track => [...ledger.querySelectorAll(`.turn.${track} .station-head`)].map(n => n.getBoundingClientRect().left))));
     check(lined.length > 0 && lined.every(ledger => ledger.every(col => col.every(left => Math.abs(left - col[0]) < 1))), `wide, in ${colorScheme}, the station heads of each column of a ledger with chords begin on one line`);
     await context.close();
   }
@@ -1247,7 +1283,7 @@ window.ready = true;
   }
   for (const width of [390, 320]) {
     const p = await full.newPage({ viewport: { width, height: 844 } });
-    for (const path of ["/wheel/hub/", "/", "/wheel/", "/entries/2-meniscus/", "/entries/0-panthera/", "/install/"]) {
+    for (const path of ["/wheel/hub/", "/", "/wheel/", "/entries/meniscus/", "/entries/panthera/", "/install/"]) {
       await p.goto(`${site.origin}${path}`);
       await settle(p);
       check(await sideways(p), `at ${width} px ${path} fits the screen`);
@@ -1274,7 +1310,7 @@ window.ready = true;
     const p = await full.newPage({ viewport: { width, height: 900 } });
     let asked = 0;
     p.on("request", r => { if (r.url().endsWith("/faces/meniscus/watchface.xml")) asked += 1; });
-    await p.goto(`${site.origin}/entries/2-meniscus/`);
+    await p.goto(`${site.origin}/entries/meniscus/`);
     await settle(p);
     const found = await p.evaluate(() => {
       const nav = document.querySelector("nav.chord");
@@ -1363,7 +1399,7 @@ window.ready = true;
     check(home && home.well > 0 && home.small > 0 && Math.abs(home.dial - home.small) < 1, `at ${width} px a face with no station is the design's small face (${home?.dial} and ${home?.small})`);
     check(await sideways(p), `at ${width} px / fits the screen with the faces with no station`);
     check(home && home.marks === 2 && home.unnamed.length === 0, `at ${width} px the figure's dial holds its two chords' marks, as before, and nothing the stylesheet does not name (${home?.marks}, ${home?.unnamed})`);
-    await p.goto(`${site.origin}/entries/2-athanor/`);
+    await p.goto(`${site.origin}/entries/athanor/`);
     await settle(p);
     const note = await p.evaluate(() => {
       const note = document.querySelector(".apart-note");
@@ -1374,7 +1410,7 @@ window.ready = true;
       return { shown: n.width > 0 && n.height > 0 && getComputedStyle(note).visibility === "visible", inside: body.contains(note) && n.left >= h.left - 0.5 && n.right <= h.right + 0.5 && n.top >= h.top - 0.5 && n.bottom <= h.bottom + 0.5 };
     });
     check(note && note.shown && note.inside, `at ${width} px the entry of a face with no station shows its note with its prose`);
-    check(await sideways(p), `at ${width} px /entries/2-athanor/ fits the screen`);
+    check(await sideways(p), `at ${width} px /entries/athanor/ fits the screen`);
     await p.close();
   }
   {
@@ -1402,7 +1438,7 @@ window.ready = true;
     const audio = join(root, "tools/test/song/silence.mp3");
     const hash = createHash("sha256").update(await readFile(audio)).digest("hex");
     const heard = await serve(join(root, "target/check-chord"), { mounts: { [`/audio/${hash}.mp3`]: audio } });
-    const entry = `${heard.origin}/entries/0-salt-and-void/`;
+    const entry = `${heard.origin}/entries/salt-and-void/`;
     for (const width of [1280, 360]) {
       const p = await full.newPage({ viewport: { width, height: 900 } });
       await p.goto(entry);
@@ -1556,7 +1592,7 @@ window.ready = true;
   {
     const site = await serve(join(root, "target/check-a"));
     const p = await full.newPage();
-    await p.goto(`${site.origin}/entries/1-marrow/`);
+    await p.goto(`${site.origin}/entries/marrow/`);
     const statement = await p.locator('[aria-labelledby="statement-of-intent"]').textContent();
     const formulation = await p.locator('[aria-labelledby="formulation"]').textContent();
     check(statement.includes("THIS MY WISH ANIMAL VITALITY") && !formulation.includes("THIS MY WISH ANIMAL VITALITY"), "Marrow's statement stands under Statement of intent and is not repeated in Formulation");
@@ -1574,7 +1610,7 @@ window.ready = true;
   // for a quarter second, with no scroll of the test's own, so a font that
   // arrives after the browser has scrolled would show as a heading out of view.
   {
-    const entry = `${site.origin}/entries/0-salt-and-void/`;
+    const entry = `${site.origin}/entries/salt-and-void/`;
     const ids = ["song", "lyrics", "function", "synthesis", "formulation", "reflections", "field-notes"];
     const arrivals = [];
     for (const javaScriptEnabled of [false, true]) {
@@ -1613,7 +1649,7 @@ window.ready = true;
           at = now;
         }
         if (at) at.held = held >= 5;
-        check(at && at.held && at.top >= -1 && at.bottom <= at.height + 1, `at ${width} px, script ${script}${late}, /entries/0-salt-and-void/#${id} arrives with its section in view${at ? ` (${Math.round(at.top)} to ${Math.round(at.bottom)} of ${at.height}${at.held ? "" : ", not settled"})` : " (no such element)"}`);
+        check(at && at.held && at.top >= -1 && at.bottom <= at.height + 1, `at ${width} px, script ${script}${late}, /entries/salt-and-void/#${id} arrives with its section in view${at ? ` (${Math.round(at.top)} to ${Math.round(at.bottom)} of ${at.height}${at.held ? "" : ", not settled"})` : " (no such element)"}`);
         if (id === "function" && !fontDelay) check(await p.evaluate(() => document.querySelector("details") === null), `at ${width} px, script ${script}, the entry's page holds no details element`);
         if (id === "function" && !fontDelay) check(await p.evaluate(() => document.getElementById("crafting") === null && !document.body.textContent.includes("Morphology")), `at ${width} px, script ${script}, the entry's page shows no Morphology`);
         await p.close();
@@ -1819,8 +1855,8 @@ window.ready = true;
       check(layout.mixed === (width > 720 ? 3 : 1) && layout.workings === (width > 720 ? 2 : 1),
         `${profile}, the mixed and two-working rows use their expected columns`);
       check(layout.fits && !layout.overflow && layout.dialFits, `${profile}, cards, long text, dials, and native players fit`);
-      check(await p.locator(".station-cards .home-card-kicker").textContent().then(text => text.includes("Charging, by the five vāyus")),
-        `${profile}, the station card carries the full strand heading`);
+      check(await p.locator(".station-cards .home-card-kicker").textContent().then(text => text.trim() === "№ 3 · Pass 1 · Charging"),
+        `${profile}, the station card gives its number, its pass and its track`);
       check(await p.locator(".mix-cards .home-card-footing").first().textContent().then(text => text.includes("a narrow aperture")),
         `${profile}, the song card carries the long touchstone`);
       const initiallyPaused = await p.locator("main audio").evaluateAll(els =>
@@ -1887,6 +1923,51 @@ window.ready = true;
   site.close();
 }
 {
+  // The former addresses, in the rendered site: with a script each leads to
+  // its page and keeps the bookmark it was opened at, and leaves nothing in
+  // the history to go back into; without one the page's own refresh leads
+  // there. An old bookmark to a pass is still on the Hub's page.
+  const output = join(root, "target/check-a");
+  const site = await serve(output);
+  const former = [];
+  for (const dir of ["entries", "wheel/stations"]) {
+    for (const item of await readdir(join(output, dir), { withFileTypes: true })) {
+      if (item.isDirectory() && await leadsOn(join(output, dir, item.name))) former.push(`/${dir}/${item.name}/`);
+    }
+  }
+  check(former.length === 84, `the site keeps the former address of 26 entries and 58 stations (${former.length})`);
+  const p = await full.newPage();
+  await p.goto(`${site.origin}/wheel/`);
+  const lost = [];
+  for (const from of former) {
+    const html = await readFile(join(output, from, "index.html"), "utf8");
+    const to = html.match(/content="0; url=([^"]+)"/)[1];
+    const answer = await fetch(`${site.origin}${to}`);
+    if (!answer.ok || (await answer.text()).includes('<meta http-equiv="refresh"')) lost.push(`${from} to ${to}`);
+  }
+  check(lost.length === 0, `each leads in one step to a page that is there (${lost.join("; ") || "all"})`);
+  for (const [from, to] of [
+    ["/entries/0-isobar/#formulation", "/entries/isobar/#formulation"],
+    ["/entries/9-unison/", "/entries/unison/"],
+    ["/wheel/stations/3/", "/wheel/stations/prana/"],
+  ]) {
+    await p.goto(`${site.origin}/wheel/`);
+    await p.goto(`${site.origin}${from}`);
+    await p.waitForURL(`${site.origin}${to}`, { timeout: SETTLE_MS });
+    await p.goBack();
+    check(new URL(p.url()).pathname === "/wheel/", `${from} reaches ${to}, and going back leaves both (${p.url()})`);
+  }
+  const old = await p.goto(`${site.origin}/wheel/hub/#pass-1-the-body`);
+  check(old.ok() && await p.evaluate(() => !!document.getElementById(location.hash.slice(1))?.closest(".pass")), "an old bookmark to a pass of the Hub finds the pass");
+  await p.close();
+  const plain = await full.newPage({ javaScriptEnabled: false });
+  await plain.goto(`${site.origin}/entries/0-isobar/`);
+  await plain.waitForURL(`${site.origin}/entries/isobar/`, { timeout: SETTLE_MS });
+  check(true, "without a script a former address leads on by the page's refresh");
+  await plain.close();
+  site.close();
+}
+{
   // Every page of the rendered site, at a phone's width: none is wider than
   // the screen, the face on an entry included.
   const site = await serve(join(root, "target/check-a"));
@@ -1897,7 +1978,9 @@ window.ready = true;
     const subtree = join(output, dir);
     if (!existsSync(subtree)) continue;
     for (const item of await readdir(subtree, { recursive: true, withFileTypes: true })) {
-      if (item.isFile() && item.name === "index.html") {
+      // A former address of an entry or a station leads away before it can be
+      // measured; that it does is proven below.
+      if (item.isFile() && item.name === "index.html" && !(dir !== "philosophy" && await leadsOn(item.parentPath))) {
         pages.add(`/${relative(output, item.parentPath)}/`);
       }
     }
@@ -1933,13 +2016,13 @@ window.ready = true;
   // in the chord fixture, arrives at an element with that id on its domain's
   // page. The specimen, in target/check-chord, shows what the Wheel's pages
   // are built of: the directory of the five zones, and the one cell of a
-  // station, made and chord and not yet made, none of it wider than a phone.
+  // station, with a face, a chord and none, none of it wider than a phone.
   const site = await serve(join(root, "target/check-a"));
   for (const [width, height] of [[390, 844], [1280, 900]]) {
     for (const colorScheme of ["light", "dark"]) {
       const context = await full.newContext({ viewport: { width, height }, colorScheme });
       const p = await context.newPage();
-      for (const path of ["/", "/wheel/", "/wheel/hub/", "/wheel/west/", "/entries/1-marrow/"]) {
+      for (const path of ["/", "/wheel/", "/wheel/hub/", "/wheel/west/", "/entries/marrow/"]) {
         await p.goto(`${site.origin}${path}`);
         await p.waitForFunction(() => document.documentElement.dataset.faces === "settled" || !document.querySelector("canvas"), null, { timeout: SETTLE_MS });
         await p.evaluate(() => document.fonts.ready);
@@ -1957,7 +2040,7 @@ window.ready = true;
     // faces and has no station link. So the entry sets which links are due,
     // and the station's domain ledger must still list that face.
     const heard = await serve(join(root, dir));
-    const names = (await readdir(join(root, dir, "entries"), { withFileTypes: true })).filter(item => item.isDirectory()).map(item => item.name);
+    const names = await entryNames(join(root, dir));
     for (const [width, height] of [[390, 844], [1280, 900]]) {
       for (const colorScheme of ["light", "dark"]) {
         const context = await full.newContext({ viewport: { width, height }, colorScheme });
@@ -1979,14 +2062,15 @@ window.ready = true;
         for (const e of staged) {
           if (e.station === null) { problems.push(`${e.name} has a station and no link to it`); continue; }
           let ledger = e.station;
-          // A stationed working's entry number is its station's sequence.
-          const seq = e.name.split("-", 1)[0];
-          const stationPage = `/wheel/stations/${seq}/`;
-          if (existsSync(join(root, dir, stationPage, "index.html"))) {
-            if (e.station !== stationPage) {
+          if (!e.station.startsWith("/wheel/stations/")) {
+            // A station with no page is linked on its domain's; one that has
+            // a page is linked there.
+            const stationPage = `/wheel/stations/${ledger.split("#")[1]}/`;
+            if (existsSync(join(root, dir, stationPage, "index.html"))) {
               problems.push(`${e.name} links ${e.station} instead of its station page`);
               continue;
             }
+          } else {
             await p.goto(`${heard.origin}${e.station}`);
             const station = await p.evaluate(name => ({
               ledger: document.querySelector("main .part-head .up")?.getAttribute("href"),
@@ -2040,7 +2124,8 @@ window.ready = true;
         heads: [...document.querySelectorAll(".zones .zone-hub, .zones .quarters > .zone")].length === 5 && [...document.querySelectorAll(".zones .zone-hub, .zones .quarters > .zone")].every(z => z.querySelectorAll(".zone-head a").length === 1 && [...z.querySelectorAll(".zone-head a")].every(a => a.querySelector(".zone-kicker") && a.querySelector(".zone-name") && a.querySelector(".zone-arrow"))),
         single: document.querySelectorAll(".turns .turn.made:not(.chord)").length,
         chordFaces: chord ? [...chord.querySelectorAll(".station-faces li")].map(li => !!li.querySelector(".dial") && !!li.querySelector("a.face-name")) : [],
-        unmade: [...document.querySelectorAll(".turns .turn:not(.made) .station-head .soon")].map(e => e.textContent.trim()),
+        unmade: [...document.querySelectorAll(".turns .turn:not(.made)")].map(e => e.querySelector(".station-num")?.textContent.trim() ?? "none"),
+        ledgers: [...document.querySelectorAll(".ledger")].map(e => e.querySelectorAll(".track-head").length),
         sections: document.querySelectorAll(".zones, .turns").length,
         wide: Math.max(0, ...[...document.querySelectorAll(".zones, .turns")].map(e => e.scrollWidth - e.clientWidth), ...[...document.querySelectorAll(".zones, .turns")].map(e => e.getBoundingClientRect().right - document.documentElement.clientWidth)),
       };
@@ -2052,7 +2137,8 @@ window.ready = true;
 
     check(shown.hub === 1 && shown.quarters.join() === "East,South,West,North" && shown.heads, `at ${width} px the specimen shows the directory: the Hub's row over the four Quarters in the Wheel's order, each zone's head a kicker, a name and an arrow (${shown.hub}, ${shown.quarters}, ${shown.heads})`);
     check(shown.single >= 1 && shown.chordFaces.length === 2 && shown.chordFaces.every(Boolean), `at ${width} px the specimen shows a made station and a chord, each face named under its dial (${shown.single} made, ${shown.chordFaces.length} in the chord)`);
-    check(shown.unmade.length >= 1 && shown.unmade.every(t => t === "Coming soon"), `at ${width} px the specimen shows a station not yet made, marked Coming soon (${shown.unmade.join(", ") || "none"})`);
+    check(shown.unmade.length >= 1 && shown.unmade.every(t => /^№ \d+$/.test(t)), `at ${width} px the specimen shows a station with no face, numbered as the rest are (${shown.unmade.join(", ") || "none"})`);
+    check(shown.ledgers.join() === "2,3", `at ${width} px the specimen shows an apex of two tracks and a pass of three (${shown.ledgers})`);
     check(shown.sections >= 2 && shown.wide <= 0, `at ${width} px the specimen's directory and cell stand within the screen (${shown.sections} sections, ${shown.wide} px over)`);
     await p.close();
   }

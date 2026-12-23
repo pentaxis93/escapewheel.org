@@ -139,7 +139,7 @@ column, so that their values begin at one edge; the colophon's and the
 Installation page's data lists are not in such a grid and stand as they
 did. The facts open with a heading, `<h2 class="facts-label">`, which names
 the block for a reader who moves by headings and is set out of sight, as a
-strand's words are. Where an entry has no lyrics the facts open the text,
+track's words are. Where an entry has no lyrics the facts open the text,
 with no rule.
 
 The operator's decision of 2026-12-06, recorded in

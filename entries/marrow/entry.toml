@@ -1,0 +1,27 @@
+thread = 14
+name = "Marrow"
+line = "The sheer animal pleasure of being alive."
+face = "marrow"
+published = 2026-12-07
+corrected = 2026-12-25
+tags = [
+  "condition:disembodiment",
+  "condition:lethargy",
+  "condition:depletion",
+  "state:vitality",
+  "state:presence",
+  "state:grounding",
+  "lineage:chaos-magic",
+  "lineage:spare",
+  "element:fire",
+  "element:earth",
+  "body:musculoskeletal",
+  "body:cardiovascular",
+  "body:nervous-system",
+]
+
+[song]
+title = "Sun on the Hide"
+credit = "A Dorian funk groove for male lead, call-and-response group vocals, bass, drums, clipped guitar, and keyboards."
+sha256 = "075a742afbb9996e8c30f446b3fe1d3f4c9e5b7bd240265f8ed33bbc932d66a3"
+bytes = 4329120

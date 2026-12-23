@@ -46,6 +46,8 @@ pub fn site_in(dir: &Path) {
     fs::remove_file(dir.join("site/tags.toml")).unwrap();
     // Each test supplies the gaps for the destinations in its fixture.
     let _ = fs::remove_file(dir.join("site/concept-gaps.toml"));
+    // The old addresses lead to the repository's own entries and stations.
+    let _ = fs::remove_file(dir.join("site/redirects.toml"));
     // A lens stands only on a sealed term's claim, which a made-up glossary
     // lacks; a test that wants lenses writes its own.
     let _ = fs::remove_file(dir.join("site/lenses.toml"));
@@ -87,7 +89,8 @@ pub fn site_in(dir: &Path) {
     fs::write(dir.join("wheel/manifest"), "").unwrap();
     fs::write(dir.join("wheel/.gitattributes"), "* -text\n").unwrap();
     // Keep the Wheel's layout in the fixture, and let each test supply
-    // its station accounts and faces.
+    // its station accounts and faces. A pass's operations are terms of the
+    // repository's glossary, which a made-up one lacks.
     for (name, path) in site::source::listing(&dir.join("site/wheel")).unwrap() {
         if name.ends_with(".toml") {
             let text = fs::read_to_string(&path).unwrap();
@@ -102,7 +105,7 @@ pub fn site_in(dir: &Path) {
                         in_account = *line != "'''";
                         false
                     } else {
-                        !line.starts_with("faces = ")
+                        !line.starts_with("faces = ") && !line.starts_with("operations = ")
                     }
                 })
                 .map(|l| format!("{l}\n"))
@@ -112,8 +115,8 @@ pub fn site_in(dir: &Path) {
     }
 }
 
-/// Lists `face` at the end of the list of the station whose `seq` is `seq`,
-/// where the wheel holds such a station and no station lists the face yet:
+/// Lists `face` at the end of the list of the station whose number in the Map
+/// is `seq`, where the wheel holds such a station and no station lists the face yet:
 /// what the change that publishes an entry does.
 pub fn cast(root: &Path, seq: u32, face: &str) {
     let quoted = format!("\"{face}\"");
@@ -137,10 +140,15 @@ pub fn cast(root: &Path, seq: u32, face: &str) {
     }) {
         return;
     }
-    let at = format!("seq = {seq}");
+    // The Map counts the stations through the files in order, from 0.
+    let mut left = seq as usize;
     for (text, path) in tomls {
         let lines: Vec<&str> = text.lines().collect();
-        let Some(i) = lines.iter().position(|l| *l == at) else {
+        let headers: Vec<usize> = (0..lines.len())
+            .filter(|&i| lines[i] == "[[pass.station]]")
+            .collect();
+        let Some(&i) = headers.get(left) else {
+            left -= headers.len();
             continue;
         };
         // The station's table runs from its header to the next header.
@@ -193,17 +201,41 @@ pub fn hash(root: &Path, face: &str) -> String {
     )
 }
 
-/// Publishes an entry for `face` as number `n` under `name`, with a
-/// formulation, lists the face at the station whose `seq` is `n`, and adds
-/// its prayer to the wheel's manifest's end.
+/// The Thread's next free number: one more than the last taken, from 1.
+fn next(root: &Path) -> u32 {
+    let (entries, _) = site::source::entries(root);
+    1 + entries.iter().map(|e| e.facts.thread).max().unwrap_or(0)
+}
+
+/// Sets an entry's number in the Thread, which `entry` takes in turn.
+pub fn threaded(root: &Path, face: &str, k: u32) {
+    let p = root.join(format!("entries/{face}/entry.toml"));
+    let facts: String = fs::read_to_string(&p)
+        .unwrap()
+        .lines()
+        .map(|l| {
+            if l.starts_with("thread = ") {
+                format!("thread = {k}\n")
+            } else {
+                format!("{l}\n")
+            }
+        })
+        .collect();
+    fs::write(&p, facts).unwrap();
+}
+
+/// Publishes an entry for `face` under `name`, next in the Thread, with a
+/// formulation, lists the face at station № `n` unless a station lists it
+/// already, and adds its prayer to the wheel's manifest's end.
 pub fn entry(root: &Path, n: u32, face: &str, name: &str) {
     cast(root, n, face);
-    let dir = format!("entries/{n}-{face}");
+    let k = next(root);
+    let dir = format!("entries/{face}");
     write(
         root,
         &format!("{dir}/entry.toml"),
         &format!(
-            "number = {n}\nname = \"{name}\"\nface = \"{face}\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n"
+            "thread = {k}\nname = \"{name}\"\nface = \"{face}\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n"
         ),
     );
     write(
@@ -236,11 +268,16 @@ impl Cards for FakeCards {
 
 /// Replaces the parts of `site/wheel/` with these, each a file stem, its
 /// `.toml` and its `.md`; a part with an empty `.md` has none. The layers'
-/// file goes with the rest. Each entry already written is then listed at
-/// the station of its number, as `entry` lists it, unless a station lists
-/// its face already.
+/// file goes with the rest. Each entry already written is then listed at the
+/// station that listed its face before, by that station's number, unless a
+/// station lists the face already.
 pub fn parts(root: &Path, parts: &[(&str, &str, &str)]) {
     let dir = root.join("site/wheel");
+    let (before, _) = site::source::parts(root);
+    let cast_before: Vec<(u32, String)> = (0..)
+        .zip(before.iter().flat_map(site::source::Part::stations))
+        .flat_map(|(n, station)| station.faces.iter().map(move |f| (n, f.clone())))
+        .collect();
     if dir.exists() {
         fs::remove_dir_all(&dir).unwrap();
     }
@@ -250,11 +287,8 @@ pub fn parts(root: &Path, parts: &[(&str, &str, &str)]) {
             write(root, &format!("site/wheel/{stem}.md"), md);
         }
     }
-    let (entries, _) = site::source::entries(root);
-    for entry in entries {
-        if let Some(face) = entry.face() {
-            cast(root, entry.facts.number, face);
-        }
+    for (n, face) in cast_before {
+        cast(root, n, &face);
     }
 }
 
@@ -265,8 +299,8 @@ pub fn apart(root: &Path, toml: &str) {
     write(root, "site/wheel/apart.toml", toml);
 }
 
-/// Two made-up parts: a hub whose apex is Clearing (seq 0) and Strength
-/// (seq 1), and a far part with Water (seq 2). They list no face: each
+/// Two made-up parts: a hub whose apex is Clearing (№ 0) and Strength
+/// (№ 1), and a far part with Water (№ 2). They list no face: each
 /// test's entries list their own.
 pub fn two_parts(root: &Path) {
     parts(
@@ -274,12 +308,12 @@ pub fn two_parts(root: &Path) {
         &[
             (
                 "0-hub",
-                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\ngroup = \"The apex\"\n\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nline = \"A made-up line.\"\n\n[[set.station]]\nname = \"Strength\"\nseq = 1\n",
+                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"The apex\"\napex = true\n\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nline = \"A made-up line.\"\n\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\n",
                 "The hub's telling.\n",
             ),
             (
                 "1-far",
-                "label = \"Quarter I\"\nname = \"Far currents\"\ntheme = \"Made up\"\n\n[[set]]\n\n[[set.station]]\nname = \"Water\"\nseq = 2\n",
+                "label = \"Quarter I\"\nname = \"Far currents\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Water\"\ntrack = \"clearing\"\n",
                 "The far part's telling.\n",
             ),
         ],
@@ -337,12 +371,13 @@ pub const CARRIER_SEAL: &str = "[[term]]\nname = \"Carrier seal\"\nforms = [\"ca
 /// section, and no prayer. Its face is listed as `entry` lists one.
 pub fn unkept_entry(root: &Path, n: u32, face: &str, name: &str) {
     cast(root, n, face);
-    let dir = format!("entries/{n}-{face}");
+    let k = next(root);
+    let dir = format!("entries/{face}");
     write(
         root,
         &format!("{dir}/entry.toml"),
         &format!(
-            "number = {n}\nname = \"{name}\"\nface = \"{face}\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n"
+            "thread = {k}\nname = \"{name}\"\nface = \"{face}\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n"
         ),
     );
     write(
@@ -424,17 +459,19 @@ pub fn chords(root: &Path) {
     let dir = repo().join("tools/test/chord");
     let hub = fs::read_to_string(dir.join("0-hub.toml")).unwrap();
     parts(root, &[("0-hub", &hub, "")]);
-    // Athanor, cast at № 2, is at no station: its entry leaves it there.
+    // Athanor, cast for Calcination, is at no station.
     apart(root, &fs::read_to_string(dir.join("apart.toml")).unwrap());
     let tsv = fs::read_to_string(dir.join("entries.tsv")).unwrap();
     let rows: Vec<Vec<&str>> = tsv.lines().map(|l| l.split('\t').collect()).collect();
     for row in &rows {
-        let (n, face, name, day) = (row[0].parse().unwrap(), row[1], row[2], row[3]);
+        let (k, face, name, day) = (row[0].parse().unwrap(), row[1], row[2], row[3]);
         if !root.join("faces").join(face).exists() {
             keep(root, face);
         }
-        entry(root, n, face, name);
-        published(root, &format!("{n}-{face}"), day);
+        // The hub lists each face at its station, so the number says nothing.
+        entry(root, 0, face, name);
+        threaded(root, face, k);
+        published(root, face, day);
     }
     let faces: Vec<(&str, &str)> = rows.iter().map(|r| (r[1], r[2])).collect();
     manifest(root, &faces);
@@ -605,18 +642,19 @@ pub fn first_turn(root: &Path, open: bool) {
     }
 }
 
-/// A working that answers the face `face` of the entry numbered `n`, cast
+/// A working that answers the face `face`, cast next in the Thread
 /// as a song titled `title`: its facts, its lyrics, and nothing else, so no
 /// face, no prayer, and no place of its own in the Wheel. Returns its
 /// directory under `entries/`.
-pub fn answering_entry(root: &Path, n: u32, face: &str, title: &str) -> String {
-    let slug = format!("{n}-{}", site::source::directory_name(title));
+pub fn answering_entry(root: &Path, face: &str, title: &str) -> String {
+    let slug = site::source::directory_name(title);
+    let k = next(root);
     let sha = "a".repeat(64);
     write(
         root,
         &format!("entries/{slug}/entry.toml"),
         &format!(
-            "number = {n}\nname = \"{title}\"\nanswers = \"{face}\"\nline = \"A song heard after.\"\npublished = 2026-11-27\n\n[song]\ntitle = \"{title}\"\nsha256 = \"{sha}\"\nbytes = 1000\n"
+            "thread = {k}\nname = \"{title}\"\nanswers = \"{face}\"\nline = \"A song heard after.\"\npublished = 2026-11-27\n\n[song]\ntitle = \"{title}\"\nsha256 = \"{sha}\"\nbytes = 1000\n"
         ),
     );
     write(

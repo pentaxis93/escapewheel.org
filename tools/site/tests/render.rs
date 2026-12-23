@@ -285,7 +285,7 @@ fn the_wheel_is_five_domains_drawn_as_one_dial() {
     // The key, under the dial, holds one tick and one lozenge of its own.
     assert_eq!(
         figure.matches("<line class=\"tick\"").count(),
-        59,
+        63,
         "{figure}"
     );
     assert_eq!(figure.matches("class=\"tick made\"").count(), 0);
@@ -310,7 +310,7 @@ fn the_wheel_is_five_domains_drawn_as_one_dial() {
         assert!(figure.contains(part), "{part:?} in {figure}");
     }
     assert!(!figure.contains("A station with a face"), "{figure}");
-    assert!(!figure.contains("Where the Wheel stands"), "{figure}");
+    assert!(!figure.contains("Latest working"), "{figure}");
     // The figure holds no color of its own: the stylesheet inks it.
     for ink in ["fill=", "stroke=", "style=", "=\"#"] {
         assert!(!figure.contains(ink), "{ink:?} in {figure}");
@@ -323,7 +323,7 @@ fn the_wheel_is_five_domains_drawn_as_one_dial() {
         assert!(home.contains(part), "{part:?} in {home}");
     }
     // The directory sets no pass of the Hub: its page does.
-    for part in ["Pass 8", "The bridge", "class=\"ledger", "strand-head"] {
+    for part in ["Pass 8", "The bridge", "class=\"ledger", "track-head"] {
         assert!(!home.contains(part), "{part:?} in {home}");
     }
     let east = fs::read_to_string(out.join("wheel/east/index.html")).unwrap();
@@ -383,8 +383,7 @@ fn the_wheel_is_five_domains_drawn_as_one_dial() {
 /// A Quarter that is reached: its first pass is written out, in the Hub's
 /// form, and one working of it is made. Its page sets the pass as a ledger
 /// under its seeds and the layers, and no longer says its passes are to
-/// come; the map sets the pass so too, though it is the Quarter's only
-/// group; and the dial gives the Quarter a track of its own in place of its
+/// come; and the dial gives the Quarter a track of its own in place of its
 /// seeds' lozenges, with the hand on its made working.
 #[test]
 fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
@@ -394,12 +393,12 @@ fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
         &[
             (
                 "0-hub",
-                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set]]\ngroup = \"The apex\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Strength\"\nseq = 1\nfaces = [\"panthera\"]\n",
+                "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"T\"\n[[pass]]\nname = \"The apex\"\napex = true\n[[pass.station]]\nname = \"Banishing\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\nfaces = [\"panthera\"]\n",
                 "Told.\n",
             ),
             (
                 "1-east",
-                "label = \"Quarter I\"\nname = \"East\"\nelement = \"Air\"\nhour = \"Dawn\"\ntheme = \"T\"\n[[seed]]\nname = \"Raphael\"\n[[set]]\ngroup = \"Pass 1 · Breath\"\nheading = \"Clearing, by hush\"\n[[set.station]]\nname = \"Hush\"\nseq = 2\nfaces = [\"meniscus\"]\n[[set]]\ngroup = \"Pass 1 · Breath\"\nheading = \"Charging, by draw\"\n[[set.station]]\nname = \"Draw\"\nseq = 3\n",
+                "label = \"Quarter I\"\nname = \"East\"\nelement = \"Air\"\nhour = \"Dawn\"\ntheme = \"T\"\n[[seed]]\nname = \"Raphael\"\n[[pass]]\nname = \"Pass 1 · Breath\"\n[[pass.station]]\nname = \"Hush\"\ntrack = \"clearing\"\nfaces = [\"meniscus\"]\n[[pass.station]]\nname = \"Draw\"\ntrack = \"charging\"\n",
                 "",
             ),
         ],
@@ -419,27 +418,27 @@ fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
         // Its seeds stay, and the layers; the pass follows them.
         "<li id=\"raphael\"><span class=\"seed-mark\" aria-hidden=\"true\"></span>",
         "<section class=\"layers-of\">\n<h2 class=\"label\">The layers</h2>\n<ol class=\"layers\">",
-        "<section class=\"pass\" id=\"pass-1-breath\">\n<h2 class=\"group\">Pass 1 · Breath</h2>\n<div class=\"ledger\">\n<h3 class=\"strand-head a\"><span class=\"breath a\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#clearing\">Clearing</a>, by hush</h3>",
-        "<li class=\"turn a made\" id=\"hush\"><span class=\"breath a\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 2</span> <span class=\"name\">Hush</span><span class=\"strand-of\">Clearing, by hush</span></div>",
-        "<li class=\"turn b\" id=\"draw\"><span class=\"breath b\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"name\">Draw</span><span class=\"soon\">Coming soon</span><span class=\"strand-of\">Charging, by draw</span></div></div></li>",
+        "<section class=\"pass\" id=\"pass-1-breath\">\n<h2 class=\"group\">Pass 1 · Breath</h2>\n<div class=\"ledger ledger--triad\">\n<h3 class=\"track-head clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#clearing\">Clearing</a></h3>",
+        "<li class=\"turn clearing made\" id=\"hush\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 2</span> <span class=\"name\">Hush</span><span class=\"track-of\">Clearing</span></div>",
+        "<li class=\"turn charging\" id=\"draw\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 3</span> <span class=\"name\">Draw</span><span class=\"track-of\">Charging</span></div></div></li>",
     ] {
         assert!(east.contains(part), "{part:?} in {east}");
     }
     assert!(!east.contains("Still to come."), "{east}");
     let twin = fs::read_to_string(out.join("wheel/east/index.md")).unwrap();
     assert!(
-        twin.contains("\n## The layers\n\n1. **One**: First.\n\n## Pass 1 · Breath\n\n- № 2 **Hush** (Clearing, by hush): [Meniscus](/entries/2-meniscus/index.md)\n- № 3 **Draw** (Charging, by draw)\n"),
+        twin.contains("\n## The layers\n\n1. **One**: First.\n\n## Pass 1 · Breath\n\n- № 2 **Hush** (Clearing): [#3 Meniscus](/entries/meniscus/index.md)\n- № 3 **Draw** (Charging)\n"),
         "{twin}"
     );
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    // The Wheel's page sets no pass: the Quarter's cell says where the
-    // Wheel stands in it, with its pass, and leads to its page, which holds
-    // the pass and the mark of what is coming.
+    // The Wheel's page sets no pass: the Quarter's cell names the latest
+    // working with its station and pass, and leads to its page, which holds
+    // the pass.
     assert!(
-        home.contains("<p class=\"standing\">Standing at <a href=\"/wheel/east/#hush\">№ 2 Hush</a> · <a href=\"/wheel/east/#pass-1-breath\">Pass 1 · Breath</a></p>"),
+        home.contains("<p class=\"standing\">Latest working: <a href=\"/entries/meniscus/\">#3 Meniscus</a> at <a href=\"/wheel/east/#hush\">№ 2 Hush</a> · <a href=\"/wheel/east/#pass-1-breath\">Pass 1 · Breath</a></p>"),
         "{home}"
     );
-    for part in ["class=\"ledger", "#draw", "Coming soon", "group-name"] {
+    for part in ["class=\"ledger", "#draw", "group-name"] {
         assert!(!home.contains(part), "{part:?} in {home}");
     }
     let figure = home
@@ -457,7 +456,7 @@ fn a_quarter_with_a_pass_shows_it_as_the_hub_shows_its_own() {
     );
     assert_eq!(figure.matches("class=\"seed\"").count(), 0, "{figure}");
     assert!(
-        figure.contains("Where the Wheel stands: <a href=\"/wheel/east/#hush\">№ 2 Hush</a>, in Quarter I · Pass 1 · <a href=\"/entries/2-meniscus/\">Meniscus</a>"),
+        figure.contains("Latest working: <a href=\"/entries/meniscus/\">#3 Meniscus</a>, at <a href=\"/wheel/east/#hush\">№ 2 Hush</a> (in Quarter I · Pass 1)"),
         "{figure}"
     );
     let home_twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
@@ -487,10 +486,10 @@ fn renders_byte_for_byte_alike() {
 fn an_entrys_page_loads_no_script_to_open_a_disclosure() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    common::write(s.path(), "entries/0-salt-and-void/function.md", "First.\n");
+    common::write(s.path(), "entries/salt-and-void/function.md", "First.\n");
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(!page.contains("unfold.js"), "{page}");
     assert!(
         !common::asset(&out, "assets/unfold.js").exists(),
@@ -502,13 +501,13 @@ fn an_entrys_page_loads_no_script_to_open_a_disclosure() {
 fn an_entry_page_carries_its_facts_links_and_sections() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    common::write(s.path(), "entries/0-salt-and-void/function.md", "First.\n");
+    common::write(s.path(), "entries/salt-and-void/function.md", "First.\n");
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     let h = hash(s.path(), "salt-and-void");
     for part in [
-        "<title>№ 0 Banishing · Salt &amp; Void · escapewheel.org</title>",
+        "<title>№ 0 Banishing · #1 Salt &amp; Void · escapewheel.org</title>",
         "<meta name=\"description\" content=\"The clearing of the vessel and the dissolving of its residue. The zero point from which every subsequent form proceeds, and to which the Wheel returns.\">",
         "<meta property=\"og:type\" content=\"article\">\n<meta property=\"article:published_time\" content=\"2026-11-26\">",
         "<a class=\"skip\" href=\"#main\">Skip to the text</a>",
@@ -518,9 +517,9 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
         "<link rel=\"alternate\" type=\"application/atom+xml\" title=\"escapewheel.org\" href=\"/feed.xml\">",
         "<a class=\"feed\" href=\"/feed.xml\" type=\"application/atom+xml\"><svg ",
         "</svg>Feed</a>",
-        "<nav class=\"foot-path\" aria-label=\"Site map\"><section aria-labelledby=\"foot-wheel\"><h2 id=\"foot-wheel\">Wheel</h2><ul><li><a href=\"/wheel/\" aria-current=\"true\">The Wheel</a></li><li><a href=\"/wheel/hub/\" aria-current=\"true\">The Hub</a></li><li><a href=\"/wheel/east/\">Quarter I</a></li>",
+        "<nav class=\"foot-path\" aria-label=\"Site map\"><section aria-labelledby=\"foot-wheel\"><h2 id=\"foot-wheel\">Wheel</h2><ul><li><a href=\"/wheel/\" aria-current=\"true\">The Wheel</a></li><li><a href=\"/wheel/thread/\">The Thread</a></li><li><a href=\"/wheel/hub/\" aria-current=\"true\">The Hub</a></li><li><a href=\"/wheel/east/\">Quarter I</a></li>",
         "<link rel=\"icon\" href=\"/assets/mark-small.svg\" type=\"image/svg+xml\">",
-        "<link rel=\"canonical\" href=\"https://escapewheel.org/entries/0-salt-and-void/\">",
+        "<link rel=\"canonical\" href=\"https://escapewheel.org/entries/salt-and-void/\">",
         "data-face=\"/faces/salt-and-void/\"",
         // The control of the face's two forms names both, and starts active.
         "<div class=\"forms\" role=\"group\" aria-label=\"Form\" hidden><button type=\"button\" data-form=\"active\" aria-pressed=\"true\">Active</button><button type=\"button\" data-form=\"ambient\" aria-pressed=\"false\">Ambient</button></div>",
@@ -545,7 +544,7 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
     for gone in ["dial-note", "drawn live", "Drawn by", "Always-on"] {
         assert!(!body.contains(gone), "{gone:?} in {body}");
     }
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     assert!(!twin.contains("Drawn by"), "{twin}");
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
     assert!(
@@ -579,14 +578,14 @@ fn an_entry_page_carries_its_facts_links_and_sections() {
         "the page carries one date, the day published"
     );
     // The card draws the face on the day its entry was published.
-    let (address, card) = card_of(&out, "entries/0-salt-and-void/index.html");
+    let (address, card) = card_of(&out, "entries/salt-and-void/index.html");
     assert!(
-        address.starts_with("/entries/0-salt-and-void/card-"),
+        address.starts_with("/entries/salt-and-void/card-"),
         "{address}"
     );
     assert!(card.contains("instant: \"2026-11-26T10:09:15Z\""), "{card}");
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
-    assert!(feed.contains("<updated>2026-11-26T00:00:00Z</updated>"));
+    assert!(feed.contains("<updated>2026-11-26T00:00:01Z</updated>"));
 }
 
 #[test]
@@ -598,13 +597,13 @@ fn a_card_that_changes_takes_a_new_address_and_its_page_keeps_its_own() {
     rendered(s.path(), &a, false);
     common::write(
         s.path(),
-        "entries/0-salt-and-void/entry.toml",
-        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\nline = \"A quiet moment.\"\npublished = 2026-11-25\n",
+        "entries/salt-and-void/entry.toml",
+        "thread = 1\nname = \"Salt & Void\"\nface = \"salt-and-void\"\nline = \"A quiet moment.\"\npublished = 2026-11-25\n",
     );
     let b = s.path().join("b");
     rendered(s.path(), &b, false);
 
-    let entry = "entries/0-salt-and-void/index.html";
+    let entry = "entries/salt-and-void/index.html";
     let (before, _) = card_of(&a, entry);
     let (after, drawn) = card_of(&b, entry);
     assert!(
@@ -613,7 +612,7 @@ fn a_card_that_changes_takes_a_new_address_and_its_page_keeps_its_own() {
     );
     assert_ne!(before, after, "the changed card has a new address");
     assert!(!b.join(before.trim_start_matches('/')).exists());
-    let other = "entries/1-panthera/index.html";
+    let other = "entries/panthera/index.html";
     assert_eq!(
         card_of(&a, other).0,
         card_of(&b, other).0,
@@ -627,8 +626,8 @@ fn a_card_that_changes_takes_a_new_address_and_its_page_keeps_its_own() {
     assert_ne!(card_of(&b, "index.html").0, after);
     let page = fs::read_to_string(b.join(entry)).unwrap();
     for part in [
-        "<meta property=\"og:url\" content=\"https://escapewheel.org/entries/0-salt-and-void/\">",
-        "<link rel=\"canonical\" href=\"https://escapewheel.org/entries/0-salt-and-void/\">",
+        "<meta property=\"og:url\" content=\"https://escapewheel.org/entries/salt-and-void/\">",
+        "<link rel=\"canonical\" href=\"https://escapewheel.org/entries/salt-and-void/\">",
         &format!("<meta property=\"og:image\" content=\"https://escapewheel.org{after}\">"),
     ] {
         assert!(page.contains(part), "{part}\n{page}");
@@ -719,21 +718,21 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/entry.toml",
-        "number = 0\nname = \"Salt & Void\"\nface = \"salt-and-void\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\ntags = [\"lineage:chaos-magic\", \"lineage:spare\", \"condition:mental-noise\", \"state:vacuity\", \"condition:rumination\", \"state:clarity\", \"condition:stagnation\", \"condition:obsession\"]\n",
+        "entries/salt-and-void/entry.toml",
+        "thread = 1\nname = \"Salt & Void\"\nface = \"salt-and-void\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\ntags = [\"lineage:chaos-magic\", \"lineage:spare\", \"condition:mental-noise\", \"state:vacuity\", \"condition:rumination\", \"state:clarity\", \"condition:stagnation\", \"condition:obsession\"]\n",
     );
     common::write(
         s.path(),
-        "entries/0-salt-and-void/formulation.md",
+        "entries/salt-and-void/formulation.md",
         "> THIS MY WISH A BANISHING *DEEP* AND TRUE\n\nThe statement of intent is verbless.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     for part in [
         // The page's own title keeps the site's numbering; the share does
         // without it.
-        "<title>№ 0 Banishing · Salt &amp; Void · escapewheel.org</title>",
+        "<title>№ 0 Banishing · #1 Salt &amp; Void · escapewheel.org</title>",
         // The shared title names what the face is for, its first state.
         "<meta property=\"og:title\" content=\"Salt &amp; Void, a horological sigil for vacuity\">",
         // The description is the working's own line, as the page gives it.
@@ -748,7 +747,7 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
     assert!(!page.contains("THIS MY WISH A BANISHING DEEP AND TRUE”"));
     // The card names the working's lineage and operation, as its set's sign
     // gives them.
-    let (_, card) = card_of(&out, "entries/0-salt-and-void/index.html");
+    let (_, card) = card_of(&out, "entries/salt-and-void/index.html");
     assert!(card.contains("sign: Some(\"Spare · Banishing\")"), "{card}");
     assert!(!card.contains("THIS MY WISH"), "{card}");
 
@@ -763,7 +762,7 @@ fn an_entrys_share_keeps_its_meaning_outside_the_site() {
     common::write(s.path(), "site/wheel/0-hub.toml", &unsigned);
     let out = s.path().join("out2");
     rendered(s.path(), &out, false);
-    let (_, card) = card_of(&out, "entries/0-salt-and-void/index.html");
+    let (_, card) = card_of(&out, "entries/salt-and-void/index.html");
     assert!(
         card.contains("sign: Some(\"Chaos magic · Banishing\")"),
         "{card}"
@@ -796,10 +795,10 @@ fn a_kept_face_has_a_page_of_its_own() {
     let page = fs::read_to_string(out.join("faces/salt-and-void/index.html")).unwrap();
     for part in [
         "<html lang=\"en\" class=\"theme-dark alone\">",
-        "<title>№ 0 Banishing · Salt &amp; Void · escapewheel.org</title>",
+        "<title>№ 0 Banishing · #1 Salt &amp; Void · escapewheel.org</title>",
         "<meta name=\"description\" content=\"Salt &amp; Void, alone and live, drawn from its code.\">",
-        "<link rel=\"canonical\" href=\"https://escapewheel.org/entries/0-salt-and-void/\">",
-        "<link rel=\"alternate\" type=\"text/markdown\" href=\"/entries/0-salt-and-void/index.md\">",
+        "<link rel=\"canonical\" href=\"https://escapewheel.org/entries/salt-and-void/\">",
+        "<link rel=\"alternate\" type=\"text/markdown\" href=\"/entries/salt-and-void/index.md\">",
         "<meta name=\"robots\" content=\"noindex\">",
         "<meta name=\"theme-color\" content=\"#000000\">",
         "<main class=\"alone\">",
@@ -813,11 +812,11 @@ fn a_kept_face_has_a_page_of_its_own() {
         1
     );
     assert!(!page.contains("well-large"), "{page}");
-    // The one <h1> holds the entry's number and name, as a link to it.
+    // The one <h1> holds the entry's two numbers and names, as a link to it.
     assert_eq!(page.matches("<h1").count(), 1, "{page}");
     let h1 = &page[page.find("<h1").unwrap()..page.find("</h1>").unwrap()];
     assert!(
-        h1.contains("<a href=\"/entries/0-salt-and-void/\"><span class=\"number\">№ 0</span> Banishing · Salt &amp; Void</a>"),
+        h1.contains("<a href=\"/entries/salt-and-void/\"><span class=\"number\">№ 0</span> Banishing · <span class=\"number\">#1</span> Salt &amp; Void</a>"),
         "{h1}"
     );
     // Inside the well, after the dial, stands the line: the name, the forms'
@@ -837,7 +836,7 @@ fn a_kept_face_has_a_page_of_its_own() {
                 < at("</main>")
     );
     // It is shared under its entry's title, and with its entry's card.
-    let entry_page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let entry_page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     let og_title = |html: &str| {
         let at = html.find("<meta property=\"og:title\"").unwrap();
         html[at..at + html[at..].find('>').unwrap()].to_string()
@@ -845,7 +844,7 @@ fn a_kept_face_has_a_page_of_its_own() {
     assert_eq!(og_title(&page), og_title(&entry_page));
     assert!(og_title(&page).contains("a horological sigil"), "{page}");
     let (card, _) = card_of(&out, "faces/salt-and-void/index.html");
-    assert_eq!(card, card_of(&out, "entries/0-salt-and-void/index.html").0);
+    assert_eq!(card, card_of(&out, "entries/salt-and-void/index.html").0);
     // It has no frame.
     for part in ["<header", "<footer", "<nav"] {
         assert!(!page.contains(part), "{part:?} in {page}");
@@ -863,7 +862,7 @@ fn a_face_without_a_kept_code_has_no_page() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set.station]]\nname = \"Melting\"\nseq = 1\nfaces = [\"meniscus\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Melting\"\ntrack = \"charging\"\nfaces = [\"meniscus\"]\n",
             "Told.\n",
         )],
     );
@@ -895,7 +894,7 @@ fn an_entry_names_its_faces_address_as_typed() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     // The row stands after Code, the origin as a reader types it.
     assert!(
         page.contains(
@@ -903,7 +902,7 @@ fn an_entry_names_its_faces_address_as_typed() {
         ),
         "{page}"
     );
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     assert!(
         twin.contains(
             " in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: "
@@ -1084,15 +1083,15 @@ fn the_path_runs_from_the_map_to_the_method() {
     ] {
         assert!(!home.contains(part), "home: {part:?}");
     }
-    // The figure's key names where the Wheel stands: the station, number
-    // first, of the last face made, its place, and the face.
+    // The figure's key names the latest working by its number in the Thread,
+    // and its station by its number in the Map.
     assert!(
-        home.contains("<span>Where the Wheel stands: <a href=\"/wheel/hub/#clearing\">№ 0 Clearing</a>, in The Hub · The apex · <a href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a></span>"),
+        home.contains("<span>Latest working: <a href=\"/entries/salt-and-void/\">#1 Salt &amp; Void</a>, at <a href=\"/wheel/hub/#clearing\">№ 0 Clearing</a> (in The Hub · The apex)</span>"),
         "{home}"
     );
     // And so does its zone, once, with the station's pass.
     assert!(
-        home.contains("<p class=\"standing\">Standing at <a href=\"/wheel/hub/#clearing\">№ 0 Clearing</a> · <a href=\"/wheel/hub/#the-apex\">The apex</a></p>"),
+        home.contains("<p class=\"standing\">Latest working: <a href=\"/entries/salt-and-void/\">#1 Salt &amp; Void</a> at <a href=\"/wheel/hub/#clearing\">№ 0 Clearing</a> · <a href=\"/wheel/hub/#the-apex\">The apex</a></p>"),
         "{home}"
     );
     assert_eq!(home.matches("class=\"standing\"").count(), 1, "{home}");
@@ -1115,13 +1114,14 @@ fn the_path_runs_from_the_map_to_the_method() {
     for part in [
         "<h1>The vessel</h1>",
         "The hub's telling.",
-        "<section class=\"pass\" id=\"the-apex\">\n<h2 class=\"group\">The apex</h2>",
+        // The apex is the ledger of two tracks.
+        "<section class=\"pass\" id=\"the-apex\">\n<h2 class=\"group\">The apex</h2>\n<div class=\"ledger ledger--dyad\">",
         "data-face=\"/faces/salt-and-void/\"",
-        "<li class=\"station made\" id=\"clearing\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Clearing</span></div>",
-        "<a class=\"face-link\" href=\"/entries/0-salt-and-void/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\">",
-        "<a class=\"face-name\" href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a>",
+        "<li class=\"turn clearing made\" id=\"clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Clearing</span><span class=\"track-of\">Clearing</span></div>",
+        "<a class=\"face-link\" href=\"/entries/salt-and-void/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\">",
+        "<a class=\"face-name\" href=\"/entries/salt-and-void/\"><span class=\"number\">#1</span> Salt &amp; Void</a>",
         "A made-up line.",
-        "<li class=\"station\" id=\"strength\"><div class=\"what\"><div class=\"station-head\"><span class=\"name\">Strength</span><span class=\"soon\">Coming soon</span></div>",
+        "<li class=\"turn charging\" id=\"strength\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 1</span> <span class=\"name\">Strength</span><span class=\"track-of\">Charging</span></div>",
         "<nav class=\"path-nav\" aria-label=\"The path\"><span></span><a rel=\"up\" href=\"/wheel/\">The Wheel</a><a rel=\"next\" href=\"/wheel/far/\">Quarter I <span class=\"dir\">→</span></a></nav>",
     ] {
         assert!(hub.contains(part), "hub: {part:?}");
@@ -1134,9 +1134,13 @@ fn the_path_runs_from_the_map_to_the_method() {
         "{far}"
     );
     assert!(
-        far.contains("<h2 class=\"label\">Stations</h2>\n<ol class=\"stations\">"),
+        far.contains("<section class=\"pass\" id=\"pass-1\">\n<h2 class=\"group\">Pass 1</h2>\n<div class=\"ledger ledger--triad\">"),
         "{far}"
     );
+    // Every track of a pass has its column, whether or not a station stands
+    // in it, and the apex has two.
+    assert_eq!(far.matches("<h3 class=\"track-head ").count(), 3, "{far}");
+    assert_eq!(hub.matches("<h3 class=\"track-head ").count(), 2, "{hub}");
     let hub_twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
         hub_twin.ends_with("\n[The Wheel](/wheel/index.md) · [Quarter I](/wheel/far/index.md) →\n"),
@@ -1150,8 +1154,8 @@ fn the_path_runs_from_the_map_to_the_method() {
         "{far_twin}"
     );
     assert!(
-        !far.contains("class=\"strand\"") && !far.contains("class=\"passes\""),
-        "a part with one set has no strands and no index"
+        !far.contains("class=\"passes\""),
+        "a part with one pass has no index"
     );
 
     let method = fs::read_to_string(out.join("method/index.html")).unwrap();
@@ -1180,10 +1184,10 @@ fn the_path_runs_from_the_map_to_the_method() {
         );
     }
 
-    let entry = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let entry = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     for part in [
-        "<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a></nav>",
-        "<div class=\"station-id\"><span class=\"number\">№ 0</span> · <a href=\"/wheel/hub/#clearing\">Clearing</a></div>",
+        "<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / Clearing</nav>",
+        "<div class=\"station-id\"><span class=\"number\">№ 0</span> · <a href=\"/wheel/hub/#clearing\">Clearing</a></div><div class=\"working-id\">#1</div>",
         "<p class=\"standfirst\">A made-up line.</p>",
         "<nav class=\"path-nav\" aria-label=\"The path\"><span></span><a rel=\"up\" href=\"/wheel/hub/#clearing\">The Hub · The apex</a><span></span></nav>",
     ] {
@@ -1196,11 +1200,7 @@ fn the_site_serves_no_rule_of_its_voice() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     entry(s.path(), 1, "panthera", "Panthera");
-    common::fact(
-        s.path(),
-        "0-salt-and-void",
-        "tags = [\"condition:made-up\"]",
-    );
+    common::fact(s.path(), "salt-and-void", "tags = [\"condition:made-up\"]");
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
 
@@ -1244,7 +1244,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     let s = site();
     common::two_parts(s.path());
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    common::write(s.path(), "entries/0-salt-and-void/function.md", "First.\n");
+    common::write(s.path(), "entries/salt-and-void/function.md", "First.\n");
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     for page in [
@@ -1255,7 +1255,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
         "philosophy/",
         "wheel/hub/",
         "wheel/far/",
-        "entries/0-salt-and-void/",
+        "entries/salt-and-void/",
     ] {
         let html = fs::read_to_string(out.join(format!("{page}index.html"))).unwrap();
         assert!(
@@ -1266,10 +1266,10 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
         );
         assert!(out.join(format!("{page}index.md")).is_file(), "{page}");
     }
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     for part in [
         "# Salt & Void\n",
-        "# Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / № 0 Clearing\n- Published: 2026-11-26\n- Code: ",
+        "# Salt & Void\n\nA made-up line.\n\n- Thread: #1\n- Place: [The Hub](/wheel/hub/index.md) / The apex / Clearing: № 0 Clearing\n- Published: 2026-11-26\n- Code: ",
         "## Function and role\n\nFirst.\n",
         "> A statement\n",
     ] {
@@ -1278,7 +1278,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     let hub = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
         hub.contains(
-            "- № 0 **Clearing**: [Salt & Void](/entries/0-salt-and-void/index.md) — A made-up line."
+            "- № 0 **Clearing** (Clearing): [#1 Salt & Void](/entries/salt-and-void/index.md) — A made-up line."
         ),
         "{hub}"
     );
@@ -1317,7 +1317,7 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
         "{llms}"
     );
     assert!(
-        llms.contains("- [№ 0 Clearing · Salt & Void](https://escapewheel.org/entries/0-salt-and-void/index.md): A quiet moment.\n"),
+        llms.contains("- [№ 0 Clearing · #1 Salt & Void](https://escapewheel.org/entries/salt-and-void/index.md): A quiet moment.\n"),
         "{llms}"
     );
     assert!(llms.contains("- [Feed](https://escapewheel.org/feed.xml): "));
@@ -1327,9 +1327,9 @@ fn every_page_has_a_markdown_twin_and_llms_txt_lists_them() {
     );
     let home = fs::read_to_string(out.join("wheel/index.md")).unwrap();
     // The heading counts the domains the sources hold, and the twin says in
-    // words what the page's figure shows: where the Wheel stands.
+    // words what the page's figure shows: the latest working.
     assert!(
-        home.starts_with("# The Wheel\n\n## The two domains\n\nThe Wheel stands at № 0 **Clearing**, in The Hub · The apex: [Salt & Void](/entries/0-salt-and-void/index.md).\n\n- [The Hub · The vessel]"),
+        home.starts_with("# The Wheel\n\n## The two domains\n\nLatest working: [#1 Salt & Void](/entries/salt-and-void/index.md), at № 0 **Clearing** (in The Hub · The apex).\n\n- [The Hub · The vessel]"),
         "{home}"
     );
 }
@@ -1345,13 +1345,13 @@ fn an_entrys_twin_holds_every_section_it_shows() {
     for (file, _) in site::source::SECTIONS {
         common::write(
             s.path(),
-            &format!("entries/0-salt-and-void/{file}"),
+            &format!("entries/salt-and-void/{file}"),
             &format!("The {file} section's first line.\n\nIts second paragraph, of {file}.\n"),
         );
     }
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     for (file, label) in site::source::SECTIONS {
         if label == site::source::RECORD {
             assert!(!twin.contains(label), "{label} is not shown: {twin}");
@@ -1372,7 +1372,7 @@ fn an_entrys_twin_holds_every_section_it_shows() {
 }
 
 #[test]
-fn the_feed_says_what_each_entry_is_and_keeps_one_days_entries_in_order() {
+fn the_feed_says_what_each_entry_is_and_keeps_one_days_entries_in_casting_order() {
     let s = site();
     braided(s.path());
     let out = s.path().join("out");
@@ -1380,8 +1380,8 @@ fn the_feed_says_what_each_entry_is_and_keeps_one_days_entries_in_order() {
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     for part in [
         "<title>escapewheel.org</title>\n<subtitle>A horological grimoire</subtitle>",
-        "<updated>2026-11-26T00:00:03Z</updated>\n<author>",
-        "<entry>\n<title>№ 1 Intake · Panthera</title>\n<id>https://escapewheel.org/entries/1-panthera/</id>\n<link rel=\"alternate\" href=\"https://escapewheel.org/entries/1-panthera/\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"https://escapewheel.org/entries/1-panthera/index.md\"/>\n<published>2026-11-26T00:00:01Z</published>\n<updated>2026-11-26T00:00:01Z</updated>\n<category term=\"The Hub\"/>\n<summary>The Hub, Pass 1 · The body: Intake.</summary>\n<content type=\"html\">&lt;h2&gt;Formulation&lt;/h2&gt;\n&lt;p&gt;Made up for the tests.&lt;/p&gt;\n&lt;blockquote&gt;\n&lt;p&gt;A statement&lt;/p&gt;\n&lt;/blockquote&gt;\n</content>\n</entry>",
+        "<updated>2026-11-26T00:00:04Z</updated>\n<author>",
+        "<entry>\n<title>№ 1 Intake · #2 Panthera</title>\n<id>https://escapewheel.org/entries/panthera/</id>\n<link rel=\"alternate\" href=\"https://escapewheel.org/entries/panthera/\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"https://escapewheel.org/entries/panthera/index.md\"/>\n<published>2026-11-26T00:00:02Z</published>\n<updated>2026-11-26T00:00:02Z</updated>\n<category term=\"The Hub\"/>\n<summary>The Hub, Pass 1 · The body: Intake.</summary>\n<content type=\"html\">&lt;h2&gt;Formulation&lt;/h2&gt;\n&lt;p&gt;Made up for the tests.&lt;/p&gt;\n&lt;blockquote&gt;\n&lt;p&gt;A statement&lt;/p&gt;\n&lt;/blockquote&gt;\n</content>\n</entry>",
     ] {
         assert!(feed.contains(part), "{part:?} in {feed}");
     }
@@ -1395,7 +1395,7 @@ fn the_feed_carries_each_entrys_sections_in_full() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/function.md",
+        "entries/salt-and-void/function.md",
         "The zero point & [its place](/wheel/hub/#clearing), [here](#formulation).\n",
     );
     let out = s.path().join("out");
@@ -1419,15 +1419,13 @@ fn the_feed_carries_each_entrys_sections_in_full() {
     assert_eq!(
         content,
         [
-            "<h2>Function and role</h2>\n<p>The <a href=\"https://escapewheel.org/glossary/#zero-point\">zero point</a> &amp; <a href=\"https://escapewheel.org/wheel/hub/#clearing\">its place</a>, <a href=\"https://escapewheel.org/entries/0-salt-and-void/#formulation\">here</a>.</p>\n<h2>Formulation</h2>\n<p>Made up for the tests.</p>\n<blockquote>\n<p>A statement</p>\n</blockquote>\n"
+            "<h2>Function and role</h2>\n<p>The <a href=\"https://escapewheel.org/glossary/#zero-point\">zero point</a> &amp; <a href=\"https://escapewheel.org/wheel/hub/#clearing\">its place</a>, <a href=\"https://escapewheel.org/entries/salt-and-void/#formulation\">here</a>.</p>\n<h2>Formulation</h2>\n<p>Made up for the tests.</p>\n<blockquote>\n<p>A statement</p>\n</blockquote>\n"
         ]
     );
     // The glossary's locators are the pages' own, not the feed's.
     let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
     assert_eq!(
-        glossary
-            .matches("href=\"/entries/0-salt-and-void/\"")
-            .count(),
+        glossary.matches("href=\"/entries/salt-and-void/\"").count(),
         1
     );
 }
@@ -1463,7 +1461,7 @@ fn a_missing_page_leads_back_to_the_map_and_crawlers_have_a_sitemap() {
     let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
     assert_eq!(
         sitemap,
-        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://escapewheel.org/</loc></url>\n<url><loc>https://escapewheel.org/wheel/</loc></url>\n<url><loc>https://escapewheel.org/wheel/hub/</loc></url>\n<url><loc>https://escapewheel.org/wheel/far/</loc></url>\n<url><loc>https://escapewheel.org/method/</loc></url>\n<url><loc>https://escapewheel.org/philosophy/</loc></url>\n<url><loc>https://escapewheel.org/entries/0-salt-and-void/</loc><lastmod>2026-11-26</lastmod></url>\n<url><loc>https://escapewheel.org/glossary/</loc></url>\n<url><loc>https://escapewheel.org/colophon/</loc></url>\n<url><loc>https://escapewheel.org/install/</loc></url>\n<url><loc>https://escapewheel.org/approaches/</loc></url>\n<url><loc>https://escapewheel.org/statistics/</loc></url>\n</urlset>\n"
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://escapewheel.org/</loc></url>\n<url><loc>https://escapewheel.org/wheel/</loc></url>\n<url><loc>https://escapewheel.org/wheel/thread/</loc></url>\n<url><loc>https://escapewheel.org/wheel/hub/</loc></url>\n<url><loc>https://escapewheel.org/wheel/far/</loc></url>\n<url><loc>https://escapewheel.org/method/</loc></url>\n<url><loc>https://escapewheel.org/philosophy/</loc></url>\n<url><loc>https://escapewheel.org/entries/salt-and-void/</loc><lastmod>2026-11-26</lastmod></url>\n<url><loc>https://escapewheel.org/glossary/</loc></url>\n<url><loc>https://escapewheel.org/colophon/</loc></url>\n<url><loc>https://escapewheel.org/install/</loc></url>\n<url><loc>https://escapewheel.org/approaches/</loc></url>\n<url><loc>https://escapewheel.org/statistics/</loc></url>\n</urlset>\n"
     );
 }
 
@@ -1516,7 +1514,7 @@ fn the_glossary_is_linked_from_each_terms_first_use() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/function.md",
+        "entries/salt-and-void/function.md",
         "The zero point of the Hub, and the Hub again.\n\n> THE Hub IN A QUOTE\n",
     );
     let out = s.path().join("out");
@@ -1535,7 +1533,7 @@ fn the_glossary_is_linked_from_each_terms_first_use() {
         glossary.find("id=\"hub\"").unwrap() < glossary.find("id=\"zero-point\"").unwrap(),
         "terms are in alphabetical order"
     );
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(
         page.contains("<p>The <a class=\"term\" href=\"/glossary/#zero-point\">zero point</a> of the <a class=\"term\" href=\"/glossary/#hub\">Hub</a>, and the Hub again.</p>"),
         "{page}"
@@ -1547,7 +1545,7 @@ fn the_glossary_is_linked_from_each_terms_first_use() {
     let nav_at = page.find("<nav aria-label=\"Site\">").unwrap();
     assert!(page[nav_at..].contains("<a href=\"/glossary/\">Glossary</a>"));
     assert!(out.join("glossary/index.md").is_file());
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     assert!(
         twin.contains("The zero point of the Hub"),
         "a twin is not linked"
@@ -1563,7 +1561,7 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\ngroup = \"The apex\"\n\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nline = \"Back to the Hub.\"\nfaces = [\"salt-and-void\"]\n",
+            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nline = \"Back to the Hub.\"\nfaces = [\"salt-and-void\"]\n",
             "The Hub's telling, of the Hub.\n",
         )],
     );
@@ -1577,18 +1575,18 @@ fn a_term_links_once_on_a_page_and_in_each_definition() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/function.md",
+        "entries/salt-and-void/function.md",
         "The Hub, and the Hub again.\n",
     );
     common::write(
         s.path(),
-        "entries/0-salt-and-void/synthesis.md",
+        "entries/salt-and-void/synthesis.md",
         "The Hub, at its zero point.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let hub = "<a class=\"term\" href=\"/glossary/#hub\">";
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     // The page takes the Hub once, at the standfirst above the sections.
     assert_eq!(page.matches(hub).count(), 1, "{page}");
     assert!(
@@ -1633,14 +1631,14 @@ fn the_morphology_stays_in_the_source_and_no_surface_shows_it() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/crafting.md",
+        "entries/salt-and-void/crafting.md",
         "The name's referent.\n\n- Engine: Spare Direct.\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: obsidianwork.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     for file in [
-        out.join("entries/0-salt-and-void/index.html"),
-        out.join("entries/0-salt-and-void/index.md"),
+        out.join("entries/salt-and-void/index.html"),
+        out.join("entries/salt-and-void/index.md"),
         out.join("feed.xml"),
         common::asset(&out, "assets/search.json"),
         out.join("llms.txt"),
@@ -1650,7 +1648,7 @@ fn the_morphology_stays_in_the_source_and_no_surface_shows_it() {
         // the site's other pages, as the Method, which names the groups.
         if let Some(record) = text
             .lines()
-            .find(|l| l.contains("\"/entries/0-salt-and-void/\""))
+            .find(|l| l.contains("\"/entries/salt-and-void/\""))
             .filter(|_| file.extension().is_some_and(|e| e == "json"))
         {
             text = record.to_owned();
@@ -1665,7 +1663,7 @@ fn the_morphology_stays_in_the_source_and_no_surface_shows_it() {
             assert!(!text.contains(word), "{file} shows {word:?}: {text}");
         }
     }
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(
         page.contains("id=\"formulation\""),
         "the other sections stand: {page}"
@@ -1699,12 +1697,12 @@ fn a_sections_label_links_to_its_term_where_the_glossary_has_one() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/reflections.md",
+        "entries/salt-and-void/reflections.md",
         "Made up.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     for part in [
         "<h2 class=\"label\" id=\"reflections\"><a class=\"term\" href=\"/glossary/#reflections\">Reflections</a> <a class=\"anchor\" href=\"#reflections\" aria-label=\"Link to Reflections\">#</a></h2>",
         "<h2 class=\"label\" id=\"formulation\">Formulation <a class=\"anchor\" href=\"#formulation\" aria-label=\"Link to Formulation\">#</a></h2>",
@@ -1714,7 +1712,7 @@ fn a_sections_label_links_to_its_term_where_the_glossary_has_one() {
     let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
     let at = glossary.find("<dt id=\"reflections\">").unwrap();
     assert!(
-        glossary[at..].contains("<p class=\"locators\"><a href=\"/entries/0-salt-and-void/\">"),
+        glossary[at..].contains("<p class=\"locators\"><a href=\"/entries/salt-and-void/\">"),
         "the label's use is among the term's locators: {glossary}"
     );
 }
@@ -1728,15 +1726,15 @@ fn an_entry_links_the_workings_and_faces_it_names_but_not_its_own() {
     entry(s.path(), 1, "panthera", "Panthera");
     common::write(
         s.path(),
-        "entries/1-panthera/reflections.md",
+        "entries/panthera/reflections.md",
         "Panthera, Strength, follows Salt & Void and Clearing at the Hub.\n\nWater, and Salt & Void again.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/1-panthera/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/panthera/index.html")).unwrap();
     assert!(
         page.contains(
-            "<p>Panthera, Strength, follows <a class=\"term\" href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a> and <a class=\"term\" href=\"/wheel/hub/#clearing\">Clearing</a> at the <a class=\"term\" href=\"/glossary/#hub\">Hub</a>.</p>\n<p><a class=\"term\" href=\"/wheel/far/#water\">Water</a>, and Salt &amp; Void again.</p>"
+            "<p>Panthera, Strength, follows <a class=\"term\" href=\"/entries/salt-and-void/\">Salt &amp; Void</a> and <a class=\"term\" href=\"/wheel/hub/#clearing\">Clearing</a> at the <a class=\"term\" href=\"/glossary/#hub\">Hub</a>.</p>\n<p><a class=\"term\" href=\"/wheel/far/#water\">Water</a>, and Salt &amp; Void again.</p>"
         ),
         "{page}"
     );
@@ -1750,7 +1748,7 @@ fn an_entry_links_the_workings_and_faces_it_names_but_not_its_own() {
     let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
     let at = glossary.find("<dt id=\"hub\">").unwrap();
     assert!(
-        glossary[at..].contains("<a href=\"/entries/1-panthera/\">"),
+        glossary[at..].contains("<a href=\"/entries/panthera/\">"),
         "the entry's use of a term is among its locators: {glossary}"
     );
 }
@@ -1762,7 +1760,7 @@ fn a_transliterated_name_keeps_a_plain_anchor_and_its_place_in_the_alphabet() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Suññatā\"\nseq = 0\n[[set.station]]\nname = \"Fanāʼ\"\nseq = 1\n[[set.station]]\nname = \"Gaṇeśa\"\nseq = 2\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Suññatā\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Fanāʼ\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Gaṇeśa\"\ntrack = \"third-force\"\n",
             "Told of the vāyus.\n",
         )],
     );
@@ -1799,7 +1797,7 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set.station]]\nname = \"Melting\"\nseq = 1\nfaces = [\"meniscus\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Melting\"\ntrack = \"charging\"\nfaces = [\"meniscus\"]\n",
             "Told.\n",
         )],
     );
@@ -1817,10 +1815,10 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
     .unwrap_err();
     assert_eq!(
         err,
-        ["entries/1-meniscus: its face's code is not kept yet, so it cannot be published"]
+        ["entries/meniscus: its face's code is not kept yet, so it cannot be published"]
     );
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/1-meniscus/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/meniscus/index.html")).unwrap();
     assert!(
         page.contains(
             "<p class=\"dial-note\">This face's code is not kept yet, so it is not drawn.</p>"
@@ -1851,14 +1849,14 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
         "a working with no line gives its entry none"
     );
     assert!(
-        page.contains("<a rel=\"prev\" href=\"/entries/0-salt-and-void/\"><span class=\"dir\">←</span> Salt &amp; Void</a><a rel=\"up\" href=\"/wheel/hub/#melting\">The Hub</a><span></span></nav>"),
+        page.contains("<a rel=\"prev\" href=\"/entries/salt-and-void/\"><span class=\"dir\">←</span> Salt &amp; Void</a><a rel=\"up\" href=\"/wheel/hub/#melting\">The Hub · Pass 1</a><span></span></nav>"),
         "{page}"
     );
     assert!(!out.join("faces/meniscus").exists());
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     assert!(
         hub.contains("<span class=\"station-num\">№ 1</span>")
-            && hub.contains("<a class=\"face-name\" href=\"/entries/1-meniscus/\">Meniscus</a>"),
+            && hub.contains("<a class=\"face-name\" href=\"/entries/meniscus/\"><span class=\"number\">#2</span> Meniscus</a>"),
         "{hub}"
     );
     assert!(
@@ -1869,14 +1867,14 @@ fn an_entry_whose_code_is_not_kept_shows_no_face_and_is_not_published() {
     );
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
     assert!(
-        home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#melting\">№ 1 Melting</a>, in The Hub · <a href=\"/entries/1-meniscus/\">Meniscus</a>"),
+        home.contains("Latest working: <a href=\"/entries/meniscus/\">#2 Meniscus</a>, at <a href=\"/wheel/hub/#melting\">№ 1 Melting</a> (in The Hub · Pass 1)"),
         "{home}"
     );
-    let twin = fs::read_to_string(out.join("entries/1-meniscus/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/meniscus/index.md")).unwrap();
     assert!(twin.contains("- Code: not kept yet\n"), "{twin}");
     assert!(
         twin.ends_with(
-            "\n← [Salt & Void](/entries/0-salt-and-void/index.md) · [The Hub](/wheel/hub/index.md)\n"
+            "\n← [Salt & Void](/entries/salt-and-void/index.md) · [The Hub · Pass 1](/wheel/hub/index.md)\n"
         ),
         "{twin}"
     );
@@ -1901,14 +1899,14 @@ fn the_philosophy_page_sets_its_three_ideas_and_what_comes_of_them_as_one_figure
         // Chora stands beside the open mark, and Zoe beside the closed one,
         // as a clearing and a charging are marked.
         at(
-            "<div class=\"pole a\">\n<span class=\"breath a\" aria-hidden=\"true\"></span><p><strong><a class=\"term\" href=\"/glossary/#chora\">Chora</a></strong>",
+            "<div class=\"pole clearing\">\n<span class=\"track-mark clearing\" aria-hidden=\"true\"></span><p><strong><a class=\"term\" href=\"/glossary/#chora\">Chora</a></strong>",
         ),
         at(
-            "<div class=\"pole b\">\n<span class=\"breath b\" aria-hidden=\"true\"></span><p><strong><a class=\"term\" href=\"/glossary/#zoe\">Zoe</a></strong>",
+            "<div class=\"pole charging\">\n<span class=\"track-mark charging\" aria-hidden=\"true\"></span><p><strong><a class=\"term\" href=\"/glossary/#zoe\">Zoe</a></strong>",
         ),
-        // Beside the Braid the two marks take turns.
+        // Beside the Braid the three marks stand.
         at(
-            "<div class=\"alternation\">\n<span class=\"breaths\"><span class=\"breath a\" aria-hidden=\"true\"></span><span class=\"breath b\" aria-hidden=\"true\"></span><span class=\"breath a\" aria-hidden=\"true\"></span><span class=\"breath b\" aria-hidden=\"true\"></span></span>\n<p><strong><a class=\"term\" href=\"/glossary/#the-braid\">The Braid</a></strong>",
+            "<div class=\"alternation\">\n<span class=\"braid\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><span class=\"track-mark charging\" aria-hidden=\"true\"></span><span class=\"track-mark third-force\" aria-hidden=\"true\"></span></span>\n<p><strong><a class=\"term\" href=\"/glossary/#the-braid\">The Braid</a></strong>",
         ),
         at("<div class=\"issue\">\n<span class=\"issue-mark\" aria-hidden=\"true\"><svg "),
         at("<p>Out of these three turns the Wheel"),
@@ -1977,7 +1975,7 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     // the keyboard stop. Of two published on one day, take the higher number.
     assert!(
         door.contains(
-            "<a class=\"face-link\" href=\"/entries/1-panthera/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\">\n<div class=\"dial\"><canvas data-face=\"/faces/panthera/\""
+            "<a class=\"face-link\" href=\"/entries/panthera/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\">\n<div class=\"dial\"><canvas data-face=\"/faces/panthera/\""
         ),
         "{door}"
     );
@@ -1985,7 +1983,7 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     assert!(door.contains("<p><a href=\"/wheel/\">The Wheel</a> has a Hub.</p>"));
     assert!(!door.contains("class=\"term\""), "{door}");
     // An entry published on a later day is the newest, whatever its number.
-    let toml = s.path().join("entries/0-salt-and-void/entry.toml");
+    let toml = s.path().join("entries/salt-and-void/entry.toml");
     let later = fs::read_to_string(&toml)
         .unwrap()
         .replace("published = 2026-11-26", "published = 2026-11-27");
@@ -1993,9 +1991,7 @@ fn the_door_sets_the_welcome_beside_its_newest_entrys_face() {
     rendered(s.path(), &out, false);
     let home = fs::read_to_string(out.join("index.html")).unwrap();
     assert!(
-        home.contains(
-            "<h2 id=\"latest\"><a href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a>"
-        ),
+        home.contains("<h2 id=\"latest\"><a href=\"/entries/salt-and-void/\">Salt &amp; Void</a>"),
         "{home}"
     );
 }
@@ -2012,24 +2008,25 @@ fn a_station_account_keeps_the_ledger_bookmark_and_links_its_workings() {
 name = "The vessel"
 theme = "Clearing"
 
-[[set]]
-[[set.station]]
+[[pass]]
+name = "Pass 1"
+[[pass.station]]
 name = "Banishing"
-anchor = "banishing-at-the-hub"
-seq = 0
+slug = "banishing-at-the-hub"
+track = "clearing"
 line = "The shutters stand open."
 caption = "A clear room."
 text = "The window opens."
 
-[[set.station]]
+[[pass.station]]
 name = "Strength"
-seq = 1
+track = "charging"
 line = "The body steadies."
 text = "The work can begin."
 
-[[set.station]]
+[[pass.station]]
 name = "Breath"
-seq = 2
+track = "third-force"
 "#,
                 "",
             ),
@@ -2039,10 +2036,11 @@ seq = 2
 name = "Far currents"
 theme = "Made up"
 
-[[set]]
-[[set.station]]
+[[pass]]
+name = "Pass 1"
+[[pass.station]]
 name = "Banishing"
-seq = 3
+track = "clearing"
 line = "The room clears."
 text = "The room is quiet."
 "#,
@@ -2057,7 +2055,7 @@ text = "The room is quiet."
     common::write(
         s.path(),
         "site/copy/door.md",
-        "# The welcome\n\n[The Wheel](/wheel/)\n\n---\n\n## More workings\n\n---\n\n## Stations\n\n{{cards: station 0}}\n",
+        "# The welcome\n\n[The Wheel](/wheel/)\n\n---\n\n## More workings\n\n---\n\n## Stations\n\n{{cards: station banishing-at-the-hub}}\n",
     );
     let dir = tempfile::tempdir().unwrap();
     let out = dir.path().join("out");
@@ -2065,21 +2063,24 @@ text = "The room is quiet."
     let read = |file: &str| fs::read_to_string(out.join(file)).unwrap();
     let hub = read("wheel/hub/index.html");
     assert!(hub.contains("id=\"banishing-at-the-hub\""));
-    assert!(hub.contains("href=\"/wheel/stations/0/\">Banishing</a>"));
+    assert!(hub.contains("href=\"/wheel/stations/banishing-at-the-hub/\">Banishing</a>"));
     assert!(hub.contains("The shutters stand open."));
     let ledger_md = read("wheel/hub/index.md");
     assert!(ledger_md.contains("<a id=\"banishing-at-the-hub\"></a>"));
-    assert!(ledger_md.contains("[Banishing](/wheel/stations/0/index.md)"));
+    assert!(ledger_md.contains("[Banishing](/wheel/stations/banishing-at-the-hub/index.md)"));
     assert!(ledger_md.contains("The shutters stand open."));
-    let working = read("entries/0-salt-and-void/index.html");
+    let working = read("entries/salt-and-void/index.html");
     assert!(working.contains("name=\"description\" content=\"The shutters stand open.\""));
-    assert!(entry_head(&working).contains("href=\"/wheel/stations/0/\">Banishing</a>"));
-    assert!(working.contains("rel=\"up\" href=\"/wheel/stations/0/\""));
     assert!(
-        read("entries/0-salt-and-void/index.md")
-            .contains("[№ 0 Banishing](/wheel/stations/0/index.md)")
+        entry_head(&working)
+            .contains("href=\"/wheel/stations/banishing-at-the-hub/\">Banishing</a>")
     );
-    let html = read("wheel/stations/0/index.html");
+    assert!(working.contains("rel=\"up\" href=\"/wheel/stations/banishing-at-the-hub/\""));
+    assert!(
+        read("entries/salt-and-void/index.md")
+            .contains("[№ 0 Banishing](/wheel/stations/banishing-at-the-hub/index.md)")
+    );
+    let html = read("wheel/stations/banishing-at-the-hub/index.html");
     for expected in [
         "<title>№ 0 Banishing · escapewheel.org</title>",
         "<h1>Banishing</h1>",
@@ -2087,35 +2088,38 @@ text = "The room is quiet."
         "A clear room.",
         "<p>The window opens.</p>",
         "href=\"/wheel/hub/#banishing-at-the-hub\"",
-        "href=\"/entries/0-salt-and-void/\"",
+        "href=\"/entries/salt-and-void/\"",
         "rel=\"up\" href=\"/wheel/stations/\"",
-        "rel=\"next\" href=\"/wheel/stations/1/\"",
+        "rel=\"next\" href=\"/wheel/stations/strength/\"",
     ] {
         assert!(html.contains(expected), "{expected} in {html}");
     }
-    let md = read("wheel/stations/0/index.md");
+    let md = read("wheel/stations/banishing-at-the-hub/index.md");
     assert!(!html.contains("rel=\"prev\""));
     assert!(md.contains(
-        "[Stations](/wheel/stations/index.md) · [№ 1 Strength](/wheel/stations/1/index.md) →"
+        "[Stations](/wheel/stations/index.md) · [№ 1 Strength](/wheel/stations/strength/index.md) →"
     ));
     assert!(md.contains("A clear room.\n\nThe window opens."));
-    assert!(md.contains("[The Hub](/wheel/hub/index.md#banishing-at-the-hub)"));
-    assert!(md.contains("- [Salt & Void](/entries/0-salt-and-void/index.md)\n- [Panthera](/entries/0-panthera/index.md)"));
+    assert!(md.contains("[The Hub · Pass 1](/wheel/hub/index.md#banishing-at-the-hub)"));
+    assert!(md.contains(
+        "- [#1 Salt & Void](/entries/salt-and-void/index.md)\n- [#2 Panthera](/entries/panthera/index.md)"
+    ));
     assert!(
-        html.find("href=\"/entries/0-salt-and-void/\"").unwrap()
-            < html.find("href=\"/entries/0-panthera/\"").unwrap()
+        html.find("href=\"/entries/salt-and-void/\"").unwrap()
+            < html.find("href=\"/entries/panthera/\"").unwrap()
     );
-    let middle = read("wheel/stations/1/index.html");
-    assert!(middle.contains("rel=\"prev\" href=\"/wheel/stations/0/\""));
-    assert!(middle.contains("rel=\"next\" href=\"/wheel/stations/3/\""));
-    let last = read("wheel/stations/3/index.html");
-    assert!(last.contains("rel=\"prev\" href=\"/wheel/stations/1/\""));
+    let middle = read("wheel/stations/strength/index.html");
+    assert!(middle.contains("rel=\"prev\" href=\"/wheel/stations/banishing-at-the-hub/\""));
+    assert!(middle.contains("rel=\"next\" href=\"/wheel/stations/banishing/\""));
+    let last = read("wheel/stations/banishing/index.html");
+    assert!(last.contains("rel=\"prev\" href=\"/wheel/stations/strength/\""));
     assert!(!last.contains("rel=\"next\""));
-    let ledger_working = read("entries/2-marrow/index.html");
+    let ledger_working = read("entries/marrow/index.html");
     assert!(entry_head(&ledger_working).contains("href=\"/wheel/hub/#breath\">Breath</a>"));
     assert!(ledger_working.contains("rel=\"up\" href=\"/wheel/hub/#breath\""));
     assert!(
-        read("entries/2-marrow/index.md").contains("[The Hub](/wheel/hub/index.md) / № 2 Breath")
+        read("entries/marrow/index.md")
+            .contains("[The Hub](/wheel/hub/index.md) / Pass 1 / Third Force: № 2 Breath")
     );
     let wheel = read("wheel/index.html");
     assert!(
@@ -2140,28 +2144,37 @@ text = "The room is quiet."
     }));
     let directory = read("wheel/stations/index.md");
     let mut at = 0;
-    for (number, name) in [(0, "Banishing"), (1, "Strength"), (3, "Banishing")] {
+    for (number, slug, name) in [
+        (0, "banishing-at-the-hub", "Banishing"),
+        (1, "strength", "Strength"),
+        (3, "banishing", "Banishing"),
+    ] {
         assert!(index.contains(&format!(
-            "href=\"/wheel/stations/{number}/\">№ {number} {name}</a>"
+            "href=\"/wheel/stations/{slug}/\">№ {number} {name}</a>"
         )));
-        let link = format!("[№ {number} {name}](/wheel/stations/{number}/index.md)");
+        let link = format!("[№ {number} {name}](/wheel/stations/{slug}/index.md)");
         at += directory[at..].find(&link).unwrap() + link.len();
     }
     let sitemap = read("sitemap.xml");
-    assert!(sitemap.contains("/wheel/stations/0/</loc>"));
+    assert!(sitemap.contains("/wheel/stations/banishing-at-the-hub/</loc>"));
     assert!(sitemap.contains("/wheel/stations/</loc>"));
     assert!(
         read("llms.txt").contains("[Stations](https://escapewheel.org/wheel/stations/index.md)")
     );
     assert!(read("llms.txt").contains(
-        "[№ 0 Banishing](https://escapewheel.org/wheel/stations/0/index.md): A clear room."
+        "[№ 0 Banishing](https://escapewheel.org/wheel/stations/banishing-at-the-hub/index.md): A clear room."
     ));
     assert!(
-        read("wheel/stations/1/index.md").contains("The body steadies.\n\nThe work can begin.")
+        read("wheel/stations/strength/index.md")
+            .contains("The body steadies.\n\nThe work can begin.")
     );
-    assert!(read("index.html").contains("href=\"/wheel/stations/0/\">Banishing</a>"));
+    assert!(
+        read("index.html").contains("href=\"/wheel/stations/banishing-at-the-hub/\">Banishing</a>")
+    );
     assert!(read("index.html").contains("A clear room."));
-    assert!(read("index.md").contains("[Banishing](/wheel/stations/0/index.md)"));
+    assert!(
+        read("index.md").contains("[Banishing](/wheel/stations/banishing-at-the-hub/index.md)")
+    );
     assert!(read("index.md").contains("A clear room."));
 
     let hub_source = s.path().join("site/wheel/0-hub.toml");
@@ -2173,7 +2186,9 @@ text = "The room is quiet."
     .unwrap();
     rendered(s.path(), &out, false);
     let home = read("index.html");
-    assert!(home.contains("<h3><a href=\"/wheel/stations/0/\">Banishing</a></h3>"));
+    assert!(
+        home.contains("<h3><a href=\"/wheel/stations/banishing-at-the-hub/\">Banishing</a></h3>")
+    );
     assert!(home.contains("<p class=\"home-card-summary\"># A window opens.</p>"));
     let twin = site::markdown::render(&read("index.md")).unwrap();
     assert!(twin.contains("# A window opens."));
@@ -2205,8 +2220,8 @@ fn the_door_can_lead_with_a_silent_face_and_one_earlier_song() {
     assert_in_order(
         &twin,
         &[
-            "[Panthera](/entries/1-panthera/index.md)",
-            "[Salt & Void](/entries/0-salt-and-void/index.md)",
+            "[Panthera](/entries/panthera/index.md)",
+            "[Salt & Void](/entries/salt-and-void/index.md)",
             "[Play ",
         ],
     );
@@ -2232,7 +2247,7 @@ fn the_welcome_keeps_prose_links_beside_mixed_cards() {
     common::write(
         root,
         "site/copy/door.md",
-        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore workings\n\n---\n\n[An old route](/philosophy/#meeting-the-integers)\n\n{{cards: mix working:0-salt-and-void philosophy:magic-as-technique/meeting-the-integers domain:hub}}\n\n---\n\nAfter the row.\n",
+        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore workings\n\n---\n\n[An old route](/philosophy/#meeting-the-integers)\n\n{{cards: mix working:salt-and-void philosophy:magic-as-technique/meeting-the-integers domain:hub}}\n\n---\n\nAfter the row.\n",
     );
     let out = s.path().join("out");
     rendered(root, &out, false);
@@ -2249,7 +2264,7 @@ fn the_welcome_keeps_prose_links_beside_mixed_cards() {
                 &format!(
                     "href=\"/philosophy/magic-as-technique/meeting-the-integers/{suffix}\">An old route"
                 ),
-                &format!("href=\"/entries/0-salt-and-void/{suffix}\">Salt"),
+                &format!("href=\"/entries/salt-and-void/{suffix}\">Salt"),
                 &format!(
                     "href=\"/philosophy/magic-as-technique/meeting-the-integers/{suffix}\">Meeting"
                 ),
@@ -2277,9 +2292,9 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
     assert!(twin.starts_with("# A wish you can wear\n"));
     let twin_html = site::markdown::render(&twin).unwrap();
     let paths = [
-        "/wheel/stations/1/",
-        "/wheel/stations/6/",
-        "/wheel/stations/7/",
+        "/wheel/stations/strength/",
+        "/wheel/stations/separation/",
+        "/wheel/stations/samana/",
         "/wheel/east/",
         "/wheel/south/",
         "/wheel/west/",
@@ -2329,7 +2344,12 @@ fn the_welcome_offers_the_latest_working_then_three_earlier_songs() {
     let mut html_rest = main;
     let mut md_rest = twin_html.as_str();
     for (index, item) in expected.enumerate() {
-        let slug = &entry_order(item)[0];
+        // The item links the entry where it is now; its ID may keep an
+        // older address.
+        let (_, link) = item
+            .split_once("rel=\"alternate\" href=\"https://escapewheel.org")
+            .unwrap();
+        let slug = &entry_order(link)[0];
         let path = format!("/entries/{slug}/");
         html_rest = html_rest.split_once(&format!("href=\"{path}\"")).unwrap().1;
         md_rest = md_rest
@@ -2380,8 +2400,8 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     let root = s.path();
     common::chords(root);
     common::quarters(root);
-    common::song(root, "0-salt-and-void", None);
-    common::published(root, "0-salt-and-void", "2026-12-01");
+    common::song(root, "salt-and-void", None);
+    common::published(root, "salt-and-void", "2026-12-01");
     common::glossary(
         root,
         &format!(
@@ -2395,12 +2415,12 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
         hub,
         hub_facts
             .replace(
-                "seq = 2",
-                "seq = 2\ncaption = \"A caption for this station.\"\ntext = \"Its account.\"",
+                "name = \"Calcination\"\n",
+                "name = \"Calcination\"\ncaption = \"A caption for this station.\"\ntext = \"Its account.\"\n",
             )
             .replace(
-                "seq = 4",
-                "seq = 4\ncaption = \"1. A [literal] *mark* with an _edge_.\"\ntext = \"Its account.\"",
+                "name = \"Dissolution\"\n",
+                "name = \"Dissolution\"\ncaption = \"1. A [literal] *mark* with an _edge_.\"\ntext = \"Its account.\"\n",
             ),
     )
     .unwrap();
@@ -2415,19 +2435,17 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
         ),
     )
     .unwrap();
-    fs::rename(root.join("entries/3-cupel"), root.join("entries/2-cupel")).unwrap();
-    let cupel = root.join("entries/2-cupel/entry.toml");
-    let cupel_facts = fs::read_to_string(&cupel).unwrap();
-    fs::write(cupel, cupel_facts.replace("number = 3", "number = 2")).unwrap();
+    // Its number in the Thread sets it after the three.
+    common::threaded(root, "cupel", 9);
     let east = root.join("site/wheel/1-east.toml");
     let east_facts = fs::read_to_string(&east).unwrap();
     fs::write(
         &east,
         east_facts.replace("line = \"The first clear look at what is there.\"\n", "")
-            + "\n[[set]]\nheading = \"A heading outside a braid\"\n\n[[set.station]]\nname = \"An unbraided station\"\nseq = 5\ncaption = \"Its caption.\"\ntext = \"Its account.\"\n",
+            + "\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"A station alone\"\ntrack = \"clearing\"\ncaption = \"Its caption.\"\ntext = \"Its account.\"\n",
     ).unwrap();
     common::keep(root, "calx");
-    entry(root, 5, "calx", "Calx");
+    entry(root, 6, "calx", "Calx");
     common::manifest(
         root,
         &[
@@ -2458,7 +2476,7 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     common::write(
         root,
         "site/copy/door.md",
-        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore workings\n\n---\n\n{{cards: mix working:0-salt-and-void station:2 domain:hub philosophy:magic-as-technique/page-2 working:2-athanor}}\n\n{{cards: station 4 5}}\n\n{{cards: working 2-athanor 5-calx}}\n\n{{cards: philosophy magic-as-technique an-essay}}\n\n{{cards: quarter east}}\n",
+        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore workings\n\n---\n\n{{cards: mix working:salt-and-void station:calcination domain:hub philosophy:magic-as-technique/page-2 working:athanor}}\n\n{{cards: station dissolution a-station-alone}}\n\n{{cards: working athanor calx}}\n\n{{cards: philosophy magic-as-technique an-essay}}\n\n{{cards: quarter east}}\n",
     );
     let out = s.path().join("out");
     let output = || {
@@ -2472,26 +2490,28 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     assert_in_order(
         mixed,
         &[
-            "Working · № 0 Banishing · Clearing",
-            "/entries/0-salt-and-void/",
+            "Working · #2 · № 0 Banishing · Clearing",
+            "/entries/salt-and-void/",
             "A quiet moment.",
-            "Station · № 2 · Clearing, by solve",
-            "/wheel/stations/2/",
+            "Station · № 2 · Pass 1 · Clearing",
+            "/wheel/stations/calcination/",
             "A caption for this station.",
             "4 faces · Tide Basin, Meniscus, Nadir, Cupel",
             "The Hub · Spirit",
             "/wheel/hub/",
             "Clearing and ignition",
-            "5 stations · 7 published faces",
+            "6 stations · 7 published faces",
             "Philosophy · Magic as technique · 2 of 6",
             "/philosophy/magic-as-technique/page-2/",
             "A child account.",
-            "/entries/2-athanor/",
+            "/entries/athanor/",
         ],
     );
-    assert!(mixed.contains(">Working</p>\n<h3><a href=\"/entries/2-athanor/\">Athanor"));
+    assert!(mixed.contains(">Working · #1</p>\n<h3><a href=\"/entries/athanor/\">Athanor"));
     assert!(before.contains(">Essay</p>\n<h3><a href=\"/philosophy/an-essay/\">An essay"));
-    assert!(before_md.contains(">Working<br />\n<a href=\"/entries/2-athanor/index.md\">Athanor"));
+    assert!(
+        before_md.contains(">Working · #1<br />\n<a href=\"/entries/athanor/index.md\">Athanor")
+    );
     assert!(before_md.contains(">Essay<br />\n<a href=\"/philosophy/an-essay/index.md\">An essay"));
     for page in [&before, &before_md] {
         assert!(page.contains("1. A [literal] *mark* with an _edge_."));
@@ -2502,16 +2522,13 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     let stations = elements(&before, "<ul class=\"card-row station-cards\">", "ul")[0];
     let stations = elements(stations, "<li class=\"home-card", "li");
     assert!(!stations[0].contains("home-card-footing"));
-    assert!(stations[1].contains(">№ 5</p>"));
-    assert!(!stations[1].contains("class=\"breath"));
+    assert!(stations[1].contains("<span class=\"track-mark clearing\" aria-hidden=\"true\"></span> № 6 · Pass 1 · Clearing</p>"));
     let workings = elements(&before, "<ul class=\"card-row working-cards\">", "ul")[0];
     let workings = elements(workings, "<li class=\"home-card", "li");
-    assert!(!workings[0].contains("home-card-kicker"));
+    assert!(workings[0].contains("<p class=\"home-card-kicker\">#1</p>"));
     assert!(!workings[0].contains("home-card-footing"));
     assert!(!workings[0].contains("<audio"));
-    assert!(workings[1].contains(">№ 5 An unbraided station</p>"));
-    assert!(!workings[1].contains("class=\"breath"));
-    assert!(!before.contains("A heading outside a braid"));
+    assert!(workings[1].contains("</span> #10 · № 6 A station alone · Clearing</p>"));
     for page in [&before, &before_md] {
         assert_eq!(page.matches("Lucidity, craft, and discernment").count(), 1);
         assert!(page.contains("<em>Lucidity, craft, and discernment</em>"));
@@ -2519,7 +2536,7 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     }
     // A working: a figure ahead of two claims that state something, the
     // first of which leads.
-    let entry = root.join("entries/0-salt-and-void/entry.toml");
+    let entry = root.join("entries/salt-and-void/entry.toml");
     let mut fields = fs::read_to_string(&entry)
         .unwrap()
         .replace("[song]", "[song]\nstyle = \"Chamber duet\"");
@@ -2565,7 +2582,7 @@ fn home_cards_render_fallbacks_and_metadata_in_both_editions() {
     }
     let cards = elements(&after, "<ul class=\"card-row mix-cards\">", "ul");
     let working = elements(cards[0], "<li class=\"home-card", "li")[0];
-    assert_eq!(working.matches("/entries/0-salt-and-void/").count(), 2);
+    assert_eq!(working.matches("/entries/salt-and-void/").count(), 2);
     assert!(working.contains("tabindex=\"-1\" aria-hidden=\"true\""));
     assert!(working.contains("home-card-footing"));
     assert!(!working.contains("class=\"term\""));
@@ -2618,7 +2635,7 @@ fn home_cards_load_the_player_module_for_each_possible_source() {
             entry(root, 1, "panthera", "Panthera");
         }
         let row = if curated {
-            "{{cards: working 0-salt-and-void}}\n"
+            "{{cards: working salt-and-void}}\n"
         } else {
             ""
         };
@@ -2671,8 +2688,8 @@ fn destination_metadata_drives_descriptions_and_listings() {
     );
     edit(
         hub,
-        "seq = 0",
-        "seq = 0\ncaption = \"Station caption.\"\nclaim = [{ stance = \"extends\", own = true, text = \"Station lead.\" }]\ntext = \"A station account.\"",
+        "name = \"Clearing\"",
+        "name = \"Clearing\"\ncaption = \"Station caption.\"\nclaim = [{ stance = \"extends\", own = true, text = \"Station lead.\" }]\ntext = \"A station account.\"",
     );
     let quarter = "site/wheel/1-far.toml";
     edit(
@@ -2682,8 +2699,8 @@ fn destination_metadata_drives_descriptions_and_listings() {
     );
     edit(
         quarter,
-        "seq = 2",
-        "seq = 2\nline = \"Ledger phrase.\"\nclaim = [{ stance = \"extends\", own = true, text = \"Further station lead.\" }]\ntext = \"Another station account.\"",
+        "name = \"Water\"",
+        "name = \"Water\"\nline = \"Ledger phrase.\"\nclaim = [{ stance = \"extends\", own = true, text = \"Further station lead.\" }]\ntext = \"Another station account.\"",
     );
     let essay = "site/copy/philosophy.toml";
     common::write(
@@ -2699,10 +2716,10 @@ fn destination_metadata_drives_descriptions_and_listings() {
     common::write(
         root,
         "site/copy/door.md",
-        "# Welcome\n\nThe opening.\n\n---\n\n[The Wheel](/wheel/)\n\n---\n\n{{cards: station 0 2}}\n\n{{cards: quarter far}}\n\n{{cards: philosophy an-essay}}\n",
+        "# Welcome\n\nThe opening.\n\n---\n\n[The Wheel](/wheel/)\n\n---\n\n{{cards: station clearing water}}\n\n{{cards: quarter far}}\n\n{{cards: philosophy an-essay}}\n",
     );
     edit(
-        "entries/0-salt-and-void/entry.toml",
+        "entries/salt-and-void/entry.toml",
         "line =",
         "claim = [{ stance = \"extends\", own = true, text = \"Working lead.\" }]\nline =",
     );
@@ -2713,8 +2730,11 @@ fn destination_metadata_drives_descriptions_and_listings() {
     let descriptions = [
         ("wheel/hub/", "Hub phrase. Hub lead."),
         ("wheel/far/", "Quarter phrase. Quarter lead."),
-        ("wheel/stations/0/", "Station caption. Station lead."),
-        ("wheel/stations/2/", "Ledger phrase. Further station lead."),
+        ("wheel/stations/clearing/", "Station caption. Station lead."),
+        (
+            "wheel/stations/water/",
+            "Ledger phrase. Further station lead.",
+        ),
         ("philosophy/an-essay/", "Essay phrase. Essay lead."),
     ];
     for (path, description) in descriptions {
@@ -2730,10 +2750,10 @@ fn destination_metadata_drives_descriptions_and_listings() {
     }
     // An entry's own page is described by its station's line, and its
     // listing by its claims.
-    let working = read("entries/0-salt-and-void/index.html");
+    let working = read("entries/salt-and-void/index.html");
     assert!(working.contains("A made-up line."));
     assert!(!working.contains("Working lead."));
-    assert!(llms.contains("/entries/0-salt-and-void/index.md): A quiet moment. Working lead."));
+    assert!(llms.contains("/entries/salt-and-void/index.md): A quiet moment. Working lead."));
     for path in ["index.html", "index.md"] {
         let welcome = read(path);
         for phrase in [
@@ -2745,15 +2765,16 @@ fn destination_metadata_drives_descriptions_and_listings() {
         ] {
             assert!(welcome.contains(phrase), "{path}: {phrase}");
         }
-        assert!(!welcome.contains("/wheel/stations/1/"));
+        assert!(!welcome.contains("/wheel/stations/strength/"));
         assert!(!welcome.contains("Working lead."));
         assert!(read(&format!("philosophy/an-essay/{path}")).contains("Essay phrase."));
     }
     assert!(
-        read("wheel/stations/0/index.html").contains("rel=\"next\" href=\"/wheel/stations/2/\"")
+        read("wheel/stations/clearing/index.html")
+            .contains("rel=\"next\" href=\"/wheel/stations/water/\"")
     );
-    assert!(!read("wheel/stations/index.html").contains("/wheel/stations/1/"));
-    assert!(!llms.contains("/wheel/stations/1/"));
+    assert!(!read("wheel/stations/index.html").contains("/wheel/stations/strength/"));
+    assert!(!llms.contains("/wheel/stations/strength/"));
     edit(
         essay,
         "claim = [{ stance = \"extends\", own = true, text = \"Essay lead.\" }]\n",
@@ -2794,23 +2815,23 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
                 assert!(twin.contains(&format!("[{}](<{}>)", source.cite, source.url)));
             }
         }
-        for station in part.facts.sets.iter().flat_map(|set| &set.stations) {
-            let seq = station.seq.unwrap();
-            let path = format!("wheel/stations/{seq}/");
+        for station in part.stations() {
+            let slug = station.slug();
+            let path = format!("wheel/stations/{slug}/");
             let html = read(&format!("{path}index.html"));
             let twin = read(&format!("{path}index.md"));
-            assert!(twin.contains(station.caption.as_deref().unwrap()), "{seq}");
+            assert!(twin.contains(station.caption.as_deref().unwrap()), "{slug}");
             // A station cites its source, outside the site or on a library shelf.
             let text = station.text.as_deref().unwrap();
             assert!(
                 text.contains("](https://") || text.contains("](/library/"),
-                "{seq}"
+                "{slug}"
             );
-            assert!(html.contains("href=\"/glossary/#"), "{seq}");
-            assert!(twin.contains("](/glossary/index.md#"), "{seq}");
-            assert!(map.contains(&format!("/{path}</loc>")), "{seq}");
-            assert!(llms.contains(&format!("/{path}index.md)")), "{seq}");
-            assert!(search.contains(&format!("\"/{path}\"")), "{seq}");
+            assert!(html.contains("href=\"/glossary/#"), "{slug}");
+            assert!(twin.contains("](/glossary/index.md#"), "{slug}");
+            assert!(map.contains(&format!("/{path}</loc>")), "{slug}");
+            assert!(llms.contains(&format!("/{path}index.md)")), "{slug}");
+            assert!(search.contains(&format!("\"/{path}\"")), "{slug}");
         }
     }
     assert!(!index.contains("class=\"genesis\""));
@@ -2827,8 +2848,8 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
     ];
     let opening = read("philosophy/magic-as-technique/index.html");
     let integer_md = read("philosophy/magic-as-technique/meeting-the-integers/index.md");
-    assert!(integer_md.contains("](/entries/6-interval/index.md#lyrics)"));
-    assert!(read("entries/6-interval/index.md").contains("\n## Lyrics\n"));
+    assert!(integer_md.contains("](/entries/interval/index.md#lyrics)"));
+    assert!(read("entries/interval/index.md").contains("\n## Lyrics\n"));
     let opening_md = read("philosophy/magic-as-technique/index.md");
     for (i, slug) in paths.iter().enumerate() {
         let path = format!("philosophy/{slug}/");
@@ -2859,7 +2880,7 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
     }
     let braid = read("philosophy/chora-zoe-and-the-braid/index.html");
     assert!(braid.contains("class=\"genesis\""));
-    for entry in ["0-isobar", "1-marrow"] {
+    for entry in ["isobar", "marrow"] {
         assert!(braid.contains(&format!("href=\"/entries/{entry}/#song\"")));
     }
     let domains = read("philosophy/the-five-domains/index.html");
@@ -3000,26 +3021,25 @@ fn a_copy_with_no_ideas_has_no_figure() {
 }
 
 #[test]
-fn the_wheel_page_sets_no_group_but_says_which_pass_the_wheel_stands_in() {
+fn the_wheel_page_sets_no_pass_but_says_which_holds_the_latest_working() {
     let s = site();
     braided(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    // The Hub's cell says where the Wheel stands, and in which pass: the
-    // pass is the group's full name, linked to its place on the Hub's page.
+    // The Hub's cell names the latest working, its station, and in which
+    // pass: the pass by its full name, linked to its place on the Hub's page.
     assert!(
-        home.contains("<p class=\"standing\">Standing at <a href=\"/wheel/hub/#release\">№ 3 Release</a> · <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a></p>"),
+        home.contains("<p class=\"standing\">Latest working: <a href=\"/entries/nadir/\">#4 Nadir</a> at <a href=\"/wheel/hub/#release\">№ 3 Release</a> · <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a></p>"),
         "{home}"
     );
-    // It sets no group, strand or face: the Hub's page holds each.
+    // It sets no pass, track or face: the Hub's page holds each.
     for part in [
         "class=\"ledger",
-        "strand-head",
+        "track-head",
         "group-name",
         "#the-return",
         "class=\"number\"",
-        "Coming soon",
     ] {
         assert!(!home.contains(part), "{part:?} in {home}");
     }
@@ -3027,86 +3047,67 @@ fn the_wheel_page_sets_no_group_but_says_which_pass_the_wheel_stands_in() {
         !home.contains("<ul class=\"names\">"),
         "no station is named: {home}"
     );
-    // The first group with no face after the last face says that more are
-    // coming, on the Hub's page, once.
-    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    assert_eq!(hub.matches("Coming soon").count(), 1, "{hub}");
-    assert!(
-        cell_of(&hub, "still").contains("<span class=\"soon\">Coming soon</span>"),
-        "{hub}"
-    );
     let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
     assert!(!twin.contains("Pass 1 · The body"), "{twin}");
-    assert!(!twin.contains("coming soon"), "{twin}");
 }
 
+/// The hand and the words beside it follow the Thread: the last cast, which
+/// may stand anywhere in the Map.
 #[test]
-fn the_marker_after_the_last_face_stands_on_its_domains_page_and_moves_on() {
+fn the_latest_working_is_the_last_cast_wherever_it_stands_in_the_map() {
     let s = site();
     first_pass(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    // The Wheel's page sets no pass and no marker: its directory leads to
-    // the Hub's page, which holds them.
-    for part in [
-        "class=\"ledger",
-        "map-faces",
-        "group-name",
-        "#separation",
-        "Coming soon",
-    ] {
-        assert!(!home.contains(part), "{part:?} in {home}");
-    }
-    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    // The first working not made after the last face, Separation's, says
-    // that more are coming, and only it.
-    assert!(
-        cell_of(&hub, "separation").contains("<span class=\"name\">Separation</span><span class=\"soon\">Coming soon</span><span class=\"strand-of\">Clearing, by solve</span>"),
-        "{hub}"
-    );
-    assert_eq!(hub.matches("Coming soon").count(), 1, "{hub}");
-    // The figure draws a tick for each working, heavier for the six that
-    // are made, and the hand on the last of them, which the key names by
-    // its station, number first, and the Wheel's cell for the Hub says too.
+    let read = |out: &Path, file: &str| fs::read_to_string(out.join(file)).unwrap();
+    let home = read(&out, "wheel/index.html");
+    // The figure draws a tick for each station, heavier for the six with a
+    // face, and one more in the key.
     assert_eq!(home.matches("class=\"tick made\"").count(), 7, "{home}");
+    for part in [
+        "Latest working: <a href=\"/entries/nadir/\">#6 Nadir</a>, at <a href=\"/wheel/hub/#apana\">№ 5 Apana</a> (in The Hub · Pass 1)",
+        "<p class=\"standing\">Latest working: <a href=\"/entries/nadir/\">#6 Nadir</a> at <a href=\"/wheel/hub/#apana\">№ 5 Apana</a> · <a href=\"/wheel/hub/#pass-1\">Pass 1</a></p>",
+    ] {
+        assert!(home.contains(part), "{part:?} in {home}");
+    }
     assert!(
-        home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#apana\">№ 5 Apana</a>, in The Hub · Pass 1 · <a href=\"/entries/5-nadir/\">Nadir</a>"),
-        "{home}"
+        read(&out, "wheel/index.md").contains(
+            "Latest working: [#6 Nadir](/entries/nadir/index.md), at № 5 **Apana** (in The Hub · Pass 1).\n"
+        )
     );
-    assert!(
-        home.contains("<p class=\"standing\">Standing at <a href=\"/wheel/hub/#apana\">№ 5 Apana</a> · <a href=\"/wheel/hub/#pass-1\">Pass 1</a></p>"),
-        "{home}"
-    );
-    let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
-    assert!(
-        twin.contains("The Wheel stands at № 5 **Apana**, in The Hub · Pass 1: [Nadir](/entries/5-nadir/index.md).\n"),
-        "{twin}"
-    );
-    assert!(!twin.contains("coming soon"), "{twin}");
+    let hand = |home: &str| {
+        home.split("<line class=\"hand\"")
+            .nth(1)
+            .and_then(|line| line.split("/>").next())
+            .unwrap()
+            .to_owned()
+    };
 
-    // Once Separation's face is made, the mark moves on to the next.
-    common::unkept_entry(s.path(), 6, "cupel", "Cupel");
-    let out = s.path().join("out-2");
-    rendered(s.path(), &out, true);
-    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    // The next working is a second at the first station: the hand goes back
+    // to it, and nothing in the Map moves.
+    common::unkept_entry(s.path(), 0, "isobar", "Isobar");
+    let again = s.path().join("out-2");
+    rendered(s.path(), &again, true);
+    let moved = read(&again, "wheel/index.html");
     assert!(
-        cell_of(&hub, "samana")
-            .contains("<span class=\"name\">Samana</span><span class=\"soon\">Coming soon</span>"),
-        "{hub}"
+        moved.contains("Latest working: <a href=\"/entries/isobar/\">#7 Isobar</a>, at <a href=\"/wheel/hub/#banishing\">№ 0 Banishing</a> (in The Hub · The apex)"),
+        "{moved}"
     );
-    assert_eq!(hub.matches("Coming soon").count(), 1, "{hub}");
+    assert_ne!(hand(&home), hand(&moved));
+    // No page of the Wheel marks what is still to come.
+    for page in [moved, read(&again, "wheel/hub/index.html")] {
+        assert!(!page.contains("oming soon"), "{page}");
+    }
 }
 
-/// A hub of one pass in two strands, as the Hub's passes are, and a group of
-/// one list after it: the clearing set names the faces of entries 0 and 2,
-/// the charging set those of 1 and 3, and each working carries its number.
+/// A hub of a pass whose four stations, each with a face, clear and charge by
+/// turns, and a pass of one station with none after it.
 fn braided(root: &Path) {
     common::parts(
         root,
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1 · The body\"\ntext = \"The pass's line.\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Burning\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set.station]]\nname = \"Melting\"\nseq = 2\nfaces = [\"meniscus\"]\n[[set]]\ngroup = \"Pass 1 · The body\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Intake\"\nseq = 1\nfaces = [\"panthera\"]\n[[set.station]]\nname = \"Release\"\nseq = 3\nfaces = [\"nadir\"]\n[[set]]\ngroup = \"The return\"\n[[set.station]]\nname = \"Still\"\nseq = 4\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1 · The body\"\ntext = \"The pass's line.\"\n[[pass.station]]\nname = \"Burning\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Intake\"\ntrack = \"charging\"\nfaces = [\"panthera\"]\n[[pass.station]]\nname = \"Melting\"\ntrack = \"clearing\"\nfaces = [\"meniscus\"]\n[[pass.station]]\nname = \"Release\"\ntrack = \"charging\"\nfaces = [\"nadir\"]\n[[pass]]\nname = \"The return\"\n[[pass.station]]\nname = \"Still\"\ntrack = \"clearing\"\n",
             "Told.\n",
         )],
     );
@@ -3117,18 +3118,19 @@ fn braided(root: &Path) {
 }
 
 #[test]
-fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_entries_order() {
+fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_maps_order() {
     let s = site();
     braided(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    // The Wheel's page sets no pass: its directory names no face, and its
-    // twin lists the domains alone, after the line on where the Wheel stands.
+    // The Wheel's page sets no pass: its directory names no face but the
+    // latest working's, and its
+    // twin lists the domains alone, after the line on the latest working.
     let zones = elements(&home, "<section class=\"zones\"", "section");
     assert_eq!(zones.len(), 1, "{home}");
     assert!(
-        !zones[0].contains("class=\"number\"") && !zones[0].contains("/entries/"),
+        !zones[0].contains("class=\"number\"") && !zones[0].contains("/entries/panthera/"),
         "{}",
         zones[0]
     );
@@ -3139,25 +3141,30 @@ fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_entries_order() {
         "{twin}"
     );
     assert!(
-        twin.contains("The Wheel stands at № 3 **Release**, in The Hub · Pass 1: [Nadir](/entries/3-nadir/index.md).\n"),
+        twin.contains("Latest working: [#4 Nadir](/entries/nadir/index.md), at № 3 **Release** (in The Hub · Pass 1).\n"),
         "{twin}"
     );
 
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    // A pass of two strands is set as a ledger; a group of one list is not.
+    // Every pass is set as a ledger, whatever tracks its stations stand on.
     assert_eq!(hub.matches("<section class=\"pass\" ").count(), 2, "{hub}");
-    assert_eq!(hub.matches("<div class=\"ledger\">").count(), 1, "{hub}");
-    // Each strand's heading stays a heading, at the head of its column; the
-    // workings stand in one list, in the order of their numbers.
-    assert_eq!(hub.matches("<h3 class=\"strand-head ").count(), 2, "{hub}");
-    assert_eq!(hub.matches("<ol class=\"turns\">").count(), 1, "{hub}");
+    assert_eq!(
+        hub.matches("<div class=\"ledger ledger--triad\">").count(),
+        2,
+        "{hub}"
+    );
+    // Each of the three tracks' names is a heading, at the head of its
+    // column, in a pass with no station on it too; the stations stand in one
+    // list, in the order of their numbers.
+    assert_eq!(hub.matches("<h3 class=\"track-head ").count(), 6, "{hub}");
+    assert_eq!(hub.matches("<ol class=\"turns\">").count(), 2, "{hub}");
     assert_eq!(
         sequence(&hub, "pass-1-the-body"),
         sides(&[
-            ("a", "burning"),
-            ("b", "intake"),
-            ("a", "melting"),
-            ("b", "release"),
+            ("clearing", "burning"),
+            ("charging", "intake"),
+            ("clearing", "melting"),
+            ("charging", "release"),
         ]),
         "{hub}"
     );
@@ -3170,8 +3177,8 @@ fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_entries_order() {
     }
     // A face not kept yet leads to its entry too.
     assert!(
-        hub.contains("<li class=\"turn b made\" id=\"release\"><span class=\"breath b\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 3</span> <span class=\"name\">Release</span><span class=\"strand-of\">Charging</span></div>")
-            && hub.contains("<a class=\"face-link\" href=\"/entries/3-nadir/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\"><div class=\"dial dial-empty\""),
+        hub.contains("<li class=\"turn charging made\" id=\"release\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 3</span> <span class=\"name\">Release</span><span class=\"track-of\">Charging</span></div>")
+            && hub.contains("<a class=\"face-link\" href=\"/entries/nadir/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\"><div class=\"dial dial-empty\""),
         "{hub}"
     );
     // Nothing is drawn between two workings: the page holds no stroke of
@@ -3179,105 +3186,103 @@ fn a_pass_is_set_as_a_ledger_on_its_domains_page_in_the_entries_order() {
     assert!(!hub.contains("class=\"cross"), "{hub}");
     for part in [
         "<nav class=\"passes\" aria-label=\"On this page\"><ol><li><a href=\"#pass-1-the-body\">Pass 1 · The body</a></li><li><a href=\"#the-return\">The return</a></li></ol></nav>",
-        "<section class=\"pass\" id=\"pass-1-the-body\">\n<h2 class=\"group\">Pass 1 · The body</h2>\n<div class=\"pass-theme\"><p>The pass's line.</p>\n</div>\n<div class=\"ledger\">\n<h3 class=\"strand-head a\"><span class=\"breath a\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#clearing\">Clearing</a></h3>\n<h3 class=\"strand-head b\"><span class=\"breath b\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#charging\">Charging</a></h3>\n<ol class=\"turns\">\n<li class=\"turn a made\" id=\"burning\"><span class=\"breath a\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Burning</span><span class=\"strand-of\">Clearing</span></div>",
-        // Each working names its strand to a reader who cannot see its
+        "<section class=\"pass\" id=\"pass-1-the-body\">\n<h2 class=\"group\">Pass 1 · The body</h2>\n<div class=\"pass-theme\"><p>The pass's line.</p>\n</div>\n<div class=\"ledger ledger--triad\">\n<h3 class=\"track-head clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#clearing\">Clearing</a></h3>\n<h3 class=\"track-head charging\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#charging\">Charging</a></h3>\n<h3 class=\"track-head third-force\"><span class=\"track-mark third-force\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#third-force\">Third Force</a></h3>\n<ol class=\"turns\">\n<li class=\"turn clearing made\" id=\"burning\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Burning</span><span class=\"track-of\">Clearing</span></div>",
+        // Each station names its track to a reader who cannot see its
         // column, once, with no colon.
-        "<span class=\"name\">Release</span><span class=\"strand-of\">Charging</span>",
+        "<span class=\"name\">Release</span><span class=\"track-of\">Charging</span>",
     ] {
         assert!(hub.contains(part), "{part:?} in {hub}");
     }
 
-    // The strand's hidden names are no part of what a reader searches for.
+    // The tracks' hidden names are no part of what a reader searches for.
     let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     assert!(!index.contains("Release Charging"), "{index}");
     assert!(!index.contains("Charging: Release"), "{index}");
-    // The twin lists the pass in the same sequence, the strand named on
-    // each line.
+    // The twin lists the pass in the same sequence, the track named on each
+    // line.
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains("\n## Pass 1 · The body\n\nThe pass's line.\n\n- № 0 **Burning** (Clearing): [Salt & Void](/entries/0-salt-and-void/index.md)\n- № 1 **Intake** (Charging): [Panthera](/entries/1-panthera/index.md)\n- № 2 **Melting** (Clearing): [Meniscus](/entries/2-meniscus/index.md)\n- № 3 **Release** (Charging): [Nadir](/entries/3-nadir/index.md)\n"),
+        twin.contains("\n## Pass 1 · The body\n\nThe pass's line.\n\n- № 0 **Burning** (Clearing): [#1 Salt & Void](/entries/salt-and-void/index.md)\n- № 1 **Intake** (Charging): [#2 Panthera](/entries/panthera/index.md)\n- № 2 **Melting** (Clearing): [#3 Meniscus](/entries/meniscus/index.md)\n- № 3 **Release** (Charging): [#4 Nadir](/entries/nadir/index.md)\n"),
         "{twin}"
     );
     assert!(
-        twin.contains("\n## The return\n\n- № 4 **Still**\n"),
+        twin.contains("\n## The return\n\n- № 4 **Still** (Clearing)\n"),
         "{twin}"
     );
 
     // An entry's foot names its neighbours, with arrows, and between them
     // its place: its part and its pass.
-    let page = fs::read_to_string(out.join("entries/1-panthera/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/panthera/index.html")).unwrap();
     assert!(
-        page.contains("<nav class=\"path-nav\" aria-label=\"The path\"><a rel=\"prev\" href=\"/entries/0-salt-and-void/\"><span class=\"dir\">←</span> Salt &amp; Void</a><a rel=\"up\" href=\"/wheel/hub/#intake\">The Hub · Pass 1</a><a rel=\"next\" href=\"/entries/2-meniscus/\">Meniscus <span class=\"dir\">→</span></a></nav>"),
+        page.contains("<nav class=\"path-nav\" aria-label=\"The path\"><a rel=\"prev\" href=\"/entries/salt-and-void/\"><span class=\"dir\">←</span> Salt &amp; Void</a><a rel=\"up\" href=\"/wheel/hub/#intake\">The Hub · Pass 1</a><a rel=\"next\" href=\"/entries/meniscus/\">Meniscus <span class=\"dir\">→</span></a></nav>"),
         "{page}"
     );
     for word in ["Before", "After"] {
         assert!(!page.contains(&format!(">{word}<")), "{word}");
     }
-    let twin = fs::read_to_string(out.join("entries/1-panthera/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/panthera/index.md")).unwrap();
     assert!(
-        twin.ends_with("\n← [Salt & Void](/entries/0-salt-and-void/index.md) · [The Hub · Pass 1](/wheel/hub/index.md) · [Meniscus](/entries/2-meniscus/index.md) →\n"),
+        twin.ends_with("\n← [Salt & Void](/entries/salt-and-void/index.md) · [The Hub · Pass 1](/wheel/hub/index.md) · [Meniscus](/entries/meniscus/index.md) →\n"),
         "{twin}"
     );
 }
 
 #[test]
-fn a_strands_heading_links_its_terms_once_on_the_page() {
+fn a_tracks_name_links_its_term_once_on_the_page() {
     let s = site();
     common::parts(
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing, by solve\"\n[[set.station]]\nname = \"Burning\"\nseq = 0\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging, by the five vayus\"\n[[set.station]]\nname = \"Intake\"\nseq = 1\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Clearing, by wu\"\n[[set.station]]\nname = \"Still\"\nseq = 2\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\ntradition = \"The five vayus\"\n[[pass.station]]\nname = \"Burning\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Intake\"\ntrack = \"third-force\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Still\"\ntrack = \"clearing\"\n",
             "Told.\n",
         )],
     );
     common::glossary(
         s.path(),
-        "[[term]]\nname = \"Clearing\"\nforms = [\"Clearing\"]\ndefinition = \"Making space.\"\nown = true\n\n[[term]]\nname = \"Solve\"\nforms = [\"solve\"]\ndefinition = \"Dissolving.\"\nown = true\n\n[[term]]\nname = \"Vayus\"\nforms = [\"five vayus\"]\ndefinition = \"Winds.\"\nown = true\n",
+        "[[term]]\nname = \"Clearing\"\nforms = [\"Clearing\"]\ndefinition = \"Making space.\"\nown = true\n\n[[term]]\nname = \"Third Force\"\nforms = [\"Third Force\"]\ndefinition = \"Holding.\"\nown = true\n\n[[term]]\nname = \"Vayus\"\nforms = [\"five vayus\"]\ndefinition = \"Winds.\"\nown = true\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     for part in [
-        // A term is linked in the heading that names it,
-        "<h3 class=\"strand-head a\"><span class=\"breath a\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#clearing\">Clearing</a>, by <a class=\"term\" href=\"/glossary/#solve\">solve</a></h3>",
-        "<h3 class=\"strand-head b\"><span class=\"breath b\" aria-hidden=\"true\"></span>Charging, by the <a class=\"term\" href=\"/glossary/#vayus\">five vayus</a></h3>",
-        // and a term the headings repeat is linked in the first alone.
-        "<h3 class=\"label\">Clearing, by wu</h3>",
+        // The tradition stands under the pass's name, and links its term;
+        "<h2 class=\"group\">Pass 1</h2>\n<p class=\"tradition\">The <a class=\"term\" href=\"/glossary/#vayus\">five vayus</a></p>",
+        // so does a track's name,
+        "<h3 class=\"track-head clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#clearing\">Clearing</a></h3>",
+        "<h3 class=\"track-head charging\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span>Charging</h3>",
+        "<h3 class=\"track-head third-force\"><span class=\"track-mark third-force\" aria-hidden=\"true\"></span><a class=\"term\" href=\"/glossary/#third-force\">Third Force</a></h3>",
+        // and the next pass's columns repeat it without a link.
+        "<h3 class=\"track-head clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span>Clearing</h3>",
     ] {
         assert!(hub.contains(part), "{part:?} in {hub}");
     }
     // The glossary's locators count a heading's terms as the page's.
     let glossary = fs::read_to_string(out.join("glossary/index.html")).unwrap();
     assert!(
-        glossary.contains("<dd><p>Dissolving.</p>\n<p class=\"locators\"><a href=\"/wheel/hub/\">The Hub</a></p></dd>"),
+        glossary.contains("<dd><p>Holding.</p>\n<p class=\"locators\"><a href=\"/wheel/hub/\">The Hub</a>, <a href=\"/philosophy/\">Philosophy</a></p></dd>"),
         "{glossary}"
     );
     // A twin links no term.
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
         twin.contains(
-            "\n- № 0 **Burning** (Clearing, by solve)\n- № 1 **Intake** (Charging, by the five vayus)\n"
+            "\n## Pass 1\n\nThe five vayus\n\n- № 0 **Burning** (Clearing)\n- № 1 **Intake** (Third Force)\n"
         ),
-        "{twin}"
-    );
-    // A set alone under its heading keeps the heading.
-    assert!(
-        twin.contains("\n### Clearing, by wu\n\n- № 2 **Still**\n"),
         "{twin}"
     );
 }
 
-/// A working with an anchor of its own stands under it on its part's page,
+/// A station with a slug of its own stands under it on its part's page,
 /// and its entry's foot leads to it there.
 #[test]
-fn a_working_stands_under_its_own_anchor() {
+fn a_station_stands_under_its_own_slug() {
     let s = site();
     common::parts(
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\n[[set.station]]\nname = \"Viriya\"\nseq = 0\n[[set]]\ngroup = \"Pass 2\"\n[[set.station]]\nname = \"Viriya\"\nanchor = \"viriya-bala\"\nseq = 1\nfaces = [\"panthera\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Viriya\"\ntrack = \"clearing\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Viriya\"\nslug = \"viriya-bala\"\ntrack = \"clearing\"\nfaces = [\"panthera\"]\n",
             "Told.\n",
         )],
     );
@@ -3286,85 +3291,53 @@ fn a_working_stands_under_its_own_anchor() {
     rendered(s.path(), &out, false);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     for part in [
-        "<li class=\"station\" id=\"viriya\">",
-        "<li class=\"station made\" id=\"viriya-bala\">",
+        "<li class=\"turn clearing\" id=\"viriya\">",
+        "<li class=\"turn clearing made\" id=\"viriya-bala\">",
     ] {
         assert!(hub.contains(part), "{part:?} in {hub}");
     }
-    let page = fs::read_to_string(out.join("entries/1-panthera/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/panthera/index.html")).unwrap();
     assert!(
         page.contains("<a rel=\"up\" href=\"/wheel/hub/#viriya-bala\">The Hub · Pass 2</a>"),
         "{page}"
     );
 }
 
+/// A pass may leave a track empty: its column stands all the same, under its
+/// name, and nothing joins one pass to the next.
 #[test]
-fn a_pass_of_one_list_stands_between_two_ledgers_as_a_list() {
-    // A pass of two strands, a group of one list, and a pass of two
-    // strands: each pass is a ledger of its own, and the list between them
-    // is a list. Nothing joins one pass to the next.
+fn a_pass_with_an_empty_track_keeps_its_three_columns() {
     let s = site();
     common::parts(
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"One\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"A1\"\nseq = 0\n[[set]]\ngroup = \"One\"\nheading = \"Charging\"\n[[set.station]]\nname = \"B1\"\nseq = 1\n[[set]]\ngroup = \"Between\"\n[[set.station]]\nname = \"M\"\nseq = 2\n[[set]]\ngroup = \"Two\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"A2\"\nseq = 3\n[[set]]\ngroup = \"Two\"\nheading = \"Charging\"\n[[set.station]]\nname = \"B2\"\nseq = 4\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"One\"\n[[pass.station]]\nname = \"A1\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"B1\"\ntrack = \"charging\"\n[[pass]]\nname = \"Between\"\n[[pass.station]]\nname = \"M\"\ntrack = \"third-force\"\n[[pass]]\nname = \"Bare\"\n",
             "Told.\n",
         )],
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    assert!(
-        hub.contains(
-            "<section class=\"pass\" id=\"two\">\n<h2 class=\"group\">Two</h2>\n<div class=\"ledger\">\n<h3 class=\"strand-head a\"><span class=\"breath a\" aria-hidden=\"true\"></span>Clearing</h3>"
-        ),
+    let ledgers = elements(&hub, "<div class=\"ledger ledger--triad\">", "div");
+    assert_eq!(ledgers.len(), 3, "{hub}");
+    for ledger in ledgers {
+        let heads: Vec<_> = ledger.match_indices("<h3 class=\"track-head ").collect();
+        assert_eq!(heads.len(), 3, "{ledger}");
+    }
+    assert_eq!(
+        sequence(&hub, "between"),
+        sides(&[("third-force", "m")]),
         "{hub}"
     );
-    assert!(
-        hub.contains(
-            "<section class=\"pass\" id=\"between\">\n<h2 class=\"group\">Between</h2>\n<ol class=\"stations\">\n<li class=\"station\" id=\"m\">"
-        ),
-        "{hub}"
-    );
-    assert_eq!(hub.matches("<div class=\"ledger\">").count(), 2, "{hub}");
+    // A pass still without a station has its columns and no list.
+    assert_eq!(hub.matches("<ol class=\"turns\">").count(), 2, "{hub}");
     let main = &hub[hub.find("<main").unwrap()..hub.find("</main>").unwrap()];
     assert!(!main.contains("<svg"), "{main}");
 }
 
-#[test]
-fn the_mark_after_the_last_face_passes_on_to_the_next_part() {
-    // The hub's faces are all made, so the next part's page says that more
-    // are coming, beside its first station; the Wheel's page and its twin
-    // say nothing of it.
-    let s = site();
-    common::two_parts(s.path());
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    entry(s.path(), 1, "panthera", "Panthera");
-    let out = s.path().join("out");
-    rendered(s.path(), &out, true);
-    let far = fs::read_to_string(out.join("wheel/far/index.html")).unwrap();
-    assert!(
-        cell_of(&far, "water")
-            .contains("<span class=\"name\">Water</span><span class=\"soon\">Coming soon</span>"),
-        "{far}"
-    );
-    assert_eq!(far.matches("Coming soon").count(), 1, "{far}");
-    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    assert_eq!(hub.matches("Coming soon").count(), 0, "{hub}");
-    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    assert_eq!(home.matches("Coming soon").count(), 0, "{home}");
-    assert!(!home.contains("#water"), "{home}");
-    let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
-    assert!(
-        !twin.contains("oming soon") && !twin.contains("Water"),
-        "{twin}"
-    );
-}
-
-/// The workings of the pass at `anchor` on a part's page, in the page's
-/// order: each one's side, `a` for the first strand and `b` for the second,
-/// and its anchor.
+/// The stations of the pass at `anchor` on a part's page, in the page's
+/// order: each one's track and its slug.
 fn sequence(page: &str, anchor: &str) -> Vec<(String, String)> {
     let from = page
         .find(&format!("<section class=\"pass\" id=\"{anchor}\">"))
@@ -3387,17 +3360,15 @@ fn sides(order: &[(&str, &str)]) -> Vec<(String, String)> {
         .collect()
 }
 
-/// A hub as the Hub is: an apex of two made workings, then a first pass
-/// whose clearing strand has three workings and whose charging strand five,
-/// the first two of each made, as entries 2 to 5 in turn; and a second pass
-/// with nothing made. Each working carries its number in the Wheel's
-/// canonical sequence, as the Hub's own do.
+/// A hub as the Hub is: an apex of two stations with a face, then a first
+/// pass of eight, the first four with a face, cast in the Map's order; and a
+/// second pass with none.
 fn first_pass(root: &Path) {
     common::parts(
         root,
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\n[[set.station]]\nname = \"Strength\"\nseq = 1\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing, by solve\"\n[[set.station]]\nname = \"Calcination\"\nseq = 2\nline = \"Burning off.\"\n[[set.station]]\nname = \"Dissolution\"\nseq = 4\n[[set.station]]\nname = \"Separation\"\nseq = 6\nline = \"Signal from noise.\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging, by the five winds\"\n[[set.station]]\nname = \"Prana\"\nseq = 3\n[[set.station]]\nname = \"Apana\"\nseq = 5\n[[set.station]]\nname = \"Samana\"\nseq = 7\n[[set.station]]\nname = \"Udana\"\nseq = 8\n[[set.station]]\nname = \"Vyana\"\nseq = 9\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Clearing, by the doors\"\n[[set.station]]\nname = \"Sunnata\"\nseq = 10\n[[set.station]]\nname = \"Animitta\"\nseq = 12\n[[set.station]]\nname = \"Appanihita\"\nseq = 14\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Charging, by the bases\"\n[[set.station]]\nname = \"Chanda\"\nseq = 11\n[[set.station]]\nname = \"Viriya\"\nseq = 13\n[[set.station]]\nname = \"Citta\"\nseq = 15\n[[set.station]]\nname = \"Vimamsa\"\nseq = 16\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"The apex\"\napex = true\n[[pass.station]]\nname = \"Banishing\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Calcination\"\ntrack = \"clearing\"\nline = \"Burning off.\"\n[[pass.station]]\nname = \"Prana\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Dissolution\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Apana\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Separation\"\ntrack = \"clearing\"\nline = \"Signal from noise.\"\n[[pass.station]]\nname = \"Samana\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Udana\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Vyana\"\ntrack = \"charging\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Sunnata\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Chanda\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Animitta\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Viriya\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Appanihita\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Citta\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Vimamsa\"\ntrack = \"charging\"\n",
             "Told.\n",
         )],
     );
@@ -3410,50 +3381,50 @@ fn first_pass(root: &Path) {
 }
 
 #[test]
-fn a_braided_pass_stands_in_the_order_of_its_workings_numbers() {
+fn a_pass_stands_in_the_order_its_file_lists() {
     let s = site();
     first_pass(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    // The first pass stands as its numbers have it, 2 to 9: a clearing and
-    // a charge by turns, and then the rest of the longer strand.
+    // The first pass stands as its file lists it, № 2 to № 9, whatever
+    // track each station is on.
     assert_eq!(
         sequence(&hub, "pass-1"),
         sides(&[
-            ("a", "calcination"),
-            ("b", "prana"),
-            ("a", "dissolution"),
-            ("b", "apana"),
-            ("a", "separation"),
-            ("b", "samana"),
-            ("b", "udana"),
-            ("b", "vyana"),
+            ("clearing", "calcination"),
+            ("charging", "prana"),
+            ("clearing", "dissolution"),
+            ("charging", "apana"),
+            ("clearing", "separation"),
+            ("charging", "samana"),
+            ("charging", "udana"),
+            ("charging", "vyana"),
         ]),
         "{hub}"
     );
-    // A pass with nothing made stands by its numbers as well.
+    // So does a pass with nothing made.
     assert_eq!(
         sequence(&hub, "pass-2"),
         sides(&[
-            ("a", "sunnata"),
-            ("b", "chanda"),
-            ("a", "animitta"),
-            ("b", "viriya"),
-            ("a", "appanihita"),
-            ("b", "citta"),
-            ("b", "vimamsa"),
+            ("clearing", "sunnata"),
+            ("charging", "chanda"),
+            ("clearing", "animitta"),
+            ("charging", "viriya"),
+            ("clearing", "appanihita"),
+            ("charging", "citta"),
+            ("charging", "vimamsa"),
         ]),
         "{hub}"
     );
-    // A working keeps what it showed: its face's link, its name, its line
-    // and its entry's link; one not made yet, its name and its line.
+    // A station shows its number, its name, its track and its line, and with
+    // a face, the face's link and its entry's.
     for part in [
-        "<li class=\"turn a made\" id=\"calcination\"><span class=\"breath a\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 2</span> <span class=\"name\">Calcination</span><span class=\"strand-of\">Clearing, by solve</span></div><span class=\"line\">Burning off.</span><ul class=\"station-faces\"><li><a class=\"face-link\" href=\"/entries/2-datum-zero/\" tabindex=\"-1\" aria-hidden=\"true\">",
-        "<a class=\"face-name\" href=\"/entries/2-datum-zero/\">Datum Zero</a></li></ul></div></li>",
-        "<li class=\"turn a\" id=\"separation\"><span class=\"breath a\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"name\">Separation</span><span class=\"soon\">Coming soon</span><span class=\"strand-of\">Clearing, by solve</span></div><span class=\"line\">Signal from noise.</span></div></li>",
-        // Every working has the one form, whatever stands before it.
-        "<li class=\"turn b\" id=\"vyana\"><span class=\"breath b\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"name\">Vyana</span><span class=\"strand-of\">Charging, by the five winds</span></div></div></li>",
+        "<li class=\"turn clearing made\" id=\"calcination\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 2</span> <span class=\"name\">Calcination</span><span class=\"track-of\">Clearing</span></div><span class=\"line\">Burning off.</span><ul class=\"station-faces\"><li><a class=\"face-link\" href=\"/entries/datum-zero/\" tabindex=\"-1\" aria-hidden=\"true\">",
+        "<a class=\"face-name\" href=\"/entries/datum-zero/\"><span class=\"number\">#3</span> Datum Zero</a></li></ul></div></li>",
+        "<li class=\"turn clearing\" id=\"separation\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 6</span> <span class=\"name\">Separation</span><span class=\"track-of\">Clearing</span></div><span class=\"line\">Signal from noise.</span></div></li>",
+        // Every station has the one form, whatever stands before it.
+        "<li class=\"turn charging\" id=\"vyana\"><span class=\"track-mark charging\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 9</span> <span class=\"name\">Vyana</span><span class=\"track-of\">Charging</span></div></div></li>",
     ] {
         assert!(hub.contains(part), "{part:?} in {hub}");
     }
@@ -3461,22 +3432,23 @@ fn a_braided_pass_stands_in_the_order_of_its_workings_numbers() {
     // form.
     assert!(
         hub.contains(
-            "<section class=\"pass\" id=\"pass-1\">\n<h2 class=\"group\">Pass 1</h2>\n<div class=\"ledger\">\n<h3 class=\"strand-head a\">"
+            "<section class=\"pass\" id=\"pass-1\">\n<h2 class=\"group\">Pass 1</h2>\n<div class=\"ledger ledger--triad\">\n<h3 class=\"track-head clearing\">"
         ),
         "{hub}"
     );
     assert!(
         hub.contains(
-            "<section class=\"pass\" id=\"pass-2\">\n<h2 class=\"group\">Pass 2</h2>\n<div class=\"ledger\">\n<h3 class=\"strand-head a\">"
+            "<section class=\"pass\" id=\"pass-2\">\n<h2 class=\"group\">Pass 2</h2>\n<div class=\"ledger ledger--triad\">\n<h3 class=\"track-head clearing\">"
         ),
         "{hub}"
     );
-    // The apex, one list, names no strand.
+    // The apex has two tracks, and no third.
     let apex = &hub[hub.find("id=\"the-apex\"").unwrap()..hub.find("id=\"pass-1\"").unwrap()];
-    assert!(!apex.contains("strand"), "{apex}");
+    assert!(apex.contains("ledger--dyad"), "{apex}");
+    assert!(!apex.contains("third-force"), "{apex}");
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains("\n## Pass 1\n\n- № 2 **Calcination** (Clearing, by solve): [Datum Zero](/entries/2-datum-zero/index.md) — Burning off.\n- № 3 **Prana** (Charging, by the five winds): [Tide Basin](/entries/3-tide-basin/index.md)\n- № 4 **Dissolution** (Clearing, by solve): [Meniscus](/entries/4-meniscus/index.md)\n- № 5 **Apana** (Charging, by the five winds): [Nadir](/entries/5-nadir/index.md)\n- № 6 **Separation** (Clearing, by solve): Signal from noise.\n- № 7 **Samana** (Charging, by the five winds)\n- № 8 **Udana** (Charging, by the five winds)\n- № 9 **Vyana** (Charging, by the five winds)\n\n## Pass 2\n\n- № 10 **Sunnata** (Clearing, by the doors)\n- № 11 **Chanda** (Charging, by the bases)\n"),
+        twin.contains("\n## Pass 1\n\n- № 2 **Calcination** (Clearing): [#3 Datum Zero](/entries/datum-zero/index.md) — Burning off.\n- № 3 **Prana** (Charging): [#4 Tide Basin](/entries/tide-basin/index.md)\n- № 4 **Dissolution** (Clearing): [#5 Meniscus](/entries/meniscus/index.md)\n- № 5 **Apana** (Charging): [#6 Nadir](/entries/nadir/index.md)\n- № 6 **Separation** (Clearing): Signal from noise.\n- № 7 **Samana** (Charging)\n- № 8 **Udana** (Charging)\n- № 9 **Vyana** (Charging)\n\n## Pass 2\n\n- № 10 **Sunnata** (Clearing)\n- № 11 **Chanda** (Charging)\n"),
         "{twin}"
     );
 }
@@ -3494,25 +3466,25 @@ fn a_new_entry_leaves_the_braid_in_its_order() {
     assert_eq!(
         sequence(&hub, "pass-1"),
         sides(&[
-            ("a", "calcination"),
-            ("b", "prana"),
-            ("a", "dissolution"),
-            ("b", "apana"),
-            ("a", "separation"),
-            ("b", "samana"),
-            ("b", "udana"),
-            ("b", "vyana"),
+            ("clearing", "calcination"),
+            ("charging", "prana"),
+            ("clearing", "dissolution"),
+            ("charging", "apana"),
+            ("clearing", "separation"),
+            ("charging", "samana"),
+            ("charging", "udana"),
+            ("charging", "vyana"),
         ]),
         "{hub}"
     );
     assert!(
-        hub.contains("<li class=\"turn a made\" id=\"separation\"><span class=\"breath a\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 6</span> <span class=\"name\">Separation</span>")
-            && hub.contains("<a class=\"face-link\" href=\"/entries/6-cupel/\""),
+        hub.contains("<li class=\"turn clearing made\" id=\"separation\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 6</span> <span class=\"name\">Separation</span>")
+            && hub.contains("<a class=\"face-link\" href=\"/entries/cupel/\""),
         "{hub}"
     );
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains("\n- № 6 **Separation** (Clearing, by solve): [Cupel](/entries/6-cupel/index.md) — Signal from noise.\n- № 7 **Samana** (Charging, by the five winds)\n"),
+        twin.contains("\n- № 6 **Separation** (Clearing): [#7 Cupel](/entries/cupel/index.md) — Signal from noise.\n- № 7 **Samana** (Charging)\n"),
         "{twin}"
     );
 }
@@ -3524,7 +3496,7 @@ fn a_domain_twin_names_its_made_stations_number_first_with_their_faces() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing, by solve\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\nline = \"Where it begins.\"\n[[set.station]]\nname = \"Dissolution\"\nseq = 2\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging, by draw\"\n[[set.station]]\nname = \"Strength\"\nseq = 1\nline = \"Held.\"\n[[set.station]]\nname = \"Draw\"\nseq = 3\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Banishing\"\ntrack = \"clearing\"\nline = \"Where it begins.\"\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\nline = \"Held.\"\n[[pass.station]]\nname = \"Dissolution\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Draw\"\ntrack = \"charging\"\n",
             "Told.\n",
         )],
     );
@@ -3538,22 +3510,26 @@ fn a_domain_twin_names_its_made_stations_number_first_with_their_faces() {
     rendered(s.path(), &out, true);
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     // The station's number stands with the station; its faces follow the
-    // strand, each a link by its name alone, a chord's joined by a comma;
-    // the station's line comes after them, set off by a dash.
+    // track, each a link by its own number and name, a chord's joined by a
+    // comma; the station's line comes after them, set off by a dash.
     assert!(
-        twin.contains("\n- № 0 **Banishing** (Clearing, by solve): [Salt & Void](/entries/0-salt-and-void/index.md), [Panthera](/entries/0-panthera/index.md) — Where it begins.\n"),
+        twin.contains("\n- № 0 **Banishing** (Clearing): [#1 Salt & Void](/entries/salt-and-void/index.md), [#2 Panthera](/entries/panthera/index.md) — Where it begins.\n"),
         "{twin}"
     );
     assert!(
-        twin.contains("\n- № 1 **Strength** (Charging, by draw): [Marrow](/entries/1-marrow/index.md) — Held.\n"),
+        twin.contains(
+            "\n- № 1 **Strength** (Charging): [#3 Marrow](/entries/marrow/index.md) — Held.\n"
+        ),
         "{twin}"
     );
     // A station with a face and no line ends on its face.
     assert!(
-        twin.contains("\n- № 2 **Dissolution** (Clearing, by solve): [Meniscus](/entries/2-meniscus/index.md)\n"),
+        twin.contains(
+            "\n- № 2 **Dissolution** (Clearing): [#4 Meniscus](/entries/meniscus/index.md)\n"
+        ),
         "{twin}"
     );
-    // No face's link carries a number.
+    // No face's link carries its station's number.
     assert!(!twin.contains("[№ "), "{twin}");
 }
 
@@ -3566,59 +3542,60 @@ fn an_unmade_station_keeps_its_line_in_the_twin() {
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     // Neither a face nor its dash stands on a station that holds none.
     for line in [
-        "\n- № 6 **Separation** (Clearing, by solve): Signal from noise.\n",
-        "\n- № 7 **Samana** (Charging, by the five winds)\n",
-        "\n- № 8 **Udana** (Charging, by the five winds)\n",
+        "\n- № 6 **Separation** (Clearing): Signal from noise.\n",
+        "\n- № 7 **Samana** (Charging)\n",
+        "\n- № 8 **Udana** (Charging)\n",
     ] {
         assert!(twin.contains(line), "{line:?} in {twin}");
     }
 }
 
 #[test]
-fn a_workings_strand_is_said_by_its_place_alone() {
+fn a_workings_track_is_said_by_its_place_alone() {
     let s = site();
     first_pass(s.path());
-    common::fact(s.path(), "5-nadir", "tags = [\"element:earth\"]");
+    common::fact(s.path(), "nadir", "tags = [\"element:earth\"]");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    // Apana stands in the charging strand. Its entry's place says so, as the
+    // Apana stands on the charging track. Its entry's place says so, as the
     // Hub's ledger does, and no tag says otherwise beside it.
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     assert!(
-        hub.contains("<li class=\"turn b made\" id=\"apana\">")
-            && hub.contains("<span class=\"name\">Apana</span><span class=\"strand-of\">Charging, by the five winds</span>"),
+        hub.contains("<li class=\"turn charging made\" id=\"apana\">")
+            && hub.contains(
+                "<span class=\"name\">Apana</span><span class=\"track-of\">Charging</span>"
+            ),
         "{hub}"
     );
-    let page = fs::read_to_string(out.join("entries/5-nadir/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/nadir/index.html")).unwrap();
     assert!(
-        page.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1\">Pass 1</a> / Charging, by the five winds</nav>"),
+        page.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1\">Pass 1</a> / Charging</nav>"),
         "{page}"
     );
-    let twin = fs::read_to_string(out.join("entries/5-nadir/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/nadir/index.md")).unwrap();
     assert!(
-        twin.contains("\n- Place: [The Hub](/wheel/hub/index.md) / Pass 1 / Charging, by the five winds: № 5 Apana\n"),
+        twin.contains("\n- Place: [The Hub](/wheel/hub/index.md) / Pass 1 / Charging: № 5 Apana\n"),
         "{twin}"
     );
-    // A station in a group of one set stands in no strand, and its place
-    // names none.
-    let zero = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    // The apex's two stations stand on their tracks as well.
+    let zero = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(
-        zero.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a></nav>"),
+        zero.contains("<nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / Clearing</nav>"),
         "{zero}"
     );
 }
 
 #[test]
-fn a_braids_order_is_its_numbers_whatever_a_rule_would_make_of_it() {
+fn a_pass_need_not_alternate() {
     let s = site();
-    // Numbers that no rule of alternation gives: three charges together, a
-    // working not yet made before a made one, a strand listed out of its
-    // numbers' order, and a pass that opens on a charge.
+    // An order that no rule of alternation gives: three charges together, a
+    // station with no face before one with a face, a pass that opens on a
+    // charge, and one whose three stations all clear.
     common::parts(
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Late\"\nseq = 4\nfaces = [\"meniscus\"]\n[[set.station]]\nname = \"Early\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set.station]]\nname = \"Open\"\nseq = 5\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging\"\n[[set.station]]\nname = \"First\"\nseq = 2\n[[set.station]]\nname = \"Mid\"\nseq = 1\nfaces = [\"panthera\"]\n[[set.station]]\nname = \"Second\"\nseq = 3\n[[set.station]]\nname = \"Third\"\nseq = 6\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Still\"\nseq = 9\n[[set.station]]\nname = \"Made\"\nseq = 8\nfaces = [\"nadir\"]\n[[set]]\ngroup = \"Pass 2\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Wind\"\nseq = 7\n[[set]]\ngroup = \"Pass 3\"\nheading = \"One\"\n[[set.station]]\nname = \"Uno\"\nseq = 10\n[[set]]\ngroup = \"Pass 3\"\nheading = \"Two\"\n[[set.station]]\nname = \"Due\"\nseq = 11\n[[set]]\ngroup = \"Pass 3\"\nheading = \"Three\"\n[[set.station]]\nname = \"Tre\"\nseq = 12\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Early\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Mid\"\ntrack = \"charging\"\nfaces = [\"panthera\"]\n[[pass.station]]\nname = \"First\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Second\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Late\"\ntrack = \"clearing\"\nfaces = [\"meniscus\"]\n[[pass.station]]\nname = \"Open\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Third\"\ntrack = \"charging\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Wind\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Made\"\ntrack = \"clearing\"\nfaces = [\"nadir\"]\n[[pass.station]]\nname = \"Still\"\ntrack = \"clearing\"\n[[pass]]\nname = \"Pass 3\"\n[[pass.station]]\nname = \"Uno\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Due\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Tre\"\ntrack = \"clearing\"\n",
             "Told.\n",
         )],
     );
@@ -3629,32 +3606,35 @@ fn a_braids_order_is_its_numbers_whatever_a_rule_would_make_of_it() {
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    // The pass stands by its numbers, 0 to 6, and by nothing else.
+    // The pass stands in its file's order, № 0 to № 6, and by nothing else.
     assert_eq!(
         sequence(&hub, "pass-1"),
         sides(&[
-            ("a", "early"),
-            ("b", "mid"),
-            ("b", "first"),
-            ("b", "second"),
-            ("a", "late"),
-            ("a", "open"),
-            ("b", "third"),
+            ("clearing", "early"),
+            ("charging", "mid"),
+            ("charging", "first"),
+            ("charging", "second"),
+            ("clearing", "late"),
+            ("clearing", "open"),
+            ("charging", "third"),
         ]),
         "{hub}"
     );
-    // So does the next, 7 to 9: its charge first, though it is not made
-    // and the made clearing is.
+    // So does the next, № 7 to № 9: its charge first, though it has no face
+    // and the clearing after it has.
     assert_eq!(
         sequence(&hub, "pass-2"),
-        sides(&[("b", "wind"), ("a", "made"), ("a", "still")]),
+        sides(&[
+            ("charging", "wind"),
+            ("clearing", "made"),
+            ("clearing", "still")
+        ]),
         "{hub}"
     );
-    // No number shows for a working with no entry, and none but its
-    // entry's for one that has one.
+    // Every station shows its number, with a face or without.
     let pass = &hub[hub.find("id=\"pass-1\"").unwrap()..hub.find("id=\"pass-2\"").unwrap()];
-    assert_eq!(pass.matches("class=\"station-num\"").count(), 3, "{pass}");
-    for n in [0, 1, 4] {
+    assert_eq!(pass.matches("class=\"station-num\"").count(), 7, "{pass}");
+    for n in 0..7 {
         assert!(
             pass.contains(&format!("<span class=\"station-num\">№ {n}</span>")),
             "{pass}"
@@ -3662,20 +3642,12 @@ fn a_braids_order_is_its_numbers_whatever_a_rule_would_make_of_it() {
     }
     let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(
-        twin.contains("\n## Pass 1\n\n- № 0 **Early** (Clearing): [Salt & Void](/entries/0-salt-and-void/index.md)\n- № 1 **Mid** (Charging): [Panthera](/entries/1-panthera/index.md)\n- № 2 **First** (Charging)\n- № 3 **Second** (Charging)\n- № 4 **Late** (Clearing): [Meniscus](/entries/4-meniscus/index.md)\n- № 5 **Open** (Clearing)\n- № 6 **Third** (Charging)\n\n## Pass 2\n\n- № 7 **Wind** (Charging)\n- № 8 **Made** (Clearing): [Nadir](/entries/8-nadir/index.md)\n- № 9 **Still** (Clearing)\n"),
+        twin.contains("\n## Pass 1\n\n- № 0 **Early** (Clearing): [#1 Salt & Void](/entries/salt-and-void/index.md)\n- № 1 **Mid** (Charging): [#2 Panthera](/entries/panthera/index.md)\n- № 2 **First** (Charging)\n- № 3 **Second** (Charging)\n- № 4 **Late** (Clearing): [#3 Meniscus](/entries/meniscus/index.md)\n- № 5 **Open** (Clearing)\n- № 6 **Third** (Charging)\n\n## Pass 2\n\n- № 7 **Wind** (Charging)\n- № 8 **Made** (Clearing): [#4 Nadir](/entries/nadir/index.md)\n- № 9 **Still** (Clearing)\n"),
         "{twin}"
     );
-    // A group of three headed sets is no pass of two strands: each keeps
-    // its own list.
-    assert_eq!(hub.matches("<ol class=\"turns\">").count(), 2, "{hub}");
-    assert_eq!(
-        hub.matches("<div class=\"strand\"><h3 class=\"label\">")
-            .count(),
-        3,
-        "{hub}"
-    );
+    assert_eq!(hub.matches("<ol class=\"turns\">").count(), 3, "{hub}");
     assert!(
-        twin.contains("\n## Pass 3\n\n### One\n\n- № 10 **Uno**\n\n### Two\n\n- № 11 **Due**\n\n### Three\n\n- № 12 **Tre**\n"),
+        twin.contains("\n## Pass 3\n\n- № 10 **Uno** (Clearing)\n- № 11 **Due** (Clearing)\n- № 12 **Tre** (Clearing)\n"),
         "{twin}"
     );
 }
@@ -3702,7 +3674,7 @@ fn the_glossary_is_a_second_way_through_the_method_included() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/function.md",
+        "entries/salt-and-void/function.md",
         "The zero point.\n",
     );
     let out = s.path().join("out");
@@ -3720,14 +3692,14 @@ fn the_glossary_is_a_second_way_through_the_method_included() {
     for part in [
         "<nav class=\"letters\" aria-label=\"Letters\"><a href=\"#the-braid\">B</a><a href=\"#carrier-seal\">C</a><a href=\"#zero-point\">Z</a></nav>",
         "<dd><p>Two in turn.</p>\n<p class=\"locators\"><a href=\"/philosophy/\">Philosophy</a></p></dd>",
-        "<dd><p>Where it begins.</p>\n<p class=\"locators\"><a href=\"/method/\">The method</a>, <a href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a></p></dd>",
+        "<dd><p>Where it begins.</p>\n<p class=\"locators\"><a href=\"/method/\">The method</a>, <a href=\"/entries/salt-and-void/\">Salt &amp; Void</a></p></dd>",
         "<dd><p>A seal.</p>\n<p class=\"locators\"><a href=\"/method/\">The method</a></p></dd>",
     ] {
         assert!(glossary.contains(part), "{part:?} in {glossary}");
     }
     let twin = fs::read_to_string(out.join("glossary/index.md")).unwrap();
     assert!(
-        twin.contains("## Zero point\n\nWhere it begins.\n\n[The method](/method/index.md), [Salt & Void](/entries/0-salt-and-void/index.md)\n"),
+        twin.contains("## Zero point\n\nWhere it begins.\n\n[The method](/method/index.md), [Salt & Void](/entries/salt-and-void/index.md)\n"),
         "{twin}"
     );
     assert!(
@@ -3757,7 +3729,7 @@ fn a_link_to_the_method_leads_to_it_and_in_a_twin_to_its_twin() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/function.md",
+        "entries/salt-and-void/function.md",
         "Made by [the method](/method/) in [the Hub](/wheel/hub/).\n",
     );
     let out = s.path().join("out");
@@ -3767,7 +3739,7 @@ fn a_link_to_the_method_leads_to_it_and_in_a_twin_to_its_twin() {
         "philosophy/index.html",
         "wheel/hub/index.html",
         "glossary/index.html",
-        "entries/0-salt-and-void/index.html",
+        "entries/salt-and-void/index.html",
     ] {
         let html = read(page);
         let main = &html[html.find("<main").unwrap()..html.find("</main>").unwrap()];
@@ -3786,7 +3758,7 @@ fn a_link_to_the_method_leads_to_it_and_in_a_twin_to_its_twin() {
         read("glossary/index.md").contains("Where it begins, by [the method](/method/index.md).\n")
     );
     assert!(
-        read("entries/0-salt-and-void/index.md").contains(
+        read("entries/salt-and-void/index.md").contains(
             "Made by [the method](/method/index.md) in [the Hub](/wheel/hub/index.md).\n"
         )
     );
@@ -3807,12 +3779,12 @@ fn with_no_tags_there_are_no_tag_pages() {
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     assert!(!out.join("tags").exists());
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(
         !page.contains("class=\"tags\"") && !page.contains("/tags/"),
         "{page}"
     );
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     assert!(
         !twin.contains("Tags") && !twin.contains("Condition"),
         "{twin}"
@@ -3838,12 +3810,12 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
     // Made-up tags, for the test alone, listed out of the facets' order.
     common::fact(
         s.path(),
-        "0-salt-and-void",
+        "salt-and-void",
         "tags = [\"element:void\", \"condition:made-up\", \"state:made-up\", \"condition:fixture\"]",
     );
     common::fact(
         s.path(),
-        "1-panthera",
+        "panthera",
         "tags = [\"element:earth\", \"condition:made-up\"]",
     );
     let out = s.path().join("out");
@@ -3854,7 +3826,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
     // labelled and each value a link, its hyphens shown as spaces. The
     // list stands in the entry's facts, after the face's data and before
     // the key.
-    let page = read("entries/0-salt-and-void/index.html");
+    let page = read("entries/salt-and-void/index.html");
     assert_in_order(
         &page,
         &[
@@ -3873,7 +3845,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         )),
         "{page}"
     );
-    let twin = read("entries/0-salt-and-void/index.md");
+    let twin = read("entries/salt-and-void/index.md");
     assert!(
         twin.contains(concat!(
             "- Condition: [made up](/tags/condition/made-up/index.md), [fixture](/tags/condition/fixture/index.md)\n",
@@ -3892,27 +3864,25 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         "<meta name=\"description\" content=\"The Wheel&#39;s entries tagged condition: made up.\">",
         "<a class=\"up\" href=\"/tags/condition/\">Condition</a>",
         "<h1>made up</h1>",
-        "<li class=\"station made\">\n<a class=\"face-link\" href=\"/entries/0-salt-and-void/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\">",
-        "<span class=\"name\"><span class=\"number\">№ 0</span> Clearing</span><span class=\"line\">A made-up line.</span><a class=\"entry-link\" href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a>",
-        "<a class=\"entry-link\" href=\"/entries/1-panthera/\">Panthera</a>",
+        "<li class=\"station made\">\n<a class=\"face-link\" href=\"/entries/salt-and-void/\" tabindex=\"-1\" aria-hidden=\"true\"><div class=\"well\">",
+        "<span class=\"name\"><span class=\"number\">№ 0</span> Clearing</span><span class=\"line\">A made-up line.</span><a class=\"entry-link\" href=\"/entries/salt-and-void/\"><span class=\"number\">#1</span> Salt &amp; Void</a>",
+        "<a class=\"entry-link\" href=\"/entries/panthera/\"><span class=\"number\">#2</span> Panthera</a>",
         "<link rel=\"alternate\" type=\"text/markdown\" href=\"/tags/condition/made-up/index.md\">",
     ] {
         assert!(tag.contains(part), "{part:?} in {tag}");
     }
-    assert!(
-        tag.find("/entries/0-salt-and-void/").unwrap() < tag.find("/entries/1-panthera/").unwrap()
-    );
+    assert!(tag.find("/entries/salt-and-void/").unwrap() < tag.find("/entries/panthera/").unwrap());
     // The same value under another facet is another tag, with its own page.
     let state = read("tags/state/made-up/index.html");
     assert!(
         state.contains("<a class=\"up\" href=\"/tags/state/\">State</a>")
-            && state.contains("/entries/0-salt-and-void/")
-            && !state.contains("/entries/1-panthera/"),
+            && state.contains("/entries/salt-and-void/")
+            && !state.contains("/entries/panthera/"),
         "{state}"
     );
     assert_eq!(
         read("tags/condition/made-up/index.md"),
-        "# made up\n\n[Condition](/tags/condition/index.md)\n\n- [№ 0 Clearing · Salt & Void](/entries/0-salt-and-void/index.md): The Hub, The apex: Clearing. A made-up line.\n- [№ 1 Strength · Panthera](/entries/1-panthera/index.md): The Hub, The apex: Strength.\n"
+        "# made up\n\n[Condition](/tags/condition/index.md)\n\n- [№ 0 Clearing · #1 Salt & Void](/entries/salt-and-void/index.md): The Hub, The apex: Clearing. A made-up line.\n- [№ 1 Strength · #2 Panthera](/entries/panthera/index.md): The Hub, The apex: Strength.\n"
     );
 
     // A facet's page says what the facet is and names its values in use,
@@ -3947,7 +3917,7 @@ fn a_tag_has_its_page_under_its_facet_and_the_tags_their_index() {
         "{}",
         read("tags/element/index.html")
     );
-    // No facet says whether a working clears or charges: its strand does.
+    // No facet says which force a working works by: its track does.
     assert!(!out.join("tags/direction").exists());
     // A facet no entry uses has no page.
     assert!(!out.join("tags/lineage").exists());
@@ -4030,7 +4000,7 @@ fn a_tags_words_are_shown_as_the_table_gives_them_and_written_as_they_are() {
     // Made-up tags, for the test alone.
     common::fact(
         s.path(),
-        "0-salt-and-void",
+        "salt-and-void",
         "tags = [\"condition:fixtural-loops\", \"lineage:five-fixtures\", \"lineage:made\"]",
     );
     common::words(
@@ -4042,7 +4012,7 @@ fn a_tags_words_are_shown_as_the_table_gives_them_and_written_as_they_are() {
     let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
 
     // The entry, and its twin: the form shown, at the address as written.
-    let page = read("entries/0-salt-and-void/index.html");
+    let page = read("entries/salt-and-void/index.html");
     for part in [
         "<a rel=\"tag\" href=\"/tags/condition/fixtural-loops/\">fixturale loops</a>",
         "<a rel=\"tag\" href=\"/tags/lineage/five-fixtures/\">five fixtūres</a>, <a rel=\"tag\" href=\"/tags/lineage/made/\">Made</a>",
@@ -4050,9 +4020,9 @@ fn a_tags_words_are_shown_as_the_table_gives_them_and_written_as_they_are() {
         assert!(page.contains(part), "{part:?} in {page}");
     }
     assert!(
-        read("entries/0-salt-and-void/index.md").contains("- Lineage: [five fixtūres](/tags/lineage/five-fixtures/index.md), [Made](/tags/lineage/made/index.md)\n"),
+        read("entries/salt-and-void/index.md").contains("- Lineage: [five fixtūres](/tags/lineage/five-fixtures/index.md), [Made](/tags/lineage/made/index.md)\n"),
         "{}",
-        read("entries/0-salt-and-void/index.md")
+        read("entries/salt-and-void/index.md")
     );
     // The tag's own page, and its twin.
     let tag = read("tags/lineage/five-fixtures/index.html");
@@ -4113,12 +4083,12 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/function.md",
+        "entries/salt-and-void/function.md",
         "The zero point, \"quoted\" & a < b as text.\n",
     );
     common::fact(
         s.path(),
-        "0-salt-and-void",
+        "salt-and-void",
         "tags = [\"condition:made-up\", \"element:void\"]",
     );
     let out = s.path().join("out");
@@ -4166,6 +4136,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         [
             "/",
             "/wheel/",
+            "/wheel/thread/",
             "/wheel/hub/",
             "/wheel/far/",
             "/method/",
@@ -4173,7 +4144,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
             "/colophon/",
             "/install/",
             "/approaches/",
-            "/entries/0-salt-and-void/",
+            "/entries/salt-and-void/",
             "/glossary/#hub",
             "/glossary/#zero-point",
             "/statistics/",
@@ -4183,8 +4154,8 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         out.join("tags/condition/made-up/index.html").is_file() && !index.contains("/tags/"),
         "{index}"
     );
-    let entry = &records[9];
-    assert_eq!(entry["title"], "№ 0 Clearing · Salt & Void");
+    let entry = &records[10];
+    assert_eq!(entry["title"], "№ 0 Clearing · #1 Salt & Void");
     let text = entry["text"].as_str().unwrap();
     // An entry's text is its working's line and its sections' own words:
     // its title, the day it was published and the sections' labels, which
@@ -4194,28 +4165,28 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         "A made-up line. The zero point, \"quoted\" & a < b as text. Made up for the tests. A statement"
     );
     // A page's title is in its record's title alone.
-    assert_eq!(records[2]["title"], "The Hub · The vessel");
+    assert_eq!(records[3]["title"], "The Hub · The vessel");
     assert_eq!(
-        records[2]["text"],
-        "Made up The hub's telling. The apex № 0 Clearing A made-up line. Salt & Void Strength Coming soon"
+        records[3]["text"],
+        "Made up The hub's telling. The apex Clearing Charging № 0 Clearing A made-up line. #1 Salt & Void № 1 Strength"
     );
-    assert_eq!(records[4]["title"], "The method");
+    assert_eq!(records[5]["title"], "The method");
     assert!(
-        !records[4]["text"]
+        !records[5]["text"]
             .as_str()
             .unwrap()
             .starts_with("The method"),
         "{}",
-        records[4]["text"]
-    );
-    assert_eq!(records[5]["title"], "Philosophy");
-    assert!(
         records[5]["text"]
+    );
+    assert_eq!(records[6]["title"], "Philosophy");
+    assert!(
+        records[6]["text"]
             .as_str()
             .unwrap()
             .starts_with("Chora is the receptacle"),
         "{}",
-        records[5]["text"]
+        records[6]["text"]
     );
     // An entry's record carries its tags apart from its text, each as its
     // facet's label, its value as shown and its value as written, in the
@@ -4235,7 +4206,7 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
         "{index}"
     );
     for (i, r) in records.iter().enumerate() {
-        assert!(i == 9 || r.get("tags").is_none(), "{r}");
+        assert!(i == 10 || r.get("tags").is_none(), "{r}");
     }
     for noise in [
         "Active",
@@ -4259,9 +4230,9 @@ fn the_site_is_searched_in_the_browser_from_an_index_of_its_own() {
     // page under its name.
     assert_eq!(records[0]["title"], "A horological grimoire");
     assert_eq!(records[1]["title"], "The Wheel");
-    assert_eq!(records[11]["title"], "Zero point");
+    assert_eq!(records[12]["title"], "Zero point");
     assert_eq!(
-        records[11]["text"],
+        records[12]["text"],
         "Where the Hub begins, and the Wheel returns."
     );
     assert!(index.ends_with("]\n"), "{index}");
@@ -4298,14 +4269,14 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
     // the face reads. No package is offered: the repository keeps none
     // (ADR 0043), and no page in Pujie's library is linked.
     assert!(repo.ends_with(RID));
-    let plain = read("entries/0-salt-and-void/index.html");
+    let plain = read("entries/salt-and-void/index.html");
     assert!(
         plain.contains(
             "<dt>Installation</dt><dd><a href=\"/install/#salt-and-void\">What it reads, and how it reaches a watch</a></dd>"
         ),
         "{plain}"
     );
-    let other = read("entries/1-panthera/index.html");
+    let other = read("entries/panthera/index.html");
     assert!(
         other.contains(
             "<dt>Installation</dt><dd><a href=\"/install/#panthera\">What it reads, and how it reaches a watch</a></dd>"
@@ -4313,8 +4284,8 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
         "{other}"
     );
     for page in [
-        "entries/0-salt-and-void/index.md",
-        "entries/1-panthera/index.md",
+        "entries/salt-and-void/index.md",
+        "entries/panthera/index.md",
     ] {
         assert!(
             read(page).contains(
@@ -4325,10 +4296,10 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
         );
     }
     for page in [
-        "entries/0-salt-and-void/index.html",
-        "entries/0-salt-and-void/index.md",
-        "entries/1-panthera/index.html",
-        "entries/1-panthera/index.md",
+        "entries/salt-and-void/index.html",
+        "entries/salt-and-void/index.md",
+        "entries/panthera/index.html",
+        "entries/panthera/index.md",
     ] {
         assert!(!read(page).contains(".apk"), "{page} offers a package");
     }
@@ -4367,20 +4338,20 @@ fn an_entry_offers_its_face_for_the_wrist_and_its_link_for_sharing() {
 }
 
 #[test]
-fn with_no_sign_a_cards_sign_takes_the_tradition_its_sets_heading_names() {
+fn with_no_sign_a_cards_sign_takes_its_passs_tradition() {
     let s = site();
     common::parts(
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\nheading = \"Clearing, by solve\"\n[[set.station]]\nname = \"Calcination\"\nseq = 0\nfaces = [\"salt-and-void\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\ntradition = \"Solve\"\n[[pass.station]]\nname = \"Calcination\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n",
             "Told.\n",
         )],
     );
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let (_, card) = card_of(&out, "entries/0-salt-and-void/index.html");
+    let (_, card) = card_of(&out, "entries/salt-and-void/index.html");
     assert!(
         card.contains("sign: Some(\"Solve · Calcination\")"),
         "{card}"
@@ -4434,7 +4405,7 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
     );
     assert!(
         page.contains(
-            "<h2 class=\"label\" id=\"the_faces\">The faces</h2>\n<section class=\"package\" id=\"salt-and-void\"><h3><a href=\"/entries/0-salt-and-void/\"><span class=\"number\">№ 0</span> Clearing · Salt &amp; Void</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock</dd>\n</dl>\n</section>\n<section class=\"package\" id=\"panthera\"><h3><a href=\"/entries/1-panthera/\"><span class=\"number\">№ 1</span> Strength · Panthera</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock, heart rate, steps, and battery</dd>\n</dl>\n</section>\n</section>\n</article>\n",
+            "<h2 class=\"label\" id=\"the_faces\">The faces</h2>\n<section class=\"package\" id=\"salt-and-void\"><h3><a href=\"/entries/salt-and-void/\"><span class=\"number\">№ 0</span> Clearing · <span class=\"number\">#1</span> Salt &amp; Void</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock</dd>\n</dl>\n</section>\n<section class=\"package\" id=\"panthera\"><h3><a href=\"/entries/panthera/\"><span class=\"number\">№ 1</span> Strength · <span class=\"number\">#2</span> Panthera</a></h3>\n<dl class=\"data\">\n<dt>Reads</dt><dd>The clock, heart rate, steps, and battery</dd>\n</dl>\n</section>\n</section>\n</article>\n",
         ),
         "{page}"
     );
@@ -4458,7 +4429,7 @@ fn the_installation_page_states_what_the_packages_and_the_code_hold() {
     let twin = read("install/index.md");
     assert!(
         twin.ends_with(
-            "\n## Every package\n\n- Requires: Wear OS 6 or later (API level 36)\n- Format: Watch Face Format, version 4\n- Code: None\n- Permissions: None declared\n- Signed by: Pujie\n\n## The faces\n\n### [№ 0 Clearing · Salt & Void](/entries/0-salt-and-void/index.md)\n\n- Reads: The clock\n\n### [№ 1 Strength · Panthera](/entries/1-panthera/index.md)\n\n- Reads: The clock, heart rate, steps, and battery\n",
+            "\n## Every package\n\n- Requires: Wear OS 6 or later (API level 36)\n- Format: Watch Face Format, version 4\n- Code: None\n- Permissions: None declared\n- Signed by: Pujie\n\n## The faces\n\n### [№ 0 Clearing · #1 Salt & Void](/entries/salt-and-void/index.md)\n\n- Reads: The clock\n\n### [№ 1 Strength · #2 Panthera](/entries/panthera/index.md)\n\n- Reads: The clock, heart rate, steps, and battery\n",
         ),
         "{twin}"
     );
@@ -4541,10 +4512,10 @@ fn approaches_lists_every_face_by_its_own_address() {
         .find("<h2 class=\"label\">The faces</h2>")
         .unwrap_or_else(|| panic!("the faces' label in {page}"));
     let first = page
-        .find("<a href=\"/faces/salt-and-void/\"><span class=\"number\">№ 0</span> Clearing · Salt &amp; Void</a>")
+        .find("<a href=\"/faces/salt-and-void/\"><span class=\"number\">№ 0</span> Clearing · <span class=\"number\">#1</span> Salt &amp; Void</a>")
         .unwrap_or_else(|| panic!("Salt & Void's address in {page}"));
     let second = page
-        .find("<a href=\"/faces/panthera/\"><span class=\"number\">№ 1</span> Strength · Panthera</a>")
+        .find("<a href=\"/faces/panthera/\"><span class=\"number\">№ 1</span> Strength · <span class=\"number\">#2</span> Panthera</a>")
         .unwrap_or_else(|| panic!("Panthera's address in {page}"));
     assert!(copy < label && label < first && first < second, "{page}");
     // The list items of the page's own content, not the footer's groups.
@@ -4579,8 +4550,8 @@ fn approaches_takes_a_new_entry_unasked_and_heads_a_chords_face_as_installation_
     rendered(s.path(), &out, true);
     let page = fs::read_to_string(out.join("approaches/index.html")).unwrap();
     for part in [
-        "<a href=\"/faces/panthera/\"><span class=\"number\">№ 0</span> Banishing · Panthera</a>",
-        "<a href=\"/faces/cupel/\"><span class=\"number\">№ 3</span> Prāṇa · Cupel</a>",
+        "<a href=\"/faces/panthera/\"><span class=\"number\">№ 0</span> Banishing · <span class=\"number\">#7</span> Panthera</a>",
+        "<a href=\"/faces/cupel/\"><span class=\"number\">№ 3</span> Prāṇa · <span class=\"number\">#4</span> Cupel</a>",
     ] {
         assert!(page.contains(part), "{part:?} in {page}");
     }
@@ -4588,11 +4559,11 @@ fn approaches_takes_a_new_entry_unasked_and_heads_a_chords_face_as_installation_
     assert_eq!(main.matches("<li>").count(), 8, "{page}");
     let twin = fs::read_to_string(out.join("approaches/index.md")).unwrap();
     assert!(
-        twin.contains("- [№ 0 Banishing · Panthera](/faces/panthera/)\n"),
+        twin.contains("- [№ 0 Banishing · #7 Panthera](/faces/panthera/)\n"),
         "{twin}"
     );
     assert!(
-        twin.contains("- [№ 3 Prāṇa · Cupel](/faces/cupel/)\n"),
+        twin.contains("- [№ 3 Prāṇa · #4 Cupel](/faces/cupel/)\n"),
         "{twin}"
     );
 }
@@ -4605,8 +4576,8 @@ fn approaches_offers_the_free_song_and_one_kit_checkout() {
     let read = |path| fs::read_to_string(out.path().join(path)).unwrap();
     let page = read("approaches/index.html");
     let twin = read("approaches/index.md");
-    assert!(page.contains("<a href=\"/entries/2-calx/#song\">White in the Kiln</a>"));
-    assert!(twin.contains("[White in the Kiln](/entries/2-calx/index.md#song)"));
+    assert!(page.contains("<a href=\"/entries/calx/#song\">White in the Kiln</a>"));
+    assert!(twin.contains("[White in the Kiln](/entries/calx/index.md#song)"));
 
     let checkout = twin
         .split_once("[The First Turn](")
@@ -4640,7 +4611,7 @@ fn approaches_offers_the_free_song_and_one_kit_checkout() {
         assert!(approach.contains("$0.93 USD once"));
         assert!(approach.contains("plus any applicable tax"));
         assert!(approach.contains("Each song is free to hear on its entry."));
-        assert!(approach.contains("first seven stations in Wheel order"));
+        assert!(approach.contains("songs of the Wheel's initial opening sequence"));
         assert!(approach.contains("printable listener's guide in PDF and plain text"));
         assert!(approach.contains(self_host));
     }
@@ -4669,7 +4640,7 @@ fn approaches_has_a_twin_and_is_listed() {
     assert_eq!(
         twin,
         format!(
-            "# Approaches\n\n{copy}\n## The faces\n\n- [№ 0 Clearing · Salt & Void](/faces/salt-and-void/)\n- [№ 1 Strength · Panthera](/faces/panthera/)\n"
+            "# Approaches\n\n{copy}\n## The faces\n\n- [№ 0 Clearing · #1 Salt & Void](/faces/salt-and-void/)\n- [№ 1 Strength · #2 Panthera](/faces/panthera/)\n"
         )
     );
 
@@ -4840,14 +4811,14 @@ fn the_statistics_page_lists_every_page_with_a_foot() {
     for (id, addresses, link) in [
         ("home", "/", "/"),
         (
-            "entries-0-salt-and-void",
-            "/entries/0-salt-and-void/ /faces/salt-and-void/",
-            "/entries/0-salt-and-void/",
+            "entries-salt-and-void",
+            "/entries/salt-and-void/ /faces/salt-and-void/",
+            "/entries/salt-and-void/",
         ),
         (
-            "entries-2-meniscus",
-            "/entries/2-meniscus/",
-            "/entries/2-meniscus/",
+            "entries-meniscus",
+            "/entries/meniscus/",
+            "/entries/meniscus/",
         ),
         ("statistics", "/statistics/", "/statistics/"),
         ("search", "/search/", "/search/"),
@@ -4910,9 +4881,9 @@ fn every_counted_page_has_its_row_and_a_foot_without_a_count() {
     for (file, id, addresses) in [
         ("index.html", "page-home", "/"),
         (
-            "entries/0-salt-and-void/index.html",
-            "page-entries-0-salt-and-void",
-            "/entries/0-salt-and-void/ /faces/salt-and-void/",
+            "entries/salt-and-void/index.html",
+            "page-entries-salt-and-void",
+            "/entries/salt-and-void/ /faces/salt-and-void/",
         ),
         ("search/index.html", "page-search", "/search/"),
         ("statistics/index.html", "page-statistics", "/statistics/"),
@@ -4999,14 +4970,14 @@ fn entry_order(text: &str) -> Vec<String> {
 
 /// The made-up Wheel with chords, in the Wheel's order.
 const CHORD_ORDER: [&str; 8] = [
-    "0-salt-and-void",
-    "0-panthera",
-    "1-datum-zero",
-    "2-tide-basin",
-    "2-meniscus",
-    "2-nadir",
-    "3-cupel",
-    "2-athanor",
+    "salt-and-void",
+    "panthera",
+    "datum-zero",
+    "tide-basin",
+    "meniscus",
+    "nadir",
+    "cupel",
+    "athanor",
 ];
 
 #[test]
@@ -5019,10 +4990,10 @@ fn the_wheels_order_is_the_stations_number_then_casting_order() {
     assert_eq!(entry_order(&llms), CHORD_ORDER, "{llms}");
     let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
     assert_eq!(entry_order(&sitemap), CHORD_ORDER, "{sitemap}");
-    let page = fs::read_to_string(out.join("entries/0-panthera/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/panthera/index.html")).unwrap();
     for part in [
-        "<a rel=\"prev\" href=\"/entries/0-salt-and-void/\">",
-        "<a rel=\"next\" href=\"/entries/1-datum-zero/\">",
+        "<a rel=\"prev\" href=\"/entries/salt-and-void/\">",
+        "<a rel=\"next\" href=\"/entries/datum-zero/\">",
     ] {
         assert!(page.contains(part), "{part:?} in {page}");
     }
@@ -5048,24 +5019,26 @@ fn the_feed_lists_its_items_by_publication_newest_first() {
     assert_eq!(
         ids.iter().map(|i| i[0].as_str()).collect::<Vec<_>>(),
         [
-            "2-nadir",
-            "0-panthera",
-            "2-meniscus",
-            "2-tide-basin",
-            "3-cupel",
-            "1-datum-zero",
-            "0-salt-and-void",
-            "2-athanor"
+            "nadir",
+            "panthera",
+            "meniscus",
+            "tide-basin",
+            "cupel",
+            "datum-zero",
+            "salt-and-void",
+            "athanor"
         ],
         "{feed}"
     );
-    assert!(items[0].contains("<published>2026-11-30T00:00:02Z</published>"));
-    for item in &items[2..4] {
-        assert!(item.contains("<published>2026-11-28T00:00:02Z</published>"));
+    assert!(items[0].contains("<published>2026-11-30T00:00:08Z</published>"));
+    for (item, second) in items[2..4].iter().zip([6, 5]) {
+        assert!(item.contains(&format!(
+            "<published>2026-11-28T00:00:0{second}Z</published>"
+        )));
     }
     let head = &feed[..feed.find("<entry>").unwrap()];
     assert!(
-        head.contains("<updated>2026-11-30T00:00:02Z</updated>"),
+        head.contains("<updated>2026-11-30T00:00:08Z</updated>"),
         "{head}"
     );
 }
@@ -5084,45 +5057,45 @@ fn a_correction_moves_an_items_updated_and_nothing_else_of_its_dates() {
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let before = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
-    common::fact(s.path(), "3-cupel", "corrected = 2026-12-05");
+    common::fact(s.path(), "cupel", "corrected = 2026-12-05");
     let out = s.path().join("out-2");
     rendered(s.path(), &out, true);
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     let after = feed_items(&feed);
-    let (was, is) = (item_of(&before, "3-cupel"), item_of(&after, "3-cupel"));
+    let (was, is) = (item_of(&before, "cupel"), item_of(&after, "cupel"));
     for item in [was, is] {
         assert!(
-            item.contains("<published>2026-11-27T00:00:03Z</published>"),
+            item.contains("<published>2026-11-27T00:00:04Z</published>"),
             "{item}"
         );
         assert!(
-            item.contains("<id>https://escapewheel.org/entries/3-cupel/</id>"),
+            item.contains("<id>https://escapewheel.org/entries/cupel/</id>"),
             "{item}"
         );
     }
     assert!(
-        was.contains("<updated>2026-11-27T00:00:03Z</updated>"),
+        was.contains("<updated>2026-11-27T00:00:04Z</updated>"),
         "{was}"
     );
     assert!(
-        is.contains("<updated>2026-12-05T00:00:03Z</updated>"),
+        is.contains("<updated>2026-12-05T00:00:04Z</updated>"),
         "{is}"
     );
     assert_eq!(before.len(), after.len());
     for (b, a) in before.iter().zip(&after) {
-        if !b.contains("<id>https://escapewheel.org/entries/3-cupel/</id>") {
+        if !b.contains("<id>https://escapewheel.org/entries/cupel/</id>") {
             assert_eq!(b, a);
         }
     }
     let head = &feed[..feed.find("<entry>").unwrap()];
     assert!(
-        head.contains("<updated>2026-12-05T00:00:03Z</updated>"),
+        head.contains("<updated>2026-12-05T00:00:04Z</updated>"),
         "{head}"
     );
 }
 
 #[test]
-fn two_corrected_items_may_bear_one_instant() {
+fn two_entries_corrected_on_one_day_keep_their_own_seconds() {
     let s = site();
     common::chords(s.path());
     let out = s.path().join("out");
@@ -5134,16 +5107,16 @@ fn two_corrected_items_may_bear_one_instant() {
             .collect::<Vec<_>>()
     };
     let was = order(&out);
-    for entry in ["2-tide-basin", "2-meniscus"] {
+    for entry in ["tide-basin", "meniscus"] {
         common::fact(s.path(), entry, "corrected = 2026-12-05");
     }
     let out = s.path().join("out-2");
     rendered(s.path(), &out, true);
     let items = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
-    for slug in ["2-tide-basin", "2-meniscus"] {
+    for (slug, second) in [("tide-basin", 5), ("meniscus", 6)] {
         let item = item_of(&items, slug);
         assert!(
-            item.contains("<updated>2026-12-05T00:00:02Z</updated>"),
+            item.contains(&format!("<updated>2026-12-05T00:00:0{second}Z</updated>")),
             "{item}"
         );
     }
@@ -5154,7 +5127,7 @@ fn two_corrected_items_may_bear_one_instant() {
 fn the_sitemap_dates_a_corrected_entry_by_its_correction() {
     let s = site();
     common::chords(s.path());
-    common::fact(s.path(), "3-cupel", "corrected = 2026-12-05");
+    common::fact(s.path(), "cupel", "corrected = 2026-12-05");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let sitemap = fs::read_to_string(out.join("sitemap.xml")).unwrap();
@@ -5166,13 +5139,13 @@ fn the_sitemap_dates_a_corrected_entry_by_its_correction() {
         let from = rest.find("<lastmod>").unwrap() + 9;
         rest[from..from + 10].to_owned()
     };
-    assert_eq!(lastmod("3-cupel"), "2026-12-05");
+    assert_eq!(lastmod("cupel"), "2026-12-05");
     let tsv = fs::read_to_string(common::repo().join("tools/test/chord/entries.tsv")).unwrap();
     for row in tsv.lines() {
         let row: Vec<&str> = row.split('\t').collect();
-        let slug = format!("{}-{}", row[0], row[1]);
-        if slug != "3-cupel" {
-            assert_eq!(lastmod(&slug), row[3], "{slug}");
+        let slug = row[1];
+        if slug != "cupel" {
+            assert_eq!(lastmod(slug), row[3], "{slug}");
         }
     }
 }
@@ -5181,13 +5154,13 @@ fn the_sitemap_dates_a_corrected_entry_by_its_correction() {
 fn the_item_of_a_face_with_no_station_is_named_and_filed_by_itself() {
     let s = site();
     common::chords(s.path());
-    common::fact(s.path(), "2-athanor", "tags = [\"element:void\"]");
+    common::fact(s.path(), "athanor", "tags = [\"element:void\"]");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let items = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
-    let item = item_of(&items, "2-athanor");
+    let item = item_of(&items, "athanor");
     for part in [
-        "<title>Athanor</title>",
+        "<title>#1 Athanor</title>",
         "<summary>A made-up line of its own.</summary>",
         "<category term=\"element:void\" label=\"Element: void\"/>",
     ] {
@@ -5210,40 +5183,40 @@ fn feed_order(out: &Path) -> Vec<String> {
 fn the_feed_keeps_publications_order_with_a_face_at_no_station() {
     let s = site();
     common::chords(s.path());
-    // Athanor on the day of Datum Zero (№ 1) and Cupel (№ 3): by number
-    // within the day, though it stands last in the Wheel's order.
-    common::published(s.path(), "2-athanor", "2026-11-27");
+    // Athanor (#1) on the day of Datum Zero (#3) and Cupel (#4): within the
+    // day by the Thread, though it stands last in the Wheel's order.
+    common::published(s.path(), "athanor", "2026-11-27");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     assert_eq!(
         feed_order(&out),
         [
-            "2-nadir",
-            "0-panthera",
-            "2-meniscus",
-            "2-tide-basin",
-            "3-cupel",
-            "2-athanor",
-            "1-datum-zero",
-            "0-salt-and-void",
+            "nadir",
+            "panthera",
+            "meniscus",
+            "tide-basin",
+            "cupel",
+            "datum-zero",
+            "athanor",
+            "salt-and-void",
         ]
     );
-    // Athanor on Nadir's day: alike in day and number, it is second in
-    // publication's order, so first in a feed that runs newest first.
-    common::published(s.path(), "2-athanor", "2026-11-30");
+    // Athanor on Nadir's day (#8), which was cast after it, and so stands
+    // first in a feed that runs newest first.
+    common::published(s.path(), "athanor", "2026-11-30");
     let out = s.path().join("out-2");
     rendered(s.path(), &out, true);
     assert_eq!(
         feed_order(&out),
         [
-            "2-athanor",
-            "2-nadir",
-            "0-panthera",
-            "2-meniscus",
-            "2-tide-basin",
-            "3-cupel",
-            "1-datum-zero",
-            "0-salt-and-void",
+            "nadir",
+            "athanor",
+            "panthera",
+            "meniscus",
+            "tide-basin",
+            "cupel",
+            "datum-zero",
+            "salt-and-void",
         ]
     );
 }
@@ -5293,10 +5266,10 @@ fn the_three_cases_of_a_changed_item() {
     rendered(s.path(), &out, true);
     let before = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
     // (b) Cupel, corrected, with one sentence changed.
-    common::fact(s.path(), "3-cupel", "corrected = 2026-12-05");
+    common::fact(s.path(), "cupel", "corrected = 2026-12-05");
     common::write(
         s.path(),
-        "entries/3-cupel/formulation.md",
+        "entries/cupel/formulation.md",
         "Made up again for the tests.\n\n> A statement\n",
     );
     // (c) Tide Basin, corrected, moved from Calcination's list to the
@@ -5310,7 +5283,7 @@ fn the_three_cases_of_a_changed_item() {
     common::apart(
         s.path(),
         &format!(
-            "{}\n[[face]]\nface = \"tide-basin\"\nat = 2\nline = \"Another made-up line.\"\ntext = \"Tide Basin was cast at № 2.\"\nnote = \"Cast at № 2, for Calcination.\"\n",
+            "{}\n[[face]]\nface = \"tide-basin\"\ncast_at = \"calcination\"\nline = \"Another made-up line.\"\ntext = \"Tide Basin was cast for Calcination.\"\nnote = \"Cast for Calcination (№ 2).\"\n",
             fs::read_to_string(dir.join("apart.toml")).unwrap()
         ),
     );
@@ -5330,10 +5303,10 @@ fn the_three_cases_of_a_changed_item() {
     // Its item opened with no "Chord at" line, since it was its station's
     // first face, so its correction changes a sentence too, as one of a
     // face that leaves its station does.
-    common::fact(s.path(), "2-tide-basin", "corrected = 2026-12-05");
+    common::fact(s.path(), "tide-basin", "corrected = 2026-12-05");
     common::write(
         s.path(),
-        "entries/2-tide-basin/formulation.md",
+        "entries/tide-basin/formulation.md",
         "Made up again for the tests.\n\n> A statement\n",
     );
     let out = s.path().join("out-2");
@@ -5341,17 +5314,17 @@ fn the_three_cases_of_a_changed_item() {
     let after = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
     let pair = |slug: &str| (item_of(&before, slug), item_of(&after, slug));
     // (a) An entry untouched gives the same bytes.
-    for slug in ["0-salt-and-void", "0-panthera", "1-datum-zero", "2-athanor"] {
+    for slug in ["salt-and-void", "panthera", "datum-zero", "athanor"] {
         let (was, is) = pair(slug);
         assert_eq!(was, is, "{slug}");
     }
-    let (was, is) = pair("3-cupel");
+    let (was, is) = pair("cupel");
     assert_eq!(
         differing(was, is),
         BTreeSet::from(["updated".to_owned(), "content".to_owned()]),
         "{was}\n{is}"
     );
-    let (was, is) = pair("2-tide-basin");
+    let (was, is) = pair("tide-basin");
     assert_eq!(
         differing(was, is),
         ["title", "category", "summary", "updated", "content"]
@@ -5361,7 +5334,7 @@ fn the_three_cases_of_a_changed_item() {
     );
     // Nadir, published into that chord on a later day, differs in its
     // "Chord at" line alone.
-    let (was, is) = pair("2-nadir");
+    let (was, is) = pair("nadir");
     assert_eq!(
         differing(was, is),
         BTreeSet::from(["content".to_owned()]),
@@ -5371,10 +5344,10 @@ fn the_three_cases_of_a_changed_item() {
     let line = &is[is.find("&lt;p&gt;Chord at").expect(is)..];
     let line = &line[..line.find("&lt;/p&gt;").unwrap()];
     assert!(
-        line.contains("/entries/2-meniscus/") && line.contains("/entries/2-nadir/"),
+        line.contains("/entries/meniscus/") && line.contains("/entries/nadir/"),
         "{line}"
     );
-    assert!(!line.contains("/entries/2-tide-basin/"), "{line}");
+    assert!(!line.contains("/entries/tide-basin/"), "{line}");
 }
 
 #[test]
@@ -5386,12 +5359,12 @@ fn a_feed_item_does_not_change_when_another_face_is_published() {
     rendered(s.path(), &out, true);
     let before = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
     entry(s.path(), 0, "panthera", "Panthera");
-    common::published(s.path(), "0-panthera", "2026-12-02");
+    common::published(s.path(), "panthera", "2026-12-02");
     let out = s.path().join("out-2");
     rendered(s.path(), &out, true);
     let after = feed_items(&fs::read_to_string(out.join("feed.xml")).unwrap());
     assert_eq!(after.len(), 2);
-    assert!(after[0].contains("/entries/0-panthera/"), "{}", after[0]);
+    assert!(after[0].contains("/entries/panthera/"), "{}", after[0]);
     assert_eq!(after[1], before[0]);
 }
 
@@ -5409,18 +5382,18 @@ fn the_doors_face_is_the_newest_by_day_then_station_then_casting() {
     common::chords(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    assert_eq!(door_leads_to(&out), "/entries/2-nadir/");
+    assert_eq!(door_leads_to(&out), "/entries/nadir/");
     // With Nadir a day earlier, Panthera's is the latest day.
-    common::published(s.path(), "2-nadir", "2026-11-28");
+    common::published(s.path(), "nadir", "2026-11-28");
     let out = s.path().join("out-2");
     rendered(s.path(), &out, true);
-    assert_eq!(door_leads_to(&out), "/entries/0-panthera/");
+    assert_eq!(door_leads_to(&out), "/entries/panthera/");
     // Four faces share the latest day: of them the highest station, and of
     // that station the later casting.
-    common::published(s.path(), "0-panthera", "2026-11-28");
+    common::published(s.path(), "panthera", "2026-11-28");
     let out = s.path().join("out-3");
     rendered(s.path(), &out, true);
-    assert_eq!(door_leads_to(&out), "/entries/2-nadir/");
+    assert_eq!(door_leads_to(&out), "/entries/nadir/");
 }
 
 /// Each element of a page whose opening tag begins with `open`, whole, to
@@ -5456,10 +5429,11 @@ fn elements<'a>(page: &'a str, open: &str, tag: &str) -> Vec<&'a str> {
     out
 }
 
-/// Athanor, in the made-up Wheel, was cast at № 2 and has no station: no
-/// page reads that number as its place.
+/// Athanor, in the made-up Wheel, was cast for № 2 and has no station: no
+/// page reads that number as its place, and every page gives its own number
+/// in the Thread.
 #[test]
-fn a_face_with_no_station_bears_no_number() {
+fn a_face_with_no_station_bears_its_own_number_alone() {
     let s = site();
     common::chords(s.path());
     let out = s.path().join("out");
@@ -5473,31 +5447,37 @@ fn a_face_with_no_station_bears_no_number() {
         };
         read += 1;
         for number in [
-            "№ 2 Athanor",
-            "№ 2 Calcination · Athanor",
-            "№ 2</span> Athanor",
-            "№ 2</span> Calcination · Athanor",
+            "№ 2 #1 Athanor",
+            "№ 2 Calcination · #1 Athanor",
+            "№ 2</span> <span class=\"number\">#1</span> Athanor",
+            "№ 2</span> Calcination · <span class=\"number\">#1</span> Athanor",
         ] {
             assert!(!text.contains(number), "{number:?} in {rel}: {text}");
         }
     }
-    for rel in ["feed.xml", "llms.txt", "entries/2-athanor/index.md"] {
+    for rel in ["feed.xml", "llms.txt", "entries/athanor/index.md"] {
         assert!(found.iter().any(|(r, _)| r == rel), "{rel} not rendered");
     }
     assert!(read > 0);
-    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/athanor/index.html")).unwrap();
     assert!(page.contains("<h1>Athanor</h1>"), "{page}");
     let head = &page[..page.find("<h1>").unwrap()];
     assert!(!head.contains("class=\"number\""), "{head}");
     assert!(
-        page.contains("<title>Athanor · escapewheel.org</title>"),
+        head.contains("<div class=\"working-id\">#1</div>"),
+        "{head}"
+    );
+    assert!(
+        page.contains("<title>#1 Athanor · escapewheel.org</title>"),
         "{page}"
     );
     let face = fs::read_to_string(out.join("faces/athanor/index.html")).unwrap();
     assert!(!face.contains('№'), "{face}");
     let approaches = fs::read_to_string(out.join("approaches/index.html")).unwrap();
     assert!(
-        approaches.contains("<li><a href=\"/faces/athanor/\">Athanor</a></li>"),
+        approaches.contains(
+            "<li><a href=\"/faces/athanor/\"><span class=\"number\">#1</span> Athanor</a></li>"
+        ),
         "{approaches}"
     );
 }
@@ -5528,16 +5508,16 @@ fn the_station_it_was_cast_at_shows_nothing_of_it() {
 }
 
 #[test]
-fn the_door_names_a_face_with_no_station_by_its_name_alone() {
+fn the_door_leads_with_a_face_with_no_station() {
     let s = site();
     common::chords(s.path());
-    common::published(s.path(), "2-athanor", "2026-12-05");
+    common::published(s.path(), "athanor", "2026-12-05");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    assert_eq!(door_leads_to(&out), "/entries/2-athanor/");
+    assert_eq!(door_leads_to(&out), "/entries/athanor/");
     let home = fs::read_to_string(out.join("index.html")).unwrap();
     assert!(
-        home.contains("<h2 id=\"latest\"><a href=\"/entries/2-athanor/\">Athanor</a>"),
+        home.contains("<h2 id=\"latest\"><a href=\"/entries/athanor/\">Athanor</a>"),
         "{home}"
     );
 }
@@ -5558,12 +5538,12 @@ fn the_faces_with_no_station_stand_apart_under_the_directory() {
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
     let section = apart_of(&home);
     assert!(
-        section.starts_with("<section class=\"apart\" aria-labelledby=\"station-not-yet-known\">\n<h2 class=\"label\" id=\"station-not-yet-known\">Station not yet known</h2>\n<p>Athanor was cast at № 2 and proved to work something other than its <a class=\"term\" href=\"/glossary/#station\">station</a>.</p>\n<figure class=\"map-face\">\n<a class=\"face-link\" href=\"/entries/2-athanor/\""),
+        section.starts_with("<section class=\"apart\" aria-labelledby=\"station-not-yet-known\">\n<h2 class=\"label\" id=\"station-not-yet-known\">Station not yet known</h2>\n<p>Athanor was cast for <a class=\"term\" href=\"/wheel/hub/#calcination\">Calcination</a> and proved to work something other than its <a class=\"term\" href=\"/glossary/#station\">station</a>.</p>\n<figure class=\"map-face\">\n<a class=\"face-link\" href=\"/entries/athanor/\""),
         "{section}"
     );
     assert!(
         section.contains(
-            "<figcaption><a href=\"/entries/2-athanor/\">Athanor</a></figcaption>\n</figure>"
+            "<figcaption><a href=\"/entries/athanor/\">#1 Athanor</a></figcaption>\n</figure>"
         ),
         "{section}"
     );
@@ -5602,7 +5582,7 @@ fn the_apart_sentence_links_as_the_wheels_copy_does() {
     let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
         .unwrap()
         .replace(
-            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
+            "text = \"Athanor was cast for Calcination and proved to work something other than its station.\"",
             "text = \"Athanor was cast at Calcination and proved to work in another retort.\"",
         );
     common::apart(s.path(), &apart);
@@ -5636,18 +5616,18 @@ fn a_term_links_once_across_the_apart_sentences() {
     let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
         .unwrap()
         .replace(
-            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
+            "text = \"Athanor was cast for Calcination and proved to work something other than its station.\"",
             "text = \"Athanor was cast at Calcination and proved to work in another retort and a crucible.\"",
         );
     common::apart(
         s.path(),
         &format!(
-            "{apart}\n[[face]]\nface = \"thermal\"\nat = 2\nline = \"Another made-up line.\"\ntext = \"Thermal was cast at Calcination and also holds a crucible.\"\nnote = \"Cast at № 2. Its station is not yet known.\"\n"
+            "{apart}\n[[face]]\nface = \"thermal\"\ncast_at = \"calcination\"\nline = \"Another made-up line.\"\ntext = \"Thermal was cast at Calcination and also holds a crucible.\"\nnote = \"Its station is not yet known.\"\n"
         ),
     );
     common::keep(s.path(), "thermal");
     entry(s.path(), 2, "thermal", "Thermal");
-    common::published(s.path(), "2-thermal", "2026-11-24");
+    common::published(s.path(), "thermal", "2026-11-24");
     common::manifest(
         s.path(),
         &[
@@ -5696,12 +5676,12 @@ fn two_faces_cast_at_one_station_stand_each_alone() {
     common::apart(
         s.path(),
         &format!(
-            "{apart}\n[[face]]\nface = \"thermal\"\nat = 2\nline = \"Another made-up line.\"\ntext = \"Thermal was cast at № 2 as well.\"\nnote = \"Cast at № 2. Its station is not yet known.\"\n"
+            "{apart}\n[[face]]\nface = \"thermal\"\ncast_at = \"calcination\"\nline = \"Another made-up line.\"\ntext = \"Thermal was cast for Calcination as well.\"\nnote = \"Its station is not yet known.\"\n"
         ),
     );
     common::keep(s.path(), "thermal");
     entry(s.path(), 2, "thermal", "Thermal");
-    common::published(s.path(), "2-thermal", "2026-11-24");
+    common::published(s.path(), "thermal", "2026-11-24");
     common::manifest(
         s.path(),
         &[
@@ -5724,7 +5704,7 @@ fn two_faces_cast_at_one_station_stand_each_alone() {
     assert_eq!(figures.len(), 2, "{section}");
     for (figure, (slug, name)) in figures
         .iter()
-        .zip([("2-athanor", "Athanor"), ("2-thermal", "Thermal")])
+        .zip([("athanor", "#1 Athanor"), ("thermal", "#9 Thermal")])
     {
         assert!(
             figure.starts_with("<figure class=\"map-face\">"),
@@ -5748,9 +5728,9 @@ fn the_path_runs_through_the_stationed_faces_alone() {
     common::chords(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let cupel = fs::read_to_string(out.join("entries/3-cupel/index.html")).unwrap();
+    let cupel = fs::read_to_string(out.join("entries/cupel/index.html")).unwrap();
     assert!(!cupel.contains("rel=\"next\""), "{cupel}");
-    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/athanor/index.html")).unwrap();
     assert!(!page.contains("rel=\"prev\""), "{page}");
     assert!(!page.contains("rel=\"next\""), "{page}");
     assert_eq!(page.matches("rel=\"up\"").count(), 1, "{page}");
@@ -5765,78 +5745,72 @@ fn the_path_runs_through_the_stationed_faces_alone() {
             continue;
         };
         for step in ["prev", "next"] {
-            let to = format!("rel=\"{step}\" href=\"/entries/2-athanor/\"");
+            let to = format!("rel=\"{step}\" href=\"/entries/athanor/\"");
             assert!(!text.contains(&to), "{to} in {rel}");
         }
     }
 }
 
-/// The line of the key that says where the Wheel stands.
-fn stands_line(home: &str) -> &str {
-    let at = home.find("Where the Wheel stands: ").expect(home);
+/// The line of the key that names the latest working.
+fn latest_line(home: &str) -> &str {
+    let at = home.find("Latest working: ").expect(home);
     &home[at..at + home[at..].find('\n').unwrap()]
 }
 
+/// The key names the last cast, station or none; the dial's hand and the
+/// zone's line keep to the last cast that has a station.
 #[test]
-fn a_face_with_no_station_moves_no_frontier() {
+fn a_later_face_with_no_station_is_the_latest_working_and_moves_no_hand() {
     let s = site();
     common::chords(s.path());
+    let hand = |out: &Path| {
+        let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+        let line = home.split("<line class=\"hand\"").nth(1).unwrap();
+        (home.clone(), line.split("/>").next().unwrap().to_owned())
+    };
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let (home, before) = hand(&out);
+    assert!(
+        latest_line(&home).starts_with("Latest working: <a href=\"/entries/nadir/\">#8 Nadir</a>, at <a href=\"/wheel/hub/#calcination\">№ 2 Calcination</a> (in The Hub · Pass 1)"),
+        "{}",
+        latest_line(&home)
+    );
+    assert!(
+        home.contains("<p class=\"standing\">Latest working: <a href=\"/entries/nadir/\">#8 Nadir</a> at <a href=\"/wheel/hub/#calcination\">№ 2 Calcination</a> · <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a></p>"),
+        "{home}"
+    );
+
     let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml")).unwrap();
     common::apart(
         s.path(),
         &format!(
-            "{apart}\n[[face]]\nface = \"thermal\"\nat = 3\nline = \"Another made-up line.\"\ntext = \"Thermal was cast at № 3.\"\nnote = \"Cast at № 3. Its station is not yet known.\"\n"
+            "{apart}\n[[face]]\nface = \"thermal\"\ncast_at = \"prana\"\nline = \"Another made-up line.\"\ntext = \"Thermal was cast for Prāṇa.\"\nnote = \"Its station is not yet known.\"\n"
         ),
     );
     common::keep(s.path(), "thermal");
     entry(s.path(), 3, "thermal", "Thermal");
-    common::published(s.path(), "3-thermal", "2026-12-05");
-    let mut faces = vec![
-        ("salt-and-void", "Salt & Void"),
-        ("panthera", "Panthera"),
-        ("datum-zero", "Datum Zero"),
-        ("tide-basin", "Tide Basin"),
-        ("meniscus", "Meniscus"),
-        ("nadir", "Nadir"),
-        ("cupel", "Cupel"),
-        ("athanor", "Athanor"),
-        ("thermal", "Thermal"),
-    ];
-    common::manifest(s.path(), &faces);
-    let out = s.path().join("out");
-    rendered(s.path(), &out, true);
-    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    assert!(
-        stands_line(&home).starts_with("Where the Wheel stands: <a href=\"/wheel/hub/#prana\">№ 3 Prāṇa</a>, in The Hub · Pass 1 · <a href=\"/entries/3-cupel/\">Cupel</a>"),
-        "{}",
-        stands_line(&home)
-    );
-    let hub_page = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    assert_eq!(hub_page.matches("Coming soon").count(), 1, "{hub_page}");
-    assert!(
-        cell_of(&hub_page, "dissolution").contains("<span class=\"soon\">Coming soon</span>"),
-        "{hub_page}"
-    );
-    // With Cupel gone, the frontier is Calcination's, though a face cast at
-    // № 3 is kept.
-    fs::remove_dir_all(s.path().join("entries/3-cupel")).unwrap();
-    let prayer = format!("wheel/{}.xml", hash(s.path(), "cupel"));
-    fs::remove_file(s.path().join(prayer)).unwrap();
-    let hub = s.path().join("site/wheel/0-hub.toml");
-    let text = fs::read_to_string(&hub).unwrap();
-    assert!(text.contains("faces = [\"cupel\"]\n"));
-    fs::write(&hub, text.replace("faces = [\"cupel\"]\n", "")).unwrap();
-    faces.retain(|(face, _)| *face != "cupel");
-    common::manifest(s.path(), &faces);
     let out = s.path().join("out-2");
     rendered(s.path(), &out, true);
-    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    let (home, after) = hand(&out);
     assert!(
-        stands_line(&home).starts_with(
-            "Where the Wheel stands: <a href=\"/wheel/hub/#calcination\">№ 2 Calcination</a>"
+        latest_line(&home).starts_with(
+            "Latest working: <a href=\"/entries/thermal/\">#9 Thermal</a> (station not yet known)"
         ),
         "{}",
-        stands_line(&home)
+        latest_line(&home)
+    );
+    assert_eq!(before, after);
+    assert!(
+        home.contains("<p class=\"standing\">Latest working at a station: <a href=\"/entries/nadir/\">#8 Nadir</a> at <a"),
+        "{home}"
+    );
+    let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
+    assert!(
+        twin.contains(
+            "\nLatest working: [#9 Thermal](/entries/thermal/index.md) (station not yet known).\n"
+        ),
+        "{twin}"
     );
 }
 
@@ -5856,8 +5830,7 @@ fn the_wheel_page_is_the_five_zones_directory_with_no_ledger() {
         "class=\"turn",
         "map-faces",
         "class=\"domains\"",
-        "class=\"strand-head",
-        "Coming soon",
+        "class=\"track-head",
     ] {
         assert!(!home.contains(map), "{map:?} in {home}");
     }
@@ -5893,9 +5866,18 @@ fn the_wheel_page_is_the_five_zones_directory_with_no_ledger() {
         zones.find("class=\"zone-hub\"").unwrap() < zones.find("class=\"quarters\"").unwrap(),
         "{zones}"
     );
-    // A zone's page holds its stations, and the directory names none.
-    assert!(!zones.contains("Calcination"), "{zones}");
-    assert!(!zones.contains("/entries/"), "{zones}");
+    // A zone's page holds its stations and faces, and the directory names
+    // none but the latest working's, in one line.
+    let (before, standing) = zones.split_once("<p class=\"standing\">").unwrap();
+    let (standing, after) = standing.split_once("</p>").unwrap();
+    assert!(
+        standing.contains("/entries/nadir/") && standing.contains("Calcination"),
+        "{standing}"
+    );
+    for rest in [before, after] {
+        assert!(!rest.contains("Calcination"), "{zones}");
+        assert!(!rest.contains("/entries/"), "{zones}");
+    }
 }
 
 /// The Wheel's page is searched by the directory's words and the heading of
@@ -5923,20 +5905,26 @@ fn the_wheel_pages_search_record_keeps_the_directory_and_leaves_the_names() {
             .to_owned()
     };
     let wheel = text("/wheel/");
-    // The directory's words, the frontier's line without its station, and
-    // the heading and sentence of the faces with no station.
+    // The directory's words, and the heading and sentence of the faces with
+    // no station, whose names leave it.
     for word in [
         "Lucidity, craft, and discernment",
-        "Standing at",
-        "Pass 1",
         "Station not yet known",
-        "was cast at № 2 and proved to work something other than its station",
+        "was cast for and proved to work something other than its station",
     ] {
         assert!(wheel.contains(word), "{word:?} not in {wheel}");
     }
     // No station's name and no face's name: not in its caption, and not in
     // its sentence, which keeps its other words.
-    for name in ["Prāṇa", "Cupel", "Athanor"] {
+    // The latest working's line is all names, and leaves whole.
+    for name in [
+        "Prāṇa",
+        "Cupel",
+        "Athanor",
+        "Calcination",
+        "Nadir",
+        "Latest working",
+    ] {
         assert!(!wheel.contains(name), "{name:?} in {wheel}");
     }
     // The domain's page holds them in its own record.
@@ -5958,7 +5946,7 @@ fn a_station_the_apart_sentence_names_leaves_the_wheel_pages_search_record() {
     let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
         .unwrap()
         .replace(
-            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
+            "text = \"Athanor was cast for Calcination and proved to work something other than its station.\"",
             "text = \"Athanor was cast at Calcination, but Calcination is distinct from the work of Cu**pel**. See [the full account](/wheel/hub/#calcination) for details, or [the full account of Calcination](/wheel/hub/#calcination) for more.\"",
         );
     common::apart(s.path(), &apart);
@@ -6029,8 +6017,8 @@ fn a_station_the_apart_sentence_names_leaves_the_wheel_pages_search_record() {
     let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
         .unwrap()
         .replace(
-            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
-            "text = \"Athanor was cast at № 2 and its work differs from Ain  Soph and Cu**pel**, as from Ain\\nSoph, from Ain  \\nSoph, and from ain soph.\"",
+            "text = \"Athanor was cast for Calcination and proved to work something other than its station.\"",
+            "text = \"Athanor was cast for its hour and its work differs from Ain  Soph and Cu**pel**, as from Ain\\nSoph, from Ain  \\nSoph, and from ain soph.\"",
         );
     common::apart(s.path(), &apart);
     let out = s.path().join("out-2");
@@ -6096,8 +6084,8 @@ fn a_station_named_in_the_apart_heading_stays_in_it_and_leaves_the_sentence() {
     let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
         .unwrap()
         .replace(
-            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
-            "text = \"Athanor was cast at № 2 and is no Station at all.\"",
+            "text = \"Athanor was cast for Calcination and proved to work something other than its station.\"",
+            "text = \"Athanor was cast for its hour and is no Station at all.\"",
         );
     common::apart(s.path(), &apart);
     let out = s.path().join("out");
@@ -6124,7 +6112,7 @@ fn a_station_named_in_the_apart_heading_stays_in_it_and_leaves_the_sentence() {
     // the name.
     assert!(wheel.contains("Station not yet known"), "{wheel}");
     assert!(
-        wheel.contains("was cast at № 2 and is no") && wheel.contains("at all."),
+        wheel.contains("was cast for its hour and is no") && wheel.contains("at all."),
         "{wheel}"
     );
     assert!(!wheel.contains("no Station"), "{wheel}");
@@ -6150,7 +6138,7 @@ fn a_station_leaves_the_search_record_by_its_words_not_by_entities_or_marks() {
     let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
         .unwrap()
         .replace(
-            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
+            "text = \"Athanor was cast for Calcination and proved to work something other than its station.\"",
             "text = \"Athanor was cast at Amp. Research & development remain, and \\\"quoted\\\" stays.\"",
         );
     common::apart(s.path(), &apart);
@@ -6189,14 +6177,14 @@ fn a_station_leaves_the_search_record_by_its_words_not_by_entities_or_marks() {
     let apart = fs::read_to_string(common::repo().join("tools/test/chord/apart.toml"))
         .unwrap()
         .replace(
-            "text = \"Athanor was cast at № 2 and proved to work something other than its station.\"",
-            "text = \"Athanor was cast at № 2, near Pr\u{101}\u{1e47}a and Pra\u{304}n\u{323}a, and PRA\u{304}N\u{323}A too, and Pra\u{304}n\u{323}ana stays.\"",
+            "text = \"Athanor was cast for Calcination and proved to work something other than its station.\"",
+            "text = \"Athanor was cast for its hour, near Pr\u{101}\u{1e47}a and Pra\u{304}n\u{323}a, and PRA\u{304}N\u{323}A too, and Pra\u{304}n\u{323}ana stays.\"",
         );
     common::apart(s.path(), &apart);
     let out = s.path().join("out-2");
     rendered(s.path(), &out, true);
     let wheel = record(&out);
-    assert!(wheel.contains("was cast at"), "{wheel}");
+    assert!(wheel.contains("was cast for its hour"), "{wheel}");
     assert!(wheel.contains("stays."), "{wheel}");
     // Only the longer word, which holds the name, keeps its marks.
     let rest = wheel.replace("Pra\u{304}n\u{323}ana", "");
@@ -6213,53 +6201,29 @@ fn a_station_leaves_the_search_record_by_its_words_not_by_entities_or_marks() {
     assert!(wheel.contains("Pra\u{304}n\u{323}ana"), "{wheel}");
 }
 
-/// Where the Wheel stands is named by its station, number first, in the key
-/// and in the one zone it stands in, with that zone's pass.
+/// The latest working is named by its own number, then its station, in the
+/// key and in the one zone its station stands in, with that zone's pass.
 #[test]
-fn the_frontier_is_named_station_first_in_the_key_and_its_zone() {
+fn the_latest_working_is_named_in_the_key_and_in_its_zone() {
     let s = site();
     common::chords(s.path());
     common::quarters(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    // A chord at its station is not named with it: it was cast alone.
     assert!(
-        stands_line(&home).starts_with("Where the Wheel stands: <a href=\"/wheel/hub/#prana\">№ 3 Prāṇa</a>, in The Hub · Pass 1 · <a href=\"/entries/3-cupel/\">Cupel</a>"),
+        latest_line(&home).starts_with("Latest working: <a href=\"/entries/nadir/\">#8 Nadir</a>, at <a href=\"/wheel/hub/#calcination\">№ 2 Calcination</a> (in The Hub · Pass 1)"),
         "{}",
-        stands_line(&home)
+        latest_line(&home)
     );
     let zones = elements(&home, "<section class=\"zones\"", "section");
     let zones = zones[0];
     assert_eq!(zones.matches("class=\"standing\"").count(), 1, "{zones}");
     let hub = &zones[..zones.find("<div class=\"quarters\">").unwrap()];
     assert!(
-        hub.contains("<p class=\"standing\">Standing at <a href=\"/wheel/hub/#prana\">№ 3 Prāṇa</a> · <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a></p>"),
+        hub.contains("<p class=\"standing\">Latest working: <a href=\"/entries/nadir/\">#8 Nadir</a> at <a href=\"/wheel/hub/#calcination\">№ 2 Calcination</a> · <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a></p>"),
         "{hub}"
-    );
-    // A chord at the frontier names each of its faces, joined by a dot.
-    fs::remove_dir_all(s.path().join("entries/3-cupel")).unwrap();
-    let prayer = format!("wheel/{}.xml", hash(s.path(), "cupel"));
-    fs::remove_file(s.path().join(prayer)).unwrap();
-    let hub_toml = s.path().join("site/wheel/0-hub.toml");
-    let text = fs::read_to_string(&hub_toml).unwrap();
-    fs::write(&hub_toml, text.replace("faces = [\"cupel\"]\n", "")).unwrap();
-    let faces: Vec<(&str, &str)> = vec![
-        ("salt-and-void", "Salt & Void"),
-        ("panthera", "Panthera"),
-        ("datum-zero", "Datum Zero"),
-        ("tide-basin", "Tide Basin"),
-        ("meniscus", "Meniscus"),
-        ("nadir", "Nadir"),
-        ("athanor", "Athanor"),
-    ];
-    common::manifest(s.path(), &faces);
-    let out = s.path().join("out-2");
-    rendered(s.path(), &out, true);
-    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
-    assert!(
-        stands_line(&home).starts_with("Where the Wheel stands: <a href=\"/wheel/hub/#calcination\">№ 2 Calcination</a>, in The Hub · Pass 1 · <a href=\"/entries/2-tide-basin/\">Tide Basin</a> · <a href=\"/entries/2-meniscus/\">Meniscus</a> · <a href=\"/entries/2-nadir/\">Nadir</a>"),
-        "{}",
-        stands_line(&home)
     );
 }
 
@@ -6299,7 +6263,7 @@ fn a_quarter_shows_its_seeds_until_its_toml_drops_them() {
     assert!(cell.contains("class=\"theme\""), "{cell}");
 }
 
-/// The Wheel's twin holds what the directory does: where the Wheel stands,
+/// The Wheel's twin holds what the directory does: the latest working,
 /// the five domains in order with their links, aspects, themes and seeds,
 /// and `Station not yet known` last.
 #[test]
@@ -6311,7 +6275,7 @@ fn the_wheel_twin_mirrors_the_directory() {
     rendered(s.path(), &out, true);
     let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
     assert!(
-        twin.starts_with("# The Wheel\n\n## The five domains\n\nThe Wheel stands at № 3 **Prāṇa**, in The Hub · Pass 1: [Cupel](/entries/3-cupel/index.md).\n\n- [The Hub · The vessel and the engine](/wheel/hub/index.md): Spirit. Clearing and ignition\n- [Quarter I · East](/wheel/east/index.md): Air · Dawn. Lucidity, craft, and discernment\n  - Anchor seeds: Raphael; Sarasvatī\n"),
+        twin.starts_with("# The Wheel\n\n## The five domains\n\nLatest working: [#8 Nadir](/entries/nadir/index.md), at № 2 **Calcination** (in The Hub · Pass 1).\n\n- [The Hub · The vessel and the engine](/wheel/hub/index.md): Spirit. Clearing and ignition\n- [Quarter I · East](/wheel/east/index.md): Air · Dawn. Lucidity, craft, and discernment\n  - Anchor seeds: Raphael; Sarasvatī\n"),
         "{twin}"
     );
     let at = |slug: &str| twin.find(&format!("(/wheel/{slug}/index.md)")).unwrap();
@@ -6324,12 +6288,7 @@ fn the_wheel_twin_mirrors_the_directory() {
     );
     // No pass, station or face of a domain; and the section of the faces
     // with no station closes it.
-    for part in [
-        "Pass 1 · The body",
-        "Calcination",
-        "coming soon",
-        "Dissolution",
-    ] {
+    for part in ["Pass 1 · The body", "Banishing", "Prāṇa", "Dissolution"] {
         assert!(!twin.contains(part), "{part:?} in {twin}");
     }
     assert!(twin.contains("\n## Station not yet known\n"), "{twin}");
@@ -6358,7 +6317,7 @@ fn the_dial_draws_nothing_for_a_face_with_no_station() {
     rendered(s.path(), &out, true);
     let with = fs::read_to_string(out.join("wheel/index.html")).unwrap();
     fs::remove_file(s.path().join("site/wheel/apart.toml")).unwrap();
-    fs::remove_dir_all(s.path().join("entries/2-athanor")).unwrap();
+    fs::remove_dir_all(s.path().join("entries/athanor")).unwrap();
     let prayer = format!("wheel/{}.xml", hash(s.path(), "athanor"));
     fs::remove_file(s.path().join(prayer)).unwrap();
     common::manifest(
@@ -6377,6 +6336,7 @@ fn the_dial_draws_nothing_for_a_face_with_no_station() {
     rendered(s.path(), &out, true);
     let without = fs::read_to_string(out.join("wheel/index.html")).unwrap();
     assert_eq!(wheel_figure(&with), wheel_figure(&without));
+    assert!(wheel_figure(&with).contains("#8 Nadir"));
 }
 
 /// An entry page's head, whole.
@@ -6391,29 +6351,29 @@ fn its_head_links_up_to_the_section_and_its_prose_holds_its_line_and_note() {
     common::chords(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/athanor/index.html")).unwrap();
     let head = entry_head(&page);
     assert_eq!(
         head,
-        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/#station-not-yet-known\">Station not yet known</a></nav><h1>Athanor</h1>\n</header>",
+        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/#station-not-yet-known\">Station not yet known</a></nav><div class=\"working-id\">#1</div><h1>Athanor</h1>\n</header>",
     );
     assert_in_order(
         &page,
         &[
             "<div class=\"entry-body\">\n<p class=\"standfirst\">A made-up line of its own.</p>",
-            "<div class=\"apart-note\">\n<p>Cast at № 2, for ",
+            "<div class=\"apart-note\">\n<p>Cast for ",
             "<div class=\"entry-end\">",
             "class=\"published\"",
         ],
     );
     common::write(
         s.path(),
-        "entries/2-athanor/formulation.md",
+        "entries/athanor/formulation.md",
         "> A STATEMENT OF ITS OWN\n\nThe derivation.\n",
     );
     let out = s.path().join("out-2");
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/athanor/index.html")).unwrap();
     assert_in_order(
         &page,
         &[
@@ -6433,12 +6393,12 @@ fn its_note_links_its_first_uses() {
     common::chords(s.path());
     common::write(
         s.path(),
-        "entries/2-athanor/function.md",
+        "entries/athanor/function.md",
         "Calcination burns it.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/athanor/index.html")).unwrap();
     let link = "<a class=\"term\" href=\"/wheel/hub/#calcination\">Calcination</a>";
     let note = &page[page.find("<div class=\"apart-note\">").expect(&page)..];
     let note = &note[..note.find("</div>").unwrap()];
@@ -6457,7 +6417,7 @@ fn its_description_is_its_own_line() {
     common::chords(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/2-athanor/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/athanor/index.html")).unwrap();
     assert!(
         page.contains("<meta name=\"description\" content=\"A made-up line of its own.\">"),
         "{page}"
@@ -6465,7 +6425,7 @@ fn its_description_is_its_own_line() {
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     let item = feed_items(&feed)
         .into_iter()
-        .find(|i| i.contains("/entries/2-athanor/"))
+        .find(|i| i.contains("/entries/athanor/"))
         .unwrap();
     assert!(
         item.contains("<summary>A made-up line of its own.</summary>"),
@@ -6480,7 +6440,7 @@ fn its_card_bears_no_sign() {
     common::chords(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let (_, card) = card_of(&out, "entries/2-athanor/index.html");
+    let (_, card) = card_of(&out, "entries/athanor/index.html");
     assert!(card.contains("sign: None"), "{card}");
 }
 
@@ -6491,10 +6451,10 @@ fn an_entry_head_names_its_station_by_number_above_the_face() {
     entry(s.path(), 1, "marrow", "Marrow");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/1-marrow/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/marrow/index.html")).unwrap();
     assert_eq!(
         entry_head(&page),
-        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / Charging</nav><div class=\"station-id\"><span class=\"number\">№ 1</span> · <a href=\"/wheel/hub/#strength\">Strength</a></div><h1>Marrow</h1>\n</header>"
+        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / Charging</nav><div class=\"station-id\"><span class=\"number\">№ 1</span> · <a href=\"/wheel/hub/#strength\">Strength</a></div><div class=\"working-id\">#1</div><h1>Marrow</h1>\n</header>"
     );
 
     common::two_parts(s.path());
@@ -6502,10 +6462,13 @@ fn an_entry_head_names_its_station_by_number_above_the_face() {
     rendered(s.path(), &out, true);
     for (slug, breadcrumb) in [
         (
-            "1-marrow",
-            "<a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a>",
+            "marrow",
+            "<a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#the-apex\">The apex</a> / Charging",
         ),
-        ("2-panthera", "<a href=\"/wheel/far/\">Quarter I</a>"),
+        (
+            "panthera",
+            "<a href=\"/wheel/far/\">Quarter I</a> / <a href=\"/wheel/far/#pass-1\">Pass 1</a> / Clearing",
+        ),
     ] {
         let page = fs::read_to_string(out.join(format!("entries/{slug}/index.html"))).unwrap();
         assert!(
@@ -6525,11 +6488,11 @@ fn an_entry_twin_opens_on_the_face_with_its_station_in_the_place_line() {
     entry(s.path(), 1, "marrow", "Marrow");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let twin = fs::read_to_string(out.join("entries/1-marrow/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/marrow/index.md")).unwrap();
     assert!(twin.starts_with("# Marrow\n"), "{twin}");
     assert!(
         twin.contains(
-            "\n- Place: [The Hub](/wheel/hub/index.md) / The apex / Charging: № 1 Strength\n"
+            "\n- Thread: #1\n- Place: [The Hub](/wheel/hub/index.md) / The apex / Charging: № 1 Strength\n"
         ),
         "{twin}"
     );
@@ -6540,18 +6503,18 @@ fn a_face_with_no_station_has_no_station_line() {
     let s = site();
     common::apart(
         s.path(),
-        "heading = \"Station not yet known\"\n[[face]]\nface = \"unison\"\nat = 9\nline = \"A made-up line of its own.\"\ntext = \"Unison was cast at № 9.\"\nnote = \"Cast at № 9. Its station is not yet known.\"\n",
+        "heading = \"Station not yet known\"\n[[face]]\nface = \"unison\"\ncast_at = \"strength\"\nline = \"A made-up line of its own.\"\ntext = \"Unison was cast for Strength.\"\nnote = \"Its station is not yet known.\"\n",
     );
     common::keep(s.path(), "unison");
-    entry(s.path(), 9, "unison", "Unison");
+    entry(s.path(), 1, "unison", "Unison");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/9-unison/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/unison/index.html")).unwrap();
     assert_eq!(
         entry_head(&page),
-        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/#station-not-yet-known\">Station not yet known</a></nav><h1>Unison</h1>\n</header>"
+        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/#station-not-yet-known\">Station not yet known</a></nav><div class=\"working-id\">#1</div><h1>Unison</h1>\n</header>"
     );
-    let twin = fs::read_to_string(out.join("entries/9-unison/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/unison/index.md")).unwrap();
     assert!(twin.starts_with("# Unison\n"), "{twin}");
 }
 
@@ -6568,7 +6531,7 @@ fn a_station_name_does_not_enter_its_faces_search_text() {
         .as_array()
         .unwrap()
         .iter()
-        .find(|r| r["path"] == "/entries/1-panthera/")
+        .find(|r| r["path"] == "/entries/panthera/")
         .unwrap();
     let text = record["text"].as_str().unwrap();
     assert!(text.contains("Made up for the tests."), "{text}");
@@ -6577,19 +6540,19 @@ fn a_station_name_does_not_enter_its_faces_search_text() {
 }
 
 #[test]
-fn a_stationed_entrys_head_keeps_its_place_and_name_and_its_path_is_unchanged() {
+fn a_stationed_entrys_head_gives_its_place_and_its_path_follows_the_map() {
     let s = site();
     common::chords(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/3-cupel/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/cupel/index.html")).unwrap();
     assert_eq!(
         entry_head(&page),
-        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a> / Charging, by the five vāyus</nav><div class=\"station-id\"><span class=\"number\">№ 3</span> · <a href=\"/wheel/hub/#prana\">Prāṇa</a></div><h1>Cupel</h1>\n</header>"
+        "<header class=\"entry-head\"><nav class=\"place\" aria-label=\"Place\"><a href=\"/wheel/hub/\">The Hub</a> / <a href=\"/wheel/hub/#pass-1-the-body\">Pass 1 · The body</a> / Charging</nav><div class=\"station-id\"><span class=\"number\">№ 3</span> · <a href=\"/wheel/hub/#prana\">Prāṇa</a></div><div class=\"working-id\">#4</div><h1>Cupel</h1>\n</header>"
     );
     assert!(!page.contains("class=\"apart-note\""), "{page}");
     assert!(
-        page.contains("<a rel=\"prev\" href=\"/entries/2-nadir/\"><span class=\"dir\">←</span> Nadir</a><a rel=\"up\" href=\"/wheel/hub/#prana\">"),
+        page.contains("<a rel=\"prev\" href=\"/entries/nadir/\"><span class=\"dir\">←</span> Nadir</a><a rel=\"up\" href=\"/wheel/hub/#prana\">"),
         "{page}"
     );
 }
@@ -6598,7 +6561,7 @@ fn a_stationed_entrys_head_keeps_its_place_and_name_and_its_path_is_unchanged() 
 fn chords_tagged() -> tempfile::TempDir {
     let s = site();
     common::chords(s.path());
-    for entry in ["3-cupel", "2-athanor"] {
+    for entry in ["cupel", "athanor"] {
         common::fact(s.path(), entry, "tags = [\"state:vitality\"]");
     }
     s
@@ -6613,26 +6576,26 @@ fn a_tags_page_sets_a_face_with_no_station_last_under_its_name_and_line() {
     let items = elements(&page, "<li class=\"station", "li");
     assert_eq!(items.len(), 2, "{page}");
     assert!(
-        items[0].contains("<div class=\"what\"><span class=\"name\"><span class=\"number\">№ 3</span> Prāṇa</span><a class=\"entry-link\" href=\"/entries/3-cupel/\">Cupel</a></div>"),
+        items[0].contains("<div class=\"what\"><span class=\"name\"><span class=\"number\">№ 3</span> Prāṇa</span><a class=\"entry-link\" href=\"/entries/cupel/\"><span class=\"number\">#4</span> Cupel</a></div>"),
         "{}",
         items[0]
     );
     assert!(
-        items[1].contains("<div class=\"what\"><a class=\"entry-link name\" href=\"/entries/2-athanor/\">Athanor</a><span class=\"line\">A made-up line of its own.</span></div>"),
+        items[1].contains("<div class=\"what\"><a class=\"entry-link name\" href=\"/entries/athanor/\"><span class=\"number\">#1</span> Athanor</a><span class=\"line\">A made-up line of its own.</span></div>"),
         "{}",
         items[1]
     );
     assert!(!items[1].contains("<span class=\"name\">"), "{}", items[1]);
-    assert!(!items[1].contains("class=\"number\""), "{}", items[1]);
+    assert!(!items[1].contains('№'), "{}", items[1]);
     let twin = fs::read_to_string(out.join("tags/state/vitality/index.md")).unwrap();
     assert!(
-        twin.ends_with("- [Athanor](/entries/2-athanor/index.md): A made-up line of its own.\n"),
+        twin.ends_with("- [#1 Athanor](/entries/athanor/index.md): A made-up line of its own.\n"),
         "{twin}"
     );
 }
 
 #[test]
-fn the_installation_page_heads_it_with_its_name_alone_and_last() {
+fn the_installation_page_heads_it_with_its_number_and_name_and_last() {
     let s = site();
     common::chords(s.path());
     let out = s.path().join("out");
@@ -6640,7 +6603,10 @@ fn the_installation_page_heads_it_with_its_name_alone_and_last() {
     let page = fs::read_to_string(out.join("install/index.html")).unwrap();
     let last = page.rfind("<h3>").unwrap();
     let head = &page[last..last + page[last..].find("</h3>").unwrap() + 5];
-    assert_eq!(head, "<h3><a href=\"/entries/2-athanor/\">Athanor</a></h3>");
+    assert_eq!(
+        head,
+        "<h3><a href=\"/entries/athanor/\"><span class=\"number\">#1</span> Athanor</a></h3>"
+    );
 }
 
 #[test]
@@ -6654,7 +6620,7 @@ fn llms_txt_and_the_sitemap_set_it_last_among_the_entries() {
         let order = entry_order(&text);
         assert_eq!(
             &order[order.len() - 2..],
-            ["3-cupel", "2-athanor"],
+            ["cupel", "athanor"],
             "{rel}: {text}"
         );
     }
@@ -6667,7 +6633,7 @@ fn the_wheels_twin_gives_the_section_after_the_domains() {
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
-    let section = "\n## Station not yet known\n\nAthanor was cast at № 2 and proved to work something other than its station.\n\n- [Athanor](/entries/2-athanor/index.md)\n";
+    let section = "\n## Station not yet known\n\nAthanor was cast for Calcination and proved to work something other than its station.\n\n- [#1 Athanor](/entries/athanor/index.md)\n";
     assert!(twin.ends_with(section), "{twin}");
     // The made-up Wheel's one domain is the Hub.
     let domain = twin.find("- [The Hub · ").expect(&twin);
@@ -6680,13 +6646,14 @@ fn the_entrys_twin_says_what_the_page_says() {
     common::chords(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let twin = fs::read_to_string(out.join("entries/2-athanor/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/athanor/index.md")).unwrap();
     assert!(
-        twin.starts_with("# Athanor\n\nA made-up line of its own.\n\nCast at № 2, for Calcination. Its station in the Wheel is not yet known.\n\n- Place: [Station not yet known](/wheel/index.md)\n"),
+        twin.starts_with("# Athanor\n\nA made-up line of its own.\n\nCast for Calcination (№ 2). Its station in the Wheel is not yet known.\n\n- Thread: #1\n- Place: [Station not yet known](/wheel/index.md)\n"),
         "{twin}"
     );
-    // No number but the one the note itself gives, of where it was cast.
-    let note = "Cast at № 2, for Calcination. Its station in the Wheel is not yet known.";
+    // No station's number but the one the note itself gives, of where it
+    // was cast for.
+    let note = "Cast for Calcination (№ 2). Its station in the Wheel is not yet known.";
     assert!(!twin.replace(note, "").contains('№'), "{twin}");
     assert!(!twin.contains("- Chord:"), "{twin}");
     assert!(twin.ends_with("\n[The Wheel](/wheel/index.md)\n"), "{twin}");
@@ -6694,33 +6661,26 @@ fn the_entrys_twin_says_what_the_page_says() {
 }
 
 #[test]
-fn a_face_cast_behind_the_frontier_moves_neither_the_hand_nor_coming_soon() {
+fn the_latest_working_is_the_last_cast_whatever_its_station_or_its_day() {
     let s = site();
     common::chords(s.path());
-    for (out, nadir) in [("out", None), ("out-2", Some("2026-12-05"))] {
-        if let Some(day) = nadir {
-            common::published(s.path(), "2-nadir", day);
+    // Cupel (#4) stands further round the Map than Nadir (#8), and may be
+    // published after it; the last cast is Nadir either way.
+    for (out, cupel) in [("out", None), ("out-2", Some("2026-12-05"))] {
+        if let Some(day) = cupel {
+            common::published(s.path(), "cupel", day);
         }
         let out = s.path().join(out);
         rendered(s.path(), &out, true);
         let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
         assert!(
-            home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#prana\">№ 3 Prāṇa</a>, in The Hub · Pass 1 · <a href=\"/entries/3-cupel/\">Cupel</a>"),
+            latest_line(&home)
+                .starts_with("Latest working: <a href=\"/entries/nadir/\">#8 Nadir</a>"),
             "{home}"
-        );
-        // The marker stands on the Hub's page alone, beside Dissolution.
-        assert_eq!(home.matches("Coming soon").count(), 0, "{home}");
-        let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-        assert_eq!(hub.matches("Coming soon").count(), 1, "{hub}");
-        assert!(
-            cell_of(&hub, "dissolution").contains(
-                "<span class=\"name\">Dissolution</span><span class=\"soon\">Coming soon</span>"
-            ),
-            "{hub}"
         );
         let twin = fs::read_to_string(out.join("wheel/index.md")).unwrap();
         assert!(
-            twin.contains("The Wheel stands at № 3 **Prāṇa**, in The Hub · Pass 1: [Cupel](/entries/3-cupel/index.md).\n"),
+            twin.contains("Latest working: [#8 Nadir](/entries/nadir/index.md), at № 2 **Calcination** (in The Hub · Pass 1).\n"),
             "{twin}"
         );
     }
@@ -6768,13 +6728,10 @@ fn a_station_that_holds_a_chord_shows_its_faces_as_one_unit() {
         .skip(1)
         .map(|rest| rest.split('/').next().unwrap())
         .collect();
-    assert_eq!(
-        faces,
-        ["2-tide-basin", "2-meniscus", "2-nadir"],
-        "{calcination}"
-    );
+    assert_eq!(faces, ["tide-basin", "meniscus", "nadir"], "{calcination}");
     assert_eq!(calcination.matches("class=\"face-link\"").count(), 3);
-    // The number stands once, on the station; no face carries it.
+    // The station's number stands once, on the station; each face carries its
+    // own.
     assert_eq!(
         calcination
             .matches("<span class=\"station-num\">№ 2</span>")
@@ -6787,7 +6744,7 @@ fn a_station_that_holds_a_chord_shows_its_faces_as_one_unit() {
     let prana = cell_of(&hub, "prana");
     assert!(
         prana.contains("<span class=\"station-num\">№ 3</span> <span class=\"name\">Prāṇa</span>")
-            && prana.contains("<a class=\"face-name\" href=\"/entries/3-cupel/\">Cupel</a>"),
+            && prana.contains("<a class=\"face-name\" href=\"/entries/cupel/\"><span class=\"number\">#4</span> Cupel</a>"),
         "{prana}"
     );
     assert!(!prana.contains("class=\"faces\""), "{prana}");
@@ -6795,7 +6752,7 @@ fn a_station_that_holds_a_chord_shows_its_faces_as_one_unit() {
     let banishing = cell_of(&hub, "banishing");
     assert_eq!(
         entry_order(banishing),
-        ["0-salt-and-void", "0-panthera"],
+        ["salt-and-void", "panthera"],
         "{banishing}"
     );
     // The Wheel's page sets neither chord: it holds no station.
@@ -6811,7 +6768,7 @@ fn a_chord_is_one_cell_on_its_domains_page_and_the_wheels_page_sets_none() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Clearing\"\nseq = 0\n[[set.station]]\nname = \"Strength\"\nseq = 1\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\n",
             "Told.\n",
         )],
     );
@@ -6821,16 +6778,18 @@ fn a_chord_is_one_cell_on_its_domains_page_and_the_wheels_page_sets_none() {
     rendered(s.path(), &out, true);
     let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
     assert!(
-        hub.contains("<li class=\"station made chord\" id=\"clearing\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Clearing</span></div>"),
+        hub.contains("<li class=\"turn clearing made chord\" id=\"clearing\"><span class=\"track-mark clearing\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Clearing</span><span class=\"track-of\">Clearing</span></div>"),
         "{hub}"
     );
-    for name in ["Salt &amp; Void", "Panthera"] {
+    for (thread, name) in [(1, "Salt &amp; Void"), (2, "Panthera")] {
         assert!(
-            hub.contains(&format!("\">{name}</a></li>")),
+            hub.contains(&format!(
+                "\"><span class=\"number\">#{thread}</span> {name}</a></li>"
+            )),
             "{name} in {hub}"
         );
     }
-    // The Wheel's page names where the Wheel stands, and sets no face.
+    // The Wheel's page names the latest working, and sets no face.
     let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
     assert_eq!(
         home.matches("<figure class=\"map-face").count(),
@@ -6838,7 +6797,7 @@ fn a_chord_is_one_cell_on_its_domains_page_and_the_wheels_page_sets_none() {
         "{home}"
     );
     assert!(
-        home.contains("Where the Wheel stands: <a href=\"/wheel/hub/#clearing\">№ 0 Clearing</a>, in The Hub · <a href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a> · <a href=\"/entries/0-panthera/\">Panthera</a>"),
+        home.contains("Latest working: <a href=\"/entries/panthera/\">#2 Panthera</a>, at <a href=\"/wheel/hub/#clearing\">№ 0 Clearing</a> (in The Hub · Pass 1)"),
         "{home}"
     );
 }
@@ -6847,13 +6806,13 @@ fn a_chord_is_one_cell_on_its_domains_page_and_the_wheels_page_sets_none() {
 fn a_tags_page_lists_faces_each_under_its_station() {
     let s = site();
     common::chords(s.path());
-    for entry in ["2-tide-basin", "2-nadir"] {
+    for entry in ["tide-basin", "nadir"] {
         common::fact(s.path(), entry, "tags = [\"element:earth\"]");
     }
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     let page = fs::read_to_string(out.join("tags/element/earth/index.html")).unwrap();
-    assert_eq!(entry_order(&page), ["2-tide-basin", "2-nadir"], "{page}");
+    assert_eq!(entry_order(&page), ["tide-basin", "nadir"], "{page}");
     assert_eq!(
         page.matches("<li class=\"station made\">").count(),
         2,
@@ -6865,10 +6824,13 @@ fn a_tags_page_lists_faces_each_under_its_station() {
         2,
         "{page}"
     );
-    for (slug, name) in [("2-tide-basin", "Tide Basin"), ("2-nadir", "Nadir")] {
+    for (slug, name) in [
+        ("tide-basin", "#5</span> Tide Basin"),
+        ("nadir", "#8</span> Nadir"),
+    ] {
         assert!(
             page.contains(&format!(
-                "<a class=\"entry-link\" href=\"/entries/{slug}/\">{name}</a>"
+                "<a class=\"entry-link\" href=\"/entries/{slug}/\"><span class=\"number\">{name}</a>"
             )),
             "{page}"
         );
@@ -6880,10 +6842,10 @@ fn a_tags_page_lists_faces_each_under_its_station() {
 fn a_faces_page_shows_its_chord_at_the_head_of_its_facts() {
     let s = site();
     common::chords(s.path());
-    common::fact(s.path(), "2-meniscus", "tags = [\"element:water\"]");
+    common::fact(s.path(), "meniscus", "tags = [\"element:water\"]");
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/2-meniscus/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/meniscus/index.html")).unwrap();
     let body = &page[page.find("<div class=\"entry-end\">\n").unwrap()..];
     // The chord has its own heading; the lists after it stand under Metadata.
     assert!(
@@ -6893,7 +6855,7 @@ fn a_faces_page_shows_its_chord_at_the_head_of_its_facts() {
     let nav = &body[..body.find("</nav>").unwrap()];
     assert_eq!(
         entry_order(nav),
-        ["2-tide-basin", "2-nadir"],
+        ["tide-basin", "nadir"],
         "the page's own face is no link: {nav}"
     );
     let own = nav.find("<li aria-current=\"page\">").unwrap();
@@ -6903,7 +6865,7 @@ fn a_faces_page_shows_its_chord_at_the_head_of_its_facts() {
     );
     assert!(nav.find("Tide Basin").unwrap() < own && own < nav.find("Nadir").unwrap());
     assert!(
-        nav.contains("<a class=\"name\" href=\"/entries/2-tide-basin/\">Tide Basin</a>"),
+        nav.contains("<a class=\"name\" href=\"/entries/tide-basin/\">Tide Basin</a>"),
         "{nav}"
     );
     // The face's data, the tags, and the key follow it, under Metadata.
@@ -6919,17 +6881,17 @@ fn a_faces_page_shows_its_chord_at_the_head_of_its_facts() {
         ],
     );
     // A station's only face has no chord.
-    let cupel = fs::read_to_string(out.join("entries/3-cupel/index.html")).unwrap();
+    let cupel = fs::read_to_string(out.join("entries/cupel/index.html")).unwrap();
     assert!(!cupel.contains("class=\"section chord\""), "{cupel}");
-    let twin = fs::read_to_string(out.join("entries/2-meniscus/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/meniscus/index.md")).unwrap();
     assert!(
-        twin.contains("- Chord: [Tide Basin](/entries/2-tide-basin/index.md), Meniscus, [Nadir](/entries/2-nadir/index.md)\n"),
+        twin.contains("- Chord: [Tide Basin](/entries/tide-basin/index.md), Meniscus, [Nadir](/entries/nadir/index.md)\n"),
         "{twin}"
     );
     let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     let record = index
         .lines()
-        .find(|l| l.contains("\"/entries/2-meniscus/\""))
+        .find(|l| l.contains("\"/entries/meniscus/\""))
         .unwrap();
     assert!(!record.contains("Tide Basin"), "{record}");
 }
@@ -6952,19 +6914,19 @@ fn a_face_published_into_a_chord_says_so_in_the_feed() {
         i[i.find("<content type=\"html\">").unwrap() + 21..].to_owned()
     };
     assert!(
-        content("0-panthera").starts_with("&lt;p&gt;Chord at &lt;a href=&quot;https://escapewheel.org/wheel/hub/#banishing&quot;&gt;Banishing&lt;/a&gt;: &lt;a href=&quot;https://escapewheel.org/entries/0-salt-and-void/&quot;&gt;Salt &amp;amp; Void&lt;/a&gt; · &lt;a href=&quot;https://escapewheel.org/entries/0-panthera/&quot;&gt;Panthera&lt;/a&gt;&lt;/p&gt;"),
+        content("panthera").starts_with("&lt;p&gt;Chord at &lt;a href=&quot;https://escapewheel.org/wheel/hub/#banishing&quot;&gt;Banishing&lt;/a&gt;: &lt;a href=&quot;https://escapewheel.org/entries/salt-and-void/&quot;&gt;Salt &amp;amp; Void&lt;/a&gt; · &lt;a href=&quot;https://escapewheel.org/entries/panthera/&quot;&gt;Panthera&lt;/a&gt;&lt;/p&gt;"),
         "{}",
-        content("0-panthera")
+        content("panthera")
     );
-    let nadir = content("2-nadir");
+    let nadir = content("nadir");
     assert!(nadir.starts_with("&lt;p&gt;Chord at "), "{nadir}");
     let line = &nadir[..nadir.find("&lt;/p&gt;").unwrap()];
     assert_eq!(
         entry_order(line),
-        ["2-tide-basin", "2-meniscus", "2-nadir"],
+        ["tide-basin", "meniscus", "nadir"],
         "{line}"
     );
-    for slug in ["0-salt-and-void", "2-tide-basin", "2-meniscus", "3-cupel"] {
+    for slug in ["salt-and-void", "tide-basin", "meniscus", "cupel"] {
         assert!(!item(slug).contains("Chord at"), "{}", item(slug));
     }
 }
@@ -6974,44 +6936,38 @@ fn an_entry_is_named_by_its_station_first_wherever_it_is_numbered() {
     let s = site();
     common::chords(s.path());
     let entries = [
-        ("3-cupel", "cupel", 3, "Prāṇa", "Cupel"),
-        ("1-datum-zero", "datum-zero", 1, "Strength", "Datum Zero"),
-        (
-            "0-salt-and-void",
-            "salt-and-void",
-            0,
-            "Banishing",
-            "Salt & Void",
-        ),
-        ("0-panthera", "panthera", 0, "Banishing", "Panthera"),
-        ("2-tide-basin", "tide-basin", 2, "Calcination", "Tide Basin"),
-        ("2-meniscus", "meniscus", 2, "Calcination", "Meniscus"),
-        ("2-nadir", "nadir", 2, "Calcination", "Nadir"),
+        ("cupel", 4, 3, "Prāṇa", "Cupel"),
+        ("datum-zero", 3, 1, "Strength", "Datum Zero"),
+        ("salt-and-void", 2, 0, "Banishing", "Salt & Void"),
+        ("panthera", 7, 0, "Banishing", "Panthera"),
+        ("tide-basin", 5, 2, "Calcination", "Tide Basin"),
+        ("meniscus", 6, 2, "Calcination", "Meniscus"),
+        ("nadir", 8, 2, "Calcination", "Nadir"),
     ];
     for (slug, _, _, _, _) in entries {
         common::fact(s.path(), slug, "tags = [\"state:vitality\"]");
     }
     let out = s.path().join("out");
-    for (i, (slug, face, n, station, name)) in entries.into_iter().enumerate() {
+    for (i, (slug, thread, n, station, name)) in entries.into_iter().enumerate() {
         // Make each face newest in turn, so the door exercises both a
         // single-face station and every face in each chord.
         common::published(s.path(), slug, &format!("2026-12-{:02}", i + 1));
         rendered(s.path(), &out, true);
-        let plain = format!("№ {n} {station} · {name}");
+        let plain = format!("№ {n} {station} · #{thread} {name}");
         let escaped = plain.replace('&', "&amp;");
         let html = format!(
-            "<span class=\"number\">№ {n}</span> {station} · {}",
+            "<span class=\"number\">№ {n}</span> {station} · <span class=\"number\">#{thread}</span> {}",
             name.replace('&', "&amp;")
         );
         for rel in [
             format!("entries/{slug}/index.html"),
-            format!("faces/{face}/index.html"),
+            format!("faces/{slug}/index.html"),
         ] {
             let page = fs::read_to_string(out.join(&rel)).unwrap();
             let title = format!("<title>{escaped} · escapewheel.org</title>");
             assert!(page.contains(&title), "{title:?} missing from {rel}");
         }
-        let alone = fs::read_to_string(out.join(format!("faces/{face}/index.html"))).unwrap();
+        let alone = fs::read_to_string(out.join(format!("faces/{slug}/index.html"))).unwrap();
         assert!(
             alone.contains(&format!(
                 "<h1 class=\"alone-name\"><a href=\"/entries/{slug}/\">{html}</a></h1>"
@@ -7040,7 +6996,7 @@ fn an_entry_is_named_by_its_station_first_wherever_it_is_numbered() {
         );
         assert!(
             row.contains(&format!(
-                "<a class=\"entry-link\" href=\"/entries/{slug}/\">{}</a>",
+                "<a class=\"entry-link\" href=\"/entries/{slug}/\"><span class=\"number\">#{thread}</span> {}</a>",
                 name.replace('&', "&amp;")
             )),
             "{row}"
@@ -7052,7 +7008,7 @@ fn an_entry_is_named_by_its_station_first_wherever_it_is_numbered() {
             ),
             (
                 "approaches/index.html",
-                format!("<a href=\"/faces/{face}/\">{html}</a>"),
+                format!("<a href=\"/faces/{slug}/\">{html}</a>"),
             ),
             (
                 "tags/state/vitality/index.md",
@@ -7064,7 +7020,7 @@ fn an_entry_is_named_by_its_station_first_wherever_it_is_numbered() {
             ),
             (
                 "approaches/index.md",
-                format!("- [{plain}](/faces/{face}/)"),
+                format!("- [{plain}](/faces/{slug}/)"),
             ),
             ("feed.xml", format!("<title>{escaped}</title>")),
             (
@@ -7079,15 +7035,15 @@ fn an_entry_is_named_by_its_station_first_wherever_it_is_numbered() {
 }
 
 #[test]
-fn a_face_with_no_station_is_named_alone_everywhere() {
+fn a_face_with_no_station_is_named_by_its_own_number_everywhere() {
     let s = site();
     common::apart(
         s.path(),
-        "heading = \"Station not yet known\"\n[[face]]\nface = \"unison\"\nat = 9\nline = \"A made-up line of its own.\"\ntext = \"Unison was cast at № 9.\"\nnote = \"Cast at № 9. Its station is not yet known.\"\n",
+        "heading = \"Station not yet known\"\n[[face]]\nface = \"unison\"\ncast_at = \"strength\"\nline = \"A made-up line of its own.\"\ntext = \"Unison was cast for Strength.\"\nnote = \"Its station is not yet known.\"\n",
     );
     common::keep(s.path(), "unison");
-    entry(s.path(), 9, "unison", "Unison");
-    common::fact(s.path(), "9-unison", "tags = [\"state:vitality\"]");
+    entry(s.path(), 1, "unison", "Unison");
+    common::fact(s.path(), "unison", "tags = [\"state:vitality\"]");
     common::manifest(s.path(), &[("unison", "Unison")]);
     common::write(
         s.path(),
@@ -7098,46 +7054,46 @@ fn a_face_with_no_station_is_named_alone_everywhere() {
     rendered(s.path(), &out, true);
     for (rel, expected) in [
         (
-            "entries/9-unison/index.html",
-            "<title>Unison · escapewheel.org</title>",
+            "entries/unison/index.html",
+            "<title>#1 Unison · escapewheel.org</title>",
         ),
         (
             "faces/unison/index.html",
-            "<title>Unison · escapewheel.org</title>",
+            "<title>#1 Unison · escapewheel.org</title>",
         ),
         (
             "faces/unison/index.html",
-            "<h1 class=\"alone-name\"><a href=\"/entries/9-unison/\">Unison</a></h1>",
+            "<h1 class=\"alone-name\"><a href=\"/entries/unison/\"><span class=\"number\">#1</span> Unison</a></h1>",
         ),
         (
             "index.html",
-            "<h2 id=\"latest\"><a href=\"/entries/9-unison/\">Unison</a>",
+            "<h2 id=\"latest\"><a href=\"/entries/unison/\">Unison</a>",
         ),
         (
             "tags/state/vitality/index.html",
-            "<a class=\"entry-link name\" href=\"/entries/9-unison/\">Unison</a>",
+            "<a class=\"entry-link name\" href=\"/entries/unison/\"><span class=\"number\">#1</span> Unison</a>",
         ),
         (
             "install/index.html",
-            "<h3><a href=\"/entries/9-unison/\">Unison</a></h3>",
+            "<h3><a href=\"/entries/unison/\"><span class=\"number\">#1</span> Unison</a></h3>",
         ),
         (
             "approaches/index.html",
-            "<a href=\"/faces/unison/\">Unison</a>",
+            "<a href=\"/faces/unison/\"><span class=\"number\">#1</span> Unison</a>",
         ),
         (
             "tags/state/vitality/index.md",
-            "- [Unison](/entries/9-unison/index.md):",
+            "- [#1 Unison](/entries/unison/index.md):",
         ),
         (
             "install/index.md",
-            "### [Unison](/entries/9-unison/index.md)",
+            "### [#1 Unison](/entries/unison/index.md)",
         ),
-        ("approaches/index.md", "- [Unison](/faces/unison/)"),
-        ("feed.xml", "<title>Unison</title>"),
+        ("approaches/index.md", "- [#1 Unison](/faces/unison/)"),
+        ("feed.xml", "<title>#1 Unison</title>"),
         (
             "llms.txt",
-            "- [Unison](https://escapewheel.org/entries/9-unison/index.md):",
+            "- [#1 Unison](https://escapewheel.org/entries/unison/index.md):",
         ),
     ] {
         let page = fs::read_to_string(out.join(rel)).unwrap();
@@ -7148,7 +7104,7 @@ fn a_face_with_no_station_is_named_alone_everywhere() {
     let tags = fs::read_to_string(out.join("tags/state/vitality/index.html")).unwrap();
     let rows = elements(&tags, "<li class=\"station", "li");
     assert_eq!(rows.len(), 1, "{tags}");
-    assert!(!rows[0].contains("class=\"number\""), "{}", rows[0]);
+    assert!(!rows[0].contains('№'), "{}", rows[0]);
 }
 
 #[test]
@@ -7159,28 +7115,28 @@ fn a_shared_number_stands_with_its_stations_name() {
     rendered(s.path(), &out, true);
     let install = fs::read_to_string(out.join("install/index.html")).unwrap();
     for part in [
-        "<h3><a href=\"/entries/0-panthera/\"><span class=\"number\">№ 0</span> Banishing · Panthera</a></h3>",
-        "<h3><a href=\"/entries/3-cupel/\"><span class=\"number\">№ 3</span> Prāṇa · Cupel</a></h3>",
+        "<h3><a href=\"/entries/panthera/\"><span class=\"number\">№ 0</span> Banishing · <span class=\"number\">#7</span> Panthera</a></h3>",
+        "<h3><a href=\"/entries/cupel/\"><span class=\"number\">№ 3</span> Prāṇa · <span class=\"number\">#4</span> Cupel</a></h3>",
     ] {
         assert!(install.contains(part), "{part:?} in {install}");
     }
     let twin = fs::read_to_string(out.join("install/index.md")).unwrap();
     assert!(
-        twin.contains("### [№ 0 Banishing · Panthera](/entries/0-panthera/index.md)"),
+        twin.contains("### [№ 0 Banishing · #7 Panthera](/entries/panthera/index.md)"),
         "{twin}"
     );
-    let calcination = "**Calcination** (Clearing, by solve): [Tide Basin](/entries/2-tide-basin/index.md), [Meniscus](/entries/2-meniscus/index.md), [Nadir](/entries/2-nadir/index.md)";
+    let calcination = "**Calcination** (Clearing): [#5 Tide Basin](/entries/tide-basin/index.md), [#6 Meniscus](/entries/meniscus/index.md), [#8 Nadir](/entries/nadir/index.md)";
     let hub = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
     assert!(hub.contains(calcination), "{hub}");
     let home = fs::read_to_string(out.join("wheel/index.md")).unwrap();
-    // The Wheel's twin names the station the Wheel stands at, number first,
-    // and lists no station of a domain: each domain's twin does.
-    assert!(!home.contains("Calcination"), "{home}");
+    // The Wheel's twin names the latest working's station and lists no other:
+    // each domain's twin does.
+    assert!(!home.contains("Banishing"), "{home}");
 }
 
 /// The entry the entry's-page tests share: the made-up site, its parts, and
 /// an entry for `salt-and-void` at number 0, with the sections given, by file,
-/// each written under `entries/0-salt-and-void/`.
+/// each written under `entries/salt-and-void/`.
 fn entry_with(glossary: Option<&str>, sections: &[(&str, &str)]) -> tempfile::TempDir {
     let s = site();
     common::two_parts(s.path());
@@ -7189,7 +7145,7 @@ fn entry_with(glossary: Option<&str>, sections: &[(&str, &str)]) -> tempfile::Te
     }
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     for (file, text) in sections {
-        common::write(s.path(), &format!("entries/0-salt-and-void/{file}"), text);
+        common::write(s.path(), &format!("entries/salt-and-void/{file}"), text);
     }
     s
 }
@@ -7198,7 +7154,7 @@ fn entry_with(glossary: Option<&str>, sections: &[(&str, &str)]) -> tempfile::Te
 fn entry_page_of(s: &tempfile::TempDir) -> String {
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap()
+    fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap()
 }
 
 /// The section the page has under `anchor`, whole.
@@ -7259,8 +7215,8 @@ fn the_formulation_does_not_repeat_the_statement() {
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     let doc = roxmltree::Document::parse(&feed).unwrap();
     let content = doc
@@ -7315,10 +7271,10 @@ fn a_formulation_of_a_quote_alone_is_not_set() {
     let s = entry_with(None, &[("formulation.md", "> THIS MY WISH ONE BELL\n\n")]);
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(!page.contains("id=\"formulation\""), "{page}");
     assert!(section_of(&page, "statement-of-intent").contains("THIS MY WISH ONE BELL"));
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     assert!(!twin.contains("\n## Formulation\n"), "{twin}");
     assert!(
         twin.contains("\n## Statement of intent\n\n> THIS MY WISH ONE BELL"),
@@ -7353,7 +7309,7 @@ fn an_entry_search_record_holds_its_statement_once() {
             .as_array()
             .unwrap()
             .iter()
-            .find(|r| r["path"] == "/entries/0-salt-and-void/")
+            .find(|r| r["path"] == "/entries/salt-and-void/")
             .unwrap();
         let text = record["text"].as_str().unwrap();
         assert_eq!(text.matches("THIS MY WISH ONE BELL").count(), 1, "{text}");
@@ -7484,7 +7440,7 @@ fn an_entrys_search_text_keeps_every_shown_sections_words_and_the_statement() {
         .as_array()
         .unwrap()
         .iter()
-        .find(|r| r["path"] == "/entries/0-salt-and-void/")
+        .find(|r| r["path"] == "/entries/salt-and-void/")
         .unwrap();
     let text = record["text"].as_str().unwrap();
     // Every section's words are there, in the page's order.
@@ -7545,7 +7501,7 @@ fn the_twin_takes_the_pages_order_whole() {
     let s = whole_entry();
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     assert_in_order(
         &twin,
         &[
@@ -7599,14 +7555,15 @@ fn the_feed_takes_the_same_order_and_keeps_each_items_id_and_dates() {
         content.starts_with("<h2>Statement of intent</h2>\n<blockquote>"),
         "{content}"
     );
-    // The item is as it went out: its id and its dates are the base's.
-    // Its entry was never corrected, so its updated is its published.
+    // An entry with no older address has its own for its id, and its number
+    // on the Thread for its second. It was never corrected, so its updated
+    // is its published.
     assert_eq!(
         atom("id").text().unwrap(),
-        "https://escapewheel.org/entries/0-salt-and-void/"
+        "https://escapewheel.org/entries/salt-and-void/"
     );
-    assert_eq!(atom("published").text().unwrap(), "2026-11-26T00:00:00Z");
-    assert_eq!(atom("updated").text().unwrap(), "2026-11-26T00:00:00Z");
+    assert_eq!(atom("published").text().unwrap(), "2026-11-26T00:00:01Z");
+    assert_eq!(atom("updated").text().unwrap(), "2026-11-26T00:00:01Z");
 }
 
 /// The silent fixture's address under the audio path, as a song's entry
@@ -7627,21 +7584,21 @@ fn songful(lyrics: Option<&str>) -> (tempfile::TempDir, std::path::PathBuf) {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/function.md",
+        "entries/salt-and-void/function.md",
         "What it does.\n",
     );
     common::write(
         s.path(),
-        "entries/0-salt-and-void/synthesis.md",
+        "entries/salt-and-void/synthesis.md",
         "The synthesis.\n",
     );
     // The record of both makings, which no surface shows.
     common::write(
         s.path(),
-        "entries/0-salt-and-void/crafting.md",
+        "entries/salt-and-void/crafting.md",
         "- Symbolic Reduction\n  - Clauses: made up.\n- Horological Transmutation\n  - Palette: made up.\n- Sonic Transmutation\n  - Made up: thetasound.\n",
     );
-    common::song(s.path(), "0-salt-and-void", lyrics);
+    common::song(s.path(), "salt-and-void", lyrics);
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     (s, out)
@@ -7651,7 +7608,7 @@ fn songful(lyrics: Option<&str>) -> (tempfile::TempDir, std::path::PathBuf) {
 /// the body.
 fn song_page(lyrics: Option<&str>) -> (String, String, String) {
     let (_s, out) = songful(lyrics);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     let face = page.find("<div class=\"entry-face\">").unwrap();
     let body = page.find("<div class=\"entry-body\">").unwrap();
     assert!(face < body, "{page}");
@@ -7754,17 +7711,14 @@ fn a_song_leads_to_the_next_song_in_the_wheels_order() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     entry(s.path(), 1, "panthera", "Panthera");
     entry(s.path(), 2, "meniscus", "Meniscus");
-    common::song(s.path(), "0-salt-and-void", Some(LYRICS));
-    common::song(s.path(), "2-meniscus", None);
+    common::song(s.path(), "salt-and-void", Some(LYRICS));
+    common::song(s.path(), "meniscus", None);
     // Each later song has a title of its own, and a third stands after the
     // nearest, so a link names the song it leads to and takes the first.
     common::keep(s.path(), "cupel");
     entry(s.path(), 2, "cupel", "Cupel");
-    common::song(s.path(), "2-cupel", None);
-    for (slug, title) in [
-        ("2-meniscus", "The second song"),
-        ("2-cupel", "The third song"),
-    ] {
+    common::song(s.path(), "cupel", None);
+    for (slug, title) in [("meniscus", "The second song"), ("cupel", "The third song")] {
         let path = s.path().join(format!("entries/{slug}/entry.toml"));
         let facts = fs::read_to_string(&path).unwrap();
         fs::write(&path, facts.replace("A made-up song", title)).unwrap();
@@ -7773,37 +7727,37 @@ fn a_song_leads_to_the_next_song_in_the_wheels_order() {
     rendered(s.path(), &out, false);
     let read = |path: &str| fs::read_to_string(out.join(path)).unwrap();
     // The face between the two has no song, so the link passes over it.
-    let first = read("entries/0-salt-and-void/index.html");
+    let first = read("entries/salt-and-void/index.html");
     assert_in_order(
         &first,
         &[
             "class=\"song-credit\"",
-            "<nav class=\"song-next\" aria-label=\"Next song\">Next song <a href=\"/entries/2-meniscus/#song\">The second song <span class=\"dir\">→</span></a></nav>\n</section>",
+            "<nav class=\"song-next\" aria-label=\"Next song\">Next song <a href=\"/entries/meniscus/#song\">The second song <span class=\"dir\">→</span></a></nav>\n</section>",
             "id=\"lyrics\"",
         ],
     );
     assert_in_order(
-        &read("entries/0-salt-and-void/index.md"),
+        &read("entries/salt-and-void/index.md"),
         &[
             "[The audio, as MP3]",
-            "\nNext song: [The second song](/entries/2-meniscus/index.md#song)\n",
+            "\nNext song: [The second song](/entries/meniscus/index.md#song)\n",
             "## Lyrics",
         ],
     );
     assert!(
-        read("entries/2-meniscus/index.html")
-            .contains("href=\"/entries/2-cupel/#song\">The third song "),
+        read("entries/meniscus/index.html")
+            .contains("href=\"/entries/cupel/#song\">The third song "),
     );
     // song-release reads each song from the twin as built, with the line or
     // without it, and takes nothing of the line.
     for (page, title, lyrics) in [
         (
-            "0-salt-and-void",
+            "salt-and-void",
             "A made-up song",
             Some("One line\nand another\n\nA second stanza"),
         ),
-        ("2-meniscus", "The second song", None),
-        ("2-cupel", "The third song", None),
+        ("meniscus", "The second song", None),
+        ("cupel", "The third song", None),
     ] {
         let twin = read(&format!("entries/{page}/index.md"));
         let song = song_release::entry::song(&twin).unwrap_or_else(|why| panic!("{page}: {why}"));
@@ -7812,7 +7766,7 @@ fn a_song_leads_to_the_next_song_in_the_wheels_order() {
         assert_eq!(song.lyrics.as_deref(), lyrics);
     }
     // A page with no song offers none, and the last song has none after it.
-    for page in ["entries/1-panthera/", "entries/2-cupel/"] {
+    for page in ["entries/panthera/", "entries/cupel/"] {
         for file in ["index.html", "index.md"] {
             let page = read(&format!("{page}{file}"));
             assert!(!page.contains("Next song"), "{page}");
@@ -7896,7 +7850,7 @@ fn the_search_record_of_a_song_holds_its_title_credit_and_lyrics_and_no_fact() {
     let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     let record = index
         .lines()
-        .find(|l| l.contains("\"/entries/0-salt-and-void/\""))
+        .find(|l| l.contains("\"/entries/salt-and-void/\""))
         .unwrap();
     assert_in_order(
         record,
@@ -7934,7 +7888,7 @@ fn a_term_links_at_its_first_use_in_the_pages_new_order() {
     );
     common::song(
         s.path(),
-        "0-salt-and-void",
+        "salt-and-void",
         Some("At the zero point\nand again\n"),
     );
     let page = entry_page_of(&s);
@@ -7956,12 +7910,12 @@ fn moving_the_facts_preserves_their_glossary_links() {
     common::chords(s.path());
     common::write(
         s.path(),
-        "entries/2-meniscus/function.md",
+        "entries/meniscus/function.md",
         "One face of a chord.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/2-meniscus/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/meniscus/index.html")).unwrap();
     let href = "href=\"/glossary/#chord\"";
     assert_eq!(page.matches(href).count(), 1, "{page}");
     assert_in_order(&page, &["id=\"function\"", href, "id=\"metadata\""]);
@@ -7975,16 +7929,16 @@ fn a_face_not_kept_holds_its_song_under_its_empty_well() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nfaces = [\"salt-and-void\"]\n[[set.station]]\nname = \"Melting\"\nseq = 1\nfaces = [\"meniscus\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nfaces = [\"salt-and-void\"]\n[[pass.station]]\nname = \"Melting\"\ntrack = \"charging\"\nfaces = [\"meniscus\"]\n",
             "Told.\n",
         )],
     );
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::unkept_entry(s.path(), 1, "meniscus", "Meniscus");
-    common::song(s.path(), "1-meniscus", None);
+    common::song(s.path(), "meniscus", None);
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/1-meniscus/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/meniscus/index.html")).unwrap();
     assert_in_order(
         &page,
         &[
@@ -8009,10 +7963,10 @@ fn a_face_not_kept_holds_its_song_under_its_empty_well() {
     // Tags alone still have Metadata, even without a kept face or song.
     fs::remove_dir_all(&out).unwrap();
     // Its crafting describes a song, which this entry no longer has.
-    fs::remove_file(s.path().join("entries/1-meniscus/crafting.md")).unwrap();
-    fs::write(s.path().join("entries/1-meniscus/entry.toml"), "number = 1\nname = \"Meniscus\"\nface = \"meniscus\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\ntags = [\"element:water\"]\n").unwrap();
+    fs::remove_file(s.path().join("entries/meniscus/crafting.md")).unwrap();
+    fs::write(s.path().join("entries/meniscus/entry.toml"), "thread = 2\nname = \"Meniscus\"\nface = \"meniscus\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\ntags = [\"element:water\"]\n").unwrap();
     rendered(s.path(), &out, true);
-    let page = fs::read_to_string(out.join("entries/1-meniscus/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/meniscus/index.html")).unwrap();
     let metadata = section_of(&page, "metadata");
     assert!(metadata.contains("<dl class=\"tags\""), "{metadata}");
     for absent in [
@@ -8033,7 +7987,7 @@ fn a_chord_without_kept_faces_or_tags_has_no_empty_metadata_section() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Clearing\"\nseq = 0\nfaces = [\"meniscus\", \"nadir\"]\n",
+            "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\nfaces = [\"meniscus\", \"nadir\"]\n",
             "Told.\n",
         )],
     );
@@ -8041,13 +7995,13 @@ fn a_chord_without_kept_faces_or_tags_has_no_empty_metadata_section() {
     common::unkept_entry(s.path(), 0, "nadir", "Nadir");
     common::write(
         s.path(),
-        "entries/0-meniscus/formulation.md",
+        "entries/meniscus/formulation.md",
         "> A STATEMENT WITHOUT A KEPT FACE\n\nThe derivation.\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
     for (name, statement) in [("meniscus", true), ("nadir", false)] {
-        let page = fs::read_to_string(out.join(format!("entries/0-{name}/index.html"))).unwrap();
+        let page = fs::read_to_string(out.join(format!("entries/{name}/index.html"))).unwrap();
         assert_eq!(
             page.contains("id=\"statement-of-intent\""),
             statement,
@@ -8083,29 +8037,29 @@ fn an_entry_without_a_song_keeps_its_content_and_its_twin_unchanged() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::write(
         s.path(),
-        "entries/0-salt-and-void/function.md",
+        "entries/salt-and-void/function.md",
         "What it does.\n",
     );
     common::write(
         s.path(),
-        "entries/0-salt-and-void/crafting.md",
+        "entries/salt-and-void/crafting.md",
         "The name.\n\n- Symbolic Reduction\n  - Clauses: A B.\n- Horological Transmutation\n  - Palette and material: black (#000000).\n",
     );
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(!page.contains("class=\"provenance\""), "{page}");
     assert!(!page.contains("Horological Transmutation"), "{page}");
     assert!(!page.contains("<details"), "{page}");
     for marker in ["song", "<audio", "Lyrics"] {
         assert!(!page.contains(marker), "{marker} is on the page: {page}");
     }
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     // With no song, its twin keeps the face heading, the station in the
     // place line, the statement where there is one, the sections, and the path.
     assert_eq!(
         twin,
-        "# Salt & Void\n\nA made-up line.\n\n- Place: [The Hub](/wheel/hub/index.md) / The apex / № 0 Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- Installation: [What it reads, and how it reaches a watch](/install/index.md)\n\n<a id=\"function\"></a>\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
+        "# Salt & Void\n\nA made-up line.\n\n- Thread: #1\n- Place: [The Hub](/wheel/hub/index.md) / The apex / Clearing: № 0 Clearing\n- Published: 2026-11-26\n- Code: [watchface.xml](/faces/salt-and-void/watchface.xml) · [faces/salt-and-void/](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/faces/salt-and-void) in the repository\n- Full screen: [escapewheel.org/faces/salt-and-void/](/faces/salt-and-void/)\n- Prayer: [a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/wheel/a7f400dce1226a354bd9c9804d4b24b5034f1b653fa29dd2b5a241d3cfcfc8d4.xml) in the Escape Wheel\n- Installation: [What it reads, and how it reaches a watch](/install/index.md)\n\n<a id=\"function\"></a>\n\n## Function and role\n\nWhat it does.\n\n## Formulation\n\nMade up for the tests.\n\n> A statement\n\n[The Hub · The apex](/wheel/hub/index.md)\n"
     );
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     for marker in ["enclosure", "audio", "Song"] {
@@ -8121,7 +8075,7 @@ fn an_entry_with_a_song_a_chord_tags_and_every_section_holds_one_order() {
     // Function and again in its data list.
     let s = site();
     common::chords(s.path());
-    let e = "0-salt-and-void";
+    let e = "salt-and-void";
     common::fact(
         s.path(),
         e,
@@ -8237,13 +8191,13 @@ fn an_entry_with_a_song_a_chord_tags_and_every_section_holds_one_order() {
 #[test]
 fn a_songs_making_stays_in_the_source_on_every_surface() {
     let (_s, out) = songful(Some(LYRICS));
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     let record = index
         .lines()
-        .find(|l| l.contains("\"/entries/0-salt-and-void/\""))
+        .find(|l| l.contains("\"/entries/salt-and-void/\""))
         .unwrap();
     for (surface, text) in [
         ("page", page.as_str()),
@@ -8279,9 +8233,9 @@ fn no_page_of_the_site_renders_a_details_element() {
         ("reflections.md", "The reflections.\n"),
         ("field-notes.md", "The notes.\n"),
     ] {
-        common::write(s.path(), &format!("entries/0-salt-and-void/{file}"), text);
+        common::write(s.path(), &format!("entries/salt-and-void/{file}"), text);
     }
-    common::song(s.path(), "0-salt-and-void", Some(LYRICS));
+    common::song(s.path(), "salt-and-void", Some(LYRICS));
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
     let mut found = Vec::new();
@@ -8293,7 +8247,7 @@ fn no_page_of_the_site_renders_a_details_element() {
     assert!(
         pages
             .iter()
-            .any(|(name, _)| name == "entries/0-salt-and-void/index.html"),
+            .any(|(name, _)| name == "entries/salt-and-void/index.html"),
         "the entry's page is among them"
     );
     for (name, bytes) in pages {
@@ -8345,12 +8299,12 @@ fn the_page_the_twin_and_the_feed_set_one_order() {
             (s, out)
         };
         let read = |rel: &str| fs::read_to_string(common::asset(&out, rel)).unwrap();
-        let page = read("entries/0-salt-and-void/index.html");
-        let twin = read("entries/0-salt-and-void/index.md");
+        let page = read("entries/salt-and-void/index.html");
+        let twin = read("entries/salt-and-void/index.md");
         let feed = read("feed.xml");
         let item = feed_items(&feed)
             .into_iter()
-            .find(|i| i.contains("<id>https://escapewheel.org/entries/0-salt-and-void/</id>"))
+            .find(|i| i.contains("<id>https://escapewheel.org/entries/salt-and-void/</id>"))
             .unwrap();
         assert_eq!(
             order_on(
@@ -8408,10 +8362,10 @@ fn the_statement_stands_before_the_song_in_the_twin_and_the_feed() {
             "> THIS MY WISH A TEST\n\nIts derivation.\n",
         )],
     );
-    common::song(s.path(), "0-salt-and-void", Some(LYRICS));
+    common::song(s.path(), "salt-and-void", Some(LYRICS));
     let out = s.path().join("out");
     rendered(s.path(), &out, false);
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     assert_in_order(
         &twin,
         &[
@@ -8425,7 +8379,7 @@ fn the_statement_stands_before_the_song_in_the_twin_and_the_feed() {
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     let item = feed_items(&feed)
         .into_iter()
-        .find(|i| i.contains("<id>https://escapewheel.org/entries/0-salt-and-void/</id>"))
+        .find(|i| i.contains("<id>https://escapewheel.org/entries/salt-and-void/</id>"))
         .unwrap();
     assert_in_order(
         &item,
@@ -8443,7 +8397,7 @@ fn the_statement_stands_before_the_song_in_the_twin_and_the_feed() {
 fn a_songs_twin_and_feed_item_carry_it() {
     let (_s, out) = songful(Some(LYRICS));
     let (address, bytes) = song_address();
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     // The Song and its Lyrics stand before the sections, each under its
     // own heading.
     let song = twin
@@ -8476,7 +8430,7 @@ fn a_songs_twin_and_feed_item_carry_it() {
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     let item = feed_items(&feed)
         .into_iter()
-        .find(|i| i.contains("<id>https://escapewheel.org/entries/0-salt-and-void/</id>"))
+        .find(|i| i.contains("<id>https://escapewheel.org/entries/salt-and-void/</id>"))
         .unwrap();
     let enclosure = format!(
         "<link rel=\"enclosure\" type=\"audio/mpeg\" length=\"{bytes}\" href=\"https://escapewheel.org{address}\"/>"
@@ -8692,7 +8646,7 @@ fn every_page_and_asset_names_the_bytes_it_was_built_with() {
     for page in [
         "index.html",
         "404.html",
-        "entries/0-salt-and-void/index.html",
+        "entries/salt-and-void/index.html",
         "faces/salt-and-void/index.html",
         "search/index.html",
     ] {
@@ -8758,16 +8712,16 @@ fn the_method_has_two_anchored_methods_and_sourced_lineage() {
 fn a_wordless_vocalise_stands_under_lyrics_on_every_surface() {
     let vocalise = "Ah oh\nEe ah\n\nOo ah ee\n";
     let (_s, out) = songful(Some(vocalise));
-    let page = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+    let page = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
     assert!(page.contains("id=\"lyrics\">Lyrics</h2>\n<div class=\"lyrics\">\n<p>Ah oh<br />\nEe ah</p>\n<p>Oo ah ee</p>"), "{page}");
-    let twin = fs::read_to_string(out.join("entries/0-salt-and-void/index.md")).unwrap();
+    let twin = fs::read_to_string(out.join("entries/salt-and-void/index.md")).unwrap();
     assert!(twin.contains(&format!("## Lyrics\n\n{vocalise}")), "{twin}");
     let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
     assert!(feed.contains("&lt;h2&gt;Lyrics&lt;/h2&gt;\n&lt;p&gt;Ah oh&lt;br /&gt;\nEe ah&lt;/p&gt;\n&lt;p&gt;Oo ah ee&lt;/p&gt;"), "{feed}");
     let index = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     let record = index
         .lines()
-        .find(|line| line.contains("\"/entries/0-salt-and-void/\""))
+        .find(|line| line.contains("\"/entries/salt-and-void/\""))
         .unwrap();
     assert_in_order(record, &["Ah oh", "Ee ah", "Oo ah ee"]);
 }
@@ -8810,23 +8764,6 @@ fn cell_of<'a>(page: &'a str, id: &str) -> &'a str {
     &page[from..from + 1 + to]
 }
 
-/// The pages of the Wheel's domains, as `(name, html)`, by name.
-fn domain_pages(out: &Path) -> Vec<(String, String)> {
-    let mut pages: Vec<(String, String)> = fs::read_dir(out.join("wheel"))
-        .unwrap()
-        .filter_map(Result::ok)
-        .filter(|e| e.path().is_dir())
-        .map(|e| {
-            (
-                e.file_name().to_string_lossy().into_owned(),
-                fs::read_to_string(e.path().join("index.html")).unwrap(),
-            )
-        })
-        .collect();
-    pages.sort();
-    pages
-}
-
 #[test]
 fn a_station_is_one_cell_whether_it_holds_no_face_one_or_a_chord() {
     let s = site();
@@ -8837,88 +8774,90 @@ fn a_station_is_one_cell_whether_it_holds_no_face_one_or_a_chord() {
 
     // Each station is a list item under its anchor, and the number stands
     // on the station, once, before its name.
-    /// A station: its anchor, class, number, name, strand, and faces by slug and
-    /// name.
+    /// A station: its anchor, class, number, name, track, and faces by slug,
+    /// number and name.
     type Expected<'a> = (
         &'a str,
         &'a str,
-        Option<u32>,
+        u32,
         &'a str,
         &'a str,
-        &'a [(&'a str, &'a str)],
+        &'a [(&'a str, u32, &'a str)],
     );
-    let cells: [Expected; 4] = [
+    let cells: [Expected; 5] = [
         (
             "banishing",
-            "turn a made chord",
-            Some(0),
+            "turn clearing made chord",
+            0,
             "Banishing",
             "Clearing",
             &[
-                ("salt-and-void", "Salt &amp; Void"),
-                ("panthera", "Panthera"),
+                ("salt-and-void", 2, "Salt &amp; Void"),
+                ("panthera", 7, "Panthera"),
             ],
         ),
         (
             "strength",
-            "turn b made",
-            Some(1),
+            "turn charging made",
+            1,
             "Strength",
             "Charging",
-            &[("datum-zero", "Datum Zero")],
+            &[("datum-zero", 3, "Datum Zero")],
         ),
         (
             "calcination",
-            "turn a made chord",
-            Some(2),
+            "turn clearing made chord",
+            2,
             "Calcination",
-            "Clearing, by solve",
+            "Clearing",
             &[
-                ("tide-basin", "Tide Basin"),
-                ("meniscus", "Meniscus"),
-                ("nadir", "Nadir"),
+                ("tide-basin", 5, "Tide Basin"),
+                ("meniscus", 6, "Meniscus"),
+                ("nadir", 8, "Nadir"),
             ],
         ),
         (
             "dissolution",
-            "turn a",
-            None,
+            "turn clearing",
+            4,
             "Dissolution",
-            "Clearing, by solve",
+            "Clearing",
+            &[],
+        ),
+        (
+            "conjunction",
+            "turn third-force",
+            5,
+            "Conjunction",
+            "Third Force",
             &[],
         ),
     ];
-    for (id, class, number, name, strand, faces) in cells {
+    for (id, class, number, name, track, faces) in cells {
         let cell = cell_of(&hub, id);
         assert!(
             cell.starts_with(&format!("<li class=\"{class}\" id=\"{id}\">")),
             "{cell}"
         );
-        let side = if class.starts_with("turn a") {
-            "a"
-        } else {
-            "b"
-        };
+        let mark = class.split(' ').nth(1).unwrap();
         assert!(
             cell.contains(&format!(
-                "<span class=\"breath {side}\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\">"
+                "<span class=\"track-mark {mark}\" aria-hidden=\"true\"></span><div class=\"what\"><div class=\"station-head\">"
             )),
-            "the breath stands in the first column and the head opens the second: {cell}"
+            "the mark stands in the first column and the head opens the second: {cell}"
         );
-        let head = match number {
-            Some(n) => format!(
-                "<span class=\"station-num\">№ {n}</span> <span class=\"name\">{name}</span>"
-            ),
-            None => format!("<span class=\"name\">{name}</span>"),
-        };
+        // A station has its number whether it holds a face or none.
+        let head = format!(
+            "<span class=\"station-num\">№ {number}</span> <span class=\"name\">{name}</span>"
+        );
         assert!(cell.contains(&head), "{head} in {cell}");
-        // The strand is said once, by `.strand-of`, with no colon.
+        // The track is said once, by `.track-of`, with no colon.
         assert!(
-            cell.contains(&format!("<span class=\"strand-of\">{strand}</span>")),
+            cell.contains(&format!("<span class=\"track-of\">{track}</span>")),
             "{cell}"
         );
-        assert_eq!(cell.matches(strand).count(), 1, "{cell}");
-        // The faces: each its linked dial, then its own name with no number.
+        assert_eq!(cell.matches(track).count(), 1, "{cell}");
+        // The faces: each its linked dial, then its own number and name.
         assert_eq!(
             cell.matches("<ul class=\"station-faces\">").count(),
             usize::from(!faces.is_empty()),
@@ -8926,150 +8865,231 @@ fn a_station_is_one_cell_whether_it_holds_no_face_one_or_a_chord() {
         );
         assert_eq!(cell.matches("<a class=\"face-name\"").count(), faces.len());
         assert_eq!(cell.matches("<a class=\"face-link\"").count(), faces.len());
-        for (slug, label) in faces {
+        for (slug, thread, label) in faces {
             let name_at = cell
                 .find(&format!(
-                    "href=\"/entries/{}\">{label}</a>",
-                    entry_slug(cell, slug)
+                    "href=\"/entries/{slug}/\"><span class=\"number\">#{thread}</span> {label}</a>"
                 ))
                 .unwrap_or_else(|| panic!("{slug} named {label} in {cell}"));
             let link_at = cell
-                .find(&format!("<a class=\"face-link\" href=\"/entries/{}\" tabindex=\"-1\" aria-hidden=\"true\">", entry_slug(cell, slug)))
+                .find(&format!("<a class=\"face-link\" href=\"/entries/{slug}/\" tabindex=\"-1\" aria-hidden=\"true\">"))
                 .unwrap_or_else(|| panic!("{slug}'s dial in {cell}"));
             assert!(link_at < name_at, "the dial stands over its name: {cell}");
         }
         // The old forms are gone.
-        for old in ["entry-link", "class=\"faces\"", "class=\"number\""] {
+        for old in ["entry-link", "class=\"faces\"", "breath", "Coming soon"] {
             assert!(!cell.contains(old), "{old} in {cell}");
         }
     }
     assert!(!hub.contains("class=\"ledger faced\""), "{hub}");
 }
 
-/// The entry address, `<n>-<slug>/`, of the face `slug` as a cell links it.
-fn entry_slug(cell: &str, slug: &str) -> String {
-    let at = cell
-        .find(&format!("-{slug}/"))
-        .unwrap_or_else(|| panic!("no entry of {slug} in {cell}"));
-    let from = cell[..at].rfind('/').unwrap() + 1;
-    cell[from..at + slug.len() + 2].to_owned()
-}
-
+/// The Thread sets every published working in the order it was cast, each
+/// with its station and its day; one with no station leads to where the
+/// Wheel's page says so.
 #[test]
-fn a_plain_lists_station_is_the_same_cell_without_a_breath_or_a_strand() {
-    let s = site();
-    common::two_parts(s.path());
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let out = s.path().join("out");
-    rendered(s.path(), &out, true);
-    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    let cell = cell_of(&hub, "clearing");
-    assert!(
-        cell.starts_with("<li class=\"station made\" id=\"clearing\"><div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ 0</span> <span class=\"name\">Clearing</span></div><span class=\"line\">A made-up line.</span><ul class=\"station-faces\">"),
-        "{cell}"
-    );
-    assert!(
-        !cell.contains("breath") && !cell.contains("strand-of"),
-        "{cell}"
-    );
-    assert!(
-        cell.contains(
-            "<a class=\"face-name\" href=\"/entries/0-salt-and-void/\">Salt &amp; Void</a>"
-        ),
-        "{cell}"
-    );
-}
-
-#[test]
-fn an_unmade_station_has_no_number() {
-    let s = site();
-    common::two_parts(s.path());
-    let out = s.path().join("out");
-    rendered(s.path(), &out, true);
-    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    let cell = cell_of(&hub, "strength");
-    assert!(
-        cell.starts_with("<li class=\"station\" id=\"strength\"><div class=\"what\"><div class=\"station-head\"><span class=\"name\">Strength</span></div></div></li>"),
-        "{cell}"
-    );
-    for (_, page) in domain_pages(&out) {
-        assert!(!page.contains("station-num"), "{page}");
-        assert!(!page.contains("station-faces"), "{page}");
-    }
-}
-
-#[test]
-fn coming_soon_stands_beside_the_station_after_the_frontier_by_sequence() {
+fn the_thread_sets_every_working_in_the_order_it_was_cast() {
     let s = site();
     common::chords(s.path());
     let out = s.path().join("out");
     rendered(s.path(), &out, true);
-    // The frontier is № 3, in the Hub; the station of sequence 4 is
-    // Dissolution, there, and the marker stands in its head after its name.
-    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
-    assert!(
-        cell_of(&hub, "dissolution").contains(
-            "<span class=\"name\">Dissolution</span><span class=\"soon\">Coming soon</span>"
-        ),
-        "{hub}"
-    );
-    assert_eq!(hub.matches("Coming soon").count(), 1, "{hub}");
-
-    // The station after the frontier by sequence may stand on another
-    // domain's page, which is the one that carries the marker.
-    // Dissolution leaves the Hub for the east, as Hush: the Hub's pass keeps
-    // its numbers whole, and the next station after the frontier stands on
-    // another domain's page.
-    let hub_at = s.path().join("site/wheel/0-hub.toml");
-    let hub = fs::read_to_string(&hub_at).unwrap();
-    let moved = hub.replace("[[set.station]]\nname = \"Dissolution\"\nseq = 4\n\n", "");
-    assert_ne!(hub, moved);
-    fs::write(hub_at, moved).unwrap();
-    fs::write(
-        s.path().join("site/wheel/1-east.toml"),
-        "label = \"Quarter I\"\nname = \"Far currents\"\nelement = \"Air\"\ntheme = \"Made up\"\n\n[[set]]\n\n[[set.station]]\nname = \"Hush\"\nseq = 4\n\n[[set.station]]\nname = \"Draw\"\nseq = 5\n",
-    )
-    .unwrap();
-    fs::write(
-        s.path().join("site/wheel/1-east.md"),
-        "The east's telling.\n",
-    )
-    .unwrap();
-    let out = s.path().join("out-2");
-    rendered(s.path(), &out, true);
-    let pages = domain_pages(&out);
-    let marked: Vec<&str> = pages
+    let page = fs::read_to_string(out.join("wheel/thread/index.html")).unwrap();
+    let rows = elements(&page, "<li class=\"station", "li");
+    let order: Vec<String> = rows
         .iter()
-        .filter(|(_, p)| p.contains("Coming soon"))
-        .map(|(name, _)| name.as_str())
+        .map(|row| entry_order(row).into_iter().next().unwrap().to_string())
         .collect();
-    assert_eq!(marked, ["east"], "the marker stands on one page alone");
-    let east = &pages.iter().find(|(n, _)| n == "east").unwrap().1;
-    assert_eq!(east.matches("Coming soon").count(), 1, "{east}");
-    assert!(
-        cell_of(east, "hush")
-            .contains("<span class=\"name\">Hush</span><span class=\"soon\">Coming soon</span>"),
-        "{east}"
+    assert_eq!(
+        order,
+        [
+            "athanor",
+            "salt-and-void",
+            "datum-zero",
+            "cupel",
+            "tide-basin",
+            "meniscus",
+            "panthera",
+            "nadir",
+        ],
+        "{page}"
     );
-    assert!(!cell_of(east, "draw").contains("Coming soon"));
-}
-
-#[test]
-fn no_station_is_marked_when_none_carries_the_next_sequence() {
-    let s = site();
-    common::two_parts(s.path());
-    // The frontier is the last station, Water's (2), and Strength, an
-    // unmade station behind it, is not the one after it: none is marked.
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    common::unkept_entry(s.path(), 2, "meniscus", "Meniscus");
-    let out = s.path().join("out");
-    rendered(s.path(), &out, true);
-    let pages = domain_pages(&out);
-    assert!(!pages.is_empty());
-    for (name, page) in pages {
-        assert!(!page.contains("Coming soon"), "{name}: {page}");
+    assert!(
+        rows[0].starts_with("<li class=\"station\"><span><a href=\"/entries/athanor/\">#1 Athanor</a> · <a href=\"/wheel/#station-not-yet-known\">Station not yet known</a> · <time datetime="),
+        "{}",
+        rows[0]
+    );
+    assert!(
+        rows[1].starts_with("<li class=\"station\"><span><a href=\"/entries/salt-and-void/\">#2 Salt &amp; Void</a> · <a href=\"/wheel/hub/#banishing\">№ 0 Banishing</a> · <time datetime="),
+        "{}",
+        rows[1]
+    );
+    let twin = fs::read_to_string(out.join("wheel/thread/index.md")).unwrap();
+    assert!(twin.starts_with("# The Thread\n"), "{twin}");
+    assert_in_order(
+        &twin,
+        &[
+            "\n- [#1 Athanor](/entries/athanor/index.md) · [Station not yet known](/wheel/index.md",
+            "\n- [#2 Salt \\& Void](/entries/salt-and-void/index.md) · [№ 0 Banishing](/wheel/hub/index.md",
+            "\n- [#8 Nadir](/entries/nadir/index.md) · [№ 2 Calcination](/wheel/hub/index.md",
+        ],
+    );
+    // The Wheel's page leads to it, and so do the indexes of the site.
+    let home = fs::read_to_string(out.join("wheel/index.html")).unwrap();
+    assert!(home.contains("href=\"/wheel/thread/\""), "{home}");
+    for rel in ["sitemap.xml", "llms.txt"] {
+        let text = fs::read_to_string(out.join(rel)).unwrap();
+        assert!(text.contains("/wheel/thread/"), "{rel}: {text}");
     }
 }
+
+/// The made-up Wheel with chords as a site that has moved: Banishing has a
+/// page, and it, Nadir, Datum Zero and the first pass each had another
+/// address.
+fn moved() -> tempfile::TempDir {
+    let s = site();
+    common::chords(s.path());
+    let hub = s.path().join("site/wheel/0-hub.toml");
+    let text = fs::read_to_string(&hub).unwrap();
+    let paged = text.replacen(
+        "line = \"A made-up line.\"\n",
+        "line = \"A made-up line.\"\ntext = \"What a made-up station is.\"\n",
+        1,
+    );
+    assert_ne!(text, paged);
+    fs::write(hub, paged).unwrap();
+    common::write(
+        s.path(),
+        "site/redirects.toml",
+        "[[entry]]\nfrom = \"2-nadir\"\nface = \"nadir\"\nlegacy_seq = 2\n\n[[entry]]\nfrom = \"1-datum-zero\"\nface = \"datum-zero\"\nlegacy_seq = 1\n\n[[station]]\nfrom = 0\nstation = \"banishing\"\n\n[[fragment]]\ndomain = \"hub\"\nfrom = \"pass-1-the-first\"\nto = \"pass-1-the-body\"\n",
+    );
+    s
+}
+
+/// A former address leads on by a refresh, names its page as the canonical
+/// one, carries the script that keeps a bookmark, and stands in no index.
+#[test]
+fn a_former_address_leads_to_its_page_and_is_in_no_index() {
+    let s = moved();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let script = common::asset(&out, "assets/redirect.js");
+    let script = script.file_name().unwrap().to_str().unwrap();
+    for (from, to) in [
+        ("/entries/2-nadir/", "/entries/nadir/"),
+        ("/entries/1-datum-zero/", "/entries/datum-zero/"),
+        ("/wheel/stations/0/", "/wheel/stations/banishing/"),
+    ] {
+        let dir = out.join(from.trim_matches('/'));
+        let page = fs::read_to_string(dir.join("index.html")).unwrap();
+        for part in [
+            format!("<meta http-equiv=\"refresh\" content=\"0; url={to}\">"),
+            format!("<script src=\"/assets/{script}\"></script>"),
+            format!("<link rel=\"canonical\" href=\"https://escapewheel.org{to}\">"),
+            "<meta name=\"robots\" content=\"noindex\">".to_owned(),
+            format!("<a href=\"{to}\">"),
+        ] {
+            assert!(page.contains(&part), "{part} in {page}");
+        }
+        let twin = fs::read_to_string(dir.join("index.md")).unwrap();
+        assert!(twin.contains(&format!("({to}index.md)")), "{twin}");
+        assert!(out.join(to.trim_matches('/')).join("index.html").is_file());
+        for index in ["sitemap.xml", "llms.txt"] {
+            let text = fs::read_to_string(out.join(index)).unwrap();
+            assert!(!text.contains(from), "{from} in {index}");
+        }
+        let search = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+        assert!(!search.contains(&format!("\"{from}\"")), "{search}");
+    }
+}
+
+/// The counts of a page that moved are its own with those of the address it
+/// had, which Statistics gives beside it.
+#[test]
+fn statistics_counts_a_former_address_with_its_page() {
+    let s = moved();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let page = fs::read_to_string(out.join("statistics/index.html")).unwrap();
+    for (address, former) in [
+        ("/entries/nadir/ /faces/nadir/", "/entries/2-nadir/"),
+        ("/wheel/stations/banishing/", "/wheel/stations/0/"),
+    ] {
+        assert!(
+            page.contains(&format!(
+                "data-addresses=\"{address}\" data-former=\"{former}\"><th "
+            )),
+            "{page}"
+        );
+    }
+    // A page that never moved has none, and no row is a former address's.
+    assert!(
+        page.contains("data-addresses=\"/entries/cupel/ /faces/cupel/\"><th "),
+        "{page}"
+    );
+    assert_eq!(page.matches(" data-former=").count(), 3, "{page}");
+    assert!(!page.contains("href=\"/entries/2-nadir/\""), "{page}");
+}
+
+/// A reader's feed knows an item by its ID and orders items by their
+/// instants: an entry that moved keeps both, and links its new address.
+#[test]
+fn a_moved_entrys_feed_item_keeps_its_id_and_its_instants() {
+    let s = moved();
+    common::fact(s.path(), "datum-zero", "corrected = 2026-12-05");
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let feed = fs::read_to_string(out.join("feed.xml")).unwrap();
+    let item = |slug: &str| {
+        feed_items(&feed)
+            .into_iter()
+            .find(|i| i.contains(&format!("href=\"https://escapewheel.org/entries/{slug}/\"")))
+            .unwrap_or_else(|| panic!("no item of {slug} in {feed}"))
+    };
+    let nadir = item("nadir");
+    assert!(
+        nadir.contains("<id>https://escapewheel.org/entries/2-nadir/</id>"),
+        "{nadir}"
+    );
+    assert!(nadir.contains("T00:00:02Z</published>"), "{nadir}");
+    // A correction moves the updated instant, on the same second.
+    let datum = item("datum-zero");
+    assert!(
+        datum.contains("<id>https://escapewheel.org/entries/1-datum-zero/</id>"),
+        "{datum}"
+    );
+    assert!(datum.contains("T00:00:01Z</published>"), "{datum}");
+    assert!(
+        datum.contains("<updated>2026-12-05T00:00:01Z</updated>"),
+        "{datum}"
+    );
+    // An entry first published at its present address has its number in the
+    // Thread.
+    let cupel = item("cupel");
+    assert!(
+        cupel.contains("<id>https://escapewheel.org/entries/cupel/</id>"),
+        "{cupel}"
+    );
+    assert!(cupel.contains("T00:00:04Z</published>"), "{cupel}");
+}
+
+/// A bookmark to a pass by its old name still finds the pass.
+#[test]
+fn a_pass_keeps_the_bookmarks_of_its_old_name() {
+    let s = moved();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, true);
+    let hub = fs::read_to_string(out.join("wheel/hub/index.html")).unwrap();
+    assert!(
+        hub.contains("<section class=\"pass\" id=\"pass-1-the-body\">\n<span id=\"pass-1-the-first\"></span><h2 class=\"group\">Pass 1 · The body</h2>"),
+        "{hub}"
+    );
+    let twin = fs::read_to_string(out.join("wheel/hub/index.md")).unwrap();
+    assert!(
+        twin.contains("\n<a id=\"pass-1-the-first\"></a>\n\n## Pass 1 · The body\n"),
+        "{twin}"
+    );
+}
+
 #[test]
 fn destination_metadata_preserves_the_feed_and_glossary_prose_links() {
     let site = site();
@@ -9077,7 +9097,7 @@ fn destination_metadata_preserves_the_feed_and_glossary_prose_links() {
     common::two_parts(root);
     entry(root, 0, "salt-and-void", "Salt & Void");
     entry(root, 1, "panthera", "Panthera");
-    common::song(root, "0-salt-and-void", Some("The keeper sings.\n"));
+    common::song(root, "salt-and-void", Some("The keeper sings.\n"));
     common::glossary(
         root,
         r#"
@@ -9096,19 +9116,19 @@ own = true
     );
     common::write(
         root,
-        "entries/0-salt-and-void/function.md",
+        "entries/salt-and-void/function.md",
         "The dial carrier holds a pulse. A dial carrier can turn.",
     );
     common::write(root, "site/copy/method.md", "The second voice enters.");
     common::write(
         root,
         "site/copy/door.md",
-        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore\n\n---\n\n{{cards: working 0-salt-and-void}}\n",
+        "# Welcome\n\n[The Wheel](/wheel/)\n\n---\n\nMore\n\n---\n\n{{cards: working salt-and-void}}\n",
     );
     let before = root.join("before");
     let after = root.join("after");
     rendered(root, &before, false);
-    let path = "entries/0-salt-and-void/entry.toml";
+    let path = "entries/salt-and-void/entry.toml";
     let entry = fs::read_to_string(root.join(path)).unwrap();
     common::write(
         root,
@@ -9132,7 +9152,7 @@ own = true
         );
     }
     let working = |out: &Path| {
-        let html = fs::read_to_string(out.join("entries/0-salt-and-void/index.html")).unwrap();
+        let html = fs::read_to_string(out.join("entries/salt-and-void/index.html")).unwrap();
         let start = html.find("<main").unwrap();
         let end = html.find("</main>").unwrap();
         html[start..end].to_owned()
@@ -9145,7 +9165,7 @@ own = true
     let home = fs::read_to_string(after.join("index.html")).unwrap();
     assert!(home.contains("A quiet moment. The dial carrier answers the second voice."));
     assert!(fs::read_to_string(after.join("llms.txt")).unwrap().contains(
-        "/entries/0-salt-and-void/index.md): A quiet moment. The dial carrier answers the second voice."
+        "/entries/salt-and-void/index.md): A quiet moment. The dial carrier answers the second voice."
     ));
 }
 

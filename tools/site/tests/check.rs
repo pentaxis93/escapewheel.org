@@ -91,7 +91,7 @@ fn the_apart_file_holds_only_its_fields() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     apart(
         s.path(),
-        "heading = \"Apart\"\n\n[[face]]\nface = \"panthera\"\nat = 1\nline = \"A line.\"\ntext = \"A sentence.\"\nnote = \"A note.\"\ncast = 2026-11-29\n",
+        "heading = \"Apart\"\n\n[[face]]\nface = \"panthera\"\ncast_at = \"strength\"\nline = \"A line.\"\ntext = \"A sentence.\"\nnote = \"A note.\"\ncast = 2026-11-29\n",
     );
     let found = problems(s.path());
     assert!(
@@ -102,7 +102,7 @@ fn the_apart_file_holds_only_its_fields() {
     );
     apart(
         s.path(),
-        "heading = \"Apart\"\n\n[[face]]\nface = \"panthera\"\nat = 1\nline = \"A line.\"\ntext = \"A sentence.\"\n",
+        "heading = \"Apart\"\n\n[[face]]\nface = \"panthera\"\ncast_at = \"strength\"\nline = \"A line.\"\ntext = \"A sentence.\"\n",
     );
     let found = problems(s.path());
     assert!(
@@ -113,8 +113,8 @@ fn the_apart_file_holds_only_its_fields() {
     );
 }
 
-/// The file that names Tide Basin, a face with no station, cast at 1.
-const APART: &str = "heading = \"Station not yet known\"\n\n[[face]]\nface = \"tide-basin\"\nat = 1\nline = \"A line.\"\ntext = \"A sentence.\"\nnote = \"A note.\"\n";
+/// The file that names Tide Basin, a face with no station, cast for Strength.
+const APART: &str = "heading = \"Station not yet known\"\n\n[[face]]\nface = \"tide-basin\"\ncast_at = \"strength\"\nline = \"A line.\"\ntext = \"A sentence.\"\nnote = \"A note.\"\n";
 
 /// Two entries and a third whose face no station lists, named by
 /// `apart.toml`; `cast` leaves it at no station.
@@ -166,23 +166,22 @@ fn a_face_is_named_once_in_the_whole_wheel() {
 }
 
 #[test]
-fn an_apart_face_has_an_entry_of_its_number() {
+fn an_apart_face_has_an_entry() {
     let s = with_apart(&APART.replace("tide-basin", "nadir"));
     has(s.path(), "has no entry in entries/");
-    let s = with_apart(&APART.replace("at = 1", "at = 0"));
-    let found = problems(s.path());
-    assert!(
-        found.iter().any(|p| p.contains("entries/1-tide-basin")
-            && p.contains("its number is 1")
-            && p.contains("as 0")),
-        "{found:#?}"
-    );
 }
 
 #[test]
 fn an_apart_face_was_cast_at_a_station() {
-    let s = with_apart(&APART.replace("at = 1", "at = 4000"));
-    has(s.path(), "no station has seq 4000");
+    for slug in ["1", "no-such-station", ""] {
+        let s = with_apart(&APART.replace("strength", slug));
+        has(
+            s.path(),
+            &format!(
+                "site/wheel/apart.toml: tide-basin was cast at {slug:?}, and no station has that slug"
+            ),
+        );
+    }
 }
 
 #[test]
@@ -234,12 +233,12 @@ fn the_entries_go_in_the_wheels_order_with_the_apart_faces_last() {
     let checked = check(s.path()).unwrap();
     let faces: Vec<&str> = checked.entries.iter().map(|(e, _)| e.pictured()).collect();
     assert_eq!(faces, ["salt-and-void", "panthera", "tide-basin"]);
-    let apart: Vec<Option<u32>> = checked
+    let apart: Vec<Option<&str>> = checked
         .entries
         .iter()
-        .map(|(e, _)| e.apart.as_ref().map(|a| a.at))
+        .map(|(e, _)| e.apart.as_ref().map(|a| a.cast_at.as_str()))
         .collect();
-    assert_eq!(apart, [None, None, Some(1)]);
+    assert_eq!(apart, [None, None, Some("strength")]);
     assert_eq!(checked.apart.unwrap().faces.len(), 1);
 }
 
@@ -268,13 +267,13 @@ fn the_directory_is_named_by_number_and_face() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     fs::rename(
-        s.path().join("entries/0-salt-and-void"),
+        s.path().join("entries/salt-and-void"),
         s.path().join("entries/zero"),
     )
     .unwrap();
     has(
         s.path(),
-        "entries/zero: the directory must be named 0-salt-and-void",
+        "entries/zero: the directory must be named salt-and-void",
     );
 }
 
@@ -297,7 +296,7 @@ fn a_station_lists_its_faces_in_casting_order() {
 fn entry_toml_holds_only_its_facts() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let p = s.path().join("entries/0-salt-and-void/entry.toml");
+    let p = s.path().join("entries/salt-and-void/entry.toml");
     fs::write(
         &p,
         format!("{}mood = \"x\"\n", fs::read_to_string(&p).unwrap()),
@@ -326,7 +325,7 @@ fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
         root,
         &[(
             "0-hub",
-            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[set]]\n\n[[set.station]]\nname = \"Clearing\"\nseq = 0\n\n[[set.station]]\nname = \"Strength\"\nseq = 1\ncaption = \"Its caption.\"\ntext = \"Its account.\"\n\n[[set.station]]\nname = \"Water\"\nseq = 2\n",
+            "label = \"The Hub\"\nname = \"The vessel\"\ntheme = \"Made up\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Clearing\"\ntrack = \"clearing\"\n\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\ncaption = \"Its caption.\"\ntext = \"Its account.\"\n\n[[pass.station]]\nname = \"Water\"\ntrack = \"third-force\"\n",
             "",
         )],
     );
@@ -348,10 +347,10 @@ fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
     let rules = "---\n\nMore workings\n\n---\n\n";
     let welcome = |row: &str| write(root, at, &format!("{greeting}{rules}{row}"));
     for row in [
-        "{{cards: station 1}}",
+        "{{cards: station strength}}",
         "{{cards: quarter east south west north}}\n\n{{cards: domain hub east}}",
-        "{{cards: mix working:0-salt-and-void philosophy:magic-as-technique/meeting-the-integers domain:hub}}",
-        "{{cards: station 1}}\n \n{{cards: station 01}}",
+        "{{cards: mix working:salt-and-void philosophy:magic-as-technique/meeting-the-integers domain:hub}}",
+        "{{cards: station strength}}\n \n{{cards: station strength}}",
     ] {
         welcome(row);
         check(root).unwrap_or_else(|errors| panic!("{row}: {errors:?}"));
@@ -359,7 +358,7 @@ fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
     write(
         root,
         at,
-        &format!("{greeting}{rules}{{{{cards: station 1}}}}").replace('\n', "\r\n"),
+        &format!("{greeting}{rules}{{{{cards: station strength}}}}").replace('\n', "\r\n"),
     );
     check(root).unwrap();
     for (row, error) in [
@@ -368,13 +367,23 @@ fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
         ("{{cards: mix none:1}}", "invalid card row"),
         ("{{cards: mix east}}", "invalid card row"),
         ("{{cards: mix domain:}}", "invalid card row"),
-        ("{{cards: station 1}} extra", "invalid card row"),
-        ("Prose {{cards: station 1}}", "invalid card row"),
-        ("Prose\n{{cards: station 1}}", "blank lines"),
-        ("{{cards: station 1}}\nProse", "blank lines"),
-        ("{{cards: station 1}}\n{{cards: station 1}}", "blank lines"),
-        ("{{cards: station 2}}", "no destination for Station(2)"),
-        ("{{cards: station 1 01}}", "duplicate destination"),
+        ("{{cards: station strength}} extra", "invalid card row"),
+        ("Prose {{cards: station strength}}", "invalid card row"),
+        ("Prose\n{{cards: station strength}}", "blank lines"),
+        ("{{cards: station strength}}\nProse", "blank lines"),
+        (
+            "{{cards: station strength}}\n{{cards: station strength}}",
+            "blank lines",
+        ),
+        (
+            "{{cards: station water}}",
+            "no destination for Station(\"water\")",
+        ),
+        ("{{cards: station 1}}", "no destination for Station(\"1\")"),
+        (
+            "{{cards: station strength strength}}",
+            "duplicate destination",
+        ),
         (
             "{{cards: mix quarter:east domain:east}}",
             "duplicate destination",
@@ -402,14 +411,14 @@ fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
         write(
             root,
             at,
-            &format!("{greeting}{between}{{{{cards: station 1}}}}"),
+            &format!("{greeting}{between}{{{{cards: station strength}}}}"),
         );
         has(root, "card rows belong after the second rule");
     }
     write(
         root,
         at,
-        &format!("---\n\n[The Wheel](/wheel/)\n\n{rules}{{{{cards: station 1}}}}"),
+        &format!("---\n\n[The Wheel](/wheel/)\n\n{rules}{{{{cards: station strength}}}}"),
     );
     check(root).unwrap();
 
@@ -420,13 +429,13 @@ fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
     );
     fs::remove_file(manuscript).unwrap();
     welcome(
-        "{{cards: station 900 0900}}\n\n{{cards: philosophy a}} {{cards: philosophy b}}\n\n{{cards: philosophy a a}}",
+        "{{cards: station nowhere nowhere}}\n\n{{cards: philosophy a}} {{cards: philosophy b}}\n\n{{cards: philosophy a a}}",
     );
     let problems = check(root).err().unwrap();
     for error in [
         "site/copy/philosophy.md: cannot be read",
-        "site/copy/door.md:11: no destination for Station(900)",
-        "site/copy/door.md:11: duplicate destination Station(900)",
+        "site/copy/door.md:11: no destination for Station(\"nowhere\")",
+        "site/copy/door.md:11: duplicate destination Station(\"nowhere\")",
         "site/copy/door.md:13: invalid card row",
         "site/copy/door.md:15: duplicate destination Philosophy",
     ] {
@@ -452,10 +461,10 @@ fn the_welcome_requires_resolvable_card_rows_after_its_two_rules() {
 fn only_known_sections() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    write(s.path(), "entries/0-salt-and-void/notes.md", "x\n");
+    write(s.path(), "entries/salt-and-void/notes.md", "x\n");
     has(
         s.path(),
-        "entries/0-salt-and-void/notes.md: not a section an entry can hold",
+        "entries/salt-and-void/notes.md: not a section an entry can hold",
     );
 }
 
@@ -463,7 +472,7 @@ fn only_known_sections() {
 fn a_second_date_is_a_field_the_schema_does_not_have() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let p = s.path().join("entries/0-salt-and-void/entry.toml");
+    let p = s.path().join("entries/salt-and-void/entry.toml");
     let facts = fs::read_to_string(&p).unwrap();
     fs::write(&p, format!("{facts}worn = 2026-11-01\n")).unwrap();
     has(s.path(), "unknown field `worn`");
@@ -473,19 +482,19 @@ fn a_second_date_is_a_field_the_schema_does_not_have() {
 fn the_day_corrected_is_a_date_alone_no_earlier_than_the_day_published() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    common::fact(s.path(), "0-salt-and-void", "corrected = 2026-12-03");
+    common::fact(s.path(), "salt-and-void", "corrected = 2026-12-03");
     assert_eq!(problems(s.path()), Vec::<String>::new());
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::fact(
         s.path(),
-        "0-salt-and-void",
+        "salt-and-void",
         "corrected = 2026-12-03T10:00:00Z",
     );
     has(s.path(), "corrected must be a date alone");
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    common::fact(s.path(), "0-salt-and-void", "corrected = 2026-11-25");
+    common::fact(s.path(), "salt-and-void", "corrected = 2026-11-25");
     has(s.path(), "corrected is before published");
 }
 
@@ -493,7 +502,7 @@ fn the_day_corrected_is_a_date_alone_no_earlier_than_the_day_published() {
 fn the_day_published_is_a_date_alone() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let p = s.path().join("entries/0-salt-and-void/entry.toml");
+    let p = s.path().join("entries/salt-and-void/entry.toml");
     fs::write(
         &p,
         fs::read_to_string(&p)
@@ -503,7 +512,7 @@ fn the_day_published_is_a_date_alone() {
     .unwrap();
     has(
         s.path(),
-        "entries/0-salt-and-void: published must be a date alone",
+        "entries/salt-and-void: published must be a date alone",
     );
 }
 
@@ -524,7 +533,7 @@ fn an_entry_whose_code_is_not_kept_has_no_face_and_no_prayer() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nfaces = [\"meniscus\"]\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\nfaces = [\"meniscus\"]\n",
             "Told.\n",
         )],
     );
@@ -551,13 +560,13 @@ fn sections_are_text_alone() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     write(
         s.path(),
-        "entries/0-salt-and-void/reflections.md",
+        "entries/salt-and-void/reflections.md",
         "![the face](face.png)\n",
     );
     has(s.path(), "Reflections: it holds an image");
     write(
         s.path(),
-        "entries/0-salt-and-void/reflections.md",
+        "entries/salt-and-void/reflections.md",
         "<div>x</div>\n",
     );
     has(s.path(), "Reflections: it holds raw HTML");
@@ -645,7 +654,7 @@ fn a_face_is_named_plainly() {
     )
     .unwrap();
     fs::rename(
-        s.path().join("entries/0-salt-and-void"),
+        s.path().join("entries/salt-and-void"),
         s.path().join("entries/0-salt&void"),
     )
     .unwrap();
@@ -724,7 +733,7 @@ fn the_door_leads_to_the_wheels_page() {
     write(
         s.path(),
         "site/copy/door.md",
-        "What the Wheel is.\n\n[The first entry](/entries/0-salt-and-void/)\n",
+        "What the Wheel is.\n\n[The first entry](/entries/salt-and-void/)\n",
     );
     has(s.path(), refused);
     write(
@@ -765,13 +774,13 @@ fn the_philosophy_copy_names_its_ideas_in_the_figures_form() {
 /// file, the claim's table header, and the location a problem names.
 const PLACES: [(&str, &str, &str); 2] = [
     (
-        "entries/0-salt-and-void/entry.toml",
+        "entries/salt-and-void/entry.toml",
         "claim",
-        "entries/0-salt-and-void/entry.toml: claim 1",
+        "entries/salt-and-void/entry.toml: claim 1",
     ),
     (
         "site/wheel/1-far.toml",
-        "set.station.claim",
+        "pass.station.claim",
         "site/wheel/1-far.toml: station Water: claim 1",
     ),
 ];
@@ -988,7 +997,7 @@ fn every_stance_rests_on_its_own_ground() {
     }
     // A source's table may stand under its claim.
     let tabled =
-        "stance = \"takes\"\ntext = \"A.\"\n[set.station.claim.source]\ncite = \"C\"\nat = \"A\"";
+        "stance = \"takes\"\ntext = \"A.\"\n[pass.station.claim.source]\ncite = \"C\"\nat = \"A\"";
     assert_eq!(claimed_at(root, PAGELESS, &[tabled]), Vec::<String>::new());
 }
 
@@ -1051,14 +1060,14 @@ fn claims_compute_concepts_lineages_and_lenses() {
     use site::destination::DestinationId;
     let s = claimable();
     let root = s.path();
-    let path = "entries/0-salt-and-void/entry.toml";
+    let path = "entries/salt-and-void/entry.toml";
     let facts = fs::read_to_string(root.join(path)).unwrap();
     let project = |claims: &str| {
         write(root, path, &format!("{facts}{claims}"));
         let checked = check(root).unwrap();
         let page = checked
             .destinations
-            .get(&DestinationId::Working("0-salt-and-void".into()))
+            .get(&DestinationId::Working("salt-and-void".into()))
             .unwrap();
         let concepts: Vec<_> = page.concepts().iter().map(|t| t.name.clone()).collect();
         let lenses: Vec<_> = page.lenses().into_iter().map(str::to_owned).collect();
@@ -1097,16 +1106,16 @@ fn meeting() -> tempfile::TempDir {
     };
     edit(
         "site/wheel/1-far.toml",
-        "seq = 2\n",
-        "seq = 2\nline = \"A line.\"\ntext = \"An account.\"\nclaim = [\n  { stance = \"takes\", terms = [\"Tonos\"], lenses = [\"tension\"], text = \"Held apart.\" },\n  { stance = \"sets-aside\", own = true, lenses = [\"cord\"], text = \"Not tied.\" },\n]\n",
+        "track = \"clearing\"\n",
+        "track = \"clearing\"\nline = \"A line.\"\ntext = \"An account.\"\nclaim = [\n  { stance = \"takes\", terms = [\"Tonos\"], lenses = [\"tension\"], text = \"Held apart.\" },\n  { stance = \"sets-aside\", own = true, lenses = [\"cord\"], text = \"Not tied.\" },\n]\n",
     );
     edit(
         "site/wheel/0-hub.toml",
-        "seq = 0\n",
-        "seq = 0\nclaim = [{ stance = \"extends\", own = true, lenses = [\"cord\"], text = \"No page.\" }]\n",
+        "track = \"clearing\"\n",
+        "track = \"clearing\"\nclaim = [{ stance = \"extends\", own = true, lenses = [\"cord\"], text = \"No page.\" }]\n",
     );
     edit(
-        "entries/0-tryst/entry.toml",
+        "entries/tryst/entry.toml",
         "line =",
         "claim = [\n  { stance = \"takes\", terms = [\"Tonos\"], lenses = [\"tension\"], text = \"Held.\" },\n  { stance = \"extends\", own = true, lenses = [\"cord\"], text = \"Tied.\" },\n]\nline =",
     );
@@ -1134,15 +1143,15 @@ fn claims_meet_on_their_lenses() {
         String::from_utf8(output.stdout).unwrap(),
         "tension (operation): The pull on a cord.\n  \
          Tonos: Claim text.\n  \
-         /entries/0-tryst/ (Tryst), takes: Held.\n  \
-         /wheel/stations/2/ (Water), takes: Held apart.\n"
+         /entries/tryst/ (Tryst), takes: Held.\n  \
+         /wheel/stations/water/ (Water), takes: Held apart.\n"
     );
     // The whole report lists each lens in the order of its id, and a claim
     // that sets aside is listed under its stance.
     let whole = String::from_utf8(lens_report(root, &[]).stdout).unwrap();
     let cord = whole.split_once("\ntension (operation)").unwrap().0;
     assert!(cord.starts_with("cord (motif)"), "{whole}");
-    assert!(cord.contains("/wheel/stations/2/ (Water), sets-aside: Not tied."));
+    assert!(cord.contains("/wheel/stations/water/ (Water), sets-aside: Not tied."));
     assert!(!whole.contains("No page."));
     // Neither the refusal nor the station with no page is a second holder.
     let notices: Vec<_> = check(root)
@@ -1319,7 +1328,7 @@ fn every_entry_has_its_place_in_the_wheel() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     has(
         s.path(),
-        "entries/0-salt-and-void: neither a station nor apart.toml in site/wheel/ names its face, salt-and-void",
+        "entries/salt-and-void: neither a station nor apart.toml in site/wheel/ names its face, salt-and-void",
     );
 }
 
@@ -1331,7 +1340,7 @@ fn a_face_is_cast_at_one_station_once() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nfaces = [\"panthera\"]\n[[set.station]]\nname = \"B\"\nseq = 1\nfaces = [\"panthera\"]\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\nfaces = [\"panthera\"]\n[[pass.station]]\nname = \"B\"\ntrack = \"charging\"\nfaces = [\"panthera\"]\n",
             "Told.\n",
         )],
     );
@@ -1346,7 +1355,7 @@ fn a_face_is_cast_at_one_station_once() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nfaces = [\"panthera\", \"panthera\"]\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\nfaces = [\"panthera\", \"panthera\"]\n",
             "Told.\n",
         )],
     );
@@ -1379,7 +1388,7 @@ fn a_station_lists_its_faces_and_names_no_face_alone() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nface = \"panthera\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\nface = \"panthera\"\n",
             "Told.\n",
         )],
     );
@@ -1393,7 +1402,7 @@ fn a_parts_anchors_are_unique() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The Gap\"\n[[set.station]]\nname = \"The gap\"\nseq = 0\n[[set.station]]\nname = \"Other\"\nseq = 1\n[[set]]\ngroup = \"Later\"\n[[set.station]]\nname = \"other!\"\nseq = 2\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"The Gap\"\n[[pass.station]]\nname = \"The gap\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Other\"\ntrack = \"charging\"\n[[pass]]\nname = \"Later\"\n[[pass.station]]\nname = \"other!\"\ntrack = \"clearing\"\n",
             "Told.\n",
         )],
     );
@@ -1403,58 +1412,64 @@ fn a_parts_anchors_are_unique() {
     );
     has(
         s.path(),
-        "site/wheel/0-hub.toml: other!'s anchor, other, is another's on its page",
+        "site/wheel/0-hub.toml: other!'s slug, other, is another station's; a station whose name another bears takes a slug of its own",
     );
 }
 
-/// Two workings of one page may bear one name, as the Viriya of the bases
-/// of power and the Viriya of the powers: the later takes an anchor of its
-/// own, in an anchor's plain form, and no other's.
+/// Two stations may bear one name, as the Viriya of the bases of power and
+/// the Viriya of the powers: the later takes a slug of its own, in a slug's
+/// plain form, and no other's in the whole Wheel.
 #[test]
-fn a_working_takes_its_own_anchor_where_its_name_stands_twice() {
-    let twice = |anchor: &str| {
+fn a_station_takes_its_own_slug_where_its_name_stands_twice() {
+    let twice = |slug: &str| {
         format!(
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"Pass 1\"\n[[set.station]]\nname = \"Viriya\"\nseq = 0\n[[set]]\ngroup = \"Pass 2\"\n[[set.station]]\nname = \"Viriya\"\n{anchor}seq = 1\n"
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Viriya\"\ntrack = \"clearing\"\n[[pass]]\nname = \"Pass 2\"\n[[pass.station]]\nname = \"Viriya\"\n{slug}track = \"clearing\"\n"
         )
     };
     let s = site();
     common::parts(s.path(), &[("0-hub", &twice(""), "Told.\n")]);
     has(
         s.path(),
-        "site/wheel/0-hub.toml: Viriya's anchor, viriya, is another's on its page",
+        "site/wheel/0-hub.toml: Viriya's slug, viriya, is another station's; a station whose name another bears takes a slug of its own",
     );
     common::parts(
         s.path(),
-        &[("0-hub", &twice("anchor = \"viriya-bala\"\n"), "Told.\n")],
+        &[("0-hub", &twice("slug = \"viriya-bala\"\n"), "Told.\n")],
     );
     assert_eq!(problems(s.path()), Vec::<String>::new());
-    common::parts(
-        s.path(),
-        &[("0-hub", &twice("anchor = \"Viriya Bala\"\n"), "Told.\n")],
-    );
+    for (slug, problem) in [
+        (
+            "Viriya Bala",
+            "Viriya's slug, \"Viriya Bala\", is not a slug's plain form, as \"viriya-bala\"",
+        ),
+        ("", "Viriya's slug, \"\", is not a slug's plain form"),
+        ("main", "Viriya's slug, main, is kept for the page itself"),
+        ("index", "Viriya's slug, index, is kept for the page itself"),
+        (
+            "pass-1",
+            "Viriya's anchor, pass-1, is another's on its page",
+        ),
+    ] {
+        common::parts(
+            s.path(),
+            &[("0-hub", &twice(&format!("slug = \"{slug}\"\n")), "Told.\n")],
+        );
+        has(s.path(), &format!("site/wheel/0-hub.toml: {problem}"));
+    }
+    // A slug is one station's in every domain, not on its own page alone.
+    numbered(s.path(), &[], &[("name = \"Water\"", "name = \"Udāna\"")]);
     has(
         s.path(),
-        "site/wheel/0-hub.toml: Viriya's anchor, Viriya Bala, is not an anchor's plain form, as viriya-bala",
-    );
-    common::parts(
-        s.path(),
-        &[("0-hub", &twice("anchor = \"pass-1\"\n"), "Told.\n")],
-    );
-    has(
-        s.path(),
-        "site/wheel/0-hub.toml: Viriya's anchor, pass-1, is another's on its page",
+        "site/wheel/1-far.toml: Udāna's slug, udana, is another station's",
     );
 }
 
-/// A hub as the Hub is, each station with its number in the Wheel's
-/// canonical sequence: an apex of two, and a first pass of two strands whose
-/// numbers put it in the order Calcination, Prāṇa, Dissolution, Apāna,
-/// Separation, Samāna, Udāna, Vyāna; then a far part of two. It lists no
-/// face: each test's entries list their own.
-const NUMBERED: &str = "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\ngroup = \"The apex\"\n[[set.station]]\nname = \"Banishing\"\nseq = 0\n[[set.station]]\nname = \"Strength\"\nseq = 1\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Clearing\"\n[[set.station]]\nname = \"Calcination\"\nseq = 2\n[[set.station]]\nname = \"Dissolution\"\nseq = 4\n[[set.station]]\nname = \"Separation\"\nseq = 6\n[[set]]\ngroup = \"Pass 1\"\nheading = \"Charging\"\n[[set.station]]\nname = \"Prāṇa\"\nseq = 3\n[[set.station]]\nname = \"Apāna\"\nseq = 5\n[[set.station]]\nname = \"Samāna\"\nseq = 7\n[[set.station]]\nname = \"Udāna\"\nseq = 8\n[[set.station]]\nname = \"Vyāna\"\nseq = 9\n";
-const FAR: &str = "label = \"Quarter I\"\nname = \"Far\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"Water\"\nseq = 10\n[[set.station]]\nname = \"Block\"\nseq = 11\n";
+/// A hub as the Hub is: an apex of two, and a first pass of eight; then a
+/// far part of two. It lists no face: each test's entries list their own.
+const NUMBERED: &str = "label = \"The Hub\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"The apex\"\napex = true\n[[pass.station]]\nname = \"Banishing\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Calcination\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Prāṇa\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Dissolution\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Apāna\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Separation\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Samāna\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Udāna\"\ntrack = \"charging\"\n[[pass.station]]\nname = \"Vyāna\"\ntrack = \"charging\"\n";
+const FAR: &str = "label = \"Quarter I\"\nname = \"Far\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"Water\"\ntrack = \"clearing\"\n[[pass.station]]\nname = \"Block\"\ntrack = \"charging\"\n";
 
-/// The numbered site, with each `(from, to)` of `changes` made in the hub's
+/// The site of these parts, with each `(from, to)` of `changes` made in the hub's
 /// source and each of `far` in the far part's.
 fn numbered(root: &Path, changes: &[(&str, &str)], far: &[(&str, &str)]) {
     let change = |text: &str, changes: &[(&str, &str)]| {
@@ -1473,45 +1488,208 @@ fn numbered(root: &Path, changes: &[(&str, &str)], far: &[(&str, &str)]) {
 }
 
 #[test]
-fn the_wheels_numbers_run_whole_and_a_braid_holds_its_own() {
+fn the_map_numbers_the_stations_as_the_files_list_them() {
     let s = site();
     numbered(s.path(), &[], &[]);
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     entry(s.path(), 1, "panthera", "Panthera");
     common::unkept_entry(s.path(), 5, "nadir", "Nadir");
     assert_eq!(problems(s.path()), Vec::<String>::new());
-    // A braid's numbers need follow no rule of alternation: its order is
-    // theirs, as the record has it.
+    let seqs = |root: &Path| site::source::station_seqs(&site::source::parts(root).0);
+    let before = seqs(s.path());
+    assert_eq!(before.len(), 12);
+    assert_eq!(
+        (before["banishing"], before["apana"], before["block"]),
+        (0, 5, 11)
+    );
+    // A station set between two others moves every later one, and no source
+    // file but its own changes.
     numbered(
         s.path(),
-        &[
-            ("seq = 2", "seq = 99"),
-            ("seq = 9\n", "seq = 2\n"),
-            ("seq = 99", "seq = 9"),
-        ],
+        &[(
+            "[[pass.station]]\nname = \"Dissolution\"",
+            "[[pass.station]]\nname = \"Between\"\ntrack = \"third-force\"\n[[pass.station]]\nname = \"Dissolution\"",
+        )],
         &[],
     );
     assert_eq!(problems(s.path()), Vec::<String>::new());
+    let after = seqs(s.path());
+    assert_eq!(
+        (after["prana"], after["between"], after["dissolution"]),
+        (3, 4, 5)
+    );
+    assert_eq!(after["block"], 12);
 }
 
 #[test]
-fn every_station_has_a_number() {
+fn a_station_writes_its_track_and_no_number() {
     let s = site();
     numbered(
         s.path(),
-        &[("name = \"Samāna\"\nseq = 7\n", "name = \"Samāna\"\n")],
+        &[(
+            "name = \"Samāna\"\ntrack = \"charging\"\n",
+            "name = \"Samāna\"\n",
+        )],
         &[],
     );
+    has(s.path(), "missing field `track`");
+    numbered(
+        s.path(),
+        &[(
+            "name = \"Samāna\"\ntrack = \"charging\"\n",
+            "name = \"Samāna\"\ntrack = \"solve\"\n",
+        )],
+        &[],
+    );
+    has(s.path(), "unknown variant `solve`");
+    numbered(
+        s.path(),
+        &[("name = \"Samāna\"\n", "name = \"Samāna\"\nseq = 7\n")],
+        &[],
+    );
+    has(s.path(), "unknown field `seq`");
+}
+
+#[test]
+fn the_apex_is_one_clearing_and_one_charging_station() {
+    let s = site();
+    let refused = "site/wheel/0-hub.toml: pass \"The apex\": the apex is one clearing station and one charging station";
+    for (from, to) in [
+        // Two of one track,
+        (
+            "name = \"Strength\"\ntrack = \"charging\"",
+            "name = \"Strength\"\ntrack = \"clearing\"",
+        ),
+        // one of the third force,
+        (
+            "name = \"Strength\"\ntrack = \"charging\"",
+            "name = \"Strength\"\ntrack = \"third-force\"",
+        ),
+        // one alone, and three.
+        (
+            "[[pass.station]]\nname = \"Strength\"\ntrack = \"charging\"\n",
+            "",
+        ),
+        (
+            "[[pass.station]]\nname = \"Strength\"",
+            "[[pass.station]]\nname = \"Third\"\ntrack = \"third-force\"\n[[pass.station]]\nname = \"Strength\"",
+        ),
+    ] {
+        numbered(s.path(), &[(from, to)], &[]);
+        assert_eq!(problems(s.path()), [refused], "{to}");
+    }
+}
+
+/// The Thread: a working's number is its own, from 1, and never moves.
+#[test]
+fn a_workings_number_is_its_own_in_the_thread() {
+    let s = site();
+    let root = s.path();
+    numbered(root, &[], &[]);
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    entry(root, 1, "panthera", "Panthera");
+    assert_eq!(problems(root), Vec::<String>::new());
+    common::threaded(root, "panthera", 1);
     assert_eq!(
-        problems(s.path()),
+        problems(root),
+        ["entries/panthera: its thread, 1, is salt-and-void's; no two workings share a number"]
+    );
+    common::threaded(root, "panthera", 0);
+    assert_eq!(
+        problems(root),
+        ["entries/panthera: its thread is 0, and the Thread counts from 1"]
+    );
+    // A working still unpublished leaves its number free, and is said.
+    common::threaded(root, "panthera", 4);
+    let checked = check(root).unwrap();
+    let gap = "entries: no published working is #2, #3 of the Thread";
+    assert!(
+        checked.notices.iter().any(|notice| notice == gap),
+        "{:#?}",
+        checked.notices
+    );
+    // An entry no longer carries its station's number.
+    let p = root.join("entries/panthera/entry.toml");
+    let facts = fs::read_to_string(&p).unwrap();
+    fs::write(&p, format!("number = 1\n{facts}")).unwrap();
+    has(root, "unknown field `number`");
+}
+
+#[test]
+fn an_entrys_directory_is_its_faces() {
+    let s = site();
+    let root = s.path();
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    fs::rename(
+        root.join("entries/salt-and-void"),
+        root.join("entries/0-salt-and-void"),
+    )
+    .unwrap();
+    let found = problems(root);
+    assert!(
+        found
+            .iter()
+            .any(|p| p.starts_with("entries/0-salt-and-void: ") && p.contains("salt-and-void")),
+        "{found:#?}"
+    );
+}
+
+/// A station lists its faces first cast first, as the Thread numbers them.
+#[test]
+fn a_stations_faces_stand_in_the_order_they_were_cast() {
+    let s = site();
+    let root = s.path();
+    common::two_parts(root);
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    entry(root, 0, "panthera", "Panthera");
+    assert_eq!(problems(root), Vec::<String>::new());
+    common::threaded(root, "salt-and-void", 3);
+    assert_eq!(
+        problems(root),
         [
-            "site/wheel/0-hub.toml: Samāna has no seq; every station carries its number in the Wheel's sequence"
+            "site/wheel/0-hub.toml: Clearing lists its faces out of the order they were cast, which their threads give: #3, #2"
         ]
     );
 }
 
+/// The old addresses: each leads to an entry or a station's page that is
+/// there, and is given once.
 #[test]
-fn a_domain_cannot_take_the_station_index_address() {
+fn an_old_address_leads_to_a_page_that_is_there() {
+    let s = site();
+    let root = s.path();
+    common::two_parts(root);
+    entry(root, 0, "salt-and-void", "Salt & Void");
+    let at = "site/redirects.toml";
+    let entry_moved =
+        "[[entry]]\nfrom = \"0-salt-and-void\"\nface = \"salt-and-void\"\nlegacy_seq = 0\n";
+    write(root, at, entry_moved);
+    assert_eq!(problems(root), Vec::<String>::new());
+    for (text, why) in [
+        (
+            entry_moved.replace("face = \"salt-and-void\"", "face = \"panthera\""),
+            "panthera",
+        ),
+        (format!("{entry_moved}{entry_moved}"), "0-salt-and-void"),
+        // Strength has no page of its own.
+        (
+            "[[station]]\nfrom = 1\nstation = \"strength\"\n".to_owned(),
+            "strength",
+        ),
+    ] {
+        write(root, at, &text);
+        let found = problems(root);
+        assert!(
+            found
+                .iter()
+                .any(|p| p.starts_with("site/redirects.toml: ") && p.contains(why)),
+            "{text}\n{found:#?}"
+        );
+    }
+}
+
+#[test]
+fn a_domain_cannot_take_an_indexs_address() {
     let s = site();
     common::two_parts(s.path());
     let wheel = s.path().join("site/wheel");
@@ -1521,99 +1699,11 @@ fn a_domain_cannot_take_the_station_index_address() {
         problems(s.path()),
         ["site/wheel/1-stations.toml: /wheel/stations/ is the station index"]
     );
-}
-
-#[test]
-fn no_two_stations_share_a_number() {
-    let s = site();
-    numbered(s.path(), &[("seq = 8", "seq = 7")], &[]);
+    fs::rename(wheel.join("1-stations.toml"), wheel.join("1-thread.toml")).unwrap();
+    fs::rename(wheel.join("1-stations.md"), wheel.join("1-thread.md")).unwrap();
     assert_eq!(
         problems(s.path()),
-        ["site/wheel/0-hub.toml: Udāna's seq, 7, is Samāna's; no two stations share a number"]
-    );
-    // Nor two in different parts.
-    numbered(s.path(), &[], &[("seq = 11", "seq = 0")]);
-    assert_eq!(
-        problems(s.path()),
-        ["site/wheel/1-far.toml: Block's seq, 0, is Banishing's; no two stations share a number"]
-    );
-}
-
-#[test]
-fn the_numbers_run_from_zero_with_no_gap() {
-    let s = site();
-    numbered(s.path(), &[], &[("seq = 11", "seq = 12")]);
-    assert_eq!(
-        problems(s.path()),
-        ["site/wheel: no station has seq 11; the numbers run from 0 to the last with no gap"]
-    );
-    numbered(s.path(), &[("seq = 0", "seq = 12")], &[]);
-    assert_eq!(
-        problems(s.path()),
-        ["site/wheel: no station has seq 0; the numbers run from 0 to the last with no gap"]
-    );
-}
-
-#[test]
-fn the_numbers_follow_the_parts_and_a_list_its_own_order() {
-    let s = site();
-    // A list that is no braid is numbered in the order it lists.
-    numbered(
-        s.path(),
-        &[],
-        &[
-            ("Water\"\nseq = 10", "Water\"\nseq = 11"),
-            ("Block\"\nseq = 11", "Block\"\nseq = 10"),
-        ],
-    );
-    assert_eq!(
-        problems(s.path()),
-        [
-            "site/wheel/1-far.toml: Water's seq is 11, and its place in the Wheel's order is 10; outside a braided pass the stations are numbered in the order listed",
-            "site/wheel/1-far.toml: Block's seq is 10, and its place in the Wheel's order is 11; outside a braided pass the stations are numbered in the order listed",
-        ]
-    );
-    numbered(
-        s.path(),
-        &[
-            ("Banishing\"\nseq = 0", "Banishing\"\nseq = 1"),
-            ("Strength\"\nseq = 1", "Strength\"\nseq = 0"),
-        ],
-        &[],
-    );
-    has(
-        s.path(),
-        "site/wheel/0-hub.toml: Banishing's seq is 1, and its place in the Wheel's order is 0",
-    );
-    // A braided pass holds the numbers of its place, and no other part's
-    // or group's.
-    numbered(
-        s.path(),
-        &[("seq = 9", "seq = 10")],
-        &[("seq = 10", "seq = 9")],
-    );
-    assert_eq!(
-        problems(s.path()),
-        [
-            "site/wheel/0-hub.toml: Pass 1's stations must hold seq 2 to 9 between its strands, as the Wheel's order has them",
-            "site/wheel/1-far.toml: Water's seq is 9, and its place in the Wheel's order is 10; outside a braided pass the stations are numbered in the order listed",
-        ]
-    );
-}
-
-#[test]
-fn an_entrys_number_is_its_stations() {
-    let s = site();
-    numbered(s.path(), &[], &[]);
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    // Nadir is listed at Apāna, whose number is 5, and its entry says 3.
-    common::cast(s.path(), 5, "nadir");
-    common::unkept_entry(s.path(), 3, "nadir", "Nadir");
-    assert_eq!(
-        problems(s.path()),
-        [
-            "entries/3-nadir: its number is 3, and its station, Apāna, is seq 5 in site/wheel/0-hub.toml; an entry takes its station's number"
-        ]
+        ["site/wheel/1-thread.toml: /wheel/thread/ is the Thread"]
     );
 }
 
@@ -1624,7 +1714,7 @@ fn a_station_lists_a_face_plainly() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\n[[set.station]]\nname = \"A\"\nseq = 0\nfaces = [\"No Such\"]\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\nfaces = [\"No Such\"]\n",
             "Told.\n",
         )],
     );
@@ -2337,10 +2427,10 @@ fn a_tag_is_a_facet_and_a_value_under_the_facets_rules() {
     // marked letter, a digit, and the same value under two facets.
     common::fact(
         s.path(),
-        "0-salt-and-void",
+        "salt-and-void",
         "tags = [\"condition:made-up\", \"condition:fixture\", \"state:made-up\", \"state:suññatā\", \"lineage:test-3\", \"element:void\", \"element:earth\", \"body:fixture\"]",
     );
-    common::fact(s.path(), "1-panthera", "tags = [\"condition:made-up\"]");
+    common::fact(s.path(), "panthera", "tags = [\"condition:made-up\"]");
     assert_eq!(problems(s.path()), Vec::<String>::new());
     let checked = check(s.path()).unwrap();
     assert_eq!(checked.entries[1].0.facts.tags, ["condition:made-up"]);
@@ -2353,49 +2443,49 @@ fn a_tag_is_a_facet_and_a_value_under_the_facets_rules() {
         // A tag is a facet and a value.
         (
             "[\"made-up\"]",
-            "entries/1-panthera: the tag \"made-up\" is not a facet and a value, as condition:rumination",
+            "entries/panthera: the tag \"made-up\" is not a facet and a value, as condition:rumination",
         ),
         (
             "[\"condition:made:up\"]",
-            "entries/1-panthera: the tag \"condition:made:up\": its value is not lowercase words joined by hyphens",
+            "entries/panthera: the tag \"condition:made:up\": its value is not lowercase words joined by hyphens",
         ),
         // The facets are a closed set.
         (
             "[\"mood:made-up\"]",
-            "entries/1-panthera: the tag \"mood:made-up\": mood is not a facet; the facets are condition, state, lineage, element and body",
+            "entries/panthera: the tag \"mood:made-up\": mood is not a facet; the facets are condition, state, lineage, element and body",
         ),
         (
             "[\"Condition:made-up\"]",
-            "entries/1-panthera: the tag \"Condition:made-up\": Condition is not a facet",
+            "entries/panthera: the tag \"Condition:made-up\": Condition is not a facet",
         ),
         // A value is lowercase words joined by hyphens.
         (
             "[\"condition:Made-up\"]",
-            "entries/1-panthera: the tag \"condition:Made-up\": its value is not lowercase words joined by hyphens",
+            "entries/panthera: the tag \"condition:Made-up\": its value is not lowercase words joined by hyphens",
         ),
         (
             "[\"condition:made up\"]",
-            "entries/1-panthera: the tag \"condition:made up\": its value is not lowercase words joined by hyphens",
+            "entries/panthera: the tag \"condition:made up\": its value is not lowercase words joined by hyphens",
         ),
         (
             "[\"condition: made\"]",
-            "entries/1-panthera: the tag \"condition: made\": its value is not lowercase words joined by hyphens",
+            "entries/panthera: the tag \"condition: made\": its value is not lowercase words joined by hyphens",
         ),
         (
             "[\"condition:made--up\"]",
-            "entries/1-panthera: the tag \"condition:made--up\": its value is not lowercase words joined by hyphens",
+            "entries/panthera: the tag \"condition:made--up\": its value is not lowercase words joined by hyphens",
         ),
         (
             "[\"condition:-made\"]",
-            "entries/1-panthera: the tag \"condition:-made\": its value is not lowercase words joined by hyphens",
+            "entries/panthera: the tag \"condition:-made\": its value is not lowercase words joined by hyphens",
         ),
         (
             "[\"condition:made-\"]",
-            "entries/1-panthera: the tag \"condition:made-\": its value is not lowercase words joined by hyphens",
+            "entries/panthera: the tag \"condition:made-\": its value is not lowercase words joined by hyphens",
         ),
         (
             "[\"condition:\"]",
-            "entries/1-panthera: the tag \"condition:\": its value is not lowercase words joined by hyphens",
+            "entries/panthera: the tag \"condition:\": its value is not lowercase words joined by hyphens",
         ),
         (
             "[\"condition:a-value-that-runs-on-for-far-longer-than-a-few-words-do\"]",
@@ -2404,30 +2494,34 @@ fn a_tag_is_a_facet_and_a_value_under_the_facets_rules() {
         // An element is from a closed set.
         (
             "[\"element:aether\"]",
-            "entries/1-panthera: the tag \"element:aether\": an element is void, earth, water, fire or air",
+            "entries/panthera: the tag \"element:aether\": an element is void, earth, water, fire or air",
         ),
         // No tag twice.
         (
             "[\"body:fixture\", \"body:fixture\"]",
-            "entries/1-panthera: the tag \"body:fixture\" is listed twice",
+            "entries/panthera: the tag \"body:fixture\" is listed twice",
         ),
-        // No tag says whether a working clears or charges, under the
-        // facet's name or its first: its strand says it.
+        // No tag says which force a working works by, under any name the
+        // track has had: its station's track says it.
         (
             "[\"condition:made-up\", \"direction:clearing\"]",
-            "entries/1-panthera: the tag \"direction:clearing\": whether a working clears or charges is not tagged; the strand its station stands in says it, in site/wheel/",
+            "entries/panthera: the tag \"direction:clearing\": the force a working works by is not tagged; its station's track says it, in site/wheel/",
+        ),
+        (
+            "[\"track:third-force\"]",
+            "entries/panthera: the tag \"track:third-force\": the force a working works by is not tagged; its station's track says it, in site/wheel/",
         ),
         (
             "[\"strand:charging\"]",
-            "entries/1-panthera: the tag \"strand:charging\": whether a working clears or charges is not tagged; the strand its station stands in says it, in site/wheel/",
+            "entries/panthera: the tag \"strand:charging\": the force a working works by is not tagged; its station's track says it, in site/wheel/",
         ),
         // Two values that would share a page are one value written two ways.
         (
             "[\"state:sunnata\"]",
-            "entries/1-panthera: the tag \"state:sunnata\" has the page /tags/state/sunnata/, which is the tag \"state:suññatā\"'s",
+            "entries/panthera: the tag \"state:sunnata\" has the page /tags/state/sunnata/, which is the tag \"state:suññatā\"'s",
         ),
     ] {
-        let p = s.path().join("entries/1-panthera/entry.toml");
+        let p = s.path().join("entries/panthera/entry.toml");
         let facts = fs::read_to_string(&p).unwrap();
         let kept: String = facts
             .lines()
@@ -2475,7 +2569,7 @@ fn the_table_of_shown_words_holds_only_what_the_tags_use() {
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::fact(
         s.path(),
-        "0-salt-and-void",
+        "salt-and-void",
         "tags = [\"lineage:five-fixtures\", \"lineage:made-up\"]",
     );
     // A word of a value in use, whichever facet holds it, with its form.
@@ -2562,7 +2656,7 @@ fn the_repositorys_own_table_of_shown_words_passes() {
 fn an_entry_carries_no_library_address() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    let p = s.path().join("entries/0-salt-and-void/entry.toml");
+    let p = s.path().join("entries/salt-and-void/entry.toml");
     let facts = fs::read_to_string(&p).unwrap();
     assert_eq!(problems(s.path()), Vec::<String>::new());
     // A made-up address, for the test alone.
@@ -2581,14 +2675,14 @@ fn a_sign_is_plain_and_names_the_station_once_at_most() {
         s.path(),
         &[(
             "0-hub",
-            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[set]]\nsign = \"Solve · {} {}\"\n[[set.station]]\nname = \"A\"\nseq = 0\n[[set]]\nsign = \" Alchemical\"\n",
+            "label = \"L\"\nname = \"N\"\ntheme = \"T\"\n[[pass]]\nname = \"Pass 1\"\nsign = \"Solve · {} {}\"\n[[pass.station]]\nname = \"A\"\ntrack = \"clearing\"\n[[pass]]\nname = \"Pass 2\"\nsign = \" Alchemical\"\n",
             "Told.\n",
         )],
     );
     let found = problems(s.path());
     for problem in [
-        "site/wheel/0-hub.toml: a sign \"Solve · {} {}\" is not plain, or names the station more than once",
-        "site/wheel/0-hub.toml: a sign \" Alchemical\" is not plain, or names the station more than once",
+        "site/wheel/0-hub.toml: pass \"Pass 1\": a sign \"Solve · {} {}\" is not plain, or names the station more than once",
+        "site/wheel/0-hub.toml: pass \"Pass 2\": a sign \" Alchemical\" is not plain, or names the station more than once",
     ] {
         assert!(found.iter().any(|p| p == problem), "{problem}\n{found:?}");
     }
@@ -2825,7 +2919,7 @@ fn a_later_castings_prayer_stands_after_its_stations_earlier_faces() {
     assert_eq!(names[..2], ["Salt & Void", "Panthera"], "{want}");
 }
 
-const SALT: &str = "0-salt-and-void";
+const SALT: &str = "salt-and-void";
 
 /// A made-up site with Salt & Void and its song, whose lyrics are given.
 fn sung() -> tempfile::TempDir {
@@ -3207,9 +3301,9 @@ fn each_refusal_is_held_in_every_kind_of_source() {
         ("site/site.toml", "summary", "site/site.toml: its summary"),
         ("site/glossary.toml", "definition", "site/glossary.toml:"),
         (
-            "entries/0-salt-and-void/function.md",
+            "entries/salt-and-void/function.md",
             "entry",
-            "entries/0-salt-and-void/function.md",
+            "entries/salt-and-void/function.md",
         ),
     ] {
         let path = s.path().join(file);
@@ -3232,7 +3326,7 @@ fn each_refusal_is_held_in_every_kind_of_source() {
                     let mut data: toml::Value =
                         toml::from_str(original.as_deref().unwrap()).unwrap();
                     if field == "station" {
-                        data["set"][0]["station"][0]["line"] = sentence.into();
+                        data["pass"][0]["station"][0]["line"] = sentence.into();
                     } else {
                         data[field] = sentence.into();
                     }
@@ -3336,17 +3430,17 @@ fn each_refusal_is_held_in_the_apart_faces() {
 }
 
 #[test]
-fn each_refusal_is_held_in_a_sets_group() {
+fn each_refusal_is_held_in_a_passs_name() {
     use site::check::{texts, voiced};
     use site::voice::Place;
 
     let s = site();
     let file = "site/wheel/0-hub.toml";
     let original = fs::read_to_string(s.path().join(file)).unwrap();
-    let at = "site/wheel/0-hub.toml: set 1's group";
+    let at = "site/wheel/0-hub.toml: pass 1: its name";
     for (sentence, word, clause) in VOICE_REFUSALS {
         let mut data: toml::Value = toml::from_str(&original).unwrap();
-        data["set"][0]["group"] = sentence.into();
+        data["pass"][0]["name"] = sentence.into();
         write(s.path(), file, &toml::to_string(&data).unwrap());
         let gathered = texts(s.path());
         let found: Vec<_> = gathered.iter().filter(|t| t.at == at).collect();
@@ -3408,7 +3502,7 @@ fn the_notes_and_the_reflections_are_read_as_a_witness() {
         if label == site::source::RECORD {
             continue;
         }
-        let rel = format!("entries/0-salt-and-void/{file}");
+        let rel = format!("entries/salt-and-void/{file}");
         let witness = matches!(file, "field-notes.md" | "reflections.md");
         write(s.path(), &rel, "K watched the second hand.\n");
         if witness {
@@ -3441,7 +3535,7 @@ fn what_a_page_does_not_show_as_prose_is_not_read() {
         "The source says \"zorp turn it\".\n",
         "The source says 'zorp turn it'.\n",
     ] {
-        write(s.path(), "entries/0-salt-and-void/synthesis.md", text);
+        write(s.path(), "entries/salt-and-void/synthesis.md", text);
         lacks(s.path(), &["the voice reference"]);
     }
     let mut glossary: toml::Value = toml::from_str(common::TONOS).unwrap();
@@ -3587,7 +3681,8 @@ fn a_wordless_vocalise_is_a_lyric_and_keeps_its_song() {
 
 #[test]
 fn destination_metadata_projects_wheel_relationships() {
-    use site::destination::{DestinationId, DestinationKind, StationKey, StrandPosition};
+    use site::destination::{DestinationId, DestinationKind, PassKey};
+    use site::source::Track;
     let site = site();
     let root = site.path();
     common::chords(root);
@@ -3598,7 +3693,11 @@ fn destination_metadata_projects_wheel_relationships() {
     write(
         root,
         at,
-        &hub.replace("seq = 0", "seq = 0\ntext = \"A station account.\""),
+        &hub.replacen(
+            "track = \"clearing\"",
+            "track = \"clearing\"\ntext = \"A station account.\"",
+            1,
+        ),
     );
     write(
         root,
@@ -3612,40 +3711,61 @@ fn destination_metadata_projects_wheel_relationships() {
     );
     let checked = check(root).unwrap();
     let destinations = &checked.destinations;
-    let station = |seq| {
-        destinations
-            .stations
-            .iter()
-            .find(|(_, station)| station.seq == Some(seq))
-            .unwrap()
-    };
-    let (key, chord) = station(2);
-    assert_eq!(key.domain, "hub");
+    let station = |slug: &str| &destinations.stations[slug];
+    let page = |slug: &str| destinations.get(&DestinationId::Station(slug.into()));
+    let chord = station("calcination");
+    assert_eq!((chord.domain.as_str(), chord.seq), ("hub", 2));
     assert_eq!(
         chord.faces,
         [
-            DestinationId::Working("2-tide-basin".into()),
-            DestinationId::Working("2-meniscus".into()),
-            DestinationId::Working("2-nadir".into()),
+            DestinationId::Working("tide-basin".into()),
+            DestinationId::Working("meniscus".into()),
+            DestinationId::Working("nadir".into()),
         ]
     );
-    assert!(destinations.get(&DestinationId::Station(2)).is_none());
-    let (zero, first) = station(0);
-    let (_, second) = station(1);
-    assert_eq!(first.strand_position, Some(StrandPosition::First));
-    assert_eq!(second.strand_position, Some(StrandPosition::Second));
-    assert_eq!(chord.strand_position, Some(StrandPosition::First));
-    let (_, charging) = station(3);
-    let (uncast_key, uncast) = station(4);
-    assert_eq!(charging.strand_position, Some(StrandPosition::Second));
-    assert_eq!(uncast.strand_position, Some(StrandPosition::First));
-    assert_eq!(chord.strand, uncast.strand);
-    assert_ne!(chord.strand, charging.strand);
-    assert!(uncast.faces.is_empty());
-    assert!(destinations.get(&DestinationId::Station(3)).is_none());
-    assert!(destinations.get(&DestinationId::Station(4)).is_none());
-    let page = destinations.get(&DestinationId::Station(0)).unwrap();
-    assert!(matches!(&page.kind, DestinationKind::Station(key) if key == zero));
+    let held: Vec<(u32, Track, usize)> = [
+        "banishing",
+        "strength",
+        "calcination",
+        "prana",
+        "dissolution",
+        "conjunction",
+    ]
+    .map(|slug| {
+        let facts = station(slug);
+        (facts.seq, facts.track, facts.pass.index)
+    })
+    .into();
+    assert_eq!(
+        held,
+        [
+            (0, Track::Clearing, 0),
+            (1, Track::Charging, 0),
+            (2, Track::Clearing, 1),
+            (3, Track::Charging, 1),
+            (4, Track::Clearing, 1),
+            (5, Track::ThirdForce, 1),
+        ]
+    );
+    let pass = |index| {
+        &destinations.passes[&PassKey {
+            domain: "hub".into(),
+            index,
+        }]
+    };
+    assert!(pass(0).apex && !pass(1).apex);
+    assert_eq!(
+        (pass(1).name.as_str(), pass(1).short.as_str()),
+        ("Pass 1 · The body", "Pass 1")
+    );
+    assert!(station("dissolution").faces.is_empty());
+    // Only a station with an account has a page.
+    for slug in ["strength", "calcination", "prana", "dissolution"] {
+        assert!(page(slug).is_none(), "{slug}");
+    }
+    let banishing = page("banishing").unwrap();
+    assert_eq!(banishing.path, "/wheel/stations/banishing/");
+    assert!(matches!(&banishing.kind, DestinationKind::Station(slug) if slug == "banishing"));
     let membership = |slug: &str| {
         let working = destinations
             .get(&DestinationId::Working(slug.into()))
@@ -3653,10 +3773,10 @@ fn destination_metadata_projects_wheel_relationships() {
         let DestinationKind::Working { station, .. } = &working.kind else {
             panic!("working record")
         };
-        station.as_ref()
+        station.clone()
     };
-    assert_eq!(membership("2-tide-basin"), Some(key));
-    assert_eq!(membership("2-athanor"), None);
+    assert_eq!(membership("tide-basin").as_deref(), Some("calcination"));
+    assert_eq!(membership("athanor"), None);
     let domain = |slug: &str| {
         let page = destinations
             .get(&DestinationId::Quarter(slug.into()))
@@ -3670,7 +3790,7 @@ fn destination_metadata_projects_wheel_relationships() {
     assert_eq!(east.aspect.as_deref(), Some("Air · Dawn"));
     assert_eq!(east.station_count, 0);
     assert_eq!(east.published_face_count, 0);
-    assert_eq!(domain("hub").station_count, 5);
+    assert_eq!(domain("hub").station_count, 6);
     assert_eq!(domain("hub").published_face_count, 7);
     let essay = destinations
         .get(&DestinationId::Philosophy("an-essay/another".into()))
@@ -3681,14 +3801,14 @@ fn destination_metadata_projects_wheel_relationships() {
 
     common::unkept_entry(root, 4, "uncast-proof", "Uncast proof");
     let with_proof = check(root).unwrap();
-    let proof = DestinationId::Working("4-uncast-proof".into());
+    let proof = DestinationId::Working("uncast-proof".into());
     assert_eq!(
-        with_proof.destinations.stations[uncast_key].faces,
+        with_proof.destinations.stations["dissolution"].faces,
         std::slice::from_ref(&proof)
     );
     assert!(matches!(
         &with_proof.destinations.get(&proof).unwrap().kind,
-        DestinationKind::Working { station: Some(station), .. } if station == uncast_key
+        DestinationKind::Working { station: Some(station), .. } if station == "dissolution"
     ));
     let hub = with_proof
         .destinations
@@ -3699,11 +3819,7 @@ fn destination_metadata_projects_wheel_relationships() {
     );
 
     let mut parts = checked.parts;
-    let hub = &mut parts[0];
-    hub.facts.element = Some("Spirit".into());
-    let standalone = hub.facts.sets.last_mut().unwrap();
-    standalone.group = Some("A standalone set".into());
-    let standalone_anchor = standalone.stations[0].anchor();
+    parts[0].facts.element = Some("Spirit".into());
     for (element, hour, expected) in [
         (Some("Air"), None, Some("Air")),
         (None, Some("Dawn"), Some("Dawn")),
@@ -3729,11 +3845,6 @@ fn destination_metadata_projects_wheel_relationships() {
             };
             assert_eq!(domain.aspect.as_deref(), expected);
         }
-        let key = StationKey {
-            domain: "hub".into(),
-            anchor: standalone_anchor.clone(),
-        };
-        assert_eq!(destinations.stations[&key].strand_position, None);
     }
 }
 
@@ -3784,7 +3895,7 @@ fn destination_metadata_notices_and_errors_are_distinct() {
     for (row, why) in [
         ("{{cards: quarter hub}}", "quarter rows cannot name the Hub"),
         ("{{cards: quarter nowhere}}", "no destination"),
-        ("{{cards: station 0}}", "no destination"),
+        ("{{cards: station banishing}}", "no destination"),
         ("{{cards: stations 0}}", "invalid card row"),
     ] {
         write(
@@ -3856,11 +3967,11 @@ fn destination_metadata_style_and_unshown_text_take_the_voice_check() {
     entry(root, 0, "salt-and-void", "Salt & Void");
     common::fact(
         root,
-        "0-salt-and-void",
+        "salt-and-void",
         "[[claim]]\nstance = \"figures\"\nform = true\ntext = \"A zorps.\"",
     );
-    common::song(root, "0-salt-and-void", None);
-    let at = "entries/0-salt-and-void/entry.toml";
+    common::song(root, "salt-and-void", None);
+    let at = "entries/salt-and-void/entry.toml";
     let entry = fs::read_to_string(root.join(at)).unwrap();
     write(root, at, &format!("{entry}style = \"A zorps.\"\n"));
     write(
@@ -3880,7 +3991,7 @@ fn destination_metadata_style_and_unshown_text_take_the_voice_check() {
         root,
         station,
         &format!(
-            "{north}\n[[seed]]\nname = \"Made\"\n\n[[set]]\n\n[[set.station]]\nname = \"Pageless\"\n[[set.station.claim]]\nstance = \"extends\"\nown = true\ntext = \"A zorps.\"\n"
+            "{north}\n[[seed]]\nname = \"Made\"\n\n[[pass]]\nname = \"Pass 1\"\n\n[[pass.station]]\nname = \"Pageless\"\ntrack = \"clearing\"\n[[pass.station.claim]]\nstance = \"extends\"\nown = true\ntext = \"A zorps.\"\n"
         ),
     );
     write(
@@ -3926,7 +4037,7 @@ fn destination_metadata_lineage_follows_resolved_concepts_in_glossary_order() {
     let site = site();
     let root = site.path();
     entry(root, 0, "salt-and-void", "Salt & Void");
-    let path = "entries/0-salt-and-void/entry.toml";
+    let path = "entries/salt-and-void/entry.toml";
     let entry = fs::read_to_string(root.join(path)).unwrap();
     let terms = site::source::glossary(&common::repo()).unwrap();
     let yoga: Vec<_> = terms
@@ -3967,7 +4078,7 @@ fn destination_metadata_lineage_follows_resolved_concepts_in_glossary_order() {
         let got = check(root).unwrap();
         let page = got
             .destinations
-            .get(&DestinationId::Working("0-salt-and-void".into()))
+            .get(&DestinationId::Working("salt-and-void".into()))
             .unwrap();
         assert_eq!(page.lineages(), expected);
         for (record, name) in page.concepts().into_iter().zip(&concepts) {
@@ -3993,59 +4104,33 @@ fn destination_metadata_lineage_follows_resolved_concepts_in_glossary_order() {
         }
     }
 }
+
 #[test]
-fn destination_metadata_operations_follow_the_braided_headings() {
+fn a_pass_names_its_operations_by_the_glossarys_terms() {
     use site::destination;
     let repo = common::repo();
     let mut parts = site::source::parts(&repo).0;
     let terms = site::source::glossary(&repo).unwrap();
     let philosophy = site::source::Philosophy::default();
-    let numbered = [
-        Some("Solve"),
-        Some("Vāyus"),
-        Some("Vimokkhamukha"),
-        Some("Iddhipāda"),
-        None,
-        Some("Tonos"),
-        Some("Takhliya"),
-        Some("Taḥliya"),
-        Some("Nīvaraṇa"),
-        Some("Bala"),
-        Some("Madhya"),
-        Some("Spanda"),
-        Some("Three veils of negative existence"),
-        Some("Tzimtzum"),
-        Some("Wu"),
-        Some("Sanbao"),
-    ];
-    let hub = &mut parts[0];
-    assert_eq!(hub.facts.sets.len(), numbered.len() + 2);
-    for (set, canonical) in hub.facts.sets.iter_mut().skip(2).zip(numbered) {
-        set.operation = canonical.map(str::to_owned);
-    }
-    let got = destination::resolve(&parts, &[], &philosophy, Some(&terms), None);
+    let resolve = |parts: &[site::source::Part]| {
+        destination::resolve(parts, &[], &philosophy, Some(&terms), None)
+    };
+    let got = resolve(&parts);
     assert!(got.problems.is_empty(), "{:?}", got.problems);
-    assert_eq!(
-        got.notices
-            .iter()
-            .filter(|n| n.contains("operation has no reference"))
-            .count(),
-        1
-    );
-    assert_eq!(
-        got.notices
-            .iter()
-            .filter(|n| n.contains("has no lineage"))
-            .count(),
-        2
+    // The apex names none, and every other pass at least one.
+    assert!(
+        got.destinations
+            .passes
+            .values()
+            .all(|pass| pass.operations.is_empty() == pass.apex)
     );
     let operations: Vec<_> = got
         .destinations
-        .strands
+        .passes
         .values()
-        .filter_map(|strand| strand.operation.as_ref())
+        .flat_map(|pass| &pass.operations)
         .collect();
-    assert_eq!(operations.len(), 15);
+    assert_eq!(operations.len(), 16);
     let madhya = operations
         .iter()
         .find(|term| term.name == "Madhya")
@@ -4053,30 +4138,33 @@ fn destination_metadata_operations_follow_the_braided_headings() {
     assert_eq!(madhya.lineage, None);
     assert!(madhya.own);
 
-    for (set, name, reason) in [
-        (0, "Solve", "disagrees with heading"),
-        (6, "Stoics' calm", "unknown canonical term"),
-        (12, "madhya", "unknown canonical term"),
-        (12, "Bolero", "disagrees with heading"),
+    for (pass, names, reason) in [
+        (0, vec!["Solve"], "the apex names no operation"),
+        (4, vec!["Stoics' calm"], "unknown canonical term"),
+        (7, vec!["madhya"], "unknown canonical term"),
+        (2, vec!["Solve", "Solve"], "duplicate term \"Solve\""),
     ] {
-        let changes = &mut parts[0].facts.sets[set];
-        let saved = changes.operation.replace(name.to_owned());
-        let got = destination::resolve(&parts, &[], &philosophy, Some(&terms), None);
+        let names = names.into_iter().map(str::to_owned).collect();
+        let saved = std::mem::replace(&mut parts[0].facts.passes[pass].operations, names);
+        let got = resolve(&parts);
         assert!(
             got.problems
                 .iter()
-                .any(|e| e.contains("operation") && e.contains(reason)),
+                .any(|e| e.contains("operations") && e.contains(reason)),
             "{:?}",
             got.problems
         );
-        parts[0].facts.sets[set].operation = saved;
+        parts[0].facts.passes[pass].operations = saved;
     }
-    parts[0].facts.sets[12].group = Some("A standalone set".into());
-    let got = destination::resolve(&parts, &[], &philosophy, Some(&terms), None);
+    parts[0].facts.passes[1].operations.clear();
+    let got = resolve(&parts);
+    assert!(got.problems.is_empty(), "{:?}", got.problems);
     assert!(
-        got.problems
+        got.notices
             .iter()
-            .any(|e| e.contains("only a braided set"))
+            .any(|n| n.contains("Pass 1") && n.ends_with("operations: it names no term")),
+        "{:?}",
+        got.notices
     );
 }
 

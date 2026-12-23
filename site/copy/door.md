@@ -24,7 +24,7 @@ How many ways are there to wish for strength? Panthera asks for the
 strength of a tiger. Marrow asks for animal vitality. The two faces
 share a place on the Wheel, a *station* called Strength.
 
-{{cards: station 1 6 7}}
+{{cards: station strength separation samana}}
 
 [All the stations at the Hub](/wheel/hub/)
 
@@ -45,7 +45,7 @@ you do with the strength of a tiger? It depends which way you turn.
 
 - [On a screen](/approaches/)\
   Give a spare phone a new occupation as a clock.
-- [In your headphones](/entries/0-isobar/#song)\
+- [In your headphones](/entries/isobar/#song)\
   Start with the first song, *After the Squall*.
 - [On your wrist](/install/)\
   How to put a face on a Wear OS watch with Pujie.

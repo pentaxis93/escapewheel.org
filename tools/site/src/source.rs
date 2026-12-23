@@ -194,7 +194,9 @@ pub enum Kind {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(try_from = "Raw")]
 pub struct Facts {
-    pub number: u32,
+    /// Its place in the Thread: the count of the workings cast up to it,
+    /// from 1, which never changes.
+    pub thread: u32,
     pub name: String,
     /// A short description of this working, in plain text.
     pub line: String,
@@ -218,7 +220,7 @@ pub struct Facts {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Raw {
-    number: u32,
+    thread: u32,
     name: String,
     line: String,
     face: Option<String>,
@@ -242,7 +244,7 @@ impl TryFrom<Raw> for Facts {
             _ => return Err("it holds exactly one of face and answers"),
         };
         Ok(Self {
-            number: raw.number,
+            thread: raw.thread,
             name: raw.name,
             line: raw.line,
             kind,
@@ -448,7 +450,7 @@ impl Facts {
 /// One entry, as read.
 #[derive(Debug, Clone)]
 pub struct Entry {
-    /// Its directory's name, as `0-salt-and-void`.
+    /// Its directory's name, which is its face's, as `salt-and-void`.
     pub slug: String,
     pub facts: Facts,
     /// The sections it holds, in their fixed order: label and Markdown.
@@ -692,7 +694,7 @@ pub fn entries(root: &Path) -> (Vec<Entry>, Vec<String>) {
             answered: None,
         });
     }
-    found.sort_by_key(|e| e.facts.number);
+    found.sort_by_key(|e| e.facts.thread);
     (found, problems)
 }
 
@@ -939,9 +941,9 @@ pub struct PartFacts {
     /// worked out. A seed is not a station, and carries no number.
     #[serde(default, rename = "seed")]
     pub seeds: Vec<Seed>,
-    /// Its stations, in sets, in order.
-    #[serde(default, rename = "set")]
-    pub sets: Vec<Set>,
+    /// Its passes, in order, each with its stations.
+    #[serde(default, rename = "pass")]
+    pub passes: Vec<Pass>,
     /// What the site claims of it, in the file's order.
     #[serde(default)]
     pub claim: Vec<Claim>,
@@ -1045,9 +1047,9 @@ pub struct Apart {
 pub struct ApartFace {
     /// Its directory under `faces/`.
     pub face: String,
-    /// The number of the station it was cast at: its entry's number,
-    /// which its address carries. It says nothing of where it stands.
-    pub at: u32,
+    /// The slug of the station it was cast at. It says nothing of where
+    /// the face stands.
+    pub cast_at: String,
     /// Its own line, as plain text, where a station's line would stand.
     pub line: String,
     /// Its sentence under the Wheel's page's map, in Markdown.
@@ -1073,39 +1075,92 @@ pub fn apart(root: &Path) -> Result<Option<Apart>, String> {
         .map_err(|e| format!("site/wheel/{APART}: {e}"))
 }
 
-/// One set of a part's stations.
+/// The force a station works by: the track of its pass it stands on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Track {
+    Clearing,
+    Charging,
+    ThirdForce,
+}
+
+impl Track {
+    /// The tracks, in the order a pass sets their columns.
+    pub const ALL: [Self; 3] = [Self::Clearing, Self::Charging, Self::ThirdForce];
+
+    /// The track's name, as a page shows it.
+    #[must_use]
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Clearing => "Clearing",
+            Self::Charging => "Charging",
+            Self::ThirdForce => "Third Force",
+        }
+    }
+
+    /// The track as its station writes it, and its class in the page.
+    #[must_use]
+    pub fn class(self) -> &'static str {
+        match self {
+            Self::Clearing => "clearing",
+            Self::Charging => "charging",
+            Self::ThirdForce => "third-force",
+        }
+    }
+}
+
+/// One pass of a part: one tradition's stations, in its own sequence.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Set {
-    pub operation: Option<String>,
-    /// A heading over this set and the sets after it, until the next group.
-    pub group: Option<String>,
-    /// This set's own heading.
-    pub heading: Option<String>,
-    /// Markdown set after the group's heading and before this set's own,
-    /// as a group's opening line.
+pub struct Pass {
+    /// Its heading, as `Pass 2 · Alchemy`, which gives it its anchor.
+    pub name: String,
+    /// Whether it is the Hub's opening dyad, of one clearing station and
+    /// one charging station.
+    #[serde(default)]
+    pub apex: bool,
+    /// The tradition its stations are of, as a plain line under its name.
+    pub tradition: Option<String>,
+    /// Its opening line, in Markdown.
     pub text: Option<String>,
+    /// The glossary's names for what it does.
+    #[serde(default)]
+    pub operations: Vec<String>,
     /// What a card names under a station's name: its lineage and its
-    /// operation, written once with the set, `{}` standing for the
-    /// station's name, as `Solve · {}` or `{} vāyu`.
+    /// operation, written once with the pass, `{}` standing for the
+    /// station's name, as `Alchemy · {}` or `{} vāyu`.
     pub sign: Option<String>,
     #[serde(default, rename = "station")]
     pub stations: Vec<Station>,
 }
 
-/// One station of the Wheel: a place in its sequence.
+impl Pass {
+    /// Its anchor on its part's page.
+    #[must_use]
+    pub fn anchor(&self) -> String {
+        anchor(&self.name)
+    }
+
+    /// Its short name, as `Pass 2` for `Pass 2 · Alchemy`.
+    #[must_use]
+    pub fn short(&self) -> &str {
+        self.name.split(" · ").next().unwrap_or(&self.name)
+    }
+}
+
+/// One station of the Wheel. Its number is its place in the Map, counted
+/// from 0 through every part's passes in order ([`station_seqs`]), and
+/// moves with it. Its slug is its address, and does not.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Station {
     pub name: String,
-    /// Its anchor on its part's page, where its name alone would not serve:
-    /// two stations of one page may bear one name, and the later takes an
-    /// anchor of its own.
-    pub anchor: Option<String>,
-    /// Its number in the Wheel's canonical sequence, from 0: the number of
-    /// each entry of a face cast here. The sequence is settled here, at the
-    /// operator's word; nothing derives it.
-    pub seq: Option<u32>,
+    /// Its slug, where its name alone would not serve: two stations may
+    /// bear one name, and the later takes a slug of its own.
+    pub slug: Option<String>,
+    pub track: Track,
+    /// What its card names under its name, in place of its pass's sign.
+    pub sign: Option<String>,
     /// What it holds, in the ledger and on the pages of its workings.
     pub line: Option<String>,
     /// A short, plain description on its own page and its card.
@@ -1123,27 +1178,36 @@ pub struct Station {
 }
 
 impl Station {
-    /// Its anchor on its part's page: its own, or else its name's.
+    /// Its slug, which is its anchor on its part's page too: its own, or
+    /// else its name's.
     #[must_use]
-    pub fn anchor(&self) -> String {
-        self.anchor.clone().unwrap_or_else(|| anchor(&self.name))
+    pub fn slug(&self) -> String {
+        self.slug.clone().unwrap_or_else(|| anchor(&self.name))
     }
+}
+
+/// Every station's number in the Map, by its slug: its place from 0, the
+/// parts, their passes and each pass's stations taken in order.
+#[must_use]
+pub fn station_seqs(parts: &[Part]) -> BTreeMap<String, u32> {
+    (0..)
+        .zip(parts.iter().flat_map(Part::stations))
+        .map(|(seq, station)| (station.slug(), seq))
+        .collect()
 }
 
 /// Where each named face stands in the Wheel's order: its station's
 /// number, then its place in the station's list, which is the order of
 /// casting; and after every such face, the faces with no station, in the
-/// order `apart` lists them. A station with no number gives its faces none.
+/// order `apart` lists them.
 #[must_use]
 pub fn wheel_order<'a>(
     parts: &'a [Part],
     apart: Option<&'a Apart>,
 ) -> BTreeMap<&'a str, (u32, usize)> {
-    let mut order: BTreeMap<&str, (u32, usize)> = parts
-        .iter()
-        .flat_map(|part| part.facts.sets.iter().flat_map(|s| &s.stations))
-        .filter_map(|station| station.seq.map(|seq| (station, seq)))
-        .flat_map(|(station, seq)| {
+    let mut order: BTreeMap<&str, (u32, usize)> = (0..)
+        .zip(parts.iter().flat_map(Part::stations))
+        .flat_map(|(seq, station)| {
             station
                 .faces
                 .iter()
@@ -1155,13 +1219,6 @@ pub fn wheel_order<'a>(
         order.entry(face.face.as_str()).or_insert((u32::MAX, i));
     }
     order
-}
-
-/// Whether a group's sets are a braid: exactly two, each under its own
-/// heading, as a pass's clearing strand and its charging strand.
-#[must_use]
-pub fn braids(sets: &[&Set]) -> bool {
-    sets.len() == 2 && sets.iter().all(|s| s.heading.is_some())
 }
 
 /// One part, as read.
@@ -1185,26 +1242,15 @@ impl Part {
         self.number == 0
     }
 
+    /// Its stations, in the Map's order.
+    pub fn stations(&self) -> impl Iterator<Item = &Station> {
+        self.facts.passes.iter().flat_map(|pass| &pass.stations)
+    }
+
     /// Whether any station is written out in it.
     #[must_use]
     pub fn worked(&self) -> bool {
-        self.facts.sets.iter().any(|s| !s.stations.is_empty())
-    }
-
-    /// Its sets gathered under their groups, in order: each group's name,
-    /// if it has one, and its sets. A set with no group of its own stays in
-    /// the group before it.
-    #[must_use]
-    pub fn groups(&self) -> Vec<(Option<&str>, Vec<&Set>)> {
-        let mut out: Vec<(Option<&str>, Vec<&Set>)> = Vec::new();
-        for set in &self.facts.sets {
-            match (set.group.as_deref(), out.last_mut()) {
-                (Some(g), Some((Some(last), sets))) if *last == g => sets.push(set),
-                (None, Some((_, sets))) => sets.push(set),
-                (g, _) => out.push((g, vec![set])),
-            }
-        }
-        out
+        self.stations().next().is_some()
     }
 }
 
@@ -1780,9 +1826,9 @@ mod tests {
     /// An entry holding `sections`, in the order given.
     fn entry_of(sections: Vec<(&'static str, &str)>) -> Entry {
         Entry {
-            slug: "0-made-up".to_string(),
+            slug: "made-up".to_string(),
             facts: toml::from_str(
-                "number = 0\nname = \"Made up\"\nface = \"made-up\"\nline = \"A quiet moment.\"\npublished = 2026-12-02\n",
+                "thread = 1\nname = \"Made up\"\nface = \"made-up\"\nline = \"A quiet moment.\"\npublished = 2026-12-02\n",
             )
             .unwrap(),
             sections: sections

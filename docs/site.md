@@ -146,16 +146,18 @@ domains, which is now the Philosophy page's.
 
 `/wheel/`, titled The Wheel, is the map of the five domains. It holds, in
 order, its head, the dial of the five domains with its key, a directory of
-the five zones, the link to Stations, and the section of the faces with
-no station. The directory
+the five zones, the links to Stations and the Thread, and the section of
+the faces with no station. The directory
 sets the Hub in a row of its own, and under it the four Quarters in the
 Wheel's order, two across on a wide screen and one column below 721 px.
 Each zone's heading is one link to its page, holding its kicker (its label
 and aspect), its name, and an arrow; under it stand its theme and, in the
-zone where the Wheel stands, one line, "Standing at", that links the
-frontier's station and its pass; then, while its sources still list them,
-its anchor seeds. The page sets no pass, station, or face of any zone, and
-no marker of a station to come: each is on its domain's page. The home page
+zone that holds it, one line, "Latest working", that links the working cast
+last, its station, and its pass; then, while its sources still list them,
+its anchor seeds. Where the working cast last has no station, the line opens
+"Latest working at a station" and names the last that has one, and the dial's
+key names the working itself. The page sets no pass, station, or face of any
+zone: each is on its domain's page. The home pageeach is on its domain's page. The home page
 held the map under its door until the operator's decision of 6 December
 2026 (17:14Z) gave it a page of its own: it deserves one, and the welcome's
 link then has a clean place to point to. The operator's decision of
@@ -164,12 +166,17 @@ passes and stations to the pages of their domains, since the page as it
 stood was far too complicated
 ([ADR 0019](adr/0019-the-home-page-is-the-operator-s-welcome-and-the-wheel-and-its-ideas-have-pages-of-their-own.md)).
 It stands at the head of the domains' pages, `/wheel/<name>/`, and the
-Stations index. The header marks The Wheel as current on the Wheel's
-pages, including the entry of each face with a station. The footer marks
-Stations as the current page on the index. The entry of a face with no
+Stations index and the Thread. The header marks The Wheel as current on the
+Wheel's pages, including the entry of each face with a station. The footer
+marks Stations and The Thread as the current page, each on its own. The entry of a face with no
 station marks no item.
-The Markdown twin gives the domain directory, the link to Stations,
-and the faces with no station.
+The Markdown twin gives the domain directory, the links to Stations and
+the Thread, and the faces with no station.
+
+`/wheel/thread/` is the Thread: every published working in the order it was
+cast, each as `#<k> <Face>` with its station, or the heading of the faces
+with none, and its published day. It lists published entries alone, so a
+number left out is a working still being worn.
 
 ## The Philosophy page
 
@@ -261,16 +268,28 @@ written, with the backslashes kept.
 ## An entry
 
 The Wheel is a sequence of stations. A station is one place in it, with its
-number and its archetype under its tradition's name, as No 9 Vyāna, and it
+archetype under its tradition's name and its number, as № 6 Vyāna, and it
 holds the watch faces cast there: one, or after a return to the station,
 several. Each face is a working of its own, the whole act from its
 formulation to its publication, and is kept under `faces/<face>/`. Its
-entry is its page on the site, `entries/<number>-<face>/`, which bears its
-station's number, or, for a face of the Wheel with no station yet, the
-number of the station it was cast at
-([A face with no station](#a-face-with-no-station)). A station that holds
-more than one face holds a chord:
-its faces, taken together in the order they were cast, with no root and no
+entry is its page on the site, `/entries/<face>/`, kept in `entries/<face>/`.
+
+Two numbers stand beside a working, and they are two things. `№ <n>` is its
+station's place on the **Map**, the order of the stations, counted from 0
+through `site/wheel/`; it moves when the Map does. `#<k>` is the working's
+own number in the **Thread**, the order of casting, counted from 1; it is
+given once and never changes, and a face with no station has one as every
+working does. An address carries neither, so that nothing the Map does moves
+a page. This is the operator's decision of 16 December 2026, recorded in
+[ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md). It supersedes
+the entry's number and address of
+[ADR 0005](adr/0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md),
+by which an entry bore its station's number, kept here as history. Reason:
+the structure is what the engineering builds on, and an address or a
+working's name must hold as the Map moves.
+[Former addresses](#former-addresses) gives how the old ones still lead here.
+
+A station that holds more than one face holds a chord: its faces, taken together in the order they were cast, with no root and no
 rank among them. [The Wheel's domains](#the-wheels-domains) gives how a
 station lists its faces. A working may also be a song cast later for a face
 that is closed, with no face of its own;
@@ -278,21 +297,22 @@ that is closed, with no face of its own;
 differs for it.
 
 An entry's head opens with its place breadcrumb, linking the domain and
-pass and ending with the strand as plain text. Where there is no braid,
-it ends at the pass, or at the domain. Below it, `.station-id` sets
-`№ <n> · <Station>`, with the station's name linking to its station
-page, or to its domain ledger anchor where it has no account. The face's
-name alone is the `h1`. The layout is the operator's decision of 2026-12-08,
+pass and ending with the station's track as plain text. Below it,
+`.station-id` sets `№ <n> · <Station>`, with the station's name linking to
+its station page, or to its domain ledger anchor where it has no account,
+and `.working-id` sets the working's `#<k>`. The face's name alone is the
+`h1`. The layout is the operator's decision of 2026-12-08,
 recorded in
 [ADR 0018](adr/0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md).
 It supersedes the separate number line and the station's name at the end
 of the breadcrumb, kept here as history. Reason: the earlier layout made
-the number read as the face's rather than the station's. The strand still
+the number read as the face's rather than the station's. The track still
 precedes the station, as ADR 0017 requires. The link to the station page
 follows the navigation decision of 2026-12-15 in
 [ADR 0027](adr/0027-best-practice-navigation-in-the-header-and-footer-is-the-top-priority.md).
-The twin opens with `# <Face>` and gives the station after the strand in
-its place line, linked to the station twin where it has one. A face with
+The twin opens with `# <Face>`, gives the working's `#<k>` on a line of its
+own, and gives the station after the track in its place line, linked to the
+station twin where it has one. A face with
 no station has no station line, and its breadcrumb leads to
 `/wheel/#station-not-yet-known`.
 
@@ -301,7 +321,7 @@ An entry holds:
 - `entry.toml`, the fixed facts:
 
   ```toml
-  number = 1                 # its station's seq in site/wheel/
+  thread = 2                 # its number in the Thread, given once
   name = "Panthera"          # the face's name, as its manifest gives it
   line = "The strength of a tiger in midstride."
   face = "panthera"          # or `answers`, for a working that answers a face
@@ -338,18 +358,20 @@ An entry holds:
   is asked only about a real conflict or a special case. An entry with none
   has none.
 
-  No tag says whether a working clears or charges. The strand its station
-  stands in says it, in `site/wheel/`, and an entry's place derives it from
-  there: where the station's group is a braid of two strands, the place
-  breadcrumb at the head of the page and the place line in its twin give
-  the strand's heading before the station, as the part's page writes it
-  ("Charging, by the five vāyus"). `site check` refuses a tag under
-  `direction` or `strand`. This is the operator's decision of 2026-12-05 (17:35Z),
+  No tag says which force a working works by. The track its station stands
+  on says it, `clearing`, `charging`, or `third-force`, in `site/wheel/`, and
+  an entry's place derives it from there: the breadcrumb at the head of the
+  page and the place line in its twin name the track before the station.
+  `site check` refuses a tag under
+  `direction`, `strand`, or `track`. This is the operator's decision of 2026-12-05 (17:35Z),
   recorded in
   [ADR 0017](adr/0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md):
   a hand-typed tag beside the Wheel's structure can only agree with it or
   be wrong, and Nadir's `direction:clearing` was wrong. It supersedes the
-  `direction` facet, one on every tagged entry.
+  `direction` facet, one on every tagged entry. The three tracks take the
+  place of the two strands that decision named, by the operator's decision of
+  2026-12-16
+  ([ADR 0035](adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md)).
 
   A word of a value that the site shows otherwise than it is written has a
   line in `site/tags.toml`, under `[shown]`: the word as written and the
@@ -518,7 +540,7 @@ An entry holds:
   and the rule and its check go with it
   ([The Morphology stays in the source](#the-morphology-stays-in-the-source)).
 
-  A link to a section, as `/entries/9-unison/#formulation`, arrives by the
+  A link to a section, as `/entries/unison/#formulation`, arrives by the
   browser alone. `site/unfold.js`, the script that opened a closed disclosure
   for a link, was the operator's decision of 2026-12-02, and the decision of
   2026-12-03 supersedes it: the script is removed with the disclosures.
@@ -572,46 +594,44 @@ An entry holds:
 [Destination metadata](#destination-metadata), and the `[song]` table of
 [A song](#a-song). `site check` refuses a field or a file outside those lists.
 
-An entry's `number` is its station's number in the Wheel's canonical
-sequence: the `seq` of the station in `site/wheel/` that lists its face.
-The entry of a face with no station takes the number of the station it was
-cast at, the `at` of its record in `site/wheel/apart.toml`, and shows no
-number. The entry of a working that answers a face takes the number of the
-entry it answers. Two entries share a number only by being faces of one
-station, where one of them was cast at the station and has none, or where one
-answers the other's face; the pages that list
-faces from several stations, a tag's page and the Installation page, name
-the station beside a shared number so that it does not read as an error,
-and list a face with no station under its own name. The operator's decision
-of 2026-12-08, recorded in
+An entry's `thread` is its working's number in the Thread, which the circle
+gives when the working is first cast, whatever is published before it. An
+entry's folder bears its face's name, or its own name where the working
+answers a face, and `site check` refuses a folder that does not, a `thread`
+below 1, and two entries of one `thread`. A number that no entry holds is a
+notice, since a working is cast before it is published, and some are never
+published.
+
+A working at a station is named `№ <n> <Station> · #<k> <Face>`, as
+`№ 1 Strength · #14 Marrow`, whether its station holds one face or a chord,
+and a working with no station `#<k> <Face>`, as `#10 Unison`. The form holds
+on tag pages, Installation, Approaches, entry titles and their search
+titles, full-screen page titles and headings, feed titles, and `llms.txt`,
+in HTML and text. Where a page already names the station, as a tag's row, a
+domain's ledger, or a station's page does, the station keeps its `№ <n>` and
+each face stands beside its own `#<k>`. In the Thread, `#<k> <Face>` leads.
+Prose names a working by its name alone. This is the operator's decision of
+2026-12-16
+([ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)). It supersedes
+the name `№ <n> <Station> · <Face>` and a face with no station named alone,
+the operator's decision of 2026-12-08, recorded in
 [ADR 0008](adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md),
-supersedes a numbered entry's name as `№ <n> <Face>`: its name is now
-`№ <n> <Station> · <Face>`, as `№ 1 Strength · Marrow`, whether its station
-holds one face or a chord. Reason: the earlier layout made the number read
-as the face's rather than the station's. The earlier naming is kept here
-as history. A face with no station is named alone, as `Unison`.
+which itself superseded `№ <n> <Face>`; its reason, that the number must not
+read as the face's when it is the station's, holds, and is why the two
+numbers have two signs. The station's layout, one cell for every station on
+a domain's page, is described below.
 
-The form holds on tag pages, Installation, Approaches, entry titles and
-their search titles, full-screen page titles and headings, the door's face
-label, feed titles, and `llms.txt`, in HTML and text. Where a tag row names
-the station separately, the number joins that name and each face's link
-names the face alone. The entry's head uses the separate station line
-described above. The station's layout, one cell for every station on a
-domain's page, is described below.
+A station's number is written nowhere: it is the station's place in the
+files of `site/wheel/`, read in their order, each file's passes and each
+pass's stations as they stand. The Map's sequence is settled there, at the
+operator's word.
 
-Every station carries its `seq`; the Wheel's sequence
-is settled here, in `site/wheel/`, at the operator's word, and a domain's
-page orders a pass of two strands by those numbers alone.
-`site check` refuses a station with no `seq`, two stations of one number, a
-number left out, an entry whose number is not its station's, and an entry
-of a face with no station whose number is not its `at`.
-
-A station stands on its domain's page under its name's anchor, as
-`#sunnata`. Where two stations of one page bear one name, the later carries
-an `anchor`
-of its own in the source: the Hub's fifth pass has a Viriya, at
-`#viriya-bala`, as its second has, at `#viriya`. `site check` refuses two
-anchors alike on a page.
+A station stands on its domain's page under its slug, its name in lower case
+without its diacritics, as `#sunnata`, and its page has the same slug in its
+address. Where two stations of the Wheel bear one name, the later carries an
+`anchor` of its own in the source: the Hub's sixth pass has a Viriya, at
+`viriya-bala`, as its third has, at `viriya`. `site check` refuses a slug
+that two stations share, on whatever pages they stand.
 
 Its prayer joins the Escape Wheel in the same change:
 
@@ -651,7 +671,7 @@ it: the Engine, the Symbolic Reduction, the Horological Transmutation, and,
 for an entry with a song, the Sonic Transmutation joined into it from
 `song-crafting.md`. The craft reads the earlier makings there, in the
 circle's checkout of this repository at
-`.agents/escapewheel.org/entries/<n>-<face>/crafting.md`, where it read them
+`.agents/escapewheel.org/entries/<face>/crafting.md`, where it read them
 from the published entries before. Whether the circle keeps writing a
 Morphology is not part of this decision.
 
@@ -941,43 +961,40 @@ change to the renderer or the stylesheet.
 
 - **A Quarter not yet worked out** holds its `label`, `name`, `element`,
   `hour`, and `theme`, and its anchor seeds, each a `[[seed]]` with a `name`
-  and, where it has one, a `line`. A seed carries no `seq`. Its page shows
+  and, where it has one, a `line`. A seed has no number. Its page shows
   those and the layers of `site/wheel/layers.toml`, which every Quarter
   shares, with the layers' `pending` line, and the dial shows a lozenge for
   each seed.
 - **A Quarter that is reached** gains its passes as the Hub has them. A pass
-  is two `[[set]]` tables under one `group`, each with a `heading`: the
-  first is its clearing strand and the second its charging strand.
+  is one `[[pass]]` table, and its stations follow it, each a
+  `[[pass.station]]`, in the sequence their tradition gives them. Each names
+  the `track` it stands on, `clearing`, `charging`, or `third-force`, which is
+  the Wheel's own reading of what the station does and may be revised in
+  wear.
 
   ```toml
-  [[set]]
-  group = "Pass 1 · The breath"
-  text = "The pass's own line, in Markdown."
-  heading = "Clearing, by its tradition's term"
+  [[pass]]
+  name = "Pass 1 · The breath"
+  tradition = "The tradition the pass follows"   # optional
+  text = "The pass's own line, in Markdown."     # optional
   sign = "Lineage · {}"       # optional: what a card names under a station
 
-  [[set.station]]
+  [[pass.station]]
   name = "A clearing"
-  seq = 58
+  track = "clearing"
   line = "One plain line on what it holds."
   faces = ["first-cast", "cast-on-return"]   # its faces, first cast first
 
-  [[set]]
-  group = "Pass 1 · The breath"
-  heading = "Charging, by its tradition's term"
-
-  [[set.station]]
+  [[pass.station]]
   name = "A charging"
-  seq = 59
+  track = "charging"
   ```
 
-  Exactly two sets, each headed, make a ledger. A group of any other shape
-  is set as plain lists, and `site check` then holds its stations to the
-  order listed, which a pass's numbers, shared between its strands by
-  turns, seldom keep: a pass that lacks a heading is most often refused for
-  its numbers, and otherwise set as lists. A pass's two strands share its
-  numbers by their turns, and the numbers go on from the last station
-  before the pass.
+  No alternation is asked of a pass, and it may leave a track empty. The
+  Hub's first pass is the apex, `apex = true`, two stations and no more: one
+  clearing and one charging. The numbers of the
+  stations follow from where they stand, so a station added or moved moves
+  the numbers after it, and nothing else.
 
   The Quarter's page then shows each pass as a ledger, and drops the
   `pending` line. The directory on the Wheel's page shows nothing of the
@@ -985,6 +1002,20 @@ change to the renderer or the stylesheet.
   each of the Quarter's stations in place of its lozenges. Its seeds stay on
   its page and the directory until they are taken out of its file.
 - **A telling** is `site/wheel/<n>-<name>.md`. A part may have none.
+
+A pass is shown as a ledger of three columns, one to a track, each headed by
+its track's mark and name whether or not the pass has a station on it. Each
+station takes a row of its own, in its track's column, so that read down the
+page a pass is its tradition's sequence, and the way it takes among the three
+forces is seen. The apex has two columns and sets its two stations side by
+side. Below 721 px a ledger is one column in the same order, and each station
+names its track at the right of its head. This is the operator's decision of
+2026-12-16, recorded in
+[ADR 0035](adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md).
+It supersedes a pass of two `[[set]]` tables, its clearing strand and its
+charging strand, whose stations shared the pass's numbers by turns. Reason:
+two strands in turns forced a tradition's own sequence out of order, and set
+stations on a strand they do not work by.
 
 The design gives the forms:
 [The dial](superpowers/specs/2026-11-25-sigil-library-design.md#the-dial)
@@ -1000,8 +1031,8 @@ station page links to the index and to its neighbors in that sequence,
 including across passes and domains. Each previous or next link appears
 when there is a neighboring page in that direction.
 
-A station's `seq` gives its card ID and its address
-`/wheel/stations/<seq>/`. Its `caption` is the short description used on
+A station's slug gives its card ID and its address
+`/wheel/stations/<slug>/`. Its `caption` is the short description used on
 the station page and cards. Its `line` still describes the station in the
 domain ledger and on the pages of its workings. Its `text` is the Markdown
 account set under the caption. The station page links back to the station's
@@ -1027,13 +1058,13 @@ glossary where it takes up a term and cites the passage it draws on.
 ### Destination metadata
 
 The welcome, page descriptions, and `llms.txt` read from the same
-checked destination records. A working uses its entry slug, a station
-its number, a domain its slug, and a Philosophy essay its manuscript
+checked destination records. A working uses its face, a station
+its slug, a domain its slug, and a Philosophy essay its manuscript
 ID. The welcome's `quarter` rows select the four Quarters.
 
 | Destination | File | Compact phrase |
 | --- | --- | --- |
-| Working | `entries/<n>-<face>/entry.toml` | `line` |
+| Working | `entries/<face>/entry.toml` | `line` |
 | Station with an account | Its station table in `site/wheel/` | `caption`, or `line` if absent |
 | Hub or Quarter | Its domain's TOML in `site/wheel/` | `line`, or `theme` if absent |
 | Philosophy essay | Its ID table in `site/copy/philosophy.toml` | Required `line` |
@@ -1049,7 +1080,7 @@ A destination with no claim is valid, and shows its compact phrase alone.
 | Destination | Claim table | Its source table |
 | --- | --- | --- |
 | Working | `[[claim]]` | `[claim.source]` |
-| Station | `[[set.station.claim]]`, under its station | `[set.station.claim.source]` |
+| Station | `[[pass.station.claim]]`, under its station | `[pass.station.claim.source]` |
 | Hub or Quarter | `[[claim]]` | `[claim.source]` |
 | Philosophy essay | `[["<id>".claim]]`, the ID quoted where it holds a slash | `["<id>".claim.source]` |
 
@@ -1147,10 +1178,10 @@ are absent; it is no destination, so it stands in no report or notice.
 
 #### Operations, gaps, and notices
 
-A braided set can name its `operation` by canonical glossary name. The term
-must agree with the heading. `site check` reports a notice for each
-numbered strand awaiting a reference and each referenced operation that has
-no lineage.
+A pass can name its tradition's `operations`, a list of canonical glossary
+names, as the pass of alchemy names Solve and Coagula. `site check` refuses a
+name the glossary lacks, and any on the apex, and reports a notice for each
+other pass that names none and for each operation that has no lineage.
 
 `site/concept-gaps.toml`, which is optional, keeps what a drafter needed
 and could not yet reference. Each `[[gap]]` has a `kind`, the exact `path`
@@ -1188,9 +1219,9 @@ face joins the list in the change that publishes its entry, and never
 before ([new-entry.md](new-entry.md) gives the step), so no face's name
 reaches these public sources while it is still being worn. A face cast at
 a return goes after the faces of the station's earlier castings. The list
-is the one record of casting order here, settled at the operator's word as
-`seq` is: the site reads no order from a face's published day or from its
-working's folder, and a face's published day need not follow its casting.
+is the one record of the order of a station's faces, and it follows their
+numbers in the Thread: `site check` refuses a list that does not. A face's
+published day need not follow its casting.
 No source says how one face of a station stands to another.
 
 A face belongs at a station when to wear it is to wear the station: it
@@ -1215,16 +1246,17 @@ station and `apart.toml`, or twice in `apart.toml`.
 
 Wherever a station stands, its faces stand together, in casting order and
 at one size: as one cell, the same for a station that holds no face, one, or
-a chord, on its domain's page, in a pass's ledger as a turn and in a plain
-list as an item, under the station's anchor. The cell's head holds the
-number once, where the station is made, and the station's name, and in a
-braided pass its strand, said once (as text on a phone, and to a reader who
-cannot see its column); then the station's line, and under it each face, in
-casting order, as its dial linked for a pointer over the face's own name,
-which is the link a keyboard meets. Below 721 px a pass is one column, in
-the Wheel's order. A station that is not yet made holds no number and no
-face, and the first of them after the frontier carries the marker "Coming
-soon" in its head. On the entry of each face of a chord, the chord stands as
+a chord, on its domain's page, in a pass's ledger, under the station's
+anchor. The cell's head holds the station's number, whether or not it holds
+a face, its name, and its track, said once (as text on a phone, and to a
+reader who cannot see its column); then the station's line, and under it each
+face, in casting order, as its dial linked for a pointer over the face's own
+`#<k>` and name, which is the link a keyboard meets. A station with no face
+yet is named in quiet ink. No station is marked as the next: "Coming soon",
+which the first station after the last with a face carried, is removed by the
+operator's decision of 2026-12-16
+([ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)), since the
+Map is no frontier. On the entry of each face of a chord, the chord stands as
 the chord, at the head of the entry's facts, where the page's own face is
 the one face that is no link. (The chord stood under the face's data until
 the decision of 2026-12-05, which sets it first among the facts, so that
@@ -1253,17 +1285,17 @@ heading = "Station not yet known"
 
 [[face]]
 face = "unison"
-at = 9
+cast_at = "vyana"
 line = "The five sheaths ringing as one bell."
-text = "Unison was cast at № 9 and proved to work something other than its station. …"
-note = "Cast on 29 November 2026 at № 9, for Vyāna. … Its station in the Wheel is not yet known."
+text = "Unison was cast for Vyāna and proved to work something other than its station. …"
+note = "Cast on 29 November 2026 for Vyāna (then № 9). … Its station in the Wheel is not yet known."
 ```
 
 - `heading` heads the section under the directory of the zones, and is the place the entry of
   such a face links up to.
 - `face` is the face's directory under `faces/`, as in a station's list.
-- `at` is the number of the station it was cast at. Its entry's `number` is
-  this number, which keeps the entry's directory and address.
+- `cast_at` is the slug of the station it was cast for. It is a record, and
+  no page reads it as the face's place.
 - `line` stands where a station's line would: as the entry's standfirst and
   the description a shared link shows. Its earlier place in the head is
   superseded by the entry placement of 2026-12-06 recorded above.
@@ -1277,46 +1309,45 @@ change. `text` and `note` take the Markdown and the links a pass's own text
 takes, by the page's one rule of first use, and `line` is set as a
 station's line is. A Wheel with no such face has no such file, or one with
 no `[[face]]`, and then no page shows the section. `site check` holds that
-`at` is the number of a station, that the face's entry bears it, and that
+`cast_at` is the slug of a station, and that
 the file has a `heading` and each face a `line`, a `text`, and a `note`,
 each of at least one word, whenever it lists a face.
 
 The site states three things of such a face and nothing more: that it is of
 the Wheel, where it was cast, and that its station is not yet known. It has
-what every face has: its name, statement, code, release, prayer, published
-day, entry, and tags. It has no number of its own, no domain, no pass, and
-no strand, takes no beat of the Braid, and no source says how it stands to
+what every face has: its name, its number in the Thread, statement, code,
+release, prayer, published
+day, entry, and tags. It has no station's number, no domain, no pass, and
+no track, takes no beat of the Braid, and no source says how it stands to
 any other face. The state has no name, on the site or in the glossary,
 since a name would say more than is known.
 
 On the Wheel's page it stands under the directory of the zones, after the
 last domain and outside the heading that counts the domains, in a section
 with an anchor of its own: the heading, and then each face's sentence and
-its face, drawn live at the size of a station's small faces over its name,
-with no number, leading to
-its entry. The dial draws nothing for it, since any mark on the figure is a
+its face, drawn live at the size of a station's small faces over its `#<k>`
+and name, leading to its entry. The dial draws nothing for it, since any mark on the figure is a
 position. The station it was cast at shows only its own faces and says
 nothing of it. Its entry's head links up to the section by its heading
-and shows the face's name with no number; the face's `line` and `note`
+and shows the face's `#<k>` and name; the face's `line` and `note`
 stand before the prose sections as described above. Its foot row leads
-back to the Wheel and names no previous or next; and its title, card, and shared description name the face
-alone. Everything else on the entry is as on any. The door, where it shows
-such a face, names it alone. A tag's page, the Installation page, the
+back to the Wheel and names no previous or next; and its title and card name
+it `#<k> <Face>`. Everything else on the entry is as on any. The door, where it shows
+such a face, names it with no station. A tag's page, the Installation page, the
 Approaches page, `llms.txt`, and the sitemap set it after the faces with
-stations, under its own name; the Wheel's page's twin gives the section after
+stations; the Wheel's page's twin gives the section after
 the domains, and the entry's twin gives the heading and the note. Its feed
-item is titled by its name alone, and its categories hold no domain.
+item is titled `#<k> <Face>`, and its categories hold no domain.
 
 A face with no station may later be found to belong at a station, which may
 be one the Wheel has not yet reached. That is a change of its own, designed
-when it comes, and under it the face's published address stays: the face
-would stand at a station whose number is not the number in its address, and
-that change relaxes, for that face, the rule that an entry's number is its
-station's.
+when it comes, and under it the face's address and its number in the Thread
+stay, since neither holds a station.
 
 ### The two orders
 
-The site sets faces in two orders, and each serves its own pages.
+The site sets faces in two orders, and each serves its own pages. A third,
+the Thread, orders its own page alone, `/wheel/thread/`.
 
 - **The Wheel's order** is the station's number, then casting order, and
   after every face that has a station, the faces with none, in the order
@@ -1330,28 +1361,33 @@ The site sets faces in two orders, and each serves its own pages.
 - A working that answers a face takes that face's place in every listing,
   after the face, and stands off the path as
   [A working that answers a face](#a-working-that-answers-a-face) gives.
-- **Publication's order** is the published day, then the number, then the
-  Wheel's order. A face with no station takes the number it was cast at,
-  and of two faces alike in day and number it comes second. It orders the
+- **Publication's order** is the published day, then the number in the
+  Thread. It orders the
   feed, the newest first, and picks the door's face, the newest published,
   which may be a face with no station.
 
-The dial's hand, the key's line on where the Wheel stands, and the one
-"Coming soon" on a domain's page follow neither: they stand at the
-frontier, the highest-numbered station that holds a face, found among the
-faces that have stations, and "Coming soon" at the first place after it. A face cast at an
-earlier station moves none of them, and a face with no station, which is at
-no station, moves none of them either.
+The dial's key and the Wheel's page name the latest working: the published
+working cast last, by its number in the Thread, whatever its station and
+its published day. The dial's hand points at the station of the last cast
+that has one, since a face with no station has no place on the figure. This
+is the operator's decision of 2026-12-16
+([ADR 0034](adr/0034-the-map-and-the-thread-are-separate.md)). It supersedes
+the frontier, the highest-numbered station that holds a face, at which the
+hand, the key's line, and "Coming soon" stood. Reason: once a return to an
+earlier station is an ordinary casting, the last cast is what a reader can
+follow, and the highest station says nothing of it.
 
 A feed item follows its own entry, and nothing else moves it. Its `id` and
 its `<published>` never change: `<published>` is the face's published day
-with the entry's number counted as seconds from midnight. Its content is its
+with the entry's `thread` counted as seconds from midnight, or, for an entry
+that has a [former address](#former-addresses), the station's number in it. Its content is its
 entry's sections as they stand. `published` supplies the sitemap's
 `<lastmod>` and the day of the item's `<updated>`, made into an instant
 the same way. A later `corrected` date supplies both instead. Nothing
 published after an item moves it. The feed's own `<updated>` is the latest
 instant any item bears. Two items may bear one
-instant, as two faces of one number published or corrected on one day do;
+instant, as two entries that once shared a number, published or corrected on
+one day, do;
 the feed's order never reads `<updated>`, and the instant's form is not
 changed to part them, since any other form would move the instants already
 syndicated. A second correction on the day of the first does not move
@@ -1369,15 +1405,48 @@ its dates. Correct a false claim by the
 `target/bin/site check` proves these files. Some effects of a change reach
 beyond that check.
 
-- A station added before the Wheel's last shifts the `seq` of every station
-  after it, and with it the `number`, and so the directory and address, of
-  every later entry, since an entry's number is its station's.
+- A station added before the Wheel's last moves the `№ <n>` of every station
+  after it, wherever a page shows one. No address, folder, or `#<k>` moves.
+  Prose that states a station's number has to be read again, which is why an
+  entry's prose states none
+  ([ADR 0036](adr/0036-published-entries-are-revised-under-change-warrant.md)).
+- A station whose name changes changes its slug, and so its page's address.
+  Give it its former slug as its `anchor` to keep the address.
 - A domain added or taken away changes what the Philosophy page's copy
   says, `site/copy/philosophy.md`, which names the five domains and the
   four Quarters in words.
 - The layers' `title` in `layers.toml` states how many there are.
 - A page whose address changes begins its counts again under the new
-  address. The server keys the counts by page address.
+  address. The server keys the counts by page address. The pages that moved
+  at the cutover are the exception: Statistics adds each one's counts under
+  its former address to its own.
+
+### Former addresses
+
+Until the Map and the Thread were parted, an entry's address held its
+station's number and its face, as `/entries/9-unison/`, a station's page was
+at its number, as `/wheel/stations/9/`, and a pass of the Hub was at the id
+its name then gave. `site/redirects.toml` lists each with what it leads to:
+an `[[entry]]` by its face, with the `legacy_seq` its feed item keeps, a
+`[[station]]` by its slug, and a `[[fragment]]`, an old id on a domain's page,
+by the id that took its place.
+
+At each former address the render writes a page that leads on to the present
+one: by a small script, `site/redirect.js`, which keeps the bookmark the
+address was opened with, and without scripts by the page's own refresh. It
+names the present page as its canonical address, asks not to be indexed, and
+stands in no search record, sitemap, or list. Its Markdown twin is a link to
+the present twin. An old id stays on its domain's page, beside the pass that
+took its place.
+
+An entry's feed item keeps its former address as its `<id>`, so that a feed
+reader that already showed it does not show it again, and links the present
+one. An entry first published since the cutover has its present address as
+its `<id>`.
+
+The list is closed: a page published since has an address that nothing in the
+Map moves. `site check` refuses a line that leads to no published page, an
+address listed twice or held by a page, and a former id its page still has.
 
 ## The colophon
 
@@ -1947,7 +2016,7 @@ its own exits, given beside each of its two modes.
 - `target/bin/site links <rendering> [<page>]` prints the term links of a
   rendering made with `site render --preview --out <dir>` (a rendering with
   no cards, since a card holds no link), or of one page of it, as
-  `/entries/9-unison/`. A line holds four things, separated by tabs: the
+  `/entries/unison/`. A line holds four things, separated by tabs: the
   page's path; the section, which is the last `id` before the link; the words
   linked; and the address they lead to. It exits 1 for a rendering it cannot
   read and for a page that is not in it.
@@ -2196,8 +2265,8 @@ serves it. It refuses anything else. Pages polls every five minutes.
 The cards are `/card-<hash>.png`, the home card, the mark over the door's
 heading, or its first paragraph where it opens on none (the site's
 description where the site has no door), and the site's name, and
-`/entries/<n>-<face>/card-<hash>.png` for every entry, its face over its name
-and its sign, the station's lineage and operation, which a set of
+`/entries/<face>/card-<hash>.png` for every entry, its face over its name
+and its sign, the station's tradition and name, which a pass or a station of
 `site/wheel/` may write as `sign`; each new entry's card follows from the
 entry with no step of its own. The spec gives their design under
 [The site's pages](superpowers/specs/2026-11-25-sigil-library-design.md#the-sites-pages).

@@ -44,7 +44,7 @@ Banishing is the clearing of the vessel. Strength is the charge.
 
 At station zero, Banishing, the wish is *CLEAN ATMOSPHERE*. It
 takes the form of a watch face called Isobar and a folk ballad,
-[*After the Squall*](/entries/0-isobar/#song).
+[*After the Squall*](/entries/isobar/#song).
 
 A single voice sings to a sparse accompaniment on guitar. The
 storm has passed. A ridge stands out sharply against the blue.
@@ -52,7 +52,7 @@ In the second stanza a window opens and a breeze moves through
 the room.
 
 At station one, Strength, the wish is *ANIMAL VITALITY*. The watch
-face is Marrow. Its song is [*Sun on the Hide*](/entries/1-marrow/#song).
+face is Marrow. Its song is [*Sun on the Hide*](/entries/marrow/#song).
 
 Now the bass and drums come in. A man's voice calls and other voices
 answer. A broad back moves under the sun. There is weight on the
@@ -197,12 +197,12 @@ The Escape Wheel is a grimoire, a book of such techniques. Its
 sigils tell time. Some of them sing.
 
 One wish in the book is *EACH NOTE DISTINCT*. On the watch face
-[Interval](/entries/6-interval/) a fine line of silver separates
+[Interval](/entries/interval/) a fine line of silver separates
 each of nine dark bars from the next. The lengths of the bars
 come from the distances between letters of the wish on a circle
 of the alphabet.
 
-The same wish has a song, [*Clear Across the Room*](/entries/6-interval/#song).
+The same wish has a song, [*Clear Across the Room*](/entries/interval/#song).
 A woman sings of two white china cups, rain tapping on a windowpane,
 and two voices traveling side by side. There is room in the music
 for the soft scrape of a brush on a drumhead alongside the plucked
@@ -210,9 +210,9 @@ notes of an upright bass.
 
 # Meeting the integers {#magic-as-technique/meeting-the-integers}
 
-On the watch face [Interval](/entries/6-interval/) there are nine
+On the watch face [Interval](/entries/interval/) there are nine
 dark bars. Two china cups appear in the second line of its song,
-[*Clear Across the Room*](/entries/6-interval/#song). The dial and
+[*Clear Across the Room*](/entries/interval/#song). The dial and
 the song were both made from the wish *EACH NOTE DISTINCT*.
 
 What has the width of the second bar to do with the length of
@@ -223,7 +223,7 @@ the second line of the song?
 The second and third letters of *EACH NOTE DISTINCT* are A and C.
 It takes two steps to get from A to C. On the dial those two steps
 give the bar its width. In the song they add two words to a minimum
-of five. There are [seven words in the line about the cups](/entries/6-interval/#lyrics).
+of five. There are [seven words in the line about the cups](/entries/interval/#lyrics).
 
 On a strip of paper A and C are two places apart. With the alphabet
 written across the top of a sheet of graph paper and again down
@@ -262,7 +262,7 @@ fingers meet on the same square of graph paper.
 
 There are two equally good ways of writing down every sound in
 the recording of
-[*Clear Across the Room*](/entries/6-interval/#song).
+[*Clear Across the Room*](/entries/interval/#song).
 
 In one, the sound wave is sampled thousands of times a second.
 A graph of the samples unrolls from left to right in time.

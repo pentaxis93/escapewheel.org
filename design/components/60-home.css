@@ -75,7 +75,7 @@ h1.label { margin-top: var(--space-12); }
   text-transform: uppercase;
   letter-spacing: .08em;
 }
-.home-card .breath.a { background: transparent; }
+.home-card .track-mark { --mark-ground: transparent; }
 .home-card .home-card-theme {
   margin-bottom: var(--space-2);
   color: var(--color-ink-quiet);
@@ -127,25 +127,26 @@ h1.label { margin-top: var(--space-12); }
    pass's own grammar. One rule runs down the gutter, as between a pass's two
    columns. Chora's paragraph stands beside an open mark on one side of it,
    and Zoe's beside a closed mark on the other, as a clearing and a charging
-   are marked. Beside the Braid's the two marks take turns down the rule,
-   each on its side, and beside the last the rule runs into the mark.
+   are marked. Beside the Braid's the marks take turns down the rule, the
+   two each on its side and the third force's on it, and beside the last the rule runs into the mark.
    Nothing in it crosses: the alternation is shown by position. */
 .genesis { --gutter: 48px; --axis: calc(var(--gutter) / 2); --bead-y: .75em; --mark-y: var(--space-2); margin-bottom: var(--space-4); }
 .genesis > div { position: relative; padding: 0 0 var(--space-4) calc(var(--gutter) + var(--space-4)); }
 .genesis > div > p { margin: 0; }
 /* The rule, begun beside the first idea, */
 .genesis > div::before { content: ""; position: absolute; left: var(--axis); top: 0; bottom: 0; border-left: 1px solid var(--color-ink-quiet); pointer-events: none; }
-.genesis > .a::before { top: var(--bead-y); }
-/* and the two marks, one on each side of it. */
-.genesis .breath { position: absolute; top: var(--bead-y); margin-top: -4.5px; }
-.genesis .breath.a { left: calc(var(--axis) - 14px); }
-.genesis .breath.b { left: calc(var(--axis) + 6px); }
-/* The Braid: the two take turns. */
+.genesis > .clearing::before { top: var(--bead-y); }
+/* and the first two marks, one on each side of it. */
+.genesis .track-mark { position: absolute; top: var(--bead-y); margin-top: -4.5px; }
+.genesis .track-mark.clearing { left: calc(var(--axis) - 14px); }
+.genesis .track-mark.charging { left: calc(var(--axis) + 6px); }
+/* The Braid: the two take turns, and the third force holds them. */
 .genesis > .alternation { min-height: calc(var(--bead-y) + 64px); }
-.genesis .breaths { position: absolute; left: 0; top: var(--bead-y); width: var(--gutter); margin-top: -4.5px; display: grid; justify-items: start; row-gap: 7px; }
-.genesis .breaths .breath { position: static; margin-top: 0; }
-.genesis .breaths .breath.a { margin-left: calc(var(--axis) - 14px); }
-.genesis .breaths .breath.b { margin-left: calc(var(--axis) + 6px); }
+.genesis .braid { position: absolute; left: 0; top: var(--bead-y); width: var(--gutter); margin-top: -4.5px; display: grid; justify-items: start; row-gap: 7px; }
+.genesis .braid .track-mark { position: static; margin-top: 0; }
+.genesis .braid .track-mark.clearing { margin-left: calc(var(--axis) - 14px); }
+.genesis .braid .track-mark.charging { margin-left: calc(var(--axis) + 6px); }
+.genesis .braid .track-mark.third-force { margin-left: calc(var(--axis) - 4px); }
 /* What comes of them: the rule runs into the mark. */
 .genesis > .issue { min-height: calc(var(--mark-y) + var(--gutter)); padding-bottom: 0; }
 .genesis > .issue::before { bottom: auto; height: calc(var(--mark-y) + 10px); }

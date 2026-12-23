@@ -26,12 +26,12 @@ fn lines(rendering: &Path, page: Option<&str>) -> Vec<String> {
 #[test]
 fn a_term_link_is_listed_with_its_page_and_section() {
     let dir = rendering(&[(
-        "entries/9-unison/index.html",
+        "entries/unison/index.html",
         r#"<h2 class="label" id="formulation">Formulation</h2><p>Unison is <a class="term" href="/glossary/#vayus">Vyāna Vāyu</a> &amp; more.</p>"#,
     )]);
     assert_eq!(
         lines(dir.path(), None),
-        ["/entries/9-unison/\tformulation\tVyāna Vāyu\t/glossary/#vayus"]
+        ["/entries/unison/\tformulation\tVyāna Vāyu\t/glossary/#vayus"]
     );
 }
 

@@ -66,7 +66,7 @@ pub struct Live<'a> {
     /// The published entries, by face, which is each one's address.
     pub entries: BTreeSet<&'a str>,
     /// The stations that have a page, by slug.
-    pub stations: BTreeSet<&'a str>,
+    pub stations: BTreeSet<String>,
     /// The ids on each domain's page, by the domain's slug.
     pub ids: BTreeMap<&'a str, BTreeSet<String>>,
 }
@@ -174,10 +174,10 @@ impl Redirects {
                     moved.station
                 ));
             }
-            if live.stations.contains(moved.from.to_string().as_str()) {
+            if live.stations.contains(&moved.from.to_string()) {
                 problems.push(format!("{at}: a station's page has that address"));
             }
-            if !live.stations.contains(moved.station.as_str()) {
+            if !live.stations.contains(&moved.station) {
                 problems.push(format!(
                     "{at}: no station with a page has the slug {:?}",
                     moved.station
@@ -268,7 +268,9 @@ to = "pass-1-the-vayus"
     fn live() -> Live<'static> {
         Live {
             entries: ["salt-and-void", "isobar", "fresh"].into(),
-            stations: ["banishing", "strength", "conjunction"].into(),
+            stations: ["banishing", "strength", "conjunction"]
+                .map(str::to_owned)
+                .into(),
             ids: [(
                 "hub",
                 ["the-apex", "pass-1-the-vayus", "banishing"]
@@ -342,7 +344,7 @@ to = "pass-1-the-vayus"
     fn an_old_address_never_takes_a_live_one() {
         let mut live = live();
         live.entries.insert("0-isobar");
-        live.stations.insert("1");
+        live.stations.insert("1".to_owned());
         let problems = list(LIST).problems(&live);
         assert_eq!(problems.len(), 2, "{problems:?}");
         assert!(problems[0].contains("a published entry has that address"));

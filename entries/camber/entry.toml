@@ -1,0 +1,14 @@
+thread = 22
+name = "Camber"
+line = "The body poised to move."
+face = "camber"
+published = 2026-12-17
+corrected = 2026-12-24
+tags = ["condition:hesitation", "condition:lethargy", "condition:stagnation", "condition:bracing", "state:vitality", "state:poise", "state:physical-grace", "state:presence", "lineage:yoga", "lineage:spare", "element:air", "element:fire", "body:musculoskeletal", "body:nervous-system", "body:respiratory"]
+
+[song]
+title = "Lift in the Stride"
+style = "Soulful vocal house"
+credit = "An upbeat soulful house song for bright high lead vocal, layered backing vocals, kick, bass, piano, and shimmering synth pads."
+sha256 = "2a127de7e9e38eed4568854534f3295b8716658c6f3b6169e13d63becfbfed97"
+bytes = 4991904

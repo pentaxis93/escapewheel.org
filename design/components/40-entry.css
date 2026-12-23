@@ -21,6 +21,8 @@
 .place a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .station-id { font: var(--font-weight-bold) var(--type-lead)/1.4 var(--font-text); }
 .station-id .number { font: var(--font-weight-medium) var(--type-number)/1 var(--font-data); font-variant-numeric: tabular-nums; letter-spacing: .1em; color: var(--color-ink-quiet); }
+/* Its number in the Thread, on the line over its name. */
+.working-id { margin-top: var(--space-2); font: var(--font-weight-medium) var(--type-number)/1.2 var(--font-data); font-variant-numeric: tabular-nums; letter-spacing: .1em; color: var(--color-ink-quiet); }
 .entry-head h1 { margin: var(--space-2) 0 var(--space-3); }
 /* What the working is: its line from its part's telling. */
 .standfirst { font: var(--type-lead)/1.4 var(--font-text); margin: 0 0 var(--space-6); text-wrap: pretty; }

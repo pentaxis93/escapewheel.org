@@ -574,14 +574,14 @@ mod tests {
     /// An entry whose song is `bytes`, as `site song` would name it.
     fn entry_with(bytes: &[u8]) -> Entry {
         let facts: Facts = toml::from_str(&format!(
-            "number = 0\nname = \"Salt\"\nface = \"salt\"\nline = \"A quiet moment.\"\npublished = 2026-11-25\n\
+            "thread = 1\nname = \"Salt\"\nface = \"salt\"\nline = \"A quiet moment.\"\npublished = 2026-11-25\n\
              [song]\ntitle = \"Silence\"\nsha256 = \"{}\"\nbytes = {}\n",
             sha256(bytes),
             bytes.len()
         ))
         .expect("made-up facts");
         Entry {
-            slug: "0-salt".to_owned(),
+            slug: "salt".to_owned(),
             facts,
             sections: Vec::new(),
             lyrics: None,
@@ -670,7 +670,7 @@ mod tests {
             live.heads.insert(url.clone(), answer);
             let problems = proven(&[entry_with(&silence)], &settings(), &live).expect_err(said);
             let want_start =
-                format!("entries/0-salt: its song is not served at {url} as {size} bytes (");
+                format!("entries/salt: its song is not served at {url} as {size} bytes (");
             assert_eq!(problems.len(), 1, "{problems:?}");
             assert!(problems[0].starts_with(&want_start), "{problems:?}");
             assert!(

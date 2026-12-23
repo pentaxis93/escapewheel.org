@@ -13,8 +13,8 @@ use unicode_normalization::char::is_combining_mark;
 
 use crate::check::{self, date};
 use crate::destination::{
-    Destination, DestinationId, DestinationKind, Destinations, STATION_INDEX, StrandPosition,
-    compose, entry_path, part_path, station_path,
+    Destination, DestinationId, DestinationKind, Destinations, STATION_INDEX, compose, entry_path,
+    part_path, station_path,
 };
 use crate::dial;
 use crate::door::{Block, RowKind, Welcome};
@@ -23,10 +23,11 @@ use crate::library::{self, Library};
 use crate::markdown::{self, Links};
 use crate::output;
 use crate::package;
+use crate::redirects::{MovedEntry, MovedStation, Redirects};
 use crate::served;
 use crate::source::{
-    self, Apart, Entry, Essay, Face, Facet, Kind, Layers, Part, Set, Settings, Song, Stance,
-    Station, Term, Words, json_escape,
+    self, Apart, Entry, Essay, Face, Facet, Kind, Layers, Part, Pass, Settings, Song, Stance,
+    Station, Term, Track, Words, json_escape,
 };
 
 /// The file that marks a directory as one `site render` made.
@@ -351,7 +352,7 @@ fn stylesheet(root: &Path) -> Result<String, String> {
 /// A page's metadata.
 #[derive(Default)]
 struct Page<'a> {
-    /// Its path, as `/` or `/entries/0-salt-and-void/`.
+    /// Its path, as `/` or `/entries/salt-and-void/`.
     path: &'a str,
     title: &'a str,
     description: &'a str,
@@ -374,6 +375,10 @@ struct Page<'a> {
     hidden: bool,
     /// The destination of a former address, including any section.
     redirect: Option<&'a str>,
+    /// Whether a former address leads on with the bookmark it was opened at.
+    bookmarked: bool,
+    /// The address its page had before, whose counts are this page's.
+    former: Option<&'a str>,
     /// Whether this page has no row on the Statistics page.
     uncounted: bool,
     /// The kept face's own address, for an entry.
@@ -489,6 +494,10 @@ const STATISTICS_WORDS: StatisticsWords = StatisticsWords {
 const WHEEL: (&str, &str) = ("/wheel/", "The Wheel");
 const STATIONS: (&str, &str) = (STATION_INDEX, "Stations");
 const STATIONS_DESCRIPTION: &str = "The Wheel's stations in sequence.";
+
+/// The workings in the order they were cast.
+const THREAD: (&str, &str) = ("/wheel/thread/", "The Thread");
+const THREAD_DESCRIPTION: &str = "Every published working of the Wheel in casting order.";
 
 /// The Glossary's address and name.
 const GLOSSARY: (&str, &str) = ("/glossary/", "Glossary");
@@ -687,14 +696,15 @@ fn without_word(html: &str, name: &str) -> String {
 /// The text of a page's HTML, for the search index: the words of its body
 /// alone, with one space between them. The page's title is left out, since
 /// its record carries it apart, as it carries an entry's tags; so are an
-/// entry's number and the day it was published, and the labels over a
+/// entry's numbers and the day it was published, and the labels over a
 /// page's sections, which every entry shares, the Lyrics heading, which the
 /// lyrics under it already name. The page's navigation, the
 /// control of a face's forms, the data list and each heading's link to
 /// itself are left out too, since none is what a reader searches for; so
 /// is the Wheel's page's figure, whose words its directory under it holds,
-/// and the arrow of each zone's link. The names of the frontier's station
-/// and of the faces with no station leave the Wheel's page's record, which
+/// the line that gives a zone's latest working, whose names other pages
+/// hold, and the arrow of each zone's link. The names of the faces with no
+/// station leave the Wheel's page's record, which
 /// keeps the directory's words, the heading of those faces and each face's
 /// sentence without the face's name and without the name of any station or
 /// face, which `known` lists, wherever the sentence sets it, linked or not,
@@ -754,35 +764,13 @@ fn text_of(html: &str, known: &[String]) -> String {
         section = format!("{head}{prose}");
         html.replace_range(at..end, &section);
     }
-    // The frontier's station is told by its name, which the Wheel's page's
-    // record leaves to its domain's: its line keeps the rest.
-    let mut told = String::with_capacity(html.len());
-    let mut rest = html.as_str();
-    let line = "<p class=\"standing\">";
-    while let Some(at) = rest.find(line) {
-        let (before, tail) = rest.split_at(at + line.len());
-        told.push_str(before);
-        let link = tail.find("<a ").and_then(|from| {
-            tail[from..]
-                .find("</a>")
-                .map(|end| (from, from + end + "</a>".len()))
-        });
-        rest = match link {
-            Some((from, end)) => {
-                told.push_str(&tail[..from]);
-                &tail[end..]
-            }
-            None => tail,
-        };
-    }
-    told.push_str(rest);
-    let mut html = told;
     for (open, close) in [
         ("<h1", "</h1>"),
         ("<h2 class=\"label\"", "</h2>"),
         ("<h2 class=\"label lyrics-label\"", "</h2>"),
         ("<section class=\"package\"", "</section>"),
         ("<div class=\"station-id\"", "</div>"),
+        ("<div class=\"working-id\"", "</div>"),
         ("<div class=\"published\"", "</div>"),
         ("<div class=\"part-label\"", "</div>"),
         ("<nav", "</nav>"),
@@ -795,7 +783,8 @@ fn text_of(html: &str, known: &[String]) -> String {
         ("<div class=\"reading\"", "</div>"),
         ("<a class=\"anchor\"", "</a>"),
         ("<a class=\"up\"", "</a>"),
-        ("<span class=\"strand-of\"", "</span>"),
+        ("<span class=\"track-of\"", "</span>"),
+        ("<p class=\"standing\"", "</p>"),
         ("<figure class=\"wheel-figure\"", "</figure>"),
         ("<span class=\"zone-arrow\"", "</span>"),
         ("<figure class=\"map-face\"", "</figure>"),
@@ -875,6 +864,8 @@ struct StatisticsRow {
     path: String,
     title: String,
     addresses: String,
+    /// The address the page had before, which its counts take in.
+    former: Option<String>,
     href: String,
 }
 
@@ -884,6 +875,7 @@ impl From<&Page<'_>> for StatisticsRow {
             path: page.path.to_owned(),
             title: page.title.trim_end_matches(" · escapewheel.org").to_owned(),
             addresses: page.counted_addresses(),
+            former: page.former.map(str::to_owned),
             href: page.path.to_owned(),
         }
     }
@@ -901,6 +893,7 @@ fn course_rows(course: &source::Course) -> impl Iterator<Item = StatisticsRow> +
         };
         StatisticsRow {
             addresses: path.clone(),
+            former: None,
             href: format!("{}{path}", course.origin()),
             path,
             title,
@@ -942,9 +935,12 @@ fn statistics_rows(out: &mut String, pages: &[StatisticsRow]) -> Result<(), Stri
                 row.path
             ));
         }
+        let former = row.former.as_ref().map_or_else(String::new, |path| {
+            format!(" data-former=\"{}\"", escape(path))
+        });
         let _ = writeln!(
             out,
-            "<tr id=\"{}\" data-addresses=\"{}\"><th scope=\"row\"><a href=\"{}\">{}</a></th><td data-count=\"rotations\"></td><td data-count=\"witnesses\"></td></tr>",
+            "<tr id=\"{}\" data-addresses=\"{}\"{former}><th scope=\"row\"><a href=\"{}\">{}</a></th><td data-count=\"rotations\"></td><td data-count=\"witnesses\"></td></tr>",
             escape(&id),
             escape(&row.addresses),
             escape(&row.href),
@@ -1028,6 +1024,10 @@ fn statistics_page(
     Ok(out)
 }
 
+/// Leads a former address on with its bookmark, before the refresh, which
+/// drops it, can. It runs where it stands, so that it runs first.
+const REDIRECT: &str = "<script src=\"/assets/redirect.js\"></script>\n";
+
 fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     let settings = &frame.settings;
     let canonical_path = meta
@@ -1058,15 +1058,16 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
         og
     };
     let og = if let Some(to) = meta.redirect {
+        let script = if meta.bookmarked { REDIRECT } else { "" };
         format!(
-            "<meta http-equiv=\"refresh\" content=\"0; url={}\">\n{og}",
+            "<meta http-equiv=\"refresh\" content=\"0; url={}\">\n{script}{og}",
             escape(to)
         )
     } else {
         og
     };
     // The navigation marks the page one is on, or the Wheel for its pages.
-    let in_wheel = meta.part.is_some() || meta.path == STATIONS.0;
+    let in_wheel = meta.part.is_some() || [STATIONS.0, THREAD.0].contains(&meta.path);
     let mut nav = String::from("<nav aria-label=\"Site\">");
     for (href, name) in NAV {
         let current = if meta.path == href {
@@ -1097,8 +1098,10 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
         };
         let _ = write!(foot, "<li><a href=\"{href}\"{current}>{name}</a></li>");
     }
-    let (path, name) = STATIONS;
-    if frame.twins.contains(path) {
+    for (path, name) in [STATIONS, THREAD] {
+        if !frame.twins.contains(path) {
+            continue;
+        }
         let current = if meta.path == path {
             " aria-current=\"page\""
         } else {
@@ -1276,12 +1279,11 @@ fn answer_to<'a>(entries: &'a [Kept], face: &str) -> Option<&'a Entry> {
 }
 
 /// A working that answers, as a listing gives it under the face it answers:
-/// the mark of a song and its name, leading to its entry.
+/// the mark of a song and its number and name, leading to its entry.
 fn answer_link(answer: &Entry) -> String {
     format!(
-        "<span class=\"song-mark\" role=\"img\" aria-label=\"Song\">♪</span> <a href=\"{}\">{}</a>",
-        entry_path(answer),
-        escape(&answer.facts.name)
+        "<span class=\"song-mark\" role=\"img\" aria-label=\"Song\">♪</span> {}",
+        entry_linked(answer)
     )
 }
 
@@ -1355,24 +1357,37 @@ fn day(value: &toml::value::Datetime) -> String {
     date(value).unwrap_or_default()
 }
 
-/// An entry's number as a page shows it: its station's, where its face
-/// has a station. A face with none bears no number (the operator's
-/// decision of 2 December 2026): the number in its address says where it
-/// was cast, and no page reads it as its place.
-fn number(entry: &Entry) -> Option<String> {
-    entry
-        .apart
-        .is_none()
-        .then(|| format!("№ {}", entry.facts.number))
+/// A working's number in the Thread, as `#12`.
+fn casting(entry: &Entry) -> String {
+    format!("#{}", entry.facts.thread)
 }
 
-/// An entry by its number and name, or by its name alone where it has no
-/// number: `№ 9 Perfusion`, `Unison`.
+/// A working by its number in the Thread and its name, as `#12 Perfusion`.
 fn titled(entry: &Entry) -> String {
-    match number(entry) {
-        Some(n) => format!("{n} {}", entry.facts.name),
-        None => entry.facts.name.clone(),
-    }
+    format!("{} {}", casting(entry), entry.facts.name)
+}
+
+/// The same as HTML, the number in its own span.
+fn titled_html(entry: &Entry) -> String {
+    format!(
+        "<span class=\"number\">{}</span> {}",
+        casting(entry),
+        escape(&entry.facts.name)
+    )
+}
+
+/// A link to a working by its number and name.
+fn entry_linked(entry: &Entry) -> String {
+    format!(
+        "<a href=\"{}\">{}</a>",
+        entry_path(entry),
+        escape(&titled(entry))
+    )
+}
+
+/// The same, to its Markdown twin.
+fn entry_linked_md(entry: &Entry) -> String {
+    format!("[{}]({}index.md)", titled(entry), entry_path(entry))
 }
 
 /// The entries of the faces a station lists, in casting order. The check
@@ -1390,93 +1405,68 @@ fn entries_of<'a>(station: &Station, entries: &'a [Kept]) -> Vec<&'a Kept> {
         .collect()
 }
 
-/// A station's faces by name, each a link to its entry, joined by ` · `:
-/// `Unison · Perfusion`, or `Cupel` for one face. The station's number
-/// stands with the station (see [`station_linked`]), not with them.
-fn faces_linked(of: &[&Kept]) -> String {
-    of.iter()
-        .map(|(e, _)| {
-            format!(
-                "<a href=\"{}\">{}</a>",
-                entry_path(e),
-                escape(&e.facts.name)
-            )
-        })
-        .collect::<Vec<_>>()
-        .join(" · ")
-}
-
-/// A station as its place on its part's page names it, number first: the
-/// link `№ 10 Suññatā`, led by the number of its faces' entries.
-fn station_linked(place: &Place, of: &[&Kept]) -> String {
-    let name = escape(&place.station.name);
-    let text = match of.first().and_then(|(e, _)| number(e)) {
-        Some(n) => format!("{} {name}", escape(&n)),
-        None => name,
-    };
-    format!("<a href=\"{}\">{text}</a>", place.href())
-}
-
-/// A station's faces as Markdown, each name a link to its entry's twin:
-/// `[Unison](…), [Perfusion](…)`. The station's number stands with the
-/// station, not with them.
-fn faces_named_md(of: &[&Kept]) -> String {
-    of.iter()
-        .map(|(e, _)| format!("[{}]({}index.md)", e.facts.name, entry_path(e)))
-        .collect::<Vec<_>>()
-        .join(", ")
+/// A station by its number and name, linked to its place on its part's page,
+/// as `№ 14 Suññatā`.
+fn station_linked(place: &Place) -> String {
+    format!(
+        "<a href=\"{}\">{}</a>",
+        place.href(),
+        escape(&place.title())
+    )
 }
 
 /// Where a station stands in the Wheel.
+#[derive(Clone, Copy)]
 struct Place<'a> {
     part: &'a Part,
-    /// Its group in the part, if the part has groups.
-    group: Option<&'a str>,
-    set: &'a Set,
-    /// The strand it stands in, by its heading, where its group is a braid:
-    /// the one place that says whether its working clears or charges.
-    strand: Option<&'a str>,
+    pass: &'a Pass,
+    /// Its number in the Map.
+    seq: u32,
     station: &'a Station,
 }
 
 impl Place<'_> {
-    /// The place by name, as a page's foot gives it: the part and, in a part
-    /// of groups, the group by its own short name, as `The Hub · Pass 1` for
-    /// a station of the group `Pass 1 · The body`.
+    /// The place by name, as a page's foot gives it: the part and the pass
+    /// by its short name, as `The Hub · Pass 1`.
     fn name(&self) -> String {
-        let label = &self.part.facts.label;
-        match self.group.and_then(|g| g.split(" · ").next()) {
-            Some(group) => format!("{label} · {group}"),
-            None => label.clone(),
-        }
+        format!("{} · {}", self.part.facts.label, self.pass.short())
+    }
+
+    /// The station by its number and name, as `№ 14 Suññatā`.
+    fn title(&self) -> String {
+        station_title(self.seq, &self.station.name)
     }
 
     /// The station's own place on its part's page.
     fn href(&self) -> String {
-        format!("{}#{}", part_path(self.part), self.station.anchor())
+        format!("{}#{}", part_path(self.part), self.station.slug())
+    }
+
+    /// The station's page, or, where it has none, its place on its part's.
+    fn page(&self) -> String {
+        station_path(self.station).unwrap_or_else(|| self.href())
     }
 }
 
 /// The place of the station whose face is `face`.
 fn place<'a>(parts: &'a [Part], face: &str) -> Option<Place<'a>> {
-    parts
-        .iter()
-        .flat_map(places_in)
-        .find(|place| place.station.faces.iter().any(|f| f == face))
+    places(parts).find(|place| place.station.faces.iter().any(|f| f == face))
 }
 
-fn places_in(part: &Part) -> impl Iterator<Item = Place<'_>> {
-    part.groups().into_iter().flat_map(move |(group, sets)| {
-        let braid = source::braids(&sets);
-        sets.into_iter().flat_map(move |set| {
-            set.stations.iter().map(move |station| Place {
-                part,
-                group,
-                set,
-                strand: set.heading.as_deref().filter(|_| braid),
-                station,
-            })
+/// Every station's place, in the Map's order, from № 0.
+fn places(parts: &[Part]) -> impl Iterator<Item = Place<'_>> {
+    let held = parts.iter().flat_map(|part| {
+        part.facts.passes.iter().flat_map(move |pass| {
+            pass.stations
+                .iter()
+                .map(move |station| (part, pass, station))
         })
+    });
+    (0..).zip(held).map(|(seq, (part, pass, station))| Place {
+        part,
+        pass,
+        seq,
+        station,
     })
 }
 
@@ -1597,18 +1587,8 @@ fn station_title(seq: u32, title: &str) -> String {
 /// name as the Wheel writes it, to its place on its part's page, and every
 /// entry's name, to the entry. A name two stations bear leads to neither.
 fn wheel_names(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> Vec<(String, String)> {
-    let stations: Vec<(&str, String)> = parts
-        .iter()
-        .flat_map(|part| {
-            part.facts.sets.iter().flat_map(move |set| {
-                set.stations.iter().map(move |w| {
-                    (
-                        w.name.as_str(),
-                        format!("{}#{}", part_path(part), w.anchor()),
-                    )
-                })
-            })
-        })
+    let stations: Vec<(&str, String)> = places(parts)
+        .map(|place| (place.station.name.as_str(), place.href()))
         .collect();
     let mut names: Vec<(String, String)> = stations
         .iter()
@@ -1750,32 +1730,29 @@ fn tag_page(facet: &Facet, value: &str, of: &[&Kept], parts: &[Part], words: &Wo
                 "<li class=\"station made\">\n{}<div class=\"what\"><a class=\"entry-link name\" href=\"{}\">{}</a><span class=\"line\">{}</span></div>\n</li>",
                 small_linked(entry.dial(face.as_ref()), entry),
                 entry_path(entry),
-                escape(&entry.facts.name),
+                titled_html(entry),
                 escape(line),
             );
             continue;
         }
         let place = place(parts, entry.pictured());
-        let name = match (number(entry), &place) {
-            (Some(n), Some(p)) => format!(
-                "<span class=\"number\">{}</span> {}",
-                escape(&n),
+        let name = place.map_or_else(String::new, |p| {
+            format!(
+                "<span class=\"name\"><span class=\"number\">№ {}</span> {}</span>",
+                p.seq,
                 escape(&p.station.name)
-            ),
-            _ => escape(&entry.facts.name),
-        };
+            )
+        });
         let line = place
-            .as_ref()
             .and_then(|p| p.station.line.as_deref())
             .map(|l| format!("<span class=\"line\">{}</span>", escape(l)))
             .unwrap_or_default();
         let _ = writeln!(
             out,
-            "<li class=\"station made\">\n{}<div class=\"what\"><span class=\"name\">{}</span>{line}<a class=\"entry-link\" href=\"{}\">{}</a></div>\n</li>",
+            "<li class=\"station made\">\n{}<div class=\"what\">{name}{line}<a class=\"entry-link\" href=\"{}\">{}</a></div>\n</li>",
             small_linked(entry.dial(face.as_ref()), entry),
-            name,
             entry_path(entry),
-            escape(&entry.facts.name),
+            titled_html(entry),
         );
     }
     out.push_str("</ol>\n</article>\n");
@@ -2023,32 +2000,36 @@ fn code(face: &Face) -> String {
     format!("/faces/{}/{}", face.name, face.watchface)
 }
 
-/// An entry's name as a listing gives it: its station's number and name,
-/// then the face, as `№ 1 Strength · Marrow`; a face with no station by its
-/// name alone, as `Unison`. As HTML, the number in its own span, and as
-/// Markdown.
+/// An entry's name as a listing in the Wheel's order gives it: its station
+/// and then the working, each with its number, as `№ 1 Strength · #14 Marrow`;
+/// a face with no station by its own alone, as `#10 Unison`. As HTML, each
+/// number in its own span, and as Markdown.
 fn named(entry: &Entry, parts: &[Part]) -> (String, String) {
-    match (number(entry), place(parts, entry.pictured())) {
-        (Some(n), Some(p)) => (
+    match place(parts, entry.pictured()) {
+        Some(p) => (
             format!(
-                "<span class=\"number\">{}</span> {} · {}",
-                escape(&n),
+                "<span class=\"number\">№ {}</span> {} · {}",
+                p.seq,
                 escape(&p.station.name),
-                escape(&entry.facts.name)
+                titled_html(entry)
             ),
-            format!("{n} {} · {}", p.station.name, entry.facts.name),
+            format!("{} · {}", p.title(), titled(entry)),
         ),
-        _ => (escape(&entry.facts.name), entry.facts.name.clone()),
+        None => (titled_html(entry), titled(entry)),
     }
 }
 
-/// A breath's mark: open for a clearing, the first strand's (`a`), and
-/// closed for a charging, the second's (`b`). The mark is the Braid's alone.
-fn breath(side: &str) -> String {
-    format!("<span class=\"breath {side}\" aria-hidden=\"true\"></span>")
+/// A track's mark: an open circle for a clearing, a closed one for a
+/// charging, and a ringed dot for the third force. The mark is the Braid's
+/// alone.
+fn track_mark(track: Track) -> String {
+    format!(
+        "<span class=\"track-mark {}\" aria-hidden=\"true\"></span>",
+        track.class()
+    )
 }
 
-/// An anchor seed's mark, which is no breath's: a lozenge.
+/// An anchor seed's mark, which is no track's: a lozenge.
 const SEED: &str = "<span class=\"seed-mark\" aria-hidden=\"true\"></span>";
 
 const MAGIC: &str = "magic-as-technique";
@@ -2286,9 +2267,9 @@ fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
         return Ok(blocks.iter().map(|block| markdown::lines(block)).collect());
     }
     let mark = without(mark, "<style>", "</style>");
-    let (a, b) = (breath(SIDES[0]), breath(SIDES[1]));
+    let [clearing, charging, third] = Track::ALL.map(track_mark);
     Ok(format!(
-        "<div class=\"genesis\">\n<div class=\"pole a\">\n{a}{}</div>\n<div class=\"pole b\">\n{b}{}</div>\n<div class=\"alternation\">\n<span class=\"breaths\">{a}{b}{a}{b}</span>\n{}</div>\n<div class=\"issue\">\n<span class=\"issue-mark\" aria-hidden=\"true\">{}</span>\n{}</div>\n</div>\n{}",
+        "<div class=\"genesis\">\n<div class=\"pole clearing\">\n{clearing}{}</div>\n<div class=\"pole charging\">\n{charging}{}</div>\n<div class=\"alternation\">\n<span class=\"braid\">{clearing}{charging}{third}</span>\n{}</div>\n<div class=\"issue\">\n<span class=\"issue-mark\" aria-hidden=\"true\">{}</span>\n{}</div>\n</div>\n{}",
         blocks[0],
         blocks[1],
         blocks[2],
@@ -2301,14 +2282,11 @@ fn lead(copy: &str, links: &Links, mark: &str) -> Result<String, String> {
     ))
 }
 
-/// Publication order for the feed and the home page. On the same day
-/// the higher station comes first. The stable sort preserves Wheel order
-/// within a station, so reversing it gives the later casting first.
-/// A face outside the stations keeps its casting number and stands
-/// after the stations in Wheel order.
+/// Publication order for the feed and the home page: the newest day first,
+/// and on one day the later casting first.
 fn publication_order(entries: &[Kept]) -> impl Iterator<Item = &Kept> {
     let mut by_day: Vec<_> = entries.iter().collect();
-    by_day.sort_by_key(|(e, _)| (day(&e.facts.published), e.facts.number));
+    by_day.sort_by_key(|(e, _)| (day(&e.facts.published), e.facts.thread));
     by_day.into_iter().rev()
 }
 
@@ -2375,7 +2353,7 @@ struct HomeCard<'a> {
     path: &'a str,
     dial: Option<(&'a Entry, &'a Face)>,
     kicker: Option<String>,
-    breath_class: Option<&'static str>,
+    track: Option<Track>,
     theme: Option<&'a str>,
     /// The compact phrase and the lead claim, as one paragraph.
     body: Option<String>,
@@ -2417,13 +2395,6 @@ fn home_touchstones(page: &Destination) -> Option<String> {
     (!touchstones.is_empty()).then(|| touchstones.join(" · "))
 }
 
-fn home_breath(position: Option<StrandPosition>) -> Option<(&'static str, &'static str)> {
-    match position? {
-        StrandPosition::First => Some((SIDES[0], "Clearing")),
-        StrandPosition::Second => Some((SIDES[1], "Charging")),
-    }
-}
-
 fn home_count(n: usize, noun: &str) -> String {
     format!("{n} {noun}{}", if n == 1 { "" } else { "s" })
 }
@@ -2437,7 +2408,7 @@ impl<'a> HomeCards<'a> {
             path: &page.path,
             dial: None,
             kicker: None,
-            breath_class: None,
+            track: None,
             theme: None,
             body: Some(page.description()).filter(|body| !body.is_empty()),
             footing: Vec::new(),
@@ -2445,22 +2416,28 @@ impl<'a> HomeCards<'a> {
         };
         let touchstones = home_touchstones(page);
         match (id, &page.kind) {
-            (DestinationId::Working(slug), DestinationKind::Working { song, station, .. }) => {
+            (
+                DestinationId::Working(slug),
+                DestinationKind::Working {
+                    thread,
+                    song,
+                    station,
+                    ..
+                },
+            ) => {
                 card.dial = self.faces.get(slug.as_str()).copied();
                 let mut kicker = Vec::new();
                 if mixed {
                     kicker.push("Working".to_owned());
                 }
-                if let Some(facts) = station.as_ref().map(|key| &self.destinations.stations[key])
-                    && let Some(seq) = facts.seq
-                {
-                    kicker.push(format!("№ {seq} {}", facts.name));
-                    if let Some((class, word)) = home_breath(facts.strand_position) {
-                        kicker.push(word.to_owned());
-                        card.breath_class = Some(class);
-                    }
+                kicker.push(format!("#{thread}"));
+                if let Some(slug) = station {
+                    let facts = &self.destinations.stations[slug];
+                    kicker.push(station_title(facts.seq, &facts.name));
+                    kicker.push(facts.track.label().to_owned());
+                    card.track = Some(facts.track);
                 }
-                card.kicker = (!kicker.is_empty()).then(|| kicker.join(" · "));
+                card.kicker = Some(kicker.join(" · "));
                 card.footing.extend(touchstones);
                 card.song = song.as_ref().map(|song| HomeCardSong {
                     label: match &song.style {
@@ -2470,24 +2447,16 @@ impl<'a> HomeCards<'a> {
                     path: song_path(self.settings, song),
                 });
             }
-            (DestinationId::Station(seq), DestinationKind::Station(key)) => {
-                let facts = &self.destinations.stations[key];
+            (DestinationId::Station(_), DestinationKind::Station(slug)) => {
+                let facts = &self.destinations.stations[slug];
                 let kind = if mixed { "Station · " } else { "" };
-                let mut kicker = format!("{kind}№ {seq}");
-                if let Some(key) = &facts.strand {
-                    let heading = &self.destinations.strands[key].heading;
-                    if !heading.is_empty() {
-                        let _ = write!(kicker, " · {heading}");
-                    }
-                    if let Some((class, word)) = home_breath(facts.strand_position)
-                        && heading
-                            .split(|ch: char| !ch.is_alphabetic())
-                            .any(|part| part.eq_ignore_ascii_case(word))
-                    {
-                        card.breath_class = Some(class);
-                    }
-                }
-                card.kicker = Some(kicker);
+                card.kicker = Some(format!(
+                    "{kind}№ {} · {} · {}",
+                    facts.seq,
+                    self.destinations.passes[&facts.pass].short,
+                    facts.track.label()
+                ));
+                card.track = Some(facts.track);
                 card.footing.extend(touchstones);
                 let names: Vec<_> = facts
                     .faces
@@ -2606,8 +2575,8 @@ impl HomeCard<'_> {
         let mut lines = Vec::new();
         if let Some(kicker) = &self.kicker {
             let mark = self
-                .breath_class
-                .map_or_else(String::new, |side| format!("{} ", breath(side)));
+                .track
+                .map_or_else(String::new, |track| format!("{} ", track_mark(track)));
             let _ = writeln!(
                 html,
                 "<p class=\"home-card-kicker\">{mark}{}</p>",
@@ -2769,9 +2738,8 @@ fn door(
 
 /// The Wheel's faces that have no station, under the Wheel's page's directory and
 /// outside its count of the domains: the heading, and for each face its
-/// sentence and its small face over its name, leading to its entry. No
-/// number stands with the name, and nothing here says where such a face
-/// belongs (the operator's decisions of 2 December 2026). With no such face
+/// sentence and its small face over its number in the Thread and its name,
+/// leading to its entry. Nothing here says where such a face belongs (the operator's decisions of 2 December 2026). With no such face
 /// there is no section.
 ///
 /// Each sentence links as the page's own copy does, once at a term's or a
@@ -2779,8 +2747,8 @@ fn door(
 /// the page's own copy does not, and not the face's own name, which its
 /// figure links: what the page linked above, or in a sentence before, it does
 /// not link again, and what it links the glossary's locators count. Each
-/// face stands in a figure of its own, never gathered with another cast at
-/// its number into a station's unit.
+/// face stands in a figure of its own, never gathered with another cast for
+/// the same station into that station's unit.
 fn apart_section(
     apart: Option<&Apart>,
     parts: &[Part],
@@ -2826,9 +2794,6 @@ fn apart_section(
     Ok(out)
 }
 
-/// The marker that stands where the faces that exist end.
-const SOON: &str = "<span class=\"soon\">Coming soon</span>";
-
 /// A small count in words, as a heading gives it; a larger one in figures.
 fn count_word(count: usize) -> String {
     const WORDS: [&str; 13] = [
@@ -2847,8 +2812,8 @@ fn domains_heading(parts: &[Part]) -> String {
 
 /// The entries whose faces have stations: those before the first face with
 /// none, since the check hands the entries in the Wheel's order with those
-/// faces last. The path, the frontier, and "Coming soon" read these alone:
-/// a face with no station is at no place.
+/// faces last. The path reads these alone: a face with no station is at no
+/// place.
 fn stationed(entries: &[Kept]) -> &[Kept] {
     &entries[..entries.partition_point(|(e, _)| e.apart.is_none())]
 }
@@ -2863,43 +2828,30 @@ fn walked(entries: &[Kept]) -> Vec<&Kept> {
         .collect()
 }
 
-/// Where the Wheel stands: the frontier, the highest-numbered station that
-/// holds a face, with its place and its faces' entries. A face cast at an
-/// earlier station moves it not at all.
-fn stands<'a>(parts: &'a [Part], entries: &'a [Kept]) -> Option<(Place<'a>, Vec<&'a Kept>)> {
-    let (entry, _) = walked(entries)
-        .into_iter()
-        .max_by_key(|(e, _)| e.facts.number)?;
-    let place = place(parts, entry.pictured())?;
-    let of = entries_of(place.station, entries);
-    Some((place, of))
-}
-
-/// The station the marker `Coming soon` stands beside: the one whose
-/// sequence number is one more than the frontier's, wherever the sources
-/// list it. None when the Wheel has no face at a station, or when no
-/// station carries that number, as when the frontier is the last station.
-fn soon_station<'a>(parts: &'a [Part], entries: &[Kept]) -> Option<&'a Station> {
-    let (place, _) = stands(parts, entries)?;
-    let next = place.station.seq? + 1;
-    parts
+/// The last cast of these workings.
+fn latest(entries: &[Kept]) -> Option<&Entry> {
+    entries
         .iter()
-        .flat_map(|p| &p.facts.sets)
-        .flat_map(|s| &s.stations)
-        .find(|s| s.seq == Some(next))
+        .map(|(entry, _)| entry)
+        .max_by_key(|entry| entry.facts.thread)
 }
 
-/// A part's stations by pass, each pass in the Wheel's order: whether each
-/// is made, which is to say has its entry.
+/// The last cast of the workings that have a station, with its place: where
+/// the dial's hand stands.
+fn stands<'a>(parts: &'a [Part], entries: &'a [Kept]) -> Option<(&'a Entry, Place<'a>)> {
+    let entry = latest(stationed(entries))?;
+    Some((entry, place(parts, entry.pictured())?))
+}
+
+/// A part's stations by pass: what each one's tick shows.
 fn made(part: &Part, entries: &[(Entry, Option<Face>)]) -> Vec<Vec<dial::Tick>> {
-    part.groups()
+    part.facts
+        .passes
         .iter()
-        .map(|(_, sets)| {
-            let mut stations: Vec<&Station> = sets.iter().flat_map(|s| &s.stations).collect();
-            stations.sort_by_key(|w| w.seq);
-            stations
+        .map(|pass| {
+            pass.stations
                 .iter()
-                .map(|w| match entries_of(w, entries).len() {
+                .map(|station| match entries_of(station, entries).len() {
                     0 => dial::Tick::Coming,
                     1 => dial::Tick::Made,
                     _ => dial::Tick::Chord,
@@ -2907,6 +2859,25 @@ fn made(part: &Part, entries: &[(Entry, Option<Face>)]) -> Vec<Vec<dial::Tick>> 
                 .collect()
         })
         .collect()
+}
+
+/// Where a station stands on the figure: its part, its pass in the part, and
+/// its place in the pass.
+fn on_dial(parts: &[Part], slug: &str) -> Option<dial::Hand> {
+    parts.iter().enumerate().find_map(|(domain, part)| {
+        part.facts
+            .passes
+            .iter()
+            .enumerate()
+            .find_map(|(pass, held)| {
+                let station = held.stations.iter().position(|s| s.slug() == slug)?;
+                Some(dial::Hand {
+                    domain,
+                    pass,
+                    station,
+                })
+            })
+    })
 }
 
 /// A part as the figure draws it.
@@ -2922,7 +2893,7 @@ fn drawn_domain<'a>(part: &'a Part, entries: &[(Entry, Option<Face>)]) -> dial::
 }
 
 /// The Wheel's page's figure: the Wheel's domains as one dial (see [`dial`]),
-/// and under it a key to its marks, which names where the Wheel stands.
+/// and under it a key to its marks, which names the latest working.
 fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     let Some((center, ring)) = parts.split_first() else {
         return String::new();
@@ -2944,6 +2915,7 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     let drawn = dial::draw(&dial::Dial {
         center: domain(center),
         ring: ring.iter().map(domain).collect(),
+        hand: stands(parts, entries).and_then(|(_, place)| on_dial(parts, &place.station.slug())),
         title: &title,
     });
     let key = |mark: &str, what: &str| {
@@ -2984,15 +2956,20 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
             "An anchor seed",
         ));
     }
-    if let Some((place, of)) = stands(parts, entries) {
+    if let Some(entry) = latest(entries) {
+        let at = place(parts, entry.pictured()).map_or_else(
+            || " (station not yet known)".to_owned(),
+            |place| {
+                format!(
+                    ", at {} (in {})",
+                    station_linked(&place),
+                    escape(&place.name())
+                )
+            },
+        );
         keys.push_str(&key(
             "<line class=\"hand\" x1=\"1\" y1=\"7\" x2=\"19\" y2=\"7\"/>",
-            &format!(
-                "Where the Wheel stands: {}, in {} · {}",
-                station_linked(&place, &of),
-                escape(&place.name()),
-                faces_linked(&of),
-            ),
+            &format!("Latest working: {}{at}", entry_linked(entry)),
         ));
     }
     format!(
@@ -3004,8 +2981,8 @@ fn figure(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
 /// Hub in a row of its own, and under it the four Quarters in the Wheel's
 /// order. Each zone's heading is one link to its page, and holds its kicker
 /// (label and aspect), its name and an arrow; under it stand its theme and,
-/// where the Wheel stands in it, one line that links the frontier's station
-/// and its pass; then, while its sources still list them, its anchor seeds.
+/// in the zone of the last cast stationed working, one line that links the
+/// working, its station and its pass; then, while its sources still list them, its anchor seeds.
 /// No zone's passes, stations or faces are set here: each zone's page holds
 /// them.
 fn zones(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
@@ -3023,21 +3000,23 @@ fn zones(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
             escape(&f.name),
             escape(&f.theme),
         );
-        if let Some((place, of)) = standing
+        if let Some((entry, place)) = standing
             .as_ref()
-            .filter(|(place, _)| place.part.slug == part.slug)
+            .filter(|(_, place)| place.part.slug == part.slug)
         {
-            let pass = place.group.map_or_else(String::new, |group| {
-                format!(
-                    " · <a href=\"{path}#{}\">{}</a>",
-                    source::anchor(group),
-                    escape(group)
-                )
-            });
+            // A later working with no station is named in the figure's key.
+            let said = if latest(entries).is_some_and(|last| last.slug == entry.slug) {
+                "Latest working"
+            } else {
+                "Latest working at a station"
+            };
             let _ = writeln!(
                 out,
-                "<p class=\"standing\">Standing at {}{pass}</p>",
-                station_linked(place, of)
+                "<p class=\"standing\">{said}: {} at {} · <a href=\"{path}#{}\">{}</a></p>",
+                entry_linked(entry),
+                station_linked(place),
+                place.pass.anchor(),
+                escape(&place.pass.name)
             );
         }
         if !f.seeds.is_empty() {
@@ -3071,48 +3050,41 @@ fn zones(parts: &[Part], entries: &[(Entry, Option<Face>)]) -> String {
     out
 }
 
-/// A pass of two strands, as a ledger of its turns. Its first strand is its
-/// clearing and its second its charging: each heading stands at the head of
-/// its column under its breath's mark, open or closed, and each station
-/// carries the same mark. The stations stand in one list in the Wheel's
-/// sequence, which is the markup's order; the stylesheet sets each in its
-/// strand's column, in the row of the station before it where it stands to
-/// that one's right and else in the row below, so that on a wide screen the
-/// two strands stand side by side, seen as two groups, and are read across,
-/// turn by turn, in that same sequence; on a phone the list is one column in
-/// that sequence. A cell is placed by its strand alone: nothing here assumes
-/// which strand a pass opens on, or which is the longer. A station carries
-/// its strand's heading as text, which a wide screen shows to a reader who
-/// cannot see its column alone and a phone shows to all.
+/// A pass as a ledger of its stations. Each track's name stands at the head
+/// of its column under its mark: the apex has two columns, and every other
+/// pass three, whether or not a station of it stands in each. The stations
+/// stand in one list in the Map's order, which is the markup's order; the
+/// stylesheet sets each in its track's column, and in a pass of three, in a
+/// row of its own, so that a wide screen shows the way the tradition's
+/// sequence takes through the three forces. On a phone the list is one
+/// column in that sequence. A station carries its track's name as text,
+/// which a wide screen shows to a reader who cannot see its column alone and
+/// a phone shows to all.
 fn ledger(
-    sets: &[&Set],
+    places: &[Place<'_>],
+    pass: &Pass,
     entries: &[(Entry, Option<Face>)],
-    soon: Option<&Station>,
     links: &Links,
 ) -> String {
-    let headings: Vec<&str> = sets.iter().filter_map(|s| s.heading.as_deref()).collect();
-    let sequence = woven(sets);
-    let mut out = String::from("<div class=\"ledger\">\n");
-    for (heading, side) in headings.iter().zip(SIDES) {
+    let (kind, tracks) = if pass.apex {
+        ("dyad", &Track::ALL[..2])
+    } else {
+        ("triad", &Track::ALL[..])
+    };
+    let mut out = format!("<div class=\"ledger ledger--{kind}\">\n");
+    for track in tracks {
         let _ = writeln!(
             out,
-            "<h3 class=\"strand-head {side}\">{}{}</h3>",
-            breath(side),
-            markdown::link_plain(heading, links)
+            "<h3 class=\"track-head {}\">{}{}</h3>",
+            track.class(),
+            track_mark(*track),
+            markdown::link_plain(track.label(), links)
         );
     }
-    if !sequence.is_empty() {
+    if !places.is_empty() {
         out.push_str("<ol class=\"turns\">\n");
-        for (strand, station) in sequence {
-            let strand = Strand {
-                side: SIDES[strand],
-                heading: headings[strand],
-            };
-            let _ = writeln!(
-                out,
-                "{}",
-                cell(station, Some(&strand), entries, soon, links).trim_end()
-            );
+        for place in places {
+            out.push_str(&cell(place, entries, links));
         }
         out.push_str("</ol>\n");
     }
@@ -3120,48 +3092,19 @@ fn ledger(
     out
 }
 
-/// The strand a braided pass's station stands in: its side, `a` for the
-/// clearing and `b` for the charging, and its heading.
-struct Strand<'a> {
-    side: &'static str,
-    heading: &'a str,
-}
-
 /// A station of a domain's page as one cell, whether it holds no face, one,
-/// or a chord, under its anchor. Its head holds its number where it is made,
-/// its name, the marker where `soon` is this station, and, in a braided
-/// pass, its strand, said here once. Then its line, and where it is made,
-/// each of its faces in casting order: the dial, linked for a pointer, over
-/// the face's own name, which is the link a keyboard meets. A station of a
-/// braided pass stands in the ledger, so its breath leads its cell; a
-/// station of a plain list has neither breath nor strand.
-fn cell(
-    station: &Station,
-    strand: Option<&Strand>,
-    entries: &[Kept],
-    soon: Option<&Station>,
-    links: &Links,
-) -> String {
+/// or a chord, under its slug. Its track's mark leads it. Its head holds its
+/// number, its name and its track. Then its line, and where it is made, each
+/// of its faces in casting order: the dial, linked for a pointer, over the
+/// face's own number and name, which is the link a keyboard meets.
+fn cell(place: &Place<'_>, entries: &[Kept], links: &Links) -> String {
+    let station = place.station;
     let of = entries_of(station, entries);
     let class = match of.len() {
         0 => "",
         1 => " made",
         _ => " made chord",
     };
-    let num = of
-        .first()
-        .and_then(|(entry, _)| number(entry))
-        .map_or_else(String::new, |n| {
-            format!("<span class=\"station-num\">{}</span> ", escape(&n))
-        });
-    let marker = if soon.is_some_and(|s| std::ptr::eq(s, station)) {
-        SOON
-    } else {
-        ""
-    };
-    let strand_of = strand.map_or_else(String::new, |s| {
-        format!("<span class=\"strand-of\">{}</span>", escape(s.heading))
-    });
     let line = station.line.as_deref().map_or_else(String::new, |l| {
         format!(
             "<span class=\"line\">{}</span>",
@@ -3181,7 +3124,7 @@ fn cell(
                     "<li>{}<a class=\"face-name\" href=\"{}\">{}</a>{answer}</li>",
                     small_linked(face.as_ref(), entry).trim_end(),
                     entry_path(entry),
-                    escape(&entry.facts.name)
+                    titled_html(entry)
                 )
             })
             .collect();
@@ -3192,50 +3135,14 @@ fn cell(
         || format!("<span class=\"name\">{name}</span>"),
         |path| format!("<a class=\"name\" href=\"{path}\">{name}</a>"),
     );
-    let head = format!("<div class=\"station-head\">{num}{name}{marker}{strand_of}</div>");
-    let anchor = station.anchor();
-    match strand {
-        Some(s) => format!(
-            "<li class=\"turn {side}{class}\" id=\"{anchor}\"><span class=\"breath {side}\" aria-hidden=\"true\"></span><div class=\"what\">{head}{line}{faces}</div></li>\n",
-            side = s.side
-        ),
-        None => format!(
-            "<li class=\"station{class}\" id=\"{anchor}\"><div class=\"what\">{head}{line}{faces}</div></li>\n"
-        ),
-    }
-}
-
-/// A list of stations, each under its anchor.
-fn stations(
-    set: &Set,
-    entries: &[(Entry, Option<Face>)],
-    soon: Option<&Station>,
-    links: &Links,
-) -> String {
-    let mut out = String::from("<ol class=\"stations\">\n");
-    for station in &set.stations {
-        out.push_str(&cell(station, None, entries, soon, links));
-    }
-    out.push_str("</ol>\n");
-    out
-}
-
-/// The sides of a pass of two strands: its first strand's, the clearing,
-/// and its second's, the charging.
-const SIDES: [&str; 2] = ["a", "b"];
-
-/// A pass's stations in their sequence, each with its strand, 0 or 1: by
-/// their numbers in the Wheel's canonical sequence, which the sources carry
-/// and the check holds whole. Nothing here derives an order.
-fn woven<'a>(sets: &[&'a Set]) -> Vec<(usize, &'a Station)> {
-    let mut out: Vec<(usize, &Station)> = sets
-        .iter()
-        .take(2)
-        .enumerate()
-        .flat_map(|(strand, set)| set.stations.iter().map(move |w| (strand, w)))
-        .collect();
-    out.sort_by_key(|(_, station)| station.seq);
-    out
+    format!(
+        "<li class=\"turn {track}{class}\" id=\"{slug}\">{mark}<div class=\"what\"><div class=\"station-head\"><span class=\"station-num\">№ {seq}</span> {name}<span class=\"track-of\">{label}</span></div>{line}{faces}</div></li>\n",
+        track = station.track.class(),
+        slug = station.slug(),
+        mark = track_mark(station.track),
+        seq = place.seq,
+        label = station.track.label(),
+    )
 }
 
 /// A part's anchor seeds on its page, each under its anchor, with its line.
@@ -3309,21 +3216,18 @@ fn layers_of(part: &Part, layers: &Layers, links: &Links) -> Result<String, Stri
 
 /// A part's page, with the parts before and after it: its head, with its
 /// aspect; its telling, where it has one; its anchor seeds; the layers,
-/// for a part round the center; and its stations, grouped as it groups
-/// them.
+/// for a part round the center; and its passes, each with its stations.
 fn part_page(
-    parts: &[Part],
     part: &Part,
+    held: &[Place<'_>],
     entries: &[(Entry, Option<Face>)],
+    redirects: &Redirects,
     (before, after): (Option<&Part>, Option<&Part>),
     layers: Option<&Layers>,
     library: &Library,
     links: &Links,
 ) -> Result<String, String> {
     let f = &part.facts;
-    // The marker stands on this page where its station does, found from the
-    // sources alone.
-    let soon = soon_station(parts, entries);
     let aspect = f
         .aspect()
         .map_or_else(String::new, |s| format!(" · {}", escape(&s)));
@@ -3342,78 +3246,56 @@ fn part_page(
     if let Some(layers) = layers.filter(|_| !part.center()) {
         out.push_str(&layers_of(part, layers, links)?);
     }
-    let groups = part.groups();
-    // A part in several groups, as the Hub in its passes, opens with their
-    // index.
-    if groups.len() > 1 {
+    // A part of several passes, as the Hub is, opens with their index.
+    if f.passes.len() > 1 {
         out.push_str("<nav class=\"passes\" aria-label=\"On this page\"><ol>");
-        for name in groups.iter().filter_map(|(g, _)| *g) {
+        for pass in &f.passes {
             let _ = write!(
                 out,
                 "<li><a href=\"#{}\">{}</a></li>",
-                source::anchor(name),
-                escape(name)
+                pass.anchor(),
+                escape(&pass.name)
             );
         }
         out.push_str("</ol></nav>\n");
     }
-    for (group, sets) in groups {
-        match group {
-            Some(g) => {
-                let _ = writeln!(
-                    out,
-                    "<section class=\"pass\" id=\"{}\">\n<h2 class=\"group\">{}</h2>",
-                    source::anchor(g),
-                    escape(g)
-                );
-                if let Some(shelf) = library.shelf(g) {
-                    let _ = writeln!(out, "<p><a href=\"{}\">{SHELF}</a></p>", shelf.path());
-                }
-            }
-            None => out.push_str("<section class=\"pass\">\n"),
+    for pass in &f.passes {
+        let id = pass.anchor();
+        // An old bookmark on this page still leads to the pass that took
+        // its place.
+        let former: String = redirects
+            .bookmarks(&part.slug, &id)
+            .map(|old| format!("<span id=\"{old}\"></span>"))
+            .collect();
+        let _ = writeln!(
+            out,
+            "<section class=\"pass\" id=\"{id}\">\n{former}<h2 class=\"group\">{}</h2>",
+            escape(&pass.name)
+        );
+        if let Some(shelf) = library.shelf(&pass.name) {
+            let _ = writeln!(out, "<p><a href=\"{}\">{SHELF}</a></p>", shelf.path());
         }
-        // A list with no heading over it at all is named as the stations.
-        if group.is_none() && sets.iter().all(|s| s.heading.is_none()) {
-            out.push_str("<h2 class=\"label\">Stations</h2>\n");
+        if let Some(tradition) = &pass.tradition {
+            let _ = writeln!(
+                out,
+                "<p class=\"tradition\">{}</p>",
+                markdown::link_plain(tradition, links)
+            );
         }
-        // A group of two strands is set as a ledger: its stations stand in
-        // one list, in their sequence, each in its strand's column. Nothing
-        // says so in words.
-        let braid = source::braids(&sets);
-        for set in &sets {
-            if let Some(text) = &set.text {
-                let _ = writeln!(
-                    out,
-                    "<div class=\"pass-theme\">{}</div>",
-                    markdown::render_linked(text, links)
-                        .map_err(|e| format!("site/wheel/{}.toml: {e}", part.stem))?
-                );
-            }
-            // A set under its own heading is a strand of its group. In a
-            // ledger the two headings stand first, each at the head of its
-            // column, and the one list after them.
-            match &set.heading {
-                Some(_) if braid => {}
-                Some(h) => {
-                    let _ = writeln!(
-                        out,
-                        "<div class=\"strand\"><h3 class=\"label\">{}</h3>",
-                        markdown::link_plain(h, links)
-                    );
-                    if !set.stations.is_empty() {
-                        out.push_str(&stations(set, entries, soon, links));
-                    }
-                    out.push_str("</div>\n");
-                }
-                None if !set.stations.is_empty() => {
-                    out.push_str(&stations(set, entries, soon, links));
-                }
-                None => {}
-            }
+        if let Some(text) = &pass.text {
+            let _ = writeln!(
+                out,
+                "<div class=\"pass-theme\">{}</div>",
+                markdown::render_linked(text, links)
+                    .map_err(|e| format!("site/wheel/{}.toml: {e}", part.stem))?
+            );
         }
-        if braid {
-            out.push_str(&ledger(&sets, entries, soon, links));
-        }
+        let stations: Vec<Place<'_>> = held
+            .iter()
+            .filter(|place| std::ptr::eq(place.pass, pass))
+            .copied()
+            .collect();
+        out.push_str(&ledger(&stations, pass, entries, links));
         out.push_str("</section>\n");
     }
     // A part's neighbours are the parts beside it, and its place is the
@@ -3452,6 +3334,49 @@ fn station_index(stations: &StationPages<'_>) -> (String, String) {
     (html, md)
 }
 
+/// The Thread: every working in the order it was cast, each with its station
+/// and the day it was published, and its Markdown twin.
+fn thread_page(parts: &[Part], entries: &[Kept], apart: Option<&Apart>) -> (String, String) {
+    let (wheel, parent) = WHEEL;
+    let title = THREAD.1;
+    let mut html = format!(
+        "<article class=\"part-page\">\n<header class=\"part-head\"><a class=\"up\" href=\"{wheel}\">{parent}</a><h1>{title}</h1><p class=\"theme\">{THREAD_DESCRIPTION}</p></header>\n<nav aria-label=\"{title}\"><ol class=\"stations telling\" role=\"list\">\n",
+    );
+    let mut md = twin::page(
+        title,
+        &format!("[{parent}]({wheel})\n\n{THREAD_DESCRIPTION}"),
+    );
+    md.push('\n');
+    let mut cast: Vec<&Entry> = entries.iter().map(|(entry, _)| entry).collect();
+    cast.sort_by_key(|entry| entry.facts.thread);
+    for entry in cast {
+        let (label, path) = place(parts, entry.pictured()).map_or_else(
+            || {
+                let heading = apart.and_then(|a| a.heading.as_deref()).unwrap_or_default();
+                let path = format!("{wheel}#{}", source::anchor(heading));
+                (heading.to_owned(), path)
+            },
+            |place| (place.title(), place.page()),
+        );
+        let _ = writeln!(
+            html,
+            "<li class=\"station\"><span>{} · <a href=\"{path}\">{}</a> · {}</span></li>",
+            entry_linked(entry),
+            escape(&label),
+            time(&entry.facts.published)
+        );
+        let _ = writeln!(
+            md,
+            "- {} · {} · {}",
+            station_md(&titled(entry), &entry_path(entry)),
+            station_md(&label, &path),
+            day(&entry.facts.published)
+        );
+    }
+    html.push_str("</ol></nav>\n</article>\n");
+    (html, md)
+}
+
 fn station_md(label: &str, path: &str) -> String {
     let mut out = String::from("[");
     for c in label.chars() {
@@ -3469,12 +3394,13 @@ fn station_md(label: &str, path: &str) -> String {
 
 fn station_page(
     place: &Place<'_>,
-    (seq, destination): (u32, &Destination),
+    destination: &Destination,
     text: &str,
     entries: &[Kept],
     links: &Links,
     stations: &StationPages<'_>,
 ) -> Result<(String, String), String> {
+    let seq = place.seq;
     let up = place.href();
     let label = place.name();
     let title = &destination.title;
@@ -3494,20 +3420,14 @@ fn station_page(
         html.push_str("<section class=\"telling\"><h2>Workings</h2>\n<ul>\n");
         md.push_str("\n## Workings\n\n");
         for (entry, _) in workings {
-            let path = entry_path(entry);
-            let name = &entry.facts.name;
             let answer = answer_to(entries, entry.pictured());
             let under = answer.map_or_else(String::new, |a| {
                 format!("<ul>\n<li>{}</li>\n</ul>", answer_link(a))
             });
-            let _ = writeln!(
-                html,
-                "<li><a href=\"{path}\">{}</a>{under}</li>",
-                escape(name)
-            );
-            let _ = writeln!(md, "- [{name}]({path})");
+            let _ = writeln!(html, "<li>{}{under}</li>", entry_linked(entry));
+            let _ = writeln!(md, "- [{}]({})", titled(entry), entry_path(entry));
             if let Some(a) = answer {
-                let _ = writeln!(md, "  - ♪ [{}]({})", a.facts.name, entry_path(a));
+                let _ = writeln!(md, "  - ♪ [{}]({})", titled(a), entry_path(a));
             }
         }
         html.push_str("</ul></section>\n");
@@ -3763,7 +3683,6 @@ fn entry_page(
     // a face with no station's says it has none, and links to the Wheel's
     // section of such faces.
     let mut head = String::new();
-    let station_page = place.as_ref().and_then(|p| station_path(p.station));
     let heading = apart.and_then(|a| a.heading.as_deref());
     if let (Some(heading), Some(_)) = (heading, &entry.apart) {
         let _ = write!(
@@ -3780,33 +3699,22 @@ fn entry_page(
             "<nav class=\"place\" aria-label=\"Place\"><a href=\"{path}\">{}</a>",
             escape(&p.part.facts.label)
         );
-        if let Some(g) = p.group {
-            let _ = write!(
-                head,
-                " / <a href=\"{path}#{}\">{}</a>",
-                source::anchor(g),
-                escape(g)
-            );
-        }
-        // In a braid, the strand stands before the station, as the part's
-        // own ledger writes it: whether the working clears or charges is
-        // said by its strand alone.
-        if let Some(strand) = p.strand {
-            let _ = write!(head, " / {}", escape(strand));
-        }
-        head.push_str("</nav>");
-        if let Some(n) = number(entry) {
-            let href = station_page
-                .as_deref()
-                .map_or_else(|| p.href(), str::to_owned);
-            let _ = write!(
-                head,
-                "<div class=\"station-id\"><span class=\"number\">{}</span> · <a href=\"{href}\">{}</a></div>",
-                escape(&n),
-                escape(&p.station.name)
-            );
-        }
+        let _ = write!(
+            head,
+            " / <a href=\"{path}#{}\">{}</a> / {}</nav>",
+            p.pass.anchor(),
+            escape(&p.pass.name),
+            p.station.track.label()
+        );
+        let _ = write!(
+            head,
+            "<div class=\"station-id\"><span class=\"number\">№ {}</span> · <a href=\"{}\">{}</a></div>",
+            p.seq,
+            p.page(),
+            escape(&p.station.name)
+        );
     }
+    let _ = write!(head, "<div class=\"working-id\">{}</div>", casting(entry));
     let _ = writeln!(head, "<h1>{}</h1>", escape(&entry.facts.name));
     // What the station is: its line, from the site's own telling of its part;
     // or, for a face with no station, its own line.
@@ -3891,16 +3799,16 @@ fn entry_page(
         };
         sections.push_str(&section(entry, label, text, links)?);
     }
-    let up = match (&place, station_page) {
-        (Some(p), Some(href)) => Some(Step {
-            href,
-            name: escape(&station_title(entry.facts.number, &p.station.name)),
+    let up = match &place {
+        Some(p) => Some(Step {
+            href: p.page(),
+            name: escape(&if p.station.text.is_some() {
+                p.title()
+            } else {
+                p.name()
+            }),
         }),
-        (Some(p), None) => Some(Step {
-            href: p.href(),
-            name: escape(&p.name()),
-        }),
-        (None, _) => apart_step(entry, apart),
+        None => apart_step(entry, apart),
     };
     Ok(format!(
         "<article class=\"entry\">\n<div class=\"entry-opening\">\n<header class=\"entry-head\">{head}</header>\n<div class=\"entry-face\">\n{art}</div>\n</div>\n<div class=\"entry-body\">\n{intro}{sections}</div>\n<div class=\"entry-end\">\n{chord}{metadata}<div class=\"section\"><div class=\"published\">Published {}</div></div>\n</div>\n{}</article>\n",
@@ -3916,16 +3824,15 @@ mod twin {
 
     use super::{
         APPROACHES, Apart, DestinationId, Destinations, Entry, EntryPath, Face, Facet, Faceted,
-        INSTALL, INSTALLED, Kept, LIBRARY_DESCRIPTION, Layers, METHOD, Part, SHELF, STATIONS,
-        STATISTICS, STATISTICS_WORDS, Settings, Station, TAGS, Tagged, Term, Use, Words,
-        answered_path, apart_step, as_typed, code, common, count_word, day, describe,
-        domains_heading, entries_of, entry_path, face_path, faces_named_md, facet_path,
-        format_words, named, number, part_path, place, song_path, stands, station_md, station_path,
-        station_title, tag_path, titled, woven,
+        INSTALL, INSTALLED, Kept, LIBRARY_DESCRIPTION, Layers, METHOD, Part, Place, Redirects,
+        SHELF, STATIONS, STATISTICS, STATISTICS_WORDS, Settings, TAGS, THREAD, Tagged, Term, Use,
+        Words, answer_to, answered_path, apart_step, as_typed, casting, code, common, count_word,
+        day, describe, domains_heading, entries_of, entry_linked_md, entry_path, face_path,
+        facet_path, format_words, latest, named, part_path, place, song_path, station_md,
+        station_path, station_title, tag_path, titled, woven,
     };
     use crate::library::{Library, holds};
     use crate::package;
-    use crate::source::braids;
 
     fn ensure_newline(text: &str) -> String {
         let mut out = text.trim_end().to_owned();
@@ -3982,7 +3889,7 @@ mod twin {
         }
     }
 
-    /// The Wheel's page's twin: where the Wheel stands, the five domains with
+    /// The Wheel's page's twin: the latest working, the five domains with
     /// their links, aspects, themes and anchor seeds, and the faces with no
     /// station. Each domain's twin holds its stations and faces.
     pub fn wheel_page(
@@ -3992,20 +3899,20 @@ mod twin {
         has_stations: bool,
     ) -> String {
         let mut out = format!("# The Wheel\n\n## {}\n\n", domains_heading(parts));
-        // What the page's figure shows: where the Wheel stands, the station
-        // first and then its faces.
-        if let Some((place, of)) = stands(parts, entries) {
-            let number = of
-                .first()
-                .and_then(|(e, _)| number(e))
-                .map_or_else(String::new, |n| format!("{n} "));
-            let _ = writeln!(
-                out,
-                "The Wheel stands at {number}**{}**, in {}: {}.\n",
-                place.station.name,
-                place.name(),
-                faces_named_md(&of)
+        // What the page's figure points at.
+        if let Some(entry) = latest(entries) {
+            let at = place(parts, entry.pictured()).map_or_else(
+                || " (station not yet known)".to_owned(),
+                |place| {
+                    format!(
+                        ", at № {} **{}** (in {})",
+                        place.seq,
+                        place.station.name,
+                        place.name()
+                    )
+                },
             );
+            let _ = writeln!(out, "Latest working: {}{at}.\n", entry_linked_md(entry));
         }
         for part in parts {
             let f = &part.facts;
@@ -4022,9 +3929,13 @@ mod twin {
                 let _ = writeln!(out, "  - Anchor seeds: {}", names.join("; "));
             }
         }
-        let (path, label) = STATIONS;
-        if has_stations {
-            let _ = writeln!(out, "\n[{label}]({path})");
+        let indexes: Vec<String> = [(STATIONS, has_stations), (THREAD, !entries.is_empty())]
+            .into_iter()
+            .filter(|(_, held)| *held)
+            .map(|((path, label), _)| format!("[{label}]({path})"))
+            .collect();
+        if !indexes.is_empty() {
+            let _ = writeln!(out, "\n{}", indexes.join(" · "));
         }
         out.push_str(&apart_section(apart, entries));
         out
@@ -4032,7 +3943,7 @@ mod twin {
 
     /// The faces with no station, after the domains, as the page gives
     /// them under its map: the heading, and for each face its sentence and
-    /// its entry, by name alone. With no such face there is none.
+    /// its entry. With no such face there is none.
     fn apart_section(apart: Option<&Apart>, entries: &[(Entry, Option<Face>)]) -> String {
         let Some(apart) = apart else {
             return String::new();
@@ -4047,13 +3958,12 @@ mod twin {
             };
             let _ = write!(
                 out,
-                "\n{}\n- [{}]({}index.md)\n",
+                "\n{}\n- {}\n",
                 ensure_newline(&face.text),
-                titled(entry),
-                entry_path(entry)
+                entry_linked_md(entry)
             );
-            if let Some(a) = super::answer_to(entries, &face.face) {
-                let _ = writeln!(out, "  - ♪ [{}]({}index.md)", a.facts.name, entry_path(a));
+            if let Some(a) = answer_to(entries, &face.face) {
+                let _ = writeln!(out, "  - ♪ {}", entry_linked_md(a));
             }
         }
         match (&apart.heading, out.is_empty()) {
@@ -4064,7 +3974,9 @@ mod twin {
 
     pub fn part(
         part: &Part,
+        held: &[Place<'_>],
         entries: &[(Entry, Option<Face>)],
+        redirects: &Redirects,
         (before, after): (Option<&Part>, Option<&Part>),
         layers: Option<&Layers>,
         library: &Library,
@@ -4102,94 +4014,69 @@ mod twin {
                 let _ = writeln!(out, "{n}. **{}**: {}", layer.name, layer.line);
             }
         }
-        // A station's line: its number in the Wheel's sequence, its name,
-        // its strand in a braid, then, where it holds a face, its faces by
-        // name alone, each a link to its entry, and its line after them. The
-        // number stands with the station, never with a face, and is there
-        // for a reader that must count its way to the next station.
-        let station_line = |station: &Station, strand: Option<&str>| {
+        // A station's line: its number, its name and its track, then, where
+        // it holds a face, its faces, each a link to its entry, and its line
+        // after them.
+        let station_line = |place: &Place<'_>| {
+            let station = place.station;
             let (name, bookmark) = station_path(station).map_or_else(
                 || (format!("**{}**", station.name), String::new()),
                 |path| {
                     (
                         format!("[{}]({path})", station.name),
-                        format!("<a id=\"{}\"></a>", station.anchor()),
+                        format!("<a id=\"{}\"></a>", station.slug()),
                     )
                 },
             );
-            let mut out = match station.seq {
-                Some(seq) => format!("{bookmark}№ {seq} {name}"),
-                None => name,
-            };
-            if let Some(strand) = strand {
-                let _ = write!(out, " ({strand})");
-            }
+            let mut out = format!(
+                "{bookmark}№ {} {name} ({})",
+                place.seq,
+                station.track.label()
+            );
             let of = entries_of(station, entries);
             if of.is_empty() {
                 if let Some(line) = &station.line {
                     let _ = write!(out, ": {line}");
                 }
             } else {
-                // Each face, and under it the song that answers it.
-                let named: Vec<String> = of
+                // Each face, and beside it the song that answers it.
+                let faces: Vec<String> = of
                     .iter()
-                    .map(|face| {
-                        let named = faces_named_md(std::slice::from_ref(face));
-                        match super::answer_to(entries, face.0.pictured()) {
-                            Some(a) => {
-                                format!("{named} (♪ [{}]({}index.md))", a.facts.name, entry_path(a))
-                            }
-                            None => named,
-                        }
+                    .map(|(e, _)| {
+                        let face = entry_linked_md(e);
+                        answer_to(entries, e.pictured()).map_or_else(
+                            || face.clone(),
+                            |a| format!("{face} (♪ {})", entry_linked_md(a)),
+                        )
                     })
                     .collect();
-                let _ = write!(out, ": {}", named.join(", "));
+                let _ = write!(out, ": {}", faces.join(", "));
                 if let Some(line) = &station.line {
                     let _ = write!(out, " — {line}");
                 }
             }
             out
         };
-        for (group, sets) in part.groups() {
-            if let Some(g) = group {
-                let _ = write!(out, "\n## {g}\n");
-                if let Some(shelf) = library.shelf(g) {
-                    let _ = write!(out, "\n[{SHELF}]({})\n", shelf.path());
-                }
+        for pass in &f.passes {
+            let former: String = redirects
+                .bookmarks(&part.slug, &pass.anchor())
+                .map(|old| format!("<a id=\"{old}\"></a>\n\n"))
+                .collect();
+            let _ = write!(out, "\n{former}## {}\n", pass.name);
+            if let Some(shelf) = library.shelf(&pass.name) {
+                let _ = write!(out, "\n[{SHELF}]({})\n", shelf.path());
             }
-            // A braid's stations are one list in their sequence, each with
-            // its strand's heading in place of a heading over it, and its
-            // number in the Wheel's sequence before its name.
-            let braid = braids(&sets);
-            for set in &sets {
-                if let Some(text) = &set.text {
-                    let _ = write!(out, "\n{}", ensure_newline(text));
-                }
-                if braid {
-                    continue;
-                }
-                if let Some(h) = &set.heading {
-                    let _ = write!(out, "\n### {h}\n");
-                }
-                if !set.stations.is_empty() {
-                    out.push('\n');
-                }
-                for station in &set.stations {
-                    let _ = writeln!(out, "- {}", station_line(station, None));
-                }
+            if let Some(tradition) = &pass.tradition {
+                let _ = write!(out, "\n{tradition}\n");
             }
-            if braid {
-                let sequence = woven(&sets);
-                if !sequence.is_empty() {
-                    out.push('\n');
-                }
-                for (strand, station) in sequence {
-                    let _ = writeln!(
-                        out,
-                        "- {}",
-                        station_line(station, sets[strand].heading.as_deref())
-                    );
-                }
+            if let Some(text) = &pass.text {
+                let _ = write!(out, "\n{}", ensure_newline(text));
+            }
+            if !pass.stations.is_empty() {
+                out.push('\n');
+            }
+            for place in held.iter().filter(|place| std::ptr::eq(place.pass, pass)) {
+                let _ = writeln!(out, "- {}", station_line(place));
             }
         }
         let on = after.map_or_else(
@@ -4221,28 +4108,23 @@ mod twin {
         if let Some(line) = place.as_ref().and_then(|p| p.station.line.as_deref()) {
             let _ = write!(out, "\n{line}\n");
         }
-        out.push('\n');
+        let _ = writeln!(out, "\n- Thread: {}", casting(entry));
         if let (Some(heading), Some(_)) = (apart.and_then(|a| a.heading.as_deref()), &entry.apart) {
             let _ = writeln!(out, "- Place: [{heading}](/wheel/index.md)");
         }
         if let Some(p) = &place {
-            let _ = write!(
+            let name = match station_path(p.station) {
+                Some(path) => station_md(&p.title(), &path),
+                None => p.title(),
+            };
+            let _ = writeln!(
                 out,
-                "- Place: [{}]({}index.md)",
+                "- Place: [{}]({}index.md) / {} / {}: {name}",
                 p.part.facts.label,
                 part_path(p.part),
+                p.pass.name,
+                p.station.track.label(),
             );
-            if let Some(g) = p.group {
-                let _ = write!(out, " / {g}");
-            }
-            let strand = p.strand.map(|h| format!("{h}: ")).unwrap_or_default();
-            let number = number(entry).map(|n| format!("{n} ")).unwrap_or_default();
-            let name = format!("{number}{}", p.station.name);
-            let name = match station_path(p.station) {
-                Some(path) => station_md(&name, &path),
-                None => name,
-            };
-            let _ = writeln!(out, " / {strand}{name}");
         }
         // Its chord, where its station holds one: the faces in casting
         // order, each but its own a link to its entry's twin.
@@ -4347,9 +4229,7 @@ mod twin {
         // faces with none.
         let up = match &place {
             Some(p) => Some(match station_path(p.station) {
-                Some(path) => {
-                    station_md(&station_title(entry.facts.number, &p.station.name), &path)
-                }
+                Some(path) => station_md(&p.title(), &path),
                 None => format!("[{}]({}index.md)", p.name(), part_path(p.part)),
             }),
             None => apart_step(entry, apart).map(|_| "[The Wheel](/wheel/index.md)".to_owned()),
@@ -4540,6 +4420,13 @@ mod twin {
             settings.description,
             count_word(parts.len())
         );
+        if !entries.is_empty() {
+            let (path, label) = THREAD;
+            let _ = writeln!(
+                out,
+                "- [{label}]({origin}{path}index.md): every published working in casting order"
+            );
+        }
         for part in parts {
             let page = &destinations.pages[&DestinationId::Quarter(part.slug.clone())];
             let _ = writeln!(
@@ -4569,8 +4456,8 @@ mod twin {
                 page.description()
             );
         }
-        let mut stations = destinations.station_pages().peekable();
-        if stations.peek().is_some() {
+        let stations = destinations.station_pages();
+        if !stations.is_empty() {
             let (path, label) = STATIONS;
             let _ = writeln!(
                 out,
@@ -4652,10 +4539,9 @@ mod twin {
     }
 }
 
-/// An instant of `day` for the entry numbered `n`: the day, with the
-/// number counted as seconds from midnight, so that it is a valid date
-/// for every number the Wheel can reach and never comes from the time
-/// of the build.
+/// An instant of `day` for an entry's `n`: the day, with the number counted
+/// as seconds from midnight, so that it is a valid date for every number the
+/// Wheel can reach and never comes from the time of the build.
 fn instant_of(day: &str, n: u32) -> String {
     format!(
         "{day}T{:02}:{:02}:{:02}Z",
@@ -4665,9 +4551,18 @@ fn instant_of(day: &str, n: u32) -> String {
     )
 }
 
+/// The second of its day an entry's feed item carries: its number in the
+/// Thread, or, for one first published under its station's number, that
+/// number, so that an item already read keeps its instant (ADR 0014).
+fn second(entry: &Entry, redirects: &Redirects) -> u32 {
+    redirects
+        .entry(&entry.slug)
+        .map_or(entry.facts.thread, |moved| moved.legacy_seq)
+}
+
 /// The instant an entry was published.
-fn instant(entry: &Entry) -> String {
-    instant_of(&day(&entry.facts.published), entry.facts.number)
+fn instant(entry: &Entry, redirects: &Redirects) -> String {
+    instant_of(&day(&entry.facts.published), second(entry, redirects))
 }
 
 /// The later of the publication and correction dates.
@@ -4679,8 +4574,8 @@ fn changed_day(entry: &Entry) -> String {
         .fold(day(&f.published), String::max)
 }
 
-fn updated(entry: &Entry) -> String {
-    instant_of(&changed_day(entry), entry.facts.number)
+fn updated(entry: &Entry, redirects: &Redirects) -> String {
+    instant_of(&changed_day(entry), second(entry, redirects))
 }
 
 /// An entry as the feed carries it: its statement, then its sections in the
@@ -4793,9 +4688,11 @@ fn chord_line(entry: &Entry, parts: &[Part], entries: &[Kept], origin: &str) -> 
 }
 
 /// `/feed.xml`: the entries, the newest first, each with what it is in a
-/// line and its sections in full.
+/// line and its sections in full. An item keeps the ID it was first published
+/// under, and links the entry where it is now.
 fn feed(
     settings: &Settings,
+    redirects: &Redirects,
     parts: &[Part],
     entries: &[(Entry, Option<Face>)],
     links: &Links,
@@ -4803,7 +4700,7 @@ fn feed(
 ) -> Result<String, String> {
     let latest = entries
         .iter()
-        .map(|(e, _)| updated(e))
+        .map(|(e, _)| updated(e, redirects))
         .max()
         .unwrap_or_else(|| format!("{}T00:00:00Z", day(&settings.founded)));
     let mut out = format!(
@@ -4813,8 +4710,12 @@ fn feed(
     );
     let names = wheel_names(parts, entries);
     for (entry, _) in publication_order(entries) {
-        let url = escape(&format!("{}/entries/{}/", settings.origin, entry.slug));
-        let (at, changed) = (instant(entry), updated(entry));
+        let url = escape(&format!("{}{}", settings.origin, entry_path(entry)));
+        let id = redirects.entry(&entry.slug).map_or_else(
+            || url.clone(),
+            |moved| escape(&format!("{}{}", settings.origin, moved.path())),
+        );
+        let (at, changed) = (instant(entry, redirects), updated(entry, redirects));
         // A song's audio is the item's enclosure, at its whole address.
         let enclosure = entry.facts.song.as_ref().map_or_else(String::new, |song| {
             format!(
@@ -4825,7 +4726,7 @@ fn feed(
         });
         let _ = write!(
             out,
-            "<entry>\n<title>{}</title>\n<id>{url}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n{enclosure}<published>{at}</published>\n<updated>{changed}</updated>\n",
+            "<entry>\n<title>{}</title>\n<id>{id}</id>\n<link rel=\"alternate\" href=\"{url}\"/>\n<link rel=\"alternate\" type=\"text/markdown\" href=\"{url}index.md\"/>\n{enclosure}<published>{at}</published>\n<updated>{changed}</updated>\n",
             escape(&named(entry, parts).1),
         );
         if let Some(p) = place(parts, entry.pictured()) {
@@ -4899,6 +4800,9 @@ fn sitemap_pages(
     url(WHEEL.0, None);
     if !stations.is_empty() {
         url(STATIONS.0, None);
+    }
+    if !entries.is_empty() {
+        url(THREAD.0, None);
     }
     for part in parts {
         url(&part_path(part), None);
@@ -5021,11 +4925,10 @@ fn describe(entry: &Entry, parts: &[Part]) -> String {
     let Some(p) = place(parts, entry.pictured()) else {
         return format!("{}.", entry.facts.name);
     };
-    let mut out = p.part.facts.label.clone();
-    if let Some(g) = p.group {
-        let _ = write!(out, ", {g}");
-    }
-    let _ = write!(out, ": {}.", p.station.name);
+    let mut out = format!(
+        "{}, {}: {}.",
+        p.part.facts.label, p.pass.name, p.station.name
+    );
     if let Some(line) = &p.station.line {
         let _ = write!(out, " {line}");
     }
@@ -5068,29 +4971,23 @@ fn share_title(entry: &Entry, words: &Words) -> String {
 }
 
 /// What an entry's card names under its name: its station's lineage and
-/// operation: its set's sign, with the station's name for `{}`; or, where
-/// the set has none, the tradition its heading names after "by", or else
-/// the entry's first lineage, then the station's name.
+/// operation: the station's sign or else its pass's, with the station's name
+/// for `{}`; or, where neither has one, the pass's tradition or else the
+/// entry's first lineage, then the station's name.
 fn sign(entry: &Entry, place: &Place, words: &Words) -> String {
     let name = &place.station.name;
-    if let Some(form) = &place.set.sign {
+    if let Some(form) = place.station.sign.as_ref().or(place.pass.sign.as_ref()) {
         return form.replace("{}", name);
     }
-    let tradition = place
-        .set
-        .heading
-        .as_deref()
-        .and_then(|h| h.split_once(", by ").map(|(_, t)| t))
-        .map(|t| t.strip_prefix("the ").unwrap_or(t).to_owned())
-        .or_else(|| {
-            entry
-                .facts
-                .tags
-                .iter()
-                .filter_map(|t| source::faceted(t))
-                .find(|(facet, _)| facet.key == "lineage")
-                .map(|(_, value)| words.shown(value))
-        });
+    let tradition = place.pass.tradition.clone().or_else(|| {
+        entry
+            .facts
+            .tags
+            .iter()
+            .filter_map(|t| source::faceted(t))
+            .find(|(facet, _)| facet.key == "lineage")
+            .map(|(_, value)| words.shown(value))
+    });
     match tradition {
         Some(t) if !t.eq_ignore_ascii_case(name) => {
             let mut chars = t.chars();
@@ -5262,7 +5159,19 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let intro = &philosophy.manuscript.intro;
     let essays = philosophy.manuscript.essays.as_slice();
     let destinations = &checked.destinations;
-    let stations: StationPages<'_> = destinations.station_pages().collect();
+    let stations: StationPages<'_> = destinations.station_pages();
+    let redirects = &checked.redirects;
+    if !redirects.entries.is_empty() || !redirects.stations.is_empty() {
+        let script = "redirect.js";
+        write(
+            out,
+            &format!("assets/{script}"),
+            read(root, &format!("site/{script}"))
+                .map_err(one)?
+                .as_bytes(),
+        )
+        .map_err(one)?;
+    }
     if essays.iter().any(|e| e.parent().is_some()) {
         let script = "philosophy-bookmarks.js";
         write(
@@ -5311,6 +5220,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .chain((!stations.is_empty()).then(|| STATIONS.0.to_owned()))
         .chain((!library.copy.is_empty()).then(|| LIBRARY.0.to_owned()))
         .chain(library.texts.iter().map(library::Text::path))
+        .chain((!entries.is_empty()).then(|| THREAD.0.to_owned()))
         .chain(essays.iter().map(|e| e.path.clone()))
         .chain(
             PHILOSOPHY_ALIASES
@@ -5342,8 +5252,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // none of these, and its title may be a word of a face's sentence.
     let known: Vec<String> = parts
         .iter()
-        .flat_map(|p| &p.facts.sets)
-        .flat_map(|set| set.stations.iter().map(|w| w.name.clone()))
+        .flat_map(Part::stations)
+        .map(|station| station.name.clone())
         .chain(
             entries
                 .iter()
@@ -5459,16 +5369,21 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         Some(&home_md),
     )?;
 
-    let (station_index_path, station_index_label) = STATIONS;
-    let station_link = if stations.is_empty() {
+    let indexes: String = [
+        (STATIONS, !stations.is_empty()),
+        (THREAD, !entries.is_empty()),
+    ]
+    .into_iter()
+    .filter(|(_, held)| *held)
+    .map(|((path, label), _)| format!("<a href=\"{path}\">{label}</a>\n"))
+    .collect();
+    let index_links = if indexes.is_empty() {
         String::new()
     } else {
-        format!(
-            "<nav class=\"stations-link\" aria-label=\"{station_index_label}\"><a href=\"{station_index_path}\">{station_index_label}</a></nav>\n"
-        )
+        format!("<nav class=\"stations-link\" aria-label=\"Indexes\">\n{indexes}</nav>\n")
     };
     let wheel = format!(
-        "<header class=\"part-head wheel-head\"><div class=\"part-label\">{}</div><h1>{}</h1></header>\n{}{}{station_link}{}",
+        "<header class=\"part-head wheel-head\"><div class=\"part-label\">{}</div><h1>{}</h1></header>\n{}{}{index_links}{}",
         escape(&domains_heading(parts)),
         WHEEL.1,
         figure(parts, entries),
@@ -5501,13 +5416,25 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         name: WHEEL.1.to_owned(),
         terms: links.taken(),
     });
-    if !stations.is_empty() {
-        let (html, md) = station_index(&stations);
+    let indexes = [
+        (
+            STATIONS,
+            STATIONS_DESCRIPTION,
+            (!stations.is_empty()).then(|| station_index(&stations)),
+        ),
+        (
+            THREAD,
+            THREAD_DESCRIPTION,
+            (!entries.is_empty()).then(|| thread_page(parts, entries, checked.apart.as_ref())),
+        ),
+    ];
+    for ((path, label), description, page) in indexes {
+        let Some((html, md)) = page else { continue };
         emit(
             &Page {
-                path: station_index_path,
-                title: &format!("{station_index_label} · escapewheel.org"),
-                description: STATIONS_DESCRIPTION,
+                path,
+                title: &format!("{label} · escapewheel.org"),
+                description,
                 card: home_card,
                 twin: true,
                 ..Page::default()
@@ -5517,13 +5444,55 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         )?;
     }
 
+    // An old address leads to the page it named, and takes the bookmark it
+    // is opened at along. It is in no index, and its counts are that page's.
+    let moved = redirects
+        .entries
+        .iter()
+        .map(|moved| (moved.path(), DestinationId::Working(moved.face.clone())))
+        .chain(
+            redirects
+                .stations
+                .iter()
+                .map(|moved| (moved.path(), DestinationId::Station(moved.station.clone()))),
+        );
+    for (old, id) in moved {
+        let page = destinations
+            .get(&id)
+            .ok_or_else(|| one(format!("{old}: no page for {id:?}")))?;
+        let (to, title) = (&page.path, &page.title);
+        emit(
+            &Page {
+                path: &old,
+                title: &format!("{title} · escapewheel.org"),
+                description: title,
+                card: home_card,
+                hidden: true,
+                redirect: Some(to),
+                bookmarked: true,
+                twin: true,
+                uncounted: true,
+                ..Page::default()
+            },
+            &format!("<h1><a href=\"{to}\">{}</a></h1>\n", escape(title)),
+            Some(&format!("{}\n", station_md(title, to))),
+        )?;
+    }
+
+    let placed: Vec<Place<'_>> = places(parts).collect();
     for (i, part) in parts.iter().enumerate() {
         let before = i.checked_sub(1).map(|j| &parts[j]);
         let after = parts.get(i + 1);
+        let held: Vec<Place<'_>> = placed
+            .iter()
+            .filter(|place| std::ptr::eq(place.part, part))
+            .copied()
+            .collect();
         let content = part_page(
-            parts,
             part,
+            &held,
             entries,
+            redirects,
             (before, after),
             checked.layers.as_ref(),
             library,
@@ -5546,7 +5515,9 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             &content,
             Some(&twin::part(
                 part,
+                &held,
                 entries,
+                redirects,
                 (before, after),
                 checked.layers.as_ref(),
                 library,
@@ -5557,27 +5528,25 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             name: part.facts.label.clone(),
             terms: links.taken(),
         });
-        for place in places_in(part) {
-            let station = place.station;
-            let Some((seq, text)) = station.seq.zip(station.text.as_deref()) else {
+        for place in &held {
+            let Some(text) = place.station.text.as_deref() else {
                 continue;
             };
-            let destination = stations
-                .get(&seq)
-                .ok_or_else(|| one(format!("{} needs a station page's data", station.name)))?;
+            let slug = place.station.slug();
+            let destination = destinations
+                .get(&DestinationId::Station(slug.clone()))
+                .ok_or_else(|| one(format!("{slug} needs a station page's data")))?;
             let (html, md) =
-                station_page(&place, (seq, destination), text, entries, &links, &stations)
-                    .map_err(one)?;
+                station_page(place, destination, text, entries, &links, &stations).map_err(one)?;
+            let former = redirects.station(&slug).map(MovedStation::path);
             emit(
                 &Page {
                     path: &destination.path,
-                    title: &format!(
-                        "{} · escapewheel.org",
-                        station_title(seq, &destination.title)
-                    ),
+                    title: &format!("{} · escapewheel.org", place.title()),
                     description: &destination.description(),
                     card: home_card,
                     twin: true,
+                    former: former.as_deref(),
                     part: Some(&part_path(part)),
                     ..Page::default()
                 },
@@ -5586,7 +5555,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             )?;
             uses.push(Use {
                 path: destination.path.clone(),
-                name: station_title(seq, &destination.title),
+                name: place.title(),
                 terms: links.taken(),
             });
         }
@@ -5939,6 +5908,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         let part = place.as_ref().map(|p| part_path(p.part));
         let published = day(&entry.facts.published);
         let kept_face = face.map(face_path);
+        let former = redirects.entry(&entry.slug).map(MovedEntry::path);
         emit(
             &Page {
                 path: &path,
@@ -5952,6 +5922,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 part: part.as_deref(),
                 published: Some(&published),
                 face_path: kept_face.as_deref(),
+                former: former.as_deref(),
                 ..Page::default()
             },
             &content,
@@ -6310,7 +6281,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     write(
         out,
         "feed.xml",
-        feed(settings, parts, entries, &links, words)
+        feed(settings, redirects, parts, entries, &links, words)
             .map_err(one)?
             .as_bytes(),
     )
@@ -6543,9 +6514,9 @@ mod tests {
     fn kept(n: u32, face: &str, min_sdk: u32, format: &str) -> (Entry, Option<Face>) {
         (
             Entry {
-                slug: format!("{n}-{face}"),
+                slug: face.to_owned(),
                 facts: toml::from_str(&format!(
-                    "number = {n}\nname = \"{face}\"\nface = \"{face}\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n"
+                    "thread = {n}\nname = \"{face}\"\nface = \"{face}\"\nline = \"A quiet moment.\"\npublished = 2026-11-26\n"
                 ))
                 .unwrap(),
                 sections: Vec::new(),
@@ -6574,7 +6545,7 @@ mod tests {
     /// differently stands with each face, so the page stays true of both.
     #[test]
     fn a_line_two_packages_differ_in_stands_with_each_face() {
-        let entries = [kept(0, "one", 36, "4"), kept(1, "two", 37, "4")];
+        let entries = [kept(1, "one", 36, "4"), kept(2, "two", 37, "4")];
         let page = install_page("", (&[], &entries));
         assert!(
             page.contains("<dl class=\"data\">\n<dt>Format</dt><dd>Watch Face Format, version 4</dd>\n<dt>Code</dt>"),
@@ -6593,7 +6564,7 @@ mod tests {
             "{twin}"
         );
 
-        let entries = [kept(0, "one", 36, "4"), kept(1, "two", 36, "5")];
+        let entries = [kept(1, "one", 36, "4"), kept(2, "two", 36, "5")];
         let page = install_page("", (&[], &entries));
         assert!(
             page.contains("<dl class=\"data\">\n<dt>Requires</dt><dd>Wear OS 6 or later (API level 36)</dd>\n<dt>Code</dt>")

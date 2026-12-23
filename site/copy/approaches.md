@@ -30,7 +30,7 @@ a letter of advice, Lama Yeshe Wisdom Archive, September 2009.
 [Installation](/install/) gives the route to a watch of one's own, and says
 what each face reads.
 
-**As a listener.** [White in the Kiln](/entries/2-calx/#song)
+**As a listener.** [White in the Kiln](/entries/calx/#song)
 plays for free on Calx. Each song is free to hear on its entry.
 [The First Turn](https://buy.polar.sh/polar_cl_zBaNn3i4VmKTNlY03heFX3HAdKySqyID13ZeM0Pw3fL)
 is a ZIP with a printable listener's guide in PDF and plain text, the seven

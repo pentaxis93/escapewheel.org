@@ -1,11 +1,13 @@
 /* The Wheel: the Wheel's page's figure and its directory of the five zones,
    a part's page and its workings, and the method. */
 
-/* The two marks. A breath's mark is the Braid's alone: open for a clearing,
-   as Chora's is in the opening, and closed for a charging, as Zoe's. An
-   anchor seed's mark is a lozenge, which is no breath's. */
-.breath { display: inline-block; flex: none; width: 9px; height: 9px; box-sizing: border-box; border: 2px solid var(--color-ink-quiet); border-radius: 50%; background: var(--color-ground); }
-.breath.b { background: var(--color-ink-quiet); }
+/* The marks. A track's mark is the Braid's alone: open for a clearing, as
+   Chora's is in the opening, closed for a charging, as Zoe's, and a ring
+   about a dot for the third force, which holds the two. An anchor seed's
+   mark is a lozenge, which is no track's. */
+.track-mark { --mark-ink: var(--color-ink-quiet); --mark-ground: var(--color-ground); display: inline-block; flex: none; width: 9px; height: 9px; box-sizing: border-box; border: 2px solid var(--mark-ink); border-radius: 50%; background: var(--mark-ground); }
+.track-mark.charging { background: var(--mark-ink); }
+.track-mark.third-force { border-width: 1px; background: radial-gradient(circle closest-side, var(--mark-ink) 0 1.75px, var(--mark-ground) 2.25px); }
 .seed-mark { display: inline-block; flex: none; width: 8px; height: 8px; box-sizing: border-box; border: 1.5px solid var(--color-ink-quiet); background: var(--color-ground); transform: scaleX(.72) rotate(45deg); }
 
 /* The figure: the Wheel's domains as one dial, drawn by the page as one SVG
@@ -15,7 +17,7 @@
    outer ring, each with a lozenge for each anchor seed until it has passes,
    and then a track of its own. Both tracks break at one seam, where the
    course crosses out to the ring and back in, on two dashed curves. One
-   hand, in the accent, stands on the last working made. Beside the figure,
+   hand, in the accent, stands on the station of the last working cast. Beside the figure,
    or under it on a narrow screen, a key names its marks. */
 .wheel-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: center; margin: var(--space-4) 0 var(--space-12); }
 .dial-figure { display: block; width: 100%; max-width: var(--geometry-figure); height: auto; overflow: visible; }
@@ -50,8 +52,8 @@
    and two on a wide screen with a hairline between them, and one to a row
    on a phone. A zone's heading is one link to its page: its kicker, its
    name, and an arrow that takes the accent with the name when pointed at.
-   Under it stand its theme, the line that says where the Wheel stands where
-   it stands in the zone, and the anchor seeds its sources still list. */
+   Under it stand its theme, the line that names the latest working in the
+   zone that holds it, and the anchor seeds its sources still list. */
 .part-label { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); }
 .aspect { display: block; margin-top: var(--space-1); font: var(--font-weight-regular) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-transform: none; }
 .wheel-head { margin-top: var(--space-12); }
@@ -75,11 +77,8 @@
 .seeds a, .passes a { color: var(--color-ink-quiet); text-decoration: none; transition: color var(--tempo-beat) steps(1, end); }
 .seeds a { padding-block: var(--space-1); }
 .seeds a:hover, .passes a:hover { color: var(--color-accent); }
-/* Where the faces that exist end, the first place after the last of them
-   says that more are coming: on its zone's page. */
-.soon { font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink); }
-/* The link to the Stations index, clear of the directory's last rule. */
-.stations-link { margin-top: var(--space-6); }
+/* The links to the Stations index and the Thread, clear of the directory's last rule. */
+.stations-link { margin-top: var(--space-6); display: flex; flex-wrap: wrap; column-gap: var(--space-8); }
 .stations-link a { display: inline-block; padding-block: var(--space-2); }
 /* A face with no station: its small face over its name. */
 .map-face { margin: 0; display: grid; justify-items: start; gap: var(--space-3); }
@@ -97,87 +96,90 @@
 .stations .well, .turns .well, .apart .well { width: var(--well-size); padding: var(--dial-ring); }
 .stations .ticks, .turns .ticks, .apart .ticks { display: none; }
 
-/* The ledger: a pass of two strands, on its part's page. Its
-   strands' headings stand first, each under its breath's mark, and then its
-   workings, one list in the Wheel's sequence. On a wide screen the list is
-   set in two columns, the first strand's on the left and the second's on
-   the right, so that the two strands are seen as two groups: each working
-   takes its strand's column, in the row of the working before it where it
-   stands to that one's right, and else in the row below, so a row is a
-   turn, and the rows read across are the sequence. Where one strand ends
-   its column ends, and the other runs on alone. Nothing is drawn across the
-   columns but a rule between them. On a part's page, a phone reads the list
-   as one column in the Wheel's sequence, under the two headings stacked as
-   a legend, and each station's strand is told at the right of its head (see
-   the cell, below). */
-.ledger { margin-top: var(--space-2); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.strand-head { display: block; margin: 0; padding-left: calc(9px + var(--space-2)); padding-block: var(--space-2); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); min-width: 0; overflow-wrap: anywhere; }
-.turns { list-style: none; margin: 0; padding: 0; display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.strand-head > .breath { margin-left: calc(-9px - var(--space-2)); margin-right: var(--space-2); }
-.turn { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: var(--space-3); row-gap: var(--space-2); align-items: start; align-content: start; padding-block: var(--space-3); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
-.strand-head.a, .turn.a { grid-column: 1; padding-right: var(--space-3); border-right: 1px solid var(--color-hairline); }
-.strand-head.b, .turn.b { grid-column: 2; padding-left: var(--space-3); border-left: 1px solid var(--color-hairline); margin-left: -1px; }
-.strand-head.b { padding-left: calc(var(--space-3) + 9px + var(--space-2)); }
-.turn > .breath { margin-top: .45em; margin-top: calc((1lh - 9px) / 2); }
+/* The ledger: a pass, on its part's page. Its tracks' names stand first,
+   each at the head of its column under its mark, and then its stations, one
+   list in the Map's order. The apex has two columns and its two stations
+   stand side by side. Every other pass has three, whether or not a station
+   stands in each, and each station takes a row of its own in its track's
+   column, so that read down the page the pass is the tradition's sequence,
+   and the way it takes from column to column is seen. Nothing is drawn
+   across the columns but the rules between them. A phone reads the list as
+   one column in the same sequence, and each station's track is told at the
+   right of its head (see the cell, below), which leaves the names at the
+   columns' heads nothing to say. */
+.ledger { --tracks: 3; --track-pad: var(--space-3); margin-top: var(--space-2); display: grid; grid-template-columns: repeat(var(--tracks), minmax(0, 1fr)); }
+.ledger--dyad { --tracks: 2; }
+.track-head { display: block; margin: 0; padding: var(--space-2) var(--track-pad); padding-left: calc(var(--track-pad) + 9px + var(--space-2)); font: var(--font-weight-medium) var(--type-label)/1.3 var(--font-data); letter-spacing: .16em; text-transform: uppercase; color: var(--color-ink-quiet); min-width: 0; overflow-wrap: anywhere; }
+.track-head > .track-mark { margin-left: calc(-9px - var(--space-2)); margin-right: var(--space-2); }
+.track-head.clearing { padding-left: calc(9px + var(--space-2)); }
+.track-head + .track-head { border-left: 1px solid var(--color-hairline); }
+.turns { list-style: none; margin: 0; padding: 0; display: grid; grid-column: 1 / -1; grid-template-columns: repeat(var(--tracks), minmax(0, 1fr)); }
+.turn { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: var(--space-3); row-gap: var(--space-2); align-items: start; align-content: start; padding: var(--space-3) var(--track-pad); border-top: 1px solid var(--color-hairline); scroll-margin-top: var(--space-6); }
+.turn.clearing { grid-column: 1; padding-left: 0; }
+.turn.charging { grid-column: 2; }
+.ledger--triad .turns { grid-template-columns: minmax(0, 1fr); }
+.ledger--triad .turn { grid-column: 1; box-sizing: border-box; width: calc(100% / 3); }
+.ledger--triad .turn.charging { margin-left: calc(100% / 3); }
+.ledger--triad .turn.third-force { margin-left: calc(200% / 3); }
+/* The rules between the columns run the list's whole height, past the rows
+   in which a column is empty. */
+.ledger .turns { background: linear-gradient(var(--color-hairline), var(--color-hairline)) calc(100% / var(--tracks)) 0 / 1px 100% no-repeat; }
+.ledger--triad .turns { background: linear-gradient(to right, transparent calc(100% / 3), var(--color-hairline) calc(100% / 3) calc(100% / 3 + 1px), transparent calc(100% / 3 + 1px) calc(200% / 3), var(--color-hairline) calc(200% / 3) calc(200% / 3 + 1px), transparent calc(200% / 3 + 1px)); }
+.turn > .track-mark { margin-top: .45em; margin-top: calc((1lh - 9px) / 2); }
 .turn > .what, .station > .what { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; row-gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .turn .name, .station .name { font-weight: var(--font-weight-bold); }
 .turn .line, .station .line { color: var(--color-ink-quiet); }
-.turn .soon { margin-top: var(--space-1); }
 /* A station of a part's page is one cell, whether it holds no face, one, or
-   a chord. Its head is one line: its number where it is made, in quiet mono
-   with figures that stand in a column, then its name, then the marker where
-   the Wheel's next station stands; it wraps only where a column is too
-   narrow to hold them. Under it stand its line and, where it is
-   made, its faces: each dial over its own name, which has no number, in a
-   row that wraps. */
+   a chord. Its head is one line: its number, in quiet mono with figures that
+   stand in a column, then its name; it wraps only where a column is too
+   narrow to hold them. Under it stand its line and, where it is made, its
+   faces: each dial over its own number in the Thread and its name, in a row
+   that wraps. */
 .station-head { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 0; min-width: 0; width: 100%; }
 .station-head .name { min-width: 0; }
 /* A station not made yet is named in quiet ink; one came for still takes the
    accent, below. */
 :where(.turn, .station):not(.made) .station-head .name { color: var(--color-ink-quiet); }
 .station-num { flex: none; margin-right: 8px; font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); font-variant-numeric: tabular-nums; letter-spacing: .04em; color: var(--color-ink-quiet); }
-.station-head .soon { min-width: 0; margin: 0 0 0 var(--space-3); overflow-wrap: anywhere; }
 .station-faces { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); }
 .station-faces > li { display: grid; justify-items: center; align-content: start; gap: var(--space-1); width: var(--well-size); min-width: 0; margin: 0; padding: 0; }
 .face-name { padding-block: var(--space-1); font: var(--font-weight-medium) var(--type-note)/1.4 var(--font-data); letter-spacing: .04em; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
 .face-name:hover { text-decoration: underline; text-underline-offset: 4px; }
-/* A working's strand is told to a reader who cannot see its column. */
-.strand-of { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
-/* A working one came for is marked by its name and its breath's mark. */
+.face-name .number { color: var(--color-ink-quiet); }
+/* A station's track is told to a reader who cannot see its column. */
+.track-of { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+/* A station one came for is marked by its name and its track's mark. */
 .turn:target .name { color: var(--color-accent); }
-.turn:target > .breath { border-color: var(--color-accent); }
-.turn.b:target > .breath { background: var(--color-accent); }
+.turn:target > .track-mark { --mark-ink: var(--color-accent); }
 @media (min-width: 721px) {
-  .strand-head { display: flex; align-items: center; gap: var(--space-3); padding-left: 0; }
-  .strand-head > .breath { margin-inline: 0; }
   .quarters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quarters > .zone:nth-child(odd) { padding-right: var(--space-8); border-right: 1px solid var(--color-hairline); }
   .quarters > .zone:nth-child(even) { padding-left: var(--space-8); }
-  .strand-head.a, .turn.a { padding-right: var(--space-6); }
-  .strand-head.b, .turn.b { padding-left: var(--space-6); }
+  .ledger--dyad { --track-pad: var(--space-6); }
 }
-/* A part's page on a phone: the pass is one column in the Wheel's sequence,
-   every station on one left edge. The two strands' headings stand stacked
-   above it, one to a line, as a legend; each station's strand is the tag at
-   the right of its head, in quiet uppercase mono, which wraps under the name
-   where the head is too narrow for both. The strand is written once, in that
-   tag, which a wide screen keeps for a screen reader alone. */
+/* A part's page on a phone: the pass is one column in the Map's sequence,
+   every station on one left edge. The columns' heads give way: each station
+   keeps its track's mark, and the track's name is the tag at the right of its
+   head, in quiet uppercase mono, which wraps under the station's name where
+   the head is too narrow for both. The track is written once, in that tag,
+   which a wide screen keeps for a screen reader alone. */
 @media (max-width: 720px) {
   /* Three faces of a station stand in one row down to 360px: the space
      between them gives way, and their size does not. 348px is the page's
      padding, the station's indent, the three wells, and a pixel to spare. */
   .part-page .station-faces { column-gap: clamp(6px, calc((100vw - 348px) / 2), var(--space-6)); }
-  .part-page .ledger, .part-page .ledger .turns { grid-template-columns: minmax(0, 1fr); }
-  .part-page .ledger .strand-head { grid-column: 1; margin-left: 0; padding-left: calc(9px + var(--space-2)); padding-right: 0; border: 0; }
-  .part-page .ledger .turn { grid-column: 1; margin-left: 0; padding-inline: 0; border-right: 0; border-left: 0; }
-  .station-head > .strand-of { position: static; clip-path: none; width: auto; height: auto; overflow: visible; white-space: normal; overflow-wrap: anywhere; min-width: 0; order: 2; margin-left: auto; padding-left: var(--space-3); text-align: right; font: var(--font-weight-medium) var(--type-label)/1.4 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-quiet); }
+  .ledger, .ledger .turns { grid-template-columns: minmax(0, 1fr); }
+  .ledger .turns { background: none; }
+  .ledger .track-head { display: none; }
+  .ledger .turns > .turn { grid-column: 1; width: auto; margin-left: 0; padding-inline: 0; }
+  .station-head > .track-of { position: static; clip-path: none; width: auto; height: auto; overflow: visible; white-space: normal; overflow-wrap: anywhere; min-width: 0; order: 2; margin-left: auto; padding-left: var(--space-3); text-align: right; font: var(--font-weight-medium) var(--type-label)/1.4 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-quiet); }
 }
 
 /* A part's page: its head and telling at the text's measure, then its
    anchor seeds, the layers it is worked out in, and its workings. A part in
    several groups, as the Hub in its passes, opens with their index, and
    each group begins on a heavier rule, as every fifth minute does. A pass
-   of two strands is set as a ledger, above. */
+   is set as a ledger, above. */
 .part-page { margin-top: var(--space-12); }
 .part-head h1 { margin: var(--space-2) 0 0; }
 .part-head .theme { font-size: var(--type-lead); margin-top: var(--space-3); }
@@ -205,9 +207,9 @@
 .pass { margin-top: var(--space-16); scroll-margin-top: var(--space-4); }
 .pass[id] { padding-top: var(--space-6); border-top: 1px solid var(--color-ink-quiet); }
 .pass .group { font: var(--font-weight-bold) var(--type-part)/1.2 var(--font-text); margin: 0; }
+.pass > .tradition { margin: var(--space-2) 0 0; font: var(--type-note)/1.5 var(--font-data); letter-spacing: .04em; color: var(--color-ink-quiet); }
 .pass-theme p { color: var(--color-ink-quiet); font-style: italic; margin: var(--space-2) 0 0; }
 .pass > .ledger { margin-top: var(--space-6); }
-.strand { margin-top: var(--space-8); min-width: 0; }
 /* One list alone is set at the measure, with its faces in the margin beside. */
 .pass > .stations { max-width: calc(var(--measure-text) * 1ch); }
 .stations { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--color-hairline); }
@@ -215,13 +217,13 @@
 /* A working arrived at from its entry or the map shows which it is. */
 .station:target { background: var(--color-raised); box-shadow: calc(var(--space-3) * -1) 0 0 var(--color-raised), var(--space-3) 0 0 var(--color-raised); }
 /* Where the browser forces its own colors, the figure and the marks take
-   them: a mark's fill is what tells a clearing from a charging, and the
-   forced colors would otherwise empty every one. */
+   them: a mark's fill is what tells one track from another, and the forced
+   colors would otherwise empty every one. */
 @media (forced-colors: active) {
   .dial-figure, .key-mark { forced-color-adjust: none; --color-ink: CanvasText; --color-ink-quiet: CanvasText; --color-hairline: GrayText; --color-ground: Canvas; --color-accent: Highlight; }
   .dial-figure a .dial-name { fill: LinkText; }
-  .breath, .seed-mark { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
-  .breath.b { background: CanvasText; }
+  .track-mark { forced-color-adjust: none; --mark-ink: CanvasText; --mark-ground: Canvas; }
+  .seed-mark { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
 }
 
 .method { max-width: calc(var(--measure-text) * 1ch); margin-top: var(--space-12); }
@@ -233,6 +235,6 @@
 .method pre { max-width: 100%; white-space: pre-wrap; margin: 0 0 var(--space-4); }
 
 @media (max-width: 720px) {
-  .part-label, .zone-kicker, .soon, .strand-head, .method h2, .first-turn h2 { letter-spacing: .12em; }
+  .part-label, .zone-kicker, .track-head, .method h2, .first-turn h2 { letter-spacing: .12em; }
   .method pre code { font: var(--type-note)/1.6 var(--font-data); }
 }
