@@ -3,7 +3,7 @@
 # Quarter's page shows them. `pending` stands with them on the page of a
 # Quarter that has no pass yet.
 title = "The four layers"
-text = "A Quarter is, like the Hub, a braided pyramid of passes, from gross to subtle, in four layers. Each pass pairs a clearing strand with a charging one, each in its tradition's own terms."
+text = "A Quarter is, like the Hub, a braided pyramid of passes, from gross to subtle, in four layers. Each pass follows one tradition in its own sequence, and each of its stations stands on one of three tracks: Clearing, Charging, or Third Force."
 pending = "Its passes are worked out when the Wheel reaches it."
 
 [[layer]]
@@ -16,7 +16,7 @@ line = "The element in clean mental hygiene, disciplined systems, and frictionle
 
 [[layer]]
 name = "Archetypal and executive"
-line = "The element in Hermetic, Tantric, or mythic intelligences, as their traditions name them, set as precise executive modules, each after its paired clearing strand."
+line = "The element in Hermetic, Tantric, or mythic intelligences, as their traditions name them, set as precise executive modules, each pass in its tradition's own sequence."
 
 [[layer]]
 name = "Non-dual and radiant"
