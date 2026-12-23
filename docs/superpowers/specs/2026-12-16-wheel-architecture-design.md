@@ -1013,7 +1013,7 @@ Two facts for whoever writes it, which decide nothing:
 - **Its page.** A station has a page of its own, at
   `/wheel/stations/<slug>/`, only where it has an account (`text`). Without
   one its place is its cell on the Hub's page, under its slug as the
-  anchor, and the Hub's twin names it with no link.
+  anchor, and the Hub's twin names it, with no link, under the same anchor.
 
 ### A casting at a station not yet named
 
