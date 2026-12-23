@@ -174,9 +174,9 @@ rung = 2
 [[term]]
 name = "Bala"
 forms = ["pañca bala", "bala", "balas", "five powers"]
-definition = "The five *bala* (Pāli, 'powers'): *saddhā*, faith; *viriya*, energy; *sati*, mindfulness; *samādhi*, concentration; *paññā*, wisdom ([*Numbered Discourses* 5.13, \"In Brief,\" tr. Bhikkhu Sujato](https://suttacentral.net/an5.13/en/sujato); Nyanatiloka, [*Buddhist Dictionary*, s.v. *bala*](https://www.palikanon.com/english/wtb/b_f/bala.htm)). They are the five faculties, *indriya*, in their aspect of firmness, each unshakable by its opposite: faith by faithlessness, energy by laziness, mindfulness by forgetfulness, concentration by distractedness, wisdom by ignorance (Nyanatiloka). Ṭhānissaro Bhikkhu's [table of the wings to awakening](https://www.dhammatalks.org/books/Wings/Section0006.html) lists them, as the five strengths, among the seven sets of the wings to awakening. Here the Wheel's workings render them confidence, vigor, mindfulness, collectedness, and wisdom, and work *viriya* twice, as a base of power in Pass 2 and as a power in Pass 5."
+definition = "The five *bala* (Pāli, 'powers'): *saddhā*, faith; *viriya*, energy; *sati*, mindfulness; *samādhi*, concentration; *paññā*, wisdom ([*Numbered Discourses* 5.13, \"In Brief,\" tr. Bhikkhu Sujato](https://suttacentral.net/an5.13/en/sujato); Nyanatiloka, [*Buddhist Dictionary*, s.v. *bala*](https://www.palikanon.com/english/wtb/b_f/bala.htm)). They are the five faculties, *indriya*, in their aspect of firmness, each unshakable by its opposite: faith by faithlessness, energy by laziness, mindfulness by forgetfulness, concentration by distractedness, wisdom by ignorance (Nyanatiloka). Ṭhānissaro Bhikkhu's [table of the wings to awakening](https://www.dhammatalks.org/books/Wings/Section0006.html) lists them, as the five strengths, among the seven sets of the wings to awakening. Here the Wheel's stations render them confidence, vigor, mindfulness, collectedness, and wisdom, and hold *viriya* twice, as a base of power in Pass 3 and as a power in Pass 6."
 lineage = "buddhism"
-sealed = "0483b40fbb2b"
+sealed = "49807dc4f625"
 
 [[term.source]]
 cite = "Numbered Discourses 5.13, \"In Brief,\" tr. Bhikkhu Sujato"
@@ -403,7 +403,7 @@ rung = 1
 [[term]]
 name = "The Braid"
 forms = ["the Braid", "The Braid", "braids", "braided"]
-definition = "Chora and Zoe interleaved, clearing and charge, as exhalation and inhalation. Every pass is braided so."
+definition = "The weaving of three strands: Clearing, which is Chora's; Charging, which is Zoe's; and Third Force, the relation in which the two meet and hold. Each of the Hub's passes moves among them in the order its tradition gives."
 own = true
 
 [[term]]
@@ -485,8 +485,8 @@ rung = 1
 
 [[term]]
 name = "Charging"
-forms = ["charging tail", "charging strand", "for the charging", "a charging one", "Charging", "charged"]
-definition = "The Braid's second movement, which is Zoe's: the investing of a cleared vessel with force. Each of the Hub's passes charges under one tradition's set of terms."
+forms = ["charging track", "for the charging", "Charging", "charged"]
+definition = "The Braid's second track, which is Zoe's: the investing of a cleared vessel with force. Each of the Hub's passes charges under one tradition's set of terms."
 own = true
 
 [[term]]
@@ -516,9 +516,22 @@ own = true
 
 [[term]]
 name = "Clearing"
-forms = ["clearing", "Clearing", "cleared"]
-definition = "The Braid's first movement, which is Chora's: the vessel cleared of whatever presides in it. Banishing is the first clearing."
+forms = ["clearing", "Clearing", "cleared", "clearing track"]
+definition = "The Braid's first track, which is Chora's: the vessel cleared of whatever presides in it. Banishing is the first clearing."
 own = true
+
+[[term]]
+name = "Coagula"
+forms = ["coagula", "Coagula", "coagulatio", "coadunatio", "fermentatio", "distillatio", "destillatio"]
+definition = "In these notes *coagula*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's name for the second half of Pass 2, Alchemy. In [Ruland’s *Lexicon of Alchemy*](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt), *coadunatio* is 'Elaboration, by which things that are separated may be united'. The ferment in *fermentatio* 'penetrates the entire mass'. In *destillatio* 'the essence is extracted', and in *distillatio* the raised parts 'pass off in drops'. Coagulation is the 'reduction into a solid state' of 'things of the same nature'. Here the four stations are Conjunction, Fermentation, Distillation, and Coagulation."
+lineage = "alchemy"
+sealed = "9db5c2ee239a"
+
+[[term.source]]
+cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
+url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
+at = "s.vv. COADUNATIO, FERMENTATIO, FERMENTUM, DESTILLATIO, DISTILLATIO, and COAGULATION"
+rung = 1
 
 [[term]]
 name = "Consonant matrix"
@@ -803,15 +816,15 @@ own = true
 [[term]]
 name = "The Hub"
 forms = ["Hub", "the Center"]
-definition = "The Wheel's center, in Spirit, and the first of its five domains: Banishing and Strength, its apex, which its passes elaborate, each of them braided. Its last pass hands off into the East, the first Quarter."
+definition = "The Wheel's center, in Spirit, and the first of its five domains: Banishing and Strength, its apex, and the nine passes that elaborate the pair, each in one tradition's sequence. Its last pass hands off into the East, the first Quarter."
 own = true
 
 [[term]]
 name = "Iddhipāda"
 forms = ["iddhipāda", "iddhipādas", "iddhipada", "iddhipadas"]
-definition = "The four *iddhipāda* (Pāli, 'bases of psychic power'): each a concentration, *samādhi*, joined with active effort, *padhānasaṅkhāra*, and founded on *chanda*, enthusiasm; on *vīriya*, energy; on *citta*, mental development; or on *vīmaṃsā*, inquiry ([*Linked Discourses* 51.13, \"Immersion Due to Enthusiasm,\" tr. Bhikkhu Sujato](https://suttacentral.net/sn51.13/en/sujato)). They are the four bases of power, one of the seven sets of the wings to awakening (Ṭhānissaro Bhikkhu, [\"A Table of the Wings to Awakening\"](https://www.dhammatalks.org/books/Wings/Section0006.html)). Here the Wheel's workings in Pass 2 render *chanda* as will, *viriya* as energy, *citta* as mind, and *vīmaṃsā* as investigation."
+definition = "The four *iddhipāda* (Pāli, 'bases of psychic power'): each a concentration, *samādhi*, joined with active effort, *padhānasaṅkhāra*, and founded on *chanda*, enthusiasm; on *vīriya*, energy; on *citta*, mental development; or on *vīmaṃsā*, inquiry ([*Linked Discourses* 51.13, \"Immersion Due to Enthusiasm,\" tr. Bhikkhu Sujato](https://suttacentral.net/sn51.13/en/sujato)). They are the four bases of power, one of the seven sets of the wings to awakening (Ṭhānissaro Bhikkhu, [\"A Table of the Wings to Awakening\"](https://www.dhammatalks.org/books/Wings/Section0006.html)). Here the Wheel's stations in Pass 3 render *chanda* as will, *viriya* as energy, *citta* as mind, and *vīmaṃsā* as investigation."
 lineage = "buddhism"
-sealed = "31c3b88e376e"
+sealed = "d3d2358bf579"
 
 [[term.source]]
 cite = "Linked Discourses 51.13, \"Immersion Due to Enthusiasm,\" tr. Bhikkhu Sujato"
@@ -987,7 +1000,7 @@ rung = 1
 [[term]]
 name = "Madhya"
 forms = ["madhya"]
-definition = "In these notes, *madhya* names the clearing of the Hub's sixth pass, the pulse: the interval rested in at the gap between breaths, between thoughts, and between actions, before stillness pulses into movement. The account is the site's own."
+definition = "In these notes, *madhya* names the clearing of the Hub's seventh pass, the pulse: the interval rested in at the gap between breaths, between thoughts, and between actions, before stillness pulses into movement. The account is the site's own."
 own = true
 
 [[term]]
@@ -1186,7 +1199,7 @@ own = true
 [[term]]
 name = "Pass"
 forms = ["Pass", "a pass", "its passes", "Its passes"]
-definition = "An elaboration within a domain, which pairs a clearing strand with a charging one, each in its tradition's own terms. The Hub's passes are the first written out: each elaborates its apex, and restates the clearing and the charge in one register, from the somatic to the most subtle."
+definition = "An elaboration within a domain, which follows one tradition's own sequence across Clearing, Charging, and Third Force. The Hub's nine passes are the first written out: each elaborates its apex in one register, from the somatic to the most subtle."
 own = true
 
 [[term]]
@@ -1326,7 +1339,7 @@ rung = 2
 [[term]]
 name = "Quarter"
 forms = ["Quarters", "Quarter"]
-definition = "One of the four domains that stand round the Hub on the compass, and are traveled clockwise: East, in Air, at dawn; South, in Fire, at noon; West, in Water, at dusk; North, in Earth, at midnight. In these notes the four stand on the quarters of the Lesser Banishing Ritual of the Pentagram. Each is, like the Hub, a braided pyramid of passes, from gross to subtle, in four layers. Its passes are worked out as the Wheel reaches it, and until then it holds its anchor seeds."
+definition = "One of the four domains that stand round the Hub on the compass, and are traveled clockwise: East, in Air, at dawn; South, in Fire, at noon; West, in Water, at dusk; North, in Earth, at midnight. In these notes the four stand on the quarters of the Lesser Banishing Ritual of the Pentagram. Each is, like the Hub, a pyramid of passes braided of three tracks, from gross to subtle, in four layers. Its passes are worked out as the Wheel reaches it, and until then it holds its anchor seeds."
 own = true
 
 [[term]]
@@ -1505,9 +1518,9 @@ rung = 2
 [[term]]
 name = "Solve"
 forms = ["solve et coagula", "solve", "solutio", "balneum Mariae", "Separatio", "separatio", "segregatio", "calcination"]
-definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, 'that chemistry consists in solution and coagulation', which, he adds, 'refers chiefly to the mystery of the stone', and defines solution as 'the first part of Practical Chemistry, whereby the bonds of coagulated substances are dissolved and attenuated', of two kinds, 'Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution' ([Ruland, *Lexicon of Alchemy*, trans. Waite](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Calcination is 'Combustion, which takes place in a strong heat; or ... the solution of coagulated matters into Calx'. Separation (*segregatio*, *separatio*) is the 'Separation of a Composite Substance into its Elements', whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'. For Dissolution, the other of solution's kinds that Ruland names with Calcination, the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'. Here the term names the Hub's clearing strand of Pass 1, whose three workings are Calcination, Dissolution, and Separation."
+definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, 'that chemistry consists in solution and coagulation', which, he adds, 'refers chiefly to the mystery of the stone', and defines solution as 'the first part of Practical Chemistry, whereby the bonds of coagulated substances are dissolved and attenuated', of two kinds, 'Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution' ([Ruland, *Lexicon of Alchemy*, trans. Waite](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Calcination is 'Combustion, which takes place in a strong heat; or ... the solution of coagulated matters into Calx'. Separation (*segregatio*, *separatio*) is the 'Separation of a Composite Substance into its Elements', whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'. For Dissolution, the other of solution's kinds that Ruland names with Calcination, the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'. Here the term names the clearing that opens Pass 2, Alchemy, in three stations: Calcination, Dissolution, and Separation."
 lineage = "alchemy"
-sealed = "73078033a301"
+sealed = "65a6b20207b9"
 
 [[term.source]]
 cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
@@ -1530,7 +1543,7 @@ own = true
 [[term]]
 name = "Spanda"
 forms = ["spanda"]
-definition = "In these notes, *spanda* names the charge of the Hub's sixth pass, the pulse: the instant at which stillness pulses into movement, as the pass's three stations give it, will (*icchā*), knowing (*jñāna*), and action (*kriyā*). The account is the site's own."
+definition = "In these notes, *spanda* names the movement in the Hub's seventh pass, the pulse: the instant at which stillness pulses into movement, as three of the pass's stations give it, will (*icchā*), knowing (*jñāna*), and action (*kriyā*). The account is the site's own."
 own = true
 
 [[term]]
@@ -1561,7 +1574,7 @@ own = true
 [[term]]
 name = "Station"
 forms = ["station", "Station"]
-definition = "One place in the Wheel's sequence. It holds one archetype, under its tradition's name, and the faces cast there."
+definition = "One place in the Wheel's sequence. It holds one archetype, under its tradition's name, and the faces cast there. Its number, as № 7, is its place in the Wheel's present order and moves with it. Its address is made from its name."
 own = true
 
 [[term]]
@@ -1637,9 +1650,9 @@ own = true
 [[term]]
 name = "Taḥliya"
 forms = ["taḥliya", "tahliya"]
-definition = "Arabic, 'adornment': in Sufi discipline, virtue as an adornment by which God beautifies a person, for which the wayfarer readies himself by takhliya ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5). Here it names the charging strand of the Hub's Pass 4."
+definition = "Arabic, 'adornment': in Sufi discipline, virtue as an adornment by which God beautifies a person, for which the wayfarer readies himself by takhliya ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5). Here it names the charging track of the Hub's Pass 5, the heart-will."
 lineage = "sufism"
-sealed = "4d39d6e990ca"
+sealed = "51e93cbccd87"
 
 [[term.source]]
 cite = "St Andrews Encyclopaedia of Theology, \"Sufism\" (Aiyub Palmer)"
@@ -1650,9 +1663,9 @@ rung = 2
 [[term]]
 name = "Takhliya"
 forms = ["takhliya"]
-definition = "Arabic, 'removal': in Sufi discipline, the removal of the negative traits of the lower self, by which the wayfarer readies himself for taḥliya, the adornment of virtue ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5). Here it names the clearing strand of the Hub's Pass 4."
+definition = "Arabic, 'removal': in Sufi discipline, the removal of the negative traits of the lower self, by which the wayfarer readies himself for taḥliya, the adornment of virtue ([St Andrews Encyclopaedia of Theology, \"Sufism\"](https://www.saet.ac.uk/Islam/Sufism), 2.5). Here it names the clearing track of the Hub's Pass 5, the heart-will."
 lineage = "sufism"
-sealed = "b3ec33ab6eab"
+sealed = "5f5daaeed836"
 
 [[term.source]]
 cite = "St Andrews Encyclopaedia of Theology, \"Sufism\" (Aiyub Palmer)"
@@ -1687,11 +1700,23 @@ at = "The entry \"thermal\", the sense beginning \"A relatively small-scale, ris
 rung = 2
 
 [[term]]
+name = "Third Force"
+forms = ["Third Force", "third force"]
+definition = "The Braid's third track, beside Clearing and Charging. It names the relation through which a cleared vessel and an active charge meet and hold. The account is the site's own."
+own = true
+
+[[term]]
+name = "The Thread"
+forms = ["the Thread", "The Thread"]
+definition = "The chronological sequence of cast workings (#1, #2, …), fixed in casting order and independent of the Map's mutable station numbers."
+own = true
+
+[[term]]
 name = "Three veils of negative existence"
 forms = ["three veils of negative existence", "negative existence"]
-definition = "*Ain*, *Ain Soph*, and *Ain Soph Aur*: in S. L. MacGregor Mathers's *The Kabbalah Unveiled* (1887), \"three qabalistical veils of the negative existence\" that \"formulate the hidden ideas of the Sephiroth not yet called into being\" and are \"concentrated in Kether\" ([Mathers, *The Kabbalah Unveiled*, Introduction, §38](https://archive.org/stream/b24884443/b24884443_djvu.txt)). The first veil is *Ain*, Negativity; the second, *Ain Soph*, the Limitless; the third, *Ain Soph Aur*, the Limitless Light. Behind the manifested Sephiroth, the limitless light \"concentrates a centre, which is the number one of the manifested Sephiroth, Kether.\" Here the three are the workings of Pass 7, the emergence of form from the limitless."
+definition = "*Ain*, *Ain Soph*, and *Ain Soph Aur*: in S. L. MacGregor Mathers's *The Kabbalah Unveiled* (1887), \"three qabalistical veils of the negative existence\" that \"formulate the hidden ideas of the Sephiroth not yet called into being\" and are \"concentrated in Kether\" ([Mathers, *The Kabbalah Unveiled*, Introduction, §38](https://archive.org/stream/b24884443/b24884443_djvu.txt)). The first veil is *Ain*, Negativity; the second, *Ain Soph*, the Limitless; the third, *Ain Soph Aur*, the Limitless Light. Behind the manifested Sephiroth, the limitless light \"concentrates a centre, which is the number one of the manifested Sephiroth, Kether.\" Here the three are the stations that open Pass 8, the emergence of form from the limitless."
 lineage = "hermetic-qabalah"
-sealed = "2f9b2f1b4c88"
+sealed = "098ad225b5ea"
 
 [[term.source]]
 cite = "S. L. MacGregor Mathers, The Kabbalah Unveiled (London: George Redway, 1887), Introduction"
@@ -1747,9 +1772,9 @@ rung = 1
 [[term]]
 name = "Vāyus"
 forms = ["five vāyus", "vāyus", "vāyu", "five vayus", "vayus", "vayu", "Vāyu", "Prāṇa Vāyu", "Apāna Vāyu", "Samāna Vāyu", "Udāna Vāyu", "Vyāna Vāyu"]
-definition = "The five principal *vāyus* of yogic physiology, which these notes render in English as 'winds'. The [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt) (3.3–7) gives ten names to the modifications of the one *prāṇa*, holds the first five to be the leading ones, and gives each of them its seat. *Prāṇa* has its seat in the heart. *Apāna* has its seat in the anus. *Samāna* has its seat in the region about the navel. *Udāna* has its seat in the throat. *Vyāna* moves all over the body. In Vedānta, Sadānanda's [*Vedāntasāra*](https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt), in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath, which these notes call the vital sheath, the *prāṇamaya-kośa*. In the Wheel each is a working of Pass 1, the body."
+definition = "The five principal *vāyus* of yogic physiology, which these notes render in English as 'winds'. The [*Śiva Saṃhitā*](https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt) (3.3–7) gives ten names to the modifications of the one *prāṇa*, holds the first five to be the leading ones, and gives each of them its seat. *Prāṇa* has its seat in the heart. *Apāna* has its seat in the anus. *Samāna* has its seat in the region about the navel. *Udāna* has its seat in the throat. *Vyāna* moves all over the body. In Vedānta, Sadānanda's [*Vedāntasāra*](https://archive.org/stream/amanualofhindu00jacouoft/amanualofhindu00jacouoft_djvu.txt), in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath, which these notes call the vital sheath, the *prāṇamaya-kośa*. In the Wheel the five are the stations of Pass 1, the vāyus."
 lineage = "yoga"
-sealed = "eafea45351da"
+sealed = "4fd896c896d3"
 
 [[term.source]]
 cite = "Śiva Saṃhitā, trans. Rai Bahadur Srisa Chandra Vasu (1914)"
@@ -1772,9 +1797,9 @@ own = true
 [[term]]
 name = "Vessel"
 forms = ["the vessel", "The vessel", "ritual vessel"]
-definition = "In these notes, the field of attention into which a working is set: that which the Braid clears, and then charges. The term is the Hub's own, whose name is the vessel and the engine. In alchemy, the Supplement to Ruland's *Lexicon of Alchemy* says that dissolving and coagulating, and the other terms for converting the elements, refer to one operation, which Nature, assisted by art, performs in one vessel, the Vase of the Philosophers, once the matter has been purified and sealed in the Hermetic Egg; it calls the Philosophical Vase the receptacle of all tinctures ([Ruland, *A Lexicon of Alchemy*, trans. Waite, Supplement, s.vv. Convert, Vase](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt))."
+definition = "In these notes, the field of attention into which a working is set: that which the Braid clears and charges, and in which the two meet and hold. The term is the Hub's own, whose name is the vessel and the engine. In alchemy, the Supplement to Ruland's *Lexicon of Alchemy* says that dissolving and coagulating, and the other terms for converting the elements, refer to one operation, which Nature, assisted by art, performs in one vessel, the Vase of the Philosophers, once the matter has been purified and sealed in the Hermetic Egg; it calls the Philosophical Vase the receptacle of all tinctures ([Ruland, *A Lexicon of Alchemy*, trans. Waite, Supplement, s.vv. Convert, Vase](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt))."
 lineage = "alchemy"
-sealed = "1f415715baa2"
+sealed = "6bf32adb3da6"
 
 [[term.source]]
 cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), \"A Supplement to the Alchemical Lexicon of Martinus Rulandus\""
@@ -1798,9 +1823,9 @@ rung = 2
 [[term]]
 name = "Vimokkhamukha"
 forms = ["vimokkhamukha"]
-definition = "The three *vimokkhamukha* (Pāli; Nyanatiloka: 'the triple gateway to liberation'): *suññatā*, emptiness; *animitta*, the conditionless or signless; *appaṇihita*, the desireless. They are 'three different approaches to the paths of holiness' (Nyanatiloka, [*Buddhist Dictionary*, s.v. *vimokkha*](https://www.palikanon.com/english/wtb/u_v/vimokkha.htm)). Here the Wheel's workings of Pass 2 name them Suññatā, Animitta, and Appaṇihita, and render the last as wishlessness."
+definition = "The three *vimokkhamukha* (Pāli; Nyanatiloka: 'the triple gateway to liberation'): *suññatā*, emptiness; *animitta*, the conditionless or signless; *appaṇihita*, the desireless. They are 'three different approaches to the paths of holiness' (Nyanatiloka, [*Buddhist Dictionary*, s.v. *vimokkha*](https://www.palikanon.com/english/wtb/u_v/vimokkha.htm)). Here the Wheel's stations in Pass 3 name them Suññatā, Animitta, and Appaṇihita, and render the last as wishlessness."
 lineage = "buddhism"
-sealed = "29c473d5ea8e"
+sealed = "3c7fbbe9d0d4"
 
 [[term.source]]
 cite = "Nyanatiloka, Buddhist Dictionary, s.v. vimokkha"
@@ -1868,7 +1893,7 @@ rung = 2
 [[term]]
 name = "Working"
 forms = ["working", "workings", "Working"]
-definition = "The whole act of one face at a station of the Wheel: a single archetype, formulated as a verbless statement of intent and transmuted into the geometry of a watch dial by [the method](/method/). A song cast later for a face already published is a working of its own, which takes over that face's statement."
+definition = "The whole act of one face at a station of the Wheel: a single archetype, formulated as a verbless statement of intent and transmuted into the geometry of a watch dial by [the method](/method/). It may have a song as well. A song cast later for a face already published is a working of its own, which takes over that face's statement. Once cast, a working carries a number on the Thread, as #7, that never changes."
 own = true
 
 [[term]]
@@ -1938,7 +1963,7 @@ rung = 2
 [[term]]
 name = "Zero point"
 forms = ["The zero point", "its zero point", "zero-point"]
-definition = "The point from which every subsequent form proceeds, and to which the Wheel returns. Salt & Void holds it."
+definition = "The point from which every subsequent form proceeds, and to which the Wheel returns. Banishing holds it."
 own = true
 
 [[term]]

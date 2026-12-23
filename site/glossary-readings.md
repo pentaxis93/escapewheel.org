@@ -218,23 +218,23 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 
 1. "Arabic, 'chain': in Sufism, the spiritual genealogy of a lineage, a series of links that connects back to the Prophet and is used to legitimize the authority of Sufi shaykhs.": supported. "Silsila, Arabic for chain, is the word commonly used to describe the spiritual genealogy of Sufi lineages, which in turn are used to legitimize the authority of Sufi shaykhs"; "a series of spiritual links constituting a 'chain' that connects back to the Prophet."
 
-## Taḥliya (4d39d6e990ca)
+## Taḥliya (51e93cbccd87)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
 
 - St Andrews Encyclopaedia of Theology, "Sufism" (Aiyub Palmer), at 2.5 Virtues: opened at the passage; names the term; of its tradition; rung 2.
 
 1. "Arabic, 'adornment': in Sufi discipline, virtue as an adornment by which God beautifies a person, for which the wayfarer readies himself by takhliya.": supported. "Sufis also talk about virtues as an adornment (taḥliya) by which God beautifies a person. In order for the wayfarer to ready himself for this adornment, he must remove (takhliya) the negative traits of the lower self."
-2. "Here it names the charging strand of the Hub's Pass 4.": the site's own, marked so.
+2. "Here it names the charging track of the Hub's Pass 5, the heart-will.": the site's own, marked so.
 
-## Takhliya (b3ec33ab6eab)
+## Takhliya (5f5daaeed836)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
 
 - St Andrews Encyclopaedia of Theology, "Sufism" (Aiyub Palmer), at 2.5 Virtues: opened at the passage; names the term; of its tradition; rung 2.
 
 1. "Arabic, 'removal': in Sufi discipline, the removal of the negative traits of the lower self, by which the wayfarer readies himself for taḥliya, the adornment of virtue.": supported. "he must remove (takhliya) the negative traits of the lower self."
-2. "Here it names the clearing strand of the Hub's Pass 4.": the site's own, marked so.
+2. "Here it names the clearing track of the Hub's Pass 5, the heart-will.": the site's own, marked so.
 
 ## Chora (62dc711bea42)
 
@@ -359,16 +359,16 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 
 1. "Maintaining homeostasis requires that the body continuously monitor its internal conditions: …": supported. "Maintaining homeostasis requires that the body continuously monitor its internal conditions"; "each physiological condition has a particular set point"; "the physiological value around which the normal range fluctuates"; "Control centers in the brain and other parts of the body monitor and react to deviations from homeostasis using negative feedback."
 
-## Three veils of negative existence (2f9b2f1b4c88)
+## Three veils of negative existence (098ad225b5ea)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
 
 - S. L. MacGregor Mathers, *The Kabbalah Unveiled* (1887), at the Introduction, §38: opened at the passage; names the term; of its tradition; rung 1.
 
 1. "*Ain*, *Ain Soph*, and *Ain Soph Aur*: in S. L. MacGregor Mathers's *The Kabbalah Unveiled* (1887), \"three qabalistical veils of the negative existence\" that \"formulate the hidden ideas of the Sephiroth not yet called into being\" and are \"concentrated in Kether\"": supported. "There are three qabalistical veils of the negative existence, and in themselves they formulate the hidden ideas of the Sephiroth not yet called into being, and they are concentrated in Kether"
 2. "The first veil is *Ain*, Negativity; the second, *Ain Soph*, the Limitless; the third, *Ain Soph Aur*, the Limitless Light.": supported. "The first veil of the negative existence is the AIN, Ain = Negativity"; "Ain Soph — the Limitless"; "Ain Soph Aur = the Limitless Light".
 3. "Behind the manifested Sephiroth, the limitless light \"concentrates a centre, which is the number one of the manifested Sephiroth, Kether.\"": supported. "the limitless ocean of negative light does not proceed from a centre for it is centreless, but it concentrates a centre, which is the number one of the manifested Sephiroth, Kether, the Crown"
-4. "Here the three are the workings of Pass 7, …": the site's own, marked so.
+4. "Here the three are the stations that open Pass 8, …": the site's own, marked so.
 
 ## Widdershins (9fca27b60aac)
 
@@ -390,9 +390,9 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "Aleister Crowley remarks of it that \"clearly the 'lust of result' is a thing from which\" pure will \"must be delivered\"": supported. "clearly the 'lust of result' is a thing from which it must be delivered"
 3. "Here the term names attachment to a working's outcome, …": the site's own, marked so.
 
-## Bala (0483b40fbb2b)
+## Bala (49807dc4f625)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
 
 - *Numbered Discourses* 5.13, tr. Bhikkhu Sujato, at segment 1.3: opened at the passage; names the term; of its tradition; rung 1.
 - Nyanatiloka, *Buddhist Dictionary*, s.v. *bala*: opened at the passage; names the term; of its tradition; rung 2.
@@ -401,7 +401,7 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "The five *bala* (Pāli, 'powers'): *saddhā*, faith; *viriya*, energy; *sati*, mindfulness; *samādhi*, concentration; *paññā*, wisdom": supported. "The powers of faith, energy, mindfulness, immersion, and wisdom."; "(1) faith (saddhā), (2) energy (viriya), (3) mindfulness (sati), (4) concentration (samādhi), (5) wisdom (paññā)"
 2. "They are the five faculties, *indriya*, in their aspect of firmness, each unshakable by its opposite: …": supported. "they are unshakable by their opposites"; "They represent, therefore, the aspect of firmness in the spiritual faculties."
 3. "Ṭhānissaro Bhikkhu's table of the wings to awakening lists them, as the five strengths, among the seven sets of the wings to awakening.": supported. "The Five Strengths (bala)", under "I. The Seven Sets".
-4. "Here the Wheel's workings render them …": the site's own, marked so.
+4. "Here the Wheel's stations render them …": the site's own, marked so.
 
 ## The Brahmavihāras (35dfee892e74)
 
@@ -414,16 +414,16 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "Goodwill is the most fundamental of the four, compassion and empathetic joy are applications of it, and equanimity \"acts as an aid to and a check on the other three\"": supported. "goodwill (mettā) is the most fundamental"; "essentially applications of goodwill"; "it acts as an aid to and a check on the other three".
 3. "Here *mettā*, *karuṇā*, and *muditā* are anchor seeds of the West, …": the site's own, marked so.
 
-## Iddhipāda (31c3b88e376e)
+## Iddhipāda (d3d2358bf579)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
 
 - *Linked Discourses* 51.13, tr. Bhikkhu Sujato: opened at the passage; names the term; of its tradition; rung 1.
 - Ṭhānissaro Bhikkhu, "A Table of the Wings to Awakening": opened at the passage; names the term; of its tradition; rung 1.
 
 1. "The four *iddhipāda* (Pāli, 'bases of psychic power'): each a concentration, *samādhi*, joined with active effort, …": supported. "the basis of psychic power that has immersion due to enthusiasm, and active effort", and the same for energy, mental development, and inquiry.
 2. "They are the four bases of power, one of the seven sets of the wings to awakening": supported. "The Four Bases of Power (iddhipāda)", under "I. The Seven Sets".
-3. "Here the Wheel's workings in Pass 2 render …": the site's own, marked so.
+3. "Here the Wheel's stations in Pass 3 render …": the site's own, marked so.
 
 ## Prayer wheel (111d8861934c)
 
@@ -524,15 +524,15 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 2. "The five hindrances alone are called the first jhāna's 'factors of abandoning'.": supported. "the five hindrances alone are called its factors of abandoning".
 3. "Henepola Gunaratana's *The Jhanas in Theravada Buddhist Meditation* sets them out from the Pāli Canon and its commentaries.": supported.
 
-## Vimokkhamukha (29c473d5ea8e)
+## Vimokkhamukha (3c7fbbe9d0d4)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
 
 - Nyanatiloka, *Buddhist Dictionary*, s.v. *vimokkha*, at I: opened at the passage; names the term ("vimokkha-mukha"); of its tradition; rung 2.
 
 1. "The three *vimokkhamukha* (Pāli; Nyanatiloka: 'the triple gateway to liberation'): …": supported. "the conditionless (or signless) liberation (animitta-v.)"; "the desireless liberation (apanihita-v.)"; "the emptiness (or void) liberation (suññatā-v.)"
 2. "They are 'three different approaches to the paths of holiness'": supported. "also called 'the triple gateway to liberation' (vimokkha-mukha …), as they are three different approaches to the paths of holiness."
-3. "Here the Wheel's workings of Pass 2 name them …": the site's own, marked so.
+3. "Here the Wheel's stations in Pass 3 name them …": the site's own, marked so.
 
 ## Mandala (05d94ef5ffc5)
 
@@ -582,13 +582,13 @@ Read on 2026-12-06 by a fresh subagent, Claude Opus 5.5, after the essay that na
 1. "Sanskrit, 'succession': in the *Bhagavad Gītā*, the line by which a teaching is handed from one teacher to the next. The Lord says he taught the imperishable Yoga to Vivasvat, …": supported. "I taught this imperishable Yoga to Vivasvan; he told it to Manu; Manu proclaimed it to Ikshvaku."; "This, handed down thus in regular succession, the royal sages knew. This Yoga, by a long lapse of time, has been lost here".
 2. "Here the term names a chain of transmission from master to successor, as the Philosophy page says of the paramparā and the silsila, …": the site's own, marked so.
 
-## Vessel (1f415715baa2)
+## Vessel (6bf32adb3da6)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
 
-- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), "A Supplement to the Alchemical Lexicon of Martinus Rulandus", at s.vv. CONVERT and VASE: opened at the passage; names the term; of its tradition; rung 1. The Supplement is Waite's addition to Ruland, as its cite says.
+- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), "A Supplement to the Alchemical Lexicon of Martinus Rulandus", at s.vv. CONVERT and VASE: opened at the passage; names the term; of its tradition; rung 1. The reader compared its entries with Dom Pernety's *Dictionnaire mytho-hermétique* (1758) and found them an English rendering of Pernety, so their words are not Ruland's own; the definition names the Supplement for them.
 
-1. "In these notes, the field of attention into which a working is set: that which the Braid clears, and then charges.": the site's own, marked so.
+1. "In these notes, the field of attention into which a working is set: that which the Braid clears and charges, and in which the two meet and hold.": the site's own, marked so.
 2. "The term is the Hub's own, whose name is the vessel and the engine.": the site's own, marked so.
 3. "In alchemy, the Supplement to Ruland's *Lexicon of Alchemy* says that dissolving and coagulating, and the other terms for converting the elements, refer to one operation, which Nature, assisted by art, performs in one vessel, the Vase of the Philosophers, once the matter has been purified and sealed in the Hermetic Egg; it calls the Philosophical Vase the receptacle of all tinctures": supported. "All these terms refer to one only operation, which Nature, assisted by art, performs in one vessel, which is the Vase of the Philosophers, by the same process continuously persisted in, when the matter has been thoroughly purified and sealed in the Hermetic Egg."; "it is indeed properly the Philosophical Vase; it is the receptacle of all tinctures"
 
@@ -604,19 +604,19 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 4. "and the worlds receive from it the *shefa*, the influence or abundance of the Ein Sof": supported. "ודרך הקו הזה נמשך האור והשפע הצריך לכל א' וא' מהם"; "ימשיך להם שפע כדי צרכם". The English gloss is the site's.
 5. "The English is the site's own rendering of the Hebrew.": the site's own, marked so.
 
-## Vāyus (eafea45351da)
+## Vāyus (4fd896c896d3)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
+Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
 
 - *Śiva Saṃhitā*, trans. Rai Bahadur Srisa Chandra Vasu (1914), at Chapter III, "On Yoga Practice. The Vayus.", verses 3–7: opened at the passage; names the term; of its tradition; rung 1.
 - Sadānanda, *Vedāntasāra*, in G. A. Jacob, *A Manual of Hindu Pantheism* (1888), at pp. 59–60: opened at the passage; names the term, as "vital airs" with *prāṇa*, *apāna*, *vyāna*, *udāna*, and *samāna*; of its tradition, Vedānta, which the definition names; rung 1.
 
 1. "The five principal *vāyus* of yogic physiology, which these notes render in English as 'winds'.": the site's own, marked so.
-2. "The *Śiva Saṃhitā* (3.3–7) gives ten names to the modifications of the one *prāṇa*, holds the first five to be the leading ones, and gives each of them its seat.": supported. "From the different modifications of the Prana, it receives various names"; "These are the ten principal names"; "out of these ten, the first five are the leading ones"
+2. "The *Śiva Saṃhitā* (3.3–7) gives ten names to the modifications of the one *prāṇa*, holds the first five to be the leading ones, and gives each of them its seat.": supported. "These are the ten principal names, described by me in this Sastra"; "the first five are the leading ones"
 3. "*Prāṇa* has its seat in the heart. *Apāna* has its seat in the anus. *Samāna* has its seat in the region about the navel. *Udāna* has its seat in the throat. *Vyāna* moves all over the body.": supported. "The seat of the Prana is the heart; of the apana, anus; of the samana, the region about the navel; of the udana, the throat; while the vyana moves all over the body."
 4. "In Vedānta, Sadānanda's *Vedāntasāra*, in G. A. Jacob's translation, holds that the five vital airs, together with the organs of action, form the respiratory sheath": supported. "The five, together with the organs of action, form the respiratory sheath."
 5. "which these notes call the vital sheath, the *prāṇamaya-kośa*": the site's own, marked so.
-6. "In the Wheel each is a working of Pass 1, the body.": the site's own, marked so.
+6. "In the Wheel the five are the stations of Pass 1, the vāyus.": the site's own, marked so.
 
 ## OLED (956a1aee5e04)
 
@@ -652,9 +652,22 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside revie
 4. "*Shen* is 'the principle that presides over non-material entities'; in the human being it emerges as the mind.": supported. "shen emerges as the mind"
 5. "In *neidan*, Internal Alchemy, in its most widespread codification, which originates in the Southern Lineage, the practice 'consists of three main stages', and leads 'through the gradual reintegration …'": supported. "In its most widespread codification, which originates in the Southern Lineage, the Neidan practice consists of three main stages"
 
-## Solve (73078033a301)
+## Coagula (9db5c2ee239a)
 
-Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside review.
+Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6. An earlier reading of the same day refused it, since "their 'reduction into a solid state'" pointed at the parts raised in distillation; the sentence now gives Ruland's own subject.
+
+- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), at s.vv. Coadunatio, Fermentatio, Fermentum, Destillatio, Distillatio, and Coagulation: opened at the passage; names the term, as coagulation; of its tradition; rung 1.
+
+1. "In these notes *coagula*, from the Latin phrase *solve et coagula*, … is the site's name for the second half of Pass 2, Alchemy.": the site's own, marked so.
+2. "*coadunatio* is 'Elaboration, by which things that are separated may be united'": supported. "is Elaboration, by which things that are separated may be united."
+3. "The ferment in *fermentatio* 'penetrates the entire mass'.": supported. "by means of a ferment which penetrates the entire mass"
+4. "In *destillatio* 'the essence is extracted', and in *distillatio* the raised parts 'pass off in drops'.": supported. "is a process in which the essence is extracted in the form of a liquid"; "are condensed into moisture, and pass off in drops through a pipe"
+5. "Coagulation is the 'reduction into a solid state' of 'things of the same nature'.": supported. "things of the same nature, and their reduction into a solid state"
+6. "Here the four stations are Conjunction, Fermentation, Distillation, and Coagulation.": the site's own, marked so.
+
+## Solve (65a6b20207b9)
+
+Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
 
 - Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), at s.vv. Coadunatio, Solutio Diakrisis, Calcinatio, Segregatio, Separatio Elementorum, and Balneum Maris: opened at the passage; names the solution the term stands for, as the definition says; of its tradition; rung 1.
 
@@ -664,7 +677,7 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside revie
 4. "Calcination is 'Combustion, which takes place in a strong heat; …'": supported. "Calcination of Bodies is Combustion, which takes place in a strong heat; or it is the solution of coagulated matters into Calx."
 5. "Separation … whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'.": supported. "the resolved or separated portions remain intact one from another"; "yet no such thing takes place. There is simply an alteration which separates the pure from the impure"
 6. "For Dissolution, … the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'.": supported, the choice marked the site's. "is the dissolution of a substance in a suitable vessel of warm water"
-7. "Here the term names the Hub's clearing strand of Pass 1, …": the site's own, marked so.
+7. "Here the term names the clearing that opens Pass 2, Alchemy, in three stations: …": the site's own, marked so.
 
 ## Tonos (d7b17a47ad9d)
 
