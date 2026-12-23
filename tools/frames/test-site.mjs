@@ -621,7 +621,7 @@ window.ready = true;
       routes: { [pagesUrl]: () => ["application/json", JSON.stringify(both)] },
     });
     const p = await full.newPage();
-    await p.goto(`${summed.origin}${statisticsUrl}#page-entries-9-unison`);
+    await p.goto(`${summed.origin}${statisticsUrl}`);
     await settled(p, "statistics", "set");
     const row = address => p.locator(`[data-list="pages"] tr[data-former="${address}"]`)
       .evaluate(row => [row.dataset.addresses.split(" ")[0], ...[...row.querySelectorAll("td[data-count]")].map(cell => cell.firstChild?.textContent.trim())].join());
@@ -629,13 +629,28 @@ window.ready = true;
     const paths = (await table(p, "pages")).map(row => row[0]);
     check(unison === "/entries/unison/,78,31" && prana === "/wheel/stations/prana/,60,24" && !paths.includes("/entries/9-unison/") && !paths.includes("/wheel/stations/3/"),
       `Statistics sums the counts of a page's two addresses in its one row (${unison}; ${prana})`);
-    const found = await p.evaluate(() => {
-      const row = document.getElementById(location.hash.slice(1))?.closest("tr");
-      const box = row?.getBoundingClientRect();
-      return row ? [row.dataset.addresses.split(" ")[0], box.top >= 0 && box.bottom <= innerHeight, getComputedStyle(row).boxShadow !== "none"].join() : "none";
-    });
-    check(found === "/entries/unison/,true,true", `a bookmark to a page's old row in Statistics shows its row, marked (${found})`);
     await p.close();
+    // The browser goes to a bookmark before the counts fill the tables, or
+    // after. Either way the whole row it names is in view.
+    for (const width of [1280, 390]) {
+      const p = await full.newPage({ viewport: { width, height: 800 } });
+      await p.route("**/counts/*.json", async route => {
+        await new Promise(done => setTimeout(done, 500));
+        await route.continue();
+      });
+      const found = () => p.evaluate(() => {
+        const row = document.getElementById("page-entries-9-unison")?.closest("tr");
+        const box = row?.getBoundingClientRect();
+        return row ? [row.dataset.addresses.split(" ")[0], box.top >= 0 && box.bottom <= innerHeight, getComputedStyle(row).boxShadow !== "none"].join() : "none";
+      });
+      await p.goto(`${summed.origin}${statisticsUrl}#page-entries-9-unison`);
+      await settled(p, "statistics", "set");
+      const before = await found();
+      await p.evaluate(() => { location.hash = ""; scrollTo(0, 0); location.hash = "page-entries-9-unison"; });
+      const after = await found();
+      check([before, after].every(row => row === "/entries/unison/,true,true"), `at ${width} px a bookmark to a page's old row in Statistics shows its row, marked, whether the counts come after it or before (${before}; ${after})`);
+      await p.close();
+    }
     summed.close();
   }
   const site = await serve(rendered, {

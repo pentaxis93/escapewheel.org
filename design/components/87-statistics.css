@@ -12,7 +12,9 @@
 .statistics tbody th a { padding-block: var(--space-1); }
 .statistics tbody th { font-weight: var(--font-weight-medium); }
 .statistics-part { display: block; color: var(--color-ink-quiet); font-size: var(--type-label); }
-/* A row's former id stands under its padding: the margin brings the whole
-   row into view. */
-.statistics tbody th > span[id] { scroll-margin-top: var(--space-3); }
+/* A row's former id stands at the row's top edge, whatever height the counts
+   give the row, and a bookmark to it leaves a space above. The whole row is
+   then in view, and the browser holds it there where the counts come later. */
+.statistics tbody th:has(> span[id]) { position: relative; }
+.statistics tbody th > span[id] { position: absolute; top: 0; scroll-margin-top: var(--space-6); }
 .statistics tr:is(:target, :has(:target)) { box-shadow: inset 3px 0 0 var(--color-accent); }
