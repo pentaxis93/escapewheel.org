@@ -598,9 +598,14 @@ fn text(dir: &Path, at: &str, parts: &[Part], problems: &mut Vec<String>) -> Opt
             }
         }
     }
+    let rule = if record.text.is_some() {
+        String::new()
+    } else {
+        format!("; a text cited by locator holds {RECORD} alone")
+    };
     for name in files.keys() {
         problems.push(format!(
-            "{at}/{name}: the record accounts for no such file; a text cited by locator holds {RECORD} alone"
+            "{at}/{name}: the record accounts for no such file{rule}"
         ));
     }
     let reading = words.as_deref().map_or_else(Reading::default, |words| {

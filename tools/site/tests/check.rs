@@ -3791,6 +3791,46 @@ fn library_holds_one_apex_shelf_and_one_reference() {
 }
 
 #[test]
+fn library_takes_two_shelves_of_the_first_pass_and_one_reference() {
+    let s = shelved();
+    for (id, unit) in [
+        (
+            "other-pass",
+            "unit = \"pass\"\ndomain = \"hub\"\npass = \"Pass 1 · The body\"",
+        ),
+        ("made-reference", "unit = \"reference\""),
+    ] {
+        let shelves = fs::read_to_string(s.path().join(SHELVES)).unwrap();
+        write(
+            s.path(),
+            SHELVES,
+            &format!(
+                "{shelves}\n[[shelf]]\nid = \"{id}\"\n{unit}\nline = \"More.\"\n\n[[shelf.text]]\ntext = \"made-book\"\nline = \"More.\"\n"
+            ),
+        );
+    }
+    assert_eq!(problems(s.path()), Vec::<String>::new());
+}
+
+#[test]
+fn library_says_what_a_locator_holds_of_a_locator_alone() {
+    let s = shelved();
+    write(s.path(), "library/texts/made-book/notes.md", "made up\n");
+    write(
+        s.path(),
+        "library/texts/unopened-book/notes.md",
+        "made up\n",
+    );
+    let found = problems(s.path());
+    let of = |name: &str| {
+        let at = format!("library/texts/{name}/notes.md");
+        found.iter().find(|p| p.starts_with(&at)).unwrap()
+    };
+    assert!(!of("made-book").contains("locator"), "{found:#?}");
+    assert!(of("unopened-book").contains("locator"), "{found:#?}");
+}
+
+#[test]
 fn library_refuses_reserved_and_unsound_text_names() {
     for name in [
         "shelves",
@@ -4118,6 +4158,8 @@ fn library_holds_its_headings_to_their_addresses() {
         ("## One {#one}\n\n# Title {#title}\n", "level 2"),
         ("### One {#one}\n", "level 2"),
         ("## One {#one}\n\n#### Deep {#deep}\n", "skip no level"),
+        ("## {#one}\n", "heading"),
+        ("## &nbsp; {#one}\n", "holds words"),
         ("## One\n", "ends in its id"),
         ("One {#one}\n---\n", "ends in its id"),
         ("## One {#one} ##\n", "ends in its id"),

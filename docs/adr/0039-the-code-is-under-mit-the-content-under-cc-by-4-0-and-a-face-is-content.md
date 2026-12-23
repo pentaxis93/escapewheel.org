@@ -4,8 +4,7 @@ Date: 2026-12-18
 
 ## Status
 
-Accepted, amended twice on 2026-12-19, once on 2026-12-20, and once on
-2026-12-22.
+Accepted, amended on 2026-12-19 (twice), 2026-12-20, and 2026-12-22.
 
 Amended 2026-12-22 by
 [ADR 0044](0044-the-wheel-keeps-a-library-of-its-source-texts.md): a text of

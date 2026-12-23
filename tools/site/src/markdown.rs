@@ -581,6 +581,8 @@ pub fn reading(text: &str) -> (Reading, Vec<String>) {
                     // A second block of attributes is left in the words.
                     if heading.id.is_empty() || heading.words.trim_end().ends_with('}') {
                         found.push((range.start, "a heading ends in its id, as `## IV {#iv}`"));
+                    } else if heading.words.trim().is_empty() {
+                        found.push((range.start, "a heading holds words before its id"));
                     } else {
                         out.headings.push(heading);
                     }
