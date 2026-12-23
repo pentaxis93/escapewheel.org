@@ -4039,21 +4039,17 @@ mod twin {
                 let _ = writeln!(out, "{n}. **{}**: {}", layer.name, layer.line);
             }
         }
-        // A station's line: its number, its name and its track, then, where
+        // A station's line, under the bookmark its page's cell has: its number,
+        // its name and its track, where it has one, then, where
         // it holds a face, its faces, each a link to its entry, and its line
         // after them.
         let station_line = |place: &Place<'_>| {
             let station = place.station;
-            let (name, bookmark) = station_path(station).map_or_else(
-                || (format!("**{}**", station.name), String::new()),
-                |path| {
-                    (
-                        format!("[{}]({path})", station.name),
-                        format!("<a id=\"{}\"></a>", station.slug()),
-                    )
-                },
+            let name = station_path(station).map_or_else(
+                || format!("**{}**", station.name),
+                |path| format!("[{}]({path})", station.name),
             );
-            let mut out = format!("{bookmark}№ {} {name}", place.seq);
+            let mut out = format!("<a id=\"{}\"></a>№ {} {name}", station.slug(), place.seq);
             if let Some(track) = station.track {
                 let _ = write!(out, " ({})", track.label());
             }
