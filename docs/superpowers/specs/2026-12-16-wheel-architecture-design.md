@@ -9,6 +9,13 @@ Date: 2026-12-16
 Status: Approved on December 16, 2026, after outside review and the liaison's
 triage. This is the amended design.
 
+Leveled on December 23, 2026, with the site at `69ed7fd1`. The design stands
+as approved. Five workings published since are entered in its tables, the
+circle's next casting follows the operator's decision of December 20, 2026,
+and [Readers since the approval](#readers-since-the-approval) names what
+came to read the Map after it was approved. Each dated note stands beside
+the text it brings level.
+
 [ADR 0034](../../adr/0034-the-map-and-the-thread-are-separate.md),
 [ADR 0035](../../adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md),
 and [ADR 0036](../../adr/0036-published-entries-are-revised-under-change-warrant.md)
@@ -108,13 +115,13 @@ Two independent integer domains replace the single overloaded `number` / `seq` a
 
 | Pass | Derived № | Slug | Station | Track | Published faces (casting order) |
 | --- | :-: | --- | --- | --- | --- |
-| **The apex** | 0 | `banishing` | Banishing | `clearing` | `salt-and-void` (`#1`), `isobar` (`#13`) |
-| | 1 | `strength` | Strength | `charging` | `panthera` (`#2`), `marrow` (`#14`) |
-| **Pass 1 · The vāyus** | 2 | `prana` | Prāṇa | `charging` | `tide-basin` (`#4`), `diastole` (`#16`) |
+| **The apex** | 0 | `banishing` | Banishing | `clearing` | `salt-and-void` (`#1`), `isobar` (`#13`), `azimuth` (`#24`) |
+| | 1 | `strength` | Strength | `charging` | `panthera` (`#2`), `marrow` (`#14`), `quick` (`#25`) |
+| **Pass 1 · The vāyus** | 2 | `prana` | Prāṇa | `charging` | `tide-basin` (`#4`), `diastole` (`#16`), `gossamer` (`#26`) |
 | | 3 | `apana` | Apāna | `clearing` | `nadir` (`#6`), `efflux` (`#18`) |
 | | 4 | `samana` | Samāna | `third-force` | `athanor` (`#8`), `tincture` (`#20`), `tryst` (`#21`) |
-| | 5 | `udana` | Udāna | `charging` | `thermal` (`#9`) |
-| | 6 | `vyana` | Vyāna | `third-force` | `perfusion` (`#12`) |
+| | 5 | `udana` | Udāna | `charging` | `thermal` (`#9`), `camber` (`#22`) |
+| | 6 | `vyana` | Vyāna | `third-force` | `perfusion` (`#12`), `sinew` (`#23`) |
 | **Pass 2 · Alchemy** | 7 | `calcination` | Calcination | `clearing` | `datum-zero` (`#3`), `calx` (`#15`) |
 | | 8 | `dissolution` | Dissolution | `clearing` | `meniscus` (`#5`), `lamina` (`#17`) |
 | | 9 | `separation` | Separation | `clearing` | `cupel` (`#7`), `interval` (`#19`) |
@@ -186,7 +193,9 @@ after Strength as № 2, and each number from Prāṇa on moves up by one.
 The first six workings follow ADR 0005 and the public founding commit
 `4f60a1f5`. Cupel enters at `2bbce089`, and the public and private
 histories settle the subsequent order, including Lamina before Efflux.
-These published assignments describe the design baseline. The private hand
+These published assignments describe the design baseline, `#1` to `#21`,
+and the five workings published from December 17 to December 20, 2026,
+`#22` to `#26`, entered on December 23, 2026. The private hand
 carries the settled assignments of cast workings awaiting publication and
 reconciles all later castings in casting order at the cutover.
 
@@ -213,6 +222,11 @@ reconciles all later castings in casting order at the cutover.
 | `#19` | Interval (`interval`) | № 9 Separation | `6-interval` | published 2026-12-12 | Public entry and Map record |
 | `#20` | Tincture (`tincture`) | № 4 Samāna | `7-tincture` | published 2026-12-13 | Public entry and Map record |
 | `#21` | Tryst (`tryst`) | № 4 Samāna | `7-tryst` | published 2026-12-14 | Public entry and Map record |
+| `#22` | Camber (`camber`) | № 5 Udāna | `8-camber` | published 2026-12-17 | Public entry and Map record |
+| `#23` | Sinew (`sinew`) | № 6 Vyāna | `9-sinew` | published 2026-12-17 | Public entry and Map record |
+| `#24` | Azimuth (`azimuth`) | № 0 Banishing | `0-azimuth` | published 2026-12-18 | Public entry and Map record |
+| `#25` | Quick (`quick`) | № 1 Strength | `1-quick` | published 2026-12-19 | Public entry and Map record |
+| `#26` | Gossamer (`gossamer`) | № 2 Prāṇa | `3-gossamer` | published 2026-12-20 | Public entry and Map record |
 
 ## Data model and source schemas
 
@@ -708,6 +722,9 @@ rung = 1
   - **`Taḥliya`**, **`Takhliya`**: update `Pass 4` to `Pass 5` and describe the relevant tracks.
   - **`Bala`**: update `Pass 2` → `Pass 3` and `Pass 5` → `Pass 6`.
   - **`Three veils of negative existence`**: update `Pass 7` → `Pass 8`.
+  - **`Vessel`** (found on December 23, 2026): its opening site-voice sentence
+    says that the Braid clears the vessel and then charges it, which the three
+    tracks change.
 
 ### 3. Structural alignment pass over the published entries at cutover (under ADR 0036)
 
@@ -764,6 +781,17 @@ before cutover is legacy under the same rule as every earlier entry.
   domain twins and follow their current Map order, wrapping to Banishing.
   The operator's discernment may depart, then sequence resumes from the
   station actually cast. After Vyāna in this Map comes Calcination.
+
+  *Superseded on December 20, 2026, by the operator's decision, which
+  `craft/skills/circle-opening/SKILL.md` records with its reason.* The circle
+  first brings the five vāyus to three castings each, in the Wheel's order:
+  the next casting is at the first vāyu that holds fewer than three. A
+  casting counts once it is past `forming` and its station is known. With
+  all five at three the rule names no station, and the operator names the
+  casting. Their discernment may choose another at any time. The cutover
+  carries this rule onto the new contract: a vāyu's castings are the folders
+  whose `station` is its slug, and the vāyus are № 2 to № 6. The Thread then
+  numbers a casting and has no part in naming the next one.
 - **Private hand.** Prepare the folder rename, working schema, renderer
   briefs, keeper implementation and tests, and package reconciliation in
   `sigil-workings`. Its working metadata records the stable station slug
@@ -813,6 +841,32 @@ before cutover is legacy under the same rule as every earlier entry.
 - **`metadata-population`:** Waits on `metadata-emergence` and `wheel-architecture`; begins
   Batch 1 directly against `[[pass]]` and slug paths.
 
+On December 23, 2026, `working-placement` and `instructions-retired` are on
+main, and `metadata-emergence` alone is awaited.
+
+### Readers since the approval
+
+Read on December 23, 2026, at `69ed7fd1`:
+
+- **The source library.** `tools/site/src/library.rs` resolves a passage's
+  `at_station` by its domain and station anchor, and a shelf's `pass` by a
+  set's `group`, leaving out the group named "The apex". It takes the station's
+  slug and the pass's `name`, and leaves out the pass whose `apex` is true.
+  By the
+  [library's design](2026-12-22-source-library-design.md), whichever of the
+  two changes lands second edits the `pass` value of each shelf that exists
+  and adds the refusal of two shelves on one pass.
+- **The kept faces' manifests.** Each `faces/<face>/manifest.toml` holds the
+  station's number of its day in `[person].number`. No tool reads it to find
+  a station or an entry. These kept records stay byte for byte, and
+  `docs/face-code.md` says that the number is the old Map's. A face kept after
+  the cutover records `thread` in its place.
+- **The link from each song to the next.** The song player leads to the next
+  entry with a song, by the entry's address, and takes the face's address.
+- **The deployed song reader.** `weforge-infra` now pins this repository
+  itself, and its `pentaxis93-nix-config` input follows that pin. The pin in
+  `weforge-infra` decides which song reader Babbie runs.
+
 ## Operator decisions
 
 On December 16, 2026, the operator chose the structural principles, the
@@ -821,6 +875,11 @@ engineering. Wear revises the readings. The circle follows the Map's
 sequence by default because sequence is the practice, and can depart
 when discernment calls for it. The four sourced alchemical accounts ship
 as the Wheel's current reading, under the same rule as the track readings.
+
+On December 20, 2026, the operator superseded the sequence default with the
+vāyus-first rule, given under [Cutover](#cutover). With all five vāyus at
+three castings, Pass 1 is the first pass whose every station holds three,
+which is the ground for testing a pass cast as one whole.
 
 The operator placed this structure ahead of the Wheel page redesign so
 its later parts build on the new Map. Guided Practice was deferred for

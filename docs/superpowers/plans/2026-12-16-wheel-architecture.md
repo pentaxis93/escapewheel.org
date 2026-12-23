@@ -25,35 +25,78 @@ Date: 2026-12-16
 
 **Spec:** `docs/superpowers/specs/2026-12-16-wheel-architecture-design.md`
 
+## Leveled on December 23, 2026
+
+The inventory was read again with the site at `69ed7fd1` and Pages at
+`949c5d07`. The design and the order of the tasks stand. What moved is
+corrected in place below:
+
+- **The baseline.** Five workings were published after the plan: Camber,
+  Sinew, Azimuth, Quick, and Gossamer, `#22` to `#26`. The snapshot now holds
+  26 entries and 26 Atom items. The 58 station pages are the same.
+- **The next casting.** The operator's decision of December 20, 2026, brings
+  the five vāyus to three castings first, and supersedes sequence by default.
+  Task 1.5 carries the later rule. ADR 0034 records the amendment.
+- **New readers.** The source library reads passes and stations, each song
+  links to the next, and each kept face's manifest holds the old number.
+  Tasks 1.2, 1.3, and 1.4 take them in.
+- **The deployed song reader.** `weforge-infra` now pins this repository
+  itself, so Part 4 decides what Babbie runs. Part 3 leaves the release
+  window's critical path.
+- **Prose.** The five new entries state the old structure, as does the
+  glossary's Vessel. Task 1.6 takes them in.
+- **The order.** Of the three changes Part 1 waited on, metadata-emergence
+  Part 1 alone is still to merge.
+
 ## Change boundaries and order
 
-Start Part 1 after working-placement Part 2, instructions-retired Part 1,
-and metadata-emergence Part 1 merge. Read their resulting craft, intake, and
-destination projection. Generation-by-choice is already on main at
-`8442954b`. The craft reads track as a Map property, and choice and evocation
-supply the shape of the song and face. Keep the four new station accounts
-and the provisional readings approved in the spec. Metadata population
+Part 1 merges after working-placement Part 2, instructions-retired Part 1,
+and metadata-emergence Part 1. The first two are on main. A task of Part 1
+that metadata-emergence would not make anyone write twice is written before
+that change merges, stacked on its branch `metadata-claims`, as
+[What can be written first](#what-can-be-written-first) says. Read the
+resulting craft, intake, and destination projection. Generation-by-choice is
+on main since `8442954b`. The craft reads track as a Map property, and
+choice and evocation supply the shape of the song and face. Keep the four
+new station accounts and the provisional readings approved in the spec. Metadata population
 begins after this and metadata-emergence. The Wheel page redesign and a new
 Guided Practice design follow separately.
 
 Prepare Part 2 in parallel with Part 1 once the public slug and Thread
 contract is in place. The main branches of the site and sigil-workings
 stay on their old working contract until D2. Rehearse Part 3 and Part 4
-against the reviewed Part 1 candidate under D1, then advance their
-pins in order under D2. The Mayor assigns the two non-rig parts to
+against the reviewed Part 1 candidate under D1, then advance Part 4's
+pin under D2 and Part 3's after D3. The Mayor assigns the two non-rig parts to
 hands, derives the infrastructure rig part, and reserves the same
-between-circles window for activation. Camber can publish in its
-ordinary turn. Only the short activation window suspends cutover writers.
+between-circles window for activation. Workings publish in their
+ordinary turn until then, and each one published before the cutover is
+legacy. Only the short activation window suspends cutover writers.
 
-The checked-out public baseline for the inventory is `8442954b` plus the
-filed design. The Pages snapshot inspected for this plan is `798a7c62`
-(`Publish main at 8eccbd85`), with 21 entries, 21 Atom items, and 58 numeric
-station pages. Its feed matches the live feed byte for byte. The history
-of that Pages tree contains the same set of entry and station page paths.
+The public baseline for the inventory, read on December 23, 2026, is
+`69ed7fd1`. The Pages snapshot is `949c5d07` (`Publish main at 00c3609d`),
+with 26 entries, 26 Atom items, and 58 numeric station pages. Its feed
+matches the live feed byte for byte. The history of that Pages tree
+contains the same set of entry and station page paths. It also holds four
+domain pages retired on November 28, 2026, before this change
+(`wheel/brahmaviharas/`, `wheel/daoist/`, `wheel/hermetic/`, and
+`wheel/tantric/`). They answer 404 today and are outside the comparison.
 At cutover, drain normal publishes before taking the snapshot and derive
 its membership again.
 Read sigil-workings at its current main for the private inventory and
 repeat against the private hand's release base. Keep that evidence there.
+
+### What can be written first
+
+| Task | Before metadata-emergence merges |
+| --- | --- |
+| 1.1 | All of it. The comparison reads a published tree and a rendered one, and no source that metadata-emergence changes. |
+| 1.4 | The song reader's Markdown alternate, which the present feed already gives, and the intake's folder argument. The starter kit, the course, and the kept faces' manifests follow 1.2. |
+| 1.2, then 1.3 | Once `metadata-claims` holds its own Tasks 1.2 and 1.3, which rewrite the same source model, projection, checks, and rendering. |
+| 1.5 | Once `metadata-claims` holds its Task 1.4, which rewrites the same craft and intake texts. |
+| 1.6 | Last, since it aligns and proves the whole. |
+
+A task already written is rebased as `metadata-claims` moves, and its tests
+are run again on the new base.
 
 ## Readers and writers at the boundary
 
@@ -67,6 +110,8 @@ exercise old formats.
 | --- | --- |
 | `site/wheel/0-hub.toml` through `4-north.toml`, `apart.toml`, `entries/*/entry.toml`, `wheel/manifest` | Ordered passes and track enums, slug membership, `cast_at`, and `thread`. Regenerate the manifest in Map and chord order. 1.2 |
 | `tools/site/src/{source,check,destination,glossary,markdown,door,render,dial}.rs`, `site/copy/door.md` | Replace path and projection lookups, pass and station notes, automatic links, card tokens, names, dial position, and neighboring workings. Claims, glosses, tags, and gap checks follow the destination. 1.2–1.3 |
+| `tools/site/src/library.rs`, `tools/site/tests/library.rs`, `docs/library.md`, `library/shelves.toml` where it exists, and later the library's pages | A passage's `at_station` resolves by domain and station slug, and a shelf's `pass` by the pass's `name`, with the pass marked `apex` left out. Whichever change lands second edits each shelf's `pass` and refuses two shelves on one pass. 1.2–1.3 |
+| `faces/*/manifest.toml`, `tools/unpack/src/tree.rs`, `tools/unpack/tests/unpack.rs`, `docs/face-code.md`, `docs/new-entry.md` | `[person].number` is the old station number. The kept manifests stay byte for byte. A face kept after the cutover records `thread`. 1.4 |
 | `tools/site/src/{render,assets,output,links,publish,preview,served}.rs`, `site/templates/`, `site/{search,statistics,songs,count,share,alone,face}.js` | Trace each rendered address through output, asset hashing, link validation, preflight, and Pages. Update route producers and canonical links. Scripts that consume emitted links or arbitrary paths keep that interface. 1.3 |
 | Legacy public entry and station pages, index twins, named domain bookmarks, search and count listings, and Atom | Checked redirects and bookmark aliases, canonical targets, original Atom IDs and instants, and counts combined on the canonical row. Published song and guide links remain usable. 1.1–1.3 |
 | `tools/take-entry.sh`, `tools/test/test-take-entry.sh`, `docs/new-entry.md`, `docs/site.md`, `site/concept-gaps.toml` | Validate the actual folder argument and stage metadata, insert into the station by slug, write the entry by face, and use the new paths throughout intake, preview, publication, correction, and private backlink handoff. 1.4–1.6 |
@@ -75,10 +120,10 @@ exercise old formats.
 | `tools/song-release/src/{feed,site,run,working,decide,package,ledger}.rs`, `tools/take-release.sh`, `tools/test/test-take-release.sh`, `docs/song-release.md` | Resolve song text at the Markdown alternate while the Atom ID remains the release key. The take script walks every working and the release tool matches packages by MP3 hash. Validate both old and new folder layouts and keep the ledger and channel matching contract. 1.4 and 3.1 |
 | `tools/starter-kit/src/album.rs`, `tools/starter-kit/tests/`, `docs/starter-kit.md`, `guides/the-first-turn.html`, `tools/frames/{first-turn-guide,test-first-turn-guide}.mjs` | Select the same seven recordings by face in the same album order. Keep the released guide's bytes under ADR 0026. Its links take the redirects. 1.4 |
 | `tools/course/src/{author,edition,fixture,inventory,reader,place,export}.rs`, `tools/course/src/bin/`, `tools/course/templates/`, `tools/course/tests/`, `docs/course.md` | Resolve the course's historical slug, station sequence, and casting position against the new source. Keep released lesson bytes, the edition contract, and member behavior. Verify both the old prefix and another lesson in its existing course sequence. 1.4 |
-| `site/copy/{approaches,door,philosophy,method,install,statistics}.md`, `site/wheel/*.md`, `site/glossary{.toml,-readings.md}`, `entries/*/*.md`, `design/components/{40-entry,60-home,70-wheel}.css`, `design/specimen/specimen.html`, `design/README.md` | Replace the old structure in public links and explanations under the change's warrant. Keep meaningful historical coordinates and the evidence of wear. 1.3 and 1.6 |
+| `README.md`, `wheel/docs/README.md`, `site/copy/{approaches,door,philosophy,method,install,statistics}.md`, `site/wheel/*.md`, `site/glossary{.toml,-readings.md}`, `entries/*/*.md`, `design/components/{40-entry,60-home,70-wheel}.css`, `design/specimen/specimen.html`, `design/README.md` | Replace the old structure in public links and explanations under the change's warrant. Keep meaningful historical coordinates and the evidence of wear. 1.3 and 1.6 |
 | `tools/test/{chord-site.sh,chord/}`, `tools/site/tests/`, `tools/frames/{test-site,test-course,test-first-turn-guide}.mjs`, `tools/frames/fixtures/{counts,course-counts}/`, `bin/check` | Cover the cutover through render, browser, release, course, and statistics fixtures. Use both axis orders, both publication cohorts, and an appendable legacy course prefix. 1.2–1.6 |
-| `pentaxis93-nix-config` song-release input, package, and timer | The active service gets its executable from a pinned Nix build. Prepare and activate the updated reader as part of the window. 3.1 |
-| `weforge-infra/flake.nix`, `flake.lock`, and the Babbie deployment routine | The deployed system takes the song-release unit through its `pentaxis93-nix-config` input. Advance that pin and deploy from the prepared controller. 4.1 and D2 |
+| `pentaxis93-nix-config` song-release package, module, and timer | It builds the song reader and defines its unit. Its own `escapewheel-org` pin serves its own checks, and the deployment does not read it. 3.1 |
+| `weforge-infra/flake.nix`, `flake.lock`, and the Babbie deployment routine | Since December 18, 2026, the flake pins `escapewheel-org` itself, and its `pentaxis93-nix-config` input follows that pin. Advance it and deploy from the prepared controller. 4.1 and D2 |
 | Pages host, audio, and Statistics collector in `weforge-infra`, and the deployed course service | Pages serves static files. Alias attribution belongs in the site, while the collector keeps reporting the same path keys. Course editions and audio are served through their existing contracts. D1 and D3 verify those boundaries. |
 
 ## The integration station
@@ -235,11 +280,20 @@ Record the inventory and the invocation in the release evidence.
   pass, track, coordinate, and thread to their respective destinations.
   Migrate the claims, lens projection, and concept-gap path lookup from
   metadata-emergence with their validation intact.
+- [ ] In `tools/site/src/library.rs` resolve `at_station` by domain and
+  station slug and a shelf's `pass` by the pass's `name`, leaving out the
+  pass marked `apex`, and drop the comparison with "The apex". Keep
+  `destination::citations()` finding every station's citations through
+  `passes`. If the shelves are on main by then, edit each shelf's
+  `pass` to the new pass names and refuse two shelves on one pass, as the
+  library's design asks of the change that lands second. If they are not,
+  add nothing for them.
 - [ ] Replace the five domain tables with the approved Apex and nine-pass
   Map and the Quarters' ordered schema. Populate every slug, displaying
   the names and tracks in the spec's order. Give repeat-name stations
   explicit distinguishing slugs such as `viriya` and `viriya-bala`.
-  Preserve source contents by stable station through the move.
+  Preserve source contents by stable station through the move,
+  Apāna's citations of December 20, 2026, among them.
   Replace `apart.at` with `cast_at = "vyana"` for Unison. Renumber
   entries by the approved historical assignments and the private hand's
   public-face-to-Thread reconciliation for any later publications.
@@ -292,7 +346,9 @@ destination, and `target/bin/site check` with the rebuilt tool pass. Map reorder
   `60-home.css`, entry Thread and station display in `40-entry.css`,
   and the specimen.
   Show derived coordinates of unpopulated stations, remove Coming soon,
-  and preserve the wheel's Map-ordered adjacency.
+  and preserve the wheel's Map-ordered adjacency. Lead each song to the
+  next entry with a song by its face address, in the same order as today's
+  link.
 - [ ] Point the dial at the highest-Thread published stationed working
   and name the latest published working in its key even when apart.
   Render `/wheel/thread/` and its twin from published entries sorted
@@ -305,8 +361,13 @@ destination, and `target/bin/site check` with the rebuilt tool pass. Map reorder
   hashed asset pipeline for a redirect script that copies the original
   fragment before navigating to the canonical target. Ensure the
   script takes precedence over the fallback. Preserve old domain IDs
-  on the relevant targets in HTML and twins. Route `#pass-1-the-body`
-  to the vāyus. Escape all hrefs and keep redirect targets same-site.
+  on the relevant targets in HTML and twins. The Hub serves nine group
+  ids today, `the-apex` and eight passes: `pass-1-the-body`,
+  `pass-2-the-mind`, `pass-3-agency`, `pass-4-the-heart-will`,
+  `pass-5-unshakable-power`, `pass-6-the-pulse`, `pass-7-emergence`, and
+  `pass-8-the-bridge`. Route the first pass to the vāyus and each of the
+  others to the renumbered pass of its name. The Apex's id and all 58
+  station ids stay as they are. Escape all hrefs and keep redirect targets same-site.
 - [ ] Use entry identity for canonical links in HTML and twins and for
   both Atom alternates. Use `legacy_seq` with the existing instant
   formatter and the original ID for every legacy item. First
@@ -365,6 +426,12 @@ coagula pages and both Thread and Map traversal in the browser.
   audio hash, and leave the released guide and archive tests intact.
   Regenerate only test fixtures and update source references in
   `docs/starter-kit.md`.
+- [ ] In `tools/unpack/src/tree.rs` have `default_person()` start a new
+  face with `thread` in place of `number`, and carry the `[person]` table
+  of a face already kept through unchanged. Prove that no kept
+  `faces/*/manifest.toml` changes and that `face-unpack check` still
+  passes on one. In `docs/face-code.md` say that the numbers in its table
+  are the old Map's, and in `docs/new-entry.md` ask for `thread`.
 - [ ] In `tools/course/src/author.rs` key `Author::stations()` by
   the former course coordinate, mapping each old station integer
   through `[[station]]` to its stable slug. Feed the legacy maximum
@@ -407,15 +474,18 @@ after D2. Keep course evidence private except safe results.
 
 **Covers:** 5
 
-- [ ] In `circle-opening` read the greatest recorded Thread past
-  `forming`, follow its station slug through the published domain
-  twins' canonical station links, and take the next station in Map
-  order. Wrap at Banishing. A departure by discernment makes the
-  chosen station the point from which the next ordinary traversal
-  resumes. Walk Vyāna to Calcination and test a Map reorder and a
-  working without a published station. Use the casting's recorded
-  station for the circle sequence and distinguish the public Map's
-  apart placement.
+- [ ] In `circle-opening` carry the vāyus-first rule of December 20,
+  2026, onto the new contract, its meaning unchanged. A vāyu's castings
+  are the folders whose `station` in `working.toml` is `prana`, `apana`,
+  `samana`, `udana`, or `vyana`. Name the five with their new numbers,
+  № 2 to № 6, read from the published Map. A casting still counts once it
+  is past `forming` and its station is known, so one whose `entry` stands
+  under *Station not yet known* does not count toward its vāyu. The next
+  casting is at the first vāyu, in Map order, that holds fewer than three.
+  With all five at three the rule names no station, and the operator names
+  the casting. Walk a vāyu with two castings, one with three, a face with
+  no station, all five at three, and a departure by discernment. Align
+  `craft/README.md` and `craft/docs/workflows.md`, which name the rule.
 - [ ] In `circle-opening`, `circle-closing`, and every other writer
   found by Task 1.1, make first departure from `forming` assign the
   next available Thread exactly once under the private part's
@@ -427,7 +497,9 @@ after D2. Keep course evidence private except safe results.
   `archetypal-correspondences`, `pujie-sigils`, `suno-sigils`,
   `sound_atlas.md`, `site_entry_standard.md`, and the note,
   interview, and renderer handoffs. Read and state `#k` for the
-  working, `№ n` live for the station. Treat the Braid as three tracks
+  working, `№ n` live for the station. The orientation reads each
+  entry at `/entries/<face>/` and its `crafting.md` at
+  `entries/<face>/`, in the Wheel's order as `llms.txt` lists it. Treat the Braid as three tracks
   and preserve generation-by-choice in song and face guidance. In the
   YouTube package reference write the closing line from the expected
   feed ID, which is the face URL for first publication after cutover.
@@ -477,7 +549,10 @@ cast's Thread on reopen. Private examples stay in the private part.
   Braid*. Check the other live copy and docs from the inventory for
   old directions, coordinates, and links.
 - [ ] Review all entries published at cutover for structural alignment
-  in the warranted sections including Formulation. Correct historic
+  in the warranted sections including Formulation. Of the five published
+  since the plan, each `function.md` states the old structure: Azimuth
+  and Quick count eight passes, Camber and Gossamer name Pass 1's charging
+  strand, and Sinew places Suññatā at the opening of Pass 2. Correct historic
   references only where the new structure needs present-tense
   clarification. Under ADR 0036 change a first-person wear
   observation only against the raw record or at the operator's word.
@@ -487,7 +562,10 @@ cast's Thread on reopen. Private examples stay in the private part.
   audio, and released course and guide bytes.
 - [ ] Reconcile the filed ADRs 0034–0036, the README index, and the
   amendments they add to earlier decisions after rebasing over
-  prerequisites. Preserve dated decisions and carry the new
+  prerequisites. Take out of ADRs 0034 and 0035 the paragraph that says
+  the decision is not yet carried out in the tree, which the cutover makes
+  untrue. Update the README's links into `entries/` and its layout row.
+  Preserve dated decisions and carry the new
   maintained descriptions in `docs/site.md` and
   `docs/new-entry.md`. Update any docs or evidence required by the
   cutover tests, and keep the public evidence limited to revisions,
@@ -588,20 +666,23 @@ Verify: The keeper's native test suite passes, synthetic deliveries show the
 new labels, and the release join accounts for every due song without sending
 to a device or uploading during the rehearsal.
 
-### Part 3: pentaxis93-nix-config, pin the compatible song reader
+### Part 3: pentaxis93-nix-config, prove the compatible song reader
 
-A hand's part. The timer already runs a Nix-wrapped executable from the
-`escapewheel-org` input. A site merge alone leaves the service on its old
-twin derivation. Prepare the build in D1 and pin the merged site source
-during D2. Part 4 carries this pin to the deployed flake before D3
-resumes the timer.
+A hand's part. The timer runs a Nix-wrapped executable built by this
+configuration's package from the `escapewheel-org` input. In the deployed
+system that input follows `weforge-infra`'s own pin, so a site merge alone
+leaves the service on its old twin derivation, and so does a change of the
+pin here. Prove the package and frame against the candidate in D1. Where
+the package or module must change, merge that change before D2, compatible
+with the old source. The pin here is brought level after the
+release, outside D2.
 
 **Requirements**
 
-1. Build and verify the new song-release package and deliver the locked
-   configuration to Part 4.
+1. Build and verify the new song-release package, and give Part 4 the
+   configuration revision to use, changed or not.
 
-#### Task 3.1: Prepare and pin the song-release build
+#### Task 3.1: Prove the song-release build, then pin it
 
 **Covers:** 1
 
@@ -621,52 +702,55 @@ resumes the timer.
   `SITE_CANDIDATE` is the absolute path to the checked public source.
   Verify both feed shapes and the compatible take script while the
   service continues using its current package.
-- [ ] Once the seed serves the public merge, set the
+- [ ] After D3, with the seed serving the public merge, set the
   `escapewheel-org` input's explicit `rev=` in `flake.nix` and
   update the corresponding lock entry. Compare this source and lock
   with the rehearsal, then run
   `flock /var/mnt/scratch/heavy-run.lock tests/run` on Babbie.
-  Merge the pin to configuration main, announce it, and give the
-  exact revision to Part 4 once the seed serves it.
+  Merge the pin to configuration main and announce it.
 
-Verify: The locked package and frame checks pass, and the merged input
-resolves to the new site source. Keep credentials, ledger contents, and
+Verify: The package and frame checks pass against the candidate at D1 and
+against the locked pin after D3, and the merged input resolves to the new
+site source. Keep credentials, ledger contents, and
 per-song channel details in the protected record.
 
-### Part 4: weforge-infra, carry the song reader pin to the deployed system
+### Part 4: weforge-infra, carry the song reader to the deployed system
 
 Prepare and check the change with the candidate inputs in D1. The
 Mayor assigns an infrastructure hand for the coordinated D2 merge
-and D2 deploy, since the dependency on Part 3's exact merge commit
-is settled in the window. Build and review the nested pin without
+and D2 deploy, since the dependency on Part 1's exact merge commit
+is settled in the window. Build and review the pin without
 automatic factory delivery.
 
 **Requirements**
 
-1. Advance the deployed flake to Part 3's configuration revision and make
-   its effective song-release unit available for activation.
+1. Advance the deployed flake's own `escapewheel-org` pin to the public
+   merge and make its effective song-release unit available for activation.
 
-#### Task 4.1: Refresh the nested deployment pin
+#### Task 4.1: Advance the deployment's pin of this repository
 
 **Covers:** 1
 
 - [ ] Read `flake.nix`, `flake.lock`, and
   `docs/operations.md` in weforge-infra. Use `bin/nix` there and
-  rehearse the target system closure with the candidate
-  `pentaxis93-nix-config` and its overridden `escapewheel-org` input.
-  Record candidate commits and the tested closure. Have the Mayor
+  rehearse the target system closure with its `escapewheel-org` input
+  overridden to the candidate. Confirm that
+  `inputs.pentaxis93-nix-config.inputs.escapewheel-org.follows` still
+  names that input, and which host runs the timer on the day. Record candidate commits and the tested closure. Have the Mayor
   check whether the prepared switch restarts Babbie. Arrange the
   operator's workstation step if the switch requires it. Keep the
   deployed host on its present system until D2.
-- [ ] At D2 advance `pentaxis93-nix-config` to Part 3's merged
-  revision in the infra flake and lock. Check the lock diff holds
-  only the intended input chain, and the build uses the same song
+- [ ] At D2 set the `escapewheel-org` input's `rev=` in the infra flake
+  to the public merge and run `bin/nix flake lock`. Advance
+  `pentaxis93-nix-config` as well only where Part 3 changed its package
+  or module. Check that the lock diff holds only the intended inputs, that
+  the lock policy's check passes, and that the build uses the same song
   executable tested by Part 3. Run
   `flock /var/mnt/scratch/heavy-run.lock tests/run --quick` on Babbie
   and review and merge the pin. Hand the exact revision to the
-  D2 controller after the seed serves both new input revisions.
+  D2 controller after the seed serves the new input revision.
 
-Verify: The locked inputs resolve through Part 3 to the public merge,
+Verify: The locked input resolves to the public merge,
 infra's checks pass, and the target system closure contains the tested
 song-release build. The host switch and service readback are D2.
 
@@ -679,8 +763,8 @@ checks and D1 are readiness work.
 ### D1 · deploy · Rehearse the combined release and freeze its inputs
 
 - [ ] Arrange a window after the closing mail, before the next circle,
-  and release it if the prerequisites miss the window. Let Camber and
-  other ordinary publications complete before the boundary. Prepare
+  and release it if the prerequisites miss the window. Let
+  ordinary publications complete before the boundary. Prepare
   the public and private candidates, released-course verification,
   and the configuration and infrastructure pin rehearsal while normal
   operation continues. Use the reviewed candidate commit IDs to prepare
@@ -725,11 +809,11 @@ checks and D1 are readiness work.
   the canonical seed checkout. Read back the source named by Pages.
   Wait for live service to serve that publication before opening D3's
   checks. The timer stays held even after live Pages changes.
-- [ ] Run the Part 3 and Part 4 pin chain from the actual public merge
+- [ ] Advance Part 4's pin to the actual public merge
   while the timer is held. Deploy the reviewed infra revision using
   the documented procedure. Verify the hold survives the switch and
   the installed service declares the tested executable. Start the
-  pin chain alongside site publish, and use the service readback
+  pin alongside site publish, and use the service readback
   to gate resuming the job in D3.
 - [ ] Before either source merge, a failure releases the old stack
   together. After a source merge, keep writers parked and finish

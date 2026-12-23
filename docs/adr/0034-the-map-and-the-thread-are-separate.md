@@ -92,6 +92,8 @@ the practice is the sequence itself, with room for discernment.
    after the station of the working last cast (highest `thread` past
    `forming`). The operator's discernment may depart from that sequence, and
    the sequence then continues from the working last cast.
+   Superseded by the operator's decision of 2026-12-20, as the amendment
+   below says.
 7. **Private working folders.** `sigil-workings/workings/` names folders by
    unnumbered station slug (`<station-slug>`, `<station-slug>-2`, …), and
    each `working.toml` holds `station` and, from the first transition out of `forming`, immutable
@@ -117,3 +119,18 @@ the practice is the sequence itself, with room for discernment.
 - Publication order is `(published day, thread)` descending.
 - Each entry's Statistics row includes its former address so its counts
   follow it. Redirects stay outside search, the sitemap, and `llms.txt`.
+
+## Amendment
+
+Amended 2026-12-23, to record the operator's decision of 2026-12-20, which
+supersedes point 6. The circle brings the five vāyus to their third casting
+first, in the Wheel's order, and passes over a vāyu that already holds
+three. A casting counts once it is past `forming` and its station is known.
+With all five vāyus at three castings, theirs is the first pass whose every
+station holds three, which is the ground for testing a pass cast as one
+whole. The rule then names no station, since what follows has not been
+decided, and the operator names the casting. As before, the operator's
+discernment may choose another casting at any time.
+`craft/skills/circle-opening/SKILL.md` holds the rule as the circle follows
+it. The Thread keeps its place in every other point: it numbers a casting,
+and it has no part in naming the next.
