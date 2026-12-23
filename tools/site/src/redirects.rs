@@ -1,0 +1,381 @@
+//! The addresses the site served before the Map and the Thread were parted
+//! (ADR 0034): `site/redirects.toml`, read and checked. Each old address of an
+//! entry or a station leads to its page for good, each old bookmark on a
+//! domain's page to the pass that took its place, and each old entry keeps the
+//! identity its feed item was published under.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::io::ErrorKind;
+use std::path::Path;
+
+use serde::Deserialize;
+
+use crate::source::{anchor, one_line};
+
+/// The file, from the repository's root.
+pub const FILE: &str = "site/redirects.toml";
+
+/// The old addresses, as their file lists them.
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Redirects {
+    #[serde(default, rename = "entry")]
+    pub entries: Vec<MovedEntry>,
+    #[serde(default, rename = "station")]
+    pub stations: Vec<MovedStation>,
+    #[serde(default, rename = "fragment")]
+    pub fragments: Vec<MovedFragment>,
+}
+
+/// An entry first published under a station's number.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MovedEntry {
+    /// The last segment of its old address, as `6-interval`.
+    pub from: String,
+    pub face: String,
+    /// The number that address began with. It is the second of the day at
+    /// which the entry's feed item says it was published.
+    pub legacy_seq: u32,
+}
+
+/// A station whose page was addressed by its number.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MovedStation {
+    pub from: u32,
+    /// The station's slug.
+    pub station: String,
+}
+
+/// A bookmark on a domain's page whose pass has another name now.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MovedFragment {
+    /// The domain, by its slug.
+    pub domain: String,
+    pub from: String,
+    /// The id on the same page that `from` leads to.
+    pub to: String,
+}
+
+/// What the old addresses may lead to.
+#[derive(Debug, Default)]
+pub struct Live<'a> {
+    /// The published entries, by face, which is each one's address.
+    pub entries: BTreeSet<&'a str>,
+    /// The stations that have a page, by slug.
+    pub stations: BTreeSet<&'a str>,
+    /// The ids on each domain's page, by the domain's slug.
+    pub ids: BTreeMap<&'a str, BTreeSet<String>>,
+}
+
+impl MovedEntry {
+    #[must_use]
+    pub fn path(&self) -> String {
+        format!("/entries/{}/", self.from)
+    }
+}
+
+impl MovedStation {
+    #[must_use]
+    pub fn path(&self) -> String {
+        format!("/wheel/stations/{}/", self.from)
+    }
+}
+
+impl Redirects {
+    /// The old address of the entry of this face, where it has one.
+    #[must_use]
+    pub fn entry(&self, face: &str) -> Option<&MovedEntry> {
+        self.entries.iter().find(|moved| moved.face == face)
+    }
+
+    /// The old address of the station of this slug, where it has one.
+    #[must_use]
+    pub fn station(&self, slug: &str) -> Option<&MovedStation> {
+        self.stations.iter().find(|moved| moved.station == slug)
+    }
+
+    /// The old bookmarks that lead to an id on a domain's page.
+    pub fn bookmarks<'a>(
+        &'a self,
+        domain: &'a str,
+        to: &'a str,
+    ) -> impl Iterator<Item = &'a str> + 'a {
+        self.fragments
+            .iter()
+            .filter(move |moved| moved.domain == domain && moved.to == to)
+            .map(|moved| moved.from.as_str())
+    }
+
+    /// What is wrong with the list, given what the site serves.
+    #[must_use]
+    pub fn problems(&self, live: &Live<'_>) -> Vec<String> {
+        let mut problems = Vec::new();
+        self.entry_problems(live, &mut problems);
+        self.station_problems(live, &mut problems);
+        self.fragment_problems(live, &mut problems);
+        problems
+    }
+
+    fn entry_problems(&self, live: &Live<'_>, problems: &mut Vec<String>) {
+        let mut faces = BTreeSet::new();
+        let mut froms = BTreeSet::new();
+        for moved in &self.entries {
+            let at = format!("{FILE}: the entry {:?}", moved.from);
+            // Castings at one station shared its number, so two old addresses
+            // may give one number. The face tells them apart.
+            if moved.from != format!("{}-{}", moved.legacy_seq, moved.face) {
+                problems.push(format!(
+                    "{at}: an old address is its legacy_seq and its face, as {}-{}",
+                    moved.legacy_seq, moved.face
+                ));
+            }
+            if moved.legacy_seq >= 24 * 60 * 60 {
+                problems.push(format!(
+                    "{at}: its legacy_seq {} is no second of a day",
+                    moved.legacy_seq
+                ));
+            }
+            if !froms.insert(&moved.from) {
+                problems.push(format!("{at}: listed twice"));
+            }
+            if !faces.insert(&moved.face) {
+                problems.push(format!(
+                    "{at}: another old address leads to {:?}, and an entry has one",
+                    moved.face
+                ));
+            }
+            if live.entries.contains(moved.from.as_str()) {
+                problems.push(format!("{at}: a published entry has that address"));
+            }
+            if !live.entries.contains(moved.face.as_str()) {
+                problems.push(format!(
+                    "{at}: no published entry has the face {:?}",
+                    moved.face
+                ));
+            }
+        }
+    }
+
+    fn station_problems(&self, live: &Live<'_>, problems: &mut Vec<String>) {
+        let mut slugs = BTreeSet::new();
+        let mut froms = BTreeSet::new();
+        for moved in &self.stations {
+            let at = format!("{FILE}: the station {}", moved.from);
+            if !froms.insert(moved.from) {
+                problems.push(format!("{at}: listed twice"));
+            }
+            if !slugs.insert(&moved.station) {
+                problems.push(format!(
+                    "{at}: another old address leads to {:?}, and a station has one",
+                    moved.station
+                ));
+            }
+            if live.stations.contains(moved.from.to_string().as_str()) {
+                problems.push(format!("{at}: a station's page has that address"));
+            }
+            if !live.stations.contains(moved.station.as_str()) {
+                problems.push(format!(
+                    "{at}: no station with a page has the slug {:?}",
+                    moved.station
+                ));
+            }
+        }
+        // The old stations were numbered from 0 with none left out.
+        for (expected, from) in (0..).zip(&froms) {
+            if expected != *from {
+                problems.push(format!("{FILE}: the station {expected} is not listed"));
+                break;
+            }
+        }
+    }
+
+    fn fragment_problems(&self, live: &Live<'_>, problems: &mut Vec<String>) {
+        let mut froms = BTreeSet::new();
+        for moved in &self.fragments {
+            let at = format!("{FILE}: the bookmark {}#{}", moved.domain, moved.from);
+            if moved.from.is_empty() || anchor(&moved.from) != moved.from {
+                problems.push(format!("{at}: not an id as a name gives one"));
+            }
+            if !froms.insert((&moved.domain, &moved.from)) {
+                problems.push(format!("{at}: listed twice"));
+            }
+            let Some(ids) = live.ids.get(moved.domain.as_str()) else {
+                problems.push(format!("{at}: no domain has the slug {:?}", moved.domain));
+                continue;
+            };
+            if ids.contains(&moved.from) {
+                problems.push(format!("{at}: its page still has that id of its own"));
+            }
+            if !ids.contains(&moved.to) {
+                problems.push(format!("{at}: its page has no id {:?}", moved.to));
+            }
+        }
+    }
+}
+
+/// Reads the list. A tree without the file has no old address.
+///
+/// # Errors
+///
+/// Why it cannot be read.
+pub fn load(root: &Path) -> Result<Redirects, String> {
+    match fs::read_to_string(root.join(FILE)) {
+        Ok(text) => {
+            toml::from_str(&text).map_err(|e| format!("{FILE}: {}", one_line(&e.to_string())))
+        }
+        Err(e) if e.kind() == ErrorKind::NotFound => Ok(Redirects::default()),
+        Err(e) => Err(format!("{FILE}: {e}")),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const LIST: &str = r#"
+[[entry]]
+from = "0-salt-and-void"
+face = "salt-and-void"
+legacy_seq = 0
+
+[[entry]]
+from = "0-isobar"
+face = "isobar"
+legacy_seq = 0
+
+[[station]]
+from = 0
+station = "banishing"
+
+[[station]]
+from = 1
+station = "strength"
+
+[[fragment]]
+domain = "hub"
+from = "pass-1-the-body"
+to = "pass-1-the-vayus"
+"#;
+
+    fn list(text: &str) -> Redirects {
+        toml::from_str(text).unwrap()
+    }
+
+    fn live() -> Live<'static> {
+        Live {
+            entries: ["salt-and-void", "isobar", "fresh"].into(),
+            stations: ["banishing", "strength", "conjunction"].into(),
+            ids: [(
+                "hub",
+                ["the-apex", "pass-1-the-vayus", "banishing"]
+                    .map(str::to_owned)
+                    .into(),
+            )]
+            .into(),
+        }
+    }
+
+    /// The one problem that a change to the list makes.
+    fn problem(from: &str, to: &str) -> String {
+        assert_eq!(LIST.matches(from).count(), 1, "{from}");
+        let problems = list(&LIST.replace(from, to)).problems(&live());
+        assert_eq!(problems.len(), 1, "{problems:?}");
+        problems.into_iter().next().unwrap()
+    }
+
+    #[test]
+    fn castings_at_one_station_may_share_its_old_number() {
+        let list = list(LIST);
+        assert_eq!(list.problems(&live()), Vec::<String>::new());
+        assert_eq!(list.entry("isobar").unwrap().path(), "/entries/0-isobar/");
+        assert!(list.entry("fresh").is_none());
+        assert_eq!(
+            list.station("strength").unwrap().path(),
+            "/wheel/stations/1/"
+        );
+        assert!(list.station("conjunction").is_none());
+        assert_eq!(
+            list.bookmarks("hub", "pass-1-the-vayus")
+                .collect::<Vec<_>>(),
+            ["pass-1-the-body"]
+        );
+        assert_eq!(list.bookmarks("east", "pass-1-the-vayus").count(), 0);
+    }
+
+    #[test]
+    fn an_old_entry_keeps_its_number_and_leads_to_a_published_face() {
+        assert!(
+            problem(
+                "face = \"isobar\"\nlegacy_seq = 0",
+                "face = \"isobar\"\nlegacy_seq = 7"
+            )
+            .contains("as 7-isobar")
+        );
+        assert!(
+            problem(
+                "from = \"0-isobar\"\nface = \"isobar\"",
+                "from = \"0-lost\"\nface = \"lost\""
+            )
+            .contains("no published entry has the face \"lost\"")
+        );
+        assert!(
+            problem(
+                "from = \"0-isobar\"\nface = \"isobar\"\nlegacy_seq = 0",
+                "from = \"86400-isobar\"\nface = \"isobar\"\nlegacy_seq = 86400"
+            )
+            .contains("no second of a day")
+        );
+        assert!(
+            problem(
+                "from = \"0-isobar\"\nface = \"isobar\"\nlegacy_seq = 0",
+                "from = \"3-salt-and-void\"\nface = \"salt-and-void\"\nlegacy_seq = 3"
+            )
+            .contains("an entry has one")
+        );
+    }
+
+    #[test]
+    fn an_old_address_never_takes_a_live_one() {
+        let mut live = live();
+        live.entries.insert("0-isobar");
+        live.stations.insert("1");
+        let problems = list(LIST).problems(&live);
+        assert_eq!(problems.len(), 2, "{problems:?}");
+        assert!(problems[0].contains("a published entry has that address"));
+        assert!(problems[1].contains("a station's page has that address"));
+    }
+
+    #[test]
+    fn every_old_station_number_leads_to_one_station_with_a_page() {
+        assert!(problem("station = \"strength\"", "station = \"lost\"").contains("\"lost\""));
+        assert!(problem("station = \"strength\"", "station = \"banishing\"").contains("has one"));
+        assert!(problem("from = 1\n", "from = 2\n").contains("the station 1 is not listed"));
+        assert!(problem("from = 1\n", "from = 0\n").contains("listed twice"));
+    }
+
+    #[test]
+    fn an_old_bookmark_leads_to_a_live_id_and_shadows_none() {
+        assert!(problem("domain = \"hub\"", "domain = \"lost\"").contains("no domain"));
+        assert!(problem("pass-1-the-body", "banishing").contains("id of its own"));
+        assert!(problem("pass-1-the-vayus", "pass-2-alchemy").contains("no id"));
+        assert!(problem("pass-1-the-body", "Pass 1").contains("as a name gives one"));
+    }
+
+    #[test]
+    fn a_key_the_list_does_not_have_is_refused() {
+        let extra = LIST.replacen("legacy_seq = 0", "legacy_seq = 0\nnumber = 0", 1);
+        assert!(toml::from_str::<Redirects>(&extra).is_err());
+        assert!(toml::from_str::<Redirects>("[[address]]\nfrom = \"a\"\n").is_err());
+    }
+
+    #[test]
+    fn a_tree_without_the_list_has_no_old_address() {
+        let root = tempfile::tempdir().unwrap();
+        let list = load(root.path()).unwrap();
+        assert!(list.entries.is_empty() && list.stations.is_empty() && list.fragments.is_empty());
+    }
+}

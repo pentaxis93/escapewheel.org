@@ -1,0 +1,415 @@
+# The addresses the site served before the Map and the Thread were parted
+# (ADR 0034), each leading to the page it named. The list is closed once the
+# cutover is published: a working published since has the address of its face,
+# a new station the address of its slug, and neither ever moves.
+
+# Each entry's old address. Its feed item keeps that address as its ID, and
+# the old number as the second of the day it was published.
+
+[[entry]]
+from = "0-salt-and-void"
+face = "salt-and-void"
+legacy_seq = 0
+
+[[entry]]
+from = "0-isobar"
+face = "isobar"
+legacy_seq = 0
+
+[[entry]]
+from = "0-azimuth"
+face = "azimuth"
+legacy_seq = 0
+
+[[entry]]
+from = "1-panthera"
+face = "panthera"
+legacy_seq = 1
+
+[[entry]]
+from = "1-marrow"
+face = "marrow"
+legacy_seq = 1
+
+[[entry]]
+from = "1-quick"
+face = "quick"
+legacy_seq = 1
+
+[[entry]]
+from = "2-datum-zero"
+face = "datum-zero"
+legacy_seq = 2
+
+[[entry]]
+from = "2-calx"
+face = "calx"
+legacy_seq = 2
+
+[[entry]]
+from = "3-tide-basin"
+face = "tide-basin"
+legacy_seq = 3
+
+[[entry]]
+from = "3-diastole"
+face = "diastole"
+legacy_seq = 3
+
+[[entry]]
+from = "3-gossamer"
+face = "gossamer"
+legacy_seq = 3
+
+[[entry]]
+from = "4-meniscus"
+face = "meniscus"
+legacy_seq = 4
+
+[[entry]]
+from = "4-lamina"
+face = "lamina"
+legacy_seq = 4
+
+[[entry]]
+from = "5-nadir"
+face = "nadir"
+legacy_seq = 5
+
+[[entry]]
+from = "5-efflux"
+face = "efflux"
+legacy_seq = 5
+
+[[entry]]
+from = "6-cupel"
+face = "cupel"
+legacy_seq = 6
+
+[[entry]]
+from = "6-interval"
+face = "interval"
+legacy_seq = 6
+
+[[entry]]
+from = "7-athanor"
+face = "athanor"
+legacy_seq = 7
+
+[[entry]]
+from = "7-tincture"
+face = "tincture"
+legacy_seq = 7
+
+[[entry]]
+from = "7-tryst"
+face = "tryst"
+legacy_seq = 7
+
+[[entry]]
+from = "8-thermal"
+face = "thermal"
+legacy_seq = 8
+
+[[entry]]
+from = "8-camber"
+face = "camber"
+legacy_seq = 8
+
+[[entry]]
+from = "9-unison"
+face = "unison"
+legacy_seq = 9
+
+[[entry]]
+from = "9-perfusion"
+face = "perfusion"
+legacy_seq = 9
+
+[[entry]]
+from = "9-sinew"
+face = "sinew"
+legacy_seq = 9
+
+[[entry]]
+from = "10-diaphane"
+face = "diaphane"
+legacy_seq = 10
+
+# Each station's old number, and the station by its slug.
+
+[[station]]
+from = 0
+station = "banishing"
+
+[[station]]
+from = 1
+station = "strength"
+
+[[station]]
+from = 2
+station = "calcination"
+
+[[station]]
+from = 3
+station = "prana"
+
+[[station]]
+from = 4
+station = "dissolution"
+
+[[station]]
+from = 5
+station = "apana"
+
+[[station]]
+from = 6
+station = "separation"
+
+[[station]]
+from = 7
+station = "samana"
+
+[[station]]
+from = 8
+station = "udana"
+
+[[station]]
+from = 9
+station = "vyana"
+
+[[station]]
+from = 10
+station = "sunnata"
+
+[[station]]
+from = 11
+station = "chanda"
+
+[[station]]
+from = 12
+station = "animitta"
+
+[[station]]
+from = 13
+station = "viriya"
+
+[[station]]
+from = 14
+station = "appanihita"
+
+[[station]]
+from = 15
+station = "citta"
+
+[[station]]
+from = 16
+station = "vimamsa"
+
+[[station]]
+from = 17
+station = "epoche"
+
+[[station]]
+from = 18
+station = "prohairesis"
+
+[[station]]
+from = 19
+station = "apatheia"
+
+[[station]]
+from = 20
+station = "tonos"
+
+[[station]]
+from = 21
+station = "ataraxia"
+
+[[station]]
+from = 22
+station = "prosoche"
+
+[[station]]
+from = 23
+station = "andreia"
+
+[[station]]
+from = 24
+station = "tawba"
+
+[[station]]
+from = 25
+station = "himma"
+
+[[station]]
+from = 26
+station = "zuhd"
+
+[[station]]
+from = 27
+station = "dhikr"
+
+[[station]]
+from = 28
+station = "samt"
+
+[[station]]
+from = 29
+station = "sabr"
+
+[[station]]
+from = 30
+station = "fana"
+
+[[station]]
+from = 31
+station = "yaqin"
+
+[[station]]
+from = 32
+station = "kamacchanda"
+
+[[station]]
+from = 33
+station = "saddha"
+
+[[station]]
+from = 34
+station = "byapada"
+
+[[station]]
+from = 35
+station = "viriya-bala"
+
+[[station]]
+from = 36
+station = "thina-middha"
+
+[[station]]
+from = 37
+station = "sati"
+
+[[station]]
+from = 38
+station = "uddhacca-kukkucca"
+
+[[station]]
+from = 39
+station = "samadhi"
+
+[[station]]
+from = 40
+station = "vicikiccha"
+
+[[station]]
+from = 41
+station = "panna"
+
+[[station]]
+from = 42
+station = "the-gap-between-breaths"
+
+[[station]]
+from = 43
+station = "iccha"
+
+[[station]]
+from = 44
+station = "the-gap-between-thoughts"
+
+[[station]]
+from = 45
+station = "jnana"
+
+[[station]]
+from = 46
+station = "the-gap-between-actions"
+
+[[station]]
+from = 47
+station = "kriya"
+
+[[station]]
+from = 48
+station = "ain"
+
+[[station]]
+from = 49
+station = "tzimtzum"
+
+[[station]]
+from = 50
+station = "ain-soph"
+
+[[station]]
+from = 51
+station = "shefa"
+
+[[station]]
+from = 52
+station = "ain-soph-aur"
+
+[[station]]
+from = 53
+station = "yesod"
+
+[[station]]
+from = 54
+station = "wu"
+
+[[station]]
+from = 55
+station = "jing"
+
+[[station]]
+from = 56
+station = "qi"
+
+[[station]]
+from = 57
+station = "shen"
+
+# The Hub's old passes, as bookmarks to them were written. The first held the
+# five vāyus and the first half of Alchemy; it leads to the vāyus. The Apex and
+# every station keep the ids they had.
+
+[[fragment]]
+domain = "hub"
+from = "pass-1-the-body"
+to = "pass-1-the-vayus"
+
+[[fragment]]
+domain = "hub"
+from = "pass-2-the-mind"
+to = "pass-3-the-mind"
+
+[[fragment]]
+domain = "hub"
+from = "pass-3-agency"
+to = "pass-4-agency"
+
+[[fragment]]
+domain = "hub"
+from = "pass-4-the-heart-will"
+to = "pass-5-the-heart-will"
+
+[[fragment]]
+domain = "hub"
+from = "pass-5-unshakable-power"
+to = "pass-6-unshakable-power"
+
+[[fragment]]
+domain = "hub"
+from = "pass-6-the-pulse"
+to = "pass-7-the-pulse"
+
+[[fragment]]
+domain = "hub"
+from = "pass-7-emergence"
+to = "pass-8-emergence"
+
+[[fragment]]
+domain = "hub"
+from = "pass-8-the-bridge"
+to = "pass-9-the-bridge"

@@ -18,6 +18,7 @@ pub mod package;
 pub mod preview;
 pub mod publish;
 pub mod radicle;
+pub mod redirects;
 pub mod render;
 pub mod served;
 pub mod song;
