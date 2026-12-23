@@ -54,6 +54,8 @@ Any face is a point in a five-dimensional space. Mix freely across axes, pairing
 
 On the fifth axis, the carrier belongs to the lineage's grammar as much as its line and color do, so ask first how the lineage itself would hold the mark. One form may carry several parts of the mark, and a part can live inside another's form. *Tally* along the rim, and *Station* as bare ticks round it, are what a dial offers first, since a dial is already a ring of marks: take them where the archetype's own medium marks that way, and reach further into the lineage's grammar everywhere else.
 
+Evocative channels, the sixth dimension in `SKILL.md`, are orthogonal to all five axes here, and `SKILL.md`'s *Evocative Channels: The Face Receives* says how each is found and judged. Every bracketed tag a recipe or idiom below names, a time tag such as `[day_in_year]`, `[h24]`, or `[unix_ms]` and a received one alike, is an example: confirm its name, units, and range in `listDataTags` at build time.
+
 ---
 
 ## Visual Lineages
@@ -125,7 +127,7 @@ On the fifth axis, the carrier belongs to the lineage's grammar as much as its l
 - **Pujie Recipe:**
   - The sky bands: a stack of `addParametricShape` sectors in lapis, rust, and black, their boundaries placed at a latitude's horizon.
   - The zodiac ring: an `addArcLayer` set off-center, turned by `automations.transform.rotation` with a custom pivot.
-  - The moon: a native circle with a `combineShapes` phase mask driven by `[moon_days]`; the sun a gilded native disc on the hour hand.
+  - The moon: a native circle with a `combineShapes` phase mask driven by the live lunar-phase tag from `listDataTags` (for example, `[moon_days]`); the sun a gilded native disc on the hour hand.
   - Gilt numerals in our alphabet's Roman and Arabic forms.
 
 #### 9. Orreries & Planetarium Clocks
@@ -184,7 +186,7 @@ On the fifth axis, the carrier belongs to the lineage's grammar as much as its l
 - **Essence:** The white-dial longcase clocks of the provincial English and Scottish makers: a painted iron dial, Arabic minutes and Roman hours in black, painted spandrels of the four seasons or of flowers and birds, and the arch's rolling moon, two painted moons crossing a landscape and a sky.
 - **Composition:** A square below and an arch above; the time in the square, the moon in the arch, painted corners framing both.
 - **Pujie Recipe:**
-  - The arch: a moon disc as a `dynamicElement` whose rotation follows `[moon_days]`, seen through an arched `layerOp: mask` with the two humps (the hemispheres) cut by `combineShapes`.
+  - The arch: a moon disc as a `dynamicElement` whose rotation follows the live lunar-phase tag from `listDataTags` (for example, `[moon_days]`), seen through an arched `layerOp: mask` with the two humps (the hemispheres) cut by `combineShapes`.
   - The spandrels: `addLayersFromSvg` corner paintings in soft enamel paint tones.
   - The ground: warm painted white (`#F1EBDD`) with a craquelure `effectOp: pattern`.
 
@@ -357,7 +359,7 @@ On the fifth axis, the carrier belongs to the lineage's grammar as much as its l
 - **Composition:** Regulator-like: a large dial with Roman hours, a seconds subdial below, the power reserve's fan above.
 - **Pujie Recipe:**
   - The beat: a seconds hand in a `dynamicElement` stepping twice a second, rotation `Math.floor(L / 500) * 3`.
-  - The power reserve: a fan hand bound to `[bat_w]`, the watch's own reserve.
+  - The power reserve: a fan hand bound to the watch's own reserve, its tag from `listDataTags` (for example, `[bat_w]`).
   - Silvered dial with a fine grain, gold-bound case ring, blued-steel spade hands.
 
 #### 38. Railroad Pocket Watches & the Hunter Case
@@ -379,7 +381,7 @@ On the fifth axis, the carrier belongs to the lineage's grammar as much as its l
 - **Essence:** The dive watch's elapsed-time bezel with its lume pip at zero; fat lume plots and broad sword, arrow, and snowflake hands; the sandwich dial, a lume layer showing through numerals cut from the dial above; the field watch's 24-hour inner ring and broad arrow.
 - **Composition:** A heavy bezel framing a black or deep blue dial; the lume forms the whole reading in the dark.
 - **Pujie Recipe:**
-  - The bezel: a 60-minute `index` ring with a triangle pip, turned by a `tapAction` from `listTapActions` where the catalog offers a step, or set to the hour.
+  - The bezel: a 60-minute `index` ring with a triangle pip, set to the hour; where it turns, its ticks are drawn in a `dynamicElement` turned by a live time or received-channel expression.
   - The sandwich: a dial plate with the numerals cut out by `combineShapes: subtract` over a glowing lume plate.
   - Ambient keeps the lume plate alone, glowing pale green or blue.
 
@@ -387,17 +389,17 @@ On the fifth axis, the carrier belongs to the lineage's grammar as much as its l
 - **Essence:** The chronograph's subdials and its scales: the tachymeter round the bezel, the telemeter for the distance of thunder or a gun, the pulsometer for a heartbeat counted over fifteen beats, the snail scale spiraling in; the racing dials of the 1960s and 70s, panda and reverse panda, orange and racing green.
 - **Composition:** Two or three subdials (tricompax or bicompax), an outer scale, the central seconds hand long and colored.
 - **Pujie Recipe:**
-  - The pulsometer: a scale ring whose pointer is bound to `[lst_heart]`, so the heart's own rate reads on the scale.
-  - Subdials: native rings with `index` ticks and small `watchHand`s or `dynamicElement`s bound to `[steps]` or `[bat_w]`.
+  - The pulsometer: a scale ring whose pointer is bound to the live heart-rate tag from `listDataTags` (for example, `[lst_heart]`), so the heart's own rate reads on the scale.
+  - Subdials: native rings with `index` ticks, each with its small hand in a `dynamicElement` bound to a live received tag from `listDataTags` (for example, the day's raw steps `[steps]`, or the watch's reserve `[bat_w]`).
   - The snail: a spiral `addShapeLayerFromPath` with fine graduations.
 
 #### 42. Complications: Perpetual Calendar & Moonphase
 - **Essence:** The grand complications made legible: a perpetual calendar's subdials for day, date, month, and leap year, a retrograde date fan, and the moonphase, two gold moons on a lapis or aventurine disc with gold stars, rising through a humped aperture.
 - **Composition:** A balanced constellation of subdials around the center, the moon at six.
 - **Pujie Recipe:**
-  - The moonphase: a disc with two moons in a `dynamicElement`, rotation `([moon_days] / 29.53) * 180`, seen through an aperture cut by `combineShapes`.
+  - The moonphase: a disc with two moons in a `dynamicElement` driven by the live lunar-phase tag from `listDataTags` (for example, a rotation of `([moon_days] / 29.53) * 180` where the tag gives days since the new moon), seen through an aperture cut by `combineShapes`.
   - The retrograde date: the Retrograde idiom on a fan from 1 to 31.
-  - Subdials: `complication` slots or native rings bound to date tags from `listDataTags`.
+  - Subdials: native rings in `dynamicElement`s bound to live date, calendar, celestial, or weather tags from `listDataTags`.
 
 ### VIII. Electric, Digital & Contemporary Time
 
@@ -412,7 +414,7 @@ On the fifth axis, the carrier belongs to the lineage's grammar as much as its l
 #### 44. LED & LCD Digital Watches
 - **Essence:** The red LED watch of the early 1970s, its numerals lit on demand by a button; the LCD watches and calculator watches of the 1980s, olive-gray segments, micro-labels, and bar graphs.
 - **Composition:** A structured instrument fascia: framed bays, status bars, crisp numeric readouts.
-- **Pujie Recipe:** Olive-gray LCD (`#9BA88D`) with dark ink segments, or a black glass ground with red LED segments (`#FF2A1A`) lit on wake by `animation` and on a `tapAction` from `listTapActions`; `dynamicElement` bars bound to live tags (steps, battery, heart rate, seconds); crisp hairline borders.
+- **Pujie Recipe:** Olive-gray LCD (`#9BA88D`) with dark ink segments, or a black glass ground with red LED segments (`#FF2A1A`) lit on wake by `animation`; `dynamicElement` bars bound to live tags from `listDataTags` (for example, the day's raw steps, the watch's battery, heart rate, the weather, or the seconds); crisp hairline borders.
 
 #### 45. Typographic Dials & Word Clocks
 - **Essence:** Time told in type: the Swiss typographic dial, oversized grotesque numerals on a strict grid; the word clock, a grid of letters lighting the phrase of the time; the digital-display pocket watch's rolling numerals.
@@ -456,16 +458,22 @@ Hard-won Pujie / Wear OS Watch Face Format recipes that turn technical constrain
 - **Ground-Split Index Polarity:** On horizon-split, day-and-night, or two-toned dials, divide hour indices into two `index` elements (`hourPositions` split by ground zone) so markers flip cleanly between dark ink over a pale ground and pale ivory over a deep one, each marker crisp on its own ground.
 - **Boolean Cutouts & Mask Apertures:** Subtract abstracted sigil primitives from a matte dial plate (`combineShapes: subtract`) or clip moving color/pattern subsurfaces beneath a `layerOp: mask` aperture so the sigil lives purely in negative space and light.
 - **Wake/Sleep Threshold Morphing:** Use element `animation` properties (`target: "custom"`, `customPose.*`, `easing`) so key structural elements physically glide, expand, or align as the watch wakes from ambient into interactive mode.
-- **Live-Signal & Conjunction Kinetics:** Bind subtle motion or opacity shifts to `[lst_heart]`, `[steps]`, `[bat_w]`, `[moon_days]`, or `[wthr_is_day]`, or align fragmented geometry across `watchHand` elements so a hidden form completes itself cleanly at specific hours.
+- **Evocative-Channel Bindings, Found at Build Time:** Bind the channels the watch offers into the dial's own lineage and material language inside `dynamicElement`s. By family, for example:
+  - *Atmosphere and weather:* weather tags from `listDataTags` (for example, daylight `[wthr_is_day]`, or whatever condition, temperature, wind, or sky tags Pujie offers) shift palette warmth, the opacity of a cloud or mist, a glaze's tint, or a barometric or thermal needle.
+  - *The sky and the moon:* lunar or solar tags from `listDataTags` (for example, `[moon_days]` or a phase-fraction tag) turn a rolling moon disc, cut a phase aperture, or drive a tidal scale; the tag's range and units, once confirmed, shape its expression.
+  - *The body:* signals from `listDataTags` (for example, `[lst_heart]`, or the day's raw `[steps]`) pace an ember's pulse, move a pulsometer's needle, or build a day's trace.
+  - *The watch's reserve:* its reserve tag from `listDataTags` (for example, `[bat_w]`) drives a chronometer's up-and-down fan or an unwinding spring.
+- **Wrist-Motion Response:** Where Pujie's live catalogs offer the wrist's tilt, bind restrained shifts (a glint crossing guilloché or a bevel, a slight parallax between crystal and dial plate, a meniscus settling) within a narrow travel, so that the motion meets `SKILL.md`'s gyroscope test.
+- **Conjunction Kinetics:** Align fragmented geometry across `watchHand` elements so a hidden form completes itself cleanly at specific hours.
 - **Local Time & Expressions:**
   - Local milliseconds of the day are `([unix_ms] + [tmzn_off_min_dst] * 60000) % 86400000`, written **L** throughout this atlas. `[h24]`, `[m]`, `[s]`, `[ms]`, `[day_in_year]`, and `[days_in_year]` are also live.
   - Expressions take `Math.`-prefixed functions alone (`Math.floor`, `Math.min`/`Math.max` of exactly two arguments, `Math.sin`, `Math.atan2`, `Math.pow`, `Math.PI`, and their kin), `%`, and the ternary. Expressions work on single numbers: branching is the ternary's, true and false are `1` and `0`, and every function carries its `Math.` prefix.
   - `automations.transform.translateX` moves a layer across as `translateY` moves it up and down; read both, with their units, from `getLayerPropertySpecs` before the first build.
-  - Automations run in a `dynamicElement` or a `complication`.
+  - Automations run in a `dynamicElement`.
 - **Lagged Echo (the Hand's Recent Phases):** As a watchmaker's stroboscope shows a balance in its successive positions, duplicate a plain native line hand into several `watchHand` elements of the same speed. Pre-rotate each one's layer by its lag (`transformLayer(rotateBy: -lag)` about `0, 0`), or author the line at that angle, since a `watchHand` takes its rotation from time alone. Step `style.strokeOpacity` down along the fan, so that the hand shows its last moments as a fan of sharp phases.
 - **Bounded & Consumed Time (Retrograde, Burn, Seasonal Plates):**
   - **Retrograde:** a plain native line in a `dynamicElement` turns by `automations.transform.rotation` = `A * (L % T) / T - A / 2`, its pivot pinned with `transformLayer(rotationCenterX/Y)`. The modulo's wrap is the snap home.
   - **Burning trail:** `addArcLayer` rings (stroke-only) are consumed in sequence by `automations.arc.sweepAngle` from **L**, clamped with nested `Math.min`/`Math.max`. Angles run from 0 at 3 o'clock to 270 at 12, and `arc.partAngle` stays at or above the sweep. The spent span is dim, the live span bright, and the front a native circle.
-  - **Seasonal plates:** twelve plate elements turn by rotation past an `"hour24"` hand: six day plates to sunrise + *k*·D/6 and six night plates to sunset + *k*·(24 h − D)/6, for *k* = 0 to 5, wrapped over the day. D is the day's length, a sinusoid on `[day_in_year]` at a latitude the build fixes: sunrise and sunset are computed from it, and `[wthr_is_day]` is the one live daylight signal.
+  - **Seasonal plates:** twelve plate elements turn by rotation past an `"hour24"` hand: six day plates to sunrise + *k*·D/6 and six night plates to sunset + *k*·(24 h − D)/6, for *k* = 0 to 5, wrapped over the day. D is the day's length, a sinusoid on `[day_in_year]` at a latitude the build fixes: sunrise and sunset are computed from it, or taken from live sunrise and sunset tags where `listDataTags` offers them in units an angle can be made from, and a live daylight Boolean (for example, `[wthr_is_day]`) chooses between the day and the night plates.
 - **Diurnal Accumulation & Sweep:** After the watchman's clock, stages appear one by one through the day, each a native ring or arc whose `style.strokeOpacity` steps on at its hour, and the dial is full at the day's end. At a set hour H, `scaleX`/`scaleY` sweep it to bare ground, and each day begins fresh. The thresholds and the sweep follow one expression, `(L - H * 3600000 + 86400000) % 86400000`, so they stay in step at rollover.
 - **Live Gnomon Shadow:** A plain native line in a `dynamicElement`, its base pinned with `transformLayer(rotationCenterX/Y)`, turns by `automations.transform.rotation` with the sun's hour angle from **L**, and lengthens by `automations.transform.scaleY` toward dawn and dusk. One expression of local time drives both, so the shadow points away from the sun and is shortest at noon.
