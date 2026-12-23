@@ -929,18 +929,25 @@ fn statistics_rows(out: &mut String, pages: &[StatisticsRow]) -> Result<(), Stri
     let mut ids = BTreeMap::new();
     for row in pages {
         let id = statistics_row_id(&row.path);
-        if let Some(first) = ids.insert(id.clone(), &row.path) {
-            return Err(format!(
-                "Statistics: {first} and {} have the same row id {id}",
-                row.path
-            ));
+        let old = row.former.as_deref().map(statistics_row_id);
+        for id in std::iter::once(&id).chain(&old) {
+            if let Some(first) = ids.insert(id.clone(), &row.path) {
+                return Err(format!(
+                    "Statistics: {first} and {} have the same row id {id}",
+                    row.path
+                ));
+            }
         }
         let former = row.former.as_ref().map_or_else(String::new, |path| {
             format!(" data-former=\"{}\"", escape(path))
         });
+        // A bookmark to the row under the page's former address finds it.
+        let old = old.map_or_else(String::new, |id| {
+            format!("<span id=\"{}\"></span>", escape(&id))
+        });
         let _ = writeln!(
             out,
-            "<tr id=\"{}\" data-addresses=\"{}\"{former}><th scope=\"row\"><a href=\"{}\">{}</a></th><td data-count=\"rotations\"></td><td data-count=\"witnesses\"></td></tr>",
+            "<tr id=\"{}\" data-addresses=\"{}\"{former}><th scope=\"row\">{old}<a href=\"{}\">{}</a></th><td data-count=\"rotations\"></td><td data-count=\"witnesses\"></td></tr>",
             escape(&id),
             escape(&row.addresses),
             escape(&row.href),
@@ -5477,6 +5484,19 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             &format!("<h1><a href=\"{to}\">{}</a></h1>\n", escape(title)),
             Some(&format!("{}\n", station_md(title, to))),
         )?;
+    }
+    // A page shared before it moved names the card it had then, at the old
+    // address: the entry's present card answers there. The preview has none.
+    if !mode.preview {
+        for moved in &redirects.entries {
+            let (Some(name), Some(card)) = (&moved.card, entry_cards.get(moved.face.as_str()))
+            else {
+                continue;
+            };
+            let to = out.join("entries").join(&moved.from).join(name);
+            fs::copy(out.join(card.trim_start_matches('/')), &to)
+                .map_err(|e| one(format!("{}: {e}", to.display())))?;
+        }
     }
 
     let placed: Vec<Place<'_>> = places(parts).collect();

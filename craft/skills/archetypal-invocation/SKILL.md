@@ -122,8 +122,10 @@ whatever becomes of its station, and it never changes once given.
 
 A working is cast when its `stage` first leaves `forming`, and it is
 numbered then. Whichever act changes that stage numbers it, in the same
-write. Where `thread` already stands, keep it. Else pull, and give the
-number after the highest that any folder holds:
+write. Where `thread` already stands and its commit is pushed, keep it.
+Where that commit is not pushed yet, the number is only proposed: go on from
+the push below. Else pull, and give the number after the highest that any
+folder holds:
 
 ```bash
 git pull --rebase --autostash
@@ -141,7 +143,15 @@ git push
 
 Where the push is refused, another writer reached GitHub first. Pull the
 same way. Where another folder now holds the same number, take the number
-after the highest again, commit it, and push. Where GitHub cannot be
+after the highest again and put it in the commit that waits, so that the
+number given up is never pushed, then push:
+
+```bash
+git commit --amend --no-edit -- workings/<casting>/working.toml
+git push
+```
+
+Where GitHub cannot be
 reached, the number waits: leave `stage` at `forming`, name the number on
 the closing's `Waits:` line, and say so in one line. The next gathering
 gives it.

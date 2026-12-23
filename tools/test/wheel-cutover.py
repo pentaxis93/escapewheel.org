@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Compares the site published before the wheel-architecture cutover with a
 render of the site after it: every old entry and station address still reaches
-its page, every old bookmark on a page of the Wheel still stands, and every
-item of the feed keeps its ID, its publication instant, and its place.
+its page, every old bookmark on a page of the Wheel or to a page's row in
+Statistics still stands, every share card an entry named is still served, and
+every item of the feed keeps its ID, its publication instant, and its place.
 
   wheel-cutover.py snapshot --source OLD_SOURCE --pages OLD_PAGES --out MANIFEST
   wheel-cutover.py compare --manifest MANIFEST --render CANDIDATE [--read LIST]
@@ -26,7 +27,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
-FORMAT = 1
+FORMAT = 2
 ATOM = "{http://www.w3.org/2005/Atom}"
 OLD_ENTRY = re.compile(r"/entries/(\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)/")
 OLD_STATION = re.compile(r"/wheel/stations/(\d+)/")
@@ -60,7 +61,9 @@ class Page(HTMLParser):
         self.scripts = []
         self.ids = []
         self.marks = []  # ("id" | "href", value) within <main>, in order
-        self.rows = []  # each Statistics row: its addresses, then every word
+        self.rows = []  # each Statistics row: its addresses, every word, its ids
+        self.cards = []
+        self.in_row = False
         self.in_main = False
         self.feed(text)
         self.close()
@@ -77,6 +80,8 @@ class Page(HTMLParser):
             self.refreshes.append(target.group(1) if target else "")
         if tag == "meta" and a.get("name", "").lower() == "robots":
             self.robots.append(a.get("content", ""))
+        if tag == "meta" and a.get("property") == "og:image":
+            self.cards.append(a.get("content", ""))
         if tag == "script" and "src" in a:
             self.scripts.append(a["src"])
         if "id" in a:
@@ -88,9 +93,14 @@ class Page(HTMLParser):
         if tag == "tr" and "data-addresses" in a:
             words = [word for name, value in a.items()
                      if name.startswith("data-") for word in value.split()]
-            self.rows.append((a["data-addresses"].split(), words))
+            self.rows.append((a["data-addresses"].split(), words, []))
+            self.in_row = True
+        if self.in_row and "id" in a:
+            self.rows[-1][2].append(a["id"])
 
     def handle_endtag(self, tag):
+        if tag == "tr":
+            self.in_row = False
         if tag == "main":
             self.in_main = False
 
@@ -113,6 +123,11 @@ class Page(HTMLParser):
             if match:
                 found[value] = match.group(1)
         return found
+
+    def row(self, address):
+        """The ids of the Statistics row of the page at an address."""
+        return [one for addresses, _, ids in self.rows if addresses[:1] == [address]
+                for one in ids]
 
     def following(self, bookmark, stations):
         """The stations that stand after `bookmark`, in the page's order."""
@@ -251,6 +266,23 @@ def differ(what, problems, **sides):
             problems.append(f"{what} {one}: not in the {' or the '.join(absent)}")
 
 
+def snapshot_row(site, path, problems):
+    """The id of a page's row in Statistics, which a bookmark may name."""
+    statistics = site.page("/statistics/")
+    ids = statistics.row(path) if statistics else []
+    if len(ids) != 1:
+        problems.append(f"/statistics/: the row of {path} has the ids {ids}, and needs one")
+    return ids[0] if ids else ""
+
+
+def snapshot_card(site, origin, path, page, problems):
+    """The share card an entry's page names, by its path."""
+    card = page.cards[0].removeprefix(origin) if len(page.cards) == 1 else ""
+    if not card.startswith("/") or not site.has(card[1:]):
+        problems.append(f"{path}: its card {page.cards} is not served")
+    return card
+
+
 def snapshot_entries(source, site, problems):
     origin, items = feed_items(site, problems)
     facts = {path.parent.name: toml(path)
@@ -298,6 +330,8 @@ def snapshot_entries(source, site, problems):
             "path": path, "face": face, "legacy_seq": number, "id": item["id"],
             "published": item["published"], "updated": item["updated"],
             "audio": item["audio"], "bookmarks": page.bookmarks(),
+            "card": snapshot_card(site, origin, path, page, problems),
+            "row": snapshot_row(site, path, problems),
         })
     return origin, entries
 
@@ -351,7 +385,8 @@ def snapshot_stations(source, site, origin, problems):
         if site.twin(path) is None:
             problems.append(f"station {number}: no {twin_of(path)}")
         stations.append({"path": path, "station": slug, "domain": domain,
-                         "bookmarks": page.bookmarks()})
+                         "bookmarks": page.bookmarks(),
+                         "row": snapshot_row(site, path, problems)})
     for one in twice([station["station"] for station in stations]):
         problems.append(f"station {one}: two old addresses lead to it")
     return stations, kept
@@ -515,20 +550,26 @@ def compare_feed(site, manifest, problems, notes):
                                 f"{old['updated']!r}: only a later day at the same second "
                                 "is a correction")
     known = {old["id"] for old in manifest["entries"]}
+    moved = {f"{origin}{target_of(old)}": old["id"] for old in manifest["entries"]}
     order = [item["id"] for item in items if item["id"] in known]
     if order != [old["id"] for old in manifest["entries"] if old["id"] in by_id]:
         problems.append("feed: the old items stand in another order")
     for item in items:
         if item["id"] in known:
             continue
-        if item["id"] != item["html"] or OLD_ENTRY.fullmatch(item["id"].removeprefix(origin)):
+        if item["html"] in moved or item["id"] in moved:
+            first = moved.get(item["html"]) or moved[item["id"]]
+            problems.append(f"feed: {item['id']!r} is a second item for the entry of {first!r}")
+        elif item["id"] != item["html"] or OLD_ENTRY.fullmatch(item["id"].removeprefix(origin)):
             problems.append(f"feed: the new item {item['id']!r} is not its entry's address")
         else:
             notes.append(f"{item['id'].removeprefix(origin)}: new in the feed")
 
 
-def compare_indexes(site, origin, moved, problems):
-    """That the indexes list each canonical address, and no old one."""
+def compare_indexes(site, manifest, moved, problems):
+    """That the indexes list each canonical address, and no old one, and that
+    a bookmark to an old row of Statistics finds the page's row."""
+    origin = manifest["origin"]
     sitemap = site.need("sitemap.xml")
     try:
         locations = [loc.text or "" for loc in ET.fromstring(sitemap).iter(
@@ -555,10 +596,14 @@ def compare_indexes(site, origin, moved, problems):
         problems.append("/statistics/: missing from the render")
         return
     for old, new in moved:
-        rows = [addresses[0] for addresses, words in statistics.rows
+        rows = [addresses[0] for addresses, words, _ in statistics.rows
                 if addresses and old in words]
         if rows != [new]:
             problems.append(f"/statistics/: {old} is counted in the rows {rows}, not in {new}'s alone")
+    for record in [*manifest["entries"], *manifest["stations"]]:
+        new, one = target_of(record), record["row"]
+        if statistics.ids.count(one) != 1 or one not in statistics.row(new):
+            problems.append(f"/statistics/#{one}: does not lead to the row of {new}")
 
 
 def compare(manifest, site, problems, notes):
@@ -569,10 +614,13 @@ def compare(manifest, site, problems, notes):
         moved.append((old, new))
         compare_alias(site, origin, old, new, problems)
         compare_target(site, origin, record, new, problems)
+        if "card" in record and not site.has(record["card"][1:]):
+            problems.append(f"{record['card']}: the card {old} was shared with is missing "
+                            "from the render")
     for record in manifest["pages"]:
         compare_page(site, origin, record, problems)
     compare_feed(site, manifest, problems, notes)
-    compare_indexes(site, origin, moved, problems)
+    compare_indexes(site, manifest, moved, problems)
 
 
 def report(problems, done):

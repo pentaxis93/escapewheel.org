@@ -38,6 +38,10 @@ pub struct MovedEntry {
     /// The number that address began with. It is the second of the day at
     /// which the entry's feed item says it was published.
     pub legacy_seq: u32,
+    /// The file name of the share card it last had there, as
+    /// `card-<hash>.png`. A page shared before the cutover names it, so the
+    /// entry's card is served there too.
+    pub card: Option<String>,
 }
 
 /// A station whose page was addressed by its number.
@@ -56,7 +60,7 @@ pub struct MovedFragment {
     /// The domain, by its slug.
     pub domain: String,
     pub from: String,
-    /// The id on the same page that `from` leads to.
+    /// The id of the pass on the same page that `from` leads to.
     pub to: String,
 }
 
@@ -69,6 +73,8 @@ pub struct Live<'a> {
     pub stations: BTreeSet<String>,
     /// The ids on each domain's page, by the domain's slug.
     pub ids: BTreeMap<&'a str, BTreeSet<String>>,
+    /// Those of them that are a pass's.
+    pub passes: BTreeMap<&'a str, BTreeSet<String>>,
 }
 
 impl MovedEntry {
@@ -137,6 +143,13 @@ impl Redirects {
                 problems.push(format!(
                     "{at}: its legacy_seq {} is no second of a day",
                     moved.legacy_seq
+                ));
+            }
+            if let Some(card) = &moved.card
+                && !is_card(card)
+            {
+                problems.push(format!(
+                    "{at}: its card {card:?} is not named as card-<hash>.png"
                 ));
             }
             if !froms.insert(&moved.from) {
@@ -210,11 +223,26 @@ impl Redirects {
             if ids.contains(&moved.from) {
                 problems.push(format!("{at}: its page still has that id of its own"));
             }
-            if !ids.contains(&moved.to) {
-                problems.push(format!("{at}: its page has no id {:?}", moved.to));
+            // The page gives a former id beside a pass's heading alone.
+            if !live
+                .passes
+                .get(moved.domain.as_str())
+                .is_some_and(|passes| passes.contains(&moved.to))
+            {
+                problems.push(format!("{at}: its page has no pass {:?}", moved.to));
             }
         }
     }
+}
+
+/// Whether a file is named as the render names a card: by the first twelve
+/// hex digits of its SHA-256.
+fn is_card(name: &str) -> bool {
+    name.strip_prefix("card-")
+        .and_then(|rest| rest.strip_suffix(".png"))
+        .is_some_and(|hash| {
+            hash.len() == 12 && hash.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+        })
 }
 
 /// Reads the list. A tree without the file has no old address.
@@ -276,6 +304,11 @@ to = "pass-1-the-vayus"
                 ["the-apex", "pass-1-the-vayus", "banishing"]
                     .map(str::to_owned)
                     .into(),
+            )]
+            .into(),
+            passes: [(
+                "hub",
+                ["the-apex", "pass-1-the-vayus"].map(str::to_owned).into(),
             )]
             .into(),
         }
@@ -341,6 +374,28 @@ to = "pass-1-the-vayus"
     }
 
     #[test]
+    fn an_old_card_is_named_by_its_bytes() {
+        let named = |card: &str| {
+            let list = list(&LIST.replacen(
+                "legacy_seq = 0",
+                &format!("legacy_seq = 0\ncard = \"{card}\""),
+                1,
+            ));
+            list.problems(&live())
+        };
+        assert_eq!(named("card-0123456789ab.png"), Vec::<String>::new());
+        for card in [
+            "card.png",
+            "card-0123456789AB.png",
+            "../card-0123456789ab.png",
+        ] {
+            let problems = named(card);
+            assert_eq!(problems.len(), 1, "{card}: {problems:?}");
+            assert!(problems[0].contains("is not named as"), "{problems:?}");
+        }
+    }
+
+    #[test]
     fn an_old_address_never_takes_a_live_one() {
         let mut live = live();
         live.entries.insert("0-isobar");
@@ -363,7 +418,9 @@ to = "pass-1-the-vayus"
     fn an_old_bookmark_leads_to_a_live_id_and_shadows_none() {
         assert!(problem("domain = \"hub\"", "domain = \"lost\"").contains("no domain"));
         assert!(problem("pass-1-the-body", "banishing").contains("id of its own"));
-        assert!(problem("pass-1-the-vayus", "pass-2-alchemy").contains("no id"));
+        assert!(problem("pass-1-the-vayus", "pass-2-alchemy").contains("no pass"));
+        // A station's id is on the page, and takes no former one.
+        assert!(problem("to = \"pass-1-the-vayus\"", "to = \"banishing\"").contains("no pass"));
         assert!(problem("pass-1-the-body", "Pass 1").contains("as a name gives one"));
     }
 

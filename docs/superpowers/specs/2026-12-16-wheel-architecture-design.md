@@ -343,6 +343,7 @@ One checked file records the retired entry and station addresses:
 from = "0-salt-and-void"
 face = "salt-and-void"
 legacy_seq = 0
+card = "card-f6495cc8326b.png"   # the share card it had there
 
 [[station]]
 from = 0
@@ -360,7 +361,12 @@ station. In particular, `#pass-1-the-body` leads to the first of the two
 replacement passes, the vāyus. Redirects stay out of search, the sitemap,
 the generated Statistics list, and `llms.txt`.
 
-Each canonical entry row claims the former address alongside its own.
+A page shared before the cutover names its share card at the old address, so
+the entry's present card is served there too, under the old name (entered on
+December 23, 2026, from the outside review of the build).
+
+Each canonical entry row claims the former address alongside its own, and
+keeps the id of its old row, which a bookmark may name.
 Station rows also claim the old station addresses. The renderer and
 `site/statistics.js` distinguish former addresses from the kept face in
 the address list. The Statistics collector keeps counting as before.

@@ -29,7 +29,7 @@ git sparse-checkout set "/workings/$working/working.toml" \
 git checkout --quiet
 test -f "workings/$working/working.toml" || {
   echo "take-entry: no working.toml for $working" >&2; exit 1; }
-for field in 'station = "[a-z0-9-]+"' 'thread = [1-9][0-9]*'; do
-  grep -Eq "^$field[[:space:]]*(#.*)?\$" "workings/$working/working.toml" || {
-    echo "take-entry: $working's working.toml gives no ${field%% *}" >&2; exit 1; }
+for field in 'station[[:space:]]*=[[:space:]]*"[a-z0-9-]+"' 'thread[[:space:]]*=[[:space:]]*[1-9][0-9]*'; do
+  grep -Eq "^[[:space:]]*$field[[:space:]]*(#.*)?\$" "workings/$working/working.toml" || {
+    echo "take-entry: $working's working.toml gives no ${field%%[*}" >&2; exit 1; }
 done

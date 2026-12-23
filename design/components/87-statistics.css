@@ -12,4 +12,7 @@
 .statistics tbody th a { padding-block: var(--space-1); }
 .statistics tbody th { font-weight: var(--font-weight-medium); }
 .statistics-part { display: block; color: var(--color-ink-quiet); font-size: var(--type-label); }
-.statistics tr:target { box-shadow: inset 3px 0 0 var(--color-accent); }
+/* A row's former id stands under its padding: the margin brings the whole
+   row into view. */
+.statistics tbody th > span[id] { scroll-margin-top: var(--space-3); }
+.statistics tr:is(:target, :has(:target)) { box-shadow: inset 3px 0 0 var(--color-accent); }

@@ -1671,6 +1671,16 @@ fn an_old_address_leads_to_a_page_that_is_there() {
             "panthera",
         ),
         (format!("{entry_moved}{entry_moved}"), "0-salt-and-void"),
+        (
+            format!("{entry_moved}card = \"card.png\"\n"),
+            "is not named as card-<hash>.png",
+        ),
+        // A station's id takes no former one: the page gives those beside a
+        // pass's heading.
+        (
+            "[[fragment]]\ndomain = \"hub\"\nfrom = \"clear\"\nto = \"clearing\"\n".to_owned(),
+            "its page has no pass \"clearing\"",
+        ),
         // Strength has no page of its own.
         (
             "[[station]]\nfrom = 1\nstation = \"strength\"\n".to_owned(),

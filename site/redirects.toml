@@ -4,142 +4,170 @@
 # a new station the address of its slug, and neither ever moves.
 
 # Each entry's old address. Its feed item keeps that address as its ID, and
-# the old number as the second of the day it was published.
+# the old number as the second of the day it was published. `card` is the
+# share card it had there, which pages shared before the cutover still name.
 
 [[entry]]
 from = "0-salt-and-void"
 face = "salt-and-void"
 legacy_seq = 0
+card = "card-f6495cc8326b.png"
 
 [[entry]]
 from = "0-isobar"
 face = "isobar"
 legacy_seq = 0
+card = "card-c3276f96ff88.png"
 
 [[entry]]
 from = "0-azimuth"
 face = "azimuth"
 legacy_seq = 0
+card = "card-4ab2c99829bb.png"
 
 [[entry]]
 from = "1-panthera"
 face = "panthera"
 legacy_seq = 1
+card = "card-564f9e4c4f03.png"
 
 [[entry]]
 from = "1-marrow"
 face = "marrow"
 legacy_seq = 1
+card = "card-58781c1399b0.png"
 
 [[entry]]
 from = "1-quick"
 face = "quick"
 legacy_seq = 1
+card = "card-cf91bcab904e.png"
 
 [[entry]]
 from = "2-datum-zero"
 face = "datum-zero"
 legacy_seq = 2
+card = "card-7e378190d5d0.png"
 
 [[entry]]
 from = "2-calx"
 face = "calx"
 legacy_seq = 2
+card = "card-eee0657c9469.png"
 
 [[entry]]
 from = "3-tide-basin"
 face = "tide-basin"
 legacy_seq = 3
+card = "card-a02a4be889a8.png"
 
 [[entry]]
 from = "3-diastole"
 face = "diastole"
 legacy_seq = 3
+card = "card-ddadc650e530.png"
 
 [[entry]]
 from = "3-gossamer"
 face = "gossamer"
 legacy_seq = 3
+card = "card-9c8800895451.png"
 
 [[entry]]
 from = "4-meniscus"
 face = "meniscus"
 legacy_seq = 4
+card = "card-b280d3bc7220.png"
 
 [[entry]]
 from = "4-lamina"
 face = "lamina"
 legacy_seq = 4
+card = "card-39f11a2a695e.png"
 
 [[entry]]
 from = "5-nadir"
 face = "nadir"
 legacy_seq = 5
+card = "card-dc232153de24.png"
 
 [[entry]]
 from = "5-efflux"
 face = "efflux"
 legacy_seq = 5
+card = "card-e54aa1e5af97.png"
 
 [[entry]]
 from = "5-cradle"
 face = "cradle"
 legacy_seq = 5
+card = "card-c5720a0768be.png"
 
 [[entry]]
 from = "6-cupel"
 face = "cupel"
 legacy_seq = 6
+card = "card-b5f44af76d72.png"
 
 [[entry]]
 from = "6-interval"
 face = "interval"
 legacy_seq = 6
+card = "card-3ba298850114.png"
 
 [[entry]]
 from = "7-athanor"
 face = "athanor"
 legacy_seq = 7
+card = "card-68daccba6233.png"
 
 [[entry]]
 from = "7-tincture"
 face = "tincture"
 legacy_seq = 7
+card = "card-cf7f5ed7fa4b.png"
 
 [[entry]]
 from = "7-tryst"
 face = "tryst"
 legacy_seq = 7
+card = "card-1ebcda78c5fe.png"
 
 [[entry]]
 from = "8-thermal"
 face = "thermal"
 legacy_seq = 8
+card = "card-dd4a9306af6a.png"
 
 [[entry]]
 from = "8-camber"
 face = "camber"
 legacy_seq = 8
+card = "card-106ca962b4cf.png"
 
 [[entry]]
 from = "9-unison"
 face = "unison"
 legacy_seq = 9
+card = "card-5ad070e38de9.png"
 
 [[entry]]
 from = "9-perfusion"
 face = "perfusion"
 legacy_seq = 9
+card = "card-9ae4879acf15.png"
 
 [[entry]]
 from = "9-sinew"
 face = "sinew"
 legacy_seq = 9
+card = "card-f1e486bbad97.png"
 
 [[entry]]
 from = "10-diaphane"
 face = "diaphane"
 legacy_seq = 10
+card = "card-2a1364e49e0a.png"
 
 # Each station's old number, and the station by its slug.
 

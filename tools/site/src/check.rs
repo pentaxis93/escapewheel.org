@@ -2043,6 +2043,13 @@ fn live<'a>(parts: &'a [Part], entries: &'a [(Entry, Option<Face>)]) -> Live<'a>
                 (part.slug.as_str(), ids)
             })
             .collect(),
+        passes: parts
+            .iter()
+            .map(|part| {
+                let passes = part.facts.passes.iter().map(Pass::anchor).collect();
+                (part.slug.as_str(), passes)
+            })
+            .collect(),
     }
 }
 

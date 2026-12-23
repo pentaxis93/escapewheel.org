@@ -12,8 +12,9 @@ printf 'It clears again.\n' > workings/trial-2/entry/function.md
 printf 'SECRET-OPAL\n' > workings/trial-2/private-field-notes.md
 # A station's slug can be of several words, and a folder can lack its
 # metadata, or hold a working that is not cast and so has no Thread number.
+# TOML leaves the spaces about a key and its value to the writer.
 mkdir -p workings/the-long-trial/entry workings/bare/entry workings/forming/entry
-printf 'station = "the-long-trial"\nthread = 7 # cast\n' > workings/the-long-trial/working.toml
+printf 'station="the-long-trial"\n  thread  =7 # cast\n' > workings/the-long-trial/working.toml
 for each in the-long-trial bare forming; do
   printf 'It charges.\n' > "workings/$each/entry/function.md"
 done

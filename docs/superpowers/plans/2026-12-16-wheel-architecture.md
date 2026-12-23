@@ -361,8 +361,8 @@ destination, and `target/bin/site check` with the rebuilt tool pass. Map reorder
   and the specimen.
   Show derived coordinates of unpopulated stations, remove Coming soon,
   and preserve the wheel's Map-ordered adjacency. Lead each song to the
-  next entry with a song by its face address, in the same order as today's
-  link.
+  next entry with a song by its face address, by the same rule as today's
+  link: the Wheel's own order, which is now the new Map's.
 - [ ] Point the dial at the highest-Thread published stationed working
   and name the latest published working in its key even when apart.
   Render `/wheel/thread/` and its twin from published entries sorted

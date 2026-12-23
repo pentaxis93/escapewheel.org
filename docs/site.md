@@ -1427,9 +1427,10 @@ Until the Map and the Thread were parted, an entry's address held its
 station's number and its face, as `/entries/9-unison/`, a station's page was
 at its number, as `/wheel/stations/9/`, and a pass of the Hub was at the id
 its name then gave. `site/redirects.toml` lists each with what it leads to:
-an `[[entry]]` by its face, with the `legacy_seq` its feed item keeps, a
-`[[station]]` by its slug, and a `[[fragment]]`, an old id on a domain's page,
-by the id that took its place.
+an `[[entry]]` by its face, with the `legacy_seq` its feed item keeps and the
+`card` it was last shared with there, a `[[station]]` by its slug, and a
+`[[fragment]]`, an old id on a domain's page, by the id of the pass that took
+its place.
 
 At each former address the render writes a page that leads on to the present
 one: by a small script, `site/redirect.js`, which keeps the bookmark the
@@ -1437,7 +1438,9 @@ address was opened with, and without scripts by the page's own refresh. It
 names the present page as its canonical address, asks not to be indexed, and
 stands in no search record, sitemap, or list. Its Markdown twin is a link to
 the present twin. An old id stays on its domain's page, beside the pass that
-took its place.
+took its place, and the id of a page's old row in Statistics stays in its row.
+An entry's present share card is also served under the old card's name, so
+that a page shared before the cutover keeps its picture.
 
 An entry's feed item keeps its former address as its `<id>`, so that a feed
 reader that already showed it does not show it again, and links the present
@@ -1446,7 +1449,8 @@ its `<id>`.
 
 The list is closed: a page published since has an address that nothing in the
 Map moves. `site check` refuses a line that leads to no published page, an
-address listed twice or held by a page, and a former id its page still has.
+address listed twice or held by a page, a card not named by its bytes, a former
+id its page still has, and one that leads to anything but a pass.
 
 ## The colophon
 

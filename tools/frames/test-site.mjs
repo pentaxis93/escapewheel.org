@@ -610,6 +610,34 @@ window.ready = true;
   rekeyed.pages[face] = rekeyed.pages["/faces/unison/"];
   if (entry !== "/entries/9-unison/") delete rekeyed.pages["/entries/9-unison/"];
   if (face !== "/faces/unison/") delete rekeyed.pages["/faces/unison/"];
+  {
+    // From the cutover on, a page has counts under both its addresses, and
+    // its row holds their sum, an entry's or a station's.
+    const both = structuredClone(pages);
+    const counted = both.pages["/entries/9-unison/"];
+    for (const address of ["/entries/unison/", "/wheel/stations/3/", "/wheel/stations/prana/"]) both.pages[address] = structuredClone(counted);
+    const summed = await serve(rendered, {
+      mounts,
+      routes: { [pagesUrl]: () => ["application/json", JSON.stringify(both)] },
+    });
+    const p = await full.newPage();
+    await p.goto(`${summed.origin}${statisticsUrl}#page-entries-9-unison`);
+    await settled(p, "statistics", "set");
+    const row = address => p.locator(`[data-list="pages"] tr[data-former="${address}"]`)
+      .evaluate(row => [row.dataset.addresses.split(" ")[0], ...[...row.querySelectorAll("td[data-count]")].map(cell => cell.firstChild?.textContent.trim())].join());
+    const [unison, prana] = [await row("/entries/9-unison/"), await row("/wheel/stations/3/")];
+    const paths = (await table(p, "pages")).map(row => row[0]);
+    check(unison === "/entries/unison/,78,31" && prana === "/wheel/stations/prana/,60,24" && !paths.includes("/entries/9-unison/") && !paths.includes("/wheel/stations/3/"),
+      `Statistics sums the counts of a page's two addresses in its one row (${unison}; ${prana})`);
+    const found = await p.evaluate(() => {
+      const row = document.getElementById(location.hash.slice(1))?.closest("tr");
+      const box = row?.getBoundingClientRect();
+      return row ? [row.dataset.addresses.split(" ")[0], box.top >= 0 && box.bottom <= innerHeight, getComputedStyle(row).boxShadow !== "none"].join() : "none";
+    });
+    check(found === "/entries/unison/,true,true", `a bookmark to a page's old row in Statistics shows its row, marked (${found})`);
+    await p.close();
+    summed.close();
+  }
   const site = await serve(rendered, {
     mounts,
     routes: { [pagesUrl]: () => ["application/json", JSON.stringify(rekeyed)] },
@@ -1948,12 +1976,15 @@ window.ready = true;
   check(lost.length === 0, `each leads in one step to a page that is there (${lost.join("; ") || "all"})`);
   for (const [from, to] of [
     ["/entries/0-isobar/#formulation", "/entries/isobar/#formulation"],
+    ["/entries/2-calx/#song", "/entries/calx/#song"],
+    ["/entries/1-marrow/#lyrics", "/entries/marrow/#lyrics"],
     ["/entries/9-unison/", "/entries/unison/"],
     ["/wheel/stations/3/", "/wheel/stations/prana/"],
   ]) {
     await p.goto(`${site.origin}/wheel/`);
     await p.goto(`${site.origin}${from}`);
     await p.waitForURL(`${site.origin}${to}`, { timeout: SETTLE_MS });
+    check(await p.evaluate(() => !location.hash || !!document.getElementById(location.hash.slice(1))), `${from} finds its place on ${to}`);
     await p.goBack();
     check(new URL(p.url()).pathname === "/wheel/", `${from} reaches ${to}, and going back leaves both (${p.url()})`);
   }

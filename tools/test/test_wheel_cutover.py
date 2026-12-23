@@ -92,6 +92,14 @@ def station(slug, page):
     return f'<li id="{slug}"><a href="/wheel/stations/{page}/">{slug}</a></li>'
 
 
+def card(path):
+    return f'<meta property="og:image" content="{ORIGIN}{path}">'
+
+
+def row_id(address):
+    return "page-" + address.strip("/").replace("/", "-")
+
+
 def squall(to):
     return {"id": "/entries/0-squall/", "to": to, "song": SONG,
             "published": "2026-12-06T00:00:00Z", "updated": "2026-12-06T00:00:00Z"}
@@ -119,11 +127,16 @@ def old_pages():
     }
     for slug, ids in (("0-squall", '<h2 id="song">Song</h2>'), ("1-ember", "")):
         files[f"entries/{slug}/index.html"] = html(
-            f"/entries/{slug}/", ids + '<h2 id="formulation">Formulation</h2>')
+            f"/entries/{slug}/", ids + '<h2 id="formulation">Formulation</h2>',
+            card(f"/entries/{slug}/card-0123.png"))
         files[f"entries/{slug}/index.md"] = "# An entry\n"
+        files[f"entries/{slug}/card-0123.png"] = "a card"
     for number in range(4):
         files[f"wheel/stations/{number}/index.html"] = html(f"/wheel/stations/{number}/", "")
         files[f"wheel/stations/{number}/index.md"] = "# A station\n"
+    files["statistics/index.html"] = html("/statistics/", "<table>" + "".join(
+        f'<tr id="{row_id(old)}" data-addresses="{old}"><td></td></tr>'
+        for old in MOVED) + "</table>")
     return files
 
 
@@ -147,7 +160,8 @@ def new_render():
         + "".join(f"<url><loc>{ORIGIN}{to}</loc></url>" for to in MOVED.values()) + "</urlset>",
         "llms.txt": "".join(f"- [a page]({ORIGIN}{to}index.md)\n" for to in MOVED.values()),
         "statistics/index.html": html("/statistics/", "<table>" + "".join(
-            f'<tr data-addresses="{to}" data-former="{old}"><td></td></tr>'
+            f'<tr id="{row_id(to)}" data-addresses="{to}" data-former="{old}">'
+            f'<td><span id="{row_id(old)}"></span></td></tr>'
             for old, to in MOVED.items()) + "</table>"),
         "wheel/index.html": html("/wheel/", '<h2 id="station-not-yet-known">Open</h2>'),
         "wheel/index.md": "# The Wheel\n",
@@ -171,6 +185,8 @@ def new_render():
             '<meta name="robots" content="noindex">'
             '<script src="/assets/redirect-0123.js"></script>')
         files[f"{old[1:]}index.md"] = f"[Moved]({to})\n"
+        if to.startswith("/entries/"):
+            files[f"{old[1:]}card-0123.png"] = "the present card"
         ids = '<h2 id="song">Song</h2>' if to == "/entries/squall/" else ""
         if to.startswith("/entries/"):
             ids += '<h2 id="formulation">Formulation</h2>'
@@ -320,6 +336,42 @@ class Cutover(unittest.TestCase):
         def change(files):
             files["feed.xml"] = feed([ember("/entries/ember/"), ember("/entries/ember/")])
         self.refused(change, "/entries/0-squall/: missing from the feed", "two items have the id")
+
+    def test_an_entry_has_one_item_whatever_its_id(self):
+        def change(files):
+            files["feed.xml"] = files["feed.xml"].replace("<entry>", feed([
+                ember("/entries/ember/") | {"id": "/entries/ember/"},
+            ]).split(f"<id>{ORIGIN}/</id>")[1].removesuffix("</feed>") + "<entry>", 1)
+        self.refused(change, f"'{ORIGIN}/entries/ember/' is a second item for the entry of "
+                             f"'{ORIGIN}/entries/1-ember/'")
+
+    def test_a_card_shared_from_an_old_address_is_still_served(self):
+        def change(files):
+            del files["entries/1-ember/card-0123.png"]
+        self.refused(change, "/entries/1-ember/card-0123.png: the card /entries/1-ember/ "
+                             "was shared with is missing")
+
+    def test_the_snapshot_needs_each_entrys_card(self):
+        pages = old_pages()
+        del pages["entries/1-ember/card-0123.png"]
+        code, out = self.snapshot(pages=pages)
+        self.assertEqual(code, 1, out)
+        self.assertIn("/entries/1-ember/: its card", out)
+
+    def test_a_bookmark_to_an_old_row_of_statistics_finds_the_pages_row(self):
+        def lost(files):
+            files["statistics/index.html"] = files["statistics/index.html"].replace(
+                '<span id="page-entries-1-ember"></span>', "")
+        self.refused(lost, "/statistics/#page-entries-1-ember: does not lead to the row of "
+                           "/entries/ember/")
+
+        def astray(files):
+            files["statistics/index.html"] = files["statistics/index.html"].replace(
+                "page-wheel-stations-1", "x").replace(
+                "page-wheel-stations-2", "page-wheel-stations-1").replace(
+                'id="x"', 'id="page-wheel-stations-2"')
+        self.refused(astray, "/statistics/#page-wheel-stations-1: does not lead to the row of "
+                             "/wheel/stations/calcination/")
 
     def test_a_correction_moves_updated_by_whole_days_alone(self):
         def corrected(files):

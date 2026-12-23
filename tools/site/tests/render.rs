@@ -8960,7 +8960,7 @@ fn moved() -> tempfile::TempDir {
     common::write(
         s.path(),
         "site/redirects.toml",
-        "[[entry]]\nfrom = \"2-nadir\"\nface = \"nadir\"\nlegacy_seq = 2\n\n[[entry]]\nfrom = \"1-datum-zero\"\nface = \"datum-zero\"\nlegacy_seq = 1\n\n[[station]]\nfrom = 0\nstation = \"banishing\"\n\n[[fragment]]\ndomain = \"hub\"\nfrom = \"pass-1-the-first\"\nto = \"pass-1-the-body\"\n",
+        "[[entry]]\nfrom = \"2-nadir\"\nface = \"nadir\"\nlegacy_seq = 2\ncard = \"card-0123456789ab.png\"\n\n[[entry]]\nfrom = \"1-datum-zero\"\nface = \"datum-zero\"\nlegacy_seq = 1\n\n[[station]]\nfrom = 0\nstation = \"banishing\"\n\n[[fragment]]\ndomain = \"hub\"\nfrom = \"pass-1-the-first\"\nto = \"pass-1-the-body\"\n",
     );
     s
 }
@@ -9002,6 +9002,29 @@ fn a_former_address_leads_to_its_page_and_is_in_no_index() {
     }
 }
 
+/// A page shared before it moved names the card it had at its old address,
+/// where the entry's present card answers. An entry whose old card is not
+/// given has none there, and the preview, which draws none, copies none.
+#[test]
+fn a_card_shared_before_its_page_moved_is_still_served() {
+    let s = moved();
+    let out = s.path().join("out");
+    rendered(s.path(), &out, false);
+    let (_, now) = card_of(&out, "entries/nadir/index.html");
+    let old = fs::read_to_string(out.join("entries/2-nadir/card-0123456789ab.png")).unwrap();
+    assert_eq!(old, now);
+    let files = |dir: &str| fs::read_dir(out.join(dir)).unwrap().count();
+    assert_eq!(files("entries/2-nadir"), 3);
+    assert_eq!(files("entries/1-datum-zero"), 2);
+    let preview = s.path().join("preview");
+    rendered(s.path(), &preview, true);
+    assert!(
+        !preview
+            .join("entries/2-nadir/card-0123456789ab.png")
+            .exists()
+    );
+}
+
 /// The counts of a page that moved are its own with those of the address it
 /// had, which Statistics gives beside it.
 #[test]
@@ -9020,6 +9043,26 @@ fn statistics_counts_a_former_address_with_its_page() {
             )),
             "{page}"
         );
+    }
+    // A bookmark to a row, by the former address or the present, finds it.
+    for (id, old, address) in [
+        (
+            "page-entries-nadir",
+            "page-entries-2-nadir",
+            "/entries/nadir/",
+        ),
+        (
+            "page-wheel-stations-banishing",
+            "page-wheel-stations-0",
+            "/wheel/stations/banishing/",
+        ),
+    ] {
+        let row = &elements(&page, &format!("<tr id=\"{id}\""), "tr")[0];
+        assert!(
+            row.contains(&format!("<span id=\"{old}\"></span><a href=\"{address}\"")),
+            "{row}"
+        );
+        assert_eq!(page.matches(&format!("id=\"{old}\"")).count(), 1, "{page}");
     }
     // A page that never moved has none, and no row is a former address's.
     assert!(
