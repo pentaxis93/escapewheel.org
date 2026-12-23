@@ -85,7 +85,10 @@ Two of the reference's clauses choose what is written before any of it is
 worded, so the clauses are applied in this order.
 
 1. From the sources, list the episodes of the wear, with each absence
-   or miss the operator noticed among them.
+   or miss the operator noticed among them, and each pondering: what
+   came up as they thought the working over is an episode, the pondering
+   its occasion by clause A, and what of the working it turned on its
+   bearing.
 2. By clause C, find for each what of the working the operator said it
    bore on. The link is in the operator's words, in an observation or an
    interview answer, and those words alone supply it.

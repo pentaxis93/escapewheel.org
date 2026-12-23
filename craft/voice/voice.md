@@ -50,8 +50,14 @@ added it before the site held a song, for the reason the clause gives.
 The site speaks as an observer, one step back from the work. That distance
 is respect: the work is real, it affects people, it is complex and
 sometimes dangerous, and it needs method and objectivity. The observer's
-own experience is a risk, which procedure corrects. This is the operator's
-decision of 3 December 2026.
+own body is the laboratory: what is experienced there is what is observed,
+with a scientist's precision and discipline, and it is recorded in the
+Field notes alone. The risk lies in what would be concluded from it. This
+is the operator's decision of 3 December 2026. The laboratory is theirs of
+23 December 2026, given as a help to the writing of the notes; set here by
+the liaison's reading, which the operator may correct, it supersedes the
+stance's sentence that the observer's own experience is a risk, which
+procedure corrects.
 
 ## The general clauses
 
@@ -154,8 +160,9 @@ The untested is called untested, and a nil result is recorded as one.
 ### 8. Everything rests on something
 
 A term of a lineage rests on its source, a fact of form on the face's code,
-and a quotation on its text, word for word. A coinage of the site's own
-rests on nothing outside it, and is marked as the site's.
+a quotation on its text, word for word, and what the observer felt or
+thought on the observer. A coinage of the site's own rests on nothing
+outside it, and is marked as the site's.
 
 - Reason: a reader can check what rests on something (for a lineage's
   term, escapewheel.org's record of 30 November 2026 on the glossary's
@@ -216,7 +223,8 @@ closes each sentence in a level voice. Warmth comes from what is shown. *Checked
 mark.*
 
 - Reason: promotion speaks to a reader and claims an effect, which
-  clauses 1 and 4 already settle; a face shown live carries its own
+  clauses 1 and 4 already settle, and a name or a link larger than its
+  thought promotes as praise does; a face shown live carries its own
   warmth.
 - Passes: the colophon: "No image stands in for a face."
 - Fails, made up: "The most beautiful watch faces ever made. Get yours
@@ -419,16 +427,14 @@ with the procedure, at `craft/glossary/glossary-pass/SKILL.md`.
 
 ## The Field notes
 
-The notes are a participant-observer's, in the first person: what was
-seen, felt, and done.
+The notes are the laboratory's record, a participant-observer's, in the
+first person: what was seen, felt, thought, and done.
 
-The stance's sentence that the observer's own experience is a risk gives
-way here; every clause holds. In the notes the experience is the record,
-and it is stated plainly as the observer's. The risk lies in what would
-be concluded from it, a cause, an effect, or a verdict, and the notes
-leave each of those unspoken. Clause 4 holds here as everywhere, and its
-"an impression is told as felt" comes, in the notes, to this: an
-impression is stated plainly as what was felt. This is the operator's
+Every clause holds. The experience is the record, and it is stated
+plainly as the observer's; what would be concluded from it, a cause, an
+effect, or a verdict, the notes leave unspoken. Clause 4's "an impression
+is told as felt" comes, in the notes, to this: an impression is stated
+plainly as what was felt. This is the operator's
 decision of 7 December 2026: their experience is theirs to state, and a
 report of what they felt is a report of the observer, which says nothing
 of what a face or a song does.
@@ -465,10 +471,13 @@ something was looked for, or the observer's own attention gone
 elsewhere, the face seldom looked at and the song barely heard. Noticed
 on its occasion, an absence is an observation like any other, and a
 miss the observer names as their own is told as plainly as anything
-they did, at the size they gave it. An occasion may be a whole day of
-the wear, and what a note made during the wear tells of that day is on
-its occasion. Speech that gathers occasions into a habit, with none of
-them given, is a summary, as a verdict on the wear is.
+they did, at the size they gave it. An occasion is what the observer
+was doing when the thing came to them. It may be a whole day of the
+wear, and what a note made during the wear tells of that day is on its
+occasion. It may be the pondering of the working itself: what came up
+as the observer thought the working over is told as that, and no other
+moment is asked of it. Speech that gathers occasions into a habit, with
+none of them given, is a summary, as a verdict on the wear is.
 
 - Reason for "where one was given": the operator's decision of 8
   December 2026: most observations come with nothing they were noticed
@@ -477,6 +486,11 @@ them given, is a summary, as a verdict on the wear is.
   the absences matter, above all the observer's own failure to pay
   attention, and a public record that drops that disclosure is less
   honest than the wear.
+- Reason for the pondering: the operator's account of 23 December 2026:
+  what came up as they thought a working over was set aside for being
+  tied to no moment, and it is to be kept, as what came up in pondering.
+- Passes, for the pondering: Tide Basin: "During the wear, I took Prāṇa
+  to be intimately connected to presence".
 - Passes, for the absence: Azimuth: "nothing special happened and there
   was nothing specific to notice—only an absence of constraint rather
   than anything present."
@@ -496,7 +510,12 @@ them given, is a summary, as a verdict on the wear is.
 It is told whole and unqualified. What the observer felt, saw, thought,
 and did is told on its occasion, with the observer as its subject, as
 plainly as any other fact of the wear. A likeness the observer reaches
-for is part of what was felt. A doubt stands where the observer states
+for, or a thing they are put in mind of, is part of what was felt. It
+rests on the observer, by clause 8, and is told at its own size, by
+clause 12: the thing as the thought held it, under its own name, and a
+link, if any, straight to that thing. Where a note goes on to say what a
+source says, that sentence rests on the source, and clauses 5 and 8 give
+its place in full. A doubt stands where the observer states
 one about what experience cannot give, a cause or a fact outside it, and
 there alone. The confidence is the method's: a participant-observer's
 report of their own experience is the record, and it ends where the
@@ -508,8 +527,21 @@ experience ends.
   leaves aside. It revises their decision of 3 December 2026, under which
   a feeling was told as something that arose, on its occasion, and was
   watched.
+- Reason for the size: the operator's decision of 23 December 2026: a
+  company's name and a link to its home page, beside a teaching the note
+  only touched, read as selling, and nothing on a page should strike its
+  reader so. The clauses were tuned and no rule added, since a rule would
+  catch the case, and it was how the clauses stood to each other that let
+  it through.
 - Passes: Thermal: "I caught myself composing a message engineered to
   pull a reaction."
+- Passes, for a thing brought to mind: Tryst: "I thought of E.J. Gold’s
+  *Practical Work on Self*." Tide Basin goes on to say what a book says
+  of one exercise, and gives the book's title, chapter, and pages.
+- Fails, for a thing brought to mind, described and not written out, so
+  that its names are not set down again: Gossamer, as it stood on
+  23 December 2026: a remembered use of a word, with a product's name,
+  its seller's, and a link to the seller's home page.
 - Fails: Diaphane, as it stood before its notes were written again: "As
   the mismatch dawned, upset rose alongside an impulse to defend the
   original plan and a sense that the working was broken for departing

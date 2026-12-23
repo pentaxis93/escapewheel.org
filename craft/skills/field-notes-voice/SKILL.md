@@ -37,18 +37,24 @@ Their speech holds nine kinds of thing.
 | In the speech | In the notes |
 | --- | --- |
 | Experience on an occasion: what was felt, seen, thought, done | Stated flat, the observer its subject, in the past tense. The body felt on an occasion is experience, and the body may be the sentence's subject, as the observer's: "my chest tightened". |
-| A softener on their own experience (almost, sort of, I guess, it seemed, a sense of) | Dropped where it weakens whether a feeling occurred, so the feeling stands as it was. An act not completed stays: "I almost cried" says that I did not. A likeness, or an image they reach for, is the report and stays; it describes the observer's state, and inside it too the observer is the one who feels, the working at most its setting. |
+| A softener on their own experience (almost, sort of, I guess, it seemed, a sense of) | Dropped where it weakens whether a feeling occurred, so the feeling stands as it was. An act not completed stays: "I almost cried" says that I did not. A likeness, an image they reach for, or a thing they are put in mind of, is the report and stays, at the size they held it, by clause B: the thing under its own name, and what their words went on to say a text says, with that text's place. It describes the observer's state, and inside it too the observer is the one who feels, the working at most its setting. |
 | An absence or a miss | Worded on its occasion as what was noticed, by clause A, as plainly and fully as any event; what they made of a miss is a reading. |
 | A doubt about what they cannot know | Kept as said, by clauses B and 7, and only where said. It stands on what the note keeps: a likeness or a coincidence the observer noticed, or a fact outside their experience. A doubt about a cut cause goes with the cause, and so does one whose only ground is a song or a face left beside what happened by the turn. |
-| A reading or a realization | Stated as the observer's thought on its occasion ("I saw that", "I took it for"), theirs alone, in the plain word they gave it wherever that word leaves cause unspoken, rather than a general truth in the site's voice: what they found odd stays odd. |
+| A reading or a realization | Stated as the observer's thought on its occasion ("I saw that", "I took it for"), which a pondering of the working is of itself, by clause A, theirs alone, in the plain word they gave it wherever that word leaves cause unspoken, rather than a general truth in the site's voice: what they found odd stays odd. |
 | Heat: curses, intensifiers, judgments | Dropped, and the feeling under it named plainly at its full strength. An impulse really felt is kept: "I was so angry I could have thrown the thing" becomes "I was furious, and wanted to throw it." What is plainly figure goes whole, and the plain words that name what was felt or done carry it alone, at the strength it was told: a milder figure and a stronger word each drift from it. |
 | Cause: the working produced something | Cut, and with it the state it claims to have changed, where the note would set that state just before what followed: a before and an after beside the working say the cause again. |
 | Effect: the working, the face or the song acts on the observer | Turned, where something of experience remains; cut where nothing does. |
 | Medicine: a condition, a symptom of one, its easing or healing | Cut whole, with every milder rewording of it. An ordinary sensation that comes and goes on its occasion is experience, and stays. |
 
 Speech in the habitual present ("this song always takes me there")
-becomes past only on an occasion the sources give. Without one it is a
-summary, and clause A sets it aside. A note made during the wear turns
+gathers occasions, and becomes past only on one the sources give. With
+none it is a summary, and clause A sets it aside. Speech that thinks the
+working over, in whatever tense ("it's the waiting, really, not the
+heat"), is a pondering, and its own occasion by clause A: it becomes the
+observer's thought, in the past, told as what came up in pondering
+("Thinking Kiln over, I took it for the waiting more than the heat"),
+with the day and the hour left as the sources leave them. A note made
+during the wear turns
 from present into past on its day, by clause A: "Today I keep forgetting
 the face" becomes "One day, I kept forgetting the face." An interview
 answer about a day of the wear stays in the past, on that day.
