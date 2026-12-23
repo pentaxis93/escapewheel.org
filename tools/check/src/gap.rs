@@ -250,4 +250,28 @@ mod tests {
                 .contains("salt")
         );
     }
+
+    #[test]
+    fn received_channels_are_device_data() {
+        // SENSOR_LIGHT is an arbitrary name under its prefix.
+        let xml = r#"<WatchFace><Scene><PartText><Text>[WEATHER.TEMPERATURE] [WEATHER.IS_DAY] [ACCELEROMETER_ANGLE_X] [SENSOR_LIGHT] [HEART_RATE] [BATTERY_PERCENT] [STEP_PERCENT] [ORBIT_COUNT]</Text></PartText></Scene></WatchFace>"#;
+        let r = check(xml, &coverage(), &BTreeSet::new()).unwrap();
+        for s in [
+            "WEATHER.TEMPERATURE",
+            "WEATHER.IS_DAY",
+            "ACCELEROMETER_ANGLE_X",
+            "SENSOR_LIGHT",
+            "HEART_RATE",
+            "BATTERY_PERCENT",
+            "STEP_PERCENT",
+        ] {
+            assert!(r.device_data.contains(s), "{s} is device data");
+            assert!(!r.sources.contains(s), "{s} is not a gap");
+        }
+        assert!(
+            r.sources.contains("ORBIT_COUNT"),
+            "a source neither covered nor device data is a gap"
+        );
+        assert!(!r.clear());
+    }
 }
