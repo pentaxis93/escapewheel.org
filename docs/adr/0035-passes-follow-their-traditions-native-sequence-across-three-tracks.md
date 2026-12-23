@@ -4,7 +4,7 @@ Date: 2026-12-16
 
 ## Status
 
-Accepted.
+Accepted, amended 2026-12-23.
 
 As of 19 December 2026, this decision is not yet carried out in the tree.
 `site/wheel/0-hub.toml` still holds the earlier Hub of 58 stations braided
@@ -44,6 +44,8 @@ reading. The Braid follows the three tracks replacing forced alternation.
 
 1. **The Apex stays a dyad.** Banishing (`clearing`) and Strength
    (`charging`) remain the Hub's unelaborated two-station Apex (`apex = true`).
+   Superseded by the operator's decision of 2026-12-23, as the amendment
+   below says.
 2. **Three tracks with emergent topology.** Every station in a pass declares
    `track = "clearing" | "charging" | "third-force"`. Stations appear in one
    ordered `[[pass.station]]` list per `[[pass]]` in their tradition's
@@ -51,6 +53,8 @@ reading. The Braid follows the three tracks replacing forced alternation.
    all three tracks. A station's track is the Wheel's provisional
    operational reading, revised through wear rather than asserted as
    doctrine of the source tradition.
+   Amended by the operator's decision of 2026-12-23, as the amendment
+   below says: a station may leave its track out.
 3. **Nine single-tradition passes on the Hub (№ 0–61).** Pass 1 holds the
    five *vāyus* whole (№ 2–6); Pass 2 holds full alchemy (*solve et
    coagula*, № 7–13, adding Conjunction, Fermentation, Distillation, and
@@ -71,6 +75,8 @@ reading. The Braid follows the three tracks replacing forced alternation.
    per row in Map order so each tradition's trajectory reads visually,
    collapsing below `721px` to one sequential column with inline track marks
    and labels. The Apex renders as a two-column dyad.
+   Amended by the operator's decision of 2026-12-23, as the amendment
+   below says.
 
 ## Consequences
 
@@ -85,3 +91,47 @@ reading. The Braid follows the three tracks replacing forced alternation.
   the glossary's guard.
 - Revising a station's track after wear is a one-line edit in
   `site/wheel/*.toml` with zero URL, directory, or tag churn.
+
+## Amendment
+
+Amended 2026-12-23, to record the operator's decision of that day (16:39Z),
+which supersedes point 1. An integration of a group of stations is a
+station of its own on the Map. The first closes the opening pair, Banishing
+and Strength. Each pass may later have one, where it is found helpful.
+
+Reason: such a station exists, or could exist, by structural exigence. It
+gathers what is already there, and each group of stations is a complete
+small working. It is the Wheel's own to add.
+
+Not chosen: an integration as a working that spans several stations and has
+no place on the Map, which would have kept the opening pair a pair and every
+station's number where it is. The cost taken: the opening group becomes
+three, and the number of every later station moves up by one.
+
+The operator left four things open, to see what the first casting shows:
+what such a station is, whether it holds a chord of its own and how large,
+its name, and its track. No record, source, check, or page settles one of
+them or stands in for it.
+
+The points above are read with the decision as follows. The rest of the
+decision of 2026-12-16 stands.
+
+- **Point 1.** `apex = true` marks the Hub's opening group. It opens with
+  its pair, Banishing (`clearing`) and Strength (`charging`), and stations
+  may follow the pair. `site check` holds the pair, which is the group's
+  first two stations, and asks an integration of no pass. No key marks a
+  station as one.
+- **Point 2.** A station whose track the Wheel has not read leaves `track`
+  out. Leaving it out says that and nothing more, and a page states no
+  track for that station. `site check` passes it and reports a notice that
+  names it.
+- **Point 3.** A station is on the Map once `site/wheel/` holds it, which
+  takes its name, since its slug is its address. Until the first such
+  station is named and written, the Hub is № 0–61. It then stands after
+  Strength as № 2, and each number from Prāṇa on moves up by one. No
+  address changes.
+- **Point 6.** While no station of the Apex is of the third force, the
+  Apex keeps two columns, its pair side by side and each later station in
+  a row below. Once one is, the Apex is a ledger of three columns like any
+  pass, with a row to each station. A station with no track takes a row of
+  its own across the columns that stand, with no mark and no track's name.

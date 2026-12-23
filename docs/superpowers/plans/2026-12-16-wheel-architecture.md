@@ -81,6 +81,52 @@ exercise old formats.
 | `weforge-infra/flake.nix`, `flake.lock`, and the Babbie deployment routine | The deployed system takes the song-release unit through its `pentaxis93-nix-config` input. Advance that pin and deploy from the prepared controller. 4.1 and D2 |
 | Pages host, audio, and Statistics collector in `weforge-infra`, and the deployed course service | Pages serves static files. Alias attribution belongs in the site, while the collector keeps reporting the same path keys. Course editions and audio are served through their existing contracts. D1 and D3 verify those boundaries. |
 
+## The integration station
+
+Entered on December 23, 2026. The operator decided that day that an
+integration of a group of stations is a station of its own on the Map. The
+first closes the opening pair, Banishing and Strength, and each pass may
+later have one, where it is found helpful. Reason: such a station exists,
+or could exist, by structural exigence; it gathers what is already there,
+and each group of stations is a complete small working. Not chosen: an
+integration as a working that spans several stations and has no place on
+the Map. The cost taken: the opening group becomes three, and the number
+of every later station moves up by one. The decision replaces one point of
+the design, that the Apex stays a dyad, and the rest stands.
+
+The operator left open what such a station is, whether it holds a chord of
+its own and how large, its name, and its track. The spec's section
+[The integration station](../specs/2026-12-16-wheel-architecture-design.md#the-integration-station)
+gives the whole.
+
+The tasks below are corrected in place. This is what each said before and
+what it takes from the decision:
+
+- **Task 1.2** said to check that the Apex has one Clearing and one
+  Charging station, and gave every station a track. The Apex opens with
+  its pair, its first two stations, and stations may follow it. A station
+  after the pair, or in any other pass, may leave `track` out, and the
+  check reports each one that does as a notice. No key marks a station as
+  an integration, and the check asks one of no pass.
+- **Task 1.3** said to render the Apex as a dyad. A page states no track
+  for a station that has none, and its cell takes a row of its own across
+  the ledger's columns. The Apex keeps two columns while none of its
+  stations is of the third force, and takes three once one is.
+- **Task 1.5** had nothing on a station with no track. The craft states no
+  track for a working whose station has none.
+- **Task 1.6** asks `docs/site.md` for the maintained descriptions. It
+  gives the opening group and the station with no track, with the
+  decision's date and reason.
+
+The Map that this plan builds is the spec's table of 62 stations. Writing
+the first integration station is outside this plan. It waits for the
+operator to name the station, and the spec says under
+[When the first one is written](../specs/2026-12-16-wheel-architecture-design.md#when-the-first-one-is-written)
+what that change moves and brings level. Until then no task writes a
+station, a name, or a track for it in the site's source. A test's fixture
+uses a made-up station. How the first such casting's private folder is
+named is open, as the spec says, and Part 2 decides nothing for it.
+
 ## Parts
 
 ### Part 1: escapewheel.org, put the Map and Thread into one releasable patch
@@ -166,12 +212,14 @@ Record the inventory and the invocation in the release evidence.
 - [ ] In `tools/site/tests/{check,render,links}.rs` and
   `tools/test/chord/`, introduce a reordered Map fixture with two
   castings at one station, a cast-away face, gaps in published Thread,
-  and same-name stations with explicit distinct slugs. Assert stable
+  same-name stations with explicit distinct slugs, an Apex whose pair a
+  third station follows, and a station with no track. Assert stable
   station/entry URLs through reordering. Add failure cases for invalid
   and duplicate slugs, malformed pass/track/format values, invalid
   operations, bad or duplicate membership, and zero/duplicate Thread.
 - [ ] Replace `Set` with `Pass` and add a deserialized `Track` enum
-  in `source.rs`. Expose the station slug and the derived coordinate
+  in `source.rs`, which a station may leave out. Expose the station slug
+  and the derived coordinate
   from document order by `station_seqs(&[Part])`. Keep `wheel_order`
   for Map position and chord position, with apart faces last. Sort
   source entries by `thread`, and make the unstationed Map fallback
@@ -202,8 +250,11 @@ Record the inventory and the invocation in the release evidence.
   `[[fragment]]` with `domain`, `from`, and `to` slugs. Validate
   that each former ID has one target ID in its domain and does not
   shadow a live ID. Keep stable IDs directly. A gap in Thread is a
-  notice. Check the Apex
-  has one Clearing and one Charging station, and every canonical
+  notice. Check that the Apex opens with one Clearing and one Charging
+  station, and ask nothing of the tracks of the stations after them.
+  Pass a station with no track, except as one of the Apex's first two,
+  and report it as a notice. Check that
+  every canonical
   operation reference resolves, including own terms. Report an empty
   operation list on a non-Apex pass as a notice. Reserve `main` and
   `index` from station slugs and `stations` and `thread` from domain
@@ -225,7 +276,12 @@ destination, and `target/bin/site check` with the rebuilt tool pass. Map reorder
   search, and feed. Update door card tokens and any URLs in
   `site/copy/door.md`. Render the dyad and desktop triads with one
   station per row in Map order and a single mobile column with track
-  marks. Add the ringed-dot mark. Update track styles in
+  marks. While no station of the Apex is of the third force, set its
+  pair side by side in two columns and each later station in a row
+  below. Once one is, render the Apex as a triad. Give a station with no
+  track a row of its own across the columns that stand, and leave the
+  track's term, mark, and separator out of every surface that names its
+  place. Add the ringed-dot mark. Update track styles in
   `design/components/70-wheel.css`, home and genesis marks in
   `60-home.css`, entry Thread and station display in `40-entry.css`,
   and the specimen.
@@ -264,6 +320,9 @@ destination, and `target/bin/site check` with the rebuilt tool pass. Map reorder
   joining the correct row. Use the existing byte-pinned shared counts
   fixtures unchanged, and add local cases for station aliases and the
   sum of old and canonical paths. Test the dyad, a triad with an empty track,
+  a station after the Apex's pair on each track and with none, a station
+  with no track on a wide and a narrow screen and in an entry's place line
+  and twin,
   narrow-screen DOM order, and the dial's latest-apart case.
 
 Verify: `cargo test -p site`, the site browser test through `bin/check`,
@@ -381,6 +440,10 @@ after D2. Keep course evidence private except safe results.
   track, and pass without hardcoding mutable coordinates or pass
   numbers. In *What the check holds* name the new pass fields.
   Verify the updated guidance through `target/bin/site check`.
+- [ ] Where a skill or its reference reads a station's track from the
+  published Map, have it read none for a station that states none, and
+  state none for the working. It chooses no track and no name for such a
+  station.
 
 Verify: `python3 craft/bin/check` passes. Walk forming, initial cast,
 repeat at the same station, departed sequence, build and keeper handoff,

@@ -14,6 +14,12 @@ triage. This is the amended design.
 and [ADR 0036](../../adr/0036-published-entries-are-revised-under-change-warrant.md)
 record the decisions and their dated amendments.
 
+Amended on December 23, 2026, by the operator's decision of that day: an
+integration of a group of stations is a station of its own on the Map, and
+the first closes the opening pair. [The integration station](#the-integration-station)
+gives the decision, what it leaves open, and what it changes in this
+design. A dated note stands beside each rule it supersedes.
+
 ## Intent
 
 Separate the Escape Wheel's evolving **Map** (stations in a mutable traversal order,
@@ -28,6 +34,10 @@ three strands, publish a chronological Thread index at `/wheel/thread/`, replace
 ADR 0014's per-entry operator gate and observation freeze with change-warranted editing
 under one empirical guard, and migrate private `sigil-workings` folders to unnumbered
 station-slug directories carrying immutable `thread` numbers in `working.toml`.
+
+*Amended on December 23, 2026: the Apex no longer stays a dyad. It opens
+with its pair, and a station may follow it, as
+[The integration station](#the-integration-station) says.*
 
 Done when the live site renders the new Map and Thread, every old entry and station URL
 still reaches its page, `bin/check` and `python3 craft/bin/check` pass, and private
@@ -74,11 +84,16 @@ Two independent integer domains replace the single overloaded `number` / `seq` a
 - **The Apex stays a dyad.** `№ 0 Banishing` (`clearing`) and `№ 1 Strength` (`charging`)
   remain the unelaborated vessel and engine (`apex = true`). `site check` refuses
   `third-force` inside an apex pass.
+  *Superseded on December 23, 2026, by the operator's decision of that day:
+  the Apex opens with this pair, stations may follow it, and the check holds
+  the pair alone. See [The integration station](#the-integration-station).*
 - **Three tracks inside every pass.** Every station in a pass declares one `track`:
   `clearing`, `charging`, or `third-force` (rendered as **Clearing**, **Charging**, and
   **Third Force**). Stations stand in their tradition's native sequence with no forced
   alternation and no requirement that a pass populate all three tracks. A station's track
   is the Wheel's operational reading of its dominant force, provisional and open to wear.
+  *Amended on December 23, 2026: a station whose track the Wheel has not
+  read leaves `track` out.*
 - **The Braid reframed.** Two strands twist; three strands braid. **The Braid** is
   reframed across `site/copy/philosophy.md` (*Chora, Zoe, and the Braid*),
   `site/wheel/0-hub.md`, `site/wheel/layers.toml`, and `site/glossary.toml` as the
@@ -160,6 +175,12 @@ Two independent integer domains replace the single overloaded `number` / `seq` a
 
 Unstationed working (`site/wheel/apart.toml`): `unison` (`#10`), cast for `vyana`.
 
+*Amended on December 23, 2026.* The table is the Map that the cutover
+builds. The first integration station closes the opening pair. It has no
+name yet, and a station is written under its name, so the table has no row
+for it. Once it is named and written, with its track or without, it stands
+after Strength as № 2, and each number from Prāṇa on moves up by one.
+
 ### 4. Chronological Thread assignment
 
 The first six workings follow ADR 0005 and the public founding commit
@@ -220,6 +241,12 @@ text = '''...'''
 faces = ["datum-zero", "calx"]
 ```
 
+*Amended on December 23, 2026, for the example above: `apex = true` marks
+the Hub's opening group, which opens with its pair and is no longer two
+stations and no more, and `track` is no longer required, since a station
+may leave it out. See
+[The integration station](#the-integration-station).*
+
 Struct changes in `tools/site/src/source.rs`:
 
 - Add `#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Deserialize)] #[serde(rename_all = "kebab-case")] pub enum Track { Clearing, Charging, ThirdForce }`, with methods `label(&self) -> &'static str` (`"Clearing"`, `"Charging"`, `"Third Force"`) and `class(&self) -> &'static str` (`"clearing"`, `"charging"`, `"third-force"`).
@@ -235,6 +262,8 @@ Struct changes in `tools/site/src/source.rs`:
   - Remove `seq: Option<u32>` (derived from traversal order).
   - Rename `anchor: Option<String>` to `slug: Option<String>`, with `pub fn slug(&self) -> String { self.slug.clone().unwrap_or_else(|| anchor(&self.name)) }`.
   - Add required `pub track: Track`.
+    *Superseded on December 23, 2026: `pub track: Option<Track>`, absent
+    where the station leaves `track` out.*
   - Add optional `pub sign: Option<String>`.
   - Keep `name`, `line`, `caption`, `text`, `faces`, and ADR 0029 metadata fields (or `claims` once `metadata-emergence` lands; see [Coordination with in-flight changes](#coordination-with-in-flight-changes)).
 - Remove `source::braids` and `Part::groups` (every pass is already a single `Pass` struct).
@@ -351,7 +380,7 @@ In `site/copy/door.md`:
   - `name: String`
   - `seq: u32` (derived)
   - `pass: PassKey` (`{ domain: String, index: usize }`)
-  - `track: Track`
+  - `track: Track` *(superseded on December 23, 2026: `track: Option<Track>`)*
   - `line`, `caption`, `faces` (as today)
 - `StrandKey`, `StrandPosition`, and `Strand` are replaced by `PassKey` and
   `PassFacts { name: String, apex: bool, tradition: Option<String>, operations: Vec<TermReference> }`.
@@ -380,6 +409,9 @@ In `site/copy/door.md`:
 In `text_of()` (`render.rs`), exclude `<div class="working-id">` and `<span class="track-of">`
 from search body text (matching `.station-id` and `.strand-of`).
 
+*Amended on December 23, 2026: where a station has no track, each surface
+above leaves the track's term out, with its mark and its separator.*
+
 ### 2. Three-column ledger and mobile collapse
 
 - **Track marks (`.track-mark`, replacing `.breath`):**
@@ -389,6 +421,12 @@ from search body text (matching `.station-id` and `.strand-of`).
     joining Chora's rim and Zoe's point, distinct from the diamond `.seed-mark`).
 - **Apex (`apex = true`):** renders as a two-column dyad ledger (`Clearing` | `Charging`)
   with class `ledger ledger--dyad`.
+  *Amended on December 23, 2026: a station may follow the pair. While no
+  station of the Apex is of the third force, the Apex keeps its two columns,
+  the pair side by side and each later station in a row below. Once one is,
+  the Apex is a ledger of three columns like any pass, with a row to each
+  station. A station with no track takes a row of its own across the columns
+  that stand. See [The integration station](#the-integration-station).*
 - **Passes (`apex = false`):** render as a three-column ledger (`Clearing` | `Charging` |
   `Third Force`) with class `ledger ledger--triad`:
   - Row 1 holds three column headings (`<h3 class="track-head clearing">`,
@@ -479,6 +517,10 @@ from search body text (matching `.station-id` and `.strand-of`).
 - **Pass & station checks:**
   - Every `[[pass]]` has a nonempty plain `name`; if `apex == true`, every station's
     `track` must be `Clearing` or `Charging` (refuse `ThirdForce`).
+    *Superseded on December 23, 2026: if `apex == true`, the first two
+    stations are one `Clearing` and one `Charging`, and the check asks nothing
+    of the tracks of the stations after them. See
+    [The integration station](#the-integration-station).*
   - Every station's `slug` (explicit or derived) is plain anchor form, nonempty, not
     `"main"` or `"index"`, and **globally unique** across all parts in `site/wheel/`.
   - No station `slug`, pass anchor, or seed anchor collides on the same domain page.
@@ -793,6 +835,128 @@ for Clearing and Charging. Structure comes from the chosen style and the
 evocation of the archetype, so the working's category sets neither song
 nor face structure. Released songs stand as cast. Generation-by-choice
 landed this rule at `8442954b`. The Map keeps its track readings.
+
+On December 23, 2026, at 16:39 UTC, the operator decided that an
+integration of a group of stations is a station of its own on the Map, and
+that the first closes the opening pair. This replaces one point of the
+decision of December 16, that the Apex stays a dyad, and the rest of that
+decision stands. [The integration station](#the-integration-station) gives
+it whole.
+
+## The integration station
+
+Entered on December 23, 2026. [ADR 0035](../../adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md)
+records the decision in its amendment of that day.
+
+### The decision
+
+An integration of a group of stations is a station of its own on the Map.
+The first closes the opening pair, Banishing and Strength. Each pass may
+later have one, where it is found helpful.
+
+Reason: such a station exists, or could exist, by structural exigence. It
+gathers what is already there, and each group of stations is a complete
+small working. It is the Wheel's own to add.
+
+Not chosen: an integration as a working that spans several stations and has
+no place on the Map. That would have kept the opening pair a pair and every
+station's number where it is. The cost taken: the opening group becomes
+three, and the number of every later station moves up by one.
+
+### What stays open
+
+The operator left four things open, to see what the first casting shows:
+
+- what such a station is;
+- whether it holds a chord of its own, and how large;
+- its name;
+- its track.
+
+This design settles none of them, and neither the source, the check, nor a
+page stands in for one. No session chooses a name or a track for the
+station. Each is the operator's to give.
+
+### What the design takes from it
+
+- **The opening group.** `apex = true` marks the Hub's opening group. It
+  opens with its pair, one `clearing` station and one `charging` station,
+  and stations may follow the pair. `site check` holds the pair: the first
+  two stations of the group are one of each, so a station with no track is
+  refused among those two. It asks nothing of the tracks of the stations
+  after them.
+- **A station with no track.** A station may leave `track` out. Leaving it
+  out says that the Wheel has not read the station's track, and nothing
+  more. There is no fourth value and no word for the absence, since either
+  would be a name the operator has not given. `Station.track` and
+  `StationFacts.track` are `Option<Track>`. `site check` passes such a
+  station and reports a notice that names its domain's file and the
+  station, so that a track left out by mistake is still seen. A misspelled
+  key or value is refused as before.
+- **What a page shows of it.** Where a station has no track, a page states
+  none. Its cell in the ledger has no track mark, no track class, and no
+  `.track-of` label, and takes a row of its own across the ledger's
+  columns. An entry's breadcrumb is `<Domain> / <Pass>`, its twin's place
+  line is `- Place: <Domain> / <Pass>: № <n> <Station>`, a card's kicker
+  ends at the station or the pass, and the domain's twin gives
+  `№ <n> <Station>` alone.
+- **The Apex's ledger.** The track of the station that follows the pair is
+  open, so the ledger is designed for each case. While no station of the
+  Apex is of the third force, the Apex has two columns: the pair stands
+  side by side, and a later station takes a row below, in its track's
+  column or, with no track, across both. Once a station of the Apex is of
+  the third force, the Apex is a ledger of three columns like any pass,
+  with a row to each station.
+- **No pass must have one.** The check asks an integration station of no
+  pass, and no key in the source marks a station as one. What it is, is
+  open, so the source says only what is decided: it is a station, and it
+  stands in its group. A later pass takes one with no change to the check,
+  which holds no order in a pass but the Apex's pair. Where an integration
+  stands in a later pass is not decided. The stations of a pass keep their
+  tradition's native sequence, which the writer holds and the check does
+  not.
+- **A chord and an account.** The source already takes a station with no
+  working and no account: `faces`, `line`, `caption`, and `text` are each
+  optional. Nothing changes for them.
+- **The craft.** A skill that reads a station's track from the published
+  Map reads none where the Map gives none, and states none for the working.
+
+### When the first one is written
+
+A station is on the Map once `site/wheel/` holds it. That takes its name,
+since its slug is its address, and nothing in the source stands for a
+station that has no name. So the Map that the cutover builds is the table
+under *The Hub's nine passes*, with 62 stations, and the station joins it
+in a change of its own once it is named. The numbers this document gives,
+`№ 0–61` and 62 ticks among them, are the cutover's Map.
+
+The change that writes the first integration station sets it after
+Strength, where it is № 2. Each number from Prāṇa on moves up by one, the
+vāyus becoming № 3 to № 7. No slug, address, folder, or Thread number
+changes. That change also brings level what tells the opening group as two
+stations, or every station as standing on a track: the Hub's telling
+(`site/wheel/0-hub.md`), the glossary's Apex, the Philosophy page's opening
+of the Hub, the library's account of the Apex shelf, and any craft text
+that gives the vāyus their numbers.
+
+Two facts for whoever writes it, which decide nothing:
+
+- **Its sign.** A station that gives no `sign` takes its pass's, and the
+  Apex's is `Spare · {}`, so its cards would name Spare as its lineage.
+  `sign = "{}"` leaves its name alone. What its card names is part of what
+  the station is, which is open.
+- **Its page.** A station has a page of its own, at
+  `/wheel/stations/<slug>/`, only where it has an account (`text`). Without
+  one its place is its cell on the Hub's page, under its slug as the
+  anchor, and the Hub's twin names it with no link.
+
+### Open for the first casting
+
+A working's private folder takes its station's slug when the folder is
+formed, before the working is cast
+([Cutover](#cutover), *Private hand*). The operator means to see what the
+first casting shows before naming its station. How that casting's folder is
+named is therefore open, and it is the operator's at that casting's
+opening. This design does not answer it.
 
 ## Answered from silence
 
