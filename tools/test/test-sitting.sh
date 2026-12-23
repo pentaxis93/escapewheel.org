@@ -48,27 +48,34 @@ test_whole_sitting() {
 test_interrupted_before_the_name() {
 	TEST=interrupted_before_the_name
 	setup "$PERSONAL_PKG" personal.apk
+	# The script is stopped with TERM once it has asked the operator to name
+	# the face; nothing names it in the sitting folder. Its input stays open
+	# until it has ended, so that nothing but the TERM ends its wait for the
+	# name, however late a busy machine brings it there. A script that the
+	# TERM does not stop is sent it once more at the limit, meets the end of
+	# its input there, and fails.
 	mkfifo "$T/answers"
-	# The pull schedules a TERM a moment later, while the script waits for the
-	# operator to name the face; nothing names it in the sitting folder.
-	cat > "$STANDIN/hook" << EOF
-#!/bin/sh
-case "\$*" in *" pull "*) ( "$REAL_SLEEP" 1; kill -TERM \$(cat "$T/pid") ) > /dev/null 2>&1 & ;; esac
-exit 0
-EOF
-	chmod +x "$STANDIN/hook"
-	(printf '%s\n' "$ADDRESS" 1; "$REAL_SLEEP" 4) > "$T/answers" &
+	: > "$T/running"
 	PATH="$T/bin:$PATH" "$SHELL_UNDER_TEST" "$ROOT/tools/sitting.sh" "$OUTD" < "$T/answers" > "$T/output.txt" 2>&1 &
-	echo $! > "$T/pid"
-	wait $!
+	pid=$!
+	(printf '%s\n' "$ADDRESS" 1; stop_at_limit "$pid") > "$T/answers" 2> /dev/null &
+	holder=$!
+	if wait_for_output "$pid" "The face on the watch: its name, as the Wheel names it:"; then
+		kill -TERM "$pid" || fail "the script had ended before the TERM"
+	else
+		fail "the script did not ask for the face's name"
+	fi
+	wait "$pid"
 	STATUS=$?
+	rm -f "$T/running"
+	wait "$holder"
+	[ $? -ne 1 ] || fail "the script was still running at the limit"
 	assert_status 130
 	assert_nowhere "$PERSONAL_PKG" "$OUTD"
 	assert_no_file "$T/hold"
 	assert_calls '^adb disconnect'
 	assert_log "interrupted"
 	assert_not_sent
-	wait
 	teardown
 }
 
@@ -265,17 +272,17 @@ test_one_face() {
 }
 
 # run_until_input_ends ANSWER...: runs the sitting with the answers and then
-# the end of its input, stopping it with TERM if it is still running after
-# 20 seconds; sets STATUS.
+# the end of its input, stopping it with TERM if it is still running when
+# LIMIT has been counted out; sets STATUS.
 run_until_input_ends() {
 	printf '%s\n' "$@" > "$T/answers"
+	: > "$T/running"
 	PATH="$T/bin:$PATH" "$SHELL_UNDER_TEST" "$ROOT/tools/sitting.sh" "$OUTD" < "$T/answers" > "$T/output.txt" 2>&1 &
 	pid=$!
-	( "$REAL_SLEEP" 20; kill -TERM "$pid" ) > /dev/null 2>&1 &
-	watchdog=$!
+	stop_at_limit "$pid" > /dev/null 2>&1 &
 	wait "$pid"
 	STATUS=$?
-	kill "$watchdog" 2> /dev/null
+	rm -f "$T/running"
 	wait
 }
 

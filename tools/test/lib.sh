@@ -9,6 +9,12 @@ PUJIE_PKG=com.example.watchfacepush.allfaces
 ADDRESS=10.0.0.5:37001
 FAILED=0
 REAL_SLEEP=$(command -v sleep)
+# How long a test waits on the script before it gives up, counted in sleeps
+# of one second. A busy machine can make a sitting take many times its usual
+# second, so the limit is far above any sitting seen; a script that never does
+# what its test waits for fails the test once the limit is counted out, and so
+# would a run slower than that.
+LIMIT=120
 # The shell the script runs under: SITTING_SHELL=dash tries it under dash.
 SHELL_UNDER_TEST=${SITTING_SHELL:-sh}
 
@@ -45,6 +51,33 @@ done
 exit 1
 EOF
 	chmod +x "$T/bin/scp"
+}
+
+# wait_for_output PID TEXT: returns once the script has printed TEXT, and
+# fails if the script has ended without it or LIMIT has been counted out.
+wait_for_output() {
+	waited=0
+	until grep -q -F -- "$2" "$T/output.txt" 2> /dev/null; do
+		kill -0 "$1" 2> /dev/null && [ "$waited" -lt "$LIMIT" ] || return 1
+		"$REAL_SLEEP" 1
+		waited=$((waited + 1))
+	done
+}
+
+# stop_at_limit PID: for a test's background helper. The test makes the file
+# $T/running before it starts the script and removes it once the script has
+# ended; this returns when the file is gone. If the file is still there when
+# LIMIT has been counted out, it stops the script with TERM and fails.
+stop_at_limit() {
+	waited=0
+	while [ -e "$T/running" ]; do
+		if [ "$waited" -ge "$LIMIT" ]; then
+			kill -TERM "$1" 2> /dev/null
+			return 1
+		fi
+		"$REAL_SLEEP" 1
+		waited=$((waited + 1))
+	done
 }
 
 # remember_address ADDRESS: the address a previous sitting kept.
