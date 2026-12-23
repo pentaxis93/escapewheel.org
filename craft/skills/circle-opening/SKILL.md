@@ -109,7 +109,8 @@ station's slug, as `AGENTS.md` lays them out: `separation`, then
 every skill means that casting's folder. Take the casting's station from
 `station` in its `working.toml`, and its number on the Thread from `thread`
 there, never from the folder's name: a slug may itself hold a hyphen, and
-the number after it counts that station's castings alone.
+the number after it counts that station's castings alone. A casting whose
+station has no name yet stands under a neutral handle, by step 4.
 
 **A working cast again.** A published casting admits the re-pass, an interview,
 keeping a song's cover and gathering its package, and a song send or
@@ -373,6 +374,22 @@ quote under **Statement of intent** in its published entry. The rest of that
 file stays there: the reading of the wish stands published in that entry,
 and the reduction there is the face's own. Commit the folder as above, and
 go on to the build in this same circle.
+
+**A casting whose station has no name yet.** The operator may open a casting
+for a station that is not on the Map, and leave its name to what the casting
+shows. Ask for no name, and offer none. The folder takes the neutral handle
+that `AGENTS.md` lays out for such a casting, and its `working.toml` says, as
+`AGENTS.md` gives it, that the station is not yet named. Every act then runs on
+that folder as on any other: the working is numbered on the Thread when it is
+cast, and it counts toward no station. Never show the handle as a name, and
+name no pass, neighbor, or track for the station until the Map has it. Once
+the operator names the station, the folder and its record take the station's
+slug, in one commit, and the working keeps its number on the Thread. That
+comes before the station is written into the Map. Where `AGENTS.md` lays out
+no handle yet, say so in one line, and make no folder under a form of your
+own. The liaison settled this on 23 December 2026. Reason: the operator
+decided that the name waits for what the casting shows, so asking at the
+opening would ask again what they have answered.
 
 **Orientation.** For a formulation, orient by `archetypal-invocation`.
 
