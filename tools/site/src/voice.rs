@@ -12,6 +12,8 @@ pub enum Place {
     Door,
     /// An entry's Field notes or Reflections, where a witness stands.
     Witness,
+    /// A song's title, the song's own words as its lyrics are.
+    Title,
     /// Any other text of the site.
     Elsewhere,
 }
@@ -21,6 +23,7 @@ impl Place {
         match name {
             "door" => Some(Place::Door),
             "witness" => Some(Place::Witness),
+            "title" => Some(Place::Title),
             "elsewhere" => Some(Place::Elsewhere),
             _ => None,
         }
@@ -166,8 +169,8 @@ pub fn cases(reference: &str, voice: &Voice) -> Result<Vec<Case>, String> {
             let (mark, text) = line.split_once('|').ok_or_else(invalid)?;
             let words: Vec<_> = mark.split_whitespace().collect();
             let refused_by = match words.as_slice() {
-                ["pass"] | ["pass", "witness" | "door"] => None,
-                ["refuse", clause] | ["refuse", clause, "witness" | "door"] => {
+                ["pass"] | ["pass", "witness" | "door" | "title"] => None,
+                ["refuse", clause] | ["refuse", clause, "witness" | "door" | "title"] => {
                     match clause.parse::<u8>() {
                         Ok(clause) if voice.holds(clause) => Some(clause),
                         _ => return Err(invalid()),
@@ -180,6 +183,7 @@ pub fn cases(reference: &str, voice: &Voice) -> Result<Vec<Case>, String> {
                 place: match words.last() {
                     Some(&"door") => Place::Door,
                     Some(&"witness") => Place::Witness,
+                    Some(&"title") => Place::Title,
                     _ => Place::Elsewhere,
                 },
                 text: text.trim().to_owned(),
@@ -213,6 +217,7 @@ pub fn misjudged(reference: &str) -> Result<Vec<String>, String> {
             match case.place {
                 Place::Door => mark.push_str(" door"),
                 Place::Witness => mark.push_str(" witness"),
+                Place::Title => mark.push_str(" title"),
                 Place::Elsewhere => {}
             }
             out.push(format!("{:?}, marked {mark}: drew {found:?}", case.text));

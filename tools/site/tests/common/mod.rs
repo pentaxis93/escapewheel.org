@@ -477,7 +477,7 @@ pub fn versioned(out: &Path, text: &str) -> String {
 /// A made-up voice reference, which holds no rule of the site's: its
 /// rules refuse nonsense words, a capital that is no pronoun, and a mark
 /// the site never writes, so that a test shows how the check reads.
-pub const REFERENCE: &str = "# A made-up voice\n\n```rules\n1 | witness elsewhere | zorp zorps zorpself\n2 | door witness elsewhere | blick blicks\n3 | elsewhere | K quim\n12 | door witness elsewhere | ¤\n```\n\n```cases\npass | The face turns.\nrefuse 1 | The face is zorps.\nrefuse 3 | K chose copper for the hands.\npass witness | K chose copper for the hands.\nrefuse 2 door | Blick keep it.\n```\n";
+pub const REFERENCE: &str = "# A made-up voice\n\n```rules\n1 | witness elsewhere | zorp zorps zorpself\n2 | door witness elsewhere | blick blicks\n3 | elsewhere | K quim\n12 | door witness elsewhere title | ¤\n```\n\n```cases\npass | The face turns.\nrefuse 1 | The face is zorps.\nrefuse 3 | K chose copper for the hands.\npass witness | K chose copper for the hands.\nrefuse 2 door | Blick keep it.\npass title | Blick under K, zorp.\n```\n";
 
 /// A made-up companion, with one passage for each section the companion
 /// models, beside a failing telling and a recording.

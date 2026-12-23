@@ -56,7 +56,8 @@ decision of 3 December 2026.
 ## The general clauses
 
 These hold on every surface, with the door's exceptions to clauses 1 and
-3 given below. All thirteen are the operator's decision of
+3 given below, and a song's title's to clauses 1 to 3, given with an
+entry's Song. All thirteen are the operator's decision of
 3 December 2026; where a clause rests on an earlier decision as well, its
 reason names it.
 
@@ -299,9 +300,27 @@ place: how the song was made is the Morphology's to tell, and what was
 observed of it is the Field notes'. The title and the credit are the site's
 own words and are held to this reference as every other text of the site
 is: each stays with what the song is, as clause 4 holds of a face and its
-wearer. The lyrics are the song's words or its wordless vocalise alone, as
+wearer. For the person clauses, 1 to 3, the paragraph on the title below
+supersedes this of the title. The lyrics are the song's words or its wordless vocalise alone, as
 written for singing, with any direction for the singing kept in the call. They are verse and not the site's prose: an "I" or a "you" in them is the song's, as the "MY" of a working's
 statement is the working's.
+
+A song's title is the song's own words, spoken by the song's voice, as its
+lyrics are, and clauses 1, 2, and 3 give way in it. Every other clause
+holds on it, clause 12 among them. The credit, and whatever the site says
+about a title, are the site's prose and stay under every clause. This is
+the liaison's decision of 2026-12-23, which the operator may correct.
+Reason: clause 3 keeps the first person for the observer because the
+observer's own experience belongs only where it is the record, and a title
+in the first person is spoken by the song, so that nobody reads it as the
+observer's. The operator's decision of 5 December 2026, that the song is
+held as the face is, asks that a choice of form be told with the form as
+its subject, which concerns what the site says about a song and not the
+song's name. Renaming a kept song to satisfy a rule whose reason does not
+reach it would change the work for the rule's sake.
+
+- Passes, made up: a title, "The Tide at My Door".
+- Fails, made up: a credit, "A waltz for my reed organ."
 
 A wordless song's vocalise is set as sent, line by line and stanza by
 stanza. This is the operator's decision of 2026-12-07 at 04:52Z, superseding
@@ -571,7 +590,9 @@ including the welcome at the door, the Wheel's tellings, its domains'
 lines and groups, its layers, the faces set apart, the site's description
 and summary, the facets' notes, each glossary term's definition, and each
 section of each entry that a page shows, which leaves out the Morphology.
-It reads a song's title and credit as site prose. The lyrics pass unread.
+It reads a song's credit and style as site prose, and its title at a place
+of its own, where only the rules that name that place hold. The lyrics pass
+unread.
 
 It also reads the companion's passages: each fenced block of
 `craft/voice/voice-passages.md` that is labeled with a section's name, as that
@@ -588,16 +609,18 @@ holds one is set in double marks.
 
 It refuses four things:
 
-- a second-person pronoun or its contraction, outside the door (clause 1);
-- a first-person plural pronoun or its contraction, anywhere (clause 2);
-- a first-person singular pronoun or its contraction, outside the door and
-  an entry's Field notes and Reflections (clause 3);
+- a second-person pronoun or its contraction, outside the door and a
+  song's title (clause 1);
+- a first-person plural pronoun or its contraction, outside a song's title
+  (clause 2);
+- a first-person singular pronoun or its contraction, outside the door, a
+  song's title, and an entry's Field notes and Reflections (clause 3);
 - an exclamation mark, anywhere (clause 12).
 
 The block below gives them to the check, one rule to a line: the clause's
 number, a bar, the places where it holds (`door`, `witness` for an entry's
-Field notes and Reflections, and `elsewhere`), a bar, and the words and
-marks it refuses. A word with an apostrophe is matched whole; a word with
+Field notes and Reflections, `title` for a song's title, and `elsewhere`),
+a bar, and the words and marks it refuses. A word with an apostrophe is matched whole; a word with
 a capital, exactly; any other word in lowercase, with an initial capital,
 or in capitals, before any apostrophe, so that a contraction is matched by
 its pronoun. A mark is one character, refused wherever it stands outside a
@@ -608,7 +631,7 @@ at its place and names it.
 1  | witness elsewhere      | you your yours yourself yourselves
 2  | door witness elsewhere | we us our ours ourselves let's
 3  | elsewhere              | I me my mine myself
-12 | door witness elsewhere | !
+12 | door witness elsewhere title | !
 ```
 
 It takes for something else the words of a statement set in capitals, as
@@ -627,8 +650,8 @@ block of rules and no other part of this file, and must judge every case
 as it is marked. A case is a
 mark, a bar, and a line of text. The mark is `pass`, or `refuse` with the
 clause's number; `witness` after it sets the case in an entry's Field notes
-or Reflections, and `door` sets it at the door. Without either mark it
-stands elsewhere. A rule of the check is changed here, in the block of
+or Reflections, `door` sets it at the door, and `title` in a song's title.
+Without any of these it stands elsewhere. A rule of the check is changed here, in the block of
 rules, with its cases.
 
 ```cases
@@ -683,4 +706,8 @@ pass door         | You are welcome here.
 pass door         | I read it the other way around.
 refuse 2 door     | We keep each face as its code.
 refuse 12 door    | The face is live!
+pass title        | The Tide at My Door
+pass title        | You and We
+refuse 12 title   | Over the Top!
+refuse 3          | A waltz for my reed organ.
 ```

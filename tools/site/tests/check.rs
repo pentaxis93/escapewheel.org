@@ -2963,7 +2963,7 @@ fn the_companions_passages_are_held_by_the_check() {
 }
 
 #[test]
-fn a_songs_title_and_credit_keep_the_voice_and_its_lyrics_pass() {
+fn a_songs_credit_keeps_the_voice_its_title_the_marks_and_its_lyrics_pass() {
     let s = site();
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     common::song(
@@ -2974,6 +2974,9 @@ fn a_songs_title_and_credit_keep_the_voice_and_its_lyrics_pass() {
     // The lyrics are verse, and break every rule on purpose.
     lacks(s.path(), &["the voice reference"]);
 
+    // A title is the song's own words, read at its own place: the rules of
+    // person do not name it, and the rule of the mark does. A credit is the
+    // site's prose, held to every rule.
     for (field, made_up) in [
         ("title", "A made-up song"),
         ("credit", "Made up for the tests"),
@@ -2982,18 +2985,18 @@ fn a_songs_title_and_credit_keep_the_voice_and_its_lyrics_pass() {
         let written = format!("{field} = {made_up:?}");
         for (sentence, word, clause) in VOICE_REFUSALS {
             amend(s.path(), &written, &format!("{field} = {sentence:?}"));
-            has(
-                s.path(),
-                &format!("\"{word}\" breaks clause {clause} of the voice reference"),
-            );
-            let found = problems(s.path());
-            assert!(
-                found.iter().any(|p| p.contains(&place)
-                    && p.contains(&format!(
-                        "\"{word}\" breaks clause {clause} of the voice reference"
-                    ))),
-                "{field}, {sentence:?}: {found:#?}"
-            );
+            let refusal = format!("\"{word}\" breaks clause {clause} of the voice reference");
+            if field == "title" && clause != 12 {
+                lacks(s.path(), &["the voice reference"]);
+            } else {
+                let found = problems(s.path());
+                assert!(
+                    found
+                        .iter()
+                        .any(|p| p.contains(&place) && p.contains(&refusal)),
+                    "{field}, {sentence:?}: {found:#?}"
+                );
+            }
             amend(s.path(), &format!("{field} = {sentence:?}"), &written);
         }
     }

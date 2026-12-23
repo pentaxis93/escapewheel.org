@@ -31,7 +31,7 @@ pub struct Text {
 /// read is another rule's to report, and is passed over here.
 #[must_use]
 pub fn texts(root: &Path) -> Vec<Text> {
-    use voice::Place::{Door, Elsewhere, Witness};
+    use voice::Place::{Door, Elsewhere, Title, Witness};
 
     let mut out = Vec::new();
     let mut add = |at: String, words: &str, markdown, place| {
@@ -302,16 +302,12 @@ pub fn texts(root: &Path) -> Vec<Text> {
                 add(format!("entries/{}/{file}", entry.slug), words, true, place);
             }
         }
-        // A song's lyrics are verse, and are not read: only the words the
-        // page sets about the song are.
+        // A song's lyrics are verse, and are not read. Its title is the
+        // song's own words, read at its own place; the credit and the style
+        // are the site's words about the song.
         if let Some(song) = &entry.facts.song {
             let at = format!("entries/{}/entry.toml", entry.slug);
-            add(
-                format!("{at}: its song's title"),
-                &song.title,
-                false,
-                Elsewhere,
-            );
+            add(format!("{at}: its song's title"), &song.title, false, Title);
             if let Some(style) = &song.style {
                 add(format!("{at}: song.style"), style, false, Elsewhere);
             }
