@@ -43,10 +43,9 @@ Silently, list the wear's episodes and mark what each lacks.
   rest of those notes, and `intent.md`, serve to identify the working
   alone; an episode comes from the wear's own sources named above.
 - One occasion is one episode. A note that tells of two occasions holds
-  two episodes, and several remarks on one occasion are one. What came
-  up as the operator thought the working over is an episode whose
-  occasion is that pondering, by the reference's clause A, and it is
-  whole as it stands.
+  two episodes, and several remarks on one occasion are one. A
+  pondering of the working is an episode that has its occasion already,
+  by the reference's clause A.
 - A file in `notes/` whose name ends `-reading.md` is a reading, the
   circle's. Whatever it holds is the circle's own words, given to the
   operator only as the circle's, and every episode, piece and question

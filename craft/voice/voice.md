@@ -49,15 +49,17 @@ added it before the site held a song, for the reason the clause gives.
 
 The site speaks as an observer, one step back from the work. That distance
 is respect: the work is real, it affects people, it is complex and
-sometimes dangerous, and it needs method and objectivity. The observer's
-own body is the laboratory: what is experienced there is what is observed,
-with a scientist's precision and discipline, and it is recorded in the
-Field notes alone. The risk lies in what would be concluded from it. This
-is the operator's decision of 3 December 2026. The laboratory is theirs of
-23 December 2026, given as a help to the writing of the notes; set here by
-the liaison's reading, which the operator may correct, it supersedes the
-stance's sentence that the observer's own experience is a risk, which
-procedure corrects.
+sometimes dangerous, and it needs method and objectivity. This is the
+operator's decision of 3 December 2026.
+
+The observer's own body is the laboratory: what is experienced there is
+what is observed, with a scientist's precision and discipline, and the
+risk lies in what would be concluded from it. The laboratory is the
+operator's, of 23 December 2026, given as a help to the writing of the
+notes. Set here by the liaison's reading, which the operator may correct,
+it supersedes the sentence of 3 December that the observer's own
+experience is a risk, which procedure corrects, and which gave way in the
+Field notes by the decision of 7 December.
 
 ## The general clauses
 
@@ -160,13 +162,13 @@ The untested is called untested, and a nil result is recorded as one.
 ### 8. Everything rests on something
 
 A term of a lineage rests on its source, a fact of form on the face's code,
-a quotation on its text, word for word, and what the observer felt or
-thought on the observer. A coinage of the site's own rests on nothing
-outside it, and is marked as the site's.
+a quotation on its text, word for word, and a report of what the
+observer felt or thought on the observer. A coinage of the site's own
+rests on nothing outside it, and is marked as the site's.
 
 - Reason: a reader can check what rests on something (for a lineage's
   term, escapewheel.org's record of 30 November 2026 on the glossary's
-  sources).
+  sources; for the observer's report, the decision clause B gives).
 - Passes: the glossary, Sigil: the term is given in the words of its
   source, with the passage's place.
 - Fails, made up: "A sigil is a charged symbol, as is well known."
@@ -224,8 +226,8 @@ mark.*
 
 - Reason: promotion speaks to a reader and claims an effect, which
   clauses 1 and 4 already settle, and a name or a link larger than its
-  thought promotes as praise does; a face shown live carries its own
-  warmth.
+  thought promotes as praise does, by the decision clause B gives; a
+  face shown live carries its own warmth.
 - Passes: the colophon: "No image stands in for a face."
 - Fails, made up: "The most beautiful watch faces ever made. Get yours
   today!"
@@ -471,13 +473,12 @@ something was looked for, or the observer's own attention gone
 elsewhere, the face seldom looked at and the song barely heard. Noticed
 on its occasion, an absence is an observation like any other, and a
 miss the observer names as their own is told as plainly as anything
-they did, at the size they gave it. An occasion is what the observer
-was doing when the thing came to them. It may be a whole day of the
-wear, and what a note made during the wear tells of that day is on its
-occasion. It may be the pondering of the working itself: what came up
-as the observer thought the working over is told as that, and no other
-moment is asked of it. Speech that gathers occasions into a habit, with
-none of them given, is a summary, as a verdict on the wear is.
+they did, at the size they gave it. An occasion may be a whole day of
+the wear, and what a note made during the wear tells of that day is on
+its occasion. It may be the pondering of the working itself: what came
+up as the observer thought the working over is told as that, and no
+other moment is asked of it. Speech that gathers occasions into a habit,
+with none of them given, is a summary, as a verdict on the wear is.
 
 - Reason for "where one was given": the operator's decision of 8
   December 2026: most observations come with nothing they were noticed
@@ -536,10 +537,10 @@ record, and it ends where the experience ends.
 - Passes, for a thing brought to mind: Tryst: "I thought of E.J. Gold’s
   *Practical Work on Self*." Tide Basin goes on to say what a book says
   of one exercise, and gives the book's title, chapter, and pages.
-- Fails, for a thing brought to mind, described and not written out, so
-  that its names are not set down again: Gossamer, as it stood on
-  23 December 2026: a remembered use of a word, with a product's name,
-  its seller's, and a link to the seller's home page.
+- Fails, for a thing brought to mind, described and not written out:
+  Gossamer, as it stood on 23 December 2026, gave a remembered use of a
+  word with a product's name, its seller's, and a link to the seller's
+  home page.
 - Fails: Diaphane, as it stood before its notes were written again: "As
   the mismatch dawned, upset rose alongside an impulse to defend the
   original plan and a sense that the working was broken for departing
@@ -671,7 +672,8 @@ beside its letter-wheel position, as I 8; a Roman numeral in a citation
 and after "Quarter"; and "(i)".
 
 Clauses 1, 3, and 12 are checked in part. An instruction with no pronoun,
-a maker's "I" in a Reflection, a superlative, and every clause not listed
+a maker's "I" in a Reflection, a superlative, a name or a link larger
+than its thought, and every clause not listed
 here are held by the examples and by a reader. The check does not judge
 tone, and it cannot tell a witness's "I" from a maker's.
 

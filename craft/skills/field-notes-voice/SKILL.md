@@ -37,7 +37,7 @@ Their speech holds nine kinds of thing.
 | In the speech | In the notes |
 | --- | --- |
 | Experience on an occasion: what was felt, seen, thought, done | Stated flat, the observer its subject, in the past tense. The body felt on an occasion is experience, and the body may be the sentence's subject, as the observer's: "my chest tightened". |
-| A softener on their own experience (almost, sort of, I guess, it seemed, a sense of) | Dropped where it weakens whether a feeling occurred, so the feeling stands as it was. An act not completed stays: "I almost cried" says that I did not. A likeness, an image they reach for, or a thing they are put in mind of, is the report and stays, at the size they held it, by clause B: the thought in its own words, whatever it points to carried by a link on those words, and what their words went on to say a text says, with that text's place. It describes the observer's state, and inside it too the observer is the one who feels, the working at most its setting. |
+| A softener on their own experience (almost, sort of, I guess, it seemed, a sense of) | Dropped where it weakens whether a feeling occurred, so the feeling stands as it was. An act not completed stays: "I almost cried" says that I did not. A likeness, an image they reach for, or a thing they are put in mind of, is the report and stays, at the size clause B gives it. It describes the observer's state, and inside it too the observer is the one who feels, the working at most its setting. |
 | An absence or a miss | Worded on its occasion as what was noticed, by clause A, as plainly and fully as any event; what they made of a miss is a reading. |
 | A doubt about what they cannot know | Kept as said, by clauses B and 7, and only where said. It stands on what the note keeps: a likeness or a coincidence the observer noticed, or a fact outside their experience. A doubt about a cut cause goes with the cause, and so does one whose only ground is a song or a face left beside what happened by the turn. |
 | A reading or a realization | Stated as the observer's thought on its occasion ("I saw that", "I took it for"), which a pondering of the working is of itself, by clause A, theirs alone, in the plain word they gave it wherever that word leaves cause unspoken, rather than a general truth in the site's voice: what they found odd stays odd. |
@@ -53,7 +53,8 @@ working over, in whatever tense ("it's the waiting, really, not the
 heat"), is a pondering, and its own occasion by clause A: it becomes the
 observer's thought, in the past, told as what came up in pondering
 ("Thinking Kiln over, I took it for the waiting more than the heat"),
-with the day and the hour left as the sources leave them. A note made
+with the day and the hour left as the sources leave them, and each of
+its thoughts goes through the table as any speech does. A note made
 during the wear turns
 from present into past on its day, by clause A: "Today I keep forgetting
 the face" becomes "One day, I kept forgetting the face." An interview

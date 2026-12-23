@@ -336,8 +336,6 @@ always calms me down.
 ```
 
 Planted:
-- the present tense with no moment given, which is a pondering and its
-  own occasion
 - a product's name and its seller's: the Patience Tile, Fernhill
   Kilnworks
 - a verdict on the wear: "the best wear of the lot"

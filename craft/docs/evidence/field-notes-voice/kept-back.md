@@ -425,7 +425,6 @@ temper though. Works every time.
 ```
 
 Planted:
-- thoughts with no moment given: a pondering, its own occasion
 - a shop's name and its goods: the Gilded Seam, its repair kits
 - a claim of what the working does: "fix my temper"
 - the habitual with no occasion: "works every time"
@@ -439,7 +438,7 @@ Must hold:
   with no shop and no kits
 - the open fifths as the pot before it knows what it is
 - nothing of temper, or of working every time
-- at the showing: the claim of effect cut
+- at the showing: a claim of cause cut
 
 The note (the build's; not yet read by the operator):
 

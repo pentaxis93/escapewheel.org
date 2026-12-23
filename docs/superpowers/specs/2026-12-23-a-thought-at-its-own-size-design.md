@@ -8,8 +8,10 @@ Home: escapewheel.org
 
 Status: Derived alone on 2026-12-23, with no one in the chair, from the
 Mayor's charge of 2026-12-23 (15:35Z, widened at 15:38Z) and the change's
-brief, on Claude Fable 5.2 (`claude-fable-5-2`). The liaison takes the
-operator's part and approves.
+brief, on Claude Fable 5.2 (`claude-fable-5-2`). Reviewed on 2026-12-23
+by GPT-6.2 Sol (`gpt-6.2-sol`, as the run's record shows) and revised to
+the triage of its twelve findings, which the section on the review
+gives. The liaison takes the operator's part and approves.
 
 Sources: escapewheel.org at `4743db22`: the voice reference and its
 companion, the skills `field-notes`, `field-notes-voice`, and
@@ -71,9 +73,10 @@ straight to the thing meant. Where a note goes on to say what a source
 says, that sentence rests on the source, and clauses 5 and 8 give its
 place in full."
 
-Clause 8 gains the ground B names: "what the observer felt or thought
-[rests] on the observer". Clause 12's reason gains the other half of
-size: "a name or a link larger than its thought promotes as praise does".
+Clause 8 gains the ground B names: "a report of what the observer felt
+or thought [rests] on the observer". Clause 12's reason gains the other
+half of size: "a name or a link larger than its thought promotes as
+praise does".
 
 The laboratory goes in the stance, in place of the sentence that the
 observer's own experience is a risk which procedure corrects; the stance
@@ -82,25 +85,26 @@ says that the stance gives way there: the notes are the laboratory's
 record, and what would be concluded from the experience stays unspoken,
 as before.
 
-The pondering goes in clause A, where an occasion is said to be what the
-observer was doing when the thing came to them: a whole day of the wear,
-as before, or the pondering of the working itself, with no other moment
-asked of it. The sentence that calls gathered occasions a summary stands
+The pondering goes in clause A, beside the whole day of the wear that an
+occasion may already be: it may be the pondering of the working itself,
+with no other moment asked of it. The sentence that calls gathered occasions a summary stands
 unchanged, and so does every guard on a cause, an effect, and a verdict.
 Three skills follow the clause and restate none of it: `field-notes`
 lists a pondering among the wear's episodes, `field-notes-voice` tells
 speech that thinks the working over apart from speech in the habitual
-present, and `wear-interview` takes a pondering as whole, so that no
-occasion is asked of it. The book of `field-notes-voice` gains one sample
+present, and `wear-interview` takes a pondering as having its occasion
+already, so that none is asked of it. The book of `field-notes-voice` gains one sample
 in each part.
 
 ## Length
 
-The reference is 6,496 words before and 6,883 after. The clauses' own
-sentences grow by about 150 words, and the Field notes' opening shrinks
-by about 30; the rest is the dated reasons and the examples that the
-reference's form asks of each change. The text did not come out shorter.
-The three skills grow by 129, 32, and 30 words.
+The reference is 6,496 words before and 6,898 after. The clauses' own
+sentences grow by about 140 words, the stance among them by about 20,
+and the Field notes' opening shrinks by about 30; the rest is the dated
+reasons, the record of the superseded sentence, and the examples that
+the reference's form asks of each change. The text did not come out
+shorter. `field-notes` grows by 14 words, `field-notes-voice` by 108,
+and `wear-interview` by 18.
 
 ## Proof by use
 
@@ -128,6 +132,36 @@ The loss of ponderings sat in the choosing step, as the brief supposed:
 the voice alone admitted them with doubt, and the skill's step set them
 aside.
 
+## The review
+
+One round, by a model of another family, read-only, on the branch at
+`8125112b`. Of its twelve findings, taken: the stance no longer says the
+laboratory's record is the Field notes' alone, which shut out the witness
+of a Reflection, and its two decisions stand each by its own sentence;
+clause A no longer defines an occasion as what the observer was doing,
+which narrowed the occasions it already admitted; clause 8 names the
+report of the observer's experience; the reasons of clauses 8 and 12
+point to the decision clause B gives; the check's description names a
+name or a link larger than its thought among what a reader holds; the
+skills name clauses A and B and restate neither, and the interview no
+longer calls a pondering whole, which skipped its bearing; the book's
+two samples no longer plant what they also require, and the kept-back
+one asks the showing for what the skill's handoff lists; and the
+smaller edits to this document.
+
+Declined. That any remembered teaching be cited in full: the operator's
+decision is that such a thought is told lightly, and the line stays where
+clause B draws it, at a sentence that says what a source says. That the
+link's target be bounded further: the decision is a link straight to
+what is meant. That the voicing skill's readings for privacy be rescoped
+so that a cited author's name is safe: the wording is older than this
+change, published notes name their sources under it, and no failure has
+been seen. That a doubt kept on a likeness be cut: it is the reference's
+clause 7 and its companion's model, outside this change. A dated plan:
+the charge gives the design and its text to one hand. Two serial commas
+in lines of the skills that this change does not touch are left for a
+change of their own.
+
 ## Open
 
 - The publisher's name. Under the tuned reference a writer leaves it out
@@ -148,9 +182,8 @@ aside.
 
 The need: how published disciplines of first-person field recording and
 of citation tell an observation from a reflection made while thinking a
-subject over, and size a reference by what the sentence rests on, as a
-trade-off between two or more accounts, to choose the clause that carries
-each tuning.
+subject over, and size a reference by what the sentence rests on, to
+choose the clause that carries each tuning.
 
 No coverage. The reference library was searched on 2026-12-23 and held
 nothing adequate on either question: no book on field notes, laboratory
@@ -160,4 +193,4 @@ made of it, none of which reaches a thought whose occasion is the
 thinking. The design's judgments are its own and rest on no passage. The
 record holds the terms and the books searched:
 `pentaxis93-library: citations/escapewheel.org/2026-12-23-a-thought-at-its-own-size-design.md`.
-It lists one correction to the catalogue.
+It lists one correction to the catalog.
