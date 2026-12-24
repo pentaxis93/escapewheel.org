@@ -151,8 +151,8 @@ The untested is called untested, and a nil result is recorded as one.
 - Reason: a record that hides what it does not know cannot be corrected by
   procedure.
 - Passes: Installation: "Whether one can be put on a watch by hand has not
-  been tested". Azimuth, Field notes: "It was an absence of
-  constraint rather than anything present."
+  been tested". Azimuth, Field notes: "What I found with Azimuth was an
+  absence of constraint rather than anything present."
 - Fails, made up: "A package installs by hand without trouble."
 
 ### 8. Everything rests on something
@@ -500,8 +500,9 @@ moment of the wear.
 - Reason for "where it replaced": the operator's decision of 8 December
   2026: most observations come with nothing they were noticed against, and
   a note holds what was observed, with nothing supplied.
-- Passes, for the absence: Azimuth: "It was an absence of constraint
-  rather than anything present. Nothing special was going on."
+- Passes, for the absence: Azimuth: "What I found with Azimuth was an
+  absence of constraint rather than anything present. Nothing special was
+  going on, and there was nothing specific to notice."
 - Fails, made up: "One evening, tired after a long day, I sat with the
   face for a while, and found myself thinking about walls." The evening is
   its subject, and what was thought about walls is left untold.
@@ -599,8 +600,8 @@ station's notes may grow at a later casting.
   voice: "I found myself pausing to admire Athanor more as wear went on,
   drawn to the light-mode ivory chapter ring and the cloisonné dial work".
   It was cut in that re-pass, and the entry holds no Field notes.
-- Passes: Azimuth: "It was an absence of constraint rather than anything
-  present."
+- Passes: Azimuth: "What I found with Azimuth was an absence of constraint
+  rather than anything present."
 
 ## What the check holds
 

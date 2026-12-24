@@ -1,5 +1,5 @@
 "Both Feet Flat" stops before it is over. Near the end there is a brief silence, and then a little more of the song. I found that quality, of stopping and then starting again, very evocative, and I think it has something to do with what Quick is. The quick is the living flesh just beneath a surface. I thought of a tree stump that is dead to all appearances and begins new growth in the springtime. It was alive under the surface, whether anyone could see it or not.
 
-Quick is soft where some of the workings before it were powerful. What I noticed, all through the day and most of all as I looked at the face, was a very subtle feeling of being present in the body. It was blunt, undramatic, and understated. Whether I paid attention to it or not, it was there.
+Quick felt soft to me, where some recent workings had felt powerful. What I noticed, all through the day and most of all as I looked at the face, was a very subtle feeling of being present in the body. It was blunt, undramatic, and understated. Whether I paid attention to it or not, it was there.
 
 The Wheel sets its workings in chords of three, and Quick is the third at Strength. I had come to suspect that these third workings are all about intimacy, a subtle and constant contact with the world. I think that this holds for Quick, in the sense that Quick is the subtle contact of essence with flesh.
