@@ -144,9 +144,8 @@ git grep -l '^thread = <k>$' HEAD -- 'workings/*/working.toml'
 The check prints one file. Where it prints more, another session gave the
 same number at the same time, in this working copy or another. The working
 whose number was committed later in `git log` gives way: it takes the number
-after the highest, commits it the same way in a commit of its own, and
-checks again. Amend nothing, since the last commit may be the other
-session's.
+after the highest, commits it the same way in a commit of its own, which
+leaves the other session's commit whole, and checks again.
 
 Push once the check prints one file, before anything else names the number:
 
@@ -157,9 +156,11 @@ git push
 Where the push is refused, another writer reached GitHub first. Pull the
 same way, check again, and push.
 
-Where GitHub cannot be reached, the number waits: leave `stage` at `forming`,
-name the number on the closing's `Waits:` line, and say so in one line. The
-next gathering gives it.
+Where GitHub cannot be reached at the first pull, the number waits: leave
+`stage` at `forming`, name the number on the closing's `Waits:` line, and say
+so in one line. The next gathering gives it. Where it is lost only at the
+push, the commit stands and its number is still proposed: name the push on
+the `Waits:` line, and the next circle goes on from the check above.
 
 A folder at `forming` holds no number, and reserves none.
 
@@ -205,10 +206,11 @@ counterparts in the other passes.
 
 Then read all the previous craft, because that is the standard this working
 must meet: every published entry, whole, in the Wheel's order. `llms.txt`
-lists them, each as `https://escapewheel.org/entries/<face>/index.md`.
-The site shows no entry's Morphology, so read each published entry's
+lists them, each as `https://escapewheel.org/entries/<entry>/index.md`,
+where `<entry>` is the entry's directory: its face's, or, for a song that
+answers a closed face, its own name's. The site shows no entry's Morphology, so read each published entry's
 Morphology beside it, from the circle's checkout of escapewheel.org, at
-`.agents/escapewheel.org/entries/<face>/crafting.md`.
+`.agents/escapewheel.org/entries/<entry>/crafting.md`.
 For a working made and not yet published, read its `entry/function.md`,
 `entry/synthesis.md` and `entry/formulation.md`, or, where it has no
 `entry/` yet, its `intent.md`. A formulation also reads its `working.toml`,
@@ -406,8 +408,8 @@ calls the keeper for the song's send, the moment the song is ready.
 
 A renderer reads a file by its absolute path alone, and cannot list a
 folder. So the act hands a renderer the absolute path of the working's
-folder, its name and its station's slug, and the absolute path of every other
-working's folder whose `stage` is not `published`, from the `working.toml`
+folder, its name and its station's slug, or that its station has no name yet,
+and the absolute path of every other working's folder whose `stage` is not `published`, from the `working.toml`
 files the opening read, and these alone. A folder whose `working.toml` holds
 `answers` goes to the song's renderer alone. Keep `placement-notes.md` in
 the act's reads alone.
@@ -645,7 +647,9 @@ step the folder shows it reached.
      `references/youtube-package.md` gives for a face's name. It is the
      working's own when it differs from the directory of every published
      entry, of every working's face, and of every other working that
-     answers. A title already taken goes back to the renderer.
+     answers, and when it holds only the letters `a` to `z`, digits, and
+     hyphens, as the site's addresses do. Any other title goes back to the
+     renderer.
 
    Whatever goes back is mended in the plan `song-notes.md` holds as well,
    whole, since a cast taken up later sends what the notes hold. Read the

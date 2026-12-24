@@ -19,7 +19,7 @@ tail -v -n +1 -- workings/*/entry/placement.toml
 ```
 
 The first prints, whole, the files that hold every destination of
-escapewheel.org. Each working is an `entries/<face>/entry.toml`, with its
+escapewheel.org. Each working is an `entries/<entry>/entry.toml`, with its
 `thread`, `name`, and `line`. Each domain is a file under `site/wheel/`,
 with its `name` and its `line`, or its `theme` where it has no line. Its
 passes are its `[[pass]]` tables, each with its `name` and, where it has
@@ -146,12 +146,14 @@ also read `entry/song.md` and `entry/song-crafting.md` where they stand.
 Read the glossary and the lenses again by the third command above. Read the
 other workings at this station, both published and unpublished. The
 published are the station's `faces` in its domain's file under
-`site/wheel/`: name each one's directory in the first command. In the
-second, `<station>` is the station's slug, and the two patterns are its
-first casting's folder and its later ones'.
+`site/wheel/`, and each entry whose `answers` names one of those faces: name
+each one's directory in the first command. In the second, `<station>` is the
+station's slug, and the two patterns are its first casting's folder and its
+later ones'. A casting whose station has no name yet has no other working at
+its station to read.
 
 ```bash
-(cd .agents/escapewheel.org && tail -v -n +1 -- entries/<face>/entry.toml entries/<face>/entry.toml)
+(cd .agents/escapewheel.org && tail -v -n +1 -- entries/<entry>/entry.toml entries/<entry>/entry.toml)
 tail -v -n +1 -- workings/<station>/entry/placement.toml workings/<station>-[0-9]*/entry/placement.toml
 ```
 

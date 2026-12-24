@@ -267,7 +267,8 @@ git push
 ```
 
 Where the folder stands clean with commits still to push, push them
-as they stand. Say in one line what you sealed. Keep all of it, and keep every
+as they stand. A commit among them that numbers the working on the Thread
+first passes the check of `archetypal-invocation`'s rule for that number. Say in one line what you sealed. Keep all of it, and keep every
 observation as written. Stage only this working's folder. If `git status
 --short` shows changes in another working's folder, name that folder in one
 line, and its own circle reads and seals it.
@@ -336,8 +337,9 @@ operator's word names the casting offered as due or another. The orientation
 and the act below follow the naming, on the casting named. The folder is
 `workings/<casting>/`: for a station's first casting, the station's slug,
 which is the last part of its page's address on the published Wheel
-(`sunnata`, of `/wheel/stations/sunnata/`), and for a further casting, that
-slug with the casting's place among the station's castings added, as
+(`sunnata`, of `/wheel/stations/sunnata/`), or, where the station has no page
+yet, the `id` that stands before its number in its domain's twin, and for a
+further casting, that slug with the casting's place among the station's castings added, as
 `AGENTS.md` lays them out (`vyana-4` after `vyana-3`), or, where a working
 that answers holds that place, the next one free. Give the folder this
 `working.toml`, and commit it. It holds no `thread`: a working is numbered

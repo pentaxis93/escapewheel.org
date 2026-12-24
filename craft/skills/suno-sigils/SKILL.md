@@ -107,7 +107,7 @@ atlas as a form alone, and this is where the form ends and its words begin.
 
 Hold every earlier song by its published entry's Song section and by its
 `Sonic Transmutation`, in its Morphology at
-`.agents/escapewheel.org/entries/<face>/crafting.md`, as the orientation
+`.agents/escapewheel.org/entries/<entry>/crafting.md`, as the orientation
 read them. For a working not yet
 published, read its `entry/song.md` and `entry/song-crafting.md` alone, since
 its `song-notes.md` is private to it. Choose consciously across seven dimensions, from the
@@ -253,7 +253,7 @@ the core.
    where the plan cannot be read, return saying so. Keep the plan's name,
    `credits_remaining` and `download_credits_remaining` for the notes.
 2. **Begin from the Statement:** The act gives the working's name and its
-   station's slug. Read `song-notes.md` where it exists, and take up its
+   station's slug, where the station has a name. Read `song-notes.md` where it exists, and take up its
    last cast from the last call it records; the plan stands wherever a call
    is recorded:
    - No call is recorded, or the last cast says how it ended and the act
