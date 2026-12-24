@@ -1,0 +1,9 @@
+title = "Made Verses"
+author = "B. Maker"
+edition = "Made up for the tests, 1902"
+source = "https://books.example.org/verses"
+held = "One verse of it."
+license = "cc-by-4.0"
+credit = "Verses by B. Maker."
+basis = "It was made up for the tests."
+checked = 2026-12-23

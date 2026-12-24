@@ -9,7 +9,7 @@ use pulldown_cmark::{Event, Parser, Tag, TagEnd};
 use crate::destination::{self, Destinations};
 use crate::door::Welcome;
 use crate::glossary::{self, Lenses};
-use crate::library::{self, Library};
+use crate::library;
 use crate::markdown;
 use crate::render;
 use crate::song::CEILING;
@@ -228,31 +228,6 @@ pub fn texts(root: &Path) -> Vec<Text> {
             Elsewhere,
         );
     }
-    // The library's own lines: what a shelf or a passage says in the site's
-    // words. A source's words and a record's facts are not read.
-    let (library, _) = library::load(root, &source::parts(root).0);
-    for shelf in &library.shelves {
-        let at = format!("library/shelves.toml: shelf {}", shelf.id);
-        add(format!("{at}: line"), &shelf.line, false, Elsewhere);
-        for text in &shelf.texts {
-            add(
-                format!("{at}: {}: line", text.text),
-                &text.line,
-                false,
-                Elsewhere,
-            );
-        }
-    }
-    for (name, text) in &library.texts {
-        for (i, passage) in text.record.passages.iter().enumerate() {
-            add(
-                format!("library/texts/{name}/text.toml: passage {}: line", i + 1),
-                &passage.line,
-                false,
-                Elsewhere,
-            );
-        }
-    }
     if let Ok(lenses) = source::lenses(root) {
         for lens in lenses {
             add(
@@ -419,8 +394,7 @@ pub struct Checked {
     pub apart: Option<Apart>,
     pub philosophy: source::Philosophy,
     pub destinations: Destinations,
-    /// The source texts and their shelves.
-    pub library: Library,
+    pub library: library::Library,
     pub(crate) welcome: Option<Welcome>,
     pub(crate) practice: Option<PracticeOffer>,
     pub(crate) first_turn: Option<FirstTurnOffer>,
@@ -462,10 +436,8 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
         Ok(None) => {}
         Err(e) => problems.push(e),
     }
-    let mut origin = String::new();
     let (practice, first_turn) = match source::settings(root) {
         Ok(settings) => {
-            origin.clone_from(&settings.origin);
             if let Some(security) = &settings.security {
                 if !security_contact(&security.contact) {
                     problems.push(
@@ -767,23 +739,8 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     if let (Some(lenses), Some(terms)) = (&lenses, &terms) {
         problems.extend(uncarried(lenses, terms));
     }
-    let (mut library, mut found) = library::load(root, &parts);
+    let (library, mut found) = library::load(root);
     problems.append(&mut found);
-    let citations = destination::citations(&destination::Shown {
-        parts: &parts,
-        layers: layers.as_ref(),
-        apart: apart.as_ref(),
-        terms: terms.as_deref().unwrap_or_default(),
-        entries: &ready,
-        philosophy: &philosophy,
-        copy: general_copy(
-            root,
-            door.as_deref(),
-            practice.is_some(),
-            first_turn.as_ref(),
-        ),
-    });
-    problems.extend(library.cite(&citations, &origin));
     let mut resolved = destination::resolve(
         &parts,
         &ready,
@@ -835,46 +792,6 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     }
 }
 
-/// Each general page's copy, with its address and title where the site has
-/// the page: what `destination::citations` reads beside the Wheel, the
-/// glossary, the entries and Philosophy.
-fn general_copy(
-    root: &Path,
-    door: Option<&str>,
-    practice: bool,
-    first_turn: Option<&FirstTurnOffer>,
-) -> Vec<destination::PageCopy> {
-    let named = |(path, title): (&'static str, &str)| (path, title.to_owned());
-    let pages = [
-        ("method", Some(render::METHOD)),
-        ("colophon", Some(("/colophon/", "Colophon"))),
-        ("install", Some(render::INSTALL)),
-        ("approaches", Some(render::APPROACHES)),
-        ("statistics", Some((render::STATISTICS, "Statistics"))),
-        ("practice", practice.then_some(render::PRACTICE)),
-    ];
-    let mut out: Vec<_> = pages
-        .into_iter()
-        .filter_map(|(name, page)| {
-            let file = format!("site/copy/{name}.md");
-            let words = fs::read_to_string(root.join(&file)).ok()?;
-            let page = page.map(named);
-            Some(destination::PageCopy { file, page, words })
-        })
-        .collect();
-    out.extend(first_turn.map(|offer| destination::PageCopy {
-        file: FIRST_TURN_COPY.to_owned(),
-        page: Some(named((render::FIRST_TURN, &offer.title))),
-        words: offer.copy.clone(),
-    }));
-    out.extend(door.map(|words| destination::PageCopy {
-        file: "site/copy/door.md".to_owned(),
-        page: Some(named(("/", "Home"))),
-        words: words.to_owned(),
-    }));
-    out
-}
-
 /// A face's name is its directory's and the entry's URL's, so it is
 /// lowercase letters, digits and hyphens alone.
 fn face_name(name: &str) -> bool {
@@ -888,12 +805,13 @@ fn face_name(name: &str) -> bool {
 /// directories and top-level files alike, which a hosted path may not begin
 /// with. The cards, named `card-<hash>.png`, are held by their prefix. A test
 /// holds it to every top-level name of a rendering.
-const WRITTEN_FIRST: [&str; 27] = [
+const WRITTEN_FIRST: [&str; 28] = [
     "entries",
     "faces",
     "wheel",
     "assets",
     "glossary",
+    "library",
     "colophon",
     "install",
     "approaches",

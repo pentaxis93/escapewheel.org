@@ -19,6 +19,7 @@ use crate::destination::{
 use crate::dial;
 use crate::door::{Block, RowKind, Welcome};
 use crate::html::{escape, fill};
+use crate::library::{self, Library};
 use crate::markdown::{self, Links};
 use crate::output;
 use crate::package;
@@ -409,7 +410,7 @@ struct Frame {
 const ICONS: [&str; 2] = ["favicon.ico", "apple-touch-icon.png"];
 
 /// The method's page.
-pub(crate) const METHOD: (&str, &str) = ("/method/", "The method");
+const METHOD: (&str, &str) = ("/method/", "The method");
 
 /// The Philosophy page: the ideas the Wheel rests on, and magic as
 /// technique.
@@ -419,10 +420,10 @@ const PHILOSOPHY: (&str, &str) = ("/philosophy/", "Philosophy");
 const PHILOSOPHY_LEADS: &str = "The ideas the Wheel rests on, and magic as technique";
 
 /// The Installation page.
-pub(crate) const INSTALL: (&str, &str) = ("/install/", "Installation");
+const INSTALL: (&str, &str) = ("/install/", "Installation");
 
 /// The page that gathers the ways to have a face.
-pub(crate) const APPROACHES: (&str, &str) = ("/approaches/", "Approaches");
+const APPROACHES: (&str, &str) = ("/approaches/", "Approaches");
 pub(crate) const PRACTICE: (&str, &str) = ("/practice/", "Guided Practice");
 
 /// The offer page of The First Turn; its title is in `site/site.toml`.
@@ -433,7 +434,7 @@ const PRACTICE_DESCRIPTION: &str = "A guided course through the stations of the 
 const APPROACHES_LEADS: &str = "Each face on any screen, as a prayer wheel, and on a watch";
 
 /// The Statistics page's address.
-pub(crate) const STATISTICS: &str = "/statistics/";
+const STATISTICS: &str = "/statistics/";
 
 /// Its words. Drafts until the operator approves them.
 struct StatisticsWords {
@@ -491,6 +492,12 @@ const STATIONS_DESCRIPTION: &str = "The Wheel's stations in sequence.";
 
 /// The Glossary's address and name.
 const GLOSSARY: (&str, &str) = ("/glossary/", "Glossary");
+
+/// The Library's page, over its texts' own.
+const LIBRARY: (&str, &str) = ("/library/", "Library");
+const LIBRARY_DESCRIPTION: &str = "Source texts the Wheel rests on, each in a named edition.";
+/// What leads from a pass to its shelf.
+const SHELF: &str = "Its source texts";
 
 /// The main navigation's pages.
 const NAV: [(&str, &str); 4] = [
@@ -785,6 +792,7 @@ fn text_of(html: &str, known: &[String]) -> String {
         ("<dl class=\"data\"", "</dl>"),
         ("<dl class=\"tags\"", "</dl>"),
         ("<p class=\"share\"", "</p>"),
+        ("<div class=\"reading\"", "</div>"),
         ("<a class=\"anchor\"", "</a>"),
         ("<a class=\"up\"", "</a>"),
         ("<span class=\"strand-of\"", "</span>"),
@@ -1131,6 +1139,9 @@ fn page(frame: &Frame, meta: &Page, content: &str) -> Result<String, String> {
     group(&mut foot, "learn", "Learn");
     for (href, name) in [PHILOSOPHY, METHOD, GLOSSARY] {
         item(&mut foot, href, name);
+    }
+    if frame.twins.contains(LIBRARY.0) {
+        item(&mut foot, LIBRARY.0, LIBRARY.1);
     }
     foot.push_str("</ul></section>");
     group(&mut foot, "use", "Use");
@@ -3231,6 +3242,7 @@ fn part_page(
     entries: &[(Entry, Option<Face>)],
     (before, after): (Option<&Part>, Option<&Part>),
     layers: Option<&Layers>,
+    library: &Library,
     links: &Links,
 ) -> Result<String, String> {
     let f = &part.facts;
@@ -3279,6 +3291,9 @@ fn part_page(
                     source::anchor(g),
                     escape(g)
                 );
+                if let Some(shelf) = library.shelf(g) {
+                    let _ = writeln!(out, "<p><a href=\"{}\">{SHELF}</a></p>", shelf.path());
+                }
             }
             None => out.push_str("<section class=\"pass\">\n"),
         }
@@ -3806,12 +3821,13 @@ mod twin {
 
     use super::{
         APPROACHES, Apart, DestinationId, Destinations, Entry, EntryPath, Face, Facet, Faceted,
-        INSTALL, INSTALLED, Kept, Layers, METHOD, Part, STATIONS, STATISTICS, STATISTICS_WORDS,
-        Settings, Station, TAGS, Tagged, Term, Use, Words, apart_step, as_typed, code, common,
-        count_word, day, describe, domains_heading, entries_of, entry_path, face_path,
-        faces_named_md, facet_path, format_words, named, number, part_path, place, song_path,
-        stands, station_md, station_path, station_title, tag_path, titled, woven,
+        INSTALL, INSTALLED, Kept, LIBRARY_DESCRIPTION, Layers, METHOD, Part, SHELF, STATIONS,
+        STATISTICS, STATISTICS_WORDS, Settings, Station, TAGS, Tagged, Term, Use, Words,
+        apart_step, as_typed, code, common, count_word, day, describe, domains_heading, entries_of,
+        entry_path, face_path, faces_named_md, facet_path, format_words, named, number, part_path,
+        place, song_path, stands, station_md, station_path, station_title, tag_path, titled, woven,
     };
+    use crate::library::{Library, holds};
     use crate::package;
     use crate::source::braids;
 
@@ -3949,6 +3965,7 @@ mod twin {
         entries: &[(Entry, Option<Face>)],
         (before, after): (Option<&Part>, Option<&Part>),
         layers: Option<&Layers>,
+        library: &Library,
     ) -> String {
         let f = &part.facts;
         let mut out = format!("# {} · {}\n\n{}\n", f.label, f.name, aspected(part));
@@ -4021,6 +4038,9 @@ mod twin {
         for (group, sets) in part.groups() {
             if let Some(g) = group {
                 let _ = write!(out, "\n## {g}\n");
+                if let Some(shelf) = library.shelf(g) {
+                    let _ = write!(out, "\n[{SHELF}]({})\n", shelf.path());
+                }
             }
             // A braid's stations are one list in their sequence, each with
             // its strand's heading in place of a heading over it, and its
@@ -4211,7 +4231,7 @@ mod twin {
         out
     }
 
-    pub fn glossary(terms: &[&Term], uses: &[Use]) -> String {
+    pub fn glossary(terms: &[&Term], uses: &[Use], library: &Library) -> String {
         let mut out = String::from("# Glossary\n");
         for term in terms {
             let _ = write!(
@@ -4228,6 +4248,10 @@ mod twin {
                 .collect();
             if !used.is_empty() {
                 let _ = write!(out, "\n{}\n", used.join(", "));
+            }
+            let held = holds(library, term);
+            if !held.is_empty() {
+                let _ = write!(out, "\n{held}");
             }
         }
         out
@@ -4380,8 +4404,8 @@ mod twin {
         entries: &[(Entry, Option<Face>)],
         essays: &[super::Essay],
         destinations: &Destinations,
-        practice: bool,
-        first_turn: Option<&super::check::FirstTurnOffer>,
+        (practice, first_turn): (bool, Option<&super::check::FirstTurnOffer>),
+        library: &Library,
     ) -> String {
         let origin = &settings.origin;
         let mut out = format!(
@@ -4443,6 +4467,21 @@ mod twin {
                     page.description()
                 );
             }
+        }
+        if !library.copy.is_empty() {
+            let _ = writeln!(
+                out,
+                "\n## Library\n\n- [Library]({origin}/library/index.md): {LIBRARY_DESCRIPTION}"
+            );
+        }
+        for text in &library.texts {
+            let _ = writeln!(
+                out,
+                "- [{}]({origin}{}index.md): {}",
+                text.record.title,
+                text.path(),
+                text.record.edition
+            );
         }
         let _ = write!(
             out,
@@ -5064,6 +5103,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         }
     }
 
+    let library = &checked.library;
     let entries = &checked.entries;
     let parts = &checked.parts;
     let words = &checked.words;
@@ -5124,6 +5164,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         .chain(practice.map(|_| PRACTICE.0.to_owned()))
         .chain(first_turn.map(|_| FIRST_TURN.to_owned()))
         .chain((!stations.is_empty()).then(|| STATIONS.0.to_owned()))
+        .chain((!library.copy.is_empty()).then(|| LIBRARY.0.to_owned()))
+        .chain(library.texts.iter().map(library::Text::path))
         .chain(essays.iter().map(|e| e.path.clone()))
         .chain(
             PHILOSOPHY_ALIASES
@@ -5329,6 +5371,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             entries,
             (before, after),
             checked.layers.as_ref(),
+            library,
             &links,
         )
         .map_err(one)?;
@@ -5351,6 +5394,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
                 entries,
                 (before, after),
                 checked.layers.as_ref(),
+                library,
             )),
         )?;
         uses.push(Use {
@@ -5841,6 +5885,70 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             Some(&twin::tags(&tagged, words)),
         )?;
     }
+    if !library.copy.is_empty() {
+        emit(
+            &Page {
+                path: LIBRARY.0,
+                title: "Library · escapewheel.org",
+                description: LIBRARY_DESCRIPTION,
+                card: home_card,
+                twin: true,
+                ..Page::default()
+            },
+            &format!(
+                "<article class=\"method library\">\n<h1>{}</h1>\n{}</article>\n",
+                LIBRARY.1, library.html,
+            ),
+            Some(&twin::page(LIBRARY.1, &library.copy)),
+        )?;
+    }
+    for (i, text) in library.texts.iter().enumerate() {
+        let path = text.path();
+        for (file, bytes) in &text.figures {
+            write(out, &format!("assets{path}{file}"), bytes).map_err(one)?;
+        }
+        let title = &text.record.title;
+        let before = i.checked_sub(1).and_then(|i| library.texts.get(i));
+        let after = library.texts.get(i + 1);
+        let step = |text: &library::Text| Step {
+            href: text.path(),
+            name: escape(&text.record.title),
+        };
+        let up = Step {
+            href: escape(&text.shelf.path()),
+            name: escape(&text.shelf.name),
+        };
+        let [over, under] = text.notes();
+        let link = |text: &library::Text| format!("[{}]({})", text.record.title, text.path());
+        let copy = format!(
+            "{over}\n\n---\n\n{}\n\n---\n\n{under}{}",
+            text.words.trim_end(),
+            twin::path_line(
+                before.map(link),
+                Some(format!("[{}]({})", text.shelf.name, text.shelf.path())),
+                after.map(link),
+            )
+        );
+        emit(
+            &Page {
+                path: &path,
+                title: &format!("{title} · escapewheel.org"),
+                description: &format!("{title}, {}", text.record.edition),
+                card: home_card,
+                twin: true,
+                ..Page::default()
+            },
+            &format!(
+                "<article class=\"method library\">\n<h1>{}</h1>\n{}<div class=\"reading\">\n{}</div>\n{}</article>\n{}",
+                escape(title),
+                markdown::render(&over).map_err(one)?,
+                text.html,
+                markdown::render(&under).map_err(one)?,
+                path_nav(before.map(step), Some(up), after.map(step))
+            ),
+            Some(&twin::page(title, &copy)),
+        )?;
+    }
     // The glossary comes last, once every page has said which terms it uses.
     let mut terms: Vec<&Term> = checked.terms.iter().collect();
     terms.sort_by_key(|t| (alphabetical(&t.name), t.name.clone()));
@@ -5880,9 +5988,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
         };
         let definition =
             markdown::render_linked(&term.definition, &links.except(&anchor)).map_err(one)?;
+        let held = markdown::render(&library::holds(library, term)).map_err(one)?;
         let _ = writeln!(
             glossary,
-            "<dt id=\"{anchor}\"><a href=\"#{anchor}\">{}</a></dt><dd>{definition}{used}</dd>",
+            "<dt id=\"{anchor}\"><a href=\"#{anchor}\">{}</a></dt><dd>{definition}{used}{held}</dd>",
             escape(&term.name),
         );
         defined.push(Record {
@@ -5903,7 +6012,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             ..Page::default()
         },
         &glossary,
-        Some(&twin::glossary(&terms, &uses)),
+        Some(&twin::glossary(&terms, &uses, library)),
     )?;
     if mode.preview {
         let specimen = read(root, "design/specimen/specimen.html").map_err(one)?;
@@ -5956,6 +6065,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     if first_turn.is_some() {
         sitemap_pages.push((FIRST_TURN.to_owned(), None));
     }
+    if !library.copy.is_empty() {
+        sitemap_pages.push((LIBRARY.0.to_owned(), None));
+    }
+    sitemap_pages.extend(library.texts.iter().map(|text| (text.path(), None)));
     let sitemap_order: BTreeMap<_, _> = sitemap_pages
         .iter()
         .enumerate()
@@ -6050,8 +6163,8 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             entries,
             essays,
             destinations,
-            practice.is_some(),
-            first_turn,
+            (practice.is_some(), first_turn),
+            library,
         )
         .as_bytes(),
     )

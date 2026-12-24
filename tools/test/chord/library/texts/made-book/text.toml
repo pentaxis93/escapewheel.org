@@ -1,0 +1,10 @@
+title = "The Made Book"
+author = "A. Maker"
+translator = "C. Turner"
+edition = "Made up for the tests, 1801"
+source = "https://books.example.org/made"
+held = "The whole of it, read against nothing."
+license = "public-domain"
+basis = "It was made up for the tests."
+checked = 2026-12-23
+cited_as = ["https://iep.utm.edu/stoicmind/"]

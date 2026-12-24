@@ -1372,6 +1372,24 @@ window.ready = true;
     check(await sideways(p), `at ${width} px /entries/2-athanor/ fits the screen`);
     await p.close();
   }
+  {
+    const p = await full.newPage({ viewport: { width: 390, height: 844 } });
+    for (const path of ["/library/made-verses/", "/library/"]) {
+      await p.goto(`${site.origin}${path}`);
+      check(await sideways(p), `at 390 px ${path} fits the screen`);
+    }
+    await p.click('a[href="/library/made-book/#two"]');
+    await p.waitForURL("**/library/made-book/#two");
+    await p.waitForLoadState();
+    const reading = await p.evaluate(() => {
+      const box = document.querySelector("#two:target")?.getBoundingClientRect();
+      return box && box.top >= 0 && box.bottom <= innerHeight
+        && document.querySelector(".reading img")?.naturalWidth > 0;
+    });
+    check(reading, "at 390 px a citation lands on its passage, and the text's figure loads");
+    check(await sideways(p), "at 390 px a text's page fits the screen");
+    await p.close();
+  }
   // A song, on the first entry of that Wheel, whose audio the host serves and
   // the render does not: the fixture is mounted at its hash. The control
   // plays, and nothing scrolls sideways.

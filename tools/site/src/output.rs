@@ -237,6 +237,7 @@ pub(crate) fn check_with_offers(
                     if key == "href" {
                         problems.extend(misplaced(rel, value, checkouts));
                     }
+                    let value = value.strip_prefix(origin).unwrap_or(value);
                     let internal = value.starts_with('/') && !value.starts_with("//");
                     match key.as_str() {
                         "src" | "href" | "data-face"

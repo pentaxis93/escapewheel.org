@@ -1,0 +1,5 @@
+.library { overflow-wrap: break-word; }
+.reading { margin: var(--space-8) 0; }
+.reading img { display: block; max-width: 100%; height: auto; }
+.reading :is(h2, h3, h4) { scroll-margin-top: var(--space-8); }
+.reading :target { box-shadow: inset 3px 0 0 var(--color-accent); padding-left: var(--space-3); }

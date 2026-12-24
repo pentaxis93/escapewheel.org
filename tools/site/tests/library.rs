@@ -1,276 +1,288 @@
-//! `site library`, run as a process on a made-up site.
+//! The Wheel's library: what may stand in `library/`, and its pages.
 #![allow(clippy::unwrap_used)]
 
 mod common;
 
-use std::collections::BTreeMap;
 use std::fs;
-use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::os::unix::fs::symlink;
+use std::path::Path;
 
-use common::{change, site, write};
+use common::{FakeCards, change, write};
+use site::library::load;
+use site::render::{Mode, render};
 
-const HELD: &str = "library/texts/made-book/text.toml";
-const LOCATOR: &str = "library/texts/unopened-book/text.toml";
+const BOOK: &str = "library/texts/made-book";
+const WORDS: &str = "library/texts/made-book/text.md";
+const VERSES: &str = "library/texts/made-verses/text.toml";
+const SHELVES: &str = "site/copy/library.md";
+const FIGURE: &str = "/assets/library/made-book/lamp.png";
+const NOTHING_ELSE: &str = "and nothing else";
 
-/// The exit code and the two streams of `site library` with `args`, run in
-/// `root`.
-fn run(root: &Path, args: &[&str]) -> (i32, String, String) {
-    let out = Command::new(env!("CARGO_BIN_EXE_site"))
-        .arg("library")
-        .args(args)
-        .current_dir(root)
-        .output()
-        .unwrap();
-    (
-        out.status.code().unwrap(),
-        String::from_utf8(out.stdout).unwrap(),
-        String::from_utf8(out.stderr).unwrap(),
-    )
+fn refuses(file: &str, why: &str, edit: impl Fn(&Path)) {
+    let dir = tempfile::tempdir().unwrap();
+    common::library(dir.path());
+    edit(dir.path());
+    let (_, problems) = load(dir.path());
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.starts_with(file) && p.contains(why)),
+        "{file}, {why}: {problems:#?}"
+    );
 }
 
-/// What the report prints, where it succeeds.
-fn report(root: &Path, args: &[&str]) -> String {
-    let (code, out, err) = run(root, args);
-    assert_eq!((code, err.as_str()), (0, ""), "{args:?}");
-    out
+#[test]
+fn a_file_no_record_accounts_for_is_refused_wherever_it_stands() {
+    for file in [
+        "library/texts/made-book/scan.pdf",
+        "library/texts/made-book/ocr.txt",
+        "library/texts/made-book/page.png",
+        "library/texts/made-book/.hidden",
+        "library/texts/made-book/pages/lamp.png",
+        "library/texts/loose.md",
+        "library/tables/table.toml",
+        "library/README.md",
+    ] {
+        refuses(file, NOTHING_ELSE, |root| write(root, file, "x"));
+    }
 }
 
-/// How many of `out`'s lines hold `part`.
-fn lines(out: &str, part: &str) -> usize {
-    out.lines().filter(|line| line.contains(part)).count()
+#[test]
+fn a_link_is_refused_wherever_it_leads() {
+    let outside = tempfile::tempdir().unwrap();
+    common::library(outside.path());
+    let link = |root: &Path, rel: &str| {
+        let at = root.join(rel);
+        if at.is_dir() {
+            fs::remove_dir_all(&at).unwrap();
+        } else if at.exists() {
+            fs::remove_file(&at).unwrap();
+        }
+        symlink(outside.path().join(rel), at).unwrap();
+    };
+    for rel in [
+        "library/texts/made-book/lamp.png",
+        "library/texts/made-book/text.md",
+        "library/texts/made-book/text.toml",
+        "library/texts/made-book",
+        "library/texts",
+        "library",
+    ] {
+        refuses(rel, NOTHING_ELSE, |root| link(root, rel));
+    }
+    // A link to nothing, and one that no text places.
+    refuses("library/texts/made-book/gone", NOTHING_ELSE, |root| {
+        symlink("nowhere", root.join(BOOK).join("gone")).unwrap();
+    });
 }
 
-/// The made-up library, with a held passage and a locator's that bear on one
-/// station, and a locator passage that bears on none.
-fn shelved() -> tempfile::TempDir {
-    let s = site();
-    common::library(s.path());
-    let record = fs::read_to_string(s.path().join(HELD)).unwrap();
-    write(
-        s.path(),
-        HELD,
-        &format!(
-            "{record}\n[[passage]]\nat = \"one-2\"\ncite = \"1.2\"\nline = \"The sill.\"\nstations = [\"hub#banishing\"]\n"
+#[test]
+fn a_figure_is_a_file_of_its_text_and_is_placed_by_it() {
+    for figure in [
+        "../made-book/lamp.png",
+        "/assets/library/made-book/../made-book/lamp.png",
+        "/assets/library/made-book/gone.png",
+        "/assets/library/made-verses/lamp.png",
+        "https://books.example.org/lamp.png",
+    ] {
+        refuses(BOOK, "is no file here", |root| {
+            change(root, WORDS, FIGURE, figure);
+        });
+    }
+    refuses(&format!("{BOOK}/lamp.png"), NOTHING_ELSE, |root| {
+        change(
+            root,
+            WORDS,
+            &format!("![A lamp standing on a sill.]({FIGURE})"),
+            "",
+        );
+    });
+}
+
+#[test]
+fn a_figure_is_one_whole_png_and_ends_where_its_file_ends() {
+    let lamp = |root: &Path| root.join(BOOK).join("lamp.png");
+    refuses(BOOK, "bytes after its end", |root| {
+        let mut bytes = fs::read(lamp(root)).unwrap();
+        bytes.push(0);
+        fs::write(lamp(root), bytes).unwrap();
+    });
+    refuses(BOOK, "its tEXt chunk", |root| {
+        let mut encoder = png::Encoder::new(fs::File::create(lamp(root)).unwrap(), 1, 1);
+        encoder
+            .add_text_chunk("Author".to_owned(), "A name".to_owned())
+            .unwrap();
+        let mut writer = encoder.write_header().unwrap();
+        writer.write_image_data(&[0]).unwrap();
+    });
+    refuses(BOOK, "lamp.png: ", |root| {
+        let bytes = fs::read(lamp(root)).unwrap();
+        fs::write(lamp(root), &bytes[..bytes.len() / 2]).unwrap();
+    });
+    refuses(BOOK, "lamp.png: ", |root| {
+        fs::write(lamp(root), "%PDF-1.4").unwrap();
+    });
+}
+
+#[test]
+fn words_without_a_sound_record_are_refused() {
+    refuses(BOOK, "text.toml is no file here", |root| {
+        fs::remove_file(root.join(BOOK).join("text.toml")).unwrap();
+    });
+    refuses(BOOK, "text.md is no file here", |root| {
+        fs::remove_file(root.join(BOOK).join("text.md")).unwrap();
+    });
+    let record = format!("{BOOK}/text.toml");
+    let whole = fs::read_to_string(common::repo().join("tools/test/chord").join(&record)).unwrap();
+    for line in whole
+        .lines()
+        .filter(|line| !line.starts_with("translator") && !line.starts_with("cited_as"))
+    {
+        refuses(BOOK, "missing field", |root| {
+            change(root, &record, &format!("{line}\n"), "");
+        });
+    }
+    for (from, to, why) in [
+        ("\"public-domain\"", "\"cc-by-nc-4.0\"", "unknown variant"),
+        ("\"public-domain\"", "\"cc-by-sa-4.0\"", "credit"),
+        ("license =", "credit = \"A. Maker\"\nlicense =", "credit"),
+        (
+            "license =",
+            "deed = \"https://example.org\"\nlicense =",
+            "unknown field",
         ),
-    );
-    change(
-        s.path(),
-        LOCATOR,
-        "cite = \"chapter 3\"",
-        "cite = \"chapter 3\"\nstations = [\"hub#banishing\"]",
-    );
-    let record = fs::read_to_string(s.path().join(LOCATOR)).unwrap();
-    write(
-        s.path(),
-        LOCATOR,
-        &format!("{record}\n[[passage]]\ncite = \"chapter 9\"\nline = \"More.\"\n"),
-    );
-    s
+        ("\"It was made up for the tests.\"", "\" \"", "blank"),
+        ("2026-12-23", "\"today\"", "text.toml: "),
+        ("2026-12-23", "12:00:00", "checked is a date"),
+    ] {
+        refuses(BOOK, why, |root| change(root, &record, from, to));
+    }
+    refuses("library/texts/made-verses", "credit", |root| {
+        change(root, VERSES, "credit = \"Verses by B. Maker.\"\n", "");
+    });
+    refuses("library/texts/made-verses", "blank", |root| {
+        change(root, VERSES, "\"Verses by B. Maker.\"", "\"\"");
+    });
 }
 
-/// Every file at or below `dir`, with its bytes.
-fn snapshot(dir: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
-    let mut out = BTreeMap::new();
-    let mut open = vec![dir.to_owned()];
-    while let Some(dir) = open.pop() {
-        for item in fs::read_dir(dir).unwrap() {
-            let path = item.unwrap().path();
-            if path.is_dir() {
-                open.push(path);
-            } else {
-                out.insert(path.clone(), fs::read(path).unwrap());
-            }
+#[test]
+fn a_text_on_no_shelf_is_refused() {
+    refuses("library/texts/made-verses", "a listed text", |root| {
+        change(root, SHELVES, "/library/made-verses/", "/library/");
+    });
+    refuses(BOOK, "a listed text", |root| {
+        fs::remove_file(root.join(SHELVES)).unwrap();
+    });
+}
+
+fn wheel() -> tempfile::TempDir {
+    let site = common::site();
+    let root = site.path();
+    common::chords(root);
+    common::library(root);
+    common::glossary(root, common::TONOS);
+    common::readings(root, common::TONOS_READING);
+    site
+}
+
+fn rendered(root: &Path) -> Result<(), Vec<String>> {
+    let mode = Mode {
+        preview: false,
+        cards: &FakeCards,
+    };
+    render(root, &root.join("out"), &mode)
+}
+
+#[test]
+fn a_text_has_its_page_and_its_place() {
+    let site = wheel();
+    rendered(site.path()).unwrap();
+    let out = site.path().join("out");
+    let figure = common::asset(&out, "assets/library/made-book/lamp.png");
+    assert!(figure.is_file(), "{}", figure.display());
+    let figure = format!("/{}", figure.strip_prefix(&out).unwrap().display());
+    for (file, held) in [
+        (
+            "library/index.html",
+            r#"<h2 id="the-apex">The apex</h2>
+               href="/library/made-book/#two"
+               href="/library/made-verses/""#,
+        ),
+        (
+            "library/made-book/index.html",
+            r#"<h1>The Made Book</h1>
+               A. Maker, translated by C. Turner. Made up for the tests, 1801
+               Public domain. The whole of it, read against nothing. <a href="https://books.example.org/made"
+               <h2 id="two">Two</h2>
+               The license was checked on 2026-12-23. It was made up for the tests.
+               <a rel="up" href="/library/#the-apex">The apex</a>
+               <a rel="next" href="/library/made-verses/">Made Verses"#,
+        ),
+        (
+            "library/made-book/index.md",
+            "## Two {#two}
+             [The apex](/library/index.md#the-apex) · [Made Verses](/library/made-verses/index.md) →",
+        ),
+        (
+            "library/made-verses/index.html",
+            r#"https://creativecommons.org/licenses/by/4.0/
+               Verses by B. Maker.
+               <a rel="prev" href="/library/made-book/">
+               /library/#pass-1-the-body"#,
+        ),
+        ("wheel/hub/index.html", "/library/#pass-1-the-body\n/library/#the-apex"),
+        ("wheel/hub/index.md", "/library/index.md#pass-1-the-body\n/library/index.md#the-apex"),
+        ("glossary/index.html", r#"In the library: <a href="/library/made-book/">The Made Book</a>"#),
+        (
+            "glossary/index.md",
+            "In the library: [The Made Book](/library/made-book/index.md)",
+        ),
+        ("sitemap.xml", "/library/</loc>\n/library/made-book/</loc>"),
+        ("llms.txt", "/library/index.md\n/library/made-book/index.md"),
+        ("index.html", r#"<a href="/library/">Library</a>"#),
+    ] {
+        let page = fs::read_to_string(out.join(file)).unwrap();
+        for part in held.lines().map(str::trim) {
+            assert!(page.contains(part), "{file} holds no {part}:\n{page}");
+        }
+        if file.starts_with("library/made-book/") {
+            assert!(page.contains(&figure), "{file} holds no {figure}");
         }
     }
-    out
+    let search = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
+    assert!(!search.contains("The lamp is set on the sill"));
 }
 
-/// A rendering with a Library page, a text's page, their twins, one current
-/// figure that two names share, and a figure carried from an earlier one.
-fn rendering() -> tempfile::TempDir {
-    let dir = tempfile::tempdir().unwrap();
-    let figure = "assets/library/made-book/lamp-0123456789ab.png";
-    write(dir.path(), "index.html", "home");
-    write(
-        dir.path(),
-        ".site-assets.json",
-        &format!(
-            "{{\"assets/library/made-book/lamp.png\":\"{figure}\",\"assets/library/made-book/same.png\":\"{figure}\",\"assets/site.css\":\"assets/site-0123456789ab.css\"}}"
-        ),
+#[test]
+fn a_citation_of_a_passage_that_is_not_there_fails_the_render() {
+    let site = wheel();
+    change(site.path(), SHELVES, "made-book/#two", "made-book/#three");
+    change(
+        site.path(),
+        SHELVES,
+        "[the sill](/library/made-book/#three)",
+        "[the sill](https://escapewheel.org/library/made-book/#four)",
     );
-    for (rel, bytes) in [
-        ("library/index.html", 100),
-        ("library/index.md", 20),
-        ("library/made-book/index.html", 3),
-        ("library/made-book/index.md", 1),
-        (figure, 4000),
-        ("assets/library/made-book/lamp-ffffffffffff.png", 50_000),
-        ("assets/site-0123456789ab.css", 600_000),
-    ] {
-        write(dir.path(), rel, &"x".repeat(bytes));
-    }
-    dir
-}
-
-#[test]
-fn an_empty_library_reports_itself() {
-    let s = site();
-    let out = report(s.path(), &[]);
-    assert_eq!(lines(&out, "no shelf"), 1, "{out}");
-    assert_eq!(lines(&out, "not measured"), 1, "{out}");
-}
-
-#[test]
-fn the_report_lists_each_shelf_its_texts_and_their_passages() {
-    let s = shelved();
-    let out = report(s.path(), &[]);
-    let at = |part: &str| out.find(part).unwrap_or_else(|| panic!("{part}: {out}"));
-    assert!(at("made-apex") < at("made-pass"));
-    assert!(at("made-pass") < at("unopened-book"));
-    // The held text stands on both shelves.
-    assert_eq!(lines(&out, "made-book  held"), 2, "{out}");
-    for part in [
-        "public-domain",
-        "2026-12-20",
-        "page-images",
-        "whole",
-        "until 2027-01-01",
-        "/library/made-book/#one-2",
-        "hub#banishing",
-        "chapter 9",
-        "https://books.example.org/unopened",
-        "not measured",
-    ] {
-        assert!(lines(&out, part) > 0, "{part}: {out}");
-    }
-    let apex = report(s.path(), &["made-apex"]);
-    assert!(lines(&apex, "made-book") > 0, "{apex}");
-    assert_eq!(lines(&apex, "made-pass"), 0, "{apex}");
-    assert_eq!(lines(&apex, "unopened-book"), 0, "{apex}");
-}
-
-#[test]
-fn a_station_takes_each_of_its_passages_once() {
-    let s = shelved();
-    let out = report(s.path(), &["--station", "hub#banishing"]);
-    assert_eq!(lines(&out, "/library/made-book/#one-2"), 1, "{out}");
-    assert_eq!(lines(&out, "chapter 3"), 1, "{out}");
-    assert_eq!(
-        lines(&out, "https://books.example.org/unopened"),
-        1,
-        "{out}"
-    );
-    assert_eq!(lines(&out, "/library/unopened-book/"), 0, "{out}");
-    assert_eq!(lines(&out, "chapter 9"), 0, "{out}");
-    let none = report(s.path(), &["--station", "hub#strength"]);
-    assert_eq!(none.lines().count(), 1, "{none}");
-    assert!(none.contains("not measured"), "{none}");
-}
-
-#[test]
-fn an_unknown_shelf_or_station_and_an_unsound_library_are_refused() {
-    let s = shelved();
-    for args in [
-        &["nowhere"][..],
-        &["--station", "hub#nowhere"],
-        &["--station", "nowhere#banishing"],
-        &["--station", "banishing"],
-    ] {
-        let (code, out, err) = run(s.path(), args);
-        assert_eq!((code, out.as_str()), (1, ""), "{args:?}");
-        assert!(err.contains(args[args.len() - 1]), "{err}");
-    }
-    change(s.path(), HELD, "year = 1801", "year = 0");
-    let (code, out, err) = run(s.path(), &[]);
-    assert_eq!((code, out.as_str()), (1, ""));
-    assert!(err.contains(HELD), "{err}");
-}
-
-#[test]
-fn a_report_asked_wrongly_is_given_its_usage() {
-    let s = shelved();
-    for args in [
-        &["--station"][..],
-        &["--rendered"],
-        &["--bogus"],
-        &["made-apex", "made-pass"],
-        &["made-apex", "--station", "hub#banishing"],
-        &["--station", "hub#banishing", "made-apex"],
-        &["--rendered", "out", "made-apex"],
-        &["--rendered", "out", "--rendered", "out"],
-        &["--station", "--rendered", "out"],
-        &["--station", "hub#banishing", "--station", "hub#banishing"],
-        &["made-apex", "--rendered"],
-    ] {
-        let (code, out, err) = run(s.path(), args);
-        assert_eq!((code, out.as_str()), (2, ""), "{args:?}");
-        assert!(err.starts_with("usage:"), "{err}");
-    }
-}
-
-#[test]
-fn a_renderings_library_is_weighed_and_nothing_is_written() {
-    let s = shelved();
-    let rendered = rendering();
-    let dir = rendered.path().to_str().unwrap();
-    let before = (snapshot(s.path()), snapshot(rendered.path()));
-    for args in [
-        &["--rendered", dir][..],
-        &["made-apex", "--rendered", dir],
-        &["--station", "hub#banishing", "--rendered", dir],
-    ] {
-        let out = report(s.path(), args);
-        assert_eq!(
-            lines(&out, "4124 bytes (124 in pages and twins, 4000 in figures)"),
-            1,
-            "{out}"
+    let problems = rendered(site.path()).unwrap_err();
+    for id in ["three", "four"] {
+        assert!(
+            problems
+                .iter()
+                .any(|p| p.contains(&format!("/library/made-book/#{id}"))),
+            "{problems:#?}"
         );
     }
-    assert!(before == (snapshot(s.path()), snapshot(rendered.path())));
 }
 
 #[test]
-fn a_directory_that_is_no_rendering_is_refused() {
-    let s = shelved();
-    let refused = |dir: &Path| {
-        let (code, out, err) = run(s.path(), &["--rendered", dir.to_str().unwrap()]);
-        assert_eq!((code, out.as_str()), (1, ""), "{}", dir.display());
-        assert!(!err.is_empty());
-    };
-    refused(&s.path().join("nowhere"));
-    for (rel, bytes) in [
-        ("index.html", None),
-        (".site-assets.json", None),
-        (".site-assets.json", Some("not a manifest")),
-        ("assets/library/made-book/lamp-0123456789ab.png", None),
-        (
-            ".site-assets.json",
-            Some("{\"assets/library/a.png\":\"assets/library/../../index.html\"}"),
-        ),
-    ] {
-        let rendered = rendering();
-        match bytes {
-            Some(bytes) => write(rendered.path(), rel, bytes),
-            None => fs::remove_file(rendered.path().join(rel)).unwrap(),
-        }
-        refused(rendered.path());
+fn a_site_with_no_library_leads_to_none() {
+    let site = common::site();
+    common::chords(site.path());
+    rendered(site.path()).unwrap();
+    let out = site.path().join("out");
+    assert!(!out.join("library").exists());
+    for file in ["index.html", "wheel/hub/index.html", "llms.txt"] {
+        let page = fs::read_to_string(out.join(file)).unwrap();
+        assert!(!page.contains("/library/"), "{file}");
     }
-}
-
-#[test]
-fn a_rendering_with_no_library_page_weighs_nothing() {
-    let s = shelved();
-    let out = tempfile::tempdir().unwrap();
-    let mode = site::render::Mode {
-        preview: true,
-        cards: &site::render::NoCards,
-    };
-    site::render::render(s.path(), out.path(), &mode).unwrap();
-    let report = report(s.path(), &["--rendered", out.path().to_str().unwrap()]);
-    assert_eq!(
-        lines(&report, "0 bytes (0 in pages and twins, 0 in figures)"),
-        1,
-        "{report}"
-    );
 }

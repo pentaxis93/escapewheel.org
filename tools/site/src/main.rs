@@ -6,11 +6,6 @@
 //! site sources [<lineage>]         the glossary's sources, by lineage
 //! site lenses [<id>]               each lens, with the term claims and the
 //!                                  destinations' claims on it
-//! site library [<shelf>] [--rendered <dir>]
-//! site library --station <domain>#<anchor> [--rendered <dir>]
-//!                                  the library's shelves, or one station's
-//!                                  passages, and the library's weight in a
-//!                                  rendering
 //! site render --out <dir>          the site for publishing, with its cards
 //! site render --preview --out <dir>
 //!                                  the site as the preview renders it, with no
@@ -37,9 +32,9 @@ use std::process::ExitCode;
 use site::publish::{Options, publish};
 use site::radicle::Rad;
 use site::render::{Chromium, Mode, NoCards, render};
-use site::{check, destination, glossary, library, links, preview, song, source};
+use site::{check, destination, glossary, links, preview, song, source};
 
-const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site lenses [<id>] | site library [<shelf>] [--rendered <dir>] | site library --station <domain>#<anchor> [--rendered <dir>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] [--audio <dir>] | site publish | site song <file> | site song --served <entry>";
+const USAGE: &str = "usage: site check | site seal <name> | site sources [<lineage>] | site lenses [<id>] | site render [--preview] --out <dir> | site links <rendering> [<page>] | site preview [--port <n>] [--audio <dir>] | site publish | site song <file> | site song --served <entry>";
 
 fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
     let root = Path::new(".");
@@ -103,21 +98,6 @@ fn run(args: &[String]) -> Result<Vec<String>, (u8, Vec<String>)> {
             let checked = check::check(root).map_err(|problems| (1, problems))?;
             destination::lens_report(&checked.lenses, &checked.terms, &checked.destinations, id)
                 .map_err(|why| (1, vec![format!("site lenses: {why}")]))
-        }
-        ["library", rest @ ..] => {
-            // A word that begins with a hyphen is a flag, never a value.
-            let value = |word: &str| !word.starts_with('-');
-            let (filter, rendered) = match rest {
-                [filter @ .., "--rendered", dir] if value(dir) => (filter, Some(Path::new(*dir))),
-                _ => (rest, None),
-            };
-            let ask = match filter {
-                [] => library::Ask::Shelves(None),
-                [shelf] if value(shelf) => library::Ask::Shelves(Some(shelf)),
-                ["--station", key] if value(key) => library::Ask::Station(key),
-                _ => return Err(usage()),
-            };
-            library::report(root, ask, rendered).map_err(|p| (1, p))
         }
         ["render", "--out", out] => {
             let cards = Chromium {

@@ -413,9 +413,20 @@ pub fn opening_quote(text: &str) -> Option<&str> {
 ///
 /// What the text holds that a section may not: raw HTML or an image.
 pub fn render(text: &str) -> Result<String, String> {
+    Ok(event_html(checked(text)?))
+}
+
+pub(crate) fn event_html(events: Vec<Event<'_>>) -> String {
     let mut out = String::new();
-    html::push_html(&mut out, checked(text)?.into_iter());
-    Ok(out)
+    html::push_html(&mut out, events.into_iter());
+    out
+}
+
+pub(crate) fn reading(text: &str, images: bool) -> Result<Vec<Event<'_>>, String> {
+    allowed(
+        Parser::new_ext(text, Options::ENABLE_HEADING_ATTRIBUTES),
+        images,
+    )
 }
 
 /// Where each of `text`'s links leads, in order.
@@ -498,183 +509,51 @@ pub fn headings(text: &str) -> Vec<(u8, String)> {
     out
 }
 
-/// The destinations of `text`'s links, in order, read by the parser and
-/// options that render it.
-#[must_use]
-pub fn destinations(text: &str) -> Vec<String> {
-    Parser::new_ext(text, Options::empty())
-        .filter_map(|event| match event {
-            Event::Start(Tag::Link { dest_url, .. }) => Some(dest_url.into_string()),
-            _ => None,
-        })
-        .collect()
-}
-
-/// The options a library's reading text is parsed under: the one place a
-/// heading carries its address, as `## IV {#iv}`. Every other text is parsed
-/// with none.
-pub const READING: Options = Options::ENABLE_HEADING_ATTRIBUTES;
-
-/// A division of a reading text, under the address its heading writes.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Heading {
-    pub level: u8,
-    pub id: String,
-    pub words: String,
-}
-
-/// Where a reading text places a figure.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Placed {
-    /// The figure's file.
-    pub file: String,
-    /// The bytes of the paragraph that places it.
-    pub range: Range<usize>,
-}
-
-/// What a reading text holds beside its words, in the order it holds it.
-#[derive(Debug, Clone, Default)]
-pub struct Reading {
-    pub headings: Vec<Heading>,
-    pub figures: Vec<Placed>,
-}
-
-const FIGURE: &str = "a figure is placed by {{figure: <file>}} alone, as a paragraph of its own, and {{ stands nowhere else";
-
-/// The figure a paragraph places, where it is a figure's token and no more.
-fn placed(paragraph: &str) -> Option<&str> {
-    paragraph
-        .trim_end()
-        .strip_prefix("{{figure: ")?
-        .strip_suffix("}}")
-        .filter(|file| !file.is_empty() && !file.contains(['{', '}', ' ', '\n']))
-}
-
-/// `text`'s headings and figures, with each thing it holds that a reading
-/// text may not, by its line. The addresses' own rules are the library's.
-#[must_use]
-pub fn reading(text: &str) -> (Reading, Vec<String>) {
-    let mut out = Reading::default();
-    let mut found: Vec<(usize, &str)> = Vec::new();
-    // The page sets its title as its one level-1 heading.
-    let mut above = 1;
-    let mut heading: Option<Heading> = None;
-    let mut depth = 0_usize;
-    for (event, range) in Parser::new_ext(text, READING).into_offset_iter() {
-        match &event {
-            Event::Start(Tag::HtmlBlock) | Event::InlineHtml(_) => {
-                found.push((range.start, "a reading text holds no raw HTML"));
-            }
-            Event::Start(Tag::Link { .. }) => {
-                found.push((range.start, "a reading text holds no link"));
-            }
-            Event::Start(Tag::Image { .. }) => {
-                found.push((range.start, "a reading text holds no image"));
-            }
-            Event::Start(Tag::Heading {
-                level,
-                id,
-                classes,
-                attrs,
-            }) => {
-                let level = *level as u8;
-                if level < 2 || level > above + 1 {
-                    found.push((
-                        range.start,
-                        "the headings begin at level 2 and skip no level",
-                    ));
-                }
-                above = level.max(2);
-                // An ATX heading that ends in its id, and carries no more.
-                let source = text[range.clone()].trim_end();
-                // A second block of attributes stands before the id's, and
-                // the parser leaves it in the words.
-                let written = id.as_deref().filter(|id| {
-                    classes.is_empty()
-                        && attrs.is_empty()
-                        && source.starts_with('#')
-                        && !source.contains('\n')
-                        && source
-                            .strip_suffix(&format!(" {{#{id}}}"))
-                            .is_some_and(|before| !before.trim_end().ends_with('}'))
-                });
-                heading = Some(Heading {
-                    level,
-                    id: written.unwrap_or_default().to_owned(),
-                    words: String::new(),
-                });
-            }
-            Event::Text(words) | Event::Code(words) => {
-                if let Some(heading) = &mut heading {
-                    heading.words.push_str(words);
-                }
-            }
-            Event::End(TagEnd::Heading(_)) => {
-                if let Some(heading) = heading.take() {
-                    if heading.id.is_empty() {
-                        found.push((range.start, "a heading ends in its id, as `## IV {#iv}`"));
-                    } else if heading.words.trim().is_empty() {
-                        found.push((range.start, "a heading holds words before its id"));
-                    } else {
-                        out.headings.push(heading);
-                    }
-                }
-            }
-            Event::Start(Tag::Paragraph) if depth == 0 => {
-                if let Some(file) = placed(&text[range.clone()]) {
-                    out.figures.push(Placed {
-                        file: file.to_owned(),
-                        range: range.clone(),
-                    });
-                }
-            }
-            _ => {}
-        }
-        match event {
-            Event::Start(_) => depth += 1,
-            Event::End(_) => depth = depth.saturating_sub(1),
-            _ => {}
-        }
-    }
-    found.extend(
-        text.match_indices("{{")
-            .filter(|(at, _)| !out.figures.iter().any(|f| f.range.contains(at)))
-            .map(|(at, _)| (at, FIGURE)),
-    );
-    let problems = found
-        .into_iter()
-        .map(|(at, problem)| format!("line {}: {problem}", text[..at].matches('\n').count() + 1))
-        .collect();
-    (out, problems)
-}
-
 /// `text`'s events, once it is known to hold no raw HTML, no image and no
 /// unsafe link.
 fn checked(text: &str) -> Result<Vec<Event<'_>>, String> {
-    let parser = Parser::new_ext(text, Options::empty());
-    let mut events = Vec::new();
-    for event in parser {
+    allowed(Parser::new_ext(text, Options::empty()), false)
+}
+
+/// `events`, once they are known to hold no raw HTML, no unsafe link and,
+/// but where `images` stand, no image.
+fn allowed<'a>(
+    events: impl Iterator<Item = Event<'a>>,
+    images: bool,
+) -> Result<Vec<Event<'a>>, String> {
+    let mut out = Vec::new();
+    for event in events {
         match &event {
             Event::Html(_) | Event::InlineHtml(_) => {
                 return Err("it holds raw HTML, which a section may not".to_owned());
             }
-            Event::Start(Tag::Image { .. }) => {
+            Event::Start(Tag::Image { .. }) if !images => {
                 return Err("it holds an image, which a section may not".to_owned());
+            }
+            Event::Start(Tag::Heading { classes, attrs, .. })
+                if !classes.is_empty() || !attrs.is_empty() =>
+            {
+                return Err("a heading takes only an ID".to_owned());
             }
             Event::Start(Tag::Link { dest_url, .. }) if !safe(dest_url) => {
                 return Err(format!(
                     "it links to {dest_url}; a link is https, http, mailto or within the site"
                 ));
             }
-            _ => events.push(event),
+            _ => out.push(event),
         }
     }
-    Ok(events)
+    Ok(out)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_reading_heading_takes_only_its_id() {
+        assert!(reading("## Two {#two title=aside}", true).is_err());
+    }
 
     #[test]
     fn a_paragraph_of_hard_breaks_is_set_as_lines() {

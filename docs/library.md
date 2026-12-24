@@ -6,8 +6,7 @@ glossary cites for them, and a general reference tied to no pass
 ([ADR 0044](adr/0044-the-wheel-keeps-a-library-of-its-source-texts.md)). This
 file is the routine that fills a shelf and the gate a table of
 correspondences passes. [docs/site.md](site.md#the-library) is the reference
-for the files, what `site check` holds them to, and the report that reads
-them back, `site library`.
+for the files and what `site check` holds them to.
 
 ## When a shelf is filled
 
@@ -39,8 +38,8 @@ passages expected.
    years, or under CC0, CC BY, or CC BY-SA
    ([ADR 0044](adr/0044-the-wheel-keeps-a-library-of-its-source-texts.md)).
    The finding covers the work, its translator, and any figure or other part
-   made apart from them. A text that fails is recorded by locator where it is
-   central to the unit, and otherwise left to the glossary's record.
+   made apart from them. Where a text that fails is central to the unit, the
+   shelf names its edition and places, and none of its words are kept.
 4. **Fetch, and record the bytes** as fetched: each file's address, the day,
    its SHA-256, and its size, before anything is decoded or converted.
 5. **Prepare the reading text** for the extent the unit rests on, give each
@@ -48,7 +47,8 @@ passages expected.
    against the page images, or record what it could be read against. OCR is
    never kept as it comes: it is held only as far as it has been corrected
    against the page images.
-6. **Write the record,** its passages, and the shelf's lines.
+6. **Write the record,** and the shelf in `site/copy/library.md`, with a link
+   to each text and to the passages the unit rests on.
 7. **Point the citations at the shelf,** where the shelf holds the edition
    and translation an account cites. Where it holds another, the account's
    link stays as it is. The glossary's definitions and sources are not
@@ -58,14 +58,15 @@ passages expected.
 **Review before commit.** The repository is public, and what is committed
 cannot be taken back. Before the first commit of an import, a second reader
 verifies, from the working tree and the sources: each license finding against
-the facts its `basis` names, the edition, the figures cut from it, the reading
-text against its source, and that no text in the import is itself a table of
-correspondences. The patch's review is asked to verify the license findings
-and the reading text again.
+the facts its `basis` names, the edition, every figure cut from it, looked at
+for a stamp or a mark that is not the work, the reading text against its
+source, and that no text in the import is itself a table of correspondences.
+The patch's review is asked to verify the license findings and the reading
+text again.
 
 ## The fetched files
 
-The fetched files are not committed. The record keeps what names them: the
+The fetched files are not committed. The record names them in comments: the
 public locator, the day, the SHA-256, the size, and, where a source has
 several files, what each one is.
 
@@ -73,8 +74,8 @@ several files, what each one is.
   repository until the import's patch has landed, so that the review reads
   what the importer read. Nothing promises it beyond that.
 - **A later reading** fetches the stated edition again and compares hashes.
-  Where the file upstream has changed, add a new source-file record, never
-  over the first, and read the affected extent again.
+  Where the file upstream has changed, name the new file beside the first, never
+  over it, and read the affected extent again.
 - **Where no copy can be recovered,** record the gap on the task. The last
   reviewed text stays under its stated verification status.
 - **Pages that are not the work** are never committed: a scanner's page of

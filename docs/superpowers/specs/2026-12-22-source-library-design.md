@@ -20,6 +20,13 @@ approval holds for: the back test and the gate's own parts are built
 when the operator names the first table; no formulation or casting waits
 for a shelf; and one line left to the plan is removed.
 
+On 2026-12-23 a smaller form took the place of the files, the report, and the
+readers' pages this design gives
+([ADR 0044](../../adr/0044-the-wheel-keeps-a-library-of-its-source-texts.md#a-smaller-form)).
+[docs/site.md](../../site.md#the-library) is the reference for what is built.
+The license rule, the reading of a text against its source, and the gate for
+a table stand.
+
 Sources: escapewheel.org at `1d925c80`, its published branch `pages` at
 `949c5d07` for the site's weight, and the three first shelves kept
 outside the repository on the maintainer's host, as the change's record

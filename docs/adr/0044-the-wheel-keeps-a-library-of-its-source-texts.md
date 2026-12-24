@@ -1,10 +1,10 @@
 # 44. The Wheel keeps a library of its source texts
 
-Date: 2026-12-19, 2026-12-20, and 2026-12-22
+Date: 2026-12-19, 2026-12-20, and 2026-12-22; amended 2026-12-23
 
 ## Status
 
-Accepted
+Accepted, amended
 
 This amends [ADR 0039](0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md),
 whose license for the content does not reach a library text or its figures.
@@ -124,3 +124,29 @@ A record keeps the hash of the reading text and not the fetched bytes. A
 later reading fetches the stated edition again and compares hashes. Where no
 copy can be had, the last reviewed text stands under its stated verification
 status, and the gap is recorded.
+
+## A smaller form
+
+On 2026-12-23 the operator asked that what the day had added without earning
+its place be taken out, the library's program first. The liaison agreed to
+this form in the operator's part the same day. The library serves four needs:
+a reader follows a citation to the passage in a named edition, and from there
+to the scan; the circle reads a pass's texts as files; nothing enters public
+history without a license finding; and a citation of a missing passage fails
+the check.
+
+What a file must be to enter `library/` is held as strictly as before, since
+that alone cannot be undone. The rest is the site's ordinary means: the
+shelves are a page of copy, a text is Markdown, and the render's own check of
+links reads the citations. A text's page keeps its place: its shelf above it,
+its neighbors beside it, and a link to the shelf from the pass.
+
+This supersedes four rules above. The record states a license from a closed
+list, and the program supplies the deed's address. The record no longer keeps
+the reading text's hash, since the repository's history shows every change to
+it. No list of retired ids is kept, so that an address once published stays
+is a rule for whoever edits the text. A text that is not held has no record,
+and its shelf names its edition and places. The
+[design's](../superpowers/specs/2026-12-22-source-library-design.md) pages for
+each shelf and for a text not held, its list of passages, and its record of
+what cites a text are not built.

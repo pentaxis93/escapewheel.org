@@ -347,7 +347,7 @@ fn links(term: &Term) -> Vec<String> {
     let name = &term.name;
     let mut problems = Vec::new();
     let mut linked = BTreeSet::new();
-    for destination in markdown::destinations(&term.definition) {
+    for destination in markdown::links(&term.definition) {
         if root_relative(&destination) {
             continue;
         }
