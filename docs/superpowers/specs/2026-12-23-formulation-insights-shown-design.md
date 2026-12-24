@@ -85,6 +85,7 @@ the operator's correction.
 | --- | --- |
 | A record holds its present state, and Git holds its history, as elsewhere on the site | A list of dated events in the record, from which the standing was worked out |
 | No check looks for the numbers of stations, passes, and workings in a text. The second reader does | A detector in `site check` |
+| The home follows from `about` alone. A later insight that cannot be placed without the key brings it back | A key, `scope`, that moved a home outward, which no approved insight uses and every check and page would have carried |
 | The number of insights to a home is guidance in the routine | A bound that failed `site check` |
 | A text may link nothing by a relative path or a bare fragment, which the render's own check does not see. Every other link is that check's | A refusal of six kinds of link |
 | Nothing is written for the new Map before the Map moves | A second fixture, and code kept ready in the plan |
@@ -147,7 +148,6 @@ borne_out = [{ by = "lantern", how = "making" }]
 | Key | What it holds |
 | --- | --- |
 | `about` | The stations it is about, each by its key (section 2.3) |
-| `scope` | Optional: `pass`, `domain`, or `wheel`, a home wider than `about` gives |
 | `raised` | The casting at whose formulation it was raised |
 | `on` | The day it entered the site, which orders the insights of a home |
 | `statement` | The conclusion, as one plain sentence of at most 160 characters |
@@ -165,8 +165,8 @@ A **rewording** puts new words in place of the old, names the casting in
 not borne out the new. So the present words date from the casting in
 `reworded_after`, or from `raised` where there is none.
 
-An insight that **did not hold** keeps `about`, `scope`, `raised`, and `on`.
-Everything else leaves, and one table takes its place:
+An insight that **did not hold** keeps `about`, `raised`, and `on`. Everything
+else leaves, and one table takes its place:
 
 ```toml
 [not_held]
@@ -204,11 +204,10 @@ holds every station in `about`:
 | stations of several domains | the Wheel's page, `/wheel/` | last, after the map and the faces apart |
 
 A pass is a named `group` of the Map, the apex among them. A station under no
-named group has no pass, and the next unit above it is its domain. `scope`
-moves the home outward. One equal to the derived home is allowed, and a
-narrower one is refused, as is `pass` where the stations stand in none. A
-station has a page only where it has an account and a number, and an insight
-whose home is a station with no page is refused.
+named group has no pass, and the next unit above it is its domain. An insight
+about a wider unit names that unit's stations in `about`. A station has a page
+only where it has an account and a number, and an insight whose home is a
+station with no page is refused.
 
 **Told once, pointed to elsewhere.** Where an insight's home is not a
 station's page, each station in `about` that has a page shows one line for it:
@@ -317,8 +316,7 @@ is not the hand that carries the entry, which reads only a working's `entry/`.
 opens it as any piece of work. A correction of a published entry, or a pass of
 one against the voice, reads again each record that names its face, and
 rewords or sets it aside in the same change. A move of the Map runs
-`site check`, takes out a `scope` it has made too narrow, and has the records
-whose home moved read again.
+`site check` and has the records whose home moved read again.
 
 **What it reads.** The captures of every working at the casting's station; in
 `research/`, each raw insight with no ledger line; any capture whose ledger
@@ -391,8 +389,8 @@ other stations.
 
 - **The standing:** untested, held, and did not hold.
 - **The home:** a made-up Wheel with two domains, a named pass, an apex, a
-  station under no named group, and a station with no page; each home, `scope`
-  widening, and each refusal of sections 2.3 and 2.4.
+  station under no named group, and a station with no page; each home, and each
+  refusal of sections 2.3 and 2.4.
 - **Each refusal of section 2.6**, one failing record each, in a table.
 - **The page:** each kind of home in HTML and in the twin, with each insight
   under its id, a glossary term linked and counted, and a broken library link

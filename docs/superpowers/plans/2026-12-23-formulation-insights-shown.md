@@ -49,9 +49,7 @@ the site need not be published before part 5.
   without numbers. Neither change waits for the other, and nothing here is
   written for the new Map. One function of `insight.rs`, `stands`, reads the
   Map's files, so whichever change lands second mends that function and the
-  places in `render.rs` where a page takes its section. A record changes in
-  nothing but a `scope` the move has made too narrow, which `site check`
-  finds.
+  places in `render.rs` where a page takes its section. No record changes.
 
 ## Library
 
@@ -150,8 +148,7 @@ passes.
 
 A record with no home is refused and left out of `Insights`. The refusals: an
 `about` that is empty, or names a station twice, or one that no station or two
-stations answer to; a `scope` narrower than the stations give, or `pass` where
-they stand in none; and a home that is a station with no page.
+stations answer to; and a home that is a station with no page.
 
 The tests' made-up Wheel serves every later task: a hub with an apex of two
 stations and a pass of two, one of which has no account; a second domain of
@@ -160,7 +157,7 @@ one, the last of which has Field notes. `common::parts` and
 `common::unkept_entry` build it.
 
 Verify: `cargo test -p site --test insights` passes, with each row of section
-2.4's table, a widening `scope` to each of its values, and each refusal above.
+2.4's table and each refusal above.
 
 #### Task 1.4: Hold a record to its form
 
