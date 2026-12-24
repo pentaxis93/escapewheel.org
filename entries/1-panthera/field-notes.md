@@ -1,1 +1,1 @@
-I became aware of a sense of grace and elegance in my body, which I normally experience as clumsy. This was unusual and extremely pleasant.
+What I became aware of was a sense of grace and elegance in my body. This was unusual, since I normally experience my body as clumsy, and it was extremely pleasant.
