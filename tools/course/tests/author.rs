@@ -74,7 +74,9 @@ fn old_addresses(root: &Path, entries: &[(u32, &str)]) {
     let mut list: String = entries
         .iter()
         .map(|(seq, face)| {
-            format!("[[entry]]\nfrom = \"{seq}-{face}\"\nface = \"{face}\"\nlegacy_seq = {seq}\n\n")
+            format!(
+                "[[entry]]\nfrom = \"{seq}-{face}\"\nentry = \"{face}\"\nlegacy_seq = {seq}\n\n"
+            )
         })
         .collect();
     for moved in kept {
@@ -180,7 +182,7 @@ impl Served for Published {
 #[test]
 fn a_working_that_answers_in_the_tree_leaves_the_castings_resolved() {
     let site = sources();
-    common::answering_entry(site.path(), 0, "salt-and-void", "Low Water");
+    common::answering_entry(site.path(), "salt-and-void", "Low Water");
     commit_fixture(site.path());
     let private = private();
     common::write(private.path(), "lessons/1.md", LESSON);
@@ -378,12 +380,12 @@ fn eight_lessons() -> (TempDir, TempDir) {
     let order = source::wheel_order(&parts, None);
     let mut faces: Vec<_> = checked
         .iter()
-        .map(|e| (&e.facts.face, &e.facts.name))
+        .map(|e| (e.face().unwrap(), &e.facts.name))
         .collect();
-    faces.sort_by_key(|(face, _)| order[face.as_str()]);
+    faces.sort_by_key(|(face, _)| order[*face]);
     let faces: Vec<(&str, &str)> = faces
         .iter()
-        .map(|(face, name)| (face.as_str(), name.as_str()))
+        .map(|(face, name)| (*face, name.as_str()))
         .collect();
     common::manifest(site.path(), &faces);
     if let Err(errors) = site::check::check(site.path()) {

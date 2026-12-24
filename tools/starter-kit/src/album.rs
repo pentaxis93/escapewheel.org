@@ -50,7 +50,7 @@ fn selection(root: &Path) -> Result<Vec<Song>, String> {
         let stands = parts
             .iter()
             .flat_map(source::Part::stations)
-            .find(|s| s.faces.contains(&facts.face));
+            .find(|s| s.faces.iter().any(|f| entry.face() == Some(f)));
         if stands.is_none_or(|s| s.slug() != station) {
             return Err(format!("{at}: wrong station"));
         }

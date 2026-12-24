@@ -1702,12 +1702,12 @@ fn an_old_address_leads_to_a_page_that_is_there() {
     entry(root, 0, "salt-and-void", "Salt & Void");
     let at = "site/redirects.toml";
     let entry_moved =
-        "[[entry]]\nfrom = \"0-salt-and-void\"\nface = \"salt-and-void\"\nlegacy_seq = 0\n";
+        "[[entry]]\nfrom = \"0-salt-and-void\"\nentry = \"salt-and-void\"\nlegacy_seq = 0\n";
     write(root, at, entry_moved);
     assert_eq!(problems(root), Vec::<String>::new());
     for (text, why) in [
         (
-            entry_moved.replace("face = \"salt-and-void\"", "face = \"panthera\""),
+            entry_moved.replace("entry = \"salt-and-void\"", "entry = \"panthera\""),
             "panthera",
         ),
         (format!("{entry_moved}{entry_moved}"), "0-salt-and-void"),

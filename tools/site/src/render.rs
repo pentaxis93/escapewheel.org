@@ -11,7 +11,7 @@ use unicase::UniCase;
 use unicode_normalization::UnicodeNormalization;
 use unicode_normalization::char::is_combining_mark;
 
-use crate::check::{self, date};
+use crate::check::{self, Checked, date};
 use crate::destination::{
     Destination, DestinationId, DestinationKind, Destinations, STATION_INDEX, compose, entry_path,
     part_path, station_path,
@@ -19,7 +19,7 @@ use crate::destination::{
 use crate::dial;
 use crate::door::{Block, RowKind, Welcome};
 use crate::html::{escape, fill};
-use crate::library::{self, Library};
+use crate::library;
 use crate::markdown::{self, Links};
 use crate::output;
 use crate::package;
@@ -3240,13 +3240,10 @@ fn layers_of(part: &Part, layers: &Layers, links: &Links) -> Result<String, Stri
 /// aspect; its telling, where it has one; its anchor seeds; the layers,
 /// for a part round the center; and its passes, each with its stations.
 fn part_page(
+    checked: &Checked,
     part: &Part,
     held: &[Place<'_>],
-    entries: &[(Entry, Option<Face>)],
-    redirects: &Redirects,
     (before, after): (Option<&Part>, Option<&Part>),
-    layers: Option<&Layers>,
-    library: &Library,
     links: &Links,
 ) -> Result<String, String> {
     let f = &part.facts;
@@ -3265,7 +3262,7 @@ fn part_page(
         let _ = writeln!(out, "<div class=\"telling\">\n{telling}</div>");
     }
     out.push_str(&seeds_of(part, links));
-    if let Some(layers) = layers.filter(|_| !part.center()) {
+    if let Some(layers) = checked.layers.as_ref().filter(|_| !part.center()) {
         out.push_str(&layers_of(part, layers, links)?);
     }
     // A part of several passes, as the Hub is, opens with their index.
@@ -3285,7 +3282,8 @@ fn part_page(
         let id = pass.anchor();
         // An old bookmark on this page still leads to the pass that took
         // its place.
-        let former: String = redirects
+        let former: String = checked
+            .redirects
             .bookmarks(&part.slug, &id)
             .map(|old| format!("<span id=\"{old}\"></span>"))
             .collect();
@@ -3294,7 +3292,7 @@ fn part_page(
             "<section class=\"pass\" id=\"{id}\">\n{former}<h2 class=\"group\">{}</h2>",
             escape(&pass.name)
         );
-        if let Some(shelf) = library.shelf(&pass.name) {
+        if let Some(shelf) = checked.library.shelf(&pass.name) {
             let _ = writeln!(out, "<p><a href=\"{}\">{SHELF}</a></p>", shelf.path());
         }
         if let Some(tradition) = &pass.tradition {
@@ -3317,7 +3315,7 @@ fn part_page(
             .filter(|place| std::ptr::eq(place.pass, pass))
             .copied()
             .collect();
-        out.push_str(&ledger(&stations, pass, entries, links));
+        out.push_str(&ledger(&stations, pass, &checked.entries, links));
         out.push_str("</section>\n");
     }
     // A part's neighbours are the parts beside it, and its place is the
@@ -3854,7 +3852,7 @@ mod twin {
         Words, answer_to, answered_path, apart_step, as_typed, casting, code, common, count_word,
         day, describe, domains_heading, entries_of, entry_linked_md, entry_path, face_path,
         facet_path, format_words, latest, named, part_path, place, song_path, station_md,
-        station_path, station_title, tag_path, titled, woven,
+        station_path, station_title, tag_path,
     };
     use crate::library::{Library, holds};
     use crate::package;
@@ -5472,7 +5470,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     let moved = redirects
         .entries
         .iter()
-        .map(|moved| (moved.path(), DestinationId::Working(moved.face.clone())))
+        .map(|moved| (moved.path(), DestinationId::Working(moved.entry.clone())))
         .chain(
             redirects
                 .stations
@@ -5505,7 +5503,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
     // address: the entry's present card answers there. The preview has none.
     if !mode.preview {
         for moved in &redirects.entries {
-            let (Some(name), Some(card)) = (&moved.card, entry_cards.get(moved.face.as_str()))
+            let (Some(name), Some(card)) = (&moved.card, entry_cards.get(moved.entry.as_str()))
             else {
                 continue;
             };
@@ -5524,17 +5522,7 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             .filter(|place| std::ptr::eq(place.part, part))
             .copied()
             .collect();
-        let content = part_page(
-            part,
-            &held,
-            entries,
-            redirects,
-            (before, after),
-            checked.layers.as_ref(),
-            library,
-            &links,
-        )
-        .map_err(one)?;
+        let content = part_page(&checked, part, &held, (before, after), &links).map_err(one)?;
         let page = &destinations.pages[&DestinationId::Quarter(part.slug.clone())];
         let path = &page.path;
         let title = format!("{} · {} · escapewheel.org", part.facts.label, page.title);

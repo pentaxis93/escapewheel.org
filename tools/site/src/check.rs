@@ -1750,9 +1750,10 @@ const ANSWERING_SECTIONS: [&str; 2] = ["crafting.md", "field-notes.md"];
 
 /// What each working that answers must hold: a face that another entry
 /// published without a song, that no other working answers; its song, under
-/// whose title it goes by its own directory; and no earlier a day. That no station and no record of `apart.toml` names it
-/// follows from their naming faces alone. Gives, by the face answered, what
-/// that face's entry gives the working.
+/// whose title it goes by its own directory; and a place in the Thread, and
+/// a day, no earlier than its face's. That no station and no record of
+/// `apart.toml` names it follows from their naming faces alone. Gives, by the
+/// face answered, what that face's entry gives the working.
 fn answering(
     root: &Path,
     entries: &[(Entry, Option<Face>)],
@@ -1798,6 +1799,12 @@ fn answering(
         if closed.facts.song.is_some() {
             problems.push(format!(
                 "{at}: answers {face}, whose entry has its own song"
+            ));
+        }
+        if f.thread < closed.facts.thread {
+            problems.push(format!(
+                "{at}: its thread is {}, before #{}, the working it answers",
+                f.thread, closed.facts.thread
             ));
         }
         if let (Some(day), Some(first)) = (date(&f.published), date(&closed.facts.published))

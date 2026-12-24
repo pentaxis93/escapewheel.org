@@ -9049,7 +9049,7 @@ fn moved() -> tempfile::TempDir {
     common::write(
         s.path(),
         "site/redirects.toml",
-        "[[entry]]\nfrom = \"2-nadir\"\nface = \"nadir\"\nlegacy_seq = 2\ncard = \"card-0123456789ab.png\"\n\n[[entry]]\nfrom = \"1-datum-zero\"\nface = \"datum-zero\"\nlegacy_seq = 1\n\n[[station]]\nfrom = 0\nstation = \"banishing\"\n\n[[fragment]]\ndomain = \"hub\"\nfrom = \"pass-1-the-first\"\nto = \"pass-1-the-body\"\n",
+        "[[entry]]\nfrom = \"2-nadir\"\nentry = \"nadir\"\nlegacy_seq = 2\ncard = \"card-0123456789ab.png\"\n\n[[entry]]\nfrom = \"1-datum-zero\"\nentry = \"datum-zero\"\nlegacy_seq = 1\n\n[[station]]\nfrom = 0\nstation = \"banishing\"\n\n[[fragment]]\ndomain = \"hub\"\nfrom = \"pass-1-the-first\"\nto = \"pass-1-the-body\"\n",
     );
     s
 }

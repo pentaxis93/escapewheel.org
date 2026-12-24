@@ -10,8 +10,8 @@ use std::fs;
 use std::path::Path;
 
 use common::{
-    FakeCards, alter, answering_entry, apart, cast, entry, keep, published, site, song, two_parts,
-    write,
+    FakeCards, alter, answering_entry, apart, cast, entry, keep, published, site, song, threaded,
+    two_parts, write,
 };
 use site::check::check;
 use site::render::{Mode, render};
@@ -37,7 +37,7 @@ fn answered() -> (tempfile::TempDir, String) {
     two_parts(s.path());
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
     entry(s.path(), 1, "panthera", "Panthera");
-    let slug = answering_entry(s.path(), 0, "salt-and-void", "Low Water");
+    let slug = answering_entry(s.path(), "salt-and-void", "Low Water");
     (s, slug)
 }
 
@@ -62,7 +62,7 @@ fn it_answers_the_face_of_a_published_entry_that_has_no_song() {
     alter(s.path(), &slug, "\"salt-and-void\"", "\"calx\"");
     has(s.path(), "answers calx, which no entry has");
     let (s, _) = answered();
-    song(s.path(), "0-salt-and-void", None);
+    song(s.path(), "salt-and-void", None);
     has(
         s.path(),
         "answers salt-and-void, whose entry has its own song",
@@ -72,7 +72,7 @@ fn it_answers_the_face_of_a_published_entry_that_has_no_song() {
 #[test]
 fn a_face_is_answered_by_one_song() {
     let (s, _) = answered();
-    answering_entry(s.path(), 0, "salt-and-void", "Second Water");
+    answering_entry(s.path(), "salt-and-void", "Second Water");
     has(s.path(), "salt-and-void is answered already");
 }
 
@@ -98,37 +98,36 @@ fn an_answer_holds_its_song_and_bears_its_title() {
 }
 
 #[test]
-fn an_answers_directory_is_its_number_and_its_name() {
+fn an_answers_directory_is_its_name() {
     let (s, slug) = answered();
     fs::rename(
         s.path().join("entries").join(&slug),
-        s.path().join("entries/0-salt-and-void-song"),
+        s.path().join("entries/salt-and-void-song"),
     )
     .unwrap();
-    has(s.path(), "the directory must be named 0-low-water");
+    has(
+        s.path(),
+        "the directory must be named low-water, by its name",
+    );
 }
 
 #[test]
-fn an_answers_name_is_no_faces_and_no_other_entrys() {
+fn an_answers_name_is_no_faces() {
     let s = site();
     two_parts(s.path());
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    answering_entry(s.path(), 0, "salt-and-void", "Panthera");
+    answering_entry(s.path(), "salt-and-void", "Panthera");
     has(s.path(), "panthera is a face's directory");
-    let s = site();
-    two_parts(s.path());
-    entry(s.path(), 0, "salt-and-void", "Salt & Void");
-    entry(s.path(), 1, "panthera", "Panthera");
-    answering_entry(s.path(), 0, "salt-and-void", "Low Water");
-    answering_entry(s.path(), 1, "panthera", "Low water");
-    has(s.path(), "low-water is another entry's name");
 }
 
 #[test]
-fn an_answer_stands_at_its_faces_number_and_no_earlier() {
+fn an_answer_is_cast_and_published_after_its_face() {
     let (s, slug) = answered();
-    alter(s.path(), &slug, "number = 0", "number = 1");
-    has(s.path(), "number is 0, the number of the entry it answers");
+    threaded(s.path(), "salt-and-void", 7);
+    has(
+        s.path(),
+        &format!("entries/{slug}: its thread is 3, before #7, the working it answers"),
+    );
     let (s, slug) = answered();
     published(s.path(), &slug, "2026-11-25");
     has(s.path(), "published before the entry it answers");
@@ -206,7 +205,7 @@ fn between<'a>(text: &'a str, from: &str, to: &str) -> &'a str {
 }
 
 /// A chord at № 0 of Salt & Void and Calx, Panthera at № 1 with a song of
-/// its own, and Unison apart, its entry at № 1.
+/// its own, and Unison apart, cast for № 1.
 fn wheel() -> tempfile::TempDir {
     let s = site();
     keep(s.path(), "calx");
@@ -214,7 +213,7 @@ fn wheel() -> tempfile::TempDir {
     two_parts(s.path());
     apart(
         s.path(),
-        "heading = \"Apart\"\n\n[[face]]\nface = \"unison\"\nat = 1\nline = \"Alone.\"\ntext = \"It stands apart.\"\nnote = \"A note of the face.\"\n",
+        "heading = \"Apart\"\n\n[[face]]\nface = \"unison\"\ncast_at = \"strength\"\nline = \"Alone.\"\ntext = \"It stands apart.\"\nnote = \"A note of the face.\"\n",
     );
     cast(s.path(), 0, "salt-and-void");
     entry(s.path(), 0, "salt-and-void", "Salt & Void");
@@ -223,21 +222,21 @@ fn wheel() -> tempfile::TempDir {
     entry(s.path(), 1, "unison", "Unison");
     alter(
         s.path(),
-        "0-salt-and-void",
+        "salt-and-void",
         "line = \"A quiet moment.\"\n",
         "line = \"A quiet moment.\"\ntags = [\"state:stillness\"]\n",
     );
     write(
         s.path(),
-        "entries/0-salt-and-void/function.md",
+        "entries/salt-and-void/function.md",
         "The vessel waits at Slack Tide.\n",
     );
     write(
         s.path(),
-        "entries/0-salt-and-void/formulation.md",
+        "entries/salt-and-void/formulation.md",
         "> A statement\n\nMade up.\n",
     );
-    song(s.path(), "1-panthera", Some("A line\n"));
+    song(s.path(), "panthera", Some("A line\n"));
     s
 }
 
@@ -245,7 +244,7 @@ fn wheel() -> tempfile::TempDir {
 /// Unison.
 fn answered_wheel() -> (tempfile::TempDir, String, String) {
     let s = wheel();
-    let low = answering_entry(s.path(), 0, "salt-and-void", "Slack Tide");
+    let low = answering_entry(s.path(), "salt-and-void", "Slack Tide");
     alter(
         s.path(),
         &low,
@@ -257,7 +256,7 @@ fn answered_wheel() -> (tempfile::TempDir, String, String) {
         &format!("entries/{low}/field-notes.md"),
         "Heard.\n",
     );
-    let far = answering_entry(s.path(), 1, "unison", "Far Bell");
+    let far = answering_entry(s.path(), "unison", "Far Bell");
     (s, low, far)
 }
 
@@ -268,7 +267,7 @@ fn an_answer_changes_nothing_of_a_face_entrys_page_twin_or_feed_item() {
     let (a, b) = (before.path().join("out"), after.path().join("out"));
     rendered(before.path(), &a);
     rendered(after.path(), &b);
-    for slug in ["0-salt-and-void", "0-calx", "1-panthera", "1-unison"] {
+    for slug in ["salt-and-void", "calx", "panthera", "unison"] {
         for file in ["index.html", "index.md"] {
             let rel = format!("entries/{slug}/{file}");
             assert_eq!(read(&a, &rel), read(&b, &rel), "{rel}");
@@ -279,15 +278,88 @@ fn an_answer_changes_nothing_of_a_face_entrys_page_twin_or_feed_item() {
         let rel = format!("faces/{face}/index.html");
         assert_eq!(read(&a, &rel), read(&b, &rel), "{rel}");
     }
-    let figure = |out: &Path| {
-        between(
-            &read(out, "wheel/index.html"),
-            "<figure class=\"wheel-figure\">",
-            "</figure>",
-        )
-        .to_owned()
+}
+
+/// Where the dial's hand points, and what its key says it points at.
+fn hand(out: &Path) -> (String, String) {
+    let page = read(out, "wheel/index.html");
+    let figure = between(&page, "<figure class=\"wheel-figure\">", "</figure>");
+    let line = between(figure, "<line class=\"hand\"", "/>").to_owned();
+    let key = between(figure, "Latest working: ", "</li>").to_owned();
+    (line, key)
+}
+
+#[test]
+fn the_hand_follows_an_answer_to_its_faces_station_and_the_thread_lists_it() {
+    let s = wheel();
+    let before = s.path().join("before");
+    rendered(s.path(), &before);
+    let (at_panthera, _) = hand(&before);
+    let low = answering_entry(s.path(), "salt-and-void", "Slack Tide");
+    let out = s.path().join("out");
+    rendered(s.path(), &out);
+    let (at_salt, key) = hand(&out);
+    assert_ne!(at_panthera, at_salt);
+    assert!(
+        key.contains(&format!("<a href=\"/entries/{low}/\">#5 Slack Tide</a>"))
+            && key.contains("№ 0 Clearing"),
+        "{key}"
+    );
+    // A chord's marks count its faces alone.
+    let marks = |out: &Path| {
+        read(out, "wheel/index.html")
+            .matches("class=\"tick")
+            .count()
     };
-    assert_eq!(figure(&a), figure(&b));
+    assert_eq!(marks(&before), marks(&out));
+
+    // An answer to a face with no station is the latest working too, and
+    // moves the hand not at all.
+    let far = answering_entry(s.path(), "unison", "Far Bell");
+    let apart = s.path().join("apart");
+    rendered(s.path(), &apart);
+    let (line, key) = hand(&apart);
+    assert_eq!(line, at_salt);
+    assert!(key.contains("#6 Far Bell"), "{key}");
+
+    let thread = read(&apart, "wheel/thread/index.html");
+    let row = |slug: &str| {
+        between(&thread, &format!("<a href=\"/entries/{slug}/\">"), "</li>").to_owned()
+    };
+    assert!(row(&low).contains("#5 Slack Tide</a>"), "{thread}");
+    assert!(row(&low).contains("№ 0 Clearing"), "{thread}");
+    assert!(row(&far).contains("href=\"/wheel/#apart\""), "{thread}");
+    assert!(thread.find("#1 Salt").unwrap() < thread.find("#5 Slack Tide").unwrap());
+    let twin = read(&apart, "wheel/thread/index.md");
+    assert!(
+        twin.contains(&format!("[#5 Slack Tide](/entries/{low}/index.md)")),
+        "{twin}"
+    );
+}
+
+#[test]
+fn an_answer_published_before_the_cutover_keeps_its_identity() {
+    let (s, low, _) = answered_wheel();
+    write(
+        s.path(),
+        "site/redirects.toml",
+        &format!("[[entry]]\nfrom = \"0-{low}\"\nentry = \"{low}\"\nlegacy_seq = 0\n"),
+    );
+    let out = s.path().join("out");
+    rendered(s.path(), &out);
+    let feed = read(&out, "feed.xml");
+    let item = between(
+        &feed,
+        &format!("<id>https://escapewheel.org/entries/0-{low}/</id>"),
+        "</entry>",
+    );
+    assert!(
+        item.contains(&format!("href=\"https://escapewheel.org/entries/{low}/\"")),
+        "{item}"
+    );
+    assert!(item.contains("<published>2026-11-27T00:00:00Z"), "{item}");
+    let old = read(&out, &format!("entries/0-{low}/index.html"));
+    assert!(old.contains(&format!("/entries/{low}/")), "{old}");
 }
 
 #[test]
@@ -311,7 +383,7 @@ fn an_answering_page_is_its_song_and_the_face_it_answers() {
     );
     let answers = between(art, "id=\"answers\"", "</section>");
     assert!(
-        answers.contains("href=\"/entries/0-salt-and-void/\""),
+        answers.contains("href=\"/entries/salt-and-void/\""),
         "{answers}"
     );
     assert!(
@@ -327,7 +399,7 @@ fn an_answering_page_is_its_song_and_the_face_it_answers() {
         "{art}"
     );
     // Its Next song is the one after its face on the walk.
-    assert!(art.contains("href=\"/entries/1-panthera/#song\""), "{art}");
+    assert!(art.contains("href=\"/entries/panthera/#song\""), "{art}");
     assert!(page.contains("id=\"field-notes\""), "{page}");
     assert!(!page.contains("class=\"section chord\""), "{page}");
     assert!(
@@ -340,7 +412,7 @@ fn an_answering_page_is_its_song_and_the_face_it_answers() {
 
     let twin = read(&out, &format!("entries/{low}/index.md"));
     assert!(
-        twin.contains("- Answers: [Salt & Void](/entries/0-salt-and-void/index.md)"),
+        twin.contains("- Answers: [Salt & Void](/entries/salt-and-void/index.md)"),
         "{twin}"
     );
     assert!(!twin.contains("Code:"), "{twin}");
@@ -348,9 +420,9 @@ fn an_answering_page_is_its_song_and_the_face_it_answers() {
 
     let item = item(&out, &low);
     assert!(
-        item.contains("Answers &lt;a href=\"https://escapewheel.org/entries/0-salt-and-void/\"")
+        item.contains("Answers &lt;a href=\"https://escapewheel.org/entries/salt-and-void/\"")
             || item.contains(
-                "Answers &lt;a href=&quot;https://escapewheel.org/entries/0-salt-and-void/&quot;"
+                "Answers &lt;a href=&quot;https://escapewheel.org/entries/salt-and-void/&quot;"
             ),
         "{item}"
     );
@@ -369,7 +441,11 @@ fn an_answer_stands_under_its_face_and_adds_nothing_to_its_station() {
         cell.contains("made chord") || domain.contains("made chord"),
         "{domain}"
     );
-    let under = between(cell, "href=\"/entries/0-salt-and-void/\">Salt", "</li>");
+    let under = between(
+        cell,
+        "class=\"face-name\" href=\"/entries/salt-and-void/\"",
+        "</li>",
+    );
     assert!(under.contains(&link), "{cell}");
     assert_eq!(cell.matches("class=\"face-name\"").count(), 2, "{cell}");
     let domain_md = read(&out, "wheel/hub/index.md");
@@ -478,7 +554,7 @@ fn an_answer_to_a_face_with_no_station_is_introduced_by_its_own_line() {
 #[test]
 fn an_answers_title_takes_no_word_from_the_wheels_search_record() {
     let s = wheel();
-    answering_entry(s.path(), 1, "unison", "Stands");
+    answering_entry(s.path(), "unison", "Stands");
     let out = s.path().join("out");
     rendered(s.path(), &out);
     let index: serde_json::Value =

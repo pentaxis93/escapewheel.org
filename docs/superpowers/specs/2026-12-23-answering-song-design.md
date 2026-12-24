@@ -734,7 +734,8 @@ handoff, by when the cutover lands:
 - **After its entry is published.** It moves as every published entry
   moves, as Cradle was carried: a row in `site/redirects.toml` with its
   old address, its number, and its share card's file name, its feed id
-  kept. That file's `face` field reads as the entry's slug.
+  kept. That file's `face` field reads as the entry's slug. (On December
+  24, 2026, the branch renamed that field `entry`.)
 
 ## Tests
 

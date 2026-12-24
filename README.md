@@ -197,7 +197,7 @@ search for a face's own name finds that face.
 ### The Escape Wheel
 
 The [Escape Wheel](wheel/docs/README.md) is a prayer wheel. Each of
-its 25 prayers is the whole of one face's `watchface.xml`, named by
+its 27 prayers is the whole of one face's `watchface.xml`, named by
 the SHA-256 digest of its bytes. The [manifest](wheel/manifest) gives
 their order. The prayers of faces at the same station turn side by
 side.

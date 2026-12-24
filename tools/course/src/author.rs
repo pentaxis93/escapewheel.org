@@ -408,7 +408,7 @@ impl Author {
         if old.is_some_and(|moved| moved.legacy_seq != casting.seq) {
             return Err(Error::Casting);
         }
-        let slug = old.map_or(casting.slug.as_str(), |moved| moved.face.as_str());
+        let slug = old.map_or(casting.slug.as_str(), |moved| moved.entry.as_str());
         let (entry, face) = self
             .checked
             .entries

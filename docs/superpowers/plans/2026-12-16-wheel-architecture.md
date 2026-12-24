@@ -61,6 +61,14 @@ corrected in place below:
   body close to the earth. The caption stays. Reason: the station then
   describes all three of its faces, Nadir and Efflux as release and Cradle as
   the hold. The words go live with this change.
+- **The answering song, on December 24, 2026.** Main holds a working that
+  answers a closed face (ADR 0047), and this branch carries it onto the Map
+  and the Thread, as the spec's
+  [A working that answers a face](../specs/2026-12-16-wheel-architecture-design.md#a-working-that-answers-a-face)
+  says. The key `face` of `site/redirects.toml` became `entry`.
+- **The library's shelves, on December 24, 2026.** On main a shelf is a
+  heading of `site/copy/library.md` and names no pass, so Task 1.2 has
+  nothing to do for the shelves.
 
 ## Change boundaries and order
 
@@ -96,6 +104,10 @@ domain pages retired on November 28, 2026, before this change
 `wheel/tantric/`). They answer 404 today and are outside the comparison.
 At cutover, drain normal publishes before taking the snapshot and derive
 its membership again.
+A publication may give an entry's share card another name, and only the
+latest is served, so set each `card` of `site/redirects.toml` from that
+snapshot too. The publication `0f0eb810` renamed all 27, entered here on
+December 24, 2026.
 Read sigil-workings at its current main for the private inventory and
 repeat against the private hand's release base. Keep that evidence there.
 

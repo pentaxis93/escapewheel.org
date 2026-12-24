@@ -27,7 +27,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
-FORMAT = 2
+FORMAT = 3
 ATOM = "{http://www.w3.org/2005/Atom}"
 OLD_ENTRY = re.compile(r"/entries/(\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)/")
 OLD_STATION = re.compile(r"/wheel/stations/(\d+)/")
@@ -302,9 +302,12 @@ def snapshot_entries(source, site, problems):
     for slug in sorted(set(facts) & set(by_slug) & pages, key=lambda s: by_slug[s][0]):
         fact, (_, item), path = facts[slug], by_slug[slug], f"/entries/{slug}/"
         at = f"entry {slug}"
-        number, face = fact.get("number"), fact.get("face")
-        if slug != f"{number}-{face}":
-            problems.append(f"{at}: its entry.toml gives {number}-{face}")
+        # A working that answers a face has none: its directory is its own
+        # name's, which the site's own check holds it to.
+        number = fact.get("number")
+        name = fact.get("face", slug.split("-", 1)[1])
+        if slug != f"{number}-{name}":
+            problems.append(f"{at}: its entry.toml gives {number}-{name}")
             continue
         page = site.page(path)
         expected = {
@@ -327,7 +330,7 @@ def snapshot_entries(source, site, problems):
         if site.twin(path) is None:
             problems.append(f"{at}: no {twin_of(path)}")
         entries.append({
-            "path": path, "face": face, "legacy_seq": number, "id": item["id"],
+            "path": path, "entry": name, "legacy_seq": number, "id": item["id"],
             "published": item["published"], "updated": item["updated"],
             "audio": item["audio"], "bookmarks": page.bookmarks(),
             "card": snapshot_card(site, origin, path, page, problems),
@@ -435,8 +438,8 @@ def snapshot(source, pages, problems):
 
 def target_of(record):
     """The canonical address an old entry's or station's address leads to."""
-    if "face" in record:
-        return f"/entries/{record['face']}/"
+    if "entry" in record:
+        return f"/entries/{record['entry']}/"
     return f"/wheel/stations/{record['station']}/"
 
 

@@ -243,7 +243,7 @@ class Cutover(unittest.TestCase):
         kept = json.loads(self.manifest.read_text(encoding="utf-8"))
         self.assertEqual(kept["origin"], ORIGIN)
         self.assertEqual(
-            [(e["id"], e["face"], e["legacy_seq"], e["published"], e["updated"])
+            [(e["id"], e["entry"], e["legacy_seq"], e["published"], e["updated"])
              for e in kept["entries"]],
             [(f"{ORIGIN}/entries/1-ember/", "ember", 1,
               "2026-12-08T00:00:01Z", "2026-12-10T00:00:01Z"),
@@ -256,6 +256,14 @@ class Cutover(unittest.TestCase):
         hub = next(p for p in kept["pages"] if p["path"] == "/wheel/hub/")
         self.assertEqual(hub["groups"]["pass-2-unshakable-power"], ["viriya-bala"])
         self.assertIn("the-apex", hub["bookmarks"])
+
+    def test_a_working_that_answers_a_face_is_known_by_its_own_name(self):
+        at = "entries/1-ember/entry.toml"
+        source = SOURCE | {at: SOURCE[at].replace('face = "ember"', 'answers = "squall"')}
+        code, out = self.snapshot(source)
+        self.assertEqual(code, 0, out)
+        kept = json.loads(self.manifest.read_text(encoding="utf-8"))
+        self.assertEqual(kept["entries"][0]["entry"], "ember")
 
     def test_the_snapshot_refuses_a_site_that_disagrees_with_its_source(self):
         pages = old_pages()

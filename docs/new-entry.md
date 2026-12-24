@@ -925,13 +925,14 @@ Steps 1, 3, 4, and 6 do not apply. The others run as they are, except:
 
 - **Step 2.** The draft's sections are `song.md`, `song-crafting.md`,
   `field-notes.md` where there is one, and `placement.toml`.
-- **Step 5.** The entry is `entries/<n>-<name>/`. `answers` is the directory
-  under `faces/` of the face `working.toml` names, and `name` is the
-  `title` of `[song]`. `crafting.md` is `entry/song-crafting.md` alone,
-  copied whole, and a fact it states is read against the recording. Nothing
-  changes in `site/wheel/`, `wheel/manifest`, or the answered entry.
+- **Step 5.** The entry is `entries/<name>/`, and its `thread` is the one
+  `working.toml` holds. `answers` is the directory under `faces/` of the
+  face `working.toml` names, and `name` is the `title` of `[song]`.
+  `crafting.md` is `entry/song-crafting.md` alone, copied whole, and a fact
+  it states is read against the recording. Nothing changes in
+  `site/wheel/`, `wheel/manifest`, or the answered entry.
 - **Steps 7 to 9.** The gap's `path` and the address are
-  `/entries/<n>-<name>/`. Check that the answered entry's page shows as it
+  `/entries/<name>/`. Check that the answered entry's page shows as it
   did. There is no archive to remove.
 
 ## Correcting a published entry

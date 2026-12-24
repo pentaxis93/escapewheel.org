@@ -34,7 +34,8 @@ pub struct Redirects {
 pub struct MovedEntry {
     /// The last segment of its old address, as `6-interval`.
     pub from: String,
-    pub face: String,
+    /// The entry's directory now, which is its address.
+    pub entry: String,
     /// The number that address began with. It is the second of the day at
     /// which the entry's feed item says it was published.
     pub legacy_seq: u32,
@@ -67,7 +68,7 @@ pub struct MovedFragment {
 /// What the old addresses may lead to.
 #[derive(Debug, Default)]
 pub struct Live<'a> {
-    /// The published entries, by face, which is each one's address.
+    /// The published entries, each by its directory.
     pub entries: BTreeSet<&'a str>,
     /// The stations that have a page, by slug.
     pub stations: BTreeSet<String>,
@@ -92,10 +93,10 @@ impl MovedStation {
 }
 
 impl Redirects {
-    /// The old address of the entry of this face, where it has one.
+    /// The old address of the entry in this directory, where it has one.
     #[must_use]
-    pub fn entry(&self, face: &str) -> Option<&MovedEntry> {
-        self.entries.iter().find(|moved| moved.face == face)
+    pub fn entry(&self, slug: &str) -> Option<&MovedEntry> {
+        self.entries.iter().find(|moved| moved.entry == slug)
     }
 
     /// The old address of the station of this slug, where it has one.
@@ -127,16 +128,16 @@ impl Redirects {
     }
 
     fn entry_problems(&self, live: &Live<'_>, problems: &mut Vec<String>) {
-        let mut faces = BTreeSet::new();
+        let mut entries = BTreeSet::new();
         let mut froms = BTreeSet::new();
         for moved in &self.entries {
             let at = format!("{FILE}: the entry {:?}", moved.from);
             // Castings at one station shared its number, so two old addresses
-            // may give one number. The face tells them apart.
-            if moved.from != format!("{}-{}", moved.legacy_seq, moved.face) {
+            // may give one number. The name tells them apart.
+            if moved.from != format!("{}-{}", moved.legacy_seq, moved.entry) {
                 problems.push(format!(
-                    "{at}: an old address is its legacy_seq and its face, as {}-{}",
-                    moved.legacy_seq, moved.face
+                    "{at}: an old address is its legacy_seq and its entry, as {}-{}",
+                    moved.legacy_seq, moved.entry
                 ));
             }
             if moved.legacy_seq >= 24 * 60 * 60 {
@@ -155,20 +156,17 @@ impl Redirects {
             if !froms.insert(&moved.from) {
                 problems.push(format!("{at}: listed twice"));
             }
-            if !faces.insert(&moved.face) {
+            if !entries.insert(&moved.entry) {
                 problems.push(format!(
                     "{at}: another old address leads to {:?}, and an entry has one",
-                    moved.face
+                    moved.entry
                 ));
             }
             if live.entries.contains(moved.from.as_str()) {
                 problems.push(format!("{at}: a published entry has that address"));
             }
-            if !live.entries.contains(moved.face.as_str()) {
-                problems.push(format!(
-                    "{at}: no published entry has the face {:?}",
-                    moved.face
-                ));
+            if !live.entries.contains(moved.entry.as_str()) {
+                problems.push(format!("{at}: no published entry is {:?}", moved.entry));
             }
         }
     }
@@ -267,12 +265,12 @@ mod tests {
     const LIST: &str = r#"
 [[entry]]
 from = "0-salt-and-void"
-face = "salt-and-void"
+entry = "salt-and-void"
 legacy_seq = 0
 
 [[entry]]
 from = "0-isobar"
-face = "isobar"
+entry = "isobar"
 legacy_seq = 0
 
 [[station]]
@@ -345,29 +343,29 @@ to = "pass-1-the-vayus"
     fn an_old_entry_keeps_its_number_and_leads_to_a_published_face() {
         assert!(
             problem(
-                "face = \"isobar\"\nlegacy_seq = 0",
-                "face = \"isobar\"\nlegacy_seq = 7"
+                "entry = \"isobar\"\nlegacy_seq = 0",
+                "entry = \"isobar\"\nlegacy_seq = 7"
             )
             .contains("as 7-isobar")
         );
         assert!(
             problem(
-                "from = \"0-isobar\"\nface = \"isobar\"",
-                "from = \"0-lost\"\nface = \"lost\""
+                "from = \"0-isobar\"\nentry = \"isobar\"",
+                "from = \"0-lost\"\nentry = \"lost\""
             )
-            .contains("no published entry has the face \"lost\"")
+            .contains("no published entry is \"lost\"")
         );
         assert!(
             problem(
-                "from = \"0-isobar\"\nface = \"isobar\"\nlegacy_seq = 0",
-                "from = \"86400-isobar\"\nface = \"isobar\"\nlegacy_seq = 86400"
+                "from = \"0-isobar\"\nentry = \"isobar\"\nlegacy_seq = 0",
+                "from = \"86400-isobar\"\nentry = \"isobar\"\nlegacy_seq = 86400"
             )
             .contains("no second of a day")
         );
         assert!(
             problem(
-                "from = \"0-isobar\"\nface = \"isobar\"\nlegacy_seq = 0",
-                "from = \"3-salt-and-void\"\nface = \"salt-and-void\"\nlegacy_seq = 3"
+                "from = \"0-isobar\"\nentry = \"isobar\"\nlegacy_seq = 0",
+                "from = \"3-salt-and-void\"\nentry = \"salt-and-void\"\nlegacy_seq = 3"
             )
             .contains("an entry has one")
         );

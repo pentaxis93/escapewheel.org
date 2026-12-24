@@ -289,9 +289,10 @@ the structure is what the engineering builds on, and an address or a
 working's name must hold as the Map moves.
 [Former addresses](#former-addresses) gives how the old ones still lead here.
 
-A station that holds more than one face holds a chord: its faces, taken together in the order they were cast, with no root and no
-rank among them. [The Wheel's domains](#the-wheels-domains) gives how a
-station lists its faces. A working may also be a song cast later for a face
+A station that holds more than one face holds a chord: its faces, taken
+together in the order they were cast, with no root and no rank among them.
+[The Wheel's domains](#the-wheels-domains) gives how a station lists its
+faces. A working may also be a song cast later for a face
 that is closed, with no face of its own;
 [A working that answers a face](#a-working-that-answers-a-face) gives what
 differs for it.
@@ -914,14 +915,14 @@ the entry's `bytes`; where no entry has a song it asks nothing.
 
 A song cast later for a closed face is a working of its own, as
 [ADR 0047](adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md)
-decides. Its entry is `entries/<number>-<name>/`: the answered entry's
-number, and the song's title as a directory (lowercase, "&" written "and",
-the letters' marks dropped, and each other run of characters that are not
-letters or digits one hyphen). Its `entry.toml` holds `answers`, the face's
-directory under `faces/`, in place of `face`:
+decides. Its entry is `entries/<name>/`: the song's title as a directory
+(lowercase, "&" written "and", the letters' marks dropped, and each other
+run of characters that are not letters or digits one hyphen). Its
+`entry.toml` holds `answers`, the face's directory under `faces/`, in place
+of `face`, and a `thread` of its own:
 
 ```toml
-number = 0                   # the answered entry's
+thread = 28                  # its own number in the Thread
 name = "…"                   # the song's title
 line = "…"
 answers = "salt-and-void"
@@ -936,19 +937,21 @@ bytes = 5812345
 Beside it stand `song.md`, `crafting.md`, and `field-notes.md`, and no other
 section: its statement of intent is the answered entry's. `site check`
 refuses one that breaks these, that lacks its `[song]`, whose name is a
-face's or another entry's, or whose face has no entry, has a song of its
-own, or is answered already, and one published before the entry it answers.
+face's, or whose face has no entry, has a song of its own, or is answered
+already, and one cast or published before the entry it answers.
 
 Its page is the song, then a section, Answers, with the answered face small
 and linked, then the lyrics, that face's statement, the Field notes, the
 tags, and Share. It is listed wherever a working is, at its face's place and
 pictured by that face, and on a domain's page, a station's page, and the
-apart section it stands under the face. It is in no count of faces, chord,
-casting order, manifest, or page about a face's code, and on neither the
-walk of previous and next nor the walk of songs; its own "Next song" is the
-one its face's place gives. The answered entry's page, twin, and feed item
-are the same byte for byte as without it, and its name links no word of the
-site's prose.
+apart section it stands under the face. The Thread gives it a row of its own,
+by its number, with its face's station, and the dial's hand points at that
+station while it is the latest working cast at one. It is in no count of
+faces, chord, casting order, manifest, or page about a face's code, and on
+neither the walk of previous and next nor the walk of songs; its own "Next
+song" is the one its face's place gives. The answered entry's page, twin, and
+feed item are the same byte for byte as without it, and its name links no
+word of the site's prose.
 
 ## The Wheel's domains
 
@@ -1449,8 +1452,8 @@ Until the Map and the Thread were parted, an entry's address held its
 station's number and its face, as `/entries/9-unison/`, a station's page was
 at its number, as `/wheel/stations/9/`, and a pass of the Hub was at the id
 its name then gave. `site/redirects.toml` lists each with what it leads to:
-an `[[entry]]` by its face, with the `legacy_seq` its feed item keeps and the
-`card` it was last shared with there, a `[[station]]` by its slug, and a
+an `[[entry]]` by its directory, with the `legacy_seq` its feed item keeps and
+the `card` it was last shared with there, a `[[station]]` by its slug, and a
 `[[fragment]]`, an old id on a domain's page, by the id of the pass that took
 its place.
 

@@ -137,11 +137,11 @@ fn even_an_unselected_entry_error_stops_assembly_without_quoting_the_source() {
 #[test]
 fn a_working_that_answers_in_the_tree_leaves_the_seven_tracks() {
     let f = fixture();
-    let entry = f.root.join("entries/0-low-water");
+    let entry = f.root.join("entries/low-water");
     std::fs::create_dir_all(&entry).unwrap();
     std::fs::write(
         entry.join("entry.toml"),
-        "number = 0\nname = \"Low Water\"\nanswers = \"Isobar\"\nline = \"A song heard after.\"\npublished = 2026-12-26\n",
+        "thread = 99\nname = \"Low Water\"\nanswers = \"isobar\"\nline = \"A song heard after.\"\npublished = 2026-12-26\n",
     )
     .unwrap();
     assert_eq!(album::load(&f.root, &f.audio).unwrap().len(), 7);

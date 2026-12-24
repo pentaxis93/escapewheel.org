@@ -27,6 +27,12 @@ the first closes the opening pair. [The integration station](#the-integration-st
 gives the decision, what it leaves open, and what it changes in this
 design. A dated note stands beside each rule it supersedes.
 
+Amended on December 24, 2026, to carry
+[ADR 0047](../../adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):
+a working may be a song that answers a closed face, and has no face of its
+own. [A working that answers a face](#a-working-that-answers-a-face) gives
+its contract on the new Map and Thread.
+
 ## Intent
 
 Separate the Escape Wheel's evolving **Map** (stations in a mutable traversal order,
@@ -341,7 +347,7 @@ One checked file records the retired entry and station addresses:
 ```toml
 [[entry]]
 from = "0-salt-and-void"
-face = "salt-and-void"
+entry = "salt-and-void"
 legacy_seq = 0
 card = "card-f6495cc8326b.png"   # the share card it had there
 
@@ -349,6 +355,9 @@ card = "card-f6495cc8326b.png"   # the share card it had there
 from = 0
 station = "banishing"
 ```
+
+The key `entry` was `face` until December 24, 2026. It names the entry's
+directory, which for a working that answers is not a face's.
 
 Every address retired at the cutover has a direct static redirect to the
 same working or station at its canonical address. The renderer follows
@@ -387,6 +396,27 @@ In `site/copy/door.md`:
 - `{{cards: station 1 6 7}}` becomes `{{cards: station strength separation samana}}`.
 - `[In your headphones](/entries/0-isobar/#song)` becomes
   `[In your headphones](/entries/isobar/#song)`.
+
+### A working that answers a face
+
+Entered on December 24, 2026. The design is
+[the answering song's](2026-12-23-answering-song-design.md), and this is
+what it comes to here:
+
+- Its directory is `entries/<name>/`, by the rule that makes a face's
+  directory from its name (`source::directory_name`), applied to its own.
+  It is no face's directory.
+- Its `entry.toml` holds `answers`, the directory of the face it answers,
+  and no `face`. It holds its own `thread`, which is above the answered
+  working's.
+- Its station, track, and place in the Map's order are the answered face's.
+  It counts toward no chord, and is on neither the path between entries nor
+  the walk of songs.
+- The Thread lists it in its own row, placed by the face it answers, and
+  the dial's hand follows it to that face's station.
+- Its feed item's ID and second are a new entry's, from its directory and
+  its `thread`. One published before the cutover takes an `[[entry]]` in
+  `site/redirects.toml`, as every other published entry does.
 
 ### 6. Destination projection (`tools/site/src/destination.rs`)
 
@@ -548,7 +578,8 @@ above leaves the track's term out, with its mark and its separator.*
   - Reserve both `"stations"` and `"thread"` as forbidden domain slugs.
   - Validate every canonical term in `pass.operations` against `site/glossary.toml`.
 - **Entry & Thread checks:**
-  - `entry.slug == entry.facts.face`.
+  - `entry.slug == entry.facts.face`. *(Amended on December 24, 2026: a
+    working that answers has its own name's directory instead.)*
   - `entry.facts.thread >= 1` and unique across all entries.
   - Emit a **notice** (not an error) if any integer `1..max_thread` is absent among
     published entries (so an unpublished earlier casting never blocks a
@@ -560,7 +591,7 @@ above leaves the track's term out, with its mark and its separator.*
   - `apart.face.cast_at` must resolve to an existing station slug in `site/wheel/`.
 - **Redirect checks (`site/redirects.toml`):**
   - Every `[[entry]]` has a unique `from` (valid path segment, not equal to any live entry
-    slug) and a `face` matching a published entry.
+    slug) and an `entry` matching a published entry.
   - Every `[[station]]` has a unique `from` integer and a `station` slug matching a
     station that has a station page (`text.is_some()`).
   - No redirect path collides with any live rendered route.
