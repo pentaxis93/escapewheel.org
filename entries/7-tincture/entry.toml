@@ -3,7 +3,7 @@ name = "Tincture"
 line = "Drawing the nourishment from every bite."
 face = "tincture"
 published = 2026-12-13
-corrected = 2026-12-18
+corrected = 2026-12-24
 tags = [
   "condition:depletion",
   "condition:stagnation",

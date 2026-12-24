@@ -3,7 +3,7 @@ name = "Sinew"
 line = "The whole body joined in exertion."
 face = "sinew"
 published = 2026-12-17
-corrected = 2026-12-22
+corrected = 2026-12-24
 tags = ["condition:fragmentation", "condition:disembodiment", "condition:depletion", "condition:lethargy", "state:coherence", "state:vitality", "state:physical-grace", "lineage:yoga", "lineage:spare", "element:air", "element:fire", "body:musculoskeletal", "body:fascia", "body:cardiovascular"]
 
 [song]

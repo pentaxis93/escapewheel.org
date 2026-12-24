@@ -3,5 +3,5 @@ name = "Thermal"
 line = "A voice that carries without effort."
 face = "thermal"
 published = 2026-11-29
-corrected = 2026-12-22
+corrected = 2026-12-24
 tags = ["condition:constriction", "condition:hesitation", "condition:bracing", "condition:stagnation", "condition:lust-of-result", "state:poise", "state:clarity", "state:vitality", "state:physical-grace", "lineage:yoga", "lineage:spare", "lineage:chaos-magic", "element:air", "element:void", "body:respiratory", "body:musculoskeletal", "body:nervous-system"]

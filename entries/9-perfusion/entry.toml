@@ -3,5 +3,5 @@ name = "Perfusion"
 line = "The pulse of life all the way to the fingertips."
 face = "perfusion"
 published = 2026-12-02
-corrected = 2026-12-22
+corrected = 2026-12-24
 tags = ["condition:disembodiment", "condition:stagnation", "condition:rigidity", "condition:depletion", "state:equilibrium", "state:vitality", "state:fluidity", "state:physical-grace", "lineage:yoga", "lineage:spare", "lineage:chaos-magic", "element:air", "element:water", "body:cardiovascular", "body:fascia", "body:nervous-system"]
