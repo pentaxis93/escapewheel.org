@@ -146,6 +146,12 @@ legacy_seq = 8
 card = "card-f4d217f00f37.png"
 
 [[entry]]
+from = "8-tact"
+entry = "tact"
+legacy_seq = 8
+card = "card-0f1653ac02b5.png"
+
+[[entry]]
 from = "9-unison"
 entry = "unison"
 legacy_seq = 9

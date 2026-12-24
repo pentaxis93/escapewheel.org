@@ -47,7 +47,7 @@ The shelf also holds two classic texts of yin and yang.
   [the explanation](/library/taijitu-shuo-bruce/#explained), and
   [the notes](/library/taijitu-shuo-bruce/#notes).
 
-## Pass 1 · The body {#pass-1-the-body}
+## Pass 2 · Alchemy {#pass-2-alchemy}
 
 The three stations of clearing in this pass, Calcination, Dissolution, and
 Separation, rest on Martin Ruland's *A Lexicon of Alchemy* in Arthur Edward

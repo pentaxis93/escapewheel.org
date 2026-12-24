@@ -157,6 +157,7 @@ the station it was cast at. No station is to be looked up by it now:
 | #25 | `faces/quick/` | 1 | original |
 | #26 | `faces/gossamer/` | 3 | original |
 | #28 | `faces/cradle/` | 5 | original |
+| #29 | `faces/tact/` | 8 | original |
 
 The manifest's `copy` field names the kind of copy. Pujie builds a face's
 package from the face's design each time it sends the face to a watch. An

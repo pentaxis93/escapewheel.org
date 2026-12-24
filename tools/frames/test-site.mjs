@@ -2034,7 +2034,7 @@ window.ready = true;
       if (item.isDirectory() && await leadsOn(join(output, dir, item.name))) former.push(`/${dir}/${item.name}/`);
     }
   }
-  check(former.length === 85, `the site keeps the former address of 27 entries and 58 stations (${former.length})`);
+  check(former.length === 86, `the site keeps the former address of 28 entries and 58 stations (${former.length})`);
   const p = await full.newPage();
   await p.goto(`${site.origin}/wheel/`);
   const lost = [];

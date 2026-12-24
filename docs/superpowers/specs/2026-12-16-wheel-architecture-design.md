@@ -126,7 +126,7 @@ Two independent integer domains replace the single overloaded `number` / `seq` a
 | **Pass 1 · The vāyus** | 2 | `prana` | Prāṇa | `charging` | `tide-basin` (`#4`), `diastole` (`#16`), `gossamer` (`#26`) |
 | | 3 | `apana` | Apāna | `clearing` | `nadir` (`#6`), `efflux` (`#18`), `cradle` (`#28`) |
 | | 4 | `samana` | Samāna | `third-force` | `athanor` (`#8`), `tincture` (`#20`), `tryst` (`#21`) |
-| | 5 | `udana` | Udāna | `charging` | `thermal` (`#9`), `camber` (`#22`) |
+| | 5 | `udana` | Udāna | `charging` | `thermal` (`#9`), `camber` (`#22`), `tact` (`#29`) |
 | | 6 | `vyana` | Vyāna | `third-force` | `perfusion` (`#12`), `sinew` (`#23`) |
 | **Pass 2 · Alchemy** | 7 | `calcination` | Calcination | `clearing` | `datum-zero` (`#3`), `calx` (`#15`) |
 | | 8 | `dissolution` | Dissolution | `clearing` | `meniscus` (`#5`), `lamina` (`#17`) |
@@ -204,7 +204,8 @@ and the six workings published from December 17 to December 23, 2026,
 `#22` to `#26` and `#28`, entered on December 23, 2026. *Corrected on
 December 24, 2026: Cradle was entered as `#27`, from the order of
 publication. The Thread is the order of casting, which makes it `#28`, and
-the site reports `#27` as a gap.* The private hand
+the site reports `#27` as a gap.* Tact, `#29`, published on December 24,
+2026, was added with that number from the private record. The private hand
 carries the settled assignments of cast workings awaiting publication and
 reconciles all later castings in casting order at the cutover.
 
@@ -237,6 +238,7 @@ reconciles all later castings in casting order at the cutover.
 | `#25` | Quick (`quick`) | № 1 Strength | `1-quick` | published 2026-12-19 | Public entry and Map record |
 | `#26` | Gossamer (`gossamer`) | № 2 Prāṇa | `3-gossamer` | published 2026-12-20 | Public entry and Map record |
 | `#28` | Cradle (`cradle`) | № 3 Apāna | `5-cradle` | published 2026-12-23 | Public entry and Map record |
+| `#29` | Tact (`tact`) | № 5 Udāna | `8-tact` | published 2026-12-24 | Public entry and Map record |
 
 ## Data model and source schemas
 

@@ -60,6 +60,14 @@ corrected in place below:
   settles every number cast before the cutover: the private part gives each
   published face's number, once now and once more just before the cutover.
   `#27` is a gap, which `site check` reports as a notice.*
+- **Tact, at the rehearsal.** Tact, `#29`, was published on December 24,
+  2026 (`dc424c02`), the third face at Udāna, and this branch has carried it
+  over: `entries/tact/` with `thread = 29`, as the private record's plan
+  gives it; `site/redirects.toml` takes `8-tact` with `legacy_seq = 8`; and
+  its Function and role and Operational synthesis, which placed Udāna on the
+  charging strand, are aligned under Task 1.6. The baseline, taken again from
+  the publication of `80e076b1` (Pages `3ab00a50`), is 28 entries, 28 Atom
+  items, and 58 station pages.
 - **Apāna's words.** The operator's decision of December 23, 2026: the
   station's line is "Grounding downward, full release, and the hold of the
   earth.", and its account gains a last sentence on the same pull holding the
@@ -72,8 +80,13 @@ corrected in place below:
   [A working that answers a face](../specs/2026-12-16-wheel-architecture-design.md#a-working-that-answers-a-face)
   says. The key `face` of `site/redirects.toml` became `entry`.
 - **The library's shelves, on December 24, 2026.** On main a shelf is a
-  heading of `site/copy/library.md` and names no pass, so Task 1.2 has
-  nothing to do for the shelves.
+  heading of `site/copy/library.md`, and a pass takes the shelf whose heading
+  is its name, so Task 1.2 changes no code for the shelves. *Corrected at the
+  rehearsal: this said a heading names no pass.* The first shelf, headed
+  `Pass 1 · The body` on main, holds the texts of Calcination, Dissolution,
+  and Separation, so it is headed `Pass 2 · Alchemy` here. A shelf that main
+  gains takes its pass's name on the new Map the same way. Nothing refuses a
+  heading that names no pass: the pass only loses its link.
 
 ## Change boundaries and order
 

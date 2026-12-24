@@ -4,4 +4,4 @@ This working gathers those bodily constituents—living warmth and light, the wa
 
 Within the chord of Udāna, the three harmonics divide the same station without competing with or replacing one another. Thermal names buoyant upward carriage and clear outward expression; Camber names the body's poised, vigorous readiness to move; this third harmonic names the warmth of that expression as it meets the world. Its scope stops there: it does not name the inward intake of Prāṇa, the downward release or terrestrial hold of Apāna, the abdominal assimilation of Samāna, the pervasive whole-body circulation or coordinated exertion of Vyāna, the unelaborated bodily presence of Strength, or the goodwill of Mettā in the West.
 
-Its position is the fourth working of the five *vāyus* in Pass 1, the body, between Samāna and Vyāna in the three-working charging tail that follows Separation and closes Pass 1 before Suññatā opens Pass 2.
+Its station is the fourth of the five *vāyus*, on the charging track, between Samāna and Vyāna.
