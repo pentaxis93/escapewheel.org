@@ -52,6 +52,12 @@ pub fn site_in(dir: &Path) {
     // The repository's door is the operator's welcome, which a made-up site
     // sets as each test needs. A site with no door's copy has no door.
     let _ = fs::remove_file(dir.join("site/copy/door.md"));
+    // The repository's shelves are its own library's; a test that wants a
+    // library supplies one, and the colophon's way to it goes with it.
+    let _ = fs::remove_file(dir.join("site/copy/library.md"));
+    let colophon = dir.join("site/copy/colophon.md");
+    let text = fs::read_to_string(&colophon).unwrap();
+    fs::write(colophon, text.replace("[library](/library/)", "library")).unwrap();
     // The starter kit invitation links to Calx, a face this fixture omits.
     let approaches = dir.join("site/copy/approaches.md");
     let text = fs::read_to_string(&approaches).unwrap();

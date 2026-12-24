@@ -25,7 +25,9 @@ it was changed.
 The site's own software is under the MIT License. A quotation from
 another's work is its author's. Neither license covers such quotations
 or the recordings of the songs. The fonts, including those a face
-carries, and the renderer wff_web keep their own licenses.
+carries, and the renderer wff_web keep their own licenses. A text that the
+[library](/library/) holds, with its figures, keeps its own standing too, in
+the public domain or under the open license that its page names.
 
 
 The [skill that builds the faces](https://weforge.build/nodes/seed.weforge.build/rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6/tree/craft/skills/pujie-sigils/SKILL.md)
