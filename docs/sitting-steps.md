@@ -132,9 +132,13 @@ does this in order:
   it last connected at, or, where the watch has moved, as `adb` finds a
   paired device on the network, by the Wireless debugging services its mDNS
   lists, taking only the device whose serial number is the watch's. Where
-  neither finds it, it asks, in the terminal, for the address and port
-  Wireless debugging shows on its main screen, and takes the address you
-  give as the watch's; pressing Enter stops it. It keeps the address and
+  neither finds it, it says so and goes on looking for about three quarters
+  of a minute, so that Wireless debugging turned on then is found. It
+  restarts `adb`'s server before each look, which drops any other connection
+  `adb` holds on this computer. Only after that does it ask, in the
+  terminal, for the address and port Wireless debugging shows on its main
+  screen, and takes the address you give as the watch's; pressing Enter
+  stops it. It keeps the address and
   serial number once the watch has listed its faces. Then it reads the
   watch's model, build, screen, time zone, 12/24-hour setting, locale, and
   configuration; copies the face's package only if the watch lists exactly
@@ -154,18 +158,18 @@ once the sealing has arrived whole they may go:
 `rm -r ~/.local/state/face-code/sittings/sitting-<stamp> ~/.local/state/face-code/sittings/sitting-<stamp>.tar`.
 
 **When `seal` stops**, it says why, and nothing is sent. Where the watch
-was not found, or refuses this computer, the kit prints the step itself
-last, above `seal`'s own line, so that nothing beyond the terminal is
-needed. In those stops the kit packs nothing and prints no sum, so the
+was not found, or refuses this computer, the kit prints the next step in
+one line, last, above `seal`'s own line, so that nothing beyond the terminal
+is needed. In those stops the kit packs nothing and prints no sum, so the
 stop is all it says:
 
 - *the kit refused its arguments*: the kit installed has no unattended
   form. Install the new kit (step B), then seal again.
 - *the watch was not found*: neither the search nor the address typed
-  found it, or Enter was pressed at the question. The kit prints where
-  Wireless debugging is on the watch, which is step 1b, or, where no
-  sealing on this computer has found the watch, how to pair with it, which
-  is step 1c. Turn Wireless debugging on, and seal again.
+  found it, or Enter was pressed at the question. The kit says to turn
+  Wireless debugging on, which is step 1b, and, where no sealing on this
+  computer has found the watch, how to pair with it, which is step 1c. Do
+  what it says, and seal again.
 - *the watch is on the network, but it refuses this computer*: the watch's
   own Wireless debugging service is listed, and it refuses the connection,
   as it does once its pairing with this computer has lapsed after some

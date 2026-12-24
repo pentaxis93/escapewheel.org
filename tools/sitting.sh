@@ -22,8 +22,9 @@
 # them only as hints. It connects at the remembered address; where that
 # fails, it finds the watch as adb does a paired device, by the Wireless
 # debugging services adb's mDNS lists, and takes only a device whose serial
-# is the watch's. The operator is asked for the address only when both find
-# nothing, and the address given is kept.
+# is the watch's. While neither finds it, the script looks again, about three
+# quarters of a minute, restarting adb's server before each look. The operator
+# is asked for the address only after that, and the address given is kept.
 #
 # Usage: sh tools/sitting.sh <directory to hold the sitting folder>
 #        sh tools/sitting.sh <directory> --face -- <name>
@@ -56,7 +57,8 @@
 # is the one on the PATH (the tests put a stand-in there).
 # SITTING_HOLD names the holding folder, and SITTING_TTY the terminal the
 # unattended form asks at, for the tests only; SITTING_TRIES is how many
-# times the mDNS listing is read before the watch is taken as not found.
+# times each look reads the mDNS listing, and SITTING_LOOKS how many further
+# looks follow the first.
 
 set -u
 
@@ -109,6 +111,7 @@ SERIAL_FILE=$STATE/serial
 TTY=${SITTING_TTY:-/dev/tty}
 CAN_ASK=no
 TRIES=${SITTING_TRIES:-5}
+LOOKS=${SITTING_LOOKS:-8}
 INPUT_ENDED=no
 RESULT=0
 # The words a stop prints last, by finish: a function's name, or empty.
@@ -348,6 +351,24 @@ discover() {
 	return 1
 }
 
+# look: finds the watch by mDNS, and goes on looking while the operator can
+# still make it findable. Each further look restarts adb's server, which
+# drops adb's other connections on this computer: a server started before the
+# network was up never lists a service, and one that has missed the watch
+# asks the network again only after minutes.
+look() {
+	looks=0
+	until discover; do
+		[ ! -e "$STATE/refused" ] && [ "$looks" -lt "$LOOKS" ] || return 1
+		[ "$looks" -gt 0 ] ||
+			say "Still looking for the watch. If its Wireless debugging is off, turn it on now: Settings → Developer options."
+		looks=$((looks + 1))
+		"$ADB" kill-server > /dev/null 2>&1
+	done
+	# Else the loop's status would be that of the last kill-server.
+	return 0
+}
+
 # ask_address PROMPT: asks for the watch's address and sets REPLY, empty to
 # stop. The interactive form asks on its input; the unattended form asks at
 # its terminal, on descriptor 5, which find_watch opens.
@@ -370,8 +391,8 @@ ask_address() {
 # substitution, where a finish would end only the subshell, so the caller's
 # own failure ends the sitting.
 find_watch() {
-	if discover; then
-		log "the watch was found by mDNS"
+	if look; then
+		log "the watch was found by mDNS after $looks restarts of adb's server"
 		return 0
 	fi
 	# A watch that refuses this computer is paired again; its address is not
@@ -388,8 +409,7 @@ find_watch() {
 		(: < "$TTY") 2> /dev/null || return 1
 		exec 5< "$TTY"
 	fi
-	say "The watch was not found on this network. On the watch, open Settings →"
-	say "Developer options → Wireless debugging, and turn it on if it is off."
+	say "The watch was not found on this network."
 	asked=1
 	while :; do
 		ask_address "Enter the address and port Wireless debugging shows on its main screen (for example 192.168.1.20:41234), or press Enter to stop:"
@@ -502,54 +522,21 @@ send() {
 # words in STOP_SAYS, and finish prints them last, so that they are the last
 # thing on the screen above seal's own line; not_found prints them alone.
 
-# say_wireless_debugging: where Wireless debugging is on the watch, for a
-# watch that was not found.
-say_wireless_debugging() {
-	say "On the watch, open Settings → Developer options → Wireless debugging and"
-	say "turn it on. Keep the watch's Wi-Fi on, on the same network as this computer"
-	say "(Settings → Connectivity → Wi-Fi). If Developer options is not in Settings,"
-	say "open Settings → System → About → Versions and tap Build number seven times;"
-	say "then, in Developer options, turn on ADB debugging and Wireless debugging."
-	say "Then seal again. It finds the watch wherever its address has moved, and"
-	say "asks for the address only when it cannot."
-}
-
 say_watch_not_found() {
 	say "The watch was not found."
-	say_wireless_debugging
-}
-
-# say_pair: how to pair this computer with the watch, for a sealing that has
-# never found the watch.
-say_pair() {
-	say "On the watch, turn Wireless debugging on: Settings → Developer options →"
-	say "Wireless debugging. If this computer has never been paired with the watch,"
-	say "open Wireless debugging → Pair new device on the watch, which shows a code"
-	say "and an address with a port, and run on this computer:"
-	say ""
-	say "  adb pair <the address and port the pairing screen shows>"
-	say ""
-	say "Enter the code, and answer Allow when the watch asks. Then seal again."
-	say "It finds the watch, and asks for the address only when it cannot."
+	say "Next: on the watch, turn on Wireless debugging (Settings → Developer options), on this computer's Wi-Fi, and seal again."
 }
 
 say_never_found() {
 	say "The watch was not found, and no sealing on this computer has found it before."
-	say_pair
+	say "Next: on the watch, turn on Wireless debugging; if this computer was never paired with it, choose Pair new device there and run adb pair <the address and port it shows> here; then seal again."
 }
 
-# say_refused: how to pair again, for a watch on the network that refuses
-# this computer, as it does once their pairing has lapsed.
+# say_refused: for a watch on the network that refuses this computer, as it
+# does once their pairing has lapsed.
 say_refused() {
-	say "The watch is on the network, but it refuses this computer: their pairing"
-	say "has lapsed, as it does after some days unused. Pair them again. On the"
-	say "watch, open Settings → Developer options → Wireless debugging → Pair new"
-	say "device, which shows a code and an address with a port, and run on this"
-	say "computer:"
-	say ""
-	say "  adb pair <the address and port the pairing screen shows>"
-	say ""
-	say "Enter the code, and answer Allow when the watch asks. Then seal again."
+	say "The watch is on the network, but it refuses this computer: their pairing has lapsed, as it does after some days unused."
+	say "Next: on the watch, Wireless debugging → Pair new device; here, run adb pair <the address and port it shows>; then seal again."
 }
 
 # stop_not_found STATUS: ends a sitting whose watch was not found, with the
@@ -565,9 +552,9 @@ stop_not_found() {
 		STOP_SAYS=say_watch_not_found
 	fi
 	if [ "$UNATTENDED" = no ]; then
+		say "The watch did not connect. Nothing has been sent to it."
 		[ "$STOP_SAYS" != say_refused ] || say_refused
 		STOP_SAYS=
-		say "The watch did not connect. Nothing has been sent to it."
 	fi
 	not_found "$1"
 }

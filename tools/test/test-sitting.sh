@@ -519,28 +519,23 @@ assert_no_step_pointed_at() {
 	assert_no_output "steps 1"
 }
 
-# assert_no_hand_written_address: a stop asks no command written by hand for
-# the watch's address; the next sealing finds it, or asks.
-assert_no_hand_written_address() {
+# assert_next_step TEXT: the stop says what the person does next in one line,
+# the last on the screen, and asks no command written by hand for the watch's
+# address.
+assert_next_step() {
+	tail -n 1 "$T/output.txt" | grep -q -F -- "$1" || fail "the last line lacks: $1"
 	assert_no_output "printf"
 	assert_no_output "watch-address"
-	assert_output "asks for the address only when it cannot."
+	assert_no_step_pointed_at
 }
 
-assert_says_where_wireless_debugging_is() {
-	assert_output "Settings → Developer options → Wireless debugging"
-	assert_output "Settings → System → About → Versions"
-	assert_output "same network as this computer"
-	assert_output "It finds the watch wherever its address has moved"
-	assert_no_hand_written_address
-	assert_no_step_pointed_at
+assert_says_to_turn_wireless_debugging_on() {
+	assert_next_step "Next: on the watch, turn on Wireless debugging"
 }
 
 assert_says_how_to_pair() {
-	assert_output "Wireless debugging → Pair new device"
-	assert_output "adb pair <the address and port the pairing screen shows>"
-	assert_no_hand_written_address
-	assert_no_step_pointed_at
+	assert_next_step "run adb pair <the address and port it shows>"
+	assert_output "Pair new device"
 }
 
 # assert_nothing_kept: a sitting that never found the watch keeps nothing:
@@ -553,9 +548,10 @@ assert_nothing_kept() {
 }
 
 # assert_stop_first LINE: LINE is the first thing printed after the sitting's
-# opening line, so that the stop is the first outcome on the screen.
+# opening line and the word that it is still looking, so that the stop is the
+# first outcome on the screen.
 assert_stop_first() {
-	said=$(grep -v '^$' "$T/output.txt" | sed -n 2p)
+	said=$(grep -v -e '^$' -e '^Still looking' "$T/output.txt" | sed -n 2p)
 	[ "$said" = "$1" ] || fail "the first outcome printed is: $said"
 }
 
@@ -584,7 +580,7 @@ test_unattended_watch_not_found() {
 	assert_no_stdout
 	assert_nothing_kept
 	assert_stop_first "The watch was not found."
-	assert_says_where_wireless_debugging_is
+	assert_says_to_turn_wireless_debugging_on
 	assert_calls '^adb mdns services$'
 	assert_no_calls '^adb -s'
 	assert_asked_nothing
@@ -666,7 +662,7 @@ EOF
 	assert_no_stdout
 	assert_nothing_kept
 	assert_output "The watch was not found."
-	assert_says_where_wireless_debugging_is
+	assert_says_to_turn_wireless_debugging_on
 	assert_no_calls ' pm path '
 	assert_asked_nothing
 	assert_no_file "$T/hold"
@@ -751,6 +747,7 @@ test_unattended_found_with_nothing_remembered() {
 test_unattended_found_after_a_quiet_listing() {
 	TEST=unattended_found_after_a_quiet_listing
 	setup "$FIRST_PKG" first.apk
+	unset SITTING_TRIES
 	# adb's listing is empty while its server has only just started; the
 	# watch appears at the second reading.
 	remember_address "$ADDRESS"
@@ -767,6 +764,31 @@ EOF
 	assert_status 0
 	assert_two_lines
 	[ "$(grep -c '^adb mdns services$' "$STANDIN/calls.log")" -eq 2 ] || fail "the listing was not read again"
+	teardown
+}
+
+test_unattended_made_findable_while_it_looks() {
+	TEST=unattended_made_findable_while_it_looks
+	setup "$FIRST_PKG" first.apk
+	unset SITTING_LOOKS
+	# Wireless debugging is off until the operator turns it on, some looks
+	# into the search: the watch is found, and nothing is typed.
+	remember_address "$ADDRESS"
+	touch "$STANDIN/dropped"
+	echo "$MOVED" > "$STANDIN/new-address"
+	cat > "$STANDIN/hook" << EOF
+#!/bin/sh
+[ "\$(grep -c '^adb kill-server\$' "$STANDIN/calls.log")" -ge 5 ] && printf "$WATCH_MDNS\n" > "$STANDIN/mdns"
+exit 0
+EOF
+	chmod +x "$STANDIN/hook"
+	run_unattended "Tide Basin"
+	assert_status 0
+	assert_two_lines
+	assert_output "If its Wireless debugging is off, turn it on now"
+	assert_log "the watch was found by mDNS after 5 restarts of adb's server"
+	assert_asked_nothing
+	assert_allowed_calls
 	teardown
 }
 
@@ -847,7 +869,7 @@ test_unattended_stopped_at_the_terminal() {
 	assert_no_stdout
 	assert_nothing_kept
 	assert_output "The watch was not found."
-	assert_says_where_wireless_debugging_is
+	assert_says_to_turn_wireless_debugging_on
 	[ "$(remembered watch-address)" = "$ADDRESS" ] || fail "the remembered address changed"
 	teardown
 }
@@ -884,6 +906,8 @@ test_unattended_found_on_the_old_host() {
 test_unattended_a_device_with_no_serial_is_not_the_watch() {
 	TEST=unattended_a_device_with_no_serial_is_not_the_watch
 	setup "$FIRST_PKG" first.apk
+	# Two readings in each look, so that one could try the device twice.
+	export SITTING_TRIES=2
 	# The watch's serial is known, and a device answers with none: it is not
 	# taken for the watch, and is let go.
 	remember_address "$ADDRESS"
@@ -896,8 +920,9 @@ test_unattended_a_device_with_no_serial_is_not_the_watch() {
 	assert_status 4
 	assert_calls '^adb disconnect 10.0.0.7:5555$'
 	assert_no_calls '10.0.0.7:5555 shell pm'
-	# It was tried once, though the listing was read again.
-	[ "$(grep -c '^adb connect 10.0.0.7:5555$' "$STANDIN/calls.log")" -eq 1 ] || fail "the device was tried more than once"
+	# It was tried once in each look, though each look read the listing again.
+	looks=$(($(grep -c '^adb kill-server$' "$STANDIN/calls.log") + 1))
+	[ "$(grep -c '^adb connect 10.0.0.7:5555$' "$STANDIN/calls.log")" -eq "$looks" ] || fail "the device was tried more than once in a look"
 	[ "$(remembered watch-address)" = "$ADDRESS" ] || fail "the remembered address changed"
 	teardown
 }
@@ -958,13 +983,15 @@ test_unattended_a_given_address_is_taken_at_its_word() {
 test_unattended_never_found_stopped_at_the_terminal() {
 	TEST=unattended_never_found_stopped_at_the_terminal
 	setup "$FIRST_PKG" first.apk
+	unset SITTING_TRIES SITTING_LOOKS
 	terminal ""
 	run_unattended "Tide Basin"
 	assert_status 4
 	assert_nothing_kept
 	assert_output "The watch was not found, and no sealing on this computer has found it before."
 	assert_says_how_to_pair
-	[ "$(grep -c '^adb mdns services$' "$STANDIN/calls.log")" -eq 5 ] || fail "the listing was not read five times"
+	# The first look and eight more, each reading the listing five times.
+	[ "$(grep -c '^adb mdns services$' "$STANDIN/calls.log")" -eq 45 ] || fail "the listing was read $(grep -c '^adb mdns services$' "$STANDIN/calls.log") times"
 	teardown
 }
 
@@ -987,7 +1014,7 @@ EOF
 	assert_no_stdout
 	assert_nothing_kept
 	[ "$(grep -c 'Enter the address' "$T/output.txt")" -eq 1 ] || fail "the question was asked $(grep -c 'Enter the address' "$T/output.txt") times"
-	[ "$(grep -c '^adb mdns services$' "$STANDIN/calls.log")" -eq 5 ] || fail "the listing was read $(grep -c '^adb mdns services$' "$STANDIN/calls.log") times"
+	[ "$(grep -c '^adb kill-server$' "$STANDIN/calls.log")" -eq 1 ] || fail "the server was restarted $(grep -c '^adb kill-server$' "$STANDIN/calls.log") times"
 	# Nothing reaches for the lost watch again.
 	assert_no_calls 'getprop ro.build.id'
 	assert_no_calls 'pm list packages'
@@ -998,7 +1025,7 @@ EOF
 # refuses this computer, which asks nothing of its address.
 assert_says_pair_again() {
 	assert_output "The watch is on the network, but it refuses this computer"
-	assert_output "adb pair <the address and port the pairing screen shows>"
+	assert_next_step "run adb pair <the address and port it shows>"
 	assert_no_output "Enter the address"
 	assert_no_output "turn it on"
 	assert_no_step_pointed_at
@@ -1018,7 +1045,7 @@ test_unattended_a_lapsed_pairing() {
 	assert_status 4
 	assert_no_stdout
 	assert_nothing_kept
-	assert_stop_first "The watch is on the network, but it refuses this computer: their pairing"
+	assert_stop_first "The watch is on the network, but it refuses this computer: their pairing has lapsed, as it does after some days unused."
 	assert_says_pair_again
 	teardown
 }
@@ -1051,7 +1078,7 @@ test_unattended_a_stranger_refusing_is_no_lapsed_pairing() {
 	run_unattended "Tide Basin"
 	assert_status 4
 	assert_output "Enter the address"
-	assert_stop_first "The watch was not found on this network. On the watch, open Settings →"
+	assert_stop_first "The watch was not found on this network."
 	assert_output "The watch was not found."
 	assert_no_output "refuses this computer"
 	teardown
@@ -1208,6 +1235,7 @@ TESTS=${*:-"whole_sitting interrupted_before_the_name \
 	unattended_name_makes_no_slug unattended_usage \
 	unattended_address_moved unattended_found_with_nothing_remembered \
 	unattended_found_after_a_quiet_listing unattended_another_device_is_let_go \
+	unattended_made_findable_while_it_looks \
 	unattended_the_watch_is_tried_first unattended_asks_at_the_terminal \
 	unattended_stopped_at_the_terminal found_with_nothing_remembered \
 	unattended_found_on_the_old_host unattended_a_device_with_no_serial_is_not_the_watch \

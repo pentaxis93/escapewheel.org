@@ -34,6 +34,10 @@ setup() {
 	export STANDIN
 	export ADB="$ROOT/tools/test/stand-in/adb"
 	export SITTING_HOLD="$T/hold"
+	# One reading in each look and one further look: more of either, in a
+	# test, where sleep does nothing, only cost time. A test of the readings
+	# or the looks unsets these.
+	export SITTING_TRIES=1 SITTING_LOOKS=1
 	export XDG_STATE_HOME="$T/xdg-state"
 	# No terminal for the unattended form to ask at, unless a test gives one:
 	# the tests may run in a terminal, where /dev/tty would wait on a person.
@@ -157,7 +161,7 @@ assert_no_file() { [ ! -e "$1" ] || fail "present: $1"; }
 assert_allowed_calls() {
 	bad=$(grep -v -E \
 		-e '^adb (connect|disconnect) [0-9.]+:[0-9]+$' \
-		-e '^adb mdns services$' \
+		-e '^adb (mdns services|kill-server)$' \
 		-e '^adb -s [0-9.]+:[0-9]+ get-state$' \
 		-e '^adb -s [0-9.]+:[0-9]+ shell (getprop [a-z0-9._]+|wm size|wm density|settings get system time_12_24|am get-config|pm list packages|pm path [A-Za-z0-9._]+|dumpsys wallpaper)$' \
 		-e '^adb -s [0-9.]+:[0-9]+ pull /data/app/[A-Za-z0-9._]+/base.apk [^ ]+$' \

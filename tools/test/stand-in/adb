@@ -75,6 +75,10 @@ mdns)
 	cat "$STANDIN/mdns" 2> /dev/null
 	exit 0
 	;;
+kill-server)
+	# Nonzero, as a restart that failed: the script must not depend on it.
+	exit 1
+	;;
 -s) ;;
 *)
 	echo "stand-in adb: unexpected call: $*" >&2
