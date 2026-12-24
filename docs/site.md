@@ -922,7 +922,7 @@ run of characters that are not letters or digits one hyphen). Its
 of `face`, and a `thread` of its own:
 
 ```toml
-thread = 28                  # its own number in the Thread
+thread = 40                  # its own number in the Thread
 name = "…"                   # the song's title
 line = "…"
 answers = "salt-and-void"

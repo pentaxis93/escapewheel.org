@@ -124,37 +124,42 @@ A working is cast when its `stage` first leaves `forming`, and it is
 numbered then. Whichever act changes that stage numbers it, in the same
 write. Where `thread` already stands and its commit is pushed, keep it.
 Where that commit is not pushed yet, the number is only proposed: go on from
-the push below. Else pull, and give the number after the highest that any
-folder holds:
+the check below. Else pull, read the numbers that the folders hold, and give
+the one after the highest:
 
 ```bash
 git pull --rebase --autostash
-grep -h '^thread = ' workings/*/working.toml | sort -k3 -n | tail -n 1
+git grep -h '^thread = ' -- 'workings/*/working.toml'
 ```
 
-Write `thread` and `stage` above every table, then commit that file alone
-and push it before anything else names the number:
+Write `thread` and `stage` above every table, then commit that file alone,
+and see that no other folder holds the number:
 
 ```bash
 git add workings/<casting>/working.toml
 git commit -m "Number <casting> on the Thread" -- workings/<casting>/working.toml
+git grep -l '^thread = <k>$' HEAD -- 'workings/*/working.toml'
+```
+
+The check prints one file. Where it prints more, another session gave the
+same number at the same time, in this working copy or another. The working
+whose number was committed later in `git log` gives way: it takes the number
+after the highest, commits it the same way in a commit of its own, and
+checks again. Amend nothing, since the last commit may be the other
+session's.
+
+Push once the check prints one file, before anything else names the number:
+
+```bash
 git push
 ```
 
 Where the push is refused, another writer reached GitHub first. Pull the
-same way. Where another folder now holds the same number, take the number
-after the highest again and put it in the commit that waits, so that the
-number given up is never pushed, then push:
+same way, check again, and push.
 
-```bash
-git commit --amend --no-edit -- workings/<casting>/working.toml
-git push
-```
-
-Where GitHub cannot be
-reached, the number waits: leave `stage` at `forming`, name the number on
-the closing's `Waits:` line, and say so in one line. The next gathering
-gives it.
+Where GitHub cannot be reached, the number waits: leave `stage` at `forming`,
+name the number on the closing's `Waits:` line, and say so in one line. The
+next gathering gives it.
 
 A folder at `forming` holds no number, and reserves none.
 

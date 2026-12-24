@@ -47,14 +47,19 @@ corrected in place below:
   glossary's Vessel. Task 1.6 takes them in.
 - **The order.** Of the three changes Part 1 waited on, metadata-emergence
   Part 1 alone is still to merge.
-- **Cradle, after the leveling.** Cradle, `#27`, was published on December
+- **Cradle, after the leveling.** Cradle, `#28`, was published on December
   23, 2026 (`b41891c1`), the third face at Apāna, and this branch has carried
-  it over: its folder is `entries/cradle/` with `thread = 27`;
+  it over: its folder is `entries/cradle/` with `thread = 28`;
   `site/redirects.toml` takes `5-cradle` with `legacy_seq = 5`;
   `site/concept-gaps.toml` takes its new address; and its Function and role
   and Operational synthesis, which placed Apāna on the charging strand, are
   aligned under Task 1.6. The baseline is now 27 entries and 27 Atom items.
   A working published before the cutover is carried over the same way.
+  *Corrected on December 24, 2026: this gave Cradle `#27`, from the order of
+  publication. The Thread is the order of casting, and the private record
+  settles every number cast before the cutover: the private part gives each
+  published face's number, once now and once more just before the cutover.
+  `#27` is a gap, which `site check` reports as a notice.*
 - **Apāna's words.** The operator's decision of December 23, 2026: the
   station's line is "Grounding downward, full release, and the hold of the
   earth.", and its account gains a last sentence on the same pull holding the

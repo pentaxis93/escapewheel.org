@@ -124,7 +124,7 @@ Two independent integer domains replace the single overloaded `number` / `seq` a
 | **The apex** | 0 | `banishing` | Banishing | `clearing` | `salt-and-void` (`#1`), `isobar` (`#13`), `azimuth` (`#24`) |
 | | 1 | `strength` | Strength | `charging` | `panthera` (`#2`), `marrow` (`#14`), `quick` (`#25`) |
 | **Pass 1 · The vāyus** | 2 | `prana` | Prāṇa | `charging` | `tide-basin` (`#4`), `diastole` (`#16`), `gossamer` (`#26`) |
-| | 3 | `apana` | Apāna | `clearing` | `nadir` (`#6`), `efflux` (`#18`), `cradle` (`#27`) |
+| | 3 | `apana` | Apāna | `clearing` | `nadir` (`#6`), `efflux` (`#18`), `cradle` (`#28`) |
 | | 4 | `samana` | Samāna | `third-force` | `athanor` (`#8`), `tincture` (`#20`), `tryst` (`#21`) |
 | | 5 | `udana` | Udāna | `charging` | `thermal` (`#9`), `camber` (`#22`) |
 | | 6 | `vyana` | Vyāna | `third-force` | `perfusion` (`#12`), `sinew` (`#23`) |
@@ -201,7 +201,10 @@ The first six workings follow ADR 0005 and the public founding commit
 histories settle the subsequent order, including Lamina before Efflux.
 These published assignments describe the design baseline, `#1` to `#21`,
 and the six workings published from December 17 to December 23, 2026,
-`#22` to `#27`, entered on December 23, 2026. The private hand
+`#22` to `#26` and `#28`, entered on December 23, 2026. *Corrected on
+December 24, 2026: Cradle was entered as `#27`, from the order of
+publication. The Thread is the order of casting, which makes it `#28`, and
+the site reports `#27` as a gap.* The private hand
 carries the settled assignments of cast workings awaiting publication and
 reconciles all later castings in casting order at the cutover.
 
@@ -233,7 +236,7 @@ reconciles all later castings in casting order at the cutover.
 | `#24` | Azimuth (`azimuth`) | № 0 Banishing | `0-azimuth` | published 2026-12-18 | Public entry and Map record |
 | `#25` | Quick (`quick`) | № 1 Strength | `1-quick` | published 2026-12-19 | Public entry and Map record |
 | `#26` | Gossamer (`gossamer`) | № 2 Prāṇa | `3-gossamer` | published 2026-12-20 | Public entry and Map record |
-| `#27` | Cradle (`cradle`) | № 3 Apāna | `5-cradle` | published 2026-12-23 | Public entry and Map record |
+| `#28` | Cradle (`cradle`) | № 3 Apāna | `5-cradle` | published 2026-12-23 | Public entry and Map record |
 
 ## Data model and source schemas
 
