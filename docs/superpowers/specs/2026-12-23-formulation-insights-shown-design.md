@@ -7,11 +7,10 @@ Slug: `formulation-insights-shown`
 Home: escapewheel.org
 
 Status: approved by the liaison on 2026-12-23, and the wording of its specimen
-by the operator the same day. Made smaller on 2026-12-24 by the Mayor's
-decisions, after a reading that asked of each piece whether it deserves to
-exist. Those decisions are in [section 1](#made-smaller-on-2026-12-24). The
-liaison has been asked about them, and the liaison's answer holds where it
-differs. What a reader of the site meets is the same as was approved.
+by the operator the same day. Made smaller on 2026-12-24, after a reading that
+asked of each piece whether it deserves to exist, by the decisions in
+[section 1](#made-smaller-on-2026-12-24), which the liaison answered as the
+approver. What a reader of the site meets is the same as was approved.
 
 ## Intent
 
@@ -76,21 +75,34 @@ the design recommended and each open to the operator's correction
 
 ### Made smaller on 2026-12-24
 
-The Mayor's decisions, open to the liaison. The reason for all of them: what a
-reader of a station or a pass never meets costs more to build and keep than to
-go without.
+The Mayor's decisions. The reason for all of them: what a reader of a station
+or a pass never meets costs more to build and keep than to go without. The
+liaison accepted the change of the record, the guidance on numbers, the end of
+the check for numbers of the Map, and the carry-over's patches, each open to
+the operator's correction.
 
 | Decided | It replaces |
 | --- | --- |
 | A record holds its present state, and Git holds its history, as elsewhere on the site | A list of dated events in the record, from which the standing was worked out |
 | No check looks for the numbers of stations, passes, and workings in a text. The second reader does | A detector in `site check` |
-| No script lists the words a record shares with a private file. The second reader reads both | `tools/check-insight-crossing.sh` and its test |
 | The number of insights to a home is guidance in the routine | A bound that failed `site check` |
 | A text may link nothing by a relative path or a bare fragment, which the render's own check does not see. Every other link is that check's | A refusal of six kinds of link |
 | Nothing is written for the new Map before the Map moves | A second fixture, and code kept ready in the plan |
 | The insights kept so far come over in one or two patches, and a station with no capture gets none | A patch and a publish for each station |
 
-The rest follows from these or was named by the same reading: an `id` that
+The liaison kept one piece that the Mayor would have cut, the list of words a
+record shares with a private file, in a smaller form. The reason: the private
+files hold the operator's and the models' own words, what is published cannot
+be called back, and copied words are what a machine finds surely and a reader
+can miss. It advises the second reader and decides nothing.
+
+The liaison also said what must stay true. A rewording ends what bore the old
+words out, so that a record shows from which casting its present words date.
+An insight that did not hold stays as its one reporting sentence. And every
+insight carried over is read by the second reader beside its private source
+before it is published.
+
+The rest follows from the Mayor's decisions or was named by the same reading: an `id` that
 stands twice on a page is refused by the render, for every page, where
 `site check` would have had to foresee each page's anchors; and a library
 citation needs no wiring, since the site no longer collects who cites a text,
@@ -150,7 +162,8 @@ A casting is named by its face's directory under `faces/`.
 
 A **rewording** puts new words in place of the old, names the casting in
 `reworded_after`, and takes `borne_out` out: what bore the old words out has
-not borne out the new.
+not borne out the new. So the present words date from the casting in
+`reworded_after`, or from `raised` where there is none.
 
 An insight that **did not hold** keeps `about`, `scope`, `raised`, and `on`.
 Everything else leaves, and one table takes its place:
@@ -324,11 +337,15 @@ Nothing else of a working's folder.
 3. *Write* each reader's insight fresh, its evidence from the published
    entries. The raw insight says where to look.
 4. *Check* with `site check`, the glossary pass, and a render that no other
-   device is served.
+   device is served. Then `site crossing` lists each run of eight or more
+   words that a record shares with a private file.
 5. *Second reader.* A model of another family reads the records beside the
    private files and the entries, on this host, against section 2.6, and
-   against any claim attached to the same destinations. Its run changes no
-   file.
+   against any claim attached to the same destinations. The list shows it
+   where to look first, and decides nothing: a run that a published entry also
+   holds is no fault, and a close rewording shares no run. It also reads that a
+   reworded record names no casting that bore out the old words. Its run
+   changes no file.
 6. *Approve, patch, and publish.* The liaison approves the text, and the
    operator sees the result live and corrects it.
 7. *Write the ledger*, once the patch has merged. Beside each capture read,
@@ -382,6 +399,9 @@ other stations.
   refused.
 - **What does not move:** with records present, only the pages that show them
   change. The sitemap, the feed, `llms.txt`, and Statistics stay as they were.
+
+- **The list of shared words:** a run of eight words is listed through a change
+  of case, markup, and punctuation, and one of seven is not.
 
 No test holds the words of a real insight.
 
@@ -438,8 +458,8 @@ All are in escapewheel.org.
 1. **The record and its checks**, with the ADR. With no record in the tree,
    the site is unchanged.
 2. **The page.** Waits on part 1.
-3. **The reference and the routine.** Waits on part 2, whose behavior it
-   describes.
+3. **The reference and the routine**, with the list of shared words. Waits on
+   part 2, whose behavior it describes.
 4. **The capture's form.** The closing skill asks each raw insight for what it
    is about, what it rests on, what would test it, and whether the formulation
    bore out, sharpened, or went against an insight already shown. Waits on
@@ -543,4 +563,5 @@ published finding, or on how long a page may run, so the numbers of section
   an insight may conclude.
 - **2026-12-24, gemini-4-neon-high**, of this design and its plan at
   `80e076b1`, on one question: whether each piece deserves to exist, and at
-  its size. Its cuts are those of section 1, by the Mayor's decisions.
+  its size. Its cuts are those of section 1, by the Mayor's decisions and the
+  liaison's answer.

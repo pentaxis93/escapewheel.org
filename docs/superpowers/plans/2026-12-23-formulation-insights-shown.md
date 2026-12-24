@@ -385,7 +385,8 @@ Verify: render the preview and look at `/design/` in both themes, wide and at
 
 `docs/site.md` says what a record is and what the tool does with it.
 `docs/insights.md` is the routine of section 2.7, and the entry routine calls
-for it. It changes a file under `craft/`, so it merges outside the circle's
+for it. The routine's one tool comes with it. The part changes a file under
+`craft/`, so it merges outside the circle's
 hours, which the Mayor keeps.
 
 **Waits on:** Part 2 merged
@@ -397,7 +398,35 @@ hours, which the Mayor keeps.
 2. A hand that never saw the spec can run the pass from `docs/insights.md`.
 3. The entry routine and the glossary pass reach the insights.
 
-#### Task 3.1: Write the reference
+#### Task 3.1: List the words a record shares with a private file
+
+**Covers:** 2
+
+Spec: `docs/superpowers/specs/2026-12-23-formulation-insights-shown-design.md`,
+section 2.7. A section named below is one of the spec's.
+
+Files: `tools/site/src/insight.rs`, with its unit tests;
+`tools/site/src/main.rs`; `docs/site.md`, where the tool's commands are listed.
+
+`target/bin/site crossing <record> <private file>...` prints each run of eight
+or more words that the record's file shares with a private file, with the
+private file's path. Published words cannot be called back, and this finds
+copied ones that a reader can miss. It advises that reader and decides
+nothing, so it succeeds whether or not it lists a run, and fails only where it
+cannot read a file.
+
+Compare words alone, in lower case, with punctuation, markup, and the targets
+of links left out, and the record's file whole, with no reading of its keys.
+Runs that overlap are printed as one. About 40 lines do it.
+
+The output holds a private file's words. The command writes no file, and its
+help says that what it prints stays on the host.
+
+Verify: `cargo test -p site --lib insight` passes, on made-up words: a run of
+eight through another case, emphasis, and a link, a run of seven that is not
+listed, and a file that cannot be read.
+
+#### Task 3.2: Write the reference
 
 **Covers:** 1
 
@@ -418,7 +447,7 @@ README, the row for `site/` names `site/insights/`.
 Verify: read each limit and refusal the section states against `insight.rs`
 and `output.rs`, and follow each link.
 
-#### Task 3.2: Write the routine
+#### Task 3.3: Write the routine
 
 **Covers:** 2, 3
 
@@ -440,9 +469,12 @@ spec it gives:
 - **What stays private.** A raw insight is named, in a mail to the liaison or
   the Mayor, by its file and its place in it. A record's wording is private
   until the second reader has passed it, so it is rendered to the scratch
-  directory and never by `site preview`, which serves other devices.
-- **The second reader's questions**, about seven, from section 2.6's list and
-  section 2.8, with the voice reference named once.
+  directory and never by `site preview`, which serves other devices. What
+  `site crossing` prints stays there too.
+- **The second reader's questions**, about eight, from section 2.6's list,
+  section 2.8, and what bore out a reworded record, with the voice reference
+  named once. The reader is given what `site crossing` listed, for each record
+  written or changed, against every private file the pass read.
 - **A small example of a ledger.** The ledgers are pushed after the merge and
   outside the circle's hours, since a circle pushes to the same branch.
 - **After a change to an entry**, and **when the Map moves**, as section 2.7
@@ -556,7 +588,8 @@ section 2.7. A section named below is one of the spec's.
 
 Run the routine once for every other capture and for `research/`, together:
 the stations of one pass share a home, and are sorted best side by side. A
-station with no capture has nothing to carry. Read the stations' faces from
+station with no capture has nothing to carry. The second reader reads every
+record beside its private source before the patch is published. Read the stations' faces from
 `site/wheel/0-hub.toml` on the day.
 
 Verify: `target/bin/site check` passes. Every raw insight in every capture has
@@ -578,4 +611,4 @@ course.
   linked to its Field notes.
 - **2026-12-24, gemini-4-neon-high**, at `80e076b1`, on whether each piece
   deserves to exist. The plan is written again to it, by the Mayor's
-  decisions in section 1 of the spec.
+  decisions and the liaison's answer in section 1 of the spec.
