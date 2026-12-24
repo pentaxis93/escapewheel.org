@@ -47,25 +47,9 @@ The shelf also holds two classic texts of yin and yang.
   [the explanation](/library/taijitu-shuo-bruce/#explained), and
   [the notes](/library/taijitu-shuo-bruce/#notes).
 
-## Pass 2 · Alchemy {#pass-2-alchemy}
+## Pass 1 · The vāyus {#pass-1-the-vayus}
 
-The seven stations of this pass, Calcination, Dissolution, Separation,
-Conjunction, Fermentation, Distillation, and Coagulation, rest on Martin
-Ruland's *A Lexicon of Alchemy* in Arthur Edward Waite's translation, as do
-five terms of the glossary: [Athanor](/glossary/#athanor),
-[Coagula](/glossary/#coagula), [Cupel](/glossary/#cupel),
-[Solve](/glossary/#solve), and [Vessel](/glossary/#vessel). The translation was
-privately issued in London in 1893, and John M. Watkins brought out its
-[first public edition](https://wellcomecollection.org/works/uf4hsw7u) in 1964.
-The library holds none of its words, since it has not been established that it
-is out of copyright in the United States. The passages are the entries Athanor,
-Balneum Maris or Mariae, Calcinatio, Catillus Cinereus, Coadunatio,
-Coagulation, Crucibulum, Destillatio, Distillatio, Fermentatio, Fermentum,
-Fulmen, Liquefactio, Segregatio, Separatio Elementorum, and Solutio Diakrisis,
-with Convert and Vase in the Supplement printed with the
-translation.
-
-The five stations of charging in this pass, Prāṇa, Apāna, Samāna, Udāna, and
+The five stations of this pass, Prāṇa, Apāna, Samāna, Udāna, and
 Vyāna, rest on texts listed here, and five terms of the glossary draw on them:
 [Vāyus](/glossary/#vayus), [Nāḍī](/glossary/#nadi),
 [Pañca-kośa](/glossary/#panca-kosa), [Sandhi](/glossary/#sandhi), and
@@ -88,3 +72,21 @@ Vyāna, rest on texts listed here, and five terms of the glossary draw on them:
   of the Sandeepany course texts dated June 1, 2017, which the Apāna and
   Samāna stations cite. The Chinmaya International Foundation holds its
   copyright and reserves all rights, so the library holds none of its words.
+
+## Pass 2 · Alchemy {#pass-2-alchemy}
+
+The seven stations of this pass, Calcination, Dissolution, Separation,
+Conjunction, Fermentation, Distillation, and Coagulation, rest on Martin
+Ruland's *A Lexicon of Alchemy* in Arthur Edward Waite's translation, as do
+five terms of the glossary: [Athanor](/glossary/#athanor),
+[Coagula](/glossary/#coagula), [Cupel](/glossary/#cupel),
+[Solve](/glossary/#solve), and [Vessel](/glossary/#vessel). The translation was
+privately issued in London in 1893, and John M. Watkins brought out its
+[first public edition](https://wellcomecollection.org/works/uf4hsw7u) in 1964.
+The library holds none of its words, since it has not been established that it
+is out of copyright in the United States. The passages are the entries Athanor,
+Balneum Maris or Mariae, Calcinatio, Catillus Cinereus, Coadunatio,
+Coagulation, Crucibulum, Destillatio, Distillatio, Fermentatio, Fermentum,
+Fulmen, Liquefactio, Segregatio, Separatio Elementorum, and Solutio Diakrisis,
+with Convert and Vase in the Supplement printed with the
+translation.

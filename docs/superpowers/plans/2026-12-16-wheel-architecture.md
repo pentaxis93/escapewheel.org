@@ -86,7 +86,9 @@ corrected in place below:
   `Pass 1 · The body` on main, holds the texts of Calcination, Dissolution,
   and Separation, so it is headed `Pass 2 · Alchemy` here. A shelf that main
   gains takes its pass's name on the new Map the same way. Nothing refuses a
-  heading that names no pass: the pass only loses its link.
+  heading that names no pass: the pass only loses its link. The shelf of the
+  five vāyus, gained at `74034b38`, arrived under that same heading and has
+  its own section here, headed `Pass 1 · The vāyus`.
 
 ## Change boundaries and order
 
