@@ -174,9 +174,9 @@ def new_render():
             '<section id="pass-6-unshakable-power"><span id="pass-2-unshakable-power"></span>'
             + station("viriya-bala", "viriya-bala") + "</section>"),
         "wheel/hub/index.md": "## The apex\n\n"
-        '<a id="pass-1-the-body"></a><a id="pass-2-unshakable-power"></a>\n' + "".join(
-            f'- <a id="{slug}"></a>{slug}\n'
-            for slug in ("banishing", "prana", "calcination", "viriya-bala")),
+        + "".join(f'{before}- <a id="{slug}"></a>{slug}\n' for before, slug in (
+            ("", "banishing"), ('<a id="pass-1-the-body"></a>\n', "prana"),
+            ("", "calcination"), ('<a id="pass-2-unshakable-power"></a>\n', "viriya-bala"))),
     }
     for old, to in MOVED.items():
         files[f"{old[1:]}index.html"] = html(
@@ -297,6 +297,17 @@ class Cutover(unittest.TestCase):
                      "/entries/1-ember/index.md: links",
                      "/wheel/stations/prana/: is itself a redirect")
 
+    def test_an_alias_leads_to_the_page_and_to_no_part_of_it(self):
+        def change(files):
+            for rel in ("entries/0-squall/index.html", "entries/0-squall/index.md"):
+                files[rel] = files[rel].replace("/entries/squall/", "/entries/squall/#wrong").replace(
+                    f'href="{ORIGIN}/entries/squall/#wrong"', f'href="{ORIGIN}/entries/squall/"')
+            files["entries/ember/index.md"] = ""
+        self.refused(change, "/entries/0-squall/: it refreshes to",
+                     "/entries/0-squall/: shows no link to",
+                     "/entries/0-squall/index.md: links",
+                     "/entries/ember/index.md: missing from the render, or empty")
+
     def test_an_alias_carries_a_bookmark_and_stays_unindexed(self):
         def change(files):
             page = files["entries/0-squall/index.html"]
@@ -323,6 +334,16 @@ class Cutover(unittest.TestCase):
             files["wheel/hub/index.html"] = hub.replace(
                 '<section id="pass-2-alchemy">', f'<section id="pass-2-alchemy">{mark}')
         self.refused(change, "/wheel/hub/#pass-1-the-body: leads to ['calcination']")
+
+    def test_a_pass_bookmark_stands_before_its_stations(self):
+        def change(files):
+            mark = '<span id="pass-1-the-body"></span>'
+            hub = files["wheel/hub/index.html"].replace(mark, "")
+            files["wheel/hub/index.html"] = hub.replace("<main", mark + "<main", 1)
+            mark = '<a id="pass-1-the-body"></a>\n'
+            files["wheel/hub/index.md"] = files["wheel/hub/index.md"].replace(mark, "") + mark
+        self.refused(change, "/wheel/hub/#pass-1-the-body: stands outside the page's <main>",
+                     "/wheel/hub/index.md#pass-1-the-body: leads to no station")
 
     def test_a_pass_bookmark_is_kept_in_the_twin(self):
         def change(files):
@@ -424,6 +445,14 @@ class Cutover(unittest.TestCase):
         self.refused(change, "/entries/1-ember/ is counted in the rows []",
                      "/entries/0-squall/ is counted in the rows ['/entries/squall/', "
                      "'/entries/ember/']")
+
+    def test_a_former_address_is_the_whole_of_its_attribute(self):
+        def change(files):
+            files["statistics/index.html"] = files["statistics/index.html"].replace(
+                'data-former="/entries/0-squall/"', 'data-former="/entries/0-squall/ /x/"').replace(
+                'data-former="/entries/1-ember/"', 'data-old="/entries/1-ember/"')
+        self.refused(change, "/statistics/: /entries/0-squall/ is counted in the rows []",
+                     "/statistics/: /entries/1-ember/ is counted in the rows []")
 
     def test_it_lists_the_files_it_reads(self):
         listing = self.top / "read.txt"

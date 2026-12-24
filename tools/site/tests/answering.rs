@@ -112,6 +112,18 @@ fn an_answers_directory_is_its_name() {
 }
 
 #[test]
+fn an_answers_address_holds_plain_letters() {
+    let s = site();
+    two_parts(s.path());
+    entry(s.path(), 0, "salt-and-void", "Salt & Void");
+    let slug = answering_entry(s.path(), "salt-and-void", "Fluß");
+    has(
+        s.path(),
+        &format!("entries/{slug}: an address holds the letters a to z"),
+    );
+}
+
+#[test]
 fn an_answers_name_is_no_faces() {
     let s = site();
     two_parts(s.path());

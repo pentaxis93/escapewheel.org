@@ -91,9 +91,9 @@ class Page(HTMLParser):
         if self.in_main and tag == "a" and "href" in a:
             self.marks.append(("href", a["href"]))
         if tag == "tr" and "data-addresses" in a:
-            words = [word for name, value in a.items()
-                     if name.startswith("data-") for word in value.split()]
-            self.rows.append((a["data-addresses"].split(), words, []))
+            # site/statistics.js reads a former address as the whole value.
+            addresses = a["data-addresses"].split()
+            self.rows.append((addresses, [*addresses, a.get("data-former", "")], []))
             self.in_row = True
         if self.in_row and "id" in a:
             self.rows[-1][2].append(a["id"])
@@ -452,11 +452,11 @@ def compare_alias(site, origin, old, new, problems):
     else:
         if page.canonicals != [f"{origin}{new}"]:
             problems.append(f"{old}: its canonical link is {page.canonicals}, not {origin}{new}")
-        if [to.split("#")[0] for to in page.refreshes] != [new]:
+        if page.refreshes != [new]:
             problems.append(f"{old}: it refreshes to {page.refreshes}, not to {new}")
         if not any("noindex" in robots for robots in page.robots):
             problems.append(f"{old}: not marked noindex")
-        if new not in [href.split("#")[0] for href in page.links()]:
+        if new not in page.links():
             problems.append(f"{old}: shows no link to {new}")
         scripts = [src for src in page.scripts if src.startswith("/assets/redirect")]
         if len(scripts) != 1:
@@ -468,7 +468,7 @@ def compare_alias(site, origin, old, new, problems):
     if twin is None:
         problems.append(f"{twin_of(old)}: missing from the render")
     else:
-        links = {to.split("#")[0].removeprefix(origin) for to in MARKDOWN_LINK.findall(twin)}
+        links = {to.removeprefix(origin) for to in MARKDOWN_LINK.findall(twin)}
         if len(links) != 1 or not links <= {new, twin_of(new)}:
             problems.append(f"{twin_of(old)}: links {sorted(links)}, not {new} alone")
 
@@ -485,8 +485,8 @@ def compare_target(site, origin, record, new, problems):
     if page.canonicals != [f"{origin}{new}"]:
         problems.append(f"{new}: its canonical link is {page.canonicals}")
     compare_bookmarks(new, page, record["bookmarks"], problems)
-    if site.twin(new) is None:
-        problems.append(f"{twin_of(new)}: missing from the render")
+    if not (site.twin(new) or "").strip():
+        problems.append(f"{twin_of(new)}: missing from the render, or empty")
 
 
 def compare_bookmarks(path, page, bookmarks, problems):
@@ -517,6 +517,8 @@ def compare_page(site, origin, record, problems):
             if not set(first) & set(may_lead_to):
                 problems.append(f"{path}#{group}: leads to {first or 'no station'}, "
                                 f"not to one of {may_lead_to}")
+        elif group in page.ids:
+            problems.append(f"{path}#{group}: stands outside the page's <main>")
     twin = site.twin(path)
     if twin is None:
         problems.append(f"{twin_of(path)}: missing from the render")
@@ -525,6 +527,13 @@ def compare_page(site, origin, record, problems):
     for one in dict.fromkeys([*record["twin_bookmarks"], *record["groups"]]):
         if one not in named and one not in headings:
             problems.append(f"{twin_of(path)}#{one}: missing from the twin")
+    for group, may_lead_to in record["groups"].items():
+        if group in named:
+            after = named[named.index(group) + 1:]
+            first = next((slug for slug in after if slug in stations), "no station")
+            if first not in may_lead_to:
+                problems.append(f"{twin_of(path)}#{group}: leads to {first}, "
+                                f"not to one of {may_lead_to}")
     for one in twice(named):
         problems.append(f"{twin_of(path)}#{one}: stands twice in the twin")
 

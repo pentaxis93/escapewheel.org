@@ -20,6 +20,11 @@ for each in the-long-trial bare forming; do
 done
 printf 'station = "forming"\nstage = "forming"\n' > workings/forming/working.toml
 printf 'station = "trial"\nthread = 5\nstage = "interviewed"\n' > workings/trial/working.toml
+# A song that answers a face whose station is not known gives no station.
+mkdir -p workings/trial-3/entry workings/lost/entry
+printf 'answers = "Trial"\nthread = 11\n' > workings/trial-3/working.toml
+printf 'thread = 12\n' > workings/lost/working.toml
+printf 'It is sung.\n' | tee workings/lost/entry/song.md > workings/trial-3/entry/song.md
 printf 'It clears.\n' > workings/trial/entry/function.md
 printf 'SECRET-OPAL\n' > workings/trial/private-field-notes.md
 printf 'SECRET-OPAL\n' > workings/trial/notes/a.md
@@ -71,6 +76,10 @@ test -f "$t/later/workings/trial-2/working.toml"
 test -f "$t/later/workings/trial-2/entry/function.md"
 test ! -e "$t/later/workings/trial-2/private-field-notes.md"
 test ! -e "$t/later/workings/trial"
+sh "$here/take-entry.sh" trial-3 "$t/answer" "file://$t/src"
+test -f "$t/answer/workings/trial-3/entry/song.md"
+if sh "$here/take-entry.sh" lost "$t/lost" "file://$t/src" 2> "$t/lost.err"; then exit 1; fi
+grep -q 'gives no station' "$t/lost.err"
 # The private files' one blob is missing from the clone: listed as missing,
 # and so never fetched. rev-list with --missing=print fetches nothing.
 if ! git -C "$t/out" rev-list --objects --all --missing=print | grep -qx "?$secret"; then

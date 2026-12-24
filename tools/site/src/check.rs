@@ -590,6 +590,11 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 "{at}: the directory must be named {named}, by its {by}"
             ));
         }
+        if entry.face().is_none() && !face_name(&entry.slug) {
+            problems.push(format!(
+                "{at}: an address holds the letters a to z, digits, and hyphens alone"
+            ));
+        }
         if f.name.is_empty() || f.name != f.name.trim() || f.name.chars().any(char::is_control) {
             problems.push(format!(
                 "{at}: a name is not empty, does not begin or end with a space, and holds no control character"
@@ -2065,6 +2070,7 @@ fn live<'a>(parts: &'a [Part], entries: &'a [(Entry, Option<Face>)]) -> Live<'a>
                 let ids = passes
                     .chain(part.stations().map(Station::slug))
                     .chain(seeds)
+                    .chain(["main".to_owned()])
                     .collect();
                 (part.slug.as_str(), ids)
             })

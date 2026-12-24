@@ -1721,6 +1721,10 @@ fn an_old_address_leads_to_a_page_that_is_there() {
             "[[fragment]]\ndomain = \"hub\"\nfrom = \"clear\"\nto = \"clearing\"\n".to_owned(),
             "its page has no pass \"clearing\"",
         ),
+        (
+            "[[fragment]]\ndomain = \"hub\"\nfrom = \"main\"\nto = \"clearing\"\n".to_owned(),
+            "its page still has that id of its own",
+        ),
         // Strength has no page of its own.
         (
             "[[station]]\nfrom = 1\nstation = \"strength\"\n".to_owned(),

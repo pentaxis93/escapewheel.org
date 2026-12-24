@@ -1380,6 +1380,29 @@ window.ready = true;
     });
     check(across.length === 2 && across.every(a => Object.values(a).every(Boolean)), `at ${width} px a station with no track takes a row across the columns, under the pair in the apex, and says nothing of a track (${across.map(a => Object.entries(a).filter(([, ok]) => !ok).map(([k]) => k).join("+") || "ok").join(", ")})`);
     check(await sideways(p), `at ${width} px a ledger with a station of no track fits the screen`);
+    // The apex as it may grow: its pair in the other order, and two more
+    // stations of the same two tracks after them.
+    await p.evaluate(() => {
+      document.querySelector("#copy").remove();
+      const list = document.querySelector(".ledger--dyad .turns");
+      const [clearing, charging] = list.children;
+      for (const own of [clearing, charging]) {
+        const copy = own.cloneNode(true);
+        copy.removeAttribute("id");
+        list.append(copy);
+      }
+      list.prepend(charging);
+    });
+    const grown = await p.evaluate(() => [...document.querySelectorAll(".ledger--dyad .turn")].map(turn => {
+      const { left, right, top, bottom } = turn.getBoundingClientRect();
+      return { track: turn.classList.contains("charging") ? "charging" : "clearing", left, right, top, bottom };
+    }));
+    const [first, second, ...later] = grown;
+    const under = [second, ...later].every((t, i) => t.top >= grown[i].bottom - 1);
+    const paired = Math.abs(first.top - second.top) < 1 && later.every((t, i) => t.top >= Math.max(...grown.slice(0, i + 2).map(before => before.bottom)) - 1);
+    const [clearings, chargings] = ["clearing", "charging"].map(track => grown.filter(t => t.track === track));
+    const columned = clearings.every(c => Math.abs(c.left - clearings[0].left) < 1 && chargings.every(t => Math.abs(t.left - chargings[0].left) < 1 && c.right <= t.left + 1));
+    check(grown.length === 4 && (width > 720 ? paired && columned : under), `at ${width} px a grown apex sets its pair, in either order, ${width > 720 ? "side by side" : "one under the other"}, and each later station below (${grown.map(t => `${t.track} ${t.left.toFixed(0)},${t.top.toFixed(0)}`).join(" ")})`);
     await p.close();
   }
   for (const width of [1280, 390]) {

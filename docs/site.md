@@ -917,8 +917,9 @@ A song cast later for a closed face is a working of its own, as
 [ADR 0047](adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md)
 decides. Its entry is `entries/<name>/`: the song's title as a directory
 (lowercase, "&" written "and", the letters' marks dropped, and each other
-run of characters that are not letters or digits one hyphen). Its
-`entry.toml` holds `answers`, the face's directory under `faces/`, in place
+run of characters that are not letters or digits one hyphen). An address
+holds the letters `a` to `z`, digits, and hyphens alone, so a title that
+gives another letter is refused. Its `entry.toml` holds `answers`, the face's directory under `faces/`, in place
 of `face`, and a `thread` of its own:
 
 ```toml

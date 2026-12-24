@@ -5,7 +5,8 @@
 # The folder is named by its station's slug, as separation, and a later
 # casting's by its place among the station's castings as well, as separation-2.
 # Which station and which Thread number a working has are in its working.toml
-# alone: a slug may itself end in a hyphen and a word.
+# alone: a slug may itself end in a hyphen and a word. A working that answers
+# a face takes its station from that face, so it need give none.
 set -eu
 LC_ALL=C
 export LC_ALL
@@ -29,7 +30,9 @@ git sparse-checkout set "/workings/$working/working.toml" \
 git checkout --quiet
 test -f "workings/$working/working.toml" || {
   echo "take-entry: no working.toml for $working" >&2; exit 1; }
-for field in 'station[[:space:]]*=[[:space:]]*"[a-z0-9-]+"' 'thread[[:space:]]*=[[:space:]]*[1-9][0-9]*'; do
+station='station[[:space:]]*=[[:space:]]*"[a-z0-9-]+"'
+if grep -Eq '^[[:space:]]*answers[[:space:]]*=' "workings/$working/working.toml"; then station=; fi
+for field in ${station:+"$station"} 'thread[[:space:]]*=[[:space:]]*[1-9][0-9]*'; do
   grep -Eq "^[[:space:]]*$field[[:space:]]*(#.*)?\$" "workings/$working/working.toml" || {
     echo "take-entry: $working's working.toml gives no ${field%%[*}" >&2; exit 1; }
 done
