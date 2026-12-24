@@ -2800,8 +2800,10 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
             let html = read(&format!("{path}index.html"));
             let twin = read(&format!("{path}index.md"));
             assert!(twin.contains(station.caption.as_deref().unwrap()), "{seq}");
+            // A station cites its source, outside the site or on a library shelf.
+            let text = station.text.as_deref().unwrap();
             assert!(
-                station.text.as_deref().unwrap().contains("https://"),
+                text.contains("](https://") || text.contains("](/library/"),
                 "{seq}"
             );
             assert!(html.contains("href=\"/glossary/#"), "{seq}");

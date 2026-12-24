@@ -1,0 +1,12 @@
+title = "The Chāndogya Upaniṣad"
+author = "Anonymous"
+translator = "F. Max Müller"
+edition = "The Upanishads, Part I, Sacred Books of the East, vol. 1, Oxford: Clarendon Press, 1879"
+source = "https://archive.org/details/upanishads01mluoft"
+held = "Prapâthaka I, Khanda 3, verses 3–5, in English, read against the page images."
+license = "public-domain"
+basis = "The translation was published in 1879, so it is out of copyright in the United States. Friedrich Max Müller died in 1900, so it is also out of copyright under a term of life plus 70 years. The Upaniṣad is an ancient Sanskrit work of unknown authorship."
+checked = 2026-12-24
+cited_as = ["https://upanishads.org.in/u/chhandogya/p/1.3.3", "https://upanishads.org.in/u/chhandogya/p/1.3.5"]
+# Fetched 2026-12-24, the scan: https://archive.org/download/upanishads01mluoft/upanishads01mluoft_bw.pdf
+#   SHA-256 ab91f957fcb3b3624db803851fcc96fe16f690d0afbb6f9736b550128ecd0531, 16332738 bytes

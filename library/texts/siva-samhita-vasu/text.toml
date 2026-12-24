@@ -1,0 +1,14 @@
+title = "The Śiva Saṃhitā"
+author = "Anonymous"
+translator = "Srisa Chandra Vasu"
+edition = "Allahabad: Pāṇini Office, printed by Apurva Krishna Bose at the Indian Press, 1914, within the Sacred Books of the Hindus, vol. 15"
+source = "https://archive.org/details/india.history.resource.88861"
+held = "Chapter II, verses 13–17 and 29–31, and Chapter III, verses 3–7, in English, read against the page images. Some circumflexes are broken in the print and look like acute accents; they are read as circumflexes. In verse III.7 the last letter of apâna is broken and looks like an o; it is read as a. The Sanskrit verses are left out."
+license = "public-domain"
+basis = "The translation was published in 1914, so it is out of copyright in the United States, as published before 1931. Srisa Chandra Vasu lived from 1861 to 1918, so it is also out of copyright under a term of life plus 70 years. The Sanskrit work that it translates is anonymous and far older than the translation."
+checked = 2026-12-24
+cited_as = ["https://archive.org/stream/TheSivaSamhita/TheSivaSamhita_djvu.txt"]
+# Fetched 2026-12-24, the scan: https://archive.org/download/india.history.resource.88861/88861.pdf
+#   SHA-256 3e8095ae6f9e3173c0b8792fadf27e950a0fed3042bb2e2ce36eaa13b5d84147, 12793533 bytes
+# Fetched 2026-12-24, the typed copy of the English that the glossary cites: https://archive.org/download/TheSivaSamhita/TheSivaSamhita.pdf
+#   SHA-256 74c210e0a31fd1f458067bb607cedfcd52ab05d2eafd60e3f681da5060397751, 259422 bytes

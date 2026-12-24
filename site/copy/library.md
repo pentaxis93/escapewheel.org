@@ -19,3 +19,27 @@ Balneum Maris or Mariae, Calcinatio, Catillus Cinereus, Coadunatio,
 Crucibulum, Fulmen, Liquefactio, Segregatio, Separatio Elementorum, and Solutio
 Diakrisis, with Convert and Vase in the Supplement printed with the
 translation.
+
+The five stations of charging in this pass, Prāṇa, Apāna, Samāna, Udāna, and
+Vyāna, rest on texts listed here, and five terms of the glossary draw on them:
+[Vāyus](/glossary/#vayus), [Nāḍī](/glossary/#nadi),
+[Pañca-kośa](/glossary/#panca-kosa), [Sandhi](/glossary/#sandhi), and
+[Vīryavanti karmāṇi](/glossary/#viryavanti-karmani).
+
+- [*Śiva Saṃhitā*](/library/siva-samhita-vasu/), translated by Srisa Chandra
+  Vasu, 1914: [the principal vessels](/library/siva-samhita-vasu/#ii) and
+  [the five winds and their seats](/library/siva-samhita-vasu/#iii).
+- [*Praśna Upaniṣad*](/library/prasna-upanisad-muller/), translated by
+  F. Max Müller, 1884:
+  [Question III, verses 5–7](/library/prasna-upanisad-muller/#iii).
+- [*Chāndogya Upaniṣad*](/library/chandogya-upanisad-muller/), translated by
+  F. Max Müller, 1879:
+  [verses 1.3.3–5](/library/chandogya-upanisad-muller/#i-3).
+- [*Vedāntasāra*](/library/vedantasara-jacob/), translated by G. A. Jacob,
+  second edition, 1888: [pages 59–60](/library/vedantasara-jacob/#p-59).
+- *Praśna Upaniṣad*, verse 3.5, in Swami Gurubhaktananda's *Prashna
+  Upanishad*, a
+  [web edition](https://chinfo.org/wp-content/uploads/2024/05/08_Prashna_Upanishad-ac5cddcc-d84c-46be-9a4c-eb3a554e1fa5.pdf#page=47)
+  of the Sandeepany course texts dated June 1, 2017, which the Apāna and
+  Samāna stations cite. The Chinmaya International Foundation holds its
+  copyright and reserves all rights, so the library holds none of its words.
