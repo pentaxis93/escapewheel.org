@@ -10,10 +10,10 @@ their present order. Their reason: the songs are strong enough that a page
 should lead with what was crafted, the watch face and the music. On one
 column the whole head stands first and the art follows it, by their
 decision of 18:43Z the same day. The design is
-[2026-12-05-art-first-design.md](../superpowers/specs/2026-12-05-art-first-design.md),
+`docs/superpowers/specs/2026-12-05-art-first-design.md` at commit `fe313b54bcf9`,
 reckoned in a brainstorm with the liaison in the chair for the operator and
 approved by the liaison as their envoy at 19:12Z, after an outside review;
-the plan is [2026-12-05-art-first.md](../superpowers/plans/2026-12-05-art-first.md).
+the plan is `docs/superpowers/plans/2026-12-05-art-first.md` at commit `fe313b54bcf9`.
 
 ## What changed
 

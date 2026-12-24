@@ -51,7 +51,7 @@ The practice had proved less tidy than the plan of one face made at each
 station in turn, in two ways: a face was made at a station that is valid
 and valued and is not that station's, and the operator means to work some
 stations again and cast a new face each time. The design is
-[A station's siblings, and a face with no station yet](../superpowers/specs/2026-12-02-station-faces-design.md),
+A station's siblings, and a face with no station yet (`docs/superpowers/specs/2026-12-02-station-faces-design.md` at commit `fe313b54bcf9`),
 brainstormed with the operator, which gives every decision below with its
 time.
 

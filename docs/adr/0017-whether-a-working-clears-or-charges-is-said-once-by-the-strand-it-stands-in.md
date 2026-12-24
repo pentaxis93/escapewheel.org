@@ -34,7 +34,7 @@ agree with it or be wrong, and it was wrong.
 It supersedes the `direction` facet of
 [the sigil library's design](../superpowers/specs/2026-11-25-sigil-library-design.md#an-entry),
 with its rule of exactly one, and the line of
-[the station-faces design](../superpowers/specs/2026-12-02-station-faces-design.md)
+the station-faces design (`docs/superpowers/specs/2026-12-02-station-faces-design.md` at commit `fe313b54bcf9`)
 that kept Unison's direction as its face's own way of working.
 
 ## Consequences

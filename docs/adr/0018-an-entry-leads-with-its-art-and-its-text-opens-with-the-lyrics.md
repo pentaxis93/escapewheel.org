@@ -20,7 +20,7 @@ for readers who take up the working, and placed it with the art so
 readers met the parts together.
 
 Recorded on 2026-12-05 from the art-first design
-([2026-12-05-art-first-design.md](../superpowers/specs/2026-12-05-art-first-design.md)),
+(`docs/superpowers/specs/2026-12-05-art-first-design.md` at commit `fe313b54bcf9`),
 which gives the operator's decisions with their times and reasons, what the
 liaison answered as their envoy, and what was answered from silence.
 
@@ -179,8 +179,8 @@ the title, face, song and lyrics, statement, standfirst and prose, facts,
 date, and path. A face without a station keeps its note with its standfirst
 before the sections. On a wide screen the columns scroll normally, and
 the path ends the right column after the taller side. The
-[design](../superpowers/specs/2026-12-06-entry-columns-design.md) specifies
-the change, and the [plan](../superpowers/plans/2026-12-06-entry-columns.md)
+design (`docs/superpowers/specs/2026-12-06-entry-columns-design.md` at commit `fe313b54bcf9`) specifies
+the change, and the plan (`docs/superpowers/plans/2026-12-06-entry-columns.md` at commit `fe313b54bcf9`)
 gives its implementation and checks. The site's existing prose is kept
 unchanged by the operator's instruction for this rearrangement.
 
@@ -218,8 +218,8 @@ paired rules, and the search index still omits section labels and the
 statement under the art. The amendment of 2026-12-08 supersedes that
 exclusion of the statement; the section labels remain outside search.
 
-The [design](../superpowers/specs/2026-12-07-entry-format-design.md) and
-[plan](../superpowers/plans/2026-12-07-entry-format.md) specify the markup,
+The design (`docs/superpowers/specs/2026-12-07-entry-format-design.md` at commit `fe313b54bcf9`) and
+plan (`docs/superpowers/plans/2026-12-07-entry-format.md` at commit `fe313b54bcf9`) specify the markup,
 styles, and checks.
 
 ## Amendment: a wordless vocalise is published as the lyric
@@ -242,7 +242,7 @@ names any departure of the recording; other facts of sound still rest on
 the recording. The page's placement and order remain those of the earlier
 amendments.
 
-The [design](../superpowers/specs/2026-12-07-letter-wheel-site-design.md)
+The design (`docs/superpowers/specs/2026-12-07-letter-wheel-site-design.md` at commit `fe313b54bcf9`)
 records this beside the new method's Engine name and links.
 
 ## Amendment: the head names the station, and the statement is said once

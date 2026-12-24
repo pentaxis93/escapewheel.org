@@ -189,7 +189,7 @@ Four earlier decisions bear on these.
   and content is edited until it is fit to show, never folded away. The
   reason's last clause, that no field note becomes testimony, stands.)
 - **A feed item, once syndicated, does not change (1 December 2026, in
-  [Chords on the Wheel](2026-12-01-wheel-chords-design.md)).** This design
+  Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`)).** This design
   rewrites the content of the items already out, once. [The twins and the
   feed](#the-twins-and-the-feed) says how that stands with the rule.
 - **The page that names the maker of the faces' app is the Installation
@@ -364,7 +364,7 @@ below it carries both.
 
 **The face.** The large dial, the control of its two forms, the data list,
 and the share key stand as now, and the chord and the tags stay where
-[Chords on the Wheel](2026-12-01-wheel-chords-design.md) puts them. The data
+Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`) puts them. The data
 list gains one row, Full screen, whose value is the face's own address,
 linked and shown as it is typed, as `escapewheel.org/faces/diaphane/`, so
 that it can be read off one screen and typed on another.
@@ -745,7 +745,7 @@ open.
 0016](../../adr/0016-an-entry-proceeds-from-what-can-be-checked-to-what-was-observed-and-nothing-on-the-site-is-folded.md).)
 
 For the feed this rewrites the content of every item already out, once.
-[Chords on the Wheel](2026-12-01-wheel-chords-design.md) holds that an item
+Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`) holds that an item
 once syndicated does not change, "whatever is published after it". The
 liaison read the rule by its reason: it exists so that nothing already sent
 comes back as new. Every item's id, its `<published>`, and its `<updated>`

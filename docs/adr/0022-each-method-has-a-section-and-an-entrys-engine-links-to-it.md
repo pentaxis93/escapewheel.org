@@ -66,6 +66,6 @@ states. Its lineage rests on linked source quotations on that page; no
 lineage glossary term is introduced. Existing count-specific glossary
 terms remain for earlier entries. The wordless song's lyric is a separate
 amendment to [ADR 0018](0018-an-entry-leads-with-its-art-and-its-text-opens-with-the-lyrics.md).
-The [design](../superpowers/specs/2026-12-07-letter-wheel-site-design.md)
-and [plan](../superpowers/plans/2026-12-07-letter-wheel-site.md) give the
+The design (`docs/superpowers/specs/2026-12-07-letter-wheel-site-design.md` at commit `fe313b54bcf9`)
+and plan (`docs/superpowers/plans/2026-12-07-letter-wheel-site.md` at commit `fe313b54bcf9`) give the
 change and its verification.

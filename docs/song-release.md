@@ -6,8 +6,7 @@ live entry, frames the cover with the master's audio, and checks the channel
 before uploading. Its ledger lets an interrupted run resume without starting
 the song over blindly. The site remains the song's home. The
 [design](superpowers/specs/2026-12-06-song-release-design.md) gives the reasons,
-the [plan](superpowers/plans/2026-12-06-song-release.md) gives the build, and
-[ADR 0023](adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md)
+and [ADR 0023](adr/0023-a-song-goes-up-on-youtube-by-a-job-that-reads-the-live-site.md)
 records the decisions.
 
 ## The build and the timer
@@ -24,8 +23,8 @@ usage and exits 2; it never starts a run.
 
 The deployment on Babbie, the maintainer's main computer, belongs to
 `pentaxis93-nix-config`, the separate repository for the maintainer's
-system configuration. Part 4 of the plan
-adds `modules/song-release.nix` and `modules/song-release/package.nix`:
+system configuration, in
+`modules/song-release.nix` and `modules/song-release/package.nix`:
 the `escapewheel-org` input pins a merged commit of this repository's `main`
 in `flake.lock`, and the package builds and tests the crate with that
 source's `Cargo.lock`. That deployment follows this tool's build; the unit
@@ -61,6 +60,21 @@ journalctl --user -u song-release.service
 To take the job out of service for maintenance, stop the timer and then the
 service. Start the timer again when the work is done. A hand invocation and
 the service share a lock: a second `run` ends quietly while it is held.
+
+To put the job into service on a machine that has not run it, prove it while it is
+off:
+
+1. After the deployment, with no settings file yet, the timer has a next elapse,
+   the service's last run was skipped by its condition, and `song-release prove`
+   exits 0.
+2. [Give the grant](#give-the-grant-from-oreb) and prove it.
+3. Stop the timer and then the service, and write the [settings](#settings). Run
+   `song-release drill` by `systemd-run --user --wait --pipe` with the service's
+   own environment, and see its mail reach the Mayor. Where it does not, leave
+   the timer stopped.
+4. Start the timer, which turns the job on.
+
+After a change of the job's mail, take steps 3 and 4 again.
 
 ## Settings
 
@@ -312,6 +326,9 @@ documentation on 2026-12-07; they have not been exercised as a live grant
 by the build. `<Babbie>` means Babbie's name in Oreb's SSH configuration.
 Substitute it in the command. No settings file is needed.
 
+Where the job is in service, first stop its timer and then its service on Babbie:
+a run may upload as soon as the grant is written.
+
 1. In Oreb's terminal, run:
 
    ```sh
@@ -340,6 +357,11 @@ Substitute it in the command. No settings file is needed.
    Anything else leaves the grant unwritten. The final line names
    `grant.json`. Once it is written, Google's downloaded client file
    may be removed; the grant already holds the client.
+6. On Babbie, prove the grant before the job may upload: `song-release channel`
+   exits 0 and lists each live song's entry with its video, or `none` for one the
+   channel does not hold; the grant's file and folder have the modes above; and
+   nothing it or `authorize` printed holds a token or the client's secret. Then
+   start the timer again where the job was in service.
 
 To undo the grant, open the Google Account's
 [third-party connections](https://myaccount.google.com/connections), select
@@ -351,9 +373,7 @@ Revocation ends the job's ability to upload; it does not delete videos.
 
 ### What is already set on Google's side
 
-The operator completed the setup on 2026-12-06, as the plan's
-[setup record](superpowers/plans/2026-12-06-song-release.md#what-has-happened-since-the-spec)
-records: the Brand Account channel **Escape Wheel**, handle
+The operator completed the setup on 2026-12-06: the Brand Account channel **Escape Wheel**, handle
 `@escapewheelsongs`; the Cloud project `escape-wheel-song-release` with
 YouTube Data API v3 enabled; an External, In production, unverified consent
 screen with both scopes saved; and a Desktop OAuth client. Its branding

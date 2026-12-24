@@ -932,6 +932,11 @@ limit.
 - **A face that leaves a station takes others with it.** Where a face
   leaves a station, each entry whose feed item named it in its chord's line
   takes `corrected` too, since its item changes with it.
+- **The feed is compared before it is published.** Where a correction changes a
+  station's faces, compare the rendered `feed.xml` with the live one: each item
+  keeps its `<id>` and `<published>`, and only the items meant to take the day
+  have a new `<updated>`. Any other difference in those fields stops the
+  publication: tell the liaison what differs.
 
 Then check, patch, merge, and publish as steps 8 and 9 give them.
 

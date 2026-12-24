@@ -43,7 +43,7 @@ personal face outside the Wheel never enters the repository or the site.
 - **The Wheel** is the operator's sequence of workings. Each working holds
   one archetype and takes the form of a watch face. (The operator's
   decisions of 2026-12-01, in
-  [Chords on the Wheel](2026-12-01-wheel-chords-design.md), supersede this:
+  Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`), supersede this:
   the Wheel is a sequence of stations, and a station holds one archetype
   and one or more faces, arranged in the order they were cast and sounding
   together as one chord, with no root and no rank among them. Their reason:
@@ -63,7 +63,7 @@ personal face outside the Wheel never enters the repository or the site.
 - **An entry** is one working's page on the site, numbered in the Wheel's
   order from #0. (By the operator's decisions of 2026-12-01 on the chord
   and on the words, in
-  [Chords on the Wheel](2026-12-01-wheel-chords-design.md), an entry is one
+  Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`), an entry is one
   face's page, and its number is its station's, so two faces of one
   station share it. This supersedes the rule above where a station holds
   more than one face.)
@@ -261,7 +261,7 @@ The layout carries these rules:
   the face's code is kept. The working shows that face and links to its
   entry only once the entry is published; until then it shows its name and
   line alone. (Superseded on 2026-12-01 by
-  [Chords on the Wheel](2026-12-01-wheel-chords-design.md), which follows
+  Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`), which follows
   from the operator's decisions of that day that a station holds its faces
   as a chord: a station lists its faces in `faces`, first cast first, and a
   face joins the list in the change that publishes its entry. `site check`
@@ -537,7 +537,7 @@ each domain, each working's entry, and at the end, the method.
   links back to the site. An entry's categories are its domain and its tags, each tag as written
   (`condition:rumination`) under a label to read (`Condition: rumination`), which gives the value as the site shows it. Each entry's `<updated>`, and the feed's own, come
   from `published`, never from the time of the build. (On 2026-12-01
-  [Chords on the Wheel](2026-12-01-wheel-chords-design.md) set "the newest
+  Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`) set "the newest
   first" by publication's order: the published day, then the station's
   number, then casting order. It supersedes the order by number, which was
   the same while the newest entry always had the highest number; once the
@@ -546,7 +546,7 @@ each domain, each working's entry, and at the end, the method.
   instant is its own day and its station's number, so no item already
   syndicated moves.)
   (On 2 December 2026
-  [A station's siblings, and a face with no station yet](2026-12-02-station-faces-design.md) set publication's order as the published day, then the
+  A station's siblings, and a face with no station yet (`docs/superpowers/specs/2026-12-02-station-faces-design.md` at commit `fe313b54bcf9`) set publication's order as the published day, then the
   number, then the Wheel's order, where a face with no station takes the
   number it was cast at and comes after the faces that have one. By the
   operator's decision of that day that the site keeps nothing that is no
@@ -612,7 +612,7 @@ door is always the most recent working. It supersedes this design's first
 entry's face, which was a pointer's link alone, as a face on the map is
 beside its name, with the copy's link to the first entry the one a keyboard
 and a screen reader met.) (On 2026-12-01
-[Chords on the Wheel](2026-12-01-wheel-chords-design.md) carried the tie
+Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`) carried the tie
 one step on, by publication's order, since two faces of one station share
 a number: of several published on one day, the highest station, then the
 later casting. The operator's decision above stands, and the door shows
@@ -735,7 +735,7 @@ decision of 28 November 2026, since the compass and the dial agree.
   still to come, the lozenge, and the hand, with where the Wheel stands
   given as the entry's link and its place's.
 - (Later, by the operator's decision of 2026-12-01, 18:29Z, in
-  [Chords on the Wheel](2026-12-01-wheel-chords-design.md): the dial marks
+  Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`): the dial marks
   a chord. A station is one tick, made once it holds a face, however many
   it holds; a station that holds more than one published face has a small
   mark of its own beside its tick, placed radially so that the ticks keep
@@ -1358,7 +1358,7 @@ proves that:
   refused;
 - an entry's directory name is its `number` and `face`, as
   `0-salt-and-void`, and no two entries share a number (superseded on
-  2026-12-01 by [Chords on the Wheel](2026-12-01-wheel-chords-design.md),
+  2026-12-01 by Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`),
   by the operator's decision that a station holds its faces as a chord:
   two entries share a number only by being faces of one station, and the
   check holds the stations' numbers unique instead);
@@ -1596,7 +1596,7 @@ service, since the tailnet also holds the city's servers.
 - **A face named but not published:** a working that names a face with no
   entry has no face drawn, no tree served, no twin, and no line in `llms.txt`
   or the feed. (Superseded on 2026-12-01 by
-  [Chords on the Wheel](2026-12-01-wheel-chords-design.md): a station lists
+  Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`): a station lists
   a face only in the change that publishes its entry, and `site check`
   refuses a listed face with no entry, so the lists and the entries agree
   one to one and the test is one of `site check`'s refusals.)

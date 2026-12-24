@@ -64,7 +64,7 @@ part of the delivered tree.
 
 - Requirements: `requirements.md`
 - Plan: `implementation-plan.md` (the approved plan it follows is
-  `docs/superpowers/plans/2026-12-02-bridges-structure.md`, Part 3)
+  `docs/superpowers/plans/2026-12-02-bridges-structure.md` at commit `fe313b54bcf9`, Part 3)
 - Plan review: not provided
 - Decomposition: `tasks.md`
 - Implementation evidence: `implementation-summary.md` (index), with one

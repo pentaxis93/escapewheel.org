@@ -37,7 +37,7 @@ textbook for a deeper understanding, and they wanted the shape represented
 rightly in the Wheel's model, carried into the prayer wheel, and shown on
 the site so that a reader sees the relationship (17:14Z). The design was
 brainstormed with the liaison in the operator's chair, as their envoy, and
-is [Chords on the Wheel](../superpowers/specs/2026-12-01-wheel-chords-design.md),
+is Chords on the Wheel (`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit `fe313b54bcf9`),
 which gives every decision below with its time.
 
 ## Decision

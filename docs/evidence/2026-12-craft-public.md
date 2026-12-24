@@ -1,7 +1,7 @@
 # The craft's move into this repository
 
 The record of the change `craft-public`, planned in
-[2026-12-09-craft-public.md](../superpowers/plans/2026-12-09-craft-public.md)
+`docs/superpowers/plans/2026-12-09-craft-public.md` at commit `fe313b54bcf9`
 and decided in
 [ADR 0025](../adr/0025-the-craft-is-kept-in-this-repository-and-a-commit-is-checked-by-the-rules-it-holds.md).
 

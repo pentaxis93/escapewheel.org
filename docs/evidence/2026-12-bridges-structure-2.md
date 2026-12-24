@@ -63,7 +63,7 @@ All sit in the build's worktree.
 
 - Requirements: `requirements.md`.
 - Plan: `implementation-plan.md`. The approved plan it comes from is Part 4 of
-  `docs/superpowers/plans/2026-12-02-bridges-structure.md` in the repository.
+  `docs/superpowers/plans/2026-12-02-bridges-structure.md` at commit `fe313b54bcf9` in the repository.
 - Plan review: none.
 - Decomposition: `tasks.md`.
 - Implementation convoy: four members, one for each of Tasks 4.1, 4.2, 4.3 and

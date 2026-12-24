@@ -1187,9 +1187,8 @@ the two lists after it share one label column.) A station with one face is
 shown as before chords
 existed. The dial draws one tick for a station, made once it holds a
 face, and beside the tick of a station that holds a chord, a small mark
-of its own, which the key names while the figure holds one. The design
-is [Chords on the Wheel](superpowers/specs/2026-12-01-wheel-chords-design.md),
-and [ADR 0008](adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md)
+of its own, which the key names while the figure holds one.
+[ADR 0008](adr/0008-a-station-of-the-wheel-holds-its-faces-as-a-chord.md)
 records the decision.
 
 ### A face with no station
@@ -1197,9 +1196,9 @@ records the decision.
 A face of the Wheel is at a station, or it is of the Wheel with no station
 yet: it was made as part of the Wheel, and where it stands in the Wheel is
 not known. There is no third state, and no face is superseded, set back, or
-kept as an earlier version of another. Unison is the first such face. The
-design is
-[A station's siblings, and a face with no station yet](superpowers/specs/2026-12-02-station-faces-design.md).
+kept as an earlier version of another. Unison is the first such face.
+[ADR 0013](adr/0013-a-face-of-the-wheel-is-a-sibling-at-its-station-or-has-no-station-yet.md)
+records the decision.
 
 `site/wheel/apart.toml` lists the faces with no station, beside the
 domains' files, and stays one of the Wheel's sources:
@@ -2254,5 +2253,6 @@ The repository goes public as it is, at the operator's word:
    resolve, `pages.toml` declares the domain.
 
 The deploy part of the plan,
-[docs/superpowers/plans/2026-11-25-sigil-library.md](superpowers/plans/2026-11-25-sigil-library.md),
+`docs/superpowers/plans/2026-11-25-sigil-library.md` in this repository's history
+at commit `fe313b54bcf9`,
 gives each step's commands.

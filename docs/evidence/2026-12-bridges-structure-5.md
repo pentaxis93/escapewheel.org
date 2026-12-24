@@ -104,7 +104,7 @@ All files are in the build's worktree.
 
 - Requirements: `requirements.md`.
 - Plan: `implementation-plan.md` (the approved plan itself is
-  `docs/superpowers/plans/2026-12-02-bridges-structure.md`, Part 5).
+  `docs/superpowers/plans/2026-12-02-bridges-structure.md` at commit `fe313b54bcf9`, Part 5).
 - Plan review: none available.
 - Decomposition: `tasks.md`.
 - Implementation convoy: the convoy the run started from.

@@ -69,7 +69,7 @@ Diaphane set Unison at Vyāna; the glossary joined Unison's statement to the
 five vāyus; and the site showed No 9 as a chord. A first proposal, approved
 at 16:31Z, left Unison's sections as written under a dated note. The
 design is
-[A station's siblings, and a face with no station yet](../superpowers/specs/2026-12-02-station-faces-design.md),
+A station's siblings, and a face with no station yet (`docs/superpowers/specs/2026-12-02-station-faces-design.md` at commit `fe313b54bcf9`),
 which gives every decision below with its time and the corrected texts.
 
 ## Decision
@@ -106,8 +106,9 @@ not changed to part them, since any other form would move the instants
 already syndicated. A change of arrangement, as Bridges into the site's new
 order of an entry's sections, is not a correction and moves no `<updated>`.
 
-[Chords on the Wheel](../superpowers/specs/2026-12-01-wheel-chords-design.md)'s
-rule that an item, once syndicated, does not change is replaced.
+The rule of Chords on the Wheel
+(`docs/superpowers/specs/2026-12-01-wheel-chords-design.md` at commit
+`fe313b54bcf9`) that an item, once syndicated, does not change is replaced.
 
 `site check` cannot tell whether a text is true, so the rule is kept by the
 people and sessions who correct an entry, by the routine in

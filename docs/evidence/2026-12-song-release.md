@@ -6,7 +6,7 @@
 Wheel channel on YouTube once. A video carries its song's cover and
 master, and it links to its entry. The
 [spec](../superpowers/specs/2026-12-06-song-release-design.md) gives the
-design, the [plan](../superpowers/plans/2026-12-06-song-release.md) gives
+design, the plan (`docs/superpowers/plans/2026-12-06-song-release.md` at commit `fe313b54bcf9`) gives
 the build, and [docs/song-release.md](../song-release.md) gives the
 operations. The job has run on Babbie every ten minutes since 9 December
 2026. Its first run put three songs on the channel, each public, with its
