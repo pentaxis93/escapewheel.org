@@ -149,6 +149,7 @@ bears 9:
 | 7 | `faces/tryst/` | original |
 | 8 | `faces/thermal/` | original |
 | 8 | `faces/camber/` | original |
+| 8 | `faces/tact/` | original |
 | 9 | `faces/unison/` | original |
 | 9 | `faces/perfusion/` | original |
 | 9 | `faces/sinew/` | original |

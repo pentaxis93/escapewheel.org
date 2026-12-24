@@ -1,0 +1,50 @@
+number = 8
+name = "Tact"
+line = "Fondness for the world, as plain as body heat."
+face = "tact"
+published = 2026-12-24
+tags = [
+  "condition:bracing",
+  "condition:constriction",
+  "condition:hesitation",
+  "condition:disembodiment",
+  "state:intimacy",
+  "state:presence",
+  "state:vitality",
+  "state:poise",
+  "lineage:yoga",
+  "lineage:spare",
+  "element:air",
+  "element:fire",
+  "body:respiratory",
+  "body:nervous-system",
+  "body:cardiovascular",
+]
+
+[[claim]]
+stance = "extends"
+own = true
+terms = ["Vāyus", "Pañca-kośa"]
+text = "The warmth that rises into face and voice is taken past the vital sheath into the mental one, as affection for the world."
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Ten stones on the hour arrow, warming in turn"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "Seven circles of color opening from one foot"
+
+[[claim]]
+stance = "figures"
+form = true
+text = "A hello breathed out as a little cloud"
+
+[song]
+title = "A Little Cloud of Hello"
+style = "Playful brass song"
+credit = "A playful brass song for a woman's voice, with trumpet and trombone"
+sha256 = "f795b30c89c238a0d785067a01268de292d3047076aea3de6eae7990b875cbb6"
+bytes = 3820800

@@ -1,0 +1,436 @@
+<WatchFace clipShape="CIRCLE" cornerRadiusX="0.0" cornerRadiusY="0.0" height="480" width="480">
+   <Metadata key="ORIGIN" value="PUJIE"/>
+   <Metadata key="VERSION" value="8.0.14f"/>
+   <Metadata key="VERSION_CODE" value="3898"/>
+   <Scene>
+      <Group alpha="0" height="343" name="Seven Coats" pivotX="0.5" pivotY="0.5276968" width="342" x="69" y="59">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="339" name="Seven Coats - 0" width="339" x="2" y="2">
+            <Image resource="c3f766fb2a294cac84d33ac5f6522861_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Eight Pearls" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="20" name="Eight Pearls - 0" width="20" x="128" y="53">
+            <Image resource="db7e967211554ef5a86bb29ee244c772_d"/>
+         </PartImage>
+         <PartImage height="20" name="Eight Pearls - 1" width="20" x="332" y="53">
+            <Image resource="74ca1816c1cd4cc7a1aa70721f1c820b_d"/>
+         </PartImage>
+         <PartImage height="20" name="Eight Pearls - 2" width="20" x="53" y="128">
+            <Image resource="8b619d69f6af4ce3b02377aa1b9309cb_d"/>
+         </PartImage>
+         <PartImage height="20" name="Eight Pearls - 3" width="20" x="407" y="128">
+            <Image resource="5a80a48980fa42998f3350d31c1cef8f_d"/>
+         </PartImage>
+         <PartImage height="20" name="Eight Pearls - 4" width="20" x="53" y="332">
+            <Image resource="f5bbe5d4c31a4e539c8df5e4f6bae44a_d"/>
+         </PartImage>
+         <PartImage height="20" name="Eight Pearls - 5" width="20" x="407" y="332">
+            <Image resource="b0db8bac315443b5979089a007d982a5_d"/>
+         </PartImage>
+         <PartImage height="20" name="Eight Pearls - 6" width="20" x="128" y="407">
+            <Image resource="9cc39302bf524f98abf3ed1b851f829d_d"/>
+         </PartImage>
+         <PartImage height="20" name="Eight Pearls - 7" width="20" x="332" y="407">
+            <Image resource="8feaf2c81ec44df7bc4e849ec9127eb6_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Quarter Pearls" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="24" name="Quarter Pearls - 0" width="24" x="24" y="228">
+            <Image resource="6af108a01ae64ee88bca2b43a4ab7ed8_d"/>
+         </PartImage>
+         <PartImage height="24" name="Quarter Pearls - 1" width="24" x="432" y="228">
+            <Image resource="6af108a01ae64ee88bca2b43a4ab7ed8_d"/>
+         </PartImage>
+         <PartImage height="24" name="Quarter Pearls - 2" width="24" x="228" y="432">
+            <Image resource="6af108a01ae64ee88bca2b43a4ab7ed8_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="480" name="Crown Pearl" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="28" name="Crown Pearl - 0" width="28" x="226" y="22">
+            <Image resource="a322e19c8d824952b60a99c33d7fdc58_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="228" name="Jeweled Hour Arrow" pivotX="0.5" pivotY="0.7894737" width="50" x="215" y="60">
+         <Transform mode="TO" target="angle" value="(([HOUR_0_11] + [MINUTE]/60)/12) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="224" name="Jeweled Hour Arrow - 0" width="47" x="2" y="2">
+            <Image resource="0307709a94bf40ad8e304c4200bcf421_d"/>
+         </PartImage>
+      </Group>
+      <Group alpha="0" height="287" name="Minute Hand with Open Palm" pivotX="0.5" pivotY="0.80836236" width="56" x="212" y="8">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="255"/>
+         <PartImage height="270" name="Minute Hand with Open Palm - 0" width="53" x="1" y="15">
+            <Image resource="3ac8ade9c7824e839d04fbded6f36bcb_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Dusk Enamel" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="480" name="Dusk Enamel - 0" width="480" x="0" y="0">
+            <Image resource="c4d7139cede3487faffc662b468e30a3_d"/>
+         </PartImage>
+      </Group>
+      <Group height="342" name="Seven Coats" pivotX="0.5" pivotY="0.5011696" width="342" x="69" y="59">
+         <Variant duration="1.0" interpolation="LINEAR" mode="AMBIENT" target="alpha" value="0"/>
+         <Variant controls="0.3 0.3 0.7 0.7" duration="1.0" interpolation="CUBIC_BEZIER" mode="AMBIENT" target="scaleY" value="0.2286"/>
+         <Variant controls="0.3 0.3 0.7 0.7" duration="1.0" interpolation="CUBIC_BEZIER" mode="AMBIENT" target="scaleX" value="0.2286"/>
+         <Variant controls="0.3 0.3 0.7 0.7" duration="1.0" interpolation="CUBIC_BEZIER" mode="AMBIENT" target="y" value="181.16"/>
+         <PartImage height="339" name="Seven Coats - 0" width="339" x="1" y="1">
+            <Image resource="14da4f07e3bc44beb58d7f39e71f5096_d"/>
+         </PartImage>
+      </Group>
+      <Group height="469" name="Case Edge" width="469" x="5" y="5">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="469" name="Gold Case Rim" pivotX="0.5" pivotY="0.5" width="469" x="0" y="0">
+            <PartDraw alpha="255" height="469" width="469" x="0" y="0">
+               <Ellipse height="469.0" width="469.0" x="0.0" y="0.0">
+                  <Stroke cap="BUTT" color="#FFF6DDA6" thickness="5.3999996">
+                     <LinearGradient colors="#FFF6DDA6 #FFF2D79F #FFEED199 #FFEACB92 #FFE5C58C #FFE1BF85 #FFDDB97E #FFD9B278 #FFD5AC71 #FFD1A66A #FFCCA064 #FFC89A5D #FFC49457 #FFC08E50 #FFBB894E #FFB5844C #FFB08049 #FFAA7B47 #FFA57645 #FFA07143 #FF9A6C41 #FF95683E #FF8F633C #FF8A5E3A" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" endX="234.0" endY="468.0" startX="234.0" startY="0.000015258789"/>
+                  </Stroke>
+               </Ellipse>
+            </PartDraw>
+         </Group>
+      </Group>
+      <Group height="480" name="Minute Track" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="410" name="Minute Track - 0" width="410" x="35" y="35">
+            <Image resource="b77288c8c95945e282cc8fedc2f13e2b_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Eight Pearls" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="32" name="Eight Pearls - 0" width="32" x="124" y="50">
+            <Image resource="e3a28a840b1546a282dab6a3fb840e50_d"/>
+         </PartImage>
+         <PartImage height="32" name="Eight Pearls - 1" width="32" x="328" y="50">
+            <Image resource="5b7ebccb587f42b7b805a489a28eb399_d"/>
+         </PartImage>
+         <PartImage height="33" name="Eight Pearls - 2" width="32" x="49" y="124">
+            <Image resource="0fc105dbcd214ff9a65bcdae7afbc228_d"/>
+         </PartImage>
+         <PartImage height="33" name="Eight Pearls - 3" width="33" x="402" y="124">
+            <Image resource="9e6bdc0ebcbf42bfa8e785fb7f301b6b_d"/>
+         </PartImage>
+         <PartImage height="33" name="Eight Pearls - 4" width="32" x="49" y="328">
+            <Image resource="2c8dde59b2594f9bb71cc661a3835f61_d"/>
+         </PartImage>
+         <PartImage height="33" name="Eight Pearls - 5" width="33" x="402" y="328">
+            <Image resource="1ed0eefe958248f48e2423ad4e9ba91b_d"/>
+         </PartImage>
+         <PartImage height="33" name="Eight Pearls - 6" width="33" x="123" y="403">
+            <Image resource="a6d7d285773b4b1681c3b74a91fdc327_d"/>
+         </PartImage>
+         <PartImage height="33" name="Eight Pearls - 7" width="33" x="327" y="403">
+            <Image resource="7a7d9670fef54301a0f8076bc5eb98f4_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Quarter Pearls" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="38" name="Quarter Pearls - 0" width="38" x="19" y="224">
+            <Image resource="0b8b7b7906934ae9b46f6be568d96f5f_d"/>
+         </PartImage>
+         <PartImage height="38" name="Quarter Pearls - 1" width="38" x="427" y="224">
+            <Image resource="0b8b7b7906934ae9b46f6be568d96f5f_d"/>
+         </PartImage>
+         <PartImage height="38" name="Quarter Pearls - 2" width="38" x="223" y="428">
+            <Image resource="0b8b7b7906934ae9b46f6be568d96f5f_d"/>
+         </PartImage>
+      </Group>
+      <Group height="480" name="Crown Pearl" width="480" x="0" y="0">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="46" name="Crown Pearl - 0" width="45" x="220" y="17">
+            <Image resource="d914567d1efe4e509c06acc5be44b274_d"/>
+         </PartImage>
+      </Group>
+      <Group height="472" name="Passing Warmth" pivotX="0.5" pivotY="0.5" width="472" x="4" y="4">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="472" name="Passing Warmth" pivotX="0.5" pivotY="0.5" width="472" x="0" y="0">
+            <Group height="64" name="Warmth 12" pivotX="0.5" pivotY="0.5" width="64" x="204" y="0">
+               <PartDraw alpha="30" height="64" width="64" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 60.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 60.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 60.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="64.0" width="64.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.200005" centerY="31.2" radius="31.200005"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+            <Group height="63" name="Warmth 1" pivotX="0.5" pivotY="0.5" width="64" x="306" y="28">
+               <PartDraw alpha="30" height="63" width="64" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 55.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 55.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 55.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="63.0" width="64.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.199997" centerY="31.200006" radius="31.200006"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+            <Group height="64" name="Warmth 2" pivotX="0.5" pivotY="0.5" width="63" x="381" y="102">
+               <PartDraw alpha="30" height="64" width="63" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 50.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 50.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 50.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="64.0" width="63.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.200012" centerY="31.2" radius="31.200012"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+            <Group height="64" name="Warmth 3" pivotX="0.5" pivotY="0.5" width="64" x="408" y="204">
+               <PartDraw alpha="30" height="64" width="64" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 45.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 45.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 45.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="64.0" width="64.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.199997" centerY="31.200005" radius="31.200005"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+            <Group height="64" name="Warmth 4" pivotX="0.5" pivotY="0.5" width="63" x="381" y="306">
+               <PartDraw alpha="30" height="64" width="63" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 40.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 40.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 40.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="64.0" width="63.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.200012" centerY="31.199997" radius="31.200012"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+            <Group height="63" name="Warmth 5" pivotX="0.5" pivotY="0.5" width="64" x="306" y="381">
+               <PartDraw alpha="30" height="63" width="64" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 35.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 35.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 35.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="63.0" width="64.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.199997" centerY="31.200012" radius="31.200012"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+            <Group height="64" name="Warmth 6" pivotX="0.5" pivotY="0.5" width="64" x="204" y="408">
+               <PartDraw alpha="37" height="64" width="64" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 30.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 30.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 30.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="64.0" width="64.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.200005" centerY="31.199997" radius="31.200005"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+            <Group height="63" name="Warmth 7" pivotX="0.5" pivotY="0.5" width="64" x="102" y="381">
+               <PartDraw alpha="67" height="63" width="64" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 25.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 25.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 25.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="63.0" width="64.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.2" centerY="31.200012" radius="31.200012"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+            <Group height="64" name="Warmth 8" pivotX="0.5" pivotY="0.5" width="63" x="28" y="306">
+               <PartDraw alpha="112" height="64" width="63" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 20.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 20.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 20.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="64.0" width="63.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.200006" centerY="31.199997" radius="31.200006"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+            <Group height="64" name="Warmth 9" pivotX="0.5" pivotY="0.5" width="64" x="0" y="204">
+               <PartDraw alpha="170" height="64" width="64" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 15.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 15.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 15.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="64.0" width="64.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.2" centerY="31.200005" radius="31.200005"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+            <Group height="64" name="Warmth 10" pivotX="0.5" pivotY="0.5" width="63" x="28" y="102">
+               <PartDraw alpha="237" height="64" width="63" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 10.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 10.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 10.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="64.0" width="63.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.200006" centerY="31.2" radius="31.200006"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+            <Group height="63" name="Warmth 11" pivotX="0.5" pivotY="0.5" width="64" x="102" y="28">
+               <PartDraw alpha="30" height="63" width="64" x="0" y="0">
+                  <Transform target="alpha" value="((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 5.0)) % 60.0) &lt; 1.5) ? (0.12 + ((0.88 * (((([SECOND] + ([MILLISECOND] / 1000.0)) + 5.0)) % 60.0)) / 1.5)) : (0.12 + (0.88 * pow(clamp(0.0, (1.0 - ((((((([SECOND] + ([MILLISECOND] / 1000.0)) + 5.0)) % 60.0) - 1.5)) / 24.0)), 1000000000000000000.0), 1.6))))) * 255"/>
+                  <Ellipse height="63.0" width="64.0" x="0.0" y="0.0">
+                     <Fill color="#FFFFB888">
+                        <RadialGradient colors="#E0FFB888 #DCFFB380 #D8FFAF78 #D4FFAA70 #D0FFA568 #CCFFA160 #C8FF9C58 #B5FF9956 #A3FF9653 #90FF9351 #7DFF904F #6BFF8D4C #58FF8A4A #50FF8949 #48FF8748 #40FF8647 #38FF8446 #30FF8345 #28FF8145 #20FF8044 #18FF7E43 #10FF7D42 #08FF7B41 #00FF7A40" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="31.2" centerY="31.200006" radius="31.200006"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="347" name="Rising Warmth" pivotX="0.5" pivotY="0.54178673" width="346" x="67" y="52">
+         <Variant duration="1.0" interpolation="LINEAR" mode="AMBIENT" target="alpha" value="0"/>
+         <Variant controls="0.3 0.3 0.7 0.7" duration="1.0" interpolation="CUBIC_BEZIER" mode="AMBIENT" target="scaleY" value="0.2286"/>
+         <Variant controls="0.3 0.3 0.7 0.7" duration="1.0" interpolation="CUBIC_BEZIER" mode="AMBIENT" target="scaleX" value="0.2286"/>
+         <Variant controls="0.3 0.3 0.7 0.7" duration="1.0" interpolation="CUBIC_BEZIER" mode="AMBIENT" target="y" value="174.16"/>
+         <Group height="347" name="Warmth Rising from the Foot - automation" pivotX="0.5" pivotY="0.998271" width="346" x="0" y="0">
+            <Group height="347" name="Warmth Rising from the Foot" pivotX="0.49999997" pivotY="1.0" width="346" x="0" y="0">
+               <PartDraw alpha="157" height="347" width="346" x="0" y="0">
+                  <Transform target="alpha" value="((0.45 + (0.4 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))))) * 255"/>
+                  <Ellipse height="347.0" width="346.0" x="0.0" y="0.0">
+                     <Transform target="x" value="(-173.0) * ((0.3 + (0.7 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))))) + 173.0"/>
+                     <Transform target="width" value="((173.0) * ((0.3 + (0.7 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))))) + 173.0) - ((-173.0) * ((0.3 + (0.7 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))))) + 173.0)"/>
+                     <Transform target="y" value="(-346.40002) * ((0.3 + (0.7 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))))) + 346.40002"/>
+                     <Transform target="height" value="((0.5999756) * ((0.3 + (0.7 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))))) + 346.40002) - ((-346.40002) * ((0.3 + (0.7 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))))) + 346.40002)"/>
+                     <Fill color="#FFFFC27A">
+                        <RadialGradient colors="#48FFC27A #4AFFC078 #4BFFBE76 #4DFFBD74 #4EFFBB72 #50FFB970 #52FFB76E #53FFB56C #55FFB46A #56FFB268 #58FFB066 #5CFFAD63 #60FFAA61 #64FFA75E #68FFA55C #6CFFA259 #70FF9F57 #74FF9C54 #61FF9953 #4DFF9751 #3AFF9450 #27FF914F #13FF8F4D #00FF8C4C" positions="0.0 0.04347826 0.08695652 0.13043478 0.17391305 0.2173913 0.26086956 0.3043478 0.3478261 0.39130434 0.4347826 0.47826087 0.5217391 0.5652174 0.6086956 0.65217394 0.6956522 0.73913044 0.7826087 0.82608694 0.8695652 0.9130435 0.95652175 1.0" centerX="172.80002" centerY="172.8" radius="172.80002"/>
+                     </Fill>
+                  </Ellipse>
+               </PartDraw>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="222" name="Jeweled Hour Arrow" pivotX="0.5" pivotY="0.7972973" width="44" x="218" y="63">
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <Group height="222" name="Hour Arrow Turning - automation" pivotX="0.5" pivotY="0.7972973" width="44" x="0" y="0">
+            <Transform mode="TO" target="angle" value="((((([HOUR_0_23] % 12.0)) * 30.0) + ([MINUTE] * 0.5)) + ([SECOND] / 120.0))"/>
+            <Group height="222" name="Hour Arrow Turning" pivotX="0.5" pivotY="0.5" width="44" x="0" y="0">
+               <PartImage height="242" name="Hour Arrow Turning - 0" width="62" x="-9" y="-9">
+                  <Image resource="fca4d4e39b1d4c95b5e1dae9b64f3650_d"/>
+               </PartImage>
+               <Group height="124" name="Ten Brilliants - automation" pivotX="0.5" pivotY="0.4964517" width="18" x="13" y="30">
+                  <Group height="124" name="Ten Brilliants" pivotX="0.5" pivotY="0.5" width="18" x="0" y="0">
+                     <Group height="18" name="Brilliant 1 - automation" pivotX="0.5" pivotY="0.49111176" width="18" x="0" y="106">
+                        <Group height="18" name="Brilliant 1" pivotX="0.5" pivotY="0.5" width="18" x="0" y="0">
+                           <PartDraw alpha="255" height="18" width="18" x="0" y="0">
+                              <Ellipse height="18.0" width="18.0" x="0.0" y="0.0">
+                                 <Fill color="#FFFFB060">
+                                    <Transform target="color" value="colorRgb(round((206.0 + (49.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 0.0), 1000000000000000000.0))))),round((218.0 - (42.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 0.0), 1000000000000000000.0))))),round((244.0 - (148.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 0.0), 1000000000000000000.0))))))"/>
+                                 </Fill>
+                              </Ellipse>
+                           </PartDraw>
+                        </Group>
+                     </Group>
+                     <Group height="7" name="Brilliant 2 - automation" pivotX="0.5" pivotY="0.48000225" width="6" x="6" y="99">
+                        <Group height="7" name="Brilliant 2" pivotX="0.5" pivotY="0.5" width="6" x="0" y="0">
+                           <PartDraw alpha="255" height="7" width="6" x="0" y="0">
+                              <Ellipse height="7.0" width="6.0" x="0.0" y="0.0">
+                                 <Fill color="#FFFFB060">
+                                    <Transform target="color" value="colorRgb(round((206.0 + (49.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 1.0), 1000000000000000000.0))))),round((218.0 - (42.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 1.0), 1000000000000000000.0))))),round((244.0 - (148.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 1.0), 1000000000000000000.0))))))"/>
+                                 </Fill>
+                              </Ellipse>
+                           </PartDraw>
+                        </Group>
+                     </Group>
+                     <Group height="15" name="Brilliant 3 - automation" pivotX="0.5" pivotY="0.47200114" width="14" x="2" y="84">
+                        <Group height="15" name="Brilliant 3" pivotX="0.5" pivotY="0.5" width="14" x="0" y="0">
+                           <PartDraw alpha="255" height="15" width="14" x="0" y="0">
+                              <Ellipse height="15.0" width="14.0" x="0.0" y="0.0">
+                                 <Fill color="#FFFFB060">
+                                    <Transform target="color" value="colorRgb(round((206.0 + (49.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 2.0), 1000000000000000000.0))))),round((218.0 - (42.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 2.0), 1000000000000000000.0))))),round((244.0 - (148.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 2.0), 1000000000000000000.0))))))"/>
+                                 </Fill>
+                              </Ellipse>
+                           </PartDraw>
+                        </Group>
+                     </Group>
+                     <Group height="12" name="Brilliant 4 - automation" pivotX="0.5" pivotY="0.4933332" width="12" x="3" y="71">
+                        <Group height="12" name="Brilliant 4" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+                           <PartDraw alpha="255" height="12" width="12" x="0" y="0">
+                              <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                                 <Fill color="#FFFFB060">
+                                    <Transform target="color" value="colorRgb(round((206.0 + (49.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 3.0), 1000000000000000000.0))))),round((218.0 - (42.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 3.0), 1000000000000000000.0))))),round((244.0 - (148.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 3.0), 1000000000000000000.0))))))"/>
+                                 </Fill>
+                              </Ellipse>
+                           </PartDraw>
+                        </Group>
+                     </Group>
+                     <Group height="16" name="Brilliant 5 - automation" pivotX="0.5" pivotY="0.5174999" width="16" x="1" y="54">
+                        <Group height="16" name="Brilliant 5" pivotX="0.5" pivotY="0.5" width="16" x="0" y="0">
+                           <PartDraw alpha="255" height="16" width="16" x="0" y="0">
+                              <Ellipse height="16.0" width="16.0" x="0.0" y="0.0">
+                                 <Fill color="#FFEAC2A0">
+                                    <Transform target="color" value="colorRgb(round((206.0 + (49.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 4.0), 1000000000000000000.0))))),round((218.0 - (42.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 4.0), 1000000000000000000.0))))),round((244.0 - (148.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 4.0), 1000000000000000000.0))))))"/>
+                                 </Fill>
+                              </Ellipse>
+                           </PartDraw>
+                        </Group>
+                     </Group>
+                     <Group height="14" name="Brilliant 6 - automation" pivotX="0.5" pivotY="0.51142883" width="14" x="2" y="40">
+                        <Group height="14" name="Brilliant 6" pivotX="0.5" pivotY="0.5" width="14" x="0" y="0">
+                           <PartDraw alpha="255" height="14" width="14" x="0" y="0">
+                              <Ellipse height="14.0" width="14.0" x="0.0" y="0.0">
+                                 <Fill color="#FFCEDAF4">
+                                    <Transform target="color" value="colorRgb(round((206.0 + (49.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 5.0), 1000000000000000000.0))))),round((218.0 - (42.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 5.0), 1000000000000000000.0))))),round((244.0 - (148.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 5.0), 1000000000000000000.0))))))"/>
+                                 </Fill>
+                              </Ellipse>
+                           </PartDraw>
+                        </Group>
+                     </Group>
+                     <Group height="10" name="Brilliant 7 - automation" pivotX="0.5" pivotY="0.49200135" width="10" x="4" y="30">
+                        <Group height="10" name="Brilliant 7" pivotX="0.5" pivotY="0.5" width="10" x="0" y="0">
+                           <PartDraw alpha="255" height="10" width="10" x="0" y="0">
+                              <Ellipse height="10.0" width="10.0" x="0.0" y="0.0">
+                                 <Fill color="#FFCEDAF4">
+                                    <Transform target="color" value="colorRgb(round((206.0 + (49.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 6.0), 1000000000000000000.0))))),round((218.0 - (42.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 6.0), 1000000000000000000.0))))),round((244.0 - (148.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 6.0), 1000000000000000000.0))))))"/>
+                                 </Fill>
+                              </Ellipse>
+                           </PartDraw>
+                        </Group>
+                     </Group>
+                     <Group height="8" name="Brilliant 8 - automation" pivotX="0.5" pivotY="0.5099993" width="8" x="5" y="21">
+                        <Group height="8" name="Brilliant 8" pivotX="0.5" pivotY="0.5" width="8" x="0" y="0">
+                           <PartDraw alpha="255" height="8" width="8" x="0" y="0">
+                              <Ellipse height="8.0" width="8.0" x="0.0" y="0.0">
+                                 <Fill color="#FFCEDAF4">
+                                    <Transform target="color" value="colorRgb(round((206.0 + (49.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 7.0), 1000000000000000000.0))))),round((218.0 - (42.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 7.0), 1000000000000000000.0))))),round((244.0 - (148.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 7.0), 1000000000000000000.0))))))"/>
+                                 </Fill>
+                              </Ellipse>
+                           </PartDraw>
+                        </Group>
+                     </Group>
+                     <Group height="12" name="Brilliant 9 - automation" pivotX="0.5" pivotY="0.52333385" width="12" x="3" y="8">
+                        <Group height="12" name="Brilliant 9" pivotX="0.5" pivotY="0.5" width="12" x="0" y="0">
+                           <PartDraw alpha="255" height="12" width="12" x="0" y="0">
+                              <Ellipse height="12.0" width="12.0" x="0.0" y="0.0">
+                                 <Fill color="#FFCEDAF4">
+                                    <Transform target="color" value="colorRgb(round((206.0 + (49.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 8.0), 1000000000000000000.0))))),round((218.0 - (42.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 8.0), 1000000000000000000.0))))),round((244.0 - (148.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 8.0), 1000000000000000000.0))))))"/>
+                                 </Fill>
+                              </Ellipse>
+                           </PartDraw>
+                        </Group>
+                     </Group>
+                     <Group height="8" name="Brilliant 10 - automation" pivotX="0.5" pivotY="0.46500015" width="8" x="5" y="0">
+                        <Group height="8" name="Brilliant 10" pivotX="0.5" pivotY="0.5" width="8" x="0" y="0">
+                           <PartDraw alpha="255" height="8" width="8" x="0" y="0">
+                              <Ellipse height="8.0" width="8.0" x="0.0" y="0.0">
+                                 <Fill color="#FFCEDAF4">
+                                    <Transform target="color" value="colorRgb(round((206.0 + (49.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 9.0), 1000000000000000000.0))))),round((218.0 - (42.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 9.0), 1000000000000000000.0))))),round((244.0 - (148.0 * clamp(1.0, -1000000000000000000.0, clamp(0.0, ((11.0 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) &lt; 6.0) ? (((1.0 - cos(((3.141592653589793 * ((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0)) / 6.0)))) / 2.0) : (((1.0 + cos(((3.141592653589793 * ((((([SECOND] + ([MILLISECOND] / 1000.0))) % 10.0) - 6.0))) / 4.0)))) / 2.0))) - 9.0), 1000000000000000000.0))))))"/>
+                                 </Fill>
+                              </Ellipse>
+                           </PartDraw>
+                        </Group>
+                     </Group>
+                  </Group>
+               </Group>
+               <Group height="119" name="Cut Tables - automation" pivotX="0.5" pivotY="0.49973112" width="10" x="17" y="31">
+                  <Group height="119" name="Cut Tables" pivotX="0.5" pivotY="0.5" width="10" x="0" y="0">
+                     <PartImage height="119" name="Cut Tables - 0" width="10" x="0" y="0">
+                        <Image resource="351175c515184073a74546e9757426f7_d"/>
+                     </PartImage>
+                  </Group>
+               </Group>
+            </Group>
+         </Group>
+      </Group>
+      <Group height="295" name="Minute Hand with Open Palm" pivotX="0.5" pivotY="0.7864407" width="56" x="212" y="8">
+         <Transform mode="TO" target="angle" value="(([MINUTE] + [SECOND]/60)/60) * 360"/>
+         <Variant duration="0.0" startOffset="1.0" mode="AMBIENT" target="alpha" value="0"/>
+         <PartImage height="279" name="Minute Hand with Open Palm - 0" width="53" x="1" y="15">
+            <Image resource="ec0423b0a65d4e3394de8d2e97b6ec46_d"/>
+         </PartImage>
+      </Group>
+   </Scene>
+</WatchFace>
