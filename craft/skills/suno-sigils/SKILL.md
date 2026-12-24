@@ -487,14 +487,20 @@ whether its voice was cut off by the clip's end is asked of `audio-listen`.
 Stopping short is a misfire, named apart because it is the one the request
 can cause, and a fault in the request is answered with a request corrected.
 
-**The choice.** A clip that misfired is out. Read each whole clip's
-departures against the rule's derivation: a clip in which every row still
-holds is kept over one in which a row does not. Between two that stand
-alike there, the one that passes the listening test and holds the concept
-more closely is the keeper; record why, with both clips' readouts. A
-keeper that departs from the rule in a row cannot be mended, since a new
-cast is the operator's alone: the departure is its reservation, by Step 7,
-and is kept in the notes.
+**The choice.** A clip that misfired is out. Between whole clips, the one
+that sounds nearer to what was asked for is the keeper, even where a row of
+the rule fails in it and holds in the other. How near a clip sounds is
+judged by whether it passes the listening test and how closely it holds the
+concept, from stage one's measures and stage two's answers on the listening
+test, on movement and ending, and on the fit. Read each whole clip's
+departures against the rule's derivation as well: between two that stand
+alike in sound, the rule decides, and the one that departs from it in fewer
+rows is kept. Record why one was kept, with both clips' readouts. A keeper
+that departs from the rule in a row cannot be mended, since a new cast is
+the operator's alone: the departure is its reservation, by Step 7, and the
+notes name the row. The operator set this rule on December 24, 2026: the
+mark is already whole in the lyric as it is sent, and the ear that counts a
+row off a recording is unreliable.
 
 **The failure rule.** It is read after each call's audit, where both clips
 misfired:
@@ -534,8 +540,8 @@ saw:
 The renderer stops at what was seen: the song waits for the operator's
 word, and the record stands as the whole account.
 
-If the clips are whole and neither passes the listening test, the stronger
-is the keeper, with its reservation.
+Where no whole clip passes the listening test, the keeper is still chosen
+by *The choice*, above, and its reservation says that it did not pass.
 
 ## The Entry's Two Texts
 
