@@ -72,8 +72,8 @@ repository's `bin/check` runs both.
   a clause and says what its act does with it, and restates none; its companion of
   model passages, `craft/voice/voice-passages.md`, is read with it and restated
   nowhere;
-  the act of voicing the Field notes and its filter, in
-  `field-notes-voice`, with its book;
+  the act of finding, ordering, and wording the Field notes, and what they
+  keep private, in `field-notes-voice`, with its examples;
   and each section's own rule, in the
   skill that writes it (see `craft/docs/workflows.md`).
   The rule for placing a working, from reading the graph to saving its
@@ -96,7 +96,7 @@ repository's `bin/check` runs both.
   A rule against a mistake nobody makes teaches the mistake.
 - **The map moves with the skills.** A change to a skill's trigger, or to
   what it writes, changes `craft/docs/workflows.md` in the same commit.
-- **The book is the voice's standing test.** A change to
+- **The Field notes' voice is tried on whole wears.** A change to
   `field-notes-voice`, or to the reference's section on the Field notes,
-  renders the book again, as `craft/docs/evidence/field-notes-voice/README.md`
-  says, before its patch.
+  is tried before its patch as
+  `craft/docs/evidence/field-notes-voice/README.md` says.

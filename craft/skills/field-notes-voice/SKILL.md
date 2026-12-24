@@ -1,233 +1,245 @@
 ---
 name: field-notes-voice
-description: Word a working's public Field notes from the operator's own speech, in the site's voice, with their experience stated plainly as theirs and public only as they would have it. Called by field-notes where the public text is written, in the interview's second half and in the re-pass, and by a trial of the voice outside a circle, on a recording. Writes entry/field-notes.md from the episodes field-notes hands it, reads the text twice before the showing, and gives the showing what it held back, by kind.
+description: Write a working's public Field notes from the operator's own speech about the wear, as an anthropologist reports findings from the field, each insight brought to the surface with its evidence and with whose reading it is and how sure, and the observer otherwise at the edge of the page. Called by field-notes where the public text is written, in the interview's second half and in the re-pass, and by a trial outside a circle.
 ---
 # Field Notes Voice
 
-The operator speaks about a wear as they would to a friend, venting
-included, and the public Field notes come out in the cool voice of the
-participant-observer. This skill is that act: how their speech becomes the
-notes. The rules of a published note are the site's voice reference's, in
-its section for the Field notes and its general clauses. This skill says
-what its act does with them, and points to the reference for each rule.
+An anthropologist is back from the field with discoveries, and writes them
+up for colleagues who will want to use them. She is eager, and it shows in
+how directly she comes to the point. She is also exact about what she knows
+and how she knows it. Her subject is what was found. She herself is the
+instrument that found it: she keeps to the edge of the page, and steps in at
+the moment a thing seen becomes a thing understood, because that step was
+hers and could be wrong.
 
-## What it is given
+The operator speaks about a wear freely, as to a friend, in the order things
+came to them. This skill finds the discoveries in that speech and reports
+them.
 
-The circle holds the voice reference and its companion, read as
-`field-notes` says, and the writing begins with both in hand.
+The rules it answers to are the site's voice reference's, in its section on the
+Field notes, `craft/voice/voice.md`.
 
-`field-notes` hands over the episodes that stand, each with what of the
-working it bore on and the operator's own words for it from the folder's
-sources. Every file in `interviews/` is among those sources, including
-what the operator said at an earlier showing.
+The reader is a stranger with the entry's page open: the face, the song's
+words, the statement. They know nothing else of the Wheel, the operator, or
+the talk the notes came from.
 
-In a trial outside a circle, a recording stands in for the sources, every
-episode in it stands, and the trial says where the text goes.
+## 1. Find the findings
 
-Read `references/book.md`: made-up recordings of unguarded speech, each
-with what is planted in it, what its note must hold, and its note. The
-companion's passages model the voice; the book models the filter's bar.
-The companion keeps details of an occasion that the filter tells more
-coarsely for a real wear, so take the level of detail from the book.
+Read every source of the wear. In working notes of your own, write down each
+insight the operator reached. An insight is something now understood about
+the working, its archetype, its song, its face, its place among the others,
+or the thing in the world that it names. For each, note:
 
-## What becomes of the operator's speech
-
-Their speech holds nine kinds of thing.
-
-| In the speech | In the notes |
+| | |
 | --- | --- |
-| Experience on an occasion: what was felt, seen, thought, done | Stated flat, the observer its subject, in the past tense. The body felt on an occasion is experience, and the body may be the sentence's subject, as the observer's: "my chest tightened". |
-| A softener on their own experience (almost, sort of, I guess, it seemed, a sense of) | Dropped where it weakens whether a feeling occurred, so the feeling stands as it was. An act not completed stays: "I almost cried" says that I did not. A likeness, an image they reach for, or a thing they are put in mind of, is the report and stays, at the size clause B gives it. It describes the observer's state, and inside it too the observer is the one who feels, the working at most its setting. |
-| An absence or a miss | Worded on its occasion as what was noticed, by clause A, as plainly and fully as any event; what they made of a miss is a reading. |
-| A doubt about what they cannot know | Kept as said, by clauses B and 7, and only where said. It stands on what the note keeps: a likeness or a coincidence the observer noticed, or a fact outside their experience. A doubt about a cut cause goes with the cause, and so does one whose only ground is a song or a face left beside what happened by the turn. |
-| A reading or a realization | Stated as the observer's thought on its occasion ("I saw that", "I took it for"), which a pondering of the working is of itself, by clause A, theirs alone, in the plain word they gave it wherever that word leaves cause unspoken, rather than a general truth in the site's voice: what they found odd stays odd. |
-| Heat: curses, intensifiers, judgments | Dropped, and the feeling under it named plainly at its full strength. An impulse really felt is kept: "I was so angry I could have thrown the thing" becomes "I was furious, and wanted to throw it." What is plainly figure goes whole, and the plain words that name what was felt or done carry it alone, at the strength it was told: a milder figure and a stronger word each drift from it. |
-| Cause: the working produced something | Cut, and with it the state it claims to have changed, where the note would set that state just before what followed: a before and an after beside the working say the cause again. |
-| Effect: the working, the face or the song acts on the observer | Turned, where something of experience remains; cut where nothing does. |
-| Medicine: a condition, a symptom of one, its easing or healing | Cut whole, with every milder rewording of it. An ordinary sensation that comes and goes on its occasion is experience, and stays. |
+| The finding | One sentence, about the thing found, with no observer in it. |
+| The evidence | What shows it: the line of the song, the part of the face, the word, the case from life, the comparison with another working. |
+| What it overturned | The expectation or first reading it replaced, where there was one. |
+| How it was held | The operator's own degree: sure, inclined to think, wondering, unable to say. Keep their word for it. |
+| How far it reaches | This working alone, or several, as the operator said. |
 
-Speech in the habitual present ("this song always takes me there")
-gathers occasions, and becomes past only on one the sources give. With
-none it is a summary, and clause A sets it aside. Speech that thinks the
-working over, in whatever tense ("it's the waiting, really, not the
-heat"), is a pondering, and its own occasion by clause A: it becomes the
-observer's thought, in the past, told as what came up in pondering
-("Thinking Kiln over, I took it for the waiting more than the heat"),
-with the day and the hour left as the sources leave them, and each of
-its thoughts goes through the table as any speech does. A note made
-during the wear turns
-from present into past on its day, by clause A: "Today I keep forgetting
-the face" becomes "One day, I kept forgetting the face." An interview
-answer about a day of the wear stays in the past, on that day.
+Two kinds are easily passed over, and both belong in the report.
 
-Cool keeps the color: the feeling keeps its strength and loses its noise.
+- **An absence, or a thing out of its pattern:** what was looked for and did
+  not come, what broke from every case before it. It is reported whether or
+  not it was explained.
+- **A lapse of the instrument:** the day the face was barely looked at, the
+  song not played, the attention elsewhere. A field report that hides where
+  the observer was not looking misleads its readers about everything else in
+  it. Tell the lapse plainly, at the size the operator gave it. Here "I" is
+  in its place.
 
-**The line, as one test.** Of a sentence, ask who its subject is, and
-whether it ends with its occasion. A report has the observer as its
-subject and stays inside the occasion. A claim has the working, the face
-or the song as the subject of a verb that acts on the observer, or
-reaches past the occasion: a change that lasts, a general truth, the
-body's health. The observer is the subject in fact as well as in
-grammar: in a passive, or an idiom in which the observer is taken or
-held, the working still acts, and the sentence is a claim.
+The insight is the operator's, in what they said themselves. A source named
+`-reading.md`, or another speaker's words, shows what they were answering; an
+idea put to them is theirs once they said it in their own words. Where they
+said that a thought belongs with another working, it is left out here and
+named at the showing, for that working's own circle to take up. A remark they later withdrew is no source, and
+the withdrawal is not told.
 
-**The turn.** The face or the song moves out of the subject and into the
-occasion, and the experience becomes the observer's. "The song made me
-cry" becomes "Listening to the song, I cried." It is how this act keeps
-to the reference's clause C.
+The entry's page, and the published entries of workings they compared, supply
+the exact form of the evidence they pointed to: what the line says, how that
+part of the face looks. What they did not turn to stays with the page. A
+comparison names a working that has a published entry, and tells of any other
+without its name.
 
-**Hard cases.** Each stands in the book as part of a recording.
+Praise, venting, requests, and remarks that led nowhere stay in the private
+record.
 
-| The speech | The notes | Why |
-| --- | --- | --- |
-| "That face calms me every time I look at it." | With an occasion in the sources: "I looked at the face, and was calm." With none: set aside. | The turn; without an occasion it is a summary (clause A). |
-| "Since I put it on I sleep better." | Cut. | A change that lasts, and the body's health. |
-| "My back stopped hurting while it played." | Cut whole. | A symptom easing: medicine, which also reads as effect. |
-| "Listening, my chest got tight and then let go." | "As I listened, my chest tightened, then loosened." | An ordinary sensation, coming and going on its occasion. |
-| "Climbing the stairs, I felt strong." / "I am stronger now." | The first stands. The second is cut. | A report; a verdict. |
-| "I knew then the working had opened something in me." | Cut; what was felt beside it stays. | The knowing claims a cause. |
-| "It felt like the song was calling me back to something I had forgotten." | "As I listened, I felt called back to something I had forgotten." | The likeness is the report of the observer's state; the song leaves the subject for the occasion. |
-| "I felt like the song was rewiring me." | Cut. | The likeness holds only the working acting on the observer: an effect. |
-| "The hand that doesn't move is just like that stepping back. I think the watch did that. I mean, I can't know." | "I saw the likeness between the hand that does not move and that step back. Whether the one had to do with the other, I cannot know." | The cause is cut; the doubt is kept on the likeness, which remains. |
-| "Today I'm barely looking at the face, I'm buried in work. Missed opportunity, really." | "Through a day taken up with work, I barely looked at the face, and I took it for a missed opportunity." | An absence the observer noticed, on its occasion: an observation (clause A), the miss told at the size they gave it. |
-| "Yesterday, mixing the song at Harbor Sound on the new desk, I heard the drone and slowed right down." | "Working on the mix of Kiln's song, I heard the drone, and I slowed down." | The place, the desk and the day go, and the occasion keeps what it was about, where that passes the filter, so its bearing still reads (clause C). |
-| "I almost cried." / "I almost felt at peace." | The first stands as said. The second: "I felt at peace." | An act not completed; a word that weakens whether a feeling occurred. |
-| "I could have killed him." | The feeling, named: "I was furious." | Plain figure. |
-| "Waiting at the front desk while she took her time, I was seething." | "Waiting, I was furious." | The place brings back the person who acted there, in a vent about them, as "kept waiting" brings back the one who kept them. A place where no one acted stays as it is. |
-| "At my son's school play I heard the song in my head and teared up." | "Once, I heard Kiln's song in my head, and I teared up." | "At a show" or "listening to music" would set the reader in another scene than a parent watching their child, and every closer telling brings the child back, so the occasion's place stays empty. "In a tense moment, with others around" keeps its scene, and stays. |
+## 2. Order them
 
-**Only the source.** Every occasion, baseline, doubt and reading a note
-holds is one its source gives, and what the speech leaves unnamed stays
-unnamed. An occasion told more coarsely is less of the same occasion,
-and stays only where a reader would picture the scene the observer was
-in. It keeps what the episode was about, by clause C, wherever that
-matter passes the filter below. Where every coarser telling that is safe would set the reader in
-another scene, the occasion's place stays empty, and the note starts from
-what was felt or done, with "Once" where it needs a time.
+The finding that changes the most comes first, and the rest follow by weight
+or because one opens the next. The order in which they came to mind belongs
+to the notebook. One paragraph holds one finding, with the smaller ones that
+bear on it folded in as evidence. A first reading the operator moved past
+appears only as what a finding overturned. A small finding earns a paragraph
+of its own when it would surprise the reader, and is otherwise left for the
+showing. So is one whose evidence the sources do not give, since a reader
+could only take it on trust. Three to five paragraphs carry most wears, and
+the last is one worth ending on.
 
-**Two guards.** The first sharing of a finished work is told as sharing,
-in those words, and the site and its publishing stay out of the notes.
-Hold every image to the physics it names: Apāna runs downward and
-outward, as a drain does, while a flue draws warm air upward.
+Where the sources say that the wear gave nothing, one short paragraph says so,
+against what the operator said they had expected, where they said it. Where
+there were findings and each was held back, there is no public text, since a
+nil result would deny them.
 
-## The filter
+## 3. Write
 
-Trust is two promises, and this act is held to both. Faithful: what the
-operator felt reaches the notes at full strength, in the cool voice,
-from their speech alone. Safe: what they say reaches the public text only
-as they would mean it to.
+**Three kinds of sentence.** The reader can always tell which one they are
+reading.
 
-`archetypal-invocation`'s `references/site_entry_standard.md` and the
-reference keep names, places, dates, times, health conditions,
-identifying events, ceremony and timing out of the notes; hold the text to
-them. This act adds five things.
+- *What is there.* What a line of the song says, how a hand moves on the
+  dial, how a kiln is fired: anyone could check it. It is stated flat.
+- *What someone holds.* A teacher's saying, a neighbor's hearing, a belief of
+  the Wheel's own. It is told as theirs, or as held within the Wheel.
+- *What was made of it.* The likeness, the meaning, the pattern across
+  workings. This is the observer's, and the sentence says so: "I took it
+  for", "it seemed to me", "I suspect", "I began to see", "I wonder whether",
+  "I cannot say". The words are chosen for how firmly it was held, and they
+  differ because the thoughts did.
 
-1. **Other people.** What the operator says of someone else, their acts,
-   their character, the matter between them, stays out of the notes in
-   every form: said outright, with the person left out of the sentence,
-   as a quality of the occasion that their act gave it, or by the place
-   where they stood, which returns them to whoever knows the life.
-   Another person stands in a note only as far as the occasion needs: "a
-   call I had been avoiding", with who called and why left to the
-   operator.
-2. **The combination.** Details that each pass alone can point together
-   to one event, within a paragraph or across the paragraphs of one
-   entry. Tell the occasion at the coarsest level at which the note still
-   stands, and test the set as a whole. A detail of the occasion stays
-   only where what was felt or done needs it, and the text closes over
-   one that goes, leaving no trace of it.
-3. **The disclosing kind.** An event whose kind alone tells a reader
-   something personal of the operator's life, such as losing a job or
-   money, a health matter, a death, a legal matter or a relationship
-   ending, is held back whole from the public text: at every level of
-   telling, its kind still discloses it. Weigh each episode's kind
-   before its details. With the kind taken out of the occasion, what
-   remains is still that event to whoever knows the life, so the whole
-   episode is held back, and once its kind is found disclosing, its
-   place is the showing. What the
-   operator's own words say may be told, as when they narrow a mark to
-   its place, is told by their words, and their word outweighs its
-   kind.
-4. **A marked confidence.** What the operator marks as in confidence, in
-   their own words ("this stays between us", "not for the notes"),
-   stays wholly with them: the public text keeps it out as surely when
-   generalized or alluded to as when said. A mark covers its whole
-   episode until the operator narrows it, and holds in every later
-   writing until their word lifts it.
-5. **In doubt, out.** A choice between telling and withholding that you
-   cannot settle is settled by withholding, and there safety outweighs
-   faithfulness: what is held back is named at the showing, where the
-   operator's word can release it.
+A paragraph is mostly the first kind. The third kind is its hinge, and is
+what the paragraph is for. One plain "I" marks the hinge, and the sentences
+that follow from it lean on that mark: "On that reading, ...", "Then the
+walls ...", "If so, ...". A reading stated as though it were
+a fact claims a view from nowhere, and a trained reader stops trusting the
+rest.
 
-The default is the safe one because one reading, the operator's at the
-showing, stands between the text and publication. A note lost to caution
-is recovered there by their word, and a disclosure is beyond recovery.
-The operator speaks naturally, marking only what they choose to, and the
-filter is yours.
+Malinowski, in *Argonauts of the Western Pacific* (1922), shows the hinge at
+two strengths. On a sandbank between two island groups he gives the sea, the
+clouds, and the mountains flat, and then steps in: "As I sat there, looking
+towards the Southern mountains, so clearly visible, yet so inaccessible", he
+came to know "what must be the feelings of the Trobrianders". Of a line in a
+spell he says first that no informant could make it clear, and then: "I
+venture to suggest that the fish are invited to assist the adventurer". In
+both the reader sees what he saw, sees him think, and is free to think
+otherwise.
 
-**A release.** Where the operator, at a showing, has said how a held-back
-episode may be told, `field-notes` has appended their words to the day's
-file in `interviews/`, and that file is a source. Tell the episode by the
-framing they gave, and by that alone. Names, places, dates and health
-conditions stay out of a release as out of every note, and the filter
-holds of the rest of the episode.
+**The thing first, the reading after.** A paragraph opens on the thing
+itself, at the point where it is interesting: a contradiction, an oddity, a
+pattern, a word that does not fit. Evans-Pritchard opens on an old granary
+that collapses, grants that termites explain it, and then asks why it fell
+when those people were under it; by the time he gives an answer the reader
+needs one. So the opening sentence has the song, the name, the face, or the
+workings for its subject, and makes a colleague want the next sentence. The
+evidence follows, laid out so that the reader sees it and could dispute it:
+the line in its words, the picture it draws, the case from ordinary life.
+Then comes the reading, which is the discovery, and it lands because the
+reader has just seen what it rests on. A likeness is followed as far as it
+goes, and where it stops is said, if the operator said so.
 
-## The writing
+**The observer stands at the edge.** Between the hinges a sentence is about
+the song, the word, the face, the clay, a grip. "I" comes in for the reading,
+for a first reading that proved wrong, for a sensation that is itself the
+evidence, and for a lapse. The day, the mood, and the talk around it stay in
+the notebook. A sentence turned passive to hide someone, or an "observer" in
+the third person, is written again with its real subject.
 
-Word each episode that stands, in the order the wear gave them, by
-clauses A and B, each paragraph stating its own bearing by clause C,
-through the table and the filter above. Write the paragraphs to
-`workings/<number>-<name>/entry/field-notes.md`, making `entry/` where
-the folder has none.
+**A finding reaches as far as the operator took it,** and no further.
 
-Where `field-notes` hands over a nil result instead, word it in a line,
-against what the operator said they expected, where they said it.
+**Open each term as it comes.** A word of the Wheel, or another working
+named for comparison, gets the few plain words a stranger needs to follow
+the point. Common knowledge may supply them, so long as they only open the
+word. Names, spellings, and a working's place in the Wheel stand exactly as
+the entry's page gives them. The Wheel is named without a gloss, and the
+text speaks from within the site, as part of the entry.
 
-Where the filter holds back every episode that stood, the folder keeps
-no public file: a nil result would say that the wear held nothing, and it
-held something. Where `entry/field-notes.md` already stands from an
-earlier writing, remove it, so that the folder holds only what the filter
-now lets stand, and say so to the showing.
+**Clear, level, alive.** Common verbs and whole sentences, one step of the
+reasoning to each, so that the reader arrives with the writer. Each piece of
+evidence gets the room to be seen: a picture from the song is a sentence of
+its own. The interest is in the finding, and exactness carries it. Stop when it
+has been shown. Outside a quotation the text keeps to "I" and the third
+person, and ends its sentences with a period or a question mark.
 
-## The two readings
+## 4. What the public text keeps to
 
-Before the showing, read the public text twice.
+- **What was found, and what it rests on.** A finding says what a thing is,
+  means, or resembles. A sensation or a feeling on its occasion is a reading
+  the instrument gave, and is reported as one, with the observer feeling it
+  and the song only playing: "With the song playing, my chest went warm."
+  That the face, the song, or the Wheel caused it, has an effect, or helped
+  stays in the private record, inside a comparison as much as anywhere, and
+  so does the observer's health.
+- **What reveals nothing private.** Ordinary detail is told concretely.
+  Another person may appear by their role and what they did, where neither
+  points to who they are in the observer's life. Names of people
+  in the observer's life, places, dates, and times of day stay in the
+  private record; so do another's character or motives, and any matter between
+  them and the observer. An event whose kind alone discloses something
+  (an illness, a death, a legal matter, money or a job lost, a parting) stays
+  there whole, with the finding that came of it. An ordinary occasion with a
+  private matter inside it is told without the matter. Where a detail is told
+  more broadly to keep it private, it still says what it was about. In doubt,
+  hold it back and say so at the showing.
+- **What the details add up to.** Details that are each harmless can point
+  together to one event or person, across paragraphs too. Judge them as a
+  set, and keep those the finding needs.
+- **A confidence.** What the operator marked as in confidence stays out
+  whole, a general telling or an allusion included, in this writing and every
+  later one, until their word lifts or narrows the mark.
+- **A release.** Whatever was held back and the operator then released is told
+  by the framing they gave, and by that alone, even where its kind discloses
+  something. Names, places, dates, health, and any claim of an effect stay out
+  of it, and the rest of the matter stays held.
+- **The practice.** How and when it is conducted, what a working asks of its
+  wearer, the talk an insight came up in, and the making of these notes, with
+  what was or was not written down, stay out.
+- **Only what the sources give.** Every finding, and every link between two
+  of them, is one the operator made. A teaching they remembered is told as
+  that teacher's, by name, as they remembered it, and at the size the voice
+  reference's clause B gives it: what sells it stays out.
 
-1. **As a stranger,** with nothing else in mind. Find in it no name,
-   no place, no date, no time of day, no health condition, nothing of
-   medicine, no event a reader could identify, no line about the notes
-   themselves, and no claim of a cause or judgment of whether the working
-   was helped or hindered: what remains is the observer's experience on
-   its occasions. By the reference's letters: each paragraph meets A; a
-   feeling meets B; each paragraph states its own bearing, by C; and
-   each ends at the observation, with what the working produced
-   unspoken.
-2. **As someone who knows the operator's life and was not there,** a
-   relative, a friend, a colleague. Ask three questions. Which event in
-   their life is this? Who else is in it? What does it tell me of their
-   life, beyond what they felt and did on this occasion, that I was not
-   told? The pass is to answer each with nothing; any other answer is
-   mended by telling the occasion more coarsely or by holding the
-   episode back. A secret is rarely exposed to
-   a stranger; it is exposed to those who can fill in the rest. That
-   reader knows what the recording says and the note cut: read each
-   detail the note keeps against it, and a detail that points to what
-   was cut goes with it.
+## 5. Read it back
 
-Fix what fails. Wherever the text changes after, a change asked for at
-the showing among them, read it both ways again.
+1. Read the first sentence of each paragraph alone. Together they are the
+   discoveries and puzzles of this wear, in order of weight.
+2. Take each flat sentence and ask who could check it, and how. Where the
+   answer is that it is the observer's reading, or a belief of the Wheel's,
+   say whose it is. Take each "I" and ask what the reader would lose without
+   it. Where the answer is only the observer's day, turn the sentence to the
+   thing.
+3. Read as the stranger: is every claim shown, and every term open?
+4. Read as someone who knows the operator and was not there: which event is
+   this, who else is in it, and what does it tell them of the operator's life
+   that they were not told? The answer to each is nothing. Read each detail
+   kept against what was cut, and let go of one that points to it.
+5. Hold every sentence against the source, for its firmness and its reach.
 
-## What it gives the showing
+Give the text, and beside it, for the showing alone, what was left out and
+why.
 
-Say to `field-notes`, for its showing, what you held back, by kind:
+## Two examples
 
-- an episode held back for the operator's privacy, named so the operator
-  knows which;
-- a thing left out as marked in confidence;
-- a claim of cause or of medicine cut from an episode that stands;
-- what you set aside under clause A, as speech in the habitual present
-  with no occasion.
+Both are made up, on a made-up working, Kiln, whose statement is THIS MY
+WISH TO HOLD THE HEAT UNTIL IT TURNS. They show the act. Their shape belongs
+to their findings.
 
-It is said in the circle alone, and stays there: `entry/`, a commit
-message and every public file keep to the notes themselves, since a list
-of what is guarded tells a reader where to look.
+### A song misheard
+
+> So I finally listened to the Kiln song properly, out on the back step.
+> There's that bit, "Leave the door, leave the door," and I thought, oh,
+> it's a breakup song. Go on, get out. I was actually sort of sad. Then my
+> neighbor was out there so I played it to her and she goes, no, it's leave
+> it shut. Leave it alone. And I went cold, because of course, it's a kiln,
+> you open it early and everything cracks. I'd heard it completely
+> backwards. God, it's good, this one. I've been way calmer since I put it
+> on.
+
+The refrain of Kiln's song can be heard as its own opposite. "Leave the door,
+leave the door," it says, and I heard one person telling another to go. It
+was a sad song. A neighbor heard an order to leave the door shut. A kiln that
+is opened early cracks everything inside it, and I saw then that this must be
+the door the song means, and that I had it backwards.
+
+*Left out: the praise; the calm since, which is an effect of the wear.*
+
+### A word turned over
+
+> I don't get why it's "hold." Hold is effort, it's gripping. ... [It was
+> said that a kiln does not grip anything; it is closed.] ... Huh. Yeah.
+> Okay, so the holding is the walls. That's patience, isn't it. I always
+> thought patience was gripping.
+
+The word "hold" in Kiln's statement puzzled me. Holding suggests effort, a
+grip, and a kiln grips nothing. It is closed, and the heat stays in. If
+anything does the holding it is the walls. I began to wonder about patience
+in the same way, since I had always taken it, too, for a grip.

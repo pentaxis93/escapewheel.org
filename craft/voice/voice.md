@@ -88,8 +88,8 @@ tradition, and any first person the text holds is singular. *Checked.*
 
 ### 3. First person only where the observer witnesses
 
-"I" stands in the Field notes, where it acts in the life around a working,
-and in a Reflection as a witness. A choice of form, in the face or the
+"I" stands in the Field notes, for what the observer made of a thing, felt,
+or missed, and in a Reflection as a witness. A choice of form, in the face or the
 song, is told with the form as its subject. *Checked in part: by section.*
 
 - Reason: the observer's own experience is recorded where it is the
@@ -434,111 +434,115 @@ with the procedure, at `craft/glossary/glossary-pass/SKILL.md`.
 
 ## The Field notes
 
-The notes are the laboratory's record, a participant-observer's, in the
-first person: what was seen, felt, thought, and done.
+The notes are a report from the field, as an anthropologist writes one for
+colleagues: what a wear brought to light about the working, each finding
+shown with what it rests on, by the one observer who was there.
 
-Every clause holds. The experience is the record, and it is stated
-plainly as the observer's; what would be concluded from it, a cause, an
-effect, or a verdict, the notes leave unspoken. Clause 4's "an impression
-is told as felt" comes, in the notes, to this: an impression is stated
-plainly as what was felt. This is the operator's
-decision of 7 December 2026: their experience is theirs to state, and a
-report of what they felt is a report of the observer, which says nothing
-of what a face or a song does.
+This is the operator's decision of 24 December 2026, in three parts. The
+findings are the subject, and they stand at the surface of the writing. The
+observer is the instrument that heard them, and stays at the edge. And what
+the observer made of a thing is told as theirs, as sure or unsure as they
+were, since a reading stated as plain fact pretends to a certainty nobody
+has. It supersedes the form given to the notes on 3 and 7 December 2026,
+in which each episode opened on its occasion and the observer was the
+subject of what was told. What those decisions say of cause, effect,
+medicine, and privacy stands, and so does their reason: the observer's
+experience is theirs to state.
 
-- **An episode opens on its occasion.**
-- **Every line is about the wear.** Where the time of an observation
-  matters, the prose carries it, as Cupel's "Going in" does, and the
-  notes' own making goes unmarked: contemporaneous or retrospective is
-  the reader's to infer. This is the operator's decision of 27 November
-  2026: the marking was meant for the first few notes, which were made in
+How the findings are found, ordered, and worded is the act of the craft's
+skill `field-notes-voice`, which has its own worked examples. This section
+gives the rules the act answers to, with their reasons.
+
+- **Every line is about the working and what was found of it.** The notes'
+  own making goes unmarked: contemporaneous or retrospective is the
+  reader's to infer. This is the operator's decision of 27 November 2026:
+  the marking was meant for the first few notes, which were made in
   retrospect, and repeated on every paragraph it ruins the notes.
-- **The notes end at the observation.** They record impressions and the
-  events of a wear; a cause, and any judgment of whether a working was
-  helped or hindered, stay unspoken, since there is no data for them.
-  This is the operator's decision of 30 November 2026.
+- **The notes end at the finding.** What a thing is, means, or resembles is
+  told. A cause, and any judgment of whether a working was helped or
+  hindered, stay unspoken, since there is no data for them. This is the
+  operator's decision of 30 November 2026.
 - **The body is told as felt, and medicine stays with medicine.** A
   condition, a symptom of one, and its easing or healing stay outside the
   notes. This is the operator's decision of 7 December 2026, which names
   medicine among the limits on how the observer's experience is stated.
-- **Private detail, ceremony, and timing stay with the practice.**
+- **Private detail, ceremony, and timing stay with the practice.** The
+  measure is what a note reveals: ordinary detail is told concretely, and
+  another person may appear by their role. This is the operator's decision
+  of 10 December 2026.
 
-Four clauses more, each for a failing found in published notes (the
-operator's decision of 3 December 2026).
+Four clauses more, first written for failings found in published notes (the
+operator's decision of 3 December 2026), and brought to the decision of 24
+December.
 
-### A. A note is an observation
+### A. A note reports a finding
 
-A note gives the occasion, what was noticed, and, where one was given,
-what it was noticed against: a baseline, an expectation, or an earlier
-working. A summary of how the wear felt is a verdict, and the notes hold
-observations.
+A finding is something now understood about the working, or about the thing
+in the world that it names, and it stands with its evidence: the line of the
+song, the part of the face, the word, the case from life. Where it replaced
+an expectation or a first reading, that is told with it. A summary of how
+the wear felt is a verdict, and shows nothing.
 
-What was noticed may be an absence: nothing there to notice where
-something was looked for, or the observer's own attention gone
-elsewhere, the face seldom looked at and the song barely heard. Noticed
-on its occasion, an absence is an observation like any other, and a
-miss the observer names as their own is told as plainly as anything
-they did, at the size they gave it. An occasion may be a whole day of
-the wear, and what a note made during the wear tells of that day is on
-its occasion. It may be the pondering of the working itself: what came
-up as the observer thought the working over is told as that, and no
-other moment is asked of it. Speech that gathers occasions into a habit,
-with none of them given, is a summary, as a verdict on the wear is.
+What was found may be an absence: nothing there to notice where something
+was looked for, or a thing that broke from its pattern. It may be a lapse of
+the observer's own, the face seldom looked at and the song barely heard. A
+lapse the observer names is told as plainly as anything they found, at the
+size they gave it. And a finding may come of pondering alone, tied to no
+moment of the wear.
 
-- Reason for "where one was given": the operator's decision of 8
-  December 2026: most observations come with nothing they were noticed
-  against, and a note holds what was observed, with nothing supplied.
-- Reason for the absence: the operator's decision of 18 December 2026:
-  the absences matter, above all the observer's own failure to pay
-  attention, and a public record that drops that disclosure is less
+- Reason for the absence and the lapse: the operator's decision of 18
+  December 2026: the absences matter, above all the observer's own failure
+  to pay attention, and a public record that drops that disclosure is less
   honest than the wear.
 - Reason for the pondering: the operator's account of 23 December 2026:
   what came up as they thought a working over was set aside for being
-  tied to no moment, and it is to be kept, as what came up in pondering.
-- Passes, for the pondering: Tide Basin: "During the wear, I took Prāṇa
-  to be intimately connected to presence".
+  tied to no moment, and it is to be kept.
+- Reason for "where it replaced": the operator's decision of 8 December
+  2026: most observations come with nothing they were noticed against, and
+  a note holds what was observed, with nothing supplied.
 - Passes, for the absence: Azimuth: "nothing special happened and there
   was nothing specific to notice—only an absence of constraint rather
   than anything present."
+- Fails, made up: "One evening, tired after a long day, I sat with the
+  face for a while, and found myself thinking about walls." The evening is
+  its subject, and what was thought about walls is left untold.
 - Fails, made up, for the absence: a wear's notes that keep the day
   the observer cried as they listened to the song, and leave out the day
   they noted that they had barely looked at the face.
 - Fails: Salt & Void, as it stood before its re-pass of voice: "I felt
   noticeably lighter, more energized, and in less pain." It was cut in
   that re-pass, and the entry holds no Field notes.
-- Passes: Perfusion: "My first impression of Perfusion's deep carmine
-  palette was guarded—I expected blood-red shades to be
-  unattractive—and then I found it so beautiful that I reversed that
-  judgment altogether."
 
-### B. A feeling is stated as the observer's own
+### B. A reading is told as the observer's own
 
-It is told whole and unqualified. What the observer felt, saw, thought,
-and did is told on its occasion, with the observer as its subject, as
-plainly as any other fact of the wear. A likeness the observer reaches
-for, or a thing they are put in mind of, is part of what was felt. It
-rests on the observer, by clause 8, and is told at its own size, by
-clause 12: the thought in its own words, and whatever it points to
-carried by a link on those words, if at all, straight to the thing
-meant. Where a note goes on to say what a source says, that sentence
-rests on the source, and clauses 5 and 8 give its place in full. A doubt
-stands where the observer states one about what experience cannot give,
-a cause or a fact outside it, and there alone. The confidence is the
-method's: a participant-observer's report of their own experience is the
-record, and it ends where the experience ends.
+The reader can tell three things apart: what is there, which anyone could
+check, and which is stated flat; what someone holds, which is told as
+theirs; and what the observer made of it, which is told as the observer's,
+in words as firm or as doubtful as the thought was. A question the observer
+asked may stand as they asked it, and clause 1 gives way so far. What the
+observer felt is theirs to report, and is told plainly, without apology.
 
-- Reason: the operator's decision of 7 December 2026: their experience
-  is theirs to state, and the rule that the notes end at the observation
-  concerns what a face or a song does, which a report of what they felt
-  leaves aside. It revises their decision of 3 December 2026, under which
-  a feeling was told as something that arose, on its occasion, and was
-  watched.
+A thing remembered, such as a teacher's saying, is told at the size it had
+in the thought, in the thought's own words, and whatever it points to is
+carried by a link on those words, if at all, straight to the thing meant.
+Where a note goes on to say what a source says, that sentence rests on the
+source, and clauses 5 and 8 give its place in full.
+
+- Reason for the reading: the operator's decision of 24 December 2026,
+  above, on a text that told each reading as a fact: it had moved too far
+  from the subjective, and pretended to be sure where it was not.
+- Reason for the feeling: the operator's decision of 7 December 2026: their
+  experience is theirs to state, and the rule that the notes end at the
+  finding concerns what a face or a song does, which a report of what they
+  felt leaves aside.
 - Reason for the size: the operator's decision of 23 December 2026: a
   company's name and a link to its home page, beside a teaching the note
   only touched, read as selling, and nothing on a page should strike its
   reader so.
-- Passes: Thermal: "I caught myself composing a message engineered to
-  pull a reaction."
+- Passes, made up: "A kiln grips nothing. If anything does the holding, I
+  think it is the walls."
+- Fails, made up: "The walls of the kiln are patience itself." The
+  likeness is the observer's, and is given as a fact.
 - Passes, for a thing brought to mind: Camber: "I remembered E.J. Gold
   saying, when he taught the movements, that the transition is the most
   important part." The superlative is the remembered speaker's, and the
@@ -550,57 +554,38 @@ record, and it ends where the experience ends.
   seller's home page. It reads now: "thought of E.J. Gold's teaching of
   prosperity, in a sense wider than material wealth", the one word
   linked, to the page on it.
-- Fails: Diaphane, as it stood before its notes were written again: "As
-  the mismatch dawned, upset rose alongside an impulse to defend the
-  original plan and a sense that the working was broken for departing
-  from it." It passed this clause as it stood before 7 December 2026.
-  Its feeling is the subject of its sentence, rising of itself. It was
-  mended when the notes were written again, and reads: "When I saw the
-  mistake, I was upset; I wanted to defend the original plan, and I felt
-  that the working was broken for departing from it."
 
-### C. Each note bears on its station
+### C. Each finding bears on its station
 
-A note says what of the working it was observed against: its archetype,
-its statement, its face, its song, or its place in the Wheel. The link is
-stated as the observer's own, a correspondence they noticed, with its
-cause unspoken. The notes hold the episodes that bear on the working,
-each by the link it truly had. An occasion told more coarsely, for
-privacy or for brevity, keeps what the episode was about, so that its
-link still reads: the names go, and the matter stays wherever telling
-it is safe.
+A finding is of the working: its archetype, its statement, its face, its
+song, its place in the Wheel, or what it names in the world. The link is the
+observer's own, a correspondence they noticed, with its cause unspoken. A
+case from life told more broadly, for privacy, keeps what it was about, so
+that its link still reads: the names go, and the matter stays wherever
+telling it is safe.
 
-The song stands in that list by the operator's decision of 4 December
-2026, which adds it to the four that the decision of 3 December named: a
-song is crafted together with its working, so an observation that bears on
-the song is a real one, and stands with the rest.
-
+- Reason for the song: the operator's decision of 4 December 2026: a song
+  is crafted together with its working, so an observation that bears on the
+  song is a real one, and stands with the rest.
+- Reason for the matter kept in a broader telling: the operator's decision
+  of 18 December 2026, for the reason given under clause A: the public
+  record keeps what the wear held.
 - Fails: Perfusion's last paragraph, as it stood before its re-pass of
   voice, which opened: "In an unrelated stretch of work". It was cut in
   that re-pass.
-- Passes: Cupel: "I found myself performing the exact operation of the
-  archetype".
-- The matter kept in a coarser telling stands by the operator's decision
-  of 18 December 2026, for the reason given under clause A: the public
-  record keeps what the wear held.
-- Passes, for the coarser telling: Azimuth: "In a design session on how
+- Passes, for the broader telling: Azimuth: "In a design session on how
   the Wheel's songs are made, I set aside preserving existing idioms".
-- Fails, made up, for the coarser telling: "In a meeting about work",
+- Fails, made up, for the broader telling: "In a meeting about work",
   where the meeting was on the mix of the working's song.
-
-This clause stands beside the rule that the notes end at the
-observation. The line between them: the observer says that a thing stood
-out against the working, and whether the working produced it stays
-unspoken.
 
 ### D. Substance over count
 
 A note holds more than that the face or the song pleased, and more than
-the Morphology holds. A wear with little to observe gets a short section,
-and a nil result is recorded as one. A nil result is an observation: an
-absence noticed against an expectation or a baseline. The Field notes
-stand where a wear leaves an observation that these clauses admit, and
-where it leaves none, the entry goes without the section.
+the Morphology holds. A wear with little to report gets a short section,
+and a nil result is recorded as one, against what had been expected where
+the observer said it. The Field notes stand where a wear leaves a finding
+that these clauses admit, and where it leaves none, the entry goes without
+the section.
 
 The song stands beside the face by the operator's decision of 5 December
 2026: the face and the song are both the sigil, so what holds of the face

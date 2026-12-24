@@ -30,20 +30,17 @@ what the working names.
 
 For a Reflection and a Field note, the block labeled `recording` is the
 observer speaking for the record, in whatever voice the moment gives. A
-recording does a different job from a published note, and it is never
-published. The block labeled with the section's name is what the site
-says of it. One Field note has a `fails` block as well: a telling of that
-note that does not stop.
+recording does a different job from a published text, and it is never
+published. The block labeled with the section's name is what the site says
+of it.
 
 What a pair teaches lies between its blocks: what was kept, what was cut,
 and what was reworded. The pairs here are built so that a passage holds
-nothing its recording lacks. A note rests on what was observed (clause
-8), and the recording is where that stands; so no passage here supplies
-an occasion, a condition, a baseline, a doubt, or a reading that its
-recording does not hold.
+nothing its recording lacks: no passage here supplies a condition, a
+doubt, or a reading that its recording does not hold (clause 8).
 
 A passage is no template. Its length, its order of sentences, and its
-turns of phrase belong to its occasion. A note written to the skeleton of
+turns of phrase belong to its occasion. A text written to the skeleton of
 a passage here has copied the wrong thing.
 
 ## Gnomon
@@ -211,10 +208,7 @@ it is the tip of the fixed hand, the place of looking.
 
 ### Field notes
 
-Four episodes. In an entry they are the section's four paragraphs, in this
-order.
-
-#### At first sight
+One finding of a wear, as one paragraph of the section.
 
 ```recording
 First look at it on the wrist, honestly my stomach dropped, I thought it
@@ -225,161 +219,25 @@ that moves. It's beautiful though, I keep staring at the brass.
 ```
 
 ```field-notes
-At first sight on the wrist, I took Gnomon for a fault. The hand was not
-moving, my stomach dropped, and I thought the watch was broken; I tapped
-the screen before I saw the ring of hours creeping under the hand. I knew
-the design, and had still expected the hand to be the part that moves.
+The one hand on Gnomon's dial stands still. It is fixed at twelve, and the
+ring of hours creeps beneath it. At first sight my stomach dropped, and I
+took the watch for broken and tapped the screen. I knew the design, and I
+found that I had still expected the hand to be the part that moves.
 ```
 
-- The note gives its occasion, what was noticed, and what it was noticed
-  against, which here is an expectation (clause A).
-- "I took Gnomon for a fault" and "I thought the watch was broken" state
-  as the observer's own what the recording thought, where "Gnomon read as
-  a fault" would lay a seeming over it; the drop in the stomach is told
-  plainly, where it happened (clause B).
-- "I designed the thing" becomes "I knew the design": the "I" of a note
-  witnesses, and the design stands as known (clause 3).
-- Cut: "It's beautiful though", which says only that the face pleased
-  (clause D).
-
-#### A call
-
-```recording
-Ugh, okay. So he finally called tonight, the one I've been dodging for
-like three weeks, and of course it's when I'm wrecked, four hours of sleep
-and nothing to eat since noon. I looked at the watch right before I picked
-up, just for the time, and there's that one hand sitting there like it
-does. Anyway. He starts in on the money again and I can feel it, chest
-goes tight, I'm already writing my comeback in my head, the whole speech.
-And then something weird happened, the room sort of pulled back? Like I
-was standing behind my own head. I could hear both of us like it was just
-noise in a room. Only a few seconds. And I just didn't say the speech. It
-was still there, I just didn't say it. We got off the phone without a
-fight, which never happens with him. I honestly think the watch did that.
-I mean, I can't know that. This working is really doing something, I feel
-so much steadier. Later I was thinking the hand that doesn't move is
-exactly like that stepping-back thing. Maybe this whole thing with him is
-finally shifting.
-```
-
-```field-notes
-A call came that I had been avoiding for some weeks. I had slept four
-hours and had not eaten since noon. Before answering I looked
-at the dial, for the time, and its one hand stood where it stands. On the
-call the familiar sequence began: my chest tightened, and I was already
-composing a retort. Then the room pulled back, as if I were standing a
-step behind my own head, and for some seconds I heard both voices, the
-caller's and mine, as sounds in a room. The retort was still there, and I
-did not speak it. The call ended without the quarrel that these calls
-have always held. Later I saw the likeness between the hand that does not
-move and that step back. Whether the one had anything to do with the
-other, I cannot know.
-```
-
-- The short night and the missed meal stand where the episode opens, as
-  part of its occasion, and every line of the note is about the wear.
-- The tightening and the retort are the observer's, told in the order
-  they came, with the observer as their subject (clause B).
-- The room pulling back is told whole, as it was felt. "Sort of" is
-  dropped, since it weakens whether it happened, and so is "weird"; the
-  recording's likeness, "like I was standing behind my own head", stays,
-  since it is what the moment was (clause B, and clause 4: an impression
-  is told as felt).
-- "Without the quarrel that these calls have always held" is the baseline
-  (clause A).
-- The likeness is stated as the observer's own (clause C). "The watch did
-  that" claims a cause, and is cut (the rule that the notes end at the
-  observation).
-- "I cannot know" is the recording's own "I can't know that", and is kept
-  (clause 7). Had the recording held no such doubt, the note would end a
-  sentence sooner.
-- Cut: who called and what the quarrel is about (the rule that private
-  detail stays with the practice); "so much steadier", a verdict (clause A); and
-  "finally shifting", which judges whether the working helped (clause 4).
-
-#### A box
-
-```recording
-So this is weird. I'm at my aunt's and she hands me a box of my
-grandfather's stuff, nobody's opened it in like twenty years, and in it
-there's a brass pocket sundial. With a little folding gnomon. I didn't
-even know we had one. And I'm literally wearing Gnomon. I got chills when
-I opened the lid. It's a sign, right? Like the universe is telling me I'm
-on the right track with this one. She said he carried it in the war.
-```
-
-```field-notes
-While I was wearing Gnomon, a box of old family things was handed to me,
-unopened for some twenty years. In it was a brass pocket sundial with a
-folding gnomon. I had not known that the family owned one. I felt a chill
-as I opened the lid. I took the coincidence of the object with the working
-on my wrist for a synchronicity.
-```
-
-- A synchronicity is told as one: the two things that coincided, and that
-  the observer took their coincidence so (clause C). "A sign" becomes "a
-  synchronicity", a name that claims no sender.
-- The chill is told plainly, where it happened, with the observer as the
-  subject of the feeling (clause B).
-- Cut: "the universe is telling me I'm on the right track", which claims a
-  cause (the rule that the notes end at the observation); and the aunt,
-  the grandfather, and the war (the rule that private detail stays with
-  the practice).
-
-#### In the drafting
-
-```recording
-Funny thing while I was writing up the entry. I had like nine drafts of it
-open and every time I changed a word in one I'd go and redo all the
-others, round and round. Then at some point I just pinned the statement at
-the top of the page and stopped touching it and checked every sentence
-against it. Done in an hour. Only afterward I went, huh, that's the
-gnomon. One fixed thing, everything else read against it. So the working
-is literally teaching me how to work.
-```
-
-```fails
-While I was drafting the entry, nine versions of its text stood open at
-once, and each change of a word in one set me to revising the others. At
-some point I set the statement at the head of the page, left it unaltered,
-and read each sentence against it. The drafts were settled within the
-hour. Only afterward did I see the likeness to the gnomon: one thing held
-fixed, and the rest read against it. The working had turned upon the craft
-itself, and this was its first fruit. Held fixed, a statement steadies
-everything written under it, and the archetype teaches by exactly this
-demonstration: what does not move is what makes the rest legible.
-```
-
-```field-notes
-While I was drafting the entry, nine versions of its text stood open at
-once, and each change of a word in one set me to revising the others. At
-some point I set the statement at the head of the page, left it unaltered,
-and read each sentence against it. The drafts were settled within the
-hour. Only afterward did I see the likeness to the gnomon: one thing held
-fixed, and the rest read against it.
-```
-
-- The passage is the failing telling with its last two sentences cut, and
-  nothing else is changed. A note that runs on is very often mended by a
-  cut alone.
-- The sentences cut hold a cause, "its first fruit" (the rule that the
-  notes end at the observation); an effect, "steadies" (clause 4); and a doctrine put
-  generally, with no occasion (clause A).
-- "Only afterward" carries when the likeness was seen, in the prose, and
-  every line is about the wear.
-- The note names what of the working it bears on, the gnomon, and states
-  the link as the observer's own (clause C). "The working is literally
-  teaching me how to work" claims a cause, and is cut.
-
-Four of these five notes, Fathom's among them, end on the thing noticed.
-One ends by saying what is not known, because its recording says so.
-Neither ending is a form to repeat.
+- The still hand comes first, since it is the thing found, and what anyone
+  could check of the face is stated flat (clause B).
+- "I took the watch for broken" tells a first reading as the observer's own,
+  and "I found that I had still expected" tells the finding as theirs, as
+  sure as they were (clauses A and B).
+- "I designed the thing" becomes "I knew the design", since the making is
+  the Morphology's.
+- Cut: "it's beautiful", and the brass (clause D).
 
 ## Fathom
 
 A made-up working, the first of the same sequence. It names depth
-sounded, and takes its figure from a tradition of practice. A wear with
-little to observe gets a short section of Field notes.
+sounded, and takes its figure from a tradition of practice.
 
 ### Operational synthesis
 
@@ -427,27 +285,3 @@ It opens its sequence of three, and Lodestar and Gnomon follow it.
 - "The sounding is the working's" declares the step where it is made,
   from a seat in the body to a state of attention (clause 9, and the
   clause on the Operational synthesis).
-
-### Field notes
-
-```recording
-Not much to report on Fathom, honestly. Wore it for a few days, liked it,
-the blue is really nice. It's the depth one, so I thought it'd bring up
-heavy stuff, deep feelings, I was kind of braced for it. Nothing. Totally
-ordinary. Had a dentist appointment, that was fine. I guess the one thing
-is I noticed I kept checking for something to happen. Maybe it's working
-on a level I can't see yet.
-```
-
-```field-notes
-The wear held no event. I had expected that a working of depth would bring
-heavy feeling up, and I was braced for it. None came. The one thing I
-noticed was the checking: I kept looking for something to happen.
-```
-
-- A nil result is recorded as one (clauses 7 and D), against what the
-  observer had expected (clause A).
-- Cut: "liked it, the blue is really nice" (clause D); the dentist, an
-  episode with no link to the working (clause C);
-  "a few days", the length of the wear (clause 10); and "maybe it's
-  working on a level I can't see yet", an effect supposed (clause 4).

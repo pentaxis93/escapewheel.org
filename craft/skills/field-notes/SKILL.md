@@ -14,8 +14,8 @@ Two texts, one act, two files. Each is its own text, in its own file.
 This is the interview's second half: `wear-interview` gathers, and this
 skill writes, in the same circle, going straight on from the gathering
 to the writing.
-It reads the wear from the folder and makes its own list of episodes, so
-that a later circle can write what an earlier one gathered.
+It reads the wear from the folder, so that a later circle can write what
+an earlier one gathered.
 
 Before anything is written, the circle holds the site's voice reference
 and its companion. The opening reads them for an interview and for the
@@ -23,8 +23,7 @@ re-pass. Where the circle does not hold them, read them now, from the
 craft's own copy in the circle's checkout of it, at
 `.agents/escapewheel.org/craft/voice/voice.md`: its stance, its general clauses, and its
 section for the Field notes; and with it its companion, at
-`.agents/escapewheel.org/craft/voice/voice-passages.md`, for its passages of the Field
-notes. The writing needs both.
+`.agents/escapewheel.org/craft/voice/voice-passages.md`.
 
 Where they still cannot be read, the writing waits for them: say so in
 one line, and ask the operator to choose: to wait for them, or to leave
@@ -42,7 +41,11 @@ is.
 A file in `notes/` whose name ends `-reading.md` is a reading: the circle's,
 not the operator's. The private Field Notes record a reading where it fell,
 as the circle's. The public Field notes draw on a reading only through
-what the operator said of it: what it did for them, in their words.
+what the operator said of it, in their words.
+
+Where a record says that the operator withdrew an observation, the private
+Field Notes keep it with the withdrawal beside it, and the public Field
+notes leave it out.
 
 ## 1. The private Field Notes
 
@@ -56,20 +59,20 @@ close of the wear and its date: `The wear closed on <date>.`, the date
 ## 2. The public Field notes
 
 Load `archetypal-invocation`'s `references/site_entry_standard.md`, then
-write `workings/<number>-<name>/entry/field-notes.md` by the rule and in
-the order below, and by the common reference's rules on dates, register,
-ceremony and privacy.
+write `workings/<number>-<name>/entry/field-notes.md` as below, by the
+common reference's rules on dates, register, ceremony and privacy.
 
-They are worded by `field-notes-voice`, fresh from the sources.
+They are written by `field-notes-voice`, fresh from the sources.
 `private-field-notes.md` keeps its own words, and `entry/` is written
 apart from it, by the voice.
 
 ### The voice
 
 The voice is the site's: the section for the Field notes in the voice
-reference, with its clauses A to D, and the general clauses. This skill
-chooses what is written, by the order below; `field-notes-voice` words
-it, filters it, and reads it twice before the showing. Load it now.
+reference, with its clauses A to D, and the general clauses.
+`field-notes-voice` finds the findings in the sources, orders them, words
+them, keeps out what stays private, and reads the text back before the
+showing. Load it now.
 
 Where it cannot be loaded, the circle's craft lacks it: after an
 interview of a working not published, write the private Field Notes and
@@ -79,49 +82,33 @@ leave the folder as it stands. Say in one line that the craft's skill
 will have it. A working at `interviewed` is
 then taken up by "field notes", and a published one by its re-pass.
 
-### The writing, in order
+### The writing
 
-Two of the reference's clauses choose what is written before any of it is
-worded, so the clauses are applied in this order.
-
-1. From the sources, list the episodes of the wear, with each absence
-   or miss the operator noticed among them, and each pondering of the
-   working, which clause A takes for its own occasion.
-2. By clause C, find for each what of the working the operator said it
-   bore on. The link is in the operator's words, in an observation or an
-   interview answer, and those words alone supply it.
-   `intent.md`, the crafting notes, and the song's notes make clear what
-   the operator meant, and no more: the bearing a public note states
-   names only what the public entry holds, which is the archetype, the
-   locked statement, the face as it is seen, the song as it is heard, and
-   the place in the Wheel. How a face charges or releases, a cue
-   pointed out at delivery, and a candidate set aside stay in the
-   private record. For a working that answers, whose wear is a pair, a note
-   bears on the song, alone or as heard with the face it answers, or on the
-   statement, the archetype, or the place, and that face is shown as its own
-   published entry shows it. An episode with a stated link goes on; set
-   aside the rest.
-3. By clause D, set aside an episode that says only that the face pleased,
-   or that holds only what the Morphology holds.
-4. Hand what remains to `field-notes-voice`: each episode, what of the
-   working it bore on, and the operator's own words for it. It writes
-   `entry/field-notes.md` and says what it held back.
-5. Where nothing is written, tell three cases apart.
-   - The wear held nothing to observe, and the sources say so. Hand the
-     nil result to `field-notes-voice`, which words it in a line.
-   - There were episodes, and each was set aside for want of an occasion
-     or of a stated bearing. That is missing material: the private Field
-     Notes alone are written, where this act writes them, holding every
-     episode, and the public text waits for the material. The interview has by then
-     asked what it could; the showing says which episodes were set
-     aside, and why.
-   - There were episodes, none is left to write, and at least one was
-     set aside by clause D or stood and was held back by
-     `field-notes-voice`. The wear held something, which a nil result
-     would deny, so the entry goes without the section, as clause D says
-     of a wear that leaves no observation the clauses admit. The
-     showing says which episodes were set aside, by which clause, and
-     what the voice held back, by kind.
+1. Give `field-notes-voice` the sources whole, and with them the working's
+   published entry, or what stands in `entry/` where there is none yet, and
+   the published entry of each working the operator compared it with, and,
+   for a working that answers, of the face it answers. The evidence of a finding is taken from those pages. `intent.md`, the
+   crafting notes, and the song's notes make clear what the operator meant,
+   and no more: how a face charges or releases, a cue pointed out at
+   delivery, and a candidate set aside stay in the private record.
+2. For a working that answers, whose wear is a pair, a finding bears on the
+   song, alone or as heard with the face it answers, or on the statement,
+   the archetype, the place, or what it names in the world, and that face is
+   shown as its own published entry shows it.
+3. It writes `entry/field-notes.md`, and says what it left out and why.
+4. Where nothing is written, tell three cases apart.
+   - The wear held nothing to find, and the sources say so. That nil
+     result is written, in a line or a short paragraph.
+   - The operator noticed things, and none came with what it bore on or
+     rested on. That is missing material: the private Field Notes alone are
+     written, where this act writes them, holding everything, and the public
+     text waits for the material. The interview has by then asked what it
+     could; the showing says what was set aside, and why.
+   - There was a finding, and the whole of it was held back, or was only
+     that the face or the song pleased. A nil result would deny it, so the
+     entry goes without the section, as clause D says, and an earlier
+     `entry/field-notes.md` is removed. The showing says what was held back,
+     by kind.
 
 The section holds what the wear gave, whole and unpadded.
 
@@ -133,10 +120,9 @@ does, with the date the private notes give.
 
 ## 4. The readings
 
-`field-notes-voice` reads the public text twice before the showing, as a
-stranger and as someone who knows the operator, and fixes what fails.
-Wherever the text changes after, it is changed by `field-notes-voice`,
-which reads it both ways again.
+`field-notes-voice` reads the public text back before the showing, by its
+step 5, and fixes what fails. Wherever the text changes after, it is
+changed by `field-notes-voice`, which reads it back again.
 
 ## 5. Seal the act, and show the operator what will be public
 
@@ -151,9 +137,9 @@ say that this is the text the entry will publish. They read it as it is
 written. The writing can end here. Publication waits for their explicit
 close in section 6.
 
-Say also, here in the circle and nowhere else, which episodes you set
-aside and by which clause, and what `field-notes-voice` held back, by
-kind. The private Field Notes hold every episode, so nothing is lost: the
+Say also, here in the circle and nowhere else, what
+`field-notes-voice` left out, and why, and what it held back as private,
+by kind. The private Field Notes hold everything, so nothing is lost: the
 operator learns what the public text omits and why, and can say where the
 choosing or the voice judged wrongly. This stays in the circle, and
 `entry/` holds the public text alone.
@@ -162,8 +148,11 @@ Anything they add there of the wear is a source. Before the text changes,
 append it as spoken to the day's file in `interviews/`, making the file
 where a re-pass has none, under a line saying that it was said at the
 showing. Their word there that the wear held nothing is such a source, and
-the nil result is then written from it. A request to reword is carried
-out, and only what they add of the wear is recorded.
+the nil result is then written from it. So is a word that withdraws an
+observation: it is recorded there, and the observation leaves the public
+text. Where this act writes `private-field-notes.md`, a line beside the
+observation says that it was withdrawn, and when. A request to reword is carried out, and only what they add
+of the wear is recorded.
 
 **A release.** The operator may release what was held back by saying how
 it may be told, and narrow or lift a mark of confidence by their word.
@@ -179,9 +168,9 @@ in one line which clause held the rest. The clauses are the operator's
 own decisions, and each stands until they decide to change it, as a
 decision of its own.
 
-Then have `field-notes-voice` make the change and read it both ways
+Then have `field-notes-voice` make the change and read the text back
 again, and commit and push. Show the changed text whole, and say that it
-was read both ways again.
+was read back again.
 
 ## The field notes, again
 
@@ -199,22 +188,21 @@ skill.
   working older than the circle has no `notes/`: its source is its
   `private-field-notes.md`, read as the raw record of the wear, and with
   it every file in `interviews/`, where an interview has been recorded
-  since. `field-notes-voice`'s filter and its
-  readings apply to the private record as to any source: the public text
-  is written from what happened, in the voice's own words, and the
+  since. `field-notes-voice` treats the private record as any source: the
+  public text is written from what it tells, in the voice's own words, and the
   private text's words stay in it.
 - **Write** `entry/field-notes.md` alone, making `entry/` where the folder
-  has none, by the rule and the order of section 2. Leave
+  has none, by section 2. Leave
   `private-field-notes.md`, `wear_closed`, and the stage as they are.
-- **Where material is missing,** do as step 5 of the writing says, and
+- **Where material is missing,** do as step 4 of the writing says, and
   the showing says what was set aside. Where the operator says
   "interview", load `wear-interview`, which the act calls for from that
   moment, and read, before the first question, what the opening gives an
   interview of a published working and this circle has not yet read. Then
   interview in this circle, and write again from what it gathered.
-- **End** as sections 4 and 5 do: the two readings, then the text shown
-  to the operator whole, with what was set aside and what the voice held
-  back. The commit is:
+- **End** as sections 4 and 5 do: the text read back, then shown to the
+  operator whole, with what was left out and what was held back. The commit
+  is:
 
   ```bash
   git add workings/<number>-<name>
