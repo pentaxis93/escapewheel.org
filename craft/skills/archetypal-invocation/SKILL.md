@@ -133,21 +133,23 @@ git grep -h '^thread = ' -- 'workings/*/working.toml'
 ```
 
 Write `thread` and `stage` above every table, then commit that file alone,
-and see that no other folder holds the number:
+and see that no number is held twice:
 
 ```bash
 git add workings/<casting>/working.toml
 git commit -m "Number <casting> on the Thread" -- workings/<casting>/working.toml
-git grep -l '^thread = <k>$' HEAD -- 'workings/*/working.toml'
+git grep -h '^thread = ' HEAD -- 'workings/*/working.toml' | sort | uniq -d
 ```
 
-The check prints one file. Where it prints more, another session gave the
-same number at the same time, in this working copy or another. The working
-whose number was committed later in `git log` gives way: it takes the number
-after the highest, commits it the same way in a commit of its own, which
-leaves the other session's commit whole, and checks again.
+The check prints nothing. It reads every working's number, since a push also
+carries another working's number that waits for one. Where it prints a number,
+two workings hold it, given by sessions in this working copy or another, and
+`git grep -l '^thread = <k>$' HEAD -- 'workings/*/working.toml'` names them.
+The one whose number was committed later in `git log` gives way: it takes the
+number after the highest, commits it the same way in a commit of its own,
+which leaves the other session's commit whole, and checks again.
 
-Push once the check prints one file, before anything else names the number:
+Push once the check prints nothing, before anything else names the number:
 
 ```bash
 git push

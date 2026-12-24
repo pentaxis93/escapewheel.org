@@ -6,4 +6,4 @@ WARM gathers the bodily constituents that yogic and Ayurvedic texts assign to *u
 
 TO THE WORLD supplies Udāna's upward-and-outward vector and holds three readings at once: an affectionate disposition toward existence, a quiet growing fondness for the world ("warming to" it), and availability to whatever makes contact, as a living body is warm to the touch. Spoken aloud, WISH, WARM, and WORLD each gather the lips into a rounded consonant and open outward.
 
-Within the chord of Udāna, Thermal's BUOYANT EXPRESSION names unforced lift into voice, and Camber's THE BODY EAGER names gathered readiness to move. WARM TO THE WORLD names the tenderness of that outward movement, answering Cradle's HELD CLOSE BY THE EARTH across the vertical axis of Pass 1.
+Within the chord of Udāna, Thermal's BUOYANT EXPRESSION names unforced lift into voice, and Camber's THE BODY EAGER names gathered readiness to move. WARM TO THE WORLD names the tenderness of that outward movement, answering Cradle's HELD CLOSE BY THE EARTH across the vertical axis of the *vāyus*.

@@ -352,6 +352,13 @@ class Cutover(unittest.TestCase):
         out = self.refused(change, "/wheel/hub/index.md#pass-1-the-body: missing from the twin")
         self.assertNotIn("the-apex", out)
 
+    def test_a_group_that_is_a_heading_stands_before_its_stations(self):
+        def change(files):
+            twin = files["wheel/hub/index.md"].replace("## The apex\n\n", "")
+            line = '- <a id="banishing"></a>banishing\n'
+            files["wheel/hub/index.md"] = twin.replace(line, f"{line}\n## The apex\n\n")
+        self.refused(change, "/wheel/hub/index.md#the-apex: leads to prana")
+
     def test_the_feed_keeps_ids_instants_and_order(self):
         def change(files):
             files["feed.xml"] = feed([
@@ -453,6 +460,13 @@ class Cutover(unittest.TestCase):
                 'data-former="/entries/1-ember/"', 'data-old="/entries/1-ember/"')
         self.refused(change, "/statistics/: /entries/0-squall/ is counted in the rows []",
                      "/statistics/: /entries/1-ember/ is counted in the rows []")
+
+    def test_a_former_address_is_not_one_of_the_rows_own(self):
+        def change(files):
+            files["statistics/index.html"] = files["statistics/index.html"].replace(
+                'data-addresses="/entries/squall/" data-former="/entries/0-squall/"',
+                'data-addresses="/entries/squall/ /entries/0-squall/"')
+        self.refused(change, "/statistics/: /entries/0-squall/ is counted in the rows []")
 
     def test_it_lists_the_files_it_reads(self):
         listing = self.top / "read.txt"

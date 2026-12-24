@@ -49,18 +49,20 @@ The shelf also holds two classic texts of yin and yang.
 
 ## Pass 2 · Alchemy {#pass-2-alchemy}
 
-The three stations of clearing in this pass, Calcination, Dissolution, and
-Separation, rest on Martin Ruland's *A Lexicon of Alchemy* in Arthur Edward
-Waite's translation, as do four terms of the glossary:
-[Athanor](/glossary/#athanor), [Cupel](/glossary/#cupel),
+The seven stations of this pass, Calcination, Dissolution, Separation,
+Conjunction, Fermentation, Distillation, and Coagulation, rest on Martin
+Ruland's *A Lexicon of Alchemy* in Arthur Edward Waite's translation, as do
+five terms of the glossary: [Athanor](/glossary/#athanor),
+[Coagula](/glossary/#coagula), [Cupel](/glossary/#cupel),
 [Solve](/glossary/#solve), and [Vessel](/glossary/#vessel). The translation was
 privately issued in London in 1893, and John M. Watkins brought out its
 [first public edition](https://wellcomecollection.org/works/uf4hsw7u) in 1964.
 The library holds none of its words, since it has not been established that it
 is out of copyright in the United States. The passages are the entries Athanor,
 Balneum Maris or Mariae, Calcinatio, Catillus Cinereus, Coadunatio,
-Crucibulum, Fulmen, Liquefactio, Segregatio, Separatio Elementorum, and Solutio
-Diakrisis, with Convert and Vase in the Supplement printed with the
+Coagulation, Crucibulum, Destillatio, Distillatio, Fermentatio, Fermentum,
+Fulmen, Liquefactio, Segregatio, Separatio Elementorum, and Solutio Diakrisis,
+with Convert and Vase in the Supplement printed with the
 translation.
 
 The five stations of charging in this pass, Prāṇa, Apāna, Samāna, Udāna, and

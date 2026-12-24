@@ -121,6 +121,14 @@ fn an_answers_address_holds_plain_letters() {
         s.path(),
         &format!("entries/{slug}: an address holds the letters a to z"),
     );
+    // A directory already in plain letters is told the same, not only to take
+    // the name's letters.
+    let entries = s.path().join("entries");
+    std::fs::rename(entries.join(&slug), entries.join("fluss")).unwrap();
+    has(
+        s.path(),
+        "entries/fluss: an address holds the letters a to z",
+    );
 }
 
 #[test]

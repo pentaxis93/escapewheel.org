@@ -35,6 +35,8 @@ STATION = re.compile(r"/wheel/stations/([^/#?]+)/")
 NAMED_ANCHOR = re.compile(r'<a id="([^"]+)"></a>')
 MARKDOWN_LINK = re.compile(r"\]\(([^)\s]+)\)")
 MARKDOWN_HEADING = re.compile(r"^#+ +(.+?) *$", re.MULTILINE)
+# Both in the order they stand: a group may be an anchor or a heading.
+TWIN_MARK = re.compile(f"{NAMED_ANCHOR.pattern}|{MARKDOWN_HEADING.pattern}", re.MULTILINE)
 
 # The one pass that is split. Its old bookmark leads to the vāyus, by the
 # design's decision; the other half of the old pass is Alchemy. Every other
@@ -61,7 +63,7 @@ class Page(HTMLParser):
         self.scripts = []
         self.ids = []
         self.marks = []  # ("id" | "href", value) within <main>, in order
-        self.rows = []  # each Statistics row: its addresses, every word, its ids
+        self.rows = []  # each Statistics row: its addresses, its former one, its ids
         self.cards = []
         self.in_row = False
         self.in_main = False
@@ -93,7 +95,7 @@ class Page(HTMLParser):
         if tag == "tr" and "data-addresses" in a:
             # site/statistics.js reads a former address as the whole value.
             addresses = a["data-addresses"].split()
-            self.rows.append((addresses, [*addresses, a.get("data-former", "")], []))
+            self.rows.append((addresses, a.get("data-former", ""), []))
             self.in_row = True
         if self.in_row and "id" in a:
             self.rows[-1][2].append(a["id"])
@@ -527,9 +529,10 @@ def compare_page(site, origin, record, problems):
     for one in dict.fromkeys([*record["twin_bookmarks"], *record["groups"]]):
         if one not in named and one not in headings:
             problems.append(f"{twin_of(path)}#{one}: missing from the twin")
+    marks = [found[1] or anchor(found[2]) for found in TWIN_MARK.finditer(twin)]
     for group, may_lead_to in record["groups"].items():
-        if group in named:
-            after = named[named.index(group) + 1:]
+        if group in marks:
+            after = marks[marks.index(group) + 1:]
             first = next((slug for slug in after if slug in stations), "no station")
             if first not in may_lead_to:
                 problems.append(f"{twin_of(path)}#{group}: leads to {first}, "
@@ -608,8 +611,8 @@ def compare_indexes(site, manifest, moved, problems):
         problems.append("/statistics/: missing from the render")
         return
     for old, new in moved:
-        rows = [addresses[0] for addresses, words, _ in statistics.rows
-                if addresses and old in words]
+        rows = [addresses[0] for addresses, former, _ in statistics.rows
+                if addresses and old == former]
         if rows != [new]:
             problems.append(f"/statistics/: {old} is counted in the rows {rows}, not in {new}'s alone")
     for record in [*manifest["entries"], *manifest["stations"]]:

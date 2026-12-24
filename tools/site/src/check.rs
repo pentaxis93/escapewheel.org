@@ -590,7 +590,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
                 "{at}: the directory must be named {named}, by its {by}"
             ));
         }
-        if entry.face().is_none() && !face_name(&entry.slug) {
+        if entry.face().is_none() && !(face_name(&named) && face_name(&entry.slug)) {
             problems.push(format!(
                 "{at}: an address holds the letters a to z, digits, and hyphens alone"
             ));
