@@ -109,7 +109,7 @@ station's slug, as `AGENTS.md` lays them out: `separation`, then
 every skill means that casting's folder. Take the casting's station from
 `station` in its `working.toml`, and its number on the Thread from `thread`
 there, never from the folder's name: a slug may itself hold a hyphen, and
-the number after it counts that station's castings alone. A casting whose
+the number after it only tells that station's folders apart. A casting whose
 station has no name yet stands under a neutral handle, by step 4.
 
 **A working cast again.** A published casting admits the re-pass, an interview,
@@ -356,15 +356,19 @@ git commit -m "Lay the ground of <casting>"
 
 **The folder of a working that answers.** Where the answering build is a
 new one, make its folder now. Its name is the next one free in the series
-of the folder of the working it answers (`0-banishing-4` after
-`0-banishing-3`), and this is its `working.toml`:
+of the folder of the working it answers (`banishing-4` after
+`banishing-3`), and this is its `working.toml`:
 
 ```toml
-number = <the answered working's number>
+station = "<the answered working's station, as its working.toml gives it>"
 working = "<the answered working's name, as its working.toml gives it>"
 stage = "forming"
 answers = "<the face's name, as `face` in the answered working's working.toml gives it>"
 ```
+
+Where the answered working's record says that its station is not known, this
+one says the same in the same way. It holds no `thread`: it is numbered on
+the Thread as a working of its own when its song is kept.
 
 Write its `intent.md` with two things alone: the locked statement, and one
 line that names the working it answers by its folder and its face.

@@ -643,10 +643,9 @@ step the folder shows it reached.
      line, to be transmuted.
    - *The title as an address.* Make its directory by the rule
      `references/youtube-package.md` gives for a face's name. It is the
-     working's own when it differs from the directory, taken without its
-     number, of every published entry, of every working's face, and of
-     every other working that answers. A title already taken goes back to
-     the renderer.
+     working's own when it differs from the directory of every published
+     entry, of every working's face, and of every other working that
+     answers. A title already taken goes back to the renderer.
 
    Whatever goes back is mended in the plan `song-notes.md` holds as well,
    whole, since a cast taken up later sends what the notes hold. Read the
@@ -675,10 +674,11 @@ each of these that is due, and leave what already stands.
   step 4.
   A text that tells of it is mended before it is committed or sent.
 - **`built`.** At the first gathering that finds the song's audio kept
-  while the stage is `forming`, write `tags`, `stage = "built"`, and
-  `[song]` whole in `working.toml`, the keys above every table. This is
-  the one write that takes the stage out of `forming`; every later
-  gathering keeps the stage. The tags are those of the entry it answers, as
+  while the stage is `forming`, write `tags`, `stage = "built"`, `thread`,
+  and `[song]` whole in `working.toml`, the keys above every table. This is
+  the one write that takes the stage out of `forming`, so it numbers the
+  working, by *The working's number on the Thread*; every later gathering
+  keeps the stage and the number. The tags are those of the entry it answers, as
   its `entry.toml` in the circle's checkout of escapewheel.org gives them,
   since they describe the wish, and the wish is taken over.
 - **The cover, YouTube's choices, and the package.** Write `[song.cover]`
