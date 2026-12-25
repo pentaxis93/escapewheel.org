@@ -79,6 +79,7 @@ Bring `stage` in `working.toml` true:
 | --- | --- |
 | the validated face and its rule checked out for the first time | `built` |
 | the song of a working that answers was kept for the first time | `built` |
+| GitHub is back, and either one, kept in an earlier circle, still stands at `forming` | `built` |
 | the face was put on, or a first observation was noted | `wearing` |
 | an interview was recorded, of a working not published | `interviewed` |
 | a published working was interviewed, or its field notes were written again | unchanged: `published` |
