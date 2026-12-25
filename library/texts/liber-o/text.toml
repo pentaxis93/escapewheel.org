@@ -1,0 +1,15 @@
+title = "Liber O vel Manus et Sagittae sub figura VI"
+author = "Aleister Crowley"
+edition = "The Equinox, vol. I, no. 2, London: Simpkin, Marshall, Hamilton, Kent & Co. Ltd., September 1909, pp. 11–30, its first printing"
+source = "https://keepsilence.org/the-equinox/"
+held = "The whole work, with its plate, The Signs of the Grades, and its diagrams, read against the page images. Running heads, page numbers, and the printer’s signature are left out. The Hebrew keeps the printing’s points. In the word Ararita its letters stand apart as printed, and the dot at the upper left of each Alef is given as a holam."
+license = "public-domain"
+basis = "It was published in London in 1909, so it is out of copyright in the United States, as published before 1931. Aleister Crowley lived from 1875 to 1947, so it is also out of copyright under a term of life plus 70 years. The photographs in the plate are credited, among the number’s advertisements, to a firm, Dover Street Studios, 38 Dover Street, and the number names no photographer. They are taken as a work of unknown authorship, whose term runs 70 years from publication and so ended with 1979."
+checked = 2026-12-25
+# Fetched 2026-12-20 and again 2026-12-25, the scan: https://keepsilence.org/the-equinox/1.2/liber-o_low.pdf
+#   SHA-256 48d6df9b9f0c7d139a470b8c163685a4cc8bdee8d3957b213fcc1ec5b6e9b154, 3423219 bytes
+#   Its page 22 is the scanning project's own page and is not part of the work.
+# Fetched 2026-12-25, the number's list of its one plate: https://keepsilence.org/the-equinox/1.2/cover-title-and-contents_low.pdf
+#   SHA-256 21c4a572a8936134a030b03318b180b42b5eccca150d6be6685336e2905adfc2, 1139492 bytes
+# Fetched 2026-12-25, the number's advertisements, with the studio's notice: https://keepsilence.org/the-equinox/1.2/advertisements_low.pdf
+#   SHA-256 59e94a646e62837d956ad85853ec21ea8182aa39cfd700645eab77fce41927ee, 2385428 bytes

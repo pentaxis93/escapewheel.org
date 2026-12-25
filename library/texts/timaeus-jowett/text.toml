@@ -1,0 +1,11 @@
+title = "Timaeus"
+author = "Plato"
+translator = "Benjamin Jowett"
+edition = "The Dialogues of Plato, third edition, vol. III, New York: Macmillan and Co., and London, 1892"
+source = "https://archive.org/details/dialoguesofplat03plat"
+held = "Stephanus 48e–53c, on the receptacle, read against the page images, with Jowett’s one note on the passage. The marginal summaries are left out. Each heading stands at the start of a sentence near the printing’s marginal page number, and a paragraph is broken there where it runs on."
+license = "public-domain"
+basis = "The translation was published in 1892, so it is out of copyright in the United States. Benjamin Jowett lived from 1817 to 1893, so it is also out of copyright under a term of life plus 70 years. Plato’s Greek is ancient."
+checked = 2026-12-25
+# Fetched 2026-12-25, the scan: https://archive.org/download/dialoguesofplat03plat/dialoguesofplat03plat_bw.pdf
+#   SHA-256 d4e6c5dba33e8893e9ae9ef28fce7cbc2fb3103ef39b4ae3ce4153d502155f17, 37866980 bytes

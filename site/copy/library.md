@@ -4,6 +4,49 @@ the United States and under a term of its maker's life plus 70 years, or is
 offered under CC0, CC BY, or CC BY-SA. A text that the library does not hold
 keeps its place on the shelf, with its edition and its passages.
 
+## The apex {#the-apex}
+
+The Hub's two stations at the apex are Banishing and Strength.
+
+- [*Liber O vel Manus et Sagittae*](/library/liber-o/), by Aleister Crowley,
+  in its first printing, *The Equinox*, 1909:
+  [IV.4](/library/liber-o/#iv-4), which places banishing at the opening of a
+  ceremony and which the Banishing station cites. The glossary's
+  [Banishing](/glossary/#banishing) draws also on
+  [II.6](/library/liber-o/#ii-6) and [IV.3](/library/liber-o/#iv-3), and its
+  [Lesser Banishing Ritual of the Pentagram](/glossary/#lesser-banishing-ritual-of-the-pentagram)
+  on [IV.1](/library/liber-o/#iv-1).
+- [*Timaeus*](/library/timaeus-jowett/), by Plato, translated by Benjamin
+  Jowett, 1892: [48e–53c](/library/timaeus-jowett/#48e), on the receptacle
+  that the glossary calls [Chora](/glossary/#chora). [Kia](/glossary/#kia),
+  which the Banishing station takes from Spare, is read in the glossary as
+  its likeness.
+- *The Book of Pleasure (Self-Love): The Psychology of Ecstasy*, by Austin
+  Osman Spare, 1913: "Definitions", which the Banishing station cites, and
+  "Sigils. Belief with Protection", which the Strength station cites. The
+  glossary draws on it for [Austin Osman Spare](/glossary/#austin-osman-spare),
+  [Kia](/glossary/#kia), [Sigil](/glossary/#sigil),
+  [Free belief](/glossary/#free-belief),
+  [Belief economy](/glossary/#belief-economy), and
+  [Neither-Neither](/glossary/#neither-neither). Spare died in 1956, so the
+  work is in copyright under a term of life plus 70 years through 2026, and
+  the library holds none of it.
+- *The Anathema of Zos*, by Austin Osman Spare, 1927: the sermon's opening
+  speech, on which the glossary draws for [Zos](/glossary/#zos) and for
+  [Austin Osman Spare](/glossary/#austin-osman-spare). The same term holds for
+  it, and the library holds none of it.
+
+The shelf also holds two classic texts of yin and yang.
+
+- [*Tâo Teh King*](/library/daodejing-legge/) (*Daodejing*), translated by
+  James Legge, 1891: [chapter 42](/library/daodejing-legge/#42), with his
+  note.
+- [*Taijitu shuo*](/library/taijitu-shuo-bruce/), Zhou Dunyi's explanation of
+  the Diagram of the Supreme Ultimate, with notes by Zhu Xi, translated by
+  J. Percy Bruce, 1923: [the Diagram](/library/taijitu-shuo-bruce/#diagram),
+  [the explanation](/library/taijitu-shuo-bruce/#explained), and
+  [the notes](/library/taijitu-shuo-bruce/#notes).
+
 ## Pass 1 · The body {#pass-1-the-body}
 
 The three stations of clearing in this pass, Calcination, Dissolution, and
