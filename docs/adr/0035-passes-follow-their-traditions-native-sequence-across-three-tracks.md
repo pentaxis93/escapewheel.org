@@ -4,7 +4,7 @@ Date: 2026-12-16
 
 ## Status
 
-Accepted, amended 2026-12-23.
+Accepted, amended 2026-12-23 and 2026-12-25.
 
 Supersedes [ADR 0017](0017-whether-a-working-clears-or-charges-is-said-once-by-the-strand-it-stands-in.md)
 as to two-strand braided sets, keeping its rule that a working's force is
@@ -40,8 +40,8 @@ reading. The Braid follows the three tracks replacing forced alternation.
 
 1. **The Apex stays a dyad.** Banishing (`clearing`) and Strength
    (`charging`) remain the Hub's unelaborated two-station Apex (`apex = true`).
-   Superseded by the operator's decision of 2026-12-23, as the amendment
-   below says.
+   Superseded by the operator's decision of 2026-12-23, as the first
+   amendment below says.
 2. **Three tracks with emergent topology.** Every station in a pass declares
    `track = "clearing" | "charging" | "third-force"`. Stations appear in one
    ordered `[[pass.station]]` list per `[[pass]]` in their tradition's
@@ -59,6 +59,8 @@ reading. The Braid follows the three tracks replacing forced alternation.
    (Buddhism), Pulse (Kashmir Śaivism, keeping native alternation),
    Emergence (Kabbalah), and Bridge (Daoism). The four Quarters inherit
    these rules when reached.
+   Superseded as to Pass 2's stations by the operator's decisions of
+   2026-12-25, as the second amendment below says.
 4. **The Braid reframed and `Third Force` coined.** The Braid is the
    weaving of Clearing (Chora), Charging (Zoe), and Third Force.
    `Third Force` enters `site/glossary.toml` with `own = true`, beside
@@ -84,11 +86,12 @@ reading. The Braid follows the three tracks replacing forced alternation.
   the three-strand Braid.
 - Pass 2 adds the four *coagula* station accounts and the sealed `Coagula`
   glossary term, all sourced to Martin Ruland's *Lexicon of Alchemy* under
-  the glossary's guard.
+  the glossary's guard. The four accounts were withdrawn unpublished by the
+  decisions of 2026-12-25, and `Coagula` rests on George Ripley.
 - Revising a station's track after wear is a one-line edit in
   `site/wheel/*.toml` with zero URL, directory, or tag churn.
 
-## Amendment
+## Amendment of 2026-12-23
 
 Amended 2026-12-23, to record the operator's decision of that day (16:39Z),
 which supersedes point 1. An integration of a group of stations is a
@@ -131,3 +134,42 @@ decision of 2026-12-16 stands.
   a row below. Once one is, the Apex is a ledger of three columns like any
   pass, with a row to each station. A station with no track takes a row of
   its own across the columns that stand, with no mark and no track's name.
+
+## Amendment of 2026-12-25
+
+Amended 2026-12-25, to record two decisions of the operator's of that day.
+They supersede point 3 as to the stations of Pass 2, and nothing else of it.
+
+**Alchemy's pass follows George Ripley's twelve gates,** from his *Compound
+of Alchymy* (1591), in his order: Calcination, Dissolution, Separation,
+Conjunction, Putrefaction, Congelation, Cibation, Sublimation, Fermentation,
+Exaltation, Multiplication, Projection. Distillation and Coagulation leave
+the pass, and Fermentation moves from fifth to ninth.
+
+Reason: the seven names used until then are a modern list, found in no old
+text that was checked. Ripley's is a real old sequence, and it keeps the
+three published stations and Conjunction where they were.
+
+**Solve and coagula do not divide the pass.** They are two poles that work
+through all of it.
+
+Reason: Ripley calls loosing and knitting the art's two poles, at the end of
+his fourth gate, and this stays true whatever length the pass has.
+
+The operator left open how many of the twelve the pass keeps. What follows
+from the two decisions:
+
+- No sentence about a working's place gives solve or coagula a first
+  station, a last, or a count. A station is a work of solve, and one
+  station follows another.
+- No station's `sign` names a pole. Each takes its pass's, `Alchemy · {}`.
+- The pass keeps `operations = ["Solve", "Coagula"]`, which name what the
+  whole pass does.
+- A station that the operator may still drop gets no account and no casting
+  until its place is sure. It has then never had an address, and dropping
+  it costs none. The nine stations from Conjunction on have no account, and
+  nothing in the source counts on twelve.
+- Conjunction keeps its track, and so does Fermentation. The Wheel has read
+  no track for the seven gates new to the Map, so each leaves `track` out.
+- The Hub's last station is № 66 while the pass holds all twelve. No
+  address of a published page changes.

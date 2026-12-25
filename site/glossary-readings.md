@@ -652,32 +652,35 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside revie
 4. "*Shen* is 'the principle that presides over non-material entities'; in the human being it emerges as the mind.": supported. "shen emerges as the mind"
 5. "In *neidan*, Internal Alchemy, in its most widespread codification, which originates in the Southern Lineage, the practice 'consists of three main stages', and leads 'through the gradual reintegration …'": supported. "In its most widespread codification, which originates in the Southern Lineage, the Neidan practice consists of three main stages"
 
-## Coagula (9db5c2ee239a)
+## Coagula (cb051b2e7ea2)
 
-Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6. An earlier reading of the same day refused it, since "their 'reduction into a solid state'" pointed at the parts raised in distillation; the sentence now gives Ruland's own subject.
+Read on 2026-12-25 by a fresh subagent, Claude Opus 5.6, after the operator's decision of that day that solve and coagula are two poles of the whole pass.
 
-- Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), at s.vv. Coadunatio, Fermentatio, Fermentum, Destillatio, Distillatio, and Coagulation: opened at the passage; names the term, as coagulation; of its tradition; rung 1.
+- George Ripley, *The Compound of Alchymy* (London, 1591), Text Creation Partnership transcription A10786, at the second, fourth, and sixth gates: opened at the passage; names the knitting and the Congelation the term stands for, as the definition says, and never the Latin word; of its tradition; rung 1.
 
-1. "In these notes *coagula*, from the Latin phrase *solve et coagula*, … is the site's name for the second half of Pass 2, Alchemy.": the site's own, marked so.
-2. "*coadunatio* is 'Elaboration, by which things that are separated may be united'": supported. "is Elaboration, by which things that are separated may be united."
-3. "The ferment in *fermentatio* 'penetrates the entire mass'.": supported. "by means of a ferment which penetrates the entire mass"
-4. "In *destillatio* 'the essence is extracted', and in *distillatio* the raised parts 'pass off in drops'.": supported. "is a process in which the essence is extracted in the form of a liquid"; "are condensed into moisture, and pass off in drops through a pipe"
-5. "Coagulation is the 'reduction into a solid state' of 'things of the same nature'.": supported. "things of the same nature, and their reduction into a solid state"
-6. "Here the four stations are Conjunction, Fermentation, Distillation, and Coagulation.": the site's own, marked so.
+1. "In these notes *coagula*, from the Latin phrase *solve et coagula*, … is the site's own name for the knitting that answers *solve*.": the site's own, marked so.
+2. "George Ripley's *Compound of Alchymy* (1591) names the two together at the end of its gate of Conjunction: …": supported. "Loosing and knitting thereof be principles two / Of this hard science, and poles most principall"
+3. "In the gate of Dissolution one causes the other: …": supported. "Our solution is cause of our Congelation; / For Dissolution on the one side corporall, / Causeth Congelation on the other side spirituall."
+4. "The gate of Congelation defines its own work as 'of soft things induration of colour white'.": supported. "It is of soft things induration of colour white"
+5. "Here the term names one of the two poles of Pass 2, Alchemy.": the site's own, marked so.
+6. "It is not a half of the pass, since both poles work through its stations.": the site's own, going on from the sentence before it.
 
-## Solve (65a6b20207b9)
+## Solve (0ef31ac8a5b7)
 
-Read on 2026-12-23 by a fresh subagent, Claude Opus 5.6.
+Read on 2026-12-25 by a fresh subagent, Claude Opus 5.6. An earlier reading of the same day refused "The loosing shows first in Calcination, Dissolution, and Separation", which neither source says and nothing marked as the site's reading; the sentence now opens with "In the Wheel".
 
 - Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893), at s.vv. Coadunatio, Solutio Diakrisis, Calcinatio, Segregatio, Separatio Elementorum, and Balneum Maris: opened at the passage; names the solution the term stands for, as the definition says; of its tradition; rung 1.
+- George Ripley, *The Compound of Alchymy* (London, 1591), Text Creation Partnership transcription A10786, at the headings of the twelve gates, the fourth gate, and the eleventh: opened at the passage; names the term, as "solution", "dissolue", and "Loosing"; of its tradition; rung 1.
 
 1. "In these notes *solve*, from the Latin phrase *solve et coagula*, … is the site's own name for the alchemists' solution, and the gloss is the site's.": the site's own, marked so.
-2. "Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, … which, he adds, 'refers chiefly to the mystery of the stone'": supported. "hence that dogma of the philosophers, that chemistry consists in solution and coagulation, which, nevertheless, refers chiefly to the mystery of the stone."
-3. "and defines solution as 'the first part of Practical Chemistry, …' of two kinds, …": supported. "Solution is of two kinds: Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution."
-4. "Calcination is 'Combustion, which takes place in a strong heat; …'": supported. "Calcination of Bodies is Combustion, which takes place in a strong heat; or it is the solution of coagulated matters into Calx."
-5. "Separation … whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'.": supported. "the resolved or separated portions remain intact one from another"; "yet no such thing takes place. There is simply an alteration which separates the pure from the impure"
-6. "For Dissolution, … the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'.": supported, the choice marked the site's. "is the dissolution of a substance in a suitable vessel of warm water"
-7. "Here the term names the clearing that opens Pass 2, Alchemy, in three stations: …": the site's own, marked so.
+2. "Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, … and defines solution as 'the first part of Practical Chemistry, …' of two kinds, …": supported. "hence that dogma of the philosophers, that chemistry consists in solution and coagulation, which, nevertheless, refers chiefly to the mystery of the stone"; "Solution is of two kinds: Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution."
+3. "Calcination is 'Combustion, which takes place in a strong heat; …'": supported. "Calcination of Bodies is Combustion, which takes place in a strong heat; or it is the solution of coagulated matters into Calx."
+4. "Separation … whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'.": supported. "the resolved or separated portions remain intact one from another"; "yet no such thing takes place. There is simply an alteration which separates the pure from the impure"
+5. "For Dissolution, … the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'.": supported, the choice marked the site's. "is the dissolution of a substance in a suitable vessel of warm water"
+6. "Here the term names one of the two poles of Pass 2, Alchemy, whose stations follow the twelve gates of George Ripley's *Compound of Alchymy* (1591).": the site's own, marked so; the gates are the source's. "contayning twelue gates"
+7. "Ripley calls 'loosing and knitting' the 'principles two / Of this hard science, and poles most principall'.": supported. "Loosing and knitting thereof be principles two / Of this hard science, and poles most principall"
+8. "In the Wheel the loosing shows first in Calcination, Dissolution, and Separation.": the site's own, marked so.
+9. "In Ripley it also returns late, when Multiplication dissolves the finished powders and congeals them again.": supported. "One way if thou dissolue our pouders drye, / And make often times of them Congelation"
 
 ## Tonos (d7b17a47ad9d)
 

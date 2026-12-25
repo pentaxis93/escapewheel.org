@@ -173,5 +173,5 @@ The locked `THIS MY WISH ...` SOI verbatim, as a block quote, followed by prose 
 
 ## Reference Examples
 
-- **Alchemical Solve Triad:** `THIS MY WISH NODE AT GROUND` (Calcination) · `THIS MY WISH LIQUID SURRENDER` (Dissolution) · `THIS MY WISH ESSENCE DRAWN FROM DROSS` (Separation)
+- **Alchemy:** `THIS MY WISH NODE AT GROUND` (Calcination) · `THIS MY WISH LIQUID SURRENDER` (Dissolution) · `THIS MY WISH ESSENCE DRAWN FROM DROSS` (Separation)
 - **Yogic Vāyus:** `THIS MY WISH EFFORTLESS FLOWING RECEPTION` (Prāṇa) · `THIS MY WISH CLEAN AND COMPLETE ELIMINATION` (Apāna) · `THIS MY WISH THE FURNACE OF SYNTHESIS` (Samāna) · `THIS MY WISH BUOYANT EXPRESSION` (Udāna)

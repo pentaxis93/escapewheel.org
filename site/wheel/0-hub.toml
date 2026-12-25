@@ -144,7 +144,7 @@ faces = ["perfusion", "sinew"]
 [[pass]]
 name = "Pass 2 · Alchemy"
 tradition = "Solve et coagula"
-text = "Dissolving what has hardened, and fixing what has been refined."
+text = "Loosing what has hardened, and knitting what has been parted."
 operations = ["Solve", "Coagula"]
 sign = "Alchemy · {}"
 
@@ -152,16 +152,15 @@ sign = "Alchemy · {}"
 name = "Calcination"
 slug = "calcination"
 track = "clearing"
-sign = "Solve · {}"
 line = "Burning off excess heat, friction, and presiding obsession."
 caption = "The heat that burns through a fixation."
 text = '''
 In Martin Ruland’s [*Lexicon of Alchemy*,
 ‘Calcinatio’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Calcination%20of%20Bodies%20is%20Combustion),
 strong heat reduces matter to calx. The Wheel borrows that image for the
-first station of [solve](/glossary/#solve). Calcination names an old
-fixation burning itself out and leaving whatever still has to be worked
-with.
+first station of its alchemy, where [solve](/glossary/#solve) begins.
+Calcination names an old fixation burning itself out and leaving whatever
+still has to be worked with.
 '''
 faces = ["datum-zero", "calx"]
 
@@ -169,7 +168,6 @@ faces = ["datum-zero", "calx"]
 name = "Dissolution"
 slug = "dissolution"
 track = "clearing"
-sign = "Solve · {}"
 line = "Melting chronic bracing, armor, and fixed structure."
 caption = "The softening of a long-held brace."
 text = '''
@@ -177,8 +175,8 @@ Martin Ruland’s [*Lexicon of Alchemy*, ‘Balneum Maris or
 Mariae’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=BALNEUM%20MARIS%20or%20MARIAE)
 gives dissolution in warm water as one sense of the alchemist’s bath of
 Mary. That bath gives the Wheel its image for Dissolution, the second
-station of [solve](/glossary/#solve). The station names the quiet yielding
-of what has been held rigid.
+station of its alchemy and a work of [solve](/glossary/#solve). The station
+names the quiet yielding of what has been held rigid.
 '''
 faces = ["meniscus", "lamina"]
 
@@ -186,15 +184,15 @@ faces = ["meniscus", "lamina"]
 name = "Separation"
 slug = "separation"
 track = "clearing"
-sign = "Solve · {}"
 line = "Discriminating clean signal from residual noise and stagnation."
 caption = "The useful part, drawn clear of the residue."
 text = '''
 In the entries for [‘Segregatio’ and ‘Separatio
 Elementorum’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Separation%20of%20a%20Composite%20Substance%20into%20its%20Elements),
 Martin Ruland’s *Lexicon of Alchemy* describes the portions of a mixture
-standing apart after separation. Separation closes [solve](/glossary/#solve)
-in the Wheel. The station names the parting of what is worth keeping from
+standing apart after separation. Separation is the third station of the
+Wheel’s alchemy, a work of [solve](/glossary/#solve) that readies the parts
+for Conjunction. The station names the parting of what is worth keeping from
 what is left over.
 '''
 faces = ["cupel", "interval"]
@@ -203,74 +201,39 @@ faces = ["cupel", "interval"]
 name = "Conjunction"
 slug = "conjunction"
 track = "third-force"
-sign = "Coagula · {}"
-line = "Bringing the parted elements into one working union."
-caption = "The separated parts joined into one whole."
-text = '''
-In Martin Ruland’s [*Lexicon of Alchemy*,
-‘Coadunatio’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Elaboration%2C%20by%20which%20things),
-elaboration unites things that have been separated, and Ruland traces to it
-the philosophers’ dogma that the art consists in solution and coagulation.
 
-The Wheel borrows that joining to open the [coagula](/glossary/#coagula)
-half of alchemy’s pass. Conjunction names the meeting of what Separation
-parted, held in a new relation without collapsing either side back into the
-old mixture.
-'''
+[[pass.station]]
+name = "Putrefaction"
+slug = "putrefaction"
+
+[[pass.station]]
+name = "Congelation"
+slug = "congelation"
+
+[[pass.station]]
+name = "Cibation"
+slug = "cibation"
+
+[[pass.station]]
+name = "Sublimation"
+slug = "sublimation"
 
 [[pass.station]]
 name = "Fermentation"
 slug = "fermentation"
 track = "charging"
-sign = "Coagula · {}"
-line = "Introducing a living catalyst that works through the whole mass."
-caption = "A leaven working through the whole mass."
-text = '''
-Martin Ruland’s [*Lexicon of Alchemy*, ‘Fermentatio’ and
-‘Fermentum’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=The%20Exaltation%20of%20a%20Matter)
-defines fermentation as the exaltation of a matter into its essential part
-by a ferment that penetrates the entire mass, and calls the ferment a
-leaven that makes the body spongy.
-
-In the [coagula](/glossary/#coagula) sequence of the Hub, the Wheel borrows
-that leavening as the pass’s catalytic charge. Fermentation names the entry
-of a fresh impulse that reorganizes the joined substance from within.
-'''
 
 [[pass.station]]
-name = "Distillation"
-slug = "distillation"
-track = "third-force"
-sign = "Coagula · {}"
-line = "Raising the subtler essence in repeated cycles until what remains runs clear."
-caption = "Repeated elevation that refines the essence."
-text = '''
-Martin Ruland’s [‘Destillatio’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=the%20essence%20is%20extracted)
-describes the extraction of an essence in liquid form. His
-[‘Distillatio’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=Distilling%2C%20Humid%20Elevation)
-describes subtler parts rising, condensing, and passing in drops into
-another vessel.
-
-The Wheel reads that ascent and return as a cycle in the third station
-of [coagula](/glossary/#coagula). Distillation names the repeated
-refining that clarifies a rising charge while keeping its body.
-'''
+name = "Exaltation"
+slug = "exaltation"
 
 [[pass.station]]
-name = "Coagulation"
-slug = "coagulation"
-track = "charging"
-sign = "Coagula · {}"
-line = "Fixing volatile insight into a durable, embodied form."
-caption = "What was fluid settled into durable form."
-text = '''
-Martin Ruland’s [‘Coagulation’](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt#:~:text=the%20condensation%20from%20a%20tenuous)
-describes matter changing from a fluid consistency to a solid state.
+name = "Multiplication"
+slug = "multiplication"
 
-Coagulation closes the pass of alchemy and its [coagula](/glossary/#coagula)
-sequence in the Wheel. The station names the settling of what was dissolved,
-joined, leavened, and refined into a structure that holds its shape.
-'''
+[[pass.station]]
+name = "Projection"
+slug = "projection"
 
 [[pass]]
 name = "Pass 3 · The mind"

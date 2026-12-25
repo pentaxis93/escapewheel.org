@@ -522,15 +522,15 @@ own = true
 
 [[term]]
 name = "Coagula"
-forms = ["coagula", "Coagula", "coagulatio", "coadunatio", "fermentatio", "distillatio", "destillatio"]
-definition = "In these notes *coagula*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's name for the second half of Pass 2, Alchemy. In [Ruland’s *Lexicon of Alchemy*](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt), *coadunatio* is 'Elaboration, by which things that are separated may be united'. The ferment in *fermentatio* 'penetrates the entire mass'. In *destillatio* 'the essence is extracted', and in *distillatio* the raised parts 'pass off in drops'. Coagulation is the 'reduction into a solid state' of 'things of the same nature'. Here the four stations are Conjunction, Fermentation, Distillation, and Coagulation."
+forms = ["coagula", "Coagula"]
+definition = "In these notes *coagula*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the knitting that answers *solve*. George Ripley's [*Compound of Alchymy*](https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml) (1591) names the two together at the end of its gate of Conjunction: 'Loosing and knitting thereof be principles two / Of this hard science, and poles most principall'. In the gate of Dissolution one causes the other: 'Our solution is cause of our Congelation'. The gate of Congelation defines its own work as 'of soft things induration of colour white'. Here the term names one of the two poles of Pass 2, Alchemy. It is not a half of the pass, since both poles work through its stations."
 lineage = "alchemy"
-sealed = "9db5c2ee239a"
+sealed = "cb051b2e7ea2"
 
 [[term.source]]
-cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
-url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
-at = "s.vv. COADUNATIO, FERMENTATIO, FERMENTUM, DESTILLATIO, DISTILLATIO, and COAGULATION"
+cite = "George Ripley, *The Compound of Alchymy* (London, 1591), Text Creation Partnership transcription A10786"
+url = "https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml"
+at = "the second gate, Of Dissolution (\"Our solution is cause of our Congelation\"); the fourth gate, Of Coniunction, last stanza (\"Loosing and knitting thereof\"); the sixth gate, Of Congelation, first stanza (\"of soft things induration\")"
 rung = 1
 
 [[term]]
@@ -1518,14 +1518,20 @@ rung = 2
 [[term]]
 name = "Solve"
 forms = ["solve et coagula", "solve", "solutio", "balneum Mariae", "Separatio", "separatio", "segregatio", "calcination"]
-definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, 'that chemistry consists in solution and coagulation', which, he adds, 'refers chiefly to the mystery of the stone', and defines solution as 'the first part of Practical Chemistry, whereby the bonds of coagulated substances are dissolved and attenuated', of two kinds, 'Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution' ([Ruland, *Lexicon of Alchemy*, trans. Waite](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Calcination is 'Combustion, which takes place in a strong heat; or ... the solution of coagulated matters into Calx'. Separation (*segregatio*, *separatio*) is the 'Separation of a Composite Substance into its Elements', whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'. For Dissolution, the other of solution's kinds that Ruland names with Calcination, the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'. Here the term names the clearing that opens Pass 2, Alchemy, in three stations: Calcination, Dissolution, and Separation."
+definition = "In these notes *solve*, from the Latin phrase *solve et coagula*, 'dissolve and coagulate', is the site's own name for the alchemists' solution, and the gloss is the site's. Ruland's *Lexicon of Alchemy* gives the philosophers' dogma behind it, 'that chemistry consists in solution and coagulation', which, he adds, 'refers chiefly to the mystery of the stone', and defines solution as 'the first part of Practical Chemistry, whereby the bonds of coagulated substances are dissolved and attenuated', of two kinds, 'Melting or Liquation, and Segregation or Separation, otherwise, Calcination and Dissolution' ([Ruland, *Lexicon of Alchemy*, trans. Waite](https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt)). Calcination is 'Combustion, which takes place in a strong heat; or ... the solution of coagulated matters into Calx'. Separation (*segregatio*, *separatio*) is the 'Separation of a Composite Substance into its Elements', whose portions 'remain intact one from another'; of the separation of the elements he says that 'no such thing takes place', but only 'an alteration which separates the pure from the impure'. For Dissolution, the other of solution's kinds that Ruland names with Calcination, the site takes his bath of Mary, which 'is the dissolution of a substance in a suitable vessel of warm water'. Here the term names one of the two poles of Pass 2, Alchemy, whose stations follow the twelve gates of George Ripley's [*Compound of Alchymy*](https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml) (1591). Ripley calls 'loosing and knitting' the 'principles two / Of this hard science, and poles most principall'. In the Wheel the loosing shows first in Calcination, Dissolution, and Separation. In Ripley it also returns late, when Multiplication dissolves the finished powders and congeals them again."
 lineage = "alchemy"
-sealed = "65a6b20207b9"
+sealed = "0ef31ac8a5b7"
 
 [[term.source]]
 cite = "Martin Ruland, *A Lexicon of Alchemy*, trans. A. E. Waite (1893)"
 url = "https://archive.org/stream/a-lexicon-of-alchemy-martin-rulandus/A%20Lexicon%20of%20Alchemy%20%28%20PDFDrive%20%29_djvu.txt"
 at = "s.vv. Coadunatio (\"hence that dogma of the philosophers\"); Solutio Diakrisis (\"The first part of Practical Chemistry\"); Calcinatio (\"Calcination of Bodies is Combustion\"); Segregatio (\"Separation of a Composite Substance\"); Separatio Elementorum (\"Much has been said\"); Balneum Maris or Mariae (\"is the dissolution of a substance\")"
+rung = 1
+
+[[term.source]]
+cite = "George Ripley, *The Compound of Alchymy* (London, 1591), Text Creation Partnership transcription A10786"
+url = "https://raw.githubusercontent.com/textcreationpartnership/A10786/master/A10786.xml"
+at = "the headings of the twelve gates, from Of Calcination to Of Proiection; the fourth gate, Of Coniunction, last stanza (\"Loosing and knitting thereof\"); the eleventh gate, Of Multiplication, third stanza (\"One way if thou dissolue our pouders drye\")"
 rung = 1
 
 [[term]]

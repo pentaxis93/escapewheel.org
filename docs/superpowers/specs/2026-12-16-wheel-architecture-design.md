@@ -33,6 +33,12 @@ a working may be a song that answers a closed face, and has no face of its
 own. [A working that answers a face](#a-working-that-answers-a-face) gives
 its contract on the new Map and Thread.
 
+Amended on December 25, 2026, by two decisions of the operator's of that
+day: alchemy's pass follows George Ripley's twelve gates, and solve and
+coagula are two poles that work through the whole pass and do not divide it.
+[Alchemy's pass in twelve gates](#alchemys-pass-in-twelve-gates) gives them
+and what they change in this design.
+
 ## Intent
 
 Separate the Escape Wheel's evolving **Map** (stations in a mutable traversal order,
@@ -118,6 +124,10 @@ Two independent integer domains replace the single overloaded `number` / `seq` a
   state this).
 
 ### 3. The Hub's nine passes (№ 0–61)
+
+*Superseded on December 25, 2026, as to Pass 2 from № 10 on, and as to each
+number after it: the pass has twelve stations, and Suññatā is № 19. See
+[Alchemy's pass in twelve gates](#alchemys-pass-in-twelve-gates).*
 
 | Pass | Derived № | Slug | Station | Track | Published faces (casting order) |
 | --- | :-: | --- | --- | --- | --- |
@@ -300,7 +310,10 @@ Pass metadata for `site/wheel/0-hub.toml`:
 
 - **The apex** (`apex = true`, `sign = "Spare · {}"`, `operations = []`)
 - **Pass 1 · The vāyus** (`tradition = "Yogic vital winds"`, `text = "Vital flow, and the body’s autonomic homeostasis."`, `operations = ["Vāyus"]`, `sign = "{} vāyu"`)
-- **Pass 2 · Alchemy** (`tradition = "Solve et coagula"`, `text = "Dissolving what has hardened, and fixing what has been refined."`, `operations = ["Solve", "Coagula"]`, `sign = "Alchemy · {}"`, with station-level `sign = "Solve · {}"` on Calcination, Dissolution, and Separation and `sign = "Coagula · {}"` on Conjunction, Fermentation, Distillation, and Coagulation)
+- *(The line, the station signs, and the last three names superseded on
+  December 25, 2026: see
+  [Alchemy's pass in twelve gates](#alchemys-pass-in-twelve-gates).)*
+  **Pass 2 · Alchemy** (`tradition = "Solve et coagula"`, `text = "Dissolving what has hardened, and fixing what has been refined."`, `operations = ["Solve", "Coagula"]`, `sign = "Alchemy · {}"`, with station-level `sign = "Solve · {}"` on Calcination, Dissolution, and Separation and `sign = "Coagula · {}"` on Conjunction, Fermentation, Distillation, and Coagulation)
 - **Pass 3 · The mind** (`tradition = "Buddhism"`, `text = "Attention, without lust of result."`, `operations = ["Vimokkhamukha", "Iddhipāda"]`)
 - **Pass 4 · Agency** (`tradition = "Stoicism"`, `text = "Sovereignty, and nerve that holds under load."`, `operations = ["Tonos"]`)
 - **Pass 5 · The heart-will** (`tradition = "Sufism"`, `text = "Warm, certain will, and endurance."`, `operations = ["Takhliya", "Taḥliya"]`)
@@ -605,7 +618,60 @@ above leaves the track's term out, with its mark and its separator.*
     `pass.text`, `pass.operations`, and each station's `line`, `caption`, `text`, and
     metadata).
 
+## Alchemy's pass in twelve gates
+
+The operator decided on December 25, 2026, that alchemy's pass follows the
+twelve gates of George Ripley's *Compound of Alchymy* (1591), in his order:
+
+| № | Slug | Station | Track |
+| :-: | --- | --- | --- |
+| 7 | `calcination` | Calcination | `clearing` |
+| 8 | `dissolution` | Dissolution | `clearing` |
+| 9 | `separation` | Separation | `clearing` |
+| 10 | `conjunction` | Conjunction | `third-force` |
+| 11 | `putrefaction` | Putrefaction | |
+| 12 | `congelation` | Congelation | |
+| 13 | `cibation` | Cibation | |
+| 14 | `sublimation` | Sublimation | |
+| 15 | `fermentation` | Fermentation | `charging` |
+| 16 | `exaltation` | Exaltation | |
+| 17 | `multiplication` | Multiplication | |
+| 18 | `projection` | Projection | |
+
+Reason: the seven names this design took are a modern list, found in no old
+text that was checked. Ripley's is a real old sequence, and it keeps the
+three published stations and Conjunction where they were.
+
+The operator decided the same day that solve and coagula are two poles that
+work through the whole pass, and do not divide it. Reason: Ripley calls
+loosing and knitting the art's two poles, at the end of his fourth gate, and
+this stays true whatever length the pass has.
+
+Each number after the pass moves up by five. No slug, address, or Thread
+number changes, since the four stations this design added had no page yet.
+
+- **The length is open.** How many of the twelve the pass keeps is not
+  decided. So the nine stations from Conjunction on have a name and a slug
+  and no account, line, or caption. A station with no account has no page,
+  and dropping one costs no address. No check, test, or page counts on
+  twelve.
+- **The tracks.** Conjunction and Fermentation keep the tracks this design
+  read for them. The Wheel has read none for the seven gates new to the
+  Map, and each leaves `track` out, which `site check` reports as a notice.
+- **The signs.** No station names a pole on its card. Each takes the pass's
+  sign, `Alchemy · {}`.
+- **The words.** The operator approved the pass's line, the accounts of the
+  three published stations, the glossary's Solve and Coagula, and the
+  Library's shelf. They stand in `site/`. The four coagula accounts and the
+  Coagula entry drafted below fall away.
+- **The entries.** No sentence about a working's place gives solve or
+  coagula a first station, a last, or a count.
+
 ## The four coagula station accounts
+
+*Withdrawn on December 25, 2026, before any was published, with the
+companion glossary entry below. See
+[Alchemy's pass in twelve gates](#alchemys-pass-in-twelve-gates).*
 
 Written in the Wheel's voice (`craft/voice/voice.md`), in American English with the
 serial comma (ADR 0006), citing Martin Ruland's *Lexicon of Alchemy* (trans. A. E. Waite,
@@ -1027,7 +1093,8 @@ station. Each is the operator's to give.
 A station is on the Map once `site/wheel/` holds it. That takes its name,
 since its slug is its address, and nothing in the source stands for a
 station that has no name. So the Map that the cutover builds is the table
-under *The Hub's nine passes*, with 62 stations, and the station joins it
+under *The Hub's nine passes*, with 62 stations (67 since December 25,
+2026), and the station joins it
 in a change of its own once it is named. The numbers this document gives,
 `№ 0–61` and 62 ticks among them, are the cutover's Map.
 

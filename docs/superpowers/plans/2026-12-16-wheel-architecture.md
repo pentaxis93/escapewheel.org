@@ -212,7 +212,9 @@ what it takes from the decision:
   gives the opening group and the station with no track, with the
   decision's date and reason.
 
-The Map that this plan builds is the spec's table of 62 stations. Writing
+The Map that this plan builds is the spec's table, of 67 stations since
+the decisions of December 25, 2026
+([Alchemy's pass in twelve gates](#alchemys-pass-in-twelve-gates)). Writing
 the first integration station is outside this plan. It waits for the
 operator to name the station, and the spec says under
 [When the first one is written](../specs/2026-12-16-wheel-architecture-design.md#when-the-first-one-is-written)
@@ -226,6 +228,24 @@ it. The liaison settled this on December 23, 2026, and the spec gives it
 with its reason under
 [A casting at a station not yet named](../specs/2026-12-16-wheel-architecture-design.md#a-casting-at-a-station-not-yet-named).
 Task 1.5 and Part 2 carry it.
+
+## Alchemy's pass in twelve gates
+
+Entered on December 25, 2026. The operator decided that day that alchemy's
+pass follows George Ripley's twelve gates, and that solve and coagula are
+two poles that work through the whole pass and do not divide it. The spec's
+section
+[Alchemy's pass in twelve gates](../specs/2026-12-16-wheel-architecture-design.md#alchemys-pass-in-twelve-gates)
+gives both decisions with their reasons and what they change. This is what
+the tasks below said before and what they take from them:
+
+- **Tasks 1.3 and 1.6** carried four coagula station pages. No station from
+  Conjunction on has an account, so none of them has a page. The operator's
+  approved words for the pass, its three published stations, the two
+  glossary entries, and the Library's shelf take their place.
+- **Task 1.6** reviews the entries for structural alignment. That includes
+  each sentence that gave solve or coagula a first station, a last, or a
+  count.
 
 ## Parts
 
@@ -589,8 +609,8 @@ cast's Thread on reopen. Private examples stay in the private part.
 
 **Covers:** 1, 3, 5, 6
 
-- [ ] Carry the approved accounts and their citations into the four
-  coagula station pages through `site/wheel/0-hub.toml`. Update
+- [ ] Set alchemy's twelve stations and the operator's approved words in
+  `site/wheel/0-hub.toml`, with no account from Conjunction on. Update
   `site/glossary.toml` and the glossary readings with Coagula, the
   Thread, Third Force, and the glossary forms and references in the
   spec. Use the glossary-pass source guard and its second reader.

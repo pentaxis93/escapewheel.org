@@ -75,18 +75,27 @@ Vyāna, rest on texts listed here, and five terms of the glossary draw on them:
 
 ## Pass 2 · Alchemy {#pass-2-alchemy}
 
-The seven stations of this pass, Calcination, Dissolution, Separation,
-Conjunction, Fermentation, Distillation, and Coagulation, rest on Martin
+The alchemy pass takes its order, and the names of its stations, from the
+twelve gates of George Ripley's *The Compound of Alchymy*.
+
+- *The Compound of Alchymy*, by George Ripley, printed in London, 1591. The
+  glossary draws on the second, fourth, and sixth gates for
+  [Coagula](/glossary/#coagula), and on the fourth and eleventh for
+  [Solve](/glossary/#solve). The library does not hold the text yet. The Text
+  Creation Partnership offers
+  [its transcription](https://github.com/textcreationpartnership/A10786)
+  under CC0.
+
+The accounts of Calcination, Dissolution, and Separation rest on Martin
 Ruland's *A Lexicon of Alchemy* in Arthur Edward Waite's translation, as do
-five terms of the glossary: [Athanor](/glossary/#athanor),
-[Coagula](/glossary/#coagula), [Cupel](/glossary/#cupel),
-[Solve](/glossary/#solve), and [Vessel](/glossary/#vessel). The translation was
-privately issued in London in 1893, and John M. Watkins brought out its
+four terms of the glossary: [Athanor](/glossary/#athanor),
+[Cupel](/glossary/#cupel), [Solve](/glossary/#solve), and
+[Vessel](/glossary/#vessel). The translation was privately issued in London in
+1893, and John M. Watkins brought out its
 [first public edition](https://wellcomecollection.org/works/uf4hsw7u) in 1964.
 The library holds none of its words, since it has not been established that it
 is out of copyright in the United States. The passages are the entries Athanor,
 Balneum Maris or Mariae, Calcinatio, Catillus Cinereus, Coadunatio,
-Coagulation, Crucibulum, Destillatio, Distillatio, Fermentatio, Fermentum,
-Fulmen, Liquefactio, Segregatio, Separatio Elementorum, and Solutio Diakrisis,
-with Convert and Vase in the Supplement printed with the
+Crucibulum, Fulmen, Liquefactio, Segregatio, Separatio Elementorum, and Solutio
+Diakrisis, with Convert and Vase in the Supplement printed with the
 translation.
