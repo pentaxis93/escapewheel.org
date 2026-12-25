@@ -21,7 +21,7 @@ case " $* " in
   *) echo "the stand-in ssh was offered more than the key: $*" >&2; exit 255 ;;
 esac
 while [ $# -gt 2 ]; do
-  if [ "$1" = -i ]; then key=$2; fi
+  case $1 in IdentityFile=*) key=${1#IdentityFile=} ;; esac
   shift
 done
 [ "$1 $2" = "git@github.com git-upload-pack 'pentaxis93/sigil-workings.git'" ] &&

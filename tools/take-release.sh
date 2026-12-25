@@ -15,7 +15,7 @@ fi
 unset GIT_SSH_COMMAND
 export GIT_TERMINAL_PROMPT=0
 key=$HOME/.ssh/id_ed25519_workings
-ssh="ssh -F /dev/null -i '$key' -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/github-mirrors/known_hosts"
+ssh="ssh -F /dev/null -o IdentityFile='$key' -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/github-mirrors/known_hosts"
 repository=${from#https://github.com/}
 by_key=missing
 if [ -r "$key" ] && [ "$repository" != "$from" ] &&
