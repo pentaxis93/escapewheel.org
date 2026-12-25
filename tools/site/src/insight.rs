@@ -7,8 +7,8 @@ use std::path::Path;
 
 use serde::Deserialize;
 
-use crate::destination;
 use crate::source::{self, Part};
+use crate::{check, destination, markdown};
 
 /// One insight's record. Which of the optional keys it holds goes with its
 /// standing.
@@ -110,8 +110,9 @@ pub struct Insight {
 /// Every insight, by `on` and then by id.
 pub type Insights = Vec<Insight>;
 
-/// Gives each record `load` read its home, and refuses one that can have
-/// none, which is left out. The problems `load` found come first.
+/// Gives each record `load` read its home. One that is not of its form, or
+/// that can have no home, is refused and left out. The problems `load` found
+/// come first.
 #[must_use]
 pub fn check(
     loaded: (BTreeMap<String, Record>, Vec<String>),
@@ -121,19 +122,106 @@ pub fn check(
     let stands = stands(parts);
     let mut insights = Insights::new();
     for (id, record) in records {
+        let at = format!("site/insights/{id}.toml");
+        let before = problems.len();
+        form(&at, &record, &mut problems);
         match home(&record.about, &stands) {
-            Ok((home, page)) => insights.push(Insight {
+            Ok((home, page)) if problems.len() == before => insights.push(Insight {
                 id,
                 record,
                 home,
                 page,
             }),
-            Err(why) => problems.push(format!("site/insights/{id}.toml: {why}")),
+            Ok(_) => {}
+            Err(why) => problems.push(format!("{at}: {why}")),
         }
     }
     // The records come by id, which a stable sort keeps within a day.
     insights.sort_by_key(|insight| insight.record.on);
     (insights, problems)
+}
+
+/// Refuses, each by its key, what a record's standing does not let it hold
+/// or leave out, a day with a time, and a text of another form.
+fn form(at: &str, record: &Record, problems: &mut Vec<String>) {
+    if check::date(&record.on).is_none() {
+        problems.push(format!("{at}: on: must be a date with no time"));
+    }
+    // What a record that stands holds, and one that did not hold does not.
+    let standing = [
+        ("statement", record.statement.is_some()),
+        ("text", record.text.is_some()),
+        ("rests", record.rests.is_some()),
+        ("test", record.test.is_some()),
+    ];
+    if let Some(not_held) = &record.not_held {
+        let besides = [
+            ("reworded_after", record.reworded_after.is_some()),
+            ("borne_out", !record.borne_out.is_empty()),
+        ];
+        for (key, held) in standing.into_iter().chain(besides) {
+            if held {
+                problems.push(format!("{at}: {key}: a record that did not hold has none"));
+            }
+        }
+        let at = format!("{at}: not_held.text");
+        prose(&at, &not_held.text, 60, Shape::Paragraph, problems);
+        return;
+    }
+    for (key, held) in standing {
+        if !held {
+            problems.push(format!("{at}: {key}: a record that stands must have it"));
+        }
+    }
+    if record.rests.as_ref().is_some_and(Vec::is_empty) {
+        problems.push(format!("{at}: rests: must name a casting"));
+    }
+    if let Some(statement) = &record.statement {
+        destination::validate(&format!("{at}: statement"), statement, Some(160), problems);
+    }
+    if let Some(text) = &record.text {
+        prose(&format!("{at}: text"), text, 120, Shape::Free, problems);
+    }
+    if let Some(test) = &record.test {
+        prose(&format!("{at}: test"), test, 40, Shape::Paragraph, problems);
+    }
+}
+
+/// Whether a text may be parted by blank lines.
+#[derive(PartialEq, Eq)]
+enum Shape {
+    Free,
+    Paragraph,
+}
+
+/// Holds one of a record's Markdown texts to its form: Markdown the site
+/// renders, with no heading, of one to `limit` words, each link a path within
+/// the site or a whole web address.
+fn prose(at: &str, text: &str, limit: usize, shape: Shape, problems: &mut Vec<String>) {
+    let words = text.split_whitespace().count();
+    let problem = if words == 0 || words > limit {
+        Some(format!("must have from 1 to {limit} words"))
+    } else if let Err(e) = markdown::render(text) {
+        Some(e)
+    } else if !markdown::headings(text).is_empty() {
+        Some("must have no heading".to_owned())
+    } else if shape == Shape::Paragraph && text.trim().lines().any(|l| l.trim().is_empty()) {
+        Some("must have no blank line".to_owned())
+    } else {
+        // The render's check of links reads a path from the root, and passes
+        // a relative path and a bare fragment unread.
+        markdown::links(text)
+            .into_iter()
+            .find(|to| {
+                !["/", "https://", "http://"]
+                    .iter()
+                    .any(|b| to.starts_with(b))
+            })
+            .map(|to| format!("links to {to}; a link here begins with /, https://, or http://"))
+    };
+    if let Some(problem) = problem {
+        problems.push(format!("{at}: {problem}"));
+    }
 }
 
 /// Where one station stands in the Map.

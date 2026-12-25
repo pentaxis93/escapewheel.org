@@ -206,19 +206,24 @@ fn insights_are_ordered_by_the_day_they_entered_and_then_by_id() {
     assert_eq!(ids, ["zinc", "amber", "copper"]);
 }
 
-/// Asserts that the record `id` about `about` has no home in the tree at
-/// `root`: it is left out with one problem, which names its file and `part`,
-/// and `site check` gives that problem.
-fn homeless(root: &Path, id: &str, about: &[&str], part: &str) {
-    record(root, id, about, "2027-01-10");
+/// Asserts that the record `id`, the one record in the tree at `root`, is
+/// left out with one problem, which names its file and then `part`, and that
+/// `site check` gives that problem. The record is taken out again.
+fn refused(root: &Path, id: &str, part: &str) {
     let (insights, problems) = insight::check(insight::load(root), &site::source::parts(root).0);
-    assert!(insights.is_empty(), "{id} has a home");
+    assert!(insights.is_empty(), "{id} is not left out");
     assert_eq!(problems.len(), 1, "{id}: {problems:#?}");
     let at = format!("site/insights/{id}.toml: ");
-    assert!(problems[0].starts_with(&at), "{}", problems[0]);
-    assert!(problems[0].contains(part), "{}", problems[0]);
+    let why = problems[0].strip_prefix(&at);
+    assert!(why.is_some_and(|why| why.contains(part)), "{}", problems[0]);
     assert_eq!(check(root).err(), Some(problems));
     std::fs::remove_file(root.join(format!("site/insights/{id}.toml"))).unwrap();
+}
+
+/// Asserts that the record `id` about `about` has no home.
+fn homeless(root: &Path, id: &str, about: &[&str], part: &str) {
+    record(root, id, about, "2027-01-10");
+    refused(root, id, part);
 }
 
 #[test]
@@ -232,4 +237,170 @@ fn a_record_that_can_have_no_home_is_refused() {
     // A second station of the name of the first, on another page.
     change(root, "site/wheel/1-far.toml", "\"Fir\"", "\"Alder\"");
     homeless(root, "two-stations", &["alder", "elder"], "alder");
+}
+
+/// A sound record that stands, a key and its TOML value to a row.
+const STANDING: &[(&str, &str)] = &[
+    ("about", r#"["alder", "birch"]"#),
+    ("raised", r#""brine""#),
+    ("on", "2027-01-10"),
+    ("statement", r#""Alder and Birch keep one horizon.""#),
+    ("text", r#""Ember and Brine set it at one height.""#),
+    ("rests", r#"["ember", "brine"]"#),
+    ("test", r#""A third face that sets it elsewhere.""#),
+];
+
+/// A sound record of an insight that did not hold.
+const NOT_HELD: &[(&str, &str)] = &[
+    ("about", r#"["alder", "birch"]"#),
+    ("raised", r#""brine""#),
+    ("on", "2027-01-10"),
+    ("not_held", r#"{ text = "A horizon was proposed." }"#),
+];
+
+/// The TOML of `base` with `key` set to `value`, or taken out where there is
+/// none.
+fn with(base: &[(&str, &str)], key: &str, value: Option<&str>) -> String {
+    base.iter()
+        .filter(|(k, _)| *k != key)
+        .copied()
+        .chain(value.map(|value| (key, value)))
+        .map(|(k, v)| format!("{k} = {v}\n"))
+        .collect()
+}
+
+/// A TOML string of `n` words.
+fn words(n: usize) -> String {
+    format!("\"{}\"", vec!["word"; n].join(" "))
+}
+
+/// A TOML string of `n` characters.
+fn chars(n: usize) -> String {
+    format!("\"{}\"", "a".repeat(n))
+}
+
+/// A `not_held` table whose text is the TOML string `text`.
+fn not_held(text: &str) -> String {
+    format!("{{ text = {text} }}")
+}
+
+#[test]
+fn a_record_that_breaks_a_rule_of_its_form_is_refused_for_it_alone() {
+    let dir = wheel();
+    let root = dir.path();
+    let refuses = |id: &str, text: String, part: &str| {
+        write(root, &format!("site/insights/{id}.toml"), &text);
+        refused(root, id, part);
+    };
+    let standing = |id: &str, key: &str, value: Option<&str>| {
+        refuses(id, with(STANDING, key, value), &format!("{key}:"));
+    };
+    let kept = |id: &str, key: &str, value: &str| {
+        refuses(id, with(NOT_HELD, key, Some(value)), &format!("{key}:"));
+    };
+
+    // What a record that stands holds.
+    standing("no-statement", "statement", None);
+    standing("no-text", "text", None);
+    standing("no-rests", "rests", None);
+    standing("empty-rests", "rests", Some("[]"));
+    standing("no-test", "test", None);
+
+    // What one that did not hold may not.
+    kept("kept-statement", "statement", r#""A horizon.""#);
+    kept("kept-text", "text", r#""A horizon.""#);
+    kept("kept-rests", "rests", r#"["ember"]"#);
+    kept("kept-test", "test", r#""A third face.""#);
+    kept("kept-rewording", "reworded_after", r#""ember""#);
+    kept(
+        "kept-bearing",
+        "borne_out",
+        r#"[{ by = "lantern", how = "making" }]"#,
+    );
+
+    standing("day-and-hour", "on", Some("2027-01-10T12:00:00"));
+
+    standing("long-statement", "statement", Some(&chars(161)));
+    standing(
+        "marked-statement",
+        "statement",
+        Some(r#""**Alder** keeps one horizon.""#),
+    );
+    standing(
+        "broken-statement",
+        "statement",
+        Some(r#""Alder keeps\none horizon.""#),
+    );
+
+    // The Markdown texts: their length in words, and what they may hold.
+    standing("empty-text", "text", Some(r#""""#));
+    standing("long-text", "text", Some(&words(121)));
+    standing("empty-test", "test", Some(r#""""#));
+    standing("long-test", "test", Some(&words(41)));
+    standing("headed-text", "text", Some(r##""# A horizon\nEmber.""##));
+    standing("headed-test", "test", Some(r##""# A third face""##));
+    standing("markup-text", "text", Some(r#""<b>Ember</b> sets it.""#));
+    standing("parted-test", "test", Some(r#""A face.\n\nAnother.""#));
+    standing(
+        "relative-link",
+        "text",
+        Some(r#""[Ember](ember) sets it.""#),
+    );
+    standing("bare-fragment", "test", Some(r##""[A face](#ember).""##));
+    standing(
+        "mail-link",
+        "text",
+        Some(r#""[Ember](mailto:a@example.org) sets it.""#),
+    );
+    for (id, text) in [
+        ("empty-telling", r#""""#.to_owned()),
+        ("long-telling", words(61)),
+        ("headed-telling", r##""# A horizon""##.to_owned()),
+        ("parted-telling", r#""Proposed.\n\nAgainst.""#.to_owned()),
+        ("relative-telling", r#""[Ember](ember).""#.to_owned()),
+    ] {
+        refuses(
+            id,
+            with(NOT_HELD, "not_held", Some(&not_held(&text))),
+            "not_held",
+        );
+    }
+}
+
+#[test]
+fn a_sound_record_passes_at_the_limits_of_its_form() {
+    let dir = wheel();
+    let root = dir.path();
+    let passes = |id: &str, text: String| {
+        let path = format!("site/insights/{id}.toml");
+        write(root, &path, &text);
+        let found: Vec<String> = checked(root).into_iter().map(|i| i.id).collect();
+        assert_eq!(found, [id]);
+        std::fs::remove_file(root.join(path)).unwrap();
+    };
+    let standing = |id: &str, key: &str, value: &str| {
+        passes(id, with(STANDING, key, Some(value)));
+    };
+    standing("full-statement", "statement", &chars(160));
+    standing("full-text", "text", &words(120));
+    standing("full-test", "test", &words(40));
+    standing(
+        "whole-address",
+        "text",
+        r#""[The record](https://example.org/horizon) sets it.""#,
+    );
+    standing(
+        "plain-address",
+        "text",
+        r#""[The record](http://example.org/horizon) sets it.""#,
+    );
+    standing("site-path", "text", r#""[Alder](/wheel/stations/0/).""#);
+    // A string of three quotes ends in a new line, which parts nothing.
+    standing("ended-test", "test", r#""A third face,\nset elsewhere.\n""#);
+    standing("parted-text", "text", r#""Ember.\n\nBrine.""#);
+    passes("not-held", with(NOT_HELD, "", None));
+    passes(
+        "full-telling",
+        with(NOT_HELD, "not_held", Some(&not_held(&words(60)))),
+    );
 }
