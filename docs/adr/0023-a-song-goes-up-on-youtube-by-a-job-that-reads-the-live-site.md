@@ -4,7 +4,15 @@ Date: 2026-12-05; further decisions on 2026-12-06
 
 ## Status
 
-Accepted, amended 2026-12-16.
+Accepted, amended 2026-12-16 and 2026-12-25.
+
+Amended 2026-12-25. The job reads the workings with their repository's
+deploy key, and with the account's GitHub sign-in until that key is added at
+GitHub. This supersedes the design's sign-in as the job's second credential.
+Reason: the stored sign-in reaches far more than the one repository the job
+reads, and it can leave Babbie only when each of its users holds a credential
+of its own size. The pinned build changes nothing here: the job runs the take
+tool of the commit it is pinned to, and needs `ssh` on its `PATH`.
 
 Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). The ledger still uses the feed ID. The feed names the Markdown twin separately so due songs can reach their source after an address change.
 

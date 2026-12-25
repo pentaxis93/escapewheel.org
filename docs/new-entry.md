@@ -146,12 +146,15 @@ git -C "$scratch/draft" rev-parse --verify HEAD > "$scratch/intake.commit" || ex
 w=workings/$casting
 ```
 
-The tool makes a clone that holds no file's content and checks out the
-three named paths of the working alone, so no private file is ever on this session's
-disk. Do not read `sigil-workings` any other way during entry work. The
-city's sweep reads only committed working metadata, the close marker,
-and the tree entry ID of the public Field Notes to decide when to
-start a hand.
+The tool makes a clone that holds no file's content and checks out the three
+named paths of the working alone, so no private file is ever on this
+session's disk. The clone keeps the key or sign-in that read it
+([README](../README.md#publishing-and-the-maintainers-services)), and a
+session's `GIT_SSH_COMMAND` would take the key's place, so pull and push in
+it as `env -u GIT_SSH_COMMAND git`. Do not read `sigil-workings` any other
+way during entry work. The city's sweep reads only committed working
+metadata, the close marker, and the tree entry ID of the public Field Notes
+to decide when to start a hand.
 
 - `working.toml`: `station`, `thread`, `working`, `stage`, `face`, `tags`,
   and `wear_closed`; and, where the working has a song, its `[song]` table.
@@ -855,7 +858,7 @@ the draft and compare it with the live entry first.
 ```sh
 taken=$(cat ../intake.commit) || exit 1
 git rev-parse --verify "${taken}^{commit}" >/dev/null || exit 1
-git pull --ff-only || exit 1
+env -u GIT_SSH_COMMAND git pull --ff-only || exit 1
 git diff --quiet "$taken" HEAD -- "$w/working.toml" "$w/field-notes.closed" "$w/entry" || exit 1
 git diff --quiet HEAD -- "$w/working.toml" "$w/field-notes.closed" "$w/entry" || exit 1
 git diff --cached --quiet HEAD -- "$w/working.toml" "$w/field-notes.closed" "$w/entry" || exit 1
@@ -884,10 +887,10 @@ The address goes first so it stays above any table.
     git diff --cached --name-status
 
 Check the staged list against the reviewed intake, commit the retirement,
-and push. A rejected push calls for a fresh intake and comparison.
-Confirm in a fresh sparse checkout that only the selected paths were
-retired and that the stage and entry address stand. Keep the Field Notes
-close beside the working's metadata. Retire the scratch
+and `env -u GIT_SSH_COMMAND git push`. A rejected push calls for a fresh
+intake and comparison. Confirm in a fresh sparse checkout that only the
+selected paths were retired and that the stage and entry address stand. Keep
+the Field Notes close beside the working's metadata. Retire the scratch
 copies after these checks. Retirement is this routine's only write in
 `sigil-workings`.
 

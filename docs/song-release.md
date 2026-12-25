@@ -38,16 +38,19 @@ and on `%h/.config/song-release/config.toml` existing. The calendar keeps
 advancing while that file is absent. `ExecStopPost` removes the state's
 `take/` folder, including after a killed run.
 
-The package supplies the tools on its `PATH` and sets `SONG_RELEASE_TAKE`
-to its installed copy of `tools/take-release.sh`; no checkout supplies the
+The package supplies the tools on its `PATH` and sets `SONG_RELEASE_TAKE` to
+its installed copy of `tools/take-release.sh`; no checkout supplies the
 service's executable. The required programs are `ffmpeg`, `ffprobe`, `sh`,
-`git`, `gh`, `gc` (the command for Gas City, the system that coordinates
-agent sessions on Babbie), and `stty`. The take tool uses the account's
-existing GitHub sign-in. The configuration pins ffmpeg too. For this repository's
-checks, `bin/check` uses ffmpeg and ffprobe from `PATH` where both exist,
-otherwise Nix at the commit in `tools/song-release/ffmpeg-pin`. That
-commit is the nixpkgs Babbie's configuration locks, so the check proves
-the frame against the ffmpeg the job runs.
+`git`, `ssh`, `gh`, `gc` (the command for Gas City, the system that
+coordinates agent sessions on Babbie), and `stty`. The take tool reads the
+workings with their repository's deploy key, and with the account's GitHub
+sign-in until that key is added at GitHub
+([README](../README.md#publishing-and-the-maintainers-services)). The
+configuration pins ffmpeg too. For this repository's checks, `bin/check`
+uses ffmpeg and ffprobe from `PATH` where both exist, otherwise Nix at the
+commit in `tools/song-release/ffmpeg-pin`. That commit is the nixpkgs
+Babbie's configuration locks, so the check proves the frame against the
+ffmpeg the job runs.
 
 Run these as the operator's account on Babbie, after deployment:
 

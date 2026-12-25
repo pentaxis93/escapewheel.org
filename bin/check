@@ -21,6 +21,7 @@ cargo test -p course --all-features
 sh tools/test/test-sitting.sh
 sh tools/test/test-take-entry.sh
 sh tools/test/test-take-release.sh
+sh tools/test/test-take-key.sh
 (cd tools/frames && corepack pnpm install --frozen-lockfile > /dev/null)
 sh tools/build-tool.sh tokens > /dev/null
 sh tools/build-tool.sh site > /dev/null
