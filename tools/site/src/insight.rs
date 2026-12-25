@@ -10,6 +10,17 @@ use serde::Deserialize;
 use crate::source::{self, Entry, Face, Part};
 use crate::{check, destination, markdown};
 
+/// The line that follows the Insights heading where one stands there or is
+/// pointed to.
+pub const LEAD: &str = "The statements below are the Wheel's own, drawn at the \
+     making of the workings named. Each gives what it rests on and what would \
+     test it.";
+
+/// The line over the pointers from a station to the insights that stand
+/// elsewhere.
+pub const BEYOND: &str = "Insights that reach beyond this station, each told \
+     where it stands:";
+
 /// One insight's record. Which of the optional keys it holds goes with its
 /// standing.
 #[derive(Debug, Clone, Deserialize)]

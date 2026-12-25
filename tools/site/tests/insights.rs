@@ -6,8 +6,9 @@ mod common;
 use std::path::Path;
 
 use common::{apart, change, parts, site, unkept_entry, write};
-use site::check::check;
+use site::check::{Text, check, texts, voice};
 use site::insight::{self, Home, Insights};
+use site::voice::Place;
 
 /// The hub: an apex of two stations, and a pass of two, of which Damson has
 /// no account and so no page.
@@ -623,4 +624,78 @@ fn a_casting_that_may_bear_on_an_insight_passes() {
         "against-earlier",
         r#"{ text = "Proposed.", against = { by = "ember", how = "making" } }"#,
     );
+}
+
+#[test]
+fn the_voice_reads_an_insights_words() {
+    let dir = wheel();
+    let root = dir.path();
+    assert_eq!(voice(root), Vec::<String>::new());
+    // One word the made-up voice refuses in each text a record holds.
+    write(
+        root,
+        "site/insights/stands.toml",
+        &changed(
+            STANDING,
+            &[
+                ("statement", r#""Alder and zorp keep one horizon.""#),
+                ("text", r#""Ember and Brine set it with *zorps*.""#),
+                ("test", r#""A third face that is zorpself.""#),
+            ],
+        ),
+    );
+    write(
+        root,
+        "site/insights/fell.toml",
+        &changed(
+            NOT_HELD,
+            &[("not_held", r#"{ text = "A blick was proposed." }"#)],
+        ),
+    );
+    assert_eq!(checked(root).len(), 2);
+    let mut found = voice(root);
+    found.sort();
+    assert_eq!(
+        found,
+        [
+            ("fell", "not_held.text", "blick", 2),
+            ("stands", "statement", "zorp", 1),
+            ("stands", "test", "zorpself", 1),
+            ("stands", "text", "zorps", 1),
+        ]
+        .map(|(id, key, word, clause)| format!(
+            "site/insights/{id}.toml: {key}: \"{word}\" breaks clause {clause} of the voice reference"
+        ))
+    );
+    // The statement is one plain line, and the others are Markdown.
+    let mut read: Vec<(String, bool)> = texts(root)
+        .into_iter()
+        .filter(|t| t.at.starts_with("site/insights/"))
+        .map(|t| (t.at, t.markdown))
+        .collect();
+    read.sort();
+    assert_eq!(
+        read,
+        [
+            ("fell.toml: not_held.text", true),
+            ("stands.toml: statement", false),
+            ("stands.toml: test", true),
+            ("stands.toml: text", true),
+        ]
+        .map(|(at, markdown)| (format!("site/insights/{at}"), markdown))
+    );
+}
+
+#[test]
+fn the_voice_reads_the_lines_the_tool_sets_on_a_page() {
+    let dir = wheel();
+    let gathered = texts(dir.path());
+    for line in [
+        "The statements below are the Wheel's own, drawn at the making of the workings named. Each gives what it rests on and what would test it.",
+        "Insights that reach beyond this station, each told where it stands:",
+    ] {
+        let read: Vec<&Text> = gathered.iter().filter(|t| t.words == line).collect();
+        assert_eq!(read.len(), 1, "{line}");
+        assert_eq!(read[0].place, Place::Elsewhere);
+    }
 }

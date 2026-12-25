@@ -259,6 +259,26 @@ pub fn texts(root: &Path) -> Vec<Text> {
             }
         }
     }
+    for (id, record) in insight::load(root).0 {
+        let at = format!("site/insights/{id}.toml");
+        if let Some(words) = &record.statement {
+            add(format!("{at}: statement"), words, false, Elsewhere);
+        }
+        let not_held = record.not_held.as_ref().map(|n| &n.text);
+        for (key, words) in [
+            ("text", record.text.as_ref()),
+            ("test", record.test.as_ref()),
+            ("not_held.text", not_held),
+        ] {
+            if let Some(words) = words {
+                add(format!("{at}: {key}"), words, true, Elsewhere);
+            }
+        }
+    }
+    for (name, words) in [("LEAD", insight::LEAD), ("BEYOND", insight::BEYOND)] {
+        let at = format!("tools/site/src/insight.rs: {name}");
+        add(at, words, false, Elsewhere);
+    }
     for entry in source::entries(root).0 {
         let claimed = format!("entries/{}/entry.toml", entry.slug);
         for (at, words) in claim_texts(&claimed, &entry.facts.claim) {
