@@ -55,19 +55,25 @@ const AUDIO: &[u8] = include_bytes!("../../test/song/silence.mp3");
 
 /// Gives the made-up site the stations' old numbers, as the repository lists
 /// them, and these entries' old addresses, each a number and a face. An old
-/// address leads to a page, so each station has an account.
+/// address leads to a page, so each station has an account, but for those
+/// that are a name alone, whose page is still to come.
 fn old_addresses(root: &Path, entries: &[(u32, &str)]) {
     for (name, path) in source::listing(&root.join("site/wheel")).unwrap() {
         if name.ends_with(".toml") {
             let text = fs::read_to_string(&path).unwrap();
-            fs::write(
-                &path,
-                text.replace(
-                    "[[pass.station]]\n",
-                    "[[pass.station]]\ntext = \"A made-up account.\"\n",
-                ),
-            )
-            .unwrap();
+            let head = "[[pass.station]]\n";
+            let mut told = String::new();
+            for (i, part) in text.split(head).enumerate() {
+                if i > 0 {
+                    told.push_str(head);
+                    let mut own = part.lines().take_while(|l| !l.starts_with('['));
+                    if own.any(|l| l.starts_with("line = ")) {
+                        told.push_str("text = \"A made-up account.\"\n");
+                    }
+                }
+                told.push_str(part);
+            }
+            fs::write(&path, told).unwrap();
         }
     }
     let kept = redirects::load(&common::repo()).unwrap().stations;
