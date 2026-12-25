@@ -2807,6 +2807,8 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
     let search = fs::read_to_string(common::asset(&out, "assets/search.json")).unwrap();
     let (parts, problems) = site::source::parts(&common::repo());
     assert!(problems.is_empty(), "{problems:?}");
+    let hub = read("wheel/hub/index.html");
+    let stations = read("wheel/stations/index.html");
     for part in &parts {
         if !part.center() {
             assert!(part.facts.line.is_some() && !part.telling.trim().is_empty());
@@ -2824,7 +2826,8 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
             // A station with no account yet has no page, and nothing leads to one.
             let Some(text) = station.text.as_deref() else {
                 assert!(!out.join(&path).exists(), "{slug}");
-                for list in [&map, &llms, &search] {
+                assert!(station.line.is_none() && station.faces.is_empty(), "{slug}");
+                for list in [&map, &llms, &search, &hub, &stations] {
                     assert!(!list.contains(&format!("/{path}")), "{slug}");
                 }
                 continue;

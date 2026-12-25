@@ -1097,7 +1097,7 @@ window.ready = true;
       // innerText would read it as "CLEARING" and never match the heading.
       const text = turn.textContent.replace(/\s+/g, " ");
       return {
-        open: turn.classList.contains("across"), bare: own.length === 0 && !mark,
+        open: turn.classList.contains("across"), bare: own.length === 0 && !turn.querySelector(".track-mark") && !heads.some(h => text.includes(h.text)),
         count: own.length, shown: shown.length, marked: !!mark && mark.width > 4 && mark.right <= head.left,
         right: !!tag && tag.right > head.left + head.width / 2 && tag.right <= head.right + 1,
         twice: heads.some(h => text.split(h.text).length > 2),
@@ -1164,7 +1164,10 @@ window.ready = true;
     const tags = stations.filter(t => !t.open);
     check(tags.length > 0 && tags.every(t => t.count === 1 && t.shown === 1 && t.marked), `at a phone's width each station shows its track once, and its track's mark (${tags.length} stations)`);
     check(tags.every(t => t.right && t.quiet), "and it stands at the right of the station's head, in quiet uppercase mono");
-    check(stations.every(t => !t.open || t.bare), `and a station whose track is left open shows no name of one, and no mark (${stations.length - tags.length} stations)`);
+    // As many as the Map leaves open, so that a track lost on the way is seen.
+    const map = (await readFile(join(root, "site/wheel/0-hub.toml"), "utf8")).split("[[pass.station]]").slice(1);
+    const open = map.filter(station => !/^track = /m.test(station)).length;
+    check(stations.length === map.length && stations.length - tags.length === open && stations.every(t => !t.open || t.bare), `and the ${open} stations whose track the Map leaves open show no name of one, and no mark (${stations.length - tags.length})`);
     check(tags.every(t => !t.twice), "and no track's name appears twice in one station's text");
     // The measure can fail: a second copy of the name, outside the tag, is
     // found (transient, in the page alone).
