@@ -133,23 +133,21 @@ git grep -h '^thread = ' -- 'workings/*/working.toml'
 ```
 
 Write `thread` and `stage` above every table, then commit that file alone,
-and see that no number is held twice:
+and see that no other folder holds the number:
 
 ```bash
 git add workings/<casting>/working.toml
 git commit -m "Number <casting> on the Thread" -- workings/<casting>/working.toml
-git grep -h '^thread = ' HEAD -- 'workings/*/working.toml' | sort | uniq -d
+git grep -l '^thread = <k>$' HEAD -- 'workings/*/working.toml'
 ```
 
-The check prints nothing. It reads every working's number, since a push also
-carries another working's number that waits for one. Where it prints a number,
-two workings hold it, given by sessions in this working copy or another, and
-`git grep -l '^thread = <k>$' HEAD -- 'workings/*/working.toml'` names them.
-The one whose number was committed later in `git log` gives way: it takes the
-number after the highest, commits it the same way in a commit of its own,
-which leaves the other session's commit whole, and checks again.
+The check prints one file. Where it prints more, another session gave the
+same number at the same time, in this working copy or another. The working
+whose number was committed later in `git log` gives way: it takes the number
+after the highest, commits it the same way in a commit of its own, which
+leaves the other session's commit whole, and checks again.
 
-Push once the check prints nothing, before anything else names the number:
+Push once the check prints one file, before anything else names the number:
 
 ```bash
 git push
@@ -158,11 +156,12 @@ git push
 Where the push is refused, another writer reached GitHub first. Pull the
 same way, check again, and push.
 
-Where GitHub cannot be reached at the first pull, the number waits: leave
-`stage` at `forming`, name the number on the closing's `Waits:` line, and say
-so in one line. The next gathering gives it. Where it is lost only at the
-push, the commit stands and its number is still proposed: name the push on
-the `Waits:` line, and the next circle goes on from the check above.
+Where GitHub cannot be reached at the first pull, or is lost before the push
+goes through, the number waits: leave `stage` at `forming`, name the number on
+the closing's `Waits:` line, and say so in one line. The next gathering gives
+it. Where the number is already committed, take it back in a commit of that
+file alone, without `thread` and with `stage` at `forming` again: any later
+push, another working's too, would carry it unchecked.
 
 A folder at `forming` holds no number, and reserves none.
 

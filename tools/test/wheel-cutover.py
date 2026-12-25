@@ -615,6 +615,10 @@ def compare_indexes(site, manifest, moved, problems):
                 if addresses and old == former]
         if rows != [new]:
             problems.append(f"/statistics/: {old} is counted in the rows {rows}, not in {new}'s alone")
+        # A former address among a row's own would be counted as its face's page.
+        for addresses, _, _ in statistics.rows:
+            if old in addresses:
+                problems.append(f"/statistics/: {old} is counted among {addresses[0]}'s own addresses")
     for record in [*manifest["entries"], *manifest["stations"]]:
         new, one = target_of(record), record["row"]
         if statistics.ids.count(one) != 1 or one not in statistics.row(new):

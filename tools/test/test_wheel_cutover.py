@@ -468,6 +468,13 @@ class Cutover(unittest.TestCase):
                 'data-addresses="/entries/squall/ /entries/0-squall/"')
         self.refused(change, "/statistics/: /entries/0-squall/ is counted in the rows []")
 
+    def test_a_former_address_is_in_no_other_row_either(self):
+        def change(files):
+            files["statistics/index.html"] = files["statistics/index.html"].replace(
+                'data-addresses="/entries/ember/"',
+                'data-addresses="/entries/ember/ /entries/0-squall/"')
+        self.refused(change, "/statistics/: /entries/0-squall/ is counted among /entries/ember/'s own")
+
     def test_it_lists_the_files_it_reads(self):
         listing = self.top / "read.txt"
         code, out = self.compare(None, "--read", str(listing))
