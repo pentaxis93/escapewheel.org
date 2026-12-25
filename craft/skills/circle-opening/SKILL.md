@@ -267,9 +267,10 @@ git push
 ```
 
 Where the folder stands clean with commits still to push, push them
-as they stand. A commit among them that numbers the working on the Thread
-first passes the check of `archetypal-invocation`'s rule for that number. Say in one line what you sealed. Keep all of it, and keep every
-observation as written. Stage only this working's folder. If `git status
+as they stand. Where `working.toml` holds a `thread` that one of them gave,
+that number first passes the check of `archetypal-invocation`'s rule for it.
+Say in one line what you sealed. Keep all of it, and keep every observation as
+written. Stage only this working's folder. If `git status
 --short` shows changes in another working's folder, name that folder in one
 line, and its own circle reads and seals it.
 

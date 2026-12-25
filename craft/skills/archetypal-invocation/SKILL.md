@@ -157,9 +157,10 @@ Where the push is refused, another writer reached GitHub first. Pull the
 same way, check again, and push.
 
 Where GitHub cannot be reached at the first pull, or is lost before the push
-goes through, the number waits: leave `stage` at `forming`, name the number on
-the closing's `Waits:` line, and say so in one line. The next gathering gives
-it. Where the number is already committed, take it back in a commit of that
+goes through, the number waits: leave `stage` at `forming`, write on the
+closing's `Waits:` line that the working is still to be numbered, and say so in
+one line. The next gathering numbers it, or the next closing where every
+rendering is already in. Where the number is already committed, take it back in a commit of that
 file alone, without `thread` and with `stage` at `forming` again: any later
 push, another working's too, would carry it unchecked.
 

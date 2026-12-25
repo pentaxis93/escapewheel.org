@@ -410,8 +410,8 @@ from = 57
 station = "shen"
 
 # The Hub's old passes, as bookmarks to them were written. The first held the
-# five vāyus and the first half of Alchemy; it leads to the vāyus. The Apex and
-# every station keep the ids they had.
+# five vāyus with Calcination, Dissolution, and Separation; it leads to the
+# vāyus. The Apex and every station keep the ids they had.
 
 [[fragment]]
 domain = "hub"
