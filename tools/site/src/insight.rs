@@ -1,5 +1,5 @@
 //! The insights of the Wheel's workings: one record to a file in
-//! `site/insights/`, and the standing worked out from it.
+//! `site/insights/`, with the standing and the home worked out from it.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -7,7 +7,8 @@ use std::path::Path;
 
 use serde::Deserialize;
 
-use crate::source;
+use crate::destination;
+use crate::source::{self, Part};
 
 /// One insight's record. Which of the optional keys it holds goes with its
 /// standing.
@@ -82,6 +83,124 @@ impl Record {
             Standing::Untested
         } else {
             Standing::Held
+        }
+    }
+}
+
+/// The smallest unit of the Map that holds every station an insight is
+/// about, each unit by its name in paths.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Home {
+    Station(String),
+    Pass { domain: String, pass: String },
+    Domain(String),
+    Wheel,
+}
+
+/// An insight that has a home.
+#[derive(Debug, Clone)]
+pub struct Insight {
+    pub id: String,
+    pub record: Record,
+    pub home: Home,
+    /// The address of its home's page.
+    pub page: String,
+}
+
+/// Every insight, by `on` and then by id.
+pub type Insights = Vec<Insight>;
+
+/// Gives each record `load` read its home, and refuses one that can have
+/// none, which is left out. The problems `load` found come first.
+#[must_use]
+pub fn check(
+    loaded: (BTreeMap<String, Record>, Vec<String>),
+    parts: &[Part],
+) -> (Insights, Vec<String>) {
+    let (records, mut problems) = loaded;
+    let stands = stands(parts);
+    let mut insights = Insights::new();
+    for (id, record) in records {
+        match home(&record.about, &stands) {
+            Ok((home, page)) => insights.push(Insight {
+                id,
+                record,
+                home,
+                page,
+            }),
+            Err(why) => problems.push(format!("site/insights/{id}.toml: {why}")),
+        }
+    }
+    // The records come by id, which a stable sort keeps within a day.
+    insights.sort_by_key(|insight| insight.record.on);
+    (insights, problems)
+}
+
+/// Where one station stands in the Map.
+struct Stand<'a> {
+    part: &'a Part,
+    /// Its pass's anchor, where its group has a name.
+    pass: Option<String>,
+    /// Its own page's address, where it has one.
+    page: Option<String>,
+}
+
+/// Every station under its key, more than one to a key that they share.
+fn stands(parts: &[Part]) -> BTreeMap<String, Vec<Stand<'_>>> {
+    let mut stands: BTreeMap<String, Vec<Stand<'_>>> = BTreeMap::new();
+    for part in parts {
+        for (group, sets) in part.groups() {
+            for station in sets.iter().flat_map(|set| &set.stations) {
+                stands.entry(station.anchor()).or_default().push(Stand {
+                    part,
+                    pass: group.map(source::anchor),
+                    page: destination::station_path(station),
+                });
+            }
+        }
+    }
+    stands
+}
+
+/// The home of an insight about these stations and its page's address, or
+/// why it can have none.
+fn home(
+    about: &[String],
+    stands: &BTreeMap<String, Vec<Stand<'_>>>,
+) -> Result<(Home, String), String> {
+    let mut held = Vec::new();
+    for (i, key) in about.iter().enumerate() {
+        if about[..i].contains(key) {
+            return Err(format!("about names {key} twice"));
+        }
+        match stands.get(key).map(Vec::as_slice) {
+            Some([stand]) => held.push(stand),
+            Some(_) => return Err(format!("about: more than one station answers to {key}")),
+            None => return Err(format!("about: no station answers to {key}")),
+        }
+    }
+    match held.as_slice() {
+        [] => Err("about names no station".to_owned()),
+        [one] => match &one.page {
+            Some(page) => Ok((Home::Station(about[0].clone()), page.clone())),
+            None => Err(format!(
+                "about: {} has no page for the insight to stand on",
+                about[0]
+            )),
+        },
+        [first, rest @ ..] => {
+            if rest.iter().any(|s| s.part.slug != first.part.slug) {
+                return Ok((Home::Wheel, "/wheel/".to_owned()));
+            }
+            let domain = first.part.slug.clone();
+            let home = match &first.pass {
+                Some(pass) if rest.iter().all(|s| s.pass.as_ref() == Some(pass)) => Home::Pass {
+                    domain,
+                    pass: pass.clone(),
+                },
+                _ => Home::Domain(domain),
+            };
+            Ok((home, destination::part_path(first.part)))
         }
     }
 }

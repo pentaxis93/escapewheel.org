@@ -9,6 +9,7 @@ use pulldown_cmark::{Event, Parser, Tag, TagEnd};
 use crate::destination::{self, Destinations};
 use crate::door::Welcome;
 use crate::glossary::{self, Lenses};
+use crate::insight::{self, Insights};
 use crate::library;
 use crate::markdown;
 use crate::render;
@@ -397,6 +398,8 @@ pub struct Checked {
     pub philosophy: source::Philosophy,
     pub destinations: Destinations,
     pub library: library::Library,
+    /// The insights that have a home, by `on` and then by id.
+    pub insights: Insights,
     pub(crate) welcome: Option<Welcome>,
     pub(crate) practice: Option<PracticeOffer>,
     pub(crate) first_turn: Option<FirstTurnOffer>,
@@ -709,6 +712,8 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     problems.extend(wheel(root, &ready));
     problems.extend(places(&parts, apart.as_ref(), &ready));
     problems.extend(sequence(&parts, apart.as_ref(), &ready));
+    let (insights, found) = insight::check(insight::load(root), &parts);
+    problems.extend(found);
     let layers = match source::layers(root) {
         Ok(layers) => {
             problems.extend(layers.iter().flat_map(layered));
@@ -803,6 +808,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
             philosophy,
             destinations: resolved.destinations,
             library,
+            insights,
             welcome,
             practice,
             first_turn,
