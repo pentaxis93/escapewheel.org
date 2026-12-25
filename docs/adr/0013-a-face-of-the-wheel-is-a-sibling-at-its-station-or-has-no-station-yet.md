@@ -13,6 +13,16 @@ answers it, an observation of that paired wear stands in the entry of the
 working that answers. The wear is that working's, and the closed face's Field
 notes stay as they are.
 
+Amended 2026-12-23 by
+[ADR 0048](0048-an-insight-of-the-wheel-s-workings-is-a-record-of-its-own-shown-where-its-stations-stand.md):
+by the operator's decision of 15:18Z, an insight of a station's workings
+stands on the station's page. This is one exception to the amendment of
+2026-12-05, which is kept whole. Each face keeps its own entry, the Field
+notes stand in the entry of the face worn, and nothing is put back into an
+earlier entry. The reason given on 2026-12-05 stays as a rule of the
+insights: none ranks one face of a station above another, or makes one the
+root of the rest.
+
 Amended 2026-12-16 by [ADR 0034](0034-the-map-and-the-thread-are-separate.md). A face apart keeps its Thread identity and records its casting station by slug.
 
 Amends [ADR 0005](0005-entries-are-numbered-in-the-wheel-s-order-from-zero.md):
