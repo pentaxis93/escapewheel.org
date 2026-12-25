@@ -22,14 +22,13 @@ if [ -r "$key" ] && [ "$repository" != "$from" ] &&
   by_key=$(git clone -c "core.sshCommand=$ssh" --quiet --filter=blob:none \
     --no-checkout --depth 1 "git@github.com:$repository" "$into" 2>&1); then
   :
-elif ! by_login=$(git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
-  clone --quiet --filter=blob:none --no-checkout --depth 1 "$from" "$into" 2>&1); then
+elif ! by_login=$(git clone -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
+  --quiet --filter=blob:none --no-checkout --depth 1 "$from" "$into" 2>&1); then
   gh auth token --hostname github.com > /dev/null 2>&1 || by_login=missing
   printf '%s\n' "take-release: cannot read $from" "key $key: $by_key" "login: $by_login" >&2
   exit 1
 fi
 cd "$into"
-git config credential.helper '!gh auth git-credential'
 git sparse-checkout init --no-cone
 git sparse-checkout set '/workings/*/working.toml' '/workings/*/release/'
 git checkout --quiet
