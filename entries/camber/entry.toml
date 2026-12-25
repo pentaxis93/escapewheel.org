@@ -3,7 +3,7 @@ name = "Camber"
 line = "The body poised to move."
 face = "camber"
 published = 2026-12-17
-corrected = 2026-12-24
+corrected = 2026-12-25
 tags = ["condition:hesitation", "condition:lethargy", "condition:stagnation", "condition:bracing", "state:vitality", "state:poise", "state:physical-grace", "state:presence", "lineage:yoga", "lineage:spare", "element:air", "element:fire", "body:musculoskeletal", "body:nervous-system", "body:respiratory"]
 
 [song]
