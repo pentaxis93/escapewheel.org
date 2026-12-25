@@ -1083,7 +1083,8 @@ window.ready = true;
   // What a ledger shows of each station's track: its name is written once, by
   // `.track-of`, at the right of the station's head, and appears nowhere else
   // in the station's text; and which of the ledger's own heads, one to a
-  // track, are shown.
+  // track, are shown. A station whose track is left open stands across the
+  // columns, and holds neither name nor mark.
   const tracks = p => p.evaluate(() => [...document.querySelectorAll(".ledger")].map(ledger => {
     const heads = [...ledger.querySelectorAll(".track-head")].map(h => { const r = h.getBoundingClientRect(); return { text: h.textContent.trim().replace(/\s+/g, " "), marked: !!h.querySelector(".track-mark"), left: r.left, top: r.top, shown: r.height > 4 }; });
     const turns = [...ledger.querySelectorAll(".turn")].map(turn => {
@@ -1096,6 +1097,7 @@ window.ready = true;
       // innerText would read it as "CLEARING" and never match the heading.
       const text = turn.textContent.replace(/\s+/g, " ");
       return {
+        open: turn.classList.contains("across"), bare: own.length === 0 && !mark,
         count: own.length, shown: shown.length, marked: !!mark && mark.width > 4 && mark.right <= head.left,
         right: !!tag && tag.right > head.left + head.width / 2 && tag.right <= head.right + 1,
         twice: heads.some(h => text.split(h.text).length > 2),
@@ -1158,9 +1160,11 @@ window.ready = true;
     check(ledgers.length > 0 && ledgers.every(oneColumn), `at a phone's width every station of a pass stands in one column, in the Map's order (${ledgers.length} passes)`);
     const legend = await tracks(p);
     check(legend.length > 0 && legend.every(l => headed(l) && l.heads.every(h => !h.shown)), "at a phone's width a pass's columns are one, and their heads are not shown");
-    const tags = legend.flatMap(l => l.turns);
+    const stations = legend.flatMap(l => l.turns);
+    const tags = stations.filter(t => !t.open);
     check(tags.length > 0 && tags.every(t => t.count === 1 && t.shown === 1 && t.marked), `at a phone's width each station shows its track once, and its track's mark (${tags.length} stations)`);
     check(tags.every(t => t.right && t.quiet), "and it stands at the right of the station's head, in quiet uppercase mono");
+    check(stations.every(t => !t.open || t.bare), `and a station whose track is left open shows no name of one, and no mark (${stations.length - tags.length} stations)`);
     check(tags.every(t => !t.twice), "and no track's name appears twice in one station's text");
     // The measure can fail: a second copy of the name, outside the tag, is
     // found (transient, in the page alone).
@@ -1212,7 +1216,7 @@ window.ready = true;
     check(ledgers.every(rows), `wide at ${zoom}: read down, a pass's stations stand in the Map's order, each in a row of its own, and the apex's pair in one`);
     const legend = await tracks(p);
     check(legend.filter(l => l.apex).length <= 1 && legend.every(l => headed(l) && l.heads.every((h, i) => h.shown && near(h.top, l.heads[0].top) && (i === 0 || h.left > l.heads[i - 1].left))), `wide at ${zoom}: the apex has two columns while it has no third force and every other pass three, each under its track's mark and name, a column with no station too`);
-    check(legend.flatMap(l => l.turns).every(t => t.count === 1 && t.shown === 0), `wide at ${zoom}: a station's track is told by its column, and its tag is kept for a screen reader alone`);
+    check(legend.flatMap(l => l.turns).every(t => t.open ? t.bare : t.count === 1 && t.shown === 0), `wide at ${zoom}: a station's track is told by its column, and its tag is kept for a screen reader alone, and one left open has none`);
     await context.close();
   }
   for (const [width, height] of [[1280, 900], [390, 844]]) {
