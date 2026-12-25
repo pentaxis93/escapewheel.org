@@ -18,7 +18,7 @@ use crate::source::{Term, anchor, one_line};
 pub struct Library {
     pub copy: String,
     pub html: String,
-    shelves: Vec<Shelf>,
+    pub(crate) shelves: Vec<Shelf>,
     pub texts: Vec<Text>,
 }
 

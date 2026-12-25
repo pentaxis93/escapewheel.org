@@ -275,6 +275,28 @@ fn a_citation_of_a_passage_that_is_not_there_fails_the_render() {
 }
 
 #[test]
+fn a_shelf_keeps_the_bookmark_its_pass_had() {
+    let site = wheel();
+    fs::write(
+        site.path().join("site/redirects.toml"),
+        "[[fragment]]\ndomain = \"hub\"\nfrom = \"pass-1-the-flesh\"\nto = \"pass-1-the-body\"\n",
+    )
+    .unwrap();
+    rendered(site.path()).unwrap();
+    let read = |file| fs::read_to_string(site.path().join("out").join(file)).unwrap();
+    let page = read("library/index.html");
+    assert!(
+        page.contains(r#"<span id="pass-1-the-flesh"></span><h2 id="pass-1-the-body">"#),
+        "{page}"
+    );
+    let twin = read("library/index.md");
+    assert!(
+        twin.contains("<a id=\"pass-1-the-flesh\"></a>\n\n## "),
+        "{twin}"
+    );
+}
+
+#[test]
 fn a_site_with_no_library_leads_to_none() {
     let site = common::site();
     common::chords(site.path());

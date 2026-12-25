@@ -88,7 +88,10 @@ corrected in place below:
   gains takes its pass's name on the new Map the same way. Nothing refuses a
   heading that names no pass: the pass only loses its link. The shelf of the
   five vāyus, gained at `74034b38`, arrived under that same heading and has
-  its own section here, headed `Pass 1 · The vāyus`.
+  its own section here, headed `Pass 1 · The vāyus`. Main's publication of
+  that day served `/library/#pass-1-the-body`, so a shelf answers the old
+  bookmarks of its pass from `site/redirects.toml`, as the pass's place on the
+  Hub does.
 
 ## Change boundaries and order
 

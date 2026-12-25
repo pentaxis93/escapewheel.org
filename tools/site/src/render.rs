@@ -3840,6 +3840,19 @@ fn entry_page(
     ))
 }
 
+/// The Library's page, where each shelf answers the old bookmarks of its
+/// pass, as that pass's place on the Hub does.
+fn library_bookmarks(library: &library::Library, redirects: &Redirects) -> String {
+    let mut html = library.html.clone();
+    for shelf in &library.shelves {
+        let heading = format!("<h2 id=\"{}\">", shelf.id);
+        for old in redirects.bookmarks("hub", &shelf.id) {
+            html = html.replacen(&heading, &format!("<span id=\"{old}\"></span>{heading}"), 1);
+        }
+    }
+    html
+}
+
 /// The Markdown twins: each page's text as Markdown, linking to the other
 /// twins.
 mod twin {
@@ -4340,6 +4353,24 @@ mod twin {
 
     pub fn page(title: &str, copy: &str) -> String {
         format!("# {title}\n\n{}", ensure_newline(copy))
+    }
+
+    /// The Library's twin, its shelves with the bookmarks of their passes.
+    pub fn library(library: &Library, redirects: &Redirects) -> String {
+        let mut text = page(super::LIBRARY.1, &library.copy);
+        for shelf in &library.shelves {
+            let heading = format!("{{#{}}}", shelf.id);
+            for old in redirects.bookmarks("hub", &shelf.id) {
+                let at = text
+                    .lines()
+                    .find(|line| line.starts_with('#') && line.ends_with(&heading))
+                    .and_then(|line| text.find(line));
+                if let Some(at) = at {
+                    text.insert_str(at, &format!("<a id=\"{old}\"></a>\n\n"));
+                }
+            }
+        }
+        text
     }
 
     /// The Installation page's twin: its copy, then its two lists as the
@@ -6053,9 +6084,10 @@ pub fn render(root: &Path, out: &Path, mode: &Mode) -> Result<(), Vec<String>> {
             },
             &format!(
                 "<article class=\"method library\">\n<h1>{}</h1>\n{}</article>\n",
-                LIBRARY.1, library.html,
+                LIBRARY.1,
+                library_bookmarks(library, &checked.redirects),
             ),
-            Some(&twin::page(LIBRARY.1, &library.copy)),
+            Some(&twin::library(library, &checked.redirects)),
         )?;
     }
     for (i, text) in library.texts.iter().enumerate() {
