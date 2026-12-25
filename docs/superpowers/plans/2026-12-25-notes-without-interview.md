@@ -306,11 +306,14 @@ In `circle-opening` the interview's rows go, and with them the exception by
 which an interview went on without the voice reference. An observation or a
 reading that names no working goes to the one being worn, by the plan's rule.
 An observation that names a working is kept there whatever its stage, so a
-published casting admits one too (7). "Field notes" finds the working past
-`forming` and not published whose notes are not closed. Asking for the Field
-notes of a working that answers starts its wear where asking for its interview
-did. `circle-closing` keeps recording a close of the wear that the operator
-names, by the form in `field-notes`.
+published casting admits one too (7). "Field notes" and "close the Field Notes"
+find the working past `forming` and not published whose notes are not closed,
+for which the opening may read the two files of the record beside
+`working.toml`. Asking for the Field notes of a working that answers starts its
+wear where asking for its interview did. `circle-closing` keeps recording a
+close of the wear that the operator names, by the form in `field-notes`, and in
+its table of stages a first observation sets `wearing` from `built` alone, so a
+later note leaves a published working published.
 
 `site_entry_standard.md` calls an entry finished, and handed on, once its Field
 notes are closed, with the section or without it. That one sentence serves both
