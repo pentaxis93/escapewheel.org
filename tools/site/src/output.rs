@@ -1,9 +1,11 @@
 //! The check of the rendered output, run at the end of `site render`: every
 //! internal link resolves, every page's card exists, every page has one
-//! title, a Markdown twin links to a page's twin where the page has one,
-//! an offer's checkout is linked from that offer's page and twin alone,
-//! and `robots.txt` names the sitemap and keeps no crawler out.
+//! title and gives no id to two elements, a Markdown twin links to a page's
+//! twin where the page has one, an offer's checkout is linked from that
+//! offer's page and twin alone, and `robots.txt` names the sitemap and keeps
+//! no crawler out.
 
+use std::collections::HashSet;
 use std::fs;
 use std::path::Path;
 
@@ -229,9 +231,16 @@ pub(crate) fn check_with_offers(
             };
             let mut card = false;
             let mut titles = 0;
+            let mut ids = HashSet::new();
             for tag in tags(&html) {
                 if tag.name == "h1" {
                     titles += 1;
+                }
+                match tag.get("id") {
+                    Some(id) if !ids.insert(id.to_owned()) => {
+                        problems.push(format!("{rel}: two elements have the id {id}"));
+                    }
+                    _ => {}
                 }
                 for (key, value) in &tag.attrs {
                     if key == "href" {
@@ -524,6 +533,17 @@ mod tests {
         assert_eq!(
             check(dir.path(), "https://e.org", false, &["/audio"]),
             Err(vec!["index.html: /g/#gone finds no anchor gone".to_owned()])
+        );
+    }
+
+    #[test]
+    fn an_id_stands_once_on_a_page() {
+        let one = format!(r#"{CARD}<h2 id="x">a</h2>"#);
+        let two = format!(r#"{CARD}<h2 id="x">a</h2><p id="x">b</p>"#);
+        let dir = site(&[("index.html", &one), ("b/index.html", &two)]);
+        assert_eq!(
+            check(dir.path(), "https://e.org", false, &["/audio"]),
+            Err(vec!["b/index.html: two elements have the id x".to_owned()])
         );
     }
 
