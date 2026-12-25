@@ -4,4 +4,4 @@ In the Hermetic and spiritual-alchemical tradition, where the Great Work figures
 
 As a second harmonic in the chord of Calcination, this working stands beside Datum Zero without competing with it or replacing it. Where Datum Zero names Calcination through cool, passive electrical earthing into a zero-potential reference plane, this harmonic takes up Calcination's own live purifying fire: not a static remainder left after combustion, but the ongoing state of essence burning clear of everything non-essential so that choice and change stand open. Its scope stops at that opening break: habits and rigid structures may still stand for Dissolution to soften in wet solvent and Separation to assay from dross, and the working does not reach Banishing's clearing of the outer operational field or Suññatā's dissolution of fixed self-identity in the pass of the mind.
 
-Its position opens the pass of alchemy. Dissolution and Separation follow it in the *solve*, and the *coagula* begins after them.
+Its position opens the pass of alchemy, ahead of Dissolution and Separation.

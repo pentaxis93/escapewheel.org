@@ -4,4 +4,4 @@ This working takes Ruland's intact parting of a composite into its elements and 
 
 As a second harmonic in the chord of Separation, this working stands beside Cupel without competing with it or replacing it. Where Cupel takes the metallurgical assay of cupellation—parting gold from base dross across a vertical boundary—this harmonic takes horizontal resolution: every constituent standing intact and legible in its own space, with no part named as waste. Its scope stops at that clean articulation: it does not name the dry purifying heat of Calcination, the softening of chronic bracing and fluid mobility of Dissolution, the downward physiological elimination of Apāna, the centripetal assimilation of Samāna at the navel, the clearing of the outer operational field in Banishing, or the cognitive dropping of conceptual signs and fixed self-identity in Animitta and Suññatā.
 
-Its position closes the alchemical *solve*. It follows Dissolution and precedes Conjunction, the first station of the *coagula*.
+Its position is between Dissolution and Conjunction.

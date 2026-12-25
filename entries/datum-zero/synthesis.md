@@ -4,4 +4,4 @@ The cognitive layer is the unbinding of belief. Fixed expectations, grievances, 
 
 The somatic layer is neuromuscular release, and it is the Wheel's reading of Calcination in the body, not alchemy's. In that reading, chronic micro-bracing in the jaw, diaphragm, shoulders, and pelvic floor physically rehearses uncompleted survival loops. There Calcination names the excess sympathetic heat discharged and the musculature at resting baseline.
 
-Its position is the head of the pass of alchemy. Where Salt & Void names the clearing of the outer ritual vessel, Calcination names the clearing of the inner one. Dissolution, the second step of the solve, and Separation, the third, follow Calcination, and the coagula begins after the three.
+Its position is the head of the pass of alchemy. Where Salt & Void names the clearing of the outer ritual vessel, Calcination names the clearing of the inner one. Dissolution and Separation follow Calcination.

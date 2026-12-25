@@ -2,4 +2,4 @@ The off-center circle returns in Cupel. Tide Basin opened it, Meniscus exposed i
 
 Nadir's motion carries forward too, turned over. Its droplets fall along the vertical meridian and vanish at the throat of the sluice. Cupel's bead starts at the lowest point of the gold rim and rises along the same meridian to the center of the dial. Apāna lets the spent thing drop; Separation follows what is left.
 
-The alchemical solve closes here, and across its three faces the metal changes: copper in Datum Zero, quicksilver in Meniscus, and gold in Cupel, a metal that cupellation leaves in the vessel.
+From Datum Zero through Meniscus to Cupel the metal changes: copper, then quicksilver, then gold, a metal that cupellation leaves in the vessel.

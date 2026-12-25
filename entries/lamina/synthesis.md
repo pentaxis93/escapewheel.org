@@ -4,4 +4,4 @@ The working takes water's own physics as its figure: water holds form at every i
 
 As a second harmonic in the chord of Dissolution, this working stands beside Meniscus without competing with it or replacing it. Where Meniscus names passive autonomic surrender at the curved meniscus boundary where fluid meets a rigid vessel wall, this harmonic names active, intact mobility: living form moving freely without rigidity. Its scope stops there: it does not name the dry purifying fire of Calcination, the inward intake of Prāṇa at the heart, the downward discharge of Apāna, the assay of Separation, the closed-loop vascular distribution of Vyāna, or the ontological emptiness of self-ownership in Suññatā.
 
-Its position is the middle link of the alchemical *solve* triad, bridging Calcination and Separation.
+Its position is between Calcination and Separation.
