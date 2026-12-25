@@ -283,9 +283,12 @@ fn the_wheel_is_five_domains_drawn_as_one_dial() {
         .unwrap();
     // No entry is published here, so no working is made and no hand stands.
     // The key, under the dial, holds one tick and one lozenge of its own.
+    let (parts, problems) = site::source::parts(s.path());
+    assert!(problems.is_empty(), "{problems:?}");
+    let stations: usize = parts.iter().map(|part| part.stations().count()).sum();
     assert_eq!(
         figure.matches("<line class=\"tick\"").count(),
-        63,
+        stations + 1,
         "{figure}"
     );
     assert_eq!(figure.matches("class=\"tick made\"").count(), 0);
@@ -2818,11 +2821,18 @@ fn philosophy_and_wheel_destinations_have_their_own_pages() {
         for station in part.stations() {
             let slug = station.slug();
             let path = format!("wheel/stations/{slug}/");
+            // A station with no account yet has no page, and nothing leads to one.
+            let Some(text) = station.text.as_deref() else {
+                assert!(!out.join(&path).exists(), "{slug}");
+                for list in [&map, &llms, &search] {
+                    assert!(!list.contains(&format!("/{path}")), "{slug}");
+                }
+                continue;
+            };
             let html = read(&format!("{path}index.html"));
             let twin = read(&format!("{path}index.md"));
             assert!(twin.contains(station.caption.as_deref().unwrap()), "{slug}");
             // A station cites its source, outside the site or on a library shelf.
-            let text = station.text.as_deref().unwrap();
             assert!(
                 text.contains("](https://") || text.contains("](/library/"),
                 "{slug}"
