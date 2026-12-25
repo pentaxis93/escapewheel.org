@@ -1,0 +1,254 @@
+//! The insights of the Wheel's workings: one record to a file in
+//! `site/insights/`, and the standing worked out from it.
+
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::Path;
+
+use serde::Deserialize;
+
+use crate::source;
+
+/// One insight's record. Which of the optional keys it holds goes with its
+/// standing.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Record {
+    /// The stations it is about, each by its key.
+    pub about: Vec<String>,
+    /// The casting at whose formulation it was raised.
+    pub raised: String,
+    /// The day it entered the site.
+    pub on: toml::value::Datetime,
+    /// The conclusion, as one sentence.
+    pub statement: Option<String>,
+    /// The evidence, casting by casting.
+    pub text: Option<String>,
+    /// The castings the present words rest on.
+    pub rests: Option<Vec<String>>,
+    /// What a later casting would have to show to go against it.
+    pub test: Option<String>,
+    /// The casting its words were last changed after.
+    pub reworded_after: Option<String>,
+    /// The castings that have borne the present words out.
+    #[serde(default)]
+    pub borne_out: Vec<Casting>,
+    /// Only where it did not hold.
+    pub not_held: Option<NotHeld>,
+}
+
+/// A casting that bears on an insight, and how it does.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Casting {
+    /// Its face's directory under `faces/`.
+    pub by: String,
+    pub how: How,
+}
+
+/// Whether a casting bears on an insight in its making or in its wear.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum How {
+    Making,
+    Wear,
+}
+
+/// What is left to say of an insight that did not hold.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct NotHeld {
+    /// What was proposed and what went against it.
+    pub text: String,
+    /// The casting that went against it, where one did.
+    pub against: Option<Casting>,
+}
+
+/// How an insight stands.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Standing {
+    Untested,
+    Held,
+    NotHeld,
+}
+
+impl Record {
+    /// Its standing, worked out from what the record holds.
+    #[must_use]
+    pub fn standing(&self) -> Standing {
+        if self.not_held.is_some() {
+            Standing::NotHeld
+        } else if self.borne_out.is_empty() {
+            Standing::Untested
+        } else {
+            Standing::Held
+        }
+    }
+}
+
+/// Reads every file of `site/insights/`: the records by id, and the problems
+/// of the files that cannot be read. Such a file is left out.
+#[must_use]
+pub fn load(root: &Path) -> (BTreeMap<String, Record>, Vec<String>) {
+    let mut records = BTreeMap::new();
+    let mut problems = Vec::new();
+    let files = match source::listing(&root.join("site/insights")) {
+        Ok(files) => files,
+        Err(e) => return (records, vec![e]),
+    };
+    for (name, path) in files {
+        let at = format!("site/insights/{name}");
+        let Some(id) = name.strip_suffix(".toml").filter(|id| is_id(id)) else {
+            problems.push(format!(
+                "{at}: not named <id>.toml, its id lower-case words joined by hyphens, with no digit"
+            ));
+            continue;
+        };
+        match fs::read_to_string(&path)
+            .map_err(|e| e.to_string())
+            .and_then(|t| toml::from_str(&t).map_err(|e| source::one_line(&e.to_string())))
+        {
+            Ok(record) => {
+                records.insert(id.to_string(), record);
+            }
+            Err(e) => problems.push(format!("{at}: {e}")),
+        }
+    }
+    (records, problems)
+}
+
+/// Lower-case words joined by single hyphens, with no digit.
+fn is_id(id: &str) -> bool {
+    id.split('-')
+        .all(|word| !word.is_empty() && word.bytes().all(|b| b.is_ascii_lowercase()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+
+    /// What every made-up record holds.
+    const OPEN: &str = "about = [\"alder\", \"birch\"]\nraised = \"brine\"\non = 2027-01-10\n";
+
+    /// What a record that stands holds besides.
+    const STANDS: &str = "statement = \"Alder and Birch keep one horizon.\"\n\
+        text = \"Ember and Brine set it at one height.\"\n\
+        rests = [\"ember\", \"brine\"]\n\
+        test = \"A third face that sets it elsewhere.\"\n";
+
+    /// A tree holding `files` under `site/insights/`.
+    fn tree(files: &[(&str, String)]) -> tempfile::TempDir {
+        let root = tempfile::tempdir().unwrap();
+        let dir = root.path().join("site/insights");
+        fs::create_dir_all(&dir).unwrap();
+        for (name, text) in files {
+            fs::write(dir.join(name), text).unwrap();
+        }
+        root
+    }
+
+    /// Asserts that each file of `files`, given in the order of their names,
+    /// is left out with one problem that names it.
+    fn refused(files: &[(&str, String)]) {
+        let (records, problems) = load(tree(files).path());
+        assert!(records.is_empty());
+        assert_eq!(problems.len(), files.len(), "{problems:#?}");
+        for ((name, _), problem) in files.iter().zip(&problems) {
+            let at = format!("site/insights/{name}: ");
+            assert!(problem.starts_with(&at), "{problem}");
+        }
+    }
+
+    #[test]
+    fn a_standing_follows_from_what_the_record_holds() {
+        let root = tree(&[
+            ("untested.toml", format!("{OPEN}{STANDS}")),
+            (
+                "held-once-reworded.toml",
+                format!(
+                    "{OPEN}{STANDS}reworded_after = \"ember\"\n\
+                     borne_out = [{{ by = \"lantern\", how = \"making\" }}]\n"
+                ),
+            ),
+            (
+                "not-held.toml",
+                format!("{OPEN}[not_held]\ntext = \"A horizon was proposed.\"\n"),
+            ),
+            (
+                "not-held-against.toml",
+                format!(
+                    "{OPEN}[not_held]\ntext = \"A horizon was proposed.\"\n\
+                     against = {{ by = \"lantern\", how = \"wear\" }}\n"
+                ),
+            ),
+        ]);
+        let (records, problems) = load(root.path());
+        assert_eq!(problems, Vec::<String>::new());
+        let standings: Vec<(&str, Standing)> = records
+            .iter()
+            .map(|(id, record)| (id.as_str(), record.standing()))
+            .collect();
+        assert_eq!(
+            standings,
+            [
+                ("held-once-reworded", Standing::Held),
+                ("not-held", Standing::NotHeld),
+                ("not-held-against", Standing::NotHeld),
+                ("untested", Standing::Untested),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_record_of_another_form_is_refused() {
+        refused(&[
+            (
+                "key-in-a-casting.toml",
+                format!(
+                    "{OPEN}{STANDS}\
+                     borne_out = [{{ by = \"lantern\", how = \"making\", at = 1 }}]\n"
+                ),
+            ),
+            (
+                "key-in-not-held.toml",
+                format!("{OPEN}[not_held]\ntext = \"Proposed.\"\nwhy = \"x\"\n"),
+            ),
+            ("key.toml", format!("{OPEN}{STANDS}scope = \"wheel\"\n")),
+            (
+                "no-how.toml",
+                format!("{OPEN}{STANDS}borne_out = [{{ by = \"lantern\" }}]\n"),
+            ),
+            (
+                "other-how.toml",
+                format!("{OPEN}{STANDS}borne_out = [{{ by = \"lantern\", how = \"talk\" }}]\n"),
+            ),
+        ]);
+    }
+
+    #[test]
+    fn a_file_is_named_by_words_joined_by_hyphens() {
+        let sound = format!("{OPEN}{STANDS}");
+        let names = [
+            "-horizon.toml",
+            ".toml",
+            "Horizon.toml",
+            "horizon",
+            "horizon-.toml",
+            "horizon.md",
+            "horizon2.toml",
+            "low horizon.toml",
+            "low--horizon.toml",
+            "low_horizon.toml",
+        ];
+        refused(&names.map(|name| (name, sound.clone())));
+    }
+
+    #[test]
+    fn a_tree_without_the_folder_has_no_insight() {
+        let root = tempfile::tempdir().unwrap();
+        let (records, problems) = load(root.path());
+        assert!(records.is_empty());
+        assert_eq!(problems, Vec::<String>::new());
+    }
+}
