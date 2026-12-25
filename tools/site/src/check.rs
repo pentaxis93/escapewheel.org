@@ -712,7 +712,7 @@ pub fn check(root: &Path) -> Result<Checked, Vec<String>> {
     problems.extend(wheel(root, &ready));
     problems.extend(places(&parts, apart.as_ref(), &ready));
     problems.extend(sequence(&parts, apart.as_ref(), &ready));
-    let (insights, found) = insight::check(insight::load(root), &parts);
+    let (insights, found) = insight::check(insight::load(root), &parts, &ready);
     problems.extend(found);
     let layers = match source::layers(root) {
         Ok(layers) => {

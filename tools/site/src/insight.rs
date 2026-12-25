@@ -7,7 +7,7 @@ use std::path::Path;
 
 use serde::Deserialize;
 
-use crate::source::{self, Part};
+use crate::source::{self, Entry, Face, Part};
 use crate::{check, destination, markdown};
 
 /// One insight's record. Which of the optional keys it holds goes with its
@@ -110,21 +110,33 @@ pub struct Insight {
 /// Every insight, by `on` and then by id.
 pub type Insights = Vec<Insight>;
 
-/// Gives each record `load` read its home. One that is not of its form, or
-/// that can have no home, is refused and left out. The problems `load` found
-/// come first.
+/// Gives each record `load` read its home. One that is not of its form, that
+/// names a casting it may not, or that can have no home, is refused and left
+/// out. The problems `load` found come first.
 #[must_use]
 pub fn check(
     loaded: (BTreeMap<String, Record>, Vec<String>),
     parts: &[Part],
+    entries: &[(Entry, Option<Face>)],
 ) -> (Insights, Vec<String>) {
     let (records, mut problems) = loaded;
     let stands = stands(parts);
+    // Each face that a published entry owns, and whether it has Field notes.
+    let faces: BTreeMap<&str, bool> = entries
+        .iter()
+        .filter_map(|(entry, _)| {
+            let noted = entry.shown().any(|(label, _)| *label == "Field notes");
+            entry.face().map(|face| (face, noted))
+        })
+        .collect();
+    // Without the faces apart, whose order says nothing here.
+    let order = source::wheel_order(parts, None);
     let mut insights = Insights::new();
     for (id, record) in records {
         let at = format!("site/insights/{id}.toml");
         let before = problems.len();
         form(&at, &record, &mut problems);
+        castings(&at, &record, &faces, &order, &mut problems);
         match home(&record.about, &stands) {
             Ok((home, page)) if problems.len() == before => insights.push(Insight {
                 id,
@@ -184,6 +196,74 @@ fn form(at: &str, record: &Record, problems: &mut Vec<String>) {
     }
     if let Some(test) = &record.test {
         prose(&format!("{at}: test"), test, 40, Shape::Paragraph, problems);
+    }
+}
+
+/// Refuses, each by its key, a name that no published entry owns a face by, a
+/// casting that cannot bear the words out, and a wear of a face with no Field
+/// notes.
+fn castings(
+    at: &str,
+    record: &Record,
+    faces: &BTreeMap<&str, bool>,
+    order: &BTreeMap<&str, (u32, usize)>,
+    problems: &mut Vec<String>,
+) {
+    let rests = record.rests.as_deref().unwrap_or_default();
+    let against = record.not_held.iter().filter_map(|n| n.against.as_ref());
+    let bearing = record
+        .borne_out
+        .iter()
+        .map(|casting| ("borne_out", casting))
+        .chain(against.map(|casting| ("not_held.against", casting)));
+    let named = rests
+        .iter()
+        .map(|face| ("rests", face))
+        .chain([("raised", &record.raised)])
+        .chain(record.reworded_after.iter().map(|f| ("reworded_after", f)))
+        .chain(bearing.clone().map(|(key, casting)| (key, &casting.by)));
+    for (key, face) in named {
+        if !faces.contains_key(face.as_str()) {
+            problems.push(format!("{at}: {key}: no published entry's face is {face}"));
+        }
+    }
+    for (i, face) in rests.iter().enumerate() {
+        if rests[..i].contains(face) {
+            problems.push(format!("{at}: rests: names {face} twice"));
+        }
+    }
+    for (i, Casting { by, .. }) in record.borne_out.iter().enumerate() {
+        // Castings have an order here only where they share a station.
+        let before = |other: &String| {
+            matches!(
+                (order.get(by.as_str()), order.get(other.as_str())),
+                (Some(a), Some(b)) if a.0 == b.0 && a.1 < b.1
+            )
+        };
+        let why = if rests.contains(by) {
+            "is among those the words rest on"
+        } else if *by == record.raised {
+            "raised it"
+        } else if record.reworded_after.as_ref() == Some(by) {
+            "is the one it was reworded after"
+        } else if record.borne_out[..i].iter().any(|c| c.by == *by) {
+            "is named twice"
+        } else if before(&record.raised) {
+            "was cast at its station before the one that raised it"
+        } else if record.reworded_after.as_ref().is_some_and(before) {
+            "was cast at its station before the one it was reworded after"
+        } else {
+            continue;
+        };
+        problems.push(format!("{at}: borne_out: {by} {why}"));
+    }
+    for (key, casting) in bearing {
+        if casting.how == How::Wear && faces.get(casting.by.as_str()) == Some(&false) {
+            let by = &casting.by;
+            problems.push(format!(
+                "{at}: {key}: a wear of {by}, whose entry has no Field notes"
+            ));
+        }
     }
 }
 

@@ -5,7 +5,7 @@ mod common;
 
 use std::path::Path;
 
-use common::{change, parts, site, unkept_entry, write};
+use common::{apart, change, parts, site, unkept_entry, write};
 use site::check::check;
 use site::insight::{self, Home, Insights};
 
@@ -210,7 +210,13 @@ fn insights_are_ordered_by_the_day_they_entered_and_then_by_id() {
 /// left out with one problem, which names its file and then `part`, and that
 /// `site check` gives that problem. The record is taken out again.
 fn refused(root: &Path, id: &str, part: &str) {
-    let (insights, problems) = insight::check(insight::load(root), &site::source::parts(root).0);
+    let entries: Vec<_> = site::source::entries(root)
+        .0
+        .into_iter()
+        .map(|entry| (entry, None))
+        .collect();
+    let (insights, problems) =
+        insight::check(insight::load(root), &site::source::parts(root).0, &entries);
     assert!(insights.is_empty(), "{id} is not left out");
     assert_eq!(problems.len(), 1, "{id}: {problems:#?}");
     let at = format!("site/insights/{id}.toml: ");
@@ -367,19 +373,22 @@ fn a_record_that_breaks_a_rule_of_its_form_is_refused_for_it_alone() {
     }
 }
 
+/// Asserts that the record `id`, the one record in the tree at `root`, passes
+/// `site check`. The record is taken out again.
+fn passes(root: &Path, id: &str, text: String) {
+    let path = format!("site/insights/{id}.toml");
+    write(root, &path, &text);
+    let found: Vec<String> = checked(root).into_iter().map(|i| i.id).collect();
+    assert_eq!(found, [id]);
+    std::fs::remove_file(root.join(path)).unwrap();
+}
+
 #[test]
 fn a_sound_record_passes_at_the_limits_of_its_form() {
     let dir = wheel();
     let root = dir.path();
-    let passes = |id: &str, text: String| {
-        let path = format!("site/insights/{id}.toml");
-        write(root, &path, &text);
-        let found: Vec<String> = checked(root).into_iter().map(|i| i.id).collect();
-        assert_eq!(found, [id]);
-        std::fs::remove_file(root.join(path)).unwrap();
-    };
     let standing = |id: &str, key: &str, value: &str| {
-        passes(id, with(STANDING, key, Some(value)));
+        passes(root, id, with(STANDING, key, Some(value)));
     };
     standing("full-statement", "statement", &chars(160));
     standing("full-text", "text", &words(120));
@@ -398,9 +407,220 @@ fn a_sound_record_passes_at_the_limits_of_its_form() {
     // A string of three quotes ends in a new line, which parts nothing.
     standing("ended-test", "test", r#""A third face,\nset elsewhere.\n""#);
     standing("parted-text", "text", r#""Ember.\n\nBrine.""#);
-    passes("not-held", with(NOT_HELD, "", None));
+    passes(root, "not-held", with(NOT_HELD, "", None));
     passes(
+        root,
         "full-telling",
         with(NOT_HELD, "not_held", Some(&not_held(&words(60)))),
+    );
+}
+
+/// The TOML of `base` with each key of `changes` set to its value.
+fn changed(base: &[(&str, &str)], changes: &[(&str, &str)]) -> String {
+    base.iter()
+        .filter(|(key, _)| !changes.iter().any(|(changed, _)| changed == key))
+        .chain(changes)
+        .map(|(k, v)| format!("{k} = {v}\n"))
+        .collect()
+}
+
+#[test]
+fn a_record_that_names_a_casting_it_may_not_is_refused_for_it_alone() {
+    let dir = wheel();
+    let root = dir.path();
+    let refuses = |id: &str, base: &[(&str, &str)], changes: &[(&str, &str)], key: &str| {
+        let path = format!("site/insights/{id}.toml");
+        write(root, &path, &changed(base, changes));
+        refused(root, id, &format!("{key}:"));
+    };
+    let standing = |id: &str, changes: &[(&str, &str)], key: &str| {
+        refuses(id, STANDING, changes, key);
+    };
+    let bearing = |id: &str, changes: &[(&str, &str)]| {
+        refuses(id, STANDING, changes, "borne_out");
+    };
+
+    // A face with no entry, under each key that names one, and one named
+    // twice among those the words rest on.
+    standing(
+        "rests-unknown",
+        &[("rests", r#"["ember", "sorrel"]"#)],
+        "rests",
+    );
+    standing(
+        "rests-twice",
+        &[("rests", r#"["ember", "brine", "ember"]"#)],
+        "rests",
+    );
+    standing("raised-unknown", &[("raised", r#""sorrel""#)], "raised");
+    standing(
+        "reworded-unknown",
+        &[("reworded_after", r#""sorrel""#)],
+        "reworded_after",
+    );
+    bearing(
+        "bearer-unknown",
+        &[("borne_out", r#"[{ by = "sorrel", how = "making" }]"#)],
+    );
+    refuses(
+        "untold-raiser-unknown",
+        NOT_HELD,
+        &[("raised", r#""sorrel""#)],
+        "raised",
+    );
+    refuses(
+        "against-unknown",
+        NOT_HELD,
+        &[(
+            "not_held",
+            r#"{ text = "Proposed.", against = { by = "sorrel", how = "making" } }"#,
+        )],
+        "against",
+    );
+
+    // A casting that cannot bear the words out. Alder's three faces were cast
+    // in the order ember, brine, lantern.
+    bearing(
+        "bearer-rested-on",
+        &[
+            ("rests", r#"["ember", "brine", "lantern"]"#),
+            ("borne_out", r#"[{ by = "lantern", how = "making" }]"#),
+        ],
+    );
+    bearing(
+        "bearer-raised-it",
+        &[
+            ("rests", r#"["ember"]"#),
+            ("borne_out", r#"[{ by = "brine", how = "making" }]"#),
+        ],
+    );
+    bearing(
+        "bearer-reworded-it",
+        &[
+            ("reworded_after", r#""lantern""#),
+            ("borne_out", r#"[{ by = "lantern", how = "making" }]"#),
+        ],
+    );
+    bearing(
+        "bearer-twice",
+        &[(
+            "borne_out",
+            r#"[{ by = "lantern", how = "making" }, { by = "lantern", how = "making" }]"#,
+        )],
+    );
+    bearing(
+        "bearer-before-raiser",
+        &[
+            ("rests", r#"["brine"]"#),
+            ("borne_out", r#"[{ by = "ember", how = "making" }]"#),
+        ],
+    );
+    // A rewording at another station does not lift the raiser's order.
+    bearing(
+        "bearer-before-raiser-reworded-elsewhere",
+        &[
+            ("reworded_after", r#""moss""#),
+            ("rests", r#"["brine"]"#),
+            ("borne_out", r#"[{ by = "ember", how = "making" }]"#),
+        ],
+    );
+    bearing(
+        "bearer-before-rewording",
+        &[
+            ("raised", r#""ember""#),
+            ("reworded_after", r#""lantern""#),
+            ("rests", r#"["ember"]"#),
+            ("borne_out", r#"[{ by = "brine", how = "making" }]"#),
+        ],
+    );
+
+    // A wear is told as a link to Field notes, which only Lantern has.
+    bearing(
+        "bearer-worn-unnoted",
+        &[("borne_out", r#"[{ by = "moss", how = "wear" }]"#)],
+    );
+    refuses(
+        "against-worn-unnoted",
+        NOT_HELD,
+        &[(
+            "not_held",
+            r#"{ text = "Proposed.", against = { by = "brine", how = "wear" } }"#,
+        )],
+        "against",
+    );
+}
+
+/// Two faces with no station, listed heron first.
+const APART: &str = r#"heading = "Station not yet known"
+
+[[face]]
+face = "heron"
+at = 4
+line = "A line."
+text = "A sentence."
+note = "A note."
+
+[[face]]
+face = "ibis"
+at = 4
+line = "A line."
+text = "A sentence."
+note = "A note."
+"#;
+
+#[test]
+fn a_casting_that_may_bear_on_an_insight_passes() {
+    let dir = wheel();
+    let root = dir.path();
+    apart(root, APART);
+    unkept_entry(root, 4, "heron", "Heron");
+    unkept_entry(root, 4, "ibis", "Ibis");
+    let standing = |id: &str, changes: &[(&str, &str)]| {
+        passes(root, id, changed(STANDING, changes));
+    };
+    let against = |id: &str, table: &str| {
+        passes(root, id, changed(NOT_HELD, &[("not_held", table)]));
+    };
+
+    // The words may rest on the casting they were reworded after, and a later
+    // one bears them out.
+    standing(
+        "reworded-and-borne-out",
+        &[
+            ("raised", r#""ember""#),
+            ("reworded_after", r#""brine""#),
+            ("borne_out", r#"[{ by = "lantern", how = "making" }]"#),
+        ],
+    );
+    standing(
+        "bearer-worn",
+        &[("borne_out", r#"[{ by = "lantern", how = "wear" }]"#)],
+    );
+    // The order of two castings at two stations is not the site's to hold.
+    standing(
+        "bearer-elsewhere",
+        &[
+            ("raised", r#""moss""#),
+            ("rests", r#"["moss"]"#),
+            ("borne_out", r#"[{ by = "ember", how = "making" }]"#),
+        ],
+    );
+    // Nor is the order of two faces apart, however they are listed.
+    standing(
+        "bearer-apart",
+        &[
+            ("raised", r#""ibis""#),
+            ("rests", r#"["ibis"]"#),
+            ("borne_out", r#"[{ by = "heron", how = "making" }]"#),
+        ],
+    );
+    against(
+        "against-worn",
+        r#"{ text = "Proposed.", against = { by = "lantern", how = "wear" } }"#,
+    );
+    // What went against it has no order to keep.
+    against(
+        "against-earlier",
+        r#"{ text = "Proposed.", against = { by = "ember", how = "making" } }"#,
     );
 }
