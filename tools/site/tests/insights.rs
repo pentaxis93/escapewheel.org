@@ -5,7 +5,7 @@ mod common;
 
 use std::path::Path;
 
-use common::{apart, change, parts, site, unkept_entry, write};
+use common::{apart, parts, site, unkept_entry, write};
 use site::check::{Text, check, texts, voice};
 use site::insight::{self, Home, Insights};
 use site::voice::Place;
@@ -16,51 +16,52 @@ const HUB: &str = r#"label = "The Hub"
 name = "The vessel"
 theme = "Made up"
 
-[[set]]
-group = "The apex"
+[[pass]]
+name = "The apex"
+apex = true
 
-[[set.station]]
+[[pass.station]]
 name = "Alder"
-seq = 0
+track = "clearing"
 line = "A made-up line."
 text = "Made up for the tests."
 
-[[set.station]]
+[[pass.station]]
 name = "Birch"
-seq = 1
+track = "charging"
 line = "A made-up line."
 text = "Made up for the tests."
 
-[[set]]
-group = "Pass 1 · The body"
+[[pass]]
+name = "Pass 1 · The body"
 
-[[set.station]]
+[[pass.station]]
 name = "Cedar"
-seq = 2
+track = "clearing"
 line = "A made-up line."
 text = "Made up for the tests."
 
-[[set.station]]
+[[pass.station]]
 name = "Damson"
-seq = 3
 "#;
 
-/// The second domain: two stations in no group.
+/// The second domain: one pass of two stations.
 const FAR: &str = r#"label = "Quarter I"
 name = "Far currents"
 theme = "Made up"
 
-[[set]]
+[[pass]]
+name = "Pass 1 · The shore"
 
-[[set.station]]
+[[pass.station]]
 name = "Elder"
-seq = 4
+track = "clearing"
 line = "A made-up line."
 text = "Made up for the tests."
 
-[[set.station]]
+[[pass.station]]
 name = "Fir"
-seq = 5
+track = "charging"
 line = "A made-up line."
 text = "Made up for the tests."
 "#;
@@ -78,7 +79,7 @@ fn wheel() -> tempfile::TempDir {
             ("1-far", FAR, "The far part's telling.\n"),
         ],
     );
-    for (seq, face, name) in [
+    for (n, face, name) in [
         (0, "ember", "Ember"),
         (0, "brine", "Brine"),
         (0, "lantern", "Lantern"),
@@ -86,11 +87,11 @@ fn wheel() -> tempfile::TempDir {
         (2, "flint", "Flint"),
         (4, "reed", "Reed"),
     ] {
-        unkept_entry(root, seq, face, name);
+        unkept_entry(root, n, face, name);
     }
     write(
         root,
-        "entries/0-lantern/field-notes.md",
+        "entries/lantern/field-notes.md",
         "Made up for the tests.\n",
     );
     dir
@@ -123,9 +124,6 @@ fn checked(root: &Path) -> Insights {
 fn the_made_up_wheel_passes() {
     let dir = wheel();
     assert!(checked(dir.path()).is_empty());
-    // Two pages may each hold a station of one name.
-    change(dir.path(), "site/wheel/1-far.toml", "\"Fir\"", "\"Alder\"");
-    assert!(checked(dir.path()).is_empty());
 }
 
 #[test]
@@ -157,25 +155,25 @@ fn an_insight_stands_at_the_smallest_unit_that_holds_its_stations() {
             "one-station",
             &["alder"],
             station("alder"),
-            "/wheel/stations/0/",
+            "/wheel/stations/alder/",
+        ),
+        (
+            "shore-one",
+            &["elder"],
+            station("elder"),
+            "/wheel/stations/elder/",
+        ),
+        (
+            "shore-two",
+            &["elder", "fir"],
+            pass("far", "pass-1-the-shore"),
+            "/wheel/far/",
         ),
         (
             "two-passes",
             &["birch", "cedar"],
             domain("hub"),
             "/wheel/hub/",
-        ),
-        (
-            "ungrouped-one",
-            &["elder"],
-            station("elder"),
-            "/wheel/stations/4/",
-        ),
-        (
-            "ungrouped-two",
-            &["elder", "fir"],
-            domain("far"),
-            "/wheel/far/",
         ),
     ];
     for (id, about, ..) in &rows {
@@ -241,9 +239,6 @@ fn a_record_that_can_have_no_home_is_refused() {
     homeless(root, "station-twice", &["alder", "birch", "alder"], "alder");
     homeless(root, "no-station", &["alder", "larch"], "larch");
     homeless(root, "no-page", &["damson"], "damson");
-    // A second station of the name of the first, on another page.
-    change(root, "site/wheel/1-far.toml", "\"Fir\"", "\"Alder\"");
-    homeless(root, "two-stations", &["alder", "elder"], "alder");
 }
 
 /// A sound record that stands, a key and its TOML value to a row.
@@ -404,7 +399,7 @@ fn a_sound_record_passes_at_the_limits_of_its_form() {
         "text",
         r#""[The record](http://example.org/horizon) sets it.""#,
     );
-    standing("site-path", "text", r#""[Alder](/wheel/stations/0/).""#);
+    standing("site-path", "text", r#""[Alder](/wheel/stations/alder/).""#);
     // A string of three quotes ends in a new line, which parts nothing.
     standing("ended-test", "test", r#""A third face,\nset elsewhere.\n""#);
     standing("parted-text", "text", r#""Ember.\n\nBrine.""#);
@@ -556,14 +551,14 @@ const APART: &str = r#"heading = "Station not yet known"
 
 [[face]]
 face = "heron"
-at = 4
+cast_at = "elder"
 line = "A line."
 text = "A sentence."
 note = "A note."
 
 [[face]]
 face = "ibis"
-at = 4
+cast_at = "elder"
 line = "A line."
 text = "A sentence."
 note = "A note."

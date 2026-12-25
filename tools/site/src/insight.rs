@@ -26,7 +26,7 @@ pub const BEYOND: &str = "Insights that reach beyond this station, each told \
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Record {
-    /// The stations it is about, each by its key.
+    /// The stations it is about, each by its slug.
     pub about: Vec<String>,
     /// The casting at whose formulation it was raised.
     pub raised: String,
@@ -318,23 +318,26 @@ fn prose(at: &str, text: &str, limit: usize, shape: Shape, problems: &mut Vec<St
 /// Where one station stands in the Map.
 struct Stand<'a> {
     part: &'a Part,
-    /// Its pass's anchor, where its group has a name.
-    pass: Option<String>,
+    /// Its pass's anchor.
+    pass: String,
     /// Its own page's address, where it has one.
     page: Option<String>,
 }
 
-/// Every station under its key, more than one to a key that they share.
-fn stands(parts: &[Part]) -> BTreeMap<String, Vec<Stand<'_>>> {
-    let mut stands: BTreeMap<String, Vec<Stand<'_>>> = BTreeMap::new();
+/// Every station by its slug, which no two share.
+fn stands(parts: &[Part]) -> BTreeMap<String, Stand<'_>> {
+    let mut stands = BTreeMap::new();
     for part in parts {
-        for (group, sets) in part.groups() {
-            for station in sets.iter().flat_map(|set| &set.stations) {
-                stands.entry(station.anchor()).or_default().push(Stand {
-                    part,
-                    pass: group.map(source::anchor),
-                    page: destination::station_path(station),
-                });
+        for pass in &part.facts.passes {
+            for station in &pass.stations {
+                stands.insert(
+                    station.slug(),
+                    Stand {
+                        part,
+                        pass: pass.anchor(),
+                        page: destination::station_path(station),
+                    },
+                );
             }
         }
     }
@@ -343,19 +346,15 @@ fn stands(parts: &[Part]) -> BTreeMap<String, Vec<Stand<'_>>> {
 
 /// The home of an insight about these stations and its page's address, or
 /// why it can have none.
-fn home(
-    about: &[String],
-    stands: &BTreeMap<String, Vec<Stand<'_>>>,
-) -> Result<(Home, String), String> {
+fn home(about: &[String], stands: &BTreeMap<String, Stand<'_>>) -> Result<(Home, String), String> {
     let mut held = Vec::new();
-    for (i, key) in about.iter().enumerate() {
-        if about[..i].contains(key) {
-            return Err(format!("about names {key} twice"));
+    for (i, slug) in about.iter().enumerate() {
+        if about[..i].contains(slug) {
+            return Err(format!("about names {slug} twice"));
         }
-        match stands.get(key).map(Vec::as_slice) {
-            Some([stand]) => held.push(stand),
-            Some(_) => return Err(format!("about: more than one station answers to {key}")),
-            None => return Err(format!("about: no station answers to {key}")),
+        match stands.get(slug) {
+            Some(stand) => held.push(stand),
+            None => return Err(format!("about: no station has the slug {slug}")),
         }
     }
     match held.as_slice() {
@@ -372,12 +371,13 @@ fn home(
                 return Ok((Home::Wheel, "/wheel/".to_owned()));
             }
             let domain = first.part.slug.clone();
-            let home = match &first.pass {
-                Some(pass) if rest.iter().all(|s| s.pass.as_ref() == Some(pass)) => Home::Pass {
+            let home = if rest.iter().all(|s| s.pass == first.pass) {
+                Home::Pass {
                     domain,
-                    pass: pass.clone(),
-                },
-                _ => Home::Domain(domain),
+                    pass: first.pass.clone(),
+                }
+            } else {
+                Home::Domain(domain)
             };
             Ok((home, destination::part_path(first.part)))
         }
