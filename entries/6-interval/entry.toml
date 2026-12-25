@@ -3,7 +3,7 @@ name = "Interval"
 line = "Hearing both voices in a duet."
 face = "interval"
 published = 2026-12-12
-corrected = 2026-12-24
+corrected = 2026-12-25
 tags = [
   "condition:mental-noise",
   "condition:stagnation",

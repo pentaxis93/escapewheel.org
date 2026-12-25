@@ -3,6 +3,7 @@ name = "Isobar"
 line = "The clear air after a storm."
 face = "isobar"
 published = 2026-12-06
+corrected = 2026-12-25
 tags = [
   "condition:mental-noise",
   "condition:obsession",
