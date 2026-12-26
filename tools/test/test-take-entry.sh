@@ -19,7 +19,7 @@ for each in the-long-trial bare forming; do
   printf 'It charges.\n' > "workings/$each/entry/function.md"
 done
 printf 'station = "forming"\nstage = "forming"\n' > workings/forming/working.toml
-printf 'station = "trial"\nthread = 5\nstage = "interviewed"\n' > workings/trial/working.toml
+printf 'station = "trial"\nthread = 5\nstage = "wearing"\n' > workings/trial/working.toml
 # A song that answers a face whose station is not known gives no station.
 mkdir -p workings/trial-3/entry workings/lost/entry
 printf 'answers = "Trial"\nthread = 11\n' > workings/trial-3/working.toml

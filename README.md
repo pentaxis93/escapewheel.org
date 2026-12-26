@@ -489,7 +489,7 @@ numbers.
 | [0040](docs/adr/0040-pujie-is-named-on-the-installation-page-and-the-colophon-and-its-marks-nowhere.md) | Pujie is named on the Installation page and the colophon, and its marks nowhere | 2026-12-01; amended 2026-12-19 | Superseded |
 | [0039](docs/adr/0039-the-code-is-under-mit-the-content-under-cc-by-4-0-and-a-face-is-content.md) | The code is under MIT, the content under CC BY 4.0, and a face is content | 2026-12-18; amended 2026-12-19, 2026-12-20, and 2026-12-22 | Accepted, amended |
 | [0038](docs/adr/0038-the-glossary-excludes-lineages-by-an-ignore-list.md) | The glossary excludes lineages by an ignore list | 2026-12-17 | Accepted |
-| [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17 | Accepted, amended |
+| [0037](docs/adr/0037-a-new-entry-follows-the-sealing-and-field-notes-close.md) | A new entry follows the sealing and Field Notes close | 2026-12-17; amended 2026-12-23 and 2026-12-25 | Accepted, amended |
 | [0036](docs/adr/0036-published-entries-are-revised-under-change-warrant.md) | Published entries are living records revised under change warrant, with one empirical guard | 2026-12-16 | Accepted, amended |
 | [0035](docs/adr/0035-passes-follow-their-traditions-native-sequence-across-three-tracks.md) | Passes follow their tradition's native sequence across three tracks | 2026-12-16 | Accepted, amended |
 | [0034](docs/adr/0034-the-map-and-the-thread-are-separate.md) | The Map and the Thread are separate, and URLs carry no numbers | 2026-12-16 | Accepted, amended |

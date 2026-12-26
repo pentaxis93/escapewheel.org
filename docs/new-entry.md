@@ -12,17 +12,15 @@ joins the two, checks them against each other, and publishes the result.
 
 The operator runs `seal` on Oreb, the maintainer's side computer. The
 command copies the face's code off the watch and sends it to Babbie,
-the maintainer's main computer. The sealing is also the operator's word
-to publish. The operator closes the public Field Notes in the working,
-with none if there is no section. Once the city (the sessions Gas City
-runs on Babbie) sees both acts and the wear's close, it starts the entry
-hand, the session for that entry. The hand keeps the face, checks the
-finished entry, and carries it to publication. A fix found afterward
-is made as a quick revision. This is
-the operator's decision of 27 November 2026: they reviewed a preview
-while the site was unpublished and its form, content, and style were
-unsettled. Once those were established, the sealing became their word
-to publish.
+the maintainer's main computer. The sealing ends the wear, and it is also
+the operator's word to publish. Once the city (the sessions Gas City runs
+on Babbie) sees it and a close of the public Field Notes, it starts the
+entry hand, the session for that entry. The hand keeps the face, checks
+the finished entry, and carries it to publication. A fix found afterward
+is made as a quick revision. This is the operator's decision of
+27 November 2026: they reviewed a preview while the site was unpublished
+and its form, content, and style were unsettled. Once those were
+established, the sealing became their word to publish.
 
 [site.md](site.md) is the reference for what an entry is; this page is the
 order of work. No 6 Cupel was the first entry carried this way. A song cast
@@ -33,24 +31,20 @@ its entry's routine does instead.
 ## What holds for every entry
 
 - **The wear first.** An entry goes up only after its working's 24-hour
-  wear has closed. The working's folder records the close: `wear_closed`
-  in its `working.toml`.
+  wear has closed. The sealing closes it, a second step adding nothing
+  (the operator's decision of 25 December 2026).
 - **The sealing is the word.** An entry goes up once its face is kept
-  from the operator's sealing and its entry is finished: `wear_closed` is
-  set, the operator has closed the Field Notes, `entry/` holds its
-  sections, and no placeholder is anywhere in it. An unfinished account
-  waits, and the liaison, the session that speaks for the operator in
-  the city, hears what it lacks. For a working that answers a face, the
-  Field Notes close is the word
-  ([ADR 0047](adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md)).
-- **The Field Notes close can be “none.”** The operator decided on
-  5 December 2026 that an entry may go up without Field Notes, and on
-  6 December that nothing waits for them, because no one can force
-  observations to appear. On 17 December they replaced the rule about
-  waiting: they close the notes as they stand or explicitly close with
-  none, so each entry goes up once and complete. The city reads the close
-  from the working. Where the sealing has arrived and the close is still
-  due, it tells the liaison.
+  from the operator's sealing and its entry is finished: the Field Notes
+  are closed, `entry/` holds its sections, and no placeholder is anywhere
+  in it. An unfinished account waits, and the liaison, the session that
+  speaks for the operator in the city, hears what it lacks.
+- **The Field Notes close can be “none.”** An entry may go up without
+  Field Notes, since no one can force observations to appear (the
+  operator's decisions of 5 and 6 December 2026), and it goes up once and
+  complete (17 December). A text goes up only on their yes to it, and
+  `none` lets the entry go up without the section.
+  [The craft's `field-notes`](../craft/skills/field-notes/SKILL.md#the-record)
+  gives the record's table and who writes each close.
 - **The history is public.** What is committed stays in the repository's
   history, so a private detail cannot be revised away after publishing.
   The Field notes come only from `entry/field-notes.md`, and the
@@ -108,9 +102,9 @@ its entry's routine does instead.
 On 17 December 2026 the operator made the archive's arrival the trigger
 for an entry. Their sealing is already their word to publish, and a
 separate carry request could be missed. The city's sweep matches the
-archive's package to its working, then reads the recorded wear and
-Field Notes closes. It gives the hand the exact archive and casting.
-If a close is due, the liaison hears what is missing.
+archive's package to its working, then reads the Field Notes close. It
+gives the hand the exact archive and casting. While no close is on record,
+the liaison hears the sealing's day and whether a draft waits.
 
 The working's `working.toml` gives both of its places. `station` is the
 slug of the station it was cast for, which must be a station of the Map in
@@ -157,8 +151,8 @@ metadata, the close marker, and the tree entry ID of the public Field Notes
 to decide when to start a hand.
 
 - `working.toml`: `station`, `thread`, `working`, `stage`, `face`, `tags`,
-  and `wear_closed`; and, where the working has a song, its `[song]` table.
-- `field-notes.closed`: the operator's close of the public Field Notes.
+  and, where the working has a song, its `[song]` table.
+- `field-notes.closed`: the close of the public Field Notes.
 - `entry/`: one Markdown file for each section the operator publishes, named
   as this repository names them, and in this site's own form. `crafting.md`
   is the section the operator's craft calls Morphology, which the entry keeps
@@ -178,8 +172,8 @@ file fails its shape, as a file of `summary`, `concepts`, and `images`
 does, use the fallback in step 5 and report it in step 10. A fault in a
 string's text goes to step 5 for repair in place.
 
-Without `wear_closed` the entry waits. So it does when the Field Notes
-are still open or a song's audio is missing
+The entry waits while the Field Notes have no close, with a draft beside
+it or none, or while a song's audio is missing
 ([The song's audio](#the-songs-audio)). Tell the liaison what is due.
 Run the Field Notes check against the sparse copy, from this repository:
 
@@ -810,8 +804,8 @@ patch (the radicle skill).
 
 ## 9. Merge and publish
 
-Take a fresh sparse intake immediately before the merge. Verify
-`wear_closed`, the Field Notes close, and the finished entry as in step 2.
+Take a fresh sparse intake immediately before the merge. Verify the
+Field Notes close and the finished entry as in step 2.
 If a gate is due, tell the liaison and hold the merge. Set `entry` to
 the entry's directory in this repository. Check the patch's Field Notes
 against the closed intake before merging its head.
@@ -926,8 +920,10 @@ Notes, which is their word to publish
 ([ADR 0047](adr/0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md)).
 Steps 1, 3, 4, and 6 do not apply. The others run as they are, except:
 
-- **Step 2.** The draft's sections are `song.md`, `song-crafting.md`,
-  `field-notes.md` where there is one, and `placement.toml`.
+- **Steps 2 and 9.** The entry also waits without `wear_closed` in
+  `working.toml`, since no sealing closes this wear. The draft's sections
+  are `song.md`, `song-crafting.md`, `field-notes.md` where there is one,
+  and `placement.toml`.
 - **Step 5.** The entry is `entries/<name>/`, and its `thread` is the one
   `working.toml` holds. `answers` is the directory under `faces/` of the
   face `working.toml` names, and `name` is the `title` of `[song]`.

@@ -4,13 +4,35 @@ Date: 2026-12-17
 
 ## Status
 
-Accepted, amended 2026-12-23.
+Accepted, amended 2026-12-23 and 2026-12-25.
 
 Amended 2026-12-23 by
 [ADR 0047](0047-a-song-may-answer-a-closed-face-as-a-working-of-its-own.md):
 an entry that answers a face follows its two closes, its closed 24-hour wear
 and the operator's close of its Field Notes. It has no sealing, and that close
 is their word to publish.
+
+Amended 2026-12-25. The operator decided that a working's Field notes are
+written from what they have already said, with no interview, because an
+interview after each wear often asked for what their notes already held.
+Three points of that decision bear on this record:
+
+- **The sealing ends the wear** and dates `wear_closed`, unless they named an
+  earlier close. Reason: the sealing already starts the entry, so a second step
+  adds nothing. An entry that follows a sealing waits for no recorded close of
+  the wear.
+- **They read the public text once,** with what was left out and why, and their
+  yes closes it. Reason: what is published stays in the history, and they have
+  corrected or added something at earlier showings.
+- **Where the notes hold no finding,** the entry goes up without the section
+  and with no close asked of them, and they are told in one line. They gave no
+  reason for this point apart from that of the change. For a sealed working it
+  replaces the part of the 17 December decision by which the operator closes
+  with none: the session that writes the notes records `none`. The other half
+  stands: a text that exists goes up only on their yes to that exact text.
+
+An entry that answers a face has no sealing, and follows its two closes as
+before.
 
 ## Context
 
