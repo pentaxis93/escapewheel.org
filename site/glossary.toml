@@ -574,9 +574,9 @@ rung = 2
 [[term]]
 name = "Cupel"
 forms = ["cupellation", "cupel", "assay vessel"]
-definition = "Ruland's *Lexicon Alchemiae* (1612) gives the *catillus cinereus*, the 'ash cupel', as 'a melting vessel, made of two parts of the ashes of light wood' and 'one part of the ashes of marrowless bones, very well ground', and names beside it a kind of crucible 'suited to melting metals', the *testa*, in German *Treibscherb*. In probatory liquefaction, he writes, 'the melted body is tested, and the imperfect is separated from the perfect', and 'this is done by the cupel or by antimony'. He also speaks of 'the flowers of cupelled silver, in its purging with lead' ([Ruland, *Lexicon Alchemiae*, the Wheel's translation, s.vv. Catillus cinereus, Crucibulum, Liquefactio, Fulmen](https://archive.org/details/bub_gb_a-NEOmbzlgoC)). Here the term names the parting of pure gold from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation."
+definition = "Ruland's *Lexicon Alchemiae* (1612) gives the *catillus cinereus*, the 'ash cupel', as 'a melting vessel, made of two parts of the ashes of light wood' and 'one part of the ashes of marrowless bones, very well ground', and names beside it a kind of crucible 'suited to melting metals', the *testa*, in German *Treibscherb*. In probatory liquefaction, he writes, 'the melted body is tested, and the imperfect is separated from the perfect', and 'this is done by the cupel or by antimony'. He also speaks of 'the flowers of cupelled silver, in its purging with lead' ([Ruland, *Lexicon Alchemiae*, the Wheel's translation, s.vv. Catillus cinereus, Crucibulum, Liquefactio, Fulmen](https://archive.org/details/bub_gb_a-NEOmbzlgoC)). Here the term names the parting of gold and silver from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation."
 lineage = "alchemy"
-sealed = "e1d3f9d7f177"
+sealed = "2ab65926e8f6"
 
 [[term.source]]
 cite = "Martin Ruland, *Lexicon Alchemiae* (Frankfurt, 1612), the Wheel's translation"
@@ -1019,9 +1019,9 @@ rung = 1
 [[term]]
 name = "Meniscus"
 forms = ["meniscus", "mēniskos"]
-definition = "The crescent-shaped upper surface of a column of liquid, whose curvature depends on the liquid's ability to wet the walls of its enclosure and is concave where it does ([Glossary of Meteorology, \"meniscus\"](https://glossary.ametsoc.org/wiki/Meniscus)). Here Meniscus's notes, which trace the name to the Greek *mēniskos*, the crescent, take this curved interface, where a fluid meets the wall of its vessel, as the working's physics, and \"meniscus\" also names the dial's aqua rim."
+definition = "The crescent-shaped upper surface of a column of liquid, whose curvature depends on the liquid's ability to wet the walls of its enclosure and is concave where it does ([Glossary of Meteorology, \"meniscus\"](https://glossary.ametsoc.org/wiki/Meniscus)). Here Meniscus's notes, which trace the name to the Greek *mēniskos*, the crescent, take this curved surface of a fluid, where it meets the wall of its vessel, as the working's physics, and \"meniscus\" also names the dial's aqua rim."
 lineage = "physics"
-sealed = "c702786bd345"
+sealed = "80ac80982e0b"
 
 [[term.source]]
 cite = "American Meteorological Society, Glossary of Meteorology, \"meniscus\""
@@ -1199,7 +1199,7 @@ own = true
 [[term]]
 name = "Pass"
 forms = ["Pass", "a pass", "its passes", "Its passes"]
-definition = "An elaboration within a domain, which follows one tradition's own sequence across Clearing, Charging, and Third Force. The Hub's nine passes are the first written out: each elaborates its apex in one register, from the somatic to the most subtle."
+definition = "An elaboration within a domain, which follows one tradition's own sequence. The Hub's nine passes are the first written out: each elaborates its apex in one register, from the somatic to the most subtle."
 own = true
 
 [[term]]
@@ -1339,7 +1339,7 @@ rung = 2
 [[term]]
 name = "Quarter"
 forms = ["Quarters", "Quarter"]
-definition = "One of the four domains that stand round the Hub on the compass, and are traveled clockwise: East, in Air, at dawn; South, in Fire, at noon; West, in Water, at dusk; North, in Earth, at midnight. In these notes the four stand on the quarters of the Lesser Banishing Ritual of the Pentagram. Each is, like the Hub, a pyramid of passes braided of three tracks, from gross to subtle, in four layers. Its passes are worked out as the Wheel reaches it, and until then it holds its anchor seeds."
+definition = "One of the four domains that stand round the Hub on the compass, and are traveled clockwise: East, in Air, at dawn; South, in Fire, at noon; West, in Water, at dusk; North, in Earth, at midnight. In these notes the four stand on the quarters of the Lesser Banishing Ritual of the Pentagram. Each is, like the Hub, a pyramid of passes, from gross to subtle, in four layers. Its passes are worked out as the Wheel reaches it, and until then it holds its anchor seeds."
 own = true
 
 [[term]]
@@ -1695,9 +1695,9 @@ rung = 2
 [[term]]
 name = "Thermal"
 forms = ["atmospheric thermal", "a thermal", "rising thermal"]
-definition = "A relatively small-scale, rising current of air produced when the atmosphere is heated enough locally by the earth’s surface to produce absolute instability in its lowest layers; it is generally believed that the term originated in glider flying ([Glossary of Meteorology, \"thermal\"](https://glossary.ametsoc.org/wiki/Thermal)). Here Thermal's notes take the working's physics from it: warm air rising by density difference alone, lifting a wing that rests in the current."
+definition = "A relatively small-scale, rising current of air produced when the atmosphere is heated enough locally by the earth’s surface to produce absolute instability in its lowest layers; it is generally believed that the term originated in glider flying ([Glossary of Meteorology, \"thermal\"](https://glossary.ametsoc.org/wiki/Thermal)). Here Thermal's notes take the working's physics from it: warm air rising by density difference alone, lifting a wing that circles in the current."
 lineage = "physics"
-sealed = "cd6c1bc98f7e"
+sealed = "144946c4ce79"
 
 [[term.source]]
 cite = "American Meteorological Society, Glossary of Meteorology, \"thermal\""
