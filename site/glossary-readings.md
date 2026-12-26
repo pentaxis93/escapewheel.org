@@ -314,13 +314,13 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5.
 1. "A flow regime in which fluid motion is smooth and orderly, …": supported. "A flow regime in which fluid motion is smooth and orderly, and in which adjacent layers or laminas slip past each other with little mixing between them… This contrasts with the chaotic and random nature of turbulent flow."
 2. "Here Nadir calls its release laminar: …": the site's own, marked so.
 
-## Meniscus (80ac80982e0b)
+## Meniscus (acd859694b20)
 
 Read on 2026-12-26 by a fresh subagent, Claude Sonnet 5.6.
 
-- American Meteorological Society, Glossary of Meteorology, "meniscus": the live page refused the reader's requests (HTTP 403), so it was read in the Wayback Machine's copy of 2026-03-12 of the same address; names the term; of its tradition; rung 2.
+- American Meteorological Society, Glossary of Meteorology, "meniscus": the live page refused the reader's request (HTTP 403), so it was read in the Wayback Machine's copy of 2026-03-12 of the entry; names the term; of its tradition; rung 2.
 
-1. "The crescent-shaped upper surface of a column of liquid, whose curvature depends on the liquid's ability to wet the walls of its enclosure and is concave where it does.": supported. "The crescent-shaped upper surface of a column of liquid."; "dependent upon the cross-sectional area of the liquid and the relative ability of the liquid to wet the walls"; "For liquids that wet the walls of the enclosure, the curvature of the surface is concave."
+1. "The crescent-shaped upper surface of a column of liquid, whose curvature depends on the column's cross-section and on the liquid's ability to wet the walls of its enclosure, and is concave where it does.": supported. "The crescent-shaped upper surface of a column of liquid."; "The curvature of this surface is dependent upon the cross-sectional area of the liquid and the relative ability of the liquid to wet the walls of the enclosure."; "For liquids that wet the walls of the enclosure, the curvature of the surface is concave."
 2. "Here Meniscus's notes, which trace the name to the Greek *mēniskos*, the crescent, take this curved surface of a fluid, where it meets the wall of its vessel, as the working's physics, and "meniscus" also names the dial's aqua rim.": the site's own, marked so.
 
 ## Thermal (144946c4ce79)
@@ -756,15 +756,15 @@ Read on 2026-12-01 by a fresh subagent, Claude Opus 5.5, after the outside revie
 3. "Here, the site's workings descend from it.": the site's own, marked so.
 4. "Kia … and Zos … are his terms.": supported. "Kia: The absolute freedom which being free is mighty enough to be “reality”"; "Know me as Zos the Goatherd, saviour of myself"
 
-## Cupel (2ab65926e8f6)
+## Cupel (3a2474e9c123)
 
 Read on 2026-12-26 by a fresh subagent, Claude Sonnet 5.6.
 
 - Martin Ruland, *Lexicon Alchemiae* (Frankfurt, 1612), the Wheel's translation, at s.vv. Catillus cinereus, Crucibulum, Liquefactio, and Fulmen: opened at the passages, in the item's page images; names the term; of its tradition; rung 1.
 
-1. "Ruland's *Lexicon Alchemiae* (1612) gives the *catillus cinereus*, the 'ash cupel', as 'a melting vessel, made of two parts of the ashes of light wood' and 'one part of the ashes of marrowless bones, very well ground', and names beside it a kind of crucible 'suited to melting metals', the *testa*, in German *Treibscherb*.": supported. "Catillus cinereus est vas fusorium, ex cinerum de leui ligno elixatorum … partibus duabus, nec non cinerum de ossibus medulla carentibus … optime tritorum parte vna"; "Fit etiam crucibuli species, quae vulgo testa, Treibscherb appellatur, fundendis metallis adaequatum."
-2. "In probatory liquefaction, he writes, 'the melted body is tested, and the imperfect is separated from the perfect', and 'this is done by the cupel or by antimony'.": supported. "quando corpus liquatum probatur, imperfectumq; a perfecto separatur: idque per cinericium aut per antimonium."
-3. "He also speaks of 'the flowers of cupelled silver, in its purging with lead'.": supported. "flores cupellati argenti in ipsius cum plumbo repurgatione"
+1. "Ruland's *Lexicon Alchemiae* (1612) describes the *catillus cinereus*, the 'ash cupel', as a melting vessel made of two parts ash of light wood and one part ash of marrowless bones, and under *crucibulum* names a kind of crucible 'suited to melting metals', the *testa*, in German *Treibscherb*.": supported. "Catillus cinereus est vas fusorium, ex cinerum de leui ligno elixatorum … partibus duabus, nec non cinerum de ossibus medulla carentibus … optime tritorum parte vna"; "Fit etiam crucibuli species, quæ vulgo testa, Treibscherb/ appellatur, fundendis metallis adæquatum."
+2. "In probatory liquefaction, he writes, 'the melted body is tested, and the imperfect is separated from the perfect', and 'this is done by the cupel or by antimony'.": supported. "Liquefactio probatoria est, quando corpus liquatum probatur, imperfectumq; a perfecto separatur: idque per cinericium aut per antimonium."
+3. "He also speaks of 'the flowers of cupelled silver, in its purging with lead'.": supported. "flores cupellati argenti in ipsius cū plumbo repurgatione"
 4. "Here the term names the parting of gold and silver from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation.": the site's own, marked so.
 
 ## Nāḍī (dc7b07d7ae70)

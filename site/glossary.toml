@@ -574,9 +574,9 @@ rung = 2
 [[term]]
 name = "Cupel"
 forms = ["cupellation", "cupel", "assay vessel"]
-definition = "Ruland's *Lexicon Alchemiae* (1612) gives the *catillus cinereus*, the 'ash cupel', as 'a melting vessel, made of two parts of the ashes of light wood' and 'one part of the ashes of marrowless bones, very well ground', and names beside it a kind of crucible 'suited to melting metals', the *testa*, in German *Treibscherb*. In probatory liquefaction, he writes, 'the melted body is tested, and the imperfect is separated from the perfect', and 'this is done by the cupel or by antimony'. He also speaks of 'the flowers of cupelled silver, in its purging with lead' ([Ruland, *Lexicon Alchemiae*, the Wheel's translation, s.vv. Catillus cinereus, Crucibulum, Liquefactio, Fulmen](https://archive.org/details/bub_gb_a-NEOmbzlgoC)). Here the term names the parting of gold and silver from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation."
+definition = "Ruland's *Lexicon Alchemiae* (1612) describes the *catillus cinereus*, the 'ash cupel', as a melting vessel made of two parts ash of light wood and one part ash of marrowless bones, and under *crucibulum* names a kind of crucible 'suited to melting metals', the *testa*, in German *Treibscherb*. In probatory liquefaction, he writes, 'the melted body is tested, and the imperfect is separated from the perfect', and 'this is done by the cupel or by antimony'. He also speaks of 'the flowers of cupelled silver, in its purging with lead' ([Ruland, *Lexicon Alchemiae*, the Wheel's translation, s.vv. Catillus cinereus, Crucibulum, Liquefactio, Fulmen](https://archive.org/details/bub_gb_a-NEOmbzlgoC)). Here the term names the parting of gold and silver from base metal in a bone-ash cupel, which the entry for Cupel takes for its image of Separation."
 lineage = "alchemy"
-sealed = "2ab65926e8f6"
+sealed = "3a2474e9c123"
 
 [[term.source]]
 cite = "Martin Ruland, *Lexicon Alchemiae* (Frankfurt, 1612), the Wheel's translation"
@@ -1019,14 +1019,14 @@ rung = 1
 [[term]]
 name = "Meniscus"
 forms = ["meniscus", "mēniskos"]
-definition = "The crescent-shaped upper surface of a column of liquid, whose curvature depends on the liquid's ability to wet the walls of its enclosure and is concave where it does ([Glossary of Meteorology, \"meniscus\"](https://glossary.ametsoc.org/wiki/Meniscus)). Here Meniscus's notes, which trace the name to the Greek *mēniskos*, the crescent, take this curved surface of a fluid, where it meets the wall of its vessel, as the working's physics, and \"meniscus\" also names the dial's aqua rim."
+definition = "The crescent-shaped upper surface of a column of liquid, whose curvature depends on the column's cross-section and on the liquid's ability to wet the walls of its enclosure, and is concave where it does ([Glossary of Meteorology, \"meniscus\"](https://glossary.ametsoc.org/wiki/Meniscus)). Here Meniscus's notes, which trace the name to the Greek *mēniskos*, the crescent, take this curved surface of a fluid, where it meets the wall of its vessel, as the working's physics, and \"meniscus\" also names the dial's aqua rim."
 lineage = "physics"
-sealed = "80ac80982e0b"
+sealed = "acd859694b20"
 
 [[term.source]]
 cite = "American Meteorological Society, Glossary of Meteorology, \"meniscus\""
 url = "https://glossary.ametsoc.org/wiki/Meniscus"
-at = "The entry \"meniscus\", first two sentences"
+at = "The entry \"meniscus\", first three sentences"
 rung = 2
 
 [[term]]
